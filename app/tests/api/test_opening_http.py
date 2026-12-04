@@ -20,7 +20,7 @@ def send(client: TestClient, save_id: int, after: int, kind: str, payload: dict[
     return client.post(f"/api/saves/{save_id}/commands", headers=W, json={"after": after, "kind": kind, "payload": payload})
 
 
-def test_a_new_save_opens_on_the_ledger_and_signing_closes_it(make_client: Maker):
+def test_a_new_save_opens_on_the_ledger_and_the_command_after_signing_closes_it(make_client: Maker):
     client = make_client(1)
     save_id = new_save(client)
     opening = client.get(f"/api/saves/{save_id}/state").json()["opening"]
@@ -31,8 +31,10 @@ def test_a_new_save_opens_on_the_ledger_and_signing_closes_it(make_client: Maker
     assert opening["news_from"] == 3
     assert opening["unwritten"] == ["9 March.", "10 March.", "11 March."]
     signed = send(client, save_id, 0, "name", {"name": "Ysolde", "gender": "she"}).json()["state"]
-    assert signed["opening"] is None
-    assert client.get(f"/api/saves/{save_id}/state").json()["opening"] is None
+    assert signed["opening"] == opening, "the lines are read after signing, so a reload mid-lines draws them again"
+    assert client.get(f"/api/saves/{save_id}/state").json()["opening"] == opening
+    played = send(client, save_id, 1, "next", {}).json()["state"]
+    assert played["opening"] is None
 
 
 def test_a_later_save_in_the_same_browser_may_skip_the_opening(make_client: Maker):

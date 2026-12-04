@@ -1254,7 +1254,7 @@
           "play"
         ],
         "summary": "Post Place",
-        "description": "Moves the reading on: the line the slip stands at, and whether the days-passed pages are open. The last write\nwins. A place written at another log length than `after` is left as it is, and so is a save whose log has moved\npast `after`: the page's next read takes the newer place.",
+        "description": "Moves the reading on: the line the slip stands at, whether the days-passed pages are open, and the screens open\nover the counter. The last write wins. A place written at another log length than `after` is left as it is, and so is a save whose log has moved\npast `after`: the page's next read takes the newer place.",
         "operationId": "post_place_api_saves__save_id__place_post",
         "parameters": [
           {
@@ -2031,6 +2031,35 @@
         "title": "AssessorView",
         "description": "Cobb, the county's inspector of remedies, who reads the church door each week."
       },
+      "BackRoomScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "back_room",
+            "title": "Screen"
+          },
+          "table": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "said",
+                  "note"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Table"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen"
+        ],
+        "title": "BackRoomScreen"
+      },
       "BlankListView": {
         "properties": {
           "lines": {
@@ -2323,6 +2352,34 @@
         ],
         "title": "BurnStepView",
         "description": "One guided step: only `act` is allowed while it is current."
+      },
+      "CalendarScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "calendar",
+            "title": "Screen"
+          },
+          "wait": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wait"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen"
+        ],
+        "title": "CalendarScreen"
       },
       "CallBackView": {
         "properties": {
@@ -3117,6 +3174,75 @@
         "title": "DayView",
         "description": "One day of the calendar, as a wait shows the days it passes."
       },
+      "DiagnosisScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "diagnosis",
+            "title": "Screen"
+          },
+          "visit": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Visit"
+          },
+          "marks": {
+            "patternProperties": {
+              "^[A-Za-z0-9_.:-]+$": {
+                "type": "string",
+                "enum": [
+                  "yes",
+                  "no"
+                ]
+              }
+            },
+            "propertyNames": {
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 32,
+            "title": "Marks",
+            "default": {}
+          },
+          "condition": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Condition"
+          },
+          "remedy": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Remedy"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen",
+          "visit"
+        ],
+        "title": "DiagnosisScreen"
+      },
       "DueView": {
         "properties": {
           "day": {
@@ -3540,6 +3666,70 @@
         "title": "ForgetWorkView",
         "description": "A commission owed a forgetting, burnt at the hearth at night by the `burn` command: the burn's commit preview."
       },
+      "ForgettingScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "forgetting",
+            "title": "Screen"
+          },
+          "visit": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Visit"
+          },
+          "light": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Light"
+          },
+          "wet": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Wet"
+          },
+          "cut": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cut"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen",
+          "visit"
+        ],
+        "title": "ForgettingScreen"
+      },
       "ForgettingView": {
         "properties": {
           "id": {
@@ -3615,6 +3805,34 @@
         ],
         "title": "ForgettingView",
         "description": "A bundle to burn: light one herb, wet at most one so it will not catch and cut at most one tie so fire cannot\ncross it, so that every herb in `burn` burns and none in `spare` does. The `burn` command sends the plan. It carries\nno answer: which plans forget, and what each would lead to, stay on the server."
+      },
+      "GrimoireScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "grimoire",
+            "title": "Screen"
+          },
+          "section": {
+            "type": "integer",
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Section",
+            "default": 0
+          },
+          "page": {
+            "type": "integer",
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Page",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen"
+        ],
+        "title": "GrimoireScreen"
       },
       "GrimoireView": {
         "properties": {
@@ -4277,6 +4495,29 @@
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."
       },
+      "Lifted": {
+        "properties": {
+          "shelf": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Shelf"
+          },
+          "at": {
+            "type": "integer",
+            "maximum": 32.0,
+            "minimum": 0.0,
+            "title": "At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "shelf",
+          "at"
+        ],
+        "title": "Lifted"
+      },
       "LineView": {
         "properties": {
           "id": {
@@ -4385,6 +4626,45 @@
           "yours"
         ],
         "title": "ListLineView"
+      },
+      "MakeScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "make",
+            "title": "Screen"
+          },
+          "aside": {
+            "patternProperties": {
+              "^[A-Za-z0-9_.:-]+$": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "maxLength": 80,
+                    "minLength": 1,
+                    "pattern": "^[A-Za-z0-9_.:-]+$"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "propertyNames": {
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 32,
+            "title": "Aside",
+            "default": {}
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen"
+        ],
+        "title": "MakeScreen"
       },
       "MarkView": {
         "properties": {
@@ -4671,6 +4951,27 @@
         "title": "OfferedWaitView",
         "description": "The wait the settled counter offers: the event, by name, and what waiting for it would do."
       },
+      "OpeningScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "opening",
+            "title": "Screen"
+          },
+          "index": {
+            "type": "integer",
+            "maximum": 999.0,
+            "minimum": 0.0,
+            "title": "Index",
+            "default": 0
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen"
+        ],
+        "title": "OpeningScreen"
+      },
       "OpeningView": {
         "properties": {
           "ebba": {
@@ -4896,6 +5197,70 @@
       },
       "PlaceBody": {
         "properties": {
+          "screens": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PlainScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/CalendarScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/ShelvesScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/GrimoireScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/MakeScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/BackRoomScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/DiagnosisScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/ThreadingScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/PlanScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/ForgettingScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/OpeningScreen"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "screen",
+                "mapping": {
+                  "back_room": "#/components/schemas/BackRoomScreen",
+                  "bottle": "#/components/schemas/PlanScreen",
+                  "calendar": "#/components/schemas/CalendarScreen",
+                  "diagnosis": "#/components/schemas/DiagnosisScreen",
+                  "end_slot": "#/components/schemas/PlainScreen",
+                  "forgetting": "#/components/schemas/ForgettingScreen",
+                  "grimoire": "#/components/schemas/GrimoireScreen",
+                  "jars": "#/components/schemas/PlainScreen",
+                  "make": "#/components/schemas/MakeScreen",
+                  "opening": "#/components/schemas/OpeningScreen",
+                  "shelves": "#/components/schemas/ShelvesScreen",
+                  "source": "#/components/schemas/PlainScreen",
+                  "threading": "#/components/schemas/ThreadingScreen",
+                  "unthreading": "#/components/schemas/PlanScreen",
+                  "wait": "#/components/schemas/PlainScreen",
+                  "window": "#/components/schemas/PlainScreen"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 2,
+            "title": "Screens",
+            "default": []
+          },
           "after": {
             "type": "integer",
             "title": "After"
@@ -4921,6 +5286,70 @@
       },
       "PlaceView": {
         "properties": {
+          "screens": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/PlainScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/CalendarScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/ShelvesScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/GrimoireScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/MakeScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/BackRoomScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/DiagnosisScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/ThreadingScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/PlanScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/ForgettingScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/OpeningScreen"
+                }
+              ],
+              "discriminator": {
+                "propertyName": "screen",
+                "mapping": {
+                  "back_room": "#/components/schemas/BackRoomScreen",
+                  "bottle": "#/components/schemas/PlanScreen",
+                  "calendar": "#/components/schemas/CalendarScreen",
+                  "diagnosis": "#/components/schemas/DiagnosisScreen",
+                  "end_slot": "#/components/schemas/PlainScreen",
+                  "forgetting": "#/components/schemas/ForgettingScreen",
+                  "grimoire": "#/components/schemas/GrimoireScreen",
+                  "jars": "#/components/schemas/PlainScreen",
+                  "make": "#/components/schemas/MakeScreen",
+                  "opening": "#/components/schemas/OpeningScreen",
+                  "shelves": "#/components/schemas/ShelvesScreen",
+                  "source": "#/components/schemas/PlainScreen",
+                  "threading": "#/components/schemas/ThreadingScreen",
+                  "unthreading": "#/components/schemas/PlanScreen",
+                  "wait": "#/components/schemas/PlainScreen",
+                  "window": "#/components/schemas/PlainScreen"
+                }
+              }
+            },
+            "type": "array",
+            "maxItems": 2,
+            "title": "Screens",
+            "default": []
+          },
           "after": {
             "type": "integer",
             "title": "After"
@@ -4969,7 +5398,66 @@
           "note"
         ],
         "title": "PlaceView",
-        "description": "Where the player is reading. With no place kept, or one written before the log or the showing moved on, it is the\nstart of the current beat: nothing said, the first line, no pages open, no note."
+        "description": "Where the player is reading. With no place kept, or one written before the log or the showing moved on, it is the\nstart of the current beat: nothing said, the first line, no pages open, no note, no screen open over the counter."
+      },
+      "PlainScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "enum": [
+              "window",
+              "source",
+              "wait",
+              "end_slot",
+              "jars"
+            ],
+            "title": "Screen"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen"
+        ],
+        "title": "PlainScreen",
+        "description": "A sheet whose drawing the state alone decides: the window, the supplies, an offered wait, ending the slot, the\njar shelf."
+      },
+      "PlanScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "enum": [
+              "unthreading",
+              "bottle"
+            ],
+            "title": "Screen"
+          },
+          "visit": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Visit"
+          },
+          "plan": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "minLength": 1,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Plan",
+            "default": []
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen",
+          "visit"
+        ],
+        "title": "PlanScreen",
+        "description": "A releasing's charms taken off, or a bottle's layers put in, in order."
       },
       "ReachView": {
         "properties": {
@@ -5683,6 +6171,52 @@
           "found"
         ],
         "title": "ShelfView"
+      },
+      "ShelvesScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "shelves",
+            "title": "Screen"
+          },
+          "orders": {
+            "patternProperties": {
+              "^[A-Za-z0-9_.:-]+$": {
+                "items": {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                "type": "array",
+                "maxItems": 32
+              }
+            },
+            "propertyNames": {
+              "maxLength": 80,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 32,
+            "title": "Orders",
+            "default": {}
+          },
+          "lifted": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Lifted"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen"
+        ],
+        "title": "ShelvesScreen"
       },
       "SignView": {
         "properties": {
@@ -6557,6 +7091,61 @@
         ],
         "title": "TermView",
         "description": "One thing the shopkeeper may ask for the work, paid when the work is done; a job that lapses pays nothing."
+      },
+      "ThreadingScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "threading",
+            "title": "Screen"
+          },
+          "visit": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Visit"
+          },
+          "ring": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 80,
+                  "minLength": 1,
+                  "pattern": "^[A-Za-z0-9_.:-]+$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 32,
+            "title": "Ring",
+            "default": []
+          },
+          "picked": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "minLength": 1,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Picked"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen",
+          "visit"
+        ],
+        "title": "ThreadingScreen"
       },
       "ThreadingView": {
         "properties": {

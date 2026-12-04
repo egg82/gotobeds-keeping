@@ -325,8 +325,8 @@ export interface paths {
         put?: never;
         /**
          * Post Place
-         * @description Moves the reading on: the line the slip stands at, and whether the days-passed pages are open. The last write
-         *     wins. A place written at another log length than `after` is left as it is, and so is a save whose log has moved
+         * @description Moves the reading on: the line the slip stands at, whether the days-passed pages are open, and the screens open
+         *     over the counter. The last write wins. A place written at another log length than `after` is left as it is, and so is a save whose log has moved
          *     past `after`: the page's next read takes the newer place.
          */
         post: operations["post_place_api_saves__save_id__place_post"];
@@ -552,6 +552,16 @@ export interface components {
             signs: components["schemas"]["SignView"][];
             count: components["schemas"]["CountView"] | null;
         };
+        /** BackRoomScreen */
+        BackRoomScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "back_room";
+            /** Table */
+            table?: ("said" | "note") | null;
+        };
         /** BlankListView */
         BlankListView: {
             /** Lines */
@@ -655,6 +665,16 @@ export interface components {
             do: string;
             /** Why */
             why: string;
+        };
+        /** CalendarScreen */
+        CalendarScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "calendar";
+            /** Wait */
+            wait?: string | null;
         };
         /**
          * CallBackView
@@ -906,6 +926,27 @@ export interface components {
             /** Weather */
             weather: string | null;
         };
+        /** DiagnosisScreen */
+        DiagnosisScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "diagnosis";
+            /** Visit */
+            visit: string;
+            /**
+             * Marks
+             * @default {}
+             */
+            marks: {
+                [key: string]: "yes" | "no";
+            };
+            /** Condition */
+            condition?: string | null;
+            /** Remedy */
+            remedy?: string | null;
+        };
         /** DueView */
         DueView: {
             /** Day */
@@ -1049,6 +1090,22 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
         };
+        /** ForgettingScreen */
+        ForgettingScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "forgetting";
+            /** Visit */
+            visit: string;
+            /** Light */
+            light?: string | null;
+            /** Wet */
+            wet?: string | null;
+            /** Cut */
+            cut?: string | null;
+        };
         /**
          * ForgettingView
          * @description A bundle to burn: light one herb, wet at most one so it will not catch and cut at most one tie so fire cannot
@@ -1074,6 +1131,24 @@ export interface components {
             guide: components["schemas"]["BurnStepView"][];
             /** Done */
             done: string;
+        };
+        /** GrimoireScreen */
+        GrimoireScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "grimoire";
+            /**
+             * Section
+             * @default 0
+             */
+            section: number;
+            /**
+             * Page
+             * @default 0
+             */
+            page: number;
         };
         /** GrimoireView */
         GrimoireView: {
@@ -1273,6 +1348,13 @@ export interface components {
             /** Declinable */
             declinable: boolean;
         };
+        /** Lifted */
+        Lifted: {
+            /** Shelf */
+            shelf: string;
+            /** At */
+            at: number;
+        };
         /**
          * LineView
          * @description One line to show.
@@ -1302,6 +1384,21 @@ export interface components {
             written: components["schemas"]["DayView"] | null;
             /** Yours */
             yours: boolean;
+        };
+        /** MakeScreen */
+        MakeScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "make";
+            /**
+             * Aside
+             * @default {}
+             */
+            aside: {
+                [key: string]: string | null;
+            };
         };
         /** MarkView */
         MarkView: {
@@ -1395,6 +1492,19 @@ export interface components {
             name: string;
             preview: components["schemas"]["WaitPreviewView"];
         };
+        /** OpeningScreen */
+        OpeningScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "opening";
+            /**
+             * Index
+             * @default 0
+             */
+            index: number;
+        };
         /**
          * OpeningView
          * @description What a new game shows before its first morning: the account book open on the counter, where the player signs
@@ -1486,6 +1596,11 @@ export interface components {
         };
         /** PlaceBody */
         PlaceBody: {
+            /**
+             * Screens
+             * @default []
+             */
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"])[];
             /** After */
             after: number;
             /** Index */
@@ -1496,9 +1611,14 @@ export interface components {
         /**
          * PlaceView
          * @description Where the player is reading. With no place kept, or one written before the log or the showing moved on, it is the
-         *     start of the current beat: nothing said, the first line, no pages open, no note.
+         *     start of the current beat: nothing said, the first line, no pages open, no note, no screen open over the counter.
          */
         PlaceView: {
+            /**
+             * Screens
+             * @default []
+             */
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"])[];
             /** After */
             after: number;
             /** Said */
@@ -1511,6 +1631,36 @@ export interface components {
             pages: boolean;
             /** Note */
             note: string | null;
+        };
+        /**
+         * PlainScreen
+         * @description A sheet whose drawing the state alone decides: the window, the supplies, an offered wait, ending the slot, the
+         *     jar shelf.
+         */
+        PlainScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "end_slot" | "jars" | "source" | "wait" | "window";
+        };
+        /**
+         * PlanScreen
+         * @description A releasing's charms taken off, or a bottle's layers put in, in order.
+         */
+        PlanScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "bottle" | "unthreading";
+            /** Visit */
+            visit: string;
+            /**
+             * Plan
+             * @default []
+             */
+            plan: string[];
         };
         /**
          * ReachView
@@ -1752,6 +1902,22 @@ export interface components {
             clue: components["schemas"]["LineView"][];
             /** Found */
             found: boolean;
+        };
+        /** ShelvesScreen */
+        ShelvesScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "shelves";
+            /**
+             * Orders
+             * @default {}
+             */
+            orders: {
+                [key: string]: string[];
+            };
+            lifted?: components["schemas"]["Lifted"] | null;
         };
         /**
          * SignView
@@ -2023,6 +2189,23 @@ export interface components {
             brings: components["schemas"]["HoldingView"][];
             /** Page */
             page: string | null;
+        };
+        /** ThreadingScreen */
+        ThreadingScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "threading";
+            /** Visit */
+            visit: string;
+            /**
+             * Ring
+             * @default []
+             */
+            ring: (string | null)[];
+            /** Picked */
+            picked?: string | null;
         };
         /**
          * ThreadingView

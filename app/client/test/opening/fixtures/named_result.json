@@ -408,7 +408,117 @@
    ],
    "name_max": 24
   },
-  "opening": null,
+  "opening": {
+   "ebba": [
+    "5 March. Hob Dunnage, chest syrup. Two pats of butter for it.",
+    "8 March. Bryony brought the first nettles. I owe her honey."
+   ],
+   "news_from": 3,
+   "unwritten": [
+    "9 March.",
+    "10 March.",
+    "11 March."
+   ],
+   "lines": [
+    {
+     "id": "opening_upriver",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You came upriver to Mardle one summer to keep Ebba Gotobed's books, and you have stayed nine years.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": "counter",
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "opening_ague",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Three winters ago the marsh fever nearly killed you. In the spring it lifted.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": "counter",
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "opening_third_post",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "worried",
+     "spans": [
+      {
+       "text": "One foggy morning in March, Ebba walked out past the third causeway post and didn't come back.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": "window",
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "opening_labels",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You have never made a remedy yourself. You have her herb bed and her jars, and every jar has a label in her hand that says what it is for and who it is for.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": "counter",
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "opening_morning",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "It is Candlemas morning, the second of February, and the first you will spend behind the counter without Ebba. Before you have lit the candle, the bell over the door rings.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": "counter",
+     "figures": [],
+     "light": null
+    }
+   ],
+   "label": "Hob. Not more than two spoons, though he will try for three.",
+   "skippable": true
+  },
   "slot_done": false,
   "closing": null,
   "offered_wait": null,
@@ -525,6 +635,7 @@
  "passed": [],
  "said": [],
  "place": {
+  "screens": [],
   "after": 1,
   "said": [],
   "passed": [],

@@ -35,7 +35,7 @@ def serve(save: Save) -> dict[str, Any]:
     return sent.json()
 
 
-START: dict[str, Any] = {"said": [], "passed": [], "index": 0, "pages": False, "note": None}
+START: dict[str, Any] = {"said": [], "passed": [], "index": 0, "pages": False, "note": None, "screens": []}
 
 
 def test_a_save_with_no_place_opens_at_the_start_of_its_beat(make_client: Maker):
