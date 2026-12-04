@@ -47,7 +47,8 @@ decides flavour only" and "Time is spent, never raced"). Callers import from `go
   time or gates another command. `introduction_step(state, world)` is the step now and `greyed(state, world)` the bar's
   controls still to introduce (`counter/introduce.py`).
 - `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire` raise it.
-- `replay(seed, commands, calendar, start=None) -> State`: `new_game` (or `start`, the state the log's earlier commands gave) then `apply` of each, in order; `Refused` if any is refused. `state_to_wire(state)` is a state as JSON-shaped data, a save's snapshot, and `state_from_wire` reads it back exactly (`state.py`).
+- `replay(seed, commands, calendar, start=None) -> State`: `new_game` (or `start`, the state the log's earlier commands gave) then `apply` of each, in order; `Refused` if any is refused. `state_to_wire(state)` is a state as JSON-shaped data, a save's snapshot, and `state_from_wire` reads it back exactly (`state.py`). `state_from_stored(format, data)` reads a checkpoint
+  stored at an older `FORMAT`, through the upgrade chain (`stored/upgrades.py`).
 - `to_wire(command) -> (kind, payload)` and `from_wire(kind, payload) -> Command`: the stored form (a kind string and a
   JSON-shaped dict): `("wait", {"hours": int})`, `("end_slot", {})`, `("wait_for", {"target": str})`. `from_wire`
   raises `Refused("unknown_command")` or `Refused("bad_payload")` (missing, extra or mistyped fields; a bool is not an
@@ -244,6 +245,7 @@ from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State, state_from_wire, state_to_wire
+from .stored.upgrades import FORMAT, state_from_stored
 from .counter.order import counter, slot_beats
 from .counter.customers import SERVE_HOURS, asks_wrong, away_on, coming, is_customer, serve_hours
 from .slots import spend
@@ -264,7 +266,7 @@ from .wait import Due, WaitPreview, preview_wait
 __all__ = [
     "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "settle_trade", "Next", "beat_kind", "BEAT_KINDS", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "EndSlot", "FindClue", "clue_seen", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply", "Riding",
-    "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
+    "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "state_from_stored", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
