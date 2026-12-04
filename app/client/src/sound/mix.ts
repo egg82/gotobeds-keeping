@@ -1,11 +1,11 @@
 // How loud each sound plays in each place, as data: dB on top of the loudness it was cut to
 // (tools/assets/specs/sound.py picks and levels the files; these ids are the roles it cuts). Stepping into the back
-// room thins the music to its slow layer, quiets the weather outside and brings the clock up, and the door lets in one
+// room thins the music to its slow layer, quiets the weather outside and brings the clock up, and the back-room door lets in one
 // gust (docs/decisions.md, "Sound is presentation"). A re-level is a change here; a re-pick is a change in the spec.
 import type { Hearing, Place } from '../shell/stack';
 
 export type Loop = 'music/shop' | 'music/back_room' | 'music/outside' | 'ambience/rain' | 'ambience/wind' | 'ambience/clock';
-export type OneShot = 'ambience/gust';
+export type OneShot = 'ambience/gust' | 'ambience/door_bell';
 
 /** `sky` stands for the bed the day's weather picks (SKY). A loop a place leaves out is silent there. */
 type Level = Partial<Record<Loop | 'sky', number>>;
@@ -24,9 +24,12 @@ export const SKY_OTHERWISE: Loop = 'ambience/wind';
 /** Played once, at this level, on stepping from the shop into the back room. */
 export const THRESHOLD: { sound: OneShot; from: Place; to: Place; db: number } = { sound: 'ambience/gust', from: 'shop', to: 'back', db: 0 };
 
-/** A line's sound cue (a span's `cue`) by name, played once as the slip first shows the line: the shop door as a
- * visitor goes lets in the same gust the back-room door does. */
-export const CUE_SHOTS: Record<string, { sound: OneShot; db: number }> = { door: { sound: 'ambience/gust', db: -4 } };
+/** A line's sound cue (a span's `cue`) by name, played once as the slip first shows the line: the shop door's bell as
+ * a visitor comes or goes (`door`), the back door's gust as one comes or goes by the back step (`back_door`). */
+export const CUE_SHOTS: Record<string, { sound: OneShot; db: number }> = {
+  door: { sound: 'ambience/door_bell', db: -4 },
+  back_door: { sound: 'ambience/gust', db: -4 },
+};
 
 /** The Settings volume choices, as the master gain in dB. */
 export const VOLUME_DB = { quiet: -14, medium: -7, loud: 0 } as const;

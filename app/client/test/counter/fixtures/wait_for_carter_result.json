@@ -37,17 +37,12 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Josiah Thurlow ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "comes in",
+       "text": "The bell over the door rings",
        "points_at": [],
        "cue": "door"
       },
       {
-       "text": " from his cart with the cold on his coat.",
+       "text": " and Josiah Thurlow comes in from his cart with the cold on his coat.",
        "points_at": [],
        "cue": null
       }

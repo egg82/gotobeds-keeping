@@ -14,7 +14,8 @@ data that choice reads:
   exit of its own for an ending it can reach, but a trade (`no_exit` holds those). `missed` is reachable only where the
   visit authors it, and no shared exit stands in for it. Named villagers each go in their own
   manner; the shared exits are for whoever else comes to the counter.
-- `exit_without_door` at the line: an exit line with no span cued `"door"`, the sound the page plays as they go.
+- `exit_without_door` at the line: an exit line with no span cued `"door"` (the shop door) or `"back_door"` (the back step), the sound
+  the page plays as they go.
 
 A content set without `exits` (the small worlds tests build) is held only to the references; the shipped content has
 them (`tests/content/test_exits.py`)."""
@@ -86,5 +87,5 @@ def check_exits(content: Content) -> Iterator[Problem]:
                 yield Problem(f"exits.{kind}[{j}]", "unknown_id")
             used.append(x)
     for x in dict.fromkeys(used):
-        if x in by_id and not any(s.cue == "door" for s in by_id[x][1].spans):
+        if x in by_id and not any(s.cue in ("door", "back_door") for s in by_id[x][1].spans):
             yield Problem(f"lines[{by_id[x][0]}]", "exit_without_door")

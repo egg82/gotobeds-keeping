@@ -1,6 +1,6 @@
 // The sound through the real stack: nothing plays before the first gesture and no prompt is shown; the causeway's tune
 // is gone within its short fade when the title gives way to the counter, and the shop's own music starts; a line's door
-// cue plays the gust.
+// cue plays the door bell and a back_door cue the gust.
 import assert from 'node:assert/strict';
 import { resolve } from '../../src/shell/prefs';
 import { StateStack, type Hearing, type PageState } from '../../src/shell/stack';
@@ -28,7 +28,7 @@ const fades = held();
 const stack = new StateStack(new FakeElement() as unknown as HTMLElement); // a fake DOM node -- node has no DOM
 startSound(doc as unknown as Document, stack, { // a stand-in document -- node has no DOM
   context: () => { const c = new Ctx(); contexts.push(c); return c as unknown as AudioContext; }, // a stand-in -- node has no Web Audio
-  fetcher: files({ '/assets/music/outside.mp3': 9, '/assets/music/shop.mp3': 8, '/assets/ambience/rain.mp3': 3, '/assets/ambience/gust.mp3': 2 }, { files: [] }),
+  fetcher: files({ '/assets/music/outside.mp3': 9, '/assets/music/shop.mp3': 8, '/assets/ambience/rain.mp3': 3, '/assets/ambience/gust.mp3': 2, '/assets/ambience/door_bell.mp3': 1 }, { files: [] }),
   prefs: () => resolve({}, false),
   later: fades.later,
 });
@@ -51,4 +51,8 @@ assert.equal(outside.stopped, true, 'and the causeway loop is stopped, so nothin
 
 for (const fn of listeners.get('gotobeds:cue') ?? []) (fn as (e: unknown) => void)({ detail: 'door' });
 await settle();
-assert.ok(ctx.sources.some((s) => s.buffer?.duration === 2 && s.startedAt !== null), "a visitor's exit line plays the door's gust");
+assert.ok(ctx.sources.some((s) => s.buffer?.duration === 1 && s.startedAt !== null), "a visitor's exit line plays the door's bell");
+assert.ok(!ctx.sources.some((s) => s.buffer?.duration === 2 && s.startedAt !== null), 'and not the back room door\'s gust');
+for (const fn of listeners.get('gotobeds:cue') ?? []) (fn as (e: unknown) => void)({ detail: 'back_door' });
+await settle();
+assert.ok(ctx.sources.some((s) => s.buffer?.duration === 2 && s.startedAt !== null), "a back-step exit's back_door cue plays the gust");

@@ -25,5 +25,5 @@ def test_every_way_every_visit_can_end_has_an_exit_with_the_door():
             if line is None and not (kind == "traded" and v.id in follows):
                 missing.append((v.id, kind))
             elif line is not None:
-                assert any(s.cue == "door" for s in lines[line].spans), line
+                assert any(s.cue in ("door", "back_door") for s in lines[line].spans), line
     assert LIB.content.visits and missing == []

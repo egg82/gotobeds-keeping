@@ -35,6 +35,10 @@ def door(ident: str) -> Data:
     return line(ident, "shop", spans=[span("Off they go, "), span("and the door shuts", cue="door"), span(".")])
 
 
+def back_door(ident: str) -> Data:
+    return line(ident, "shop", spans=[span("Off they go, "), span("and the back door shuts", cue="back_door"), span(".")])
+
+
 def with_rule() -> Data:
     """`with_exits()` with the rule switched on: shared exits for every ending but a trade, each exit with the door, and
     each named villager's visit with an exit of its own for every ending it can reach."""
@@ -65,6 +69,14 @@ def test_each_exit_check_goes_red_on_a_planted_fault() -> None:
     plain["lines"] = [x if x["id"] != "all_out" else line("all_out", "shop", "Gone.") for x in plain["lines"]]
     assert [r for _, r in found(plain) if r == "exit_without_door"] == ["exit_without_door"]
     assert ("exits.left[0]", "unknown_id") in found(put(with_rule(), ("exits", "left"), ["nope"]))
+
+
+def test_an_exit_at_the_back_step_carries_the_back_door_cue_instead() -> None:
+    d = with_rule()
+    d["lines"] = [x for x in d["lines"] if x["id"] != "all_out"] + [back_door("all_out")]
+    assert found(d) == [], "an exit cued back_door satisfies the rule"
+    d["lines"] = [x if x["id"] != "all_out" else line("all_out", "shop", "Gone.") for x in d["lines"]]
+    assert [r for _, r in found(d)] == ["exit_without_door"], "control: an exit with no cue still fails"
 
 
 def test_a_settling_trade_can_only_end_traded_so_it_needs_and_may_have_no_left_exit() -> None:
