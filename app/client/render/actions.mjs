@@ -5,69 +5,20 @@
 // Planted breakages prove the gate can fail. Usage: npm run build && node render/actions.mjs
 // To look at the screens: SHOTS=<dir> saves a picture of each, ASSETS=<assets volume> draws them with the art.
 import { build } from 'esbuild';
-import { existsSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { collect, violations } from './actions-check.mjs';
-import { ROUTES, SCREENS, resultOf, startState } from './screens.mjs';
+import { SCREENS } from './screens.mjs';
+import { reach, stub } from './stage.mjs';
 
 const SIZES = [[390, 844], [1440, 900]];
 const bundled = await build({ entryPoints: ['src/actions/vocabulary.ts'], bundle: true, platform: 'node', format: 'esm', write: false, logLevel: 'warning' });
 const { ACTIONS, labelOf } = await import(`data:text/javascript;base64,${Buffer.from(bundled.outputFiles[0].text).toString('base64')}`);
-const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
-
-async function stub(page, screen) {
-  const json = { ...ROUTES, '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/me': { account: true }, '/api/saves/1/state': startState(screen) };
-  const result = resultOf(screen);
-  await page.route('**/*', (route) => {
-    const pathname = new URL(route.request().url()).pathname.replace(/^\/api\/saves\/\d+\//, '/api/saves/1/');
-    if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/build/game.css"><div id="game"></div><script type="module" src="/build/game.js"></script>' });
-    if (pathname.startsWith('/build/')) return route.fulfill({ path: pathname.slice(1) });
-    const art = process.env.ASSETS === undefined ? null : `${process.env.ASSETS}${pathname.slice('/assets'.length)}`;
-    if (art !== null && pathname.startsWith('/assets/') && existsSync(art)) return route.fulfill({ path: art });
-    if (pathname === '/api/saves/1/commands' && result !== null) return route.fulfill({ json: result });
-    if (pathname in json) return route.fulfill({ json: json[pathname] });
-    const prefix = Object.keys(ROUTES).find((p) => p.endsWith('/') && pathname.startsWith(p));
-    if (prefix !== undefined) return route.fulfill({ json: ROUTES[prefix] });
-    return route.fulfill({ status: 404, body: '' });
-  });
-}
-
-const settle = (page) => page.waitForTimeout(60);
-
-/** Goes on through the talk until its last line: "Go on" tapped while lines remain. */
-async function read(page) {
-  for (let i = 0; i < 40; i++) {
-    const more = await page.evaluate(() => [...document.querySelectorAll('.slip .pips i')].some((p) => !p.classList.contains('on')));
-    if (!more) return;
-    await page.click('[data-action="go_on"]');
-    await settle(page);
-  }
-  throw new Error('the talk never reached its last line');
-}
-
-/** Taps a guided First's lit control until its walk-through ends on the way back. */
-async function walk(page) {
-  for (let i = 0; i < 60; i++) {
-    if (await page.locator('.done [data-action="back_to_room"]').count() > 0) return;
-    await page.locator('.target:not([aria-disabled]):visible').first().click({ timeout: 5000 });
-    await settle(page);
-  }
-  throw new Error('the walk-through never ended');
-}
 
 async function drawn(browser, screen, [width, height], plant) {
   const page = await browser.newPage({ viewport: { width, height } });
   await stub(page, screen);
-  await page.goto('http://gb.test/');
-  await page.click('[data-plate="door"]');
-  await page.waitForSelector('.counter');
-  await settle(page);
-  for (const step of screen.steps) {
-    if (step.do === 'read') await read(page);
-    else if (step.do === 'walk') await walk(page);
-    else if (step.do === 'wait') await page.waitForSelector(step.for);
-    else { await page.locator(`[data-action="${step.action}"]`).first().click(); await settle(page); }
-  }
+  await reach(page, screen);
   if (plant !== undefined) await page.evaluate(plant);
   if (process.env.SHOTS !== undefined && plant === undefined) {
     mkdirSync(process.env.SHOTS, { recursive: true });
