@@ -42,7 +42,7 @@ puts them on days. Where the bible and this table differ, the bible wins and the
 - **Offers key on trust bands through `when`**, never on a trust number, and on whether the patron has asked for a keeping (a `when` on `asked`, listed beside the band).
 
 "Night work" says what a visit asks of the back room: a keeping, release, forgetting or calling back takes a night, and
-a release also costs the next morning. "Counter" means the real problem is met at the front counter. "Fills it" is the
+a release also spends sleep, and a played next morning with it. "Counter" means the real problem is met at the front counter. "Fills it" is the
 issue that writes the slot.
 
 ## The table
@@ -202,8 +202,8 @@ and a second in autumn, and eases off in April on purpose.
   her go frees the night for the miller's girl.
 - **Michaelmas to Martinmas (days 240 to 283).** Kit's ring falls due on day 240, Wat's last visit wants an answer by
   day 250, and a player on Abner's way spends autumn nights on Ebba's release.
-- **April (days 71 to 89) is the breather.** At most two releases are owed across nine nights. Each costs the next
-  morning, so the nights before days 81 and 89 are the ones to avoid; the nights themselves are not short.
+- **April (days 71 to 89) is the breather.** At most two releases are owed across nine nights. Each sleeps through
+  the next morning when it is played, so the nights before days 81 and 89 are the ones to avoid; the nights themselves are not short.
 
 Offers already overlap where the bible dates them, and every one of them can be turned down
 (`decisions.md`, "Declining is a verb on every offer"):
