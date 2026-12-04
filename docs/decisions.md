@@ -2495,7 +2495,11 @@ Every sprite, prop and portrait comes from the owned packs (Time Fantasy first);
 In-game text uses the pixel font Pixelify Keeping, frames are pixel-square, and keepings are drawn as charm rings on pegs.
 Pixelify Keeping is Pixelify Sans 1.000 with one glyph redrawn: upstream's B has one counter and reads as G, and no
 upstream release fixes it, so the bundled derivative draws B with two (#220; the change is noted at the top of its OFL
-text). Ebba's hand is the same face slanted. A glyph that reads as another letter is a defect (design ruling on #103),
+text). Ebba's hand is the same face slanted. Neither font ships an italic, and a slant is synthesized only where it
+means something: Ebba's hand, and the calendar's rumours. Narration (the shop's own lines, which carry no name) reads apart from speech by its dim ink and a thin rule
+in that ink at its left with the text indented off it, in both fonts, in the talk slip and the diagnosis request alike
+(design session, on #548); the opening's page is all narration, with no speech to set it apart from, and keeps its own
+inks. A glyph that reads as another letter is a defect (design ruling on #103),
 and `app/tests/web/test_font.py` renders "Bryony BG" in the page's face from 11px to 40px to keep B from reading as G.
 Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
 render at phone width.
@@ -2505,6 +2509,11 @@ fifty), Tom from the first character sheet (young, as Bryony's own age). Ebba, w
 A portrait always shows the whole face, scaled to its frame and never cut off, at any width. On a phone the window takes about
 a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
 real browser at 360 and 390 wide.
+Every screen fits a desk screen at every text size, in both fonts (owner, on #548): from a 1080p laptop to 4K at 100,
+150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole and the page never scrolls. Text wraps
+or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
+screen at a large text size may a box scroll, and only when it holds a long run (the calendar's week), with its
+scrollbar shown and the rest of the screen still in view. `app/client/render/fit.mjs` checks it in a real browser.
 The bought art never enters git or a public image (`docs/engineering.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 

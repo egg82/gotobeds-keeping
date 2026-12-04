@@ -21,7 +21,7 @@
 .threading-layer { grid-template-rows: minmax(100%, max-content); }
 .threading-layer[data-layout="tall"] { grid-template-columns: minmax(0, 1fr); }
 
-.th { position: relative; display: grid; gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); min-height: 100%; align-content: start; }
+.th { position: relative; display: grid; gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); min-height: 100%; box-sizing: border-box; align-content: start; }
 .th.planks::before { filter: var(--grade-back); border-top: 0; }
 .th > * { position: relative; z-index: 1; min-width: 0; }
 

@@ -1,0 +1,87 @@
+// What render/fit.mjs asks of a drawn screen: the page itself never scrolls, and every line of text and every control
+// shows whole. A box that scrolls on its own (a long list) is allowed, with its scrollbar shown, and then only the box
+// itself has to show whole; a box the size of the screen that scrolls is the page scrolling, and is not. Runs inside the page: `cutOff` is passed to page.evaluate, so it closes over nothing.
+
+/** The reasons the drawn page hides something from the player, empty when everything is in reach. */
+export function cutOff() {
+  const SLACK = 1;
+  const out = [];
+  const page = document.scrollingElement;
+  if (page.scrollHeight > innerHeight + SLACK) out.push(`the page scrolls ${page.scrollHeight - innerHeight}px down`);
+  if (page.scrollWidth > innerWidth + SLACK) out.push(`the page scrolls ${page.scrollWidth - innerWidth}px across`);
+
+  const name = (e) => `${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')}`;
+  const makesBlock = (s) => s.position !== 'static' || s.transform !== 'none' || s.filter !== 'none' || s.contain !== 'none';
+  const scrolls = (v) => v === 'auto' || v === 'scroll';
+  const shown = (e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true });
+
+  /** The rect `e` is seen through: the viewport cut by every ancestor that clips it, up to the first box that scrolls
+   * (whose own whole box must then show, so it is returned as `scroller` to be checked in its turn). */
+  function window_(e) {
+    let view = { left: -Infinity, top: -Infinity, right: Infinity, bottom: Infinity };
+    let pos = getComputedStyle(e).position;
+    for (let a = e.parentElement; a !== null && a !== document.documentElement; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      if (pos === 'fixed' && !(s.transform !== 'none' || s.filter !== 'none')) continue;
+      if (pos === 'absolute' && !makesBlock(s)) continue;
+      pos = s.position;
+      const x = s.overflowX !== 'visible';
+      const y = s.overflowY !== 'visible';
+      if (!x && !y) continue;
+      if ((x && scrolls(s.overflowX) && a.scrollWidth > a.clientWidth + SLACK) || (y && scrolls(s.overflowY) && a.scrollHeight > a.clientHeight + SLACK)) {
+        return { view, scroller: a };
+      }
+      const r = a.getBoundingClientRect();
+      const bl = parseFloat(s.borderLeftWidth); const bt = parseFloat(s.borderTopWidth);
+      if (x) view = { ...view, left: Math.max(view.left, r.left + bl), right: Math.min(view.right, r.left + bl + a.clientWidth) };
+      if (y) view = { ...view, top: Math.max(view.top, r.top + bt), bottom: Math.min(view.bottom, r.top + bt + a.clientHeight) };
+    }
+    const page_ = { left: Math.max(view.left, 0), top: Math.max(view.top, 0), right: Math.min(view.right, innerWidth), bottom: Math.min(view.bottom, innerHeight) };
+    return { view: page_, scroller: null };
+  }
+
+  const cut = (r, v) => Math.max(v.left - r.left, r.right - v.right, v.top - r.top, r.bottom - v.bottom);
+  const seen = new Set();
+  const scrollers = new Set();
+  function check(e, rects, what) {
+    const { view, scroller } = window_(e);
+    if (scroller !== null) scrollers.add(scroller);
+    const worst = Math.max(...[...rects].filter((r) => r.width > 1 && r.height > 1).map((r) => cut(r, view)));
+    if (worst > SLACK) {
+      const key = `${what} in ${name(e)}`;
+      if (!seen.has(key)) { seen.add(key); out.push(`${key} cut off by ${Math.round(worst)}px`); }
+    }
+  }
+
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const range = document.createRange();
+  for (let t = walker.nextNode(); t !== null; t = walker.nextNode()) {
+    const host = t.parentElement;
+    if (t.textContent.trim() === '' || host === null || !shown(host)) continue;
+    range.selectNodeContents(t);
+    check(host, range.getClientRects(), `"${t.textContent.trim().slice(0, 24)}"`);
+  }
+  for (const c of document.querySelectorAll('button, input, select, textarea, a[href], [role="button"]')) {
+    if (shown(c)) check(c, [c.getBoundingClientRect()], 'a control');
+  }
+  for (let pending = [...scrollers]; pending.length > 0;) {
+    const box = pending.pop();
+    const r = box.getBoundingClientRect();
+    if (r.width >= innerWidth - SLACK && r.height >= innerHeight - SLACK) { out.push(`the screen (${name(box)}) scrolls ${box.scrollHeight - box.clientHeight}px down`); continue; }
+    if (getComputedStyle(box).scrollbarWidth === 'none') out.push(`${name(box)} scrolls with its scrollbar hidden`);
+    const before = scrollers.size;
+    check(box, [box.getBoundingClientRect()], 'a scrolling box');
+    if (scrollers.size > before) pending = [...scrollers].slice(before).concat(pending);
+  }
+  return out;
+}
+
+/** The boxes on the drawn page that scroll their own contents, as `tag.class` names: for a screen that has room to show
+ * everything at once, where even an inner scroll means something was hidden. Runs inside the page, like `cutOff`. */
+export function innerScrolls() {
+  const scrolls = (v) => v === 'auto' || v === 'scroll';
+  return [...document.querySelectorAll('body *')].filter((e) => {
+    const s = getComputedStyle(e);
+    return e.checkVisibility() && ((scrolls(s.overflowY) && e.scrollHeight > e.clientHeight + 1) || (scrolls(s.overflowX) && e.scrollWidth > e.clientWidth + 1));
+  }).map((e) => `${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')} by ${Math.max(e.scrollHeight - e.clientHeight, e.scrollWidth - e.clientWidth)}px`);
+}

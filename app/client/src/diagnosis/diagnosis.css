@@ -16,7 +16,15 @@
   background: var(--g1);
   color: var(--g8);
 }
-.diagnosis-layer[data-layout="wide"] { grid-template-columns: min(100%, 64em); }
+.diagnosis-layer[data-layout="wide"] { grid-template-columns: min(100%, 110em); }
+/* Wide: what she says on the left with the way out under it, the guide, table and remedies on the right, so the whole
+   surface fits one screen at the largest text size (#548). */
+[data-layout="wide"] .dx { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); grid-template-rows: auto auto 1fr;
+  grid-template-areas: "request guide" "request main" "foot main"; align-items: start; }
+[data-layout="wide"] .dx-request { grid-area: request; }
+[data-layout="wide"] :is(.dx-guide, .dx-rules) { grid-area: guide; }
+[data-layout="wide"] .dx-main { grid-area: main; align-content: start; }
+[data-layout="wide"] .dx-foot { grid-area: foot; align-self: end; }
 .diagnosis-layer[data-layout="tall"] { grid-template-columns: minmax(0, 1fr); }
 
 .dx { display: grid; gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); min-height: 100%; align-content: start; }
@@ -26,7 +34,6 @@
 .dx-request .portrait { flex: none; align-self: flex-start; }
 .dx-request .said { --fr: var(--f-paper); flex: 1; min-width: 0; display: grid; gap: .3em; padding: .55em .8em; color: var(--g1); }
 .dx-request .line { margin: 0; font-size: max(1.05em, calc(var(--u) * 2.6px * var(--ts, 1))); line-height: 1.35; overflow-wrap: anywhere; text-wrap: pretty; }
-.dx-request .line.narration { font-style: italic; }
 .dx-request mark.linked { background: none; color: inherit; text-decoration: underline dotted #8a5a12;
   text-decoration-thickness: max(2px, calc(var(--u) * .4px)); text-underline-offset: .2em; }
 .dx-request mark.linked.lit { background: var(--amb-glow); text-decoration-style: solid; box-shadow: 0 0 0 .12em var(--amb-glow); }
