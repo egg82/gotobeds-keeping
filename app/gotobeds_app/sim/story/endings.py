@@ -88,19 +88,19 @@ def changed_after(state: State, after: State, world: World) -> list[str]:
     moved = [f.name for f in fields(State) if f.name not in TIME and getattr(stepped, f.name) != getattr(after, f.name)]
     if after.results[:len(state.results)] != state.results or any(b not in scenes or r != "seen" for b, r in new):
         moved.append("results")
-    cast = {v for b, _ in new if b in scenes and _ending_scene(world, state, b) for v in scenes[b].cast}
     if after.learned[:len(state.learned)] != state.learned or \
-            not all(_by_ending(world, state, x, cast) for x, _ in after.learned[len(state.learned):]):
+            not all(_by_ending(world, state, x, showed) for x, _ in after.learned[len(state.learned):]):
         moved.append("learned")
     return moved
 
 
-def _by_ending(world: World, state: State, entry: str, cast: set[str]) -> bool:
+def _by_ending(world: World, state: State, entry: str, showed: set[str]) -> bool:
     """`entry` is written by a scene of the save's fixed ending: learned on it or by its being shown, or by meeting one
-    of `cast`, the cast of the ending's scenes this command recorded seen."""
+    of `showed`, who this command brought to the counter (the ending day's own beats come whole, the Assessor's weighing
+    among them)."""
     learned = next(e for e in world.content.grimoire.entries if e.id == entry).learned
     if isinstance(learned, Met):
-        return learned.villager in cast
+        return learned.villager in showed
     beat = learned.beat if isinstance(learned, (When, Shown)) else None
     return beat is not None and _ending_scene(world, state, beat)
 

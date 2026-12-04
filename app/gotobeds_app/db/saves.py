@@ -86,6 +86,20 @@ def of_account(conn: Connection, account_id: int) -> list[SaveRecord]:
     return [_record(r) for r in found]
 
 
+@dataclass(frozen=True)
+class Listed:
+    account_id: int
+    save_id: int
+    commands: int
+    release: int
+
+
+def every(conn: Connection) -> list[Listed]:
+    """Every save of every account, in id order."""
+    found = conn.execute(select(saves.c.account_id, saves.c.id, saves.c.commands, saves.c.release).order_by(saves.c.id))
+    return [Listed(r.account_id, r.id, r.commands, r.release) for r in found]
+
+
 def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | None,
                   limit: int | None = None) -> Loaded | None:
     """One save, its snapshot made under `rules` and the commands from the snapshot's position on (the whole log when it

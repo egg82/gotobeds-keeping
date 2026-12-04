@@ -60,6 +60,14 @@ def connect(url: str, max_size: int = 4, timeout_s: float = 5.0) -> Database:
     return Database(engine=engine, pool=pool)
 
 
+def read_only(url: str) -> Engine:
+    """An engine on `url` whose every transaction is read-only: a write errors in the database, whatever the code asks.
+    Unpooled, and without the pool's writable check. The session itself stays read-write, as `target_session_attrs=
+    read-write` in `url` needs to find the primary."""
+    return create_engine("postgresql+psycopg://", poolclass=NullPool, creator=lambda: psycopg.connect(url),
+                         execution_options={"postgresql_readonly": True})
+
+
 def from_env(env: Mapping[str, str]) -> Database | None:
     """The database DATABASE_URL names, connected; None when it names none (the app then serves without one)."""
     url = env.get("DATABASE_URL", "")

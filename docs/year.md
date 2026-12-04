@@ -42,7 +42,7 @@ puts them on days. Where the bible and this table differ, the bible wins and the
 - **Offers key on trust bands through `when`**, never on a trust number, and on whether the patron has asked for a keeping (a `when` on `asked`, listed beside the band).
 
 "Night work" says what a visit asks of the back room: a keeping, release, forgetting or calling back takes a night, and
-a release also costs the next morning. "Counter" means the real problem is met at the front counter. "Fills it" is the
+a release also spends sleep, and a played next morning with it. "Counter" means the real problem is met at the front counter. "Fills it" is the
 issue that writes the slot.
 
 ## The table
@@ -86,7 +86,6 @@ The nine nights before Lady Day (16 to 24 March) are worked like any others this
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
 | 46 | Thu 19 Mar | Bryony's second chance at Tom, `bryony_tom_again`, eight days before the wedding, when Bryony 2 lapsed or was given settling drops (never after a decline): the same trouble in a new case, her cake ordered and her feet unable to find the church gate. Telling her straight is a second way to Everyone else is all right's fate for her, and on day 54 she says she called the wedding off just as Bryony 2's real problem does | 4 | counter | day | built |
-| 47 | Fri 20 Mar | An ordinary morning: three customers and Josiah's Friday cart, so a stay-up or a releasing on night 46 sleeps through a real counter (design ruling on #166) | | | day | customers |
 | 52 | Wed 25 Mar, Lady Day | Bryony's wedding day: she marries Tom, or doesn't (when on Bryony 2's result). Lettice's son's birthday | | | day | #91, #76 |
 | 54 | Fri 27 Mar | `jory_knocks`: Jory knocks at the inn, eleven years drunk, and Lettice doesn't know him; before it she answers what her forgetting cost without remembering what it was for (`lettice_terms_suppers`, `lettice_terms_carters`, `lettice_terms_nothing`, keyed on her terms); sober him by Sunday so Josiah can take him to Coldhythe (when Lettice 4 was forgotten). It is counter work, not a calling back: the forgetting let him go. A wary Lettice tells of Cobb's count only now (`lettice_cobb_late`). Bryony brings the basket; if she was told to say no herself (Bryony 2's real problem, or the second chance on day 46), she says she called the wedding off on Lady Day, and her name goes on Ebba's list (`bryony_called_it_off`, keyed on her fate); if she turned the second chance down she says she was married on Wednesday (`echo_bryony_tom_again`). Ends the arc | 2 | counter | day | built; Bryony's basket #91 |
 | 59 | Wed 1 Apr | Wat's second chance for Mother Sedge's rings, `wat_almswoman_chest`, when his day-40 visit lapsed (never after a decline): the almswoman's ring gave way, she hasn't left her bed, and Wat asks for something for her chest; her nephew is what she is waiting on | 3 | counter | day | built |
@@ -202,8 +201,8 @@ and a second in autumn, and eases off in April on purpose.
   her go frees the night for the miller's girl.
 - **Michaelmas to Martinmas (days 240 to 283).** Kit's ring falls due on day 240, Wat's last visit wants an answer by
   day 250, and a player on Abner's way spends autumn nights on Ebba's release.
-- **April (days 71 to 89) is the breather.** At most two releases are owed across nine nights. Each costs the next
-  morning, so the nights before days 81 and 89 are the ones to avoid; the nights themselves are not short.
+- **April (days 71 to 89) is the breather.** At most two releases are owed across nine nights. Each sleeps through
+  the next morning when it is played, so the nights before days 81 and 89 are the ones to avoid; the nights themselves are not short.
 
 Offers already overlap where the bible dates them, and every one of them can be turned down
 (`decisions.md`, "Declining is a verb on every offer"):
