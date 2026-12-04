@@ -105,7 +105,7 @@ Each command writes the save's checkpoint in the statement that grows the log: t
 log's new length, with the state's stored `FORMAT`, the writing build's package digest
 (`app/gotobeds_app/saves/rules.py`) and its release. Every later build reads it whatever its digest, so new rules take
 over from where the player left off and history already played is never worked out again. Only a command writes it,
-and only forward: never over one at a later position, or at the same position and a newer format. A checkpoint stored
+and only forward: never over one at a later position or a newer format. A checkpoint stored
 at an older format is carried to this build's by `UPGRADES` (`app/gotobeds_app/engine/stored/upgrades.py`), small pure
 steps on its JSON before it is decoded. A change to the stored form, or one that removes a content id a state can hold,
 raises `FORMAT` and adds a step, and CI fails until it does (docs/engineering.md, "Checkpoints"). A save left mid-slot

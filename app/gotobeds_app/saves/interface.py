@@ -152,8 +152,8 @@ class Saves(Protocol):
         stays within MAX_COMMANDS and `count`, when given, does not raise (whatever it raises leaves, and nothing is
         written). NotFound; Stale; LogFull; Unavailable("newer_build"). The save then records this
         build's release. `snapshot`, the state the grown log gives in the engine's stored form, is written with them as
-        the save's checkpoint, at the store's format and only forward (never over one at a later position, or at the
-        same position and a newer format), and `place`, when given, as its place, in the same statement: the commands,
+        the save's checkpoint, at the store's format and only forward (never over one at a later position or a newer
+        format), and `place`, when given, as its place, in the same statement: the commands,
         the checkpoint and the place commit together or not at all. Each command is stamped with the clock's time and logged as `save.command` (its position,
         kind, beat when the command names one, and the seconds since the save's previous command, left out when that
         one's time is unknown), never with its payload."""
