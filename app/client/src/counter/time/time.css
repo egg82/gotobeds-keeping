@@ -12,6 +12,13 @@
 .wait-none { margin: 0; color: var(--g4); }
 .wait-foot { display: flex; gap: calc(var(--u) * 3px); justify-content: flex-end; flex-wrap: wrap; }
 .wait-foot .obj { min-width: 7em; }
+/* A wide calendar sets its waits, and a wait's details, in one row under the week, so the week keeps its height (#548). */
+[data-layout="wide"] .calendar-sheet .wait-detail { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6em 2em; }
+[data-layout="wide"] .calendar-sheet .wait-title { align-self: flex-start; }
+[data-layout="wide"] .calendar-sheet .wait-foot { margin-left: auto; flex-wrap: nowrap; }
+[data-layout="wide"] .calendar-sheet .waits { display: flex; flex-wrap: wrap; align-items: center; gap: .5em 1.5em; }
+[data-layout="wide"] .calendar-sheet .waits > .wait-detail { flex: 1 0 100%; }
+[data-layout="wide"] .calendar-sheet .wait-row { flex-direction: row; align-items: baseline; gap: .6em; }
 .end-sheet, .passed-sheet { width: min(92vw, 34em); }
 .passed-sheet { width: min(92vw, 56em); }
 

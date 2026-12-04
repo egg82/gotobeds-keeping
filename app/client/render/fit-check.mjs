@@ -75,3 +75,13 @@ export function cutOff() {
   }
   return out;
 }
+
+/** The boxes on the drawn page that scroll their own contents, as `tag.class` names: for a screen that has room to show
+ * everything at once, where even an inner scroll means something was hidden. Runs inside the page, like `cutOff`. */
+export function innerScrolls() {
+  const scrolls = (v) => v === 'auto' || v === 'scroll';
+  return [...document.querySelectorAll('body *')].filter((e) => {
+    const s = getComputedStyle(e);
+    return e.checkVisibility() && ((scrolls(s.overflowY) && e.scrollHeight > e.clientHeight + 1) || (scrolls(s.overflowX) && e.scrollWidth > e.clientWidth + 1));
+  }).map((e) => `${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')} by ${Math.max(e.scrollHeight - e.clientHeight, e.scrollWidth - e.clientWidth)}px`);
+}

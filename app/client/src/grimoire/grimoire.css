@@ -11,7 +11,8 @@
 .g-index b { color: var(--g1); border-bottom: 2px solid var(--amb); font-weight: 400; }
 .g-jump { all: unset; cursor: pointer; color: var(--g4); }
 .g-jump:hover, .g-jump:focus-visible { color: var(--g1); text-decoration: underline; }
-.spread { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--g7); position: relative; }
+/* The stain is cut at the page's edge: hanging below it, it gave the sheet a scrollbar onto nothing but the stain (#548). */
+.spread { display: grid; grid-template-columns: 1fr 1fr; border-top: 2px solid var(--g7); position: relative; overflow: clip; }
 .spread.single { grid-template-columns: minmax(0, 1fr); }
 .spread::after { content: ""; position: absolute; width: 18em; height: 18em; left: -5em; bottom: -4em; pointer-events: none;
   background: var(--art-stain_a) center / contain no-repeat; transform: rotate(143deg) scaleX(-1); opacity: .35;

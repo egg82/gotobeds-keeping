@@ -2509,7 +2509,8 @@ a third of the width so a causeway post and Ebba's figure read; `app/client/rend
 real browser at 360 and 390 wide.
 Every screen fits a desk screen at every text size, in both fonts (owner, on #548): from a 1080p laptop to 4K at 100,
 150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole and the page never scrolls. Text wraps
-or its box grows; a box only scrolls when its contents are a long run (the calendar's week, the grimoire), with its
+or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
+screen at a large text size may a box scroll, and only when it holds a long run (the calendar's week), with its
 scrollbar shown and the rest of the screen still in view. `app/client/render/fit.mjs` checks it in a real browser.
 The bought art never enters git or a public image (`docs/engineering.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).

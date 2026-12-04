@@ -3,14 +3,16 @@
 // (render/fit-check.mjs says what that means). Viewports are a maximized browser's page area: the screen in CSS pixels
 // less a taskbar and the browser's bar, divided by the zoom. The layout keys only on that size, so a 4K screen at 200%
 // scaling is drawn once, as 1920 wide. Each screen is reached once per viewport, then every text size and font is chosen
-// on it the way Settings chooses them (shell/prefs.ts's `choose`).
+// on it the way Settings chooses them (shell/prefs.ts's `choose`). A 4K screen has the room to show every screen whole,
+// so there even a box that scrolls its own contents fails.
 // CI walks one screen of each kind at the tightest sizes and the largest text, and planted breakages prove it can fail.
 // ALL=1 walks every screen at every viewport, size and font (the survey: minutes, not CI). ONLY=<regex> narrows either.
+// INNER=1 lists inner scrolls at every viewport, not only 4K.
 // SHOTS=<dir> saves a picture of each failing screen. Usage: npm run build && node render/fit.mjs
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { cutOff } from './fit-check.mjs';
+import { cutOff, innerScrolls } from './fit-check.mjs';
 import { FRONT, OPENING, SLIPS, frontStub } from './fit-front.mjs';
 import { SCREENS } from './screens.mjs';
 import { reach, stub } from './stage.mjs';
@@ -36,6 +38,8 @@ const CI = {
     'mortar, asking who the tea is for', 'supplies', 'grimoire', 'window', 'shelves', 'back room, a slack ring', 'threading',
     'diagnosis', 'bottle', 'forgetting', 'unthreading', 'the lane', 'Settings', 'Settings, credits', 'saves',
     'another device', 'opening, naming the shop', 'opening, its last line'],
+  /** [view, screen] walked besides: the calendar the owner reported, at 4K, where nothing may scroll. */
+  extra: [['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar']],
 };
 
 /** Today's breakages put back, each on a screen and view where it hides something: [screen, view, CSS]. */
@@ -47,6 +51,8 @@ const PLANTS = {
   'the workings\' surface taller than its screen': ['threading', '1080p (4K 200%)', '.th { box-sizing: content-box !important; }'],
   'the talk slip clipping its line': ['the longest line said', '1080p (4K 200%)', '.slip { max-height: 6em; overflow: hidden; }'],
   'the week scrolling with its scrollbar hidden': ['calendar, a wait\'s costs', '1080p zoom 150', '.calendar-sheet > .cal { scrollbar-width: none; }'],
+  'the 4K calendar with tall leaves and the wait under the week': ['calendar, a wait\'s costs', '4K 100%',
+    '.calendar-sheet { gap: 1em !important; padding: 1em !important; } .calendar-sheet .week .leaf { min-height: 9em !important; } [data-layout="wide"] .calendar-sheet .wait-detail { display: grid !important; }'],
 };
 
 const STILL = '*, *::before, *::after { animation: none !important; transition: none !important; }';
@@ -75,6 +81,13 @@ async function measure(page, prefs) {
   return page.evaluate(cutOff);
 }
 
+/** What is cut off at `v`, and at 4K any box that scrolls its own contents too. */
+async function read(page, v, prefs) {
+  const found = await measure(page, prefs);
+  if (!v[0].startsWith('4K') && process.env.INNER === undefined) return found;
+  return [...found, ...(await page.evaluate(innerScrolls)).map((box) => `${box} scrolls inside the screen`)];
+}
+
 async function shoot(page, target, v, prefs) {
   mkdirSync(process.env.SHOTS, { recursive: true });
   await page.screenshot({ path: `${process.env.SHOTS}/${target.name.replace(/[^a-z0-9]+/gi, '-')}-${v[1]}-${prefs.size}-${prefs.font}.png` });
@@ -85,7 +98,7 @@ async function walk(browser, v, target, prefsList) {
   const page = await open(browser, v, target);
   const out = [];
   for (const prefs of prefsList) {
-    const found = await measure(page, prefs);
+    const found = await read(page, v, prefs);
     if (process.env.SHOTS !== undefined && found.length > 0) await shoot(page, target, v, prefs);
     out.push([found.length === 0, `${v[0]}, ${prefs.size} ${prefs.font}, ${target.name}: ${found.length === 0 ? 'ok' : found.join('; ')}`]);
   }
@@ -96,7 +109,7 @@ async function walk(browser, v, target, prefsList) {
 async function planted(browser, name, [on, at, css]) {
   const page = await open(browser, view(at), screen(on));
   await page.addStyleTag({ content: css });
-  const found = await measure(page, CI.prefs[0]);
+  const found = await read(page, view(at), CI.prefs[0]);
   await page.close();
   return [[found.length > 0, `plant "${name}": ${found.length > 0 ? 'caught' : 'MISSED'}`]];
 }
@@ -109,6 +122,7 @@ for (const v of all ? VIEWPORTS : CI.views.map(view)) for (const target of all ?
   const mine = prefsList.filter((p) => only(`${v[0]}, ${p.size} ${p.font}, ${target.name}`));
   if (mine.length > 0) jobs.push((b) => walk(b, v, target, mine));
 }
+if (!all) for (const [at, on] of CI.extra) if (only(`${at}, larger, ${on}`)) jobs.push((b) => walk(b, view(at), screen(on), CI.prefs));
 if (!all && process.env.ONLY === undefined) for (const [name, plant] of Object.entries(PLANTS)) jobs.push((b) => planted(b, name, plant));
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
