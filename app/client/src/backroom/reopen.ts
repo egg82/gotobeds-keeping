@@ -1,0 +1,54 @@
+// What a reload brings back over the back room (`state.ts`): the lines its table read, and the sheet or working that
+// lay over it, opened again while the room still offers it. A working's pencilled plan goes to its surface, which keeps
+// only what still fits its case.
+import type { LineView, PlaceView, Screen } from '../api';
+import type { At } from '../grimoire/model';
+import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, WorkFacts } from './facts';
+import type { Plans } from './working';
+
+/** What the room's table reads, as a place keeps it: what the place's command said, its note, or nothing. */
+export type Table = 'said' | 'note' | null;
+
+/** A line the shop says on the room's table, from the page rather than the server. */
+export function shopLine(id: string, text: string): LineView {
+  return { id, speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [{ text, points_at: [], cue: null }], figures: [] };
+}
+
+/** The lines `table` names in `place`. */
+export function tableOf(place: PlaceView, table: Table): LineView[] {
+  if (table === 'said') return place.said.map((s) => s.line);
+  return table === 'note' && place.note !== null ? [shopLine('note', place.note)] : [];
+}
+
+type Work = WorkFacts | ReleaseFacts | CallFacts | ForgetFacts;
+
+/** How the room opens each screen again. */
+export interface Over {
+  window(): void;
+  jars(): void;
+  end(): void;
+  calendar(wait: string | null): void;
+  grimoire(at: At): void;
+  work(work: Work, plan: Plans): void;
+}
+
+function workable<T extends Work>(works: T[], visit: string): T | undefined {
+  return works.find((w) => w.visit === visit && w.workable);
+}
+
+/** Opens `over` again through `hands`; a working the room no longer offers, or offers but cannot be worked, stays shut. */
+export function reopenOver(over: Screen, room: BackRoom, hands: Over): void {
+  const open = (work: Work | undefined, plan: Plans): void => { if (work !== undefined) hands.work(work, plan); };
+  switch (over.screen) {
+    case 'window': return hands.window();
+    case 'jars': return hands.jars();
+    case 'end_slot': return hands.end();
+    case 'calendar': return hands.calendar(over.wait ?? null);
+    case 'grimoire': return hands.grimoire({ section: over.section, page: over.page });
+    case 'threading': return open(workable(room.work, over.visit), { ring: { ring: over.ring, picked: over.picked ?? null } });
+    case 'unthreading': return open(workable(room.releases, over.visit), { list: over.plan });
+    case 'bottle': return open(workable(room.callings, over.visit), { list: over.plan });
+    case 'forgetting': return open(workable(room.forgettings, over.visit), { burn: { light: over.light ?? null, wet: over.wet ?? null, cut: over.cut ?? null } });
+    default: return undefined;
+  }
+}

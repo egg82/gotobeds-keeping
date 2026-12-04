@@ -1,5 +1,6 @@
 // A wait the scene at the counter offers, as its own sheet over the counter: the days that pass and what lapses, as the
 // API's preview says, then the one button that waits. "Back" or Escape keeps the scene.
+import type { Screen } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el } from '../dom';
 import type { Counter } from '../facts';
@@ -10,6 +11,7 @@ import { drawWaitDetail } from './wait-panel';
 
 export class WaitOfferSheet implements PageState {
   trace() { return { screen: 'wait' }; }
+  keep(): Screen { return { screen: 'wait' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 

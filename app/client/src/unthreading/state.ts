@@ -4,9 +4,9 @@
 // the control before it is tapped.
 import '../threading/threading.css';
 import './unthreading.css';
-import type { UnthreadingView } from '../api';
+import type { Screen, UnthreadingView } from '../api';
 import type { Part } from '../counter/figure';
-import { WorkingState, type Done, type Leave } from '../backroom/working';
+import { keptList, WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
 import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
@@ -41,10 +41,17 @@ export type { Done } from '../backroom/working';
 
 export class UnthreadingState extends WorkingState {
   trace() { return { screen: 'unthreading', case: this.work.table.id }; }
-  private plan: Plan = [];
+  private pencil: Plan;
 
-  constructor(stack: StateStack, private readonly work: Work, onDone: Done) {
+  /** `pencilled`: the charms taken off as a reload found them, kept while each is still one of this keeping's. */
+  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: readonly string[]) {
     super(stack, onDone);
+    const charms = work.table.charms.map((c) => c.id);
+    this.pencil = keptList(pencilled, charms, charms.length, true);
+  }
+
+  protected plan(): Screen {
+    return { screen: 'unthreading', visit: this.work.job.visit, plan: [...this.pencil] };
   }
 
   private get guided(): boolean {
@@ -62,8 +69,8 @@ export class UnthreadingState extends WorkingState {
   private ui(): Ui {
     const { table } = this.work;
     const locked = this.held !== null;
-    const hand: Hand = { plan: this.plan, reading: readingOf(table, this.plan), hours: table.hours, live: liveOf(table),
-      guided: this.guided, locked, step: this.guided && !locked ? currentStep(table.guide, this.plan) : null };
+    const hand: Hand = { plan: this.pencil, reading: readingOf(table, this.pencil), hours: table.hours, live: liveOf(table),
+      guided: this.guided, locked, step: this.guided && !locked ? currentStep(table.guide, this.pencil) : null };
     return { table, hand, act: (action, control) => this.act(action, control) };
   }
 
@@ -75,16 +82,16 @@ export class UnthreadingState extends WorkingState {
     if (this.sending) return;
     switch (action.kind) {
       case 'commit':
-        void this.commit(control, this.work, 'unthread', { visit: this.work.job.visit, charms: this.plan });
+        void this.commit(control, this.work, 'unthread', { visit: this.work.job.visit, charms: this.pencil });
         return;
       case 'take':
-        this.plan = [...this.plan, action.charm];
+        this.pencil = [...this.pencil, action.charm];
         break;
       case 'undo':
-        this.plan = this.plan.slice(0, -1);
+        this.pencil = this.pencil.slice(0, -1);
         break;
       case 'clear':
-        this.plan = [];
+        this.pencil = [];
         break;
     }
     traceStep(control, action.kind === 'undo' || action.kind === 'clear');

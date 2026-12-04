@@ -1,7 +1,7 @@
 // The wall calendar as a sheet laid over the counter: opened from the edge shelf, closed by its button or Escape. Under
-// the leaves, the waits the calendar offers (time/wait-panel.ts).
+// the leaves, the waits the calendar offers (time/wait-panel.ts). It keeps which wait's costs are open.
 import './counter.css';
-import { getSchedule } from '../api';
+import { getSchedule, type Screen } from '../api';
 import type { PageState, StateStack } from '../shell/stack';
 import { drawCalendar } from './calendar';
 import { el } from './dom';
@@ -18,7 +18,13 @@ export class CalendarSheet implements PageState {
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private open = false;
 
-  constructor(private readonly stack: StateStack, private readonly counter: Counter | null, private readonly send: Send) {}
+  /** `wait`: the wait whose costs a reload found open, shown again once the waits are known. */
+  constructor(private readonly stack: StateStack, private readonly counter: Counter | null, private readonly send: Send,
+    private wait: string | null = null) {}
+
+  keep(): Screen {
+    return { screen: 'calendar', wait: this.wait };
+  }
 
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
@@ -42,7 +48,8 @@ export class CalendarSheet implements PageState {
     const [options, schedule] = await Promise.all([loadOptions(counter.saveId), getSchedule(counter.saveId)]);
     if (!this.open) return;
     week.replaceWith(drawCalendar(doc, counter, options, schedule.ok ? schedule.value : null));
-    sheet.append(drawWaits(doc, counter.saveId, options, counter.ledger, counter.wall, this.send));
+    const opened = { wait: this.wait, moved: (wait: string | null) => { this.wait = wait; this.stack.kept(); } };
+    sheet.append(drawWaits(doc, counter.saveId, options, counter.ledger, counter.wall, this.send, fetch, opened));
   }
 
   exit(): void {

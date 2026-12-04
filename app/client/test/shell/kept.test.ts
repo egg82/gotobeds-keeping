@@ -1,0 +1,95 @@
+// What a reload reopens (docs/decisions.md, "Leaving to the menu comes back to the same place"): the stack gathers what
+// each open state keeps, bottom first, and tells the keeper on every push, pop and change; a working keeps its plan
+// until it is committed and takes back only a plan that still fits its case; and the back room reopens only work it
+// still offers.
+import assert from 'node:assert/strict';
+import type { LineView, PlaceView, Screen, StateView, ThreadingView } from '../../src/api';
+import { reopenOver, tableOf } from '../../src/backroom/reopen';
+import { backRoomFrom, type BackRoom } from '../../src/backroom/facts';
+import { keptList } from '../../src/backroom/working';
+import { StateStack, type PageState } from '../../src/shell/stack';
+import { ThreadingState, type Job } from '../../src/threading/state';
+import { FakeDocument, FakeElement, asDom, serve, settle, stubObserver, tap } from '../dom';
+import kitJson from '../threading/fixtures/kit_keeping.json';
+import nightJson from '../backroom/fixtures/night_at_wat.json';
+
+stubObserver();
+
+function sheet(kept: Screen | null): PageState {
+  return { covers: false, enter() {}, exit() {}, keep: () => kept };
+}
+
+// Bottom first, leaving out what keeps nothing; told on push, pop and `kept`.
+{
+  const stack = new StateStack(asDom(new FakeElement('main', new FakeDocument())));
+  const told: Screen[][] = [];
+  stack.push(sheet(null));
+  stack.onKept((screens) => told.push(screens));
+  stack.push(sheet({ screen: 'back_room', table: null }));
+  stack.push(sheet({ screen: 'window' }));
+  stack.kept();
+  stack.pop();
+  assert.deepEqual(told, [[{ screen: 'back_room', table: null }], [{ screen: 'back_room', table: null }, { screen: 'window' }],
+    [{ screen: 'back_room', table: null }, { screen: 'window' }], [{ screen: 'back_room', table: null }]]);
+  stack.onKept(null);
+  stack.pop();
+  assert.equal(told.length, 4, 'nothing is told once the keeper has gone');
+}
+
+// A pencilled list comes back only while every id is still the case's, within its length, once each when it must be.
+assert.deepEqual(keptList(['a', 'b'], ['a', 'b', 'c'], 3, true), ['a', 'b']);
+assert.deepEqual(keptList(['a', 'z'], ['a', 'b'], 3, true), [], 'an id the case no longer has drops the plan');
+assert.deepEqual(keptList(['a', 'a'], ['a'], 3, true), [], 'a charm taken off twice');
+assert.deepEqual(keptList(['a', 'a'], ['a'], 3, false), ['a', 'a'], 'a layer may repeat');
+assert.deepEqual(keptList(['a', 'a', 'a', 'a'], ['a'], 3, false), [], 'more layers than the bottle holds');
+assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
+
+// The threading keeps its cord until the commit, takes back a cord that fits, and starts empty from one that does not.
+{
+  const table = kitJson as ThreadingView;
+  const job: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', title: 'Kit', who: 'Wat', due: 'Friday', price: [] };
+  const charm = table.charms[0]!.id;
+  const fits = [charm, ...Array.from({ length: table.places - 1 }, () => null)];
+  const open = (ring: (string | null)[], picked: string | null = null) => {
+    const root = new FakeElement('main', new FakeDocument());
+    const stack = new StateStack(asDom(root));
+    const state = new ThreadingState(stack, { saveId: 7, commands: 3, job, table: { ...table, guide: [] } }, () => {}, { ring, picked });
+    stack.push(state);
+    return { state, layer: root.kids[0] as FakeElement };
+  };
+  assert.deepEqual(open(fits, charm).state.keep(), { screen: 'threading', visit: 'v_kit', ring: fits, picked: charm });
+  assert.deepEqual(open(fits, 'not_a_charm').state.keep(), { screen: 'threading', visit: 'v_kit', ring: fits, picked: null });
+  const empty = Array.from({ length: table.places }, () => null);
+  assert.deepEqual(open([...fits, null]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null }, 'too many places');
+  assert.deepEqual(open(['not_a_charm', ...fits.slice(1)]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null });
+  assert.deepEqual(open([charm, charm, ...fits.slice(2)]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null }, 'one charm twice');
+  const full = table.charms.slice(0, table.places).map((c) => c.id);
+  const { state, layer } = open(full);
+  const server = serve({ status: 200, body: { state: {}, said: [], passed: [], meets: [], place: {} } });
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  server.restore();
+  assert.equal(state.keep(), null, 'once committed nothing is kept: a reload comes back to the room');
+}
+
+// The back room reopens a working only while it offers it and it can be worked; its table reads what the place holds.
+{
+  const opened: string[] = [];
+  const hands = { window: () => opened.push('window'), jars: () => opened.push('jars'), end: () => opened.push('end'),
+    calendar: (wait: string | null) => opened.push(`calendar ${wait}`), grimoire: () => opened.push('grimoire'),
+    work: (work: { visit: string }, plan: unknown) => opened.push(`work ${work.visit} ${JSON.stringify(plan)}`) };
+  const night = backRoomFrom(nightJson as StateView);
+  const owed = night.work[0]!;
+  const room: BackRoom = { ...night, work: [{ ...owed, visit: 'a', workable: true }, { ...owed, visit: 'b', workable: false }] };
+  reopenOver({ screen: 'threading', visit: 'a', ring: ['x'], picked: null }, room, hands);
+  reopenOver({ screen: 'threading', visit: 'b', ring: [], picked: null }, room, hands);
+  reopenOver({ screen: 'threading', visit: 'gone', ring: [], picked: null }, room, hands);
+  reopenOver({ screen: 'bottle', visit: 'a', plan: [] }, room, hands);
+  reopenOver({ screen: 'calendar', wait: 'carter' }, room, hands);
+  assert.deepEqual(opened, ['work a {"ring":{"ring":["x"],"picked":null}}', 'calendar carter']);
+  const line: LineView = { id: 'l', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [], figures: [] };
+  const place: PlaceView = { after: 1, said: [{ line, people: [] }], passed: [], index: 0, pages: false, note: 'a note', screens: [] };
+  assert.deepEqual(tableOf(place, 'said'), [line]);
+  assert.deepEqual(tableOf(place, 'note').map((l) => l.spans[0]?.text), ['a note']);
+  assert.deepEqual(tableOf(place, null), []);
+}

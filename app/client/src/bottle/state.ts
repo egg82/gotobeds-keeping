@@ -2,9 +2,9 @@
 // sealing goes to the server, as the `call_back` command, and what it costs (the night, the years) is shown beside the
 // control before it is tapped.
 import './bottle.css';
-import type { BottleView } from '../api';
+import type { BottleView, Screen } from '../api';
 import type { Figure, Part } from '../counter/figure';
-import { WorkingState, type Done, type Leave } from '../backroom/working';
+import { keptList, WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
 import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
@@ -39,10 +39,16 @@ export interface Work {
 
 export class BottleState extends WorkingState {
   trace() { return { screen: 'bottle', case: this.work.table.id }; }
-  private plan: Plan = [];
+  private pencil: Plan;
 
-  constructor(stack: StateStack, private readonly work: Work, onDone: Done) {
+  /** `pencilled`: the layers put in as a reload found them, kept while each is still one of this case's items. */
+  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: readonly string[]) {
     super(stack, onDone);
+    this.pencil = keptList(pencilled, work.table.items.map((i) => i.id), work.table.layers, false);
+  }
+
+  protected plan(): Screen {
+    return { screen: 'bottle', visit: this.work.job.visit, plan: [...this.pencil] };
   }
 
   private get guided(): boolean {
@@ -61,8 +67,8 @@ export class BottleState extends WorkingState {
   private ui(): Ui {
     const { table, job } = this.work;
     const locked = this.held !== null;
-    const hand: Hand = { plan: this.plan, reading: readingOf(table, this.plan), layers: table.layers, guided: this.guided,
-      locked, step: this.guided && !locked ? currentStep(table.guide, this.plan) : null };
+    const hand: Hand = { plan: this.pencil, reading: readingOf(table, this.pencil), layers: table.layers, guided: this.guided,
+      locked, step: this.guided && !locked ? currentStep(table.guide, this.pencil) : null };
     return { table, hand, held: job.held, act: (action, control) => this.act(action, control) };
   }
 
@@ -74,16 +80,16 @@ export class BottleState extends WorkingState {
     if (this.sending) return;
     switch (action.kind) {
       case 'seal':
-        void this.commit(control, this.work, 'call_back', { visit: this.work.job.visit, layers: this.plan });
+        void this.commit(control, this.work, 'call_back', { visit: this.work.job.visit, layers: this.pencil });
         return;
       case 'add':
-        this.plan = [...this.plan, action.item];
+        this.pencil = [...this.pencil, action.item];
         break;
       case 'undo':
-        this.plan = this.plan.slice(0, -1);
+        this.pencil = this.pencil.slice(0, -1);
         break;
       case 'clear':
-        this.plan = [];
+        this.pencil = [];
         break;
     }
     traceStep(control, action.kind === 'undo' || action.kind === 'clear');
