@@ -39,6 +39,14 @@ assert.deepEqual(await loadCounter(serving({
   'GET /api/saves': json({ saves: [save(2, '2026-11-03T00:00:00Z')], max_saves: 3 }),
   'GET /api/saves/2/state': json({ error: 'gone' }, 404),
 })), { kind: 'closed' }, 'a save whose state will not load is not drawn as an empty counter');
+assert.deepEqual(await loadCounter(serving({
+  'GET /api/saves': json({ saves: [save(2, '2026-11-03T00:00:00Z')], max_saves: 3 }),
+  'GET /api/saves/2/state': json({ error: 'save_refused' }, 503),
+})), { kind: 'refused' }, 'a save whose log no longer replays says so, never the closed shop and never a new game');
+assert.deepEqual(await loadCounter(serving({
+  'GET /api/saves': json({ saves: [save(2, '2026-11-03T00:00:00Z')], max_saves: 3 }),
+  'GET /api/saves/2/state': json({ error: 'save_unavailable' }, 503),
+})), { kind: 'closed' }, 'control: another 503 is still the closed shop');
 chooseSave(2);
 assert.deepEqual(await loadCounter(serving({ 'GET /api/saves/2/state': json({ error: 'gone' }, 404) })), { kind: 'closed' }, 'a chosen save deleted elsewhere is not drawn as an empty counter');
 chooseSave(null);

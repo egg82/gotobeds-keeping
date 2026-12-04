@@ -7,6 +7,10 @@ import type { Item } from './talk';
 /** What the shop says when the api cannot be reached: the calm closed state, not a refusal. */
 export const DOWN_LINE = 'The shop is closed for now.';
 
+/** What the shop says when this game's log no longer replays under the current rules (`save_refused`): a defect on
+ * our side; the save is kept whole, and nothing new is started in its place. */
+export const REFUSED_LINE = "This game can't be opened just now. Nothing in it is lost.";
+
 /** What the shop says when this client has sent the most commands a day allows: nothing was written, and play goes on
  * at midnight UTC, when the count starts again. No player at play's pace reaches it, so it names no time. */
 export const FULL_DAY_LINE = "The shop can't take any more today. Your game is saved. Come back tomorrow.";

@@ -57,12 +57,16 @@ export type RumourDayView = components['schemas']['RumourDayView'];
 export type ArrivalView = components['schemas']['ArrivalView'];
 
 /** A call that reached the api and succeeded; `ok: false` is any other outcome, with the http status (0: never reached it). */
-export type Answer<T> = { ok: true; value: T } | { ok: false; status: number };
+/** `code` is the API's `{"error": code}` when a refusal carried one. */
+export type Answer<T> = { ok: true; value: T } | { ok: false; status: number; code?: string };
 
 export async function call<T>(fetcher: typeof fetch, path: string, init?: RequestInit): Promise<Answer<T>> {
   try {
     const response = await fetcher(path, { cache: 'no-store', credentials: 'same-origin', ...init });
-    if (!response.ok) return { ok: false, status: response.status };
+    if (!response.ok) {
+      const code = await response.json().then((b: { error?: unknown }) => (typeof b?.error === 'string' ? b.error : undefined), () => undefined);
+      return { ok: false, status: response.status, code };
+    }
     return { ok: true, value: (response.status === 204 ? undefined : await response.json()) as T };
   } catch {
     return { ok: false, status: 0 };
