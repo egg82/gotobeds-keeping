@@ -3,6 +3,7 @@ orders the list and nothing more. `feast` and `village_names` mean the same as o
 
 import logging
 from collections.abc import Callable
+from dataclasses import dataclass
 from datetime import datetime
 
 from pydantic import BaseModel
@@ -52,9 +53,21 @@ class SaveInfo(BaseModel):
     log (`save.replay_refused`, a defect); the page shows its number alone."""
 
 
-type Whole = Callable[[str], Stored]
-"""Loads the save's whole log with no snapshot, given the reason a read falls back to it: "snapshot_unread" (its snapshot
-or checkpoint cannot be read under this build's form) or "tail_refused" (the rules refuse a command after it)."""
+@dataclass(frozen=True)
+class Fallback:
+    """Why a read passed over where it started for the whole log, by codes and positions only."""
+
+    reason: str
+    """"snapshot_unread" (its snapshot or checkpoint cannot be read under this build's form) or "tail_refused" (the
+    rules refuse a command after it)."""
+    position: int
+    """The snapshot's position when unread; the refused command's when refused."""
+    cause: str
+    """The upgrade chain's cause (`Unreadable.cause`, e.g. "no step for FORMAT 1->2") or the rules' refusal code."""
+
+
+type Whole = Callable[[Fallback], Stored]
+"""Loads the save's whole log with no snapshot, told why a read falls back to it."""
 
 
 def replayed(stored: Stored, world: engine.World, whole: Whole) -> tuple[Stored, engine.State]:
@@ -66,18 +79,18 @@ def replayed(stored: Stored, world: engine.World, whole: Whole) -> tuple[Stored,
     if snapshot is not None:
         try:
             start = engine.state_from_stored(engine.FORMAT if snapshot.format is None else snapshot.format, snapshot.state)
-        except ValueError:
-            logs.warning(log, "save.snapshot_unread", save=stored.info.save_id, position=snapshot.position,
-                         format=snapshot.format)
+        except engine.Unreadable as unread:
+            fallback = Fallback("snapshot_unread", snapshot.position, unread.cause)
         else:
+            commands = _commands(stored)
             try:
-                return stored, engine.replay(stored.seed, _commands(stored), world, start=start)
+                return stored, engine.replay(stored.seed, commands, world, start=start)
             except engine.Refused as refused:
-                logs.warning(log, "save.tail_refused", save=stored.info.save_id, position=snapshot.position,
-                             format=snapshot.format, reason=refused.reason)
-                stored = whole("tail_refused")
-                return stored, _from_seed(stored, world)
-        stored = whole("snapshot_unread")
+                at = snapshot.position + refused_at(stored.seed, commands, world, start)
+                fallback = Fallback("tail_refused", at, refused.reason)
+        logs.warning(log, f"save.{fallback.reason}", save=stored.info.save_id, position=fallback.position,
+                     format=snapshot.format, cause=fallback.cause)
+        stored = whole(fallback)
     return stored, _from_seed(stored, world)
 
 
@@ -95,10 +108,10 @@ def _from_seed(stored: Stored, world: engine.World) -> engine.State:
         raise LogRefused(stored.info.save_id, position, refused.reason) from refused
 
 
-def refused_at(seed: int, commands: list[engine.Command], world: engine.World) -> int:
-    """The index of the first command the rules refuse, stepping from a new game; only after a replay was refused, so the
-    ordinary read pays nothing for it."""
-    state = engine.new_game(seed, world)
+def refused_at(seed: int, commands: list[engine.Command], world: engine.World, start: engine.State | None = None) -> int:
+    """The index of the first command the rules refuse, stepping from `start` (or a new game); only after a replay was
+    refused, so the ordinary read pays nothing for it."""
+    state = engine.new_game(seed, world) if start is None else start
     for index, command in enumerate(commands):
         try:
             state = engine.apply(state, command, world)
@@ -109,7 +122,7 @@ def refused_at(seed: int, commands: list[engine.Command], world: engine.World) -
 
 def loaded(svc: Services, account_id: int, save_id: int, stored: Stored) -> tuple[Stored, engine.State]:
     """`replayed` for a save `stored` loaded from the store."""
-    return replayed(stored, svc.world, lambda reason: svc.saves.load(account_id, save_id, whole=True))
+    return replayed(stored, svc.world, lambda fallback: svc.saves.load(account_id, save_id, whole=True))
 
 
 def current(svc: Services, account_id: int, save_id: int) -> tuple[Stored, engine.State]:

@@ -97,8 +97,8 @@ def ids_now(world: engine.World) -> Ids:
     return {kind: read(world) for kind, read in KINDS.items()}
 
 
-def manifest() -> Ids:
-    return {kind: set(ids) for kind, ids in json.loads(MANIFEST.read_text()).items()}
+def manifest(path: Path = MANIFEST) -> Ids:
+    return {kind: set(ids) for kind, ids in json.loads(path.read_text()).items()}
 
 
 def grown(old: Ids, now: Ids) -> Ids:

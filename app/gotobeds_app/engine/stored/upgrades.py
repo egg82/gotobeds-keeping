@@ -38,21 +38,37 @@ def missing_upgrades() -> list[int]:
     return [f for f in range(OLDEST_FORMAT, FORMAT) if f not in UPGRADES]
 
 
+class Unreadable(ValueError):
+    """A stored state this build cannot read. `cause` names what failed and never quotes the data: "FORMAT 9 is outside
+    1..2", "no step for FORMAT 1->2", "UPGRADES[1] failed: KeyError" or "the stored form does not decode at FORMAT 2"."""
+
+    def __init__(self, cause: str) -> None:
+        super().__init__(cause)
+        self.cause = cause
+
+
 def upgrade(fmt: int, data: Wire) -> Wire:
-    """The state stored at `fmt`, carried to FORMAT; ValueError for a format outside OLDEST_FORMAT to FORMAT, a missing
-    step, or data a step refuses. What the last step gives is `state_from_wire`'s to judge."""
+    """The state stored at `fmt`, carried to FORMAT; Unreadable for a format outside OLDEST_FORMAT to FORMAT, a missing
+    step, or a step that raises. What the last step gives is `state_from_wire`'s to judge."""
     if not OLDEST_FORMAT <= fmt <= FORMAT:
-        raise ValueError(f"format {fmt!r} cannot be read (readable: {OLDEST_FORMAT} to {FORMAT})")
+        raise Unreadable(f"FORMAT {fmt} is outside {OLDEST_FORMAT}..{FORMAT}")
     for at in range(fmt, FORMAT):
         if at not in UPGRADES:
-            raise ValueError(f"no upgrade from format {at}")
-        data = UPGRADES[at].run(data)
+            raise Unreadable(f"no step for FORMAT {at}->{at + 1}")
+        try:
+            data = UPGRADES[at].run(data)
+        except Exception as ex:
+            raise Unreadable(f"UPGRADES[{at}] failed: {type(ex).__name__}") from ex
     return data
 
 
 def state_from_stored(fmt: int, data: Wire) -> State:
-    """The state a checkpoint stored at `fmt` holds, under this build's form; ValueError when it cannot be read."""
-    return state_from_wire(upgrade(fmt, data))
+    """The state a checkpoint stored at `fmt` holds, under this build's form; Unreadable when it cannot be read."""
+    found = upgrade(fmt, data)
+    try:
+        return state_from_wire(found)
+    except ValueError as ex:
+        raise Unreadable(f"the stored form does not decode at FORMAT {FORMAT}") from ex
 
 
 def retired() -> dict[str, set[str]]:

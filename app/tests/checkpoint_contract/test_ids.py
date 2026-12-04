@@ -1,10 +1,19 @@
 """A content id some release shipped, of a kind a checkpoint can hold, never leaves the content unless an upgrade step
 retires it (`engine/stored/upgrades.py`, `Step.removes`): a checkpoint holding it would otherwise point at nothing.
 `ids.json` is the record of what shipped (`held.py`)."""
+import shutil
+from dataclasses import replace
+from pathlib import Path
+
+import pytest
+
 from gotobeds_app import engine
 from gotobeds_app.engine.stored import upgrades
+from gotobeds_app.engine.stored.upgrades import Step
 from gotobeds_app.services import shipped
-from tests.checkpoint_contract.held import FREE, HELD, KINDS, ids_now, manifest, stranded, string_paths, unlisted
+from tests.checkpoint_contract.held import (FREE, HELD, KINDS, MANIFEST, ids_now, manifest, stranded, string_paths,
+                                            unlisted)
+from tests.checkpoint_contract.write import write_ids
 
 GROW = "grow the record of shipped ids (in app/): python -m tests.checkpoint_contract.write ids"
 RETIRE = "a removed id a checkpoint can hold needs an upgrade step that handles it and names it in Step.removes"
@@ -50,3 +59,18 @@ def test_planted_an_unclassified_string_on_a_state_is_found():
         new: str | None
 
     assert string_paths(Grown) == ["held[]", "new"]
+
+
+def test_write_ids_keeps_a_removed_id_so_the_gate_stays_red_until_a_step_retires_it(
+        tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    world = shipped().world()
+    gone = world.content.visits[0]
+    trimmed = replace(world, content=replace(world.content, visits=world.content.visits[1:]))
+    record = tmp_path / "ids.json"
+    shutil.copy(MANIFEST, record)
+    write_ids(record, trimmed)
+    assert gone.id in manifest(record)["beat"]
+    found = stranded(manifest(record), ids_now(trimmed), upgrades.retired())
+    assert gone.id in found["beat"]
+    monkeypatch.setattr(upgrades, "UPGRADES", {upgrades.FORMAT: Step(dict, {k: frozenset(v) for k, v in found.items()})})
+    assert stranded(manifest(record), ids_now(trimmed), upgrades.retired()) == {}

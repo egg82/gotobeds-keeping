@@ -242,13 +242,17 @@ readout, never a failure (`app/gotobeds_app/sim/story/slept.py`).
 ## The save check
 
 A new build must carry every live save forward. The check is an init container after `migrate`, on the same image, env
-and memory limit. It does what a read does with every live save (the load in `api/save_views.py`: the snapshot or
-checkpoint, through the upgrade chain, then the commands after it; then the summary and the state view), logging
-`saves.check save= position= commands= format= outcome= reason=` for each save that is not newer and
-`saves.check.done total= ok= failed= newer= seconds=` at the end. `format` is the stored form of the checkpoint the read
-started from. A save whose read had to pass over its checkpoint for the whole log fails as `outcome=fallback`
-(`reason=snapshot_unread` or `tail_refused`) even when that log replays: a missing or broken upgrade step, caught on
-real data before any player meets it. It exits 1 when a save fails,
+and memory limit. It does what a read does with every live save (the load in `api/save_views.py`: the checkpoint,
+through the upgrade chain, then the commands after it; then the summary and the state view), logging
+`saves.check save= position= commands= format= outcome= reason= cause=` for each save that is not newer and
+`saves.check.done total= ok= failed= newer= seconds=` at the end. `format` is the stored form of the save's checkpoint.
+It never starts from a snapshot: another pod's read may have left one under the same rules after passing over the
+checkpoint, which would hide what the check is for. A save whose read had to pass over its checkpoint for the whole log
+fails as `outcome=fallback` even when that log replays: a missing or broken upgrade step, caught on real data before
+any player meets it. The line says which: `reason=snapshot_unread` at the checkpoint's position with the chain's
+`cause` ("no step for FORMAT 1->2", "UPGRADES[1] failed: KeyError", "FORMAT 3 is outside 1..2", or "the stored form
+does not decode at FORMAT 2"), or `reason=tail_refused` at the refused command's position with the rules' code as
+`cause`. It exits 1 when a save fails,
 so the new pods stay in `Init:Error` and, with `maxUnavailable: 0`, the old pods keep serving. A save last written by a
 newer release is counted in `newer`, never judged. The database session is read-only, so the check cannot write a
 snapshot or anything else. It lives in `api/` because the saves package may not import the api. An unexpected error

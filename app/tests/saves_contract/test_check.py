@@ -1,5 +1,6 @@
 """The pre-rollout save check (api/save_check.py) over a real database: it judges what a read would do with each save,
 counts a newer release's saves apart, writes nothing and logs no payload."""
+from gotobeds_app import engine
 import logging
 from collections.abc import Callable, Iterator
 
@@ -31,15 +32,15 @@ def pg(db_url: str) -> Iterator[World]:
 
 def run(url: str, release: int, caplog: pytest.LogCaptureFixture) -> tuple[bool, list[dict[str, object]]]:
     """Whether the check passed at `release`, and its log lines' fields."""
-    engine = read_only(url)
+    db = read_only(url)
     caplog.set_level(logging.INFO)
     caplog.clear()
     try:
-        with engine.connect() as conn:
+        with db.connect() as conn:
             listed = rows.every(conn)
-        passed = save_check.check(Services(saves=PgSaves(engine, StepClock(), release)), listed, release)
+        passed = save_check.check(Services(saves=PgSaves(db, StepClock(), release, format=engine.FORMAT)), listed, release)
     finally:
-        engine.dispose()
+        db.dispose()
     return passed, [{"event": r.getMessage(), **getattr(r, "fields", {})} for r in caplog.records
                     if r.getMessage().startswith("saves.check")]
 

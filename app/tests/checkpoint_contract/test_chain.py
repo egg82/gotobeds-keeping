@@ -28,7 +28,7 @@ def _planted(monkeypatch: pytest.MonkeyPatch, steps: dict[int, Step], fmt: int =
 def test_a_planted_gap_is_found_and_strands_the_formats_below_it(monkeypatch: pytest.MonkeyPatch):
     _planted(monkeypatch, {1: Step(lambda d: {**d, "one": True})})
     assert upgrades.missing_upgrades() == [2]
-    with pytest.raises(ValueError, match="no upgrade from format 2"):
+    with pytest.raises(ValueError, match="no step for FORMAT 2->3"):
         upgrades.upgrade(1, {})
     assert upgrades.upgrade(3, {"at": 3}) == {"at": 3}
 
@@ -47,10 +47,22 @@ def test_a_full_planted_chain_runs_each_step_once_in_order(monkeypatch: pytest.M
 @pytest.mark.parametrize("fmt", [0, 4])
 def test_a_format_outside_the_readable_range_is_refused(monkeypatch: pytest.MonkeyPatch, fmt: int):
     _planted(monkeypatch, {1: Step(dict), 2: Step(dict)})
-    with pytest.raises(ValueError, match="cannot be read"):
+    with pytest.raises(ValueError, match="is outside 1..3"):
         upgrades.upgrade(fmt, {})
 
 
 def test_retired_ids_are_every_steps_by_kind(monkeypatch: pytest.MonkeyPatch):
     _planted(monkeypatch, {1: Step(dict, {"beat": frozenset({"a"})}), 2: Step(dict, {"beat": frozenset({"b"}), "ring": frozenset({"r"})})})
     assert upgrades.retired() == {"beat": {"a", "b"}, "ring": {"r"}}
+
+
+def _raises(data: Any) -> Any:
+    return data["missing"]
+
+
+def test_a_step_that_raises_is_named_by_its_format_and_the_error_class(monkeypatch: pytest.MonkeyPatch):
+    _planted(monkeypatch, {1: Step(dict), 2: Step(_raises)})
+    with pytest.raises(upgrades.Unreadable) as unread:
+        upgrades.upgrade(1, {"held": "a payload"})
+    assert unread.value.cause == "UPGRADES[2] failed: KeyError"
+    assert upgrades.upgrade(3, {}) == {}

@@ -105,21 +105,21 @@ def every(conn: Connection) -> list[Listed]:
 
 
 def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | None,
-                  limit: int | None = None) -> Loaded | None:
+                  limit: int | None = None, cached: bool = True) -> Loaded | None:
     """One save, where a load starts and the commands from there (the whole log when it has no start, or `rules` is None),
     the first `limit` of them when given, from a single statement so they agree; None when the account has no such save.
     The start is its snapshot made under `rules` when that is at least as far as its checkpoint, else its checkpoint,
-    whatever rules made it. The start's state is sent on the first row only."""
+    whatever rules made it; never the snapshot when not `cached`. The start's state is sent on the first row only."""
     snap, point = save_snapshots.c, save_checkpoints.c
-    snapped = false() if rules is None else and_(snap.save_id == saves.c.id, snap.rules == rules)
+    snapped = false() if rules is None or not cached else and_(snap.save_id == saves.c.id, snap.rules == rules)
     pointed = false() if rules is None else point.save_id == saves.c.id
-    cached = and_(snap.position.is_not(None), or_(point.position.is_(None), snap.position >= point.position))
-    position = case((cached, snap.position), else_=point.position)
+    from_snap = and_(snap.position.is_not(None), or_(point.position.is_(None), snap.position >= point.position))
+    position = case((from_snap, snap.position), else_=point.position)
     first = or_(save_commands.c.position.is_(None), save_commands.c.position == func.coalesce(position, 0))
     rows = conn.execute(
         select(*saves.c, save_commands.c.kind, save_commands.c.payload, position.label("snap_position"),
-               case((and_(first, cached), snap.state), (first, point.state)).label("snap_state"),
-               case((~cached, point.format)).label("snap_format"), save_places.c.position.label("place_position"),
+               case((and_(first, from_snap), snap.state), (first, point.state)).label("snap_state"),
+               case((~from_snap, point.format)).label("snap_format"), save_places.c.position.label("place_position"),
                save_places.c.showing.label("place_showing"), case((first, save_places.c.place)).label("place_fields"))
         .select_from(saves.outerjoin(save_snapshots, snapped).outerjoin(save_checkpoints, pointed)
                      .outerjoin(save_places, save_places.c.save_id == saves.c.id)

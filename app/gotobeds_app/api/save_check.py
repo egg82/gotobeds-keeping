@@ -1,12 +1,14 @@
 """`python -m gotobeds_app.api.save_check`: the check that runs before a new build takes traffic (docs/engineering.md,
-"The save check"). It does what a read does with each live save, the load and the replay in `save_views` (the snapshot or
+"The save check"). It does what a read does with each live save, the load and the replay in `save_views` (the
 checkpoint, carried through the upgrade chain, then the commands after it), then builds the summary and the state view,
 and writes nothing: the database session is read-only and `current`, which leaves a snapshot, is never called. It lives
-beside `save_views` because the saves package may not import the api.
+beside `save_views` because the saves package may not import the api. It never starts from a snapshot: another pod's
+read may have left one under these rules after passing over the checkpoint, and the check judges the checkpoint.
 
 A save whose checkpoint this build cannot read, or whose commands after it the rules refuse, fails as "fallback" even
 when its whole log replays: a read would re-derive its history under the new rules, which a checkpoint exists to
-prevent.
+prevent. Its line names the cause: the upgrade chain's (`engine.Unreadable.cause`, e.g. "no step for FORMAT 1->2" or
+"UPGRADES[1] failed: KeyError") at the checkpoint's position, or the refused command's position and the rules' code.
 
 A save a newer release last wrote is counted apart, not judged: this build never reads it. Exits 1 when any other save
 fails. One logfmt line per save and a closing one: ids, positions, counts and reason codes, never a payload."""
@@ -25,7 +27,7 @@ from ..saves.interface import NotFound, Stored, Unavailable
 from ..saves.service import PgSaves
 from ..services import Services
 from .play_views import state_view
-from .save_views import LogRefused, replayed, summary_of
+from .save_views import Fallback, LogRefused, replayed, summary_of
 
 log = logging.getLogger("gotobeds.saves")
 
@@ -38,20 +40,22 @@ class Verdict:
     position: int | None
     reason: str | None
     format: int | None = None
-    """The stored form of the checkpoint the read started from; None when it started from none."""
+    """The stored form of the checkpoint the read started from; None when the save has none."""
+    cause: str | None = None
+    """For "fallback", what failed: the upgrade chain's cause, or the rules' refusal code for "tail_refused"."""
 
 
 def judge(svc: Services, listed: rows.Listed) -> Verdict | None:
     """What a read of the save does here; None when it was deleted since it was listed."""
-    fell_back: list[str] = []
+    fell_back: list[Fallback] = []
 
-    def whole(reason: str) -> Stored:
-        fell_back.append(reason)
+    def whole(fallback: Fallback) -> Stored:
+        fell_back.append(fallback)
         return svc.saves.load(listed.account_id, listed.save_id, whole=True)
 
     fmt = None
     try:
-        first = svc.saves.load(listed.account_id, listed.save_id)
+        first = svc.saves.load(listed.account_id, listed.save_id, cached=False)
         fmt = None if first.snapshot is None else first.snapshot.format
         stored, state = replayed(first, svc.world, whole)
         summary_of(state, svc.world)
@@ -63,14 +67,21 @@ def judge(svc: Services, listed: rows.Listed) -> Verdict | None:
             return Verdict("newer", None, None)
         return Verdict("error", None, type(unavailable).__name__)
     except LogRefused as refused:
+        if fell_back:
+            return _fell_back(fell_back[0], fmt)
         return Verdict("refused", refused.position, refused.reason, fmt)
     except engine.Refused as refused:
         return Verdict("unreadable", None, refused.reason, fmt)
     except Exception as ex:
         return Verdict("error", None, type(ex).__name__, fmt)
     if fell_back:
-        return Verdict("fallback", None if first.snapshot is None else first.snapshot.position, fell_back[0], fmt)
+        return _fell_back(fell_back[0], fmt)
     return Verdict("ok", stored.info.commands, None, fmt)
+
+
+def _fell_back(fallback: Fallback, fmt: int | None) -> Verdict:
+    """A read that passed over its checkpoint, whether or not the whole log then replayed."""
+    return Verdict("fallback", fallback.position, fallback.reason, fmt, fallback.cause)
 
 
 def check(svc: Services, saves: list[rows.Listed], release: int) -> bool:
@@ -90,7 +101,7 @@ def check(svc: Services, saves: list[rows.Listed], release: int) -> bool:
             failed += 1
         (logs.info if verdict.outcome == "ok" else logs.error)(
             log, "saves.check", save=listed.save_id, position=verdict.position, commands=listed.commands,
-            format=verdict.format, outcome=verdict.outcome, reason=verdict.reason)
+            format=verdict.format, outcome=verdict.outcome, reason=verdict.reason, cause=verdict.cause)
     logs.info(log, "saves.check.done", total=ok + failed + newer, ok=ok, failed=failed, newer=newer,
               seconds=time.perf_counter() - started)
     return failed == 0

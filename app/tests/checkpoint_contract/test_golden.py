@@ -58,7 +58,7 @@ def test_a_planted_format_with_no_step_strands_its_goldens(monkeypatch: pytest.M
     fmt, path = goldens()[0]
     monkeypatch.setattr(upgrades, "FORMAT", engine.FORMAT + 1)
     monkeypatch.setattr(upgrades, "UPGRADES", {})
-    with pytest.raises(ValueError, match="no upgrade"):
+    with pytest.raises(ValueError, match=r"no step for FORMAT \d+->\d+"):
         upgrades.state_from_stored(fmt, read(path))
     monkeypatch.setattr(upgrades, "UPGRADES", {f: Step(dict) for f in range(upgrades.OLDEST_FORMAT, engine.FORMAT + 1)})
     upgrades.state_from_stored(fmt, read(path))

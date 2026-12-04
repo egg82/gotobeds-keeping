@@ -141,8 +141,9 @@ class Saves(Protocol):
         """The account's live saves, oldest first (by `number`)."""
         ...
 
-    def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
-        """The save from its snapshot or checkpoint on, or with its whole log and neither when `whole`. NotFound;
+    def load(self, account_id: int, save_id: int, whole: bool = False, cached: bool = True) -> Stored:
+        """The save from its snapshot or checkpoint on, or with its whole log and neither when `whole`; never from the
+        snapshot when not `cached`, so the start is what any build of these rules would read. NotFound;
         Unavailable("newer_build")."""
         ...
 
@@ -183,7 +184,7 @@ class NullSaves:
     def list(self, account_id: int) -> list[Info]:
         raise Unavailable("database")
 
-    def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
+    def load(self, account_id: int, save_id: int, whole: bool = False, cached: bool = True) -> Stored:
         raise Unavailable("database")
 
     def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None,

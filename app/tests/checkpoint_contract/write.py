@@ -17,9 +17,11 @@ RUNS = ((1, "diligent", 3), (2, "obliging", 40), (5, "obliging", 200))
 the way with the most work owed, rings hung and beats behind it in the slot."""
 
 
-def write_ids() -> None:
-    old = manifest() if MANIFEST.exists() else {}
-    MANIFEST.write_text(json.dumps({k: sorted(v) for k, v in grown(old, ids_now(shipped().world())).items()}, indent=1) + "\n")
+def write_ids(path: Path = MANIFEST, world: engine.World | None = None) -> None:
+    """Adds `world`'s ids (the shipped content's by default) to the record at `path`; never takes one out."""
+    old = manifest(path) if path.exists() else {}
+    now = ids_now(shipped().world() if world is None else world)
+    path.write_text(json.dumps({k: sorted(v) for k, v in grown(old, now).items()}, indent=1) + "\n")
 
 
 def write_golden() -> None:
