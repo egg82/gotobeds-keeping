@@ -18,7 +18,7 @@ from tests.saves_contract.world import World, cmd, pg_world
 
 SECRET = "Quillwort Ledger"
 BROKEN = cmd("serve", visit="nobody_here", remedy="x", condition="y")
-TABLES = ("saves", "save_commands", "save_snapshots", "accounts")
+TABLES = ("saves", "save_commands", "save_snapshots", "save_checkpoints", "save_places", "accounts")
 
 
 @pytest.fixture
@@ -126,9 +126,9 @@ def test_the_check_changes_no_row_even_for_a_save_whose_read_would_leave_a_snaps
         pg: World, db_url: str, caplog: pytest.LogCaptureFixture):
     account = pg.accounts.create().account_id
     save = pg.saves.create(account)
-    pg.saves.append(account, save.save_id, 0, [cmd("end_slot")])    # no snapshot under this build's rules
+    pg.saves.append(account, save.save_id, 0, [cmd("end_slot")])    # no checkpoint and no snapshot
     before = snapshot_of_rows(db_url)
-    assert before["save_snapshots"] == []
+    assert before["save_snapshots"] == before["save_checkpoints"] == []
     passed, _ = run(db_url, 1, caplog)
     assert passed and snapshot_of_rows(db_url) == before
 
