@@ -93,7 +93,7 @@ def test_saves_left_without_a_number_are_numbered_as_the_app_numbered_them_and_t
         if later.name >= "0009":
             later.unlink()
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE daily_tries, achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE IF EXISTS save_places; DROP TABLE daily_tries, achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     migrate(impl_url, scripts=before)
     with psycopg.connect(impl_url, autocommit=True) as conn:
         conn.execute("INSERT INTO accounts (created_at, next_save_number) VALUES (now(), 5), (now(), 1), (now(), 4)")
