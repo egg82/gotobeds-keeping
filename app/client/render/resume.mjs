@@ -1,55 +1,13 @@
 // Leaving to the menu and coming back draws exactly what was drawn (#537). Every screen in render/screens.mjs is reached
 // by its taps; wherever Menu can be pressed, what is drawn is read, Menu is pressed, the save is entered again by the
 // door, and what is drawn then must be the same. The days-gone-by pages, which cover Menu, are read across a reload of
-// the page instead. The API is stubbed from captured fixtures and keeps the save's place as the server does (the last
-// write wins, a command's result brings its own), so it needs no server and no bought art. The control serves a place
+// the page instead. The API is stubbed from captured fixtures and keeps the save's place as the server does
+// (render/place-stub.mjs), so it needs no server and no bought art. The control serves a place
 // that is always the start of the beat, as every save had before places were kept, and the check must catch it.
 // Usage: npm run build && node render/resume.mjs
 import { chromium } from 'playwright-core';
-import { ROUTES, SCREENS, resultOf, startState } from './screens.mjs';
-
-const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
-const PAGE = '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/build/game.css"><div id="game"></div><script type="module" src="/build/game.js"></script>';
-const named = (state) => ({ ...state, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null });
-const startOf = (state) => ({ after: state.commands, said: [], passed: [], index: 0, pages: false, note: null });
-
-/** The API for one screen: its state and the place, both moved on by a command and the place by the page's writes. */
-async function stub(page, screen, forgets) {
-  let state = startState(screen);
-  let place = startOf(state);
-  const result = resultOf(screen);
-  const json = { ...ROUTES, '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/me': { account: true } };
-  await page.route('**/*', (route) => {
-    const request = route.request();
-    const pathname = new URL(request.url()).pathname.replace(/^\/api\/saves\/\d+\//, '/api/saves/1/');
-    if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: PAGE });
-    if (pathname.startsWith('/build/')) return route.fulfill({ path: pathname.slice(1) });
-    if (pathname === '/api/saves/1/state') return route.fulfill({ json: state });
-    if (pathname === '/api/saves/1/place' && request.method() === 'GET') return route.fulfill({ json: forgets ? startOf(state) : place });
-    if (pathname === '/api/saves/1/place') {
-      const body = request.postDataJSON();
-      if (body.after === place.after) place = { ...place, index: body.index, pages: body.pages };
-      return route.fulfill({ status: 204, body: '' });
-    }
-    if (pathname === '/api/saves/1/commands' && result !== null) {
-      [state, place] = [named(result.state), result.place];
-      return route.fulfill({ json: result });
-    }
-    if (pathname in json) return route.fulfill({ json: json[pathname] });
-    const prefix = Object.keys(ROUTES).find((p) => p.endsWith('/') && pathname.startsWith(p));
-    if (prefix !== undefined) return route.fulfill({ json: ROUTES[prefix] });
-    return route.fulfill({ status: 404, body: '' });
-  });
-}
-
-/** What the page shows: each layer not hidden, its words, its controls and the face drawn. */
-const drawn = (page) => page.evaluate(() => [...document.querySelectorAll('#game > .layer')].filter((l) => !l.hidden).map((l) => [
-  l.innerText.replace(/\s+/g, ' ').trim(),
-  [...l.querySelectorAll('[data-action]')].map((a) => `${a.dataset.action}${a.getAttribute('aria-disabled') ? '-' : ''}`).join(' '),
-  [...l.querySelectorAll('.portrait [role="img"]')].map((f) => f.getAttribute('aria-label')).join(' '),
-].join(' | ')).join('\n'));
-
-const settle = (page) => page.waitForTimeout(80);
+import { SCREENS } from './screens.mjs';
+import { drawn, enter, reach, stub } from './place-stub.mjs';
 
 /** Menu, when it can be pressed: drawn, live and on top where it sits. */
 const menuOpen = (page) => page.evaluate(() => {
@@ -60,30 +18,11 @@ const menuOpen = (page) => page.evaluate(() => {
   return hit !== null && menu.contains(hit);
 });
 
-async function enter(page) {
-  await page.click('[data-plate="door"]');
-  await page.waitForSelector('.counter');
-  await page.waitForTimeout(250);
-}
-
-async function reach(page, steps) {
-  for (const step of steps) {
-    if (step.do === 'read') {
-      const more = () => page.evaluate(() => [...document.querySelectorAll('.slip .pips i')].some((p) => !p.classList.contains('on')));
-      for (let i = 0; i < 40 && (await more()); i++) {
-        await page.click('[data-action="go_on"]');
-        await settle(page);
-      }
-    } else if (step.do === 'wait') await page.waitForSelector(step.for);
-    else { await page.locator(`[data-action="${step.action}"]`).first().click(); await settle(page); }
-  }
-}
-
 /** One screen's round trip: null when Menu cannot be pressed there, else whether the return drew the same. */
 async function roundTrip(browser, screen, forgets) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   try {
-    await stub(page, screen, forgets);
+    await stub(page, screen, forgets ? 'nothing' : 'all');
     await page.goto('http://gb.test/');
     await enter(page);
     await reach(page, screen.steps);

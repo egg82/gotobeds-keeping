@@ -20,6 +20,8 @@ export type TermView = components['schemas']['TermView'];
 export type CommandResult = components['schemas']['CommandResult'];
 export type PlaceView = components['schemas']['PlaceView'];
 export type SaidView = components['schemas']['SaidView'];
+/** A screen open over the counter, as a place keeps it (`PlaceView.screens`). */
+export type Screen = PlaceView['screens'][number];
 export type WaitPreviewView = components['schemas']['WaitPreviewView'];
 export type OfferedWaitView = components['schemas']['OfferedWaitView'];
 export type ShelfView = components['schemas']['ShelfView'];
@@ -97,8 +99,9 @@ export function getPlace(saveId: number, fetcher: typeof fetch = fetch): Promise
   return call(fetcher, `/api/saves/${saveId}/place`);
 }
 
-/** Moves the reading on: the line the slip stands at and whether the days-passed pages are open. Never a command. */
-export function putPlace(saveId: number, body: { after: number; index: number; pages: boolean }, fetcher: typeof fetch = fetch): Promise<Answer<undefined>> {
+/** Moves the reading on: the line the slip stands at, whether the days-passed pages are open and the screens open over
+ * the counter. Never a command. */
+export function putPlace(saveId: number, body: { after: number; index: number; pages: boolean; screens: Screen[] }, fetcher: typeof fetch = fetch): Promise<Answer<undefined>> {
   return call(fetcher, `/api/saves/${saveId}/place`, {
     method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
   });
@@ -148,6 +151,14 @@ async function errorCode(response: Response): Promise<string> {
   }
 }
 
+let played: ((result: CommandResult) => void) | null = null;
+
+/** The one listener told every played command's result, wherever on the page it was sent from: the counter keeps the
+ * newest place from it, so what a screen over it writes next names the log length the server now holds. */
+export function onPlayed(listener: ((result: CommandResult) => void) | null): void {
+  played = listener;
+}
+
 export async function postCommand(
   saveId: number, after: number, kind: string, payload: Record<string, string | number | boolean | readonly string[] | null>, fetcher: typeof fetch = fetch,
 ): Promise<Outcome> {
@@ -156,7 +167,11 @@ export async function postCommand(
       method: 'POST', cache: 'no-store', credentials: 'same-origin',
       headers: { 'content-type': 'application/json' }, body: JSON.stringify({ after, kind, payload }),
     });
-    if (response.ok) return { kind: 'played', result: (await response.json()) as CommandResult };
+    if (response.ok) {
+      const result = (await response.json()) as CommandResult;
+      played?.(result);
+      return { kind: 'played', result };
+    }
     if (response.status === 409) return { kind: 'stale' };
     if (response.status === 422) return { kind: 'refused', code: await errorCode(response) };
     if (response.status === 429 && (await errorCode(response)) === 'too_many_commands') return { kind: 'limited' };

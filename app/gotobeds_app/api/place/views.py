@@ -12,6 +12,7 @@ from ..counter_views import counter_view, ledger_view
 from ..day_views import DayView
 from ..line_views import LineView
 from ..views.items import PersonView
+from .screens import Screens
 
 log = logging.getLogger("gotobeds.api")
 INDEX_MAX = 999
@@ -27,9 +28,9 @@ class SaidView(BaseModel):
     hand-over answers from the wall). A shop line is drawn with the visitor only."""
 
 
-class PlaceView(BaseModel):
+class PlaceView(Screens):
     """Where the player is reading. With no place kept, or one written before the log or the showing moved on, it is the
-    start of the current beat: nothing said, the first line, no pages open, no note."""
+    start of the current beat: nothing said, the first line, no pages open, no note, no screen open over the counter."""
 
     after: int
     """The log length this place belongs to: what a `POST place` names."""
@@ -48,7 +49,7 @@ class PlaceView(BaseModel):
     while the reading is kept."""
 
 
-class PlaceBody(BaseModel):
+class PlaceBody(Screens):
     after: int
     """The log length the page last saw; a place written at another is left as it is."""
     index: int = Field(ge=0, le=INDEX_MAX)
@@ -111,12 +112,13 @@ def next_place(save_id: int, found: Place | None, before: engine.State, after: e
 def built_place(save_id: int, found: Place | None, before: engine.State, after: engine.State, command: engine.Command,
                 said: list[LineView], passed: list[DayView], world: engine.World) -> Place:
     """A new reading at the command's first line, or, for a command that says nothing, passes no day and leaves the same
-    showing, the reading it found (its note replaced by the command's own, if any)."""
+    showing, the reading it found (its note replaced by the command's own, if any). Either opens no screen: the page,
+    which knows what it still shows after the command, writes that."""
     showing = showing_of(after, world)
     note = note_of(before, command, world)
     kept = place_view(save_id, found, before, world)
     if not said and not passed and showing == showing_of(before, world):
-        view = kept.model_copy(update={"note": note if note is not None else kept.note})
+        view = kept.model_copy(update={"note": note if note is not None else kept.note, "screens": []})
     else:
         view = PlaceView(after=after.turn, said=said_views(before, said, world), passed=passed, index=0, pages=bool(passed),
                          note=note)

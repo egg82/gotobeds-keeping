@@ -37,21 +37,33 @@ function row(doc: Document, option: Option, open: () => void): HTMLButtonElement
   return actionButton(doc, 'wait_for', { name: option.label }, 'obj wait-row', open, el(doc, 'span', 'when', dayText(option.arrives)));
 }
 
+/** Which wait's preview is open (`wait`: an option's id, or null for the list), told to `moved` as it changes. */
+export interface Opened {
+  wait: string | null;
+  moved(wait: string | null): void;
+}
+
+/** The rows, or the preview of the wait `opened` names when it is still offered. */
 export function drawWaits(
   doc: Document, saveId: number, options: Option[], ledger: LedgerView[], wall: RingView[], send: Send, fetcher: typeof fetch = fetch,
+  opened: Opened = { wait: null, moved: () => {} },
 ): HTMLElement {
   const box = el(doc, 'section', 'waits');
   box.setAttribute('aria-label', 'Wait for');
   const showList = (): void => {
     const rows = options.map((o) => row(doc, o, () => void showDetail(o)));
     box.replaceChildren(...(rows.length === 0 ? [] : [el(doc, 'b', 'k', 'Wait for'), el(doc, 'div', 'wait-rows', ...rows)]));
+    opened.moved(null);
   };
   const showDetail = async (option: Option): Promise<void> => {
     const detail = await loadDetail(saveId, option, fetcher);
     if (detail === null) return;
     box.replaceChildren(drawWaitDetail(doc, detail, ledger, wall, send, showList));
     box.querySelector<HTMLElement>('.obj')?.focus();
+    opened.moved(option.id);
   };
+  const start = options.find((o) => o.id === opened.wait);
   showList();
+  if (start !== undefined) void showDetail(start);
   return box;
 }

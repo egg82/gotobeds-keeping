@@ -3,7 +3,7 @@
 import '../counter/counter.css';
 import '../counter/book.css';
 import './jars.css';
-import { getJars, seeJars } from '../api';
+import { getJars, seeJars, type Screen } from '../api';
 import { el } from '../counter/dom';
 import { applyScale, scaleFor } from '../counter/scale';
 import { DOWN_LINE } from '../counter/talk/play';
@@ -13,6 +13,7 @@ import { actionButton, sheetOf } from '../actions/vocabulary';
 
 export class JarSheet implements PageState {
   trace() { return { screen: 'jars' }; }
+  keep(): Screen { return { screen: 'jars' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private open = false;

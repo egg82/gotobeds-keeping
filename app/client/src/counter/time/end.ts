@@ -1,7 +1,7 @@
 // The confirmation before a slot ends: what it lets go and what lapses, as the API's preview says, then the one button
 // that does it. "Not yet" is first in reach and takes the focus, so a stray Enter keeps the slot. It is asked only when
 // ending lets something go (the preview's `lets_go`); with nothing to lose the slot ends as asked.
-import { getEndSlotPreview, type EndSlotPreviewView } from '../../api';
+import { getEndSlotPreview, type EndSlotPreviewView, type Screen } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el } from '../dom';
 import { partsEl, type Part } from '../figure';
@@ -30,6 +30,7 @@ export async function endSlot(stack: StateStack, counter: Counter, send: Send, c
 
 export class EndSheet implements PageState {
   trace() { return { screen: 'end_slot' }; }
+  keep(): Screen { return { screen: 'end_slot' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private open = false;

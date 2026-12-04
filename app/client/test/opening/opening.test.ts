@@ -1,5 +1,6 @@
 // The opening: a fresh save carries it and asks for the player's name, signing sends the name command as the save's
-// first, and a named save has no opening; the first visitor then comes with their account-book page.
+// first, and the signed save still carries the opening's lines, which are read after signing; the first visitor then
+// comes with their account-book page.
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { counterFrom, needsName } from '../../src/counter/facts';
@@ -32,7 +33,7 @@ if (step.kind === 'moved') {
   assert.equal(step.counter.you.name, 'Ysolde');
   assert.equal(step.counter.you.gender, 'she');
   assert.equal(needsName(step.counter), false, 'a named save is not asked again');
-  assert.equal(step.counter.opening, null, 'a named save has no opening');
+  assert.deepEqual(step.counter.opening?.lines, fresh.opening?.lines, 'the lines read after signing are still served');
   assert.deepEqual(step.counter.visit?.lines.slice(0, 2).map((l) => l.id), ['bryony_arrives', 'bryony_greets'],
     'the first visitor arrives and greets you before she asks for anything');
 }

@@ -26,12 +26,12 @@ def get_place(save_id: SaveId, account: Account, svc: Svc) -> PlaceView:
 @router.post("/saves/{save_id}/place", status_code=204,
              responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
 def post_place(save_id: SaveId, body: PlaceBody, account: Account, svc: Svc) -> None:
-    """Moves the reading on: the line the slip stands at, and whether the days-passed pages are open. The last write
-    wins. A place written at another log length than `after` is left as it is, and so is a save whose log has moved
+    """Moves the reading on: the line the slip stands at, whether the days-passed pages are open, and the screens open
+    over the counter. The last write wins. A place written at another log length than `after` is left as it is, and so is a save whose log has moved
     past `after`: the page's next read takes the newer place."""
     if account is None:
         raise NotFound()
-    fields: dict[str, object] = {"index": body.index, "pages": body.pages}
+    fields: dict[str, object] = {"index": body.index, "pages": body.pages, **body.model_dump(mode="json", include={"screens"})}
     if svc.places.mark(account, save_id, body.after, fields):
         return
     state = current(svc, account, save_id)[1]

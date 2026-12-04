@@ -1,29 +1,26 @@
-// The counter as the first page state: draws the room from the API, scaled by whole numbers to its layer.
+// The counter as the first page state: draws the room from the API, scaled by whole numbers to its layer. It keeps the
+// save's place: the reading, and the screens open over it, so a reload draws and opens the same again.
 import './counter.css';
 import './talk/talk.css';
 import './time/time.css';
 import './make/make.css';
-import { getPlace, postCommand, type Outcome, type PlaceView, type StateView } from '../api';
-import { BackRoomState, type Links } from '../backroom/state';
+import { getPlace, onPlayed, postCommand, type Outcome, type PlaceView, type Screen, type StateView } from '../api';
+import type { Links } from '../backroom/state';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
-import { CalendarSheet } from './sheet';
-import { WindowSheet } from './window-sheet';
-import { ShelvesSheet } from './shelves/sheet';
-import { GrimoireSheet } from '../grimoire/sheet';
-import { MakeSheet } from './make/sheet';
-import { SourceSheet } from './source/sheet';
+import { screenOf } from './reopen';
 import { endSlot } from './time/end';
-import { WaitOfferSheet } from './time/offer';
 import { makeGuide } from './make/guide';
 import { PassedSheet } from './time/passed';
 import { drawCounter } from './scene';
-import { el, refuse } from './dom';
-import { loadCounter, openShop, type Loaded } from './load';
+import { refuse } from './dom';
+import { noticeOf } from './notices';
+import { loadCounter, type Loaded } from './load';
 import { applyScale, scaleFor } from './scale';
 import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
-import { DOWN_LINE, REFUSED_LINE, play, settle, type Step } from './talk/play';
+import { play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
+import type { Plan } from '../diagnosis/reading';
 import { atEnd, talkFor, type Talk } from './talk/talk';
 import { keepPlace, passingOf, placeAt, repliesOf, startPlace } from './talk/place';
 import { fitBackdrop, takeOver } from './backdrop';
@@ -46,6 +43,8 @@ export class CounterState implements PageState {
   private message: string | null = null;
   /** A command is on its way: a second tap meanwhile is ignored, so one tap is one command. */
   private sending = false;
+  /** The opening's lines, reopened by a reload after signing, are still being read: the room stays empty beneath. */
+  private holding = false;
 
   /** `home` makes the title, for the edge shelf's way back to it. */
   constructor(private readonly stack: StateStack, private readonly home: () => PageState) {}
@@ -56,11 +55,15 @@ export class CounterState implements PageState {
     this.observer = new ResizeObserver(() => this.fit());
     this.observer.observe(layer);
     this.fit();
+    onPlayed((result) => this.moveTo({ ...result.place, screens: this.stack.screens() }));
+    this.stack.onKept((screens) => { if (this.counter !== null) this.moveTo({ ...this.place, screens }); });
     void loadCounter().then((loaded) => this.draw(loaded));
   }
 
   exit(): void {
     this.observer?.disconnect();
+    onPlayed(null);
+    this.stack.onKept(null);
   }
 
   private fit(): void {
@@ -71,7 +74,7 @@ export class CounterState implements PageState {
 
   /** The counter as drawn: a save still waiting for its player's name shows an empty room, no visitor yet. */
   private shown(): Counter | null {
-    return this.counter !== null && needsName(this.counter) ? null : this.counter;
+    return this.counter !== null && (needsName(this.counter) || this.holding) ? null : this.counter;
   }
 
   private reading(): Reading {
@@ -97,26 +100,31 @@ export class CounterState implements PageState {
 
   private hands() {
     return {
-      openCalendar: () => this.stack.push(new CalendarSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))),
-      openWindow: () => { if (this.counter !== null) this.stack.push(new WindowSheet(this.stack, this.counter)); },
-      openShelves: () => { if (this.counter !== null) this.stack.push(new ShelvesSheet(this.stack, this.counter, (shelf) => this.findClue(shelf))); },
-      openGrimoire: () => { if (this.counter !== null) this.stack.push(new GrimoireSheet(this.stack, this.counter.saveId)); },
-      openMortar: () => {
-        if (this.counter !== null) this.stack.push(new MakeSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c), this.guide()));
-      },
-      openSupplies: () => {
-        if (this.counter !== null) this.stack.push(new SourceSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c)));
-      },
-      openWait: () => { if (this.counter !== null) this.stack.push(new WaitOfferSheet(this.stack, this.counter, (k, p, c) => this.send(k, p, c))); },
+      openCalendar: () => this.open({ screen: 'calendar', wait: null }),
+      openWindow: () => this.open({ screen: 'window' }),
+      openShelves: () => this.open({ screen: 'shelves', orders: {} }),
+      openGrimoire: () => this.open({ screen: 'grimoire', section: 0, page: 0 }),
+      openMortar: () => this.open({ screen: 'make', aside: {} }),
+      openSupplies: () => this.open({ screen: 'source' }),
+      openWait: () => this.open({ screen: 'wait' }),
       toTitle: () => this.stack.replace(this.home()),
       endSlot: (control: HTMLElement) => this.endSlot(control),
-      openBackRoom: () => { if (this.counter !== null) this.stack.push(new BackRoomState(this.stack, this.counter.saveId, this.links())); },
+      openBackRoom: () => this.open({ screen: 'back_room', table: null }),
       advance: () => this.advance(),
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
       introduce: (intro: string, _line: string | null, then: () => void) => this.introduce(intro, then),
       clearTalk: () => { this.moveTo({ ...this.place, index: repliesOf(this.place).length }); if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); },
     };
+  }
+
+  /** Lays `screen` over the counter as a place keeps it (`reopen.ts`), with `above` laid on the back room in turn. */
+  private open(screen: Screen, above: Screen | null = null): void {
+    const state = screenOf(screen, above, {
+      stack: this.stack, counter: this.counter, place: this.place, send: (k, p, c) => this.send(k, p, c), findClue: (s) => this.findClue(s),
+      guide: () => this.guide(), links: () => this.links(), named: (c) => this.named(c), openCase: (plan) => this.openCase(null, plan),
+    });
+    if (state !== null) this.stack.push(state);
   }
 
   /** An introduction's step done (`intro/intro.ts`): the room redraws with what the server kept (the line of a greyed
@@ -177,14 +185,18 @@ export class CounterState implements PageState {
     this.counter = loaded.kind === 'counter' ? loaded.counter : null;
     this.place = loaded.kind === 'counter' ? loaded.place : startPlace(0);
     this.message = null;
+    const [first, above] = this.place.screens;
+    this.place = { ...this.place, screens: [] }; // until each screen opened again says it is open
+    this.holding = first?.screen === 'opening' && this.counter?.opening != null;
     this.show(doc, layer);
-    const room = this.room;
-    if (loaded.kind === 'closed') room?.querySelector('.surface')?.append(notice(doc, DOWN_LINE));
-    if (loaded.kind === 'refused') room?.querySelector('.surface')?.append(notice(doc, REFUSED_LINE));
-    if (loaded.kind === 'no-save') room?.querySelector('.surface')?.append(this.openButton(doc));
+    const notice = noticeOf(doc, loaded, (opened) => this.draw(opened));
+    if (notice !== null) this.room?.querySelector('.surface')?.append(notice);
     if (loaded.kind === 'counter' && needsName(loaded.counter)) {
       this.stack.push(new OpeningState(this.stack, loaded.counter, (counter) => this.named(counter)));
-    } else this.openPages();
+    } else {
+      this.openPages();
+      if (first !== undefined && this.stack.depth === 1) this.open(first, above ?? null);
+    }
   }
 
   /** The opening signed the ledger: the counter takes the named state underneath it, to show once the opening closes. */
@@ -193,6 +205,7 @@ export class CounterState implements PageState {
     this.counter = counter;
     this.place = startPlace(counter.commands);
     this.message = null;
+    this.holding = false;
     if (layer !== undefined) this.show(layer.ownerDocument, layer);
   }
 
@@ -219,8 +232,9 @@ export class CounterState implements PageState {
     void play(this.counter, kind, payload).then((step) => this.apply(step, control));
   }
 
-  /** Lays the diagnosis work surface over the counter; what the commit came to is settled here when it comes back. */
-  private openCase(control: HTMLElement): void {
+  /** Lays the diagnosis work surface over the counter, with what a reload found `pencilled` on it; what the commit came
+   * to is settled here when it comes back. */
+  private openCase(control: HTMLElement | null, pencilled?: Plan): void {
     const { counter } = this;
     const visit = counter?.visit ?? null;
     if (counter === null || visit === null || this.sending) return;
@@ -236,9 +250,9 @@ export class CounterState implements PageState {
         if (this.room !== undefined) refocus(this.room);
       });
     };
-    void openCase(this.stack, counter.saveId, counter.commands, visit, back).then((opened) => {
+    void openCase(this.stack, counter.saveId, counter.commands, visit, back, fetch, pencilled).then((opened) => {
       this.sending = false;
-      if (!opened) refuse(control);
+      if (!opened && control !== null) refuse(control);
     });
   }
 
@@ -262,7 +276,7 @@ export class CounterState implements PageState {
   }
 
   /** After a command: a moved counter is redrawn whole from the state that came back; a held one only gets its line. */
-  private apply(step: Step, control: HTMLElement): void {
+  private apply(step: Step, control: HTMLElement | null): void {
     this.sending = false;
     const layer = this.layer;
     if (layer === undefined) return;
@@ -276,24 +290,11 @@ export class CounterState implements PageState {
       if (focused && this.room !== undefined) refocus(this.room);
       this.openPages();
     } else if (step.message === null) {
-      refuse(control);
+      if (control !== null) refuse(control);
     } else {
       this.message = step.message;
       this.redrawVisitor();
     }
   }
 
-  private openButton(doc: Document): HTMLElement {
-    const button = el(doc, 'button', 'open-shop', 'Open the shop');
-    button.type = 'button';
-    button.addEventListener('click', () => {
-      button.disabled = true;
-      void openShop().then((loaded) => this.draw(loaded));
-    });
-    return button;
-  }
-}
-
-function notice(doc: Document, words: string): HTMLElement {
-  return el(doc, 'p', 'notice', words);
 }
