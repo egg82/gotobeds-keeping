@@ -169,6 +169,10 @@
 [data-lane="tall"] .lane-set { grid-template-columns: minmax(0, 1fr); }
 .lane-set .choices { display: flex; gap: 6px; }
 .lane-set .pb { flex: 1; min-width: 0; padding: 0 6px; white-space: nowrap; }
+.lane-set .level { display: flex; align-items: center; gap: 10px; }
+.lane-set .level input { flex: 1; min-width: 0; height: 2.75em; margin: 0; accent-color: var(--amb); }
+.lane-set .level input:focus-visible { outline: 4px solid var(--amb); outline-offset: 2px; }
+.level-out { flex: none; min-width: 3em; text-align: right; color: var(--g1); }
 .credits { margin: 0; display: grid; gap: 10px; }
 .credits dt { color: var(--g4); font-size: .8em; letter-spacing: .06em; text-transform: uppercase; }
 .credits dd { margin: 0; }

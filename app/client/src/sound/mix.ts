@@ -2,6 +2,7 @@
 // (tools/assets/specs/sound.py picks and levels the files; these ids are the roles it cuts). Stepping into the back
 // room thins the music to its slow layer, quiets the weather outside and brings the clock up, and the back-room door lets in one
 // gust (docs/decisions.md, "Sound is presentation"). A re-level is a change here; a re-pick is a change in the spec.
+import { LEVEL_MAX } from '../shell/prefs';
 import type { Hearing, Place } from '../shell/stack';
 
 export type Loop = 'music/shop' | 'music/back_room' | 'music/outside' | 'ambience/rain' | 'ambience/wind' | 'ambience/clock';
@@ -31,8 +32,27 @@ export const CUE_SHOTS: Record<string, { sound: OneShot; db: number }> = {
   back_door: { sound: 'ambience/gust', db: -4 },
 };
 
-/** The Settings volume choices, as the master gain in dB. */
-export const VOLUME_DB = { quiet: -14, medium: -7, loud: 0 } as const;
+/** The kinds of sound the Settings sliders set, and the kind each sound is in the mix (a field here, never its file name). */
+export type Kind = 'music' | 'room' | 'effects';
+export const KINDS: readonly Kind[] = ['music', 'room', 'effects'];
+export const KIND: Record<Loop | OneShot, Kind> = {
+  'music/shop': 'music', 'music/back_room': 'music', 'music/outside': 'music',
+  'ambience/rain': 'room', 'ambience/wind': 'room', 'ambience/clock': 'room',
+  'ambience/gust': 'effects', 'ambience/door_bell': 'effects',
+};
+
+/** Gain in dB per slider step below the top; the step is chosen so the old quiet, medium and loud (positions 60, 80 and
+ * 100) are the -14, -7 and 0 dB they always were. Position 0 is silence, not the quietest step. */
+const DB_PER_STEP = 0.35;
+
+export function sliderGain(position: number): number {
+  return position <= 0 ? 0 : gainOf(-(LEVEL_MAX - position) * DB_PER_STEP);
+}
+
+/** The overall gain and each kind's, as the mixer applies them: a sound plays at its level x its kind x the overall. */
+export function volumes(p: Record<Kind | 'volume', number>): { overall: number; kinds: Record<Kind, number> } {
+  return { overall: sliderGain(p.volume), kinds: { music: sliderGain(p.music), room: sliderGain(p.room), effects: sliderGain(p.effects) } };
+}
 
 /** Seconds a change of place takes to fade across. */
 export const FADE_S = 1.5;

@@ -1,15 +1,18 @@
-// Settings, from the corner plate: text size, font, motion and sound, each applied the moment it is pressed and shown on a
+// Settings, from the corner plate: text size, font, motion, sound and volume, each applied the moment it is pressed and shown on a
 // counter line at the top. Kept by this browser (shell/prefs.ts). Credits is a page inside the sheet. "Introduce the shop"
 // belongs to the save the door opens: the row shows that save's switch and turns it with `introduce_shop`, and the browser
 // keeps the choice for the next new save.
 import { getState, postCommand } from '../api';
 import { el } from '../counter/dom';
-import { CHOICES, choose, currentPrefs, type Prefs, type Setting } from '../shell/prefs';
+import { CHOICES, choose, currentPrefs, LEVEL_MAX, LEVELS, type Level, type Prefs, type Setting } from '../shell/prefs';
 import type { StateStack } from '../shell/stack';
 import { FrontSheet, pb } from './sheet';
 import { CREDITS, SAMPLE, SETTINGS } from './text';
 
-const ROWS: readonly Setting[] = ['size', 'font', 'motion', 'sound', 'volume', 'introduce'];
+const BEFORE: readonly Setting[] = ['size', 'font', 'motion', 'sound'];
+
+/** A slider's readout, said aloud with it: its position, or Off at 0. */
+const readout = (n: number): string => (n === 0 ? SETTINGS.off : `${n}%`);
 
 export class SettingsSheet extends FrontSheet {
   trace() { return { screen: 'settings' }; }
@@ -49,7 +52,7 @@ export class SettingsSheet extends FrontSheet {
     }
     const sample = el(doc, 'p', 'lane-sample', el(doc, 'span', 'who', SAMPLE.who), SAMPLE.line);
     sample.setAttribute('aria-hidden', 'true');
-    body.append(sample, ...ROWS.map((setting) => this.row(doc, setting)));
+    body.append(sample, ...BEFORE.map((setting) => this.row(doc, setting)), ...LEVELS.map((level) => this.slider(doc, level)), this.row(doc, 'introduce'));
     body.append(el(doc, 'div', 'foot', pb(doc, SETTINGS.credits, () => this.openCredits(), false, 'to-credits')));
   }
 
@@ -63,6 +66,26 @@ export class SettingsSheet extends FrontSheet {
     }
     set.append(choices);
     return set;
+  }
+
+  /** A range input for one volume level; it moves the sound as it is dragged and does not redraw the sheet under the finger. */
+  private slider(doc: Document, level: Level): HTMLElement {
+    const input = el(doc, 'input', `set-${level}`);
+    input.type = 'range';
+    input.min = '0';
+    input.max = String(LEVEL_MAX);
+    input.step = '1';
+    input.value = String(this.prefs[level]);
+    input.setAttribute('aria-label', SETTINGS[level]);
+    const out = el(doc, 'output', 'level-out', readout(this.prefs[level]));
+    input.setAttribute('aria-valuetext', out.textContent ?? '');
+    input.addEventListener('input', () => {
+      const n = Number(input.value);
+      this.prefs = choose(document.documentElement, level, n);
+      out.textContent = readout(n);
+      input.setAttribute('aria-valuetext', readout(n));
+    });
+    return el(doc, 'fieldset', 'lane-set', el(doc, 'legend', '', SETTINGS[level]), el(doc, 'div', 'level', input, out));
   }
 
   private pick(setting: Setting, value: string): void {

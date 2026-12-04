@@ -5,7 +5,7 @@ import { currentPrefs, PREFS_EVENT, type Prefs } from '../shell/prefs';
 import type { Hearing, StateStack } from '../shell/stack';
 import { fetchBytes, Mixer, type FetchBytes, type Later } from './engine';
 import { CUE_EVENT } from './cue';
-import { crossing, CUE_SHOTS, FADE_S, fadeFor, levels, THRESHOLD, VOLUME_DB } from './mix';
+import { crossing, CUE_SHOTS, FADE_S, fadeFor, levels, THRESHOLD, volumes } from './mix';
 
 export interface SoundPorts {
   context(): AudioContext;
@@ -29,7 +29,8 @@ export function startSound(doc: Document, stack: StateStack, ports: SoundPorts =
       return;
     }
     void ctx.resume();
-    mixer.volume(VOLUME_DB[prefs.volume]);
+    const { overall, kinds } = volumes(prefs);
+    mixer.volume(overall, kinds);
     mixer.set(levels(hearing), fade);
   };
 

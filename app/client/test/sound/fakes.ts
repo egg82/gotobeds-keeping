@@ -6,11 +6,14 @@ export class Param {
   cancelScheduledValues(): void { this.last = null; }
   setValueAtTime(v: number): void { this.value = v; }
   linearRampToValueAtTime(v: number, at: number): void { this.last = [v, at]; }
+  /** Where the param is heading: the last ramp's target, or its value if none is scheduled. */
+  target(): number { return this.last === null ? this.value : this.last[0]; }
 }
 export class Node {
   gain = new Param();
   connected = true;
-  connect(): void {}
+  out: unknown = null;
+  connect(to: unknown): void { this.out = to; }
   disconnect(): void { this.connected = false; }
 }
 export class Source extends Node {
@@ -35,6 +38,13 @@ export class Ctx {
   decodeAudioData(bytes: ArrayBuffer): Promise<{ duration: number }> { return Promise.resolve({ duration: bytes.byteLength }); }
   resume(): Promise<void> { this.state = 'running'; return Promise.resolve(); }
   suspend(): Promise<void> { this.state = 'suspended'; return Promise.resolve(); }
+}
+
+/** What a source is heard at once its ramps are done: the product of every gain from it to the speakers. */
+export function heardAt(source: Node): number {
+  let g = 1;
+  for (let n: unknown = source; n instanceof Node; n = n.out) g *= n.gain.target();
+  return g;
 }
 
 /** A fetcher over files of the given lengths in seconds (the stand-in decoder makes a buffer of that many seconds). */
