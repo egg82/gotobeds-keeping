@@ -597,5 +597,52 @@
    "light": null
   }
  ],
+ "place": {
+  "after": 4,
+  "said": [
+   {
+    "line": {
+     "id": "wilf_goes_unsalved",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Wilf carries his pail of eels home without the salve. ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "The door bangs shut behind him",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": ".",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     }
+    ]
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }

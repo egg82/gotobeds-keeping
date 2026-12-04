@@ -1,9 +1,11 @@
 // What the counter shows on the way in: the browser's newest save, none yet, or a shop that cannot be reached.
-import { createSave, getState, listSaves, type SaveInfo } from '../api';
+import { createSave, getPlace, getState, listSaves, type PlaceView, type SaveInfo } from '../api';
 import { counterFrom, type Counter } from './facts';
+import { placeAt, placeKept } from './talk/place';
 import { traceSave } from '../telemetry';
 
-export type Loaded = { kind: 'counter'; counter: Counter } | { kind: 'no-save' } | { kind: 'closed' } | { kind: 'refused' };
+/** A counter comes with where its player was reading (`talk/place.ts`). */
+export type Loaded = { kind: 'counter'; counter: Counter; place: PlaceView } | { kind: 'no-save' } | { kind: 'closed' } | { kind: 'refused' };
 
 /** The most recently played save, or undefined when there is none. Timestamps are compared as instants: their text varies in fraction and offset. */
 export function newestSave(saves: SaveInfo[]): SaveInfo | undefined {
@@ -16,9 +18,10 @@ export function newestSave(saves: SaveInfo[]): SaveInfo | undefined {
 
 async function counterOf(saveId: number, fetcher: typeof fetch): Promise<Loaded> {
   traceSave(saveId);
-  const state = await getState(saveId, fetcher);
-  if (state.ok) return { kind: 'counter', counter: counterFrom(state.value) };
-  return state.code === 'save_refused' ? { kind: 'refused' } : { kind: 'closed' };
+  await placeKept();
+  const [state, place] = await Promise.all([getState(saveId, fetcher), getPlace(saveId, fetcher)]);
+  if (!state.ok) return state.code === 'save_refused' ? { kind: 'refused' } : { kind: 'closed' };
+  return { kind: 'counter', counter: counterFrom(state.value), place: placeAt(state.value.commands, place) };
 }
 
 let chosen: number | null = null;

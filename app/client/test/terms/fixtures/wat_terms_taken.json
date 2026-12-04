@@ -729,5 +729,100 @@
    "light": null
   }
  ],
+ "place": {
+  "after": 29,
+  "said": [
+   {
+    "line": {
+     "id": "wat_pays_chestnuts",
+     "speaker": {
+      "kind": "villager",
+      "id": "wat",
+      "name": "Wat Fenner"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Horse chestnuts. I keep a sack in the stable for a horse that's short of breath. You can have two of them.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "wat",
+      "name": "Wat Fenner",
+      "portrait": "wat"
+     },
+     {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     {
+      "id": "wat",
+      "name": "Wat Fenner",
+      "portrait": "wat"
+     }
+    ]
+   },
+   {
+    "line": {
+     "id": "wat_kit_renewal_goes_promised",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Wat ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "goes out without looking back at the ring",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": ". You have until ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "Saturday 14 February",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": " to renew it.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "wat",
+      "name": "Wat Fenner",
+      "portrait": "wat"
+     }
+    ]
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }

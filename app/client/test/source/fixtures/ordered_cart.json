@@ -634,5 +634,52 @@
  },
  "passed": [],
  "said": [],
+ "place": {
+  "after": 9,
+  "said": [
+   {
+    "line": {
+     "id": "ivy_customer_goes_left",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "\"Never mind, then,\" Ivy says. She ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "goes out with nothing",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": ".",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     }
+    ]
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }

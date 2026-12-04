@@ -664,5 +664,40 @@
   }
  ],
  "said": [],
+ "place": {
+  "after": 133,
+  "said": [],
+  "passed": [
+   {
+    "day": 35,
+    "month": 3,
+    "day_of_month": 8,
+    "weekday": "sunday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   {
+    "day": 36,
+    "month": 3,
+    "day_of_month": 9,
+    "weekday": "monday",
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": null
+   }
+  ],
+  "index": 0,
+  "pages": true,
+  "note": null
+ },
  "meets": null
 }

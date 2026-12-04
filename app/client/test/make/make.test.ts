@@ -11,6 +11,7 @@ import eelAfternoon from './fixtures/eel_afternoon.json';
 import madeKeptEel from './fixtures/made_kept_eel.json';
 import madeTea from './fixtures/made_tea.json';
 import teaAfternoon from './fixtures/tea_afternoon.json';
+import { repliesOf } from '../../src/counter/talk/place';
 
 const json = (body: unknown, status = 200): typeof fetch => async () => new Response(JSON.stringify(body), { status });
 
@@ -53,7 +54,8 @@ assert.deepEqual(traysOf(afternoon.stock).map((t) => [t.label, t.held.map((h) =>
 assert.deepEqual(traysOf([]), [], 'an empty shop has no trays');
 
 // Making the tea: the body names the recipe and the log length the page saw; the counter is redrawn from what came back,
-// with nothing to read, the hours spent, and the tea set aside for Bryony rather than put on the shelf.
+// nothing new said (so the reading the make found stays where it was), the hours spent, and the tea set aside for Bryony
+// rather than put on the shelf.
 const calls: string[] = [];
 const recording: typeof fetch = async (input, init) => {
   calls.push(`${String(input)} ${String(init?.body)}`);
@@ -63,7 +65,8 @@ const made = await play(afternoon, 'make', { recipe: 'sleep_tea', aside: 'bryony
 assert.deepEqual(calls, [`/api/saves/${afternoon.saveId}/commands {"after":${afternoon.commands},"kind":"make","payload":{"recipe":"sleep_tea","aside":"bryony_gran_tired"}}`]);
 assert.equal(made.kind, 'moved');
 if (made.kind === 'moved') {
-  assert.deepEqual(made.replies, []);
+  assert.deepEqual((madeTea as CommandResult).said, []);
+  assert.deepEqual(made.place, (madeTea as CommandResult).place);
   assert.equal(made.counter.slot.hoursLeft, afternoon.slot.hoursLeft - 2, 'the stated hours are the hours spent');
   assert.deepEqual(made.counter.stock.map((s) => s.id), ['bottled_stock', 'reed_salve'], 'made for her, it is set aside, not shelved');
   assert.deepEqual(made.counter.recipes, [], 'no more valerian, so nothing left to make');
@@ -74,10 +77,10 @@ if (made.kind === 'moved') {
 const salted = await play(day2, 'make', { recipe: 'salt_eel' }, json(madeKeptEel));
 assert.equal(salted.kind, 'moved');
 if (salted.kind === 'moved') {
-  assert.deepEqual(salted.replies.map((r) => r.line.id), ['eel_salt_unchanged']);
-  assert.equal(salted.replies[0]?.line.speaker.kind, 'shop');
+  assert.deepEqual(repliesOf(salted.place).map((r) => r.line.id), ['eel_salt_unchanged']);
+  assert.equal(repliesOf(salted.place)[0]?.line.speaker.kind, 'shop');
   assert.equal((madeKeptEel as CommandResult).meets, null);
-  const talk = talkFor(salted.counter.visit, salted.replies);
+  const talk = talkFor(salted.counter.visit, repliesOf(salted.place));
   assert.deepEqual(talk.items.map((i) => i.line.id), ['eel_salt_unchanged'], 'the afternoon counter is empty: the line is all there is');
   assert.equal(personOf(talk.items[0]!), null, 'no face: Bryony waits on the wall, and the line is the shop\'s own');
   assert.equal(salted.counter.stock.find((s) => s.id === 'cold_eel')?.count, 1, 'the eel is as it was');

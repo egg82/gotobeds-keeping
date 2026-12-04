@@ -637,5 +637,31 @@
   }
  ],
  "said": [],
+ "place": {
+  "after": 6,
+  "said": [],
+  "passed": [
+   {
+    "day": 1,
+    "month": 2,
+    "day_of_month": 2,
+    "weekday": "monday",
+    "feast": {
+     "id": "candlemas",
+     "name": "Candlemas",
+     "hour": null
+    },
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   }
+  ],
+  "index": 0,
+  "pages": true,
+  "note": null
+ },
  "meets": null
 }

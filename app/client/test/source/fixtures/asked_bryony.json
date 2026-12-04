@@ -585,5 +585,13 @@
  },
  "passed": [],
  "said": [],
+ "place": {
+  "after": 15,
+  "said": [],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }

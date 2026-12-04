@@ -16,6 +16,8 @@ from .errors import COMMANDS_LIMITED, ErrorBody
 from .case_routes import CharmView, PieceView, StepView, SubjectView, UnthreadingView
 from .views.said import said_lines
 from .play_views import CommandResult, StateView, WaitPreviewView, preview_view, state_view
+from .place_routes import kept_place
+from .place_views import next_place, place_view
 from .routing.replay import ReplayRoute
 from .schedule_views import ScheduleView, schedule_view
 from .save_views import current, loaded
@@ -132,4 +134,7 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
     keep_earned(svc, account, state)
     said, meets = said_lines(before, state, command, svc.world)
     view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
-    return CommandResult(state=view, passed=passed, said=said + skip_said, meets=meets)
+    place = next_place(kept_place(svc, account, save_id), before, state, command, said + skip_said, passed, svc.world)
+    svc.places.put(account, save_id, place)
+    return CommandResult(state=view, passed=passed, said=said + skip_said, meets=meets,
+                         place=place_view(place, state, svc.world))

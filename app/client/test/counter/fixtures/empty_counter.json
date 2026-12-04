@@ -406,5 +406,52 @@
    "light": null
   }
  ],
+ "place": {
+  "after": 3,
+  "said": [
+   {
+    "line": {
+     "id": "amos_customer_goes_left",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "\"I've done without worse,\" Amos says, and he ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "goes back across to the church",
+       "points_at": [],
+       "cue": "door"
+      },
+      {
+       "text": ".",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     }
+    ]
+   }
+  ],
+  "passed": [],
+  "index": 0,
+  "pages": false,
+  "note": null
+ },
  "meets": null
 }

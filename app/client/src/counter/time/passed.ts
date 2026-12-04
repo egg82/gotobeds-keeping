@@ -39,7 +39,14 @@ export class PassedSheet implements PageState {
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 
-  constructor(private readonly stack: StateStack, private readonly passed: DayView[], private readonly passing: LineView[] = []) {}
+  /** `closed` runs when the player closes the pages (not when the stack clears them away). */
+  constructor(private readonly stack: StateStack, private readonly passed: DayView[], private readonly passing: LineView[] = [],
+    private readonly closed: () => void = () => undefined) {}
+
+  private close(): void {
+    this.closed();
+    this.stack.pop();
+  }
 
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
@@ -49,9 +56,9 @@ export class PassedSheet implements PageState {
     pages.setAttribute('aria-label', 'Days gone by');
     const line = el(doc, 'p', 'shop-line passing', shopLine(this.passed, this.passing));
     line.style.setProperty('--i', String(this.passed.length));
-    const on = actionButton(doc, 'close', {}, 'obj', () => this.stack.pop());
+    const on = actionButton(doc, 'close', {}, 'obj', () => this.close());
     layer.append(sheetOf(el(doc, 'div', 'sheet passed-sheet', pages, line, el(doc, 'div', 'wait-foot', on))));
-    this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
+    this.onKey = (e) => { if (e.key === 'Escape') this.close(); };
     doc.addEventListener('keydown', this.onKey);
     on.focus();
   }
