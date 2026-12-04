@@ -40,4 +40,7 @@ def clips() -> list[Clip]:
         # The draught at the back-room door: one gust's swell (Sonniss GDC 2019, Borys Peter).
         Clip("gust", "ambience", (Stem(f"{SONNISS}/2019/Borys Peter - Blowing winds/wind winter open space v2.wav"),),
              -24.0, start=16.0, dur=3.0, fade_in=0.3, fade_out=1.2, once=True, channels=1),
+        # The shop door's bell (freesound 531031, CC0, a pair of brass strikes): the `door` cue plays it, going and coming.
+        Clip("door_bell", "ambience", (Stem(f"{FREESOUND}/fs-531031.flac"),),
+             -24.0, start=0.0, dur=1.2, fade_in=0.01, fade_out=0.3, once=True, channels=1),
     ]

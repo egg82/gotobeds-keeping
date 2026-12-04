@@ -4,7 +4,7 @@
 // (fixtures/capture.py); a plant of the old 171 s stereo mixes proves the check can fail.
 import assert from 'node:assert/strict';
 import type { Place } from '../../src/shell/stack';
-import { levels, THRESHOLD } from '../../src/sound/mix';
+import { CUE_SHOTS, levels, THRESHOLD } from '../../src/sound/mix';
 import sizes from './fixtures/sizes.json';
 
 type Sizes = Record<string, { seconds: number; channels: number }>;
@@ -15,6 +15,7 @@ const WEATHERS = ['rain', null];
 function held(place: Place, weather: string | null): Set<string> {
   const ids = new Set(Object.entries(levels({ place, weather })).filter(([, db]) => db !== null).map(([id]) => id));
   if (place === THRESHOLD.to) ids.add(THRESHOLD.sound);
+  if (place === 'shop') for (const cue of Object.values(CUE_SHOTS)) ids.add(cue.sound);
   return ids;
 }
 
