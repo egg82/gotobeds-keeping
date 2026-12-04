@@ -36,7 +36,7 @@ def _hold_after_lock(monkeypatch: pytest.MonkeyPatch, wait: Callable[[], object]
     """Each thread's first `rows.lock` takes the row, then calls `wait` before going on."""
     real, held = rows.lock, set[int]()
 
-    def gated(conn: Connection, account_id: int, save_id: int) -> rows.SaveRecord | None:
+    def gated(conn: Connection, account_id: int, save_id: int) -> rows.Locked | None:
         found = real(conn, account_id, save_id)
         if threading.get_ident() not in held:
             held.add(threading.get_ident())
