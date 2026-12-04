@@ -9,6 +9,8 @@ from dataclasses import dataclass, field
 from gotobeds_app.engine import World
 
 from ..run import Run
+from .measured import MEASURED
+from .pacing import CUSTOMER, Pacing
 
 LIGHT = "light"
 
@@ -23,6 +25,13 @@ class Reach:
     customer_minutes: list[float] = field(default_factory=list[float])
     """Of those, each run's minutes on the front room's ordinary customers."""
 
+    measured_minutes: list[float] = field(default_factory=list[float])
+    """Each run's minutes at real play's medians, over the kinds measured (`measured.py`)."""
+    unmeasured: list[Counter[str]] = field(default_factory=list[Counter[str]])
+    """Each run's commands applied that real play has not measured, by kind."""
+    pacing: list[Pacing] = field(default_factory=list[Pacing])
+    """Each run's minutes by season and kind of command, for the pacing readout."""
+
     seasons: dict[str, list[tuple[int, int, int, int, int, int, int]]] = field(
         default_factory=dict[str, list[tuple[int, int, int, int, int, int, int]]])
     """Per season, each run's (ordinary customers drawn, written, slots short of the written count, repeats, villagers who
@@ -35,6 +44,9 @@ class Reach:
                 (came, run.readout.written.get(season, 0), run.readout.short.get(season, 0), repeats,
                  len(run.readout.rounds.came.get(season, ())), run.readout.rounds.spread.get(season, 0), run.readout.rounds.spread_clear.get(season, 0)))
         self.minutes.append(run.readout.minutes)
+        self.pacing.append(run.readout.pacing)
+        self.measured_minutes.append(run.readout.measured_minutes)
+        self.unmeasured.append(run.readout.unmeasured)
         self.customer_minutes.append(run.readout.customer_minutes)
         reached = run.state.ending
         if reached is not None:
@@ -60,6 +72,42 @@ class Reach:
     def customer_hours(self) -> float | None:
         """The mean estimated hours a run spends on ordinary customers, or None with no runs."""
         return round(sum(self.customer_minutes) / len(self.customer_minutes) / 60, 1) if self.customer_minutes else None
+
+    def measured_hours(self) -> float | None:
+        """The mean hours a run takes at real play's medians, over the kinds it has measured only (partial while
+        `unpriced_kinds` is above 0), or None with no runs. Never blended with `hours`."""
+        return round(sum(self.measured_minutes) / len(self.measured_minutes) / 60, 1) if self.measured_minutes else None
+
+    def unpriced_kinds(self) -> int:
+        """The kinds some run applied that real play has not measured: what `measured_hours` leaves out."""
+        return len({k for u in self.unmeasured for k in u})
+
+    def pacing_rows(self) -> list[dict[str, str | float | int]]:
+        """Per (season, kind) over the runs, the mean commands a run and its hours at the model's prices (`hours_model`)
+        and at real play's (`hours_measured`, or `unpriced` for a kind it has not measured, with `source=model` instead
+        of `source=measured n=<n>` and its median and quartiles in minutes); then per season a `total` row with both
+        totals and `unpriced_kinds`, the kinds left out of the measured one. A run that never reached the pair counts as
+        none. A readout, never a failure."""
+        keys = sorted({k for p in self.pacing for k in p.commands})
+        n = len(self.pacing)
+        out: list[dict[str, str | float | int]] = []
+        for season, kind in keys:
+            real = MEASURED.get(kind.removeprefix(CUSTOMER))
+            row: dict[str, str | float | int] = {"season": season, "kind": kind, "source": "model" if real is None else "measured"}
+            if real is not None:
+                row |= {"n": real.n, "median": real.median, "iqr": f"{real.q1:g}-{real.q3:g}"}
+            row["hours_model"] = round(sum(p.model[season, kind] for p in self.pacing) / n / 60, 2)
+            row["hours_measured"] = "unpriced" if real is None else round(
+                sum(p.measured[season, kind] for p in self.pacing) / n / 60, 2)
+            out.append(row | {"commands": round(sum(p.commands[season, kind] for p in self.pacing) / n, 1)})
+        for season in sorted({s for s, _ in keys}):
+            rows = [r for r in out if r["season"] == season]
+            out.append({"season": season, "kind": "total",
+                        "hours_model": round(sum(p.model[k] for p in self.pacing for k in p.model if k[0] == season) / n / 60, 2),
+                        "hours_measured": round(sum(p.measured[k] for p in self.pacing for k in p.measured if k[0] == season) / n / 60, 2),
+                        "unpriced_kinds": sum(r["source"] == "model" for r in rows),
+                        "commands": round(sum(float(r["commands"]) for r in rows), 1)})
+        return out
 
     def customers(self) -> list[dict[str, str | int | float]]:
         """Per season, the ordinary customers over the runs, as `sim.customers_season` fields: runs, drawn and written

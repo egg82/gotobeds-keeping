@@ -24,7 +24,7 @@ def test_migrate_builds_the_schema_and_runs_again_harmlessly(impl_url: str):
 
 def test_two_pods_migrating_at_once_take_turns(impl_url: str):
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE IF EXISTS daily_tries; DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     errors: list[BaseException] = []
 
     def run() -> None:
@@ -68,7 +68,7 @@ def test_the_save_numbers_migration_numbers_existing_saves_in_creation_order_and
         if later.name >= "0003":   # 0003 and every revision built on it
             later.unlink()
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE IF EXISTS daily_tries; DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     migrate(impl_url, scripts=before)
     with psycopg.connect(impl_url, autocommit=True) as conn:
         conn.execute("INSERT INTO accounts (created_at) VALUES (now()), (now()), (now())")
@@ -90,10 +90,10 @@ def test_saves_left_without_a_number_are_numbered_as_the_app_numbered_them_and_t
     before = tmp_path / "alembic"
     shutil.copytree(migrate_module.SCRIPTS, before, ignore=shutil.ignore_patterns("__pycache__"))
     for later in before.glob("versions/*.py"):
-        if later.name >= "0008":
+        if later.name >= "0009":
             later.unlink()
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE daily_tries, achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     migrate(impl_url, scripts=before)
     with psycopg.connect(impl_url, autocommit=True) as conn:
         conn.execute("INSERT INTO accounts (created_at, next_save_number) VALUES (now(), 5), (now(), 1), (now(), 4)")

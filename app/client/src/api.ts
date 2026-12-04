@@ -57,12 +57,16 @@ export type RumourDayView = components['schemas']['RumourDayView'];
 export type ArrivalView = components['schemas']['ArrivalView'];
 
 /** A call that reached the api and succeeded; `ok: false` is any other outcome, with the http status (0: never reached it). */
-export type Answer<T> = { ok: true; value: T } | { ok: false; status: number };
+/** `code` is the API's `{"error": code}` when a refusal carried one. */
+export type Answer<T> = { ok: true; value: T } | { ok: false; status: number; code?: string };
 
 export async function call<T>(fetcher: typeof fetch, path: string, init?: RequestInit): Promise<Answer<T>> {
   try {
     const response = await fetcher(path, { cache: 'no-store', credentials: 'same-origin', ...init });
-    if (!response.ok) return { ok: false, status: response.status };
+    if (!response.ok) {
+      const code = await response.json().then((b: { error?: unknown }) => (typeof b?.error === 'string' ? b.error : undefined), () => undefined);
+      return { ok: false, status: response.status, code };
+    }
     return { ok: true, value: (response.status === 204 ? undefined : await response.json()) as T };
   } catch {
     return { ok: false, status: 0 };
@@ -112,11 +116,13 @@ export function getForgetting(caseId: string, fetcher: typeof fetch = fetch): Pr
   return call(fetcher, `/api/forgettings/${encodeURIComponent(caseId)}`);
 }
 
-/** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, or unreachable. */
+/** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, refused
+ * because this client has sent the most commands a day allows (`too_many_commands`), or unreachable. */
 export type Outcome =
   | { kind: 'played'; result: CommandResult }
   | { kind: 'stale' }
   | { kind: 'refused'; code: string }
+  | { kind: 'limited' }
   | { kind: 'down' };
 
 async function errorCode(response: Response): Promise<string> {
@@ -139,6 +145,7 @@ export async function postCommand(
     if (response.ok) return { kind: 'played', result: (await response.json()) as CommandResult };
     if (response.status === 409) return { kind: 'stale' };
     if (response.status === 422) return { kind: 'refused', code: await errorCode(response) };
+    if (response.status === 429 && (await errorCode(response)) === 'too_many_commands') return { kind: 'limited' };
     return { kind: 'down' };
   } catch {
     return { kind: 'down' };

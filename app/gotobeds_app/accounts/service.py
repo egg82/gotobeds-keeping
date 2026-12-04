@@ -16,7 +16,7 @@ from ..db import achievements as achievement_rows
 from ..db import codes as code_rows
 from ..db import failover, unit
 from ..db import saves as save_rows
-from ..saves.interface import MAX_SAVES
+from ..saves.interface import MAX_SAVES, Count
 from . import codes, limits
 from .interface import (CODE_TTL_S, PRUNE_AFTER_S, PRUNE_BATCH, AccountsUnavailable, BadCode, Joined, JoinPreview,
                         JoinRefused, NewAccount, NewCode)
@@ -46,7 +46,7 @@ class PgAccounts:
             now = self._clock()
             if client is not None:
                 limits.take(conn, limits.NEW_ACCOUNT, limits.client_key(self._rate_key, client), now)
-            pruned = rows.prune_unused(conn, now - timedelta(seconds=PRUNE_AFTER_S), PRUNE_BATCH)
+            pruned = rows.prune_unused(conn, now - timedelta(seconds=PRUNE_AFTER_S), now, PRUNE_BATCH)
             account_id = rows.create_account(conn, now)
             rows.insert_session(conn, account_id, token_hash(token), now)
         logs.info(log, "account.created", account=account_id, pruned=pruned)
@@ -83,6 +83,10 @@ class PgAccounts:
                 self._check_cap(conn, here, there)
         logs.info(log, "join.previewed", account=there, same=here == there)
         return JoinPreview(here=here, there=there)
+
+    def command_count(self, client: str) -> Count:
+        who = limits.client_key(self._rate_key, client)
+        return lambda conn, now: limits.take_daily(conn, limits.COMMAND, who, now)
 
     def _counted_guess(self, code: str, client: str | None) -> str:
         """Counts the try (when there is a client), then the code as stored; BadCode for one that cannot be a code."""

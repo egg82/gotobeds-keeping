@@ -3,7 +3,7 @@ import { createSave, getState, listSaves, type SaveInfo } from '../api';
 import { counterFrom, type Counter } from './facts';
 import { traceSave } from '../telemetry';
 
-export type Loaded = { kind: 'counter'; counter: Counter } | { kind: 'no-save' } | { kind: 'closed' };
+export type Loaded = { kind: 'counter'; counter: Counter } | { kind: 'no-save' } | { kind: 'closed' } | { kind: 'refused' };
 
 /** The most recently played save, or undefined when there is none. Timestamps are compared as instants: their text varies in fraction and offset. */
 export function newestSave(saves: SaveInfo[]): SaveInfo | undefined {
@@ -17,7 +17,8 @@ export function newestSave(saves: SaveInfo[]): SaveInfo | undefined {
 async function counterOf(saveId: number, fetcher: typeof fetch): Promise<Loaded> {
   traceSave(saveId);
   const state = await getState(saveId, fetcher);
-  return state.ok ? { kind: 'counter', counter: counterFrom(state.value) } : { kind: 'closed' };
+  if (state.ok) return { kind: 'counter', counter: counterFrom(state.value) };
+  return state.code === 'save_refused' ? { kind: 'refused' } : { kind: 'closed' };
 }
 
 let chosen: number | null = null;

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { DOWN_LINE, play } from '../../src/counter/talk/play';
+import { DOWN_LINE, FULL_DAY_LINE, play } from '../../src/counter/talk/play';
 import bryonyState from './fixtures/bryony_state.json';
 import servedTonic from './fixtures/served_tonic.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
@@ -59,6 +59,11 @@ for (const code of ['slot_closed', 'not_enough_hours', 'not_here', 'nothing_here
 }
 const garbled = await play(wilf, 'next', {}, serving(new Response('<html>', { status: 422 })).fetcher);
 assert.deepEqual(garbled, { kind: 'held', message: null });
+
+// 429 `too_many_commands`: nothing moves, and the shop says why and that the game is kept. Any other 429 is down.
+const limited = await play(wilf, 'next', {}, serving(json({ error: 'too_many_commands' }, 429)).fetcher);
+assert.deepEqual(limited, { kind: 'held', message: FULL_DAY_LINE });
+assert.deepEqual(await play(wilf, 'next', {}, serving(json({ error: 'rate_limited' }, 429)).fetcher), { kind: 'held', message: DOWN_LINE });
 
 // Unreachable, or an answer that is none of the above: the page stays as it is and says the shop is closed.
 const offline: typeof fetch = async () => { throw new TypeError('offline'); };

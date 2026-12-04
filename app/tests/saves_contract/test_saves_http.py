@@ -66,7 +66,7 @@ def test_a_save_last_written_by_a_newer_build_is_a_503_for_an_older_one(db_url: 
             close()
     for release, status in ((4, 503), (5, 200), (6, 200)):
         client = make_client(release)
-        client.cookies.set("gotobeds_session", made.token)
+        client.cookies.set("__Host-gotobeds_session", made.token)
         response = client.get(f"/api/saves/{save.save_id}")
         assert response.status_code == status, release
         if status == 503:
@@ -94,6 +94,29 @@ def test_a_save_a_newer_build_wrote_is_listed_without_a_summary_by_an_older_one(
         for close in closers:
             close()
     client = make_client(4)
-    client.cookies.set("gotobeds_session", made.token)
+    client.cookies.set("__Host-gotobeds_session", made.token)
     listed = client.get("/api/saves").json()["saves"]
     assert [(s["number"], s["summary"] is None) for s in listed] == [(1, False), (2, True)]
+
+
+def test_a_save_whose_log_the_rules_refuse_is_listed_without_a_summary_and_the_list_still_loads(
+        db_url: str, make_client: Maker, caplog: pytest.LogCaptureFixture):
+    closers: list[Callable[[], None]] = []
+    world = pg_world(db_url, StepClock(), closers)
+    try:
+        made = world.accounts.create()
+        world.saves.create(made.account_id)
+        broken = world.saves.create(made.account_id)
+        world.saves.append(made.account_id, broken.save_id, 0, [cmd("serve", visit="nobody_here", remedy="x", condition="y")])
+    finally:
+        for close in closers:
+            close()
+    client = make_client(4)
+    client.cookies.set("__Host-gotobeds_session", made.token)
+    response = client.get("/api/saves")
+    assert response.status_code == 200
+    assert [(s["number"], s["summary"] is None) for s in response.json()["saves"]] == [(1, False), (2, True)]
+    [line] = [getattr(r, "fields", {}) for r in caplog.records if r.getMessage() == "save.replay_refused"]
+    assert (line["save"], line["position"], line["reason"]) == (broken.save_id, 0, "not_here")
+    opened = client.get(f"/api/saves/{broken.save_id}/state")
+    assert (opened.status_code, opened.json()) == (503, {"error": "save_refused"})

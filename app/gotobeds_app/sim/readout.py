@@ -4,13 +4,13 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name,
-                                 Next,
-                                 Renew, Serve, SetAside, Source, State, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor, World,
+from gotobeds_app.engine import (Burn, Choose, Command, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  slot_beats)
 
+from .story.measured import MEASURED
 from .story.nights import Nights
+from .story.pacing import Pacing
 from .story.slept import SleptMornings
 from .story.rounds import Rounds
 
@@ -60,25 +60,6 @@ MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HA
            "name": MINUTES_NAME, "introduce": MINUTES_INTRODUCE}
 """Each kind's price, in the order the tool prints them; each is the constant `MINUTES_<KIND>`."""
 
-KINDS: dict[type[Command], str] = {
-    Serve: "serve", Make: "make", HandOver: "hand_over", SetAside: "set_aside", Thread: "keeping", Unthread: "releasing",
-    CallBack: "calling_back", Burn: "forgetting", Renew: "renew", Wait: "wait", Trade: "trade", Decline: "decline",
-    Choose: "choose", Terms: "terms", Source: "source", EndSlot: "end_slot", WaitFor: "wait_for", StayUp: "stay_up",
-    FindClue: "find_clue", Name: "name", Introduce: "introduce", IntroduceShop: "introduce"}
-"""The kind of every command but Next, whose kind depends on what it did; a night working by `State.workings`'s name."""
-
-
-def beat_kind(command: Command, before: State, after: State) -> str:
-    """The kind a command is priced as, from its type and the state fields applying it changed: a Next that closed a
-    terms asking (`State.terms` grew) is `closes_terms`, one that saw a scene (a `"seen"` result) is `scene`, and any
-    other lets a visit go."""
-    if not isinstance(command, Next):
-        return KINDS[type(command)]
-    if len(after.terms) > len(before.terms):
-        return "closes_terms"
-    return "scene" if any(r == "seen" for _, r in after.results[len(before.results):]) else "let_go"
-
-
 RUN_HOURS = (10.0, 14.0)
 """The hours a run to a first ending is expected to take (docs/decisions.md): printed beside each policy's estimate,
 never a target or a failure."""
@@ -122,7 +103,12 @@ class Readout:
     assessor_level: int = 0
     """The highest the Assessor's ladder stood (`marsh/assessor.py`)."""
     minutes: float = 0.0
-    """Estimated minutes of player time: every command applied, priced by its kind (`MINUTES`)."""
+    """Estimated minutes of player time: every command applied, priced by its kind (`MINUTES`, the model)."""
+    measured_minutes: float = 0.0
+    """The same commands priced by what real play measured (`measured.py`): only kinds it covers, so partial while
+    `unmeasured` is not empty. Never blended with `minutes`."""
+    unmeasured: Counter[str] = field(default_factory=Counter[str])
+    """The commands applied whose kind real play has not measured, by kind: their time is in no `measured_minutes`."""
     closed: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
     """Per season, the vignettes done front-room slots closed on, in the order said."""
     martinmas_post: int | None = None
@@ -154,6 +140,8 @@ class Readout:
     """Night work against open nights over each named window of days (`story/nights.py`)."""
     slept: SleptMornings = field(default_factory=SleptMornings)
     """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
+    pacing: Pacing = field(default_factory=Pacing)
+    """The minutes by season and kind of command, model and measured (`story/pacing.py`)."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
@@ -192,11 +180,16 @@ class Readout:
         self.slept.record(before, after, world)
         kind = beat_kind(command, before, after)
         self.minutes += MINUTES[kind]
+        real = MEASURED.get(kind)
+        self.measured_minutes += real.median if real else 0.0
+        if real is None:
+            self.unmeasured[kind] += 1
         self.diagnoses += isinstance(command, Serve)
         served = isinstance(command, Serve) and is_customer(world, command.visit)
         self.customers += served
         let_go = kind == "let_go" and is_customer(world, counter(before, world) or "")
         self.customer_minutes += MINUTES[kind] if served or let_go else 0.0
+        self.pacing.record(world.calendar.facts(before.day).season or "-", kind, served or let_go, MINUTES[kind], real)
         if isinstance(command, Serve | Choose):
             self.taken.update(_taken(after, world, command))
         self.makes += isinstance(command, Make)

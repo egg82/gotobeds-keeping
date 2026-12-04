@@ -1,13 +1,14 @@
 """The reach check (`sim/branches/reached.py`) goes red on a visit or case no steered run reaches, and stays quiet once a
-run reaches it; its customer check goes red on a day-one customer who asks for the right remedy, which only a draw with
+run reaches it, and on a pool visit the draw over its named seeds never brings (a `when` that never holds, no bag, or a
+bag too big to draw); its customer check goes red on a day-one customer who asks for the right remedy, which only a draw with
 day one's `customers_ask` filter off can bring."""
 
 from dataclasses import replace
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Days, Slot, When
+from gotobeds_app.engine import Customer, Days, Slot, When
 from gotobeds_app.sim import Run, play
-from gotobeds_app.sim.branches.reached import CONTENT_REACHED, CUSTOMERS_ASK, check_asked, check_reached
+from gotobeds_app.sim.branches.reached import CONTENT_REACHED, CUSTOMERS_ASK, DRAW_SEEDS, check_asked, check_reached
 from gotobeds_app.sim.branches.steer import steered
 from tests.sim_contract.lib import library
 
@@ -56,3 +57,42 @@ def test_every_customer_on_day_one_asks_wrong_and_a_draw_with_the_filter_off_goe
     off = replace(library(), content=replace(content, days=Days(days, content.days.unplaced)))
     came, wrong = check_asked(world, _day_one(off))
     assert came == 4 and wrong and {f.violation.invariant for f in wrong} == {CUSTOMERS_ASK}
+
+
+def _pooled(copies: int = 1, seasons: tuple[str, ...] | None = ("thaw",), when: When | None = None,
+            like_id: str = "hob_cough_chesty") -> Library:
+    """The shipped content with `copies` copies of a pool visit planted in the pool, drawing in `seasons`."""
+    lib, content = library(), library().content
+    assert content.customers is not None
+    like = content.visit_by_id[like_id]
+    planted = tuple(replace(like, id=f"planted_pool_{i}", when=when) for i in range(copies))
+    pool = replace(content.customers, pool=(*content.customers.pool, *(Customer(v.id, seasons, "draft") for v in planted)))
+    return replace(lib, content=replace(content, visits=(*content.visits, *planted), customers=pool))
+
+
+def _unreached_pool(lib: Library) -> list[str]:
+    """What the reach check says of the planted pool visits when only the draw can bring them."""
+    return [f.violation.detail for f in check_reached(lib.world(), ()) if "planted_pool" in f.violation.detail]
+
+
+def test_a_pool_visit_comes_by_the_draw_over_the_named_seeds_with_no_steered_run():
+    assert list(DRAW_SEEDS) == list(range(1, 51))
+    assert _unreached_pool(_pooled()) == []
+    world = library().world()
+    pool = world.content.customers.visits if world.content.customers else frozenset[str]()
+    assert pool and not [f for f in check_reached(world, ()) if f.violation.detail.split(" ")[0] in pool], \
+        "every shipped pool visit comes by the draw alone"
+
+
+def test_a_pool_visit_whose_when_never_holds_goes_red():
+    never = When("bryony_gran_tired", ("never_an_outcome",))
+    assert _unreached_pool(_pooled(when=never)) == ["planted_pool_0 came in no steered run and no draw over seeds 1-50"]
+
+
+def test_a_pool_visit_in_no_bag_goes_red():
+    assert _unreached_pool(_pooled(seasons=())) == ["planted_pool_0 came in no steered run and no draw over seeds 1-50"]
+
+
+def test_a_pool_visit_the_draw_starves_over_the_named_seeds_goes_red():
+    starved = _unreached_pool(_pooled(copies=200, seasons=("harvest",)))
+    assert starved and all(d.endswith("came in no steered run and no draw over seeds 1-50") for d in starved)

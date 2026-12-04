@@ -55,6 +55,13 @@ def build(db: Database, calls: Calls, failures: list[str]) -> TestClient:
             conn.execute(text("INSERT INTO accounts (created_at) VALUES ('2026-01-01T00:00:00Z')"))
         raise psycopg.OperationalError("the COMMIT's answer was lost")
 
+    @router.post("/api/write_one")
+    def write_one() -> dict[str, int]:
+        calls.append("write_one")
+        with unit.write_one(db.engine) as conn:
+            conn.execute(text("INSERT INTO accounts (created_at) VALUES ('2026-01-01T00:00:00Z')"))
+            raise psycopg.OperationalError("the statement's answer was lost")
+
     @router.get("/api/other")
     def other() -> None:
         calls.append("other")
@@ -81,10 +88,12 @@ def test_a_second_failover_is_a_503_with_retry_after(database: Database):
     assert calls == ["read", "read"]
 
 
-def test_a_write_that_reached_commit_is_not_replayed(database: Database):
+@pytest.mark.parametrize("route", ["write", "write_one"])
+def test_a_write_that_reached_commit_is_not_replayed(database: Database, route: str):
+    """`write_one`'s statement commits as it runs, so once sent it counts as reaching COMMIT, with no COMMIT to send."""
     calls: Calls = []
-    response = build(database, calls, []).post("/api/write")
-    assert response.status_code == 503 and calls == ["write"]
+    response = build(database, calls, []).post(f"/api/{route}")
+    assert response.status_code == 503 and calls == [route]
     with database.engine.connect() as conn:
         assert conn.execute(text("SELECT count(*) FROM accounts")).scalar_one() == 1
 

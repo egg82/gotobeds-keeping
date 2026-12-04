@@ -21,7 +21,8 @@ from gotobeds_app import engine
 from gotobeds_app.db import saves as rows
 from gotobeds_app.db.engine import connect
 from gotobeds_app.services import shipped
-from gotobeds_app.sim.readout import KINDS, MINUTES, beat_kind
+from gotobeds_app.engine import BEAT_KINDS as KINDS, beat_kind
+from gotobeds_app.sim.readout import MINUTES
 
 AWAY_SECONDS = 900.0
 """A gap between two commands longer than this is time away from the game, not play."""

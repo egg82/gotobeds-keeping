@@ -12,7 +12,7 @@ from .branches import check_asked, check_branches, check_floor, check_introducti
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_named, print_nights, print_slept, print_not_checked,
-                     print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_sizes, print_squeeze)
+                     print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .story.history import check_history, shown_entries
 from .story.pace import pace_failures, step_failures
@@ -108,6 +108,7 @@ def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     world, failures = library.world(), list[Failure]()
     print_sizes(spread(shipped(), built(library.content, library.cases, library.callings, library.threadings,
                                         library.unthreadings, library.forgettings)))
+    print_measured_sample()
     for measured in measure(library, seeds, jobs=jobs):
         print_reach(measured, world)
         failures += measured.failures

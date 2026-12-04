@@ -14,7 +14,7 @@ import { WindowSheet } from '../counter/window-sheet';
 import { GrimoireSheet } from '../grimoire/sheet';
 import { JarSheet } from '../jars/sheet';
 import type { Send } from '../counter/talk/choices';
-import { DOWN_LINE } from '../counter/talk/play';
+import { DOWN_LINE, FULL_DAY_LINE } from '../counter/talk/play';
 import { endSlot } from '../counter/time/end';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openThreading } from '../threading/open';
@@ -31,6 +31,11 @@ export interface Links {
   send: Send;
   /** Back to the counter, which redraws from the state last synced. */
   back(): void;
+}
+
+/** A line the shop says on the room's table, from the page rather than the server. */
+function shopLine(id: string, text: string): LineView {
+  return { id, speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [{ text, points_at: [], cue: null }], figures: [] };
 }
 
 export class BackRoomState implements PageState {
@@ -86,6 +91,7 @@ export class BackRoomState implements PageState {
     return {
       openWork: (work, control) => this.openWork(view, work, control),
       renew: (renew, control) => void this.send(view, control, 'renew', { ring: renew.ring }),
+      unthreadNow: (work, control) => void this.send(view, control, 'unthread', { visit: work.visit, charms: [] }),
       stayUp: (control) => void this.send(view, control, 'stay_up', {}),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
       openWindow: () => this.stack.push(new WindowSheet(this.stack, counter)),
@@ -106,8 +112,7 @@ export class BackRoomState implements PageState {
     this.sending = false;
     if (outcome.kind === 'played') {
       this.view = outcome.result.state;
-      const said: LineView = { id: intro, speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [{ text: line ?? '', points_at: [], cue: null }], figures: [] };
-      this.lines = line === null ? [] : [said];
+      this.lines = line === null ? [] : [shopLine(intro, line)];
       this.links.sync(outcome.result.state);
       this.draw();
     }
@@ -145,9 +150,10 @@ export class BackRoomState implements PageState {
       });
   }
 
-  /** Staying up and renewing a ring are one tap each: the command is sent here, and the room redraws from the state it
-   * returns. */
-  private async send(view: StateView, control: HTMLElement, kind: 'stay_up' | 'renew', payload: Record<string, string>): Promise<void> {
+  /** Staying up, renewing a ring and a releasing with one winning charm set are one tap each: the command is sent here,
+   * and the room redraws from the state it returns. */
+  private async send(view: StateView, control: HTMLElement, kind: 'stay_up' | 'renew' | 'unthread',
+    payload: Record<string, string | readonly string[]>): Promise<void> {
     if (this.sending) return;
     this.sending = true;
     const outcome = await postCommand(view.save_id, view.commands, kind, payload);
@@ -166,6 +172,9 @@ export class BackRoomState implements PageState {
       void this.readGlint().then(() => this.draw());
     } else if (outcome?.kind === 'stale') {
       void this.load();
+    } else if (outcome?.kind === 'limited') {
+      this.lines = [shopLine('limited', FULL_DAY_LINE)];
+      this.draw();
     } else {
       this.draw();
     }

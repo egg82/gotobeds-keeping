@@ -10,7 +10,7 @@ from datetime import datetime
 from gotobeds_app.accounts.interface import (CODE_TTL_S, CODES_PER_ACCOUNT, BadCode, Joined, JoinPreview, JoinRefused,
                                           NewAccount, NewCode, RateLimited)
 from gotobeds_app.clock import Clock
-from gotobeds_app.saves.interface import (MAX_COMMANDS, MAX_SAVES, Command, Info, Json, LogFull, NotFound, Snapshot, Stale,
+from gotobeds_app.saves.interface import (MAX_COMMANDS, MAX_SAVES, Command, Count, Info, Json, LogFull, NotFound, Snapshot, Stale,
                                           Stored, TooManySaves, Unavailable)
 
 ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
@@ -84,7 +84,9 @@ class FakeSaves:
                 raise Unavailable("newer_build")
             return Stored(self._info(save_id), r.seed, tuple(r.commands))
 
-    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None) -> Info:
+    def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None,
+               count: Count | None = None) -> Info:
+        """`count` is never run: it takes a database connection, and the fake has none (its accounts keep no limits)."""
         with self.s.lock:
             r = self._own(account_id, save_id)
             if r.release > self.release:
@@ -168,3 +170,7 @@ class FakeAccounts:
                     + sum(r.account == entry.account for r in self.s.saves.values()) > MAX_SAVES):
                 raise JoinRefused()
             return JoinPreview(here, entry.account)
+
+    def command_count(self, client: str) -> Count:
+        """Counts nothing: the fake keeps no limits."""
+        return lambda conn, now: None

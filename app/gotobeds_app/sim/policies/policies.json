@@ -8,5 +8,8 @@
   {"name": "keeps_the_years", "serves": "workings", "walks": false, "ebba": "back_step", "seeds": 1,
    "scene": "amos_comes_by_front", "about": "works the back room but never pays the last years"},
   {"name": "lets_bryony_down", "serves": "workings", "lets_down": "bryony", "stocks": true, "walks": false, "ebba": "back_step", "seeds": 1,
-   "scene": "bryony_comes_by_front", "about": "promises Bryony and lets her down, works the back room, forgets to stay ahead of the years"}
+   "scene": "bryony_comes_by_front", "about": "promises Bryony and lets her down, works the back room, forgets to stay ahead of the years"},
+  {"name": "works_to_the_seal", "serves": "workings", "miss": 0.1, "stage": "seal",
+   "chooses": {"bryony_tom_cough": "bryony_told", "bryony_keep_gran": "declined"},
+   "about": "tells Bryony to say no to Tom herself, so her name is on the list by Lady Day, turns down keeping Gran, then works the back room: the cottage, Wilf's forgetting and Bryony's own keeping stick three readings running"}
 ]}

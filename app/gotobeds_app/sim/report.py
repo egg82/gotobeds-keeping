@@ -8,6 +8,7 @@ from gotobeds_app.engine import Command, World, post_on, stands_at, to_wire, yea
 
 from .branches import Branch, Floor, Named
 from .branches.reached import carried
+from .story.measured import MIN_N, SAMPLE_LIMIT
 from .policies import Measured
 from .readout import REPEAT_TARGET, RUN_HOURS
 from .run import Failure, Run
@@ -109,11 +110,19 @@ def print_reach(measured: Measured, world: World) -> None:
     hours = reach.hours()
     if hours is not None:
         logs.info(LOG, "sim.hours", policy=policy.name, aim=measured.aim or "-", least=hours[0], mean=hours[1],
-                  most=hours[2], customers=reach.customer_hours(), band=f"{RUN_HOURS[0]:g}-{RUN_HOURS[1]:g}", runs=reach.runs)
+                  most=hours[2], customers=reach.customer_hours(), band=f"{RUN_HOURS[0]:g}-{RUN_HOURS[1]:g}", runs=reach.runs,
+                  hours_model=hours[1], hours_measured=reach.measured_hours(), unpriced_kinds=reach.unpriced_kinds())
     for row in reach.customers():
         logs.info(LOG, "sim.customers_season", policy=policy.name, aim=measured.aim or "-", **row)
+    for row in reach.pacing_rows():
+        logs.info(LOG, "sim.hours_kind", policy=policy.name, aim=measured.aim or "-", **row)
     for failure in measured.failures:
         print_failure(failure)
+
+
+def print_measured_sample() -> None:
+    """The limit of the measured prices, once per `--reach` (`measured.py`)."""
+    logs.info(LOG, "sim.measured_sample", min_n=MIN_N, limit=SAMPLE_LIMIT)
 
 
 def print_sizes(spreads: list[Spread]) -> None:

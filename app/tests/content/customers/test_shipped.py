@@ -1,6 +1,6 @@
 """The front room's ordinary customers as shipped (#344): one on day one, after Bryony and making's First, one on day two,
-after Josiah's cart, written per played day and none in an afternoon; each brings a two-feature reading from one of four
-shared families; from day 4 every played morning before the ending brings three, keeping or not, or as many as the
+after Josiah's cart, written per played day and none in an afternoon; each brings a reading from one of four shared
+families, of two features in winter and thaw, three in green and four in harvest (#520); from day 4 every played morning before the ending brings three, keeping or not, or as many as the
 day's own beats leave free. Letting one go is free and leaves no record at all;
 serving one takes an hour and records its outcome: no ledger, no trust, no stock, and no promise kept for the shop's
 colouring."""
@@ -88,12 +88,27 @@ def test_letting_a_customer_go_records_nothing_and_serving_one_records_only_its_
     assert replay(1, log, WORLD) == served
 
 
-def test_the_pool_draws_from_four_families_of_two_feature_readings_the_villagers_share() -> None:
+GROWN = {"winter": (2, 3), "thaw": (2, 3), "green": (3, 3), "harvest": (4, 4)}
+"""Features and conditions of every reading in each season's bag (#520): days 1 and 2 draw from winter."""
+
+
+def _family(visit: Visit) -> tuple[str, ...]:
+    """The two features a reading's family starts from; a grown reading adds its own after them."""
+    return tuple(f.id for f in LIB.cases[visit.case or ""].features[:2])
+
+
+@pytest.mark.parametrize("season", GROWN)
+def test_each_seasons_bag_holds_readings_of_its_size(season: str) -> None:
+    assert POOL is not None
+    cases = [LIB.cases[WORLD.content.visit_by_id[c.visit].case or ""] for c in POOL.of(season)]
+    assert cases and {(len(c.features), len(c.conditions)) for c in cases} == {GROWN[season]}
+
+
+def test_the_pool_draws_from_four_families_the_villagers_share() -> None:
     assert POOL is not None
     cases = {WORLD.content.visit_by_id[c.visit].case for c in POOL.pool}
-    assert all(len(LIB.cases[c or ""].features) == 2 for c in cases)
-    features = {tuple(f.id for f in LIB.cases[c or ""].features) for c in cases}
-    assert len(features) == 4 < len(cases), "each family's feature table is met in several readings"
+    families = {_family(WORLD.content.visit_by_id[c.visit]) for c in POOL.pool}
+    assert len(families) == 4 < len(cases), "each family's feature table is met in several readings"
     by_case = {c: {WORLD.content.visit_by_id[x.visit].villager for x in POOL.pool if WORLD.content.visit_by_id[x.visit].case == c}
                for c in cases}
     assert any(len(v) > 1 for v in by_case.values()), "a reading comes from more than one villager"
@@ -108,15 +123,16 @@ def _spread(visits: list[Visit]) -> list[str]:
     """What keeps "never give what's asked" from being a rule the player can learn: between a quarter and two fifths of
     the visits ask for the right remedy, among them every family and every villager the visits come from."""
     right = [v for v in visits if _asks_right(v)]
-    family = {v.id: tuple(f.id for f in LIB.cases[v.case or ""].features) for v in visits}
+    family = {v.id: _family(v) for v in visits}
     out = [] if 0.25 <= len(right) / len(visits) <= 0.40 else [f"{len(right)} of {len(visits)} ask right"]
     out += [f"no family {f} asks right" for f in sorted(set(family.values()) - {family[v.id] for v in right})]
     return out + [f"{w} never asks right" for w in sorted({v.villager for v in visits} - {v.villager for v in right})]
 
 
-def test_about_a_third_of_the_pool_asks_for_the_right_remedy_across_every_family_and_villager() -> None:
+@pytest.mark.parametrize("season", GROWN)
+def test_about_a_third_of_each_seasons_bag_asks_for_the_right_remedy_across_every_family_and_villager(season: str) -> None:
     assert POOL is not None
-    visits = [WORLD.content.visit_by_id[c.visit] for c in POOL.pool]
+    visits = [WORLD.content.visit_by_id[c.visit] for c in POOL.of(season)]
     assert _spread(visits) == []
     assert _spread([v for v in visits if not _asks_right(v)])[0].startswith("0 of "), "a pool where none ask right is red"
 

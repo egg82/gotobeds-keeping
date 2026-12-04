@@ -104,3 +104,18 @@ def let_out() -> Case:
     case = maud()
     return replace(case, id="maud_let_out", charms=tuple(c for c in case.charms if c.id != "lead"), frees=("wed", "flood"),
                    settled=("wed",))
+
+
+def two_sets() -> Case:
+    """Either hold off lets the feather free the thread's subject: two winning charm sets, one charm each."""
+    return case_from_data({"id": "two_sets", "charms": [charm("thread", "name", names="d"), charm("brass", "hold"),
+                                                        charm("feather", "free"), charm("bit", "hold")],
+                           "subjects": [{"id": "d", "name": "D"}], "frees": ["d"], "hours": 1, "outcome": "o"})
+
+
+def one_set_two_orders() -> Case:
+    """Two roots beside the name: both must come off, in either order, so two winning plans take off one charm set."""
+    return case_from_data({"id": "orders", "charms": [charm("thread", "name", names="d"), charm("brass", "hold"),
+                                                      charm("feather", "free"), charm("grass", "root"),
+                                                      charm("sedge", "root")],
+                           "subjects": [{"id": "d", "name": "D"}], "frees": ["d"], "hours": 2, "outcome": "o"})

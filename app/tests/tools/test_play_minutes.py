@@ -95,7 +95,7 @@ def test_a_log_the_content_refuses_leaves_its_later_nexts_unreplayed_and_the_too
 def test_the_readout_has_a_price_named_for_every_kind_and_a_kind_for_every_command():
     assert all(getattr(readout, f"MINUTES_{k.upper()}") == v for k, v in readout.MINUTES.items())
     commands = set(typing.get_args(engine.Command.__value__))
-    assert commands - set(readout.KINDS) == {engine.Next} and set(readout.KINDS.values()) < set(readout.MINUTES)
+    assert commands - set(engine.BEAT_KINDS) == {engine.Next} and set(engine.BEAT_KINDS.values()) < set(readout.MINUTES)
 
 
 def test_every_second_is_charged_to_a_kind_or_dropped_and_the_first_command_is_unmeasured():

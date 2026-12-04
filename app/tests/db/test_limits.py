@@ -5,6 +5,7 @@ from collections.abc import Generator
 import pytest
 from sqlalchemy import text
 
+from gotobeds_app import logs
 from gotobeds_app.accounts.interface import (ACCOUNT_WINDOW_S, ACCOUNTS_PER_CLIENT, GUESS_WINDOW_S, GUESSES_PER_CLIENT,
                                              BadCode, RateLimited)
 from gotobeds_app.accounts.service import PgAccounts
@@ -131,6 +132,6 @@ def test_what_is_stored_and_logged_is_never_the_address(accounts: PgAccounts, da
     assert len(set(who)) == 1 and len(who[0]) == 32 and A.encode() not in who[0]
     refused = [r for r in caplog.records if r.msg == "limit.refused"]
     assert [r.fields for r in refused] == [  # type: ignore[attr-defined] -- the logs module's fields attribute
-        {"kind": "new_account", "scope": "client", "limit": ACCOUNTS_PER_CLIENT, "window_s": ACCOUNT_WINDOW_S,
-         "retry_after_s": ACCOUNT_WINDOW_S}]
+        {"kind": "new_account", "scope": "client", "who": logs.tag(who[0].hex()), "count": ACCOUNTS_PER_CLIENT,
+         "limit": ACCOUNTS_PER_CLIENT, "window_s": ACCOUNT_WINDOW_S, "retry_after_s": ACCOUNT_WINDOW_S}]
     assert A not in caplog.text

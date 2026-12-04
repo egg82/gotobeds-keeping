@@ -38,17 +38,22 @@ its build in a header, the page loads only its own build's bundle, a save is wri
 forward, and a pod asked for a save last written by a newer build answers `save_unavailable` and writes nothing.
 
 Test fixtures name sites `site-a` and `site-b`, never a real one. The client's API fixtures are JSON captured from
-the running API (`app/client/test/counter/fixtures/`), never shapes written by hand. The API deals every new save a random
-seed and has no field to name one, so the capture writes its `SEED` into the save's row before the first command (as
-`app/tests/playtest_contract/capture.py` does for save 6), and a recapture of unchanged code writes the same bytes: a fixture moves
-only when the game's answer for its seed moves. A scenario that needs another draw passes `seed=` to `play`. Changing
-`SEED` moves fixtures by design; recapture them all together. `tools/check_capture.py` is the check: the nightly workflow's `capture` job, whose failure the nightly report opens an issue for. It also requires the committed counter-capture files to equal a fresh capture (save_id aside), so a content or contract change that moves an answer is recaptured in its own PR, with the client expectations it moves.
+the running API (each set's `capture.py` under `app/client/test/*/fixtures/`), never shapes written by hand. The API
+deals every new save a random seed and has no field to name one, so each capture writes its `SEED` into the save's row
+before the first command (as `app/tests/playtest_contract/capture.py` does for save 6), and a recapture of unchanged code
+writes the same bytes: a fixture moves only when the game's answer for its seed moves. A counter scenario that needs
+another draw passes `seed=` to `play`. Changing `SEED` moves fixtures by design; recapture them all together.
+`tools/check_capture.py` is the check: the `capture` job of `ci.yml` and of the nightly workflow (the nightly's failure
+opens an issue). A set's three captures run side by side, about 25 s locally for every set. For every set in
+`tools/capture_sets.py` it captures twice, each over an empty database, and requires the two and the committed files to be equal once the fields that set lets vary are normalised (save ids; the front's timestamps,
+by rank, and transfer codes), so a content or contract change that moves an answer is recaptured in its own PR, with the
+client expectations it moves. The sound set is outside it: it reads a cut asset set, which CI does not hold.
 
 ## The pipeline
 
 Every change reaches `main` through a pull request, and branch protection requires a `ci-ok` job that fails unless
 every job the run was meant to run passed. `.github/workflows/ci.yml` runs tests (on a `postgres:18`
-service, production's version) in three shards, with a `tests-cover` job that proves the shards collect every test exactly once, strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`, three legs), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the structural gates and an image build.
+service, production's version) in three shards, with a `tests-cover` job that proves the shards collect every test exactly once, strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`, three legs), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the capture check (`capture`, every set), the structural gates and an image build.
 A pull request that touches only `docs/` or top-level Markdown runs the doc gates alone.
 
 On `main` the image is pushed by digest, and once `ci-ok` is green `release` tags it `main-<sha8>-<commit ts>` in
@@ -123,7 +128,7 @@ with a planted violation proving it can fail.
 | per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again; each retime is logged as a `test.retimed` line, and a test retimed on three nights turns the nightly red (`tools/retimes.py`) |
 | test shards | every test id is collected by exactly one shard of `tests` (`app/tests/shards.py`; the `tests-cover` job) |
 | render legs | every browser check in `app/client/render/` runs in exactly one `test:render:<leg>` script, and ci.yml's legs are those scripts (`app/tests/gates/test_render_legs.py`) |
-| docs job | the `docs` job runs every test that reads a file under `docs/` (`app/tests/gates/test_docs_job.py`) |
+| docs job | the `docs` job runs every test that reads a file under `docs/`, a gate that lists the tracked tree included (`app/tests/gates/test_docs_job.py`) |
 | CI budget | the longest chain of pull-request jobs' `timeout-minutes` is at most 5 |
 
 **Never raise a limit or loosen a check to get a change through; split, reduce or report.**
@@ -191,7 +196,7 @@ pass the runner's cores, since played one by one they ran past their timeouts. A
 | the introductions (`app/gotobeds_app/sim/branches/introduced.py`): over a steered play of the first days, each introduction comes before the first moment its control or mechanic is needed, and no state's only way forward is a greyed control | the check going red on a planted late introduction and on a state whose only way on is greyed (`app/tests/intro_contract/test_sim.py`), and in `sim-sweep` | the same, in the full sweep |
 | the shop (`app/gotobeds_app/sim/branches/shop.py`): a player who never opens the back room reaches The shop on the ending day, every invariant held | the check going red on a planted forced working, over a short run (`app/tests/sim_contract/test_shop.py`); the full run is about a second, over a pull request's per-test budget | every seed, beside the seeded players (`simulate`) |
 | band-keyed terms, names on Ebba's list, cases | all (`app/tests/branch_contract/`, `app/tests/sim_contract/`) | all |
-| every visit and case reached by a steered run (`check_reached`) | the check going red on a planted gated visit no run reaches and an unplaced one (`app/tests/branch_contract/test_reached.py`), and in `sim-sweep` over every steered run | by the full sweep |
+| every visit and case reached by a steered run, or a pool visit by the draw over seeds 1 to 50 (`check_reached`) | the check going red on a planted gated visit no run reaches and an unplaced one, and on a pool visit whose `when` never holds, one in no bag and one the draw starves (`app/tests/branch_contract/test_reached.py`), and in `sim-sweep` over every steered run | by the full sweep |
 | the ending reached keeping to its rule (`app/gotobeds_app/sim/story/endings.py`); the endings' scenes are walked by `app/tests/ending_contract/` | every step of seeds 1 to 3, to the morning after the ending day | every step of seeds 1 to 300 |
 | every scene that waits on an ending, its colouring, its door or its fiction, comes in a run steered to it (`app/gotobeds_app/sim/scenes/endings.py`), those no run reaches yet held in `app/gotobeds_app/sim/scenes/endings_held.json` | each ending reached by a route on file (`--floor`), printed as `per-scene: nightly`; the check going red on a planted scene no route brings (`app/tests/branch_contract/test_ending_scenes.py`) | every scene, as its own job (`python -m gotobeds_app.sim --endings`) |
 | Cobb's stage scenes and Wat's warning (`app/gotobeds_app/sim/scenes/assessor.py`), those no run reaches yet held in `app/gotobeds_app/sim/scenes/assessor_held.json` | every one in `sim-sweep`, and the check going red on a stage the schedule can't bring (`app/tests/branch_contract/test_assessor_reach.py`) | by the full sweep |
@@ -203,13 +208,20 @@ A new kind of condition or a new patron adds a class, and so one run per pull re
 class adds none.
 
 Every run reads out its estimated `minutes`: every command it plays priced by its kind (`beat_kind` in
-`app/gotobeds_app/sim/readout.py`), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
+`app/gotobeds_app/engine/beat.py`, the one classifier the `save.command` log line names too), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
 measures, in the same unit, a command: serve, make, hand-over, each kind of night working, renew, wait, a Next that saw
-a scene, let a visit go or closed a terms asking, trade, and every other command by its own kind. The prices are meant
-to come from real play ("Play time", below); until then each keeps what the readout charged before it priced by
-command, and a kind it never charged is 0. `--reach` prints, per policy and variant, the least, mean and most estimated hours of its runs
-beside `RUN_HOURS`, the 10 to 14 hours a run is expected to take (`decisions.md`), as `sim.hours`: a readout, never a
-failure.
+a scene, let a visit go or closed a terms asking, trade, and every other command by its own kind. Those prices are the model's, and `--reach` reads the 10 to 14 hour band on them (`hours_model`). Real play is
+measured apart, in `app/gotobeds_app/sim/story/measured.py`, never blended with them: the median gap before a command (with its
+quartiles and n) from the API's `save.command` log lines, which carry the command's kind, its `beat` and `seconds_since` and nothing
+about the player, gaps over `AWAY_SECONDS` dropped. A kind needs 5 commands to be priced there; a line from before `beat` was logged
+does not say a Next's kind (scene, let go, closes terms), so those stay unmeasured. **The sample is two players, mostly days 1 and 2,
+where cases are smallest, so measured minutes understate later play: read the band on `hours_model` until measured play
+covers more than the first week.** `--reach` prints that limit once as `sim.measured_sample`. Each `sim.hours` line carries
+`hours_model` and `hours_measured` side by side, the second over the measured kinds only with `unpriced_kinds` the kinds
+the runs applied that it leaves out. `sim.hours_kind` splits both by season and kind (a serve or let-go at an ordinary
+customer's counter is `customer_<kind>`), with the mean commands beside each and `source=model`, or `source=measured`
+with `n`, `median` and `iqr`; an unmeasured kind's `hours_measured` is `unpriced`. A `total` row per season adds each
+column (`app/gotobeds_app/sim/story/pacing.py`).
 
 Each seeded run and each policy run in the sweep (beside its `sim.run` or `sim.pace` line) reads out night work against
 open nights over every window of days in `app/gotobeds_app/sim/story/night_windows.json`, one `sim.night_window` line a
@@ -261,6 +273,37 @@ to 310 ms, and
 with them the slowest case's p95 is about 70 ms on the slowest node. Scaling the whole request by the CPU factor
 overstates the database's share, so these are upper bounds.
 
+Those figures ran against a local database, so they leave out the network: a request also waits once per database
+round trip. Round trips are counted at the socket by `app/tests/db/wire.py`, and a command's count is pinned by
+`app/tests/achievements_contract/test_keep_http.py`:
+
+| Request | Round trips (before 2026-12-03) | What they are |
+|---|---|---|
+| GET of the state | 3 (3) | the pool's check (`SHOW transaction_read_only`), the session, the load |
+| POST command, save holding a jar | 10 (12) | those 3; BEGIN, the lock (which reads the last command's time), the client's daily count of commands (`daily_tries`, the limit on commands below), the command's insert, the count and snapshot, COMMIT; the jars' insert, autocommitted |
+| POST command, no jar yet | 9 (9) | the same without the jars' insert, which is skipped when there is nothing to record |
+
+The per-round-trip cost from the database's far site is `app/gotobeds_app/db/unit.py`'s figure of about 11 ms, the
+repo's claim and never measured. At that figure a GET waits about 33 ms, and a command on a save holding a jar about
+110 ms (132 ms before), 99 ms without a jar. **The far site's commands do not meet the 100 ms bound:** 110 ms of
+waiting comes before any replay, which takes 6 to 11 ms with a snapshot on the desktop and more on the nodes.
+What remains is the ten round trips by name: the pool's check, kept on every checkout so a failover's read-only
+connection is never lent; the session lookup; the load; BEGIN; the lock; the daily count of commands; the command's
+insert; the count and snapshot; COMMIT; and the jars' insert. A client's first command of a UTC day pays one more, the
+trim of old daily counts.
+
+Real waits, from each site's api access lines (`http.request`, the `ms` field, status 200), over everything its Loki
+held on 2026-12-03, before this change:
+
+| Site | POST command: n, p50 / p95 / max | GET state: n, p50 / p95 / max |
+|---|---|---|
+| site-a | 97, 29 / 37 / 48 ms | 14, 12 / 36 / 41 ms |
+| site-b | none | none |
+
+At 8 to 12 round trips a command, site-a's p50 of 29 ms rules out 11 ms a round trip there: site-a is the database's
+near site, and real play has gone through it. site-b served no command or state request (7 POSTs in 7 days, none of
+them commands), so the far site's real wait is unmeasured.
+
 A save's log is capped at `MAX_COMMANDS` (`app/gotobeds_app/saves/interface.py`), 15000 commands, set between these
 figures, all measured 2026-12-03:
 
@@ -281,15 +324,45 @@ figures, all measured 2026-12-03:
 - **At the cap,** under the pod's memory limit on the same desktop: a GET of the state with no snapshot (the first
   request after a deploy, replaying the whole log) peaked at 87 MiB and took 1.5 to 1.9 s; with one, 69 MiB and
   22 ms. The idle api holds 68 MiB. A load reads only the commands after the snapshot, so the snapshot case does not
-  grow with the log. On the slowest nodes the whole-log case scales by the factors above, once per save per deploy.
+  grow with the log. On the slowest nodes the whole-log case scales by the factors above. It comes once per save per
+  deploy only when one build serves and reads come one at a time. While two builds serve (minutes per deploy, since the
+  sites roll independently) each build's read replaces the other's snapshot, so every read of a save served by both
+  replays the whole log, and right after any deploy that changes the package many saves' first reads arrive together.
+  What bounds both is a per-process limit on long loads, those with more than `PEEK` commands to fetch
+  (`app/gotobeds_app/saves/service.py`): each holds a permit of a gate sized to half the pool's connections
+  (`app/gotobeds_app/db/gate.py`) until its request ends, waits for one holding no connection, and answers 503
+  `save_unavailable` when none comes within the pool's checkout budget, so other requests always have the other half.
 
 Change the cap only by redoing this arithmetic, never by feel.
+
+The cap bounds one save, and nothing prunes saves (`decisions.md`, "The account is the browser"), so without a limit
+on commands one client could store rows as fast as the server takes them: about 241 a second from one client to one
+process on the desktop, which fills the 5 GiB Postgres volume (the cluster repo's
+`postgres-ha/pg-cluster.yaml`<!--external-->) in two to eight days. A client may send `COMMANDS_PER_CLIENT`
+(`app/gotobeds_app/accounts/interface.py`), 5,000, in one UTC day, counted under the same keyed hash as the account
+and code limits. The count is one row per client and day (`daily_tries`), bumped by one statement inside the append's
+own transaction, so a command pays one round trip for it and a refused one is rolled back uncounted; a client's first
+command of a day also deletes every count from before yesterday, so the table holds at most two days. Set against:
+
+- **Real play: 30 and 37.** The most commands any client sent in one UTC day in Loki's history, which holds lines from
+  2026-11-30: 30 on the busiest day across all clients, and 37 for the busiest single save in a day (measured
+  2026-12-03).
+- **The simulator's fastest whole game: 124.** The shortest log of seeds 1 to 300 of the random, diligent and obliging
+  players and of every policy variant, each played to the morning after the ending day with
+  `checked=False`: the random player, seed 228 (measured 2026-12-03). 5,000 is about 40 such games a day, and about
+  12 of the longest (403 by then).
+- **Storage: about 0.56 MiB a client a day.** A command row with its indexes is about 117 bytes, so a client held at
+  the limit every day would take about 25 years to fill an empty 5 GiB volume, and a hundred such clients about three
+  months. A client with many addresses is that many clients (an IPv6 /64 counts once); the rate makes filling the
+  volume slow and visible, not impossible.
+
+The limit moves with play: a change that makes a whole game take many more commands must check it against this again.
 
 ## Play time
 
 How long real play takes is measured from saves, not guessed: every command's row keeps when it was committed
 (`committed_at`), and `tools/play_minutes.py` turns one or more saves into minutes per command, by the kinds the
-simulator's readout prices (it replays each log through the readout's `beat_kind`). The gap before a command is
+simulator's readout prices (it replays each log through `engine.beat_kind`). The gap before a command is
 charged to it. A gap over `AWAY_SECONDS` (printed with the result) is time away from the game and
 is dropped, with each save's count and the minutes removed; a command with no earlier time, a save's first or one
 beside a row older than the column, is unmeasured. Each kind's mean is printed beside the readout constant that prices
@@ -298,6 +371,13 @@ it, so the simulator's prices ("Simulator") can be set from the owner's and test
 simulator's runs on the shipped content and stamps them from the seconds the running API measured between commands
 (`app/tests/tools/fixtures/capture_minutes.py` captures them), so a content change never leaves it stale. The runs are
 steered to the commands the readout prices (`app/tests/tools/fixtures/minutes_runs.py`), never left to a seed that happens to reach them.
+
+The figures in `sim/story/measured.py` come from the api's `save.command` log lines instead, and `tools/measure_play.py`
+reproduces them from a site's Loki (`kubectl -n loki port-forward svc/loki 3100`): from `app/`,
+`PYTHONPATH=. python ../tools/measure_play.py --loki http://127.0.0.1:3100 --from 2026-11-30 [--to 2026-12-04]`. It reads each
+line's `seconds_since`, drops gaps over the same `AWAY_SECONDS`, and prints the median, quartiles (inclusive method) and n per
+kind and `beat`, with the counts dropped and unmeasured. A line from before the log named a `beat` is grouped under its kind
+alone. It reads and prints only ids, kinds and seconds.
 
 ## Tracing a playthrough
 
@@ -329,8 +409,9 @@ reads a session a live harness played, with Loki's answer to the reader's query
 - **Measured smooth on a big screen before a page change ships**: frame rate at 3840×2160, pixel ratio 2.
 - **Logs** are logfmt to stdout through one setup every entry point uses: each run's start, finish, counts and
   failures; ids and counts, never player text or secrets. Anything stored outside stdout has a retention limit its
-  writer enforces. Each committed command writes `save.command`: the save, its position, its kind and the seconds since
-  the save's previous command (left out when that one's time is unknown), never its payload. The same time is kept on
+  writer enforces. Each committed command writes `save.command`: the save, its position, its kind, its `beat` (what
+  `engine.beat_kind` says the command advanced: a scene, a let-go, a closing terms; a lookup on the command, no query)
+  and the seconds since the save's previous command (left out when that one's time is unknown), never its payload. The same time is kept on
   the command's row, for as long as the save, since measuring play needs whole saves and log retention drops them.
   The page's playthrough reports are `page.event` lines the api writes, never stored ("Tracing a playthrough").
 

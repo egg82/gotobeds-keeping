@@ -7,11 +7,20 @@ import type { Item } from './talk';
 /** What the shop says when the api cannot be reached: the calm closed state, not a refusal. */
 export const DOWN_LINE = 'The shop is closed for now.';
 
+/** What the shop says when this game's log no longer replays under the current rules (`save_refused`): a defect on
+ * our side; the save is kept whole, and nothing new is started in its place. */
+export const REFUSED_LINE = "This game can't be opened just now. Nothing in it is lost.";
+
+/** What the shop says when this client has sent the most commands a day allows: nothing was written, and play goes on
+ * at midnight UTC, when the count starts again. No player at play's pace reaches it, so it names no time. */
+export const FULL_DAY_LINE = "The shop can't take any more today. Your game is saved. Come back tomorrow.";
+
 export type Step =
   /** The counter changed: draw `counter`, reading `replies` before its own lines. `passed` is the days a wait or a chapter
    * skip went through, and `passing` the shop's own lines that came with them, shown on the turning pages, not as replies. */
   | { kind: 'moved'; counter: Counter; replies: Item[]; passed: DayView[]; passing: LineView[] }
-  /** Nothing changed: keep what is drawn. A refusal has no `message` (the control that sent it shakes); only `DOWN_LINE` does. */
+  /** Nothing changed: keep what is drawn. A refusal by the rules has no `message` (the control that sent it shakes);
+   * `DOWN_LINE` and `FULL_DAY_LINE` are the only messages. */
   | { kind: 'held'; message: string | null };
 
 /** The people a reply may be drawn with: whoever was at the counter, and, for a villager's line, whoever waits on the
@@ -47,6 +56,8 @@ export async function settle(current: Counter, outcome: Outcome, fetcher: typeof
       return reload(current, fetcher);
     case 'refused':
       return { kind: 'held', message: null };
+    case 'limited':
+      return { kind: 'held', message: FULL_DAY_LINE };
     case 'down':
       return { kind: 'held', message: DOWN_LINE };
   }

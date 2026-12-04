@@ -4,8 +4,8 @@ past them, so no number is given twice. The accounts are held first, so a save m
 
 from alembic import op
 
-revision = "0008"
-down_revision = "0007"
+revision = "0009"
+down_revision = "0008"
 
 
 def upgrade() -> None:

@@ -1,16 +1,20 @@
 """Every error the API answers is JSON `{"error": "<code>"}`. The services raise their own errors (saves.interface,
 accounts.interface); this maps each to its status and code, so a route never repeats the mapping."""
 
+from http import HTTPStatus
+from collections.abc import Mapping
 from typing import Any
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
+from starlette.exceptions import HTTPException
 
 from ..accounts.interface import AccountsUnavailable, BadCode, JoinRefused, RateLimited
 from ..engine import Refused
 from ..saves.interface import LogFull, NotFound, Stale, TooManySaves, Unavailable
+from .save_views import LogRefused
 
 RETRY_AFTER_S = 5
 
@@ -19,10 +23,16 @@ class ErrorBody(BaseModel):
     error: str
 
 
+RETRY_AFTER = {"Retry-After": {"description": "Whole seconds until the same call is no longer refused for this limit.",
+                                "schema": {"type": "integer", "minimum": 1}}}
 RATE_LIMITED: dict[int | str, dict[str, Any]] = {
-    429: {"model": ErrorBody, "description": "A limit on this client is reached (accounts/interface.py).",
-          "headers": {"Retry-After": {"description": "Whole seconds until the same call is no longer refused for this limit.",
-                                      "schema": {"type": "integer", "minimum": 1}}}}}
+    429: {"model": ErrorBody, "description": "A limit on this client is reached (accounts/interface.py).", "headers": RETRY_AFTER}}
+COMMANDS_LIMITED: dict[int | str, dict[str, Any]] = {
+    429: {"model": ErrorBody, "headers": RETRY_AFTER,
+          "description": "`too_many_commands`: this client has sent COMMANDS_PER_CLIENT commands this UTC day "
+                         "(accounts/interface.py); nothing was written."}}
+LIMIT_CODES = {"command": "too_many_commands"}
+"""The error code of each limit with its own; every other limit answers `rate_limited`."""
 
 
 class ApiError(Exception):
@@ -32,7 +42,7 @@ class ApiError(Exception):
         self.code = code
 
 
-def body(status: int, code: str, headers: dict[str, str] | None = None) -> JSONResponse:
+def body(status: int, code: str, headers: Mapping[str, str] | None = None) -> JSONResponse:
     return JSONResponse({"error": code}, status_code=status, headers=headers)
 
 
@@ -64,11 +74,15 @@ def install(app: FastAPI) -> None:
 
     @app.exception_handler(RateLimited)
     def rate_limited(request: Request, ex: RateLimited) -> JSONResponse:
-        return body(429, "rate_limited", {"Retry-After": str(ex.retry_after_s)})
+        return body(429, LIMIT_CODES.get(ex.scope, "rate_limited"), {"Retry-After": str(ex.retry_after_s)})
 
     @app.exception_handler(Unavailable)
     def unavailable(request: Request, ex: Unavailable) -> JSONResponse:
         return _unavailable()
+
+    @app.exception_handler(LogRefused)
+    def log_refused(request: Request, ex: LogRefused) -> JSONResponse:
+        return body(503, "save_refused")
 
     @app.exception_handler(AccountsUnavailable)
     def accounts_unavailable(request: Request, ex: AccountsUnavailable) -> JSONResponse:
@@ -89,3 +103,11 @@ def install(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     def invalid(request: Request, ex: RequestValidationError) -> JSONResponse:
         return body(422, "bad_request")
+
+    @app.exception_handler(HTTPException)
+    def framework(request: Request, ex: HTTPException) -> JSONResponse:
+        """The framework's own: an unknown path (404 `not_found`), a method no route takes (405 `method_not_allowed`), and
+        FastAPI's 400 for a body the JSON parser refuses past its syntax check, which is invalid JSON like any other."""
+        if ex.status_code == 400:
+            return body(422, "bad_request")
+        return body(ex.status_code, HTTPStatus(ex.status_code).phrase.lower().replace(" ", "_"), ex.headers)

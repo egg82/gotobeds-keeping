@@ -1,23 +1,23 @@
-"""Captures the API's real Assessor views for the page's tests: python client/test/assessor/fixtures/capture.py, from
-app/. No play reaches his later stages in the shipped content yet, so each state is the shipped world's state with
-keepings recorded on chosen nights, and each file is `assessor_view` (or `counter_view`) as the API serialises it.
+"""Captures the API's real Assessor views for the page's tests: python client/test/assessor/fixtures/capture.py <test
+dir>, from app/, into <test dir>/assessor/fixtures. No play reaches his later stages in the shipped content yet, so each
+state is the shipped world's state with keepings recorded on chosen nights, and each file is `assessor_view` (or `counter_view`) as the API serialises it.
 Run again after the contract changes."""
 import json
 import sys
 from dataclasses import replace
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent
+SEED = 1
 
 
-def main() -> None:
+def main(out: Path) -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
     from gotobeds_app import engine
     from gotobeds_app.api.views.assessor import assessor_view
     from gotobeds_app.content import load_content
 
     world = load_content().world()
-    start = engine.State(seed=1, day=1, slot=engine.Slot.MORNING, hours_left=4, turn=0)
+    start = engine.State(seed=SEED, day=1, slot=engine.Slot.MORNING, hours_left=4, turn=0)
     three = replace(start, workings=tuple((d, "keeping") for d in (8, 15, 22)))
     states = {
         # Friday after the seal: sealed till Tuesday, the book away, next Thursday hanging on Saturday's chalk.
@@ -32,9 +32,9 @@ def main() -> None:
     for name, state in states.items():
         view = assessor_view(state, world)
         assert view is not None
-        (OUT / f"{name}.json").write_text(json.dumps(view.model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n")
+        (out / "assessor" / "fixtures" / f"{name}.json").write_text(json.dumps(view.model_dump(mode="json"), indent=1, ensure_ascii=False) + "\n")
         print("wrote", name)
 
 
 if __name__ == "__main__":
-    main()
+    main(Path(sys.argv[1]))
