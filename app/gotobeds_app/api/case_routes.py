@@ -5,7 +5,9 @@ bottles call."""
 from fastapi import APIRouter
 from pydantic import BaseModel
 
+from .. import engine
 from ..saves.interface import NotFound
+from ..services import Services
 from .errors import ErrorBody
 from .routing.replay import ReplayRoute
 from .views.bottle import BottleView, bottle_view
@@ -157,3 +159,19 @@ class UnthreadingView(BaseModel):
     done: str
     """The line the guided First ends on; empty when not guided."""
 
+
+def unthreading_view(svc: Services, case_id: str, state: engine.State) -> UnthreadingView | None:
+    """A releasing case opened on its keeping as `state`'s wall holds it: the save now, or before a releasing whose
+    walk-through a place keeps open. None for a case that is not shipped or a keeping not on the wall."""
+    if case_id not in svc.unthreads:
+        return None
+    table = svc.unthread_table(case_id, state.wall)
+    if table is None:
+        return None
+    return UnthreadingView(
+        id=table.id, frees=list(table.frees), settled=list(table.settled), hours=table.hours, done=table.done,
+        gone=list(table.gone), inert=list(table.inert),
+        charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
+        subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
+        guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,
+                        why=s.why) for s in table.steps])
