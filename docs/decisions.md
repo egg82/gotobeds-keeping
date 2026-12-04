@@ -2532,7 +2532,12 @@ back room fades the full mix to the thinned one in step, quiets the weather, bri
 the back room's door; coming back out is quiet. Opening the counter from the title ends the causeway's tune within 0.4 s, so none
 of it plays under the shop's own music. The place is a field each page state gives (`hearing()`), and the weather is
 the calendar's id on the day, never a roll or the wall clock. Nothing is timed and no server state changes: the fades
-are presentation, and the only thing kept is the player's Sound and Volume choice, per browser with the other prefs.
+are presentation, and the only thing kept is the player's Sound choice and volume sliders, per browser with the other prefs.
+Volume is four sliders: music, the room (rain, wind, the clock) and effects (the door bell, the gust), each under an
+overall one that scales all three, so a sound plays at its level times its kind times the overall and an effect is never
+louder than the overall allows. Each sound's kind is a field in `mix.ts`, never its file name. A slider's 0 is gain 0,
+silence, never a quietest step. The old quiet, medium and loud read as overall positions 60, 80 and 100, which are the
+-14, -7 and 0 dB they were, so nobody's sound moves; the three kinds start at full (design ruling on #549).
 Sound is on by default and begins with the player's first tap or key, since browsers hold audio until then; there is
 no autoplay and no prompt to enable it (design ruling on #113).
 

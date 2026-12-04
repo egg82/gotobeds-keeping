@@ -25,10 +25,10 @@ export const DEVICE = {
 } as const;
 
 export const SETTINGS = {
-  heading: 'Settings', credits: 'Credits', size: 'Text size', font: 'Font', motion: 'Motion', sound: 'Sound', volume: 'Volume',
+  heading: 'Settings', credits: 'Credits', size: 'Text size', font: 'Font', motion: 'Motion', sound: 'Sound',
+  volume: 'Overall volume', music: 'Music', room: 'Room sounds', effects: 'Effects',
   introduce: 'Introduce the shop',
   normal: 'Normal', large: 'Large', larger: 'Larger', pixel: 'Pixel', plain: 'Plain', on: 'On', off: 'Off',
-  quiet: 'Quiet', medium: 'Medium', loud: 'Loud',
 } as const;
 
 /** The live sample in settings: a real line from the counter, so a size is judged on what is read in play. */

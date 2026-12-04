@@ -1,9 +1,10 @@
-// The page's sound through Web Audio: one master gain (the Settings volume) and a gain per loop over buffers fetched
+// The page's sound through Web Audio: a master gain (the overall volume), a gain per kind of sound under it (music, the
+// room, effects) and a gain per loop under its kind, over buffers fetched
 // from the assets volume the first time each is wanted. Buffers, not media elements, because the music's full and
 // thinned mixes must stay sample-locked to fade across, and a buffer loops without a gap. Each loop plays the region
 // the cut set's manifest names (tools/assets/audio.py says why the files are padded). Without the volume a fetch
 // fails and that loop stays silent, as a missing sprite leaves an empty box.
-import { FADE_S, gainOf, LOOPS, type Loop, type OneShot } from './mix';
+import { FADE_S, gainOf, KIND, KINDS, LOOPS, type Kind, type Loop, type OneShot } from './mix';
 
 export type FetchBytes = (url: string) => Promise<ArrayBuffer | null>;
 
@@ -57,6 +58,7 @@ const LATER: Later = (fn, seconds) => { setTimeout(fn, seconds * 1000); };
 export class Mixer {
   private readonly master: GainNode;
   private readonly epoch: number;
+  private readonly kinds = new Map<Kind, GainNode>();
   private readonly gains = new Map<Loop, GainNode>();
   private readonly targets = new Map<Loop, number>();
   private readonly buffers = new Map<string, Promise<AudioBuffer | null>>();
@@ -75,16 +77,24 @@ export class Mixer {
         return loopPoints(null);
       }
     });
+    for (const kind of KINDS) {
+      const bus = ctx.createGain();
+      bus.connect(this.master);
+      this.kinds.set(kind, bus);
+    }
     for (const loop of LOOPS) {
       const gain = ctx.createGain();
       gain.gain.value = 0;
-      gain.connect(this.master);
+      gain.connect(this.kinds.get(KIND[loop])!);
       this.gains.set(loop, gain);
     }
   }
 
-  volume(db: number): void {
-    ramp(this.master.gain, gainOf(db), this.ctx.currentTime, 0.2);
+  /** The overall gain and each kind's (linear, 0 is silent), moved over a fifth of a second so a slider makes no clicks. */
+  volume(overall: number, kinds: Record<Kind, number>): void {
+    const now = this.ctx.currentTime;
+    ramp(this.master.gain, overall, now, 0.2);
+    for (const kind of KINDS) ramp(this.kinds.get(kind)!.gain, kinds[kind], now, 0.2);
   }
 
   /** The loops decoded or being decoded now: only the current place's, plus any still fading out of the last one. */
@@ -114,7 +124,7 @@ export class Mixer {
     if (buffer === null) return;
     const gain = this.ctx.createGain();
     gain.gain.value = gainOf(db);
-    gain.connect(this.master);
+    gain.connect(this.kinds.get(KIND[sound])!);
     const source = this.ctx.createBufferSource();
     source.buffer = buffer;
     source.connect(gain);
