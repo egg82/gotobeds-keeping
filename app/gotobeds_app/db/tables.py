@@ -39,7 +39,7 @@ saves = Table(
     Column("updated_at", DateTime(timezone=True), nullable=False),
     Column("commands", Integer, nullable=False),
     Column("release", Integer, nullable=False),
-    Column("number", Integer, nullable=True),
+    Column("number", Integer, nullable=False),
     Index("saves_account_id_created_at", "account_id", "created_at", "id"),
     Index("saves_account_id_number", "account_id", "number", unique=True),
 )

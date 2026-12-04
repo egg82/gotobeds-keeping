@@ -23,8 +23,7 @@ class SaveRecord:
     updated_at: datetime
     commands: int
     release: int
-    number: int | None
-    """None only for a save a build older than the numbers wrote; `number_unnumbered` gives it one."""
+    number: int
 
 
 @dataclass(frozen=True)
@@ -68,33 +67,37 @@ def insert_save(conn: Connection, account_id: int, seed: int, now: datetime, rel
     return _record(row)
 
 
-def number_unnumbered(conn: Connection, account_id: int) -> None:
-    """Numbers, oldest first, the account's saves that have none; hold the account's row first."""
-    ids = conn.execute(select(saves.c.id).where(saves.c.account_id == account_id, saves.c.number.is_(None))
-                       .order_by(saves.c.created_at, saves.c.id)).scalars().all()
-    number_into(conn, [int(i) for i in ids], account_id)
-
-
 def ids_of_account(conn: Connection, account_id: int) -> list[int]:
-    """The account's save ids in number order, unnumbered ones last."""
-    found = conn.execute(select(saves.c.id).where(saves.c.account_id == account_id)
-                         .order_by(saves.c.number.nulls_last(), saves.c.created_at, saves.c.id))
+    """The account's save ids in number order."""
+    found = conn.execute(select(saves.c.id).where(saves.c.account_id == account_id).order_by(saves.c.number))
     return [int(i) for i in found.scalars()]
 
 
 def number_into(conn: Connection, save_ids: list[int], account_id: int) -> None:
-    """Each save, in order, becomes the account's with the account's next number, so no save is ever without one; hold
-    that account's row first."""
+    """Each save, in order, becomes the account's with the account's next number; hold that account's row first."""
     for save_id in save_ids:
         conn.execute(update(saves).where(saves.c.id == save_id)
                      .values(account_id=account_id, number=account_rows.take_number(conn, account_id)))
 
 
 def of_account(conn: Connection, account_id: int) -> list[SaveRecord]:
-    """The account's saves in number order, unnumbered ones last."""
-    found = conn.execute(select(*saves.c).where(saves.c.account_id == account_id)
-                         .order_by(saves.c.number.nulls_last(), saves.c.created_at, saves.c.id))
+    """The account's saves in number order."""
+    found = conn.execute(select(*saves.c).where(saves.c.account_id == account_id).order_by(saves.c.number))
     return [_record(r) for r in found]
+
+
+@dataclass(frozen=True)
+class Listed:
+    account_id: int
+    save_id: int
+    commands: int
+    release: int
+
+
+def every(conn: Connection) -> list[Listed]:
+    """Every save of every account, in id order."""
+    found = conn.execute(select(saves.c.account_id, saves.c.id, saves.c.commands, saves.c.release).order_by(saves.c.id))
+    return [Listed(r.account_id, r.id, r.commands, r.release) for r in found]
 
 
 def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | None,

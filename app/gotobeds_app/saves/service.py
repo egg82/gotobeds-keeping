@@ -7,10 +7,10 @@ so it gives up on any database error rather than fail the read."""
 
 import logging
 import secrets
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 
 import psycopg
-from sqlalchemy import Connection, Engine, text
+from sqlalchemy import Engine, text
 from sqlalchemy.exc import DBAPIError
 
 from .. import logs
@@ -33,7 +33,6 @@ whole log after a deploy, or while two builds take turns with the snapshot) is l
 
 
 def _info(record: rows.SaveRecord) -> Info:
-    assert record.number is not None
     return Info(save_id=record.id, number=record.number, created_at=record.created_at, updated_at=record.updated_at,
                 commands=record.commands)
 
@@ -63,22 +62,9 @@ class PgSaves:
         logs.info(log, "save.created", account=account_id, save=record.id)
         return _info(record)
 
-    def _numbered[T](self, account_id: int, read: Callable[[Connection], T], whole: Callable[[T], bool]) -> T:
-        """`read`'s answer once every save in it has a number. A save a build older than the numbers wrote has none:
-        the first reader to meet one numbers the account's, under its lock, and reads again."""
-        with failover.translating(_unavailable), unit.read(self._engine) as conn:
-            found = read(conn)
-        if whole(found):
-            return found
-        with failover.translating(_unavailable), unit.begin(self._engine) as conn:
-            account_rows.lock_accounts(conn, {account_id})
-            rows.number_unnumbered(conn, account_id)
-            return read(conn)
-
     def list(self, account_id: int) -> list[Info]:
-        found = self._numbered(account_id, lambda c: rows.of_account(c, account_id),
-                               lambda rs: all(r.number is not None for r in rs))
-        return [_info(r) for r in found]
+        with failover.translating(_unavailable), unit.read(self._engine) as conn:
+            return [_info(r) for r in rows.of_account(conn, account_id)]
 
     def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
         record, commands, snap = self._read(account_id, save_id, None if whole else self._rules)
@@ -105,8 +91,8 @@ class PgSaves:
         return self._fetch(account_id, save_id, rules, None)
 
     def _fetch(self, account_id: int, save_id: int, rules: str | None, limit: int | None) -> rows.Loaded:
-        found = self._numbered(account_id, lambda c: rows.with_commands(c, account_id, save_id, rules, limit),
-                               lambda f: f is None or f[0].number is not None)
+        with failover.translating(_unavailable), unit.read(self._engine) as conn:
+            found = rows.with_commands(conn, account_id, save_id, rules, limit)
         if found is None:
             raise NotFound()
         return found
@@ -119,9 +105,6 @@ class PgSaves:
             locked = rows.lock(conn, account_id, save_id)
             if locked is None:
                 raise NotFound()
-            if locked.record.number is None:
-                rows.number_unnumbered(conn, account_id)
-                locked = rows.lock(conn, account_id, save_id) or locked
             held = locked.record
             if held.release > self._release:
                 raise Unavailable("newer_build")

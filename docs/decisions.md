@@ -615,6 +615,9 @@ with a guided First plays its surface whatever the count, since that is where th
 are unchanged: every case still passes the solver from every start, so a case that later gains a second answer is
 already a sound puzzle.
 
+Maud's releases served in turn have one winning set by construction (#518 search), so they play as one tap; unthreading
+stays the rarest working, as the design doc ranks it (design session, 2026-12-03, #518).
+
 Only the owner raises a
 ceiling, after playtest, never to fit one case.
 
@@ -1415,10 +1418,11 @@ Nights are the scarce thing; each working's price lands where the player can't i
   a countdown would turn the cost into a meter to spend down (design ruling on #315). The server decides when the room
   is said. Both figures come from the price rule in the engine, and the simulator holds them to what paying, and the
   workings after it, then spend.
-- **Sleep** (a releasing): it costs the next morning; the shopkeeper sleeps through the counter slot. Staying up
-  works the same way: a sleepless night buys an extra night of work, priced in that sleep and stated before the
-  player commits ("Stay up: costs a night's sleep"), so it's a trade the player sees coming (owner, 2026-11-30). A stay-up is offered at night, once a night, buying a
-  night slot's 6 hours, and excludes a releasing in both orders: a night spends at most one morning, or one slept-through
+- **Sleep** (a releasing or a stay-up): a releasing or a stay-up spends sleep, stated before the player commits, and it
+  colours the ending as years and memories do. When the next morning is a played day, the shopkeeper also sleeps through
+  its counter. A skipped morning costs no more than the spend. A stay-up ("Stay up: costs a night's sleep", owner,
+  2026-11-30) is a sleepless night buying an extra night of work; it is offered at night, once a night, buying a night
+  slot's 6 hours, and excludes a releasing in both orders: a night spends at most one morning, or one slept-through
   morning would pay twice. The morning then passes as a releasing's does.
 - **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
@@ -1457,9 +1461,8 @@ First and stays a threading. Four days because the bible's "within days" is shor
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play. Mother Sedge's three
 rings hang slack for one night each (`slack` in `rings.json`): they are renewed in one tap with nothing to make, so
 their one night needs no cart day. A stay-up is deliberately left as the way out of their crowded night: a night bought
-with the next morning's sleep, the counter slot slept through, stated before the player commits. Day 47 is played for
-that reason, with its ordinary morning, so the morning a stay-up on night 46 costs holds customers (design ruling on
-#166).
+with sleep, stated before the player commits. Day 47 is not a played day, so a stay-up on night 46 costs the sleep and
+no counter; a skipped morning costs no more than the spend.
 
 The bible has Wat's second ask bring more keepings than the nights allow: of Mother Sedge's three rings, one falls due
 in 2 days and the other two on the same night in 6 (owner, 2026-12-03). That is the ferryman's on day 42 and the
@@ -1934,8 +1937,8 @@ coming back for it once it is made. Then she goes. A reply's `promised` is a lis
 
 ## A releasing is paid in the morning it sleeps through
 
-A releasing (unthreading a keeping) takes the whole night, like a threading, and costs the next morning: the
-shopkeeper sleeps through the counter slot. That is fine only because it is foreseen (owner, 2026-12-01): the unthread's
+A releasing (unthreading a keeping) takes the whole night, like a threading, and spends sleep: when the next morning
+is a played day, the shopkeeper sleeps through its counter slot. That is fine only because it is foreseen (owner, 2026-12-01): the unthread's
 commit preview says so in those words, "You'll sleep through tomorrow morning", and names who that morning would have
 brought. A slept-through morning is shut the way a slot the calendar closes is, and every check of whether a slot is
 open asks both (`slots.is_shut`): it has no hours, it passes on its own, and its visitors come in the afternoon
