@@ -1,13 +1,18 @@
 """`migrate` against a real Postgres: idempotent, safe for two pods at once, and untouched when ahead."""
+import importlib.util
+import json
 import shutil
 import threading
 from pathlib import Path
 
 import psycopg
 import pytest
+from psycopg.types.json import Jsonb
 from tests import pg
 from gotobeds_app.db import migrate as migrate_module
 from gotobeds_app.db.migrate import migrate
+
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def _tables(url: str) -> set[str]:
@@ -24,7 +29,7 @@ def test_migrate_builds_the_schema_and_runs_again_harmlessly(impl_url: str):
 
 def test_two_pods_migrating_at_once_take_turns(impl_url: str):
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE IF EXISTS daily_tries, save_places; DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE IF EXISTS daily_tries, save_places, save_checkpoints; DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     errors: list[BaseException] = []
 
     def run() -> None:
@@ -68,7 +73,7 @@ def test_the_save_numbers_migration_numbers_existing_saves_in_creation_order_and
         if later.name >= "0003":   # 0003 and every revision built on it
             later.unlink()
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE IF EXISTS daily_tries, save_places; DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE IF EXISTS daily_tries, save_places, save_checkpoints; DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     migrate(impl_url, scripts=before)
     with psycopg.connect(impl_url, autocommit=True) as conn:
         conn.execute("INSERT INTO accounts (created_at) VALUES (now()), (now()), (now())")
@@ -93,7 +98,7 @@ def test_saves_left_without_a_number_are_numbered_as_the_app_numbered_them_and_t
         if later.name >= "0009":
             later.unlink()
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE IF EXISTS save_places; DROP TABLE daily_tries, achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE IF EXISTS save_places, save_checkpoints; DROP TABLE daily_tries, achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     migrate(impl_url, scripts=before)
     with psycopg.connect(impl_url, autocommit=True) as conn:
         conn.execute("INSERT INTO accounts (created_at, next_save_number) VALUES (now(), 5), (now(), 1), (now(), 4)")
@@ -112,3 +117,44 @@ def test_saves_left_without_a_number_are_numbered_as_the_app_numbered_them_and_t
     with psycopg.connect(impl_url) as conn, pytest.raises(psycopg.errors.NotNullViolation):
         conn.execute("INSERT INTO saves (account_id, seed, created_at, updated_at, commands, release) "
                      "VALUES (%s, 1, now(), now(), 0, 1)", (a,))   # what a build older than 0003 writes
+
+
+def _golden_state() -> dict[str, object]:
+    return json.loads(next((ROOT / "tests" / "checkpoint_contract" / "golden" / "1").glob("*.json")).read_text())
+
+
+def test_the_checkpoints_migration_takes_format_1_snapshots_at_the_logs_end_and_no_others(impl_url: str, tmp_path: Path):
+    before = tmp_path / "alembic"
+    shutil.copytree(migrate_module.SCRIPTS, before, ignore=shutil.ignore_patterns("__pycache__"))
+    for later in before.glob("versions/*.py"):
+        if later.name >= "0011":
+            later.unlink()
+    with psycopg.connect(impl_url, autocommit=True) as conn:
+        conn.execute("DROP TABLE save_places, save_checkpoints, daily_tries, achievements, tries, save_snapshots, "
+                     "save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+    migrate(impl_url, scripts=before)
+    state = _golden_state()
+    older = {k: v for k, v in state.items() if k != "met"}
+    with psycopg.connect(impl_url, autocommit=True) as conn:
+        account = conn.execute("INSERT INTO accounts (created_at) VALUES (now()) RETURNING id").fetchone()
+        assert account is not None
+        ids: list[int] = []
+        for number, (commands, position, held) in enumerate(((3, 3, state), (3, 3, older), (4, 3, state)), start=1):
+            made = conn.execute("INSERT INTO saves (account_id, seed, created_at, updated_at, commands, release, number) "
+                                "VALUES (%s, 1, now(), now(), %s, 7, %s) RETURNING id", (account[0], commands, number)).fetchone()
+            assert made is not None
+            ids.append(made[0])
+            conn.execute("INSERT INTO save_snapshots VALUES (%s, %s, 'old rules', %s)", (made[0], position, Jsonb(held)))
+    migrate(impl_url)
+    with psycopg.connect(impl_url) as conn:
+        found = conn.execute("SELECT save_id, position, format, rules, release, state = %s FROM save_checkpoints",
+                             (Jsonb(state),)).fetchall()
+    assert found == [(ids[0], 3, 1, "old rules", 7, True)]
+
+
+def test_the_checkpoints_migration_names_format_1s_fields():
+    spec = importlib.util.spec_from_file_location("m0011", migrate_module.SCRIPTS / "versions" / "0011_save_checkpoints.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    assert sorted(module.FORMAT_1_FIELDS) == sorted(_golden_state())

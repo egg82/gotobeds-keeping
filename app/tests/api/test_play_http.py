@@ -89,7 +89,7 @@ def test_a_stored_log_the_rules_refuse_is_a_defect_not_a_refusal():
     stored = Stored(info=Info(save_id=1, number=1, created_at=at, updated_at=at, commands=1), seed=1,
                     tail=(Command("wait", {"hours": 99}),))
     with pytest.raises(RuntimeError) as defect:
-        replayed(stored, engine.World(load_calendar()), lambda: stored)
+        replayed(stored, engine.World(load_calendar()), lambda reason: stored)
     assert isinstance(defect.value.__cause__, engine.Refused)
 
 
@@ -99,20 +99,23 @@ def _snapshot_sql(db_url: str, sql: LiteralString, **params: object) -> list[tup
         return [tuple(r) for r in found.fetchall()] if found.description else []
 
 
-def test_each_command_leaves_the_state_it_reached_as_the_saves_snapshot_and_the_state_is_read_from_it(
+def test_each_command_leaves_the_state_it_reached_as_the_saves_checkpoint_and_every_build_reads_the_state_from_it(
         make_client: Maker, db_url: str):
     client, save_id = start(make_client)
     url = f"/api/saves/{save_id}/commands"
     client.post(url, headers=W, json={"after": 0, "kind": "wait", "payload": {"hours": 1}})
     client.post(url, headers=W, json={"after": 1, "kind": "end_slot", "payload": {}})
     true = client.get(f"/api/saves/{save_id}/state").json()
-    [(position, rules, state)] = _snapshot_sql(db_url, "SELECT position, rules, state FROM save_snapshots")
-    assert (position, rules) == (2, rules_digest())
+    [(position, fmt, rules, release, state)] = _snapshot_sql(
+        db_url, "SELECT position, format, rules, release, state FROM save_checkpoints")
+    assert (position, fmt, rules, release) == (2, engine.FORMAT, rules_digest(), 1)
     assert (state["day"], state["slot"], state["hours_left"]) == (true["day"], true["slot"], true["hours_left"])
     planted = json.dumps(state | {"hours_left": 1})
-    _snapshot_sql(db_url, "UPDATE save_snapshots SET state = %(s)s::jsonb", s=planted)
+    _snapshot_sql(db_url, "UPDATE save_checkpoints SET state = %(s)s::jsonb", s=planted)
     assert client.get(f"/api/saves/{save_id}/state").json()["hours_left"] == 1
-    _snapshot_sql(db_url, "UPDATE save_snapshots SET rules = 'another build'")
+    _snapshot_sql(db_url, "UPDATE save_checkpoints SET rules = 'another build'")
+    assert client.get(f"/api/saves/{save_id}/state").json()["hours_left"] == 1
+    _snapshot_sql(db_url, "UPDATE save_checkpoints SET format = %(f)s", f=engine.FORMAT + 1)
     assert client.get(f"/api/saves/{save_id}/state").json() == true
 
 
@@ -126,7 +129,7 @@ def test_a_snapshot_and_the_log_after_it_replay_to_what_the_whole_log_gives():
     for n in range(len(log) + 1):
         snapshot = Snapshot(n, engine.state_to_wire(engine.replay(7, log[:n], world)))
         stored = Stored(info=info, seed=7, tail=wire[n:], snapshot=snapshot)
-        assert replayed(stored, world, lambda: stored)[1] == whole
+        assert replayed(stored, world, lambda reason: stored)[1] == whole
 
 
 def test_a_save_at_its_cap_refuses_a_command_as_a_422_and_its_log_is_left_alone(make_client: Maker, db_url: str):

@@ -61,7 +61,7 @@ def test_a_command_written_before_the_column_reads_null_and_the_next_gap_is_left
         if later.name >= "0007":
             later.unlink()
     with psycopg.connect(impl_url, autocommit=True) as conn:
-        conn.execute("DROP TABLE IF EXISTS daily_tries, save_places; DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
+        conn.execute("DROP TABLE IF EXISTS daily_tries, save_places, save_checkpoints; DROP TABLE achievements, tries, save_snapshots, save_commands, saves, transfer_codes, sessions, accounts, alembic_version")
     migrate(impl_url, scripts=before)
     with psycopg.connect(impl_url, autocommit=True) as conn:
         account = conn.execute("INSERT INTO accounts (created_at) VALUES (now()) RETURNING id").fetchone()

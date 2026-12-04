@@ -80,6 +80,16 @@ save_snapshots = Table(
     Column("state", JSONB, nullable=False),
 )
 
+save_checkpoints = Table(
+    "save_checkpoints", metadata,
+    Column("save_id", BigInteger, ForeignKey("saves.id", ondelete="CASCADE"), primary_key=True),
+    Column("position", Integer, nullable=False),
+    Column("format", Integer, nullable=False),
+    Column("rules", Text, nullable=False),
+    Column("release", Integer, nullable=False),
+    Column("state", JSONB, nullable=False),
+)
+
 save_places = Table(
     "save_places", metadata,
     Column("save_id", BigInteger, ForeignKey("saves.id", ondelete="CASCADE"), primary_key=True),

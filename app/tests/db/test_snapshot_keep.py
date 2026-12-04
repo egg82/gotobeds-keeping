@@ -28,11 +28,14 @@ def database(impl_url: str) -> Generator[Database]:
 
 
 def _save(database: Database, clock: Stepped, rules: str = "old", snapshot: bool = True) -> tuple[int, int]:
-    """A save of LOG that build 1 wrote under `rules`, with its snapshot at the log's end unless told otherwise."""
+    """A save of LOG that build 1 wrote under `rules` with no checkpoint, and with the snapshot a read under `rules` left
+    at the log's end unless told otherwise."""
     account = PgAccounts(database.engine, clock).create().account_id
     saves = PgSaves(database.engine, clock, 1, rules)
     save_id = saves.create(account).save_id
-    saves.append(account, save_id, 0, LOG, snapshot={"by": rules} if snapshot else None)
+    saves.append(account, save_id, 0, LOG)
+    if snapshot:
+        saves.keep(account, save_id, Snapshot(3, {"by": rules}))
     return account, save_id
 
 

@@ -57,11 +57,16 @@ class Info:
 
 @dataclass(frozen=True)
 class Snapshot:
-    """The state the log's first `position` commands give, in the engine's stored form: a cache beside the log, made
-    under this build's rules, so replay may start from it and play only the commands after."""
+    """The state the log's first `position` commands give, in the engine's stored form, which replay may start from to
+    play only the commands after. Either the save's snapshot, a cache made under this build's rules by a read that
+    replayed, or its checkpoint, which a command wrote under whatever rules that build had and which every later build
+    reads: across a rules change the checkpoint is the truth and the log is history."""
 
     position: int
     state: Json
+    format: int | None = None
+    """For a checkpoint, the stored form it was written at (the engine's FORMAT then), which the reader carries forward;
+    None for a snapshot, which is at the reader's own."""
 
 
 @dataclass(frozen=True)
@@ -88,7 +93,8 @@ class Stored:
     were appended: replay starts from the snapshot and plays these, and `info.commands` is the position plus their
     count."""
     snapshot: Snapshot | None = None
-    """The latest snapshot made under this build's rules, at most the log's length; None when there is none."""
+    """Where replay starts: the snapshot made under this build's rules when it is at least as far as the checkpoint,
+    else the checkpoint; at most the log's length; None when the save has neither or the load was `whole`."""
     place: Place | None = None
     """The save's place, read in the same statement; None when it has none."""
 
@@ -136,7 +142,7 @@ class Saves(Protocol):
         ...
 
     def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
-        """The save from its snapshot on, or with its whole log and no snapshot when `whole`. NotFound;
+        """The save from its snapshot or checkpoint on, or with its whole log and neither when `whole`. NotFound;
         Unavailable("newer_build")."""
         ...
 
@@ -146,14 +152,16 @@ class Saves(Protocol):
         stays within MAX_COMMANDS and `count`, when given, does not raise (whatever it raises leaves, and nothing is
         written). NotFound; Stale; LogFull; Unavailable("newer_build"). The save then records this
         build's release. `snapshot`, the state the grown log gives in the engine's stored form, is written with them as
-        the save's snapshot, and `place`, when given, as its place, in the same statement. Each command is stamped with the clock's time and logged as `save.command` (its position,
+        the save's checkpoint, at the store's format and only forward (never over one at a later position, or at the
+        same position and a newer format), and `place`, when given, as its place, in the same statement: the commands,
+        the checkpoint and the place commit together or not at all. Each command is stamped with the clock's time and logged as `save.command` (its position,
         kind, beat when the command names one, and the seconds since the save's previous command, left out when that
         one's time is unknown), never with its payload."""
         ...
 
     def keep(self, account_id: int, save_id: int, snapshot: Snapshot) -> None:
         """Writes `snapshot`, the state the save's first `position` commands give, as its snapshot under this build's
-        rules, for a read that replayed past the snapshot it loaded. Best effort: it never raises, never waits on a lock
+        rules, for a read that replayed past the snapshot or checkpoint it loaded; never as its checkpoint. Best effort: it never raises, never waits on a lock
         and never holds the save's row, so a read answers whether or not it was written. Nothing is written when the save
         holds a snapshot at a later position, or one at that position under these rules, or a later build last wrote it.
         During a deploy two builds share the save's one snapshot, and each read that replayed takes it at the same
