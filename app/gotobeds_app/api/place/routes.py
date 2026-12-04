@@ -20,7 +20,7 @@ def get_place(save_id: SaveId, account: Account, svc: Svc) -> PlaceView:
     if account is None:
         raise NotFound()
     stored, state = current(svc, account, save_id)
-    return place_view(stored.place, state, svc.world)
+    return place_view(save_id, stored.place, state, svc.world)
 
 
 @router.post("/saves/{save_id}/place", status_code=204,

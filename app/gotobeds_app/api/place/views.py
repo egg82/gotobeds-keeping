@@ -2,15 +2,18 @@
 the place and the page draws it, so leaving to the menu and coming back draws exactly what was drawn: what the last
 command said, the line the slip stands at, the days-passed pages if they were still open, an introduction's line."""
 
+import logging
+
 from pydantic import BaseModel, Field
 
-from ... import engine
+from ... import engine, logs
 from ...saves.interface import Place
 from ..counter_views import counter_view, ledger_view
 from ..day_views import DayView
 from ..line_views import LineView
 from ..views.items import PersonView
 
+log = logging.getLogger("gotobeds.api")
 INDEX_MAX = 999
 """The furthest line a place may name: far past any talk, so a wrong index is bounded and the page's clamp takes it."""
 
@@ -61,11 +64,16 @@ def start_of(state: engine.State) -> PlaceView:
     return PlaceView(after=state.turn, said=[], passed=[], index=0, pages=False, note=None)
 
 
-def place_view(place: Place | None, state: engine.State, world: engine.World) -> PlaceView:
-    """`place` when it was written at this log length and for this showing; else the start of the current beat."""
+def place_view(save_id: int, place: Place | None, state: engine.State, world: engine.World) -> PlaceView:
+    """`place` when it was written at this log length and for this showing; else the start of the current beat, as for
+    a stored place that no longer reads as a PlaceView (logged `save.place_unread`)."""
     if place is None or place.position != state.turn or place.showing != showing_of(state, world):
         return start_of(state)
-    return PlaceView.model_validate({**place.fields, "after": state.turn})
+    try:
+        return PlaceView.model_validate({**place.fields, "after": state.turn})
+    except ValueError:
+        logs.warning(log, "save.place_unread", save=save_id, position=place.position)
+        return start_of(state)
 
 
 def note_of(before: engine.State, command: engine.Command, world: engine.World) -> str | None:
@@ -87,13 +95,26 @@ def said_views(before: engine.State, said: list[LineView], world: engine.World) 
     return [SaidView(line=line, people=here if line.speaker.kind == "shop" else [*here, *waiting]) for line in said]
 
 
-def next_place(found: Place | None, before: engine.State, after: engine.State, command: engine.Command,
-               said: list[LineView], passed: list[DayView], world: engine.World) -> Place:
-    """The place a command leaves: a new reading at its first line, or, for a command that says nothing, passes no day
-    and leaves the same showing, the reading it found (its note replaced by the command's own, if any)."""
+def next_place(save_id: int, found: Place | None, before: engine.State, after: engine.State, command: engine.Command,
+               said: list[LineView], passed: list[DayView], world: engine.World) -> Place | None:
+    """The place a command leaves, written with it; None when it cannot be built or does not read back as a PlaceView,
+    logged `save.place_skipped` with the error's class: a place never stops a command, which appends without one."""
+    try:
+        place = built_place(save_id, found, before, after, command, said, passed, world)
+        PlaceView.model_validate({**place.fields, "after": place.position})
+    except Exception as ex:
+        logs.warning(log, "save.place_skipped", save=save_id, position=after.turn, reason=type(ex).__name__)
+        return None
+    return place
+
+
+def built_place(save_id: int, found: Place | None, before: engine.State, after: engine.State, command: engine.Command,
+                said: list[LineView], passed: list[DayView], world: engine.World) -> Place:
+    """A new reading at the command's first line, or, for a command that says nothing, passes no day and leaves the same
+    showing, the reading it found (its note replaced by the command's own, if any)."""
     showing = showing_of(after, world)
     note = note_of(before, command, world)
-    kept = place_view(found, before, world)
+    kept = place_view(save_id, found, before, world)
     if not said and not passed and showing == showing_of(before, world):
         view = kept.model_copy(update={"note": note if note is not None else kept.note})
     else:
