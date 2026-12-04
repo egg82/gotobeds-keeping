@@ -1,4 +1,4 @@
-"""A save's place over HTTP (api/place_routes.py): where the player is reading at the counter, kept beside the log so a
+"""A save's place over HTTP (api/place/routes.py): where the player is reading at the counter, kept beside the log so a
 return to the save draws what was drawn, and never part of the game."""
 from typing import Any
 

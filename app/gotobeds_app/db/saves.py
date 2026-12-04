@@ -10,7 +10,8 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.dialects.postgresql import insert as upsert
 
 from . import accounts as account_rows
-from .tables import save_commands, save_snapshots, saves
+from .places import PlaceRecord
+from .tables import save_commands, save_places, save_snapshots, saves
 
 Json = dict[str, object]
 
@@ -47,8 +48,8 @@ class SnapshotRecord:
     state: Json
 
 
-type Loaded = tuple[SaveRecord, list[CommandRecord], SnapshotRecord | None]
-"""A save, the commands from its snapshot's position on, and that snapshot."""
+type Loaded = tuple[SaveRecord, list[CommandRecord], SnapshotRecord | None, PlaceRecord | None]
+"""A save, the commands from its snapshot's position on, that snapshot, and its place."""
 
 
 def _record(row: Row[Any]) -> SaveRecord:
@@ -110,15 +111,17 @@ def with_commands(conn: Connection, account_id: int, save_id: int, rules: str | 
     first = or_(save_commands.c.position.is_(None), save_commands.c.position == start)
     rows = conn.execute(
         select(*saves.c, save_commands.c.kind, save_commands.c.payload, save_snapshots.c.position.label("snap_position"),
-               case((first, save_snapshots.c.state)).label("snap_state"))
-        .select_from(saves.outerjoin(save_snapshots, snapped)
+               case((first, save_snapshots.c.state)).label("snap_state"), save_places.c.position.label("place_position"),
+               save_places.c.showing.label("place_showing"), case((first, save_places.c.place)).label("place_fields"))
+        .select_from(saves.outerjoin(save_snapshots, snapped).outerjoin(save_places, save_places.c.save_id == saves.c.id)
                      .outerjoin(save_commands, and_(save_commands.c.save_id == saves.c.id, save_commands.c.position >= start)))
         .where(saves.c.id == save_id, saves.c.account_id == account_id).order_by(save_commands.c.position).limit(limit)).all()
     if not rows:
         return None
     head = rows[0]
     snapshot = None if head.snap_position is None else SnapshotRecord(head.snap_position, dict(head.snap_state))
-    return _record(head), [CommandRecord(r.kind, dict(r.payload)) for r in rows if r.kind is not None], snapshot
+    place = None if head.place_position is None else PlaceRecord(head.place_position, head.place_showing, dict(head.place_fields))
+    return _record(head), [CommandRecord(r.kind, dict(r.payload)) for r in rows if r.kind is not None], snapshot, place
 
 
 @dataclass(frozen=True)
@@ -141,10 +144,10 @@ def lock(conn: Connection, account_id: int, save_id: int) -> Locked | None:
 
 
 def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], now: datetime, release: int,
-           snapshot: tuple[str, Json] | None = None) -> SaveRecord:
+           snapshot: tuple[str, Json] | None = None, place: PlaceRecord | None = None) -> SaveRecord:
     """Adds `commands` to the log of a save `lock` returned, and records the count, the time and the writing build.
     `snapshot`, (rules, state), is the state the grown log gives: it replaces the save's snapshot when that is older or
-    made under other rules, in the same statement as the count."""
+    made under other rules, in the same statement as the count. `place` replaces the save's place in that statement too."""
     total = held.commands + len(commands)
     conn.execute(insert(save_commands), [{"save_id": held.id, "position": held.commands + i, "kind": c.kind,
                                           "payload": c.payload, "committed_at": now} for i, c in enumerate(commands)])
@@ -156,6 +159,11 @@ def append(conn: Connection, held: SaveRecord, commands: list[CommandRecord], no
             set_={"position": new.excluded.position, "rules": new.excluded.rules, "state": new.excluded.state},
             where=or_(save_snapshots.c.position < new.excluded.position, save_snapshots.c.rules != new.excluded.rules))
         counted = counted.add_cte(new.cte("snapshot"))
+    if place is not None:
+        kept = upsert(save_places).values(save_id=held.id, position=place.position, showing=place.showing, place=place.place)
+        kept = kept.on_conflict_do_update(index_elements=[save_places.c.save_id], set_={
+            "position": kept.excluded.position, "showing": kept.excluded.showing, "place": kept.excluded.place})
+        counted = counted.add_cte(kept.cte("place"))
     return _record(conn.execute(counted.returning(*saves.c)).one())
 
 

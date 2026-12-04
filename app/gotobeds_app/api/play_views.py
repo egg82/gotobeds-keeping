@@ -14,7 +14,7 @@ from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingVie
 from .counter_views import CounterView, LedgerView, counter_view, ledger_view
 from .day_views import DayView, MarkView, day_view
 from .line_views import LineView, line_view, passing_lines
-from .place_views import PlaceView
+from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
 from .views.front import ShelfView, shelves_view
 from .views.introductions import IntroductionsView, introductions_view

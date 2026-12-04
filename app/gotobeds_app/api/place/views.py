@@ -4,12 +4,12 @@ command said, the line the slip stands at, the days-passed pages if they were st
 
 from pydantic import BaseModel, Field
 
-from .. import engine
-from ..saves.places import Place
-from .counter_views import counter_view, ledger_view
-from .day_views import DayView
-from .line_views import LineView
-from .views.items import PersonView
+from ... import engine
+from ...saves.interface import Place
+from ..counter_views import counter_view, ledger_view
+from ..day_views import DayView
+from ..line_views import LineView
+from ..views.items import PersonView
 
 INDEX_MAX = 999
 """The furthest line a place may name: far past any talk, so a wrong index is bounded and the page's clamp takes it."""
@@ -79,9 +79,11 @@ def note_of(before: engine.State, command: engine.Command, world: engine.World) 
 
 
 def said_views(before: engine.State, said: list[LineView], world: engine.World) -> list[SaidView]:
+    if not said:
+        return []
     visit = counter_view(before, world)
     here = [] if visit is None else visit.who
-    waiting = [entry.villager for entry in ledger_view(before, world)] if said else []
+    waiting = [entry.villager for entry in ledger_view(before, world)]
     return [SaidView(line=line, people=here if line.speaker.kind == "shop" else [*here, *waiting]) for line in said]
 
 

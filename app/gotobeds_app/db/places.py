@@ -1,6 +1,6 @@
 """Save places: where each save's player is reading, one row per save beside its log. Rows only; what a place holds and
-when it still applies is saves/places.py. Every statement names the account, so one account never reads or writes
-another's place."""
+when it still applies is saves/places.py; a load reads the place with the log (`saves.with_commands`). Every statement
+names the account, so one account never writes another's place."""
 
 from dataclasses import dataclass
 
@@ -23,11 +23,6 @@ class PlaceRecord:
 
 def _owned(account_id: int, save_id: int) -> ScalarSelect[int]:
     return select(saves.c.id).where(saves.c.id == save_id, saves.c.account_id == account_id).scalar_subquery()
-
-
-def read(conn: Connection, account_id: int, save_id: int) -> PlaceRecord | None:
-    row = conn.execute(select(save_places).where(save_places.c.save_id == _owned(account_id, save_id))).one_or_none()
-    return None if row is None else PlaceRecord(row.position, row.showing, dict(row.place))
 
 
 def put(conn: Connection, account_id: int, save_id: int, record: PlaceRecord) -> bool:

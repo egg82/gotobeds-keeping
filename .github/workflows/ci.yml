@@ -178,8 +178,8 @@ jobs:
       - run: test -s build/game.js && test -s build/game.css
 
   # The counter's layout in a real browser (app/client/render/): the phone's portrait and window, and every screen's
-  # controls held to the action vocabulary, against the built bundle with its API and art stubbed, so it needs neither
-  # the server nor the bought art. Three legs side by side, since the browser's setup alone takes a minute; each is a
+  # controls held to the action vocabulary and drawn the same after a return through the menu, against the built bundle
+  # with its API and art stubbed, so it needs neither the server nor the bought art. Four legs side by side, since the browser's setup alone takes a minute; each is a
   # `test:render:<part>` script, and app/tests/gates/test_render_legs.py holds every render check to exactly one.
   render:
     needs: changes
@@ -189,7 +189,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [phone, story, actions]
+        part: [phone, story, actions, resume]
     defaults:
       run:
         working-directory: app/client

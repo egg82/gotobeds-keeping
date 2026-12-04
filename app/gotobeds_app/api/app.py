@@ -20,7 +20,8 @@ from ..db.gate import Gate
 from ..saves.service import PgSaves
 from ..saves.places import PgPlaces
 from ..services import Services
-from . import accounts_routes, case_routes, errors, place_routes, play_routes, saves_routes
+from . import accounts_routes, case_routes, errors, play_routes, saves_routes
+from .place import routes as place_routes
 from .views import achievements, forgetting, page_events
 from .origin import OriginCheck
 from .routing.declared import strip_default_validation

@@ -19,8 +19,9 @@ from ..db import accounts as account_rows
 from ..db import failover, unit
 from ..db.gate import Gate
 from ..db import saves as rows
-from .interface import (MAX_COMMANDS, MAX_SAVES, Command, Count, Info, Json, LogFull, NotFound, Snapshot, Stale, Stored, TooManySaves,
-                        Unavailable)
+from ..db.places import PlaceRecord
+from .interface import (MAX_COMMANDS, MAX_SAVES, Command, Count, Info, Json, LogFull, NotFound, Place, Snapshot, Stale, Stored,
+                        TooManySaves, Unavailable)
 from .rules import rules_digest
 
 log = logging.getLogger("gotobeds.saves")
@@ -67,13 +68,14 @@ class PgSaves:
             return [_info(r) for r in rows.of_account(conn, account_id)]
 
     def load(self, account_id: int, save_id: int, whole: bool = False) -> Stored:
-        record, commands, snap = self._read(account_id, save_id, None if whole else self._rules)
+        record, commands, snap, place = self._read(account_id, save_id, None if whole else self._rules)
         if snap is not None and snap.position > record.commands:
-            record, commands, snap = self._read(account_id, save_id, None)
+            record, commands, snap, place = self._read(account_id, save_id, None)
         if record.release > self._release:
             raise Unavailable("newer_build")
         return Stored(info=_info(record), seed=record.seed, tail=tuple(Command(c.kind, c.payload) for c in commands),
-                      snapshot=None if snap is None else Snapshot(snap.position, snap.state))
+                      snapshot=None if snap is None else Snapshot(snap.position, snap.state),
+                      place=None if place is None else Place(place.position, place.showing, place.place))
 
     def _read(self, account_id: int, save_id: int, rules: str | None) -> rows.Loaded:
         """The save, its snapshot under `rules` (none when None) and its commands from there. A snapshot past the log
@@ -81,7 +83,7 @@ class PgSaves:
         `long_loads` for the rest of its request, and waits for one holding no connection. NotFound; Unavailable("busy")
         when no permit came."""
         found = self._fetch(account_id, save_id, rules, PEEK)
-        record, _, snap = found
+        record, _, snap, _ = found
         if record.commands - (0 if snap is None else snap.position) <= PEEK:
             return found
         logs.info(log, "save.long_load", save=save_id, commands=record.commands, snapshot=snap is not None)
@@ -98,7 +100,7 @@ class PgSaves:
         return found
 
     def append(self, account_id: int, save_id: int, after: int, commands: Sequence[Command], snapshot: Json | None = None,
-               count: Count | None = None) -> Info:
+               count: Count | None = None, place: Place | None = None) -> Info:
         if not commands:
             raise ValueError("append takes at least one command")
         with failover.translating(_unavailable), unit.begin(self._engine) as conn:
@@ -118,7 +120,8 @@ class PgSaves:
             if count is not None:
                 count(conn, now)
             record = rows.append(conn, held, [rows.CommandRecord(c.kind, c.payload) for c in commands],
-                                 now, self._release, None if snapshot is None else (self._rules, snapshot))
+                                 now, self._release, None if snapshot is None else (self._rules, snapshot),
+                                 None if place is None else PlaceRecord(place.position, place.showing, place.fields))
         logs.info(log, "save.appended", account=account_id, save=save_id, added=len(commands), commands=record.commands)
         for i, c in enumerate(commands):
             since = (now - previous).total_seconds() if previous is not None else None

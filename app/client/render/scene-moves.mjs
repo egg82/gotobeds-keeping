@@ -41,7 +41,11 @@ async function stub(page, states) {
     const { pathname } = new URL(route.request().url());
     if (pathname === '/') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="/build/game.css"><div id="game"></div><script type="module" src="/build/game.js"></script>' });
     if (pathname.startsWith('/build/')) return route.fulfill({ path: pathname.slice(1) });
-    if (pathname === `/api/saves/${walk.save_id}/commands`) return route.fulfill({ json: { state: states[next++] ?? states.at(-1), said: [], passed: [], meets: null } });
+    if (pathname === `/api/saves/${walk.save_id}/commands`) {
+      const state = states[next++] ?? states.at(-1);
+      const place = { after: state.commands, said: [], passed: [], index: 0, pages: false, note: null };
+      return route.fulfill({ json: { state, said: [], passed: [], place, meets: null } });
+    }
     if (pathname in bodies) return route.fulfill({ json: bodies[pathname] });
     return route.fulfill({ status: 404, body: '' });
   });
