@@ -7,7 +7,6 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from gotobeds_app import engine
 from tests.pg import StepClock
 from tests.saves_contract.world import pg_world
 from tests.snapshot_contract.digest import other_rules
@@ -27,21 +26,6 @@ def save(make_client: Callable[[int], TestClient], db_url: str, clock: StepClock
     yield found
     for close in closers:
         close()
-
-
-@pytest.fixture
-def replayed(monkeypatch: pytest.MonkeyPatch) -> list[int]:
-    """How many commands each replay played, in order."""
-    counts: list[int] = []
-    real = engine.replay
-
-    def counting(seed: int, commands: list[engine.Command], world: engine.World,
-                 start: engine.State | None = None) -> engine.State:
-        counts.append(len(commands))
-        return real(seed, commands, world, start=start)
-
-    monkeypatch.setattr(engine, "replay", counting)
-    return counts
 
 
 def test_after_a_deploy_a_saves_state_replays_its_log_once(save: Served, replayed: list[int]):
