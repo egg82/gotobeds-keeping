@@ -41,14 +41,14 @@ export class ThreadingState extends WorkingState {
   private picked: string | null = null;
 
   /** `pencilled`: the cord and the charm in hand as a reload found them, each kept while it still fits this case. */
-  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: { ring: readonly (string | null)[]; picked: string | null }) {
-    super(stack, onDone);
+  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: { ring: readonly (string | null)[]; picked: string | null }, walked = false) {
+    super(stack, onDone, walked);
     this.ring = fits(work.table, pencilled?.ring) ? pencilled.ring : emptyRing(work.table);
     this.picked = work.table.charms.some((c) => c.id === pencilled?.picked) ? pencilled?.picked ?? null : null;
   }
 
-  protected plan(): Screen {
-    return { screen: 'threading', visit: this.work.job.tie.visit, ring: [...this.ring], picked: this.picked };
+  protected plan(walked: boolean): Screen {
+    return { screen: 'threading', visit: this.work.job.tie.visit, ring: [...this.ring], picked: this.picked, walked };
   }
 
   private get guided(): boolean {
@@ -65,7 +65,7 @@ export class ThreadingState extends WorkingState {
 
   private ui(): Ui {
     const { table } = this.work;
-    const locked = this.held !== null;
+    const { locked } = this;
     const hand: Hand = { ring: this.ring, picked: this.picked, guided: this.guided, locked,
       step: this.guided && !locked ? currentStep(table.guide, this.ring) : null };
     return uiOf(table, hand, readingOf(table, this.ring), (action, control) => this.act(action, control));

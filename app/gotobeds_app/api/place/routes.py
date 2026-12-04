@@ -5,7 +5,8 @@ from fastapi import APIRouter
 
 from ...saves.interface import NotFound, Place
 from ..errors import ErrorBody
-from .views import PlaceBody, PlaceView, place_view, showing_of, start_of
+from .views import PlaceBody, place_view, showing_of, start_of
+from .walk import KeptPlaceView, kept_place
 from ..routing.replay import ReplayRoute
 from ..save_views import current
 from ..session import Account, SaveId, Svc
@@ -13,14 +14,15 @@ from ..session import Account, SaveId, Svc
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
 
 
-@router.get("/saves/{save_id}/place", response_model=PlaceView,
+@router.get("/saves/{save_id}/place", response_model=KeptPlaceView,
             responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
-def get_place(save_id: SaveId, account: Account, svc: Svc) -> PlaceView:
-    """Where the save's player is reading; the start of the current beat when nothing still applies."""
+def get_place(save_id: SaveId, account: Account, svc: Svc) -> KeptPlaceView:
+    """Where the save's player is reading, with what an open walk-through is drawn from; the start of the current beat
+    when nothing still applies."""
     if account is None:
         raise NotFound()
     stored, state = current(svc, account, save_id)
-    return place_view(save_id, stored.place, state, svc.world)
+    return kept_place(svc, account, save_id, place_view(save_id, stored.place, state, svc.world))
 
 
 @router.post("/saves/{save_id}/place", status_code=204,

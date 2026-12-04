@@ -50,26 +50,33 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
   const job: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', title: 'Kit', who: 'Wat', due: 'Friday', price: [] };
   const charm = table.charms[0]!.id;
   const fits = [charm, ...Array.from({ length: table.places - 1 }, () => null)];
-  const open = (ring: (string | null)[], picked: string | null = null) => {
+  const open = (ring: (string | null)[], picked: string | null = null, walked = false, guide = table.guide.slice(0, 0)) => {
     const root = new FakeElement('main', new FakeDocument());
     const stack = new StateStack(asDom(root));
-    const state = new ThreadingState(stack, { saveId: 7, commands: 3, job, table: { ...table, guide: [] } }, () => {}, { ring, picked });
+    const done: unknown[] = [];
+    const state = new ThreadingState(stack, { saveId: 7, commands: 3, job, table: { ...table, guide } }, (o) => done.push(o), { ring, picked }, walked);
     stack.push(state);
-    return { state, layer: root.kids[0] as FakeElement };
+    return { state, stack, done, layer: root.kids[0] as FakeElement };
   };
-  assert.deepEqual(open(fits, charm).state.keep(), { screen: 'threading', visit: 'v_kit', ring: fits, picked: charm });
-  assert.deepEqual(open(fits, 'not_a_charm').state.keep(), { screen: 'threading', visit: 'v_kit', ring: fits, picked: null });
+  assert.deepEqual(open(fits, charm).state.keep(), { screen: 'threading', visit: 'v_kit', ring: fits, picked: charm, walked: false });
+  assert.deepEqual(open(fits, 'not_a_charm').state.keep(), { screen: 'threading', visit: 'v_kit', ring: fits, picked: null, walked: false });
   const empty = Array.from({ length: table.places }, () => null);
-  assert.deepEqual(open([...fits, null]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null }, 'too many places');
-  assert.deepEqual(open(['not_a_charm', ...fits.slice(1)]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null });
-  assert.deepEqual(open([charm, charm, ...fits.slice(2)]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null }, 'one charm twice');
+  assert.deepEqual(open([...fits, null]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null, walked: false }, 'too many places');
+  assert.deepEqual(open(['not_a_charm', ...fits.slice(1)]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null, walked: false });
+  assert.deepEqual(open([charm, charm, ...fits.slice(2)]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null, walked: false }, 'one charm twice');
   const full = table.charms.slice(0, table.places).map((c) => c.id);
-  const { state, layer } = open(full);
+  const unguided = open(full);
   const server = serve({ status: 200, body: { state: {}, said: [], passed: [], meets: [], place: {} } });
-  tap(layer, '[data-key="commit"]');
+  tap(unguided.layer, '[data-key="commit"]');
   await settle();
   server.restore();
-  assert.equal(state.keep(), null, 'once committed nothing is kept: a reload comes back to the room');
+  assert.equal(unguided.stack.depth, 0, 'a commit with no walk-through goes straight back to the room');
+  // A walk-through a reload found open: locked as committed, kept as walked, and its Back hands the room nothing.
+  const walked = open(full, null, true, table.guide);
+  assert.deepEqual(walked.state.keep(), { screen: 'threading', visit: 'v_kit', ring: full, picked: null, walked: true });
+  assert.ok(walked.state.walking);
+  tap(walked.layer, '[data-key="leave"]');
+  assert.deepEqual([walked.stack.depth, walked.done], [0, [null]]);
 }
 
 // The back room reopens a working only while it offers it and it can be worked; its table reads what the place holds.
@@ -81,10 +88,10 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
   const night = backRoomFrom(nightJson as StateView);
   const owed = night.work[0]!;
   const room: BackRoom = { ...night, work: [{ ...owed, visit: 'a', workable: true }, { ...owed, visit: 'b', workable: false }] };
-  reopenOver({ screen: 'threading', visit: 'a', ring: ['x'], picked: null }, room, hands);
-  reopenOver({ screen: 'threading', visit: 'b', ring: [], picked: null }, room, hands);
-  reopenOver({ screen: 'threading', visit: 'gone', ring: [], picked: null }, room, hands);
-  reopenOver({ screen: 'bottle', visit: 'a', plan: [] }, room, hands);
+  reopenOver({ screen: 'threading', visit: 'a', ring: ['x'], picked: null, walked: false }, room, hands);
+  reopenOver({ screen: 'threading', visit: 'b', ring: [], picked: null, walked: false }, room, hands);
+  reopenOver({ screen: 'threading', visit: 'gone', ring: [], picked: null, walked: false }, room, hands);
+  reopenOver({ screen: 'bottle', visit: 'a', plan: [], walked: false }, room, hands);
   reopenOver({ screen: 'calendar', wait: 'carter' }, room, hands);
   assert.deepEqual(opened, ['work a {"ring":{"ring":["x"],"picked":null}}', 'calendar carter']);
   const line: LineView = { id: 'l', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [], figures: [] };

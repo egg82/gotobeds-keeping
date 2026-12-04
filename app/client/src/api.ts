@@ -19,6 +19,9 @@ export type WantView = components['schemas']['WantView'];
 export type TermView = components['schemas']['TermView'];
 export type CommandResult = components['schemas']['CommandResult'];
 export type PlaceView = components['schemas']['PlaceView'];
+/** A place as `GET place` reads it: with what an open walk-through is drawn from. */
+export type KeptPlaceView = components['schemas']['KeptPlaceView'];
+export type WalkView = components['schemas']['WalkView'];
 export type SaidView = components['schemas']['SaidView'];
 /** A screen open over the counter, as a place keeps it (`PlaceView.screens`). */
 export type Screen = PlaceView['screens'][number];
@@ -95,7 +98,7 @@ export function getState(saveId: number, fetcher: typeof fetch = fetch): Promise
 }
 
 /** Where the save's player is reading at the counter; the start of the current beat when nothing kept still applies. */
-export function getPlace(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<PlaceView>> {
+export function getPlace(saveId: number, fetcher: typeof fetch = fetch): Promise<Answer<KeptPlaceView>> {
   return call(fetcher, `/api/saves/${saveId}/place`);
 }
 

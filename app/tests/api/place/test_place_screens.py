@@ -10,7 +10,8 @@ from tests.api.place.test_place_http import START, W, database, place, serve
 from tests.api.test_make_http import Maker, Save
 
 THREADING = [{"screen": "back_room", "table": "said"},
-             {"screen": "threading", "visit": "wat_kit_renewal", "ring": ["tooth", None, None, None], "picked": "bit"}]
+             {"screen": "threading", "visit": "wat_kit_renewal", "ring": ["tooth", None, None, None], "picked": "bit",
+              "walked": False}]
 
 
 def stored(field: str, value: object, save: Save) -> None:
@@ -31,7 +32,7 @@ def test_the_screens_written_come_back_with_the_place(make_client: Maker):
     assert write(save, 0, THREADING) == 204
     assert place(save)["screens"] == THREADING
     diagnosis = [{"screen": "diagnosis", "visit": "bryony_gran_tired", "marks": {"bryony_yawning": "yes"},
-                  "condition": "gran_tired", "remedy": None}]
+                  "condition": "gran_tired", "remedy": None, "walked": False}]
     assert write(save, 0, diagnosis) == 204, "the last write wins"
     assert place(save)["screens"] == diagnosis
     assert write(save, 0, []) == 204
@@ -44,7 +45,7 @@ def test_each_screen_reads_back_with_its_defaults(make_client: Maker):
     assert place(save)["screens"] == [{"screen": "grimoire", "section": 2, "page": 3}]
     assert write(save, 0, [{"screen": "back_room"}, {"screen": "bottle", "visit": "v", "plan": ["water", "honey"]}]) == 204
     assert place(save)["screens"] == [{"screen": "back_room", "table": None},
-                                      {"screen": "bottle", "visit": "v", "plan": ["water", "honey"]}]
+                                      {"screen": "bottle", "visit": "v", "plan": ["water", "honey"], "walked": False}]
     assert write(save, 0, [{"screen": "shelves", "lifted": {"shelf": "door", "at": 2}}]) == 204
     assert place(save)["screens"] == [{"screen": "shelves", "orders": {}, "lifted": {"shelf": "door", "at": 2}}]
     assert write(save, 0, [{"screen": "opening"}]) == 204

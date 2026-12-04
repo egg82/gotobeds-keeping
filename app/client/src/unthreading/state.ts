@@ -44,14 +44,14 @@ export class UnthreadingState extends WorkingState {
   private pencil: Plan;
 
   /** `pencilled`: the charms taken off as a reload found them, kept while each is still one of this keeping's. */
-  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: readonly string[]) {
-    super(stack, onDone);
+  constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: readonly string[], walked = false) {
+    super(stack, onDone, walked);
     const charms = work.table.charms.map((c) => c.id);
     this.pencil = keptList(pencilled, charms, charms.length, true);
   }
 
-  protected plan(): Screen {
-    return { screen: 'unthreading', visit: this.work.job.visit, plan: [...this.pencil] };
+  protected plan(walked: boolean): Screen {
+    return { screen: 'unthreading', visit: this.work.job.visit, plan: [...this.pencil], walked };
   }
 
   private get guided(): boolean {
@@ -68,7 +68,7 @@ export class UnthreadingState extends WorkingState {
 
   private ui(): Ui {
     const { table } = this.work;
-    const locked = this.held !== null;
+    const { locked } = this;
     const hand: Hand = { plan: this.pencil, reading: readingOf(table, this.pencil), hours: table.hours, live: liveOf(table),
       guided: this.guided, locked, step: this.guided && !locked ? currentStep(table.guide, this.pencil) : null };
     return { table, hand, act: (action, control) => this.act(action, control) };

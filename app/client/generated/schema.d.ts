@@ -319,7 +319,8 @@ export interface paths {
         };
         /**
          * Get Place
-         * @description Where the save's player is reading; the start of the current beat when nothing still applies.
+         * @description Where the save's player is reading, with what an open walk-through is drawn from; the start of the current beat
+         *     when nothing still applies.
          */
         get: operations["get_place_api_saves__save_id__place_get"];
         put?: never;
@@ -928,13 +929,18 @@ export interface components {
         };
         /** DiagnosisScreen */
         DiagnosisScreen: {
+            /** Visit */
+            visit: string;
+            /**
+             * Walked
+             * @default false
+             */
+            walked: boolean;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             screen: "diagnosis";
-            /** Visit */
-            visit: string;
             /**
              * Marks
              * @default {}
@@ -1092,13 +1098,18 @@ export interface components {
         };
         /** ForgettingScreen */
         ForgettingScreen: {
+            /** Visit */
+            visit: string;
+            /**
+             * Walked
+             * @default false
+             */
+            walked: boolean;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             screen: "forgetting";
-            /** Visit */
-            visit: string;
             /** Light */
             light?: string | null;
             /** Wet */
@@ -1299,6 +1310,27 @@ export interface components {
         KeptLabelView: {
             /** Name */
             name: string | null;
+        };
+        /** KeptPlaceView */
+        KeptPlaceView: {
+            /**
+             * Screens
+             * @default []
+             */
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"])[];
+            /** After */
+            after: number;
+            /** Said */
+            said: components["schemas"]["SaidView"][];
+            /** Passed */
+            passed: components["schemas"]["DayView"][];
+            /** Index */
+            index: number;
+            /** Pages */
+            pages: boolean;
+            /** Note */
+            note: string | null;
+            walk: components["schemas"]["WalkView"] | null;
         };
         /** LeaveEvent */
         LeaveEvent: {
@@ -1649,13 +1681,18 @@ export interface components {
          * @description A releasing's charms taken off, or a bottle's layers put in, in order.
          */
         PlanScreen: {
+            /** Visit */
+            visit: string;
+            /**
+             * Walked
+             * @default false
+             */
+            walked: boolean;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             screen: "bottle" | "unthreading";
-            /** Visit */
-            visit: string;
             /**
              * Plan
              * @default []
@@ -2192,13 +2229,18 @@ export interface components {
         };
         /** ThreadingScreen */
         ThreadingScreen: {
+            /** Visit */
+            visit: string;
+            /**
+             * Walked
+             * @default false
+             */
+            walked: boolean;
             /**
              * @description discriminator enum property added by openapi-typescript
              * @enum {string}
              */
             screen: "threading";
-            /** Visit */
-            visit: string;
             /**
              * Ring
              * @default []
@@ -2343,6 +2385,14 @@ export interface components {
         WaitablesView: {
             /** Items */
             items: components["schemas"]["WaitableView"][];
+        };
+        /**
+         * WalkView
+         * @description What a walk-through open on top of the place is drawn from.
+         */
+        WalkView: {
+            state: components["schemas"]["StateView"];
+            unthreading: components["schemas"]["UnthreadingView"] | null;
         };
         /**
          * WantView
@@ -3406,7 +3456,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["PlaceView"];
+                    "application/json": components["schemas"]["KeptPlaceView"];
                 };
             };
             /** @description Not Found */
