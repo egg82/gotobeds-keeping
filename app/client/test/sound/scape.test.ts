@@ -1,6 +1,6 @@
 // The sound through the real stack: nothing plays before the first gesture and no prompt is shown; the causeway's tune
 // is gone within its short fade when the title gives way to the counter, and the shop's own music starts; a line's door
-// cue plays the door bell.
+// cue plays the door bell and a back_door cue the gust.
 import assert from 'node:assert/strict';
 import { resolve } from '../../src/shell/prefs';
 import { StateStack, type Hearing, type PageState } from '../../src/shell/stack';
@@ -53,3 +53,6 @@ for (const fn of listeners.get('gotobeds:cue') ?? []) (fn as (e: unknown) => voi
 await settle();
 assert.ok(ctx.sources.some((s) => s.buffer?.duration === 1 && s.startedAt !== null), "a visitor's exit line plays the door's bell");
 assert.ok(!ctx.sources.some((s) => s.buffer?.duration === 2 && s.startedAt !== null), 'and not the back room door\'s gust');
+for (const fn of listeners.get('gotobeds:cue') ?? []) (fn as (e: unknown) => void)({ detail: 'back_door' });
+await settle();
+assert.ok(ctx.sources.some((s) => s.buffer?.duration === 2 && s.startedAt !== null), "a back-step exit's back_door cue plays the gust");

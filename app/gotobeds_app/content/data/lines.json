@@ -1210,19 +1210,19 @@
   ]},
   {"id": "nan_undo_gran_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Nan Teale "},
-    {"text": "stumps off across the yard at her own pace", "cue": "door"},
+    {"text": "stumps off across the yard at her own pace", "cue": "back_door"},
     {"text": ". Nan wants it by "},
     {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
   {"id": "nan_undo_gran_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"Don't think I'll stop asking,\" Nan says, and "},
-    {"text": "she turns her back on your step and goes", "cue": "door"},
+    {"text": "she turns her back on your step and goes", "cue": "back_door"},
     {"text": "."}
   ]},
   {"id": "nan_undo_gran_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "\"I'll walk round that fair on good knees and hate every step,\" Nan says. "},
-    {"text": "The bell rings behind her as she goes", "cue": "door"},
+    {"text": "You shut the back door after her", "cue": "back_door"},
     {"text": "."}
   ]},
   {"id": "bryony_keep_cottage_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -1830,7 +1830,7 @@
   ]},
   {"id": "wilf_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Wilf grins and "},
-    {"text": "is off out of the door, and the bell clanks behind him", "cue": "door"},
+    {"text": "is off out of the door, and the bell jangles behind him", "cue": "door"},
     {"text": "."}
   ]},
   {"id": "wilf_customer_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [

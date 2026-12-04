@@ -1911,13 +1911,15 @@ written into the line. Each ending has two or three shared exits and the visit's
 neighbouring visits differ and the same visit always says the same one. The content check holds the rule
 (`content/exits/checks.py`): every ending but a trade has a shared exit, a visit's own exits are for endings it can
 reach, a named villager's visit has its own exit for each of them, every trade has an exit of its own or a scene after
-it that carries one, and every exit line has the door's cue.
+it that carries one, and every exit line has a door's cue.
 
 The door's sound is the span `cue`, `"door"`, on an exit line and on a visitor's arrival; the page plays the shop door's
 bell for it once, as the line is first shown, and only with sound on (`app/client/src/sound/cue.ts`). The bell is a
-CC0 pair of brass strikes (freesound 531031), cut through `tools/assets/specs/sound.py`. The gust stays the back room
-door's sound alone. A line may say the bell rings, because the bell is what plays; a line that says the door closes
-softly still has the bell ring, once.
+CC0 pair of brass strikes (freesound 531031), cut through `tools/assets/specs/sound.py`. The bell hangs over the shop
+door only: a line at the back step (a visit that opens there) carries the cue `"back_door"` instead, which plays the
+gust, and the exit check accepts either cue. A line is cued by where it happens, never by its words.
+A shop-door line may say the bell rings, because the bell is what plays; one that says the door closes softly still
+has the bell ring, once.
 
 Where the shopkeeper's answer matters, it is said on screen in the shop's voice, never left to the player to imagine.
 Bryony's first visit promises the sleep tea in three lines: her surprise ("It was Gran I came about"), the shopkeeper

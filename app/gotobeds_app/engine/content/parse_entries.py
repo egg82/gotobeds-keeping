@@ -24,7 +24,7 @@ SHOWN_POSTS: dict[str, range] = {"counter": range(0), "front": range(0), "window
 """The posts each backdrop can stand a figure at: the window never sees the back step."""
 LIGHTS = ("dawn", "four_am", "dusk", "lamp")
 PIECE_KINDS = ("feature", "condition", "remedy")
-CUES = ("yawn", "door")
+CUES = ("yawn", "door", "back_door")
 FILLS = ("visitor", "due")
 AUTHORS = ("ebba", "you")
 YOU = ("address", "subject", "object", "possessive")

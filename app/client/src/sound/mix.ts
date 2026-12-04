@@ -25,8 +25,11 @@ export const SKY_OTHERWISE: Loop = 'ambience/wind';
 export const THRESHOLD: { sound: OneShot; from: Place; to: Place; db: number } = { sound: 'ambience/gust', from: 'shop', to: 'back', db: 0 };
 
 /** A line's sound cue (a span's `cue`) by name, played once as the slip first shows the line: the shop door's bell as
- * a visitor comes or goes. */
-export const CUE_SHOTS: Record<string, { sound: OneShot; db: number }> = { door: { sound: 'ambience/door_bell', db: -4 } };
+ * a visitor comes or goes (`door`), the back door's gust as one comes or goes by the back step (`back_door`). */
+export const CUE_SHOTS: Record<string, { sound: OneShot; db: number }> = {
+  door: { sound: 'ambience/door_bell', db: -4 },
+  back_door: { sound: 'ambience/gust', db: -4 },
+};
 
 /** The Settings volume choices, as the master gain in dB. */
 export const VOLUME_DB = { quiet: -14, medium: -7, loud: 0 } as const;
