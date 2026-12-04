@@ -11,7 +11,7 @@ build #533 on; an older line has only the wire kind, grouped under that kind alo
 kinds and seconds are read or written, never player text.
 
 Loki keeps 60 days (`retention_period: 1440h`); save.command lines start 2026-12-02. For older play, or past 60 days,
-use play_minutes against the database."""
+use play_minutes against the database, which reads in full only saves whose log replays under the current rules."""
 
 import argparse
 import logging

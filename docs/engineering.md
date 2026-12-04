@@ -41,7 +41,7 @@ forward, and a pod asked for a save last written by a newer build answers `save_
 Test fixtures name sites `site-a` and `site-b`, never a real one. The client's API fixtures are JSON captured from
 the running API (each set's `capture.py` under `app/client/test/*/fixtures/`), never shapes written by hand. The API
 deals every new save a random seed and has no field to name one, so each capture writes its `SEED` into the save's row
-before the first command (as `app/tests/playtest_contract/capture.py` does for save 6), and a recapture of unchanged code
+before the first command, and a recapture of unchanged code
 writes the same bytes: a fixture moves only when the game's answer for its seed moves. A counter scenario that needs
 another draw passes `seed=` to `play`. Changing `SEED` moves fixtures by design; recapture them all together.
 `tools/check_capture.py` is the check: the `capture` job of `ci.yml` and of the nightly workflow (the nightly's failure
