@@ -67,7 +67,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   `real_problem` reply (the remedy asked for) and two `neither`; the rest have `real_problem`, `request` and `neither`.
   Which is which is the replies' `meets`, never the wording (`app/tests/content/customers/test_shipped.py` holds the share
   between a quarter and two fifths in each season's bag). Each reading has a size plan row and the solver's check, and is reached by the draw over
-  the named seeds ("Every visit and case is reached").
+  the named seeds (`docs/decisions/principles.md, "Every visit and case is reached"`).
 - **The readings grow by season bag** (#520, the diagnosis ramp below): 2 features in winter and thaw, 3 in green, 4 in
   harvest. Days 1 to 13 fall in winter, so days 1 and 2 draw from it, and winter and thaw keep the readings and bags
   they had, in the same order, so their draws are unchanged. Every visit drawn before green comes in winter and
@@ -116,7 +116,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   of theirs later opens with no second arrival (#482). The simulator fails an arrival that plays twice in a game, not
   only in a day. Its case counts toward the diagnosis ramp and the recipe floor, but never
   toward the promises kept that colour the shop's last morning: a walk-in served on the spot was never promised anything
-  (design ruling on #428; "The patron who trusts you most picks the ending", Colouring).
+  (design ruling on #428; `docs/decisions/endings.md, "The patron who trusts you most picks the ending"`, Colouring).
 - **No draw is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the
   draw is a pure function of the seed (`chance.py`, `nth`): the same seed brings the same customers to the same slot, and no command records a draw.
 
@@ -288,7 +288,7 @@ advance button shows. Every option says what it does: when a visitor is owed a r
 `owing` names it, and the row offers "Let Bryony go without it" quiet while the shelf holds one (its wall note sets one
 aside), or, when none is made, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
 on" sees them take it. A scene never offers a wait: the wait for an
-arrival comes on the settled counter once the visitor has gone ("A slot with nothing more in it closes on a vignette").
+arrival comes on the settled counter once the visitor has gone (`docs/decisions/days.md, "A slot with nothing more in it closes on a vignette, and the odd one is off"`).
 
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
 echo is a beat whose `when` is that offer standing `"declined"` and nothing else, placed after the last day the offer

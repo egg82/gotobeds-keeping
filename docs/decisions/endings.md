@@ -289,7 +289,7 @@ and placing the scene in its own routine, never by a check against an ending's i
 back door (ruling on #179).
 
 - **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
-  already shown, the "Every shown number comes true" failure.
+  already shown, the `docs/decisions/principles.md, "Every shown number comes true"` failure.
 - **Rejected:** refusing every command once the years reach 45. The previews still offered the night's end, and the
   walk had no scene (#217).
 - **Rejected:** a field on the ending for each thing it reacts to (terms, Kit, Nan, declines). Each is already a

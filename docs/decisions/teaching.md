@@ -45,7 +45,7 @@ First has no closing restatement, so it is unchanged.
 No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its
 piece count rising slowly, some cases adding no piece, up to its ceiling. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
 comes back most often: the patrons' callings-back (the drowned on flood night) and small ones regulars bring (Hob's
-dog, Ivy's ring, Amos's church bell, Josiah's late wife's shawl; "A calling back is a sealed bottle"). Lettice's brother Jory is not one: in the story bible he walks back up out of
+dog, Ivy's ring, Amos's church bell, Josiah's late wife's shawl; `docs/decisions/workings.md, "A calling back is a sealed bottle"`). Lettice's brother Jory is not one: in the story bible he walks back up out of
 the fen once she has forgotten him, since nobody is left holding him, and sobering him is counter work. Each commission authors its own items and goal. The simulator
 reports, per working, how often it is used and the longest gap between uses, as a readout, not a gate (owner,
 2026-11-30).

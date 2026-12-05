@@ -157,7 +157,7 @@ player ends the slot with the bar's "End morning" (#562). It is shown, not asked
 chasing. A slot with a guided step pending is never done, since a guided First's steps are held by its beat at the
 counter and the remedy it owes (owner rulings on #349 and #353). Nor is one with an introduction step pending, so the
 step comes before the pass; the one exception is the step about the slot passing, which points at End on the done slot
-("Every mechanic is pointed at once, the first time it is needed").
+(`docs/decisions/teaching.md, "Every mechanic is pointed at once, the first time it is needed"`).
 
 A make holds a slot only when something open is owed that remedy: owed commissions with nothing set aside that the
 shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes; or a want on the wall names its recipe, until it is first walked past (below).

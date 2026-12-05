@@ -18,7 +18,7 @@ expected visitors before trust can move, so a visit waiting on a band could make
 checks refuse one unless nothing can move that patron's trust by then. One function says the last day anything can
 move it before the visit's day, and every source feeds it, each counted at its due day: a visit concluding with a reply
 that moves that patron (their own, or one whose reply credits them), and a promise of theirs left owed, lapsing. Terms
-move no trust ("Patrons pay on terms"), so they are not a source. The visit may wait on the band only when that last day
+move no trust (`docs/decisions/trade.md, "Patrons pay on terms"`), so they are not a source. The visit may wait on the band only when that last day
 is more than the calendar's certain days before its own. Anything else waits on a band only as a scene. A reply that
 concludes earns `worth`: 2 for a real problem, 1 for what was asked, or the `trust` the reply sets itself. Wat's offer on
 day 150 is such a visit, since his last visit before it settles in April: while he is close he comes and teaches the
@@ -192,7 +192,7 @@ blend the invariant runs. It plays named policies, each with seeded noise
   `miss`, both for a cold playtest to calibrate) a diagnosis it aims at is served a plausible wrong outcome of its case,
   seeded.
 - **works hard, writes nothing** (`works_hard`): takes every keeping, calling back and forgetting it is offered and
-  writes no name ("The Assessor reads the chalk"). No target. Its sibling **works to the seal** (`works_to_the_seal`)
+  writes no name (`docs/decisions/marsh.md, "The Assessor reads the chalk"`). No target. Its sibling **works to the seal** (`works_to_the_seal`)
   works the same, except that it tells Bryony to refuse Tom herself and turns down keeping Gran, the route to Cobb's
   seal. No target.
 - **says yes to everything** (the obliging player) and **drifts** (lets visits go by chance, with no aim): no
@@ -256,7 +256,7 @@ chance back, so none of these numbers rests on a decline.
 - **Rejected:** a second chance that waits on the patron's trust band. Serving it moves the band it waited on, so the day's
   expected visitors change under the player who was shown them, and the supply check fails.
 - **Rejected:** a term that moves trust. A missed visit takes its term with it, so it raises the ceiling and not the
-  floor, and terms stay out of trust ("Patrons pay on terms").
+  floor, and terms stay out of trust (`docs/decisions/trade.md, "Patrons pay on terms"`).
 
 - **Rejected:** rescuing a missed visit by letting a second one go to rebalance a mix. It finds routes by holding a
   patron back, the reverse of the design (ruling on #111, for #258).

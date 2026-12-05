@@ -112,7 +112,7 @@ tie?"), so no asker is recorded. Gran's releasing is Bryony's real problem met (
 up"), so it raises Bryony's trust by the real-problem amount, through the reply's `credits`, and she says she knows at
 the fair. Left undone, it moves nothing: Nan keeps no trust, and neglect never takes Bryony's away (owner,
 2026-12-01).
-For "A deadline falls where the player can act", a commission owing a releasing needs an open night, as one owing a ring
+For `docs/decisions/days.md, "A deadline falls where the player can act"`, a commission owing a releasing needs an open night, as one owing a ring
 does, and the simulator counts a slept-through morning as closed; the loader cannot, since the player chooses the night.
 
 The puzzle is the mock-up's: charms come off a ring one at a time, the cord closes up behind each so neighbours change,
@@ -182,7 +182,7 @@ it is refused before anything is paid, and the simulator fails a calling owed wi
 falls due. The first time a fen subject shows in a bottle, its case carries a teach: a guide of one step putting the
 sundew under the call, after which the guide steps back.
 
-The guided First is Wat's, on day 150 when he trusts the shop ("Per-patron trust, no global meter"): an ask visit whose
+The guided First is Wat's, on day 150 when he trusts the shop (`docs/decisions/trust.md, "Per-patron trust, no global meter"`): an ask visit whose
 one pick owes the calling. Two layers, the call and honey on top, on his drowned mare's browband, which he loves
 because it was hers, since a calling back works only on what the asker loves. It pays its full price and hangs its
 ring like any other, and the step before the seal names the price. Its lines are drafts (`"source": "draft"` on the
@@ -236,7 +236,7 @@ The first fen calling is Hob Dunnage's, on day 162 (#195): Moss, his collie, wen
 Hob farms next to Wat, so he hears that Wat taught the shop; the visit comes only once the guided First was sealed, a
 `when` on `wat_teaches_calling` standing `browband_called` (design ruling on #224: a player whose First lapsed has never
 used the bottle, and a minigame's first use is simple and fully guided; a lapsed First can still be called late, above). Hob is a regular, and regulars offer no terms
-("Patrons pay on terms"). Each calling brings one new idea: this one is sundew, so its bottle is the call and honey over
+(`docs/decisions/trade.md, "Patrons pay on terms"`). Each calling brings one new idea: this one is sundew, so its bottle is the call and honey over
 it, as in the First, with sundew beneath and the one-step sundew teach: three items, the second step of the ramp below.
 Narrowing waits for the next calling. So that the sundew can always reach stock before the calling falls due, Bryony stops by the
 same afternoon on a trade visit gated the same way, and Hob's last line names her. With neither sundew nor a sleep tea
