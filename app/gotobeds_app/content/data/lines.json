@@ -1909,10 +1909,10 @@
     {"text": " on it."}
   ]},
   {"id": "hob_hands_festered_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "There's a gash where the nail went in, and it gapes open when I make a fist", "points_at": [{"kind": "feature", "id": "split"}]},
-    {"text": ". Now "},
-    {"text": "it's gone hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
-    {"text": " all round it."}
+    {"text": "The skin's split", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": " where the nail went in, and "},
+    {"text": "the back of my hand has gone the colour of a cock's comb. It's warmer than milk straight from the cow", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "."}
   ]},
   {"id": "hob_hands_festered_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Amos Rook, the sexton, was up on the church roof this morning, looking at the slates. I told him he'll break his neck."},
   {"id": "hob_hands_festered_real", "speaker": "hob", "mood": "sheepish", "source": "draft", "text": "A poultice, then. I'll keep it on, I promise."},
@@ -1984,10 +1984,10 @@
     {"text": " on them, if you'd be so good."}
   ]},
   {"id": "amos_hands_chilblains_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "When I held them to my face this morning they were warmer than my cheek, and the knuckles have gone as bright as holly berries", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "They burn and they've gone red", "points_at": [{"kind": "feature", "id": "hot"}]},
     {"text": ", but "},
-    {"text": "the skin's whole", "points_at": [{"kind": "feature", "id": "split"}]},
-    {"text": ". I looked."}
+    {"text": "I looked them over under the vestry lamp, and there isn't a crack or a scab on them anywhere", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": "."}
   ]},
   {"id": "amos_hands_chilblains_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I've been asked to dig a new drain along the churchyard wall, at my age."},
   {"id": "amos_hands_chilblains_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "That's the poultice I asked for. Thank you."},
@@ -2159,14 +2159,14 @@
   {"id": "amos_cough_feverish_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Coltsfoot? It's more than a tickle, but very well."},
   {"id": "amos_cough_feverish_misses", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Horehound? I've a fever with it, but very well."},
   {"id": "amos_hands_chapped_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
-    {"text": "The spade has been hard on my hands. I thought "},
+    {"text": "The spade has split my hands. I thought "},
     {"text": "comfrey ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
     {"text": " would do."}
   ]},
   {"id": "amos_hands_chapped_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "There are seven cracks across my palms, I counted, and they bleed when I close my hand on the spade", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": "The skin's split across both palms", "points_at": [{"kind": "feature", "id": "split"}]},
     {"text": ", but "},
-    {"text": "they aren't hot or red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "they're as cool as the spade handle, and no pinker than the backs of my hands", "points_at": [{"kind": "feature", "id": "hot"}]},
     {"text": ". They're only sore."}
   ]},
   {"id": "amos_hands_chapped_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Someone has been cutting reed along the churchyard ditch without asking. I'll find out who."},
@@ -2219,14 +2219,14 @@
   {"id": "ivy_stomach_bad_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. Warm ginger is what I came for."},
   {"id": "ivy_stomach_bad_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Peppermint water? I've a fever with it, but thank you."},
   {"id": "amos_hands_festered_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
-    {"text": "My thumb has been burning since I mended the lych-gate. I'd like "},
+    {"text": "My thumb has been sore since I mended the lych-gate. I'd like "},
     {"text": "some comfrey ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
     {"text": " for it, if you'd be so good."}
   ]},
   {"id": "amos_hands_festered_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "A splinter went in, and the place has opened up so wide that I can see the end of the splinter inside", "points_at": [{"kind": "feature", "id": "split"}]},
-    {"text": ". Now "},
-    {"text": "it's gone hot and red all round", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "A splinter went in, and the skin's split", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": " where it went. Now "},
+    {"text": "the flesh round it is the colour of raw beef, and it's warmer than my cheek when I hold it there", "points_at": [{"kind": "feature", "id": "hot"}]},
     {"text": "."}
   ]},
   {"id": "amos_hands_festered_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "The bell rope has worn through at the top. I've told the churchwardens, and they've told me to tie a knot in it."},
