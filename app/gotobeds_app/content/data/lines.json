@@ -1974,7 +1974,7 @@
     {"text": "I've been running hot all week, with the window open and the blankets thrown off", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": "."}
   ]},
-  {"id": "ivy_cough_dry_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The peat is so wet this year it won't light. I've been burning reed in the grate all week."},
+  {"id": "ivy_cough_dry_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The peat's so wet this year it won't take. We've been cooking over reed all week."},
   {"id": "ivy_cough_dry_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Elderberry syrup? It isn't a cold, but I'll take it."},
   {"id": "ivy_cough_dry_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "Yes, it is more of a tickle than anything. Thank you."},
   {"id": "ivy_cough_dry_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. I'll try the horehound."},
@@ -2004,7 +2004,7 @@
     {"text": "I've no fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": ". I'd know if I had."}
   ]},
-  {"id": "amos_cough_chesty_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I swept the church on Saturday and found three hymn books nobody has opened since Michaelmas."},
+  {"id": "amos_cough_chesty_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I swept the church on Saturday and found three hymn books nobody has opened in years."},
   {"id": "amos_cough_chesty_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Elderberry syrup? I haven't a cold, but I'll take it home."},
   {"id": "amos_cough_chesty_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Thank you. That's the coltsfoot I asked for."},
   {"id": "amos_cough_chesty_real", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "So I'm to cough it up. Very well, I'll take it."},
