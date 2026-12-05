@@ -1929,7 +1929,7 @@
     {"text": "I've had a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": " since Sunday, hot and cold by turns."}
   ]},
-  {"id": "ivy_cough_feverish_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "They were singing at the inn until after midnight last night. I hope the landlady charged them for it."},
+  {"id": "ivy_cough_feverish_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The landlady says they were singing at the inn until after midnight last night. I hope she charged them for it."},
   {"id": "ivy_cough_feverish_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll take the elderberry syrup and stay indoors, as I'm told."},
   {"id": "ivy_cough_feverish_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. Coltsfoot is what I came for."},
   {"id": "ivy_cough_feverish_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Horehound? All right. I'll try it."},
@@ -1971,7 +1971,7 @@
   {"id": "ivy_cough_dry_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
     {"text": "There's no rattle to it at all", "points_at": [{"kind": "feature", "id": "rattles"}]},
     {"text": ", though. And "},
-    {"text": "I've been burning up all week, even with the window open in this cold and the blankets thrown off", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "I've been running hot all week, even with the window open in this cold and the blankets thrown off", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": "."}
   ]},
   {"id": "ivy_cough_dry_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The peat is so wet this year it won't light. I've been burning reed in the grate all week."},
@@ -2086,7 +2086,7 @@
   {"id": "hob_cough_dry_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I've "},
     {"text": "a tickle in my throat", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
-    {"text": " that keeps me up at night. Ebba used to give me coltsfoot tea for it."}
+    {"text": ". Ebba used to give me coltsfoot tea for it."}
   ]},
   {"id": "hob_cough_dry_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It's all up in my throat. There's no noise down in my ribs, and nothing comes up with it", "points_at": [{"kind": "feature", "id": "rattles"}]},
