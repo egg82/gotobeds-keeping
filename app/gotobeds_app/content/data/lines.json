@@ -85,9 +85,9 @@
     {"text": ", at the end of September. I'm not waiting on Michaelmas."}
   ]},
   {"id": "wat_kit_grand", "speaker": "wat", "mood": "sheepish", "source": "draft", "spans": [
-    {"text": "Kit's grand. "},
-    {"text": "He talks nonsense at night", "points_at": [{"kind": "feature", "id": "kit_wants_out"}]},
-    {"text": ", that's all."}
+    {"text": "Kit's grand. He talks nonsense at night. "},
+    {"text": "He wants me to stop it and let him grow, cough and all", "points_at": [{"kind": "feature", "id": "kit_wants_out"}]},
+    {"text": ". I tell him he's dreaming."}
   ]},
   {"id": "wat_leaves_ring", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Then it's yours to do. I'll leave his ring here with you."},
   {"id": "kit_ring_tied", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tie off the cord. On its peg, Kit's ring hangs as tight as it did this morning."},
@@ -100,7 +100,7 @@
   {"id": "you_ask_keep_gran", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You say it before she can: keep Gran as she is till the wedding."},
   {"id": "bryony_not_finished", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "I was about to say that myself. Here, take this. It's a button off her good coat."},
   {"id": "gran_ring_tied", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tie off the cord and hang Gran's ring on its own peg."},
-  {"id": "wat_hears_kit", "speaker": "wat", "mood": "cross", "source": "draft", "text": "Michaelmas, then. As for the rest, he's nine. He doesn't know what he's asking for. I'll ask him what he does want, though, and hear him out."},
+  {"id": "wat_hears_kit", "speaker": "wat", "mood": "cross", "source": "draft", "text": "He's nine. He doesn't know what he's asking for. I'll ask him what he does want, though, and hear him out. Michaelmas, then."},
   {"id": "rumour_eels_lode", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "The water in the lode is up past the second post. If it stays that high, I'll have eels for you."},
   {"id": "rumour_fog_lifts", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "Gran says the fog lifts by the end of the week. Her knees are never wrong, she says."},
   {"id": "rumour_coldhythe_crossing", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Coldhythe folk are talking of coming all the way down here, now nobody there will open a door to them."},
