@@ -69,7 +69,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Mum kept me off my dinner yesterday to see, and it hurt just the same",
+       "text": "It hurts the same whether I've eaten or not",
        "points_at": [
         {
          "kind": "feature",
@@ -79,12 +79,12 @@
        "cue": null
       },
       {
-       "text": ". And ",
+       "text": ". ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "I've got a fever",
+       "text": "Josiah gave me a lift on his cart, and he said I was giving off heat like a bread oven",
        "points_at": [
         {
          "kind": "feature",
