@@ -1896,8 +1896,8 @@
   {"id": "hob_stomach_indigestion_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It comes on after I've eaten", "points_at": [{"kind": "feature", "id": "after_food"}]},
     {"text": ", every time. "},
-    {"text": "I'm not feverish", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": ", though. I'd be in my bed if I were."}
+    {"text": "I've slept sound every night, mind, with never a sweat nor a shiver", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "."}
   ]},
   {"id": "hob_stomach_indigestion_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The fog sat on the paddock until after noon yesterday. I milked half the herd by lamplight."},
   {"id": "hob_stomach_indigestion_other", "speaker": "hob", "mood": "cross", "source": "draft", "text": "Barley water and nothing else? I've cows to milk. I can't live on barley water."},
@@ -1939,8 +1939,8 @@
     {"text": ". Could you make me up some warm ginger?"}
   ]},
   {"id": "ivy_stomach_chill_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "It isn't anything I've eaten", "points_at": [{"kind": "feature", "id": "after_food"}]},
-    {"text": ". It's the same whether I eat or not. And "},
+    {"text": "It was bad before I'd had a bite this morning, and my dinner made it no worse", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ". And "},
     {"text": "I've a bit of a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": " with it."}
   ]},
@@ -2014,8 +2014,8 @@
     {"text": ", I believe. I'd like some peppermint water, if you'd make some up."}
   ]},
   {"id": "amos_stomach_indigestion_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "It comes on after every meal", "points_at": [{"kind": "feature", "id": "after_food"}]},
-    {"text": " I take. "},
+    {"text": "For a fortnight now it's been the same: I'm comfortable until my dinner, and within the half hour it starts", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ". "},
     {"text": "There's no fever with it", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": "."}
   ]},
@@ -2046,8 +2046,8 @@
   {"id": "wilf_stomach_bad_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It started after I ate", "points_at": [{"kind": "feature", "id": "after_food"}]},
     {"text": " the end of a pie somebody left on the landing stage. "},
-    {"text": "Now I've got a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": " as well."}
+    {"text": "Now my face has gone all red, and Mum's put a wet cloth on my head", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "."}
   ]},
   {"id": "wilf_stomach_bad_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "There's a dead pike as long as my arm washed up by the landing stage. Everybody's been down to look at it."},
   {"id": "wilf_stomach_bad_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "That's the barley water Mum said. Only that, all day? All right, I'll try."},
@@ -2105,9 +2105,9 @@
   ]},
   {"id": "hob_stomach_chill_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It's the same whether I've eaten or not", "points_at": [{"kind": "feature", "id": "after_food"}]},
-    {"text": ". And "},
-    {"text": "I've had a bit of a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": " with it, mind."}
+    {"text": ". "},
+    {"text": "I lay on the settle half of yesterday afternoon, burning up, with the cows bawling to be milked", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "."}
   ]},
   {"id": "hob_stomach_chill_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The drove has flooded at the low end again. I had to bring the cows round by the church."},
   {"id": "hob_stomach_chill_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Barley water? I'll try it, but I'll not enjoy it."},
@@ -2134,7 +2134,7 @@
     {"text": "?"}
   ]},
   {"id": "ivy_stomach_indigestion_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "It comes on every time I eat", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": "A proper meal sets it off every time", "points_at": [{"kind": "feature", "id": "after_food"}]},
     {"text": ", but "},
     {"text": "there's no fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": ". I'm cold, if anything."}
@@ -2196,22 +2196,22 @@
   {"id": "wilf_stomach_indigestion_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It only hurts after I eat", "points_at": [{"kind": "feature", "id": "after_food"}]},
     {"text": ". "},
-    {"text": "I'm not hot", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": " or anything."}
+    {"text": "Mum felt my head, and she says I'm as cool as one of my eels", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "."}
   ]},
   {"id": "wilf_stomach_indigestion_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Amos the sexton chased me out of the churchyard for climbing the yew. I only went up a little way."},
   {"id": "wilf_stomach_indigestion_other", "speaker": "wilf", "mood": "cross", "source": "draft", "text": "Barley water all day? I'd rather have the bellyache."},
   {"id": "wilf_stomach_indigestion_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "That's the ginger Mum wanted. Thanks."},
   {"id": "wilf_stomach_indigestion_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Peppermint water after dinner? That's easy."},
   {"id": "ivy_stomach_bad_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
-    {"text": "I was sick half the night. I expect I caught a chill, sleeping cold. Could you make me up "},
+    {"text": "My stomach kept me up half the night. I expect I caught a chill, sleeping cold. Could you make me up "},
     {"text": "some warm ginger", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
     {"text": "?"}
   ]},
   {"id": "ivy_stomach_bad_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "It came on after supper", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": "I was quite well until I'd had my supper", "points_at": [{"kind": "feature", "id": "after_food"}]},
     {"text": ". I'd kept a bit of mutton too long, I think. And "},
-    {"text": "I've been hot and cold ever since", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "I've had a fever ever since", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": "."}
   ]},
   {"id": "ivy_stomach_bad_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The inn's cat had five kittens in the linen press. The landlady hasn't the heart to move them."},
@@ -2239,10 +2239,10 @@
     {"text": "."}
   ]},
   {"id": "wilf_stomach_chill_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "It hurts the same whether I've eaten or not", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": "Mum kept me off my dinner yesterday to see, and it hurt just the same", "points_at": [{"kind": "feature", "id": "after_food"}]},
     {"text": ". And "},
-    {"text": "I'm hot all over", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": ". Mum felt my head."}
+    {"text": "I've got a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "."}
   ]},
   {"id": "wilf_stomach_chill_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Somebody let the geese out at the inn, and they went right up the street. I caught three of them."},
   {"id": "wilf_stomach_chill_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Warm ginger? That's better than peppermint. I'll tell Mum you said."},
@@ -2400,23 +2400,23 @@
   {"id": "wilf_ache_sprain_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Thanks. That's the plaster I wanted."},
   {"id": "wilf_ache_sprain_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "So I have to keep still with a cold compress on it? All day? All right, I'll try, honest."},
   {"id": "hob_cough_chesty_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I'm not short of breath", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ", mind. I can still carry two pails up from the paddock."}]},
-  {"id": "hob_stomach_indigestion_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick with it", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". It sits in me like a stone."}]},
+  {"id": "hob_stomach_indigestion_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "My dinner stays where I put it", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". It sits in me like a stone."}]},
   {"id": "hob_hands_festered_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "There's pus in it", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": " this morning, mind. I had to wipe it before I came in."}]},
   {"id": "hob_cough_dry_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I've plenty of breath", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ", though. I walked the cows up the lane this morning and never stopped once."}]},
-  {"id": "hob_stomach_chill_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", though. It churns, and that's all it does."}]},
+  {"id": "hob_stomach_chill_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I've not had to run for the bucket once, though", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", for all it churns."}]},
   {"id": "hob_ache_rheumatism_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I've had it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ", too. It came up the same way last year, and the year before that."}]},
   {"id": "hob_ache_stiff_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I've never had it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". I've always been as straight as a gatepost."}]},
   {"id": "hob_ache_sprain_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I've never had trouble with that wrist before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". It's always been my good one."}]},
   {"id": "ivy_cough_feverish_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I'm short of breath with it", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ", too. I had to stop twice on the way here."}]},
-  {"id": "ivy_stomach_chill_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", at least. It just aches, low down."}]},
-  {"id": "ivy_stomach_bad_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I was sick again this morning", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", before I'd even had my tea."}]},
+  {"id": "ivy_stomach_chill_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I've kept my supper down every night, at least", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". The pain sits low, under my apron."}]},
+  {"id": "ivy_stomach_bad_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Everything came back up this morning","points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", before I'd even had my tea."}]},
   {"id": "ivy_cough_dry_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "My breath's all right", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". It's only the cough that keeps on."}]},
   {"id": "ivy_hands_festered_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "There's pus in it now", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ". I could see it when I took the rag off."}]},
-  {"id": "ivy_stomach_indigestion_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick with it", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". It just burns after I've eaten."}]},
+  {"id": "ivy_stomach_indigestion_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't had to fetch the basin, at least", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". It just sits heavy, high up."}]},
   {"id": "ivy_ache_rheumatism_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I've had it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". My mother's hands went the same way, and mine started the winter before last."}]},
   {"id": "ivy_ache_sprain_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I've never had any trouble with it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". It's only since I turned it."}]},
   {"id": "amos_cough_chesty_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I'm not short of breath", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". I can climb it and still talk at the top."}]},
-  {"id": "amos_stomach_indigestion_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". I'd have said so first."}]},
+  {"id": "amos_stomach_indigestion_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I've not brought up so much as a mouthful", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". I'd have said so first."}]},
   {"id": "amos_cough_feverish_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "And I'm short of breath", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". I had to sit down halfway up the tower stair this morning, which I never do."}]},
   {"id": "amos_hands_chapped_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "There's no pus in them", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ", either. I washed them at the pump and had a good look."}]},
   {"id": "amos_hands_festered_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "There's pus in it now", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ", too. I pressed it last night, which I shouldn't have."}]},
@@ -2424,31 +2424,31 @@
   {"id": "amos_ache_stiff_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I've never had it before this year", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". I'd remember."}]},
   {"id": "amos_ache_sprain_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I've never had trouble with that wrist before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". I've rung that bell for forty years without a twinge."}]},
   {"id": "wilf_hands_festered_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "There's pus coming out of it", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ". It's yellow."}]},
-  {"id": "wilf_stomach_bad_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I was sick in the reeds", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": " on the way home, twice."}]},
+  {"id": "wilf_stomach_bad_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "The pie came up in the reeds on the way home, and then my breakfast did too", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": "."}]},
   {"id": "wilf_cough_dry_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I'm not out of breath", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". I ran all the way here."}]},
   {"id": "wilf_cough_chesty_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "And I'm not short of breath", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". I can hold it under water longer than anybody."}]},
-  {"id": "wilf_stomach_indigestion_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", though. Mum said to tell you that."}]},
-  {"id": "wilf_stomach_chill_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". Mum asked me that as well."}]},
+  {"id": "wilf_stomach_indigestion_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "Mum put a bucket by my bed, but I never needed it", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": "."}]},
+  {"id": "wilf_stomach_chill_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I ate all my porridge this morning and it stayed down", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", so Mum let me come."}]},
   {"id": "wilf_ache_stiff_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I've never had it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". Mum says I'm too young for a bad back."}]},
   {"id": "wilf_ache_sprain_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I've never hurt it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". It was my best ankle."}]},
   {"id": "hob_cough_chesty_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't keep me awake at night", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": ". I'm asleep as soon as my head's down."}]},
-  {"id": "hob_stomach_indigestion_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't come in cramps", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It's a dull ache, that's all."}]},
+  {"id": "hob_stomach_indigestion_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "When it comes, it's one dull ache, and it never lets up till it goes", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": "."}]},
   {"id": "hob_hands_festered_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". It throbs."}]},
   {"id": "hob_cough_dry_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It kept me awake again last night", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": ". I sat up in the kitchen until it was light."}]},
-  {"id": "hob_stomach_chill_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It comes in cramps", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": " that double me up over the churn."}]},
+  {"id": "hob_stomach_chill_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "Every so often it grips so hard it doubles me up over the churn", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": "."}]},
   {"id": "hob_ache_rheumatism_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "Moving it doesn't ease it", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". Walking the cows in is the worst part of the day."}]},
   {"id": "hob_ache_stiff_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It eases off once I'm moving", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". It's getting out of bed that's the trouble."}]},
   {"id": "hob_ache_sprain_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "Moving it doesn't ease it any", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". If anything, it's worse after the milking."}]},
   {"id": "ivy_cough_feverish_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't keep me awake", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": ", at least. I sleep through it, fever and all."}]},
-  {"id": "ivy_stomach_chill_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It comes in cramps", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". I had to hold on to the table this morning."}]},
-  {"id": "ivy_stomach_bad_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "There's no cramping with it", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It's just the sickness."}]},
+  {"id": "ivy_stomach_chill_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It comes over me in waves", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". I had to hold on to the table this morning until one passed."}]},
+  {"id": "ivy_stomach_bad_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Nothing knots up or twists inside me", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". My stomach just turns over and over."}]},
   {"id": "ivy_cough_dry_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It keeps me awake half the night", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": ". I lie there listening to the inn."}]},
   {"id": "ivy_hands_festered_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". It aches right up to my wrist."}]},
-  {"id": "ivy_stomach_indigestion_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't come in cramps", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ", either."}]},
+  {"id": "ivy_stomach_indigestion_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It never catches sharp and eases off, either", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It's one slow burn."}]},
   {"id": "ivy_ache_rheumatism_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Moving them doesn't help", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". Kneading the bread is the worst of it."}]},
   {"id": "ivy_ache_sprain_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Moving it doesn't ease it", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". It's worse by the evening, after a day on my feet."}]},
   {"id": "amos_cough_chesty_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't keep me awake", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": ", either. I sleep the night through."}]},
-  {"id": "amos_stomach_indigestion_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "And it doesn't come in cramps", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It's a burning under the ribs, nothing more."}]},
+  {"id": "amos_stomach_indigestion_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "Once it starts, it holds steady until it's done", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It's a burning under the ribs, nothing more."}]},
   {"id": "amos_cough_feverish_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't keep me awake", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": ". The fever puts me straight to sleep."}]},
   {"id": "amos_hands_chapped_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "They don't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". They smart, which is a different thing."}]},
   {"id": "amos_hands_festered_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". It throbs in time with the church clock."}]},
@@ -2456,11 +2456,11 @@
   {"id": "amos_ache_stiff_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "It eases once I'm moving", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". By the time I've swept the nave, I hardly feel it."}]},
   {"id": "amos_ache_sprain_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "Moving it doesn't ease it", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". I tried the bell again on Wednesday and was sorry for it."}]},
   {"id": "wilf_hands_festered_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". It just stings when I get it wet."}]},
-  {"id": "wilf_stomach_bad_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't come in cramps", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ", though. I just keep being sick."}]},
+  {"id": "wilf_stomach_bad_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't squeeze or twist, though", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It just feels full and horrible all the time."}]},
   {"id": "wilf_cough_dry_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It keeps me awake at night", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": ". Mum says I kept the whole house up."}]},
   {"id": "wilf_cough_chesty_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't keep me up at night", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": ". Mum says I'd sleep through anything."}]},
-  {"id": "wilf_stomach_indigestion_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't come in cramps", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It's more like a sore feeling."}]},
-  {"id": "wilf_stomach_chill_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It comes in cramps", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". They make me curl up like a hedgehog."}]},
+  {"id": "wilf_stomach_indigestion_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't grab at me and then stop", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It just stays sore, like a bruise."}]},
+  {"id": "wilf_stomach_chill_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It squeezes and lets go, squeezes and lets go", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It makes me curl up like a hedgehog."}]},
   {"id": "wilf_ache_stiff_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It gets better once I'm moving about", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". It's worst first thing, when I get up."}]},
   {"id": "wilf_ache_sprain_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "Moving it doesn't make it better", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". It's worse when I try to run."}]},
   {"id": "bryony_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Bryony Teale comes in out of the fog, and "}, {"text": "the bell over the door rings", "cue": "door"}, {"text": ". She has her basket on her arm and stamps the frost off her boots on the mat."}]},

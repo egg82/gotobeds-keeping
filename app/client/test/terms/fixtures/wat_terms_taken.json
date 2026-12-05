@@ -69,7 +69,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "It hurts the same whether I've eaten or not",
+       "text": "Mum kept me off my dinner yesterday to see, and it hurt just the same",
        "points_at": [
         {
          "kind": "feature",
@@ -84,7 +84,7 @@
        "cue": null
       },
       {
-       "text": "I'm hot all over",
+       "text": "I've got a fever",
        "points_at": [
         {
          "kind": "feature",
@@ -94,7 +94,7 @@
        "cue": null
       },
       {
-       "text": ". Mum felt my head.",
+       "text": ".",
        "points_at": [],
        "cue": null
       }
