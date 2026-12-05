@@ -1,6 +1,6 @@
-"""Seeing a shelf's clue (`engine/counter/clue.py`, docs/decisions.md, "A shelf is put in order in page state; its clue is
-the server's"): the page's `find_clue` records it once, spends nothing, writes the grimoire entry keyed on it, and shows on
-the shelf view as found."""
+"""Seeing a shelf's clue (`engine/counter/clue.py`, docs/decisions/counter.md, "A shelf is put in order in page state;
+its clue is the server's"): the page's `find_clue` records it once, spends nothing, writes the grimoire entry keyed on
+it, and shows on the shelf view as found."""
 from dataclasses import replace
 
 import pytest

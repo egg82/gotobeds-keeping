@@ -1,4 +1,4 @@
-"""Patrons' trust (docs/decisions.md, "Per-patron trust, no global meter"; story bible, "Trust"): it rises when a
+"""Patrons' trust (docs/decisions/trust.md, "Per-patron trust, no global meter"; story bible, "Trust"): it rises when a
 promise is kept, by more for the real problem said aloud than for the request, falls when promised work lapses, and
 never moves for a regular or for a visit that was let go unserved."""
 from gotobeds_app.engine import BROKEN_PROMISE, TRUST_FOR, EndSlot, HandOver, Next, Serve, Thread, apply, new_game, trust

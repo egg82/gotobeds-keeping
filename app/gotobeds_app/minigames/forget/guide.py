@@ -1,5 +1,5 @@
 """The forgetting's guided First: a script of steps over the real rules, each allowing exactly one action and saying why
-(docs/decisions.md, "Minigames teach by trying, not by text"). The ring threading's guide in shape
+(docs/decisions/teaching.md, "Minigames teach by trying, not by text"). The ring threading's guide in shape
 (`..ring.guide`), with lighting, wetting and cutting in place of threading.
 
 The format, the optional `guide` of a case:

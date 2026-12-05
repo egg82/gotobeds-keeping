@@ -1,6 +1,6 @@
 """The ring case, its guide and the player's plan, as frozen values. Everything the rules act on is an id or a `kind`;
-`name`, `rule` and the guide's lines are display words and nothing matches on them (docs/decisions.md, "Behaviour keys
-on fields, never on words")."""
+`name`, `rule` and the guide's lines are display words and nothing matches on them (docs/decisions/principles.md,
+"Behaviour keys on fields, never on words")."""
 from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType

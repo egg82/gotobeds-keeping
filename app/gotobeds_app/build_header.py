@@ -1,6 +1,7 @@
 """Names the build that answered on every response, errors included: while a deploy rolls, two builds serve at once,
-and a reply is only read right knowing which one sent it (docs/engineering.md, "Two sites, one database"). Both servers
-use it, and each names itself in X-Gotobeds-Server, so a check of the edge's routing can say which one answered."""
+and a reply is only read right knowing which one sent it (docs/engineering/shipping.md, "Two sites, one database"). Both
+servers use it, and each names itself in X-Gotobeds-Server, so a check of the edge's routing can say which one
+answered."""
 
 from typing import Any
 

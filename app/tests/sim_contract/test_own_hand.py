@@ -1,5 +1,6 @@
 """The player's name has two routes: Josiah's fog syrup in the spring, and Maud's angelica draught in August when the
-syrup was never handed over (docs/decisions.md, "The name is earned by a recipe in the shopkeeper's own hand")."""
+syrup was never handed over (docs/decisions/grimoire.md, "The name is earned by a recipe in the shopkeeper's own
+hand")."""
 import random
 
 from gotobeds_app.content import Library

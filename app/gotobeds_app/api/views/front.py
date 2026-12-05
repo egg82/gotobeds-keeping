@@ -1,5 +1,5 @@
-"""The front room's arranging shelves as the play routes show them (docs/decisions.md, "A shelf is put in order in page
-state; its clue is the server's")."""
+"""The front room's arranging shelves as the play routes show them (docs/decisions/counter.md, "A shelf is put in order
+in page state; its clue is the server's")."""
 
 from pydantic import BaseModel
 

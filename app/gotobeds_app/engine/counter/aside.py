@@ -1,7 +1,7 @@
-"""Setting a remedy aside for a promise, and the villager calling back for it (docs/decisions.md, "A promised remedy is
-set aside, and collected"). The only ways a remedy reaches an owed commission are making it for that commission
-(`Make(recipe, aside)`, `make.py`) and setting one aside from the shelf, so who a scarce jar is for is always the
-player's choice.
+"""Setting a remedy aside for a promise, and the villager calling back for it (docs/decisions/counter.md, "A promised
+remedy is set aside, and collected"). The only ways a remedy reaches an owed commission are making it for that
+commission (`Make(recipe, aside)`, `make.py`) and setting one aside from the shelf, so who a scarce jar is for is always
+the player's choice.
 
 - `SetAside(visit)`: free, in any slot. Takes one of the remedy the commission for `visit` owes from stock and marks the
   commission `set_aside`. Refused, in this order: `not_owed` (no commission for `visit` owes a counter remedy),

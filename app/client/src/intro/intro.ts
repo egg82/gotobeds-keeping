@@ -1,7 +1,8 @@
-// Introducing the shop (docs/decisions.md, "Every mechanic is pointed at once, the first time it is needed"): the API
-// says which step is now and which bar controls are still greyed; this draws them and routes their taps. A greyed control
-// keeps its place, its name (with "not yet introduced" added) and its focus, and never blocks: tapping it sends its
-// `introduce`, says its line and then does what it always does. The step's own control is lit the same way.
+// Introducing the shop (docs/decisions/teaching.md, "Every mechanic is pointed at once, the first time it is needed"):
+// the API says which step is now and which bar controls are still greyed; this draws them and routes their taps. A
+// greyed control keeps its place, its name (with "not yet introduced" added) and its focus, and never blocks: tapping
+// it sends its `introduce`, says its line and then does what it always does. The step's own control is lit the same
+// way.
 import './intro.css';
 import type { IntroductionView, IntroductionsView } from '../api';
 import type { Counter } from '../counter/facts';

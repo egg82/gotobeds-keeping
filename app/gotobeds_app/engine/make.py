@@ -1,6 +1,6 @@
-"""Making a known remedy at the front counter (the design doc's "Brewing (known)"; docs/decisions.md, "Time is spent,
-never raced"): one command from the recipe book, costing the recipe's stated hours, turning ingredients from stock into
-one counter remedy.
+"""Making a known remedy at the front counter (the design doc's "Brewing (known)"; docs/decisions/days.md, "Time is
+spent, never raced"): one command from the recipe book, costing the recipe's stated hours, turning ingredients from
+stock into one counter remedy.
 
 `Make(recipe)` refusals, checked in this order (a refusal changes nothing):
 

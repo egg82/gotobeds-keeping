@@ -1,5 +1,5 @@
-"""The jars on the shelf, as content (docs/decisions.md, "Achievements belong to the account, not the save"). Format, in
-`account/achievements.json` (an optional content kind; without it the shelf is empty):
+"""The jars on the shelf, as content (docs/decisions/account.md, "Achievements belong to the account, not the save").
+Format, in `account/achievements.json` (an optional content kind; without it the shelf is empty):
 
 ```
 achievements: [achievement, ...]

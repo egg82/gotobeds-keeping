@@ -1,5 +1,5 @@
 """The guided First: a script of steps over the real rules, each allowing exactly one action and saying why
-(docs/decisions.md, "Minigames teach by trying, not by text").
+(docs/decisions/teaching.md, "Minigames teach by trying, not by text").
 
 The format, the optional `guide` of a case:
 ```

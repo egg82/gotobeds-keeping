@@ -1,7 +1,8 @@
 """`python -m gotobeds_app.trace <save> [--follow]`: one save's playthrough as a timeline, one line per entry, its
 committed commands (the database DATABASE_URL names) and its page events (the Loki GOTOBEDS_LOKI_URL names) merged in
-time order (docs/engineering.md, "Tracing a playthrough"). GOTOBEDS_LOKI_URL may list several Lokis, comma-separated,
-one per site. `--follow` keeps polling and prints what arrives; a line Loki ingests late can print after a later one."""
+time order (docs/engineering/saves.md, "Tracing a playthrough"). GOTOBEDS_LOKI_URL may list several Lokis,
+comma-separated, one per site. `--follow` keeps polling and prints what arrives; a line Loki ingests late can print
+after a later one."""
 
 import argparse
 import os

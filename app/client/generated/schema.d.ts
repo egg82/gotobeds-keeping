@@ -143,8 +143,8 @@ export interface paths {
         post?: never;
         /**
          * Delete Save
-         * @description Removes the save for good, the account's last one included: the account stays (docs/decisions.md, "The account
-         *     is the browser").
+         * @description Removes the save for good, the account's last one included: the account stays (docs/decisions/account.md, "The
+         *     account is the browser").
          */
         delete: operations["delete_save_api_saves__save_id__delete"];
         options?: never;

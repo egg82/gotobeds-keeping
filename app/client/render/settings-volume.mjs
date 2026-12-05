@@ -1,8 +1,9 @@
-// A real-browser check of the Settings volume sliders (docs/decisions.md, "Sound is presentation"): four labelled range
-// inputs, each with a readout a screen reader gets as its value text, usable by keyboard and by touch, that keep the
-// sheet in place while moving and fit the sheet at a phone's size and a desk's. A browser that is not the one the sound
-// runs in cannot hear it, so what the sliders do to the sound is tested in test/sound/volume.test.ts; this holds the
-// screen. API and art are stubbed, as in front-motion.mjs. Usage: npm run build && node render/settings-volume.mjs
+// A real-browser check of the Settings volume sliders (docs/decisions/presentation.md, "Sound is presentation"): four
+// labelled range inputs, each with a readout a screen reader gets as its value text, usable by keyboard and by touch,
+// that keep the sheet in place while moving and fit the sheet at a phone's size and a desk's. A browser that is not the
+// one the sound runs in cannot hear it, so what the sliders do to the sound is tested in test/sound/volume.test.ts;
+// this holds the screen. API and art are stubbed, as in front-motion.mjs. Usage: npm run build && node
+// render/settings-volume.mjs
 import { chromium } from 'playwright-core';
 
 const JSON_BODIES = { '/api/saves': { saves: [], max_saves: 3 }, '/api/me': { account: false } };

@@ -1,6 +1,6 @@
 """Playing a save: its state, one command at a time, and read-only previews of ending a slot and of waits. The engine decides; the page
-sends what the player did and draws what comes back (docs/engineering.md, "Shape: API first, one image, pods split by
-what scales").
+sends what the player did and draws what comes back (docs/engineering/shipping.md, "Shape: API first, one image, pods
+split by what scales").
 
 A command names `after`, the log length the page last saw; a log that has moved on (another tab, a retried request
 that already landed) answers 409 `stale` and writes nothing, and the page reloads the state. A command the rules

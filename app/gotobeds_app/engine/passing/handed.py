@@ -1,6 +1,6 @@
 """The earliest place a remedy owed at the counter can reach its villager, for `reach.py`'s trust bound: served at the
 counter with it in stock, at once; otherwise once one is set aside, as the next beat of theirs goes or at their call-back
-(docs/decisions.md, "A promised remedy is set aside, and collected")."""
+(docs/decisions/counter.md, "A promised remedy is set aside, and collected")."""
 
 from ..counter.aside import next_front_room
 from ..counter.order import slot_beats

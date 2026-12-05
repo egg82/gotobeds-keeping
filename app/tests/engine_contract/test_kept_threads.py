@@ -1,7 +1,8 @@
-"""The engine's kept readings under a live server (docs/engineering.md, "Shape: API first"): the api's sync handlers run
-on a thread pool, so two saves' states are read at once. Every reading kept for a state must be that state's: two
-threads read two different states, interleaved and switching as often as Python allows, and every answer is checked
-against the same reading of a copy of the state, which no cache has seen."""
+"""The engine's kept readings under a live server (docs/engineering/shipping.md, "Shape: API first, one image, pods
+split by what scales"): the api's sync handlers run on a thread pool, so two saves' states are read at once. Every
+reading kept for a state must be that state's: two threads read two different states, interleaved and switching as often
+as Python allows, and every answer is checked against the same reading of a copy of the state, which no cache has
+seen."""
 
 import sys
 import threading

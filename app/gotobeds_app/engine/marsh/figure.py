@@ -1,6 +1,6 @@
-"""Ebba's figure on the causeway (docs/decisions.md, "Ebba comes up the causeway with the forbidden work"; story bible,
-Story tab, "What you see of it"): the post she stands at, derived from `State.workings`, never stored; whether the window
-shows her now; and when a report of where she is is due, for the scenes that say so when it can't.
+"""Ebba's figure on the causeway (docs/decisions/marsh.md, "Ebba comes up the causeway with the forbidden work"; story
+bible, Story tab, "What you see of it"): the post she stands at, derived from `State.workings`, never stored; whether
+the window shows her now; and when a report of where she is is due, for the scenes that say so when it can't.
 
 Posts are counted from the shop outward: she stands at `FAR_POST`, the furthest the window draws, until the forbidden
 work brings her nearer, and `BACK_STEP` is the shop's back step, where she stays. Every working but a releasing counts

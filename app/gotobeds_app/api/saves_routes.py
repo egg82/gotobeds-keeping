@@ -45,8 +45,8 @@ def get_save(save_id: SaveId, account: Account, svc: Svc) -> SaveInfo:
 
 @router.delete("/saves/{save_id}", status_code=204, responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
 def delete_save(save_id: SaveId, account: Account, svc: Svc) -> None:
-    """Removes the save for good, the account's last one included: the account stays (docs/decisions.md, "The account
-    is the browser")."""
+    """Removes the save for good, the account's last one included: the account stays (docs/decisions/account.md, "The
+    account is the browser")."""
     if account is None:
         raise NotFound()
     svc.saves.delete(account, save_id)

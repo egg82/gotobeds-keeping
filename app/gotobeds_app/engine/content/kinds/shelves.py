@@ -1,5 +1,6 @@
-"""The arranging shelves in the front room, as content (docs/decisions.md, "A shelf is put in order in page state; its
-clue is the server's"). Format, in `front/shelves.json` (an optional content kind; without it there is no shelf):
+"""The arranging shelves in the front room, as content (docs/decisions/counter.md, "A shelf is put in order in page
+state; its clue is the server's"). Format, in `front/shelves.json` (an optional content kind; without it there is no
+shelf):
 
 ```
 shelves:  {"shelves": [shelf, ...] (at least 1), "source"}

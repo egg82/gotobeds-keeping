@@ -1,7 +1,7 @@
 """The jar shelf as the API shows it (`GET /api/achievements`), marking jars seen once the shelf showed them
-(`POST /api/achievements/seen`), and keeping what a command earned on the account (docs/decisions.md, "Achievements
-belong to the account, not the save"). A jar's condition is never served: a locked one shows its title only, or nothing
-for a spoiler."""
+(`POST /api/achievements/seen`), and keeping what a command earned on the account (docs/decisions/account.md,
+"Achievements belong to the account, not the save"). A jar's condition is never served: a locked one shows its title
+only, or nothing for a spoiler."""
 
 import logging
 

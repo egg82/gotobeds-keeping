@@ -1,0 +1,100 @@
+# Decisions: trade and sourcing
+
+Part of the game's decisions. The index, and how to cite a section, is `docs/decisions.md`.
+
+## Sourcing is an afternoon's commitment, paid in hours and in kind
+
+The afternoon brings stock in without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's
+"Where your stock comes from"). Each way of doing it is a command that states its hours, what it brings and what it
+takes before the player commits: tending Ebba's herb bed (any afternoon, common plants, nothing taken) or ordering from
+Josiah's cart (only on the carter's days, paid with a bottled remedy for Coldhythe, since anything Mardle sends away
+leaves on his cart). A content check keeps the two in step: what the calendar says the herb bed or the carter brings is
+what sourcing can put in stock. The squeeze is the price and the hours: the shop's one bottle of stock pays either
+Josiah's counter trade or the cart, and a sleep tea the cart takes may be the one Bryony is owed.
+
+While work is open, a sourcing the player could do keeps an afternoon from passing on its own on a played day, or when
+it comes with the carter, so a wait for the cart lands where the cart can be used. The herb bed alone never stops a
+day the story does not fill, and with nothing open nothing stops ("Every played day is worth playing").
+
+The forager is Bryony (owner, 2026-12-01). While one of her visits is at the counter, in whatever slot, the player can
+ask her for a named plant from Ebba's routes: a sourcing of its own, stating its hours and its price in kind (a remedy
+she needs, a sleep tea), paid when asked. She brings it two days later: the calendar shows her basket on that day, and
+the plant is in stock from that day's dawn. A content check keeps the delay within the days the calendar shows for
+certain, so the date shown always comes true. A visit of hers placed so that she can be asked may carry a `when`,
+trade visits included, so it never earns a played day on its own; the calendar shows a gated trade visitor's goods only
+on a save the `when` holds for, decided before the day is certain as any `when` is, and never counts them toward the
+ingredient guarantee. She forages whatever her trust, as the bible says, so the asking does not
+key on a band. The price and the two days are placeholders, tuned with the other costs.
+
+A patron's favour is not a verb of its own: patrons pay for commissions in rarities, so a rarity is a commission's
+reward, authored on the reply it comes with (`pays`) and put in stock as the visit concludes. A reward is never shown
+before the work: replies differ by outcome, and outcomes name the answer.
+
+- **Rejected:** a delivery queue for the cart (order now, arrive on the next cart day). More state, and no decision it
+  adds. The forager's two days are the exception the owner ruled for: asking ahead is the decision.
+- **Rejected:** a delivery beat for the forager's basket, so a wary Bryony could leave it on the step. A basket
+  arrives at dawn, often on a day that passes unplayed, and a beat of its own would earn no played day; her basket on
+  the step is a scene on her band instead ("Per-patron trust, no global meter").
+
+## Trade is in kind; there is no coin
+
+Nothing counts money. Regulars trade in kind (Hob's butter, Wilf's eels) and patrons pay in rarities or secrets, as
+the story bible has it (owner, 2026-11-30).
+
+Superseded 2026-12-01: this section listed favours beside rarities and secrets; the design ruling on #96 cut them.
+
+- **Rejected:** a coin purse. It would be a second currency with no job the trades don't already do, and money is
+  never the threat (the design doc cut bills).
+
+## A standing arrangement settles on Go on
+
+A trade nobody weighs is not a choice. Josiah's day-2 cart visit carries `settles` (a field on the trade visit, never
+read from words): he arrives, his lines are read, and on "Go on" the salt comes in and the Coldhythe bottles go to his
+cart, at no hours. No game reaches his day-2 morning without the starting bottles (nothing on day 1 consumes bottled
+stock: no recipe takes it, no reply hands it over, no day-1 trade or sourcing wants it, and a search of every command
+sequence through day 1 found none that does), so the visit has no `left` exit and the content check does not ask for one
+on a settling visit. Were the stock ever gone the engine still brings the salt and records `left`. The `trade` command
+is still accepted on such a visit, so a saved log that took the trade replays to the same stock and results.
+
+- **Rejected:** moving the stock through a scene's `wants`. Scenes have no trade result to record and a saved log's
+  `trade {visit: josiah_cart}` would be refused on replay, changing a tester's game under her.
+
+## Patrons pay on terms
+
+Setting a price is a short story choice, never haggling (design doc, "Trade: terms, not haggling"): when night work
+is promised, a keeping or a releasing, the patron is asked what they will pay. The answers are a rarity, a secret, or
+nothing, and what the player asks for says who they are becoming. The patron stays at the counter while the terms are
+asked. "Nothing" is a choice of its own, and letting the patron go, or ending the slot, without choosing asks nothing.
+The terms are paid when the work is done. A job that lapses pays nothing (design ruling on #96, 2026-12-01).
+
+A rarity goes into stock, and a recipe the shop knows must use it: an ingredient nothing uses would be a payment that
+lies. A secret is a fact about the village or the marsh, never the patron's own secret. It has to help in play, so it is
+a grimoire entry keyed on being paid (`{"paid": term}`), and an entry about an ingredient teaches that ingredient's tags
+without it being used up. It is offered only while its entry is unwritten ("Every option works as worded, and none is
+offered twice"). Terms are authored on the reply that promises the work. Unlike `pays`, they show before the work,
+because the diagnosis is already committed and they cannot give the answer away.
+
+Terms move no trust. Each job's term is recorded on the save (`State.terms`) for the endings, and a scene may key on
+the kind a patron was last paid in, through a `when` on `terms`. Only scenes wait on terms, as on trust.
+
+Every patron night job offers terms, not only each patron's first: asked once and then gone, terms would be a mechanic
+introduced and dropped (design ruling on #96, follow-up). A choice nothing reacts to doesn't ship, so every kind of term
+a job offers is answered by a scene at that patron's next visit, keyed on the kind. After the patron's first terms job,
+the scene also keys on that job's own result: when the job lapses, the last terms paid are an earlier job's, and the
+line would answer the wrong job. A patron's last job, with no visit of theirs after it (Abner's day-276 releasing), is
+answered by the endings, which read `State.terms` through the same `when`. The loader checks that every term has one
+of these readers (`app/gotobeds_app/content/terms/readers.py`).
+
+Which patron offers what is content, from the rulings: Bryony a sundew or nothing (her routes are the May fair's
+offer), Wat a rarity from his horse-dealing, a secret, or nothing, Abner every kind, apologising whatever is asked, and
+Lettice, for her forgetting, two bottles of spirits from her cellar, a secret (an innkeeper hears everything), or
+nothing (ruling on #101). Spirits are cart stock, not rare, so her card says what they are and never calls them a
+rarity (ruling on #188); suppers alone would be a favour, which the ruling on #96 cut. A patron offers the same terms on every job, so a secret already paid
+is not offered again. Regulars trade in kind and offer no terms. Wat's last visit (`wat_kit_cough`) is counter work,
+and Kit's ring at Michaelmas is renewed from the wall with no commission, so neither asks terms.
+
+- **Rejected:** favours (design ruling on #96). A favour that is only recorded does nothing the player can see, and the
+  #75 ruling had already folded patrons' favours into rarities.
+- **Rejected:** coin (owner on #84, "Trade is in kind; there is no coin").
+- **Rejected:** terms moving trust. The trust economy and how endings are reached stay as they are. Trust may move
+  terms, though: a term can be offered only in some bands ("Per-patron trust, no global meter").

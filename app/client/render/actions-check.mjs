@@ -1,9 +1,9 @@
-// The action vocabulary's rule over one drawn screen (docs/decisions.md, "One action, one word, one place"), by
-// `data-action` id and `data-region`, never by matching words: every control is an action or a marked surface control;
-// each action sits in its own region with its vocabulary label; within one decision no two different actions share an
-// outcome; no action is visible twice on one screen; at most one control advances the talk, and at most one live control
-// ends the slot; a control greyed until it is introduced keeps its name with "not yet introduced" added and stays a
-// button, and Menu is never greyed. `collect` runs in the page; `violations` runs in node.
+// The action vocabulary's rule over one drawn screen (docs/decisions/principles.md, "One action, one word, one place"),
+// by `data-action` id and `data-region`, never by matching words: every control is an action or a marked surface
+// control; each action sits in its own region with its vocabulary label; within one decision no two different actions
+// share an outcome; no action is visible twice on one screen; at most one control advances the talk, and at most one
+// live control ends the slot; a control greyed until it is introduced keeps its name with "not yet introduced" added
+// and stays a button, and Menu is never greyed. `collect` runs in the page; `violations` runs in node.
 
 /** What the page drew on its top layer (a sheet or working over the room, else the room): every visible button, with
  * its action or surface-control mark, region, decision and text. */

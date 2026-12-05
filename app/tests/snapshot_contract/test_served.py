@@ -1,6 +1,6 @@
 """Checkpoint contract over HTTP: a command leaves the save's checkpoint for the log it made, and a read starts from it,
 whatever build wrote it; with none, or one this build cannot read, the whole log is replayed from the seed
-(docs/decisions.md, "The game is deterministic; chance decides flavour only")."""
+(docs/decisions/days.md, "The game is deterministic; chance decides flavour only")."""
 from collections.abc import Callable, Iterator
 from pathlib import Path
 

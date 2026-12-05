@@ -1,4 +1,4 @@
-# The nightly simulator (docs/engineering.md, "Simulator"): many seeds over every played day, failing only on invariants.
+# The nightly simulator (docs/engineering/simulator.md, "Simulator"): many seeds over every played day, failing only on invariants.
 # Outside the pull-request path, so app/tests/gates/test_ci_budget.py (which reads ci.yml) does not count it.
 
 name: Nightly simulator
@@ -35,7 +35,7 @@ jobs:
           SEEDS: ${{ inputs.seeds || '300' }}
         run: python -m gotobeds_app.sim --seeds "$SEEDS" --jobs "$(nproc)"
   floor:
-    # Every ending and way keeps two routes (docs/decisions.md, "Every way and ending has two routes").
+    # Every ending and way keeps two routes (docs/decisions/trust.md, "Every way and ending has two routes").
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -49,7 +49,7 @@ jobs:
       - working-directory: app
         run: python -m gotobeds_app.sim --floor --jobs "$(nproc)"
   reach:
-    # How often each player policy's runs reach each ending (docs/decisions.md, "Every way and ending has two routes").
+    # How often each player policy's runs reach each ending (docs/decisions/trust.md, "Every way and ending has two routes").
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -65,7 +65,7 @@ jobs:
           SEEDS: ${{ inputs.reach_seeds || '100' }}
         run: python -m gotobeds_app.sim --reach --seeds "$SEEDS" --jobs "$(nproc)"
   endings:
-    # Every scene that waits on an ending, steered to it (docs/decisions.md, "Once an ending is fixed, play is its own
+    # Every scene that waits on an ending, steered to it (docs/decisions/endings.md, "Once an ending is fixed, play is its own
     # scenes"); the pull request's sweep checks only that each ending is reached.
     runs-on: ubuntu-latest
     timeout-minutes: 30

@@ -79,12 +79,12 @@
        "cue": null
       },
       {
-       "text": ". And ",
+       "text": ". ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "I'm hot all over",
+       "text": "Josiah gave me a lift on his cart, and he said I was giving off heat like a bread oven",
        "points_at": [
         {
          "kind": "feature",
@@ -94,7 +94,7 @@
        "cue": null
       },
       {
-       "text": ". Mum felt my head.",
+       "text": ".",
        "points_at": [],
        "cue": null
       }

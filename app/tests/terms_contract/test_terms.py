@@ -1,6 +1,6 @@
-"""Patrons pay on terms (docs/decisions.md, "Patrons pay on terms"), on the shipped content: Wat's renewal of Kit's
-keeping asks a rarity, a secret or nothing as it is promised; the term is paid when the threading concludes, nothing is
-paid when the job lapses, and Wat's next visit answers what he paid."""
+"""Patrons pay on terms (docs/decisions/trade.md, "Patrons pay on terms"), on the shipped content: Wat's renewal of
+Kit's keeping asks a rarity, a secret or nothing as it is promised; the term is paid when the threading concludes,
+nothing is paid when the job lapses, and Wat's next visit answers what he paid."""
 from dataclasses import replace
 from functools import cache
 

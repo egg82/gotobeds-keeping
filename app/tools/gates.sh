@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Every structural gate in docs/engineering.md's "Structural gates" table, plus CI's pyright, in one command; exits 1 if
-# any fails. The Python gates are app/tests/gates/, so a gate added there runs here without editing this file.
+# Every structural gate in docs/engineering/writing-code.md's "Structural gates" table, plus CI's pyright, in one
+# command; exits 1 if any fails. The Python gates are app/tests/gates/, so a gate added there runs here without editing
+# this file.
 #
 #   PATH=<venv>/bin:$PATH app/tools/gates.sh      # from anywhere; needs app/requirements-dev.txt and `npm ci` in app/client
 set -uo pipefail

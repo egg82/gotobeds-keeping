@@ -1,6 +1,6 @@
-"""Costs (docs/decisions.md, "What the workings cost, and why each cost bites"): the k-th keeping costs k + 2 years, a
-renewal counts as one, and the working that brings the years to 45 is done that night, the walk into the marsh at the
-next dawn (the ending: `tests/ending_contract/test_walk.py`)."""
+"""Costs (docs/decisions/workings.md, "What the workings cost, and why each cost bites"): the k-th keeping costs k + 2
+years, a renewal counts as one, and the working that brings the years to 45 is done that night, the walk into the marsh
+at the next dawn (the ending: `tests/ending_contract/test_walk.py`)."""
 from dataclasses import replace
 
 from gotobeds_app.engine import (ROOM_SHOWN, State, keeping_price, new_game, room_after_next, room_shown, takes_last_years,

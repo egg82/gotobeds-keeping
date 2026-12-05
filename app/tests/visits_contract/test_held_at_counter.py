@@ -1,8 +1,9 @@
 """A beat at the counter stays there until it goes: a command that makes a beat passed over earlier in the slot come now
 brings that beat after the one at the counter, never in its place, so nothing comes to the counter twice
-(docs/decisions.md, "A beat at the counter stays until it goes"). Here `s_two` comes only once `d_three` is cured, which
-happens when its owed tea is handed over from the ledger. The scenes' cast is `nell`, not d_three's villager `wilf`, so
-handing the tea over ends no scene (`counter/hand_over.py`), except where a test casts `wilf` as the one waiting."""
+(docs/decisions/counter.md, "A beat at the counter stays until it goes"). Here `s_two` comes only once `d_three` is
+cured, which happens when its owed tea is handed over from the ledger. The scenes' cast is `nell`, not d_three's
+villager `wilf`, so handing the tea over ends no scene (`counter/hand_over.py`), except where a test casts `wilf` as the
+one waiting."""
 from dataclasses import replace
 from typing import Any
 

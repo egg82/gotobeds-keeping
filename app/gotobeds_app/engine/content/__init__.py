@@ -151,11 +151,11 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
 
 A field only other visit kinds use is refused as `unknown_field`. A plain `text` line parses to one span pointing at
 nothing, so `Line.spans` is always the line in order and `Line.text` joins it. `Visit.lines` lists opening, request,
-each pick's lines, then each reply's line, promised lines and terms' lines, then the leaves' lines. A played day is a day the story fills (docs/decisions.md, "Every played day is worth
-playing"); a day not listed is not placed yet, never "passes". `unplaced` holds beats the story puts in a week (days
-`7 * (week - 1) + 1` to `7 * week`) but on no known day. Ids are opaque: nothing reads meaning from them or from any
-text. The parsers check shape only; references between kinds, and against the calendar and the cases, are checked by
-`gotobeds_app.content.check_content`.
+each pick's lines, then each reply's line, promised lines and terms' lines, then the leaves' lines. A played day is a
+day the story fills (docs/decisions/days.md, "Every played day is worth playing"); a day not listed is not placed yet,
+never "passes". `unplaced` holds beats the story puts in a week (days `7 * (week - 1) + 1` to `7 * week`) but on no
+known day. Ids are opaque: nothing reads meaning from them or from any text. The parsers check shape only; references
+between kinds, and against the calendar and the cases, are checked by `gotobeds_app.content.check_content`.
 """
 
 from .book import Book, LedgerEntry, Opening, Page, book_from_data

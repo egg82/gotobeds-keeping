@@ -1,5 +1,5 @@
 """Bryony's first visit ends with her going, on the promised path and as she calls back for the tea, and the tea comes
-back on day four as her having slept (docs/decisions.md, "Every visit ends with the visitor going")."""
+back on day four as her having slept (docs/decisions/counter.md, "Every visit ends with the visitor going")."""
 from typing import Any
 
 import pytest

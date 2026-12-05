@@ -1,6 +1,6 @@
-"""The shipped content shows every visitor go, every way their visit can end (docs/decisions.md, "Every visit ends with
-the visitor going"): each reachable ending resolves to an exit line with the door's cue, and a shared exit fills in who
-is going and when their work is promised."""
+"""The shipped content shows every visitor go, every way their visit can end (docs/decisions/counter.md, "Every visit
+ends with the visitor going"): each reachable ending resolves to an exit line with the door's cue, and a shared exit
+fills in who is going and when their work is promised."""
 from gotobeds_app import engine
 from gotobeds_app.api.views.exits import exit_line
 from gotobeds_app.content.exits.checks import reachable

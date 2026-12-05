@@ -1,7 +1,8 @@
-// A real-browser check that the front page's motion comes to rest (docs/decisions.md, "One start press, and motion that
-// comes to rest"): every animation on the lane ends within REST_MS of the page loading, a redraw carries each on rather
-// than restarting it, "Open the shop" is fully clear from the first frame, and with motion off nothing animates and the
-// name shows clear at once. API and art are stubbed, as in phone-counter.mjs. Usage: npm run build && node render/front-motion.mjs
+// A real-browser check that the front page's motion comes to rest (docs/decisions/presentation.md, "One start press,
+// and motion that comes to rest"): every animation on the lane ends within REST_MS of the page loading, a redraw
+// carries each on rather than restarting it, "Open the shop" is fully clear from the first frame, and with motion off
+// nothing animates and the name shows clear at once. API and art are stubbed, as in phone-counter.mjs. Usage: npm run
+// build && node render/front-motion.mjs
 import { chromium } from 'playwright-core';
 
 const REST_MS = 15000;

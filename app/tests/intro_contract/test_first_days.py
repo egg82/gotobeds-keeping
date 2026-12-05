@@ -1,6 +1,6 @@
-"""The day 1 and 2 play test (docs/decisions.md, "Every mechanic is pointed at once, the first time it is needed"): with
-the switch on, every step of the first days arrives, none while someone is at the counter (so none interrupts a visit
-or a guided First), and introducing costs no game hours and no readout minutes."""
+"""The day 1 and 2 play test (docs/decisions/teaching.md, "Every mechanic is pointed at once, the first time it is
+needed"): with the switch on, every step of the first days arrives, none while someone is at the counter (so none
+interrupts a visit or a guided First), and introducing costs no game hours and no readout minutes."""
 import pytest
 
 from gotobeds_app.engine import Command, Introduce, Slot, State, apply, counter, new_game
