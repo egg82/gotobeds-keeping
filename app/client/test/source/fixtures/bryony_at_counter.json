@@ -89,12 +89,12 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "Mind, he's ",
+      "text": "Mind, ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "never had so much as a sniffle",
+      "text": "he's never had a cough in his life",
       "points_at": [
        {
         "kind": "feature",
@@ -142,12 +142,12 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "She counts them off on her fingers, and ",
+      "text": "As she says it, ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "she never once counts herself",
+      "text": "she counts them off on her fingers and never once counts herself",
       "points_at": [
        {
         "kind": "feature",

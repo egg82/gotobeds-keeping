@@ -143,6 +143,30 @@ line the player needs.
   hands the named save to the counter beneath and the layer fades away once, as the first visitor is there. No
   other picture moves.
 
+## A diagnosis clue shows its fact, and one per case names it
+
+Reading a case's clues should take a moment's thought, and get harder as the cases grow (owner, 2026-12-04, #558): when
+most clues repeated their feature's own words, reading the boxes cost nothing. Difficulty still comes from the size of
+the problem, never from hidden information: a shown clue is said outright, as evidence one step from its fact ("His
+boots still fit him" for not grown), so every careful reader reaches the same yes or no.
+
+- **One named, the rest shown.** Outside the plain start, every case names exactly one of its feature clues plainly and
+  shows the rest: two features, one shown; three, two; four, three; five, four. Each step of the season ramp
+  (`docs/decisions/counter.md, "The front room's ordinary customers"`) adds one box, and that box is shown. The plain
+  start, the guided First and the story visits of days 1-2, names every clue.
+- **The crux is always shown.** The named clue is a supporting fact, never the one the case turns on: naming the crux
+  turns subtext into text ("Plainly, she doesn't want this wedding herself"). The crux is the feature that rules out the
+  condition the villager's own guess names, or, when the guess is right, the feature only that condition has. One
+  exception: on day 10 Wat says Kit's wish outright and waves it away in the same breath ("I tell him he's dreaming"),
+  so the subtext survives (#557).
+- **A no is evidence too.** A denial is shown as something seen that rules the feature out ("I've slept cool and dry
+  every night"), not as a bare "isn't".
+- **The whole visit counts.** No line a visit speaks before the serve may state a shown feature outright. Lines after the
+  serve, which tell the player why the remedy was right or wrong, may, since the diagnosis is already committed.
+- **True in every state it fires in.** A line shared by a case's seasonal readings makes no claim one of them breaks.
+- **Kept by review, never by a check.** Whether a span names or shows is prose, so it is read, not gated
+  (`docs/decisions/principles.md, "Behaviour keys on fields, never on words"`).
+
 ## Lines carry the scene in full sentences, and every name is introduced
 
 The story is largely text, so its lines have to carry the scene and give the reader something to picture (owner,

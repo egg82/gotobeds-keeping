@@ -161,6 +161,8 @@ whose heading is not in that file.
   time with a `writing-craft` pass; nothing generates text in play.
 - [The story shows before it tells](decisions/presentation.md): a line never narrates what the screen shows, but clue
   lines are still said outright.
+- [A diagnosis clue shows its fact, and one per case names it](decisions/presentation.md): past the plain start, each
+  case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
 - [Lines carry the scene in full sentences, and every name is introduced](decisions/presentation.md): lines are full
   sentences that read in one pass, and every name is introduced.
 - [A quantity, or a change in one, is a figure, never a sentence](decisions/presentation.md): stock, hours, years and
