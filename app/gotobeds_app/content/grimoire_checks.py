@@ -81,7 +81,7 @@ def _yours(content: Content, where: str, e: Entry) -> Iterator[Problem]:
 
 def _not_forgotten(content: Content, forgettings: Mapping[str, forget.Case], where: str, when: When) -> Iterator[Problem]:
     """A name goes on Ebba's list when a patron lets go without forgetting, so no list entry keys on a forgetting's
-    outcome (docs/decisions.md, "A name on Ebba's list is written once, and the water mark moves")."""
+    outcome (docs/decisions/marsh.md, "A name on Ebba's list is written once, and the water mark moves")."""
     visit = next((v for v in content.visits if v.id == when.beat), None)
     forgotten = {o for r in (visit.on_outcome.values() if visit else ()) if r.forgets in forgettings
                  for o in forgettings[r.forgets or ""].outcomes.values()}

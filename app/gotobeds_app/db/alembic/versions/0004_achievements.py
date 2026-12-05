@@ -1,5 +1,5 @@
-"""Achievements: what an account has earned, across its saves (docs/decisions.md, "Achievements belong to the account,
-not the save")."""
+"""Achievements: what an account has earned, across its saves (docs/decisions/account.md, "Achievements belong to the
+account, not the save")."""
 
 import sqlalchemy as sa
 from alembic import op

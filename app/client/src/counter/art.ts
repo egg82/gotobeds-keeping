@@ -1,6 +1,6 @@
 // The bought art is served by the web pods from the assets volume at /assets/<kind>/<id>.png and never bundled
-// (docs/engineering.md, "Assets"). Without the volume every request is a 404: a sprite then becomes an empty box of
-// its own size, so the room keeps its shape and shows no broken-image icons.
+// (docs/engineering/shipping.md, "Assets"). Without the volume every request is a 404: a sprite then becomes an empty
+// box of its own size, so the room keeps its shape and shows no broken-image icons.
 import { el } from './dom';
 
 export type Kind = 'anim' | 'faces' | 'frames' | 'icons' | 'paper' | 'props' | 'rings' | 'scenery' | 'tiles';

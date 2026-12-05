@@ -1,6 +1,6 @@
 """Whether everyone else is all right (story bible, Story tab, "Everyone else is all right"): no keeping, calling back or
 forgetting was ever worked, and each patron's fate is met. A fate is the patron letting go, which is their name written
-on Ebba's list (docs/decisions.md, "A name on Ebba's list is written once, and the water mark moves";
+on Ebba's list (docs/decisions/marsh.md, "A name on Ebba's list is written once, and the water mark moves";
 `standing/blank_list.py`): it is met once any of that patron's list entries is written, except those its row names in
 `Fate.not_by`, which write the name for every other reader without meeting this ending. Each entry's `learned` is what
 can meet a fate, so the row keeps no copy of the visits. `fate_written` is the one reading of a fate: the rule here and

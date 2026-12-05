@@ -1,7 +1,7 @@
 // Which taps the bottle surface lets through. Putting a layer in is one tap on an item; "Take out the top layer" takes
 // the last one out and Start again all of them. While a guide runs (the case's `guide`, from the API), only its current
-// step's action acts (docs/decisions.md, "Minigames teach by trying, not by text"); a teach (a guide with no seal) steps
-// back once its layers are in. The step a plan is on follows the server's `current_step`
+// step's action acts (docs/decisions/teaching.md, "Minigames teach by trying, not by text"); a teach (a guide with no
+// seal) steps back once its layers are in. The step a plan is on follows the server's `current_step`
 // (gotobeds_app/minigames/bottle/guide.py).
 import type { BottleView } from '../api';
 import type { Plan, Reading } from './reading';

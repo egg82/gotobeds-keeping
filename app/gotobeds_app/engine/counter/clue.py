@@ -1,7 +1,7 @@
-"""Seeing a shelf's clue (docs/decisions.md, "A shelf is put in order in page state; its clue is the server's"). The page
-sends `FindClue` when a shelf it has put in order shows its clue; the shelf is arranged in the page, so the server takes
-the page's word. It takes no time. The shelf goes on `State.clues` with the day, once, and a grimoire entry keyed
-`{"clue": shelf id}` is written after it (`standing/known.py`)."""
+"""Seeing a shelf's clue (docs/decisions/counter.md, "A shelf is put in order in page state; its clue is the server's").
+The page sends `FindClue` when a shelf it has put in order shows its clue; the shelf is arranged in the page, so the
+server takes the page's word. It takes no time. The shelf goes on `State.clues` with the day, once, and a grimoire entry
+keyed `{"clue": shelf id}` is written after it (`standing/known.py`)."""
 
 from dataclasses import replace
 

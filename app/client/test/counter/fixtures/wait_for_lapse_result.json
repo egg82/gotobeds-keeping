@@ -61,7 +61,7 @@
        "cue": null
       },
       {
-       "text": "I'd rather not say who it is.",
+       "text": "Never mind who she is.",
        "points_at": [
         {
          "kind": "feature",
@@ -85,12 +85,12 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "She looks as if she hasn't slept in a week. ",
+       "text": "When she looks up at you, ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "The skin under her eyes is as dark as a bruise.",
+       "text": "the skin under her eyes is as dark as a bruise.",
        "points_at": [
         {
          "kind": "feature",
@@ -114,7 +114,7 @@
      "mood": "worried",
      "spans": [
       {
-       "text": "She's lain awake since Candlemas",
+       "text": "She's heard the kitchen clock strike every hour of the night since Candlemas",
        "points_at": [
         {
          "kind": "feature",

@@ -1,6 +1,6 @@
-"""Introducing the shop (docs/decisions.md, "Every mechanic is pointed at once, the first time it is needed"): the step
-the page shows now, the bar's controls still greyed, and the two commands that move them. Nothing here gates another
-command or spends time: a step pending, or a control greyed, never makes a command refuse.
+"""Introducing the shop (docs/decisions/teaching.md, "Every mechanic is pointed at once, the first time it is needed"):
+the step the page shows now, the bar's controls still greyed, and the two commands that move them. Nothing here gates
+another command or spends time: a step pending, or a control greyed, never makes a command refuse.
 
 With the save's switch on (`State.introducing`), the step now is the first in content order not yet done whose `when`
 holds, and only while nobody is at the counter, so a step never interrupts a visit or a guided First. A step whose

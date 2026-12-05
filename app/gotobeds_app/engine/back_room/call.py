@@ -1,6 +1,6 @@
-"""Calling back in the back room (docs/decisions.md, "What the workings cost, and why each cost bites" and "A calling back
-is a sealed bottle"): a commission owed a calling back (`Open.calls`) is done at night by sealing a witch bottle, which
-takes the whole night and costs the next keeping's price in years.
+"""Calling back in the back room (docs/decisions/workings.md, "What the workings cost, and why each cost bites" and "A
+calling back is a sealed bottle"): a commission owed a calling back (`Open.calls`) is done at night by sealing a witch
+bottle, which takes the whole night and costs the next keeping's price in years.
 
 `CallBack(visit, layers)`: refusals, in order: `no_calling` (no commission for `visit` is owed a calling back), then as
 `Thread` is refused before the bottle is read (`not_night`, `slot_closed`, `not_enough_hours`), then the case's own codes

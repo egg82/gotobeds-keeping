@@ -1,0 +1,344 @@
+# Decisions: the marsh, Ebba's list and the law
+
+Part of the game's decisions. The index, and how to cite a section, is `docs/decisions.md`.
+
+## A name on Ebba's list is written once, and the water mark moves
+
+Among Ebba's notes is a sheet headed "if nobody minded" with five blank lines, one for each person holding on too hard:
+the four patrons and, last, the shopkeeper (story bible, "You and Ebba"). The first time a patron lets go without
+forgetting, the shopkeeper writes their name on the next line, and from then on the sheet is pinned at the front of
+the notes with its empty lines showing. A blank line never says whose it will be. Writing a name is a recorded fact
+that endings read: each name is a grimoire entry about that patron's line, written once on the beat where they let go,
+and a patron with several ways of letting go has an entry for each, the first written being their name (design
+rulings on #94, 2026-12-01):
+
+- Lettice: Jory's coat burns (`lettice_coat`, either burning result, or `lettice_coat_burns_late`, where it burns at her
+  next beat after she said what she did at the held-coat visit), usually the first name.
+- Abner: he walks Maud down to the water (`abner_maud_water`), or her keeping is released whole and she keeps changing
+  (`abner_maud_changing`).
+- Bryony: Gran's releasing done (`nan_undo_gran`), letting the cottage go after the funeral, or, on day 54, telling the
+  shopkeeper she called the wedding off herself on Lady Day (`bryony_called_it_off` after Bryony 2's real-problem
+  result, `bryony_called_it_off_late` after the second chance on day 46, each writing its own entry). That last covers the hardest route, which has no keeping in it.
+- Wat: Kit's keeping released whole at his third visit or its make-up on the fair's morning, once Kit is asked and
+  says yes (`wat_kit_grow`, `kit_grows`), or, kept through the summer, an easy end at his fourth: sleep tea to ease Kit, and Wat letting go as it is handed
+  over (`wat_kit_cough`, `wat_easy_end`).
+- The shopkeeper's line: only Everyone else is all right writes it, on the morning the causeway is empty, an entry about
+  `{"list": "you"}` written in the save's own name once that morning's causeway scene is seen with all four names
+  written. The content check refuses it learned by anything but a scene of that ending. It is not a patron's name, so
+  the `names` reading, the water mark and the jars never count it.
+
+The game says the fifth line is the shopkeeper's three times, so no single missed scene hides it (the three-clue rule,
+#257). The list's lines themselves still never say whose they are.
+
+- **The first name written:** the shopkeeper's own note on Ebba's page (`list_counted`), keyed on the `names` reading
+  leaving `none`, counts five lines and four people holding on, and can't think who the fifth is for. Every route that
+  writes a name writes it, the hardest included. A grimoire entry keyed on another entry's writing is written in the
+  same command, so the note bears the name's day.
+- **Bryony's report:** on a morning she reports Ebba a post nearer, she says the marsh's people only come toward someone
+  who can't let them go, so it is the shopkeeper's holding on that brings her (the bible's gauge rule). It is the
+  `ebba_gauge` scene, riding right after the reports, told once on a morning a report is due (`hold` `report` in any
+  post's band), and not while she is wary. On the
+  hardest route Ebba never moves, so there is no report and no line: it teaches a first run what a second can act on.
+- **Ebba's last words to Abner**, in his offer and the entry it writes (`ebba_route`), in the owner's words (ruling on
+  #90): "The last line on my list is for the one I kept. When they stop holding on, the marsh lets me go." Only a
+  trusting Abner gives them, which is why they are not the only clue.
+
+Each name changes something the player can see. The Saturday reading after a name is written moves, whatever that
+week's workings ("the water mark moves"), so the Assessor steps back one by the same fold that reads every moving week,
+and a working's preview of the next chalk counts a name already written that week. Content can also key on how many
+names are written, through a `when` on `hold` with the reading `names` (`none` to `four`), which is what the regulars'
+signs of it (the milk souring, a kept thing changing again) key on; the milk is built (below), the kept thing is not. Amos explains Ebba's saying once, at his pear on day 215, whether or
+not a name is written, since the hint matters most to a player who hasn't written one.
+
+- **Rejected:** a name counting as one releasing in its week. In a busy week the mark could stay stuck, and the bible
+  says plainly that it moves.
+- **Rejected:** a name written the day Bryony is told to say no herself (day 4). It put her ahead of Lettice for most
+  players, and she says it on Lady Day, not when she is told to.
+- **Rejected:** a stored list. Every name is already a written-once grimoire entry, as a way's pieces are.
+- **Rejected:** Bryony's gauge line added to every report. Said at each of six posts, a clue turns into a refrain.
+
+## Workings stick the water mark, week by week
+
+Every Saturday the sexton chalks the landing post's level on the church door across from the shop window, and the door
+keeps the last four readings one under another (story bible, "Mardle and its people", "The water mark"). A reading is
+stuck when the nights since the reading before held more workings than releasings and no name was written on Ebba's
+list in those days ("A name on Ebba's list is written once, and the water mark moves"): every working but a releasing
+counts (a keeping, a renewal, a forgetting, a calling back), and each releasing, whole or partial,
+cancels one. A stay-up costs a morning's sleep but is not a working, so it neither sticks nor loosens the mark. A stuck reading repeats the number before it; any other moves by that month's step, which the calendar
+data gives and which is never 0, so a mark that moves always shows a new number. Nothing carries from one week to the
+next. Rings a visit hangs were worked before the save began and stick nothing. Every working's preview says whether it
+will stick the next chalk, counting this week's workings and releasings so far, so the Assessor's ladder is seen coming
+(design ruling on #89, 2026-12-01).
+
+The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
+shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the
+spread is `none`, `near` (one or two) or `wide` (three or more), and weeks stuck `moving`, `one` to `three`, or `four`
+for four or more: `stuck` for the run up to the latest reading, `longest_stuck` for the longest run of the year so far. As with trust, only scenes and grimoire entries wait on a band, since a night's work moves it after
+the calendar has shown a day's visitors. Both are derived from the save, never stored. The step sizes and bands are
+placeholders under #64.
+
+- **Rejected:** two readings per keeping, stacked. The March content added up to a certain four-week seal for any player
+  who took it on, and a mark that stays stuck after the player stops working gives them nothing to act on.
+- **Rejected:** inherited rings sticking the mark. Cobb's ladder would run from the first week.
+
+## The Assessor reads the chalk
+
+Cobb, the county's inspector of remedies, comes on Thursdays at ten and reads the church door (story bible, Story tab,
+"The law"). His stage is derived from the readings, never stored: each stuck reading takes him up one, to the top
+stage, and each moving reading takes him down one, never below none. A quiet week moves the mark, so it counts too, and
+a releasing turns a worked week into a moving one. That is how releases "move him back a stage" (design ruling on #92,
+2026-12-01). The stages are content: one, he weighs your rare stock against the ledger, a warning with no effect;
+two, a notice, and Ebba's recipe book goes to the county for a fortnight, which a second notice while it is away does
+not extend; three, the back room is sealed for five nights from his visit's own, again each Thursday he reads three.
+While the book is away only a recipe known by heart is made: one made until its hours reached the last entry of its
+list. The grimoire stays, being what the shopkeeper knows. The numbers are placeholders under #64.
+
+Everything is seen coming. A visit's stage is certain once the Saturday before is chalked, and the state carries his
+stage, what his last visit did, what the next will do (or what it will do if Saturday's mark sticks or moves), when the
+book comes back and which nights are sealed. Wat warns the day before a visit that serves a notice or seals, once he
+trusts you: the stage he warns from is `warning_from` in `assessor.json`, since a weighing has no effect. The
+village's signs (the inspector no longer accepting tea, a child dared to touch your step) key on the same stage, since
+suspicion follows the chalk the village can see. They show beside the church door's chalk, out of the plaque's queue,
+and on a narrow screen with the reading in the day strip (design ruling on #92). What his next visit brings is never the line a crowded screen drops,
+since it is the one the player can act on; the seal and the book away also show in their own places (the counter's
+sealed line, the mortar sheet). Once a visit's stage is known it folds into the day strip's chalk line as the weekday
+and the stage's `label`, one or two plain words in `assessor.json` that every stage must carry ("4′11″ · stuck 2 weeks ·
+Thu: notice"), and the plaque's own line for it gives way on a narrow screen; while it hangs on Saturday's mark the
+plaque's line stays. A wide screen is unchanged. His visits earn no played day: on a Thursday already played his scene
+rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
+played day's plaque.
+
+**The day block names the water mark on a narrow screen only** (#422). On a wide screen
+the window beside the day block already shows the readings chalked on the church door, so the block does not say them
+again; a phone's window is too small to read the door, so the day strip says the mark in words. Both are drawn from the
+state's `chalk`, never from text, and `app/client/render/phone-counter.mjs` checks each width tells it.
+
+**A visit nobody played is told on the next played morning** (design ruling on #380, 2026-12-02). Its stage's scene
+rides after that morning's beats, where a played Thursday's rides, and its lines are news found after the fact: the
+county's form under the ledger, the notice pinned inside the door and the shelf where the book stood, the wax on the
+back-room latch. Read on a played Thursday, the same lines are what she finds once he has gone. The lines name no
+number or stage the data owns: how long the book is away and which nights are sealed show on the mortar sheet and
+the counter's sealed line, and what his next visit brings shows on the chalk line, so a retuned ladder leaves no line
+stale. The morning tells the
+highest stage read since the played day before, and any lower one only if it carries an effect (`Stage.has_effect`,
+every `Stage` field outside `TELLING`; design ruling on #478). A weighing told beside the notice would warn of what has
+already happened, so it is dropped, whichever order the visits came in; a notice told beside the seal stays, since it
+is how the player hears the book is taken, and the two come in level order. `cobb_inspector` is learned on meeting him,
+not on the weighing.
+Nothing is stored for it, since which morning tells a visit follows from his stage and the calendar's played days. The
+effects (the book going, the seal) happen on the Thursday as before; only the telling moves.
+
+- **Rejected:** a played day earned by his visit. "A visit alone never earns a played day" stands.
+
+**The ladder starts one step lower than the bible's weeks** (same ruling): weighs at one stuck reading, the notice at
+two, the seal at three. Before day 81, content can stick at most two readings running, so on the old ladder no player
+got past a weighing, and a law that never bites makes the forbidden work free. The numbers stay placeholders under
+#64; what a stage does, and the steps up and down, are unchanged.
+
+- **Rejected:** the ladder as it was (weighs at two, notice at three, seal at four), which no content could climb past
+  a warning.
+
+The seal is a state closure, through `slots.is_shut`. Work taken before it and due inside it is missed, as the bible
+says, and is the player's doing: the simulator counts it and does not fail. The shop never takes on night work the seal
+leaves no night for: that work is refused, and the counter says why ("the back room is sealed until Tuesday").
+
+**Working hard and writing nothing is a way to play, and the simulator plays it** (design ruling on #318). The player
+policy `works_hard` takes the forbidden work and never writes a name on Ebba's list: it serves each visit with an outcome
+that owes a keeping, a calling back or a forgetting and writes no name, or else with one that owes no releasing. Its hours
+print beside the other policies'. The pull request's sweep plays it steered up Cobb's ladder (`app/gotobeds_app/sim/scenes/assessor.py`):
+an owed working waits for a later week while its due day allows, so the readings stick as late as they can and still
+bring Cobb to a stage on one of his visits. Each stage is aimed at each of his visits in turn, played past the morning
+that tells it, and Wat's warning at his visits whose day before is played, with the warning's own `when` steered too.
+Every stage scene and the warning must come in one of those runs. The weighing comes (Thursday 18, told on day 22) and
+the notice comes (Thursday 32, told on day 37). The warning comes in the run paced toward Thursday 67: Cobb serves the
+notice on Thursday 60, Wat warns on day 59, and the notice is told on day 66. The player who says yes to everything
+meets the weighing on every one of 100 seeds and the notice on none.
+
+The seal needs three readings stuck running, and one route in the year makes them: the cottage keeping (day 71),
+Wilf's forgetting (day 80) and Bryony's own keeping (day 89) stick the readings of days 76, 83 and 90, and Cobb seals
+the back room on Thursday 95, told on day 120. Keeping the cottage writes Bryony's name on day 75, in the cottage's own
+week, which moves that reading, unless her name is already on the list: a name is written once. So the route
+starts with telling Bryony to say no to Tom herself, which writes her name on day 54, and with turning down keeping
+Gran, since the cottage is asked for only when Gran was not kept. The sibling policy `works_to_the_seal` plays it: it
+`chooses` those two outcomes over what the schedule serves and names the `seal` as its `stage`, so the sweep's seal
+target takes them ahead of the schedule. Every other run of three weeks fails on the content's own rules: from
+Michaelmas, Kit's renewal (day 240), Wat's second teaching (246), Hob's forgetting (246 to 256) and Josiah's shawl (261)
+could fill four readings, and any three running need both the second teaching and Hob's forgetting; but the second
+teaching comes only when the first was not sealed, and Hob's forgetting only when it was, through Hob's dog on day 162. No forbidden work is added to make more routes, since new content needs its own design.
+
+- **Rejected:** his stage keyed straight on weeks stuck. One moving week would clear him entirely, where the bible
+  moves him back a stage.
+- **Rejected:** a recurring Thursday played day for him. A visit alone never earns a played day ("Every played day is
+  worth playing").
+When the back room comes to serve three parishes, which only an ending's fiction says (`three_parishes`, above), Mr
+Cobb stops reading the church door and one evening knocks at the back door himself, asking a keeping at Wat's price
+and writing it in the notebook he kept for the door (`cobb_back_door`, ruling on #179). It is a scene in that ending's
+routine, not a stage. His stages end with the freeze after a fixed ending (#217), which keeps only that ending's own
+scenes; a test pins that none of his comes after the ending day.
+
+## A regular's sign points at one patron's work, and only once the shop has done it
+
+A regular comes in for something ordinary and mentions a bit of luck that is really a sign of the magic (story bible,
+"The regulars"). A sign of the player's work keys on that working's result, through a `when` on the beat that owed it,
+so a save that never opened the back room never sees one; the spread alone keys only ambient flavour (design ruling on
+#97, 2026-12-01). Hob's sweet churn on day 15 waits on Kit's ring renewed (`kit_kept`) and the spread near: on that day
+the renewal is the only working there can have been, and Kit's ring the only ring. Ivy Pask, who can't picture her
+husband's face on day 120, waits on Lettice's brother burnt (`brother_burnt`), the forgetting spreading through the inn.
+A regular who is not a sign, such as Amos with his pear, has no `when`. Every sign has its day in `year.md`, so Chance
+picks none of them.
+
+- **Rejected:** keying a sign on the spread alone. Inherited rings put the spread at near from Wat's first visit, so
+  every save would see Hob's churn whatever the player did.
+- **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. Only one route sticks the mark
+  three weeks running, the readings of days 76, 83 and 90 on the way to Cobb's seal ("The Assessor reads the chalk").
+
+## Cobb counts the Saltcote children
+
+Forty years ago the hamlet of Saltcote had its children kept from a plague, and forty-one have stood in its shallows
+since. Every April Cobb counts them (story bible, Story tab, "The law" and "Saltcote, in every game"). Nan Teale is
+the last person holding on to her child, Agnes. Unless Nan was kept, she dies in April, and the day after the funeral
+Agnes, nine, walks up the causeway. So the count reads forty-one when Gran was kept (Bryony 3's result is `gran_kept`)
+and forty otherwise. A Gran freed later at her own asking is alive at the fair and still holds Agnes, so she still
+counts (design ruling on #98, 2026-12-01). When the count has moved, the plaque says it as a change: "forty, where it
+has always been forty-one".
+
+The count is derived, never stored: a base, plus each listed child whose `stands` (a `when`) holds. One function
+(`engine/marsh/saltcote.py`) is what the API serves, the page draws on the plaque, the simulator checks and the endings
+read. It is shown from the count day on and must not change after it, so each child's `stands` may name only beats in
+settled states, decided before the count day, and a child's walk home (its `home` scene) is placed before that day.
+The simulator fails a count that moves after its day, a child counted gone whose walk home never came, and a child
+counted standing whose walk home did. Cobb counts on Thursday 23 April, the day of Wat's third visit, so the count is on
+that day's plaque; were the day unplayed, it would land on the next played day's, the way his other unplayed visits do.
+
+The rest of what Nan's life decides belongs to the endings. The Released ending has the count drop to forty, and Kit
+sent to Saltcote adds one to next April's count: that is Wat's fourth visit's result, `kit_to_saltcote`,
+which leaves this year's count alone, and an ending's scene reads it through a `when` ("The patron who trusts you most
+picks the ending"). If she lives to the second winter, which falls after
+Martinmas, she knits the shopkeeper a scarf and the endings show it (Nine nights is the ending that plays after
+that winter). If she died, Bryony brings the scarf half-finished in the autumn, riding along on a played day. Both key
+on the count's `agnes` child, who stands exactly while Nan lives.
+
+Nan is a regular, so her visits are scenes riding along on patrons' days. She comes in for linctus and opinions in
+February. Kept, she comes only to the back step, since nothing kept can come in, and her knees have stopped hurting.
+Not kept, she comes in and sits down before she asks.
+
+- **Rejected:** storing the count on the save. It follows from a result already recorded.
+- **Rejected:** Kit's +1 in the April count. Kit goes to Saltcote in October, after Cobb has counted, and a shown
+  count that changed afterwards would not come true.
+
+## Ebba comes up the causeway with the forbidden work
+
+On a clear morning the shop window shows Ebba as a still figure at a causeway post, the posts counted from the shop
+outward, post 1 just across the yard (story bible, Story tab, "What you see of it"; the mock-up's section 6). She
+stands at post 7, the furthest the window draws, until the forbidden work brings her nearer: every working but a
+releasing counts, whatever its kind, from the nights before the day, so she moves only overnight and is never seen
+moving. Counter work and releasings never move her, either way. Post 0 is the back step, and she stays there. The pace
+is a threshold per post (`WORKINGS_TO_POST`, the workings counted together at which she reaches posts 6 down to 0: 1, 2,
+3, 5, 6, 7, 8, a placeholder under #64). It aims at the player who never lets go: saying yes to every patron brings her
+to the back step one working before the years run out, while one patron's way leaves her partway up the causeway. Post 0
+is the yes-to-every-patron policy's eighth working that is not a releasing, read off its run (it does nine, the ninth on
+the night of day 185, the dawn before the walk into the marsh), and posts 6 to 1 are spaced evenly below it. Reaching the
+step the same night the years run out means its scenes never play, so she arrives on day 163 (151 on some seeds), with
+played days before the walk. The simulator holds the target: the policies that name where they leave her (`ebba` in
+`policies.json`) are played in every sweep, and the yes policy must end at the back step with her line there
+(`ebba_at_step`) played, while one patron's way (every variant, seeds 1 to 6) ends at post 6 to post 1, never the back step, else the sweep fails and the thresholds are
+retuned; the scenes that wait on the step must come in some run that reaches it (the yes policy's seeds 1 to 6, and the
+two routes below) or be held under an issue (`sim/story/pace_held.json`, empty). Two front-door signs come only to a
+particular way of playing, so each has a named route, played with one seed, that must bring its own scene (`scene` in
+`policies.json`): `keeps_the_years` ("works the back room but never pays the last years") reaches the step on day 125
+and Amos's sign on day 215, and `lets_bryony_down` ("promises Bryony and lets her down, works the back room, forgets
+to stay ahead of the years") reaches the step on day 150 and Bryony's sign on her day-162 visit. The step is the eighth
+counted working and only seven can be paid in years before the walk (42 of the 45), so a route that outlasts the walk
+needs a forgetting, which spends memories; the second route makes each recipe once (`stocks`) so there are memories to
+spend. Bryony is wary only through a promise that lapses, since a visit let go moves no trust, so that route promises
+her three asks and never works them (`lets_down`). It also reads out each run's post at Martinmas,
+never as a failure. Her post is derived
+from `State.workings`, never stored.
+
+A clear day is one the calendar lists no weather for, so clear mornings are calendar data, with no roll; day 7 is the
+first. The window shows her in any daylight slot of one.
+
+Between clear mornings Bryony says which post Ebba has reached: once per post, riding along after the beats of any
+played day, unless the window has shown her there since she reached it, and never while Bryony is wary, since this is
+gossip and the gossip stops (design ruling on #102, 2026-12-01). At the back step the window can't see her, and an empty
+causeway is also the Released ending's picture, so a line saying she stands at the back step opens the morning she
+arrives there, in the slot the window is first seen in, and Bryony says once that she won't cross the yard. That first
+dawn is a beat: it is played, and stops a chapter skip or a wait that would pass it. After that the line rides along
+only on days that are played anyway and never stops a skip or a wait; their previews list "Ebba is at the back step", a short line of its own
+(`figure.json`, `passing`), among what passes, so the player is never told she has gone (design ruling on #102, 2026-12-01). The
+reports are scenes, one per post, each a riding scene (`days.riding`) whose `when` names its post on `hold` `report`:
+the post whose report is due today (`marsh/figure.py`, `report_due`; its bands are `none` and the posts 0 to 6), which is
+her post unless the window has shown her there since she reached it. The back step is never shown, so its report is always
+due.
+
+**Once an ending is fixed, her figure follows its fiction** (design ruling on #106, 2026-12-01). Every ending's content
+states who stands on the causeway (`figures`, required, so a new ending cannot leave it out), each entry a person (Ebba
+or the shopkeeper), a day to stand there from (none: from the day the ending is fixed) and a post (0 is the back step) or
+off the causeway altogether; with no entry of hers she stays where the gauge left her. The window and the simulator's
+report read it (`stands_at`); nothing keys on an ending's id. The riders keep to the workings' post, since they stop
+once the ending is fixed and on its day its scenes have not yet moved her. The content check refuses a move before the
+ending day or past the furthest post. What each ending states, from its scenes:
+
+| Ending | From | Where | Why |
+|---|---|---|---|
+| Honest prices | 284 | the back step | the calling at that dusk brings her up the causeway to the step |
+| Something new | 284 | off the causeway | she walks in at the back door that dusk |
+| Sent home | 302 | off the causeway | the woman who knows every jar comes in the front door |
+| Everyone else is all right | 401 | off the causeway | the causeway is empty to the last post |
+| Nine nights | 417 | off the causeway | she walks in, muddy to the knee, on the ninth morning |
+| Spread thin | 429 | the first post | on the first clear morning she stands at the first post, close enough to see her face (ruling on #109) |
+| The shop | none | where the gauge left her | "on clear mornings Ebba is still out at the far post" |
+| Into the marsh | the walk | the third post, beside the shopkeeper's | the figure "past the third post" is the shopkeeper, drawn as the same still shape; Ebba, still kept, has come to her nearest holder (design ruling on #242) |
+| The three mixes | none | where the gauge left her | not built yet: each sets its own when it is |
+
+The shopkeeper has no art of their own: the window draws its one standing figure for them too, so the view carries a list of
+posts (`CounterView.figures`, hers first) and one shape is drawn per entry. Any two at one post stand a sprite's width
+apart, side by side, so they read as two. The figures stand on the post's own side of the road, clear of the church door
+that fills the lower right pane, which hid a figure at the near posts. Drawing keys on the row's `figures`, never on the
+scene's words; the row puts the shopkeeper in her place by moving Ebba off the causeway.
+
+A move takes effect from a day, not a slot: the only clear mornings after the ending day are 401 and 429, so no window shows
+the difference between dawn and dusk on day 284.
+
+- **Rejected:** a stored count of her post. The workings already record everything she answers to.
+- **Rejected:** a flat count a post (two, then fourteen for the back step), which the years' twelve workings at most
+  can never reach, and the theoretical twelve as the last threshold, which no run reaches either. The yes policy's own
+  ninth working, the last it does, as post 0: she would reach the step the dawn the walk begins and its scenes would never
+  play. Its eighth is the number.
+- **Rejected:** keying the back step on Ebba's list staying empty. The names on the list are the patrons letting go, not
+  the shopkeeper, and the bible makes the back step the end of the gauge.
+- **Built:** the regulars no longer using the back door once she stands there (the next section).
+
+## A regular's sign rides along when its condition first holds
+
+Most signs have a day in `year.md`. Two cannot, because the player decides when their condition first holds: the first
+name written on Ebba's list, and Ebba reaching the back step. Those are riding scenes (`days.riding` in `days.json`),
+which come on a played day's morning after its beats and the Assessor's scenes, whichever
+day that is, with Ebba's reports and the gauge last among them, and so earn no played day. A riding scene's own `when` decides when it comes, and a content check refuses
+one without a condition of its own and without `{"beat": <itself>, "is": ["unmet"]}`, so no sign can ride every
+morning (`ride_without_condition`, `ride_without_once`; design rulings on #191 and #193, 2026-12-01). A riding scene
+may name a `villager`, and then rides only on a played day where a visit or scene of theirs comes, which is that
+regular's visit; "their first visit after" is the first such day on which the `when` holds. A beat of theirs placed that
+day whose own `when` does not hold, such as an echo of an offer that was not turned down, is no visit, so the regular
+does not walk in to say a sign with nothing else to come for.
+
+- **Hob's milk sours** (`hob_milk_sours`) comes once, when any name is written on the list and his sweet churn
+  (`hob_sweet_churn`) was seen. It keys on the `names` reading being past `none` rather than on `one` alone, so a
+  save that writes two names before the next played morning still gets it once. A save that never heard the churn
+  stay sweet never hears it sour.
+- **The back door** is `hold` `post`, a reading of where Ebba stands by the workings (`far`, `near`, `step`;
+  `marsh/hold.py`, `POST_BANDS`). Bryony, Hob and Amos each come in by the front on their first visit after she is at
+  the step (`bryony_comes_by_front`, `hob_comes_by_front`, `amos_comes_by_front`); Bryony
+  avoids the back door exactly once, in her report that she will not cross the yard (`ebba_post_0`) or, when she is
+  wary and so gives no gossip, in her line: the line needs her wary and the report unmet, and the report needs the
+  line unmet, so no save hears both and a save that reaches a day of hers at the step hears one. Nan, who is the
+  fourth regular who could, is left out: three are enough to read as a village keeping off the back step.
+- **Nothing moves to the front step.** The page draws no basket or pail at any step; Bryony's basket and Wilf's pail
+  exist only in the shop's lines, so the signs are lines only.
+- **Rejected:** a flag on the save for "told once". A scene's own `unmet` says it, as every report does.
+- **Not on this list:** the Assessor's scenes and Wat's warning. A visit's scene comes at every visit that stands at its
+  stage, so it cannot be once-only (the check above), and no `when` says "the Assessor's visit stands at this stage
+  today" or "tomorrow's visit acts"; they ride from `marsh/assessor.py`'s ladder, ahead of this list. Ebba's line at
+  the back step is a beat that stops a skip, which a riding scene never does, so it stays too.
+- **Rejected:** one scene with a line per regular. Each regular's line comes on their own visit, and a scene that
+  rides is one beat.

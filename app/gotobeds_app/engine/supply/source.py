@@ -1,7 +1,8 @@
 """Sourcing without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's "Where your stock
-comes from"; docs/decisions.md, "Time is spent, never raced"): one command per content `sourcing`, costing its stated
-hours, paid in kind from stock, bringing its ingredients into stock. It makes the supply calendar's shown supplies real:
-the herb bed's plants, what a calendar event (the carter) brings and what a forager brings reach stock only this way.
+comes from"; docs/decisions/days.md, "Time is spent, never raced"): one command per content `sourcing`, costing its
+stated hours, paid in kind from stock, bringing its ingredients into stock. It makes the supply calendar's shown
+supplies real: the herb bed's plants, what a calendar event (the carter) brings and what a forager brings reach stock
+only this way.
 
 A `"herb_bed"` or `"event"` sourcing is the afternoon's. A `"forage"` one comes while a visit by its forager (the
 supply's villager) is at the counter, in any slot: the player asks them for it there. Never during a guided visit: a
@@ -27,8 +28,8 @@ None; `sourceable(state, world)` the ones `Source` accepts now. `stops(state, wo
 a sourcing accepted now keeps the slot from passing on its own (`passing/empty.py`), on a played day, or for one that
 comes with a calendar event (a wait for the cart lands where the cart can be used). With nothing open there is
 nothing to source for, so an empty ledger never stops (an arc's last afternoon passes on to its chapter skip), and the
-herb bed alone never stops a day the story does not fill: a small thing never earns a day (docs/decisions.md, "Every
-played day is worth playing"). It keys on the sourcing's `supply.kind` field."""
+herb bed alone never stops a day the story does not fill: a small thing never earns a day (docs/decisions/days.md,
+"Every played day is worth playing"). It keys on the sourcing's `supply.kind` field."""
 
 from dataclasses import dataclass, replace
 

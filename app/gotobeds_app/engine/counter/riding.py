@@ -1,8 +1,8 @@
 """The scenes that ride along on a played day's morning after everything else (`content.Riding`): each comes when its own
-`when` holds, so a sign waits for its condition and a `once` condition keeps it from coming twice (docs/decisions.md,
-"A regular's sign rides along when its condition first holds"). One with a `villager` rides only on a played day where
-a visit or scene of theirs comes, which is that regular's visit: one placed there whose `when` does not hold (an echo of
-an offer not turned down) is no visit of theirs."""
+`when` holds, so a sign waits for its condition and a `once` condition keeps it from coming twice
+(docs/decisions/marsh.md, "A regular's sign rides along when its condition first holds"). One with a `villager` rides
+only on a played day where a visit or scene of theirs comes, which is that regular's visit: one placed there whose
+`when` does not hold (an echo of an offer not turned down) is no visit of theirs."""
 
 from ..content import Riding
 from ..world import World

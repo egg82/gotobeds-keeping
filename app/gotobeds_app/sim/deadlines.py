@@ -1,9 +1,9 @@
-"""No deadline leaves the player no slot to act in (docs/decisions.md, "A deadline falls where the player can act"): a
-commission new on the ledger has an open acting slot from the slot it was taken through its due day, and a ring newly
-hung or renewed has an open night in its slack window. Read from the engine's own dates and its own shut slots (the
-calendar's closings and the mornings a releasing sleeps through), so an `after` placement, a renewal or a slept morning
-is checked as it lands; the content loader refuses the same placement before play (`content/deadline_checks.py`), where
-only the calendar's closings are known.
+"""No deadline leaves the player no slot to act in (docs/decisions/days.md, "A deadline falls where the player can
+act"): a commission new on the ledger has an open acting slot from the slot it was taken through its due day, and a ring
+newly hung or renewed has an open night in its slack window. Read from the engine's own dates and its own shut slots
+(the calendar's closings and the mornings a releasing sleeps through), so an `after` placement, a renewal or a slept
+morning is checked as it lands; the content loader refuses the same placement before play
+(`content/deadline_checks.py`), where only the calendar's closings are known.
 
 The Assessor's sealed nights are the player's doing (design ruling on #92): work they shut out is missed and counted in
 the readout, never a failure, except that the shop must never take on night work the seal leaves no night for

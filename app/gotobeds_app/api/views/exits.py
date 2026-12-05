@@ -1,5 +1,5 @@
-"""A visitor's exit (docs/decisions.md, "Every visit ends with the visitor going"): which line shows them go when a
-command sees them out of the shop, by how their visit ended, and what fills its spans."""
+"""A visitor's exit (docs/decisions/counter.md, "Every visit ends with the visitor going"): which line shows them go
+when a command sees them out of the shop, by how their visit ended, and what fills its spans."""
 
 from ... import engine
 from ...engine.content.book import MONTHS

@@ -1,6 +1,6 @@
 """The checks on the riding scenes (`days.riding`, `content/__init__.py`): each must come only once, and only while a
-condition of its own holds, so a sign cannot ride on every morning (docs/decisions.md, "A regular's sign rides along
-when its condition first holds")."""
+condition of its own holds, so a sign cannot ride on every morning (docs/decisions/marsh.md, "A regular's sign rides
+along when its condition first holds")."""
 
 from collections.abc import Iterator
 

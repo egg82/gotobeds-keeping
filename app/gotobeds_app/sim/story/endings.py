@@ -1,13 +1,14 @@
-"""The ending comes true (docs/decisions.md, "The patron who trusts you most picks the ending"): once an ending is reached
-it stays the one reached, with its colouring and door, whatever is done after; and when it is first reached, what it
-says of the save holds. The shop only when no working was ever done; Spread thin only when no way is finished;
+"""The ending comes true (docs/decisions/endings.md, "The patron who trusts you most picks the ending"): once an ending
+is reached it stays the one reached, with its colouring and door, whatever is done after; and when it is first reached,
+what it says of the save holds. The shop only when no working was ever done; Spread thin only when no way is finished;
 Everyone else is all right only when no keeping, calling back or forgetting was done; a patron's or a pair's ending
 only for a patron whose way is finished, and never with one of its own patrons at the door; a mix only with both
 patrons' trust above 0, the ways its row requires finished, or unfinished, and the results its row's `when` names
 standing so; the marsh only from the walk's
 dawn. Once an ending is fixed a command changes nothing but the time (day, slot, hours, beat and turn), the scenes it
 records seen, and what that ending's own scenes write: the grimoire entries learned on them, by their being shown or by
-meeting their cast, and their steps exactly as `scene_step` writes them (docs/decisions.md, "Once an ending is fixed, play is its own scenes")."""
+meeting their cast, and their steps exactly as `scene_step` writes them (docs/decisions/endings.md, "Once an ending is
+fixed, play is its own scenes")."""
 
 from dataclasses import fields, replace
 

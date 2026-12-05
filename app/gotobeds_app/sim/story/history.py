@@ -1,6 +1,6 @@
-"""What the shopkeeper learns of each villager is written in play (docs/decisions.md, "Lines carry the scene in full
-sentences, and every name is introduced"): every grimoire entry learned by meeting someone (`Met`) or by a beat
-reaching the counter (`Shown`) is written in at least one run of the policies the sweep plays (`story/pace.py`). An
+"""What the shopkeeper learns of each villager is written in play (docs/decisions/presentation.md, "Lines carry the
+scene in full sentences, and every name is introduced"): every grimoire entry learned by meeting someone (`Met`) or by a
+beat reaching the counter (`Shown`) is written in at least one run of the policies the sweep plays (`story/pace.py`). An
 entry no run writes is a fact no visit shows, and fails the build instead of never reaching its page."""
 
 from collections.abc import Iterable

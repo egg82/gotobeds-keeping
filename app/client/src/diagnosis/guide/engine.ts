@@ -1,7 +1,7 @@
 // The guided first puzzle's mechanism. A script is data (its own file per case, keyed on piece ids): an ordered list of
 // steps, each naming the one action that advances it, the pieces its text is about, and a few words saying why. The
-// surface allows only the current step's action; everything else is drawn and inert (docs/decisions.md, "Minigames
-// teach by trying, not by text").
+// surface allows only the current step's action; everything else is drawn and inert (docs/decisions/teaching.md,
+// "Minigames teach by trying, not by text").
 import type { Mark, Plan } from '../reading';
 
 export type PieceKind = 'feature' | 'condition' | 'remedy';

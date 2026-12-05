@@ -1,6 +1,6 @@
-"""Every promised remedy is collected (docs/decisions.md, "A promised remedy is set aside, and collected"): the engine
-places a visit's return scene when a remedy is set aside for it (`engine/counter/aside.py`), so the check is on the data
-that placement reads:
+"""Every promised remedy is collected (docs/decisions/counter.md, "A promised remedy is set aside, and collected"): the
+engine places a visit's return scene when a remedy is set aside for it (`engine/counter/aside.py`), so the check is on
+the data that placement reads:
 
 - `no_return` at `visits[i].returns` for a visit a reply of which hands over a remedy and that names no return scene.
 - `return_without_hands_over` at `visits[i].returns` for a visit that names one and owes no remedy.

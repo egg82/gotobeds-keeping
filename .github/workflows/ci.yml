@@ -1,4 +1,4 @@
-# CI for Gotobed's Keeping, inside the budget in docs/engineering.md ("Scope and test budget";
+# CI for Gotobed's Keeping, inside the budget in docs/engineering/writing-code.md ("Scope and test budget";
 # app/tests/gates/test_ci_budget.py checks it). A pull request that changes code runs the suite with every structural
 # gate, strict pyright, the client and the app image; one that changes only docs runs `docs`. `ci-ok` is the one check branch
 # protection requires. On main the image is pushed by digest, and `release` tags it `main-<sha8>-<commit ts>`, the tag
@@ -71,7 +71,7 @@ jobs:
       - run: pip install -r app/requirements.txt -r app/requirements-dev.txt
       - working-directory: app
         run: >-
-          python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_household_names.py tests/content/test_year_plan.py
+          python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_doc_headings.py tests/gates/test_household_names.py tests/content/test_year_plan.py
           tests/gates/test_docs_job.py tests/gates/test_dir_width.py tests/gates/test_file_size.py tests/gates/test_function_size.py
           tests/gates/test_suppressions.py
 
@@ -216,9 +216,9 @@ jobs:
         run: npx playwright-core install chromium-headless-shell
       - run: npm run test:render:${{ matrix.part }}
 
-  # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering.md, "Simulator"): every
-  # steered branch and name, and the route floor. Two jobs, since the two together would not fit the pull-request budget;
-  # the branch runs are independent, so sim-sweep plays them across the runner's cores.
+  # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering/simulator.md,
+  # "Simulator"): every steered branch and name, and the route floor. Two jobs, since the two together would not fit the
+  # pull-request budget; the branch runs are independent, so sim-sweep plays them across the runner's cores.
   sim-sweep:
     needs: changes
     if: needs.changes.outputs.code == 'true'

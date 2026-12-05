@@ -1,5 +1,6 @@
 """The diagnosis case and the player's plan, as frozen values. Everything the rules act on is an id; the `name` and
-`ends` strings are display words only and nothing matches on them (docs/decisions.md, "Behaviour keys on fields")."""
+`ends` strings are display words only and nothing matches on them (docs/decisions/principles.md, "Behaviour keys on
+fields, never on words")."""
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from types import MappingProxyType

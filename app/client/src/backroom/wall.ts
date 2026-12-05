@@ -1,7 +1,7 @@
-// The back-room wall: every keeping in place hangs on its peg as a ring (docs/decisions.md, "Real art only"), tight
-// until its due day and slack from it, so upkeep reads off the wall; a slack ring's frame offers its renewal with the
-// price, one tap with no threading. The ring sprites are the cut set's `rings` kind; a face is drawn inside only when the person has a portrait,
-// and the page never draws one itself.
+// The back-room wall: every keeping in place hangs on its peg as a ring (docs/decisions/presentation.md, "Real art
+// only"), tight until its due day and slack from it, so upkeep reads off the wall; a slack ring's frame offers its
+// renewal with the price, one tap with no threading. The ring sprites are the cut set's `rings` kind; a face is drawn
+// inside only when the person has a portrait, and the page never draws one itself.
 import { sprite } from '../counter/art';
 import { el } from '../counter/dom';
 import { partsSay, priceEl } from '../counter/figure';

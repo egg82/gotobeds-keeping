@@ -1,8 +1,8 @@
-"""Cobb's ladder is reachable (docs/decisions.md, "The Assessor reads the chalk"): each stage's scene comes in a run of
-the work-hard-write-nothing schedule (`workings.py`), with the choices of a policy that names the stage taken ahead
-of it, paced to bring Cobb to that stage on one of his visits, played to past the morning that tells it (the visit's own when it is played, else the next played day's); and Wat's warning comes
-in such a run, steered into its own `when` too, paced to bring the stage he warns of to a visit whose day before is
-played, the morning it rides on. Each
+"""Cobb's ladder is reachable (docs/decisions/marsh.md, "The Assessor reads the chalk"): each stage's scene comes in a
+run of the work-hard-write-nothing schedule (`workings.py`), with the choices of a policy that names the stage taken
+ahead of it, paced to bring Cobb to that stage on one of his visits, played to past the morning that tells it (the
+visit's own when it is played, else the next played day's); and Wat's warning comes in such a run, steered into its own
+`when` too, paced to bring the stage he warns of to a visit whose day before is played, the morning it rides on. Each
 target tries those visits earliest first, plays unchecked until one brings its scene, then plays that one again with every invariant
 checked. A scene no visit brings fails, unless `assessor_held.json` holds it (`held.py`)."""
 

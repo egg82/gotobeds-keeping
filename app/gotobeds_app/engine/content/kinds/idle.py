@@ -1,5 +1,5 @@
-"""What a done front-room slot closes on, as content (docs/decisions.md, "A slot with nothing more in it closes on a
-vignette, and the odd one is off"): the vignettes Chance draws from, and how rare the off customer is. Format, in
+"""What a done front-room slot closes on, as content (docs/decisions/days.md, "A slot with nothing more in it closes on
+a vignette, and the odd one is off"): the vignettes Chance draws from, and how rare the off customer is. Format, in
 `front/idle.json` (an optional content kind; without it a slot closes on nothing):
 
 ```

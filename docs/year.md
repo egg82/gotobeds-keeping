@@ -11,7 +11,7 @@ puts them on days. Where the bible and this table differ, the bible wins and the
 ## How it is laid out
 
 - **Chapters, with skips between them.** Each chapter is an arc that ends on a day with `ends_arc` and its `skip_line`;
-  once the ledger is empty, the next night's dawn skips to the next chapter (`decisions.md`, "Every played day is
+  once the ledger is empty, the next night's dawn skips to the next chapter (`docs/decisions/days.md`, "Every played day is
   worth playing"). Inside a chapter, days with nothing open pass on their own.
 - **Fixed dates use `day`; a visit tied only to the patron's last one uses `after`.** A fixed date is a feast, the
   nine nights, a weekday the visit names ("by Sunday", "Friday's cart"), or a crossing that depends on two visits
@@ -21,20 +21,20 @@ puts them on days. Where the bible and this table differ, the bible wins and the
   and is placed past that beat's due day plus the certain days (`content/when_checks.py`'s `when_too_soon`).
 - **Regulars ride along.** A regular, a rumour or a sign never earns a played day; each is listed on a patron's day.
   Ebba's figure has no rows either: Bryony's report of her post rides along on any played day, the first she gives followed by her saying it is your holding on that brings Ebba nearer (`ebba_gauge`), and her line at the back
-  step opens every morning (`decisions.md`, "Ebba comes up the causeway with the forbidden work"). Two signs have no
+  step opens every morning (`docs/decisions/marsh.md`, "Ebba comes up the causeway with the forbidden work"). Two signs have no
   row because they come when their condition first holds, whichever played day that is: Hob's milk going sour on the
   first name on Ebba's list (`hob_milk_sours`) and Bryony, Hob and Amos each coming in by the front once Ebba stands at
   the back step (`bryony_comes_by_front`, `hob_comes_by_front`, `amos_comes_by_front`, on their first visit after). Once an ending is
   fixed, the window draws her where that ending's scenes put her from the day they do (the endings content's `figures`), and on the marsh walk's dawn the window draws the shopkeeper's own figure and Ebba's side by side at the third post, she having come to her nearest holder.
 - **The workings arrive in the bible's order**: keeping (Wat, day 10), releasing (Abner, day 31), forgetting (Lettice,
   day 41), calling back (Wat's offer, summer). A releasing after Abner's guided First is one tap unless the solver finds
-  two winning charm sets (`decisions.md`, "A release with one winning charm set plays as one tap").
+  two winning charm sets (`docs/decisions/teaching.md`, "Minigames teach by trying, not by text").
 - **Ordinary customers have no rows.** Each played morning before the ending day writes how many come after its beats
-  (`customers` in `days.json`): one on days 1 and 2, then three, fewer on a day whose own beats bring most of the regulars they are drawn from. Who comes is the seed's (`decisions.md`, "The front room's ordinary
+  (`customers` in `days.json`): one on days 1 and 2, then three, fewer on a day whose own beats bring most of the regulars they are drawn from. Who comes is the seed's (`docs/decisions/counter.md`, "The front room's ordinary
   customers").
 - **The nine nights are ordinary nights in this year.** They close the back room only in the "Nine nights" ending,
   which plays at the next year's nine nights (the table's last section); once an ending is fixed nothing falls due
-  (`decisions.md`, "Once an ending is fixed, play is its own scenes"), so the loader's check of deadlines leaves that
+  (`docs/decisions/endings.md`, "Once an ending is fixed, play is its own scenes"), so the loader's check of deadlines leaves that
   closure out.
 - **The walk into the marsh has no row.** It is the dawn after the night a working brings the years spent to 45, on
   any day before the ending day, and that morning holds its scenes alone (`marsh_dawn`, the colouring, `marsh_figure`,
@@ -60,7 +60,7 @@ With "Introduce the shop" on, day 1's morning brings the notes on the wall and t
 afternoon the grimoire, its night the wait for the cart after Wilf goes. Day 2's morning brings the salt eels' step at the
 mortar once Josiah has gone, the morning the salt comes and the shop can make them, and its night the calendar; the
 window and End come at later quiet moments (the diligent run's order). The back room's door comes at the first night
-with work there (`decisions.md`, "Every mechanic is pointed
+with work there (`docs/decisions/teaching.md`, "Every mechanic is pointed
 at once, the first time it is needed").
 
 ### Lent: days 10 to 42
@@ -205,7 +205,7 @@ and a second in autumn, and eases off in April on purpose.
   the next morning when it is played, so the nights before days 81 and 89 are the ones to avoid; the nights themselves are not short.
 
 Offers already overlap where the bible dates them, and every one of them can be turned down
-(`decisions.md`, "Declining is a verb on every offer"):
+(`docs/decisions/counter.md`, "Declining is a verb on every offer"):
 
 - Bryony's first visit (days 1 to 13) is still open when her second (days 4 to 7) and Wat's renewal (days 10 to 13)
   arrive.
