@@ -33,8 +33,8 @@ structural checks hold. So:
 - **Comments where an implementer needs them**: API surfaces carry their contract; implementation code only the rare
   "looks optimizable but isn't, because…". History goes in the commit and `decisions.md`.
 - **Reviewers look for correctness and contract gaps only**, never "anything that could be better".
-- **The orchestrator edits the shared single-file docs** (`systems.md`, `decisions.md`, `CLAUDE.md`, this file) from
-  the doc deltas its writers report.
+- **Each PR updates the docs its change makes true**: the area file under `docs/decisions/` or `docs/engineering/`
+  (and its router line if a heading is added or renamed), `systems.md` and `year.md`.
 
 ## Structural gates
 
