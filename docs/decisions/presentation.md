@@ -156,7 +156,9 @@ boots still fit him" for not grown), so every careful reader reaches the same ye
   start, the guided First and the story visits of days 1-2, names every clue.
 - **The crux is always shown.** The named clue is a supporting fact, never the one the case turns on: naming the crux
   turns subtext into text ("Plainly, she doesn't want this wedding herself"). The crux is the feature that rules out the
-  condition the villager's own guess names, or, when the guess is right, the feature only that condition has.
+  condition the villager's own guess names, or, when the guess is right, the feature only that condition has. One
+  exception: on day 10 Wat says Kit's wish outright and waves it away in the same breath ("I tell him he's dreaming"),
+  so the subtext survives (#557).
 - **A no is evidence too.** A denial is shown as something seen that rules the feature out ("I've slept cool and dry
   every night"), not as a bare "isn't".
 - **The whole visit counts.** No line a visit speaks before the serve may state a shown feature outright. Lines after the
