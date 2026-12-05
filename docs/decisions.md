@@ -67,7 +67,8 @@ whose heading is not in that file.
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 
 - [Minigames teach by trying, not by text](decisions/teaching.md): each minigame opens with a guided puzzle in the
-  story, then adds one idea per puzzle; how its cases grow and how a working is played.
+  story and adds one idea per puzzle after; it also sets each case's size and how any working is pencilled, then
+  committed.
 - [Every mechanic is pointed at once, the first time it is needed](decisions/teaching.md): every mechanic's first use is
   pointed at once, in the world, and never again.
 
@@ -82,8 +83,8 @@ whose heading is not in that file.
 
 ## Endings: [decisions/endings.md](decisions/endings.md)
 
-- [The patron who trusts you most picks the ending](decisions/endings.md): the ending is decided the day after
-  Martinmas, by a rule over trust and finished ways, and how each ending is coloured.
+- [The patron who trusts you most picks the ending](decisions/endings.md): the ending is decided on day 284, the day
+  after Martinmas, by a rule over trust and finished ways; the section also says how each ending is coloured.
 - [Once an ending is fixed, play is its own scenes](decisions/endings.md): after the ending is fixed, the engine accepts
   only passing time and plays only that ending's scenes.
 
@@ -104,7 +105,7 @@ whose heading is not in that file.
 - [A regular's sign rides along when its condition first holds](decisions/marsh.md): a sign whose day the player decides
   rides on the next played morning its condition holds.
 
-## The workings and what they cost: [decisions/workings.md](decisions/workings.md)
+## The workings, their minigames and what they cost: [decisions/workings.md](decisions/workings.md)
 
 - [What the workings cost, and why each cost bites](decisions/workings.md): what each working costs in years, sleep and
   memories, and the limit at 45 years.
@@ -123,8 +124,8 @@ whose heading is not in that file.
   from the herb bed or the carter, each stating its hours and price.
 - [Trade is in kind; there is no coin](decisions/trade.md): nothing counts money; regulars trade goods and patrons pay
   in rarities or secrets.
-- [A standing arrangement settles on Go on](decisions/trade.md): a trade with no real choice, such as Josiah's day-2
-  cart, settles on "Go on".
+- [A standing arrangement settles on Go on](decisions/trade.md): a trade that offers no real choice, such as Josiah's
+  day-2 cart, goes through when the player presses "Go on".
 - [Patrons pay on terms](decisions/trade.md): promised night work asks the patron what they will pay: a rarity, a secret
   or nothing.
 

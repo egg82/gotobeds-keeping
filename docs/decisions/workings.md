@@ -1,4 +1,4 @@
-# Decisions: the workings and what they cost
+# Decisions: the workings, their minigames and what they cost
 
 Part of the game's decisions. The index, and how to cite a section, is `docs/decisions.md`.
 
