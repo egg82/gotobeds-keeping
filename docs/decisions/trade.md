@@ -14,7 +14,7 @@ Josiah's counter trade or the cart, and a sleep tea the cart takes may be the on
 
 While work is open, a sourcing the player could do keeps an afternoon from passing on its own on a played day, or when
 it comes with the carter, so a wait for the cart lands where the cart can be used. The herb bed alone never stops a
-day the story does not fill, and with nothing open nothing stops ("Every played day is worth playing").
+day the story does not fill, and with nothing open nothing stops (`docs/decisions/days.md, "Every played day is worth playing"`).
 
 The forager is Bryony (owner, 2026-12-01). While one of her visits is at the counter, in whatever slot, the player can
 ask her for a named plant from Ebba's routes: a sourcing of its own, stating its hours and its price in kind (a remedy
@@ -34,7 +34,7 @@ before the work: replies differ by outcome, and outcomes name the answer.
   adds. The forager's two days are the exception the owner ruled for: asking ahead is the decision.
 - **Rejected:** a delivery beat for the forager's basket, so a wary Bryony could leave it on the step. A basket
   arrives at dawn, often on a day that passes unplayed, and a beat of its own would earn no played day; her basket on
-  the step is a scene on her band instead ("Per-patron trust, no global meter").
+  the step is a scene on her band instead (`docs/decisions/trust.md, "Per-patron trust, no global meter"`).
 
 ## Trade is in kind; there is no coin
 
@@ -97,4 +97,4 @@ and Kit's ring at Michaelmas is renewed from the wall with no commission, so nei
   #75 ruling had already folded patrons' favours into rarities.
 - **Rejected:** coin (owner on #84, "Trade is in kind; there is no coin").
 - **Rejected:** terms moving trust. The trust economy and how endings are reached stay as they are. Trust may move
-  terms, though: a term can be offered only in some bands ("Per-patron trust, no global meter").
+  terms, though: a term can be offered only in some bands (`docs/decisions/trust.md, "Per-patron trust, no global meter"`).

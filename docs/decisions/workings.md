@@ -112,7 +112,7 @@ tie?"), so no asker is recorded. Gran's releasing is Bryony's real problem met (
 up"), so it raises Bryony's trust by the real-problem amount, through the reply's `credits`, and she says she knows at
 the fair. Left undone, it moves nothing: Nan keeps no trust, and neglect never takes Bryony's away (owner,
 2026-12-01).
-For "A deadline falls where the player can act", a commission owing a releasing needs an open night, as one owing a ring
+For `docs/decisions/days.md, "A deadline falls where the player can act"`, a commission owing a releasing needs an open night, as one owing a ring
 does, and the simulator counts a slept-through morning as closed; the loader cannot, since the player chooses the night.
 
 The puzzle is the mock-up's: charms come off a ring one at a time, the cord closes up behind each so neighbours change,
@@ -182,7 +182,7 @@ it is refused before anything is paid, and the simulator fails a calling owed wi
 falls due. The first time a fen subject shows in a bottle, its case carries a teach: a guide of one step putting the
 sundew under the call, after which the guide steps back.
 
-The guided First is Wat's, on day 150 when he trusts the shop ("Per-patron trust, no global meter"): an ask visit whose
+The guided First is Wat's, on day 150 when he trusts the shop (`docs/decisions/trust.md, "Per-patron trust, no global meter"`): an ask visit whose
 one pick owes the calling. Two layers, the call and honey on top, on his drowned mare's browband, which he loves
 because it was hers, since a calling back works only on what the asker loves. It pays its full price and hangs its
 ring like any other, and the step before the seal names the price. Its lines are drafts (`"source": "draft"` on the
@@ -195,7 +195,7 @@ back. A taught offer or a declined one is never made again. It is a second visit
 day, in its afternoon, and `unannounced` because its `when` names a trust band and a beat still unmet, which a visit the calendar lists may
 not. The afternoon is so Kit's sleep tea can reach Wat before it whichever way it comes: as he is served when the shop
 has it, or at his call-back when it is made after; an offer in the morning would come before any call-back (design
-ruling on #385). None of his lines that day names the morning or the hour. Its field `second_chance_of` names the first offer, and `stands` (`engine/passing/stood.py`) reads that beat as the
+ruling on #385). None of his lines that day names the morning or the hour. Its field `second_chance_of` names the first offer, and `stands` (`app/gotobeds_app/engine/passing/stood.py`) reads that beat as the
 second offer's once it has a result, so what waits on the first (Wat's way, whose finishing piece is written when either
 is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
 of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late
@@ -225,7 +225,7 @@ The First stays callable after its commission lapses (design ruling on #225: Wat
 costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no
 due day, and runs as the guided First. Calling it late records the same result an on-time First does, which is what
 the dog keys on, so there is no new field: the listing is derived from that `"none"` and the reply's `stays_until`
-(`back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. While it
+(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. While it
 stays, a night that ends with it open does not skip days. It stays through the night of day 159, not 161: the calendar
 shows each day for certain two days ahead (`CERTAIN_DAYS`), so a call on day 160 or 161 would change the shown day 162,
 and `check_whens` counts `stays_until` as the last day the First can be open. One who never calls it gets no dog, which
@@ -236,7 +236,7 @@ The first fen calling is Hob Dunnage's, on day 162 (#195): Moss, his collie, wen
 Hob farms next to Wat, so he hears that Wat taught the shop; the visit comes only once the guided First was sealed, a
 `when` on `wat_teaches_calling` standing `browband_called` (design ruling on #224: a player whose First lapsed has never
 used the bottle, and a minigame's first use is simple and fully guided; a lapsed First can still be called late, above). Hob is a regular, and regulars offer no terms
-("Patrons pay on terms"). Each calling brings one new idea: this one is sundew, so its bottle is the call and honey over
+(`docs/decisions/trade.md, "Patrons pay on terms"`). Each calling brings one new idea: this one is sundew, so its bottle is the call and honey over
 it, as in the First, with sundew beneath and the one-step sundew teach: three items, the second step of the ramp below.
 Narrowing waits for the next calling. So that the sundew can always reach stock before the calling falls due, Bryony stops by the
 same afternoon on a trade visit gated the same way, and Hob's last line names her. With neither sundew nor a sleep tea
@@ -352,14 +352,14 @@ the bundle is opened, as for any forgetting, which is honest and no softlock.
 
 What must hold is that every forgetting can be paid for by someone: its cheapest burn is no more memories than the
 recipes a player on no patron's route can have made by the ask's day, those known by then that make something and whose
-inputs the herb bed, a calendar event or an ungated trade visit offers (`content/forgettings/afford.py`, checked at
+inputs the herb bed, a calendar event or an ungated trade visit offers (`app/gotobeds_app/content/forgettings/afford.py`, checked at
 load). The chestnut bottle never counts, since its horse chestnuts come only as a patron's terms. A case short of
 recipes is a content defect, refused unless held in `afford_held.json` with the issue that fixes it, a list that may
 only shrink and fails on a held case now in reach. Tom's is held under #303: his cheapest burn takes three memories and
 only the sleep tea and the fog syrup are offered by day 176 (the angelica draught comes on day 185, inside his ten
 days). The simulator counts the same recipes (`recipes_offered`). For an outcome they cannot pay for (a lost wish, one
 herb dearer), its branch run also takes Wat's horse chestnuts on his last visit before the ask and makes the chestnut
-bottle before the burn (`sim/branches/memories.py`), so every outcome is steered. The diligent player takes
+bottle before the burn (`app/gotobeds_app/sim/branches/memories.py`), so every outcome is steered. The diligent player takes
 a forgetting only when the memories it already holds pay its cheapest burn, so it never lets one lapse.
 
 - **Rejected:** a sleep tea offered beside Wilf's forgetting. An ask visit owes night work and nothing else

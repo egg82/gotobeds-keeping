@@ -45,7 +45,7 @@ First has no closing restatement, so it is unchanged.
 No mechanic is introduced and then dropped: once taught, a working keeps coming back for the rest of the game, its
 piece count rising slowly, some cases adding no piece, up to its ceiling. The witch bottle is the calling-back working, and nothing else. It tested as the most fun, so it
 comes back most often: the patrons' callings-back (the drowned on flood night) and small ones regulars bring (Hob's
-dog, Ivy's ring, Amos's church bell, Josiah's late wife's shawl; "A calling back is a sealed bottle"). Lettice's brother Jory is not one: in the story bible he walks back up out of
+dog, Ivy's ring, Amos's church bell, Josiah's late wife's shawl; `docs/decisions/workings.md, "A calling back is a sealed bottle"`). Lettice's brother Jory is not one: in the story bible he walks back up out of
 the fen once she has forgotten him, since nobody is left holding him, and sobering him is counter work. Each commission authors its own items and goal. The simulator
 reports, per working, how often it is used and the longest gap between uses, as a readout, not a gate (owner,
 2026-11-30).
@@ -138,12 +138,12 @@ before it has been introduced fails the check.
 
 How it is built (#353 part D):
 
-- **The list** is `front/introductions.json`, in priority order: each step has an id, `points_at` (a vocabulary action
+- **The list** is `app/gotobeds_app/content/data/front/introductions.json`, in priority order: each step has an id, `points_at` (a vocabulary action
   id, or `"wall"` for the notes on the counter's wall), `when` (one of a fixed set of moments, each a field of the
   state: a note on the wall, a wait offered, a want the shop can make now, a want that could be made by day while it is
   night, the first night with work in the back room, a night short of hours, a quiet moment, the slot passing), its
   line, and `greys` for a control on the bar. The engine decides the step now and the greyed controls
-  (`engine/counter/introduce.py`) and the state view carries both; the page only draws them.
+  (`app/gotobeds_app/engine/counter/introduce.py`) and the state view carries both; the page only draws them.
 - **When a step comes.** In a quiet moment: nobody at the counter and no beat on screen, so a step never interrupts a
   visit or a guided First, and never shows under a visitor's last line (the slip's "Go on" clears a reply first; the
   page decides this, since the server cannot see the slip). Need beats spacing: a step whose thing is needed now (its

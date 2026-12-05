@@ -41,7 +41,7 @@ Once any record exists, every diagnosis visit must have exactly one, and every a
 Until the player has earned it, the regulars call them by what a line's span authors ("address"); from then on the
 span says the player's name (story bible, "You and Ebba"). The trigger is a fact about the recipe: a recipe has an
 `author`, `"ebba"` (in her book, the default) or `"you"` (worked out by the shopkeeper), and the first time a reply
-concludes by handing over a remedy whose recipe has author `"you"`, the name is earned (`standing/you.py`). Nothing is
+concludes by handing over a remedy whose recipe has author `"you"`, the name is earned (`app/gotobeds_app/engine/standing/you.py`). Nothing is
 hand-marked on a reply, so there is one field and nothing to keep in step with it. The mortar's recipe card says which
 hand it is in, and the page draws Ebba's recipes in her slanted hand and the player's in their upright one, as the
 grimoire does.
@@ -52,7 +52,7 @@ for this one, so the fog syrup is the shopkeeper's own recipe, known from that m
 is answered when it is first made. The other is Maud's angelica draught on day 185, which Ebba never made because Maud
 was called back with the dropsy stopped. Whichever is handed over first earns the name and the other just serves. Both
 visits are placed on fixed days with no `when`, so a run reaches the name whatever the patrons' states, and a run that
-turns Josiah down still reaches it in August (`tests/sim_contract/test_own_hand.py`).
+turns Josiah down still reaches it in August (`app/tests/sim_contract/test_own_hand.py`).
 
 - **Rejected:** a flag on the reply (`off_book`). It said the same thing as the recipe a second time, and a reply could
   be marked while its recipe was Ebba's.

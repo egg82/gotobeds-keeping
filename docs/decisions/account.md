@@ -108,7 +108,7 @@ is content (`earned_by`) and is never served; the page gets each jar's title, an
 
 The shelf holds one jar per step along each way that content can reach today: each way's page finished (Bryony, Wat,
 Abner, Lettice), a first name on Ebba's list, the Saltcote count moved, a first releasing, and a first real problem met;
-and one per ending in `story/endings.json`, keyed on its id. Titles and labels are drafts; an ending jar's title is the
+and one per ending in `app/gotobeds_app/content/data/story/endings.json`, keyed on its id. Titles and labels are drafts; an ending jar's title is the
 ending's name and its label names only the patrons that ending is about. A locked ending jar shows no title, only dust, since an ending's name is a spoiler and the other jars' titles
 aren't (design ruling on #103): the jar's content says so with `spoiler: true`, never the kind of its condition.
 
