@@ -8,7 +8,7 @@ Each section lives in the file for its area; below is every section, a line each
 the area file your change touches. Cite a section by its file and heading:
 `docs/engineering/writing-code.md, "Structural gates"`.
 
-Paths below marked `<!--planned-->` are where code will go; the doc-citation gate fails a planned path that has
+Paths in these files marked `<!--planned-->` are where code will go; the doc-citation gate fails a planned path that has
 appeared and an unmarked one that hasn't.
 
 ## Shape, sites and shipping: [engineering/shipping.md](engineering/shipping.md)

@@ -135,7 +135,7 @@ whose heading is not in that file.
 - [A case is recorded on its villager's page](decisions/grimoire.md): each diagnosis with a result gets one entry on its
   villager's grimoire page.
 - [The name is earned by a recipe in the shopkeeper's own hand](decisions/grimoire.md): the regulars use the player's
-  name once a recipe the shopkeeper worked out is used.
+  name from the first hand-over of a remedy the shopkeeper worked out.
 
 ## The account, saves and tracing: [decisions/account.md](decisions/account.md)
 
