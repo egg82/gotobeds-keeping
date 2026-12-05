@@ -1971,7 +1971,7 @@
   {"id": "ivy_cough_dry_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
     {"text": "There's no rattle to it at all", "points_at": [{"kind": "feature", "id": "rattles"}]},
     {"text": ", though. And "},
-    {"text": "I've been running hot all week, even with the window open in this cold and the blankets thrown off", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "I've been running hot all week, with the window open and the blankets thrown off", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": "."}
   ]},
   {"id": "ivy_cough_dry_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The peat is so wet this year it won't light. I've been burning reed in the grate all week."},
@@ -2415,7 +2415,7 @@
   {"id": "ivy_stomach_indigestion_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick with it", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". It just burns after I've eaten."}]},
   {"id": "ivy_ache_rheumatism_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I've had it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". My mother's hands went the same way, and mine started the winter before last."}]},
   {"id": "ivy_ache_sprain_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I've never had any trouble with it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". It's only since I turned it."}]},
-  {"id": "amos_cough_chesty_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I can climb it and still talk at the top", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". I tried it on Sunday."}]},
+  {"id": "amos_cough_chesty_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I rang the bell right through Saturday's wedding and never had to stop for air.", "points_at": [{"kind": "feature", "id": "breathless"}]}]},
   {"id": "amos_stomach_indigestion_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". I'd have said so first."}]},
   {"id": "amos_cough_feverish_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I had to sit down halfway up the tower stair this morning and gulp for air", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": " before I could go on. I've never had to do that."}]},
   {"id": "amos_hands_chapped_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "There's no pus in them", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ", either. I washed them at the pump and had a good look."}]},
