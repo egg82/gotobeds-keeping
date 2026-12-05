@@ -143,12 +143,12 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "She counts them off on her fingers, and ",
+       "text": "She counts them off on her fingers and never once counts herself. Plainly, ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "she never once counts herself",
+       "text": "she doesn't want this wedding herself",
        "points_at": [
         {
          "kind": "feature",
