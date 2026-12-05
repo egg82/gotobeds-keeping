@@ -12,7 +12,7 @@
     {"id": "waits", "points_at": "wait_offer", "when": "wait_offered", "source": "draft",
      "line": "A note on the wall is waiting for a delivery. You can wait for it here, and the days in between go by. You see what falls due before you decide."},
     {"id": "slot_passes", "points_at": "end_done_slot", "when": "slot_passes", "source": "draft",
-     "line": "Nothing more will happen in this part of the day. Press End when you are ready, and the day moves along."},
+     "line": "Nothing more will happen in this part of the day. End it when you are ready, and the day moves along."},
     {"id": "grimoire", "points_at": "open_grimoire", "when": "quiet", "greys": true, "source": "draft",
      "line": "The grimoire holds what you have learned so far, and Ebba's own notes. Reading it takes no time."},
     {"id": "calendar", "points_at": "open_calendar", "when": "quiet", "greys": true, "source": "draft",
