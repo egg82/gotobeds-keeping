@@ -1,0 +1,98 @@
+# Engineering: the simulator and play time
+
+Part of how the code is built and shipped. The index is `docs/engineering.md`.
+
+## Simulator
+
+Plays the content through the engine with seeded players. It fails only on invariants: a commission whose ingredient
+never arrives in its window, a case with no solution or with a shortcut, a calendar date that doesn't hold, a
+softlock, a branch no player can reach (one run per state a `when` names, steered into it). Rhythm (how full the days are, how often the horror shows) is a printed readout, never a threshold. An
+invariant the engine can't express yet is printed as not checked, never passed.
+
+A seeded run plays to the day after the last played day. A player who says yes to every working walks into the marsh
+before the ending day (the obliging player at seed 3 does, on day 241) and plays on through the walk like any ending.
+Since that depends on tuning, the walk is also played under the same checks from a direct state per pull request
+(`app/tests/sim_contract/test_walk.py`).
+
+`python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach | --endings]` runs it; `--seeds 0` runs only the cases, every steered branch and
+every name, Cobb's stage scenes and Wat's warning on the work-hard schedule (`app/gotobeds_app/sim/scenes/assessor.py`), then checks that every visit in content comes, and every case it carries is taken on, in one of those steered
+runs (`app/gotobeds_app/sim/branches/reached.py`): the check to run before pushing content with a new `when` or a new
+visit. `--jobs` plays the seeded, branch, Assessor, pace, name, floor and reach runs across that many processes
+(`app/gotobeds_app/sim/branches/pool.py`), with the same output; `sim-sweep`, `sim-floor` and the nightly's `simulate`, `floor` and `reach`
+pass the runner's cores, since played one by one they ran past their timeouts. A search that stops at its first hit
+(the Assessor's visits; the floor's let-go routes, one more per unsaved visit a round) tries candidates in rounds, so it finds the same run. What runs where:
+
+| Check | Pull request | Nightly (`.github/workflows/nightly-sim.yml`) |
+|---|---|---|
+| the cases, every steered branch and every name (`--seeds 0`), and the route floor (`--floor`) | each as its own job in `ci.yml` (`sim-sweep`, `sim-floor`), failing on any violation | the same two, beside the seeded players and as its own job |
+| seeded players | seeds 1 to 3, to the morning after the ending day (`app/tests/sim_contract/test_shipped.py`, `per_pr_day`) | seeds 1 to 300, over every played day, the year after the ending included |
+| steered branches (`check_branches`) | one per class, the one whose gated beat comes earliest (`app/tests/branch_contract/test_sim.py`, `_class`): every `"declined"` is one class; any other state is classed by the kind of condition steered, the patron it hangs on, and whether other conditions are steered beside it | every branch: `simulate` calls `check_branches(library)` with no filter |
+| the steering itself: each ending of an ask, each trust band, a hold band, a branch out of reach going red | all (`app/tests/branch_contract/test_sim.py`) | by the full sweep |
+| the route floor (`app/gotobeds_app/sim/branches/floor.py`): every ending and way reached with any one visit counting toward it, or that one of those waits on, let go | the routes on file name real content and cover every ending, the held list names real failures, and the check going red, on short runs to Lettice's coat (day 33) and Wat's way (day 152) (`app/tests/branch_contract/test_floor.py`) | every target, as its own job (`python -m gotobeds_app.sim --floor`) |
+| how often each player policy's runs reach each ending, against the `reach` of the row it aims at (`app/gotobeds_app/sim/policies/`) | the policies on file name real endings and play, and the readout prints each ending beside its target (`app/tests/sim_contract/test_policies.py`) | seeds 1 to 100 of every policy and variant (the careful player's `diagnosis_error` and let-go `miss` are data in `policies.json`), as its own job (`python -m gotobeds_app.sim --reach`), printed, never a failure |
+| Ebba's pace (`app/gotobeds_app/sim/story/pace.py`): the yes-to-everything policy ends at the back step with her line there played, one patron's way at post 6 to post 1, and each scene that waits on the step comes in a run that reaches it (the yes policy or a named route) or is held (`app/gotobeds_app/sim/story/pace_held.json`) | the check going red on a threshold the yes policy cannot reach and on a policy ending elsewhere than it names (`app/tests/sim_contract/test_policies.py`), and in `sim-sweep` over the policies' own runs | the same, in the full sweep |
+| the introductions (`app/gotobeds_app/sim/branches/introduced.py`): over a steered play of the first days, each introduction comes before the first moment its control or mechanic is needed, and no state's only way forward is a greyed control | the check going red on a planted late introduction and on a state whose only way on is greyed (`app/tests/intro_contract/test_sim.py`), and in `sim-sweep` | the same, in the full sweep |
+| the shop (`app/gotobeds_app/sim/branches/shop.py`): a player who never opens the back room reaches The shop on the ending day, every invariant held | the check going red on a planted forced working, over a short run (`app/tests/sim_contract/test_shop.py`); the full run is about a second, over a pull request's per-test budget | every seed, beside the seeded players (`simulate`) |
+| band-keyed terms, names on Ebba's list, cases | all (`app/tests/branch_contract/`, `app/tests/sim_contract/`) | all |
+| every visit and case reached by a steered run, or a pool visit by the draw over seeds 1 to 50 (`check_reached`) | the check going red on a planted gated visit no run reaches and an unplaced one, and on a pool visit whose `when` never holds, one in no bag and one the draw starves (`app/tests/branch_contract/test_reached.py`), and in `sim-sweep` over every steered run | by the full sweep |
+| the ending reached keeping to its rule (`app/gotobeds_app/sim/story/endings.py`); the endings' scenes are walked by `app/tests/ending_contract/` | every step of seeds 1 to 3, to the morning after the ending day | every step of seeds 1 to 300 |
+| every scene that waits on an ending, its colouring, its door or its fiction, comes in a run steered to it (`app/gotobeds_app/sim/scenes/endings.py`), those no run reaches yet held in `app/gotobeds_app/sim/scenes/endings_held.json` | each ending reached by a route on file (`--floor`), printed as `per-scene: nightly`; the check going red on a planted scene no route brings (`app/tests/branch_contract/test_ending_scenes.py`) | every scene, as its own job (`python -m gotobeds_app.sim --endings`) |
+| Cobb's stage scenes and Wat's warning (`app/gotobeds_app/sim/scenes/assessor.py`), those no run reaches yet held in `app/gotobeds_app/sim/scenes/assessor_held.json` | every one in `sim-sweep`, and the check going red on a stage the schedule can't bring (`app/tests/branch_contract/test_assessor_reach.py`) | by the full sweep |
+
+A failed, cancelled or timed-out nightly job opens an issue labelled `nightly-red` (the workflow's `report` job), or
+comments on the one already open, with each failed job's `sim.violation` lines. Close it once a nightly is green again.
+
+A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
+class adds none.
+
+Every run reads out its estimated `minutes`: every command it plays priced by its kind (`beat_kind` in
+`app/gotobeds_app/engine/beat.py`, the one classifier the `save.command` log line names too), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
+measures, in the same unit, a command: serve, make, hand-over, each kind of night working, renew, wait, a Next that saw
+a scene, let a visit go or closed a terms asking, trade, and every other command by its own kind. Those prices are the model's, and `--reach` reads the 10 to 14 hour band on them (`hours_model`), as a relative pacing check between policies and across changes, never as real playtime (docs/decisions.md). Real play is
+measured apart, in `app/gotobeds_app/sim/story/measured.py`, never blended with them: the median gap before a command (with its
+quartiles and n) from the API's `save.command` log lines, which carry the command's kind, its `beat` and `seconds_since` and nothing
+about the player, gaps over `AWAY_SECONDS` dropped. A kind needs 5 commands to be priced there; a line from before `beat` was logged
+does not say a Next's kind (scene, let go, closes terms), so those stay unmeasured. **The sample is two players, mostly days 1 and 2,
+where cases are smallest, so measured minutes understate later play: read the band on `hours_model` until measured play
+covers more than the first week.** `--reach` prints that limit once as `sim.measured_sample`. Each `sim.hours` line carries
+`hours_model` and `hours_measured` side by side, the second over the measured kinds only with `unpriced_kinds` the kinds
+the runs applied that it leaves out. `sim.hours_kind` splits both by season and kind (a serve or let-go at an ordinary
+customer's counter is `customer_<kind>`), with the mean commands beside each and `source=model`, or `source=measured`
+with `n`, `median` and `iqr`; an unmeasured kind's `hours_measured` is `unpriced`. A `total` row per season adds each
+column (`app/gotobeds_app/sim/story/pacing.py`).
+
+Each seeded run and each policy run in the sweep (beside its `sim.run` or `sim.pace` line) reads out night work against
+open nights over every window of days in `app/gotobeds_app/sim/story/night_windows.json`, one `sim.night_window` line a
+window: per night the jobs open and whether the night is open (`-` for a night the run never reached), the distinct jobs
+open on any of its nights, how many of those fall due inside it, the open nights, whether the jobs outnumber the
+nights, and the tightest run of nights inside it (`tightest`, `tightest_days`): over every run a to b, the jobs whose
+every workable night lies in it less its open nights, at its largest. Above 0, no way of playing finishes every job in
+that run, so the player must let one go; jobs outnumbering the window's nights alone can still all fit. A job is whatever the night's listings offer: a commission owed a threading, a releasing, a calling back or a
+forgetting, or a ring on the wall from its due day until it gives way. Each takes the whole night, so a job is a night;
+a stay-up's extra hours are not counted as a night. A new window is a row in the data file, with no code. A readout,
+never a failure (`app/gotobeds_app/sim/story/nights.py`).
+
+Beside it each run prints one `sim.slept_mornings` line: how many mornings its stay-ups and night releasings slept
+through, how many of those fall on a day with no played-day entry in the content, and each of those as `night:day`. A
+readout, never a failure (`app/gotobeds_app/sim/story/slept.py`).
+
+## Play time
+
+How long real play takes is measured from saves, not guessed: every command's row keeps when it was committed
+(`committed_at`), and `tools/play_minutes.py` turns one or more saves into minutes per command, by the kinds the
+simulator's readout prices (it replays each log through `engine.beat_kind`). The gap before a command is
+charged to it. A gap over `AWAY_SECONDS` (printed with the result) is time away from the game and
+is dropped, with each save's count and the minutes removed; a command with no earlier time, a save's first or one
+beside a row older than the column, is unmeasured. Each kind's mean is printed beside the readout constant that prices
+it, so the simulator's prices ("Simulator") can be set from the owner's and testers' play. From `app/`:
+`PYTHONPATH=. python ../tools/play_minutes.py --database "$DATABASE_URL" [--save ID ...]`. Its test plays the
+simulator's runs on the shipped content and stamps them from the seconds the running API measured between commands
+(`app/tests/tools/fixtures/capture_minutes.py` captures them), so a content change never leaves it stale. The runs are
+steered to the commands the readout prices (`app/tests/tools/fixtures/minutes_runs.py`), never left to a seed that happens to reach them.
+
+The figures in `sim/story/measured.py` come from the api's `save.command` log lines instead, and `tools/measure_play.py`
+reproduces them from a site's Loki (`kubectl -n loki port-forward svc/loki 3100`): from `app/`,
+`PYTHONPATH=. python ../tools/measure_play.py --loki http://127.0.0.1:3100 --from 2026-11-30 [--to 2026-12-04]`. It reads each
+line's `seconds_since`, drops gaps over the same `AWAY_SECONDS`, and prints the median, quartiles (inclusive method) and n per
+kind and `beat`, with the counts dropped and unmeasured. A line from before the log named a `beat` is grouped under its kind
+alone. It reads and prints only ids, kinds and seconds.
