@@ -105,13 +105,15 @@ export class CounterState implements PageState {
       openSupplies: () => this.open({ screen: 'source' }),
       openWait: () => this.open({ screen: 'wait' }),
       toTitle: () => this.stack.replace(this.home()),
-      endSlot: (control: HTMLElement) => this.endSlot(control),
+      endSlot: (control: HTMLElement) => { if (this.counter !== null && !this.sending) void endSlot(this.stack, this.counter, (k, p, c) => this.send(k, p, c), control); },
       openBackRoom: () => this.open({ screen: 'back_room', table: null }),
       advance: () => this.advance(),
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
       introduce: (intro: string, _line: string | null, then: () => void) => this.introduce(intro, then),
       clearTalk: () => { this.moveTo({ ...this.place, index: repliesOf(this.place).length }); if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); },
+      // A done slot's last line read: the slip empties and the focus goes to End, the way on; no time passes.
+      closeSlip: () => { this.moveTo({ ...this.place, index: this.talk().items.length }); if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); this.room?.querySelector<HTMLElement>('[data-action="end_slot"]')?.focus(); },
     };
   }
 
@@ -138,10 +140,6 @@ export class CounterState implements PageState {
       }
       then();
     });
-  }
-
-  private endSlot(control: HTMLElement): void {
-    if (this.counter !== null && !this.sending) void endSlot(this.stack, this.counter, (k, p, c) => this.send(k, p, c), control);
   }
 
   /** A shelf's clue was shown: tell the server, which writes the grimoire entry. The room is not redrawn, so the shelves

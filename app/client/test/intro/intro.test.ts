@@ -1,15 +1,15 @@
-// Introducing the shop on the page: every step in content points at a control the vocabulary has (or the wall's notes),
+// Introducing the shop on the page: every step in content points at a control the vocabulary has (or the wall's notes, or End on a done slot),
 // a greyed control keeps its name with "not yet introduced" and stays a live button, and its tap introduces it before it
 // does what it always does.
 import assert from 'node:assert/strict';
 import type { IntroductionsView } from '../../src/api';
 import { ACTIONS, actionButton, labelOf } from '../../src/actions/vocabulary';
-import { mark, NOT_YET, stepBox, stepOn, viaIntro, WALL } from '../../src/intro/intro';
+import { END_DONE, mark, NOT_YET, stepBox, stepOn, viaIntro, WALL } from '../../src/intro/intro';
 import steps from '../../../gotobeds_app/content/data/front/introductions.json';
 import { asDoc, asDom, asFake, FakeDocument, type FakeElement } from '../dom';
 
 function unknownTargets(list: { points_at: string }[]): string[] {
-  return list.map((s) => s.points_at).filter((p) => p !== WALL && !(p in ACTIONS));
+  return list.map((s) => s.points_at).filter((p) => p !== WALL && p !== END_DONE && !(p in ACTIONS));
 }
 
 assert.ok(steps.steps.length > 0);
@@ -43,20 +43,19 @@ assert.equal(stepOn(lit, ['stay_up']), null, 'a step for another screen is not d
 assert.equal(stepOn(lit, ['open_calendar'])?.id, 'calendar');
 
 // Every pointer is passed with the shop's one "Go on": its own control in the step's box, or, for the step that points at
-// the slot's own "Go on", that control itself. Nothing is called Skip.
+// End on a done slot, End itself. Nothing is called Skip.
 function buttons(node: FakeElement | string): FakeElement[] {
   if (typeof node === 'string') return [];
   return [...(node.tag === 'button' ? [node] : []), ...node.kids.flatMap(buttons)];
 }
 function textOf(node: FakeElement | string): string { return typeof node === 'string' ? node : node.kids.map(textOf).join(''); }
 const passedWith = (step: { id: string; points_at: string; line: string }, sent: string[] = []): FakeElement[] =>
-  buttons(asFake(stepBox(asDoc(doc), step, (id) => sent.push(id), step.points_at !== 'go_on_slot')));
+  buttons(asFake(stepBox(asDoc(doc), step, (id) => sent.push(id), step.points_at !== END_DONE)));
 for (const step of steps.steps) {
   const sent: string[] = [];
   const own = passedWith(step, sent);
-  if (step.points_at === 'go_on_slot') {
-    assert.deepEqual(own, [], 'the slot step is passed by the slot\'s own Go on');
-    assert.equal(labelOf('go_on_slot'), 'Go on');
+  if (step.points_at === END_DONE) {
+    assert.deepEqual(own, [], 'the slot step is passed by End');
     continue;
   }
   assert.equal(own.length, 1, `${step.id}: one control passes it`);

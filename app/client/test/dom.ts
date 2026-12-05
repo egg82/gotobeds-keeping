@@ -32,7 +32,7 @@ export class FakeElement {
   clientHeight = 700;
   offsetWidth = 0;
   readonly classList = {
-    add: (c: string) => { if (!this.classes().includes(c)) this.className = `${this.className} ${c}`.trim(); },
+    add: (...cs: string[]) => { for (const c of cs) if (!this.classes().includes(c)) this.className = `${this.className} ${c}`.trim(); },
     remove: (c: string) => { this.className = this.classes().filter((x) => x !== c).join(' '); },
     contains: (c: string) => this.classes().includes(c),
   };

@@ -19,7 +19,7 @@ const replies = result.said.map((line) => ({ line, people: [] }));
 let cleared = 0;
 const hands = {
   advance: () => undefined, send: () => undefined, openCase: () => undefined,
-  openWait: () => undefined, endSlot: () => undefined, introduce: () => undefined, clearTalk: () => { cleared += 1; },
+  openWait: () => undefined, closeSlip: () => undefined, introduce: () => undefined, clearTalk: () => { cleared += 1; },
 } satisfies Hands;
 
 function parts(withReplies: boolean) {

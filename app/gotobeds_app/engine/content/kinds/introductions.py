@@ -5,8 +5,8 @@ is introduced and nothing is greyed):
 
 ```
 introductions: {"steps": [step, ...] (at least 1), "source"}
-step:          {"id", "points_at": a vocabulary action id (app/client/src/actions/vocabulary.ts) or "wall" (the notes
-                on the counter's wall), "when": one of `WHEN`, "line": what the shop says, "greys"?: bool (default false:
+step:          {"id", "points_at": a vocabulary action id (app/client/src/actions/vocabulary.ts), "wall" (the notes
+                on the counter's wall) or "end_done_slot" (End while the slot is done), "when": one of `WHEN`, "line": what the shop says, "greys"?: bool (default false:
                 true for a control on the bar, drawn greyed until its step is done or skipped), "source"}
 ```
 

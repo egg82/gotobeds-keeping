@@ -99,7 +99,7 @@ def ways(state: State, world: World) -> dict[str, bool]:
     """Each way forward from `state` by the control it goes through, and whether it is there now."""
     night = bool(night_work(state, world) or release_work(state, world) or call_work(state, world)
                  or forget_work(state, world) or renewals(state, world))
-    return {"step": introduction_step(state, world) is not None, "visitor": counter(state, world) is not None, "go_on_slot": slot_done(state, world),
+    return {"step": introduction_step(state, world) is not None, "visitor": counter(state, world) is not None, "end_done_slot": slot_done(state, world),
             "wait_offer": blocked_wait(state, world) is not None, "open_mortar": bool(makeable(state, world)),
             "open_supplies": bool(sourceable(state, world)), "to_back_room": night, "end_slot": True}
 

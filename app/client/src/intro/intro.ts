@@ -22,6 +22,10 @@ export const NOT_YET = 'not yet introduced';
 /** What a step points at that is not an action: the notes on the counter's wall. */
 export const WALL = 'wall';
 
+/** The bar's End while the slot is done: the step about the slot passing lights it. Its own target, not `end_slot`, since
+ * the engine counts an end from a done slot as that step used and any other end as End's own (`counter/introduce.py`). */
+export const END_DONE = 'end_done_slot';
+
 /** The step now, if it points at `target`. */
 export function stepAt(intros: IntroductionsView | null, target: string): IntroductionView | null {
   const step = intros?.step ?? null;
@@ -57,7 +61,7 @@ export function mark<T extends HTMLElement>(button: T, intros: IntroductionsView
 
 /** The step's line and its "Go on", at the top of the choices row; a status, so a screen reader hears it. "Go on" passes
  * the pointer and nothing else: the control it points at is ungreyed, and the other steps are as they were. The step
- * that points at the slot's own "Go on" has none of its own, since that one is the way past it (`continues` false). */
+ * that points at End on a done slot has none of its own, since End is the way past it (`continues` false). */
 export function stepBox(doc: Document, step: IntroductionView, introduce: Introducer, continues = true): HTMLElement {
   const line = el(doc, 'p', 'intro-line', step.line);
   line.setAttribute('role', 'status');

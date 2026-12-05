@@ -3,7 +3,7 @@
 import type { LineView } from '../../api';
 import { el } from '../dom';
 import { atEnd, pointsOf, type Talk } from './talk';
-import { actionButton, region, type ActionId } from '../../actions/vocabulary';
+import { actionButton, region } from '../../actions/vocabulary';
 
 /** A span of the line: plain text, or, where the span points at diagnosis pieces, a marked link keyed on those fields. */
 function spanNode(doc: Document, span: LineView['spans'][number]): Node {
@@ -21,22 +21,12 @@ function pips(doc: Document, total: number, index: number): HTMLElement {
   return row;
 }
 
-/** How the last line's "Go on" is drawn when it does more than advance: as `action` (a done slot's pass), lit by a step. */
-export interface Finishing {
-  action: ActionId;
-  lit: boolean;
-}
-
-/** `idle` is what an empty slip says (null: nothing, before there is a counter to speak of). */
+/** `idle` is what an empty slip says (null: nothing, before there is a counter to speak of). `finish` is the last line's
+ * "Go on", which never ends the slot; with none the last line has no control. */
 export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: () => void, idle: string | null,
-  finish: ((control: HTMLElement) => void) | null = null, as: Finishing = { action: 'go_on', lit: false }): HTMLElement {
+  finish: ((control: HTMLElement) => void) | null = null): HTMLElement {
   const item = talk.items[index];
-  const last = as.lit ? 'obj go target' : 'obj go';
-  if (item === undefined) {
-    const empty = el(doc, 'div', 'slip empty narration', ...(idle === null ? [] : [el(doc, 'p', 'line', idle)]));
-    if (finish !== null) empty.append(region(el(doc, 'div', 'foot', actionButton(doc, as.action, {}, last, finish)), 'foot'));
-    return empty;
-  }
+  if (item === undefined) return el(doc, 'div', 'slip empty narration', ...(idle === null ? [] : [el(doc, 'p', 'line', idle)]));
   const speaker = item.line.speaker;
   const slip = el(doc, 'div', speaker.kind === 'shop' ? 'slip narration' : 'slip');
   slip.dataset['line'] = item.line.id;
@@ -45,7 +35,7 @@ export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: ()
   const foot = region(el(doc, 'div', 'foot'), 'foot');
   if (talk.items.length > 1) foot.append(pips(doc, talk.items.length, index));
   if (!atEnd(talk, index)) foot.append(actionButton(doc, 'go_on', {}, 'obj go', () => onAdvance()));
-  else if (finish !== null) foot.append(actionButton(doc, as.action, {}, last, finish));
+  else if (finish !== null) foot.append(actionButton(doc, 'go_on', {}, 'obj go', finish));
   slip.append(foot);
   return slip;
 }

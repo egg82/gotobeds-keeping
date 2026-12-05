@@ -65,7 +65,7 @@ hours.
 Passing days is unusual for the genre, so the game shows it plainly from the first week and never explains it in
 text: night falls over the counter and a grey morning comes up (one night, whatever the gap; a slot change within a day
 shifts the light more briefly), the window changes season and weather, the shop's small details change, and the shop
-says one line in its voice, read at the dawn like any other, never a system message. The owner mostly presses "Go on" and
+says one line in its voice, read at the dawn like any other, never a system message. The owner mostly ends slots and
 does not use the calendar for it, so no pages of days turn (#560). A tap or key takes the night straight to its end,
 nothing waits on it, and the motion setting shows the end state at once.
 
@@ -153,16 +153,16 @@ no chance at all unless it fits the story (owner, 2026-11-30: in a skill game a 
 A slot with nothing more in it is done (`slot_done` on the state view): nobody at the counter or still to come, and
 nothing to do that anything open is owed. Nothing is timed, so it never passes by itself: the slip shows the slot's
 closing line, one short vignette in the shop's voice (a neighbour passing, or something in the shop itself), and the
-player's next "Go on" ends the slot. It is shown, not asked. The vignette changes nothing, so it is never worth
+player ends the slot with the bar's "End morning" (#562). It is shown, not asked. The vignette changes nothing, so it is never worth
 chasing. A slot with a guided step pending is never done, since a guided First's steps are held by its beat at the
 counter and the remedy it owes (owner rulings on #349 and #353). Nor is one with an introduction step pending, so the
-step comes before the pass; the one exception is the step about the slot passing, which points at that "Go on" itself
+step comes before the pass; the one exception is the step about the slot passing, which points at End on the done slot
 ("Every mechanic is pointed at once, the first time it is needed").
 
 A make holds a slot only when something open is owed that remedy: owed commissions with nothing set aside that the
 shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes; or a want on the wall names its recipe, until it is first walked past (below).
 Making
-ahead is a choice, so it never holds the day: the mortar stays usable until "Go on" passes the slot, and a slot entered
+ahead is a choice, so it never holds the day: the mortar stays usable until End passes the slot, and a slot entered
 with only making ahead in it passes on its own, like any empty slot. With broad stock almost every slot has something
 makeable, and holding each one brought back a day of button clicks (owner ruling on #349).
 
@@ -172,11 +172,11 @@ the afternoon. An owed remedy on the shelf with nothing set aside holds the slot
 to do. No guided step is passed this way: each is held by its beat at the counter (design rulings on #369 and #347).
 
 The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a want
-holding the slot, a lapse, or a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked, and so
-does "Go on" from a done slot. "End morning" stays in the bar for moving on early, but stands down while a done slot's
-"Go on" shows: the two would end the slot the same way, so they would be one button. Stood down it keeps the greyed
-look, its accessible name says what to do ("End afternoon: use Go on"), and a tap only moves the focus to "Go on"
-(design rulings on #413). A line the page builds from a
+holding the slot, a lapse, or a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked.
+"End morning" is the only control that passes time, whether the slot is done or ended early. "Go on" is talk only: on
+a done slot's closing line it closes the slip, passes no time and moves the focus to End, and while the step about the
+slot passing is up, End is the control it lights (design ruling on #562, superseding the stood-down End of #413: the
+owner, "Why have the button if 'go on' does the same thing? Especially when 'go on' is used for chats"). A line the page builds from a
 villager's name never fills in a pronoun: "Wilf Saberton leaves without trading", "Thu 5 Mar: Cobb seals the back room".
 
 The wait for an arrival is offered on the settled counter, never in a visit: in the choices row once the visitor has
