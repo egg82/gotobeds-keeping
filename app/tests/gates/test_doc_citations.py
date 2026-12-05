@@ -16,8 +16,8 @@ TOKEN = re.compile(r"`([^`\n]+)`(<!--(planned|external)-->)?")
 # (document, floor on paths found)
 DOCS = [("docs/systems.md", 3), ("docs/decisions.md", 1), ("docs/engineering.md", 1),
         ("docs/engineering/shipping.md", 5), ("docs/engineering/writing-code.md", 5),
-        ("docs/engineering/simulator.md", 10), ("docs/engineering/saves.md", 10)]
-DOCS += [(f"docs/decisions/{p.name}", 1) for p in sorted((ROOT / "docs" / "decisions").glob("*.md"))]
+        ("docs/engineering/simulator.md", 10), ("docs/engineering/saves.md", 10),
+        *[(f"docs/decisions/{p.name}", 1) for p in sorted((ROOT / "docs" / "decisions").glob("*.md"))]]
 
 
 def path_exists(token: str) -> bool:
