@@ -1,4 +1,4 @@
-"""The load-time check that accepted work's ingredients are offered in time (docs/decisions.md, "The game is
+"""The load-time check that accepted work's ingredients are offered in time (docs/decisions/days.md, "The game is
 deterministic; chance decides flavour only"; the reasons and their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator

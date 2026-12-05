@@ -1,9 +1,9 @@
-"""Wants on the ledger (docs/decisions.md, "A slot with nothing more in it closes on a vignette"): something the shop
-wants that a calendar event will bring, put there by a scene's `wants` as it is seen (Wilf's eels and the empty salt
-jar). A want is shown, never owed: it never lapses and moves no trust. While its recipe can be made now it holds the slot
-(`passing/empty.py`, `holding`) until it is made, turned down, or first walked past: an `EndSlot` with it open
-(`walk_past`), after which it stays on the wall and never holds a slot again. A want still waiting on its goods holds
-nothing. It goes when a `Make` of its recipe is committed, or when the
+"""Wants on the ledger (docs/decisions/days.md, "A slot with nothing more in it closes on a vignette, and the odd one is
+off"): something the shop wants that a calendar event will bring, put there by a scene's `wants` as it is seen (Wilf's
+eels and the empty salt jar). A want is shown, never owed: it never lapses and moves no trust. While its recipe can be
+made now it holds the slot (`passing/empty.py`, `holding`) until it is made, turned down, or first walked past: an
+`EndSlot` with it open (`walk_past`), after which it stays on the wall and never holds a slot again. A want still
+waiting on its goods holds nothing. It goes when a `Make` of its recipe is committed, or when the
 player turns it down (`Decline` naming the scene). The counter's wait reads it (`supply/blocked.py`).
 
 `standing(state, world)`: the standing wants, as (scene id, `Want`), in the order seen. `arrived(state, world, want)`:

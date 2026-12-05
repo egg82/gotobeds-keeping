@@ -74,8 +74,8 @@ class PlayedDay:
     beats: Mapping[Slot, tuple[str, ...]]
     """Visit and scene ids in each slot, in order; every slot is present."""
     ends_arc: bool
-    """The day closes an arc: the days skipped after it end on its `skip_line` (docs/decisions.md, "Every played day is
-    worth playing")."""
+    """The day closes an arc: the days skipped after it end on its `skip_line` (docs/decisions/days.md, "Every played
+    day is worth playing")."""
     source: str
     skip_line: str | None = None
     """The line id, in the shop's voice, that the days skipped after this day end on; checked content gives one exactly
@@ -102,9 +102,9 @@ class Unplaced:
 
 @dataclass(frozen=True)
 class Riding:
-    """A scene that rides along on played mornings (docs/decisions.md, "A regular's sign rides along when its condition
-    first holds"): its own `when` says when it comes. With `villager` set it rides only on a played day that has a visit
-    or scene of that villager's."""
+    """A scene that rides along on played mornings (docs/decisions/marsh.md, "A regular's sign rides along when its
+    condition first holds"): its own `when` says when it comes. With `villager` set it rides only on a played day that
+    has a visit or scene of that villager's."""
     scene: str
     villager: str | None = None
 

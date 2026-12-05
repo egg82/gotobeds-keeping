@@ -1,7 +1,7 @@
-"""An empty slot passes on its own (docs/decisions.md, "Every played day is worth playing"). A slot is empty when no beat
-is coming to the counter and the player could do nothing in it that anything open is owed: no recipe `Make` would
-accept whose remedy is owed (`owed_make`: making ahead never holds a slot, and a kept input makes nothing, `make.stopped`),
-no want on the wall whose recipe `Make` would accept that no `EndSlot` has walked past (`holding`),
+"""An empty slot passes on its own (docs/decisions/days.md, "Every played day is worth playing"). A slot is empty when
+no beat is coming to the counter and the player could do nothing in it that anything open is owed: no recipe `Make`
+would accept whose remedy is owed (`owed_make`: making ahead never holds a slot, and a kept input makes nothing,
+`make.stopped`), no want on the wall whose recipe `Make` would accept that no `EndSlot` has walked past (`holding`),
 no owed remedy held on the shelf that could be set aside for its commission (`counter/aside.py`; one already set aside
 holds nothing, since its villager's return hands it over), no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
 releasing `Unthread` would, no calling back `CallBack` would, no forgetting `Burn` would, and no sourcing that `stops` the slot (`supply/source.py`: while work is open, on a played

@@ -1,4 +1,4 @@
-"""A way's shown point of no return comes true (docs/decisions.md, "A way's page shows when it can no longer be
+"""A way's shown point of no return comes true (docs/decisions/trust.md, "A way's page shows when it can no longer be
 finished"): a way the engine called closed before a command is still closed after it, so it is never finished; no visit
 that could finish it comes to the counter once it reads closed (the finishing piece's beat, or the visit offering that
 beat again, with the rest of the piece's `when` already holding); when the visit it named as the last chance settles

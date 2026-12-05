@@ -1,5 +1,5 @@
-"""The supply calendar's schedule (docs/systems.md, "Supply calendar"; docs/decisions.md, "Every shown number comes
-true"): what reaches the shop on each day and who is expected, worked out from the calendar and the content, never
+"""The supply calendar's schedule (docs/systems.md, "Supply calendar"; docs/decisions/principles.md, "Every shown number
+comes true"): what reaches the shop on each day and who is expected, worked out from the calendar and the content, never
 rolled.
 
 - `arrivals_on(world, day)`: what comes to the shop on `day`. First each calendar event that holds that day and that

@@ -1,6 +1,6 @@
-"""The checks on villagers' arrivals (docs/decisions.md, "Lines carry the scene in full sentences, and every name is
-introduced"): an arrival names lines that exist, and greets in the villager's own voice. That everyone who comes to the
-counter has one is the simulator's (`sim/showings.py`), which sees who is met where."""
+"""The checks on villagers' arrivals (docs/decisions/presentation.md, "Lines carry the scene in full sentences, and
+every name is introduced"): an arrival names lines that exist, and greets in the villager's own voice. That everyone who
+comes to the counter has one is the simulator's (`sim/showings.py`), which sees who is met where."""
 
 from collections.abc import Iterator
 

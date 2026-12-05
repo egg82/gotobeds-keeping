@@ -1,7 +1,7 @@
-// The page's playthrough trace (docs/decisions.md, "A playthrough is traced by ids"): what the player opened, pencilled,
-// tapped in vain and read, sent to the api's `/api/page-events`, which logs each report as one line for the trace reader.
-// Ids, counts and durations only: never a line's words, never anything the player typed. Every call is a silent no-op
-// until `startTelemetry` runs, and when a report cannot be sent; a report never breaks the page.
+// The page's playthrough trace (docs/decisions/account.md, "A playthrough is traced by ids"): what the player opened,
+// pencilled, tapped in vain and read, sent to the api's `/api/page-events`, which logs each report as one line for the
+// trace reader. Ids, counts and durations only: never a line's words, never anything the player typed. Every call is a
+// silent no-op until `startTelemetry` runs, and when a report cannot be sent; a report never breaks the page.
 import type { components } from '../generated/schema';
 
 type Schemas = components['schemas'];

@@ -20,7 +20,7 @@
 .slip .line { margin: .3em 0 0; font-size: max(1.1em, calc(var(--u) * 2.8px * var(--ts, 1))); line-height: 1.35; text-wrap: pretty; overflow-wrap: anywhere; }
 /* Narration reads apart from speech at a glance: no name, a lighter ink, and a thin rule in that ink with the text set
    off it, as the diagnosis request marks it; speech stays in the darkest ink under the speaker's name. No slant: neither
-   face ships an italic, and synthesis stays off here (docs/decisions.md, "Real art only"). The opening's page is all
+   face ships an italic, and synthesis stays off here (docs/decisions/presentation.md, "Real art only"). The opening's page is all
    narration, with no speech to set it apart from, so it keeps its own inks and no rule. */
 .slip.narration:not(.empty, .opening-page) .line, .dx-request .line.narration {
   color: var(--g4); border-left: max(2px, calc(var(--iu) * 1px)) solid currentColor; padding-left: .5em;

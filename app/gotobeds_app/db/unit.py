@@ -1,4 +1,4 @@
-"""One pool checkout per request (docs/decisions.md, "A database failover is replayed once, or answered 503"): each check
+"""One pool checkout per request (docs/engineering/shipping.md, "Two sites, one database"): each check
 is a round trip, and from the second site that is ~11 ms. The route class opens a unit around each request
 (api/routing/replay.py); every `begin`, `read` or `write_one` inside it runs on the unit's connection, taken from the pool
 at the first and held to the end. Outside a unit (startup, tools, tests) each is a plain `engine.begin()`, its own checkout.

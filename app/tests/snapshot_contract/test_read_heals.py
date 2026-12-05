@@ -1,6 +1,6 @@
 """After a deploy each save's checkpoint was written under another build's rules: requests start from it and replay
 nothing. One this build cannot read costs the save's next request its whole log once, and later requests start from the
-snapshot that read left (docs/decisions.md, "The game is deterministic; chance decides flavour only"). Counted in
+snapshot that read left (docs/decisions/days.md, "The game is deterministic; chance decides flavour only"). Counted in
 commands replayed, never in time."""
 from collections.abc import Callable, Iterator
 from pathlib import Path

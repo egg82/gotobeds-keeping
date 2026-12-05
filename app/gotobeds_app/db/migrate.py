@@ -4,9 +4,9 @@ container before the app starts.
 Everything happens in one transaction that first takes MIGRATE_LOCK, so two pods starting at once take turns and a
 revision that fails leaves the database as it was (Postgres DDL is transactional). A database that does not sort text
 by byte is refused before anything is applied. A database already past this build's revisions (a rollback to an older
-image) is left as it is: the schema is expand-then-contract (docs/engineering.md), so the older build runs on it. A
-revision waits at most LOCK_TIMEOUT_S for a table's lock, so a long reader fails the migrate (and the init container
-retries) instead of every query queueing behind it."""
+image) is left as it is: the schema is expand-then-contract (docs/engineering/writing-code.md, "Rules from day one"), so
+the older build runs on it. A revision waits at most LOCK_TIMEOUT_S for a table's lock, so a long reader fails the
+migrate (and the init container retries) instead of every query queueing behind it."""
 
 import logging
 import time

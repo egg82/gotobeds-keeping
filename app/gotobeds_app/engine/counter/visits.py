@@ -125,9 +125,9 @@ def give(state: State, world: World, entry: Open) -> State:
 
 
 def taken(state: State, world: World, beat: str) -> State:
-    """`state` once the beat `beat` has gone, with each remedy set aside for its villager handed over (docs/decisions.md,
-    "A promised remedy is set aside, and collected"): a return scene's own visit's, or, for any other visit or scene of
-    theirs, every one set aside for the visit's villager or the scene's cast."""
+    """`state` once the beat `beat` has gone, with each remedy set aside for its villager handed over
+    (docs/decisions/counter.md, "A promised remedy is set aside, and collected"): a return scene's own visit's, or, for
+    any other visit or scene of theirs, every one set aside for the visit's villager or the scene's cast."""
     content = world.content
     own = content.returning.get(beat)
     visit, scene = content.visit_by_id.get(beat), content.scene_by_id.get(beat)

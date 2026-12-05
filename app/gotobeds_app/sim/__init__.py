@@ -1,5 +1,5 @@
-"""The simulator (docs/systems.md, "Simulator"; docs/engineering.md, "Simulator"): seeded players play the real content
-through the engine and it fails only on invariants. Rhythm and pacing are printed, never thresholds.
+"""The simulator (docs/systems.md, "Simulator"; docs/engineering/simulator.md, "Simulator"): seeded players play the
+real content through the engine and it fails only on invariants. Rhythm and pacing are printed, never thresholds.
 
 - `play(library, seed, player, target_day) -> Run`: `player` is `"random"` (picks among the commands the state allows,
   refused ones too), `"diligent"` (threads an owed ring that holds when the night allows, hands over what is owed when

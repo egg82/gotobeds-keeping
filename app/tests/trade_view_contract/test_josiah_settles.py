@@ -1,5 +1,5 @@
-"""Josiah's day-2 cart visit settles as he goes (docs/decisions.md, "A standing arrangement settles on Go on"): Go on
-brings the salt in and sends the bottles to his cart, at no hours, and with none bottled the salt still comes."""
+"""Josiah's day-2 cart visit settles as he goes (docs/decisions/trade.md, "A standing arrangement settles on Go on"): Go
+on brings the salt in and sends the bottles to his cart, at no hours, and with none bottled the salt still comes."""
 from dataclasses import replace
 
 

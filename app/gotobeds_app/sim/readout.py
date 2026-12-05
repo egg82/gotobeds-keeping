@@ -1,4 +1,4 @@
-"""The pacing and rhythm readouts: printed for every run, never a failure (docs/decisions.md, "Every played day is
+"""The pacing and rhythm readouts: printed for every run, never a failure (docs/decisions/days.md, "Every played day is
 worth playing")."""
 
 from collections import Counter
@@ -61,12 +61,13 @@ MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HA
 """Each kind's price, in the order the tool prints them; each is the constant `MINUTES_<KIND>`."""
 
 RUN_HOURS = (10.0, 14.0)
-"""The hours a run to a first ending is expected to take (docs/decisions.md): printed beside each policy's estimate,
-never a target or a failure."""
+"""The hours a run to a first ending is expected to take (docs/decisions/days.md, "Every played day is worth playing"):
+printed beside each policy's estimate, never a target or a failure."""
 
 REPEAT_TARGET = 0.25
 """The most of a season's ordinary customers that should bring a villager-and-problem pair already seen that season
-(docs/decisions.md, "The front room's ordinary customers"): printed beside each season's repeats, never a failure."""
+(docs/decisions/counter.md, "The front room's ordinary customers"): printed beside each season's repeats, never a
+failure."""
 
 MARTINMAS = "martinmas"
 """The feast the first year's story runs to; where Ebba stands then is read out to tune her pace."""
@@ -89,7 +90,7 @@ class Readout:
     """Remedies set aside for a promise, at making or from the shelf."""
     contested: int = 0
     """Commands after which two or more owed commissions with nothing set aside owed the same remedy: the squeeze the
-    player settles by setting one aside (docs/decisions.md, "A promised remedy is set aside, and collected")."""
+    player settles by setting one aside (docs/decisions/counter.md, "A promised remedy is set aside, and collected")."""
     threadings: int = 0
     """Rings threaded at night."""
     releasings: int = 0

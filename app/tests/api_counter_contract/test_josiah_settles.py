@@ -1,5 +1,5 @@
-"""Josiah's cart settles on Go on (docs/decisions.md, "A standing arrangement settles on Go on"): his counter offers no
-choice, and `next` brings the salt in."""
+"""Josiah's cart settles on Go on (docs/decisions/trade.md, "A standing arrangement settles on Go on"): his counter
+offers no choice, and `next` brings the salt in."""
 from typing import Any
 
 from .play import Maker

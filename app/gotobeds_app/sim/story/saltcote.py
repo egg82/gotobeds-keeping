@@ -1,7 +1,7 @@
-"""The Saltcote count comes true (docs/decisions.md, "Cobb counts the Saltcote children"): from the count day on, the
-count the page shows never changes; and once the day of a child's walk home has passed, the child is counted standing
-exactly when the scene that shows it walking home never came, unless that day came after an ending was fixed, when only
-the ending's own scenes come (`endings/after.py`)."""
+"""The Saltcote count comes true (docs/decisions/marsh.md, "Cobb counts the Saltcote children"): from the count day on,
+the count the page shows never changes; and once the day of a child's walk home has passed, the child is counted
+standing exactly when the scene that shows it walking home never came, unless that day came after an ending was fixed,
+when only the ending's own scenes come (`endings/after.py`)."""
 
 from gotobeds_app.engine import State, World, children_standing, saltcote_counted, standing
 

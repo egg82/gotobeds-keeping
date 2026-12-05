@@ -1,4 +1,4 @@
-"""Trust bands and the floor (docs/decisions.md, "Per-patron trust, no global meter"; design doc, "Consequences"):
+"""Trust bands and the floor (docs/decisions/trust.md, "Per-patron trust, no global meter"; design doc, "Consequences"):
 trust below 0 is wary, from `BOND` up is close, between is even; once a patron's trust has reached `BOND`, a broken
 promise takes it no lower than `BOND`, while trust under the bond still falls."""
 import pytest

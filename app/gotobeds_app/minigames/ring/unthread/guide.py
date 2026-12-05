@@ -1,6 +1,6 @@
 """The releasing's guided First: a script of steps over the real rules, each allowing exactly one action and saying why
-(docs/decisions.md, "Minigames teach by trying, not by text"). The ring threading's guide in shape (`..guide`), with
-taking a charm off in place of threading one.
+(docs/decisions/teaching.md, "Minigames teach by trying, not by text"). The ring threading's guide in shape (`..guide`),
+with taking a charm off in place of threading one.
 
 The format, the optional `guide` of a case:
 ```

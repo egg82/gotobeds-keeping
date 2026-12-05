@@ -1,6 +1,6 @@
 // Every player action, once: what it is called, what it does (its outcome) and where it sits (its region). Screens
-// refer to an action by id and never write their own button text (docs/decisions.md, "One action, one word, one
-// place"); `render/actions.mjs` holds every drawn control to this table.
+// refer to an action by id and never write their own button text (docs/decisions/principles.md, "One action, one word,
+// one place"); `render/actions.mjs` holds every drawn control to this table.
 import { el, inert, type Child } from '../counter/dom';
 
 /** What the player sees happen. `goes` leaves the current view and changes nothing (a sheet's Close, a working's way back,

@@ -1,7 +1,7 @@
 // Which taps the forgetting surface lets through. Each herb has its Light and Wet, each tie its Cut, one tap each, and
 // tapping the same again takes it back; Start again clears the plan. While a guided First runs (the case's `guide`,
-// from the API), only its current step's action acts (docs/decisions.md, "Minigames teach by trying, not by text"); the
-// step a plan is on follows the server's `current_step` (gotobeds_app/minigames/forget/guide.py).
+// from the API), only its current step's action acts (docs/decisions/teaching.md, "Minigames teach by trying, not by
+// text"); the step a plan is on follows the server's `current_step` (gotobeds_app/minigames/forget/guide.py).
 import type { ForgettingView } from '../api';
 import type { Plan, Reading } from './reading';
 

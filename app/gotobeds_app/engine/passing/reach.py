@@ -1,5 +1,6 @@
-"""Whether a `when` can still come to hold (docs/decisions.md, "A way's page shows when it can no longer be finished"),
-read from where the calendar places the beats still to come, the ledger, the recorded results and each patron's trust.
+"""Whether a `when` can still come to hold (docs/decisions/trust.md, "A way's page shows when it can no longer be
+finished"), read from where the calendar places the beats still to come, the ledger, the recorded results and each
+patron's trust.
 
 It is an upper bound, so a "no" is always true: a beat already settled stands where it stands; a beat still to come can
 reach any state its kind can record (a visit owing a keeping or a releasing records the case's outcome, which the

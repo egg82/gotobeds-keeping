@@ -5,8 +5,8 @@ calls (the reading is answered). A shorter stack never wins once the case passes
 calling needs.
 
 `check_case` returns every failure, in this order, each against a named constant (tuning numbers, set here and nowhere
-else). The reason is docs/decisions.md, "Minigames teach by trying, not by text": a case is a puzzle that reading the
-bottle solves and stacking blindly does not, and a wasted layer shows.
+else). The reason is docs/decisions/teaching.md, "Minigames teach by trying, not by text": a case is a puzzle that
+reading the bottle solves and stacking blindly does not, and a wasted layer shows.
 
 1. Solvable: at least one bottle wins. Failure: `no_winner`.
 2. No shortcut: the winning share of bottles is at most `MAX_WIN_SHARE` (the ring threading's). Failure:

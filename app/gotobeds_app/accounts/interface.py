@@ -22,7 +22,7 @@ nothing and changes nothing.
   and saves it is for, in the append's own transaction. At most COMMANDS_PER_CLIENT in one UTC day (a day, not a
   rolling window: the count starts again at midnight UTC); the next is RateLimited("command"), the append writes
   nothing and the refused try is not counted. It bounds the command rows one client can store, since nothing prunes a
-  save (the number against measured play: docs/engineering.md, "Replay cost").
+  save (the number against measured play: docs/engineering/saves.md, "Replay cost").
 
 Pruning. An account is unused when it was made more than PRUNE_AFTER_S ago (one exactly that old is not yet unused)
 and holds no save, no achievement, no session made within the last PRUNE_AFTER_S and no live transfer code (a session
