@@ -5,7 +5,7 @@ Part of the game's decisions. The index, and how to cite a section, is `docs/dec
 ## Leaving to the menu comes back to the same place
 
 The player may go to the menu at any point, load the save, and be exactly where they were: the same reply on the slip,
-the same line of a scene, the days-passed pages still open if they had not closed them, an introduction's line still
+the same line of a scene, an introduction's line still
 showing. Nothing they had not read is skipped.
 
 Where the reader is is not game state, so it never goes in the log. Each save keeps one place beside it (`save_places`):

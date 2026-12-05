@@ -48,8 +48,6 @@ export const SCREENS = [
   { name: 'end of the slot', state: 'counter/fixtures/empty_counter', steps: [tap('end_slot')] },
   { name: 'calendar', state: 'counter/fixtures/empty_counter', steps: [tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },
   { name: 'calendar, a wait\'s costs', state: 'counter/fixtures/empty_counter', steps: [tap('open_calendar'), tap('wait_for'), { do: 'wait', for: '[data-action="wait_go"]' }] },
-  { name: 'days gone by', state: 'counter/fixtures/empty_counter', result: 'counter/fixtures/wait_for_carter_result',
-    steps: [tap('open_calendar'), tap('wait_for'), { do: 'wait', for: '[data-action="wait_go"]' }, tap('wait_go'), { do: 'wait', for: '.passed-sheet' }] },
   { name: 'the offered wait\'s costs', state: 'counter/fixtures/settled/after_wilf', steps: [tap('wait_offer')] },
   { name: 'mortar', state: 'make/fixtures/eel_afternoon', steps: [tap('open_mortar')] },
   { name: 'mortar, asking who the tea is for', state: 'make/fixtures/tea_afternoon', steps: [tap('open_mortar')] },

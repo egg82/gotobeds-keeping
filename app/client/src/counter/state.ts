@@ -10,7 +10,7 @@ import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { screenOf } from './reopen';
 import { endSlot } from './time/end';
 import { makeGuide } from './make/guide';
-import { PassedSheet } from './time/passed';
+import { nightfall } from './time/nightfall';
 import { drawCounter } from './scene';
 import { refuse } from './dom';
 import { noticeOf } from './notices';
@@ -22,7 +22,7 @@ import { play, settle, type Step } from './talk/play';
 import { openCase } from '../diagnosis/open';
 import type { Plan } from '../diagnosis/reading';
 import { atEnd, talkFor, type Talk } from './talk/talk';
-import { keepPlace, passingOf, placeAt, repliesOf, startPlace } from './talk/place';
+import { keepPlace, placeAt, repliesOf, startPlace } from './talk/place';
 import { fitBackdrop, takeOver } from './backdrop';
 import { drawParts, refocus, refresh, type Reading } from './talk/visitor';
 import type { Payload } from './talk/choices';
@@ -92,11 +92,8 @@ export class CounterState implements PageState {
     if (this.counter !== null) keepPlace(this.counter.saveId, place);
   }
 
-  /** The days-passed pages over the counter, while the place says they are open; closing them is kept. */
-  private openPages(): void {
-    if (!this.place.pages || this.place.passed.length === 0) return;
-    this.stack.push(new PassedSheet(this.stack, this.place.passed, passingOf(this.place), () => this.moveTo({ ...this.place, pages: false })));
-  }
+  /** Days passed open no pages: a place the server still keeps as open is closed once its line is on the slip. */
+  private closePages(): void { if (this.place.pages) this.moveTo({ ...this.place, pages: false }); }
 
   private hands() {
     return {
@@ -194,7 +191,7 @@ export class CounterState implements PageState {
     if (loaded.kind === 'counter' && needsName(loaded.counter)) {
       this.stack.push(new OpeningState(this.stack, loaded.counter, (counter) => this.named(counter)));
     } else {
-      this.openPages();
+      this.closePages();
       if (first !== undefined && this.stack.depth === 1) this.open(first, above ?? null, loaded.kind === 'counter' ? loaded.walk : null);
     }
   }
@@ -275,20 +272,24 @@ export class CounterState implements PageState {
     if (this.room !== undefined) refocus(this.room);
   }
 
+  /** A moved counter drawn whole from the state that came back, over the screens it closes. */
+  private land(layer: HTMLElement, counter: Counter, place: PlaceView): void {
+    while (this.stack.depth > 1) this.stack.pop();
+    this.message = null;
+    [this.counter, this.place] = [counter, place];
+    const focused = layer.contains(layer.ownerDocument.activeElement);
+    this.show(layer.ownerDocument, layer);
+    if (focused && this.room !== undefined) refocus(this.room);
+    this.closePages();
+  }
+
   /** After a command: a moved counter is redrawn whole from the state that came back; a held one only gets its line. */
   private apply(step: Step, control: HTMLElement | null): void {
     this.sending = false;
     const layer = this.layer;
     if (layer === undefined) return;
     if (step.kind === 'moved') {
-      while (this.stack.depth > 1) this.stack.pop();
-      this.message = null;
-      this.counter = step.counter;
-      this.place = step.place;
-      const focused = layer.contains(layer.ownerDocument.activeElement);
-      this.show(layer.ownerDocument, layer);
-      if (focused && this.room !== undefined) refocus(this.room);
-      this.openPages();
+      nightfall(layer, this.shown(), step.counter, () => this.land(layer, step.counter, step.place));
     } else if (step.message === null) {
       if (control !== null) refuse(control);
     } else {
@@ -296,5 +297,4 @@ export class CounterState implements PageState {
       this.redrawVisitor();
     }
   }
-
 }

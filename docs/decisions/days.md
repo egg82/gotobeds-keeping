@@ -63,12 +63,15 @@ visitor just leaves. Setting a remedy aside is free, and so is the villager's ca
 hours.
 
 Passing days is unusual for the genre, so the game shows it plainly from the first week and never explains it in
-text: the calendar pages turn, the window changes season and weather, the shop's small details change, and it ends on
-one line in the shop's voice, never a system message.
+text: night falls over the counter and a grey morning comes up (one night, whatever the gap; a slot change within a day
+shifts the light more briefly), the window changes season and weather, the shop's small details change, and the shop
+says one line in its voice, read at the dawn like any other, never a system message. The owner mostly presses "Go on" and
+does not use the calendar for it, so no pages of days turn (#560). A tap or key takes the night straight to its end,
+nothing waits on it, and the motion setting shows the end state at once.
 
 The season and the weather are calendar content, read off the date: seasons that cover the year, and weather spells
 listed by date, never rolled. The server serves their ids on every day; the window picks the fen props, the sill's
-piece and the fog and light from them, and the turning pages name the season.
+piece and the fog and light from them.
 
 The expected result, not a target, is roughly 10 to 14 hours to a first ending, over about nine months of game time
 from Candlemas to Martinmas. The simulator reports played days, minigames and minutes per run as a readout, never as a

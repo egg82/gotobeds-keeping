@@ -64,3 +64,47 @@ export function hourOf(slot: SlotFacts | null): Hour {
     dusk: stage >= 3,
   };
 }
+
+/** Where the shop stands in time: the day's number and the slot, both fields of the state. */
+export interface When {
+  day: { number: number };
+  slot: SlotFacts;
+}
+
+/** What a command's move through time looks like at the counter: a `night` when the day after it is later than the day
+ * before (whatever the gap), a `shift` when only the slot changed, else `none`. `depth` is how dark the counter goes. */
+export interface Passage {
+  kind: 'night' | 'shift' | 'none';
+  from: Hour;
+  to: Hour;
+  depth: number;
+}
+
+const NIGHT_DEPTH = 1;
+/** A shift is at least this dark, and darker by the light lost or gained between the two hours. */
+const SHIFT_DEPTH = 0.2;
+const SHIFT_MAX = 0.6;
+
+export function passageOf(before: When | null, after: When): Passage {
+  const from = hourOf(before?.slot ?? null);
+  const to = hourOf(after.slot);
+  const none = { kind: 'none' as const, from, to, depth: 0 };
+  if (before === null) return none;
+  if (after.day.number > before.day.number) return { kind: 'night', from, to, depth: NIGHT_DEPTH };
+  if (after.day.number === before.day.number && after.slot.id !== before.slot.id) {
+    return { kind: 'shift', from, to, depth: Math.min(SHIFT_MAX, SHIFT_DEPTH + Math.abs(from.light - to.light)) };
+  }
+  return none;
+}
+
+/** How long each part of a passage runs, in seconds: the dark falls, holds, and the morning comes up. A night is the
+ * same length whatever the gap (the owner reads days, not leaves); a shift is brief. */
+export const TIMING = {
+  night: { fall: 0.45, hold: 0.3, rise: 0.75 },
+  shift: { fall: 0.3, hold: 0.1, rise: 0.45 },
+} as const;
+
+export function lengthOf(kind: 'night' | 'shift'): number {
+  const t = TIMING[kind];
+  return t.fall + t.hold + t.rise;
+}
