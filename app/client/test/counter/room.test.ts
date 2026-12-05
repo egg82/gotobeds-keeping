@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { hourOf, lightHour, stageOf } from '../../src/counter/room/hour';
-import { propId, sillOf, skyOf, skyText, weathered } from '../../src/counter/room/season';
+import { propId, sillOf, skyOf, weathered } from '../../src/counter/room/season';
 import { depths } from '../../src/counter/room/view';
 import bryonyState from './fixtures/bryony_state.json';
 import nightEmpty from './fixtures/night_empty_counter.json';
@@ -58,9 +58,6 @@ assert.deepEqual(weathered(0.5, 1, skyOf({ season: 'green', weather: null })), {
 assert.ok(weathered(0.5, 1, skyOf({ season: 'green', weather: 'fog' })).fog > 0.5, 'fog thickens the fog');
 assert.ok(weathered(0.9, 1, skyOf({ season: 'green', weather: 'fog' })).fog <= 1, 'the fog stays in range');
 assert.ok(weathered(0.5, 1, skyOf({ season: 'green', weather: 'rain' })).light < 1, 'rain dims the light');
-assert.equal(skyText(winter), 'Winter · snow');
-assert.equal(skyText(skyOf({ season: 'harvest', weather: null })), 'Harvest');
-assert.equal(skyText(skyOf({ season: null, weather: 'fog' })), null);
 
 // Sleep spent shows at every hour: the candle burns lower, the light falls, the fog thickens; the stage never moves.
 const rested = hourOf(morning);

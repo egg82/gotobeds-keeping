@@ -1,6 +1,6 @@
 // Night over the counter when a command moves the save to a later day, and a lighter shift of the light when it only
-// changes the slot. The dark is one layer over the room that fades in, holds while the counter redraws underneath, and
-// fades out on the new morning (`opacity` only; it is removed when it ends, so a settled screen redraws nothing). A tap
+// changes the slot. The dark is one layer over the counter's layer (not in it, so the redraw leaves it running) that
+// fades in, holds while the counter redraws underneath, and fades out on the new morning (`opacity` only; it is removed when it ends, so a settled screen redraws nothing). A tap
 // or a key anywhere goes straight to the end; motion off draws the end at once. Nothing here waits on the player.
 import { el } from '../dom';
 import type { Counter } from '../facts';
@@ -31,6 +31,7 @@ export function nightfall(layer: HTMLElement, before: Counter | null, after: Cou
     return;
   }
   const t = TIMING[passage.kind];
+  const host = layer.parentElement ?? layer;
   const veil = el(doc, 'div', 'veil');
   veil.dataset['kind'] = passage.kind;
   veil.style.setProperty('--peak', String(passage.depth));
@@ -44,7 +45,6 @@ export function nightfall(layer: HTMLElement, before: Counter | null, after: Cou
     if (landed) return;
     landed = true;
     land();
-    layer.append(veil);
   };
   const end = (): void => {
     if (over) return;
@@ -67,5 +67,5 @@ export function nightfall(layer: HTMLElement, before: Counter | null, after: Cou
   doc.addEventListener('click', skip, true);
   doc.addEventListener('keydown', skip, true);
   setTimeout(end, lengthOf(passage.kind) * 1000 + SLACK_MS);
-  layer.append(veil);
+  host.append(veil);
 }

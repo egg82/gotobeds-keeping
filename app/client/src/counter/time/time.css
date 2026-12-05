@@ -22,11 +22,9 @@
 .end-sheet { width: min(92vw, 34em); }
 
 /* Night over the counter (time/nightfall.ts): one dark layer over the room that fades in, holds, and fades out. Opacity
-   only, and gone when it ends. Fog is the window's own art laid across it. */
+   only, and gone when it ends. */
 .veil { position: absolute; inset: 0; z-index: 9; background: rgb(9, 13, 11); opacity: 0;
   animation: veil-in var(--fall) ease-in forwards, veil-out var(--rise) ease-out var(--hold-until) forwards; }
-.veil::before { content: ""; position: absolute; inset: 0; opacity: .5; background: var(--art-fog1) 0 62% / 704px auto repeat-x; image-rendering: pixelated; }
-.veil[data-kind="shift"]::before { content: none; }
 @keyframes veil-in { to { opacity: var(--peak); } }
 @keyframes veil-out { from { opacity: var(--peak); } to { opacity: 0; } }
 .veil-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

@@ -32,7 +32,8 @@ assert.ok(lengthOf('night') <= 3.5 && lengthOf('shift') < lengthOf('night'));
 type Fn = (e: unknown) => void;
 function stage(motion: string) {
   const heard: Record<string, Fn[]> = {};
-  const layer = { isConnected: true, kids: [] as unknown[], append(k: unknown) { this.kids.push(k); }, ownerDocument: undefined as unknown };
+  const host = { kids: [] as unknown[], append(k: unknown) { this.kids.push(k); } };
+  const layer = { isConnected: true, parentElement: host, append() {}, ownerDocument: undefined as unknown };
   const doc = {
     documentElement: { dataset: { motion } }, body: { append() {} },
     createElement: () => ({ className: '', dataset: {} as Record<string, string>, style: { setProperty() {} }, removed: false, listeners: {} as Record<string, Fn>,
@@ -42,7 +43,7 @@ function stage(motion: string) {
   };
   layer.ownerDocument = doc;
   return { layer: layer as unknown as HTMLElement, // a fake layer -- node has no DOM
-    kids: layer.kids as { removed: boolean; listeners: Record<string, Fn> }[], heard };
+    kids: host.kids as { removed: boolean; listeners: Record<string, Fn> }[], heard };
 }
 const counter = (day: number, slot: string) => ({ ...at(day, slot), slot: { ...at(day, slot).slot }, day: { number: day, weekday: 'Tuesday', date: '3 February' } }) as unknown as Counter; // only the fields the passage reads -- not a whole counter
 const realTimeout = globalThis.setTimeout;
@@ -64,7 +65,7 @@ try {
   const veil = run.kids[0]!;
   veil.listeners['animationend']?.({ animationName: 'veil-in' });
   assert.equal(landed, 3, 'the morning is drawn under the dark');
-  assert.equal(run.kids.length, 2, 'and the dark is laid back over it');
+  assert.equal(run.kids.length, 1, 'which is the same layer, never laid again (that would restart its fade)');
   veil.listeners['animationend']?.({ animationName: 'veil-out' });
   assert.equal(veil.removed, true, 'the dark is removed when it ends');
   assert.equal((run.heard['click'] ?? []).length, 0, 'and listens for nothing more');

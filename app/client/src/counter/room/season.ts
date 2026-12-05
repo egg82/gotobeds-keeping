@@ -8,8 +8,6 @@ export interface Sky {
   weather: string | null;
 }
 
-export const SEASONS: Record<string, string> = { winter: 'Winter', thaw: 'Thaw', green: 'Green', harvest: 'Harvest' };
-
 /** The cut set's suffix on the fen props a season has its own colours for; the thaw uses the plain ones. */
 const PROP_SET: Record<string, string> = { winter: '_winter', green: '_green', harvest: '_harvest' };
 
@@ -43,14 +41,4 @@ export function weathered(fog: number, light: number, sky: Sky): { fog: number; 
   const w = WEATHER[sky.weather ?? ''];
   if (w === undefined) return { fog, light };
   return { fog: Math.min(1, fog + w.fog), light: Math.max(0, light * w.light) };
-}
-
-const WEATHER_NAMES: Record<string, string> = { fog: 'fog', rain: 'rain', snow: 'snow' };
-
-/** "Winter · snow" for a calendar page; null when the day names no season the page knows. */
-export function skyText(sky: Sky): string | null {
-  const season = SEASONS[sky.season ?? ''];
-  if (season === undefined) return null;
-  const weather = WEATHER_NAMES[sky.weather ?? ''];
-  return weather === undefined ? season : `${season} · ${weather}`;
 }
