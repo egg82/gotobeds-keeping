@@ -138,12 +138,12 @@ before it has been introduced fails the check.
 
 How it is built (#353 part D):
 
-- **The list** is `front/introductions.json`, in priority order: each step has an id, `points_at` (a vocabulary action
+- **The list** is `app/gotobeds_app/content/data/front/introductions.json`, in priority order: each step has an id, `points_at` (a vocabulary action
   id, or `"wall"` for the notes on the counter's wall), `when` (one of a fixed set of moments, each a field of the
   state: a note on the wall, a wait offered, a want the shop can make now, a want that could be made by day while it is
   night, the first night with work in the back room, a night short of hours, a quiet moment, the slot passing), its
   line, and `greys` for a control on the bar. The engine decides the step now and the greyed controls
-  (`engine/counter/introduce.py`) and the state view carries both; the page only draws them.
+  (`app/gotobeds_app/engine/counter/introduce.py`) and the state view carries both; the page only draws them.
 - **When a step comes.** In a quiet moment: nobody at the counter and no beat on screen, so a step never interrupts a
   visit or a guided First, and never shows under a visitor's last line (the slip's "Go on" clears a reply first; the
   page decides this, since the server cannot see the slip). Need beats spacing: a step whose thing is needed now (its

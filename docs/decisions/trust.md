@@ -94,7 +94,7 @@ simulator checks. It reads the finishing piece's `when` against where the calend
 ledger, the results recorded, and each patron's trust: at most every visit still possible ending in its best `meets`,
 counting once the visits only one of which can move trust, and a remedy owed at the counter moving it only from the
 first place it can be handed over (as the villager is served, else at the next beat of theirs or their call-back,
-`engine/passing/handed.py`), and night work owed (a threading, releasing, calling back or forgetting) moving it only from that day's night, after the day's beats. It is an upper bound, so "too late" is always true. The
+`app/gotobeds_app/engine/passing/handed.py`), and night work owed (a threading, releasing, calling back or forgetting) moving it only from that day's night, after the day's beats. It is an upper bound, so "too late" is always true. The
 order of beats within a slot counts: anything the player does before a beat comes, such as handing over what an earlier
 visit that morning was owed, can move what that beat waits on, so a visit later in the slot is still reachable through
 one earlier in it. On Wat's fourth visit's day, Kit's sleep tea handed over as he is served, or set aside by noon so he
@@ -233,7 +233,7 @@ here; their numbers are what the pair's rule is measured against. Misses are lap
 chance back, so none of these numbers rests on a decline.
 
 - **A real problem can be worth more than two.** A reply may set `trust` (3 or more, only beside `real_problem`;
-  `worth`, `standing/patrons.py`), so a patron with few visits does not stand under three-quarters of one with many.
+  `worth`, `app/gotobeds_app/engine/standing/patrons.py`), so a patron with few visits does not stand under three-quarters of one with many.
   Bryony's sleep tea and her told no are worth 4 each, so her two visits reach Lettice's 8, and Wat's release of Kit and
   the easy end are worth 3, so his four reach 8, under Abner's 10 and within three-quarters of Abner's 8 when one of
   Abner's visits is let go.

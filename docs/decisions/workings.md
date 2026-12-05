@@ -195,7 +195,7 @@ back. A taught offer or a declined one is never made again. It is a second visit
 day, in its afternoon, and `unannounced` because its `when` names a trust band and a beat still unmet, which a visit the calendar lists may
 not. The afternoon is so Kit's sleep tea can reach Wat before it whichever way it comes: as he is served when the shop
 has it, or at his call-back when it is made after; an offer in the morning would come before any call-back (design
-ruling on #385). None of his lines that day names the morning or the hour. Its field `second_chance_of` names the first offer, and `stands` (`engine/passing/stood.py`) reads that beat as the
+ruling on #385). None of his lines that day names the morning or the hour. Its field `second_chance_of` names the first offer, and `stands` (`app/gotobeds_app/engine/passing/stood.py`) reads that beat as the
 second offer's once it has a result, so what waits on the first (Wat's way, whose finishing piece is written when either
 is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
 of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late
@@ -225,7 +225,7 @@ The First stays callable after its commission lapses (design ruling on #225: Wat
 costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no
 due day, and runs as the guided First. Calling it late records the same result an on-time First does, which is what
 the dog keys on, so there is no new field: the listing is derived from that `"none"` and the reply's `stays_until`
-(`back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. While it
+(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. While it
 stays, a night that ends with it open does not skip days. It stays through the night of day 159, not 161: the calendar
 shows each day for certain two days ahead (`CERTAIN_DAYS`), so a call on day 160 or 161 would change the shown day 162,
 and `check_whens` counts `stays_until` as the last day the First can be open. One who never calls it gets no dog, which
@@ -352,14 +352,14 @@ the bundle is opened, as for any forgetting, which is honest and no softlock.
 
 What must hold is that every forgetting can be paid for by someone: its cheapest burn is no more memories than the
 recipes a player on no patron's route can have made by the ask's day, those known by then that make something and whose
-inputs the herb bed, a calendar event or an ungated trade visit offers (`content/forgettings/afford.py`, checked at
+inputs the herb bed, a calendar event or an ungated trade visit offers (`app/gotobeds_app/content/forgettings/afford.py`, checked at
 load). The chestnut bottle never counts, since its horse chestnuts come only as a patron's terms. A case short of
 recipes is a content defect, refused unless held in `afford_held.json` with the issue that fixes it, a list that may
 only shrink and fails on a held case now in reach. Tom's is held under #303: his cheapest burn takes three memories and
 only the sleep tea and the fog syrup are offered by day 176 (the angelica draught comes on day 185, inside his ten
 days). The simulator counts the same recipes (`recipes_offered`). For an outcome they cannot pay for (a lost wish, one
 herb dearer), its branch run also takes Wat's horse chestnuts on his last visit before the ask and makes the chestnut
-bottle before the burn (`sim/branches/memories.py`), so every outcome is steered. The diligent player takes
+bottle before the burn (`app/gotobeds_app/sim/branches/memories.py`), so every outcome is steered. The diligent player takes
 a forgetting only when the memories it already holds pay its cheapest burn, so it never lets one lapse.
 
 - **Rejected:** a sleep tea offered beside Wilf's forgetting. An ask visit owes night work and nothing else

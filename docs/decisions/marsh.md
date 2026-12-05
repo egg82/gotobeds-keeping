@@ -203,7 +203,7 @@ counts (design ruling on #98, 2026-12-01). When the count has moved, the plaque 
 has always been forty-one".
 
 The count is derived, never stored: a base, plus each listed child whose `stands` (a `when`) holds. One function
-(`engine/marsh/saltcote.py`) is what the API serves, the page draws on the plaque, the simulator checks and the endings
+(`app/gotobeds_app/engine/marsh/saltcote.py`) is what the API serves, the page draws on the plaque, the simulator checks and the endings
 read. It is shown from the count day on and must not change after it, so each child's `stands` may name only beats in
 settled states, decided before the count day, and a child's walk home (its `home` scene) is placed before that day.
 The simulator fails a count that moves after its day, a child counted gone whose walk home never came, and a child
@@ -243,7 +243,7 @@ played days before the walk. The simulator holds the target: the policies that n
 `policies.json`) are played in every sweep, and the yes policy must end at the back step with her line there
 (`ebba_at_step`) played, while one patron's way (every variant, seeds 1 to 6) ends at post 6 to post 1, never the back step, else the sweep fails and the thresholds are
 retuned; the scenes that wait on the step must come in some run that reaches it (the yes policy's seeds 1 to 6, and the
-two routes below) or be held under an issue (`sim/story/pace_held.json`, empty). Two front-door signs come only to a
+two routes below) or be held under an issue (`app/gotobeds_app/sim/story/pace_held.json`, empty). Two front-door signs come only to a
 particular way of playing, so each has a named route, played with one seed, that must bring its own scene (`scene` in
 `policies.json`): `keeps_the_years` ("works the back room but never pays the last years") reaches the step on day 125
 and Amos's sign on day 215, and `lets_bryony_down` ("promises Bryony and lets her down, works the back room, forgets
@@ -267,7 +267,7 @@ dawn is a beat: it is played, and stops a chapter skip or a wait that would pass
 only on days that are played anyway and never stops a skip or a wait; their previews list "Ebba is at the back step", a short line of its own
 (`figure.json`, `passing`), among what passes, so the player is never told she has gone (design ruling on #102, 2026-12-01). The
 reports are scenes, one per post, each a riding scene (`days.riding`) whose `when` names its post on `hold` `report`:
-the post whose report is due today (`marsh/figure.py`, `report_due`; its bands are `none` and the posts 0 to 6), which is
+the post whose report is due today (`app/gotobeds_app/engine/marsh/figure.py`, `report_due`; its bands are `none` and the posts 0 to 6), which is
 her post unless the window has shown her there since she reached it. The back step is never shown, so its report is always
 due.
 
@@ -327,7 +327,7 @@ does not walk in to say a sign with nothing else to come for.
   save that writes two names before the next played morning still gets it once. A save that never heard the churn
   stay sweet never hears it sour.
 - **The back door** is `hold` `post`, a reading of where Ebba stands by the workings (`far`, `near`, `step`;
-  `marsh/hold.py`, `POST_BANDS`). Bryony, Hob and Amos each come in by the front on their first visit after she is at
+  `app/gotobeds_app/engine/marsh/hold.py`, `POST_BANDS`). Bryony, Hob and Amos each come in by the front on their first visit after she is at
   the step (`bryony_comes_by_front`, `hob_comes_by_front`, `amos_comes_by_front`); Bryony
   avoids the back door exactly once, in her report that she will not cross the yard (`ebba_post_0`) or, when she is
   wary and so gives no gossip, in her line: the line needs her wary and the report unmet, and the report needs the
@@ -338,7 +338,7 @@ does not walk in to say a sign with nothing else to come for.
 - **Rejected:** a flag on the save for "told once". A scene's own `unmet` says it, as every report does.
 - **Not on this list:** the Assessor's scenes and Wat's warning. A visit's scene comes at every visit that stands at its
   stage, so it cannot be once-only (the check above), and no `when` says "the Assessor's visit stands at this stage
-  today" or "tomorrow's visit acts"; they ride from `marsh/assessor.py`'s ladder, ahead of this list. Ebba's line at
+  today" or "tomorrow's visit acts"; they ride from `app/gotobeds_app/engine/marsh/assessor.py`'s ladder, ahead of this list. Ebba's line at
   the back step is a beat that stops a skip, which a riding scene never does, so it stays too.
 - **Rejected:** one scene with a line per regular. Each regular's line comes on their own visit, and a scene that
   rides is one beat.

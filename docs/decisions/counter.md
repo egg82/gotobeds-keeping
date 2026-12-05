@@ -9,9 +9,9 @@ customer who is slightly off only stands out against a run of ordinary ones (des
 played morning brings ordinary customers after its story beats, each with a small reading and a line of village news.
 
 - **What decides what.** How many come is written data: each played day's `customers` (`days.json`), per front-room
-  slot, never a loose "around N". Who comes, and with what, is Chance's: the pool is `counter/customers.json`, each entry
+  slot, never a loose "around N". Who comes, and with what, is Chance's: the pool is `app/gotobeds_app/content/data/counter/customers.json`, each entry
   a plain diagnosis visit (one villager with one problem), and the draw is two shuffle bags a season, the first picking
-  the villager, the second that villager's problem (`engine/counter/customers.py`). Since chance picks who, every
+  the villager, the second that villager's problem (`app/gotobeds_app/engine/counter/customers.py`). Since chance picks who, every
   customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
   echoes, and none ever trades.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation made up there and then, so every
@@ -28,7 +28,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   0). Mastery is paid back in real time instead: a player who knows a family reads its features and settles in
   fewer looks, and the serve still costs its hour. A second customer fitting into the slot was also ruled out, since it
   makes the seeded draw depend on play. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
-  offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
+  offer, or a reply that owes work, pays, asks terms or credits a patron (`app/gotobeds_app/content/customers/checks.py`).
 - **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone,
   and that customer always asks for the wrong remedy (`"customers_ask": "wrong"` on day one in `days.json`; design
   session ruling on #429): Bryony's guided First teaches that the ask isn't the need, so the first customer read alone
@@ -51,7 +51,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   April she has died or been kept, and nothing kept comes in), each in their own voice. As named villagers they go in
   their own manner, so each has one served, one let-go and one missed exit shared by all their ordinary visits. A serve
   whose reply does not meet the real problem (the request, or neither) leaves with the missed exit, picked by the
-  reply's `meets` field in `api/views/exits.py`, so the wrong pick most players make no longer gets the right one's
+  reply's `meets` field in `app/gotobeds_app/api/views/exits.py`, so the wrong pick most players make no longer gets the right one's
   thanks; it costs no trust, stock or hours, since a miss that costs would make letting go the safe play. The load check
   holds `meets` to the solver's verdict: a pool visit's `real_problem` outcomes are exactly its case's winners.
 - **The readings** come from four families that share a feature table (the design doc's "pick a domain with shared
@@ -65,7 +65,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   ask were always wrong, "never give what's asked" would be a rule the player could learn instead of reading the
   features, and the design doc's "a serve that looks wrong can be right" would never happen. Such a visit has one
   `real_problem` reply (the remedy asked for) and two `neither`; the rest have `real_problem`, `request` and `neither`.
-  Which is which is the replies' `meets`, never the wording (`tests/content/customers/test_shipped.py` holds the share
+  Which is which is the replies' `meets`, never the wording (`app/tests/content/customers/test_shipped.py` holds the share
   between a quarter and two fifths in each season's bag). Each reading has a size plan row and the solver's check, and is reached by the draw over
   the named seeds ("Every visit and case is reached").
 - **The readings grow by season bag** (#520, the diagnosis ramp below): 2 features in winter and thaw, 3 in green, 4 in
@@ -105,12 +105,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   bag drops them. The simulator prints beside `sim.customers_season` the spread (largest count less smallest among the
   villagers with visits left, `spread`, and `spread_clear` without those the days away explain) and refuses any run that
   draws a villager twice while another available one with visits left has not come (`customer_round`,
-  `sim/story/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save 6's replay and resume view were
+  `app/gotobeds_app/sim/story/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save 6's replay and resume view were
   unchanged.
 - **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
   result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
   villager's page records the case once. Meeting is a separate fact from a result: `State.met` is the one record
-  of who has been met, written wherever a beat of theirs reaches the counter (`meet` in `counter/visits.py`: a beat let
+  of who has been met, written wherever a beat of theirs reaches the counter (`meet` in `app/gotobeds_app/engine/counter/visits.py`: a beat let
   go or acted on, a serve, a trade, a decline; a beat let go unreached writes nothing). A customer let go is met, so
   their arrival plays once in the game, even when a repeating scene of theirs is passed over again, and a story beat
   of theirs later opens with no second arrival (#482). The simulator fails an arrival that plays twice in a game, not
@@ -135,7 +135,7 @@ The front room's arranging shelves are free time with an order to discover and n
 carries a piece of Ebba's pencil line, drawn across the shelf so the jars go back in her order; the pieces meet only
 between jars whose places follow on, so the line itself is the live reading, and nothing is said in text. Moving a jar
 spends no time and changes nothing, so it is page state and sends no command. The order is authored on the shelf
-(`front/shelves.json`), never drawn by chance.
+(`app/gotobeds_app/content/data/front/shelves.json`), never drawn by chance.
 
 What a shelf shows once it is in order, and whether it shows anything, is the server's: the state view serves each
 shelf's clue lines (`clue`, empty on a shelf that holds none), and the page only draws them. The first time the page
@@ -200,27 +200,27 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   unit set aside is already spoken for.
 - **In hand, they take it then.** A villager served at the counter while the shop holds one of their remedy that is
   not set aside takes it in that beat: the hand-over runs with the serve, they say what it meant, and they go, on the
-  `served` exit (`engine/counter/visits.py`, `serve`). The call-back is only for a remedy the shop has no free unit of
+  `served` exit (`app/gotobeds_app/engine/counter/visits.py`, `serve`). The call-back is only for a remedy the shop has no free unit of
   when they are served. When the only one is set aside for someone else, they are served and owed, and that unit stays
   where it is: which promise a scarce jar goes to is the player's choice, never taken silently by a serve. A diagnosis
   committed from the wall, with the villager gone, leaves them owed as before (design ruling on #385).
 - **A set-aside unit stays with its promise.** Once set aside, a unit goes only to the villager it was set aside for;
   "Set one aside" takes from the shelf, never from another promise. This holds only while no content owes one remedy
   twice at once, so the route floor (`--floor`) fails any run in which two promises with nothing set aside owe the
-  same remedy (`sim/branches/floor.py`): content that makes that squeeze has to bring a rule for moving a unit with it.
+  same remedy (`app/gotobeds_app/sim/branches/floor.py`): content that makes that squeeze has to bring a rule for moving a unit with it.
 - **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
   shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
   the shop's voice naming them) comes first in that slot, and "Go on" sees them take it, say what it meant in their own
   words, and go, on the visit's `served` exit. Any beat of theirs that goes while a unit is set aside for them hands it
-  over in that beat (Bryony still waiting on day four). The engine places the return (`engine/counter/aside.py`,
-  `engine/slots.py`), keyed on the field, never on words. It is a beat, so the commission holds the ledger and no
+  over in that beat (Bryony still waiting on day four). The engine places the return (`app/gotobeds_app/engine/counter/aside.py`,
+  `app/gotobeds_app/engine/slots.py`), keyed on the field, never on words. It is a beat, so the commission holds the ledger and no
   chapter skip passes it, even when the commission's due day is behind it (it never lapses, so it is open at dawn), and a wait that would pass the slot it calls back in is refused. It costs no hours.
 - **What the wall says.** Until the return the wall note says whom the remedy was made for and when they call back
   ("Sleep tea, made for Bryony" over "Bryony calls back for it this afternoon."), the slot taken from the same function
   that places the return (`calls_back`), so the shown fact comes true. The note offers nothing: the return takes it.
 - **Lapse.** A commission with a unit set aside by its due day is kept, even when the return falls after it; one with
   nothing set aside lapses as before. The simulator fails a set-aside remedy that lapses or whose return never comes
-  (`sim/collected.py`), and the floor prints how many of its runs met two promises owing one remedy at once (any is a
+  (`app/gotobeds_app/sim/collected.py`), and the floor prints how many of its runs met two promises owing one remedy at once (any is a
   failure, above).
 - **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
   Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
@@ -249,12 +249,12 @@ A beat whose `when` does not hold is passed over and can still come later in the
 something the player does while one beat is at the counter can make an earlier one come: a command that moves a
 patron's trust, say, can bring a visit of theirs that waits on it.
 The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
-slot (`State.next_up`, `engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
+slot (`State.next_up`, `app/gotobeds_app/engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
 came round again once it went (#352). When the same command also lets the beat at the counter go, the beats it brought
 come next. So a beat that a command brings
 is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
 when a later beat goes stays behind for the rest of the slot.
-Every command ends in one function (`followed`, `engine/counter/let_go.py`): grimoire written, ending fixed, then the beats
+Every command ends in one function (`followed`, `app/gotobeds_app/engine/counter/let_go.py`): grimoire written, ending fixed, then the beats
 the command brought held for next. Ending a slot lets each beat go by the same step as `Next()`, so it lets go exactly the
 beats a run of `Next()` would, and the sheet previews that step (#462); a beat that waits on the entry the beat before
 it writes comes in the same `Next()` (#471).
@@ -314,8 +314,8 @@ work), `left` (let go, by "Not now" or by ending the slot over them), `declined`
 leaves something unresolved says so plainly: Bryony let go goes out "with nothing for Gran yet", and work owed says the
 day it is promised by. The server picks it from the save's result and ledger, never from
 words, and says it after the path's own lines whenever a command takes the visitor off the counter
-(`api/views/said.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
-it: their return scene, or any beat of theirs, ends on the visit's `served` exit as it goes (`api/views/exits.py`). A visit whose villager stays on into a scene (Wilf,
+(`app/gotobeds_app/api/views/said.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
+it: their return scene, or any beat of theirs, ends on the visit's `served` exit as it goes (`app/gotobeds_app/api/views/exits.py`). A visit whose villager stays on into a scene (Wilf,
 traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
 `leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
 
@@ -323,12 +323,12 @@ Every named villager (a patron or a regular) has an exit of their own for every 
 own manner. Let go or turned down, they say a last word in their own voice, quoted inside the exit line, because
 nothing else is said on those endings. Work owed or promised names its day through the `due` fill, as the shared exits
 do. A visit with no exit of its own for an ending says one of the shared exits for it
-(`content/data/counter/exits.json`), in the shop's voice: the fallback for anyone else who comes to the counter. Its
+(`app/gotobeds_app/content/data/counter/exits.json`), in the shop's voice: the fallback for anyone else who comes to the counter. Its
 spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
 villager's first name, and the commission's due day from the same calendar function the ledger shows it by), never
 written into the line. Each ending has two or three shared exits and the visit's place in the content picks one, so
 neighbouring visits differ and the same visit always says the same one. The content check holds the rule
-(`content/exits/checks.py`): every ending but a trade has a shared exit, a visit's own exits are for endings it can
+(`app/gotobeds_app/content/exits/checks.py`): every ending but a trade has a shared exit, a visit's own exits are for endings it can
 reach, a named villager's visit has its own exit for each of them, every trade has an exit of its own or a scene after
 it that carries one, and every exit line has a door's cue.
 

@@ -184,7 +184,7 @@ gone, quieter than any primary, whenever something on the ledger is blocked on a
 ("Every played day is worth playing", "A wait"). Something on the ledger is an owed remedy, an owed hand-over, a trade
 coming, or a want. It is one of the calendar's own waits, from the same engine preview, labelled with the day it lands
 on ("Wait for the carter: Tuesday 3 February"). An event's goods unblock it when the recipe it needs cannot be made
-now, is known by then, and lacks only what the event brings (`engine/supply/blocked.py`). With nothing on the ledger
+now, is known by then, and lacks only what the event brings (`app/gotobeds_app/engine/supply/blocked.py`). With nothing on the ledger
 blocked there is no wait button, however much stock the shop holds.
 
 A want is something the shop wants that an event will bring, put on the ledger by a scene's `wants` (the recipe, the
@@ -203,12 +203,12 @@ make the stock also refuses is not offered at all. A want never lapses and moves
 it holds the slot it is in, until it is made, turned down, or first walked past: the slot ended with it open. The
 end-of-slot sheet lists it then, in the shop's voice ("The eels go unsalted today."), and empty later slots pass on
 their own. Once walked past it stays on the wall as a note, but never holds a slot or comes on an
-end-of-slot sheet again, on any later day. A want waiting on its goods holds nothing (`passing/empty.py`, `holding`;
+end-of-slot sheet again, on any later day. A want waiting on its goods holds nothing (`app/gotobeds_app/engine/passing/empty.py`, `holding`;
 the walked-past mark is `State.wants_passed`, set by the end of the slot). It clears when a make of its recipe is committed, whatever the make
 comes to, or when the player turns it down from its note, the same action as on a commission's note ("Turn it down"), but labelled by the want's own `decline` ("Leave them unsalted"), because the button must say what the player gives up, not read as turning down the carter or the eels.
 Wilf's salt jar puts one up, so the empty jar is never the last thing said: Wilf takes his salve first, in his own line, so the
 trade reads as done; the jar says the eels will wait for the carter; Wilf goes with the eels tipped into the tub; the want is on the wall, and the wait for the cart is the next thing on the counter. Josiah's salt comes on day 2's morning, and the eels can be salted
-that morning (design rulings on #397, `engine/counter/wants.py`).
+that morning (design rulings on #397, `app/gotobeds_app/engine/counter/wants.py`).
 
 - **Rejected:** offering a sit when nothing is coming (a choice with one answer). Nothing arrives within a slot by
   an hour passing, so the front room's hourly sit is gone, and its vignette plays as the slot closes.
@@ -217,7 +217,7 @@ that morning (design rulings on #397, `engine/counter/wants.py`).
 - **Rejected:** offering the wait whenever the shop holds some of a recipe's inputs (with broad stock it fires almost
   every slot).
 
-Most vignettes are ordinary village life. One in every `off_one_in` closings (content data, `front/idle.json`) is an
+Most vignettes are ordinary village life. One in every `off_one_in` closings (content data, `app/gotobeds_app/content/data/front/idle.json`) is an
 off customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is
 a shuffle bag drawn through Chance as a done front-room slot ends, so every run of that many closings holds exactly one
 off vignette, and the seed decides which one it is. A second bag per season picks the vignette, so a winter day never

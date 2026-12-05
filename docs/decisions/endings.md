@@ -27,7 +27,7 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    bible's scene is "Kit has new boots and has been asked what he wants", and an ending warm for everyone else cannot
    have Kit dead, so the easy end is his `not_by`. Being asked is not letting go: `wat_told`, `wat_kit_supper` and the
    angelica draught are steps toward a fate and meet none. The absolute rules are unchanged. One reading answers it
-   (`engine/endings/fixed.py`): the ending rule, the reach bound, the simulator's steering, the route floor and the
+   (`app/gotobeds_app/engine/endings/fixed.py`): the ending rule, the reach bound, the simulator's steering, the route floor and the
    content checks all go through it, and a scene keys on a fate with a `when` on `fate` naming the entries it reads
    (`{"fate": "abner", "is": ["list_abner_water"]}`), which holds once one of them is written; `"unmet"` holds while
    none is. A test refuses two scenes with the same lines that differ only in which of a fate's entries they read.
@@ -84,13 +84,13 @@ conditions, so each thing the endings must react to is already readable:
   they come whichever ending plays;
 - which patrons' ways were started, for Spread thin's last week, through a `when` on `way`
   (`{"way": "wat", "is": ["started"]}`, states `unstarted`, `started` and `finished`, read from the pieces written on
-  that patron's page, `standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it;
+  that patron's page, `app/gotobeds_app/engine/standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it;
 - where each of Mother Sedge's rings stands, for Wat's line in Spread thin, through a `when` on `ring`
   (`{"ring": "sedge_alms", "is": ["lapsed"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
-  and `State.released`, `back_room/wall.py`). Scenes only, as for `way`.
+  and `State.released`, `app/gotobeds_app/engine/back_room/wall.py`). Scenes only, as for `way`.
 
 A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
-`story/endings.json` names each patron's ending, each pair's mix and the four other kinds once each. The simulator
+`app/gotobeds_app/content/data/story/endings.json` names each patron's ending, each pair's mix and the four other kinds once each. The simulator
 reads out each run's ending and fails one whose id, colouring or door changes once reached, or that broke the rule when
 reached (the marsh before the walk's dawn or any other ending after it, The shop with a working done, Spread thin with
 a way finished, a patron's ending with no finished way or its own patron at the door, a mix with a patron's trust at 0
@@ -249,7 +249,7 @@ tab, "The broker"). Years against sleep always decides whether she stays, as the
 heavier (the calling's price, ties included, as colouring ties go), she stays; sleep heavier (the releasing's), she goes
 free at four in the morning, out of the front door toward the Coldhythe road. A scene reads that through a `when` on
 `heavier` (`{"heavier": ["years", "sleep"], "is": ["years"]}`), naming any two distinct costs and which of the two was
-paid more often, by the payment count and tie order colouring uses (`endings/colour.py`, `heavier`), so a later ending
+paid more often, by the payment count and tie order colouring uses (`app/gotobeds_app/engine/endings/colour.py`, `heavier`), so a later ending
 that compares two costs adds no token; the costs move until the ending is fixed, so the content checks refuse one in a
 `when` that names no ending (`heavier_unended`), and a list that is not exactly two distinct known costs. Memories never decides: when it is the
 heaviest cost it only adds its sign, the blank labels, which she writes back in if she stays and which stay blank if she
@@ -349,7 +349,7 @@ on the ledger passes on its own. The simulator fails any command, once an ending
 the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
 grimoire entries learned on them (the shopkeeper's line on Ebba's list), by their being shown, or by meeting someone in
 their cast for the first time (Cobb at Honest prices' back door at Christmas, when the save never met him before), and
-their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). A control used after the ending is not recorded as introduced (`used` in `counter/introduce.py`): nothing teaches then, and the record would be a change the freeze refuses. An ending's own
+their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). A control used after the ending is not recorded as introduced (`used` in `app/gotobeds_app/engine/counter/introduce.py`): nothing teaches then, and the record would be a change the freeze refuses. An ending's own
 scenes are the beats that come after it is fixed, by the same lookup (`about_ending`): a `when` naming its `ending`,
 its `door`, or a `fiction` it carries. A scene's `step` is one of a closed list in code, and the
 content checks refuse it on a scene whose `when` names no ending (`step_unended`). Once an ending is fixed, a played day
@@ -357,5 +357,5 @@ whose beats all wait on another ending has nothing that comes, so its slots pass
 on past it: one ending's days never stop another's skip. The page shows no commission and no shelf to put
 in order once an ending is fixed, and the wall's rings with no due day, so no deadline is shown that never comes and no
 clue is offered that could not be recorded. Whether a way can still be finished collapses to what is recorded
-(`passing/reach.py`): trust, asking and a commission still on the ledger stand as they are, and only the ending's own
+(`app/gotobeds_app/engine/passing/reach.py`): trust, asking and a commission still on the ledger stand as they are, and only the ending's own
 scenes count as still to come, so Ebba's notes never show a way open that nothing could finish.

@@ -115,7 +115,7 @@ line the player needs.
   light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
   has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
   with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
-  behind the talk while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
+  behind the talk while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `app/client/render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
   what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
   its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
   in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture
@@ -125,7 +125,7 @@ line the player needs.
 - **The room has its stove.** The shop's lines light it, open it and burn things in it, so the counter draws it: the
   Hometown pack's iron stove, picked and never drawn, standing on the wall's foot at the right, a stove's width in
   from the edge, behind the talk, and clear of every control, the window and the portrait at phone and desktop widths
-  (`render/phone-counter.mjs` measures both). Its four coal frames loop by background position like the candle and stop
+  (`app/client/render/phone-counter.mjs` measures both). Its four coal frames loop by background position like the candle and stop
   under the motion setting. A line about the stove names the counter as its backdrop, which draws no pane of its own:
   Jory's coat on the coals (`coat_burns`, `coat_dried_burns`, `coat_burns_late`).
 - **The endings' closing images and a few story beats have pictures**, each from its line's fields: the walk to the
@@ -192,7 +192,7 @@ shopkeeper knows of them is on their page in the grimoire, which the counter alr
 there keeps what they trade and Ebba's labels. Each fact about them is an entry written where the player sees or hears
 it (`learned` by `met` for what the arrival showed, or by `shown` for a beat's lines), so the page fills in over their
 visits, never all at once; a fact no visit shows is cut. The simulator fails a first meeting that does not open on the
-arrival (`sim/showings.py`) and an entry no policy's run writes (`sim/story/history.py`).
+arrival (`app/gotobeds_app/sim/showings.py`) and an entry no policy's run writes (`app/gotobeds_app/sim/story/history.py`).
 
 - **Rejected:** clipped lines for voice ("Two sacks, dry, which is more than I am"). The owner had to read them twice.
 - **Rejected:** villagers introducing themselves or each other. It reads as contrived to a shopkeeper who has known
