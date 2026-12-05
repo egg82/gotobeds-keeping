@@ -120,7 +120,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "It rattles in my chest",
+      "text": "When I climb the tower stair every cough comes wet and loose, and I bring up phlegm at the top",
       "points_at": [
        {
         "kind": "feature",
@@ -130,7 +130,7 @@
       "cue": null
      },
      {
-      "text": " when I climb the tower stair. ",
+      "text": ". ",
       "points_at": [],
       "cue": null
      },
