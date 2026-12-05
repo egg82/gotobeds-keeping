@@ -80,7 +80,7 @@ export interface Passage {
   depth: number;
 }
 
-const NIGHT_DEPTH = 0.94;
+const NIGHT_DEPTH = 1;
 /** A shift is at least this dark, and darker by the light lost or gained between the two hours. */
 const SHIFT_DEPTH = 0.2;
 const SHIFT_MAX = 0.6;

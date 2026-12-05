@@ -23,6 +23,7 @@ assert.equal(kind(at(2, 'morning'), at(2, 'morning')), 'none');
 assert.equal(kind(null, at(2, 'morning')), 'none', 'nothing drawn before, nothing to fall from');
 assert.equal(kind(at(3, 'morning'), at(2, 'morning')), 'none', 'an earlier day is not a night');
 assert.ok(passageOf(at(2, 'morning'), at(2, 'afternoon')).depth < passageOf(at(2, 'night'), at(3, 'morning')).depth, 'a shift is lighter than a night');
+assert.equal(passageOf(at(2, 'night'), at(3, 'morning')).depth, 1, 'a night goes fully dark, so nothing reads through the swap');
 
 // Lengths: a night is about a second and a half whatever the gap, and none runs past the longest allowed.
 assert.ok(Math.abs(lengthOf('night') - 1.5) < 0.01, 'one night, about 1.5 s');
@@ -61,7 +62,7 @@ try {
 
   const run = stage('on');
   nightfall(run.layer, counter(1, 'night'), counter(2, 'morning'), () => { landed++; });
-  assert.deepEqual([landed, run.kids.length], [2, 1], 'a night waits for the dark before it draws the morning');
+  assert.deepEqual([landed, run.kids.length], [2, 1], 'a night waits for the dark to reach full strength (its fall ending) before it draws the morning');
   const veil = run.kids[0]!;
   veil.listeners['animationend']?.({ animationName: 'veil-in' });
   assert.equal(landed, 3, 'the morning is drawn under the dark');
