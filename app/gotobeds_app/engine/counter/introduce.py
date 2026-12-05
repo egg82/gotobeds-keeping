@@ -144,13 +144,13 @@ def _wanted(state: State, world: World, command: Make) -> bool:
 
 
 def _uses(before: State, world: World, command: Command) -> set[str]:
-    """The targets `command` uses: the done slot's Go on (an EndSlot from a slot with nothing more in it), End (any other
+    """The targets `command` uses: End on a done slot (an EndSlot from a slot with nothing more in it), End (any other
     EndSlot), the mortar (a Make of a want's recipe), the back room (a working, a renewal or staying up), staying up, the
     offered wait (a WaitFor of it), the calendar (a WaitFor of anything else), the wall (SetAside, HandOver, or a
     Decline of a note on it) and the shelves (FindClue)."""
     match command:
         case EndSlot():
-            return {"go_on_slot" if is_empty(before, world) else "end_slot"}
+            return {"end_done_slot" if is_empty(before, world) else "end_slot"}
         case Make():
             return {"open_mortar"} if _wanted(before, world, command) else set()
         case Thread() | Unthread() | CallBack() | Burn() | Renew():

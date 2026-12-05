@@ -17,8 +17,8 @@ import { skyOf } from './room/season';
 import { drawWindow } from './window';
 import { waterText } from './room/chalk';
 import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
-import { decision, iconButton, labelOf, region, type ActionId, type Fill } from '../actions/vocabulary';
-import { mark, quietNow, stepAt, viaIntro, WALL, type Tap } from '../intro/intro';
+import { decision, iconButton, region, type ActionId, type Fill } from '../actions/vocabulary';
+import { END_DONE, mark, quietNow, stepAt, viaIntro, WALL, type Tap } from '../intro/intro';
 
 export interface Actions extends Hands {
   openCalendar(): void;
@@ -183,15 +183,13 @@ export function endButton(doc: Document, counter: Counter | null, endSlot: ((con
   return button;
 }
 
-/** End while a done slot's "Go on" passes the slot: greyed, its name saying to use "Go on", and a tap that only moves
- * the focus there. It never ends the slot itself, so the two are never one button offered twice. */
-function stoodDown(doc: Document, counter: Counter): HTMLElement {
-  const fill = { slot: counter.slot.label };
-  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', (b) => b.closest('.counter')?.querySelector<HTMLElement>('[data-action="go_on_slot"]')?.focus(), fill);
-  button.classList.add('end', 'greyed');
-  button.dataset['stoodDown'] = '';
-  button.setAttribute('aria-disabled', 'true');
-  button.setAttribute('aria-label', `${labelOf('end_slot', fill)}: use Go on`);
+/** End while the slot is done, the one way past it: lit while the step about the slot passing is up (`END_DONE`), its
+ * tap passing that step as it ends the slot; otherwise End as ever. */
+function endDone(doc: Document, counter: Counter, endSlot: Tap, introduce: Actions['introduce']): HTMLElement {
+  const step = stepAt(counter.introductions, END_DONE);
+  if (step === null) return endButton(doc, counter, endSlot, introduce);
+  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', (b) => introduce(step.id, null, () => endSlot(b)), { slot: counter.slot.label });
+  button.classList.add('end', 'target');
   return button;
 }
 
@@ -202,8 +200,8 @@ export function shelfBar(doc: Document): HTMLElement {
   return bar;
 }
 
-/** The edge shelf. While a guided First runs, every shelf control but Menu is inert: only the lit one acts. While a done slot's
- * "Go on" passes it, End stands down: the two would be one button. Menu is never greyed or inert: the server keeps the
+/** The edge shelf. While a guided First runs, every shelf control but Menu is inert: only the lit one acts. End is the
+ * only control that passes the slot, done or not (`endDone`). Menu is never greyed or inert: the server keeps the
  * place, so leaving mid-First comes back to it. */
 function shelf(doc: Document, counter: Counter | null, actions: Actions, guided: boolean): HTMLElement {
   const bar = shelfBar(doc);
@@ -216,7 +214,8 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     shelfButton(doc, 'props', 'cord_icon', 'open_cords', null),
     via(['props', 'window_frame'], 'open_window', shown(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
-    counter?.slotDone === true && !guided ? stoodDown(doc, counter) : endButton(doc, counter, guided ? null : (b) => actions.endSlot(b), actions.introduce),
+    counter?.slotDone === true && !guided ? endDone(doc, counter, (b) => actions.endSlot(b), actions.introduce)
+      : endButton(doc, counter, guided ? null : (b) => actions.endSlot(b), actions.introduce),
     shelfButton(doc, 'icons', 'lantern', 'menu', () => actions.toTitle()),
     via(['props', 'door'], 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );

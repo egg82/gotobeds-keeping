@@ -89,7 +89,7 @@ fixtures at phone and desktop width, and checks each control by its `data-action
 each sits in its own region with its vocabulary label, no two different actions in a decision share an outcome, no
 action on the same thing is visible twice on the screen (a wall note's action is the counter's own, so the two count as
 one), at most one control advances the talk, and at most one live control ends the slot (the vocabulary marks those
-that do: End, the end sheet's End, and a done slot's "Go on", `go_on_slot`). A control greyed until it is introduced
+that do: End and the end sheet's End; "Go on" never does). A control greyed until it is introduced
 keeps its vocabulary name with ", not yet introduced" added, and Menu is never greyed. A screen may be marked as an expected failure with its one expected
 reason, strictly: once it passes, the mark has to go.
 

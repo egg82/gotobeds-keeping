@@ -151,7 +151,7 @@ How it is built (#353 part D):
   the slot passing) shows even in a moment another step has used. A step given ahead of need (the bar's controls, the
   shelves, the mortar's night line) comes one to a quiet moment, only where no step has been on screen in that slot; a
   greyed control tapped early uses up no moment. The first step in the list whose moment is now comes: the needed ones
-  first, the wall's notes before the slot passing (whose Go on would pass the slot before the note was read), then the
+  first, the wall's notes before the slot passing (whose End would pass the slot before the note was read), then the
   ones ahead of need. The grimoire, calendar, window and End have no fixed day: each comes at a free quiet moment or
   its first tap (design rulings on #413).
 - **Used counts as introduced**, in every save, whatever the switch: as a command applies, each step whose target it
@@ -167,7 +167,8 @@ How it is built (#353 part D):
 - **Never blocking.** Nothing gates a command: a step pending or a control greyed makes no command refuse, and
   `introduce` costs no hours. Tapping a greyed control sends its `introduce`, says its line in the choices row, then
   opens it. Each step is passed with the shop's one "Go on" (the vocabulary's `go_on`, in the step's own foot), which
-  marks that step done and nothing else; the step that points at the slot's own "Go on" is passed by that control.
+  marks that step done and nothing else; the step about the slot passing points at End on the done slot (its own
+  target, `end_done_slot`, since an end from a done slot uses that step and any other end uses End's) and is passed by End.
   No control says "Skip": the switch below is the only way to turn the steps off.
 - **The switch** "Introduce the shop" is a field of the save, set by its `name` command and turned by `introduce_shop`
   from the Settings row, which shows and turns the switch of the save the door opens; the browser keeps the last choice

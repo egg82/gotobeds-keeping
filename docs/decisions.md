@@ -26,7 +26,7 @@ whose heading is not in that file.
 - [The game is deterministic; chance decides flavour only](decisions/days.md): a save is its seed plus its commands, and
   chance picks who comes and what they say, never whether something can be done.
 - [A slot with nothing more in it closes on a vignette, and the odd one is off](decisions/days.md): when a slot is done
-  the slip shows a closing vignette and the player's next "Go on" ends it.
+  the slip shows a closing vignette and the player ends it with End; "Go on" never passes time.
 - [A deadline falls where the player can act](decisions/days.md): every deadline leaves at least one open slot in which
   its action can be done.
 

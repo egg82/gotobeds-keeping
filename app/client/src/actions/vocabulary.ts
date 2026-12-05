@@ -23,8 +23,7 @@ export interface Action {
   content?: true;
   /** The same action drawn in another region (a wall note's term is the counter's): never both on one screen. */
   same?: string;
-  /** It ends the slot: at most one such control is live on a screen, so a done slot's "Go on" and the bar's End are
-   * never both offered (they would be one button). */
+  /** It ends the slot: at most one such control is live on a screen (two would be one button). "Go on" never ends it. */
   passes?: true;
 }
 
@@ -39,8 +38,6 @@ const lower = (f: Fill, key: string): string => String(f[key]).toLowerCase();
 
 export const ACTIONS = {
   go_on: { label: fixed('Go on'), outcome: 'next_line', region: 'foot' },
-  // A done slot's last line: its "Go on" passes the slot, so the bar's End stands down meanwhile (`passes`).
-  go_on_slot: { label: fixed('Go on'), outcome: 'next_line', region: 'foot', passes: true },
 
   look_into_it: { label: fixed('Look into it'), outcome: 'opens_working', region: 'choices' },
   keep_for_later: { label: fixed('Keep it for later'), outcome: 'visitor_leaves', region: 'choices' },

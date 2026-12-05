@@ -50,11 +50,8 @@ const PLANTS = {
     const aside = document.querySelector('[data-action="set_aside"]');
     aside.after(aside.cloneNode(true));
   }],
-  'End live while Go on passes the slot': ['resting, the slot done', () => {
-    document.querySelector('[data-action="end_slot"]').removeAttribute('aria-disabled');
-  }],
-  'a stood-down End without its name': ['resting, the slot done', () => {
-    document.querySelector('[data-stood-down]').removeAttribute('aria-label');
+  'the closing line\'s Go on ending the slot': ['resting, the slot done', () => {
+    document.querySelector('.slip [data-action="go_on"]').dataset.action = 'end_slot_go';
   }],
   'a greyed control without its name': ['introduce: the bar greyed at the opening', () => {
     document.querySelector('[data-greyed]').removeAttribute('aria-label');
