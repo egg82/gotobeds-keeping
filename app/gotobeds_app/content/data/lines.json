@@ -1954,9 +1954,9 @@
     {"text": "?"}
   ]},
   {"id": "ivy_hands_chilblains_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "They're hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
-    {"text": " and they itch something terrible, but "},
-    {"text": "they're smooth as a candle all over. I went over every finger at the window to be sure", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": "They've swelled up the colour of radishes, and they're as warm as a loaf just out of the oven", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": ". They itch something terrible, but "},
+    {"text": "the skin hasn't split", "points_at": [{"kind": "feature", "id": "split"}]},
     {"text": "."}
   ]},
   {"id": "ivy_hands_chilblains_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The duck-shooters were out on the mere before it was light. I heard the guns from my bed."},
@@ -2159,14 +2159,14 @@
   {"id": "amos_cough_feverish_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Coltsfoot? It's more than a tickle, but very well."},
   {"id": "amos_cough_feverish_misses", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Horehound? I've a fever with it, but very well."},
   {"id": "amos_hands_chapped_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
-    {"text": "The spade has split my hands. I thought "},
+    {"text": "The spade has been hard on my hands. I thought "},
     {"text": "comfrey ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
     {"text": " would do."}
   ]},
   {"id": "amos_hands_chapped_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "The skin's split across both palms", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": "There are seven cracks across my palms, I counted, and they bleed when I close my hand on the spade", "points_at": [{"kind": "feature", "id": "split"}]},
     {"text": ", but "},
-    {"text": "they're as cool as the spade handle, and no pinker than the backs of my hands", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "they aren't hot or red", "points_at": [{"kind": "feature", "id": "hot"}]},
     {"text": ". They're only sore."}
   ]},
   {"id": "amos_hands_chapped_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Someone has been cutting reed along the churchyard ditch without asking. I'll find out who."},
@@ -2219,14 +2219,14 @@
   {"id": "ivy_stomach_bad_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. Warm ginger is what I came for."},
   {"id": "ivy_stomach_bad_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Peppermint water? I've a fever with it, but thank you."},
   {"id": "amos_hands_festered_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
-    {"text": "My thumb has been sore since I mended the lych-gate. I'd like "},
+    {"text": "My thumb has been burning since I mended the lych-gate. I'd like "},
     {"text": "some comfrey ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
     {"text": " for it, if you'd be so good."}
   ]},
   {"id": "amos_hands_festered_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "A splinter went in, and the skin's split", "points_at": [{"kind": "feature", "id": "split"}]},
-    {"text": " where it went. Now "},
-    {"text": "the flesh round it is the colour of raw beef, and it's warmer than my cheek when I hold it there", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "A splinter went in, and the place has opened up so wide that I can see the end of the splinter inside", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": ". Now "},
+    {"text": "it's gone hot and red all round", "points_at": [{"kind": "feature", "id": "hot"}]},
     {"text": "."}
   ]},
   {"id": "amos_hands_festered_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "The bell rope has worn through at the top. I've told the churchwardens, and they've told me to tie a knot in it."},
