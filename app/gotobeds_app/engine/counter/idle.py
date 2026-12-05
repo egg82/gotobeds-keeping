@@ -1,6 +1,6 @@
-"""A slot with nothing more in it, and the vignette it closes on (docs/decisions.md, "A slot with nothing more in it
-closes on a vignette, and the odd one is off"). Chance draws the vignette, never anything else: ending the slot counts
-its streams' draws in `State.draws`, nothing more, so a replay says the same thing at the same slot.
+"""A slot with nothing more in it, and the vignette it closes on (docs/decisions/days.md, "A slot with nothing more in
+it closes on a vignette, and the odd one is off"). Chance draws the vignette, never anything else: ending the slot
+counts its streams' draws in `State.draws`, nothing more, so a replay says the same thing at the same slot.
 
 Two draws per closing, each a shuffle bag (`chance.py`): stream `idle.off` from `off_one_in` tokens, one of them off,
 says whether this is the off one; then `idle.<plain|off>.<season>` picks the vignette from that season's pool of its

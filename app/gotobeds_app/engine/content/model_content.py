@@ -51,8 +51,8 @@ class Content:
     achievements: tuple[Achievement, ...] = ()
     exits: Mapping[str, tuple[str, ...]] | None = None
     """The shared exit lines for each way a visit can end but a trade, one said where a visit has none of its own (the
-    visit's place in `visits` picks which, so neighbours differ); None: a content set without them (docs/decisions.md,
-    "Every visit ends with the visitor going")."""
+    visit's place in `visits` picks which, so neighbours differ); None: a content set without them
+    (docs/decisions/counter.md, "Every visit ends with the visitor going")."""
     introductions: tuple[Introduction, ...] = ()
     """How the shop's controls and mechanics are introduced, in priority order; empty: nothing is (`kinds/introductions.py`)."""
     customers: Customers | None = None

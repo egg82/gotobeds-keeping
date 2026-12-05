@@ -1,6 +1,6 @@
 """Sourcing comes true as shown: a `Source` is accepted exactly when `offers` listed it with no refusal, and an
 accepted one spends the hours it showed, takes the remedy it showed and brings what it listed, at once or, for one that
-arrives later, as coming on the day it showed (docs/decisions.md, "Every shown number comes true")."""
+arrives later, as coming on the day it showed (docs/decisions/principles.md, "Every shown number comes true")."""
 
 from gotobeds_app.engine import Coming, Refused, Source, Sourcing, State, World, apply, offers
 

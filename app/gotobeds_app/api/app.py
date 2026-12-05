@@ -1,6 +1,6 @@
 """The game API, `python -m gotobeds_app.api`: the composition root. The page is one client of it and decides nothing
-(docs/engineering.md, "Shape: API first, one image, pods split by what scales"). Every route lives under a path the
-edge sends here (`SERVER_PREFIXES`, `SERVER_EXACT`); a new kind of path is added to the cluster's HTTPRoute too."""
+(docs/engineering/shipping.md, "Shape: API first, one image, pods split by what scales"). Every route lives under a path
+the edge sends here (`SERVER_PREFIXES`, `SERVER_EXACT`); a new kind of path is added to the cluster's HTTPRoute too."""
 
 import logging
 import os

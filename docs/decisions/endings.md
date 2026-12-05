@@ -1,0 +1,361 @@
+# Decisions: endings
+
+Part of the game's decisions. The index, and how to cite a section, is `docs/decisions.md`.
+
+## The patron who trusts you most picks the ending
+
+The ending is decided on day 284, the day after Martinmas (`app/gotobeds_app/engine/endings/`). The bible does not say
+what ends the year. Martinmas is the last day any patron's work can be done (Abner's last visit is due by it, so its
+work can still be done that night), so the next morning is the first on which nothing can change the rule's inputs
+(design call on #104). Before that day no ending is reached, unless the shopkeeper walks into the marsh. The rule,
+first that applies, so The shop beats Everyone else is all right, which beats Spread thin (story bible, Story tab,
+"Endings"; design rulings on #104 and #217):
+
+1. **Into the marsh**: from the dawn after the night of the working that brought the years spent to 45, whatever the
+   day and whatever any patron's trust ("no patron's trust stops the work taking you"). It can only come before the
+   ending day, since no working is done after it.
+2. **The shop**: the back room was never opened, so the save has no working.
+3. **Everyone else is all right**: no keeping, calling back or forgetting, and each patron's fate met (ruling on #270:
+   not every real problem, since each of thirteen visits was then a single point of failure). **A fate is the patron
+   letting go, which is exactly their name written on Ebba's list** (design ruling on #270 and #287, 2026-12-01, which
+   replaced "the fate the scene shows"): any of that patron's letting-go entries meets it ("A name on Ebba's list is
+   written once, and the water mark moves"), so the ending, whose last scene writes the shopkeeper's line once all four
+   names are written, always ends with it. The bible defines the ending as "for once nobody in Mardle is holding on too
+   hard, you included". Each `fates` entry on the ending's row names a patron and, in `not_by`, any of their entries that
+   writes the name for every other reader without meeting this ending; the row copies no visit, since each entry's
+   `learned` is what can meet it. Wat's fate is Kit released and growing (`kit_grows`) only (amendment, 2026-12-01): the
+   bible's scene is "Kit has new boots and has been asked what he wants", and an ending warm for everyone else cannot
+   have Kit dead, so the easy end is his `not_by`. Being asked is not letting go: `wat_told`, `wat_kit_supper` and the
+   angelica draught are steps toward a fate and meet none. The absolute rules are unchanged. One reading answers it
+   (`engine/endings/fixed.py`): the ending rule, the reach bound, the simulator's steering, the route floor and the
+   content checks all go through it, and a scene keys on a fate with a `when` on `fate` naming the entries it reads
+   (`{"fate": "abner", "is": ["list_abner_water"]}`), which holds once one of them is written; `"unmet"` holds while
+   none is. A test refuses two scenes with the same lines that differ only in which of a fate's entries they read.
+   Bryony's Spread thin wedding called off and Tom's forgetting read her fate by the two entries her day-54 news writes,
+   so they mean "she told Tom no herself" and never Gran's release. The day-54 news is two scenes, one per visit that
+   tells her (`bryony_called_it_off`, `bryony_called_it_off_late`), since each writes its own entry. Kit's and Maud's
+   clauses in the other endings read whether their keeping was released.
+4. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
+   "started ways" asks nothing more.
+5. Otherwise the top patron is the most trusted of those whose way is finished (ties to the way finished first, then
+   content order), and the second the most trusted of the others (ties to content order). The pair's mix plays when
+   both trust the shopkeeper (above 0), the second at least three-quarters as much as the top, and the ways the mix's
+   row requires stand so: The broker and Led home need both ways finished; Boots that fit needs Wat's finished and
+   Bryony's not, since in it the nine nights never happened (design ruling on #104), and Kit still kept when Wat's arc
+   ends, since in it Bryony takes over his keeping (ruling on #258). That last is the row's `when`, a list of conditions
+   on beats' results read as any `when` reads them (`wat_kit_grow` and `wat_kit_cough` left where Kit is still nine).
+   Otherwise the top patron's ending plays with the second at the door. Because The broker and Led home need both ways, a player must be able to finish
+   both in one run inside the trust rule: at least two distinct schedules for each, played by the steered simulator
+   player from a new game, finish both ways and reach the mix (`app/tests/ending_contract/mixes/test_mix_schedules.py`). If a
+   content change leaves fewer, the content changes (a deadline, a night, the order of beats, a recovery visit), never
+   the rule (owner ruling on #104 and #111). The rule covers every ending, so Boots that fit has two such schedules too.
+
+**The ending is fixed once reached.** The dawn that reaches it (the ending day's, or the walk's) writes it on
+`State.ending` (`fix`, run at every dawn after what it finds past due, and after every command beside the grimoire's),
+so the rest of that day is played with it fixed, and from then on the ending is that value. Recording it on the state is
+smaller than recomputing from the state as of the ending day, which the save does not keep, and it replays exactly,
+since it is written by the same deterministic step every replay runs.
+
+**Colouring.** Every ending but The shop is coloured by the cost paid most often (the marsh too, never light, since its
+years alone are more payments than `LIGHT_MOST`): years (each keeping or calling back paid, renewals included), sleep
+(each morning slept through) or memories (each forgetting), ties in that order. It counts payments, not units, because a
+forgetting burns several memories at once. At most `LIGHT_MOST` payments in all gives the light version. Everyone else
+is all right can only be sleep or light, since no keeping, calling back or forgetting is worked in it, so a scene keyed
+on another of its colourings is refused by the content check (story bible: "two versions"). The shop is
+coloured by promises kept at the counter, the diagnosis and ask visits concluded there with one of their outcomes: few,
+some or many customers on the last morning. The front room's ordinary customers are not among them, since a walk-in
+served on the spot was never promised anything; they count toward the diagnosis ramp and the recipe floor only
+(design ruling on #428). Every threshold is a placeholder the simulator reads out.
+
+**One scene mechanism.** A scene keys on the ending through a `when` on `ending` naming colourings
+(`{"ending": "the_shop", "is": ["few"]}`), and on the patron at its door through a `when` on `door`
+(`{"door": "nine_nights", "is": ["wat"]}`, `"none"` for an ending nobody stands at). A listed `when` adds the other
+conditions, so each thing the endings must react to is already readable:
+
+- what was asked of each patron, through a `when` on `terms` (design ruling on #96). It reads the last job that paid,
+  so a scene answering one job names that job's result beside it: Abner's day-276 releasing, his last, is
+  `abner_maud_changing` standing `maud_changing`;
+- Kit sent to Saltcote, the later April count's plus one, through `wat_kit_cough` standing `kit_to_saltcote` (ruling on
+  #98). No ending plays after the next April's count, so none shows the number;
+- Nan living into the second winter, for her scarf, through `bryony_keep_gran` standing `gran_kept`, exactly while the
+  count's `agnes` child stands;
+- Abner's day-276 offers turned down: his last visit has no played day after it but the ending's, so the ending
+  morning carries their echoes, `echo_abner_maud_changing` and `echo_abner_maud_water`, keyed on `declined` (#87), and
+  they come whichever ending plays;
+- which patrons' ways were started, for Spread thin's last week, through a `when` on `way`
+  (`{"way": "wat", "is": ["started"]}`, states `unstarted`, `started` and `finished`, read from the pieces written on
+  that patron's page, `standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it;
+- where each of Mother Sedge's rings stands, for Wat's line in Spread thin, through a `when` on `ring`
+  (`{"ring": "sedge_alms", "is": ["lapsed"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
+  and `State.released`, `back_room/wall.py`). Scenes only, as for `way`.
+
+A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
+`story/endings.json` names each patron's ending, each pair's mix and the four other kinds once each. The simulator
+reads out each run's ending and fails one whose id, colouring or door changes once reached, or that broke the rule when
+reached (the marsh before the walk's dawn or any other ending after it, The shop with a working done, Spread thin with
+a way finished, a patron's ending with no finished way or its own patron at the door, a mix with a patron's trust at 0
+or below or a way its row requires not standing so). No run is steered to an ending, so the scenes waiting on one are
+named as not checked.
+
+Into the marsh is built (draft lines from canon): at dawn the back door open and the fog in as far as the brewing table,
+the shop not opened; the colouring (grey long before your time, the lamp still lit, the blank labels); on the next clear
+morning a figure on the causeway where Ebba stood; and, when Ebba's list holds names (a `when` on the hold's `names`),
+the list pinned beside her notes with them on it. That scene shows the list itself beside its line, the names in the
+shopkeeper's hand as her notes show them (design ruling on #217: a count of names is not the image); the scene's
+`shows_list` asks for it, and the counter view carries the list's own fields. Its scenes are the ending row's `scenes`, which come that morning and
+nothing else that day, since the walk falls on whatever dawn follows the night the years run out, which no played day
+can name.
+
+The shop is built: the last morning (its linctus known in three parishes, Mr Cobb's report clean, Hob's milk going sour
+on time), its customers by colouring, Wat at the window if Kit went to Saltcote, and a new label in the shopkeeper's
+hand beside Ebba's. That label is the counter's label row's own kept label, written by the scene's `keep_label` step
+(`State.kept_label` holds the scene's id) and drawn as Sent home's named label is, in the shopkeeper's upright hand. It
+reads "Chest linctus", the name Ebba's book gives it, and the words are the scene's `label` in content (design ruling
+on #417).
+
+Nine nights is built, and plays at the next year's nine nights, since the water is lowest then. Once the ending is fixed
+the ledger and the wall are frozen, so the chapter skip from the ending day lands on the first of them, Tuesday 16 March
+(day 408), with nothing passing but the dates. At dusk Bryony sets out along Ebba's way to the sundew, the route the
+bible gives her; the lamp goes in the window and the back room stays dark, because the calendar closes those nights in
+this ending. The nights pass in one skip to Lady Day (day 417), the ninth morning: Bryony's reports at the back door,
+then Ebba in, muddy to the knee, then the colouring, then the patron at the door. What it reads, each through a `when`:
+Nan alive (her finished scarf at dusk, and in the light version Bryony's answer when Ebba asks after her), Bryony's
+terms for Gran's keeping (a sundew, from this same route, or nothing), and the patron at the door, a scene each for Wat,
+Abner and Lettice. Its two played days come in every save, but their beats wait on the ending, so another ending passes
+them with nothing shown. Smallest calls (draft): two played days rather than one per morning, with the reports gathered
+on the ninth; the dusk in the afternoon slot; the sundew line naming Gran's keeping, since in this ending it is the only
+job Bryony can have paid terms on (asking for the cottage or for herself ties her, which closes her way). For the same
+reason no clause reads her keeping at seventeen: a Bryony who asked for it can never reach this ending.
+
+Honest prices is built, on two played days. At dusk on the ending day Wat brings a bottle and honey, the shopkeeper
+seals the calling at the waterline with something of Ebba's, and she comes up the causeway exactly as she went and stops
+at the back step, which nothing kept can cross. The calling is told in the scene, not played as a working, since no
+working is done after the ending. The chapter skip from that dusk lands on Christmas (day 327), a year after Kit asked
+Wat to stop his keeping: tea over the step and the jars she says are mislabelled, the keepings you and Wat do for three
+parishes, Mr Cobb at the back door, then the colouring, then Kit, then the patron at the door, and last the shopkeeper
+steps out over the sill to sit beside her, because she can never come in (story bible, Story tab, "Honest prices").
+What it reads, each through a `when`: Wat's terms, which set how the two of you price the work (a rarity, a secret, or
+nothing); Kit's fate, one clause in every version (ruling on #106): new boots if he was let grow (`wat_kit_grow`
+standing `kit_grows`), a letter from Saltcote (`wat_kit_cough` standing `kit_to_saltcote`), Wat alone with a black band
+on his sleeve after the easy end (`wat_easy_end`), or otherwise Kit at the step, still nine, in boots that fit; and the
+patron at the door, a scene each for Bryony, Abner and Lettice. The light version's own scene is the news of the
+winters Ebba missed, told over the step, so its warmth comes from her and the shopkeeper, not from Kit being well.
+Smallest calls
+(draft): the calling at the ending day's dusk rather than a later night, and Christmas for the routine, since the
+bible gives no date and the years, sleep and three parishes all need time to pass.
+
+Something new is built, on the ending day alone, at dusk (day 284, afternoon), since the bible says only "in November"
+and the ending day is 12 November (design ruling on #107). It opens on the bible's "all one autumn": every morning
+Abner carried the cord you unpicked for Ebba out past the third post, so the walk-in lands as the end of a season. This
+afternoon he comes back with the cord because she wasn't there; then Ebba walks in at the back door, over the step,
+grey at the temples and coughing, ageing again from the March morning she left, and is cross about the back room. The
+carrying is told in the scene, not played, since no working is done after the ending. Then Maud's fate, the colouring,
+the patron at the door, and the night: she sleeps on the sleep you gave up, except in the sleep version, where you
+don't sleep at all and, having slept on the sleep you gave up, she sits up with you at the counter (story bible, Story
+tab, "Something new"). What it reads, each through a `when`: Maud's fate, in every colouring, each reading differently
+(ruling on #107): released whole (`abner_maud_changing` standing `maud_changing`), Abner brings a new pie from her; let
+out only to the grey hair, she is cross with him about the gate and has still only the one grey hair; never released,
+it is still her twelfth of October, the same pie on his table and the same question about the gate; let go to the
+water (`abner_maud_water` standing `abner_let_go`), Abner comes alone. Exactly one fate shows for every result her
+last three visits can leave, read from the shipped visits, so a result added later fails the ending's tests. Then
+Abner's terms for her whole release, the job no visit of his answers, and the patron at the door, a scene each for
+Bryony, Wat and Lettice. The bible's light-version pie from Maud is her fate clause, the pattern the #106 ruling
+set for Kit's boots, so it shows whenever she was released whole and never when she went back to the water; the light
+version's warmth is you and Ebba looking the same age. Ebba's last words to Abner are not in it; he gives them at his offer.
+
+Sent home is built, on two played days. At closing on the ending day Lettice fills the second of the two cups she left
+on day 120. She doesn't drink: the first cup is hers, the one she drank from in spring to forget her brother, and
+drinking again would cost her someone else, so it stands empty beside the shopkeeper, who drinks to Ebba from the second
+and forgets her (ruling on #108). By morning a row of labels has gone blank. The forgetting is told in the scene, not played as
+a working, as Honest prices tells its calling, and it is paid here rather than mid-year (design ruling on #101). It is
+written into the save as the ending's own scene steps: the drinking blanks every recipe's label (`State.forgotten`, so the
+counter's row of blank labels shows them) and sets `State.forgot_ebba`, after which the page names nothing as hers (the
+row of jars, her notes in the grimoire, her recipe book while the county has it). On a foggy morning at the end of
+November (day 302, a fog day in the calendar's weather) a woman comes in the front door who knows every jar, calls the shopkeeper by name and asks why the sign is in their handwriting. Memories are
+always heavy here (story bible, Story tab, "Sent home"), so every version has her write the blank labels back in, which
+clears them from the save; the memories, years and sleep versions keep one label the shopkeeper can't place, years and sleep adding their own sign (the
+face in the glass, four in the morning), and the light version's kept label is in the shopkeeper's own hand with her
+name on it. The kept label is written too (`State.kept_label`) and stays beside the counter's row of labels, in the
+light version with her name in the shopkeeper's hand. Then the patron at the door, a scene each for Bryony, Wat and Abner, and last she has two cups down before
+the kettle boils. What it reads, each through a `when`: Lettice's own forgetting, over the cups, in every version
+(`lettice_forget` standing `brother_burnt`, or not), exactly one clause for every result the shipped visit can leave.
+Lettice's line over the cups, which every version shares, never names her brother, since in one version she no longer remembers him; the
+shopkeeper's narration does. Smallest calls (draft): the cups at the ending day's closing; every recipe's label blanked
+rather than only those made, so the row the line promises is there in every save; and the mastery the blanking reset
+staying reset once the labels are written back, since nothing is made after the ending.
+
+Spread thin is built, as a last week at the counter (story bible, Story tab, "Spread thin"). It has to read as the
+honest result of spreading yourself thin, never a punishment, so every patron who comes in was partly helped and says
+what that help came to, nobody scolds, and the last morning names the cause: you held on hard enough to bring Ebba to
+the first post, and no way was finished to bring her the last few yards. On the ending day's morning Ebba's notes
+have every page you wrote on stopping partway down, the rings still hang on the wall while any keeping stands
+(`hold` `spread` above `none`), and, when the mark stuck two weeks or more running at any point in the year (`hold`
+`longest_stuck`), the sexton chalked the same mark for weeks earlier in the year. It reads the longest run, in the past
+tense, because by the ending day the work has wound down and the mark as it stands can't be stuck (design ruling on
+#388); the line names no season, since the run the simulator finds falls in mid-March, in the calendar's thaw. The week
+runs from Lady Day of year two (design ruling on #109), since the bible has Bryony bring the basket on her way to church
+at Lady Day, and the year-one Lady Day is long past: Bryony on day 417, Wat on 419, Abner on 421, Lettice on 423, each only when their way was started
+(a `when` on `way`; Bryony's always is). Ebba stands at the first post on day 429, the first clear morning after Lady
+Day, because the calendar's fog leaves no clear morning between late October and March, and the colouring follows: the
+sleep version opens on the shape seen from the counter at four in the morning, the light one closes on next year's
+almanac. Each patron's fate is a clause keyed on its own result, in every version (ruling on #106), exactly one for
+every result the shipped visits can leave. Bryony's wedding maps on whether the year-one wedding happened (ruling on
+#109): where it didn't, she marries Tom at this Lady Day after all, in her wedding dress, because she called it off
+herself (her fate read by the entries her day-54 news writes, so by either visit) or Tom's cough put it off (`tom_cough`); where it went ahead she is already a
+wife and brings the basket one last time. Whether she could still walk the route reads whether she ever asked for a
+keeping (a `when` on `asked`); a tied Bryony says she can't, without looking at you. Kept at seventeen
+(`bryony_asks_seventeen` standing `bryony_kept`), she is a year older by the parish book with the face she had at the May
+fair, her ring still on its peg; every other result of that ask leaves her as the other clauses say. Wat's line on Mother Sedge's
+keepings keeps the bible's sting where it is true, read from where each of her rings stands (a `when` on `ring`): once
+any lapsed, he has found someone else to renew them, "the wrong one included" when the almswoman's ring, the one kept
+for the wrong reason, is among those that lapsed; with none lapsed, his trade goes to a woman in Coldhythe. Kit grown, at Saltcote, given an easy end or still kept and nine, as Honest
+prices reads him; Maud's four fates, as Something new reads them; Lettice's forgetting of her brother, her boy still
+walking, then Lettice herself walking in her sleep. Helping her boy (asleep on the tea, or home from the reeds since she
+followed him) brings her trust to close on top of her confession, and her cups then finish her way, so those two fates
+come only when her way is unstarted: she comes in that morning for her boy alone (design ruling on #389).
+Ebba's figure moves to the first post on day 429 (a `figures` entry on the ending).
+
+Everyone else is all right is built, on three played days. On the ending day's afternoon people come in who don't need
+anything much, and each patron's fate is read from that patron's own result, in both versions (ruling on #106: a clause
+for every fate the ending touches): Bryony told Tom no again at the harvest supper and sleeps; Lettice has told the bar
+about the door; Wat asked Kit what he wants for Christmas; Maud made Abner rehang the gate, or, walked to the water,
+Abner slept till it was light. Each clause reads the entry on Ebba's list that met the fate (a `when` on `fate`), so its
+lines hold whichever route came: Bryony's by her day-54 news after `bryony_tom_cough` (`bryony_told`) or the second
+chance eight days before the wedding, `bryony_tom_again` (`bryony_told_again`); Lettice's by the coat burning, at
+`lettice_coat` or, when she said what she did at `lettice_coat_held`, at her next beat (`lettice_coat_burns_late`, on
+day 31); Wat's by Kit released at `wat_kit_grow` or its make-up `wat_kit_again`; Maud's by `abner_maud_changing`
+(`maud_changing`) or `abner_maud_water` (`abner_let_go`), each with its own clause. Gran's release and letting the
+cottage go have no clause: each waits on a visit whose every reply is a keeping, which rules the ending out. Then Cobb's April count of forty, Agnes growing in the
+lane (`bryony_keep_gran` unkept), and, with all four names written (a `when` on the hold's `names`), the chalk on the
+church door moving and Hob's milk turning. On the next clear morning, Tuesday 9 March (day 401), the date Ebba walked out and the first day after
+the ending the calendar lists no weather for, the causeway is empty to the last post; the shopkeeper writes their own
+name on the last line of Ebba's list, shown beside the scene. In the sleep version it is four in the morning at the
+counter and they can't tell whether what they feel is relief; in the light version they slept, and stand in the open
+doorway. On the Friday (day 404, a cart day) Josiah passed a woman on the Coldhythe road at first light who wouldn't
+give her name or take a ride, and the game says nothing more (story bible, Magic rules, Decisions, "Hardest ending":
+released means free, and free includes not coming back). Smallest calls (draft): the village on the ending day rather
+than a last week at the counter, and the clear ninth of March for the empty causeway, since November has no clear
+morning after the ending day. The window draws that morning's causeway empty, since this ending moves Ebba off it from
+day 401.
+
+The broker is built, on two played days. At dusk on the ending day Wat brings the bottle and you seal the calling at the
+waterline, as in Honest prices, and Ebba comes back to the back step still kept; Abner, with a lamp, quotes Ebba's page on
+Maud: a keeping can be let out a little at a time, like letting out a hem. Kit's fate and Maud's fate are told there, one
+clause each for every result their visits can leave (ruling on #106), read as Honest prices and Something new read them,
+and Abner's terms for Maud's whole release are answered beside `maud_changing` (#188). All winter you let the calling out
+a little each evening, and at dusk on Candlemas (day 366) she crosses the doorstep; the queue at the back door has Mr
+Cobb, the inspector, in it, because you are the only one in the fen who can keep and release both (story bible, Story
+tab, "The broker"). Years against sleep always decides whether she stays, as the bible says (ruling on #258): years
+heavier (the calling's price, ties included, as colouring ties go), she stays; sleep heavier (the releasing's), she goes
+free at four in the morning, out of the front door toward the Coldhythe road. A scene reads that through a `when` on
+`heavier` (`{"heavier": ["years", "sleep"], "is": ["years"]}`), naming any two distinct costs and which of the two was
+paid more often, by the payment count and tie order colouring uses (`endings/colour.py`, `heavier`), so a later ending
+that compares two costs adds no token; the costs move until the ending is fixed, so the content checks refuse one in a
+`when` that names no ending (`heavier_unended`), and a list that is not exactly two distinct known costs. Memories never decides: when it is the
+heaviest cost it only adds its sign, the blank labels, which she writes back in if she stays and which stay blank if she
+goes. Light: she stays, and you turn Mr Cobb away. She has crossed the doorstep in every version, so Ebba is off the
+causeway from the ending day (ruling on #258). Abner's line for #90 is not in it.
+
+Led home is built, on two played days. At closing on the ending day Lettice fills the two cups and you drink the second,
+as in Sent home, with her clause on her own forgetting, and the forgetting is Sent home's too (owner ruling on #111: one
+drink, one effect): the scene's step is `forget_ebba`, so every label blanks and `State.forgot_ebba` is set. She still
+"knows her recipes without knowing why", since the grimoire keeps every fact. At dusk on the first of the next year's nine nights (day 408) Bryony asks for the lamp in the window and won't
+say who it is for; she wears the scarf Nan finished if Nan was kept, or Nan's shawl if not (one clause for each result
+Gran's keeping can leave), and is back before the lamp burns down with a woman who was already on the causeway, let go
+because you stopped minding. Memories are always heavy here, as in Sent home: she writes the blank labels back in while
+Bryony tells you who she is (`write_labels`, in every version). In the light version you believe her before Bryony
+finishes; in the others you still aren't sure by the last label, and years and sleep add their signs. She stays to help.
+Ebba is off the causeway from day 408.
+
+Boots that fit is built, on day 408 alone, the dusk the nine nights would have started: nobody walks Ebba's way, because
+Wat's work filled every night. The row keeps Kit still kept, so his fate is that one clause: Bryony tied his ring herself
+when Wat let him go at his February renewal, which ties her and closes her way, and in the light version she let it go
+again by late March and he has outgrown his boots, her way still closed (the bible's light line). Ebba stands no nearer
+than at Martinmas (no `figures` entry of hers), and the colouring closes it (years: grey before forty, Bryony buying the same tonic).
+No tied flag shows on Bryony's page, so her line says it.
+
+Every mix reads both its patrons' terms where nothing earlier in the run has (ruling on #258). A job's terms are answered
+at the patron's next visit, so only a patron's last job, with no visit of theirs after it, is left to the endings; today
+that is Abner's day-276 releasing alone, which The broker reads. A test fails when a mix leaves such a job's terms
+unread (`app/tests/ending_contract/mixes/test_mix_terms.py`).
+
+Not built yet: what follows the last scene.
+
+**An ending's fiction is a field, so a beat can belong to every ending that shares it.** What is true in an ending's
+world and more than one ending could share is listed on the ending's content as `fiction`, from a closed list in code
+(today `three_parishes`: the back room serves three parishes). A scene keys on it through a `when` on `fiction`, naming
+colourings, and comes in whichever ending reached carries it, so a later ending claims the beat by listing the fiction
+and placing the scene in its own routine, never by a check against an ending's id. The first is the Assessor at the
+back door (ruling on #179).
+
+- **Rejected:** an ending recomputed live after it is reached. It let a working after the ending day change a colouring
+  already shown, the "Every shown number comes true" failure.
+- **Rejected:** refusing every command once the years reach 45. The previews still offered the night's end, and the
+  walk had no scene (#217).
+- **Rejected:** a field on the ending for each thing it reacts to (terms, Kit, Nan, declines). Each is already a
+  condition a `when` can name. A fiction is different: it is something the ending decides, not something it reads.
+
+## Once an ending is fixed, play is its own scenes
+
+The year after Martinmas exists only to reach the nine nights' dates (design ruling on #105 and #217, 2026-12-01). Once
+`State.ending` is set, `apply` accepts only `Next`, `EndSlot` and `WaitFor` (anything else is refused
+`ending_reached`), and every listing of work, making, sourcing, staying up or sitting offers nothing, so no preview
+offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The years cannot move, so the walk into
+the marsh cannot come after another ending. On any day after the one the ending was fixed on, only the beats whose
+`when` is about that ending come (it names it by `ending` or `door`, or names a `fiction` its content carries); the riders (Ebba at the back step, the Assessor, her post's report) do not.
+
+**A return queued for the morning an ending is reached plays first** (design ruling on #487). A set-aside remedy's return
+scene is queued on entering the morning, before the dawn reaches the ending. The ending is not fixed while one still
+plays: its hand-over (results, trust, what the villager lets go) is made first, and the ending is picked from the save
+after it, so a hand-over can move which ending is picked, and nothing is left to play after the freeze. On the marsh
+walk the return comes ahead of `marsh_dawn`; the years price line ("At dawn you walk into the marsh") stays true, the
+walk still being that morning's. The same holds on the ending day of any other ending.
+A walk morning that showed a return opens with its own dawn (`marsh_dawn_returned`: the visitor's bell still swinging,
+the front never bolted), picked by a `when` on `returned` (`State.returned`, set when a return scene goes: whether one
+was shown this day), so "nobody unbolts the front" never follows a villager who came in at it. Its lines fill the
+visitor's first name.
+
+**Every scene that waits on an ending comes in a steered run, nightly** (design ruling on #318). The nightly
+simulator's `--endings` job takes each scene whose `when` names an ending, its colouring, its door or a fiction it
+carries, and searches steered runs for one that brings it (`app/gotobeds_app/sim/scenes/endings.py`). The search tries
+the routes on file to that ending, with the scene's other conditions steered ahead, the patron at its door or a started
+way's patron served for trust, and a leaning in what it pays. Where a scene needs more, it then tries each other way
+its conditions can be steered (each state they name, a kept result through each reply that leaves it, a term taken on
+each visit that offers it), any ring it waits on lapsed left unrenewed, and the leaning toward the one colouring it
+waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
+which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
+stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
+route on file with the back room never opened. A route may renew each ring only on the last night it holds and burn
+each forgetting only on its due night (`works_late`), a real way to play, since the screen offers both every night until
+then: Spread thin's late route with Lettice's forgetting renews Mother Sedge's rings on nights 42 and 46 and burns the
+forgetting on night 51, so the readings of 21 and 28 March both stick and its stuck chalk comes. A scene no run brings fails the job. The pull request's
+sweep checks only that every ending is reached (the route floor) and prints `per-scene: nightly`. **Per-ending reach in
+CI stands in for per-scene reach only between nightlies, never in place of them.** A scene the search
+can't bring yet is held in `app/gotobeds_app/sim/scenes/endings_held.json` under an issue asking for a design ruling.
+The list may only shrink: a held scene that comes fails too.
+
+An ending with no scenes yet must not skip silently (ruling on #217, 2026-12-01). Whether an ending has scenes is
+derived from content, by the same lookup that lets a beat come after the freeze (`has_scenes`), never listed. Until it
+has, its ending day's afternoon ends on one plain card naming the ending reached and saying its scenes aren't written
+yet, a scene the ending lists as its `card` and that has no `when` to hold it back. A content check fails when an
+ending has no scenes and no card, and when one has scenes and still ships its card, so the card goes as the scenes land;
+every shipped ending now has its scenes, and none ships a card.
+
+The wall and the ledger freeze as they stood: a dawn lapses no commission, gives no ring way and brings no sourcing, so
+nothing falls due and the previews list nothing due. With nothing open, the chapter skip waits on neither, retiring for
+the skip after the ending only the rule that it stops on a ring's slack window (#91); before the ending day it holds. A
+skip or wait from the ending day to day 408 shows nothing passing but the dates, and an empty morning with work frozen
+on the ledger passes on its own. The simulator fails any command, once an ending is fixed, that changes the save beyond
+the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
+grimoire entries learned on them (the shopkeeper's line on Ebba's list), by their being shown, or by meeting someone in
+their cast for the first time (Cobb at Honest prices' back door at Christmas, when the save never met him before), and
+their `step`, exactly as the engine's `scene_step` writes it (Sent home's forgetting and labels). A control used after the ending is not recorded as introduced (`used` in `counter/introduce.py`): nothing teaches then, and the record would be a change the freeze refuses. An ending's own
+scenes are the beats that come after it is fixed, by the same lookup (`about_ending`): a `when` naming its `ending`,
+its `door`, or a `fiction` it carries. A scene's `step` is one of a closed list in code, and the
+content checks refuse it on a scene whose `when` names no ending (`step_unended`). Once an ending is fixed, a played day
+whose beats all wait on another ending has nothing that comes, so its slots pass on their own and the skip shown runs
+on past it: one ending's days never stop another's skip. The page shows no commission and no shelf to put
+in order once an ending is fixed, and the wall's rings with no due day, so no deadline is shown that never comes and no
+clue is offered that could not be recorded. Whether a way can still be finished collapses to what is recorded
+(`passing/reach.py`): trust, asking and a commission still on the ledger stand as they are, and only the ending's own
+scenes count as still to come, so Ebba's notes never show a way open that nothing could finish.

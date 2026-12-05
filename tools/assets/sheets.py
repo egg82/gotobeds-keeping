@@ -1,4 +1,4 @@
-"""Where each pack's sheets sit under the packs root (the working copies of docs/engineering.md, "Assets")."""
+"""Where each pack's sheets sit under the packs root (the working copies of docs/engineering/shipping.md, "Assets")."""
 TF = "time-fantasy/"
 HOMETOWN = TF + "hometown_TFcolor_update_8.24/_tfrecolor_8.24/1X/"
 HOMETOWN_INSIDE = HOMETOWN + "tilesets/tileB_inside.png"

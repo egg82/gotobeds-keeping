@@ -1,7 +1,7 @@
-"""The ordinary customers' rounds (docs/decisions.md, "The front room's ordinary customers"): within a season no villager
-comes twice while another with visits left who could have come that slot has not come once. `Rounds` takes each slot's
-customers in the order they come and counts a draw that jumped the round, and reads out how far apart the villagers with
-visits left stand."""
+"""The ordinary customers' rounds (docs/decisions/counter.md, "The front room's ordinary customers"): within a season no
+villager comes twice while another with visits left who could have come that slot has not come once. `Rounds` takes each
+slot's customers in the order they come and counts a draw that jumped the round, and reads out how far apart the
+villagers with visits left stand."""
 
 from collections import Counter
 from collections.abc import Sequence

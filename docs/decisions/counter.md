@@ -1,0 +1,352 @@
+# Decisions: the counter and its visits
+
+Part of the game's decisions. The index, and how to cite a section, is `docs/decisions.md`.
+
+## The front room's ordinary customers
+
+The design doc's morning is "a handful of villagers with small problems, diagnosed quickly, plus gossip", and the
+customer who is slightly off only stands out against a run of ordinary ones (design session ruling on #344). So each
+played morning brings ordinary customers after its story beats, each with a small reading and a line of village news.
+
+- **What decides what.** How many come is written data: each played day's `customers` (`days.json`), per front-room
+  slot, never a loose "around N". Who comes, and with what, is Chance's: the pool is `counter/customers.json`, each entry
+  a plain diagnosis visit (one villager with one problem), and the draw is two shuffle bags a season, the first picking
+  the villager, the second that villager's problem (`engine/counter/customers.py`). Since chance picks who, every
+  customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
+  echoes, and none ever trades.
+- **What serving one spends: an hour, never stock.** The remedy is a shelf preparation made up there and then, so every
+  serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
+  takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
+  the counter view's `serve_hours`. With fewer hours left the server refuses the serve (`not_enough_hours`, or
+  `slot_closed`) and says so in `serve_refused`; the page stands "Look into it" down as End stands down (#413), greyed,
+  its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. The card
+  says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
+  accessible name (#433). A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
+  mortar recipe and a want's note share one style rule. Letting a
+  customer go is free. **No discount for mastery** (design ruling closing #430): hours are whole, so the only cheaper
+  serve is a free one, which is the click-through this price stops (every recipe's falling hours likewise end at 1, never
+  0). Mastery is paid back in real time instead: a player who knows a family reads its features and settles in
+  fewer looks, and the serve still costs its hour. A second customer fitting into the slot was also ruled out, since it
+  makes the seeded draw depend on play. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
+  offer, or a reply that owes work, pays, asks terms or credits a patron (`content/customers/checks.py`).
+- **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone,
+  and that customer always asks for the wrong remedy (`"customers_ask": "wrong"` on day one in `days.json`; design
+  session ruling on #429): Bryony's guided First teaches that the ask isn't the need, so the first customer read alone
+  backs it, and one handed what they asked for leaves on the missed exit that same morning; day
+  two has one, after Josiah's cart, since two left a player who served both an hour short of the salt eels with nothing
+  saying why (the want's note only dropped its line). With the note now showing the hours (#431) it stays at one: a
+  player who served both would empty the counter with 1 h left, so the salt eels' step at the mortar, which waits for an
+  empty counter, would come after the hours had ruled out its make (design ruling on #433). From day 4 to the ending
+  day every played morning has three, for every player; afternoons have none (design ruling on #432). With two, a
+  player who never does the keeping, or first does it on night 42 as most do, ran 9 to 10 hours, under the band.
+  - **Retired: three only once the keeping is taught** (design ruling on #428). Mornings had two until the first
+    keeping on `State.workings`, then three. The ruling on #432 retired it: once three came for everyone early on, a
+    count that fell back to two for a player who never keeps read as the shop going quiet, so the count no longer
+    depends on the workings at all.
+  A day whose own beats bring most of the pool's villagers has fewer, since nobody comes twice in a day: the check
+  refuses a count the pool cannot meet (`too_many_customers`). The counts are tuned by the simulator's
+  hours, not by feel: `sim.hours` prints each policy's hours on ordinary customers (`customers=`) beside the 10 to 14
+  hour band, read on `hours_model` as a relative check, not real playtime.
+- **Who.** The named regulars the catalogue has a face for (Hob, Ivy, Amos and Wilf, and Nan in winter only, since by
+  April she has died or been kept, and nothing kept comes in), each in their own voice. As named villagers they go in
+  their own manner, so each has one served, one let-go and one missed exit shared by all their ordinary visits. A serve
+  whose reply does not meet the real problem (the request, or neither) leaves with the missed exit, picked by the
+  reply's `meets` field in `api/views/exits.py`, so the wrong pick most players make no longer gets the right one's
+  thanks; it costs no trust, stock or hours, since a miss that costs would make letting go the safe play. The load check
+  holds `meets` to the solver's verdict: a pool visit's `real_problem` outcomes are exactly its case's winners.
+- **The readings** come from four families that share a feature table (the design doc's "pick a domain with shared
+  features"): a chest (does it rattle, is there a fever), the hands (has the skin split, is it hot and red), the
+  stomach (does it come after eating, is there a fever) and an ache (is it swollen, is it worse in damp weather). Each
+  family's three conditions are met in readings whose truth differs, so the same table asks a different answer of a
+  different visitor, and the remedies are shelf preparations made up on the spot (a goose-fat rub, horehound syrup,
+  coltsfoot tea, elderberry syrup, a yarrow poultice, comfrey ointment, barley water, warmed ginger, peppermint water,
+  willow-bark tea, a mustard plaster, a witch-hazel compress): no line has a jar taken down. **About a third of them
+  ask for the right remedy** (design session ruling on #437), spread so every family and every regular has one: if the
+  ask were always wrong, "never give what's asked" would be a rule the player could learn instead of reading the
+  features, and the design doc's "a serve that looks wrong can be right" would never happen. Such a visit has one
+  `real_problem` reply (the remedy asked for) and two `neither`; the rest have `real_problem`, `request` and `neither`.
+  Which is which is the replies' `meets`, never the wording (`tests/content/customers/test_shipped.py` holds the share
+  between a quarter and two fifths in each season's bag). Each reading has a size plan row and the solver's check, and is reached by the draw over
+  the named seeds ("Every visit and case is reached").
+- **The readings grow by season bag** (#520, the diagnosis ramp below): 2 features in winter and thaw, 3 in green, 4 in
+  harvest. Days 1 to 13 fall in winter, so days 1 and 2 draw from it, and winter and thaw keep the readings and bags
+  they had, in the same order, so their draws are unchanged. Every visit drawn before green comes in winter and
+  thaw only (`seasons` in `customers.json`); green and harvest each draw a grown copy of every one of them
+  (`<visit>_green`, `<visit>_harvest`), in the same order, so each grown bag holds as many visits per regular as the
+  old all-season bag did and draws as many customers. A grown visit says its first visit's lines plus one new line
+  per added feature, stated outright, before the village news, on a grown case (`<case>_green`, `<case>_harvest`) that
+  keeps the family's features and adds its own: the chest asks whether it leaves them short of breath and whether it
+  keeps them awake at night, the hands whether there's pus in it and whether it itches, the stomach whether they've
+  been sick and whether it comes in cramps, the ache whether they've had it before and whether it eases once they're
+  moving. A harvest case has a fourth condition (a tight chest, a weeping rash, colic, lumbago) that one of the
+  family's remedies treats beside its own condition, so a harvest reading needs three marks read, where the earlier
+  bags need two. The second winter's played days write no customers, so no reading is grown for it.
+- **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
+  turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
+  problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as
+  they were; a slot with nobody left to draw brings fewer customers than it writes down. A "back again" opening is ruled
+  out. Short mornings are the accepted price of no repeats within a season: `sim.customers_season` keeps each season's
+  slots short in the readout, so a season that thins further shows. Nobody comes twice in a slot or on a day whose placed beats bring them. The simulator prints per run and season
+  how many came, the repeats and the pool (`sim.customers`), as it does for the vignettes; the repeats are now 0, and
+  `--reach` prints per policy and season the customers drawn against the written count, the slots short of it and the
+  repeats over the runs (`sim.customers_season`), readouts and never failures. The pool grows from those readouts.
+  The fourth family (the ache) was added for this rather than more faces: the only regulars with a face and no pool
+  visits yet are Josiah, whom the bible brings on Tuesdays and Fridays, and Cobb, who comes on Thursdays and is the law,
+  so at most a handful of thaw's mornings could take them; Agnes comes only once Nan is gone, which the seed cannot
+  know. Wilf, at twelve, has no rheumatism. When every morning took three (#432), thaw's 39 customers ran past the
+  regulars' bags and about one in five came again, so Ivy, Amos and Wilf each took one more visit, a reading they had
+  none of yet: Ivy a bad stomach, Amos a festered thumb, Wilf a chill on the stomach. Hob already had the largest bag.
+- **A round of villagers within each season.** Within a season, no villager comes twice while another with visits left
+  who could have come that slot hasn't come once (design session ruling on #475, which the independent villager draw
+  broke: one winter gave Ivy three visits before Nan her only one). A season deals its villagers in seeded, shuffled
+  rounds from the stream the draw already uses, and a slot takes, of those who can come, the one with the fewest turns,
+  earliest in that round's shuffle. A villager a filter passes over (day one's asked-wrong filter, a villager the day's own
+  beats bring, or one already in the slot) keeps their turns, comes first once they can, and never holds the slot; a spent
+  bag drops them. The simulator prints beside `sim.customers_season` the spread (largest count less smallest among the
+  villagers with visits left, `spread`, and `spread_clear` without those the days away explain) and refuses any run that
+  draws a villager twice while another available one with visits left has not come (`customer_round`,
+  `sim/story/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save 6's replay and resume view were
+  unchanged.
+- **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
+  result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
+  villager's page records the case once. Meeting is a separate fact from a result: `State.met` is the one record
+  of who has been met, written wherever a beat of theirs reaches the counter (`meet` in `counter/visits.py`: a beat let
+  go or acted on, a serve, a trade, a decline; a beat let go unreached writes nothing). A customer let go is met, so
+  their arrival plays once in the game, even when a repeating scene of theirs is passed over again, and a story beat
+  of theirs later opens with no second arrival (#482). The simulator fails an arrival that plays twice in a game, not
+  only in a day. Its case counts toward the diagnosis ramp and the recipe floor, but never
+  toward the promises kept that colour the shop's last morning: a walk-in served on the spot was never promised anything
+  (design ruling on #428; "The patron who trusts you most picks the ending", Colouring).
+- **No draw is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the
+  draw is a pure function of the seed (`chance.py`, `nth`): the same seed brings the same customers to the same slot, and no command records a draw.
+
+- **Rejected:** a new villager role for the customers, so that they use the shared exits. The ruling names the named
+  regulars first, and a role belongs to the villager, so Hob cannot be a regular in his own visits and a customer in
+  these; a named villager goes in their own manner anyway. Unnamed village types would need portraits the catalogue
+  has not been picked for, and names the design session has not ruled on.
+- **Rejected:** drawing the customers as a slot is entered and keeping them on the state. The count is already fixed by
+  the calendar, so storing it would add state that says nothing new.
+- **Rejected:** a pool bag of villager-and-problem pairs. Two pairs of one villager could come in one morning; drawing
+  the villager first keeps them apart.
+
+## A shelf is put in order in page state; its clue is the server's
+
+The front room's arranging shelves are free time with an order to discover and no way to fail. Each jar's label
+carries a piece of Ebba's pencil line, drawn across the shelf so the jars go back in her order; the pieces meet only
+between jars whose places follow on, so the line itself is the live reading, and nothing is said in text. Moving a jar
+spends no time and changes nothing, so it is page state and sends no command. The order is authored on the shelf
+(`front/shelves.json`), never drawn by chance.
+
+What a shelf shows once it is in order, and whether it shows anything, is the server's: the state view serves each
+shelf's clue lines (`clue`, empty on a shelf that holds none), and the page only draws them. The first time the page
+shows a clue it sends `find_clue(shelf)`, which takes no time and records the shelf on `State.clues`; a grimoire entry
+keyed `{"clue": shelf}` is written after it, as any entry is, because the grimoire is the shopkeeper's memory and a clue
+the player has to remember is a hidden note. The page only says what it showed; arranging stays its own.
+
+Ebba's clue shows from day one, a seed for the mystery rather than a reward. It is a column of Saturdays with the same
+number beside each, the water mark stuck for weeks and ending the week before she went (a stuck mark means the work
+was done too hard, which is how the story bible has anyone who works too long end in the marsh). Climbing numbers
+would mean the mark moved normally. Weekdays and numbers only, no dates. Its entry is
+on her own villager page, which is open from the first morning (role `keeper`): the shopkeeper arrives knowing whose
+shop this was. Every other villager's page still shows on meeting.
+
+**Ebba walked out on 9 March** (fixed by Everyone else is all right's empty causeway, ruling on #110), before
+the game opens; content that dates her going cites this. Her clue's last Saturday is the one before it, and the last
+entries in her ledger fall before it too. The date lives once, as `went` on the book's opening (`book.json`); the load
+check refuses a ledger entry dated after it and an Everyone else figure that doesn't move on its anniversary.
+
+- **Rejected:** a command per move, or one that records the finished order. Either puts free, unrecorded play into the
+  save's log for no reader.
+- **Rejected:** a seeded shuffle for the order. An authored order can say something (her order, her clue); a drawn one
+  says nothing.
+
+## Making at the counter turns stock into a remedy; a kept thing doesn't change
+
+A known recipe is made at the front counter (morning or afternoon) as one commitment: its hours are stated before the
+player commits, its inputs come out of the shop's stock and one counter remedy goes in. A trade is paid from stock and
+brings in what it offers. A recipe is known from the day and slot the content places it.
+
+Mastery is felt as free time: a recipe's hours fall with the times it has been made (a list in its data, the last entry
+holding after that, never rising), and the sheet states the hours the next make costs. A make that a kept input stops
+does not count.
+
+Diagnosing and handing over are separate. A diagnosis is committed at the counter or from the wall as before; when the
+chosen remedy is one the shop must make, the commission stays on the wall, owing that remedy (a wrong diagnosis owes
+its remedy too), and the villager answers what was promised. The remedy reaches them at once when the shop has one
+free as they are served at the counter, or else when they call back for it ("A promised remedy is set aside, and
+collected"), and only then does the villager say what the remedy meant. Owed
+work with nothing set aside lapses on its due day like any other commission. This kept every save recorded before the split replayable (at the time; see the ruling on older saves above): a morning diagnosis that once handed over at
+once now leaves the remedy owed. Front-counter work does nothing to a kept ingredient:
+when an input is kept, it stays as it was, nothing is made, and the shop's one authored line for that recipe is all
+that is said. This keys on the ingredient's `kept` field, never on words.
+
+- **Rejected:** explaining why a kept thing didn't change. The first sign is meant to be noticed, not told.
+- **Rejected:** refusing a diagnosis until the remedy is in stock. It broke the guided first puzzle in the morning and
+  every saved log that had already served it.
+
+## A promised remedy is set aside, and collected
+
+There is no Hand over button: a button with no real choice behind it isn't a decision, since the diagnosis fixes what is
+owed and holding it back means nothing in the rules. The choice that stays is the squeeze, when too many promises want
+too little stock: the player decides who a scarce jar is for (owner direction on #347).
+
+- **Setting one aside.** An owed commission's `set_aside` field holds the unit set aside for it, taken out of stock, so
+  no one else can be given it: no trade, and none of the ordinary customers to come. There are two ways a remedy
+  reaches a promise. At making, when one or more owed commissions with nothing set aside want the remedy, the make
+  sheet asks who it is for: each of them, or the shelf (`make` with `aside`). With exactly one, that one is chosen and
+  can be changed; with two or more nothing is chosen until the player picks. And a commission owing a remedy the shelf
+  holds shows "Set one aside" on its wall note, free (`set_aside`). When two want one jar the player picks, and the
+  other shows short and lapses on its due day as usual. The trade sheet's warnings count only what is on the shelf, so a
+  unit set aside is already spoken for.
+- **In hand, they take it then.** A villager served at the counter while the shop holds one of their remedy that is
+  not set aside takes it in that beat: the hand-over runs with the serve, they say what it meant, and they go, on the
+  `served` exit (`engine/counter/visits.py`, `serve`). The call-back is only for a remedy the shop has no free unit of
+  when they are served. When the only one is set aside for someone else, they are served and owed, and that unit stays
+  where it is: which promise a scarce jar goes to is the player's choice, never taken silently by a serve. A diagnosis
+  committed from the wall, with the villager gone, leaves them owed as before (design ruling on #385).
+- **A set-aside unit stays with its promise.** Once set aside, a unit goes only to the villager it was set aside for;
+  "Set one aside" takes from the shelf, never from another promise. This holds only while no content owes one remedy
+  twice at once, so the route floor (`--floor`) fails any run in which two promises with nothing set aside owe the
+  same remedy (`sim/branches/floor.py`): content that makes that squeeze has to bring a rule for moving a unit with it.
+- **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
+  shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
+  the shop's voice naming them) comes first in that slot, and "Go on" sees them take it, say what it meant in their own
+  words, and go, on the visit's `served` exit. Any beat of theirs that goes while a unit is set aside for them hands it
+  over in that beat (Bryony still waiting on day four). The engine places the return (`engine/counter/aside.py`,
+  `engine/slots.py`), keyed on the field, never on words. It is a beat, so the commission holds the ledger and no
+  chapter skip passes it, even when the commission's due day is behind it (it never lapses, so it is open at dawn), and a wait that would pass the slot it calls back in is refused. It costs no hours.
+- **What the wall says.** Until the return the wall note says whom the remedy was made for and when they call back
+  ("Sleep tea, made for Bryony" over "Bryony calls back for it this afternoon."), the slot taken from the same function
+  that places the return (`calls_back`), so the shown fact comes true. The note offers nothing: the return takes it.
+- **Lapse.** A commission with a unit set aside by its due day is kept, even when the return falls after it; one with
+  nothing set aside lapses as before. The simulator fails a set-aside remedy that lapses or whose return never comes
+  (`sim/collected.py`), and the floor prints how many of its runs met two promises owing one remedy at once (any is a
+  failure, above).
+- **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
+  Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
+- `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the
+  call-back hands over with nothing set aside and the counter empty: the villager's return scene takes the counter and is
+  played by that hand-over, so such a save replays to the same results.
+
+- **Rejected:** a Hand over button (no choice behind it).
+- **Rejected for now:** moving a set-aside unit between promises, since no content owes one remedy twice at once.
+- **Rejected:** a call-back for a jar already on the shelf (an errand with no reason reads as the game stalling).
+- **Rejected:** the button summoning the villager at once (an instant summoning; the timing has to be believable).
+- **Rejected:** the earliest-due promise taking a contested jar automatically (it decides the squeeze for the player).
+
+## A line plays once per showing
+
+A scene or visit shows its lines once each time it comes to the counter, and the page keeps its place in them while the
+same beat stays there: a make at the mortar, a page closed or any command that says nothing new redraws the counter
+without reading the lines again (owner, on #346, after the sleep tea label played twice on day one). No line id is shown
+twice in one day unless its scene carries `repeatable`, a field in the content. The simulator fails any steered run
+that does, checking the lines each beat brings as it comes to the counter. Lines that ride in on later days are across
+days, and unaffected.
+
+## A beat at the counter stays until it goes
+
+A beat whose `when` does not hold is passed over and can still come later in the slot, until a beat after it goes. So
+something the player does while one beat is at the counter can make an earlier one come: a command that moves a
+patron's trust, say, can bring a visit of theirs that waits on it.
+The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
+slot (`State.next_up`, `engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
+came round again once it went (#352). When the same command also lets the beat at the counter go, the beats it brought
+come next. So a beat that a command brings
+is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
+when a later beat goes stays behind for the rest of the slot.
+Every command ends in one function (`followed`, `engine/counter/let_go.py`): grimoire written, ending fixed, then the beats
+the command brought held for next. Ending a slot lets each beat go by the same step as `Next()`, so it lets go exactly the
+beats a run of `Next()` would, and the sheet previews that step (#462); a beat that waits on the entry the beat before
+it writes comes in the same `Next()` (#471).
+
+- **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
+  displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
+- **Rejected:** putting every beat passed over behind the player once another reaches the counter. That would lose a
+  visit brought on by what the player did at the counter, which the reach rulings (#307, #313) keep open until it comes.
+
+## Declining is a verb on every offer
+
+More work is asked for than there are nights (the design doc, "Commissions": "New requests are offers you can turn
+down, never forced jobs"). An offer is a visit that asks for work: a diagnosis visit with a due day, or an ask visit.
+Turning one down (`Decline`) is always allowed, at the counter or from its note on the ledger, until work for it is
+promised. It costs no hours and moves no trust, and it records `"declined"` as the visit's result. Letting a visitor go
+is not declining: a commission let go stays on the ledger until its due day, and it holds the chapter skip while it
+does, so declining is how the player clears the wall of work they will not do.
+
+The counter offers the two ways of letting a diagnosis go in plain, different words, under the choice that takes it up.
+The first choice on a diagnosis visit is "Look into it", which opens the case; then "Keep it for later" (`next`: the
+commission stays on the wall until its due day) and "Turn it down" (`Decline`), both quiet. "Turn it down" is the one
+label for declining, at the counter and on a wall note, where it is quiet. On
+a guided First the counter offers only "Look into it", lit, and the API says so (`declinable` and `deferrable` false,
+keyed on the visit's `guided` field): the engine still accepts a decline there, so "always allowed" above holds for
+the rules, and the page draws what the API offers, as it does for a guided step in a minigame.
+
+Advancing is one word in one place, and a decision never shares it. "Go on" sits in the slip's foot and is the only
+way to read on: through the lines, and, at the last line of a scene that holds no decision, out of the scene (`next`).
+"Continue" is for the title screen alone. Decisions sit in the choices row, and while a beat waits on one no plain
+advance button shows. Every option says what it does: when a visitor is owed a remedy with nothing set aside, the API's
+`owing` names it, and the row offers "Let Bryony go without it" quiet while the shelf holds one (its wall note sets one
+aside), or, when none is made, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
+on" sees them take it. A scene never offers a wait: the wait for an
+arrival comes on the settled counter once the visitor has gone ("A slot with nothing more in it closes on a vignette").
+
+Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The
+echo is a beat whose `when` is that offer standing `"declined"` and nothing else, placed after the last day the offer
+could still be turned down, so it always comes once it has been. A line in it refers back to the refusal. The content
+loader refuses an offer with a played day after its due day and no such echo. An offer with no played day after it
+leaves its decline to the endings, as terms do when no visit follows. Wherever a `when` names the not-done branch of an
+offer (`"none"`, or `"left"` on an ask), it names `"declined"` beside it: turning Lettice's dream down sends her back
+with the coat she never confessed about.
+
+- **Rejected:** a trust cost for declining. The design doc asks for an echo, and a decline that hurt trust would push
+  the player to take every job, which is the opposite of "the real decision is which to accept".
+- **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
+  keys on what happened, and the sim already steers a run into each state a `when` names.
+
+## Every visit ends with the visitor going
+
+A visit never ends with the visitor vanishing and the empty counter in their place (owner, on #343). Whichever way it
+ends while the visitor is in the shop, the last thing on screen is their last word, then their exit: one line showing
+them go, then the door's sound as they go, then the counter settles on "No one is at the counter", which is the resting
+state after an exit and never instead of one. The exit is content keyed on how the visit ended, the visit's `leaves`:
+`served` (a serve that concludes it, or a hand-over), `owed` (a counter remedy they will come back for), `promised` (night
+work), `left` (let go, by "Not now" or by ending the slot over them), `declined` or `traded`. An exit for an ending that
+leaves something unresolved says so plainly: Bryony let go goes out "with nothing for Gran yet", and work owed says the
+day it is promised by. The server picks it from the save's result and ledger, never from
+words, and says it after the path's own lines whenever a command takes the visitor off the counter
+(`api/views/said.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
+it: their return scene, or any beat of theirs, ends on the visit's `served` exit as it goes (`api/views/exits.py`). A visit whose villager stays on into a scene (Wilf,
+traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
+`leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
+
+Every named villager (a patron or a regular) has an exit of their own for every ending their visit can reach, in their
+own manner. Let go or turned down, they say a last word in their own voice, quoted inside the exit line, because
+nothing else is said on those endings. Work owed or promised names its day through the `due` fill, as the shared exits
+do. A visit with no exit of its own for an ending says one of the shared exits for it
+(`content/data/counter/exits.json`), in the shop's voice: the fallback for anyone else who comes to the counter. Its
+spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
+villager's first name, and the commission's due day from the same calendar function the ledger shows it by), never
+written into the line. Each ending has two or three shared exits and the visit's place in the content picks one, so
+neighbouring visits differ and the same visit always says the same one. The content check holds the rule
+(`content/exits/checks.py`): every ending but a trade has a shared exit, a visit's own exits are for endings it can
+reach, a named villager's visit has its own exit for each of them, every trade has an exit of its own or a scene after
+it that carries one, and every exit line has a door's cue.
+
+The door's sound is the span `cue`, `"door"`, on an exit line and on a visitor's arrival; the page plays the shop door's
+bell for it once, as the line is first shown, and only with sound on (`app/client/src/sound/cue.ts`). The bell is a
+CC0 pair of brass strikes (freesound 531031), cut through `tools/assets/specs/sound.py`. The bell hangs over the shop
+door only: a line at the back step (a visit that opens there) carries the cue `"back_door"` instead, which plays the
+gust, and the exit check accepts either cue. A line is cued by where it happens, never by its words.
+A shop-door line may say the bell rings, because the bell is what plays; one that says the door closes softly still
+has the bell ring, once.
+
+Where the shopkeeper's answer matters, it is said on screen in the shop's voice, never left to the player to imagine.
+Bryony's first visit promises the sleep tea in three lines: her surprise ("It was Gran I came about"), the shopkeeper
+telling her plainly that the tea is for her because she is the one not sleeping, and her answer, caught out and
+coming back for it once it is made. Then she goes. A reply's `promised` is a list for this.
+
+- **Rejected:** a separate exit for every outcome. Outcomes that end the same way (served, whatever was served) share
+  one: a visit is seen once, on one path, so its exit is never read twice.
+- **Rejected:** a single shared exit per ending. Said for every visit without its own, it came round a dozen times a
+  year; two or three per ending, picked by the visit, keep any one to a handful.
+- **Rejected:** the page drawing the visitor leave on its own. The page decides nothing; what is said is the server's.

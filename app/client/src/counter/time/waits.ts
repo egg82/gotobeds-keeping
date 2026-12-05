@@ -1,6 +1,6 @@
 // The waits the calendar offers: the day each lands on, and for the one opened what it would do. Which feasts and events can be waited for, their names, which days
-// pass and what lapses are the API's. A wait the rules refuse now is never offered (decisions.md, "Every option works as
-// worded").
+// pass and what lapses are the API's. A wait the rules refuse now is never offered (docs/decisions/principles.md,
+// "Every option works as worded, and none is offered twice").
 import { getWaitable, getWaitPreview, type DayView, type LedgerView, type LineView, type RingView, type WaitPreviewView } from '../../api';
 import { dayText } from '../facts';
 

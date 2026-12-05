@@ -1,4 +1,4 @@
-"""Which tests keep passing only on their retime (docs/engineering.md, "Structural gates", per-test time).
+"""Which tests keep passing only on their retime (docs/engineering/writing-code.md, "Structural gates", per-test time).
 
     python tools/retimes.py [--threshold 3] NIGHT_DIR...
 

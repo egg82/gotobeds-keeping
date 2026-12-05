@@ -1,6 +1,6 @@
-"""Releasing a keeping in the back room (docs/decisions.md, "What the workings cost, and why each cost bites" and "A
-releasing is paid in the morning it sleeps through"): a commission owed a releasing (`Open.releases`) is done at night
-by unthreading charms off its ring, which takes the whole night and costs the next morning's sleep.
+"""Releasing a keeping in the back room (docs/decisions/workings.md, "What the workings cost, and why each cost bites"
+and "A releasing is paid in the morning it sleeps through"): a commission owed a releasing (`Open.releases`) is done at
+night by unthreading charms off its ring, which takes the whole night and costs the next morning's sleep.
 
 `Unthread(visit, charms)`: refusals, in order: `no_release` (no commission for `visit` is owed a releasing),
 `already_asleep` (a stay-up already pays tomorrow's morning: a night spends at most one), then as

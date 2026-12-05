@@ -1,6 +1,6 @@
-"""A return scene queued for the morning an ending is reached plays before the ending is fixed (docs/decisions.md, "A
-return queued for the ending morning plays first"): its hand-over is made while the save can still change, and the ending
-fixed is the one picked from the save after it."""
+"""A return scene queued for the morning an ending is reached plays before the ending is fixed
+(docs/decisions/endings.md, "Once an ending is fixed, play is its own scenes"): its hand-over is made while the save can
+still change, and the ending fixed is the one picked from the save after it."""
 from collections.abc import Callable
 from dataclasses import replace
 

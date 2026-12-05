@@ -1,6 +1,6 @@
-"""The front room's ordinary customers (docs/decisions.md, "The front room's ordinary customers"): the pool's references,
-that each of its visits is a plain diagnosis Chance can bring without changing progress, and that every played day's
-count can be met.
+"""The front room's ordinary customers (docs/decisions/counter.md, "The front room's ordinary customers"): the pool's
+references, that each of its visits is a plain diagnosis Chance can bring without changing progress, and that every
+played day's count can be met.
 
 - `unknown_id` at `customers.pool[i].seasons[j]` for no calendar season (a pool visit that is no visit is the placement
   check's `unknown_id`).

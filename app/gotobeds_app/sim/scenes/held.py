@@ -1,5 +1,5 @@
 """A held list of beats no steered run reaches yet, each with its follow-up issue: a list that may only shrink
-(docs/decisions.md, "Every way and ending has two routes", for the floor's own). A held beat that comes fails too,
+(docs/decisions/trust.md, "Every way and ending has two routes", for the floor's own). A held beat that comes fails too,
 until its line is removed, and so does a held beat the check no longer looks for.
 
 ```

@@ -1,6 +1,7 @@
-// The threading surface as a page state pushed over the back room: it takes the screen alone (docs/decisions.md,
-// "Minigames teach by trying, not by text"). Charms are threaded in pencil for free and read live; only tying off goes
-// to the server, as the `thread` command, and what it costs is shown beside the control before it is tapped.
+// The threading surface as a page state pushed over the back room: it takes the screen alone
+// (docs/decisions/teaching.md, "Minigames teach by trying, not by text"). Charms are threaded in pencil for free and
+// read live; only tying off goes to the server, as the `thread` command, and what it costs is shown beside the control
+// before it is tapped.
 import type { Screen, ThreadingView } from '../api';
 import type { Part } from '../counter/figure';
 import { WorkingState, type Done, type Leave } from '../backroom/working';

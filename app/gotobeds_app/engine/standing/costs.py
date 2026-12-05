@@ -1,5 +1,5 @@
-"""What the workings cost the shopkeeper (docs/systems.md, "Costs"; docs/decisions.md, "What the workings cost, and why
-each cost bites").
+"""What the workings cost the shopkeeper (docs/systems.md, "Costs"; docs/decisions/workings.md, "What the workings cost,
+and why each cost bites").
 
 Years: the k-th keeping or calling back costs k + `PRICE_OVER_COUNT` years (3, 4, 5...), and a renewal counts as one.
 `keepings_paid` is k so far, counted off `State.workings`; the years spent are derived from it, never stored beside it.

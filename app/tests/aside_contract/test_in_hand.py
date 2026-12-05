@@ -1,6 +1,6 @@
-"""A villager served at the counter while the shop holds their remedy takes it on the spot (docs/decisions.md, "A
-promised remedy is set aside, and collected"): the call-back is only for a remedy the shop does not have free when they
-are served. Fixtures: `stocked.py` (case_a's `cured_a` owes `tea`)."""
+"""A villager served at the counter while the shop holds their remedy takes it on the spot (docs/decisions/counter.md,
+"A promised remedy is set aside, and collected"): the call-back is only for a remedy the shop does not have free when
+they are served. Fixtures: `stocked.py` (case_a's `cured_a` owes `tea`)."""
 from gotobeds_app.engine import Serve, SetAside, apply, counter
 
 from tests.visits_contract import build as b

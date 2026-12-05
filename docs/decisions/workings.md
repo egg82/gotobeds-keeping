@@ -1,0 +1,370 @@
+# Decisions: the workings, their minigames and what they cost
+
+Part of the game's decisions. The index, and how to cite a section, is `docs/decisions.md`.
+
+## What the workings cost, and why each cost bites
+
+Nights are the scarce thing; each working's price lands where the player can't ignore it (owner, 2026-11-30):
+
+- **Years** (a keeping or a calling back): the k-th one costs k + 2 years (3, 4, 5…), and a renewal counts as one,
+  so renewing early wastes years. At 45 years spent the shopkeeper walks into the marsh, as the bible says everyone
+  who does the work too long does. On the way, the cost shows on the shopkeeper's own body: greying in the portrait
+  and the mirror, and buying the same tonic as Bryony. The working that reaches 45 is never refused: its price says so
+  before the player commits ("This working takes your last years. At dawn you walk into the marsh."), the night goes on
+  as any night, and the walk is the next dawn, an ending of its own (design ruling on #217, "The patron who trusts you
+  most picks the ending"). Walking into the marsh from overspending is meant to be a choice the player makes with the
+  number in front of them, never a surprise (design ruling on #302), so every other working's price says the years
+  spent once it is paid ("After this, 18 years spent."). Once two or fewer (`ROOM_SHOWN`) more like it fit before the
+  one that takes the last years, it says that too ("There is room for two more workings before the one that takes your
+  last years.", then "one more working", then "The next working takes your last years."); said from the first working,
+  a countdown would turn the cost into a meter to spend down (design ruling on #315). The server decides when the room
+  is said. Both figures come from the price rule in the engine, and the simulator holds them to what paying, and the
+  workings after it, then spend.
+- **Sleep** (a releasing or a stay-up): a releasing or a stay-up spends sleep, stated before the player commits, and it
+  colours the ending as years and memories do. When the next morning is a played day, the shopkeeper also sleeps through
+  its counter. A skipped morning costs no more than the spend. A stay-up ("Stay up: costs a night's sleep", owner,
+  2026-11-30) is a sleepless night buying an extra night of work; it is offered at night, once a night, buying a night
+  slot's 6 hours, and excludes a releasing in both orders: a night spends at most one morning, or one slept-through
+  morning would pay twice. The morning then passes as a releasing's does.
+- **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
+  and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
+  forgetting's preview. A price you pick becomes "the jar I never use". Forgetting resets that recipe's mastery count,
+  the real bite. It is relearned by making it again, at its first-make hours and with its inputs; no timer, no visit
+  (the grimoire keeps every fact). It stays on the mortar sheet under its blank label.
+- **Where each cost shows** (owner, 2026-12-01): memories as a row of Ebba's blank labels along the back of the counter,
+  always in view; sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
+  later at every hour: candle lit earlier and burnt lower, the window darker. The scene clock never shifts and visits
+  keep their slots; "four in the morning" is the ending's last scene.
+
+A single patron's way asks for about four to six keepings and callings back; saying yes to every patron asks for about
+nine to eleven, and reaches the limit around the seventh or eighth. These are starting numbers: the simulator tunes
+them through the game's own rules once the patron arcs exist.
+
+- **Rejected:** costs as a tally that only colours the ending. A toll with no stake gets ignored (Amnesia's sanity,
+  by its maker's account), and a limit nobody reaches is the same failure (Sunless Sea's first terror meter).
+- **Rejected:** the village's signs of suspicion as the years cost's stages. Those belong to the Assessor and the
+  water mark; years show on the body.
+
+## A keeping slackens, then gives way
+
+A keeping in place is paid a year at a time (story bible, Magic rules, "The worker pays"). Its ring hangs tight until
+the day its paid year ends, the ring's own date, then slack for four days, its due day first, unless the ring's content names its own `slack`; renewed in those days,
+it is due when its date next comes round, and left unrenewed it gives way as the day after its last begins. A ring hung by a visit
+was paid by whoever worked it before, so a dead worker's keeping runs to the end of its paid year like any other
+(Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
+night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
+Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
+tight one offers nothing to renew. Renewing is one tap on the ring's frame, with no threading to play: it takes the
+night and the years, and the frame says both before the tap. New keepings stay threading puzzles and renewals become
+one tap (owner, 2026-12-01, #304): a ring already tied needs no new answer. Mother Sedge's three rings and
+Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
+First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
+"renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
+ingredient for the renewal can always arrive in time. It is still a tuning number, set by play. Mother Sedge's three
+rings hang slack for one night each (`slack` in `rings.json`): they are renewed in one tap with nothing to make, so
+their one night needs no cart day. A stay-up is deliberately left as the way out of their crowded night: a night bought
+with sleep, stated before the player commits. Day 47 is not a played day, so a stay-up on night 46 costs the sleep and
+no counter; a skipped morning costs no more than the spend.
+
+The bible has Wat's second ask bring more keepings than the nights allow: of Mother Sedge's three rings, one falls due
+in 2 days and the other two on the same night in 6 (owner, 2026-12-03). That is the ferryman's on day 42 and the
+almswoman's and the miller's girl's on day 46, each slack for one night, so day 46 holds two renewals and one night.
+The almswoman's is in the pair because hers is the ring kept for the wrong reason, and the bible has letting the wrong
+one lapse free "the night you need for the other two": the diagnosis is what settles the crowd, and a pair without her
+would leave the right answer no help (design ruling on #166). Every crowded night of a villager's rings is held to that
+by a content test (`app/tests/content_contract/test_crowded_rings.py`): the pair holds the ring whose release meets the
+real problem, and dropping any ring of the pair leaves the others finishable. How crowded a run of nights is stays a readout, never a threshold (design ruling,
+2026-12-01): the simulator prints it (`docs/engineering/simulator.md`, "Simulator").
+
+How often a slept-through morning falls on a day nobody plays is a readout too, never a threshold: the simulator prints it
+per run (`docs/engineering/simulator.md`, "Simulator"), and the design session takes the numbers to the owner.
+
+A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
+ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
+the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over
+that concludes it (Wat takes the sleep tea home for Kit when it is handed over, as he is served or when he calls back for it); it never sits beside night work. Both endings are recorded on
+the save, so later beats can key on them.
+
+Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips
+days over a ring that would hang slack on one of them: a skip stops on the first day of the slack window, since a
+renewal is a decision and that day is worth playing (owner, 2026-12-01). It matters most for a ring dated a year out
+that falls due inside the long skip before the Nine nights ending; the simulator's chapter-skip check holds it.
+
+- **Rejected:** a ring sagging by degrees over the year. The art has two states, tight and slack, and so does the rule:
+  a ring needs tending or it doesn't.
+- **Rejected:** replaying the ring's threading case for a renewal. It asked again for an answer the player already
+  gave, and it made the three Sedge renewals three puzzles in one week (#317's size plan).
+- **Rejected:** offering renewal of a tight ring from the wall. Early renewal buys nothing, and the wall offers only
+  what does something; a patron can still ask for it, as Wat does.
+
+## A releasing is paid in the morning it sleeps through
+
+A releasing (unthreading a keeping) takes the whole night, like a threading, and spends sleep: when the next morning
+is a played day, the shopkeeper sleeps through its counter slot. That is fine only because it is foreseen (owner, 2026-12-01): the unthread's
+commit preview says so in those words, "You'll sleep through tomorrow morning", and names who that morning would have
+brought. A slept-through morning is shut the way a slot the calendar closes is, and every check of whether a slot is
+open asks both (`slots.is_shut`): it has no hours, it passes on its own, and its visitors come in the afternoon
+instead, ahead of the afternoon's own, so nothing is lost unannounced. A releasing that leaves nothing held ends the
+keeping and takes its ring off the wall; a partial one, "like letting out a hem" (story bible, Abner), leaves it hanging.
+The kept can ask for their own keeping undone (Gran, at the back step): an ask visit may owe a releasing, with one pick,
+since letting the visitor go is the other answer. A releasing ties no one (story bible, Magic rules, "Does releasing
+tie?"), so no asker is recorded. Gran's releasing is Bryony's real problem met ("to keep Gran without having to grow
+up"), so it raises Bryony's trust by the real-problem amount, through the reply's `credits`, and she says she knows at
+the fair. Left undone, it moves nothing: Nan keeps no trust, and neglect never takes Bryony's away (owner,
+2026-12-01).
+For "A deadline falls where the player can act", a commission owing a releasing needs an open night, as one owing a ring
+does, and the simulator counts a slept-through morning as closed; the loader cannot, since the player chooses the night.
+
+The puzzle is the mock-up's: charms come off a ring one at a time, the cord closes up behind each so neighbours change,
+and each subject's fate settles for good the first time the cord stops holding it, freed or lost. Each charm off is an
+hour of the night's sleep, pencilled with the plan, up to the case's hours; the solver holds those hours to the fewest a
+releasing needs, so a wasted hour shows. Whatever the plan, what is paid is the morning.
+
+A keeping released a little at a time is one ring across every visit that lets it out (owner, 2026-12-01, on Maud's).
+Its whole cord is written once in content, and each releasing opens it as the save left it: the charms taken off earlier
+are gone, and the subjects freed earlier start settled and count as met. So each case's goal frees every subject the
+earlier ones did, and its hours are never authored: they are the fewest charms a winning plan takes off from the cord as
+it hangs, one function the preview, the command and the checks all read, so a visit missed earlier makes the next night
+cost more, and the preview says so. The content check plays each case from every start the earlier cases on its ring can
+leave, each missed or released by any winning plan, so no missed visit leaves a later one unsolvable. A case whose
+visits all wait on an earlier releasing on the ring having been done is played only from starts after it, since it
+can meet no other.
+
+Only the visit's own charms are in play. The ring stays one object, drawn whole on every visit (owner, 2026-12-01, on
+Maud's). A charm on a cord may name the subject whose visit it belongs to (`of` in `unthreadings.json`); one without
+belongs to the whole ring. In a releasing,
+a charm is live when it belongs to the whole ring or to a subject the releasing frees. Another visit's charm is inert:
+drawn dimmed, it can't be taken off, it does nothing, and it keeps its neighbours apart as an empty place does in a
+threading. A subject only inert charms name stays held, out of this night's reach. Once a subject is freed, its charms
+are gone from the cord on every later visit, drawn as empty sockets. The solver plays only live charms, so no case can
+depend on an inert one, and the ceiling counts live charms. A missed visit's subject is freed by the next releasing,
+as before, so that releasing's live charms are every unfreed subject's it frees.
+
+Maud's cord has ten places, each charm marked as one visit's but the feather, which every visit needs. Each
+releasing takes off at least one charm of its own, and at her last visit only Maud's own charms are left; a ring of
+three always has the free beside the name, so that visit needs four (name, hold, free, root): four names, three
+earlier removals and three more make ten, so the releasing's `MAX_PLACES` is 10 (owner, 2026-12-01, once the ten-place
+ring was rendered at 360 and 390 wide and read: every socket distinct, live charms apart from dimmed and gone ones, tap
+targets at the 44 px minimum). Round the cord from the top: the feather, then each visit's hold and name in visit
+order (the doorstep stone and the taper, the wedding ring and the gate nail, the silver ring and the hand mirror, the
+porch lantern and the ribbon), then Maud's fen grass beside the feather. Served in turn, each visit takes off its own
+hold for an hour, with three live charms and four on the last. The guided First takes off the doorstep stone; the
+lead token has no place on this cord, since silencing the feather leaves her nights unheld at the start. After two
+missed visits her years' releasing frees three subjects at once with seven live charms (three names, three holds, the
+feather), and that count is forced: each of those visits needs a name and a charm of its own to take off. It is the
+one row of the unthreading size plan over its ceiling ("Each working's case sizes follow a written plan", above).
+
+- **Rejected:** sending a slept-through morning's casual visitors to another day (owner, 2026-12-01). Coming that
+  afternoon is simpler, loses nothing, and keeps a trade visitor's goods on the day the supply calendar showed ("Every
+  shown number comes true").
+
+## A calling back is a sealed bottle
+
+A calling back is the layered witch bottle (design doc, the minigames paragraph; the mock-up's "A layered witch
+bottle"), sealed at night for a commission whose reply `calls` a calling case. Items go in as layers, each acting on the
+layer beneath it, read from the bottom up: a call replaces whatever is beneath it and comes angry; the braid narrows
+it, the mirror turns the living back, honey makes it gentle, salt blocks the layer under it. The reading says what the
+bottle would call after every layer, so trying costs nothing; a bottle that calls the wrong thing is refused at no cost
+and the player tries again. Each commission authors its own items and goal (#86), and the solver holds a case's
+layers to the fewest a calling needs, as the releasing's hours are held to its fewest charms, so a wasted layer shows.
+
+It costs what a keeping costs (story bible, Magic rules, "The worker pays"): the whole night and the next keeping's
+price in years, recorded `"calling_back"` so it sticks the water mark. The years are named before the seal, by the
+same `keeping_price` the command pays by. What is called back is still kept, so it hangs a ring on the wall with no due
+date: the water holds it, it never slackens, it counts toward the spread and it can be released, and the ring records
+the case and the night for later beats and endings (design ruling on #99, which rejected a separate record beside the
+wall).
+
+Sundew lets a call reach the taken in the fen, Jory and the drowned among them (design ruling on #99, from the
+forager's). It works from beneath: "the taken in the fen answer only with sundew beneath", so a call laid over sundew
+reaches past the third post and one with sundew above it does not. It is stock, used up by the seal; sealing without
+it is refused before anything is paid, and the simulator fails a calling owed with no way to bring sundew in before it
+falls due. The first time a fen subject shows in a bottle, its case carries a teach: a guide of one step putting the
+sundew under the call, after which the guide steps back.
+
+The guided First is Wat's, on day 150 when he trusts the shop ("Per-patron trust, no global meter"): an ask visit whose
+one pick owes the calling. Two layers, the call and honey on top, on his drowned mare's browband, which he loves
+because it was hers, since a calling back works only on what the asker loves. It pays its full price and hangs its
+ring like any other, and the step before the seal names the price. Its lines are drafts (`"source": "draft"` on the
+case, as on every content entry).
+
+A teaching missed is offered again (design ruling on #268): nothing in the fiction ties Wat's teaching to day 150, so a Wat
+whose trust is not close that day, or whose offer was passed over unanswered, makes it on his fourth visit's day, 246,
+when his trust is close then. It is a second time to qualify and no way around trust: lost trust still loses the calling
+back. A taught offer or a declined one is never made again. It is a second visit, `wat_teaches_again`, placed on Wat 4's
+day, in its afternoon, and `unannounced` because its `when` names a trust band and a beat still unmet, which a visit the calendar lists may
+not. The afternoon is so Kit's sleep tea can reach Wat before it whichever way it comes: as he is served when the shop
+has it, or at his call-back when it is made after; an offer in the morning would come before any call-back (design
+ruling on #385). None of his lines that day names the morning or the hour. Its field `second_chance_of` names the first offer, and `stands` (`engine/passing/stood.py`) reads that beat as the
+second offer's once it has a result, so what waits on the first (Wat's way, whose finishing piece is written when either
+is taken) holds for both, and the route floor's let-go of day 150 is covered by it. The guided First is due on day 249 and stays callable through day 255, inside the year and well ahead
+of the next played day. Hob's Moss stays keyed on the First sealed by day 162 and Bryony's reed cuts with it, so a late
+teaching skips both, and Ivy's ring and Amos's bell with them (below): regulars lose nothing. A declined late offer is echoed by Josiah on day 276.
+The simulator's branch check steers the second offer from a first one left, and from one unmet by holding Wat's trust
+short of close on day 150 (`trust.short_aims`); either run takes the second offer, so its calling back is taken on too.
+
+Abner's release of her years is offered again the same way (#286): `abner_years_again`, an ask visit on day 215 whose
+`second_chance_of` is Abner 3, a diagnosis. It comes while Abner 3 stands left unserved or answered with a remedy that
+does not meet her real problem (`stood.missed`), never after a refusal, and releases her years as Abner 3 does. Once it
+has a result `stands` reads Abner 3 as it, so Maud's later visits read the make-up; left or turned down, her years stand
+`left` or `declined` and she goes back to the water. Everyone else is all right does not ask for her years: Abner's
+fate there is met by her changing or by the water (#310).
+
+Wat 3's release of Kit is offered again the same way (#310): `wat_kit_again`, an ask visit on the May fair's morning
+(day 89, the first played day after Wat 3 falls due), after Kit has run past in last year's boots. It comes while Wat 3
+stands lapsed or answered with the tonic or the nerves draught, never after a refusal, and re-offers asking Kit and
+releasing him whole, so Wat's fate in Everyone else is all right has a second visit. It is worth 3, what Wat 3's release
+is worth, as every make-up is worth its original. Left, Wat 3 stands `left` and Kit coughs by Michaelmas as before; turned down, Wat says so on day 120
+(`echo_wat_kit_again`); served, he answers what he paid that day. The simulator's branch runs steer a second chance `left` so a
+first missed stands missed.
+
+- **Rejected:** placing the one visit twice. Each visit is placed once, and its day anchors `after`, the echoes and trust
+  settling.
+
+The First stays callable after its commission lapses (design ruling on #225: Wat leaves the band with you). The lapse
+costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no
+due day, and runs as the guided First. Calling it late records the same result an on-time First does, which is what
+the dog keys on, so there is no new field: the listing is derived from that `"none"` and the reply's `stays_until`
+(`back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. While it
+stays, a night that ends with it open does not skip days. It stays through the night of day 159, not 161: the calendar
+shows each day for certain two days ahead (`CERTAIN_DAYS`), so a call on day 160 or 161 would change the shown day 162,
+and `check_whens` counts `stays_until` as the last day the First can be open. One who never calls it gets no dog, which
+the wall shows. Once an ending is fixed it is listed no more, as no working is ("Once an ending is fixed, play is its
+own scenes").
+
+The first fen calling is Hob Dunnage's, on day 162 (#195): Moss, his collie, went into the fen after a strayed heifer.
+Hob farms next to Wat, so he hears that Wat taught the shop; the visit comes only once the guided First was sealed, a
+`when` on `wat_teaches_calling` standing `browband_called` (design ruling on #224: a player whose First lapsed has never
+used the bottle, and a minigame's first use is simple and fully guided; a lapsed First can still be called late, above). Hob is a regular, and regulars offer no terms
+("Patrons pay on terms"). Each calling brings one new idea: this one is sundew, so its bottle is the call and honey over
+it, as in the First, with sundew beneath and the one-step sundew teach: three items, the second step of the ramp below.
+Narrowing waits for the next calling. So that the sundew can always reach stock before the calling falls due, Bryony stops by the
+same afternoon on a trade visit gated the same way, and Hob's last line names her. With neither sundew nor a sleep tea
+in stock, the afternoon's four hours still cover the herb bed, a sleep tea and the asking (2 + 1 + 1 once sleep tea has
+been made before; a shop that never made it still holds the opening valerian, so 2 + 1), and the sundew arrives two
+days before the calling falls due.
+
+After Moss, three regulars bring callings-back of their own (design ruling on #302), each an ask whose one pick owes
+it, due in four days, with no terms, turned down with an echo, and no ending reads its result. A calling back works only on what
+the asker loves, so each asker says so in plain words. The bottle's items rise 3, 3, 4, 4, 5 across the five, against
+its ceiling of 6:
+
+- **Ivy Pask's wedding ring**, day 185 (`ivy_ring`), thrown off the landing stage on the night of her husband's funeral.
+  It comes back as it went in and never tarnishes. Its idea is narrowing: the landing-stage water calls up everything
+  the landing stage took, and a braid of her hair narrows the call to her ring. It teaches that in two guided steps, the
+  water and then the braid, since a teach guides layers from the bottom; then the guide steps back for the honey.
+- **Amos Rook's church bell**, day 215, the afternoon of his pear (`amos_bell`): it fell from the tower into the mere in
+  a flood years ago, and the church has had no voice since. Called back, it rings the same note for ever. Its idea is
+  the mirror: the mere water calls up the bell and the living eels in the mud below the tower, and a mirror turns the
+  living back. It is taught as Ivy's is.
+- **Josiah's late wife's shawl**, day 261 (`josiah_shawl`), the cart day nearest 260, taken into the fen by the wind. Its
+  bottle brings no new idea: sundew beneath, and a thread from the shawl to narrow the call, unguided. It comes back
+  kept, and nothing kept leaves the fen, so he cannot take it home to Coldhythe: he leaves it at the Five Bells, and it
+  never comes into the shop. That is shown here before any ending relies on it. Being kept, it is a ring on the wall
+  like any calling back, held by him. So that the sundew can always reach stock, Bryony stops by that afternoon gated
+  the same way (`bryony_fen_edge`), as she does for Moss, and Josiah's last line names her.
+
+All three key on `wat_teaches_calling` standing `browband_called`, the condition Moss uses, so a First called late by
+day 159 brings them, and a late teaching on day 246 skips the ring and the bell, which come before it, and brings the
+shawl, since `stands` reads the first offer's beat through the second once that has a result.
+
+The guided First stays at three items, though the ruling's ramp starts at two: a two-item, two-layer bottle has two
+orders and one wins, half of every bottle, which the solver's no-shortcut check refuses (`MAX_WIN_SHARE`), and only the
+owner loosens a check. The design doc's "two bottle layers" are the First's layers, which it has.
+
+- **Rejected:** recording what was called back on its own list beside the wall. One state, one representation: a
+  called-back thing is kept, and every keeping is a ring.
+- **Rejected:** sundew acting on the call beneath it, as every other layer does. The ruling has it beneath the call.
+
+## A forgetting is a bundle burnt, paid a memory per herb
+
+A forgetting is fire spreading through a bound bundle at the hearth (design doc, the minigames paragraph; the mock-up's
+"Burning Lettice's bundle"), burnt at night for a commission whose reply `forgets` a forgetting case. Each herb holds
+one of the asker's memories. Dry reed burns and passes fire along every thread tied to it; bog myrtle burns one way,
+catching only from the herb behind it and passing only to the herb ahead; damp moss never burns. Before lighting, the
+player may wet one herb, which will not catch, and cut one thread, which fire cannot cross. Every herb that burns is
+forgotten. The case says which memories must go, which must stay and, if there is one, which the asker would rather
+keep. The reading says what the fire would do after every pencilled choice, so trying costs nothing; a plan that does
+not forget (lit on moss or the wetted herb, burning a memory that must stay, or leaving one that must go) is never
+offered and costs nothing. It gets its own soot-black ground, herbs laid loose and bound in black thread, so it never
+reads as a cord.
+
+Each herb has an authored place on the hearth (`at`: across as a percentage of the bundle's width, down in em), so a
+bundle reads cleanly instead of being laid out by rule. The case format refuses a card not wholly inside the bundle and
+two cards sharing ground, and a label over nine letters, which would outgrow its card. The content loader holds every case to
+the layout the page draws, at the phone's width and the desktop's, and refuses one where a thread runs through a card it
+does not join or a knot, the button that cuts a thread, lands on one. Every case has positions and there is no automatic layout: a case
+without them would be a case nobody had checked.
+
+It costs one of the shopkeeper's memories for each memory removed (story bible, Magic rules, "The worker pays"): one
+per herb burnt, each the recipe made most often, ties to the latest, applied in turn ("What the workings cost, and why
+each cost bites"). It takes the whole night and counts as one working on the water mark however many memories it burns.
+The listing says the fewest memories the case can be done for, which the solver works out, and the commit preview names
+every label the pencilled plan blanks, in order, from the function the command pays by. A burn needing more memories
+than the recipes the shopkeeper has made is refused, and when even the fewest is too many the slip is greyed with the
+reason before the bundle is opened (design rulings on #100, 2026-12-01). Since the price is one per herb burnt, every
+herb that can burn must be one of the asker's memories: the case format refuses one that is not. The solver holds a
+guided First to the fewest memories the case allows.
+
+A forgetting is not letting go, so it never writes a name on Ebba's list ("A name on Ebba's list is written once, and
+the water mark moves"); the content checks refuse a list entry keyed on a forgetting's outcome.
+
+The guided First is Lettice's, her fourth ask on day 41 (`lettice_forget`, an ask visit whose one pick owes the case
+`lettice_brother`, due in ten days): three herbs, light the door, cut its thread to her boy, and the wedding, in moss,
+stops the fire. It costs one memory, the first the shopkeeper spends (design ruling on #82), named on the step before
+it is lit.
+
+- **Rejected:** the prototype's spoilt bundles, a count of retries a smouldering plan used up. A plan that does not
+  forget is refused at no cost, as a slack ring and an unreleased plan are.
+- **Rejected:** a working per memory on the water mark. One night's forgetting is one working.
+
+### The forgetting comes back later, with more herbs (owner, 2026-12-01)
+
+Four more regulars ask to forget, each only once Lettice's brother was burnt and each a bundle with a wish, so the first
+use of the case format's `wish`: its two outcomes are what the player cares about (the memory kept or lost), and the
+burn's result names which. The reply's line is the same for both, so the verdict is answered by a scene on a later
+played day, as the terms are. Each is a regular's ask visit: it can be declined, an echo says so on a later played day,
+and no ending reads any of them. Herbs climb slowly toward the ceiling, one more at a time:
+
+| Visit | Day | Herbs | Must go | Must stay | Would rather keep | Gate |
+|---|---|---|---|---|---|---|
+| Lettice (`lettice_forget`) | 41 | 3 | her brother | her boy's name, her wedding day | none, the guided First | |
+| Wilf (`wilf_forget`) | 80 | 4 | Agnes on the causeway, her wet footprints | his eel trap | the first eel he sold you | Agnes walked home on day 75 |
+| Ivy (`ivy_forget`) | 125 | 4 | the months he was kept, his last night | their wedding day | his face | her day-120 sign seen |
+| Tom (`tom_forget`) | 176 | 5 | the day she said no, the May fair, the wedding coat | his work in the reed beds | the summer they were fifteen | Bryony's day-54 news that she called the wedding off seen |
+| Hob (`hob_forget`) | 246 | 5 | Moss on the step, the day in the fen, Moss in the yard | his herd and his churn (one herb) | Moss as a pup | Moss called back |
+
+Wilf is twelve, and a child's asking counts (story bible, Magic rules). Tom's lands on Everyone else is all right by
+design: a kind, sad ask the player has to refuse, since a forgetting spoils that ending. He comes after either route
+where Bryony tells him no herself, her answer to his cough on day 4 or to the second chance on day 46, and never after
+she married him. His `when` reads her fate by the two entries her day-54 news writes, one per route
+(`{"fate": "bryony", "is": ["list_bryony_tom", "list_bryony_tom_late"]}`), which holds once either is written. Gran's
+release and letting the cottage go meet her fate too, but write other entries, so they never bring him. Hob is the
+only holder of Moss's keeping, so the reply that forgets Moss also has him `lets_go` of it (story bible, Magic rules,
+"It holds only while someone can't let go"): the burn concludes the visit, the ring leaves the wall and `State.released`
+records it `"let_go"`, as it does for every holder who lets go, so the wall, the hold and a `when` on the ring all read
+it. Each bundle is solved to a few winning plans, a handful of which keep the wish.
+
+Losing the wish burns one herb more, so it costs one more memory, and a memory is a recipe the shop has made. No ask is
+timed to wait for a recipe (design ruling on #248): each is due in an ordinary ten days or fewer, and the year having
+too few recipes is the diagnosis ramp's to fix (#303). A plan the shop cannot pay for is greyed with its reason before
+the bundle is opened, as for any forgetting, which is honest and no softlock.
+
+What must hold is that every forgetting can be paid for by someone: its cheapest burn is no more memories than the
+recipes a player on no patron's route can have made by the ask's day, those known by then that make something and whose
+inputs the herb bed, a calendar event or an ungated trade visit offers (`content/forgettings/afford.py`, checked at
+load). The chestnut bottle never counts, since its horse chestnuts come only as a patron's terms. A case short of
+recipes is a content defect, refused unless held in `afford_held.json` with the issue that fixes it, a list that may
+only shrink and fails on a held case now in reach. Tom's is held under #303: his cheapest burn takes three memories and
+only the sleep tea and the fog syrup are offered by day 176 (the angelica draught comes on day 185, inside his ten
+days). The simulator counts the same recipes (`recipes_offered`). For an outcome they cannot pay for (a lost wish, one
+herb dearer), its branch run also takes Wat's horse chestnuts on his last visit before the ask and makes the chestnut
+bottle before the burn (`sim/branches/memories.py`), so every outcome is steered. The diligent player takes
+a forgetting only when the memories it already holds pay its cheapest burn, so it never lets one lapse.
+
+- **Rejected:** a sleep tea offered beside Wilf's forgetting. An ask visit owes night work and nothing else
+  (`ask_without_work`), and Wilf has no counter remedy to make his visit a diagnosis.
+- **Rejected:** Tom's `when` on Bryony's fate itself. A visit may not wait on a fate, which can still come to be met, so
+  the calendar could show him and be wrong; the day-54 scene reads the fate once both routes are settled.
+- **Rejected:** a separate ring state for a forgotten keeping. One state, one representation: a holder who forgets is a
+  holder who lets go.

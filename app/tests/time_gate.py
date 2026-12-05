@@ -1,7 +1,8 @@
 """Per-test time gate, a plugin tests/conftest.py registers: a test whose setup, call and teardown together take more than
-the ceiling of wall clock fails, so a slow test fails CI the day it appears (docs/engineering.md, "Structural gates").
-Wall clock, all three phases, because that is what a person waits on; a wait (a sleep, a timeout) counts like work, so
-give the code an injected clock or a tiny timeout. pytest.ini's `timeout` stays above the ceiling as the hang guard.
+the ceiling of wall clock fails, so a slow test fails CI the day it appears (docs/engineering/writing-code.md,
+"Structural gates"). Wall clock, all three phases, because that is what a person waits on; a wait (a sleep, a timeout)
+counts like work, so give the code an injected clock or a tiny timeout. pytest.ini's `timeout` stays above the ceiling
+as the hang guard.
 
 A passing test over the ceiling is run once more and fails only if it is over again: a shared runner's slow moment is not
 a slow test, and one that is slow every time is. The second run counts, whichever way it falls.

@@ -1,6 +1,6 @@
 """Checkpoint contract: where a store starts a save (saves/interface.py: `Snapshot`, `Stored.snapshot`, `Saves.append`,
-`Saves.delete`; docs/decisions.md, "The game is deterministic; chance decides flavour only"). A command's write leaves
-the save's checkpoint, at the store's format, and every later build reads it whatever its rules."""
+`Saves.delete`; docs/decisions/days.md, "The game is deterministic; chance decides flavour only"). A command's write
+leaves the save's checkpoint, at the store's format, and every later build reads it whatever its rules."""
 import random
 from pathlib import Path
 

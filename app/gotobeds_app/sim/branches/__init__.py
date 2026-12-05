@@ -1,5 +1,5 @@
-"""Every branch is reachable and none softlocks (docs/engineering.md, "Simulator"): `check_branches(library)` plays one
-steered run per gated beat and state (or trust band) its `when` names (`check.py`, `trust.py`), and
+"""Every branch is reachable and none softlocks (docs/engineering/simulator.md, "Simulator"): `check_branches(library)`
+plays one steered run per gated beat and state (or trust band) its `when` names (`check.py`, `trust.py`), and
 `check_term_bands(library, world)` one per band a term's `trust` names (`term_bands.py`); the steered player is
 `steer.py`. Every visit and case comes in one of those runs or the names' (`check_reached`, `reached.py`). Every ending and way keeps two routes or more: `check_floor(library)` plays the routes on file
 (`routes.py`), each with one visit let go (`floor.py`), the nightly simulator's own job. The shop's introductions come

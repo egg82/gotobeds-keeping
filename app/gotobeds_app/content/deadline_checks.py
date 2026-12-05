@@ -1,6 +1,6 @@
-"""No deadline leaves the player no slot to act in (docs/decisions.md, "A deadline falls where the player can act"): from
-the slot a commission is taken through its due day, and through a ring's slack window, some slot its work needs is
-open. A closure keyed to an ending (the Nine nights') is
+"""No deadline leaves the player no slot to act in (docs/decisions/days.md, "A deadline falls where the player can
+act"): from the slot a commission is taken through its due day, and through a ring's slack window, some slot its work
+needs is open. A closure keyed to an ending (the Nine nights') is
 left out: that ending resolves the deadlines inside it. The reasons and their `where` paths: `content/__init__.py`. The simulator checks the same rule on the dates a run reaches
 (`sim/deadlines.py`)."""
 

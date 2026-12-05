@@ -1,7 +1,7 @@
-"""The front room's ordinary customers, as content (docs/decisions.md, "The front room's ordinary customers"): the pool
-Chance draws who comes from, each entry a diagnosis visit, one villager with one problem. How many come on a played day
-is that day's `customers` (`model_days.py`), never this file. Format, in `counter/customers.json` (an optional content
-kind; without it nobody comes but the story's beats):
+"""The front room's ordinary customers, as content (docs/decisions/counter.md, "The front room's ordinary customers"):
+the pool Chance draws who comes from, each entry a diagnosis visit, one villager with one problem. How many come on a
+played day is that day's `customers` (`model_days.py`), never this file. Format, in `counter/customers.json` (an
+optional content kind; without it nobody comes but the story's beats):
 
 ```
 customers: {"pool": [customer, ...] (at least 1), "source"}

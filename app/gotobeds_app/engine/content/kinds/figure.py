@@ -1,6 +1,6 @@
-"""Ebba's figure on the causeway as content (docs/decisions.md, "Ebba comes up the causeway with the forbidden work"):
-the lines that say where she stands when the window can't show her. Format, in `figure.json` (an optional content
-kind; without it nothing is said):
+"""Ebba's figure on the causeway as content (docs/decisions/marsh.md, "Ebba comes up the causeway with the forbidden
+work"): the lines that say where she stands when the window can't show her. Format, in `figure.json` (an optional
+content kind; without it nothing is said):
 
 ```
 figure:  {"at_step": scene id (the morning she reaches the back step and each played day's after, ahead of the

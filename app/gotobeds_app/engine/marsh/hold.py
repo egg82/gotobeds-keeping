@@ -1,6 +1,6 @@
-"""The marsh's hold (docs/systems.md, "The marsh's hold"; docs/decisions.md, "Workings stick the water mark, week by
-week"): the water mark on the church door and the spread through the village, both derived from the save, never stored,
-so replay gives the same answer.
+"""The marsh's hold (docs/systems.md, "The marsh's hold"; docs/decisions/marsh.md, "Workings stick the water mark, week
+by week"): the water mark on the church door and the spread through the village, both derived from the save, never
+stored, so replay gives the same answer.
 
 The water mark. On each day of the calendar water's `read_on` event the sexton reads the landing post and chalks it.
 A reading counts the workings of the nights from the reading before up to the night before it (`State.workings`): every

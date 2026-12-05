@@ -1,5 +1,5 @@
 // Sending a command and working out what the counter shows next. The page decides nothing: it sends what the player did
-// and draws what comes back (docs/engineering.md, "Shape: API first").
+// and draws what comes back (docs/engineering/shipping.md, "Shape: API first, one image, pods split by what scales").
 import { getPlace, getState, postCommand, type Outcome, type PlaceView } from '../../api';
 import { counterFrom, type Counter } from '../facts';
 import { placeAt } from './place';

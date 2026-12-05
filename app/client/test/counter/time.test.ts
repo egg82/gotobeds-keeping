@@ -69,8 +69,8 @@ assert.equal(said(letGoLines(plainVisit)[1]!), '1 hour goes unspent');
 assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves without trading.'], 'no hours left, none said to go unspent');
 assert.deepEqual(letGoLines({ ...morning, ahead: [{ ...wilf, effect: 'settles' as const }], hours_unspent: 0 }), ['Wilf Saberton leaves, and the trade settles as they go.'], 'a settling trade is made as it goes');
 
-// The calendar offers only the waits the rules allow now (decisions.md, "Every option works as worded"), and nothing is
-// asked of the api per target.
+// The calendar offers only the waits the rules allow now (docs/decisions/principles.md, "Every option works as worded,
+// and none is offered twice"), and nothing is asked of the api per target.
 const asked: string[] = [];
 const fetcher: typeof fetch = async (input) => {
   asked.push(String(input));

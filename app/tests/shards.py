@@ -1,6 +1,7 @@
-"""The pull request's `tests` job is dealt over shards (`.github/workflows/ci.yml`, docs/engineering.md "Scope and test
-budget"). NAMED lists the directories each named shard runs, dealt by measured time; the last shard, REST, runs everything
-they don't (an `--ignore` per named directory), so a new test directory lands in it without anyone editing a list.
+"""The pull request's `tests` job is dealt over shards (`.github/workflows/ci.yml`, docs/engineering/writing-code.md
+"Scope and test budget"). NAMED lists the directories each named shard runs, dealt by measured time; the last shard,
+REST, runs everything they don't (an `--ignore` per named directory), so a new test directory lands in it without anyone
+editing a list.
 
     python -m tests.shards args <shard>   the pytest arguments of one shard
     python -m tests.shards cover          fail unless the shards together collect exactly what one run collects

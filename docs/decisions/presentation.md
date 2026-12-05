@@ -1,0 +1,200 @@
+# Decisions: art, sound and text
+
+Part of the game's decisions. The index, and how to cite a section, is `docs/decisions.md`.
+
+## Real art only
+
+Every sprite, prop and portrait comes from the owned packs (Time Fantasy first); no agent draws or redraws a figure.
+In-game text uses the pixel font Pixelify Keeping, frames are pixel-square, and keepings are drawn as charm rings on pegs.
+Pixelify Keeping is Pixelify Sans 1.000 with one glyph redrawn: upstream's B has one counter and reads as G, and no
+upstream release fixes it, so the bundled derivative draws B with two (#220; the change is noted at the top of its OFL
+text). Ebba's hand is the same face slanted. Neither font ships an italic, and a slant is synthesized only where it
+means something: Ebba's hand, and the calendar's rumours. Narration (the shop's own lines, which carry no name) reads apart from speech by its dim ink and a thin rule
+in that ink at its left with the text indented off it, in both fonts, in the talk slip and the diagnosis request alike
+(design session, on #548); the opening's page is all narration, with no speech to set it apart from, and keeps its own
+inks. A glyph that reads as another letter is a defect (design ruling on #103),
+and `app/tests/web/test_font.py` renders "Bryony BG" in the page's face from 11px to 40px to keep B from reading as G.
+Label text is set no smaller than 11px, the smallest size at which every letter of hers stays distinct, checked by a
+render at phone width.
+Every villager who speaks a line or visits has a face in the faces spec, the same pack and style as the rest and
+distinct from every other: Wat from the military sheet (a worn, grey-streaked face for a man of thirty-four who looks
+fifty), Tom from the first character sheet (young, as Bryony's own age). Ebba, who speaks no line, has none.
+A portrait always shows the whole face, scaled to its frame and never cut off, at any width. On a phone the window takes about
+a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
+real browser at 360 and 390 wide.
+Every screen fits a desk screen at every text size, in both fonts (owner, on #548): from a 1080p laptop to 4K at 100,
+150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole and the page never scrolls. Text wraps
+or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
+screen at a large text size may a box scroll, and only when it holds a long run (the calendar's week), with its
+scrollbar shown and the rest of the screen still in view. `app/client/render/fit.mjs` checks it in a real browser.
+The bought art never enters git or a public image (`docs/engineering/shipping.md`, "Assets"); screenshots of the game in the
+README may show it (owner, 2026-11-30).
+
+- **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.
+
+## One start press, and motion that comes to rest
+
+A new game has one start press: "Open the shop" on the front page (the owner's direction, 2026-12-01, via the design
+session, #333). The shop's name, "Gotobed's Keeping", starts behind the fog and comes clear once per page load, then
+rests; the button is clear and can be pressed from the first frame. The opening begins at the account book, where the
+player signs.
+The fog covers the title moment on the front page only. The opening's counter pictures stand still; its one moving
+picture is the window's own drifting fog on the walking-out line (`The story shows before it tells`, below).
+Screen motion plays once and comes to rest, so a settled screen redraws nothing: the front page's fog drift, chimney smoke
+and lantern glow end with the name's fade, carried on through a redraw rather than restarted (`--since`, set by
+`app/client/src/front/lane.ts`). Moving art moves by `transform` or `opacity` only, never by repainting a filtered
+layer. The motion setting, which follows the device's reduced-motion setting until the player picks one, stops all of it,
+and the name then shows clear at once.
+
+- **Rejected:** a sign step after the front page with its own "Go in". It was a second start press, and the owner read
+  its drop shadow as a second button.
+- **Rejected:** fog that drifts forever. Even moved by `transform` alone, a full-width layer is composited every frame.
+
+## Sound is presentation
+
+The door is a threshold you feel (design doc, "Pillars"), so sound follows where the player stands and nothing else.
+The page plays music by place: a quiet, sparse loop outside the door on the title, an adaptive folk track in the shop
+with every layer, and the same track thinned to its slowest layer in the back room. Outside the window it plays rain
+only on a day the calendar says rains, and wind on any other (design ruling on #113). Stepping from the shop into the
+back room fades the full mix to the thinned one in step, quiets the weather, brings a clock up and lets in one gust at
+the back room's door; coming back out is quiet. Opening the counter from the title ends the causeway's tune within 0.4 s, so none
+of it plays under the shop's own music. The place is a field each page state gives (`hearing()`), and the weather is
+the calendar's id on the day, never a roll or the wall clock. Nothing is timed and no server state changes: the fades
+are presentation, and the only thing kept is the player's Sound choice and volume sliders, per browser with the other prefs.
+Volume is four sliders: music, the room (rain, wind, the clock) and effects (the door bell, the gust), each under an
+overall one that scales all three, so a sound plays at its level times its kind times the overall and an effect is never
+louder than the overall allows. Each sound's kind is a field in `mix.ts`, never its file name. A slider's 0 is gain 0,
+silence, never a quietest step. The old quiet, medium and loud read as overall positions 60, 80 and 100, which are the
+-14, -7 and 0 dB they were, so nobody's sound moves; the three kinds start at full (design ruling on #549).
+Sound is on by default and begins with the player's first tap or key, since browsers hold audio until then; there is
+no autoplay and no prompt to enable it (design ruling on #113).
+
+A phone holds no more than 48 MB of decoded sound at once (a decoded second is 4 bytes a channel at 48 kHz), in any
+place and while crossing between two: the page decodes only the current place's sounds and drops the rest once they
+have faded out, the shop's music is one whole phrase of 60 s or less, chosen where the bars after it sound most like
+its first bars, and every bed, the gust and the bell are mono. The causeway's loop stays whole, in mono, because its bars do not
+fall on an even grid to cut on. `app/client/test/sound/budget.test.ts` sums it from sizes captured from the real cut
+set.
+
+What plays where, and how loud, is data in `app/client/src/sound/mix.ts`; which file each role is, its window and the
+loudness it is levelled to are data in `tools/assets/specs/sound.py`, so a re-pick is a data change. Every pick was
+made by measurement and description and waits on the owner's ears: the listening room (the `audio-curation` skill)
+puts three levelled candidates per job beside the shipped one. Audio is cut set content like the art, served from the
+assets volume and never in git or the image.
+
+- **Rejected:** fading stems at runtime. Each track's stems are mixed by the cutter into two loops of one length (full
+  and thinned), so the page decodes two buffers per track, not four, and they stay sample-locked to fade across.
+- **Rejected:** `<audio>` elements. Two of them drift apart and loop with a gap; Web Audio buffers do neither.
+
+## Lines are written before they ship, never at runtime
+
+Every line in the game is written at authoring time, by an LLM with the `writing-craft` pass, and lands in content
+data; that pass is the review. Nothing generates text while the game runs (owner, 2026-11-30). A line ships only if
+it is true in every state it can fire in.
+
+- **Rejected:** runtime generation. It would bring prompts, rates, fallbacks and a cost budget into a game whose
+  lines can all be known in advance.
+
+A line never states an hour, a day or a count that a data field owns (owner, on #343): the recipe label said "steeped
+for an hour" while the card said two, because a recipe's hours fall with each making. Where a line truly needs such a
+figure, its data carries a placeholder field filled from the same function the card uses (no line needs one yet). Lines are
+read for this by a writer, never checked by a pattern over words ("two pats of butter" is not a number to fill).
+
+## The story shows before it tells
+
+Show, don't tell, wherever a picture can (owner, 2026-12-01, on #334). A line never narrates what the screen already
+shows, and carries what a picture can't: who the player is, the ague, that they have never made a remedy. Clue lines a
+decision depends on are still said outright (the three-clue rule); showing comes first, but is never a reason to drop a
+line the player needs.
+
+- **Each line names its picture.** Any scene's line may carry its picture as explicit fields, never keyed on its words
+  (#336): a `backdrop` (the counter; the causeway through the window; the shop's front, as the front page draws it,
+  with its door open; or the causeway from the back door, with the step across the foreground), the posts its still
+  `figures` stand at (0 is the back step, which only the step's picture shows), and a `light` (dawn, four in the
+  morning, dusk, or a lamp-lit night, which also stands a lamp on the window's sill). The parser refuses a figure or
+  light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
+  has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
+  with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
+  behind the talk while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
+  what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
+  its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
+  in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture
+  needs art the kit lacks has none until that art is picked from the packs. No owned pack has a child that reads as one
+  as a silhouette (the Elements core pack's children all have ribbon or pigtail tufts that read as ears), so Agnes
+  walking up the causeway has no picture, and an adult never stands in for her.
+- **The room has its stove.** The shop's lines light it, open it and burn things in it, so the counter draws it: the
+  Hometown pack's iron stove, picked and never drawn, standing on the wall's foot at the right, a stove's width in
+  from the edge, behind the talk, and clear of every control, the window and the portrait at phone and desktop widths
+  (`render/phone-counter.mjs` measures both). Its four coal frames loop by background position like the candle and stop
+  under the motion setting. A line about the stove names the counter as its backdrop, which draws no pane of its own:
+  Jory's coat on the coals (`coat_burns`, `coat_dried_burns`, `coat_burns_late`).
+- **The endings' closing images and a few story beats have pictures**, each from its line's fields: the walk to the
+  third post on day 7, Ebba first at the back step, the empty causeway (Everyone else is all right), Ebba at the step
+  at dusk with tea over the sill (Honest prices), the lamp in the window and the two on the step on the ninth morning
+  (Nine nights), Ebba walking in at the back door (Something new), the shop's front in fog with its door open (Sent
+  home), Ebba at the far post (The shop), at the first post (Spread thin), the figure at the third post (the marsh
+  walk), and the mixes at the back step and the front door. A line that only described what its picture now shows was
+  cut (the clear causeway, before "Nobody is standing at any of the posts").
+- **The ledger shows the news.** Ebba's last entries are written in her hand, each with its date; then the dates carry on
+  from the day she went, with nothing written beside them, and her jar label. The empty lines are the news, and the
+  `news` field names the line they appear with.
+- **Readable a step at a time.** The lines read so far stay above the one being read, so the player sees where they are.
+- **The opening ends by easing into the counter.** The last line is the first morning, with the bell ringing; its button
+  hands the named save to the counter beneath and the layer fades away once, as the first visitor is there. No
+  other picture moves.
+
+## Lines carry the scene in full sentences, and every name is introduced
+
+The story is largely text, so its lines have to carry the scene and give the reader something to picture (owner,
+2026-11-30, carried over from Ostmere). A line is made of full sentences that read in one pass, and it says each thing
+once. Voice comes from word choice and rhythm, never from dropping words: a fragment that has to be decoded on a second
+read is a defect, however much character it has.
+
+No person or place the player hasn't met goes in a line without a phrase saying who or what it is. The shopkeeper has
+kept the shop's books for nine years and knows everyone; only the player is new. So the phrase comes through what the
+shopkeeper knows: the opening, or the shopkeeper's own recall, at most one line of it in narration where a line would
+otherwise name someone unexplained. A villager never explains themselves, and no line tells the shopkeeper what they
+would already know.
+
+**A first meeting is an arrival** (design ruling on #336: the page shown at first sight "feels like homework rather than
+storytelling"). Before the first beat that brings a villager to the counter, whichever beat it is, their `arrival` lines
+are read like any talk line, with their portrait and no picture: one line of narration, then their greeting in their own
+voice, before they ask for anything. The narration says only what the shopkeeper's eye sees then (straw on a coat,
+widow's black, Mr Cobb stopping to read the church door); ages, trades and routines come out in their own greeting or a
+later visit, never as a stated fact. An arrival reads right before any beat that can follow it, the back step
+included. A villager is met once a beat of theirs has been at the counter (`State.met`), so letting the slot or the day end over a
+visit that never reached it leaves them unmet, and they arrive when they do come, once: a beat let go unreached that later reaches the counter meets them then, so a second scene of theirs the same day opens with no second arrival. Nothing opens beside them. What the
+shopkeeper knows of them is on their page in the grimoire, which the counter already opens, and their account-book page
+there keeps what they trade and Ebba's labels. Each fact about them is an entry written where the player sees or hears
+it (`learned` by `met` for what the arrival showed, or by `shown` for a beat's lines), so the page fills in over their
+visits, never all at once; a fact no visit shows is cut. The simulator fails a first meeting that does not open on the
+arrival (`sim/showings.py`) and an entry no policy's run writes (`sim/story/history.py`).
+
+- **Rejected:** clipped lines for voice ("Two sacks, dry, which is more than I am"). The owner had to read them twice.
+- **Rejected:** villagers introducing themselves or each other. It reads as contrived to a shopkeeper who has known
+  them for years.
+- **Rejected:** the villager's account-book page opened beside them before their first visit. It read as a profile
+  handed over before anyone had said hello.
+- **Rejected:** a counter control for the account book. The grimoire's villager page already holds it.
+- **Rejected:** a picture behind the arrival (the shop's front with its door open). It showed an empty doorway, needed
+  an exception for an arrival at the back step, and covered the room's controls while it was read.
+
+## A quantity, or a change in one, is a figure, never a sentence
+
+The full-sentence rule above is for story lines and narration. A quantity (stock, hours, years, memories) or a change in
+one is a figure: a number, an arrow ("0 → 1") or a unit ("2 h", "−3 years"), with at most one short label ("Stock",
+"Owed", "Takes") and never a sentence. It is drawn from the same view field the sentence used (`figure.ts`).
+
+- **Named states stay names.** Trust bands, seasons and moon phases are not numbers, and showing a band as one would
+  expose a hidden stat. A warning about an ending, a consequence ("You'll sleep through tomorrow morning") and a date stay
+  words.
+- **Every figure is said in words too.** `figureEl` gives each a role and an `aria-label` ("Stock: 0, then 1"), so a
+  screen reader still hears a sentence; a test fails a figure drawn without one.
+
+## Paper has one elevation
+
+Every raised paper surface (the slip, notes, the case slot, sheets, leaves, recipes, pins, the front page's notes, tags and
+sheets) casts the same shadow, `--lift`: two art pixels down, 30% black. Nothing that isn't paper above the room casts
+one: dark frames, plates and boards sit flat, and an inset line or a halo stays a highlight, never a shadow.
+
+- **Rejected:** a heavier shadow for sheets. A sheet is the same paper, laid over the room; its size already says it is on top.

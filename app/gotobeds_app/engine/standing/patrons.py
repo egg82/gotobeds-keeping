@@ -1,5 +1,5 @@
-"""Each patron's trust in the shopkeeper (docs/systems.md, "Patrons"; docs/decisions.md, "Per-patron trust, no global
-meter"). Only a villager whose `role` is `"patron"` keeps trust; anyone else's visits move nothing.
+"""Each patron's trust in the shopkeeper (docs/systems.md, "Patrons"; docs/decisions/trust.md, "Per-patron trust, no
+global meter"). Only a villager whose `role` is `"patron"` keeps trust; anyone else's visits move nothing.
 
 Trust moves when a patron's visit ends, by what the work met (`Reply.meets`): concluding it, by a serve that needs no
 further work, a hand-over or a threading, keeps the promise and adds `worth(reply)`, `TRUST_FOR[meets]` unless the reply

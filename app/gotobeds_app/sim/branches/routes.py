@@ -1,5 +1,5 @@
-"""Routes to the endings (docs/decisions.md, "Every way and ending has two routes"): each a schedule the steered player
-(`steer.py`) plays from a new game, read from `routes.json`:
+"""Routes to the endings (docs/decisions/trust.md, "Every way and ending has two routes"): each a schedule the steered
+player (`steer.py`) plays from a new game, read from `routes.json`:
 
 ```
 {"routes": [route, ...]}

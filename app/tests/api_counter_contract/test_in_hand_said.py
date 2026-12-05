@@ -1,6 +1,6 @@
 """A villager served while the shop holds their remedy takes it then: the serve says their thanks and shows them go on
-the served exit, and says nothing they would say about coming back (docs/decisions.md, "A promised remedy is set aside,
-and collected")."""
+the served exit, and says nothing they would say about coming back (docs/decisions/counter.md, "A promised remedy is set
+aside, and collected")."""
 from dataclasses import replace
 
 from gotobeds_app import engine

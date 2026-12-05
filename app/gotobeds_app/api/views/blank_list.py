@@ -1,6 +1,6 @@
-"""Ebba's list headed "if nobody minded" as the grimoire shows it (docs/decisions.md, "A name on Ebba's list is written
-once, and the water mark moves"): a blank line per patron and the shopkeeper's last, each name in the order it was
-written. The server decides every name (`engine.list_names`); the page only lays it out."""
+"""Ebba's list headed "if nobody minded" as the grimoire shows it (docs/decisions/marsh.md, "A name on Ebba's list is
+written once, and the water mark moves"): a blank line per patron and the shopkeeper's last, each name in the order it
+was written. The server decides every name (`engine.list_names`); the page only lays it out."""
 
 from pydantic import BaseModel
 

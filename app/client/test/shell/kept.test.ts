@@ -1,7 +1,7 @@
-// What a reload reopens (docs/decisions.md, "Leaving to the menu comes back to the same place"): the stack gathers what
-// each open state keeps, bottom first, and tells the keeper on every push, pop and change; a working keeps its plan
-// until it is committed and takes back only a plan that still fits its case; and the back room reopens only work it
-// still offers.
+// What a reload reopens (docs/decisions/account.md, "Leaving to the menu comes back to the same place"): the stack
+// gathers what each open state keeps, bottom first, and tells the keeper on every push, pop and change; a working keeps
+// its plan until it is committed and takes back only a plan that still fits its case; and the back room reopens only
+// work it still offers.
 import assert from 'node:assert/strict';
 import type { LineView, PlaceView, Screen, StateView, ThreadingView } from '../../src/api';
 import { reopenOver, tableOf } from '../../src/backroom/reopen';

@@ -1,5 +1,5 @@
 """What the page may report about a playthrough (`POST /api/page-events`): a fixed allow-list of event kinds, each with
-its own fields, every one an id, a count or a duration (docs/decisions.md, "A playthrough is traced by ids").
+its own fields, every one an id, a count or a duration (docs/decisions/account.md, "A playthrough is traced by ids").
 
 A field the schema does not name is dropped unread, and a body naming an unknown kind, or a field outside its limits,
 is refused whole. Each accepted event is one `page.event` log line, which the trace reader selects on."""

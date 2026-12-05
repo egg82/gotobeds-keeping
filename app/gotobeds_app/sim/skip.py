@@ -2,8 +2,8 @@
 (such a day passes slot by slot when nothing in it can be done, and work due by then may lapse), the end-slot preview shows them first, day for day, the
 line they end on is an arc's end's own (or none, and the page ends them on its own line), and they never pass the first
 day of a ring's slack window: a renewal is a decision, so that day is played. Once an ending is fixed the ledger and the
-wall are frozen and nothing is open, so neither rule holds a skip back (docs/decisions.md, "Once an ending is fixed, play
-is its own scenes")."""
+wall are frozen and nothing is open, so neither rule holds a skip back (docs/decisions/endings.md, "Once an ending is
+fixed, play is its own scenes")."""
 
 from gotobeds_app.engine import EndSlotPreview, State, World
 

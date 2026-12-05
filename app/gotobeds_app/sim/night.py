@@ -1,5 +1,5 @@
-"""The night's work comes true as listed (docs/decisions.md, "Every shown number comes true"): a `Thread` is accepted
-only when `night_work` listed it as open, an `Unthread` only when `release_work` did, a `CallBack` only when
+"""The night's work comes true as listed (docs/decisions/principles.md, "Every shown number comes true"): a `Thread` is
+accepted only when `night_work` listed it as open, an `Unthread` only when `release_work` did, a `CallBack` only when
 `call_work` did, a `Burn` only when `forget_work` did, and a `Renew` only when `renewals` did; a listed refusal is the
 one the engine gives, and an accepted working spends exactly the hours and years the listing showed. An accepted
 `Unthread` also sleeps through exactly the morning it showed, and an accepted `Burn` blanks the first of the labels it

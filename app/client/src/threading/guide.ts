@@ -1,7 +1,7 @@
 // Which taps the threading surface lets through. Threading a charm is two taps, the charm and then an empty place. While
 // a guided First runs (the case's `guide`, from the API), only its current step's action acts and the rest are drawn
-// dimmed and inert (docs/decisions.md, "Minigames teach by trying, not by text"); the step a ring is on follows the
-// server's `current_step` (gotobeds_app/minigames/ring/guide.py).
+// dimmed and inert (docs/decisions/teaching.md, "Minigames teach by trying, not by text"); the step a ring is on
+// follows the server's `current_step` (gotobeds_app/minigames/ring/guide.py).
 import type { ThreadingView } from '../api';
 import type { Ring } from './reading';
 
