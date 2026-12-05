@@ -2014,10 +2014,10 @@
     {"text": ", I believe. I'd like some peppermint water, if you'd make some up."}
   ]},
   {"id": "amos_stomach_indigestion_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "For a fortnight now it's been the same: I'm comfortable until my dinner, and within the half hour it starts", "points_at": [{"kind": "feature", "id": "after_food"}]},
-    {"text": ". "},
-    {"text": "There's no fever with it", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": "."}
+    {"text": "It comes on after every meal", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": " I take. "},
+    {"text": "I've not once felt hot or shivery with it", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": ". I've been watching for it."}
   ]},
   {"id": "amos_stomach_indigestion_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "The rooks have been at the churchyard yews again. I'll be all week clearing up after them."},
   {"id": "amos_stomach_indigestion_misses", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Barley water and nothing else? I've no fever, but very well."},
@@ -2104,10 +2104,10 @@
     {"text": "?"}
   ]},
   {"id": "hob_stomach_chill_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "It's the same whether I've eaten or not", "points_at": [{"kind": "feature", "id": "after_food"}]},
-    {"text": ". "},
-    {"text": "I lay on the settle half of yesterday afternoon, burning up, with the cows bawling to be milked", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": "."}
+    {"text": "It's just as bad at the morning milking, on an empty stomach, as it is at my dinner", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ". And "},
+    {"text": "I've had a bit of a fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": " with it, mind."}
   ]},
   {"id": "hob_stomach_chill_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The drove has flooded at the low end again. I had to bring the cows round by the church."},
   {"id": "hob_stomach_chill_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Barley water? I'll try it, but I'll not enjoy it."},
@@ -2134,10 +2134,10 @@
     {"text": "?"}
   ]},
   {"id": "ivy_stomach_indigestion_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "A proper meal sets it off every time", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": "It comes on every time I eat", "points_at": [{"kind": "feature", "id": "after_food"}]},
     {"text": ", but "},
-    {"text": "there's no fever", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": ". I'm cold, if anything."}
+    {"text": "I've slept cool and dry every night", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "."}
   ]},
   {"id": "ivy_stomach_indigestion_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "They've put new benches in at the inn. The old ones gave everybody splinters."},
   {"id": "ivy_stomach_indigestion_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. I'll have the barley water today."},
@@ -2209,9 +2209,9 @@
     {"text": "?"}
   ]},
   {"id": "ivy_stomach_bad_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "I was quite well until I'd had my supper", "points_at": [{"kind": "feature", "id": "after_food"}]},
-    {"text": ". I'd kept a bit of mutton too long, I think. And "},
-    {"text": "I've had a fever ever since", "points_at": [{"kind": "feature", "id": "feverish"}]},
+    {"text": "It came on after supper", "points_at": [{"kind": "feature", "id": "after_food"}]},
+    {"text": ". I'd kept a bit of mutton too long, I think. "},
+    {"text": "Since then my teeth have chattered every night, and still I wake with my nightgown wet through", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": "."}
   ]},
   {"id": "ivy_stomach_bad_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The inn's cat had five kittens in the linen press. The landlady hasn't the heart to move them."},
@@ -2416,7 +2416,7 @@
   {"id": "ivy_ache_rheumatism_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I've had it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". My mother's hands went the same way, and mine started the winter before last."}]},
   {"id": "ivy_ache_sprain_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I've never had any trouble with it before", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". It's only since I turned it."}]},
   {"id": "amos_cough_chesty_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I'm not short of breath", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". I can climb it and still talk at the top."}]},
-  {"id": "amos_stomach_indigestion_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "Every meal I've taken has stayed down", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". I'd have said so first."}]},
+  {"id": "amos_stomach_indigestion_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I've kept down everything I've eaten", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". I'd have said so first."}]},
   {"id": "amos_cough_feverish_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "And I'm short of breath", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". I had to sit down halfway up the tower stair this morning, which I never do."}]},
   {"id": "amos_hands_chapped_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "There's no pus in them", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ", either. I washed them at the pump and had a good look."}]},
   {"id": "amos_hands_festered_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "There's pus in it now", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ", too. I pressed it last night, which I shouldn't have."}]},
