@@ -1899,7 +1899,7 @@
     {"text": "I put the back of my hand to my forehead this morning, mind, and it was as cool as the churn lid", "points_at": [{"kind": "feature", "id": "feverish"}]},
     {"text": "."}
   ]},
-  {"id": "hob_stomach_indigestion_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The fog sat on the paddock until after noon yesterday. I milked half the herd by lamplight."},
+  {"id": "hob_stomach_indigestion_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The fog sat on the paddock till after noon yesterday. I lost two heifers in it and found them in the churchyard."},
   {"id": "hob_stomach_indigestion_other", "speaker": "hob", "mood": "cross", "source": "draft", "text": "Barley water and nothing else? I've cows to milk. I can't live on barley water."},
   {"id": "hob_stomach_indigestion_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Ginger it is. That ought to warm it through."},
   {"id": "hob_stomach_indigestion_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "I can take peppermint water after my dinner. That's easy enough."},
