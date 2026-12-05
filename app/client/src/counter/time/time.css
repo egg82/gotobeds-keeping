@@ -1,4 +1,4 @@
-/* Time on the page: the end-slot confirmation, the waits under the calendar, the pages turning. Palette, frames and the
+/* Time on the page: the end-slot confirmation, the waits under the calendar. Palette, frames and the
    sheet are counter.css's and talk.css's; this file only adds to them. */
 .waits { display: grid; gap: .5em; }
 .waits .k, .wait-list .k { color: var(--g4); font-size: .85em; letter-spacing: .04em; }
@@ -19,21 +19,17 @@
 [data-layout="wide"] .calendar-sheet .waits { display: flex; flex-wrap: wrap; align-items: center; gap: .5em 1.5em; }
 [data-layout="wide"] .calendar-sheet .waits > .wait-detail { flex: 1 0 100%; }
 [data-layout="wide"] .calendar-sheet .wait-row { flex-direction: row; align-items: baseline; gap: .6em; }
-.end-sheet, .passed-sheet { width: min(92vw, 34em); }
-.passed-sheet { width: min(92vw, 56em); }
+.end-sheet { width: min(92vw, 34em); }
 
-/* Pages turning: each leaf drops in after the one before it. Reduced motion shows them all at once, none the less there. */
-.wallcal.passed { max-height: 50vh; overflow: auto; grid-template-columns: repeat(auto-fit, minmax(9em, 13em)); justify-content: start; }
-.leaf.turning { animation: turn .45s steps(4) both; animation-delay: calc(var(--i, 0) * .5s); transform-origin: top left; }
-@keyframes turn { from { opacity: 0; transform: perspective(40em) rotateX(-70deg); } to { opacity: 1; transform: none; } }
-.passed-sheet .shop-line { color: var(--g1); background: none; border-left-color: var(--amb); animation: turn .45s steps(4) both; animation-delay: calc(var(--i, 0) * .5s); }
+/* Night over the counter (time/nightfall.ts): one dark layer over the room that fades in, holds, and fades out. Opacity
+   only, and gone when it ends. Fog is the window's own art laid across it. */
+.veil { position: absolute; inset: 0; z-index: 9; background: rgb(9, 13, 11); opacity: 0;
+  animation: veil-in var(--fall) ease-in forwards, veil-out var(--rise) ease-out var(--hold-until) forwards; }
+.veil::before { content: ""; position: absolute; inset: 0; opacity: .5; background: var(--art-fog1) 0 62% / 704px auto repeat-x; image-rendering: pixelated; }
+.veil[data-kind="shift"]::before { content: none; }
+@keyframes veil-in { to { opacity: var(--peak); } }
+@keyframes veil-out { from { opacity: var(--peak); } to { opacity: 0; } }
+.veil-said { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+:root[data-motion="off"] .veil { display: none; }
 
-/* The season each page falls in: its name, with a mark in the window's season colours. */
-.leaf .season { color: var(--g3); font-size: .85em; border-left: calc(var(--iu) * 2px) solid var(--sc, var(--g5)); padding-left: .4em; }
-.leaf[data-season="winter"] { --sc: #8fb4c8; }
-.leaf[data-season="thaw"] { --sc: #9aa79f; }
-.leaf[data-season="green"] { --sc: #7fa05a; }
-.leaf[data-season="harvest"] { --sc: #c08a3e; }
-
-:root[data-motion="off"] :is(.leaf.turning, .passed-sheet .shop-line) { animation: none; }
 .sheet .wait-row .when { color: var(--g4); }

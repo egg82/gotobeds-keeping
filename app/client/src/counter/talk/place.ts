@@ -1,6 +1,7 @@
 // Where the player is reading at the counter, as the server keeps it (`PlaceView`): the counter draws its talk from the
 // place and tells the server each time the reading moves, so leaving to the menu and coming back draws the same thing.
-import { putPlace, type Answer, type LineView, type PlaceView, type Screen } from '../../api';
+import { putPlace, type Answer, type PlaceView, type Screen } from '../../api';
+import { daysLine } from '../time/passing';
 import type { Item } from './talk';
 
 /** The start of a beat at log length `after`: nothing said, the first line, no pages open, no screen open. */
@@ -14,19 +15,11 @@ export function placeAt(after: number, found: Answer<PlaceView>): PlaceView {
   return found.ok && found.value.after === after ? found.value : startPlace(after);
 }
 
-/** True for a line said as days passed: the shop's own line, shown on the turning pages rather than on the slip. */
-function onPages(place: PlaceView, line: LineView): boolean {
-  return place.passed.length > 0 && line.speaker.kind === 'shop';
-}
-
-/** What the slip reads before the beat's own lines. */
+/** What the slip reads before the beat's own lines: what the command said, and when days passed with no shop line of
+ * their own, the shop's line for them (`time/passing.ts`). */
 export function repliesOf(place: PlaceView): Item[] {
-  return place.said.filter((s) => !onPages(place, s.line));
-}
-
-/** The shop's lines on the days-passed pages. */
-export function passingOf(place: PlaceView): LineView[] {
-  return place.said.filter((s) => onPages(place, s.line)).map((s) => s.line);
+  const days = daysLine(place);
+  return [...place.said, ...(days === null ? [] : [{ line: days, people: [] }])];
 }
 
 type Write = { saveId: number; after: number; index: number; pages: boolean; screens: Screen[] };

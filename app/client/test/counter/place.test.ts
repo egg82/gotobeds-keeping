@@ -2,7 +2,8 @@
 // them, and a place that belongs to another log length is the start of the beat.
 import assert from 'node:assert/strict';
 import type { CommandResult, PlaceView } from '../../src/api';
-import { keepPlace, passingOf, placeAt, placeKept, repliesOf, startPlace } from '../../src/counter/talk/place';
+import { SHOP_LINES } from '../../src/counter/time/passing';
+import { keepPlace, placeAt, placeKept, repliesOf, startPlace } from '../../src/counter/talk/place';
 import waitCarter from './fixtures/wait_for_carter_result.json';
 
 const sent: string[] = [];
@@ -36,12 +37,18 @@ assert.equal(placeAt(carter.after, { ok: true, value: carter }), carter);
 assert.deepEqual(placeAt(carter.after + 1, { ok: true, value: carter }), startPlace(carter.after + 1));
 assert.deepEqual(placeAt(3, { ok: false, status: 503 }), startPlace(3));
 
-// Days passed: the shop's own lines go on the pages, a villager's stays a reply.
+// Days passed: every line the command said is a reply, in order; the shop's line for the days follows them unless the
+// command brought a shop line of its own (a chapter skip's), which stands in its place.
 const shop = { id: 's', speaker: { kind: 'shop' as const, id: null, name: null }, mood: 'calm', spans: [], figures: [] };
 const villager = { ...shop, id: 'v', speaker: { kind: 'villager' as const, id: 'hob', name: 'Hob' } };
-const said = [{ line: shop, people: [] }, { line: villager, people: [] }];
-const waited = { ...carter, said };
-assert.deepEqual(passingOf(waited).map((l) => l.id), ['s']);
-assert.deepEqual(repliesOf(waited).map((r) => r.line.id), ['v']);
-assert.deepEqual(repliesOf({ ...waited, passed: [] }).map((r) => r.line.id), ['s', 'v'], 'with no days passed, both are replies');
+const days = (n: number) => carter.passed.slice(0, 1).flatMap(() => Array.from({ length: n }, () => carter.passed[0]!));
+const waited = { ...carter, said: [{ line: villager, people: [] }], passed: days(1) };
+assert.deepEqual(repliesOf(waited).map((r) => r.line.id), ['v', 'days_passed']);
+assert.equal(repliesOf(waited).at(-1)?.line.spans[0]?.text, SHOP_LINES.one);
+for (const n of [2, 7, 30]) {
+  assert.equal(repliesOf({ ...waited, passed: days(n) }).at(-1)?.line.spans[0]?.text, SHOP_LINES.several, `${n} days read the same line`);
+}
+const skipped = { ...waited, said: [{ line: shop, people: [] }, { line: villager, people: [] }], passed: days(7) };
+assert.deepEqual(repliesOf(skipped).map((r) => r.line.id), ['s', 'v'], 'the content\'s own shop line stands in for the count\'s');
+assert.deepEqual(repliesOf({ ...waited, passed: [] }).map((r) => r.line.id), ['v'], 'no days passed, no line for them');
 assert.ok(carter.pages && carter.passed.length > 0, 'a captured wait opens its pages');

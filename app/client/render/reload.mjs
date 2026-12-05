@@ -13,7 +13,7 @@ import { firstCaught, runAll } from './reload-run.mjs';
 
 const tap = (action) => ({ do: 'tap', action });
 const pencil = { do: 'pencil' };
-const COVERING = SCREENS.filter((s) => s.name !== 'days gone by' && !s.name.includes('walked through')
+const COVERING = SCREENS.filter((s) => !s.name.includes('walked through')
   && s.steps.some((step) => step.do === 'tap' && step.action !== 'go_on'));
 const CHANGES = {
   grimoire: [{ do: 'click', at: '[data-control="turn"]', last: true }],

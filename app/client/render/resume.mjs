@@ -1,7 +1,6 @@
 // Leaving to the menu and coming back draws exactly what was drawn (#537). Every screen in render/screens.mjs is reached
 // by its taps; wherever Menu can be pressed, what is drawn is read, Menu is pressed, the save is entered again by the
-// door, and what is drawn then must be the same. The days-gone-by pages, which cover Menu, are read across a reload of
-// the page instead. The API is stubbed from captured fixtures and keeps the save's place as the server does
+// door, and what is drawn then must be the same. The API is stubbed from captured fixtures and keeps the save's place as the server does
 // (render/place-stub.mjs), so it needs no server and no bought art. The control serves a place
 // that is always the start of the beat, as every save had before places were kept, and the check must catch it.
 // Usage: npm run build && node render/resume.mjs
@@ -28,9 +27,7 @@ async function roundTrip(browser, screen, forgets) {
     await reach(page, screen.steps);
     await page.waitForTimeout(250);
     const before = await drawn(page);
-    const pages = (await page.locator('.passed-sheet').count()) > 0;
-    if (pages) await page.goto('http://gb.test/');
-    else if (await menuOpen(page)) await page.click('[data-action="menu"]');
+    if (await menuOpen(page)) await page.click('[data-action="menu"]');
     else return null;
     await enter(page);
     const after = await drawn(page);
@@ -41,10 +38,8 @@ async function roundTrip(browser, screen, forgets) {
   }
 }
 
-/** The screens at the counter itself, and the days-gone-by pages: a sheet or a working covers Menu, so a round trip
- * there would check nothing. */
-const AT_COUNTER = SCREENS.filter((s) => s.name === 'days gone by'
-  || s.steps.every((step) => step.do === 'read' || (step.do === 'tap' && step.action === 'go_on')));
+/** The screens at the counter itself: a sheet or a working covers Menu, so a round trip there would check nothing. */
+const AT_COUNTER = SCREENS.filter((s) => s.steps.every((step) => step.do === 'read' || (step.do === 'tap' && step.action === 'go_on')));
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 const lines = [];

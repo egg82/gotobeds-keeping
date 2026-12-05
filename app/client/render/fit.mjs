@@ -34,7 +34,7 @@ const CI = {
   views: ['1080p (4K 200%)', '1080p zoom 150'],
   prefs: [{ size: 'larger', font: 'pixel' }, { size: 'larger', font: 'plain' }],
   screens: ['the longest line said', 'the longest line narrated', 'the longest line said, with choices', 'trade decision',
-    'resting, with a commission on the wall', 'end of the slot', 'calendar, a wait\'s costs', 'days gone by',
+    'resting, with a commission on the wall', 'end of the slot', 'calendar, a wait\'s costs',
     'mortar, asking who the tea is for', 'supplies', 'grimoire', 'window', 'shelves', 'back room, a slack ring', 'threading',
     'diagnosis', 'bottle', 'forgetting', 'unthreading', 'the lane', 'Settings', 'Settings, credits', 'saves',
     'another device', 'opening, naming the shop', 'opening, its last line'],

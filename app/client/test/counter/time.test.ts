@@ -6,7 +6,7 @@ import { counterFrom } from '../../src/counter/facts';
 import { said, shown } from '../figures';
 import { play } from '../../src/counter/talk/play';
 import { lapseLines, letGoLines } from '../../src/counter/time/letgo';
-import { SHOP_LINES, shopLine } from '../../src/counter/time/passed';
+import { SHOP_LINES, shopLine } from '../../src/counter/time/passing';
 import { lapseText, loadDetail, loadOptions, passText, passingText } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
 import dueToday from './fixtures/state_commission_due_today.json';
@@ -27,7 +27,7 @@ import keptEel from '../make/fixtures/made_kept_eel.json';
 import slotDone from './fixtures/settled/slot_done.json';
 import { endSlot as endTheSlot } from '../../src/counter/time/end';
 import type { PageState, StateStack } from '../../src/shell/stack';
-import { passingOf, repliesOf } from '../../src/counter/talk/place';
+import { repliesOf } from '../../src/counter/talk/place';
 
 const json = (body: unknown, status = 200): Response => new Response(JSON.stringify(body), { status });
 const counterOf = (state: unknown) => counterFrom(state as StateView);
@@ -134,17 +134,16 @@ assert.equal(shopLine((waitCarter as CommandResult).passed), SHOP_LINES.one);
 assert.equal(shopLine((waitLapse as CommandResult).passed), SHOP_LINES.several);
 assert.notEqual(SHOP_LINES.one, SHOP_LINES.several);
 
-// A chapter skip's own shop line goes under the turning pages instead of playing as a reply; a villager's line stays a
-// reply. Shipped content cannot skip yet, so the captured carter wait carries a captured shop line in its `said`.
+// A chapter skip's own shop line is read at the dawn as an ordinary reply, and no line for the count is added beside it.
+// Shipped content cannot skip yet, so the captured carter wait carries a captured shop line in its `said`.
 const shopSaid = (keptEel as CommandResult).said.find((l) => l.speaker.kind === 'shop')!;
 const carterWait = waitCarter as CommandResult;
 const skipped = { ...carterWait, said: [shopSaid], place: { ...carterWait.place, said: [{ line: shopSaid, people: [] }] } };
 const skipStep = await play(counterOf(bryonyState), 'end_slot', {}, async () => json(skipped, 200));
-assert.ok(skipStep.kind === 'moved' && repliesOf(skipStep.place).length === 0 && passingOf(skipStep.place).length === 1);
-assert.equal(shopLine(skipStep.place.passed, passingOf(skipStep.place)), shopSaid.spans.map((s) => s.text).join(''));
+assert.ok(skipStep.kind === 'moved' && repliesOf(skipStep.place).length === 1 && repliesOf(skipStep.place)[0]?.line.id === shopSaid.id);
 // With no days passed, the same shop line is an ordinary reply (the kept eel at the mortar).
 const madeStep = await play(counterOf(bryonyState), 'make', { recipe: 'salt_eel' }, async () => json(keptEel, 200));
-assert.ok(madeStep.kind === 'moved' && repliesOf(madeStep.place).length === 1 && passingOf(madeStep.place).length === 0);
+assert.ok(madeStep.kind === 'moved' && repliesOf(madeStep.place).length === 1);
 
 // What rides along unseen as days pass is listed in the line's own words.
 const step = { id: 'ebba_at_step', speaker: { kind: 'shop', id: null, name: null }, mood: 'worried',
