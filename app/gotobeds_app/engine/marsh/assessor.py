@@ -1,5 +1,5 @@
-"""The Assessor (docs/decisions.md, "The Assessor reads the chalk"; story bible, Story tab, "The law"): Cobb comes on the
-days of the content's `visits_on` event and reads the church door. Everything here is derived from the readings
+"""The Assessor (docs/decisions/marsh.md, "The Assessor reads the chalk"; story bible, Story tab, "The law"): Cobb comes
+on the days of the content's `visits_on` event and reads the church door. Everything here is derived from the readings
 (`hold.readings`), never stored, so replay gives the same answer.
 
 The ladder. Each stuck reading since day one takes him up one step, up to the top stage's `level`, and each reading that

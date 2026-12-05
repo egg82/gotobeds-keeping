@@ -1,6 +1,6 @@
-"""Work hard, write nothing (docs/decisions.md, "The Assessor reads the chalk"): the schedule of a player who takes the
-forbidden work and never writes a name on Ebba's list. `working_aims` is its aim per visit; `paced` spaces its owed
-workings across the weeks so the church door's readings stick in the weeks before one of Cobb's visits
+"""Work hard, write nothing (docs/decisions/marsh.md, "The Assessor reads the chalk"): the schedule of a player who
+takes the forbidden work and never writes a name on Ebba's list. `working_aims` is its aim per visit; `paced` spaces its
+owed workings across the weeks so the church door's readings stick in the weeks before one of Cobb's visits
 (`assessor.py`)."""
 
 import random

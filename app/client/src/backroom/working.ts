@@ -1,8 +1,8 @@
-// A night's working laid over the back room as a page state: it takes the screen alone (docs/decisions.md, "Minigames
-// teach by trying, not by text"). What every working's surface shares lives here: the scaled layer, Escape to leave, a
-// redraw that keeps focus where it was, the one command that commits, and handing the room the server's answer, held
-// first for a walk-through when the working has one, and keeping the pencilled plan in the save's place while it can
-// still change. A working supplies its surface and its plan.
+// A night's working laid over the back room as a page state: it takes the screen alone (docs/decisions/teaching.md,
+// "Minigames teach by trying, not by text"). What every working's surface shares lives here: the scaled layer, Escape
+// to leave, a redraw that keeps focus where it was, the one command that commits, and handing the room the server's
+// answer, held first for a walk-through when the working has one, and keeping the pencilled plan in the save's place
+// while it can still change. A working supplies its surface and its plan.
 import '../threading/threading.css';
 import '../counter/counter.css';
 import '../counter/talk/talk.css';

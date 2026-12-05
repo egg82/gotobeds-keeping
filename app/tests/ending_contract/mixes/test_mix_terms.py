@@ -1,8 +1,8 @@
-"""Every mix reads both its patrons' terms where nothing earlier in the run has (design ruling on #258; docs/decisions.md,
-"Patrons pay on terms"). A job's terms are answered at its patron's next visit (`content/terms/readers.py`), so the only
-terms still unanswered at the ending are a patron's last job's, the one with no visit of theirs after it. For each mix
-and each of its patrons, every kind of term that last job offers is read by a scene keyed on that mix and on the job's
-own result."""
+"""Every mix reads both its patrons' terms where nothing earlier in the run has (design ruling on #258;
+docs/decisions/trade.md, "Patrons pay on terms"). A job's terms are answered at its patron's next visit
+(`content/terms/readers.py`), so the only terms still unanswered at the ending are a patron's last job's, the one with
+no visit of theirs after it. For each mix and each of its patrons, every kind of term that last job offers is read by a
+scene keyed on that mix and on the job's own result."""
 from gotobeds_app.content.when_checks import last_open, placed_days
 from gotobeds_app.engine import Content, Visit
 from tests.ending_contract.shipped_walk import shipped_world

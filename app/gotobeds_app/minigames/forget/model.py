@@ -1,6 +1,6 @@
 """The forgetting case, its guide and the player's pencilled plan, as frozen values. Everything the rules act on is an id
 or a `kind`; `short`, `memory`, `rule` and the guide's lines are display words and nothing matches on them
-(docs/decisions.md, "Behaviour keys on fields, never on words")."""
+(docs/decisions/principles.md, "Behaviour keys on fields, never on words")."""
 from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType

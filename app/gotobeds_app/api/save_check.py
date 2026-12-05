@@ -1,9 +1,10 @@
-"""`python -m gotobeds_app.api.save_check`: the check that runs before a new build takes traffic (docs/engineering.md,
-"The save check"). It does what a read does with each live save, the load and the replay in `save_views` (the
-checkpoint, carried through the upgrade chain, then the commands after it), then builds the summary and the state view,
-and writes nothing: the database session is read-only and `current`, which leaves a snapshot, is never called. It lives
-beside `save_views` because the saves package may not import the api. It never starts from a snapshot: another pod's
-read may have left one under these rules after passing over the checkpoint, and the check judges the checkpoint.
+"""`python -m gotobeds_app.api.save_check`: the check that runs before a new build takes traffic
+(docs/engineering/saves.md, "The save check"). It does what a read does with each live save, the load and the replay in
+`save_views` (the checkpoint, carried through the upgrade chain, then the commands after it), then builds the summary
+and the state view, and writes nothing: the database session is read-only and `current`, which leaves a snapshot, is
+never called. It lives beside `save_views` because the saves package may not import the api. It never starts from a
+snapshot: another pod's read may have left one under these rules after passing over the checkpoint, and the check judges
+the checkpoint.
 
 A save whose checkpoint this build cannot read, or whose commands after it the rules refuse, fails as "fallback" even
 when its whole log replays: a read would re-derive its history under the new rules, which a checkpoint exists to

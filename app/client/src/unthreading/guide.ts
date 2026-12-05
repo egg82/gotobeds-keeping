@@ -1,7 +1,7 @@
 // Which taps the releasing surface lets through. Pencilling a charm off is one tap on it; Undo puts the last one back
 // and Start again all of them. While a guided First runs (the case's `guide`, from the API), only its current step's
-// action acts (docs/decisions.md, "Minigames teach by trying, not by text"); the step a plan is on follows the server's
-// `current_step` (gotobeds_app/minigames/ring/unthread/guide.py).
+// action acts (docs/decisions/teaching.md, "Minigames teach by trying, not by text"); the step a plan is on follows the
+// server's `current_step` (gotobeds_app/minigames/ring/unthread/guide.py).
 import type { UnthreadingView } from '../api';
 import type { Plan, Reading } from './reading';
 

@@ -8,7 +8,8 @@ from .exits import exit_of, handed
 def said_lines(before: engine.State, after: engine.State, command: engine.Command,
                world: engine.World) -> tuple[list[LineView], str | None]:
     """What `_said` gives, then the line showing a visitor go when the command sees one out (`views/exits.py`), so a visit ends
-    on its exit and the door, never on the empty counter (docs/decisions.md, "Every visit ends with the visitor going")."""
+    on its exit and the door, never on the empty counter (docs/decisions/counter.md, "Every visit ends with the visitor
+    going")."""
     said, meets = _said(before, after, command, world)
     leaves = exit_of(before, after, command, world)
     return (said if leaves is None else [*said, line_view(world.content, leaves[0], after, leaves[1])]), meets

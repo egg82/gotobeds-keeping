@@ -1,8 +1,8 @@
-"""Ebba's pace keeps its target (docs/decisions.md, "Ebba comes up the causeway with the forbidden work"): the policies
-that mark `ebba` in `policies.json` are played to the ending's day, and the one that says yes to every patron leaves her
-at the back step, with her line there played (`Figure.at_step`), while one patron's way leaves her partway up the
-causeway, post 6 to post 1, never the back step. A content change that moves either fails here, and `WORKINGS_TO_POST` is retuned. Her post is
-read off the workings, which an ending fixing does not move.
+"""Ebba's pace keeps its target (docs/decisions/marsh.md, "Ebba comes up the causeway with the forbidden work"): the
+policies that mark `ebba` in `policies.json` are played to the ending's day, and the one that says yes to every patron
+leaves her at the back step, with her line there played (`Figure.at_step`), while one patron's way leaves her partway up
+the causeway, post 6 to post 1, never the back step. A content change that moves either fails here, and
+`WORKINGS_TO_POST` is retuned. Her post is read off the workings, which an ending fixing does not move.
 
 The scenes that wait on the back step (`step_scenes`) must come in some run that reaches it, over the seeds the yes
 policy is played with, unless `pace_held.json` holds them under an issue (`scenes/held.py`). A route that names a `scene`

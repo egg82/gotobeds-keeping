@@ -1,5 +1,6 @@
-"""How the shop is being introduced, as the page draws it (docs/decisions.md, "Every mechanic is pointed at once, the
-first time it is needed"): the step now and the bar's controls still greyed, both the engine's (`engine/counter/introduce.py`)."""
+"""How the shop is being introduced, as the page draws it (docs/decisions/teaching.md, "Every mechanic is pointed at
+once, the first time it is needed"): the step now and the bar's controls still greyed, both the engine's
+(`engine/counter/introduce.py`)."""
 
 from pydantic import BaseModel
 

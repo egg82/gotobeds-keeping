@@ -1,8 +1,9 @@
-"""The shop's introductions come in time (docs/decisions.md, "Every mechanic is pointed at once, the first time it is
-needed"): a player with the switch on, who does each step as it comes, makes a want once it can and never waits (so
-every early day is played), plays the first days twice: once deciding the rest as the `diligent` player does (Bryony's
-tea is a commission on the wall from the first morning), once as the `obliging` one (the back room's first night). It fails when a command needs a control or mechanic whose step
-is not yet done (`NEEDS`), and when a state's only ways forward are controls still greyed that no step lights now.
+"""The shop's introductions come in time (docs/decisions/teaching.md, "Every mechanic is pointed at once, the first time
+it is needed"): a player with the switch on, who does each step as it comes, makes a want once it can and never waits
+(so every early day is played), plays the first days twice: once deciding the rest as the `diligent` player does
+(Bryony's tea is a commission on the wall from the first morning), once as the `obliging` one (the back room's first
+night). It fails when a command needs a control or mechanic whose step is not yet done (`NEEDS`), and when a state's
+only ways forward are controls still greyed that no step lights now.
 
 The needs are the commands that use each thing, read from the command and the state before it, never from the step's
 own `when`, so a step whose moment is placed too late goes red here. A step with no need (`None`) is pointed at but never

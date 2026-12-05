@@ -1,7 +1,7 @@
-"""Every scene that waits on an ending comes (docs/decisions.md, "Once an ending is fixed, play is its own scenes"), in
-the nightly simulator's own job (`--endings`). For each beat placed on a played day whose `when` names an ending (its
-colouring, the patron at its door, or a fiction it carries), steered runs are played to the day after the beat's day
-until one brings it. The candidates, in order:
+"""Every scene that waits on an ending comes (docs/decisions/endings.md, "Once an ending is fixed, play is its own
+scenes"), in the nightly simulator's own job (`--endings`). For each beat placed on a played day whose `when` names an
+ending (its colouring, the patron at its door, or a fiction it carries), steered runs are played to the day after the
+beat's day until one brings it. The candidates, in order:
 
 - each route on file (`branches/routes.json`) to an ending the `when` names, a fiction naming each ending that carries it;
 - with nothing ahead of the route's aims, then with the aims of the `when`'s other conditions ahead (`check.together`);

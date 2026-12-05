@@ -15,7 +15,7 @@ await build({
   format: 'esm',
   target: 'es2022',
   minify: true,
-  loader: { '.woff2': 'file' }, // the pixel font stays in git (docs/engineering.md, "Assets"); the bundle's CSS names it
+  loader: { '.woff2': 'file' }, // the pixel font stays in git (docs/engineering/shipping.md, "Assets"); the bundle's CSS names it
   assetNames: '[name]-[hash]',
   banner: { js: '// Built from src/ by build.mjs. Do not edit.' },
 });

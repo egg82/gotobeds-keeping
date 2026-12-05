@@ -1,7 +1,7 @@
-"""Forgetting at the hearth (docs/decisions.md, "What the workings cost, and why each cost bites"): a commission owed a
-forgetting (`Open.forgets`) is done at night by burning the asker's bundle, which takes the whole night and costs the
-shopkeeper one memory of their own for each herb burnt (story bible, Magic rules, rule 2), spent by rule
-(`standing/costs.py`, `memories_at_stake`).
+"""Forgetting at the hearth (docs/decisions/workings.md, "What the workings cost, and why each cost bites"): a
+commission owed a forgetting (`Open.forgets`) is done at night by burning the asker's bundle, which takes the whole
+night and costs the shopkeeper one memory of their own for each herb burnt (story bible, Magic rules, rule 2), spent by
+rule (`standing/costs.py`, `memories_at_stake`).
 
 `Burn(visit, light, wet, cut)`: refusals, in order: `no_forgetting` (no commission for `visit` is owed a forgetting),
 then as `Thread` is refused before the ring is read (`not_night`, `slot_closed`, `not_enough_hours`),

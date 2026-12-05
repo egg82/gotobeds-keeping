@@ -9,7 +9,7 @@ COPY client/src ./src
 COPY client/generated ./generated
 RUN node build.mjs /built
 
-# One image for every workload (docs/engineering.md, "Shape: API first, one image, pods split by what scales"). It has
+# One image for every workload (docs/engineering/shipping.md, "Shape: API first, one image, pods split by what scales"). It has
 # no CMD: each Deployment, init container or job names its own `python -m gotobeds_app.<command>`.
 FROM docker.io/library/python:3.12-slim
 

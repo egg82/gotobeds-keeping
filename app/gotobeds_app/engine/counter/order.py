@@ -1,5 +1,5 @@
-"""The order beats come to the counter in (docs/systems.md, "Day and slots"; docs/decisions.md, "Every played day is
-worth playing"): the beats a played day places in each slot come to the counter one at a time, in data order.
+"""The order beats come to the counter in (docs/systems.md, "Day and slots"; docs/decisions/days.md, "Every played day
+is worth playing"): the beats a played day places in each slot come to the counter one at a time, in data order.
 
 The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day, followed by the
 ordinary customers its `customers` brings (`customers.py`); a day that is not played has no beats in any slot. A morning the shopkeeper sleeps through (`State.asleep`) has none: its beats come
@@ -9,12 +9,12 @@ that does not is passed over, records nothing, and may come later in the slot if
 the counter is empty. A slot the calendar
 closes keeps its beats: they come to the counter as in any slot, but nothing there may spend hours.
 
-A beat at the counter stays there until it goes (docs/decisions.md, "A beat at the counter stays until it goes"). When
-a command that lets nothing go makes a beat passed over earlier in the slot come while another is at the counter, the
-one at the counter stays, and the beats the command made come follow it, ahead of the slot's beats still to come:
-`State.next_up` holds them, in that order, and comes first. A beat goes behind the player with everything ahead of it in
-that order, so the ones passed over that still do not come stay behind; the ones the command that let it go brought
-(a hand-over that ends the scene waiting for it, `hand_over.py`, can do both) come next, through `next_up`."""
+A beat at the counter stays there until it goes (docs/decisions/counter.md, "A beat at the counter stays until it
+goes"). When a command that lets nothing go makes a beat passed over earlier in the slot come while another is at the
+counter, the one at the counter stays, and the beats the command made come follow it, ahead of the slot's beats still to
+come: `State.next_up` holds them, in that order, and comes first. A beat goes behind the player with everything ahead of
+it in that order, so the ones passed over that still do not come stay behind; the ones the command that let it go
+brought (a hand-over that ends the scene waiting for it, `hand_over.py`, can do both) come next, through `next_up`."""
 
 from dataclasses import replace
 

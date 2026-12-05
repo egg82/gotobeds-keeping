@@ -1,5 +1,5 @@
-"""An empty slot is never offered (docs/decisions.md, "Every played day is worth playing"): wherever ending a slot or a
-wait lands, there is something in it, read from what the engine offers the page, unless content has run out or a
+"""An empty slot is never offered (docs/decisions/days.md, "Every played day is worth playing"): wherever ending a slot
+or a wait lands, there is something in it, read from what the engine offers the page, unless content has run out or a
 morning has work open before an ending is fixed (a wait stays the player's choice). A sourcing counts while work is open, on a played day or
 when it comes with a calendar event; the herb bed alone never makes a day the story does not fill worth stopping at."""
 

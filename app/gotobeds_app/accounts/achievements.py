@@ -1,9 +1,9 @@
-"""Achievements (docs/systems.md): what an account has earned, across all its saves and playthroughs (docs/decisions.md,
-"Achievements belong to the account, not the save"). The engine says which a save has earned (`engine.earned`); the API
-records them here after each command, and an account keeps each for good: deleting a save leaves them, a join gives
-the joined account the joining one's, and an account holding any is never pruned (`db/accounts.py`). PgAchievements is
-on Postgres; NullAchievements answers when the app has no database. Callers hold `Achievements`, never an
-implementation."""
+"""Achievements (docs/systems.md): what an account has earned, across all its saves and playthroughs
+(docs/decisions/account.md, "Achievements belong to the account, not the save"). The engine says which a save has earned
+(`engine.earned`); the API records them here after each command, and an account keeps each for good: deleting a save
+leaves them, a join gives the joined account the joining one's, and an account holding any is never pruned
+(`db/accounts.py`). PgAchievements is on Postgres; NullAchievements answers when the app has no database. Callers hold
+`Achievements`, never an implementation."""
 
 import logging
 from collections.abc import Sequence

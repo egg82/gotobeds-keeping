@@ -6,9 +6,9 @@ treats it. Those are exactly the plans `commit` reports as `cured`; `winners` li
 remedies (a case that passes `check_case` has a single standing condition, so that is the whole order).
 
 `check_case` measures four things, each against a named constant (tuning numbers, set here and nowhere else), and
-returns every failure, not just the first, in the order listed. The reason is docs/decisions.md, "Minigames teach by
-trying, not by text": a case is a puzzle with one true condition and a few good remedies, which reading the table
-finds and guessing does not, and which are a real choice.
+returns every failure, not just the first, in the order listed. The reason is docs/decisions/teaching.md, "Minigames
+teach by trying, not by text": a case is a puzzle with one true condition and a few good remedies, which reading the
+table finds and guessing does not, and which are a real choice.
 
 1. One true condition: the truth leaves exactly one condition standing. Failures: `no_condition` (none stands; a
    case with no winner also fails `no_winner`) and `many_conditions` (more than one stands; `Verdict.standing` lists

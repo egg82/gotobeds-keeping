@@ -1,6 +1,6 @@
-"""What each showing at the counter reads (docs/decisions.md, "A line plays once per showing"; "Lines carry the scene in
-full sentences, and every name is introduced"). A showing is a beat at the counter, from when it arrives until the
-counter moves to another. No line id is shown twice in one day, unless the scene carrying it is `repeatable`, and a
+"""What each showing at the counter reads (docs/decisions/counter.md, "A line plays once per showing"; "Lines carry the
+scene in full sentences, and every name is introduced"). A showing is a beat at the counter, from when it arrives until
+the counter moves to another. No line id is shown twice in one day, unless the scene carrying it is `repeatable`, and a
 villager's arrival lines play once in a game, whatever day it comes round to. A
 showing that is someone's first meeting opens on their arrival, with a line in their own voice, before the beat's own
 lines: never on the beat's ask alone."""

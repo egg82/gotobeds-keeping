@@ -1,7 +1,7 @@
-"""Every term a job offers has a reader (docs/decisions.md, "Patrons pay on terms": a choice nothing reacts to doesn't
-ship). A reader of a kind is a scene with a `when` on that patron's last terms naming the kind, placed after the job is
-settled (its played day plus `due_in_days`) and no later than the day of the patron's next job offering terms, so the
-last terms it reads are this job's. A patron's last terms are the last job that paid, so after the patron's first
+"""Every term a job offers has a reader (docs/decisions/trade.md, "Patrons pay on terms": a choice nothing reacts to
+doesn't ship). A reader of a kind is a scene with a `when` on that patron's last terms naming the kind, placed after the
+job is settled (its played day plus `due_in_days`) and no later than the day of the patron's next job offering terms, so
+the last terms it reads are this job's. A patron's last terms are the last job that paid, so after the patron's first
 terms job the reader's `when` must also name the job's own beat; else it would answer an earlier job's terms when this
 one lapsed. A job with no visit of its patron placed after it is the patron's last, and the endings read its terms."""
 

@@ -1,4 +1,4 @@
-"""How long real play takes, per kind of beat, from when each command was committed (docs/engineering.md, "Play time").
+"""How long real play takes, per kind of beat, from when each command was committed (docs/engineering/simulator.md, "Play time").
 
     cd app && PYTHONPATH=. python ../tools/play_minutes.py --database "$DATABASE_URL" [--save ID ...]
 
@@ -13,7 +13,7 @@ A Next carries no payload, so whether it saw a scene, let a visit go or closed a
 a log this checkout's content refuses leaves its later Nexts as `next_unreplayed`, which no constant prices.
 
 This tool reads a save's whole log, so it reads in full only saves whose log replays under the current rules. A save
-played across a rules change is carried by its checkpoint, not its log (docs/decisions.md, "The game is deterministic;
+played across a rules change is carried by its checkpoint, not its log (docs/decisions/days.md, "The game is deterministic;
 chance decides flavour only"), and its log may stop replaying partway."""
 
 import argparse

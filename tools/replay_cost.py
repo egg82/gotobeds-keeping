@@ -1,4 +1,4 @@
-"""How long one HTTP command takes against a save whose log is late-game length (docs/engineering.md, "Replay cost").
+"""How long one HTTP command takes against a save whose log is late-game length (docs/engineering/saves.md, "Replay cost").
 
 Each simulator run's log is stored in the database as a real save is, through `PgSaves.append`, cut at the first
 command played on each target day; the command played there next (a Next, a make, a night working) is then sent to the

@@ -1,6 +1,6 @@
 """The stored form's FORMAT and its upgrade chain: a checkpoint written at an older FORMAT is carried forward one step at
-a time, on its JSON, before `state_from_wire` reads it (docs/decisions.md, "The game is deterministic; chance decides
-flavour only").
+a time, on its JSON, before `state_from_wire` reads it (docs/decisions/days.md, "The game is deterministic; chance
+decides flavour only").
 
 When a change moves the state's stored form (a field added, removed, renamed or retyped on `State` or anything it
 holds), FORMAT goes up by one and UPGRADES gains the step from the old number. A change that removes a content id a

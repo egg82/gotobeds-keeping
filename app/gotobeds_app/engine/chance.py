@@ -1,6 +1,6 @@
-"""Chance, for flavour only: which villager comes in and what they say, never supply or outcomes (docs/decisions.md,
-"The game is deterministic; chance decides flavour only"). One source per save, its seed, split into named streams
-that never disturb each other.
+"""Chance, for flavour only: which villager comes in and what they say, never supply or outcomes
+(docs/decisions/days.md, "The game is deterministic; chance decides flavour only"). One source per save, its seed, split
+into named streams that never disturb each other.
 
 Each stream is a shuffle bag: its draws, taken in consecutive blocks of `len(items)`, hold every item exactly once per
 block, so nothing repeats before everything has come up. A draw is a pure function of the seed, the stream's name, how

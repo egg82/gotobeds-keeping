@@ -1,6 +1,6 @@
-"""The wait the settled counter offers (docs/decisions.md, "A slot with nothing more in it closes on a vignette"):
-something on the ledger is blocked on an arrival, so waiting for that arrival is a real choice. It is one of the
-calendar's own waits (`end_slot.waitable`), so what it shows is what `WaitFor` does.
+"""The wait the settled counter offers (docs/decisions/days.md, "A slot with nothing more in it closes on a vignette,
+and the odd one is off"): something on the ledger is blocked on an arrival, so waiting for that arrival is a real
+choice. It is one of the calendar's own waits (`end_slot.waitable`), so what it shows is what `WaitFor` does.
 
 `blocked_wait(state, world)`: None while someone is at the counter or once an ending is fixed. Otherwise the event the
 rules let the player wait for now (`preview_wait` accepts it) that arrives first, among those whose goods unblock a
