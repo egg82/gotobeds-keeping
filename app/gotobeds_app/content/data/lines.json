@@ -1866,7 +1866,7 @@
   {"id": "hob_hands_chapped_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
     {"text": "The skin's split across the knuckles", "points_at": [{"kind": "feature", "id": "split"}]},
     {"text": ", mind, but "},
-    {"text": "it isn't hot or red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "they're as cold as the rest of me, and as white as the milk", "points_at": [{"kind": "feature", "id": "hot"}]},
     {"text": "."}
   ]},
   {"id": "hob_hands_chapped_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Josiah the carter says the road upriver is all ruts again. He'll have the cart in a ditch one of these days."},
@@ -1911,8 +1911,8 @@
   {"id": "hob_hands_festered_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
     {"text": "The skin's split", "points_at": [{"kind": "feature", "id": "split"}]},
     {"text": " where the nail went in, and "},
-    {"text": "it's gone hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
-    {"text": " all round it."}
+    {"text": "the back of my hand has gone the colour of a cock's comb. It's warmer than milk straight from the cow", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "."}
   ]},
   {"id": "hob_hands_festered_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Amos Rook, the sexton, was up on the church roof this morning, looking at the slates. I told him he'll break his neck."},
   {"id": "hob_hands_festered_real", "speaker": "hob", "mood": "sheepish", "source": "draft", "text": "A poultice, then. I'll keep it on, I promise."},
@@ -1954,8 +1954,8 @@
     {"text": "?"}
   ]},
   {"id": "ivy_hands_chilblains_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "They're hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
-    {"text": " and they itch something terrible, but "},
+    {"text": "They've swelled up the colour of radishes, and they're as warm as a loaf just out of the oven", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": ". They itch something terrible, but "},
     {"text": "the skin hasn't split", "points_at": [{"kind": "feature", "id": "split"}]},
     {"text": "."}
   ]},
@@ -1986,8 +1986,8 @@
   {"id": "amos_hands_chilblains_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
     {"text": "They burn and they've gone red", "points_at": [{"kind": "feature", "id": "hot"}]},
     {"text": ", but "},
-    {"text": "the skin's whole", "points_at": [{"kind": "feature", "id": "split"}]},
-    {"text": ". I looked."}
+    {"text": "I looked them over under the vestry lamp, and there isn't a crack or a scab on them anywhere", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": "."}
   ]},
   {"id": "amos_hands_chilblains_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I've been asked to dig a new drain along the churchyard wall, at my age."},
   {"id": "amos_hands_chilblains_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "That's the poultice I asked for. Thank you."},
@@ -2030,9 +2030,9 @@
   ]},
   {"id": "wilf_hands_festered_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It's split right open", "points_at": [{"kind": "feature", "id": "split"}]},
-    {"text": " across my palm, and "},
-    {"text": "it's gone all hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
-    {"text": " round the cut."}
+    {"text": " across my palm, and round the cut "},
+    {"text": "it's swelled up all shiny, like a beetroot. It's so warm I keep pressing it on my eel pail to cool it down", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "."}
   ]},
   {"id": "wilf_hands_festered_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Josiah the carter let me ride on his cart as far as the bridge. He says next time I can hold the reins."},
   {"id": "wilf_hands_festered_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "That's the poultice Mum said. I'll keep it on, honest."},
@@ -2121,8 +2121,8 @@
   {"id": "ivy_hands_festered_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [
     {"text": "The cut has split open again", "points_at": [{"kind": "feature", "id": "split"}]},
     {"text": ", and "},
-    {"text": "it's gone hot and red", "points_at": [{"kind": "feature", "id": "hot"}]},
-    {"text": " all round it."}
+    {"text": "the whole thumb has gone the colour of a rosehip. I can feel the warmth of it through the rag", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": "."}
   ]},
   {"id": "ivy_hands_festered_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Amos Rook, the sexton, asked me to help with the church flowers on Sunday. I said I would, if my hand is better."},
   {"id": "ivy_hands_festered_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "Thank you. A yarrow poultice is what I came for. I'll change it morning and night."},
@@ -2159,15 +2159,15 @@
   {"id": "amos_cough_feverish_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Coltsfoot? It's more than a tickle, but very well."},
   {"id": "amos_cough_feverish_misses", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Horehound? I've a fever with it, but very well."},
   {"id": "amos_hands_chapped_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
-    {"text": "The spade has split my hands. I thought "},
+    {"text": "The spade has been hard on my hands. I thought "},
     {"text": "comfrey ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
     {"text": " would do."}
   ]},
   {"id": "amos_hands_chapped_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "The skin's split across both palms", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": "There are seven cracks across my palms, I counted, and they bleed when I close my hand on the spade", "points_at": [{"kind": "feature", "id": "split"}]},
     {"text": ", but "},
-    {"text": "it isn't hot or red", "points_at": [{"kind": "feature", "id": "hot"}]},
-    {"text": ". It's only sore."}
+    {"text": "they aren't hot or red", "points_at": [{"kind": "feature", "id": "hot"}]},
+    {"text": ". They're only sore."}
   ]},
   {"id": "amos_hands_chapped_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Someone has been cutting reed along the churchyard ditch without asking. I'll find out who."},
   {"id": "amos_hands_chapped_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "A poultice? There's nothing to draw out, but very well."},
@@ -2224,8 +2224,8 @@
     {"text": " for it, if you'd be so good."}
   ]},
   {"id": "amos_hands_festered_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "A splinter went in, and the skin's split", "points_at": [{"kind": "feature", "id": "split"}]},
-    {"text": " where it went. Now "},
+    {"text": "A splinter went in, and the place has opened up so wide that I can see the end of the splinter inside", "points_at": [{"kind": "feature", "id": "split"}]},
+    {"text": ". Now "},
     {"text": "it's gone hot and red all round", "points_at": [{"kind": "feature", "id": "hot"}]},
     {"text": "."}
   ]},
@@ -2401,7 +2401,7 @@
   {"id": "wilf_ache_sprain_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "So I have to keep still with a cold compress on it? All day? All right, I'll try, honest."},
   {"id": "hob_cough_chesty_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I can still carry two pails up from the paddock and whistle while I do it", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": "."}]},
   {"id": "hob_stomach_indigestion_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It all stays down", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". It sits in me like a stone."}]},
-  {"id": "hob_hands_festered_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "There's pus in it", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": " this morning, mind. I had to wipe it before I came in."}]},
+  {"id": "hob_hands_festered_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "This morning the rag was stuck fast to it with thick green-yellow stuff", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ", mind. I had to soak it off in a pail of warm water."}]},
   {"id": "hob_cough_dry_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I walked the cows up the lane this morning and never once had to stop and puff", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ", though."}]},
   {"id": "hob_stomach_chill_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I've not had to run for the bucket once, though", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", for all it churns."}]},
   {"id": "hob_ache_rheumatism_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "That knee's come up like this three years running now", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": "."}]},
@@ -2411,19 +2411,19 @@
   {"id": "ivy_stomach_chill_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I've kept my supper down every night, at least", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". The pain sits low, under my apron."}]},
   {"id": "ivy_stomach_bad_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Everything came back up this morning", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", before I'd even had my tea."}]},
   {"id": "ivy_cough_dry_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I sang every verse on Sunday and never had to stop partway through a line", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". It's only the cough that keeps on."}]},
-  {"id": "ivy_hands_festered_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "There's pus in it now", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ". I could see it when I took the rag off."}]},
+  {"id": "ivy_hands_festered_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Since yesterday a yellow head has come up in the middle of it, like a blister gone cloudy", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": "."}]},
   {"id": "ivy_stomach_indigestion_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't had to fetch the basin, at least", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". It just sits heavy, high up."}]},
   {"id": "ivy_ache_rheumatism_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Ebba made me up willow-bark tea for my hands the last time they came on like this", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". My mother's hands went the same way."}]},
   {"id": "ivy_ache_sprain_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "There wasn't a thing wrong with it until I turned it on that step", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": "."}]},
   {"id": "amos_cough_chesty_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I rang the bell right through Saturday's wedding and never had to stop for air.", "points_at": [{"kind": "feature", "id": "breathless"}]}]},
   {"id": "amos_stomach_indigestion_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "Not a mouthful has come back up", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". I'd have said so first."}]},
   {"id": "amos_cough_feverish_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I had to sit down halfway up the tower stair this morning and gulp for air", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": " before I could go on. I've never had to do that."}]},
-  {"id": "amos_hands_chapped_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "There's no pus in them", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ", either. I washed them at the pump and had a good look."}]},
-  {"id": "amos_hands_festered_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "There's pus in it now", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ", too. I pressed it last night, which I shouldn't have."}]},
+  {"id": "amos_hands_chapped_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I washed them at the pump and pressed along every crack, and nothing came out but a little clean blood", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": "."}]},
+  {"id": "amos_hands_festered_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I pressed it last night, which I shouldn't have, and something thick and yellow came out of it. The smell was foul", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": "."}]},
   {"id": "amos_ache_rheumatism_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "This is the seventh year it has come back", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". I keep count."}]},
   {"id": "amos_ache_stiff_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I couldn't have told you I had shoulders until this year", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". Now I know about them every time I lift a spade."}]},
   {"id": "amos_ache_sprain_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I've rung that bell for forty years, and that wrist never once complained until Sunday", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": "."}]},
-  {"id": "wilf_hands_festered_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "There's pus coming out of it", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ". It's yellow."}]},
+  {"id": "wilf_hands_festered_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It's got a white top on it like a pimple, and when I squeezed it, yellow gloop came out and it stank worse than the mud in the lode", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": "."}]},
   {"id": "wilf_stomach_bad_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "The pie came up in the reeds on the way home, and then my breakfast did too", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": "."}]},
   {"id": "wilf_cough_dry_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I ran all the way here from my trap, and I'm not even panting", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": "."}]},
   {"id": "wilf_cough_chesty_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I can still stay under the water in the lode longer than anybody", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ". I counted to sixty yesterday."}]},
@@ -2433,7 +2433,7 @@
   {"id": "wilf_ache_sprain_grown", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I've jumped off the landing stage a hundred times and it never hurt once", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": ". It was my best ankle."}]},
   {"id": "hob_cough_chesty_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I'm asleep as soon as my head's down, and I don't stir till the cows want milking", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": "."}]},
   {"id": "hob_stomach_indigestion_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "When it comes, it's one dull ache, and it never lets up till it goes", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": "."}]},
-  {"id": "hob_hands_festered_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". It throbs."}]},
+  {"id": "hob_hands_festered_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It throbs. I've a heifer with the mange who rubs herself raw on the fence, and I've had no call to do the same", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": "."}]},
   {"id": "hob_cough_dry_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I was up in the kitchen till it got light again, coughing, and I never closed my eyes", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": "."}]},
   {"id": "hob_stomach_chill_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "Every so often it grips so hard it doubles me up over the churn", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": "."}]},
   {"id": "hob_ache_rheumatism_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "By the time I've walked the cows in, it's aching twice as bad as when I set out", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": "."}]},
@@ -2443,19 +2443,19 @@
   {"id": "ivy_stomach_chill_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It comes over me in waves", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". I had to hold on to the table this morning until one passed."}]},
   {"id": "ivy_stomach_bad_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Nothing knots up or twists inside me", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". My stomach just turns over and over."}]},
   {"id": "ivy_cough_dry_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I lie there coughing till they lock up at the Bells, and long after", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": "."}]},
-  {"id": "ivy_hands_festered_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". It aches right up to my wrist."}]},
+  {"id": "ivy_hands_festered_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It aches right up to my wrist. I've done the landlady's mending with it all week without once putting the needle down to rub round the rag", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": "."}]},
   {"id": "ivy_stomach_indigestion_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It never catches sharp and eases off, either", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It's one slow burn."}]},
   {"id": "ivy_ache_rheumatism_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Kneading the bread makes them ache all the more", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". When I've done, I can hardly hold the bowl."}]},
   {"id": "ivy_ache_sprain_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "The longer I'm on it, the more it hurts", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". At the end of the day it's something terrible."}]},
   {"id": "amos_cough_chesty_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I sleep from lamp-out to cockcrow without stirring", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": "."}]},
   {"id": "amos_stomach_indigestion_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "Once it starts, it holds steady until it's done", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It's a burning under the ribs, nothing more."}]},
   {"id": "amos_cough_feverish_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I sleep sound through it all the same", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": ". On Tuesday the rain came through the vestry roof, and I never heard it."}]},
-  {"id": "amos_hands_chapped_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "They don't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". They smart, which is a different thing."}]},
-  {"id": "amos_hands_festered_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". It throbs in time with the church clock."}]},
+  {"id": "amos_hands_chapped_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "They sting when the wind gets into the cracks. I dug a grave on Thursday, start to finish, and never once put the spade down to scratch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": "."}]},
+  {"id": "amos_hands_festered_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "It throbs with every beat of my heart. It's a deep ache, "}, {"text": "nothing like the prickle my chilblains gave me last winter", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": "."}]},
   {"id": "amos_ache_rheumatism_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "It hurts more after a morning's digging than it did at breakfast", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": ". I had to dig Tuesday's grave standing up."}]},
   {"id": "amos_ache_stiff_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "They're like boards when I've sat too long in the vestry, but by the time I've swept the nave I hardly feel them", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": "."}]},
   {"id": "amos_ache_sprain_grown_more", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I tried the bell again on Wednesday, and each pull hurt more than the last", "points_at": [{"kind": "feature", "id": "eases_moving"}]}, {"text": "."}]},
-  {"id": "wilf_hands_festered_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't itch", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": ". It just stings when I get it wet."}]},
+  {"id": "wilf_hands_festered_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It only stings when I get it wet, and I'm in and out of the lode all day. I haven't scratched it once, not even when I'm bored", "points_at": [{"kind": "feature", "id": "itches"}]}, {"text": "."}]},
   {"id": "wilf_stomach_bad_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It doesn't squeeze or twist, though", "points_at": [{"kind": "feature", "id": "cramps"}]}, {"text": ". It just feels full and horrible all the time."}]},
   {"id": "wilf_cough_dry_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I lay there coughing and heard every owl on the marsh, and I kept the whole house up", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": "."}]},
   {"id": "wilf_cough_chesty_grown_more", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "Mum says I cough in my sleep and never even know it", "points_at": [{"kind": "feature", "id": "wakeful"}]}, {"text": "."}]},
