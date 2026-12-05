@@ -24,8 +24,8 @@ logs its class name only: a save carries text a player typed.
 ## Checkpoints
 
 A save's checkpoint is the state its last command gave, stored at the engine's `FORMAT`
-(`app/gotobeds_app/engine/stored/upgrades.py`) and read by every later build (`decisions.md`, "The game is
-deterministic"). The gates in `app/tests/checkpoint_contract/` keep every stored format readable, from no player data,
+(`app/gotobeds_app/engine/stored/upgrades.py`) and read by every later build (`docs/decisions/days.md`, "The game is
+deterministic; chance decides flavour only"). The gates in `app/tests/checkpoint_contract/` keep every stored format readable, from no player data,
 each with a planted control:
 
 - **Stored form:** a hash of `State`'s stored form must be the one recorded for `FORMAT` (`test_schema.py`). A change to
@@ -46,7 +46,7 @@ each with a planted control:
 ## Replay cost
 
 Every request rebuilds the save's state by replay, from its checkpoint, or the snapshot a replaying read left, over
-the commands after it (`decisions.md`, "The game is deterministic"). How long one command takes against a late-game save is measured by `tools/replay_cost.py`: it
+the commands after it (`docs/decisions/days.md`, "The game is deterministic; chance decides flavour only"). How long one command takes against a late-game save is measured by `tools/replay_cost.py`: it
 stores each simulator log as a real save, cut at the first command on days 30, 150, 284 and 417, and sends the next
 Next, make or night working over HTTP, with no snapshot (the whole log replayed, as a read now does only when it
 cannot use the checkpoint) and with one. The bound is 100 ms, past which a response stops feeling instant.
@@ -138,7 +138,7 @@ figures, all measured 2026-12-03:
 
 Change the cap only by redoing this arithmetic, never by feel.
 
-The cap bounds one save, and nothing prunes saves (`decisions.md`, "The account is the browser"), so without a limit
+The cap bounds one save, and nothing prunes saves (`docs/decisions/account.md`, "The account is the browser"), so without a limit
 on commands one client could store rows as fast as the server takes them: about 241 a second from one client to one
 process on the desktop, which fills the 5 GiB Postgres volume (the cluster repo's
 `postgres-ha/pg-cluster.yaml`<!--external-->) in two to eight days. A client may send `COMMANDS_PER_CLIENT`
@@ -164,7 +164,7 @@ The limit moves with play: a change that makes a whole game take many more comma
 ## Tracing a playthrough
 
 `python -m gotobeds_app.trace <save>` prints one save's playthrough as a timeline, one line per entry: its committed
-commands from the database `DATABASE_URL` names, and its page reports (`decisions.md`, "A playthrough is traced by
+commands from the database `DATABASE_URL` names, and its page reports (`docs/decisions/account.md`, "A playthrough is traced by
 ids") from the Loki `GOTOBEDS_LOKI_URL` names, merged in time order. A `dwell` report is sent when its line is
 replaced, so it is stamped with the moment the line left the screen, and `seconds` says how long it was there, not whether anyone was looking. Deleting
 a save deletes its commands, after which the reader answers "no such save"; the page reports stay in Loki. `--follow` keeps polling every few seconds and

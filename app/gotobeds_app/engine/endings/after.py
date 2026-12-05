@@ -1,6 +1,6 @@
-"""Play once an ending is fixed on `State.ending` (docs/decisions.md, "Once an ending is fixed, play is its own scenes"):
-that ending's own scenes, what they write (`scene_step`), and the days passing to reach them. Nothing else changes the
-save: `apply` accepts only the
+"""Play once an ending is fixed on `State.ending` (docs/decisions/endings.md, "Once an ending is fixed, play is its own
+scenes"): that ending's own scenes, what they write (`scene_step`), and the days passing to reach them. Nothing else
+changes the save: `apply` accepts only the
 commands of `STILL` (`refusal`), every listing of work, making, sourcing or sitting offers nothing (`frozen`), and a dawn
 lapses no commission, gives no ring way and brings no sourcing (`passing/dawn.py`), so the ledger and the wall stand as
 they stood when the ending was fixed.

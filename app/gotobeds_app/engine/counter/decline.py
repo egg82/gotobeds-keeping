@@ -1,5 +1,5 @@
 """Turning an offer down (the design doc, "Commissions": declining is always allowed and costs a small, named echo;
-docs/decisions.md, "Declining is a verb on every offer").
+docs/decisions/counter.md, "Declining is a verb on every offer").
 
 An offer is a visit that asks for work (`Visit.is_offer`): a diagnosis visit with a `due_in_days`, or an ask visit.
 `is_offer(world, beat)` says whether a beat is one.

@@ -1,7 +1,7 @@
-"""The water mark (`engine/marsh/hold.py`; docs/decisions.md, "Workings stick the water mark, week by week"): a reading
-is stuck when the week before it held more workings than releasings, shows the number before when stuck and moves by
-its month's step otherwise, and nothing carries from one week to the next. Expected numbers are worked by hand from
-`build.py`'s calendar."""
+"""The water mark (`engine/marsh/hold.py`; docs/decisions/marsh.md, "Workings stick the water mark, week by week"): a
+reading is stuck when the week before it held more workings than releasings, shows the number before when stuck and
+moves by its month's step otherwise, and nothing carries from one week to the next. Expected numbers are worked by hand
+from `build.py`'s calendar."""
 from dataclasses import replace
 
 import pytest

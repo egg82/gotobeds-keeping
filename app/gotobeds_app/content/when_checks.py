@@ -1,8 +1,8 @@
 """The checks on a beat's `when`, on a beat's state, a patron's trust, last terms or way, a ring, the marsh's hold or a villager's asking, each
 condition of a `when` checked alone, on the `when` each Saltcote child stands by, and on every offer having its echo
-(docs/decisions.md, "Declining is a verb on every offer": a beat whose `when` is the offer standing `"declined"` and
-nothing else, placed after the last day it can still be turned down, so it always comes once it has been; an offer with
-no played day after that day leaves its decline to the endings) (the reasons and their `where` paths:
+(docs/decisions/counter.md, "Declining is a verb on every offer": a beat whose `when` is the offer standing `"declined"`
+and nothing else, placed after the last day it can still be turned down, so it always comes once it has been; an offer
+with no played day after that day leaves its decline to the endings) (the reasons and their `where` paths:
 `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping

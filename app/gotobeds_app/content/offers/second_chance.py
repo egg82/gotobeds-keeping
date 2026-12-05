@@ -1,8 +1,8 @@
-"""The checks on a visit that offers another again (`Visit.second_chance_of`; docs/decisions.md, "A teaching missed is offered
-again"): the second is an ask visit; the first is an ask or diagnosis visit of the same villager that is not itself a
-second chance. The second comes after the first's last open day, is unannounced (its own standing changes how its `when`
-reads the first, so the calendar could not keep a day it showed), and waits on the first in the states of a miss and no
-others, so it never comes once the first was served or turned down."""
+"""The checks on a visit that offers another again (`Visit.second_chance_of`; docs/decisions/trust.md, "Every way and
+ending has two routes"): the second is an ask visit; the first is an ask or diagnosis visit of the same villager that is
+not itself a second chance. The second comes after the first's last open day, is unannounced (its own standing changes
+how its `when` reads the first, so the calendar could not keep a day it showed), and waits on the first in the states of
+a miss and no others, so it never comes once the first was served or turned down."""
 
 from collections.abc import Iterator
 

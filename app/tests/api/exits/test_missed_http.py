@@ -1,5 +1,6 @@
 """A wrong serve of an ordinary customer leaves with the regular's `missed` exit, a right one with the served exit
-(docs/decisions.md, "The front room's ordinary customers"). The reply's `meets` field picks it, over the real API."""
+(docs/decisions/counter.md, "The front room's ordinary customers"). The reply's `meets` field picks it, over the real
+API."""
 from functools import cache
 from itertools import count
 from typing import Any

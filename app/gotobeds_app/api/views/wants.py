@@ -1,6 +1,6 @@
-"""The wants on the ledger as the play routes show them (`engine/counter/wants.py`; docs/decisions.md, "A slot with
-nothing more in it closes on a vignette"): each with its lines in the shop's voice and the arrival it waits on until its
-goods have come."""
+"""The wants on the ledger as the play routes show them (`engine/counter/wants.py`; docs/decisions/days.md, "A slot with
+nothing more in it closes on a vignette, and the odd one is off"): each with its lines in the shop's voice and the
+arrival it waits on until its goods have come."""
 
 from typing import Literal
 

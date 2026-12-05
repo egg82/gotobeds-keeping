@@ -99,7 +99,7 @@ over from where the player left off and history already played is never worked o
 and only forward: never over one at a later position or a newer format. A checkpoint stored
 at an older format is carried to this build's by `UPGRADES` (`app/gotobeds_app/engine/stored/upgrades.py`), small pure
 steps on its JSON before it is decoded. A change to the stored form, or one that removes a content id a state can hold,
-raises `FORMAT` and adds a step, and CI fails until it does (docs/engineering.md, "Checkpoints"). A save left mid-slot
+raises `FORMAT` and adds a step, and CI fails until it does (docs/engineering/saves.md, "Checkpoints"). A save left mid-slot
 may show a different customer after a rules change, since the slot's beats are worked out again when it is read; that
 is accepted, and the page's stale-place fallback covers what is drawn.
 
@@ -112,15 +112,15 @@ a database error leaves it unwritten.
 
 A checkpoint this build cannot read, or one whose later commands the rules refuse, is passed over for the whole log
 replayed from the seed. That is the last resort: the read logs it, and a log the rules refuse from the seed answers 503
-`save_refused`. The save check holds back a build that would need it for any live save (docs/engineering.md, "The save
+`save_refused`. The save check holds back a build that would need it for any live save (docs/engineering/saves.md, "The save
 check"). Whole-log loads take turns in each process, at most half its pooled connections at once, so they never take
 the connections other players' requests need; one that waits past the pool's checkout budget answers 503 and the page
-retries (docs/engineering.md, "Replay cost").
+retries (docs/engineering/saves.md, "Replay cost").
 
 A load reads only the commands after where it starts, so a log's length costs a request nothing. The whole-log replay
 still grows with the log, so each log has a cap, `MAX_COMMANDS` (`app/gotobeds_app/saves/interface.py`), set above the
 most commands a year's open hours allow and far below where a whole-log replay runs the pod out of memory (the
-arithmetic: docs/engineering.md, "Replay cost"). A command that would pass it is refused, 422 `log_full`, the shape every
+arithmetic: docs/engineering/saves.md, "Replay cost"). A command that would pass it is refused, 422 `log_full`, the shape every
 refused command has, and nothing is written.
 
 - **Rejected:** compacting or truncating a long log to make room. The log is the save's history and what the last

@@ -1,5 +1,5 @@
-"""Staying up (docs/decisions.md, "What the workings cost, and why each cost bites"): a night without sleep buys another
-night's hours, paid by tomorrow's morning, slept through as a releasing's is (`State.slept`; `release.py`).
+"""Staying up (docs/decisions/workings.md, "What the workings cost, and why each cost bites"): a night without sleep
+buys another night's hours, paid by tomorrow's morning, slept through as a releasing's is (`State.slept`; `release.py`).
 
 `StayUp()`: refusals, in order: `not_night`, `slot_closed` (the night is shut), `already_asleep` (tomorrow's morning is
 already slept through: one stay-up a night, and none after a releasing, nor a releasing after a stay-up). Otherwise the night gains `NIGHT_WORK_HOURS`

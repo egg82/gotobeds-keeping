@@ -1,5 +1,5 @@
-"""The Assessor as content (docs/decisions.md, "The Assessor reads the chalk"): the calendar event he comes on, his
-stages, each a Type Object whose fields say what a visit at that stage does, Wat's warning and the village's signs.
+"""The Assessor as content (docs/decisions/marsh.md, "The Assessor reads the chalk"): the calendar event he comes on,
+his stages, each a Type Object whose fields say what a visit at that stage does, Wat's warning and the village's signs.
 Format, in `assessor.json` (an optional content kind; without it nobody comes):
 
 ```

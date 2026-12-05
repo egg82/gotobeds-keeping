@@ -5,8 +5,8 @@ are the same keeping (the reading depends only on who sits beside whom), so the 
 named by its canonical form: the least of its turnings and flippings. A ring *wins* when tying it off holds.
 
 `check_case` returns every failure, in this order, each against a named constant (tuning numbers, set here and nowhere
-else). The reason is docs/decisions.md, "Minigames teach by trying, not by text": a case is a puzzle that reading
-the ring solves and filling it blindly does not, and whose winners differ in something the player cares about.
+else). The reason is docs/decisions/teaching.md, "Minigames teach by trying, not by text": a case is a puzzle that
+reading the ring solves and filling it blindly does not, and whose winners differ in something the player cares about.
 
 1. Solvable: at least one ring wins. Failure: `no_winner`.
 2. No shortcut: the winning share of rings is at most `MAX_WIN_SHARE`. Failure: `shortcut_guess`.

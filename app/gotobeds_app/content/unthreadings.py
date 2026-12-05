@@ -1,6 +1,6 @@
 """The content's releasing cases (`unthreadings.json`): each content ring's cord is written once, and every case that
-releases from that ring opens it as it hangs now (docs/decisions.md, "A releasing is paid in the morning it sleeps
-through").
+releases from that ring opens it as it hangs now (docs/decisions/workings.md, "A releasing is paid in the morning it
+sleeps through").
 
 ```
 {"cords": [{"ring": ring id, "charms": [charm, ...], "subjects": [subject, ...]}, ...],

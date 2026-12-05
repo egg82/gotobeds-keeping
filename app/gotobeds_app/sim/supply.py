@@ -1,5 +1,5 @@
-"""The supply schedule comes true (docs/decisions.md, "Every shown number comes true"): every certain day the wall
-calendar showed holds the same arrivals and visitors when it comes, joined only by a forager's basket the command
+"""The supply schedule comes true (docs/decisions/principles.md, "Every shown number comes true"): every certain day the
+wall calendar showed holds the same arrivals and visitors when it comes, joined only by a forager's basket the command
 itself ordered for it, and work accepted at the counter has its ingredients offered before it falls due. The working
 that pays the last years takes the days from the walk on, as its price says, so a day shown before the walk was set is
 not held to what it showed once the walk takes it; once a shown day carries the walk, every day is held again."""

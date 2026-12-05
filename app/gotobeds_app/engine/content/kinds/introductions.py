@@ -1,7 +1,7 @@
-"""How the shop is introduced, as content (docs/decisions.md, "Every mechanic is pointed at once, the first time it is
-needed"): one step per control or mechanic, in priority order, each pointing at one thing on screen and saying one line
-in the shop's voice. Format, in `front/introductions.json` (an optional content kind; without it nothing is
-introduced and nothing is greyed):
+"""How the shop is introduced, as content (docs/decisions/teaching.md, "Every mechanic is pointed at once, the first
+time it is needed"): one step per control or mechanic, in priority order, each pointing at one thing on screen and
+saying one line in the shop's voice. Format, in `front/introductions.json` (an optional content kind; without it nothing
+is introduced and nothing is greyed):
 
 ```
 introductions: {"steps": [step, ...] (at least 1), "source"}

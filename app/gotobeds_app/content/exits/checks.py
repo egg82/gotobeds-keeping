@@ -1,6 +1,6 @@
-"""Every way a visit can end shows the visitor go (docs/decisions.md, "Every visit ends with the visitor going"). The
-server says the visit's own exit for that ending or else the shared one (`api/views/exits.py`), so the check is on the
-data that choice reads:
+"""Every way a visit can end shows the visitor go (docs/decisions/counter.md, "Every visit ends with the visitor
+going"). The server says the visit's own exit for that ending or else the shared one (`api/views/exits.py`), so the
+check is on the data that choice reads:
 
 - `unknown_id` at `visits[i].leaves.<kind>` or `scenes[i].leaves`: no such line.
 - `missing_shared_exit` at `exits.<kind>`, `unknown_id` at `exits.<kind>[j]`: a content set with shared exits names

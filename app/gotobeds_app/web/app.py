@@ -1,7 +1,7 @@
 """The web pods' server, `python -m gotobeds_app.web`: the page shell, its bundle and the assets volume, nothing else.
 Every server path goes to the api at the edge (`gotobeds_app.api.app.SERVER_PREFIXES`), so this process needs no
 database or secret, and the page still loads while the api is down. It is the only workload that mounts the assets
-volume (docs/engineering.md, "Assets")."""
+volume (docs/engineering/shipping.md, "Assets")."""
 
 import logging
 import os

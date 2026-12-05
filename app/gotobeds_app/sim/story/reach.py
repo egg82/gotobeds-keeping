@@ -1,7 +1,7 @@
 """How often one policy's runs reach each ending, beside the share its row aims at (`reach` on the ending row the policy
 aims at, and `light_reach` for the light version of any ending, held against the careful policy; `policies/`,
-docs/decisions.md, "Every way and ending has two routes"). A readout for tuning content, never a failure: when the two
-disagree, the deadlines, recovery visits and trust sources move, never the route floor."""
+docs/decisions/trust.md, "Every way and ending has two routes"). A readout for tuning content, never a failure: when the
+two disagree, the deadlines, recovery visits and trust sources move, never the route floor."""
 
 from collections import Counter
 from dataclasses import dataclass, field

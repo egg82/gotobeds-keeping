@@ -1,5 +1,5 @@
 """Terms: what the shopkeeper asks a patron in return for night work (the design doc, "Trade: terms, not haggling";
-docs/decisions.md, "Patrons pay on terms"). A short story choice, never haggling: a rarity, a secret, or nothing.
+docs/decisions/trade.md, "Patrons pay on terms"). A short story choice, never haggling: a rarity, a secret, or nothing.
 
 When a serve or an ask pick promises night work whose reply has `terms`, the commission is owed with `asking` set. A
 visit promised at the counter stays there while its terms are asked (`visits.py`). The asking closes when a term is
@@ -8,11 +8,12 @@ open. Either way the term goes on `State.terms`, never removed. It is paid when 
 `back_room/night.py` and `back_room/release.py`), and a job that lapses pays nothing. A rarity's `brings` go into stock.
 A secret is a grimoire entry keyed `{"paid": term id}`, written once the term is paid (`standing/known.py`).
 
-`offered` is what may be taken now: every term of the reply, a secret only while its entry is unwritten (docs/decisions.md,
-"Every option works as worded, and none is offered twice"), and a term carrying `trust` only while the patron's trust
-stands in one of those bands, so a wary patron drives a harder bargain. The term taken is recorded by id, so what it
-showed is what is paid, wherever trust goes before the work is done. `last_kind` is what a `when` on `terms` reads: the kind of
-the last terms a patron paid on, so a line keyed on it can say what was handed over."""
+`offered` is what may be taken now: every term of the reply, a secret only while its entry is unwritten
+(docs/decisions/principles.md, "Every option works as worded, and none is offered twice"), and a term carrying `trust`
+only while the patron's trust stands in one of those bands, so a wary patron drives a harder bargain. The term taken is
+recorded by id, so what it showed is what is paid, wherever trust goes before the work is done. `last_kind` is what a
+`when` on `terms` reads: the kind of the last terms a patron paid on, so a line keyed on it can say what was handed
+over."""
 
 from dataclasses import replace
 

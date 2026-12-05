@@ -16,7 +16,7 @@ to the end: the whole week is then served as certain days, the walk's day and ev
 leaves a deadline off them, and a wait for anything on or after the walk's day is refused, `past_the_walk` (design ruling
 on #402). The
 simulator checks this as an invariant
-(`docs/engineering.md`, "Simulator").
+(`docs/engineering/simulator.md`, "Simulator").
 
 ## Every option works as worded, and none is offered twice
 

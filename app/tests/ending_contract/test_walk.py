@@ -1,6 +1,7 @@
-"""Walking into the marsh (docs/decisions.md, "What the workings cost, and why each cost bites"; "The patron who trusts
-you most picks the ending"): the working that brings the years to the limit is done that night, the walk is the ending
-fixed at the next dawn, and once any ending is fixed play is its own scenes only, with nothing else changing."""
+"""Walking into the marsh (docs/decisions/workings.md, "What the workings cost, and why each cost bites"; "The patron
+who trusts you most picks the ending"): the working that brings the years to the limit is done that night, the walk is
+the ending fixed at the next dawn, and once any ending is fixed play is its own scenes only, with nothing else
+changing."""
 from dataclasses import replace
 
 import pytest

@@ -1,5 +1,5 @@
-"""The Saltcote count as content (docs/decisions.md, "Cobb counts the Saltcote children"): the children kept in the
-Saltcote shallows, which Cobb counts on one of his visit days. Format, in `saltcote.json` (an optional content kind;
+"""The Saltcote count as content (docs/decisions/marsh.md, "Cobb counts the Saltcote children"): the children kept in
+the Saltcote shallows, which Cobb counts on one of his visit days. Format, in `saltcote.json` (an optional content kind;
 without it nobody counts):
 
 ```

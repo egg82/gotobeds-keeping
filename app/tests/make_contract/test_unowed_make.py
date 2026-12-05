@@ -1,6 +1,6 @@
-"""A make that makes nothing never holds a slot open (docs/decisions.md, "Every played day is worth playing"). Wilf's
-eel is kept, so salting it makes nothing, and holding one beside salt kept every later empty slot open (#360). A make
-that makes something still holds the slot, owed or not, since a made remedy also pays for trades."""
+"""A make that makes nothing never holds a slot open (docs/decisions/days.md, "Every played day is worth playing").
+Wilf's eel is kept, so salting it makes nothing, and holding one beside salt kept every later empty slot open (#360). A
+make that makes something still holds the slot, owed or not, since a made remedy also pays for trades."""
 from dataclasses import replace
 
 from gotobeds_app.engine import Open, Slot, makeable, new_game

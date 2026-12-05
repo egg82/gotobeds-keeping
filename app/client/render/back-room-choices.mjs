@@ -1,9 +1,9 @@
-// A real-browser check of the back room's choices row (docs/decisions.md, "The back room"): at every desktop size and the
-// phone, each choices card's box sits wholly above the table edge (the wall's bottom, where the band ends) and clear of
-// the rings above it, the longest card the content makes (a one-tap release with several callers coming back in the
-// afternoon beside Stay up's note). By element boxes, never text. The page is the built bundle with its API stubbed from
-// a captured fixture, so it needs no server and no bought art. A planted row pinned to the top of the band must be caught.
-// Usage: npm run build && node render/back-room-choices.mjs
+// A real-browser check of the back room's choices row (docs/decisions/principles.md, "One action, one word, one
+// place"): at every desktop size and the phone, each choices card's box sits wholly above the table edge (the wall's
+// bottom, where the band ends) and clear of the rings above it, the longest card the content makes (a one-tap release
+// with several callers coming back in the afternoon beside Stay up's note). By element boxes, never text. The page is
+// the built bundle with its API stubbed from a captured fixture, so it needs no server and no bought art. A planted row
+// pinned to the top of the band must be caught. Usage: npm run build && node render/back-room-choices.mjs
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 

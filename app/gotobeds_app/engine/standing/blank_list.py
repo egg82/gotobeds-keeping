@@ -1,6 +1,6 @@
-"""Ebba's list headed "if nobody minded" (docs/systems.md, "Grimoire"; docs/decisions.md, "A name on Ebba's list is
-written once, and the water mark moves"): one blank line for each patron holding on too hard, then the shopkeeper's own.
-Derived from the save, never stored.
+"""Ebba's list headed "if nobody minded" (docs/systems.md, "Grimoire"; docs/decisions/marsh.md, "A name on Ebba's list
+is written once, and the water mark moves"): one blank line for each patron holding on too hard, then the shopkeeper's
+own. Derived from the save, never stored.
 
 A name is a grimoire entry `about` a patron's line (`{"list": patron}`), written once like any entry
 (`standing/known.py`) when its `learned` holds: the beat where that patron lets go without forgetting. A patron may have

@@ -1,7 +1,7 @@
-"""The trust sources behind "Serving both patrons at their best" (docs/decisions.md): Bryony's two early real problems
-and Wat's Kit release and easy end are worth more than a real problem usually is, and each of Bryony's and Wat's early
-visits that can be missed has a later visit that comes only when it was missed, never after a decline, and whose real
-problem is worth what the visit it makes up for is worth. Each test starts
+"""The trust sources behind a mix's best play (docs/decisions/trust.md, "Every way and ending has two routes"): Bryony's
+two early real problems and Wat's Kit release and easy end are worth more than a real problem usually is, and each of
+Bryony's and Wat's early visits that can be missed has a later visit that comes only when it was missed, never after a
+decline, and whose real problem is worth what the visit it makes up for is worth. Each test starts
 from a state on the visit's day, since walking there costs the whole spring."""
 from dataclasses import replace
 

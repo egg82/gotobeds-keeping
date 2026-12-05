@@ -1,8 +1,8 @@
-// The action vocabulary's gate in a real browser (docs/decisions.md, "One action, one word, one place"): every screen in
-// render/screens.mjs, at phone and desktop width, holds to src/actions/vocabulary.ts by `data-action` and region. The
-// page is the built bundle with its API stubbed from captured fixtures and no art, so it needs neither a server nor
-// the bought art. A screen marked `xfail` must fail with exactly its expected reason (strict: passing fails the run).
-// Planted breakages prove the gate can fail. Usage: npm run build && node render/actions.mjs
+// The action vocabulary's gate in a real browser (docs/decisions/principles.md, "One action, one word, one place"):
+// every screen in render/screens.mjs, at phone and desktop width, holds to src/actions/vocabulary.ts by `data-action`
+// and region. The page is the built bundle with its API stubbed from captured fixtures and no art, so it needs neither
+// a server nor the bought art. A screen marked `xfail` must fail with exactly its expected reason (strict: passing
+// fails the run). Planted breakages prove the gate can fail. Usage: npm run build && node render/actions.mjs
 // To look at the screens: SHOTS=<dir> saves a picture of each, ASSETS=<assets volume> draws them with the art.
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';

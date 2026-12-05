@@ -27,7 +27,7 @@ Every screen fits a desk screen at every text size, in both fonts (owner, on #54
 or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
 screen at a large text size may a box scroll, and only when it holds a long run (the calendar's week), with its
 scrollbar shown and the rest of the screen still in view. `app/client/render/fit.mjs` checks it in a real browser.
-The bought art never enters git or a public image (`docs/engineering.md`, "Assets"); screenshots of the game in the
+The bought art never enters git or a public image (`docs/engineering/shipping.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 
 - **Rejected:** Mana Seed. Its licence bans use alongside AI-written code.

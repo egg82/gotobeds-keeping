@@ -1,6 +1,6 @@
 """The ways a read loads a save this build wrote, pinned by what the API answers and how many commands it replays: a
-snapshot this build made at the log's end, no snapshot at all, and a log the rules refuse (docs/decisions.md, "The game
-is deterministic; chance decides flavour only")."""
+snapshot this build made at the log's end, no snapshot at all, and a log the rules refuse (docs/decisions/days.md, "The
+game is deterministic; chance decides flavour only")."""
 from collections.abc import Callable
 
 import pytest

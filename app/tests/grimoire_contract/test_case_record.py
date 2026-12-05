@@ -1,5 +1,5 @@
-"""A case's record on its villager's page (docs/decisions.md, "A case is recorded on its villager's page"): an entry
-`learned` `{"case": visit}`, written once when the visit has a result, and the record the view builds from it."""
+"""A case's record on its villager's page (docs/decisions/grimoire.md, "A case is recorded on its villager's page"): an
+entry `learned` `{"case": visit}`, written once when the visit has a result, and the record the view builds from it."""
 from typing import Any
 
 import pytest

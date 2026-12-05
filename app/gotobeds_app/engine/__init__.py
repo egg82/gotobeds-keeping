@@ -1,6 +1,7 @@
 """The engine (docs/systems.md, "The engine"): pure Python, stdlib only, no clock and no I/O. A save's seed, its command
-log and the calendar give its state, so any save replays exactly (docs/decisions.md, "The game is deterministic; chance
-decides flavour only" and "Time is spent, never raced"). Callers import from `gotobeds_app.engine`, never its modules.
+log and the calendar give its state, so any save replays exactly (docs/decisions/days.md, "The game is deterministic;
+chance decides flavour only" and "Time is spent, never raced"). Callers import from `gotobeds_app.engine`, never its
+modules.
 
 # The calendar
 

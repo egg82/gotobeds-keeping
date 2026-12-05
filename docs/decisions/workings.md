@@ -74,10 +74,10 @@ one lapse free "the night you need for the other two": the diagnosis is what set
 would leave the right answer no help (design ruling on #166). Every crowded night of a villager's rings is held to that
 by a content test (`app/tests/content_contract/test_crowded_rings.py`): the pair holds the ring whose release meets the
 real problem, and dropping any ring of the pair leaves the others finishable. How crowded a run of nights is stays a readout, never a threshold (design ruling,
-2026-12-01): the simulator prints it (`docs/engineering.md`, "Simulator").
+2026-12-01): the simulator prints it (`docs/engineering/simulator.md`, "Simulator").
 
 How often a slept-through morning falls on a day nobody plays is a readout too, never a threshold: the simulator prints it
-per run (`docs/engineering.md`, "Simulator"), and the design session takes the numbers to the owner.
+per run (`docs/engineering/simulator.md`, "Simulator"), and the design session takes the numbers to the owner.
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of

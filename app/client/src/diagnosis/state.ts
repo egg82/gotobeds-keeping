@@ -1,7 +1,7 @@
-// The diagnosis work surface as a page state pushed over the counter: it takes the surface alone (docs/decisions.md,
-// "Minigames teach by trying, not by text"). The page pencils marks and shows the live reading; only a commit goes to
-// the server, and what the server answers is read at the counter. The pencilled plan is kept in the save's place
-// until the commit.
+// The diagnosis work surface as a page state pushed over the counter: it takes the surface alone
+// (docs/decisions/teaching.md, "Minigames teach by trying, not by text"). The page pencils marks and shows the live
+// reading; only a commit goes to the server, and what the server answers is read at the counter. The pencilled plan is
+// kept in the save's place until the commit.
 import './diagnosis.css';
 import '../counter/counter.css';
 import { postCommand, type CaseView, type CounterView, type Outcome, type Screen } from '../api';

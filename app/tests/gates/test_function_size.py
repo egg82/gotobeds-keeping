@@ -1,5 +1,6 @@
 """No Python function grows past LIMIT lines, tests and tools included: large functions are where bugs hide. Nothing
-is held. The client's TypeScript has its own gate beside its build (docs/engineering.md, "Structural gates")."""
+is held. The client's TypeScript has its own gate beside its build (docs/engineering/writing-code.md, "Structural
+gates")."""
 import ast
 from collections.abc import Iterator
 

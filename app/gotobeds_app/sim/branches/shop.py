@@ -1,4 +1,4 @@
-"""The shop invariant (docs/decisions.md, "The shop is reached by never opening the back room"): one seeded player who
+"""The shop invariant (docs/decisions/trust.md, "Every way and ending has two routes"): one seeded player who
 never opens the back room (no threading, keeping, releasing, calling back or forgetting) reaches The shop on the ending
 day, every other invariant held. Content that ever forces a working fails it: a working on the save, or any ending
 but the shop. The shop's reach target stays null; its reach is a readout under every policy (`policies/`)."""

@@ -1,6 +1,6 @@
-"""The endings as content (docs/decisions.md, "The patron who trusts you most picks the ending"; story bible, Story tab,
-"Endings"). Which patron or pair has which ending is data; the rule that picks one is `engine/endings/pick.py`. Format, in
-`story/endings.json` (an optional content kind; without it no ending is reached):
+"""The endings as content (docs/decisions/endings.md, "The patron who trusts you most picks the ending"; story bible,
+Story tab, "Endings"). Which patron or pair has which ending is data; the rule that picks one is
+`engine/endings/pick.py`. Format, in `story/endings.json` (an optional content kind; without it no ending is reached):
 
 ```
 endings: {"day": int >= 1 (the day the ending is decided, and the first its scenes may be placed on),
@@ -49,15 +49,16 @@ PATRONS_OF_KIND = {"patron": 1, "mix": 2, "shop": 0, "spread_thin": 0, "everyone
 FICTIONS = ("three_parishes",)
 FIGURES = ("ebba", "shopkeeper")
 """`"ebba"`: her figure, which the workings bring nearer until a figure of hers moves it; `"shopkeeper"`: the player's,
-drawn in the window as the same still shape (docs/decisions.md, "Ebba comes up the causeway with the forbidden work")."""
+drawn in the window as the same still shape (docs/decisions/marsh.md, "Ebba comes up the causeway with the forbidden
+work")."""
 """`"three_parishes"`: the back room serves three parishes, so the Assessor stops reading the door and comes to the back
 door himself (story bible, Story tab, "The law")."""
 
 
 @dataclass(frozen=True)
 class Stand:
-    """Where a figure stands once the ending is fixed, from `day` on (docs/decisions.md, "Ebba comes up the causeway
-    with the forbidden work")."""
+    """Where a figure stands once the ending is fixed, from `day` on (docs/decisions/marsh.md, "Ebba comes up the
+    causeway with the forbidden work")."""
     who: str
     day: int | None
     """The first day it stands there; None from the day the ending is fixed."""
