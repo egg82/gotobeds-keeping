@@ -1,5 +1,5 @@
-"""Trust shows along the way (docs/decisions.md, "Per-patron trust, no global meter"), on the shipped content: a wary Wat
-asks more for his horse chestnuts, and each patron's effects are scenes keyed on a band."""
+"""Trust shows along the way (docs/decisions/trust.md, "Per-patron trust, no global meter"), on the shipped content: a
+wary Wat asks more for his horse chestnuts, and each patron's effects are scenes keyed on a band."""
 from dataclasses import replace
 from functools import cache
 

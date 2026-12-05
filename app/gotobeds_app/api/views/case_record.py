@@ -1,6 +1,6 @@
-"""A case's record on its villager's grimoire page (docs/decisions.md, "A case is recorded on its villager's page"):
-built from the visit's result, what was named and given (`State.diagnosed`), the entry's authored `went` and the words
-every record shares (`Grimoire.record`)."""
+"""A case's record on its villager's grimoire page (docs/decisions/grimoire.md, "A case is recorded on its villager's
+page"): built from the visit's result, what was named and given (`State.diagnosed`), the entry's authored `went` and the
+words every record shares (`Grimoire.record`)."""
 
 from collections.abc import Callable
 

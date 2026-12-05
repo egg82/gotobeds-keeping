@@ -5,8 +5,8 @@ nothing on the cord, so no case can depend on one), followed until no further ta
 reading is settled, or the hours are spent). A plan *wins* when it releases.
 
 `check_case` returns every failure, in this order, each against a named constant (tuning numbers, set here and nowhere
-else). The reason is docs/decisions.md, "Minigames teach by trying, not by text": a case is a puzzle that reading the
-cord solves and taking charms off blindly does not, and an hour wasted shows.
+else). The reason is docs/decisions/teaching.md, "Minigames teach by trying, not by text": a case is a puzzle that
+reading the cord solves and taking charms off blindly does not, and an hour wasted shows.
 
 1. Every subject starts held, but those `settled` before: the keeping as it hangs holds all the others. Failure:
    `start_unheld`.
@@ -21,7 +21,7 @@ starting from that cord can be given without one to spare.
 
 `one_tap(case)` is the plan a releasing plays in one tap, with no minigame: a case whose winning plans all take off one
 charm set (`Check.sets` is 1) has nothing to decide, so it is played for the player, unless it carries a guided First,
-which always plays (docs/decisions.md, "A release with one winning charm set plays as one tap").
+which always plays (docs/decisions/teaching.md, "Minigames teach by trying, not by text").
 """
 from dataclasses import dataclass, replace
 

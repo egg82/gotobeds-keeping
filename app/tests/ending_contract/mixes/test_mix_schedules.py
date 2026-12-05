@@ -1,7 +1,7 @@
-"""The broker and Led home need both ways finished (docs/decisions.md, "The patron who trusts you most picks the ending"),
-so a player must be able to finish both in one run and still keep both patrons' trust inside the mix's rule. For each,
-two distinct routes on file (`sim/branches/routes.json`), played by the steered simulator player from a new game,
-finish both ways and reach the mix. A content change that leaves either mix with fewer than two
+"""The broker and Led home need both ways finished (docs/decisions/endings.md, "The patron who trusts you most picks the
+ending"), so a player must be able to finish both in one run and still keep both patrons' trust inside the mix's rule.
+For each, two distinct routes on file (`sim/branches/routes.json`), played by the steered simulator player from a new
+game, finish both ways and reach the mix. A content change that leaves either mix with fewer than two
 such routes fails here; the answer is content, never a looser rule (owner ruling on #104 and #111). The rule covers every
 ending, so Boots that fit, which needs Bryony's way left unfinished, has two as well. Each route is played unchecked
 here: the route floor (`sim/branches/floor.py`, the `sim-floor` job) plays every route on file with every invariant

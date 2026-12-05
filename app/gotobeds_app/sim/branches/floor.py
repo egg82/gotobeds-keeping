@@ -1,9 +1,9 @@
-"""The route floor (docs/decisions.md, "Every way and ending has two routes"): every ending, and every patron's way
-(its finishing piece written by the ending day), is reached by a route on file (`routes.py`), and no single visit that
-counts toward it is a single point of failure: for each visit a reaching route served that counts toward it, some route
-with that visit let go still reaches it, every invariant held. A mix keeps a stronger floor (`best_play`): the route
-that serves both its patrons for the most trust reaches it, and with any one of their visits let go still does, so the
-mix does not hang on a schedule the player might not play. Which visits count depends on what reaches the target:
+"""The route floor (docs/decisions/trust.md, "Every way and ending has two routes"): every ending, and every patron's
+way (its finishing piece written by the ending day), is reached by a route on file (`routes.py`), and no single visit
+that counts toward it is a single point of failure: for each visit a reaching route served that counts toward it, some
+route with that visit let go still reaches it, every invariant held. A mix keeps a stronger floor (`best_play`): the
+route that serves both its patrons for the most trust reaches it, and with any one of their visits let go still does, so
+the mix does not hang on a schedule the player might not play. Which visits count depends on what reaches the target:
 
 - a patron's way, a patron's ending or a mix: the visits of its patrons, or credited to one of them;
 - Everyone else is all right: every visit whose result writes a list entry that meets a patron's fate (`fate_visits`;
@@ -74,14 +74,15 @@ class Checked:
     squeezed: int = 0
     """Runs in which two or more promises with nothing set aside owed one remedy at once (`Readout.contested`). Any is a
     failure: a set-aside unit stays with its promise, and moving one between promises is rejected only while no content
-    owes one remedy twice at once (docs/decisions.md, "A promised remedy is set aside, and collected")."""
+    owes one remedy twice at once (docs/decisions/counter.md, "A promised remedy is set aside, and collected")."""
 
     @property
     def failures(self) -> tuple[Failure, ...]:
         squeeze = () if not self.squeezed else (Failure(0, "floor", Violation(SQUEEZE_UNRULED, (
             f"{self.squeezed} of {self.runs} floor runs had two promises owing one remedy at once; a set-aside unit stays "
             "with its promise only while no content does this, so content that makes the squeeze brings a rule for "
-            "moving a set-aside unit (docs/decisions.md, \"A promised remedy is set aside, and collected\")")), ()),)
+            "moving a set-aside unit (docs/decisions/counter.md, \"A promised remedy is set aside, and collected\")")),
+            ()),)
         return self.broken + tuple(x for f in self.floors for x in f.failures) + squeeze
 
 

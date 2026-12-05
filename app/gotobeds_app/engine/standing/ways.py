@@ -1,5 +1,5 @@
-"""Each patron's way back to Ebba, one page of her notes (docs/systems.md, "Patrons"; docs/decisions.md, "A way's page
-shows when it can no longer be finished"). Derived from the save, never stored.
+"""Each patron's way back to Ebba, one page of her notes (docs/systems.md, "Patrons"; docs/decisions/trust.md, "A way's
+page shows when it can no longer be finished"). Derived from the save, never stored.
 
 A way's page is the grimoire entries `about` that patron's way, in data order: those with no `learned` are Ebba's own,
 on the page from the start; each other is a piece the shopkeeper writes in as the patron is served, written once like

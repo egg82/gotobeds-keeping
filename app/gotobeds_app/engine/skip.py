@@ -1,7 +1,7 @@
-"""The skip (docs/decisions.md, "Every played day is worth playing"): made by the game, never commanded. Whenever the
-ledger is empty the game passes days freely to the next played day; after an arc's last day this is the chapter skip,
-ending on that day's `skip_line`. It is part of ending a night: `preview_end_slot` asks `chapter_skip` and `EndSlot`
-lands where the preview says.
+"""The skip (docs/decisions/days.md, "Every played day is worth playing"): made by the game, never commanded. Whenever
+the ledger is empty the game passes days freely to the next played day; after an arc's last day this is the chapter
+skip, ending on that day's `skip_line`. It is part of ending a night: `preview_end_slot` asks `chapter_skip` and
+`EndSlot` lands where the preview says.
 
 A night's end skips when all hold: a later played day exists and is not tomorrow; the ledger as tomorrow begins
 (after tonight's beats are let go and past-due commissions lapse) is empty, and no lapsed calling back still stays callable

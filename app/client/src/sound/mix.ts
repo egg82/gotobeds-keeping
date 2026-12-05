@@ -1,7 +1,8 @@
 // How loud each sound plays in each place, as data: dB on top of the loudness it was cut to
 // (tools/assets/specs/sound.py picks and levels the files; these ids are the roles it cuts). Stepping into the back
 // room thins the music to its slow layer, quiets the weather outside and brings the clock up, and the back-room door lets in one
-// gust (docs/decisions.md, "Sound is presentation"). A re-level is a change here; a re-pick is a change in the spec.
+// gust (docs/decisions/presentation.md, "Sound is presentation"). A re-level is a change here; a re-pick is a change in
+// the spec.
 import { LEVEL_MAX } from '../shell/prefs';
 import type { Hearing, Place } from '../shell/stack';
 

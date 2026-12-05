@@ -9,13 +9,13 @@ any other. A ring the shopkeeper threads fresh is paid a year at a time from tha
 date a year on (1 March for a ring tied on 29 February), whatever it was asked for (story bible, Magic rules, "The
 worker pays"). A renewal makes the ring due the next time its own date comes round after today: tied on or after the
 due day, that is a year on; tied before it, it is the day the ring was already due, so an early renewal changes nothing
-on the wall and its years buy nothing (docs/decisions.md, "What the workings cost, and why each cost bites").
+on the wall and its years buy nothing (docs/decisions/workings.md, "What the workings cost, and why each cost bites").
 
 From its due day the ring hangs slack, and it holds slack through `holds_through`, its content `slack` days in all
 (`SLACK_DAYS` when it names none); on entering
 any later day unrenewed it gives way (`give_way`): it leaves the wall and `State.released` records it `"lapsed"`. A
 keeping also ends when its last holder lets go (`let_go`), recorded `"let_go"`; one holder of two letting go changes
-nothing on the wall (docs/decisions.md, "A keeping slackens, then gives way")."""
+nothing on the wall (docs/decisions/workings.md, "A keeping slackens, then gives way")."""
 
 from dataclasses import replace
 from datetime import date

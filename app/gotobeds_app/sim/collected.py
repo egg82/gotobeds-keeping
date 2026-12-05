@@ -1,6 +1,6 @@
-"""A remedy set aside is collected (docs/decisions.md, "A promised remedy is set aside, and collected"): its villager
-calls back for it in the slot `calls_back` named when it was set aside, so no commission is still set aside once play
-has moved past that slot, and none set aside ever lapses."""
+"""A remedy set aside is collected (docs/decisions/counter.md, "A promised remedy is set aside, and collected"): its
+villager calls back for it in the slot `calls_back` named when it was set aside, so no commission is still set aside
+once play has moved past that slot, and none set aside ever lapses."""
 
 from dataclasses import dataclass, field
 

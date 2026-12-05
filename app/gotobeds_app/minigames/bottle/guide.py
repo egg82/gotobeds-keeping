@@ -1,5 +1,5 @@
 """The witch bottle's guided First: a script of steps over the real rules, each allowing exactly one action and saying
-why (docs/decisions.md, "Minigames teach by trying, not by text"). The releasing's guide in shape
+why (docs/decisions/teaching.md, "Minigames teach by trying, not by text"). The releasing's guide in shape
 (`..ring.unthread.guide`), with putting a layer in in place of taking a charm off.
 
 The format, the optional `guide` of a case:

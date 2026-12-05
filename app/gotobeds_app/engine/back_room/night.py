@@ -1,6 +1,7 @@
-"""The night's work in the back room (docs/decisions.md, "Time is spent, never raced" and "What the workings cost, and
-why each cost bites"): a commission owed a threading (`Open.works`) is done by threading its ring at night, which takes
-the whole night and costs the next keeping's price in years.
+"""The night's work in the back room (docs/decisions/days.md, "Time is spent, never raced" and
+docs/decisions/workings.md, "What the workings cost, and why each cost bites"): a commission owed a threading
+(`Open.works`) is done by threading its ring at night, which takes the whole night and costs the next keeping's price in
+years.
 
 `Thread(visit, charms)`: refusals, in order: `no_night_work` (no commission for `visit` is owed a threading),
 `not_night` (it is not the night slot), then as a `Wait` of `NIGHT_WORK_HOURS` would be (`slot_closed`,

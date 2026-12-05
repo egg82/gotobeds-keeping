@@ -1,6 +1,6 @@
-"""Who of the front room's ordinary customers comes (docs/decisions.md, "The front room's ordinary customers"). How
-many come in a slot is written data: the played day's `customers`. Who comes, and with what, is Chance's, so every one of
-them pays the same and moves no trust.
+"""Who of the front room's ordinary customers comes (docs/decisions/counter.md, "The front room's ordinary customers").
+How many come in a slot is written data: the played day's `customers`. Who comes, and with what, is Chance's, so every
+one of them pays the same and moves no trust.
 
 The draws run through each season's played days in order, slot by slot. A season deals its villagers in rounds: round
 `k` is block `k` of stream `customers.<season>` (`chance.py`, `nth`), so a slot takes, of the villagers with visits left who

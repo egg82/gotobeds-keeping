@@ -1,7 +1,7 @@
 """Renewing a keeping from the wall (story bible, Magic rules, "The worker pays": a keeping in place must be renewed
 each year, at the same price): a ring hanging slack is tied again at night, one tap with no threading to play, and its
-next year is paid (docs/decisions.md, "A keeping slackens, then gives way"). The worker who tied it first need not be
-the one who renews it.
+next year is paid (docs/decisions/workings.md, "A keeping slackens, then gives way"). The worker who tied it first need
+not be the one who renews it.
 
 `Renew(ring)`: refusals, in order: `no_renewal` (`ring` is not on the wall, or hangs tight: before its due day nothing
 needs renewing), then as `Thread` is refused before the ring is read (`not_night`, `slot_closed`, `not_enough_hours`).

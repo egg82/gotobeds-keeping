@@ -1,4 +1,4 @@
-// Making's guided First (docs/decisions.md, "Minigames teach by trying, not by text"): while a scene whose
+// Making's guided First (docs/decisions/teaching.md, "Minigames teach by trying, not by text"): while a scene whose
 // `guides_make` names a recipe is at the counter, its lines are read and the API lists that recipe as makeable, the
 // counter allows one action at a time, each saying why: open the mortar, then make it. Keyed on the recipe id; the
 // words are authored here, as the diagnosis guide's are.

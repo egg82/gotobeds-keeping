@@ -1,6 +1,7 @@
 """Saves (docs/systems.md): several per account, each a seed plus the log of the player's commands, written forward
-only (docs/decisions.md, "The game is deterministic; chance decides flavour only"). The implementation is service.py,
-on Postgres; NullSaves answers when the app has no database. Callers hold this interface, never the implementation.
+only (docs/decisions/days.md, "The game is deterministic; chance decides flavour only"). The implementation is
+service.py, on Postgres; NullSaves answers when the app has no database. Callers hold this interface, never the
+implementation.
 
 A save is written by one request at a time: `append` names how many commands the caller last saw (`after`), and a log
 that has moved on since is refused as Stale rather than merged. While a deploy rolls, two builds serve at once; each
@@ -26,8 +27,8 @@ MAX_SAVES = 5
 """Live saves per account."""
 MAX_COMMANDS = 15000
 """The longest a save's log may grow: above the most commands a year's open hours allow, taken one hour at a time, and
-far below where a whole-log replay runs the pod out of memory (the arithmetic: docs/engineering.md, "Replay cost").
-Past it a command is refused and the log is kept whole: it bounds the replay a request can be made to do."""
+far below where a whole-log replay runs the pod out of memory (the arithmetic: docs/engineering/saves.md, "Replay
+cost"). Past it a command is refused and the log is kept whole: it bounds the replay a request can be made to do."""
 
 
 @dataclass(frozen=True)
@@ -170,8 +171,8 @@ class Saves(Protocol):
         ...
 
     def delete(self, account_id: int, save_id: int) -> None:
-        """Removes the save for good, the account's last one too: an account with no save stays (docs/decisions.md, "The
-        account is the browser"). NotFound."""
+        """Removes the save for good, the account's last one too: an account with no save stays
+        (docs/decisions/account.md, "The account is the browser"). NotFound."""
         ...
 
 

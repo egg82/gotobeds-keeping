@@ -1,6 +1,6 @@
 // Every line the front screens say, in one place. Labels are bare words; a sentence appears only where something
-// happened that the player should hear. A button that cannot act says nothing (docs/decisions.md, "Every option works
-// as worded, and none is offered twice").
+// happened that the player should hear. A button that cannot act says nothing (docs/decisions/principles.md, "Every
+// option works as worded, and none is offered twice").
 export { DOWN_LINE } from '../counter/talk/play';
 
 export const NAME = "Gotobed's Keeping";

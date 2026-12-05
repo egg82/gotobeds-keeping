@@ -1,11 +1,12 @@
 """Every visit in content comes, and every case it carries is taken on, in at least one steered run of the sweep (the
-branch, term-band and name runs): content nobody can reach fails the build instead of shipping unseen (docs/decisions.md,
-"Every visit and case is reached"). The list is the content's own: each visit, its diagnosis case, and the ring,
-releasing, calling back or forgetting each of its replies owes. A visit comes once it has a result or stands on the
-ledger; a case is taken on once the run serves the visit's diagnosis or promises the reply's night work
-(`Readout.taken`). An ordinary customer's day is chance by design, so a pool visit with no `when` also comes, and its
-case is taken on, when the real draw (`coming`) brings it to any played front-room slot for a seed in `DRAW_SEEDS`.
-In the same runs, every customer who comes on a day asking for customers who ask wrong does (`check_asked`)."""
+branch, term-band and name runs): content nobody can reach fails the build instead of shipping unseen
+(docs/decisions/principles.md, "Every visit and case is reached"). The list is the content's own: each visit, its
+diagnosis case, and the ring, releasing, calling back or forgetting each of its replies owes. A visit comes once it has
+a result or stands on the ledger; a case is taken on once the run serves the visit's diagnosis or promises the reply's
+night work (`Readout.taken`). An ordinary customer's day is chance by design, so a pool visit with no `when` also comes,
+and its case is taken on, when the real draw (`coming`) brings it to any played front-room slot for a seed in
+`DRAW_SEEDS`. In the same runs, every customer who comes on a day asking for customers who ask wrong does
+(`check_asked`)."""
 
 from collections.abc import Iterable
 

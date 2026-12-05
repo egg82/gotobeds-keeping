@@ -1,6 +1,6 @@
 """Making comes true as shown: an accepted `make` spends exactly the hours its listed recipe showed, and a kept input
-leaves the kept stock as it was (docs/decisions.md, "Every shown number comes true" and "Making at the counter turns
-stock into a remedy; a kept thing doesn't change")."""
+leaves the kept stock as it was (docs/decisions/principles.md, "Every shown number comes true" and
+docs/decisions/counter.md, "Making at the counter turns stock into a remedy; a kept thing doesn't change")."""
 
 from gotobeds_app.engine import Recipe, State, World, hours_now, stopped
 

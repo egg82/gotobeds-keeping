@@ -4,9 +4,9 @@ A *plan* is one choice of herb to light, herb to wet (or none) and tie to cut (o
 *wins* when lighting it forgets. Its price is the herbs it burns, a memory of the worker's each.
 
 `check_case` returns every failure, in this order, each against a named constant (tuning numbers, set here and nowhere
-else). The reason is docs/decisions.md, "Minigames teach by trying, not by text": a case is a puzzle that reading the
-fire solves and lighting blindly does not, whose winners differ in something the player cares about, and a memory
-wasted shows.
+else). The reason is docs/decisions/teaching.md, "Minigames teach by trying, not by text": a case is a puzzle that
+reading the fire solves and lighting blindly does not, whose winners differ in something the player cares about, and a
+memory wasted shows.
 
 1. Solvable: at least one plan wins. Failure: `no_winner`.
 2. No shortcut: the winning share of plans is at most `MAX_WIN_SHARE` (the ring threading's). Failure:

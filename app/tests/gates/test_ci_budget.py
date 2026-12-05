@@ -1,6 +1,6 @@
-"""A pull request's CI stays inside its budget (docs/engineering.md, "Scope and test budget"): the longest chain of jobs a
-pull request waits on, each at its `timeout-minutes`, is at most BUDGET_MIN. Every job in ci.yml says which set it is
-in, so a new job cannot join the pull-request path unseen; a timeout is the job's budget."""
+"""A pull request's CI stays inside its budget (docs/engineering/writing-code.md, "Scope and test budget"): the longest
+chain of jobs a pull request waits on, each at its `timeout-minutes`, is at most BUDGET_MIN. Every job in ci.yml says
+which set it is in, so a new job cannot join the pull-request path unseen; a timeout is the job's budget."""
 from pathlib import Path
 from typing import Any
 

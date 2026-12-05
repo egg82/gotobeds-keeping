@@ -1,6 +1,6 @@
-"""The Saltcote count (docs/decisions.md, "Cobb counts the Saltcote children"; story bible, Story tab, "Saltcote, in
-every game"): the children kept in the Saltcote shallows, counted by Cobb on the content's count day. Derived from the
-save, never stored: the content's `base` plus each listed child whose `stands` holds now. The API serves it from the
+"""The Saltcote count (docs/decisions/marsh.md, "Cobb counts the Saltcote children"; story bible, Story tab, "Saltcote,
+in every game"): the children kept in the Saltcote shallows, counted by Cobb on the content's count day. Derived from
+the save, never stored: the content's `base` plus each listed child whose `stands` holds now. The API serves it from the
 count day on, the page draws it, the simulator checks it against the children seen walking home, and the endings read
 it and each child by id."""
 

@@ -538,7 +538,7 @@
           "saves"
         ],
         "summary": "Delete Save",
-        "description": "Removes the save for good, the account's last one included: the account stays (docs/decisions.md, \"The account\nis the browser\").",
+        "description": "Removes the save for good, the account's last one included: the account stays (docs/decisions/account.md, \"The\naccount is the browser\").",
         "operationId": "delete_save_api_saves__save_id__delete",
         "parameters": [
           {

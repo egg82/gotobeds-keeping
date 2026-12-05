@@ -1,7 +1,7 @@
-// The releasing surface as a page state pushed over the back room: it takes the screen alone (docs/decisions.md,
-// "Minigames teach by trying, not by text"). Charms are pencilled off for free and read live; only unthreading goes to
-// the server, as the `unthread` command, and what it costs (the morning slept through, who comes later) is shown beside
-// the control before it is tapped.
+// The releasing surface as a page state pushed over the back room: it takes the screen alone
+// (docs/decisions/teaching.md, "Minigames teach by trying, not by text"). Charms are pencilled off for free and read
+// live; only unthreading goes to the server, as the `unthread` command, and what it costs (the morning slept through,
+// who comes later) is shown beside the control before it is tapped.
 import '../threading/threading.css';
 import './unthreading.css';
 import type { Screen, UnthreadingView } from '../api';
