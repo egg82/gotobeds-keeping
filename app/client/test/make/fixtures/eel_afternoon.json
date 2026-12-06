@@ -785,6 +785,25 @@
      "backdrop": null,
      "figures": [],
      "light": null
+    },
+    {
+     "id": "shelf_ebba_copy",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
     }
    ],
    "found": false

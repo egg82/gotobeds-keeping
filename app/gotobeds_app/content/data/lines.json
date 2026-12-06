@@ -2589,7 +2589,7 @@
   {"id": "ebba_chair", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "You go round Ebba's chair to reach the stove."},
   {"id": "walk_coat_close", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "You hang your wet coat on the hook beside Ebba's blue apron."},
   {"id": "walk_coat_hook", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "You hang your wet coat on the hook beside Ebba's blue apron."},
-  {"id": "lettice_hook_apron", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "That blue apron's still on the hook behind your door. Ebba's, that is."},
+  {"id": "lettice_hook_apron", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "That blue apron is still on the hook behind your door. It's Ebba's, isn't it?"},
   {"id": "lettice_hook_ned", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "I had Ned's things out of the house inside the month. A carter took his boots and the rest went to the church. It took me one morning."},
   {"id": "shelf_ebba_copy", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank."},
   {"id": "ebba_chair_slept", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "You wake in Ebba's chair with the stove gone out. You don't remember sitting down."},

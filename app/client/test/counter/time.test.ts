@@ -9,6 +9,7 @@ import { lapseLines, letGoLines } from '../../src/counter/time/letgo';
 import { lapseText, loadDetail, loadOptions, passText, passingText } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
 import dueToday from './fixtures/state_commission_due_today.json';
+import lapsing from './fixtures/lapse/state_commission_lapsing.json';
 import endAfternoon from './fixtures/end_slot_preview_afternoon.json';
 import endMorning from './fixtures/end_slot_preview_morning.json';
 import endNight from './fixtures/end_slot_preview_night_lapse.json';
@@ -16,12 +17,12 @@ import endRing from '../backroom/fixtures/end_slot_preview_ring_gives_way.json';
 import endWant from './fixtures/want/end_slot_preview.json';
 import endSlot from './fixtures/end_slot_result.json';
 import previewCarter from './fixtures/wait_preview_carter.json';
-import previewLapse from './fixtures/wait_preview_lapse.json';
+import previewLapse from './fixtures/lapse/wait_preview_lapse.json';
 import refusedPlayed from './fixtures/wait_refused_played_day.json';
 import waitCarter from './fixtures/wait_for_carter_result.json';
-import waitLapse from './fixtures/wait_for_lapse_result.json';
+import waitLapse from './fixtures/lapse/wait_for_lapse_result.json';
 import waitableOne from './fixtures/waitable_day_one.json';
-import waitableThirtyFive from './fixtures/waitable_day_thirty_five.json';
+import waitableTwentyEight from './fixtures/lapse/waitable_day_twenty_eight.json';
 import keptEel from '../make/fixtures/made_kept_eel.json';
 import slotDone from './fixtures/settled/slot_done.json';
 import { endSlot as endTheSlot } from '../../src/counter/time/end';
@@ -38,6 +39,7 @@ assert.deepEqual(letGoLines(morning).map(shown), [
   'Bryony Teale leaves. The case goes to the wall as a commission, due Saturday 14 February.',
   'The scene goes unread.',
   `${morning.ahead[2]?.who[0]?.name ?? ''} leaves.`, // the day's ordinary customer, whoever the capture's seed brought
+  'The scene goes unread.', // Ebba's chair, which rides after the customer
   '4 h unspent',
 ]);
 assert.equal(morning.ahead[2]?.effect, 'leaves');
@@ -78,9 +80,9 @@ const fetcher: typeof fetch = async (input) => {
 const options = await loadOptions(7, fetcher);
 assert.deepEqual(asked, ['/api/saves/7/waitable']);
 assert.deepEqual(options.map((o) => [o.id, o.label]), [['carter', 'The carter']], 'on day one only the carter can be waited for; refused waits are not offered');
-const later = await loadOptions(7, async () => json(waitableThirtyFive));
+const later = await loadOptions(7, async () => json(waitableTwentyEight));
 assert.ok(later.length > 0 && later.every((o) => o.arrives.day > 0), 'each offered wait names the day it lands on');
-const waitableBodies = JSON.stringify([waitableOne, waitableThirtyFive]);
+const waitableBodies = JSON.stringify([waitableOne, waitableTwentyEight]);
 assert.ok(!waitableBodies.includes('"days"') && !waitableBodies.includes('"preview"'), 'the list carries no preview: the days come with the row opened');
 
 // The opened row asks for its own preview, by target, and a preview that cannot be had opens nothing.
@@ -97,17 +99,16 @@ assert.deepEqual(await loadOptions(7, async () => json({ error: 'save_unavailabl
 // The preview is drawn as it came: the days that pass by their dates, and what lapses with who and when.
 assert.deepEqual(passText(previewCarter as WaitPreviewView), ['Monday 2 February']);
 const lapse = previewLapse as WaitPreviewView;
-assert.deepEqual(passText(lapse), ['Sunday 8 March', 'Monday 9 March']);
-assert.deepEqual(lapseText(lapse, (dueToday as StateView).ledger),
-  ['Lettice Crane · due Sunday 8 March', 'Abner Thew · due Sunday 8 March']);
+assert.deepEqual(passText(lapse), ['Sunday 1 March', 'Monday 2 March']);
+assert.deepEqual(lapseText(lapse, (lapsing as StateView).ledger), ['Lettice Crane · due Monday 2 March']);
 assert.deepEqual(lapseText(previewCarter as WaitPreviewView, []), [], 'nothing falls due, nothing is listed');
-assert.deepEqual(lapseText(lapse, []), ['A commission · due Sunday 8 March', 'A commission · due Sunday 8 March'],
+assert.deepEqual(lapseText(lapse, []), ['A commission · due Monday 2 March'],
   'a commission the ledger lost is still said to lapse');
 const [firstDay] = lapse.days;
 assert.ok(firstDay !== undefined);
 const ringDue = { ...lapse, due: [{ day: firstDay.day, kind: 'ring' as const, ref: 'kit' }] };
-assert.deepEqual(lapseText(ringDue, [], (dueToday as StateView).wall), ["Kit's keeping · gives way after Sunday 8 March"]);
-assert.deepEqual(lapseText(ringDue, []), ['A keeping · gives way after Sunday 8 March'], 'a ring the wall lost is still said to go');
+assert.deepEqual(lapseText(ringDue, [], (dueToday as StateView).wall), ["Kit's keeping · gives way after Sunday 1 March"]);
+assert.deepEqual(lapseText(ringDue, []), ['A keeping · gives way after Sunday 1 March'], 'a ring the wall lost is still said to go');
 
 // Committing a wait: the days it passed come back, to be shown; ending a slot passes none.
 const sentWait = { calls: [] as string[] };
@@ -119,7 +120,7 @@ assert.equal(sentWait.calls[0], `/api/saves/${(bryonyState as StateView).save_id
 assert.ok(waited.kind === 'moved' && waited.place.passed.length === 1 && waited.counter.day.weekday === 'Tuesday');
 const ended = await play(counterOf(bryonyState), 'end_slot', {}, async () => json(endSlot));
 assert.ok(ended.kind === 'moved' && ended.place.passed.length === 0 && ended.counter.slot.id === 'afternoon');
-const lapsed = await play(counterOf(dueToday), 'wait_for', { target: 'carter' }, async () => json(waitLapse));
+const lapsed = await play(counterOf(lapsing), 'wait_for', { target: 'carter' }, async () => json(waitLapse));
 assert.ok(lapsed.kind === 'moved' && lapsed.place.passed.length === 2 && lapsed.counter.ledger.length === 0);
 const stale = await play(counterOf(bryonyState), 'wait_for', { target: 'carter' }, async (_input, init) => (init?.method === 'POST' ? json({ error: 'stale' }, 409) : json((waitCarter as CommandResult).state)));
 assert.ok(stale.kind === 'moved' && stale.place.passed.length === 0, 'a reload after a stale answer turns no pages');

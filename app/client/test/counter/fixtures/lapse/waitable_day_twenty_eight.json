@@ -61,16 +61,16 @@
    "name": "The carter",
    "kind": "event",
    "arrives": {
-    "day": 37,
+    "day": 30,
     "month": 3,
-    "day_of_month": 10,
+    "day_of_month": 3,
     "weekday": "tuesday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
     ],
-    "moon": "waning_gibbous",
+    "moon": "full",
     "events": [
      {
       "id": "carter",
@@ -80,7 +80,7 @@
     ],
     "closed": [],
     "season": "thaw",
-    "weather": "fog"
+    "weather": "rain"
    },
    "refused": null
   },
