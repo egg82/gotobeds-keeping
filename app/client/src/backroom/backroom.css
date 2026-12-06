@@ -2,7 +2,6 @@
    .counter-layer) graded darker, after the mock-up's "The back room": the wall and wood drop to half brightness and the
    controls, faces and labels stay as they are. New here: the band holding the wall of keepings, the rings on their pegs,
    the years spent, and the night's work on the table. */
-.counter.back { --grade-back: grayscale(.66) sepia(.28) hue-rotate(52deg) saturate(.75) brightness(.46); }
 .back .wall::before, .back .planks::before, .back .front::before { filter: var(--grade-back); }
 
 .back .band-top {

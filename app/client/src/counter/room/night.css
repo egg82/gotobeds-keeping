@@ -1,5 +1,5 @@
 /* The room during the night slot (the `data-slot` the counter and the back room carry): the wall, planks and counter
-   edge drop a step darker than the day's grade, and the candle's lamp throws amber light onto the planks. Palette and
+   edge and the window drop a step darker than the day's grade, and the candle's lamp throws amber light onto the planks. Palette and
    grades are counter.css's; text, controls and sprites keep their day look so everything stays legible. */
 .counter[data-slot="night"] { --lamp: 91% 68%; }
 [data-layout="tall"] .counter[data-slot="night"] { --lamp: 94% 52%; }
@@ -12,3 +12,7 @@
 .counter.back[data-slot="night"] .wall::before,
 .counter.back[data-slot="night"] .planks::before,
 .counter.back[data-slot="night"] .front::before { filter: var(--grade-back) brightness(.66); }
+/* The window follows: its frame takes the wall's step, and the view behind the glass the darkest grade, so the fog is dark. */
+.counter[data-slot="night"] .win .frame { filter: brightness(.64); }
+.counter.back[data-slot="night"] .win .frame { filter: brightness(.5); }
+.counter[data-slot="night"] .win .view { filter: var(--grade-back) brightness(var(--light, 1)); }

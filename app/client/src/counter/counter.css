@@ -9,6 +9,7 @@
   --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
   --amb: #e8a84e; --amb-glow: rgba(232, 168, 78, .42);
   --grade: grayscale(.62) sepia(.28) hue-rotate(52deg) saturate(.8) brightness(.78);
+  --grade-back: grayscale(.66) sepia(.28) hue-rotate(52deg) saturate(.75) brightness(.46);
   font-size: calc(max(13px, calc(var(--u) * 2.2px)) * var(--ts, 1));
   line-height: 1.25;
   text-align: left;
