@@ -62,6 +62,6 @@ export function goalOf(table: BottleView): string {
 
 /** The reading's verdict in a line: what sealing the bottle as it stands would do. */
 export function statusOf(table: BottleView, reading: Reading): string {
-  if (table.everyday) return reading.status === 'answered' ? 'Sealed like this, the charm is made up right.' : 'The charm is not right yet.';
-  return reading.status === 'answered' ? 'Sealing this bottle answers the calling.' : 'Not what the calling asks for yet.';
+  if (table.everyday) return reading.status === 'answered' ? 'Seal it now and it is made up the way folk make it.' : 'That is not how folk make it yet.';
+  return reading.status === 'answered' ? 'Seal it now and the call takes hold.' : 'Not what the calling asks for yet.';
 }
