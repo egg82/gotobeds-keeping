@@ -67,9 +67,10 @@ export class ThreadingState extends WorkingState {
   private ui(): Ui {
     const { table } = this.work;
     const { locked } = this;
+    const reading = readingOf(table, this.ring);
     const hand: Hand = { ring: this.ring, picked: this.picked, guided: this.guided, locked,
-      step: this.guided && !locked ? currentStep(table.guide, this.ring) : null };
-    return uiOf(table, hand, readingOf(table, this.ring), (action, control) => this.act(action, control));
+      holds: table.holds.includes(reading.verdict), step: this.guided && !locked ? currentStep(table.guide, this.ring) : null };
+    return uiOf(table, hand, reading, (action, control) => this.act(action, control));
   }
 
   protected surface(doc: Document, walking: boolean, leave: Leave): HTMLElement {

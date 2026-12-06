@@ -21,6 +21,8 @@ export interface RenewFacts {
   /** What renewing it costs, shown on the control before it is tapped: the night's hours and the years. */
   price: Part[];
   workable: boolean;
+  /** Why `renew` would be refused now, the server's code; null while workable. */
+  refused: string | null;
 }
 
 export interface RingFacts {
@@ -91,7 +93,16 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     price: priced([takesFigure(renewal.hours), costFigure(renewal.years), markText(renewal.sticks_mark, false),
       yearsAfterParts(costs), lastYearsText(costs)]),
     workable: renewal.workable,
+    refused: renewal.refused,
   };
+}
+
+/** The line under a greyed Renew, keyed on the server's refusal code; none for a code with no line. */
+export function renewWhy(refused: string | null): string | null {
+  if (refused === 'not_night') return 'Rings are tied again at night.';
+  if (refused === 'not_enough_hours') return 'Not enough of the night is left to tie it again.';
+  if (refused === 'slot_closed') return 'Nothing more can be done tonight.';
+  return null;
 }
 
 /** What the wall says of a ring: its slack days, its due day, or, for a calling back, that it has no due date. */

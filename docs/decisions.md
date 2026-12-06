@@ -175,6 +175,9 @@ whose heading is not in that file.
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
 - [A greyed Settle on it says what is missing](decisions/presentation.md): a line under it names the pick, condition
   or remedy, the plan still lacks.
+- [A night action the server would refuse at no cost is greyed](decisions/presentation.md): Tie off and Unthread it are
+  greyed on an unguided case, Tie off with a line saying how the ring reads, Renew with a line for its refusal; the guided
+  First is untouched.
 - [Lines carry the scene in full sentences, and every name is introduced](decisions/presentation.md): lines are full
   sentences that read in one pass, and every name is introduced.
 - [A regional turn of phrase belongs to one speaker](decisions/presentation.md): a marker shared by two speakers is

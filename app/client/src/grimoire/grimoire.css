@@ -32,6 +32,9 @@
 .hyp .is-open .st, .hyp .is-guess .st { color: #7a4d0b; }
 .hyp .is-struck > .words { text-decoration: line-through; text-decoration-thickness: 2px; color: var(--g5); }
 .hyp .is-answered > .words { color: var(--g5); }
+/* Two hands on one page: the shopkeeper's is the game's pixel face, Ebba's is the page's other face, slanted and violet
+   (book.css). Under the Plain font both faces are one, so only the slant and the violet tell them apart there. */
+.grimoire-sheet .ebba { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; }
 .g-leaf .margin { transform: rotate(-3deg); border-left: 2px solid rgba(75, 63, 94, .35); padding-left: .5em; max-width: 26ch; }
 .g-empty { color: var(--g4); margin: 0; }
 /* Ebba's notes (new): a piece not written yet is a ruled blank line, and the foot says whether the way can still be

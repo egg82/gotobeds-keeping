@@ -3,7 +3,7 @@
 from tests.content_contract.build import Data, listing, put
 from tests.content_contract.checks.test_checks_customers import pooled
 
-NEWS = [{"line": "bo_ta", "when": {"years": "spent", "is": ["plain"]}}]
+NEWS = [{"line": "bo_ta", "when": {"years": "spent", "is": ["plain"]}, "tag": "ordinary"}]
 
 
 def bo_news() -> Data:

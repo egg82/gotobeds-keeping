@@ -1891,6 +1891,8 @@ export interface components {
             years: number;
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
             /** Sticks Mark */
             sticks_mark: boolean | null;
         };
@@ -2364,8 +2366,8 @@ export interface components {
         /**
          * ThreadingView
          * @description A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds
-         *     `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and
-         *     what each would lead to, stay on the server.
+         *     `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which verdicts hold are
+         *     here (so the page can grey a tie-off that would be refused), but what each would lead to stays on the server.
          */
         ThreadingView: {
             /** Id */
@@ -2378,6 +2380,8 @@ export interface components {
             subjects: components["schemas"]["SubjectView"][];
             /** Goal */
             goal: string;
+            /** Holds */
+            holds: string[];
             /** Guide */
             guide: components["schemas"]["StepView"][];
             /** Done */

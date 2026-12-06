@@ -6163,6 +6163,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -6180,6 +6191,7 @@
           "hours",
           "years",
           "workable",
+          "refused",
           "sticks_mark"
         ],
         "title": "RenewalView",
@@ -7679,6 +7691,13 @@
             "type": "string",
             "title": "Goal"
           },
+          "holds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Holds"
+          },
           "guide": {
             "items": {
               "$ref": "#/components/schemas/StepView"
@@ -7698,11 +7717,12 @@
           "charms",
           "subjects",
           "goal",
+          "holds",
           "guide",
           "done"
         ],
         "title": "ThreadingView",
-        "description": "A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds\n`goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and\nwhat each would lead to, stay on the server."
+        "description": "A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds\n`goal`. The `thread` command sends the charm ids in place order. It carries no answer: which verdicts hold are\nhere (so the page can grey a tie-off that would be refused), but what each would lead to stays on the server."
       },
       "TieView": {
         "properties": {

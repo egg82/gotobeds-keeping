@@ -108,8 +108,8 @@ class StepView(BaseModel):
 
 class ThreadingView(BaseModel):
     """A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds
-    `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and
-    what each would lead to, stay on the server."""
+    `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which verdicts hold are
+    here (so the page can grey a tie-off that would be refused), but what each would lead to stays on the server."""
 
     id: str
     places: int
@@ -117,6 +117,8 @@ class ThreadingView(BaseModel):
     subjects: list[SubjectView]
     goal: str
     """The subject id the keeping is for."""
+    holds: list[str]
+    """The goal's verdicts (`freed`, `unheld`, `asked`, `fast`) a tie-off holds on; on any other it is refused at no cost."""
     guide: list[StepView]
     """The guided First, in order; empty when the case is not guided."""
     done: str
@@ -129,7 +131,7 @@ def get_threading(case_id: str, account: Account, svc: Svc) -> ThreadingView:
     if account is None or table is None:
         raise NotFound()
     return ThreadingView(
-        id=table.id, places=table.places, goal=table.goal, done=table.done,
+        id=table.id, places=table.places, goal=table.goal, done=table.done, holds=list(table.holds),
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
         subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
         guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,

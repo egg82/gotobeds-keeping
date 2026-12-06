@@ -173,6 +173,12 @@ class Calendar:
     def knows(self, target: str) -> bool:
         return any(x.id == target for x in (*self.feasts, *self.events))
 
+    def within(self, day: int, target: str, first: int, last: int) -> bool:
+        """Whether `day` falls `first` to `last` days (inclusive, negative for before) from a day the feast or event
+        `target` begins a run; False if `target` is not known."""
+        rule = next((x.when for x in (*self.feasts, *self.events) if x.id == target), None)
+        return rule is not None and any(rule.starts(self.date_of(d)) for d in range(day - last, day - first + 1))
+
     def next_start(self, day: int, target: str) -> int | None:
         """The first game day after `day` on which the feast or event `target` begins a run (holds, and did not
         hold the day before), looking `SEARCH_DAYS` ahead; None if there is none or `target` is not known."""

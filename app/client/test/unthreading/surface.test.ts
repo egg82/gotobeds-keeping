@@ -43,8 +43,12 @@ assert.ok(allows(taken, { kind: 'commit' }) && !allows(taken, { kind: 'undo' }) 
 // Unguided: any charm comes off until the hours are spent or the reading settles; Undo needs something taken.
 const free = hand([], false);
 assert.ok(allows(free, { kind: 'take', charm: 'thread' }) && !allows(free, { kind: 'undo' }) && !allows(free, { kind: 'commit' }));
-const spent = hand(['thread'], false);
-assert.ok(!allows(spent, { kind: 'take', charm: 'lead' }) && allows(spent, { kind: 'undo' }) && allows(spent, { kind: 'commit' }));
+const spent = hand(['lead'], false);
+assert.ok(!allows(spent, { kind: 'take', charm: 'thread' }) && allows(spent, { kind: 'undo' }) && allows(spent, { kind: 'commit' }));
+// A plan that does not release is greyed, not left to shake: Unthread it waits for the reading to say so.
+const spoils = hand(['thread'], false);
+assert.ok(allows(spoils, { kind: 'undo' }) && !allows(spoils, { kind: 'commit' }), 'a plan that spoils the keeping');
+assert.ok(allows({ ...spoils, plan: ['lead'], reading: readingOf(table, ['lead']) }, { kind: 'commit' }));
 assert.ok(!allows({ ...free, locked: true }, { kind: 'take', charm: 'lead' }));
 
 // The words: captions read the closed-up cord, the subjects stand against the goal, the status says what unthreading does.

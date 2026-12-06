@@ -44,7 +44,7 @@ span says the player's name (story bible, "You and Ebba"). The trigger is a fact
 concludes by handing over a remedy whose recipe has author `"you"`, the name is earned (`app/gotobeds_app/engine/standing/you.py`). Nothing is
 hand-marked on a reply, so there is one field and nothing to keep in step with it. The mortar's recipe card says which
 hand it is in, and the page draws Ebba's recipes in her slanted hand and the player's in their upright one, as the
-grimoire does.
+grimoire does (there Ebba's is also set in another face, `docs/decisions/presentation.md`).
 
 The beat has two routes, since a beat meant to be reached needs at least two (owner, 2026-12-01). The common one is
 Josiah's cough from the river fog on day 30, a cart day: Ebba's book has honey and hot water for a cough and nothing
