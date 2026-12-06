@@ -155,6 +155,31 @@ def test_a_branch_waiting_on_a_later_beat_goes_red():
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
 
 
+PLACED_DAY = 4
+"""The day Bryony's first visit is placed on: the cheapest steered run a beat waiting on a beat has."""
+
+
+def _placed(kind: str) -> When:
+    """A condition on what the day fixes (`kind`), true on `PLACED_DAY`: placement settles it, so the checker has
+    nothing to steer."""
+    world, day = library().world(), PLACED_DAY
+    if kind == "season":
+        return When(None, (world.calendar.facts(day).season or "none",), season="today")
+    if kind == "weather":
+        return When(None, (world.calendar.facts(day).weather or "none",), weather="today")
+    feast = world.calendar.feasts[0].id
+    return When(None, ("in",), calendar=feast, within=(-400, 400))
+
+
+@pytest.mark.xfail(strict=True, raises=KeyError, reason="#686: a season, weather or calendar condition crashes the checker")
+@pytest.mark.parametrize("kind", ["season", "weather", "calendar"])
+def test_a_condition_the_day_fixes_is_left_unsteered_beside_a_beat(kind: str):
+    placed = _placed(kind)
+    scene = Scene("placed_beside", (), ("gran_ring_tied",), "draft", replace(When("bryony_gran_tired", ("bryony_sleep_tea",)), also=(placed,)))
+    branches = check_branches(_with_scene(library(), scene, PLACED_DAY), frozenset({"placed_beside"}), checked=False)
+    assert [(br.state, br.came, br.failures) for br in branches] == [("bryony_sleep_tea", True, ())]
+
+
 @pytest.mark.parametrize("band", ["wary", "even", "close"])
 def test_each_band_of_a_patron_can_be_steered_to(band: str):
     after = _after_bryony()
