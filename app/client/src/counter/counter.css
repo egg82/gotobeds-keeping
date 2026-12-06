@@ -15,7 +15,7 @@
   overflow: hidden;
 }
 .counter-layer[data-layout="wide"] { grid-template-columns: min(100%, calc(100vh * 1.6)); }
-.counter-layer[data-layout="tall"] { overflow-y: auto; place-content: stretch; grid-template-columns: minmax(0, 1fr); }
+.counter-layer[data-layout="tall"] { overflow-y: auto; place-content: stretch; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(100%, max-content); }
 
 .counter {
   display: grid;
@@ -32,7 +32,7 @@
 }
 [data-layout="tall"] .counter {
   min-height: 100%;
-  grid-template-rows: minmax(0, 1fr) minmax(14em, 42%) calc(var(--u) * 23px);
+  grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px);
 }
 
 .region { position: relative; min-width: 0; min-height: 0; }

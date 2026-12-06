@@ -8,6 +8,8 @@
   grid-template-rows: auto auto auto;
   grid-template-areas: "portrait plaque win" "talk talk talk" "notes notes notes";
 }
+/* The slip, choices and notes are never squeezed to fit the band: the band grows to hold them (counter.css's first row). */
+[data-layout="tall"] .talk { min-height: auto; }
 
 /* Talk slip: one line at a time; the box keeps its height so going on never moves what is below. */
 .slip { display: flex; flex-direction: column; padding: .4em .7em .25em; min-height: 7.5em; }
