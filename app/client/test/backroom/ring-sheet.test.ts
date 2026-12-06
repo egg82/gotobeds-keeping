@@ -59,6 +59,8 @@ const places = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => 
   const marked = places(layer).filter((e) => /pencilled off/.test(e.attrs['aria-label'] ?? ''));
   const named = table.takes_off.map((id, i) => `${table.charms.find((c) => c.id === id)?.name}, pencilled off ${i + 1}`);
   assert.deepEqual(marked.map((e) => e.attrs['aria-label']), named, 'exactly the charms the command takes off are marked, in order');
+  assert.deepEqual(layer.all().filter((e) => e.classList.contains('taken')).map((e) => e.text), table.takes_off.map((_, i) => `off ${i + 1}`),
+    'each marked charm\'s caption is the taken one, which the sheet colours');
   assert.match(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /You'll sleep through tomorrow morning/);
   tap(layer, '[data-action="not_yet"]');
   assert.equal(sent.length, 0, 'Not yet pays nothing');
