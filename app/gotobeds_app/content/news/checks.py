@@ -28,11 +28,12 @@ def check_speaker_news(content: Content) -> Iterator[Problem]:
 
 
 def check_speaker_reach(content: Content) -> Iterator[Problem]:
-    """`unreachable_news` at `visits[i].news` for a diagnosis visit with no news of its own whose villager carries news
+    """`unreachable_news` at `visits[i].news` for a customer pool visit with no news of its own whose villager carries news
     candidates: a visit with no list says no news, so the villager's lines would never reach it (`counter/news.py`)."""
     speakers = {p.id for p in content.villagers if p.news}
+    pool = content.customers.visits if content.customers is not None else frozenset[str]()
     yield from (Problem(f"visits[{i}].news", "unreachable_news") for i, v in enumerate(content.visits)
-                if v.kind == "diagnosis" and v.villager in speakers and not v.news)
+                if v.kind == "diagnosis" and v.id in pool and v.villager in speakers and not v.news)
 
 
 def said_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
