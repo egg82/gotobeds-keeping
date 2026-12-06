@@ -5,8 +5,9 @@ save from its `SEED`. How it is run is its `kind`: "edge" scripts talk to a runn
 "process" scripts run the app in process (`<database> <test dir>`), "engine" scripts call the engine alone (`<test dir>`).
 Only the counter's answers read the seed today; the others pin it anyway, so an answer that starts to read it stays
 the same on a recapture, and the check says when that happens.
-A fixture the rules generate and a test already holds to them goes in `by_hand` with its reason.
-The sound set is not here: it reads a cut asset set, which only the sites' assets volumes hold."""
+A committed JSON file no set writes goes in `BY_HAND` with its reason, or the check fails.
+The sound capture is not a set: it reads a cut asset set, which only the sites' assets volumes hold. Nor is the trace
+capture under app/tests, which needs a live Loki; those fixtures feed a Python test, not the client, so the check leaves app/tests alone."""
 
 import re
 from dataclasses import dataclass
@@ -26,7 +27,7 @@ class CaptureSet:
     fewest: int  # a capture writing fewer files than this failed part-way
     seeded: bool  # whether any answer it captures reads the save's seed (the check holds this both ways)
     varies: tuple[str, ...] = ()  # "save_id", "stamps", "codes": what a recapture of unchanged code may change
-    by_hand: tuple[tuple[str, str], ...] = ()  # (path under the test directory, why) of a committed fixture no capture writes
+    fixed_route: bool = False  # its recorded route is valid only for its SEED, so the control (another SEED) cannot play it
 
     @property
     def script(self) -> Path:
@@ -39,14 +40,22 @@ SETS = (
     # The front shows saves' times and a transfer code, which the server takes from its clock and a random source.
     CaptureSet("front", "edge", 17, False, ("stamps", "codes")),
     # The back-room sets play one save each over the database they are given, which a recapture by hand has written to.
-    CaptureSet("bottle", "process", 4, False, ("save_id",),
-                (("bottle/fixtures/readings.json", "generated from the rules; tests/minigames/bottle/test_client_readings.py holds it"),)),
-    CaptureSet("forgetting", "process", 3, False, ("save_id",),
-                (("forgetting/fixtures/readings.json", "generated from the rules; tests/minigames/forget/test_client_readings.py holds it"),)),
-    CaptureSet("unthreading", "process", 3, False, ("save_id",),
-                (("unthreading/fixtures/readings.json", "generated from the rules; tests/minigames/unthread/test_client_readings.py holds it"),)),
+    CaptureSet("bottle", "process", 4, False, ("save_id",)),
+    CaptureSet("forgetting", "process", 3, False, ("save_id",)),
+    CaptureSet("unthreading", "process", 3, False, ("save_id",)),
     CaptureSet("assessor", "engine", 4, False),
+    CaptureSet("terms", "edge", 1, False, ("save_id",), fixed_route=True),
 )
+
+# Committed JSON that no set's capture writes, each with why it needs none.
+BY_HAND: dict[str, str] = {
+    "bottle/fixtures/readings.json": "generated from the rules; tests/minigames/bottle/test_client_readings.py holds it to them",
+    "diagnosis/fixtures/readings.json": "generated from the rules; tests/minigames/diagnosis/test_client_readings.py holds it to them",
+    "forgetting/fixtures/readings.json": "generated from the rules; tests/minigames/forget/test_client_readings.py holds it to them",
+    "threading/fixtures/readings.json": "generated from the rules; tests/minigames/ring/test_client_readings.py holds it to them",
+    "unthreading/fixtures/readings.json": "generated from the rules; tests/minigames/unthread/test_client_readings.py holds it to them",
+    "sound/fixtures/sizes.json": "read from a cut asset set's manifest, which only the sites' assets volumes hold (its capture.py takes that set)",
+}
 
 
 def _stamps(files: dict[str, str]) -> dict[str, str]:

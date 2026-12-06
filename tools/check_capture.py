@@ -30,7 +30,7 @@ from pathlib import Path
 import psycopg
 from psycopg import sql
 
-from capture_sets import SETS, TEST, CaptureSet, normalise
+from capture_sets import BY_HAND, SETS, TEST, CaptureSet, normalise
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED_LINE = re.compile(r"^SEED = (\d+)", re.M)
@@ -131,17 +131,19 @@ def stale(cset: CaptureSet, fresh: dict[str, str]) -> list[str]:
     return missing + sorted(k for k, text in committed.items() if text != fresh[k])
 
 
-def uncaptured(cset: CaptureSet, fresh: dict[str, str]) -> list[str]:
-    """The fixtures committed under the set's directory that its capture does not write and the set does not list as hand-built."""
-    committed = {str(p.relative_to(TEST)) for p in (TEST / cset.name / "fixtures").rglob("*.json")}
-    return sorted(committed - fresh.keys() - {path for path, _ in cset.by_hand})
+def uncaptured(captured: set[str]) -> list[str]:
+    """The JSON files committed anywhere under the test directory that no set's capture writes and BY_HAND does not list."""
+    committed = {str(p.relative_to(TEST)) for p in TEST.rglob("*.json")}
+    return sorted(committed - captured - BY_HAND.keys())
 
 
-def check(cset: CaptureSet, admin: str) -> tuple[bool, str]:
+def check(cset: CaptureSet, admin: str, seen: set[str]) -> tuple[bool, str]:
     with ThreadPoolExecutor(3) as pool:
-        runs = [pool.submit(capture, cset, cset.script, admin), pool.submit(capture, cset, cset.script, admin),
-                pool.submit(control, cset, admin)]
-        first, second, other = (run.result() for run in runs)
+        runs = [pool.submit(capture, cset, cset.script, admin), pool.submit(capture, cset, cset.script, admin)]
+        if not cset.fixed_route:
+            runs.append(pool.submit(control, cset, admin))
+        first, second, *rest = (run.result() for run in runs)
+    seen.update(first)
     drift = moved(first, second)
     if drift:
         return False, f"{cset.name}: two captures of one tree differ in {len(drift)} fixtures: {drift[:5]}"
@@ -149,11 +151,9 @@ def check(cset: CaptureSet, admin: str) -> tuple[bool, str]:
     if behind:
         return False, (f"{cset.name}: the committed fixtures differ from a fresh capture in {len(behind)} of {len(first)} files: "
                        f"{behind[:5]}; recapture them")
-    orphans = uncaptured(cset, first)
-    if orphans:
-        return False, (f"{cset.name}: {len(orphans)} committed fixtures that no capture writes (they go stale unseen): {orphans}; "
-                       "capture them in the set's capture.py, list them in by_hand in tools/capture_sets.py, or remove them")
-    shifted = moved(first, other)
+    if cset.fixed_route:
+        return True, f"{cset.name}: {len(first)} fixtures identical across two captures and the committed files; no control (its route needs its SEED)"
+    shifted = moved(first, rest[0])
     if cset.seeded and not shifted:
         return False, f"{cset.name}: the control (another SEED) moved no fixture, so the capture does not use its seed"
     if not cset.seeded and shifted:
@@ -166,14 +166,19 @@ def check(cset: CaptureSet, admin: str) -> tuple[bool, str]:
 def main() -> int:
     admin = os.environ["GOTOBEDS_TEST_PG"]
     failed = 0
+    seen: set[str] = set()
     for cset in SETS:
         try:
-            ok, line = check(cset, admin)
+            ok, line = check(cset, admin, seen)
         except CaptureFailed as ex:
             ok, line = False, str(ex)
         print(("capture check ok: " if ok else "") + line, flush=True)
         failed += not ok
-    return 1 if failed else 0
+    orphans = uncaptured(seen)
+    if orphans:
+        print(f"{len(orphans)} committed fixtures that no capture writes (they go stale unseen): {orphans}; capture them in a set's "
+              "capture.py, list them in BY_HAND in tools/capture_sets.py with a reason, or remove them", flush=True)
+    return 1 if failed or orphans else 0
 
 
 if __name__ == "__main__":
