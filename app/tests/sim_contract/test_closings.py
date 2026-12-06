@@ -54,7 +54,7 @@ def test_the_pools_printed_beside_it_count_the_season_s_own_and_the_all_year_vig
     assert idle is not None
     pools = plain_pools(library())
     assert set(pools) == {s.id for s in library().calendar.seasons}
-    assert pools["winter"] == sum(1 for v in idle.vignettes if not v.off and v.season in (None, "winter"))
+    assert pools["winter"] == sum(1 for v in idle.vignettes if not v.off and v.when is None and v.season in (None, "winter"))
 
 
 

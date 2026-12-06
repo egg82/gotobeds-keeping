@@ -138,9 +138,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
   Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event). Feast
   lines are not on a season (a Shrove line in April would be false) and wait for their own issue.
-- **Rumours reach Martinmas.** The supply calendar carries a rumour at least once a fortnight from the first week to
-  Martinmas, each about a day the calendar holds (a feast, a church day, a market or a carter's run) and placed on that
-  day, in the voice of whoever carries it (`rumours.json`; `app/tests/supply_contract/test_rumour_spread.py` measures the gap).
+- **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
+  every played day from day 10 to Martinmas has a rumour in that window (`app/tests/supply_contract/test_rumour_spread.py`
+  walks them). Each is about a day the calendar holds (a feast, a church day, a market, the chalk or a carter's run),
+  placed on that day and said by whoever would carry it (`rumours.json`).
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as
