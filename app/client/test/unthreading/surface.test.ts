@@ -26,8 +26,8 @@ function hand(plan: Plan, guided: boolean): Hand {
 const [slip] = backRoomFrom(night).releases;
 const [work] = night.release_work;
 assert.ok(slip !== undefined && work !== undefined);
-assert.deepEqual([slip.kind, slip.ring, slip.visit, slip.release, slip.guided, slip.workable, slip.oneTap],
-  ['release', work.ring, work.visit, work.release, true, work.workable, false]);
+assert.deepEqual([slip.kind, slip.ring, slip.visit, slip.release, slip.guided, slip.workable, slip.oneTap, slip.line],
+  ['release', work.ring, work.visit, work.release, true, work.workable, false, null]);
 assert.equal(slip.title, night.wall.find((r) => r.ring === work.ring)?.name);
 assert.equal(slip.who, night.ledger.find((e) => e.visit === work.visit)?.villager.name);
 assert.deepEqual(slip.price.slice(0, 2), ['Takes the night', "You'll sleep through tomorrow morning"]);
