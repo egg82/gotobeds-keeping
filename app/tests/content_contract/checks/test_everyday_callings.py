@@ -61,7 +61,8 @@ def test_a_reply_owes_a_calling_back_only_and_makes_up_an_everyday_bottle_only()
 def test_the_shipped_everyday_bottles_each_hang_off_one_ask_and_stay_out_of_the_fen() -> None:
     lib = shipped()
     folk = {k: c for k, c in lib.callings.items() if c.everyday}
-    made = {r.daylight.case: v for v in lib.content.visits for r in v.on_outcome.values() if r.daylight is not None}
+    made = {r.daylight.case: v for v in lib.content.visits for r in v.on_outcome.values()
+            if r.daylight is not None and r.daylight.kind == "bottle"}
     assert len(folk) == 6 and set(made) == set(folk)
     for cid, c in folk.items():
         assert made[cid].kind == "ask" and c.ring is None and bottle.check_case(c.case).ok

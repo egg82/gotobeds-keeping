@@ -22,3 +22,13 @@ def _aim(visit: Visit, villager: str, state: str) -> Aim | None:
 def asked_aims(world: World, villager: str, state: str, day: int) -> tuple[Aim, ...]:
     """Aims for `villager`'s visits placed on or before `day` that can record them as asking."""
     return tuple(a for v in placed_before(world, villager, day) if (a := _aim(v, villager, state)) is not None)
+
+
+# Reason: otherwise the diligent player can spend the slot's hours on owed work and let the ask go, so a reachable form reads as unreached.
+def performed(world: World, beat: str) -> tuple[Aim, ...]:
+    """A gated ask whose pick performs a daylight form, aimed at that pick, as `left_alone` aims a second chance: the run
+    steered to bring it also takes the form when it comes, ahead of owed work that would spend the slot's hours."""
+    visit = world.content.visit_by_id.get(beat)
+    pick = None if visit is None else next((p.outcome for p in visit.picks if (r := visit.on_outcome.get(p.outcome))
+                                           is not None and r.daylight is not None), None)
+    return () if pick is None else ((beat, pick),)

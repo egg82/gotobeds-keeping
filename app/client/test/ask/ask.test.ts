@@ -5,6 +5,7 @@ import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { choiceSpecs, lookOffer } from '../../src/counter/talk/choices';
 import { counterJob } from '../../src/bottle/counter';
+import { counterJob as knotJob } from '../../src/threading/counter';
 import askState from './fixtures/keep_gran_ask.json';
 import bryonyAsked from './fixtures/keep_gran_bryony_asked.json';
 import youAsked from './fixtures/keep_gran_you_asked.json';
@@ -45,4 +46,18 @@ for (const r of [herAsking, yours]) {
   assert.deepEqual([job?.calling, job?.visit, job?.price.map((p) => (typeof p === 'string' ? p : p.say)), job?.held], [
     'wilf_step', 'wilf_bottle', ['Takes 1 hour'], { salt: 2 }]);
   assert.equal(counterJob(visit, counter.stock), null, 'a pick that owes night work makes no bottle job');
+}
+
+// An ask whose pick ties a knot (the API's `knot`): the same, with the threading surface's job, which ties it off with
+// `daylight` for the serve hour; a bottle's job is not made for it, nor a knot's for a bottle.
+{
+  const errand = { ...visit, beat: 'wilf_knot', declinable: false, serve_hours: 1,
+    picks: [{ pick: 'wilf_sprain_tied', name: 'Tie the thread round his ankle', daylight: { kind: 'knot', case: 'wilf_sprain' } }] };
+  assert.deepEqual(lookOffer(errand, () => undefined)?.label, 'Tie the thread round his ankle');
+  assert.deepEqual(choiceSpecs(errand).map((s) => [s.command.kind, s.quiet]), [['next', true]]);
+  const job = knotJob(errand);
+  assert.deepEqual([job?.threading, job?.tie, job?.price.map((p) => (typeof p === 'string' ? p : p.say))], [
+    'wilf_sprain', { kind: 'daylight', visit: 'wilf_knot' }, ['Takes 1 hour']]);
+  assert.equal(counterJob(errand, counter.stock), null, 'a knot is not a bottle');
+  assert.equal(knotJob(visit), null, 'a pick that owes night work makes no knot job');
 }

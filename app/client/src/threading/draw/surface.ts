@@ -4,7 +4,7 @@
 import type { Leave } from '../../backroom/working';
 import { el } from '../../counter/dom';
 import { priceEl } from '../../counter/figure';
-import { commitControl, leaveButton, workingRegion } from '../../actions/working';
+import { commitControl, leaveButton, workingRegion, type Room } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
 import { goalOf, missLine } from '../words';
@@ -17,10 +17,10 @@ function head(doc: Document, work: Job): HTMLElement {
   return el(doc, 'div', 'th-head', el(doc, 'b', 'title', work.title), el(doc, 'span', 'sub', sub));
 }
 
-function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
+function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, room: Room): HTMLElement {
   if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !ui.hand.locked;
-  const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
+  const back = leaveButton(doc, room, leaving ? () => leave.back() : null);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Again');
   const tie = commitControl('tie_off', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
   const miss = missLine(ui.table, ui.hand.ring, ui.reading, ui.hand.guided);
@@ -29,8 +29,10 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave):
   return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), priceEl(doc, work.price), tie, ...why));
 }
 
-export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
+/** The surface over `room`: the back room's planks for a keeping, the front counter by day for a knot. */
+export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, room: Room): HTMLElement {
   const ringSide = el(doc, 'div', 'th-left', el(doc, 'p', 'th-goal', goalOf(ui.table)), drawRing(doc, ui));
-  const side = el(doc, 'div', 'th-side', guideBox(doc, ui, walking, () => leave.done()), drawCharms(doc, ui), drawStatus(doc, ui));
-  return decision(el(doc, 'div', 'th planks', head(doc, work), el(doc, 'div', 'th-main', ringSide, side), foot(doc, ui, work, walking, leave)));
+  const side = el(doc, 'div', 'th-side', guideBox(doc, ui, walking, () => leave.done(), room), drawCharms(doc, ui), drawStatus(doc, ui));
+  const backdrop = ui.table.everyday ? 'counter-day' : 'planks';
+  return decision(el(doc, 'div', `th ${backdrop}`, head(doc, work), el(doc, 'div', 'th-main', ringSide, side), foot(doc, ui, work, walking, leave, room)));
 }

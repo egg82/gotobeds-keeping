@@ -118,8 +118,8 @@ its bottle at night through the world's `Calling`, at `keeping_price` years, han
 (`Hung.called`; `back_room/call.py`, `call_work(state, world)`). Wire form: `("call_back", {"visit": str, "layers": [...]})`.
 An ask pick whose reply names a `daylight` form (`DaylightForm(kind, case)`) performs it at the counter instead:
 `Daylight(visit, plan)` does it there for the serve hour, with no ring, years or night (`counter/daylight.py`,
-`daylight_pick`; `FORMS` holds each kind's rules, the bottle's being `Calling.seal`). Wire form:
-`("daylight", {"visit": str, "plan": [...]})`; a log from before holds `("bottle", {"visit": str, "layers": [...]})`, which
+`daylight_pick`; `FORMS` holds each kind's rules: a bottle's `Calling.seal`, a knot's `World.knots`). Its slot draws a
+customer fewer (`wanted`). Wire form: `("daylight", {"visit": str, "plan": [...]})`; a log from before holds `("bottle", {"visit": str, "layers": [...]})`, which
 `from_wire` reads as the same command.
 
 # Staying up and forgetting
@@ -255,7 +255,7 @@ from .state import Coming, Hung, Open, State, state_from_wire, state_to_wire
 from .stored.upgrades import FORMAT, Unreadable, state_from_stored
 from .counter.order import counter, slot_beats
 from .counter.news import request_lines
-from .counter.customers import SERVE_HOURS, after_day, asks_wrong, away_on, coming, holding, is_customer, off_on, placed_day, serve_hours, wanted
+from .counter.customers import SERVE_HOURS, after_day, asks_wrong, away_on, coming, holding, is_customer, off_on, placed_day, places_form, serve_hours, wanted
 from .slots import spend
 from .counter.visits import TRADE_HOURS, due_of, night_open, owe, owed, settle_trade
 from .counter.aside import calls_back
@@ -296,5 +296,5 @@ __all__ = [
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "DECLINED", "is_offer",
+    "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "DECLINED", "is_offer",
 ]

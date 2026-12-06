@@ -70,7 +70,7 @@ const PLANTS = {
     const end = document.querySelector('[data-action="end_slot"]');
     end.lastElementChild.textContent = 'End night \u00b7 to night';
   }],
-  'End breaking its date at a plain space': ['ask decision', () => {
+  'End breaking its date at a plain space': ['terms asked from the wall', () => {
     const end = document.querySelector('[data-action="end_slot"]');
     end.lastElementChild.textContent = end.textContent.replaceAll('\u00a0', ' ');
   }],

@@ -76,6 +76,8 @@ class DiagnosisScreen(Worked):
 
 
 class ThreadingScreen(Worked):
+    """A threading over the back room, or a daylight knot straight over the counter."""
+
     screen: Literal["threading"]
     ring: list[Id | None] = Field(default=[], max_length=MANY)
     """The charm in each place of the cord, or None for an empty one."""
@@ -108,7 +110,7 @@ Screen = Annotated[PlainScreen | CalendarScreen | ShelvesScreen | GrimoireScreen
                    Field(discriminator="screen")]
 
 OVER_COUNTER = {"calendar", "window", "shelves", "grimoire", "make", "source", "wait", "end_slot", "diagnosis", "opening",
-                "back_room", "bottle"}
+                "back_room", "bottle", "threading"}
 OVER_BACK_ROOM = {"calendar", "window", "grimoire", "jars", "end_slot", "threading", "unthreading", "bottle", "forgetting"}
 
 

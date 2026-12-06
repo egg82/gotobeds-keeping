@@ -49,6 +49,9 @@ class RingTable:
     steps: tuple[RingStep, ...]
     """The guided First's steps in order; empty for a case with no guide."""
     done: str
+    everyday: bool = False
+    """A daylight knot, tied at the counter (docs/decisions/workings.md, "Every working has an everyday form at the
+    counter")."""
 
 
 def _step(step: ring.Step) -> RingStep:
@@ -58,16 +61,17 @@ def _step(step: ring.Step) -> RingStep:
     return RingStep("commit", None, None, lights, step.do, step.why)
 
 
-def ring_table_of(case: ring.Case) -> RingTable:
+def ring_table_of(case: ring.Case, everyday: bool = False) -> RingTable:
     guide = case.guide
     return RingTable(case.id, case.places, tuple(RingCharm(c.id, c.name, c.kind, c.names, c.asks, c.rule) for c in case.charms),
                      tuple((s.id, s.name) for s in case.subjects), case.goal,
                      tuple(case.holds),
-                     () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done)
+                     () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done, everyday)
 
 
-def ring_tables_of(threadings: Mapping[str, ring.Case]) -> Mapping[str, RingTable]:
-    return MappingProxyType({id: ring_table_of(case) for id, case in threadings.items()})
+def ring_tables_of(threadings: Mapping[str, ring.Case], knots: frozenset[str] = frozenset()) -> Mapping[str, RingTable]:
+    """Each case's table, those in `knots` marked `everyday`."""
+    return MappingProxyType({id: ring_table_of(case, id in knots) for id, case in threadings.items()})
 
 
 @dataclass(frozen=True)
