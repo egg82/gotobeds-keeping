@@ -4,9 +4,9 @@
 web game (PWA first) about keeping a missing partner's fen-village charm shop open by day and brewing forbidden things
 for desperate patrons by night. Played in sittings, not left running: game days pass only when the player spends them.
 
-The game design lives in the design doc and the story in the story bible, both under `docs/story/`, indexed by
-`docs/story.md` (the bible's `docs/story/magic-rules.md` is for designers and writers). Where the bible and the design
-doc differ, the bible wins. The files under
+The game design lives in the design doc and the story in the story bible and the village bible, all under
+`docs/story/`, indexed by `docs/story.md` (the bible's `docs/story/magic-rules.md` is for designers and writers). Where
+the bible and the design doc differ, the bible wins. The files under
 `docs/decisions/` hold the rules the code has to keep: each section states one, says why, and names what was rejected.
 When a design-doc rule is carried into code, its section lands there in the same change, and from then on it wins where
 the two differ.
