@@ -130,6 +130,12 @@ export function getUnthreading(saveId: number, caseId: string, fetcher: typeof f
   return call(fetcher, `/api/saves/${saveId}/unthreadings/${encodeURIComponent(caseId)}`);
 }
 
+/** A ring on the wall as it hangs, for a screen that shows what a working is paid for: the same table a releasing is
+ * played from, with no guide. A ring with no cord written answers not found. */
+export function getRingCord(saveId: number, ring: string, fetcher: typeof fetch = fetch): Promise<Answer<UnthreadingView>> {
+  return call(fetcher, `/api/saves/${saveId}/rings/${encodeURIComponent(ring)}/cord`);
+}
+
 /** One calling case as the page plays it: its items, subjects, goal and guide, never which bottles call. */
 export function getCalling(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<BottleView>> {
   return call(fetcher, `/api/callings/${encodeURIComponent(caseId)}`);
@@ -145,17 +151,21 @@ export function getForgetting(caseId: string, fetcher: typeof fetch = fetch): Pr
 export type Outcome =
   | { kind: 'played'; result: CommandResult }
   | { kind: 'stale' }
-  | { kind: 'refused'; code: string }
+  | { kind: 'refused'; code: string; line: LineView | null }
   | { kind: 'limited' }
   | { kind: 'down' };
 
-async function errorCode(response: Response): Promise<string> {
+async function errorBody(response: Response): Promise<components['schemas']['RefusedBody']> {
   try {
-    const body = (await response.json()) as { error?: unknown };
-    return typeof body.error === 'string' ? body.error : 'bad_request';
+    const body = (await response.json()) as Partial<components['schemas']['RefusedBody']>;
+    return { error: typeof body.error === 'string' ? body.error : 'bad_request', line: body.line ?? null };
   } catch {
-    return 'bad_request';
+    return { error: 'bad_request', line: null };
   }
+}
+
+async function errorCode(response: Response): Promise<string> {
+  return (await errorBody(response)).error;
 }
 
 let played: ((result: CommandResult) => void) | null = null;
@@ -180,7 +190,10 @@ export async function postCommand(
       return { kind: 'played', result };
     }
     if (response.status === 409) return { kind: 'stale' };
-    if (response.status === 422) return { kind: 'refused', code: await errorCode(response) };
+    if (response.status === 422) {
+      const body = await errorBody(response);
+      return { kind: 'refused', code: body.error, line: body.line ?? null };
+    }
     if (response.status === 429 && (await errorCode(response)) === 'too_many_commands') return { kind: 'limited' };
     return { kind: 'down' };
   } catch {

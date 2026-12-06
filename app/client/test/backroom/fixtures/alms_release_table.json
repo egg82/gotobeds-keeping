@@ -1,0 +1,64 @@
+{
+ "id": "sedge_alms_release",
+ "charms": [
+  {
+   "id": "locket",
+   "name": "Her locket",
+   "kind": "name",
+   "names": "almswoman",
+   "asks": false,
+   "rule": "Names the almswoman to the charms beside it."
+  },
+  {
+   "id": "nail",
+   "name": "Horseshoe nail",
+   "kind": "hold",
+   "names": null,
+   "asks": false,
+   "rule": "Holds what the charms beside it name."
+  },
+  {
+   "id": "feather",
+   "name": "Wren's feather",
+   "kind": "free",
+   "names": null,
+   "asks": false,
+   "rule": "Frees what the charms beside it name, even if something holds it."
+  },
+  {
+   "id": "lead",
+   "name": "Lead token",
+   "kind": "lead",
+   "names": null,
+   "asks": false,
+   "rule": "Quiets the charms beside it, so they do nothing."
+  },
+  {
+   "id": "grass",
+   "name": "Fen grass",
+   "kind": "root",
+   "names": null,
+   "asks": false,
+   "rule": "Roots what the charms beside it name. A feather can't free it."
+  }
+ ],
+ "gone": [],
+ "inert": [],
+ "subjects": [
+  {
+   "id": "almswoman",
+   "name": "the almswoman"
+  }
+ ],
+ "frees": [
+  "almswoman"
+ ],
+ "settled": [],
+ "hours": 2,
+ "guide": [],
+ "done": "",
+ "takes_off": [
+  "lead",
+  "grass"
+ ]
+}

@@ -1066,6 +1066,78 @@
         }
       }
     },
+    "/api/saves/{save_id}/rings/{ring_id}/cord": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Ring Cord",
+        "description": "A ring on the wall drawn as it hangs, for a screen that shows what a working is paid for: the cord of any releasing\ncase written for it, with the charms already off marked gone and no guided First. 404 for a ring that is not on the\nwall or has no cord written.",
+        "operationId": "get_ring_cord_api_saves__save_id__rings__ring_id__cord_get",
+        "parameters": [
+          {
+            "name": "ring_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ring Id"
+            }
+          },
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnthreadingView"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        }
+      }
+    },
     "/api/saves/{save_id}/commands": {
       "post": {
         "tags": [
@@ -1106,11 +1178,11 @@
             }
           },
           "422": {
-            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation.",
+            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
+                  "$ref": "#/components/schemas/RefusedBody"
                 }
               }
             }
@@ -5964,6 +6036,29 @@
         "title": "RecipeView",
         "description": "A recipe the `make` command accepts now, or would but for the hours or the stock (`refused`)."
       },
+      "RefusedBody": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "RefusedBody"
+      },
       "RefusedEvent": {
         "properties": {
           "save": {
@@ -7875,6 +7970,13 @@
           "done": {
             "type": "string",
             "title": "Done"
+          },
+          "takes_off": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Takes Off"
           }
         },
         "type": "object",
@@ -7888,7 +7990,8 @@
           "settled",
           "hours",
           "guide",
-          "done"
+          "done",
+          "takes_off"
         ],
         "title": "UnthreadingView",
         "description": "A keeping to release from, as it hangs in the save now: `charms` the whole cord in order, clockwise from the top.\nTake charms in play off one at a time (the cord closes up behind each) until every subject in `frees` is freed and\nevery other is still held, at most `hours` of them. The `unthread` command sends the charm ids in the order taken.\nIt carries no answer: which plans release stays on the server."

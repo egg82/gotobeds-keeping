@@ -63,14 +63,14 @@ export const ACTIONS = {
   set_aside: { label: fixed('Set one aside'), outcome: 'commits', region: 'wall', content: true },
   note_turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   note_decline: { label: named, outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
-  renew: { label: fixed('Renew'), outcome: 'commits', region: 'wall', content: true },
+  renew: { label: fixed('Renew'), outcome: 'opens_working', region: 'wall', content: true },
 
   open_shelves: { label: fixed('Shelves'), outcome: 'opens_sheet', region: 'surface' },
   open_supplies: { label: fixed('Supplies'), outcome: 'opens_sheet', region: 'surface' },
   open_mortar: { label: fixed('Mortar'), outcome: 'opens_sheet', region: 'surface' },
   open_work: { label: named, outcome: 'opens_working', region: 'surface', content: true },
   stay_up: { label: fixed("Stay up: costs a night's sleep"), outcome: 'spends_time', region: 'choices' },
-  unthread_now: { label: (f) => `Unthread ${String(f['name']).replace(/^The /, 'the ')}`, outcome: 'commits', region: 'choices', content: true },
+  unthread_now: { label: (f) => `Unthread ${String(f['name']).replace(/^The /, 'the ')}`, outcome: 'opens_working', region: 'choices', content: true },
 
   open_grimoire: { label: fixed('Grimoire'), outcome: 'opens_sheet', region: 'bar' },
   open_calendar: { label: fixed('Calendar'), outcome: 'opens_sheet', region: 'bar' },
@@ -90,6 +90,8 @@ export const ACTIONS = {
   wait_for: { label: named, outcome: 'spends_time', region: 'sheet', content: true },
   wait_go: { label: fixed('Wait'), outcome: 'spends_time', region: 'sheet' },
   not_yet: { label: fixed('Not yet'), outcome: 'goes', region: 'sheet' },
+  tie_again: { label: fixed('Tie it again'), outcome: 'commits', region: 'sheet' },
+  unthread_sheet: { label: fixed('Unthread it'), outcome: 'commits', region: 'sheet', same: 'unthread' },
   end_slot_go: { label: endLabel, outcome: 'spends_time', region: 'sheet', passes: true },
 
   back_to_room: { label: (f) => `Back to the ${String(f['room'])}`, outcome: 'goes', region: 'working' },
