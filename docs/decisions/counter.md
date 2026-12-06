@@ -33,7 +33,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
   inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
   entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
-  that cannot come that day. Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
+  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
   a counter remedy with a recipe; no case of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
   up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
