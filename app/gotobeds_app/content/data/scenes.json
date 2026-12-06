@@ -20,7 +20,7 @@
   {"id": "cobb_notice", "cast": ["cobb"], "lines": ["cobb_notice_door", "cobb_notice_text"], "source": "bible"},
   {"id": "cobb_seals", "cast": ["cobb"], "lines": ["cobb_seal_wax", "cobb_seal_order"], "source": "bible"},
   {"id": "wat_warns_cobb", "cast": ["wat"], "lines": ["wat_drops_voice", "wat_cobb_tomorrow"], "when": {"trust": "wat", "is": ["close"]}, "source": "bible"},
-  {"id": "bryony_knows_gran_freed", "cast": ["bryony"], "lines": ["bryony_gran_on_the_stairs", "bryony_kept_her_for_me", "bryony_older_now"], "when": {"beat": "nan_undo_gran", "is": ["gran_freed"]}, "source": "design"},
+  {"id": "bryony_knows_gran_freed", "cast": ["bryony"], "lines": ["bryony_gran_on_the_stairs"], "when": {"beat": "nan_undo_gran", "is": ["gran_freed"]}, "source": "design"},
   {"id": "abner_sage_failed", "cast": ["abner"], "lines": ["abner_sage_nothing"], "when": {"beat": "abner_maud_yesterday", "is": ["abner_sage"]}, "source": "bible"},
   {"id": "abner_maud_remembers", "cast": ["abner"], "lines": ["abner_maud_remembers"], "when": {"beat": "abner_maud_yesterday", "is": ["maud_yesterday"]}, "source": "bible"},
   {"id": "bryony_called_it_off", "cast": ["bryony"], "lines": ["bryony_basket_on_counter", "bryony_called_it_off"], "when": {"beat": "bryony_tom_cough", "is": ["bryony_told"]}, "source": "design"},
