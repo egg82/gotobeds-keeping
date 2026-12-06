@@ -16,7 +16,7 @@
     "test:render:resume": "node render/resume.mjs",
     "test:render:reload": "node render/reload.mjs",
     "test:render:reload-walk": "node render/reload-walk.mjs",
-    "test:render:fit": "node render/fit/fit.mjs && node render/fit/wall-note.mjs && node render/fit/rules-reveal.mjs",
+    "test:render:fit": "node render/fit/fit.mjs && node render/fit/wall-note.mjs && node render/fit/rules-reveal.mjs && node render/fit/hands.mjs",
     "typecheck": "tsc --noEmit",
     "types": "openapi-typescript generated/openapi.json -o generated/schema.d.ts"
   },
