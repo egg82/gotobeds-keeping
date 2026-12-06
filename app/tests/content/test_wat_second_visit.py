@@ -100,3 +100,13 @@ def test_a_releasing_promised_and_not_done_breaks_wats_trust():
     state = until(served("alms_release"), lambda s: s.day >= 44)
     assert dict(state.results)[VISIT] == "none"
     assert engine.trust(state, "wat") == engine.trust(wat_at_counter(), "wat") - 1
+
+
+def test_a_shipped_one_tap_case_lists_exactly_the_charms_the_command_takes_off():
+    """The cheap cases only: `maud_whole`'s solve alone takes over a second."""
+    releases = LIB.world().releases
+    for case_id in ("sedge_ferry_release", "sedge_alms_release", "gran_undone", "kit_whole"):
+        release = releases[case_id]
+        assert release.one_tap(), case_id
+        assert release.takes_off() == release.unthread(()).taken != (), case_id
+    assert releases["sedge_girl_release"].takes_off() == ()
