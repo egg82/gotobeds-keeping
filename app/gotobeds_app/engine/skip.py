@@ -30,7 +30,7 @@ class ChapterSkip:
     """The next played day, whose morning play lands on."""
     line: str | None
     """The `skip_line` of the last played day on or before the night, in the shop's voice, when that day ends an arc;
-    None otherwise (the page then ends the pages on its own line for days passing)."""
+    None otherwise (the server then composes the line from what passed, `api/views/days/passed.py`)."""
 
 
 def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...], wall: tuple[Hung, ...],

@@ -119,3 +119,13 @@ def test_cases_come_back_by_id_in_a_dict_and_the_empty_list_is_an_empty_dict() -
     got = cases_from_data([case(), other])
     assert list(got) == ["case_a", "case_b"]
     assert cases_from_data([]) == {}
+
+
+def test_a_feature_names_a_ring_content_has_and_one_it_lacks_is_unknown_id_at_that_feature() -> None:
+    d = data()
+    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "kept": None, "calling_back": True, "holders": ["ann"],
+                   "source": "draft"}]
+    put(d, ("cases", 0, "features", 0, "ring"), "rg")
+    assert [p for p in listing(d) if p[0].startswith("cases.")] == []
+    put(d, ("cases", 0, "features", 0, "ring"), "nowhere")
+    assert [p[:2] for p in listing(d) if p[0].startswith("cases.")] == [("cases.case_a.features[0].ring", "unknown_id")]

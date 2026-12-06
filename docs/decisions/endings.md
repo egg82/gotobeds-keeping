@@ -33,7 +33,9 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    none is. A test refuses two scenes with the same lines that differ only in which of a fate's entries they read.
    Bryony's Spread thin wedding called off and Tom's forgetting read her fate by the two entries her day-54 news writes,
    so they mean "she told Tom no herself" and never Gran's release. The day-54 news is two scenes, one per visit that
-   tells her (`bryony_called_it_off`, `bryony_called_it_off_late`), since each writes its own entry. Kit's and Maud's
+   tells her (`bryony_called_it_off`, `bryony_called_it_off_late`), since each writes its own entry. A marriage is told on
+   day 54 by a scene per route (`bryony_married_settled`, `bryony_married_declined`, `bryony_married_none`) that writes no
+   entry, so no ending reads it; a run plays at most one of them and `bryony_called_it_off`. Kit's and Maud's
    clauses in the other endings read whether their keeping was released.
 4. **Spread thin**: no way is finished. Bryony's page has a piece written on day 7 in every game, so the bible's
    "started ways" asks nothing more.

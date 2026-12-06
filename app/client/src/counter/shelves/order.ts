@@ -18,6 +18,11 @@ export function inOrder(jars: readonly JarView[]): boolean {
   return jars.every((j, i) => j.mark === i);
 }
 
+/** The line's pieces on two jars side by side meet: the second's mark follows the first's. */
+export function meets(left: JarView, right: JarView): boolean {
+  return right.mark === left.mark + 1;
+}
+
 /** The line falls across the shelf from the top of the first label to the bottom of the last: where it crosses a
  * label with this mark, as heights from the label's top in percent, at its left and right edges. */
 export function stroke(mark: number, count: number): { from: number; to: number } {
