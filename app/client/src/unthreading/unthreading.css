@@ -18,7 +18,9 @@
    the icon, the lit charm and the rules list still name it. */
 [data-layout="tall"] .un .th-ring.many .cap { max-width: 9em; font-size: .62em; line-height: 1.05; }
 [data-layout="tall"] .un .th-ring.many .cap b { display: none; }
-[data-layout="wide"] .un .th-ring.many { width: calc(150px * (var(--iu) + 1)); height: calc(150px * (var(--iu) + 1)); }
+/* The larger ring gives way to the screen's height, down to the plain ring's size, so a short laptop screen keeps the page whole. */
+[data-layout="wide"] .un .th-ring.many { --side: min(calc(150px * (var(--iu) + 1)), max(calc(150px * var(--iu)), calc(100vh - 360px)));
+  width: var(--side); height: var(--side); }
 
 .un-plan { --fr: var(--f-paper); display: grid; gap: .4em; padding: .5em .8em; color: var(--g1);
   border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated; box-shadow: var(--lift); }

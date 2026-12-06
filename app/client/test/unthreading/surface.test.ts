@@ -1,6 +1,6 @@
 // The releasing surface's rules and words, and the back room's slip for it, from answers captured off the real API over
-// the back-room releasing fixture (fixtures/capture.py): the night with the First owed, its public table, and the
-// state after it is released.
+// the shipped content (fixtures/capture.py): the night Maud's guided releasing is owed and the night Gran's one-tap
+// releasing is, the hand-made table the rules are driven with, and the state after the first is released.
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView, UnthreadingView } from '../../src/api';
 import { backRoomFrom } from '../../src/backroom/facts';
@@ -9,6 +9,7 @@ import { liveOf, readingOf, type Plan } from '../../src/unthreading/reading';
 import { captionOf, goalOf, laterText, statusOf, subjectLines } from '../../src/unthreading/words';
 import tableJson from './fixtures/first.json';
 import nightJson from './fixtures/release_night.json';
+import oneTapJson from './fixtures/one_tap_night.json';
 import releasedJson from './fixtures/released.json';
 
 const table = tableJson as UnthreadingView;
@@ -20,13 +21,21 @@ function hand(plan: Plan, guided: boolean): Hand {
     step: guided ? currentStep(table.guide, plan) : null };
 }
 
-// The slip names the morning slept through in the ruling's words, and who comes back later.
+// The slip names the morning slept through in the ruling's words, and who comes back later. Its words are the shipped
+// case's, read from the night's listing; the one-tap night names who comes back.
 const [slip] = backRoomFrom(night).releases;
-assert.deepEqual(slip, {
-  kind: 'release', ring: 'r', visit: 'v_pat', release: 'first', guided: true, title: 'R', who: 'Pat', due: 'By Wednesday 4 February',
-  price: ['Takes the night', "You'll sleep through tomorrow morning"], later: 'Reg comes back in the afternoon.', workable: true,
-  oneTap: false, line: null,
-});
+const [work] = night.release_work;
+assert.ok(slip !== undefined && work !== undefined);
+assert.deepEqual([slip.kind, slip.ring, slip.visit, slip.release, slip.guided, slip.workable, slip.oneTap, slip.line],
+  ['release', work.ring, work.visit, work.release, true, work.workable, false, null]);
+assert.equal(slip.title, night.wall.find((r) => r.ring === work.ring)?.name);
+assert.equal(slip.who, night.ledger.find((e) => e.visit === work.visit)?.villager.name);
+assert.deepEqual(slip.price.slice(0, 2), ['Takes the night', "You'll sleep through tomorrow morning"]);
+assert.equal(slip.later, '', 'no one is due back in the afternoon');
+const [tap] = backRoomFrom(oneTapJson as StateView).releases;
+const [tapWork] = (oneTapJson as StateView).release_work;
+assert.ok(tap !== undefined && tapWork !== undefined);
+assert.deepEqual([tap.oneTap, tap.later], [true, `${tapWork.later.map((p) => p.name).join(', ')} comes back in the afternoon.`]);
 assert.deepEqual(backRoomFrom(released.state).releases, [], 'released: the slip leaves the table');
 assert.equal(released.state.costs.mornings_slept, 1);
 assert.equal(backRoomFrom({ ...night, costs: { ...night.costs, mornings_slept: 1 } }).releases[0]?.guided, false,
@@ -70,7 +79,7 @@ assert.equal(captionOf(named, ['lead'], r, 0), 'names Maud');
 assert.equal(goalOf(named), 'Free Maud.');
 assert.equal(statusOf(r), 'Unthreading this plan releases it.');
 assert.equal(laterText([]), '');
-assert.equal(laterText(['Reg', 'Bo', 'Ann']), 'Reg, Bo and Ann come back in the afternoon.');
+assert.equal(laterText(['Wat Fenner', 'Nan Teale', 'Abner Thew']), 'Wat Fenner, Nan Teale and Abner Thew come back in the afternoon.');
 
 // Another visit's charm can't come off and says so; a charm gone earlier is gone.
 const visits = { ...table, inert: ['grass'], gone: ['thread'] };
