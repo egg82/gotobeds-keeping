@@ -5,7 +5,7 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
 from gotobeds_app.services import shipped
-from tests.api.seeded import seed
+from tests.api.seeded import seed, world_of
 from tests.api.test_make_http import Save
 
 W = {"Origin": "https://testserver"}
@@ -49,8 +49,8 @@ def test_ending_the_slot_does_what_the_preview_said(make_client: Maker):
 
 def test_the_night_preview_says_what_lapses_as_the_day_turns(make_client: Maker):
     client, save_id = start(make_client)
-    world = shipped().world()
     save = Save.of(client, save_id)
+    world = world_of(save)
     seed(save, lambda s: None if s.day == 13 and s.slot is engine.Slot.NIGHT
          else engine.Next() if engine.counter(s, world) else engine.EndSlot())
     n = save.log

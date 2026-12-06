@@ -8,13 +8,12 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
 from gotobeds_app.services import shipped
-from tests.api.seeded import seed
+from tests.api.seeded import seed, world_of
 from tests.api.test_make_http import Save
 
 Maker = Callable[[int], TestClient]
 VISIT = "wat_kit_renewal"
-WORLD = shipped().world()
-MICHAELMAS = WORLD.calendar.next_start(1, "michaelmas") or 0
+MICHAELMAS = shipped().calendar.next_start(1, "michaelmas") or 0
 
 
 def kit(wall: list[dict[str, Any]]) -> dict[str, Any]:
@@ -36,7 +35,8 @@ def at_michaelmas(make_client: Maker) -> Save:
     """Wat told his boy's keeping isn't due, then the story's played days let go and Mother Sedge's rings let give way up
     to Michaelmas: with nothing open, no slot holds before it, and the slack ring's renewal holds its first night."""
     save = Save(make_client)
-    seed(save, lambda s: None if engine.counter(s, WORLD) == VISIT else engine.EndSlot())
+    world = world_of(save)
+    seed(save, lambda s: None if engine.counter(s, world) == VISIT else engine.EndSlot())
     assert save.send("serve", {"visit": VISIT, "condition": "keeping_holds", "remedy": "not_due"}).status_code == 200
     [ring] = save.state()["wall"]
     assert (ring["is_due"], ring["renewal"]) == (False, None)
