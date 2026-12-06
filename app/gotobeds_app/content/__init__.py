@@ -73,6 +73,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `"patron"`; `unknown_state` at `<entry>.when.is[j]` for a band not in `engine.BANDS`; and for a visit,
   `unsettled_state` there for every band unless nothing can move that patron's trust by then (every placed visit
   before it that can has settled more than `engine.CERTAIN_DAYS` before its day; else the calendar could be wrong).
+  A `when` on `years` (`returns/years_when.py`): `bad_value` at `<entry>.when.years` for a value but `"spent"`, `unknown_state` for a
+  band not in `engine.YEARS_BANDS`, and for a visit `unsettled_state`; an idle vignette's `when` must be on `years` (`not_years`).
   A `when` on `hold` likewise: `unknown_id` at `<entry>.when.hold` for a reading not in `engine.HOLD_BANDS`,
   `unknown_state` at `<entry>.when.is[j]` for a band that reading does not have, and for a visit `unsettled_state` there.
   A `when` on `asked` likewise: `unknown_id` at `<entry>.when.asked` for no villager, `unknown_state` for a state not
