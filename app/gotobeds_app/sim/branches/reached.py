@@ -26,7 +26,7 @@ reads draws and plays no run; it is fixed here and never widened to make a visit
 def carried(visit: Visit) -> tuple[str, ...]:
     """The cases `visit` carries, in data order: its diagnosis case, then what each reply owes at night or bottles at the
     counter."""
-    owed = (x for r in visit.on_outcome.values() for x in (r.works, r.releases, r.calls, r.forgets, r.bottles) if x is not None)
+    owed = (x for r in visit.on_outcome.values() for x in (r.works, r.releases, r.calls, r.forgets, None if r.daylight is None else r.daylight.case) if x is not None)
     return tuple(dict.fromkeys((*((visit.case,) if visit.case else ()), *owed)))
 
 

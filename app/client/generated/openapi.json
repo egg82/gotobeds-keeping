@@ -3224,6 +3224,25 @@
         "title": "DayView",
         "description": "One day of the calendar, as a wait shows the days it passes."
       },
+      "DaylightView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "case": {
+            "type": "string",
+            "title": "Case"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "case"
+        ],
+        "title": "DaylightView",
+        "description": "A daylight form a pick performs."
+      },
       "DiagnosisScreen": {
         "properties": {
           "visit": {
@@ -3377,6 +3396,34 @@
           "seconds"
         ],
         "title": "DwellEvent"
+      },
+      "EndLandsView": {
+        "properties": {
+          "slot": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "night"
+            ],
+            "title": "Slot"
+          },
+          "day": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "past_next": {
+            "type": "boolean",
+            "title": "Past Next"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slot",
+          "day",
+          "past_next"
+        ],
+        "title": "EndLandsView",
+        "description": "Where `end_slot` would land, for the End control's label; the engine's own preview, so it is what the command does."
       },
       "EndSlotPreviewView": {
         "properties": {
@@ -5422,23 +5469,22 @@
             "type": "string",
             "title": "Name"
           },
-          "bottle": {
+          "daylight": {
             "anyOf": [
               {
-                "type": "string"
+                "$ref": "#/components/schemas/DaylightView"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Bottle"
+            ]
           }
         },
         "type": "object",
         "required": [
           "pick",
           "name",
-          "bottle"
+          "daylight"
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."
@@ -7072,6 +7118,9 @@
               }
             ]
           },
+          "end_lands": {
+            "$ref": "#/components/schemas/EndLandsView"
+          },
           "shelves": {
             "items": {
               "$ref": "#/components/schemas/ShelfView"
@@ -7121,6 +7170,7 @@
           "slot_done",
           "closing",
           "offered_wait",
+          "end_lands",
           "shelves",
           "introductions"
         ],

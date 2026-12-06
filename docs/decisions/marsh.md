@@ -76,11 +76,12 @@ moved or still, and the day strip and the door's label say the newest: "Water ma
 Saturdays" counting the run up (never "still 0"). A working's preview says what the door will read on Saturday in four
 strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door will read still on
 Saturday", "... moved on Saturday all the same", "... still on Saturday all the same", "... moved on Saturday"). The window
-shows who is at the door, from the server's `crowd` (`Chalk.crowd`): five villagers wait for the chalk while the mark moves,
-two walk past on the first still Saturday, and from the second nobody is there (`docs/story/village/living-with-the-marsh.md`,
+shows who is at the door, from the server's `crowd` (`Chalk.crowd`): three villagers wait for the chalk while the mark moves,
+one walks past on the first still Saturday, and from the second nobody is there (`docs/story/village/living-with-the-marsh.md`,
 "Customs"). The figures are standing frames of the kit's villager sheets, cut by `tools/assets/specs/scenery.py`.
 Amos's chalk line (a news candidate on `hold: stuck` moving) also waits on `hold: chalked` two or more, the Saturdays
 chalked since day one, because the readings before day one are not a week the player has lived through.
+His four still-week lines are news candidates on `hold: stuck` one, two, three and four, each said once a save.
 
 The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
 shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the

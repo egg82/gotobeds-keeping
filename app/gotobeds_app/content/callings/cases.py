@@ -30,6 +30,11 @@ class BottleCalling:
     source: str = "draft"
     everyday: bool = False
 
+    @property
+    def reaches(self) -> tuple[str, ...]:
+        """The kind of each subject the case's goal comes to."""
+        return tuple(self.case.subject(s).kind for s in self.case.goal.comes)
+
     def seal(self, layers: tuple[str, ...]) -> Called:
         """The bottle of `layers`, bottom first, sealed: its `outcome` id and the stock ingredients it uses up. The
         minigame's refusal codes pass through as the engine's; a bottle that calls the wrong thing is refused

@@ -65,7 +65,7 @@ def test_the_night_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_c
     assert counter["who"] == [WILF]
     assert [line["id"] for line in counter["lines"]] == ["wilf_arrives", "wilf_greets", "wilf_eels_on_step", "wilf_eels_cold", "wilf_wants_salve"]
     assert [line["speaker"].get("id") for line in counter["lines"]] == [None, "wilf", "wilf", "wilf", "wilf"]
-    assert counter["lines"][2]["spans"] == [{"text": "I've got you some eels. The pail's out on the step.", "points_at": [], "cue": None}]
+    assert [s["text"] for s in counter["lines"][2]["spans"]] == ["I've got you some eels, ", "Ebba's one", ". The pail's out on the step."]
     assert counter["trade"] == {"offers": [{"id": "cold_eel", "name": "Eel", "icon": "fish"}],
                                 "wants": [{"id": "reed_salve", "name": "Salve for reed cuts"}],
                                 "hours": engine.TRADE_HOURS, "takeable": True, "settles": False,
@@ -168,7 +168,9 @@ def test_the_guided_day_plays_to_evening_and_no_guided_step_is_passed_by_a_done_
     assert [(e["set_aside"], e["calls_back"]["slot"]) for e in made["ledger"]] == [(True, "afternoon")]
     customer = play.send("next").json()["state"]
     assert customer["counter"]["beat"] in customer_visits() and customer["slot_done"] is False, "the day's ordinary customer"
-    done = play.let_customers_go().json()
+    chair = play.let_customers_go().json()
+    assert chair["counter"]["beat"] == "ebba_chair" and chair["slot_done"] is False, "her chair rides after the customers"
+    done = play.send("next").json()["state"]
     assert (done["counter"], done["slot_done"], done["closing"] is not None) == (None, True, True), "her return hands it over"
     back = play.send("end_slot").json()["state"]
     assert (back["slot"], back["counter"]["beat"], back["counter"]["owing"]["set_aside"]) == ("afternoon", "bryony_back_for_tea", True)

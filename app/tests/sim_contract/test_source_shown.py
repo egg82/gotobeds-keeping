@@ -72,7 +72,7 @@ def test_a_lying_listing_fails_a_seeded_run(monkeypatch: pytest.MonkeyPatch) -> 
     def lying(state: State, world: World) -> tuple[Offer, ...]:
         return tuple(replace(o, sourcing=replace(o.sourcing, hours=o.sourcing.hours + 1)) for o in offers(state, world))
     monkeypatch.setattr("gotobeds_app.sim.sourcing.offers", lying)
-    found = [f for seed in range(1, 6) for f in play(library(), seed, "random", 5).failures]
+    found = [f for seed in range(1, 12) for f in play(library(), seed, "random", 5).failures]
     assert found and {f.violation.invariant for f in found} == {"source_shown"}
 
 

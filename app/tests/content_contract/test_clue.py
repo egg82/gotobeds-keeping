@@ -47,11 +47,11 @@ def test_the_view_says_found_and_the_entry_stands_on_ebbas_page_from_the_first_m
     start = new_game(1, WORLD)
     assert [(v.id, v.found) for v in shelves_view(start, LIBRARY.content)] == [("front", False), ("ebba", False)]
     [page] = grimoire_view(start, WORLD, NAMED).customers
-    assert (page.villager.id, page.entries) == ("ebba", []), "her page is open before anyone has come in"
+    assert (page.villager.id, [e.id for e in page.entries]) == ("ebba", ["ebba_sat_up"]), "her page is open before anyone has come in"
     seen = apply(apply(start, FindClue("ebba"), WORLD), FindClue("ebba"), WORLD)
     assert [(v.id, v.found) for v in shelves_view(seen, LIBRARY.content)] == [("front", False), ("ebba", True)]
     [page] = grimoire_view(seen, WORLD, NAMED).customers
-    assert [e.id for e in page.entries] == [ENTRY]
+    assert [e.id for e in page.entries] == ["ebba_sat_up", ENTRY]
 
 
 def test_an_entry_keyed_on_a_shelf_with_no_clue_or_no_shelf_is_caught() -> None:

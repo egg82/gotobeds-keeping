@@ -12,6 +12,7 @@ from ..minigames import forget, ring
 from ..minigames.diagnosis import Case
 from .calendar import load_calendar
 from .callings import BottleCalling, callings_from_data, check_callings
+from .daylight import check_daylight
 from .cases import cases_from_data
 from .ceilings import check_ceilings
 from .checks import Problem, check_content
@@ -109,7 +110,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_tied_released(content, threadings, unthreadings)
                 + check_book(content, cal)
-                + check_callings(content, callings) + check_forgettings(content, forgettings)
+                + check_callings(content, callings) + check_daylight(content, {"bottle": callings}) + check_forgettings(content, forgettings)
                 + check_affordable(content, cal, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)

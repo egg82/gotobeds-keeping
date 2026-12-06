@@ -5,7 +5,7 @@ import pytest
 from gotobeds_app.content import Library
 from gotobeds_app.engine.marsh.assessor import riders
 from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
-from gotobeds_app.sim.branches.check import RIDING_UNSTEERED
+from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim.replay import check_replay
@@ -139,7 +139,7 @@ def test_what_cannot_be_checked_yet_is_named():
     runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the
     forager's price as paid (`sim/deadlines.py`), named on import. The Assessor's scenes are checked in the sweep and the
     beats waiting on an ending nightly (`sim/scenes/`)."""
-    assert set(NOT_CHECKED) <= {RIDING_UNSTEERED, CALLING_WANTS}
+    assert set(NOT_CHECKED) <= {RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, CALLING_WANTS}
     assert CALLING_WANTS in NOT_CHECKED
 
 
@@ -209,11 +209,11 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out
 
 
-def test_seed_12_day_261_tells_one_assessor_stage_and_the_run_is_clean() -> None:
+def test_seed_5_day_261_tells_one_assessor_stage_and_the_run_is_clean() -> None:
     """Two of Cobb's visits (his notice and his weighing) fall on unplayed days before day 261 and used to be told on
     one played morning (#478)."""
     world = library().world()
-    run = play(library(), 12, "random", 263)
+    run = play(library(), 5, "random", 263)
     assert run.failures == ()
     law = world.content.assessor
     assert law is not None

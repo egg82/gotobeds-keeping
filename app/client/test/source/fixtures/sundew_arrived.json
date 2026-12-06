@@ -1,5 +1,5 @@
 {
- "save_id": 43,
+ "save_id": 44,
  "commands": 26,
  "day": 6,
  "month": 2,
@@ -369,8 +369,6 @@
   "crowd": [
    "waiting",
    "waiting",
-   "waiting",
-   "waiting",
    "waiting"
   ]
  },
@@ -479,6 +477,32 @@
  "slot_done": false,
  "closing": null,
  "offered_wait": null,
+ "end_lands": {
+  "slot": "afternoon",
+  "day": {
+   "day": 6,
+   "month": 2,
+   "day_of_month": 7,
+   "weekday": "saturday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [
+    "Chalk"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "chalk",
+     "name": "The chalk",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "winter",
+   "weather": "fog"
+  },
+  "past_next": false
+ },
  "shelves": [
   {
    "id": "front",
@@ -571,6 +595,25 @@
      "spans": [
       {
        "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "shelf_ebba_copy",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank.",
        "points_at": [],
        "cue": null
       }

@@ -273,26 +273,18 @@
      "kind": "fact",
      "text": "Abner wanted something to make Maud sleep before he goes to Coldhythe for four days. She sits up at the window all night.",
      "written": {
-      "day": 37,
+      "day": 36,
       "month": 3,
-      "day_of_month": 10,
-      "weekday": "tuesday",
+      "day_of_month": 9,
+      "weekday": "monday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [
-       "Carter"
-      ],
+      "village_names": [],
       "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
-       }
-      ],
+      "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": "fog"
+      "weather": null
      },
      "who": {
       "id": "abner",
@@ -596,7 +588,18 @@
     "trades": "She kept this shop and traded with the whole village.",
     "ebba": []
    },
-   "entries": []
+   "entries": [
+    {
+     "id": "ebba_sat_up",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "The winter I had the fever, Ebba sat up in her chair by the stove every night, and never came up to bed.",
+     "written": null,
+     "who": null,
+     "closed_by": null,
+     "record": null
+    }
+   ]
   },
   {
    "villager": {
@@ -991,26 +994,18 @@
      "kind": "fact",
      "text": "Lettice wanted her boy to stop walking in his sleep. He goes out as far as the second post with his boots laced.",
      "written": {
-      "day": 37,
+      "day": 36,
       "month": 3,
-      "day_of_month": 10,
-      "weekday": "tuesday",
+      "day_of_month": 9,
+      "weekday": "monday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [
-       "Carter"
-      ],
+      "village_names": [],
       "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
-       }
-      ],
+      "events": [],
       "closed": [],
       "season": "thaw",
-      "weather": "fog"
+      "weather": null
      },
      "who": {
       "id": "lettice",
