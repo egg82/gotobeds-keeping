@@ -52,7 +52,7 @@ def test_ebbas_label_offers_the_sleep_tea_with_its_hours_and_making_it_moves_the
     afternoon = save.send("next").json()["state"]
     assert afternoon["counter"]["beat"] == "sleep_tea_label"
     assert afternoon["recipes"] == [{
-        "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 2, "refused": None, "author": "ebba", "forgotten": False,
+        "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 2, "refused": None, "missing": [], "author": "ebba", "forgotten": False,
         "inputs": [{"ingredient": {"id": "valerian", "name": "Valerian", "icon": "valerian"}, "count": 1}],
         "owed_to": [], "preselected": None,
     }]
@@ -61,7 +61,8 @@ def test_ebbas_label_offers_the_sleep_tea_with_its_hours_and_making_it_moves_the
     assert made["state"]["hours_left"] == afternoon["hours_left"] - 2
     assert [(s["id"], s["kind"], s["count"]) for s in made["state"]["stock"]] == [
         ("bottled_stock", "remedy", 1), ("reed_salve", "remedy", 1), ("sleep_tea", "remedy", 1)]
-    assert made["state"]["recipes"] == []
+    assert [(r["id"], r["refused"], [m["ingredient"]["id"] for m in r["missing"]]) for r in made["state"]["recipes"]] == [
+        ("sleep_tea", "not_in_stock", ["valerian"])], "the valerian is used: the card stays, saying it needs more"
     assert save.state() == made["state"]
 
 
@@ -89,7 +90,7 @@ def test_salting_the_kept_eel_says_the_shops_line_and_leaves_the_eel(make_client
     for kind, payload in [("next", {}), ("end_slot", {}), ("end_slot", {}), ("trade", {"visit": "wilf_eels"}),
                           ("end_slot", {}), ("trade", {"visit": "josiah_cart"}), ("end_slot", {})]:
         assert save.send(kind, payload).status_code == 200
-    assert [r["id"] for r in save.state()["recipes"]] == ["sleep_tea", "salt_eel"]
+    assert [(r["id"], r["refused"]) for r in save.state()["recipes"]] == [("sleep_tea", None), ("salt_eel", None), ("chestnut_bottle", "not_in_stock")]
     salted = save.send("make", {"recipe": "salt_eel"}).json()
     assert [ln["id"] for ln in salted["said"]] == ["eel_salt_unchanged"]
     assert salted["said"][0]["speaker"] == {"kind": "shop", "id": None, "name": None} and salted["meets"] is None

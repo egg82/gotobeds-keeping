@@ -111,7 +111,7 @@ def seventeen(aim: str) -> Run:
 def test_the_fair_asks_before_her_birthday_and_the_calendar_never_lists_it() -> None:
     fair = DAYS["bryony_asks_seventeen"]
     birthday = fair + 10
-    assert LIB.world().calendar.date_of(birthday).weekday() == 0  # "the Monday after the fair", as she says on day 120
+    assert LIB.world().calendar.date_of(birthday).weekday() == 0  # ten days after the fair, as she says on day 120
     assert VISIT.kind == "ask" and VISIT.unannounced and fair + (VISIT.due_in_days or 0) < birthday
     world = LIB.world()
     assert "bryony" not in expected_on(new_game(1, world), world, fair)
