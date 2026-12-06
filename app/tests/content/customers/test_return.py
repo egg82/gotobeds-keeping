@@ -7,6 +7,7 @@ import pytest
 
 from gotobeds_app.engine import Customers, State, World, new_game, request_lines
 from gotobeds_app.engine.counter.customers import FRONT, coming, family
+from gotobeds_app.engine.counter.news import with_news_said
 from gotobeds_app.sim.showings import Showings
 from gotobeds_app.sim.violation import LINE_TWICE
 from tests.sim_contract.lib import library
@@ -61,8 +62,14 @@ def _pair(seed: int) -> tuple[int, str, str]:
     raise AssertionError("no family came back")
 
 
-def _at(seed: int, day: int, visit: str, **fields: object) -> State:
-    return replace(new_game(seed, W), day=day, next_up=(visit,), **fields)
+def _at(seed: int, day: int, visit: str, said: tuple[tuple[str, str, int], ...] = ()) -> State:
+    """The save as `visit` arrives at the counter on `day`: the arrival writes its family into `said`, as play does."""
+    return with_news_said(replace(new_game(seed, W), day=day, next_up=(visit,), said=said), W)
+
+
+def _earlier(seed: int, day: int, visit: str) -> tuple[tuple[str, str, int], ...]:
+    """What the save has said once `visit` has come to the counter on `day`."""
+    return _at(seed, day, visit).said
 
 
 def _says(state: State, visit: str) -> tuple[str, ...]:
@@ -73,11 +80,13 @@ def _skipped_day_gets_the_plain_ask() -> None:
     day, visit, earlier = _pair(1)
     v = W.content.visit_by_id[visit]
     assert v.again is not None and len(v.request) > 2
-    came = _at(1, day, visit, results=((earlier, "left"),))
+    came = _at(1, day, visit, _earlier(1, _day_of(1, earlier), earlier))
     assert _says(came, visit)[:len(v.request) - 1] == (v.again, *v.request[2:])
     assert _says(_at(1, day, visit), visit)[:2] == v.request[:2]
-    skipped = _at(1, day, visit, passed=(earlier,))
-    assert _says(skipped, visit)[:2] == v.request[:2]
+
+
+def _day_of(seed: int, visit: str) -> int:
+    return next(d for d, v in _came(W, seed) if v == visit)
 
 
 def test_a_return_says_its_again_line_once_the_family_has_been_at_the_counter_and_a_skipped_day_does_not_count() -> None:
@@ -93,8 +102,8 @@ def test_keying_the_return_on_the_draw_instead_of_the_save_fails_the_skipped_day
         _skipped_day_gets_the_plain_ask()
 
 
-def _day_of(seed: int, visit: str) -> int:
-    return next(d for d, v in _came(W, seed) if v == visit)
+def _never(*_args: object) -> bool:
+    return False
 
 
 def _shown(shows: Showings, state: State) -> list[str]:
@@ -103,12 +112,13 @@ def _shown(shows: Showings, state: State) -> list[str]:
 
 def test_the_simulator_passes_a_return_on_its_again_line_and_catches_one_that_repeats_the_ask(monkeypatch: pytest.MonkeyPatch) -> None:
     day, visit, earlier = _pair(1)
+    said = _earlier(1, _day_of(1, earlier), earlier)
     shows = Showings()
     assert _shown(shows, _at(1, _day_of(1, earlier), earlier)) == []
-    assert _shown(shows, _at(1, day, visit, results=((earlier, "left"),))) == []
-    monkeypatch.setattr(import_module("gotobeds_app.engine.counter.news"), "has_come", lambda *_a: False)
+    assert _shown(shows, _at(1, day, visit, said)) == []
+    monkeypatch.setattr(import_module("gotobeds_app.engine.counter.news"), "has_come", _never)
     shows = Showings()
     _shown(shows, _at(1, _day_of(1, earlier), earlier))
-    bad = _shown(shows, _at(1, day, visit, results=((earlier, "left"),)))
+    bad = _shown(shows, _at(1, day, visit, said))
     ask = W.content.visit_by_id[visit].request[0]
     assert any(ask in d and "again, after" in d for d in bad) and any("without its return line" in d for d in bad)

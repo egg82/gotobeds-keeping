@@ -9,7 +9,7 @@ from ..content import News, Visit
 from ..passing.beat_state import holds
 from ..state import State
 from ..world import World
-from .customers import has_come
+from .customers import family_key, has_come
 from .order import counter
 from .said import note_said, said_at, was_said
 
@@ -42,7 +42,15 @@ def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
 
 
 def with_news_said(state: State, world: World) -> State:
-    """`state` with the news of the visit now at the counter written down, when it is a candidate with a `when`."""
+    """`state` with the news of the visit now at the counter written down, when it is a candidate with a `when`, and the
+    visit's case family written down when it has an `again` line (`family_key` and the visit's id, the first to arrive
+    keeping it) (`customers.has_come`)."""
+    visit = world.content.visit_by_id.get(counter(state, world) or "")
+    state = _news_said(state, world)
+    return state if visit is None or visit.again is None else note_said(state, family_key(world.content, visit.id), visit.id)
+
+
+def _news_said(state: State, world: World) -> State:
     visit = world.content.visit_by_id.get(counter(state, world) or "")
     if visit is None:
         return state

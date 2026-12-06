@@ -52,6 +52,12 @@ def family(content: Content, visit: str) -> tuple[str, str]:
     return v.villager, v.request[0]
 
 
+def family_key(content: Content, visit: str) -> str:
+    """Where `State.said` keeps that `visit`'s case family came to the counter: the family's request line, so no villager's
+    own once-limited lines are mistaken for it."""
+    return f"family:{content.visit_by_id[visit].request[0]}"
+
+
 def places_form(content: Content, beat: str) -> bool:
     """`beat` is an ask visit with a pick whose reply performs a daylight form."""
     visit = content.visit_by_id.get(beat)
@@ -250,12 +256,10 @@ def coming(world: World, seed: int, day: int, slot: Slot, held: frozenset[int] |
 
 
 def has_come(state: State, world: World, visit: str) -> bool:
-    """A visit of `visit`'s case family has reached the counter and gone on this save (a result on the state), as a customer
-    who went by on a day the player skipped never did: the draw's gap reads the draw, what a return says reads the save."""
-    content = world.content
-    pool = content.customers
-    return pool is not None and visit in pool.visits and any(
-        r != "none" and b in pool.visits and family(content, b) == family(content, visit) for b, r in state.results)
+    """A visit of `visit`'s case family came to the counter earlier on this save: it wrote the family's request line into
+    `State.said` as it arrived (`news.py`, `with_news_said`), which a customer who went by on a day the player skipped never
+    did. The draw's gap reads the draw; what a return says reads the save."""
+    return any(at == family_key(world.content, visit) and not (said == visit and day == state.day) for at, said, day in state.said)
 
 
 def serve_hours(world: World, visit: str) -> int:
