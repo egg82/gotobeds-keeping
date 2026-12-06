@@ -6,7 +6,7 @@ import { counterFrom } from '../../src/counter/facts';
 import { figure, figureEl, partsEl } from '../../src/counter/figure';
 import { plaque } from '../../src/counter/scene';
 import { drawWork, itemBlock } from '../../src/counter/talk/choices';
-import { drawLedger } from '../../src/counter/talk/ledger';
+import { drawLedger, offeredMakes } from '../../src/counter/talk/ledger';
 import { letGoLines } from '../../src/counter/time/letgo';
 import { readFileSync } from 'node:fs';
 import { FakeDocument, FakeElement, asDoc, asFake } from '../dom';
@@ -64,11 +64,11 @@ assert.deepEqual(kinds(list), ['6 hours go unspent']);
 // A want whose make the mortar offers says what it takes, as a serve does ("Takes 1 h"), and the hours left when they
 // refuse it; one whose make is not offered (the morning the carter is waited for, his salt still to come) says neither.
 const wall = (c: ReturnType<typeof counterFrom>): FakeElement =>
-  asFake(drawLedger(doc, [], () => undefined, c.wants, c.day.number, c.slot, c.recipes.map((r) => r.id)));
+  asFake(drawLedger(doc, [], () => undefined, c.wants, c.day.number, c.slot, offeredMakes(c.recipes)));
 assert.deepEqual(kinds(wall(counterFrom(eelAfternoon as StateView))), ['Takes 2 hours']);
 assert.deepEqual(kinds(wall(counterFrom(saltShort as StateView))), ['Takes 2 hours', '1 hour left']);
 const waiting = counterFrom((carterCame as CommandResult).state);
-assert.deepEqual([waiting.wants.length, waiting.recipes.map((r) => r.id), kinds(wall(waiting))], [1, ['sleep_tea'], []],
+assert.deepEqual([waiting.wants.length, offeredMakes(waiting.recipes), kinds(wall(waiting))], [1, ['sleep_tea'], []],
   'a want whose make is not offered shows no cost, though another make is');
 // The control: a note with an offered make drawn as if nothing were offered has no cost, and the check catches it.
 const costless = asFake(drawLedger(doc, [], () => undefined, counterFrom(eelAfternoon as StateView).wants, 2, null, []));

@@ -2,7 +2,8 @@
 // against the running api): what the mortar's sheet lists, what the stock readout says, and what a make comes to.
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
-import { counterFrom } from '../../src/counter/facts';
+import { counterFrom, refusedName } from '../../src/counter/facts';
+import commissionDueToday from '../counter/fixtures/state_commission_due_today.json';
 import { heldOf, makePayload, rowOf, traysOf } from '../../src/counter/make/rows';
 import { play } from '../../src/counter/talk/play';
 import { personOf, talkFor } from '../../src/counter/talk/talk';
@@ -19,11 +20,12 @@ const json = (body: unknown, status = 200): typeof fetch => async () => new Resp
 assert.deepEqual(counterFrom(bryonyState as StateView).recipes, [], 'nothing is makeable in the morning');
 
 // Day one's afternoon: the tea, from the one valerian, for its stated hour; Bryony is owed it, so the sheet asks who it
-// is for and chooses her, the only one owed.
+// is for and chooses her, the only one owed. The chestnut bottle follows, stood down for what the stock lacks.
 const afternoon = counterFrom(teaAfternoon as StateView);
-assert.deepEqual(afternoon.recipes.map((r) => rowOf(r, afternoon.slot)), [{
+assert.deepEqual(afternoon.recipes.map((r) => [r.id, r.refused]), [['sleep_tea', null], ['chestnut_bottle', 'not_in_stock']]);
+assert.deepEqual(afternoon.recipes.slice(0, 1).map((r) => rowOf(r, afternoon.slot)), [{
   makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: [{ label: 'Takes', text: '2 h', say: 'Takes 2 hours' }],
-  refused: null, hours: 2, author: 'ebba', forgotten: false,
+  refused: null, needs: [], short: '', hours: 2, author: 'ebba', forgotten: false,
   command: { kind: 'make', payload: { recipe: 'sleep_tea' } },
   owedTo: [{ visit: 'bryony_gran_tired', who: 'Bryony' }], preselected: 'bryony_gran_tired',
 }]);
@@ -31,9 +33,9 @@ const row = rowOf(afternoon.recipes[0]!);
 assert.deepEqual([makePayload(row, 'bryony_gran_tired'), makePayload(row, null)],
   [{ recipe: 'sleep_tea', aside: 'bryony_gran_tired' }, { recipe: 'sleep_tea' }], 'for her, or for the shelf');
 
-// Day two's afternoon lists both, in the API's order; the eel and salt each come once.
+// Day two's afternoon lists all three, in the API's order; the eel and salt each come once.
 const day2 = counterFrom(eelAfternoon as StateView);
-assert.deepEqual(day2.recipes.map((r) => rowOf(r).makes), ['Sleep tea', 'Salted eel']);
+assert.deepEqual(day2.recipes.map((r) => rowOf(r).makes), ['Sleep tea', 'Salted eel', 'Bottled remedies for Coldhythe']);
 assert.deepEqual(rowOf(day2.recipes[1]!).uses.map((u) => u.text), ['Eel', 'Salt']);
 const twice = { ...day2.recipes[1]!, inputs: [{ ...day2.recipes[1]!.inputs[0]!, count: 2 }], hours: 3 };
 assert.deepEqual([rowOf(twice).uses[0]?.text, rowOf(twice).cost], ['Eel ×2', [{ label: 'Takes', text: '3 h', say: 'Takes 3 hours' }]], 'more than one says how many');
@@ -69,7 +71,7 @@ if (made.kind === 'moved') {
   assert.deepEqual(made.place, (madeTea as CommandResult).place);
   assert.equal(made.counter.slot.hoursLeft, afternoon.slot.hoursLeft - 2, 'the stated hours are the hours spent');
   assert.deepEqual(made.counter.stock.map((s) => s.id), ['bottled_stock', 'reed_salve'], 'made for her, it is set aside, not shelved');
-  assert.deepEqual(made.counter.recipes, [], 'no more valerian, so nothing left to make');
+  assert.deepEqual(made.counter.recipes.map((r) => [r.id, r.refused]), [['sleep_tea', 'not_in_stock']], 'no more valerian: the tea stands down');
   assert.equal(made.counter.ledger[0]?.set_aside, true);
 }
 
@@ -89,3 +91,15 @@ if (salted.kind === 'moved') {
 
 // A make the rules refuse comes back as a shake, and the counter stays as drawn.
 assert.deepEqual(await play(afternoon, 'make', { recipe: 'sleep_tea' }, json({ error: 'not_enough_hours' }, 422)), { kind: 'held', message: null });
+
+// A make the stock refuses keeps its card, stood down, with a line per first source for what it lacks (#576): Fog syrup
+// with neither angelica nor comfrey in, both from the herb bed, shares one line. From real API output.
+const due = counterFrom(commissionDueToday as StateView);
+const fog = rowOf(due.recipes.find((r) => r.id === 'fog_syrup')!, due.slot);
+assert.deepEqual([fog.refused, fog.needs, fog.short, fog.cost.map((f) => f.say)],
+  ['not_in_stock', ["Needs angelica and comfrey · Ebba's herb bed, afternoons"], 'angelica and comfrey', ['Takes 2 hours']]);
+const bottle = rowOf(due.recipes.find((r) => r.id === 'chestnut_bottle')!, due.slot);
+assert.deepEqual(bottle.needs, ['Needs horse chestnuts · Traded by Wat', 'Needs spirits · The carter, Tuesday and Friday afternoons']);
+assert.equal(refusedName('Make fog syrup', fog.hours, 'not_in_stock', fog.short), 'Make fog syrup: takes 2 hours, needs angelica and comfrey');
+assert.equal(refusedName('Make tea', 2, 'not_enough_hours', 'valerian'), 'Make tea: takes 2 hours, more than are left, needs valerian');
+assert.deepEqual(rowOf(due.recipes.find((r) => r.id === 'sleep_tea')!).needs, [], 'a make the stock covers says nothing of it');
