@@ -17,7 +17,7 @@
   {"id": "bryony_gran_sharp", "speaker": "bryony", "mood": "neutral", "source": "draft", "spans": [
     {"text": "She's "},
     {"text": "still got an opinion on everything", "points_at": [{"kind": "feature", "id": "gran_opinions"}]},
-    {"text": ", mind."}
+    {"text": "."}
   ]},
   {"id": "bryony_takes_sleep_tea", "speaker": "bryony", "mood": "sheepish", "source": "draft",
    "text": "Ta. And don't tell Gran I've not been sleeping. Here, have this sundew in return. It only grows out past the second post."},
@@ -118,11 +118,11 @@
   {"id": "bryony_slept", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "I slept right through till the cock crowed. Gran says I'm less of a misery already."},
   {"id": "gran_spurns_tonic", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Gran had one spoon of the tonic and said it was wasted on her. She says I'm the one nodding off at the table."},
   {"id": "gran_spills_cordial", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "Gran tipped the cordial on the geraniums. She says she's never been low a day in her life."},
-  {"id": "opening_upriver", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "You came upriver to Mardle one summer to keep Ebba Gotobed's books, and you have stayed nine years."},
+  {"id": "opening_upriver", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "You came downriver to Mardle one summer to keep Ebba Gotobed's books, and you have stayed nine years."},
   {"id": "opening_ague", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "Three winters ago the marsh fever nearly killed you. In the spring it lifted."},
   {"id": "opening_third_post", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "window", "text": "One foggy morning in March, Ebba walked out past the third causeway post and didn't come back."},
   {"id": "opening_labels", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "You have never made a remedy yourself. You have her herb bed and her jars, and every jar has a label in her hand that says what it is for and who it is for."},
-  {"id": "opening_morning", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "It is Candlemas morning, the second of February, and the first you will spend behind the counter without Ebba. Before you have lit the candle, the bell over the door rings."},
+  {"id": "opening_morning", "speaker": "shop", "mood": "neutral", "source": "draft", "backdrop": "counter", "text": "It is Candlemas morning, the second of February, your third behind the counter without Ebba. Before you have lit the candle, the bell over the door rings."},
   {"id": "wilf_dare_bottle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wilf is on the step after dark with his pail and a little brown bottle. You know the bottle: Ebba made up those sleeping drops for his mother the winter before she went."},
   {"id": "wilf_dare_drops", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He holds an eel up by the tail and shakes three drops into its mouth. The two of you watch it while the candle burns down a finger's width."},
   {"id": "bryony_asks_tom_cough", "speaker": "bryony", "mood": "sheepish", "source": "draft", "spans": [
@@ -150,7 +150,7 @@
   {"id": "bryony_walks_you_home", "speaker": "shop", "mood": "neutral", "source": "design", "backdrop": "counter", "text": "Bryony walks you back along the causeway with her hand fixed in your sleeve, and doesn't let go until you're over your own step. \"Get yourself by the stove,\" she says, and she's gone before you can thank her."},
   {"id": "bryony_we_stay_shut", "speaker": "bryony", "mood": "worried", "source": "draft", "backdrop": "counter", "text": "We'll keep the door shut till you've warmed through. Anyone who wants us can knock twice."},
   {"id": "bryony_black_ribbon", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "Lettice Crane has tied the black ribbon on the sign of the Five Bells, her inn, again. She does it every February."},
-  {"id": "lettice_jory_recalled", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice keeps the Five Bells, at the end of the street. Her brother Jory walked into the marsh two winters before you came upriver."},
+  {"id": "lettice_jory_recalled", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice keeps the Five Bells, at the end of the street. Her brother Jory walked into the marsh two winters before you came to Mardle."},
   {"id": "bryony_wedding_night", "speaker": "bryony", "mood": "worried", "source": "bible", "text": "Gran says Jory went out into the marsh on Lettice's wedding night, and nobody at the Bells will say what happened."},
   {"id": "lettice_asks_dream", "speaker": "lettice", "mood": "worried", "source": "bible", "spans": [
     {"text": "I want something to "},
@@ -384,7 +384,7 @@
   {"id": "abner_terms_nothing", "speaker": "abner", "mood": "worried", "source": "draft", "text": "You wouldn't take a thing for Maud's nights. I've not stopped thinking about it. It doesn't sit right with me, I'm sorry."},
   {"id": "hob_in_for_syrup", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Hob Dunnage has come for his chest syrup, with two pats of butter wrapped in a cloth, the price he always paid Ebba."},
   {"id": "hob_churn_sweet", "speaker": "hob", "mood": "glad", "source": "bible", "text": "I left a churn of milk standing in the dairy for a fortnight, and it's still as sweet as Sunday."},
-  {"id": "hob_wat_next_door", "speaker": "hob", "mood": "sheepish", "source": "bible", "text": "Wat Fenner's paddock is right next door to my dairy, mind. Not that I'm saying anything."},
+  {"id": "hob_wat_next_door", "speaker": "hob", "mood": "sheepish", "source": "bible", "text": "Wat Fenner's paddock is right next door to my dairy. Not that I'm saying anything."},
   {"id": "hob_after_milking", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Hob Dunnage comes in for his chest syrup on his way back from the morning milking."},
   {"id": "hob_sees_abner", "speaker": "hob", "mood": "worried", "source": "bible", "text": "Every morning when I bring the cows up, I see Maud Thew walking out into the marsh, and Abner a few steps behind her."},
   {"id": "hob_never_asked", "speaker": "hob", "mood": "worried", "source": "draft", "text": "I've never asked him where they're going. It isn't a thing you ask a man."},
@@ -418,7 +418,7 @@
   {"id": "ebba_at_step", "speaker": "shop", "mood": "worried", "source": "draft", "backdrop": "step", "figures": [0], "text": "Ebba is standing at the back step, a yard from the door. She doesn't knock, and she doesn't come in."},
   {"id": "hob_milk_sours", "speaker": "hob", "mood": "sheepish", "source": "draft", "text": "That churn I left standing has gone sour. Sour right through, and I stood in the dairy grinning at it like a fool. I'm a bit ashamed of how glad I was."},
   {"id": "bryony_comes_by_front", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I come by the front now. I'll not go round to your back door, not with her stood on that step."},
-  {"id": "hob_comes_by_front", "speaker": "hob", "mood": "worried", "source": "draft", "text": "I came in by the front door today, mind. I'd sooner not go past your back step at the minute."},
+  {"id": "hob_comes_by_front", "speaker": "hob", "mood": "worried", "source": "draft", "text": "I came in by the front door today. I'd sooner not go past your back step just now."},
   {"id": "amos_comes_by_front", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I came in by the front. I don't go round the back of your shop at present."},
   {"id": "wat_pays_chestnuts_dear", "speaker": "wat", "mood": "cross", "source": "draft", "text": "One horse chestnut. They've gone up since you let me down over Kit, and that's my best price."},
   {"id": "bryony_basket_on_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "When you step out to shake the mat, Bryony's basket is on the step with a cloth tucked over it. She didn't knock, and the street is empty both ways."},
@@ -456,7 +456,7 @@
   {"id": "hob_comes_without_butter", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Hob Dunnage comes in without his butter, and without Moss, the black collie who has waited by the door for him every time he came in since you started keeping the books."},
   {"id": "hob_moss_went_out", "speaker": "hob", "mood": "worried", "source": "draft", "text": "Moss went out after the red heifer on Thursday night, when the heifer broke through the drove fence. I heard her barking out past the third post, and then I didn't hear her any more."},
   {"id": "hob_moss_standing", "speaker": "hob", "mood": "worried", "source": "draft", "text": "I walked out at first light as far as I dared. She's standing in the reeds with her ears up, the way she does when she's waiting for me to whistle, and she won't come."},
-  {"id": "hob_heard_over_fence", "speaker": "hob", "mood": "sheepish", "source": "draft", "text": "Wat Fenner says he showed you how to call back what the water takes. His paddock's next door to my dairy, mind, and a man hears things over a fence."},
+  {"id": "hob_heard_over_fence", "speaker": "hob", "mood": "sheepish", "source": "draft", "text": "Wat Fenner says he showed you how to call back what the water takes. His paddock's next door to my dairy, and a man hears things over a fence."},
   {"id": "hob_asks_moss", "speaker": "hob", "mood": "worried", "source": "draft", "text": "Will you call Moss back for me? I know she'll come back just as she went, and she'll have to wait out on the step. I'd still rather have her on the step."},
   {"id": "you_say_moss", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tell Hob you'll seal a bottle for Moss."},
   {"id": "hob_wants_sundew", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Wat says anything out past the third post wants sundew under it. Bryony Teale knows where it grows, and I passed her on the drove this morning with her basket."},
@@ -494,7 +494,7 @@
   {"id": "wat_kit_coughing_outside", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat comes in with his collar up. Kit sits outside on the step with a scarf over his mouth, and you can hear him coughing through the door."},
   {"id": "wat_cough_since", "speaker": "wat", "mood": "worried", "source": "draft", "spans": [{"text": "He's coughed every night since Michaelmas, at the end of September. "}, {"text": "It catches at the bottom of every breath, the way it did the winter before Mother Sedge tied his ring", "points_at": [{"kind": "feature", "id": "kit_cough_back"}]}, {"text": "."}]},
   {"id": "wat_tried_linctus", "speaker": "wat", "mood": "neutral", "source": "draft", "spans": [{"text": "I gave him linctus off your shelf when it started. "}, {"text": "He coughed straight through the whole bottle", "points_at": [{"kind": "feature", "id": "linctus_eases"}]}, {"text": "."}]},
-  {"id": "wat_boots_still_fit", "speaker": "wat", "mood": "sheepish", "source": "draft", "spans": [{"text": "His feet go into the pair I bought him the winter he was kept, with room at the toe", "points_at": [{"kind": "feature", "id": "kit_boots_fit"}]}, {"text": ", mind. Whatever the keeping has let go of, it hasn't let go of that."}]},
+  {"id": "wat_boots_still_fit", "speaker": "wat", "mood": "sheepish", "source": "draft", "spans": [{"text": "His feet go into the pair I bought him the winter he was kept, with room at the toe", "points_at": [{"kind": "feature", "id": "kit_boots_fit"}]}, {"text": ". Whatever the keeping has let go of, it hasn't let go of that."}]},
   {"id": "wat_two_ways", "speaker": "wat", "mood": "neutral", "source": "draft", "spans": [{"text": "Josiah has room on Friday's cart. I could "}, {"text": "take him down to Saltcote", "points_at": [{"kind": "condition", "id": "kit_unkeepable"}]}, {"text": ", where the children stand in the shallows, and the water would keep him for good. Or you could "}, {"text": "make the end easy for him", "points_at": [{"kind": "condition", "id": "kit_ready"}]}, {"text": ", so he dies gently."}]},
   {"id": "wat_wont_say", "speaker": "wat", "mood": "sheepish", "source": "draft", "spans": [{"text": "Don't ask me which", "points_at": [{"kind": "feature", "id": "wat_has_chosen"}]}, {"text": ". I've thought about it till I can't think any more."}]},
   {"id": "wat_kit_asked_again", "speaker": "wat", "mood": "worried", "source": "draft", "spans": [{"text": "Last night he took my hand and said, \"Let me go now, Da\"", "points_at": [{"kind": "feature", "id": "kit_asked_stop"}]}, {"text": ", the same words as last Christmas. This time I didn't tell him I'd misheard."}]},
@@ -665,7 +665,7 @@
   {"id": "echo_seventeen_no", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "I'm eighteen now. You told me no at the fair, and I sulked for a week, and then I stopped."},
   {"id": "bryony_eighteen_anyway", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "My birthday came and went, and nobody kept me. I'm eighteen. I thought I'd feel it, and I don't."},
   {"id": "bryony_seventeen_broken", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "You said yes at the fair. Then my birthday came, and you still hadn't done it. I would rather you had told me no to my face. I trusted you, and I'm eighteen now."},
-  {"id": "bryony_seventeen_sundew", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "My birthday was the Monday after the fair, and I look just as I did at it. That was your doing. I hope the sundew I fetched you was worth it."},
+  {"id": "bryony_seventeen_sundew", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "My birthday came ten days after the fair, and I look just as I did at it. That was your doing. I hope the sundew I fetched you was worth it."},
   {"id": "bryony_seventeen_nothing", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Tom's mam says I don't look a day over seventeen, and she means it kindly. You never let me pay you for that."},
   {"id": "spread_bryony_unchanged", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "She is a year older by the parish book, and her face is just as it was at the May fair. Her ring still hangs on its peg in the back room."},
   {"id": "echo_abner_hat", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner comes back from the door with his hand still on the latch."},
@@ -692,7 +692,7 @@
   {"id": "echo_forget_no", "speaker": "lettice", "mood": "worried", "source": "draft", "text": "I called my boy in for his birthday supper and said my brother's name twice. You said no, so I'll have to get used to it."},
   {"id": "echo_jory_knocks_no", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice Crane crosses the street rather than pass your window. You turned her away about the stranger who sat crying on her step, and she hasn't been in since."},
   {"id": "echo_kit_cough_no", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Wat's not been in since you turned him away about Kit's cough. He crosses to the far side of the street when he passes."},
-  {"id": "echo_changing_no", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "You said no, and Martinmas came and went. She's stopped going any greyer. She still tells me off about the gate, mind, so I'm not complaining."},
+  {"id": "echo_changing_no", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "You said no, and Martinmas came and went. She's stopped going any greyer. She still tells me off about the gate, so I'm not complaining."},
   {"id": "echo_water_no", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "You wouldn't give her back, so she's still at home, making the same pie and asking me the same question. I answer it the same way every evening."},
   {"id": "shop_linctus", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "By Martinmas, in mid-November, the shop is known in three parishes for its linctus, and carters bring orders for it from as far as Coldhythe."},
   {"id": "shop_clean_report", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Mr Cobb's report for the year is pinned inside the door. He has signed it, and there is nothing written against the shop."},
@@ -856,7 +856,7 @@
   {"id": "boots_kit_kept", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony Teale comes by with Kit, Wat's boy, still nine and in the boots he wore to the May fair. They still fit him."},
   {"id": "boots_kit_wat", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At Kit's renewal in February, Wat said he would let him go at last. Bryony couldn't. She had grown too fond of the boy."},
   {"id": "boots_kit_tied", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I tied Kit's ring myself, with you showing me the knots. I know what it means. I can't walk out to Ebba now, not ever."},
-  {"id": "boots_kit_let_go", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I tied his ring myself in February, and I let it go again on Sunday. Look, he's grown out of those boots already. I still can't walk out to Ebba, mind. Tying it tied me."},
+  {"id": "boots_kit_let_go", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I tied his ring myself in February, and I let it go again on Sunday. Look, he's grown out of those boots already. I still can't walk out to Ebba, though. Tying it tied me."},
   {"id": "boots_ebba", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Out on the causeway Ebba stands no nearer than she did at Martinmas, in mid-November."},
   {"id": "boots_years", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You are grey at the temples, and not yet forty. Bryony buys the same tonic you do, for the grey coming in early."},
   {"id": "boots_sleep", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At four in the morning you are at the counter, as you are most nights, looking out at the dark where the lamp would have been."},
@@ -1024,13 +1024,13 @@
   {"id": "bryony_friend_since", "speaker": "bryony", "mood": "worried", "source": "draft", "spans": [{"text": "She's heard the kitchen clock strike every hour of the night since Candlemas", "points_at": [{"kind": "feature", "id": "friend_lies_awake"}]}, {"text": ", at the start of February, counting on her fingers the days to Lady Day, when she's to be married."}]},
   {"id": "bryony_friend_gran", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "Gran says a girl outgrows that sort of thing. Gran was in bed by eight on the night she said it."},
   {"id": "bryony_takes_tonic_again", "speaker": "bryony", "mood": "glad", "source": "draft", "text": "A tonic. I'll say it came from the chemist at Coldhythe, and she'll drink it to be polite."},
-  {"id": "bryony_takes_drops_again", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "Drops for her nerves. She isn't nervous, mind. She just can't sleep."},
+  {"id": "bryony_takes_drops_again", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "Drops for her nerves. Not that she's nervous. She just can't sleep."},
   {"id": "bryony_hears_her_own_sleep", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "It's me, isn't it? I thought if I said it was for a friend, you wouldn't ask. I'll sleep at Gran's tonight. Her clock doesn't tick so loud."},
   {"id": "echo_bryony_friend_no", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "I asked about a friend who can't sleep, and you said no. She still can't sleep. I'd rather not have to ask a second time."},
   {"id": "wat_comes_about_supper", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat takes his cap off in the doorway. Kit isn't with him, and he keeps looking at the empty step."},
   {"id": "wat_kit_wont_eat", "speaker": "wat", "mood": "worried", "source": "draft", "spans": [{"text": "Two years now, "}, {"text": "every plate I've set for Kit has gone back in the pot untouched", "points_at": [{"kind": "feature", "id": "kit_not_eating"}]}, {"text": ". He still comes to the table every night. I want something to give him his appetite back."}]},
   {"id": "wat_kit_watches", "speaker": "wat", "mood": "neutral", "source": "draft", "spans": [{"text": "He sits with his empty plate and watches me eat. "}, {"text": "He says when he's grown he'll eat twice what I do", "points_at": [{"kind": "feature", "id": "kit_wants_to_grow"}]}, {"text": "."}]},
-  {"id": "wat_kit_not_thin", "speaker": "wat", "mood": "sheepish", "source": "draft", "spans": [{"text": "His belt still goes to the same hole it did two years ago", "points_at": [{"kind": "feature", "id": "kit_thinner"}]}, {"text": ", mind. I looked this morning."}]},
+  {"id": "wat_kit_not_thin", "speaker": "wat", "mood": "sheepish", "source": "draft", "spans": [{"text": "His belt still goes to the same hole it did two years ago", "points_at": [{"kind": "feature", "id": "kit_thinner"}]}, {"text": ". I looked this morning."}]},
   {"id": "wat_takes_appetite_tonic", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "I'll put it in his milk. He won't drink the milk either, but it's a thing to try."},
   {"id": "wat_takes_own_bitters", "speaker": "wat", "mood": "cross", "source": "draft", "text": "Bitters, for me. It isn't my stomach that's wrong, but I'll take them to be civil."},
   {"id": "wat_hears_kit_again", "speaker": "wat", "mood": "worried", "source": "draft", "text": "He's kept, so he isn't hungry. I've known that two years and set his plate anyway. At Christmas he asked me to stop the keeping and let him grow, and I told him I'd misheard. I'll ask him properly what he wants, and this time I'll hear him out."},
@@ -1063,7 +1063,7 @@
     {"text": " to renew it."}
   ]},
   {"id": "wat_kit_renewal_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "\"I'll not wait long on you, mind.\" Wat leaves his boy's ring on your counter and "},
+    {"text": "\"I won't wait long on you.\" Wat leaves his boy's ring on your counter and "},
     {"text": "is gone before you can answer", "cue": "door"},
     {"text": "."}
   ]},
@@ -1388,7 +1388,7 @@
     {"text": "."}
   ]},
   {"id": "wat_kit_grow_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "\"Before the May fair, mind,\" Wat says. Through the window you see him "},
+    {"text": "\"Do it before the May fair,\" Wat says. Through the window you see him "},
     {"text": "take Kit by the shoulder and steer him home", "cue": "door"},
     {"text": "."}
   ]},
@@ -1865,13 +1865,13 @@
   ]},
   {"id": "hob_hands_chapped_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
     {"text": "The skin's split across the knuckles", "points_at": [{"kind": "feature", "id": "split"}]},
-    {"text": ", mind, but "},
+    {"text": ", but "},
     {"text": "they're as cold as the rest of me, and as white as the milk", "points_at": [{"kind": "feature", "id": "hot"}]},
     {"text": "."}
   ]},
   {"id": "hob_hands_chapped_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Josiah the carter says the road upriver is all ruts again. He'll have the cart in a ditch one of these days."},
   {"id": "hob_hands_chapped_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "A poultice? There's nothing in there to draw out, but I'll try it."},
-  {"id": "hob_hands_chapped_misses", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Comfrey ointment? They aren't chilblains, mind. The skin's split. But I'll try it."},
+  {"id": "hob_hands_chapped_misses", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Comfrey ointment? They aren't chilblains. The skin's split. But I'll try it."},
   {"id": "hob_hands_chapped_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "Goose fat, the way I asked. My mother swore by it. I'll rub it in tonight."},
   {"id": "hob_cough_chesty_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've "},
@@ -1882,7 +1882,7 @@
     {"text": "It rattles in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]},
     {"text": " of a morning, but "},
     {"text": "I've not had a sweat or a shiver with it", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": ", mind. I've been out with the cows the same as ever."}
+    {"text": ". I've been out with the cows the same as ever."}
   ]},
   {"id": "hob_cough_chesty_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Wat Fenner, the horse-dealer next door, has been at me again to buy a pony off him. I've told him I've cows enough to feed."},
   {"id": "hob_cough_chesty_asked", "speaker": "hob", "mood": "glad", "source": "draft", "text": "That's the elderberry syrup, the same as Ebba gave me. Thank you."},
@@ -1897,7 +1897,7 @@
     {"text": "I'm right enough through the morning milking, and then it starts as soon as I've pushed my dinner plate away", "points_at": [{"kind": "feature", "id": "after_food"}]},
     {"text": ". "},
     {"text": "There's no fever with it", "points_at": [{"kind": "feature", "id": "feverish"}]},
-    {"text": ", mind."}
+    {"text": "."}
   ]},
   {"id": "hob_stomach_indigestion_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The fog sat on the paddock till after noon yesterday. I lost two heifers in it and found them in the churchyard."},
   {"id": "hob_stomach_indigestion_other", "speaker": "hob", "mood": "cross", "source": "draft", "text": "Barley water and nothing else? I've cows to milk. I can't live on barley water."},
@@ -2097,7 +2097,7 @@
   {"id": "hob_cough_dry_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Josiah the carter says salt has gone up again in the town upriver. He blames the weather, the same as always."},
   {"id": "hob_cough_dry_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Elderberry syrup? It doesn't rattle, but I'll take it."},
   {"id": "hob_cough_dry_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "Coltsfoot, the same as Ebba gave me. That's what I came for."},
-  {"id": "hob_cough_dry_misses", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Horehound? There's nothing to bring up, mind, but I'll take it."},
+  {"id": "hob_cough_dry_misses", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Horehound? There's nothing to bring up, but I'll take it."},
   {"id": "hob_stomach_chill_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "My stomach has been churning all week. Could you make me up "},
     {"text": "some peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
@@ -2255,7 +2255,7 @@
   ]},
   {"id": "hob_ache_rheumatism_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It's swollen up round the joint", "points_at": [{"kind": "feature", "id": "swollen"}]},
-    {"text": ", mind. "},
+    {"text": ". "},
     {"text": "Any morning after a night's rain, I come down the stairs on my backside", "points_at": [{"kind": "feature", "id": "damp"}]},
     {"text": "."}
   ]},
@@ -2272,7 +2272,7 @@
     {"text": "I've felt all down my back, and there's not a lump on it anywhere", "points_at": [{"kind": "feature", "id": "swollen"}]},
     {"text": ". But "},
     {"text": "it's worse every time the weather turns damp", "points_at": [{"kind": "feature", "id": "damp"}]},
-    {"text": ", mind."}
+    {"text": "."}
   ]},
   {"id": "hob_ache_stiff_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "One of my cows calved in the night, a little bull calf. I was up with her until it was light."},
   {"id": "hob_ache_stiff_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "A cold compress? I haven't sprained anything, but I'll try it."},
@@ -2285,7 +2285,7 @@
   ]},
   {"id": "hob_ache_sprain_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [
     {"text": "It's swollen up like a pudding", "points_at": [{"kind": "feature", "id": "swollen"}]},
-    {"text": ", mind, but "},
+    {"text": ", but "},
     {"text": "it hurt the same in Monday's downpour as it did in yesterday's sunshine", "points_at": [{"kind": "feature", "id": "damp"}]},
     {"text": "."}
   ]},
@@ -2401,7 +2401,7 @@
   {"id": "wilf_ache_sprain_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "So I have to keep still with a cold compress on it? All day? All right, I'll try, honest."},
   {"id": "hob_cough_chesty_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I can still carry two pails up from the paddock and whistle while I do it", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": "."}]},
   {"id": "hob_stomach_indigestion_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It all stays down", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ". It sits in me like a stone."}]},
-  {"id": "hob_hands_festered_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "This morning the rag was stuck fast to it with thick green-yellow stuff", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ", mind. I had to soak it off in a pail of warm water."}]},
+  {"id": "hob_hands_festered_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "This morning the rag was stuck fast to it with thick green-yellow stuff", "points_at": [{"kind": "feature", "id": "pus"}]}, {"text": ". I had to soak it off in a pail of warm water."}]},
   {"id": "hob_cough_dry_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I walked the cows up the lane this morning and never once had to stop and puff", "points_at": [{"kind": "feature", "id": "breathless"}]}, {"text": ", though."}]},
   {"id": "hob_stomach_chill_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I've not had to run for the bucket once, though", "points_at": [{"kind": "feature", "id": "been_sick"}]}, {"text": ", for all it churns."}]},
   {"id": "hob_ache_rheumatism_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "That knee's come up like this three years running now", "points_at": [{"kind": "feature", "id": "had_before"}]}, {"text": "."}]},
