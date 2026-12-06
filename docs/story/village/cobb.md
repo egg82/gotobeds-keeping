@@ -71,8 +71,8 @@ His Thursday call is a placed scene (cast cobb, gated on `cobb_introduced` seen)
 
 **Green**
 5. *thread.* **Ships on day 284** (the count is taken on day 81, after his call; season harvest, and Gran not kept). After a forty: "I have written in the column. I find I do not know what form follows." Pays off the count. The count lines never mention Kit. **[show]**
-6. *thread.* **Ships on day 81** while the mark is moving (nothing comes on day 81 if it has stuck). "The commissioners mean to measure this fen again, I'm told. That is not my department." **[show]**
-7. *marsh.* **Unshipped for now: a scene on the stuck bands of the hold cannot pass the branch check, which steers no hold band (`sim/branches/check.py`, `_aims`).** On any still week (the mark stuck, not moving), with no month in it: "The commissioners have read your church door too. They say a fen that won't fall wants a drain, not a vestry." **[show]**
+6. *thread.* **Ships on day 81**, on every route. "The commissioners mean to measure this fen again, I'm told. That is not my department." **[show]**
+7. *marsh.* **Unshipped: the hold is unsteerable, so `branch_reachable` cannot place a scene gated on its stuck bands (`sim/branches/check.py`, `_aims`).** On any still week (the mark stuck, not moving), with no month in it: "The commissioners have read your church door too. They say a fen that won't fall wants a drain, not a vestry." **[show]**
 
 **Harvest**
 8. *feast.* **Unshipped: it waits for the feast lines' own issue.** "Mrs Crane gave us goose on Thursday, for Michaelmas. I am paying for it in the toe." **[show]**

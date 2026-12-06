@@ -142,8 +142,8 @@ played morning brings ordinary customers after its story beats, each with a smal
 - **Cobb's Thursdays are placed scenes, not customers** (#643). He accepts nothing from a shop he inspects, so he never
   comes through the pool. Days 25, 46, 81 and 284 each place one scene of his, gated on his introduction having been
   seen: the cup offered and declined, then one news line. The first three come in the afternoon, and day 284's at the end
-  of the morning. Day 81's is keyed on the mark moving: a
-  stuck-mark line cannot be placed while the branch check steers no hold band. Day 284 has two, keyed on whether Gran was
+  of the morning. Day 81's has no further condition, so he calls on every
+  route; a stuck-mark line cannot be placed while the branch check steers no hold band. Day 284 has two, keyed on whether Gran was
   kept. A scene costs the customer slot cap nothing, since neither the story-day cap nor the daylight cap counts scenes.
 - **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
   every played day from day 10 to Martinmas has a rumour in that window (`app/tests/supply_contract/test_rumour_spread.py`
