@@ -189,7 +189,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [phone, story, actions, resume, reload, reload-walk, fit]
+        part: [phone, story, actions, moves, resume, reload, reload-walk, fit]
     defaults:
       run:
         working-directory: app/client

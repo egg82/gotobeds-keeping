@@ -14,7 +14,9 @@ The days fall on a dated calendar, with weekdays and feast days that carry the s
 story bible's nine nights before Lady Day fall on their dates). No date ends the game: the
 endings come from the story, so the calendar runs on, and the page never shows a year. The calendar is content data:
 feasts, the village's day names beside the weekday, the weekly and dated events, and the moon, which past the data is
-shown as absent, never guessed. A slot can be closed
+shown as absent, never guessed. A feast that moves with Easter (Shrove Tuesday, Easter Sunday) is listed by date for each
+year the calendar covers, as Plough Monday is, and every feast is a day view, a wait target and a case of the line for days
+passed, with no handling of its own. A slot can be closed
 to the player, and a closed slot has no hours and is passed by ending it. The nine nights are ordinary nights in the
 first year: the calendar closes their nights only in Bryony's "Nine nights" ending, which plays the next year after
 Martinmas, when she walks Ebba home and every deadline in those nights goes by. The closure is data keyed to that

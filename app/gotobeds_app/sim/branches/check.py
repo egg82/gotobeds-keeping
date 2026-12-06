@@ -6,13 +6,15 @@ and every invariant holds on the way. A `when` on a patron's trust gets one stee
 (`trust.py`). A condition on the marsh's hold is steered by nothing of its own: its run plays the other conditions'
 first states, and the gated beat must come while the hold stands in the band named. A condition on a patron's fate is
 steered to each list entry it names through that entry's `learned` (`engine/endings/fixed.py`); unmet has no aims of
-its own."""
+its own. A condition on the season, the weather or a feast or event is steered by nothing either: the day a beat is
+placed on fixes it, so a run plays the other conditions' aims and the beat comes on that day or not."""
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Refused, State, When, World, apply, hold_band, new_game, standing, when_of
+from gotobeds_app.engine.content.kinds.when_data import CONDITION_KEYS
 from gotobeds_app.engine.endings.fixed import fate_entries, fate_holds
 from gotobeds_app.engine.passing.stood import stands
 
@@ -186,6 +188,8 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 if reads_save(c):
                     NOT_CHECKED[SAVE_STATE_UNSTEERED] = "no steered run sleeps through a morning or finds a shelf's clue"
                     continue
+                if condition_kind(c) == "placed":
+                    continue
                 extra = _ahead(library, world, beat, c, state, day)
                 if extra is None:
                     continue
@@ -212,12 +216,25 @@ _WANTED = {"trust": "{}'s trust", "asked": "{}'s asking", "terms": "{}'s last te
 
 
 def condition_kind(c: When) -> str:
-    """Which steering condition `c` takes: "terms", "trust", "asked", "hold", "fate" or "beat"."""
+    """Which steering condition `c` takes: "terms", "trust", "asked", "hold", "fate", "beat", or "placed" for one the
+    day fixes (season, weather, calendar). Any other kind is a `ValueError` naming it."""
+    if _placed(c):
+        return "placed"
     if c.terms is not None:
         return "terms"
     if c.fate is not None:
         return "fate"
-    return "trust" if c.trust is not None else "asked" if c.asked is not None else "hold" if c.hold else "beat"
+    return "trust" if c.trust is not None else "asked" if c.asked is not None else "hold" if c.hold else _beat(c)
+
+
+def _placed(c: When) -> bool:
+    return c.season is not None or c.weather is not None or c.calendar is not None
+
+
+def _beat(c: When) -> str:
+    if c.beat is None:
+        raise ValueError(f"the branch checker has no steering for a condition on {next(k for k in CONDITION_KEYS if getattr(c, k) is not None)}")
+    return "beat"
 
 
 def _raw(world: World, c: When, state: str) -> str:
@@ -250,7 +267,7 @@ def _wanted(c: When) -> str:
 def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     """The aims that put condition `c` in `state`. None steer the marsh's hold: it is a projection of the work the other
     conditions' aims and the diligent player do, so its band is only checked where the beat comes."""
-    if c.hold is not None:
+    if c.hold is not None or _placed(c):
         return ()
     if c.trust is not None:
         return trust_aims(world, c.trust, state, day)

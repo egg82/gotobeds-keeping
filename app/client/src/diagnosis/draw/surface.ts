@@ -12,7 +12,7 @@ import type { Script } from '../guide/engine';
 import { complete, type Plan } from '../reading';
 import { control, type Ui } from './control';
 import { drawDone, drawStep } from './guidebox';
-import { drawRemedies } from './remedies';
+import { drawGiveWayTeaching, drawRemedies } from './remedies';
 import { drawRequest } from './request';
 import { drawRules } from './rules';
 import { drawReading, drawTable } from './table';
@@ -64,6 +64,7 @@ function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave
 
 export function drawSurface(doc: Document, ui: Ui, visit: CounterView, script: Script | null, walking: boolean, leave: Leave): HTMLElement {
   const box = guideBox(doc, ui, script, walking, leave);
-  const main = el(doc, 'div', 'dx-main', drawTable(doc, ui), drawReading(doc, ui), drawRemedies(doc, ui));
+  const teaching = drawGiveWayTeaching(doc, visit);
+  const main = el(doc, 'div', 'dx-main', drawTable(doc, ui), drawReading(doc, ui), drawRemedies(doc, ui, visit), ...(teaching === null ? [] : [teaching]));
   return decision(el(doc, 'div', 'dx', drawRequest(doc, visit, ui.step), ...(box === null ? [] : [box]), main, foot(doc, ui, visit, walking, leave)));
 }

@@ -16,6 +16,11 @@ def day_of(month: int, day: int, year: int = 2026) -> int:
     return (date(year, month, day) - CAL.first_day).days + 1
 
 
+def feast_on(day: int) -> str | None:
+    feast = CAL.facts(day).feast
+    return None if feast is None else feast.id
+
+
 def test_day_one_is_candlemas_on_a_monday() -> None:
     f = CAL.facts(1)
     assert (f.month, f.day_of_month, f.weekday) == (2, 2, "monday")
@@ -23,7 +28,8 @@ def test_day_one_is_candlemas_on_a_monday() -> None:
 
 
 @pytest.mark.parametrize("feast,month,day", [("lady_day", 3, 25), ("may_day", 5, 1), ("lammas", 8, 1),
-                                             ("michaelmas", 9, 29), ("martinmas", 11, 11), ("christmas", 12, 25)])
+                                             ("michaelmas", 9, 29), ("martinmas", 11, 11), ("christmas", 12, 25),
+                                             ("midsummer_eve", 6, 23), ("bonfire_night", 11, 5)])
 def test_the_feasts_fall_on_their_dates_each_year(feast: str, month: int, day: int) -> None:
     for year in (2026, 2027):
         found = CAL.facts(day_of(month, day, year)).feast
@@ -35,6 +41,19 @@ def test_plough_monday_is_the_first_monday_after_epiphany() -> None:
         first = next(d for d in (date(year, 1, 7) + timedelta(n) for n in range(7)) if d.weekday() == 0)
         found = CAL.facts(day_of(first.month, first.day, year)).feast
         assert found is not None and found.id == "plough_monday"
+
+
+def test_easter_is_a_sunday_and_shrove_tuesday_forty_seven_days_before_it() -> None:
+    for year in (2026, 2027, 2028):
+        easter = next(d for d in range(1, 1100) if feast_on(d) == "easter" and CAL.date_of(d).year == year)
+        assert CAL.facts(easter).weekday == "sunday" and CAL.facts(easter - 47).weekday == "tuesday"
+        assert feast_on(easter - 47) == "shrove_tuesday"
+
+
+def test_the_story_years_four_fixed_feasts_fall_on_the_almanacs_days() -> None:
+    """The almanac's fixed points: days 16, 63, 142 and 277."""
+    assert [(d, feast_on(d)) for d in (16, 63, 142, 277)] == [
+        (16, "shrove_tuesday"), (63, "easter"), (142, "midsummer_eve"), (277, "bonfire_night")]
 
 
 def test_the_weekly_events_and_village_names() -> None:
