@@ -65,6 +65,11 @@ class When:
     """`"spent"` when `states` name bands of the years spent (`YEARS_BANDS`), or None."""
 
     @property
+    def on_years(self) -> bool:
+        """This condition or one of its `also` reads the years spent: the line it gates is one the street says of them."""
+        return any(c.years is not None for c in self.conditions)
+
+    @property
     def on_ending(self) -> bool:
         """This condition, without `also`, keys on the ending reached: its colouring, its door or its fiction."""
         return self.ending is not None or self.door is not None or self.fiction is not None

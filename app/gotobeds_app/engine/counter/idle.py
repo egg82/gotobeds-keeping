@@ -20,8 +20,7 @@ from ..day import Slot
 from ..endings.after import frozen
 from ..passing.beat_state import holds
 from ..passing.empty import is_empty
-from ..standing.years_line import note_shown
-from .said import was_said
+from .said import note_said, was_said
 from .introduce import holds_slot
 from .order import slot_beats
 from ..slots import spend
@@ -121,7 +120,7 @@ def close(state: State, world: World) -> State:
              else None)
     if drawn is None:
         return state
-    return note_shown(drawn.state, drawn.vignette.line) if drawn.vignette.when is not None else drawn.state
+    return drawn.state if drawn.vignette.when is None else note_said(drawn.state, f"closing:{drawn.vignette.id}", drawn.vignette.line)
 
 
 def wait(state: State, world: World, hours: int) -> State:

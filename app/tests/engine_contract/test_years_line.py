@@ -6,7 +6,8 @@ from typing import Any
 import pytest
 
 from gotobeds_app.content.checks import check_content
-from gotobeds_app.engine import NO_CONTENT, Idle, Slot, State, Vignette, When, World, holds, request_lines, visit_from_data, years_band
+from gotobeds_app.engine import (NO_CONTENT, ContentFormatError, Idle, News, Slot, State, Vignette, Villager, When, World, holds, request_lines,
+                                 villager_from_data, visit_from_data, years_band)
 from gotobeds_app.engine.counter.idle import closing, close
 from gotobeds_app.engine.content.kinds.when_data import when_from_data
 from tests.marsh_contract.build import calendar, on
@@ -30,10 +31,12 @@ def test_nothing_holds_on_a_save_that_has_spent_no_years() -> None:
     assert holds(on(10, (1, 2, 3, 4)), W, PLAIN)
 
 
-def test_once_a_line_keyed_on_the_years_came_today_none_holds_until_tomorrow() -> None:
-    state = replace(on(10, (1, 2, 3, 4)), said=(("day:10", "a_line"),))
-    assert not holds(state, W, FIRST) and not holds(state, W, PLAIN)
-    assert holds(replace(state, day=11), W, PLAIN)
+def test_once_a_line_keyed_on_the_years_was_shown_today_none_holds_until_tomorrow() -> None:
+    state = replace(on(10, (1, 2, 3, 4)), said=(("closing:g", "l_g", 10),))
+    assert not holds(state, IDLE_WORLD, FIRST) and not holds(state, IDLE_WORLD, PLAIN)
+    assert holds(replace(state, day=11), IDLE_WORLD, PLAIN)
+    other = replace(state, said=(("v", "unrelated", 10),))
+    assert holds(other, IDLE_WORLD, PLAIN), "a line not keyed on the years does not count"
 
 
 def test_a_when_on_years_is_read_from_data() -> None:
@@ -49,7 +52,7 @@ def test_a_news_candidate_keyed_on_the_years_is_said_once_a_save() -> None:
     visit = visit_from_data(NEWS)
     state = on(10, (1,))
     assert request_lines(state, W, visit) == ("ask", "grey")
-    assert request_lines(replace(state, said=(("other", "grey"),)), W, visit) == ("ask", "plain")
+    assert request_lines(replace(state, said=(("other", "grey", 9),)), W, visit) == ("ask", "plain")
     assert request_lines(on(10, ()), W, visit) == ("ask", "plain"), "no years spent, no line"
 
 
@@ -77,7 +80,7 @@ def test_a_closing_takes_the_slot_instead_of_a_draw_once_a_save_and_once_a_day()
     state = replace(on(10, (1, 2, 3, 4)), slot=Slot.MORNING, hours_left=4)
     assert line_of(state, world) == "l_g"
     closed = close(state, world)
-    assert closed.said == (("day:10", "l_g"),) and closed.draws == state.draws, "written, and nothing drawn"
+    assert closed.said == (("closing:g", "l_g", 10),) and closed.draws == state.draws, "written, and nothing drawn"
     assert line_of(closed, world) == "l_p", "said, so the bags carry on"
     assert line_of(replace(on(10, (1,)), slot=Slot.MORNING, hours_left=4), world) == "l_p", "first grey is not plain"
 
@@ -88,3 +91,28 @@ def test_a_closing_checks_refuse_a_when_that_is_not_on_the_years() -> None:
         return {(p.where, p.reason) for p in check_content(replace(NO_CONTENT, idle=idle), calendar(), {})}
     assert ("idle.vignettes[2].when", "not_years") in found(Idle(2, (*IDLE.vignettes[:2], bad), "draft"))
     assert not any(reason == "not_years" for _, reason in found(IDLE))
+
+
+def speaker_world() -> World:
+    """A villager `p` whose own candidates come before every news-bearing visit of theirs."""
+    own = (News("p_grey", When(None, ("first", "plain"), years="spent")),)
+    return World(calendar(), replace(NO_CONTENT, villagers=(Villager("p", "P", "regular", None, "draft", (), own),)))
+
+
+def test_a_villagers_own_news_comes_before_a_visits_and_is_said_once_a_save() -> None:
+    world, visit = speaker_world(), visit_from_data({**NEWS, "news": [{"line": "plain"}]})
+    state = on(10, (1,))
+    assert request_lines(state, world, visit) == ("ask", "p_grey")
+    assert request_lines(replace(state, said=(("other", "p_grey", 9),)), world, visit) == ("ask", "plain")
+    assert request_lines(on(10, ()), world, visit) == ("ask", "plain"), "no years, no line"
+    bare = visit_from_data({k: v for k, v in NEWS.items() if k != "news"})
+    assert request_lines(state, world, bare) == ("ask",), "a visit with no news of its own takes none"
+
+
+def test_a_villagers_news_is_refused_without_a_when_and_read_from_data() -> None:
+    row = {"id": "p", "name": "P", "role": "regular", "source": "draft"}
+    got = villager_from_data({**row, "news": [{"line": "l", "when": {"years": "spent", "is": ["plain"]}}]})
+    assert got.news == (News("l", PLAIN),)
+    with pytest.raises(ContentFormatError) as raised:
+        villager_from_data({**row, "news": [{"line": "l"}]})
+    assert (raised.value.where, raised.value.reason) == ("news[0].when", "missing_field")

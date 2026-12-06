@@ -20,3 +20,4 @@ def years_when(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
             yield Problem(f"{where}.is[{j}]", "unknown_state")
         elif is_visit:
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
+

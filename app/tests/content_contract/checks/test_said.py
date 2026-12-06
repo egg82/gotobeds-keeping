@@ -17,7 +17,7 @@ def test_said_parses_with_or_without_is_and_holds_once_the_line_is_written() -> 
     assert when_from_data({"said": "l"}, "w") == when_from_data({"said": "l", "is": ["said"]}, "w") == When(None, ("said",), said="l")
     w, when = World(calendar()), When(None, ("said",), said="l")
     assert not holds(on(3), w, when)
-    assert holds(replace(on(3), said=(("v", "l"),)), w, when)
+    assert holds(replace(on(3), said=(("v", "l", 3),)), w, when)
     assert holds(on(3), w, When(None, ("unsaid",), said="l"))
 
 
