@@ -1,4 +1,4 @@
-// What render/fit.mjs asks of a drawn screen: the page itself never scrolls, and every line of text and every control
+// What render/fit/fit.mjs asks of a drawn screen: the page itself never scrolls, and every line of text and every control
 // shows whole. A box that scrolls on its own (a long list) is allowed, with its scrollbar shown, and then only the box
 // itself has to show whole; a box the size of the screen that scrolls is the page scrolling, and is not. Runs inside the page: `cutOff` is passed to page.evaluate, so it closes over nothing.
 
