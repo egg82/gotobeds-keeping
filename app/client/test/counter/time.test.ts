@@ -6,7 +6,6 @@ import { counterFrom } from '../../src/counter/facts';
 import { said, shown } from '../figures';
 import { play } from '../../src/counter/talk/play';
 import { lapseLines, letGoLines } from '../../src/counter/time/letgo';
-import { SHOP_LINES, shopLine } from '../../src/counter/time/passing';
 import { lapseText, loadDetail, loadOptions, passText, passingText } from '../../src/counter/time/waits';
 import bryonyState from './fixtures/bryony_state.json';
 import dueToday from './fixtures/state_commission_due_today.json';
@@ -129,12 +128,10 @@ assert.ok(stale.kind === 'moved' && stale.place.passed.length === 0, 'a reload a
 const refused = await play(counterOf(bryonyState), 'wait_for', { target: 'cobb' }, async () => json(refusedPlayed, 422));
 assert.deepEqual(refused, { kind: 'held', message: null });
 
-// The shop's line follows the count of days that passed.
-assert.equal(shopLine((waitCarter as CommandResult).passed), SHOP_LINES.one);
-assert.equal(shopLine((waitLapse as CommandResult).passed), SHOP_LINES.several);
-assert.notEqual(SHOP_LINES.one, SHOP_LINES.several);
+// The shop's line for the days comes from the server, one line however many days passed.
+assert.deepEqual([waitCarter, waitLapse].map((r) => (r as CommandResult).said.filter((l) => l.id === 'days_passed').length), [1, 1]);
 
-// A chapter skip's own shop line is read at the dawn as an ordinary reply, and no line for the count is added beside it.
+// A chapter skip's own shop line is read at the dawn as an ordinary reply.
 // Shipped content cannot skip yet, so the captured carter wait carries a captured shop line in its `said`.
 const shopSaid = (keptEel as CommandResult).said.find((l) => l.speaker.kind === 'shop')!;
 const carterWait = waitCarter as CommandResult;

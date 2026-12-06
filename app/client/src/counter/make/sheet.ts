@@ -1,7 +1,8 @@
 // The mortar's sheet, laid over the counter: a card per recipe the API says can be made now, each stating what it uses
 // and its hours before the one button that makes it; while the county has the recipe book, it says so and until when. Closed by its button or Escape; a make that lands redraws the counter.
-// A recipe the API says only the hours refuse (`refused`) keeps its card, with the hours left beside its hours, and its
-// Make stood down as End is (#413): greyed, its name saying why, a tap only moving the focus to the sheet's close.
+// A recipe the API says the hours or the stock refuse (`refused`) keeps its card, with the hours left beside its hours
+// when they refuse it and a line for what the stock lacks and where it comes from (`missing`, #576), and its Make stood
+// down as End is (#413): greyed, its name saying why, a tap only moving the focus to the sheet's close.
 // A recipe someone is owed asks who it is for: each owed commission the API lists, or the shelf. The one owed is chosen
 // when there is only one (and can be changed); with two or more nothing is, and Make waits until the player picks.
 // During making's guided First only the guided recipe's button acts, lit, with the step's words above the cards, and
@@ -55,7 +56,7 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null, kept: st
   const make = actionButton(doc, 'make', { recipe: row.command.payload.recipe }, lit === true ? 'obj make-go target' : 'obj make-go',
     lit === false ? null : row.refused !== null ? toClose : go);
   const label = row.forgotten ? 'Make the remedy on the blank label' : `Make ${row.makes.toLowerCase()}`;
-  make.setAttribute('aria-label', row.refused === null ? label : refusedName(label, row.hours, row.refused));
+  make.setAttribute('aria-label', row.refused === null ? label : refusedName(label, row.hours, row.refused, row.short));
   if (row.refused !== null) standDown(make);
   else make.disabled = aside === undefined;
   const pair = el(doc, 'div', 'pair', el(doc, 'span', 'k', 'Uses'), el(doc, 'span', 'v', ...uses));
@@ -66,7 +67,8 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null, kept: st
     chose(chosen);
   };
   const who = asks ? [forWhom(doc, row, lit !== null, aside, picked)] : [];
-  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, priceEl(doc, row.cost, 'cost'), make);
+  const needs = row.needs.map((line) => el(doc, 'p', 'needs', line));
+  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, priceEl(doc, row.cost, 'cost'), ...needs, make);
 }
 
 /** A stood-down Make's tap: the focus moves to the sheet's close, the way back to the counter. */

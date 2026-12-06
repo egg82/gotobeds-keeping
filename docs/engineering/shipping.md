@@ -82,8 +82,7 @@ suite, a test container, a pipeline or an API burst, check who else is busy (met
 | What | Where |
 |---|---|
 | Repo, CI, queue | GitHub; the queue is the Gotobed's Keeping: Work board, https://github.com/users/egg82/projects/4 |
-| Design doc | https://claude.ai/artifact/BBHDj4pSQ38nyPdA6FXHgc |
-| Story bible | https://claude.ai/artifact/QxE5susjhirjYvgNyMwGw7 |
+| Design doc and story bible | `docs/story.md` |
 | Minigame mock-ups (logic and solver to port) | https://claude.ai/artifact/5TDS1JnQuVUQ8q4m13XUy9, source outside the repo |
 | Screen mock-ups with the real art | https://claude.ai/artifact/HuV3YhhEYW8UPM4hvZKR2K, source and cutting scripts outside the repo |
 | Deploy | the cluster repo, via Flux, at both sites |
