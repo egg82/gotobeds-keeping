@@ -7,7 +7,7 @@
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { collect, placed, termsGap, violations } from './actions-check.mjs';
+import { collect, cued, cueStates, placed, termsGap, violations } from './actions-check.mjs';
 import { SCREENS } from './screens.mjs';
 import { reach, stub } from './stage.mjs';
 
@@ -26,11 +26,12 @@ async function drawn(browser, screen, [width, height], plant) {
   }
   const got = await page.evaluate(collect);
   const gap = screen.terms === true ? placed(await page.evaluate(termsGap)) : null;
+  const cue = screen.terms === true && width < 600 ? cued(await page.evaluate(cueStates), screen.cue === true) : null;
   await page.close();
-  return [...violations(got, ACTIONS, labelOf), ...(gap === null ? [] : [gap])];
+  return [...violations(got, ACTIONS, labelOf), ...(gap === null ? [] : [gap]), ...(cue === null ? [] : [cue])];
 }
 
-/** Breakages put into a drawn screen, each of which the gate must report: [screen, change]. */
+/** Breakages put into a drawn screen, each of which the gate must report: [screen, change, true when only a phone has it]. */
 const PLANTS = {
   'Go on moved into the choices row': ['first visit, mid-lines', () => document.querySelector('.choices').append(document.querySelector('[data-action="go_on"]'))],
   'a choice relabelled': ['diagnosis decision', () => { document.querySelector('[data-action="turn_down"]').textContent = 'Send them off'; }],
@@ -63,6 +64,8 @@ const PLANTS = {
     card.parentElement.prepend(card);
   }],
   'the terms card a screen below its choices on the wall': ['terms asked from the wall', () => { document.querySelector('.terms-card').style.marginTop = '300px'; }],
+  'the foot fade left on at the end of the scroll': ['terms asked from the wall', () => { document.head.append(Object.assign(document.createElement('style'), { textContent: '.counter-layer::after { opacity: 1 !important; }' })); }, true],
+  'the foot fade never shown': ['terms asked from the wall', () => { document.head.append(Object.assign(document.createElement('style'), { textContent: '.counter-layer::after { opacity: 0 !important; }' })); }, true],
   'a bar control drawn twice': ['resting, with a commission on the wall', () => {
     const calendar = document.querySelector('[data-action="open_calendar"]');
     calendar.after(calendar.cloneNode(true));
@@ -81,7 +84,7 @@ function verdict(screen, size, found) {
 
 const jobs = SIZES.flatMap((size) => [
   ...SCREENS.map((screen) => async (browser) => verdict(screen, size, await drawn(browser, screen, size))),
-  ...Object.entries(PLANTS).map(([name, [on, plant]]) => async (browser) => {
+  ...Object.entries(PLANTS).filter(([, [, , phone]]) => phone !== true || size[0] < 600).map(([name, [on, plant]]) => async (browser) => {
     const caught = await drawn(browser, SCREENS.find((s) => s.name === on), size, plant);
     return [caught.length > 0, `${size[0]} wide, plant "${name}": ${caught.length > 0 ? 'caught' : 'MISSED'}`];
   }),

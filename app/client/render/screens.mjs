@@ -33,7 +33,7 @@ export const SCREENS = [
   { name: 'trade decision', state: 'counter/fixtures/josiah_day_two', steps: [read] },
   { name: 'ask decision', state: 'ask/fixtures/keep_gran_ask', steps: [read] },
   { name: 'terms decision', state: 'terms/fixtures/wat_terms_asked', steps: [read], terms: true },
-  { name: 'terms asked from the wall', state: 'terms/fixtures/wat_terms_wall', steps: [read], terms: true },
+  { name: 'terms asked from the wall', state: 'terms/fixtures/wat_terms_wall', steps: [read], terms: true, cue: true },
   { name: 'Bryony calls back for the tea set aside for her', state: 'counter/fixtures/owing/made', steps: [read] },
   { name: 'the tea made for Bryony: her note says when she calls back', state: 'make/fixtures/made_tea', steps: [read] },
   { name: 'the tea made for the shelf: the note sets one aside', state: 'make/fixtures/made_for_shelf', steps: [read] },

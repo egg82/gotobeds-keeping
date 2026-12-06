@@ -95,3 +95,23 @@ export function placed(gap) {
   if (typeof gap === 'string') return gap;
   return gap >= 0 && gap <= NEAR ? null : `the terms card's top is ${gap}px from its last choice, not 0 to ${NEAR}`;
 }
+
+/** The fade at the room's foot on a phone, read from computed style (runs in the page): whether the layer overflows, the
+ * fade's opacity at the top of the scroll, and again once scrolled to the end. */
+export async function cueStates() {
+  const layer = document.querySelector('.counter-layer');
+  const opacity = () => getComputedStyle(layer, '::after').opacity;
+  const over = layer.scrollHeight > layer.clientHeight + 1;
+  const top = opacity();
+  layer.scrollTop = layer.scrollHeight;
+  await new Promise((done) => setTimeout(done, 100));
+  return { over, top, end: opacity() };
+}
+
+/** The fade shows while more is below and is gone at the end; a room that fits has none. A price on a phone must
+ * overflow, or the check would pass on nothing. */
+export function cued({ over, top, end }, required) {
+  if (!over) return required ? 'the room does not overflow: the foot fade is unchecked' : top === '0' ? null : `the room fits but the foot fade shows (${top})`;
+  if (top !== '1') return `more is below but the foot fade is ${top}, not 1`;
+  return end === '0' ? null : `scrolled to the end the foot fade is still ${end}`;
+}

@@ -53,14 +53,13 @@
 /* A price asked from the wall: its choices, then the counter's card directly under them, stacked under the note's lines. */
 .note .terms-ask { grid-column: 1 / -1; display: grid; gap: calc(var(--iu) * 2px); margin-top: .3em; }
 /* On a phone a price grows the band to fit its card; past what the screen holds the room scrolls, and a fade at its
-   foot (gone once scrolled to the end) shows there is more under it. The controls stay clear and live. */
+   foot (`data-more` on the layer, `more.ts`) shows there is more under it. The controls stay clear and live. */
 [data-layout="tall"] .talk { min-height: auto; }
 [data-layout="tall"] .counter:has(.terms-card) { grid-area: 1 / 1; height: max-content;
   grid-template-rows: minmax(min-content, 1fr) max(14em, 42dvh) calc(var(--u) * 23px); }
 .counter-layer[data-layout="tall"]:has(.terms-card)::after { content: ""; grid-area: 1 / 1; align-self: end; position: sticky; bottom: 0; z-index: 5;
-  height: 3.5em; pointer-events: none; opacity: 0; background: linear-gradient(transparent, var(--g0));
-  animation: more-below linear both; animation-timeline: scroll(); }
-@keyframes more-below { 0%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  height: 3.5em; pointer-events: none; opacity: 0; background: linear-gradient(transparent, var(--g0)); }
+.counter-layer[data-layout="tall"][data-more]:has(.terms-card)::after { opacity: 1; }
 .note .terms-asks { display: grid; gap: calc(var(--iu) * 2px); }
 .note .terms-asks .obj { min-height: 0; justify-content: flex-start; text-align: left; font-size: .9em; }
 
