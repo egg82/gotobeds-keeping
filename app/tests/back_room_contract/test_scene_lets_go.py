@@ -40,7 +40,7 @@ def test_a_cast_that_holds_nothing_changes_nothing() -> None:
 
 def _lets_go(ring: str) -> list[tuple[str, str]]:
     d = checked_data()
-    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29",
+    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "kept": None, "threading": "ring_a", "due": "09-29",
                    "holders": ["ann"], "source": "draft"}]
     d["scenes"][0]["lets_go"] = ring
     return [(w, r) for w, r, _ in listing(d) if w.startswith("scenes[0]")]
@@ -50,7 +50,7 @@ def test_the_check_names_an_unknown_ring_and_a_cast_holding_none() -> None:
     assert _lets_go("rg") == []
     assert _lets_go("nope") == [("scenes[0].lets_go", "unknown_id")]
     d = checked_data()
-    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29",
+    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "kept": None, "threading": "ring_a", "due": "09-29",
                    "holders": ["ann"], "source": "draft"}]
     d["scenes"][0]["cast"] = ["bo"]
     d["scenes"][0]["lets_go"] = "rg"

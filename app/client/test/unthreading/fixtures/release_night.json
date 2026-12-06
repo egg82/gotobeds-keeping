@@ -74,6 +74,7 @@
     "name": "Pat",
     "portrait": null
    },
+   "kept": null,
    "due": {
     "day": 4,
     "month": 2,

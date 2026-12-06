@@ -106,7 +106,7 @@ export function ringFacts(ring: RingView, costs: CostsView): RingFacts {
     name: ring.name,
     slack: ring.is_due,
     state: ringState(ring),
-    face: ring.asked_by.portrait,
+    face: ring.kept?.portrait ?? null,
     who: ring.asked_by.name,
     renew: renewFacts(ring, costs),
   };
