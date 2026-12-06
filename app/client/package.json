@@ -13,7 +13,7 @@
     "test:render:phone": "node render/phone-counter.mjs && node render/front-motion.mjs && node render/settings-volume.mjs",
     "test:render:story": "node render/opening.mjs && node render/scenes.mjs",
     "test:render:actions": "node render/actions.mjs && node render/settle-line.mjs",
-    "test:render:moves": "node render/tie-off-line.mjs && node render/knot/look.mjs && node render/greyed-actions.mjs && node render/scene-moves.mjs && node render/back-room-choices.mjs && node render/night-room.mjs",
+    "test:render:moves": "node render/tie-off-line.mjs && node render/knot/look.mjs && node render/greyed-actions.mjs && node render/scene-moves.mjs && node render/back-room-choices.mjs && node render/ring/captions.mjs && node render/night-room.mjs",
     "test:render:resume": "node render/resume.mjs",
     "test:render:reload": "node render/reload.mjs",
     "test:render:reload-walk": "node render/reload-walk.mjs && node render/jars/blank-jars.mjs && node render/jars/tall-stock.mjs",
