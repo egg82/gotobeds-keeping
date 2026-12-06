@@ -79,10 +79,10 @@ assert.equal(slackRing.renewal.years, slackState.costs.next_keeping_years, 'the 
 assert.equal(ringFacts({ ...slackRing, asked_by: { ...slackRing.asked_by, portrait: 'kit' } }, slackState.costs).face, 'kit');
 assert.equal(ringFacts({ ...slackRing, renewal: { ...slackRing.renewal, workable: false } }, slackState.costs).renew?.workable, false);
 
-// Renewed: the ring hangs tight again a year on, the years are paid, and nothing is offered to renew.
+// Renewed: the ring hangs tight again a year on (its date says so), the years are paid, and nothing is offered to renew.
 const renewedState = (renewed as CommandResult).state;
 assert.deepEqual(backRoomFrom(renewedState).rings.filter((r) => r.ring === 'kit').map((r) => [r.slack, r.state, r.renew]),
-  [[false, 'tight till Michaelmas', null]]);
+  [[false, 'tight till Michaelmas next year', null]]);
 assert.equal(said(backRoomFrom(renewedState).years), '3 years spent');
 
 // The ledger note for a diagnosis owed a keeping says so; one owed nothing yet says nothing.

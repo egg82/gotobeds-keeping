@@ -2,7 +2,7 @@
 // the workings have cost. Words here present explicit fields (`is_due`, `renewal`, `years`, a day's feast); nothing is
 // decided.
 import type { CallWorkView, ForgetWorkView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
-import { dayText, takesFigure, untilNightText } from '../counter/facts';
+import { dayText, laterYear, takesFigure, untilNightText } from '../counter/facts';
 import { change, figure, plural, type Figure, type Part } from '../counter/figure';
 import type { Tie } from '../threading/state';
 import type { Job as CallJob } from '../bottle/state';
@@ -37,7 +37,7 @@ export interface RingFacts {
 
 /** A day as the wall names it: its feast when it has one ("Michaelmas"), else its date. */
 function dayName(day: NonNullable<RingView['due']>): string {
-  return day.feast?.name ?? dayText(day);
+  return day.feast === null ? dayText(day) : `${day.feast.name}${laterYear(day)}`;
 }
 
 /** What a night's work does to the water mark at the next chalk, from the API's `sticks_mark`, so the Assessor's

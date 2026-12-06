@@ -22,6 +22,12 @@ def day_facts(state: State, world: World, day: int) -> DayFacts:
     return world.calendar.facts(day, played_ending(state))
 
 
+def years_ahead(state: State, world: World, day: int) -> int:
+    """How many game years after the save's today `day` falls (a game year is a calendar year): 0 for a day in today's
+    year or an earlier one's, 1 from the next January on. The page words a date that is ahead as "next year"."""
+    return max(0, world.calendar.date_of(day).year - world.calendar.date_of(state.day).year)
+
+
 def is_shut(state: State, world: World, day: int, slot: Slot) -> bool:
     """No hours can be spent in `slot` on `day`: the calendar closes it (with the closures keyed to the ending fixed on
     the save), the shopkeeper sleeps through it (`State.asleep`), or it is a night the Assessor has sealed

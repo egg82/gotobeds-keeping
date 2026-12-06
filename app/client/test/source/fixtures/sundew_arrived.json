@@ -29,6 +29,7 @@
     "month": 2,
     "day_of_month": 8,
     "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",
@@ -215,6 +216,7 @@
     "month": 2,
     "day_of_month": 5,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
@@ -241,6 +243,7 @@
     "month": 2,
     "day_of_month": 12,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
