@@ -1,5 +1,5 @@
 """Amos's chalk line (`docs/story/village/amos.md`, "News he'd carry"): said once a save, at the first of his customer visits
-to come to the counter while the mark moves, and never to an earlier one or a second; every other Amos visit says its own
+to come to the counter from day 15 (weeks 3 and 4) while the mark moves, and never to an earlier one or a second; every other Amos visit says its own
 news (`counter/news.py`)."""
 from gotobeds_app import engine
 from gotobeds_app.services import shipped
@@ -30,6 +30,6 @@ def test_the_chalk_line_is_said_once_to_the_first_visit_that_finds_the_mark_movi
     said = [s for s in seen if s[2] == CHALK]
     assert len(said) == 1 and len(seen) > 1, f"{seen}"
     assert all(s[3] for s in said)
-    assert written == ((said[0][1], CHALK),), "only the chalk line is written, and with the visit that said it"
-    assert seen.index(said[0]) == next(i for i, s in enumerate(seen) if s[3]), "the first visit with the mark moving says it"
+    assert tuple(w for w in written if w[1] == CHALK) == ((said[0][1], CHALK),), "the chalk line is written once, with the visit that said it"
+    assert seen.index(said[0]) == next(i for i, s in enumerate(seen) if s[3] and s[0] >= 15), "the first visit from day 15 with the mark moving says it"
     assert all(s[2].endswith(("_news", "_news_green", "_news_harvest")) for s in seen if s[2] != CHALK)

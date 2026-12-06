@@ -486,7 +486,7 @@
  "opening": null,
  "slot_done": true,
  "closing": {
-  "id": "idle_winter_horse",
+  "id": "idle_net",
   "speaker": {
    "kind": "shop",
    "id": null,
@@ -495,7 +495,7 @@
   "mood": "neutral",
   "spans": [
    {
-    "text": "A horse stands tied in the road with a blanket over its back, steaming, while its owner talks in a doorway.",
+    "text": "A man down at the landing is mending a net. You can hear him swear each time the twine slips.",
     "points_at": [],
     "cue": null
    }

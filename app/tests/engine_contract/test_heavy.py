@@ -7,6 +7,8 @@ from dataclasses import replace
 from gotobeds_app.engine import (NO_CONTENT, Command, Days, EndSlot, Idle, Next, PlayedDay, Scene, Slot, State, Vignette,
                                  World, apply, calendar_from_data, closing_line, new_game, replay)
 
+from gotobeds_app.engine.counter.said import was_said
+
 from .test_idle import SEASONS, VIGNETTES
 
 CALENDAR = calendar_from_data({"first_day": "2026-01-01", "feasts": [], "events": [], "seasons": SEASONS,
@@ -117,9 +119,10 @@ def test_a_once_vignette_is_said_at_its_first_closing_and_never_again() -> None:
     state = replace(state, day=3, slot=Slot.MORNING, hours_left=4)
     for _ in range(3):
         said.append(closing_line(state, w))
-        state = replace(state, draws=apply(state, EndSlot(), w).draws)
+        ended = apply(state, EndSlot(), w)
+        state = replace(state, draws=ended.draws, said=ended.said)
     assert said[0] == "l_late" and "l_late" not in said[1:]
-    assert dict(state.draws)["idle.once.late"] == 1
+    assert was_said(state, "l_late")
 
 
 def test_a_once_vignette_waits_for_its_day_and_its_slot() -> None:

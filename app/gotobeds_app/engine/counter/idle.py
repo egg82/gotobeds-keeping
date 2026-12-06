@@ -14,11 +14,11 @@ hold over the vignettes actually said:
   `aftermath` line: its own slot's, else the next that day, else the first closing of the next played day, else it is
   dropped (`warm.py`); two warm lines never close in a row, and an `aftermath` is filled, never replaced;
 - a `once` vignette is said at the first closing from its `from_day` (in its `slot`, if it names one), then never again
-  (stream `idle.once.<id>` counts it said);
+  (written to `State.said`, `said.py`);
 - a bag vignette with a `from_day` is out of the pool before that day, and a day that holds one back draws from streams
   of its own (`.before<day>`), so a pool that changes by day never breaks a bag."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from ..chance import draw
 from ..content.kinds.idle import Idle, Vignette
@@ -28,6 +28,7 @@ from ..passing.empty import is_empty
 from .introduce import holds_slot
 from . import warm
 from .order import slot_beats
+from .said import note_said, was_said
 from ..slots import spend
 from ..state import State
 from ..world import World
@@ -71,19 +72,10 @@ def _heavy(state: State, world: World) -> bool:
     return any(b in heavy for slot in (state.slot, before) if slot is not None for b in _concluded(state, world, slot))
 
 
-def _said(state: State, vignette: Vignette) -> bool:
-    """A `once` vignette has been said. With `_mark_said`, the only place that keeps this."""
-    return state.drawn(f"idle.once.{vignette.id}") > 0
-
-
-def _mark_said(state: State, vignette: Vignette) -> State:
-    return replace(state, draws=tuple(sorted((*state.draws, (f"idle.once.{vignette.id}", 1)))))
-
-
 def _once(state: State, world: World, idle: Idle) -> Vignette | None:
     """The first `once` vignette that may be said now and has not been."""
     calm = not _heavy(state, world)
-    return next((v for v in idle.once if not _said(state, v) and state.day >= (v.from_day or 0)
+    return next((v for v in idle.once if not was_said(state, v.line) and state.day >= (v.from_day or 0)
                  and v.slot in (None, state.slot.value) and (calm or not v.calm)), None)
 
 
@@ -105,7 +97,7 @@ def _closing(state: State, world: World) -> Closing | None:
         return Closing(vignette.line, vignette, warm.paid(after, world))
     once = _once(state, world, idle)
     if once is not None:
-        return Closing(once.line, once, _mark_said(state, once))
+        return Closing(once.line, once, note_said(state, once.id, once.line))
     season, held = world.calendar.facts(state.day).season, idle.held(world.calendar.facts(state.day).season, state.day)
     suffix = "" if held is None else f".before{held}"
     off, after = draw(state, "idle.off", (True,) + (False,) * (idle.off_one_in - 1))

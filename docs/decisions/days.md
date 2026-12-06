@@ -276,7 +276,7 @@ moves it to the next closing that day, and it is dropped if there is none. Two w
 heavy beat waits one closing. A warm line fills an `aftermath`, never replaces it. The debt is derived from the save's
 results and kept in `State.draws` (`idle.warm.*`, `engine/counter/warm.py`), so replay and checkpoints carry it with no new
 state field. A vignette may also be said once (`once` in the same file: the first closing from its `from_day`, in its `slot`
-if it names one, counted in `State.draws` as `idle.once.<id>`; `calm` keeps it from following a heavy beat straight on), and
+if it names one, written to `State.said`; `calm` keeps it from following a heavy beat straight on), and
 a bag vignette with a `from_day` is out of the pool until that day, the days that hold one back drawing from streams of
 their own so the bag still comes round whole. Priority at a closing: aftermath, warm, once, bag.
 
