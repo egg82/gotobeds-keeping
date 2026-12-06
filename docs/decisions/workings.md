@@ -31,8 +31,9 @@ Nights are the scarce thing; each working's price lands where the player can't i
   forgetting's preview. A price you pick becomes "the jar I never use". Forgetting resets that recipe's mastery count,
   the real bite. It is relearned by making it again, at its first-make hours and with its inputs; no timer, no visit
   (the grimoire keeps every fact). It stays on the mortar sheet under its blank label.
-- **Where each cost shows** (owner, 2026-12-01): memories as a row of Ebba's blank labels along the back of the counter,
-  always in view; sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
+- **Where each cost shows** (owner, 2026-12-01): memories as a row of Ebba's jars along the counter top, each a jar from the
+  bought icon sheet with a blank paper label on its face and no visible text (design ruling on #691: not a bare box, not over
+  the room line, over no button at any width), always in view; sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
   later at every hour: candle lit earlier and burnt lower, the window darker. The scene clock never shifts and visits
   keep their slots; "four in the morning" is the ending's last scene.
 
