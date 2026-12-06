@@ -58,19 +58,22 @@ Day 176, the afternoon. It combines what came before. Proposed: the lines below 
 
 ### News he'd carry
 
+His Thursday call is a placed scene (cast cobb, gated on `cobb_introduced` seen) on the four played Thursdays after his introduction, days 25, 46, 81 and 284 (afternoon on 25, 46 and 81; the morning, after the rest, on 284): the cup offered and declined, then one news line. Only the lines named below ship; the rest stay here unshipped, since no played Thursday falls in winter after his introduction, none in harvest before day 284, and a visit's news (`counter/news.py`) belongs to diagnosis visits only, which he is not.
+
+
 **Winter**
-1. *ordinary.* "Mrs Cobb keeps a linnet. It sings all winter, which is more than the house does." **[show]**
-2. *ordinary.* The gout line (Body). **[show]**
+1. *ordinary.* **Unshipped: no played winter Thursday after the introduction.** "Mrs Cobb keeps a linnet. It sings all winter, which is more than the house does." **[show]**
+2. *ordinary.* **Unshipped, as is the gout line in Body.** The gout line (Body). **[show]**
 
 **Thaw**
-3. *thread.* "St George's day I drive out to Saltcote with the form. The road gets no better." Sets up the count. **[show]**
-4. *thread.* "There is a column on my Saltcote form headed Changes. I have ruled it fresh three Aprils and never written in it." Plants the column. **[show]**
+3. *thread.* **Ships on day 25.** "St George's day I drive out to Saltcote with the form. The road gets no better." Sets up the count. **[show]**
+4. *thread.* **Ships on day 46.** "There is a column on my Saltcote form headed Changes. I have ruled it fresh three Aprils and never written in it." Plants the column. **[show]**
 
 **Green**
-5. *thread.* After a forty: "I have written in the column. I find I do not know what form follows." Pays off the count. The count lines never mention Kit. **[show]**
-6. *thread.* "The commissioners mean to measure this fen again, I'm told. That is not my department." **[show]**
-7. *marsh.* A still week in June: "The commissioners have read your church door too. They say a fen that won't fall in June wants a drain, not a vestry." **[show]**
+5. *thread.* **Ships on day 284** (the count is taken on day 81, after his call; season harvest, and Gran not kept). After a forty: "I have written in the column. I find I do not know what form follows." Pays off the count. The count lines never mention Kit. **[show]**
+6. *thread.* **Ships on day 81** while the mark is moving (nothing comes on day 81 if it has stuck). "The commissioners mean to measure this fen again, I'm told. That is not my department." **[show]**
+7. *marsh.* **Unshipped for now: a scene on the stuck bands of the hold cannot pass the branch check, which steers no hold band (`sim/branches/check.py`, `_aims`).** On any still week (the mark stuck, not moving), with no month in it: "The commissioners have read your church door too. They say a fen that won't fall wants a drain, not a vestry." **[show]**
 
 **Harvest**
-8. *feast.* "Mrs Crane gave us goose on Thursday, for Michaelmas. I am paying for it in the toe." **[show]**
-9. *ordinary.* "A shop in Coldhythe was fined last week for short weight in its laudanum. The law at work. The man had it coming for years." **[show]**
+8. *feast.* **Unshipped: it waits for the feast lines' own issue.** "Mrs Crane gave us goose on Thursday, for Michaelmas. I am paying for it in the toe." **[show]**
+9. *ordinary.* **Ships on day 284 when Gran was kept.** "A shop in Coldhythe was fined last week for short weight in its laudanum. The law at work. The man had it coming for years." **[show]**

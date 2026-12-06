@@ -334,5 +334,10 @@
   {"id": "amos_street_knew_58s", "cast": ["amos"], "lines": ["amos_knew_column", "amos_knew_leaf"], "when": {"clue": "ebba", "is": ["seen"]}, "source": "draft"},
   {"id": "amos_street_knew_chair", "cast": [], "lines": ["amos_knew_chair"], "source": "draft"},
   {"id": "allright_apron", "cast": [], "lines": ["allright_apron"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "draft"},
-  {"id": "cobb_introduced", "cast": ["cobb"], "lines": ["cobb_intro_trap", "cobb_intro_name", "cobb_intro_door", "cobb_intro_law", "cobb_intro_tea", "cobb_intro_bells"], "source": "design"}
+  {"id": "cobb_introduced", "cast": ["cobb"], "lines": ["cobb_intro_trap", "cobb_intro_name", "cobb_intro_door", "cobb_intro_law", "cobb_intro_tea", "cobb_intro_bells"], "source": "design"},
+  {"id": "cobb_call_saltcote", "cast": ["cobb"], "lines": ["cobb_call_cup", "cobb_news_saltcote_form"], "when": {"beat": "cobb_introduced", "is": ["seen"]}, "source": "design"},
+  {"id": "cobb_call_column", "cast": ["cobb"], "lines": ["cobb_call_cup", "cobb_news_changes_column"], "when": {"beat": "cobb_introduced", "is": ["seen"]}, "source": "design"},
+  {"id": "cobb_call_commissioners", "cast": ["cobb"], "lines": ["cobb_call_cup", "cobb_news_commissioners"], "when": [{"beat": "cobb_introduced", "is": ["seen"]}, {"hold": "stuck", "is": ["moving"]}], "source": "design"},
+  {"id": "cobb_call_forty", "cast": ["cobb"], "lines": ["cobb_call_cup", "cobb_news_column_written"], "when": [{"beat": "cobb_introduced", "is": ["seen"]}, {"beat": "bryony_keep_gran", "is": ["declined", "left", "none"]}], "source": "design"},
+  {"id": "cobb_call_short_weight", "cast": ["cobb"], "lines": ["cobb_call_cup", "cobb_news_short_weight"], "when": [{"beat": "cobb_introduced", "is": ["seen"]}, {"beat": "bryony_keep_gran", "is": ["gran_kept"]}], "source": "design"}
 ]

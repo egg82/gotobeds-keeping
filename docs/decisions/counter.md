@@ -139,6 +139,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
   Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event). Feast
   lines are not on a season (a Shrove line in April would be false) and wait for their own issue.
+- **Cobb's Thursdays are placed scenes, not customers** (#643). He accepts nothing from a shop he inspects, so he never
+  comes through the pool. Days 25, 46, 81 and 284 each place one scene of his, gated on his introduction having been
+  seen: the cup offered and declined, then one news line. The first three come in the afternoon, and day 284's at the end
+  of the morning. Day 81's is keyed on the mark moving: a
+  stuck-mark line cannot be placed while the branch check steers no hold band. Day 284 has two, keyed on whether Gran was
+  kept. A scene costs the customer slot cap nothing, since neither the story-day cap nor the daylight cap counts scenes.
 - **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
   every played day from day 10 to Martinmas has a rumour in that window (`app/tests/supply_contract/test_rumour_spread.py`
   walks them). Each is about a day the calendar holds (a feast, a church day, a market, the chalk or a carter's run),
