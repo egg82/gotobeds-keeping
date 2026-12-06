@@ -758,6 +758,8 @@ export interface components {
             readings: components["schemas"]["ChalkReadingView"][];
             /** Weeks Stuck */
             weeks_stuck: number;
+            /** Crowd */
+            crowd: ("waiting" | "passing")[];
         };
         /** CharmView */
         CharmView: {

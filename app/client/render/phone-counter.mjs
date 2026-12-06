@@ -146,15 +146,19 @@ async function markTold(browser, size, plant) {
     const shown = (e) => e !== null && e.offsetParent !== null && e.getClientRects().length > 0;
     const water = document.querySelector('.plaque .water');
     const door = document.querySelector('.win .church-door');
-    return { water: shown(water) ? water.textContent : null, marks: shown(door) ? [...door.querySelectorAll('.mark')].map((m) => m.textContent) : null };
+    return { water: shown(water) ? water.textContent : null, marks: shown(door) ? [...door.querySelectorAll('.mark')].map((m) => m.textContent) : null,
+      crowd: [...document.querySelectorAll('.win .crowd')].filter(shown).map((c) => c.classList.contains('waiting') ? 'waiting' : 'passing') };
   });
   await page.close();
-  const feet = (i) => `${Math.floor(i / 12)}\u2032${i % 12}\u2033`;
-  const readings = state.chalk.readings.map((r) => feet(r.inches));
+  const week = state.chalk.weeks_stuck === 0 ? 'moved' : `still ${state.chalk.weeks_stuck} ${state.chalk.weeks_stuck === 1 ? 'Saturday' : 'Saturdays'}`;
+  const readings = state.chalk.readings.map((r) => (r.stuck ? 'still' : 'moved'));
   const out = [];
   if (size[0] < DESKTOP[0]) {
-    if (got.water === null || !got.water.startsWith(`Water mark ${readings[readings.length - 1]}`)) out.push('the day strip does not say the water mark');
-  } else if (got.marks === null || got.marks.join() !== readings.join()) out.push('the church door does not show the readings');
+    if (got.water === null || !got.water.startsWith(`Water mark: ${week}`)) out.push('the day strip does not say how the week reads');
+  } else {
+    if (got.marks === null || got.marks.join() !== readings.join()) out.push('the church door does not show the readings');
+    if (got.crowd.join() !== state.chalk.crowd.join()) out.push('the window does not show who is at the door');
+  }
   return out;
 }
 
@@ -193,7 +197,7 @@ for (const size of [...WIDTHS, DESKTOP]) {
 for (const size of [WIDTHS[1], DESKTOP]) {
   const real = await markTold(browser, size);
   console.log(`${size[0]} wide, the water mark told: ${real.length === 0 ? 'ok' : real.join('; ')}`);
-  const caught = await markTold(browser, size, size[0] < DESKTOP[0] ? '.plaque .water { display: none !important; }' : '.church-door { display: none !important; }');
+  const caught = await markTold(browser, size, size[0] < DESKTOP[0] ? '.plaque .water { display: none !important; }' : '.church-door, .crowd { display: none !important; }');
   console.log(`${size[0]} wide, plant "water mark not shown": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
   if (real.length > 0 || caught.length === 0) failed = true;
 }
