@@ -99,8 +99,8 @@ was committed, never guessed once play has measured it (owner, on #308).
 ## A quiet day is one whose own scene wants the morning to itself
 
 A played day marked `quiet` carries its own beats and its ordinary customers and nothing that rides along: no riding scene
-of any kind, and none of the Assessor's visits. His news is not lost; it waits for the next played day that is not quiet,
-so a quiet day never moves a scene the story places on the day after it.
+of any kind. The Assessor never rides onto it either: each of his stages is told on its own Thursday afternoon
+(`docs/decisions/marsh.md`, "A stage's day is played"), and no quiet day is a Thursday.
 
 ## The game is deterministic; chance decides flavour only
 
