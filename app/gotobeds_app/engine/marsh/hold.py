@@ -42,7 +42,7 @@ POST_BANDS = ("far", "near", "step")
 REPORT_BANDS = ("none", *(str(post) for post in range(FAR_POST)))
 """The post whose report is due on a played morning, 0 the back step, or `"none"` (`figure.report_due`)."""
 type Who = Literal["waiting", "passing"]
-CROWD: tuple[tuple[Who, ...], ...] = (("waiting", "waiting", "waiting", "waiting", "waiting"), ("passing", "passing"))
+CROWD: tuple[tuple[Who, ...], ...] = (("waiting", "waiting", "waiting"), ("passing",))
 """Who is at the church door while Amos chalks, by how many readings in a row have stuck: five wait while the mark moves, two
 walk past on the first still Saturday, and from the second nobody is there (docs/story/village/living-with-the-marsh.md,
 "Customs")."""

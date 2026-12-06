@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 75,
+  "save_id": 15,
   "commands": 5,
   "day": 1,
   "month": 2,
@@ -249,8 +249,6 @@
    ],
    "weeks_stuck": 0,
    "crowd": [
-    "waiting",
-    "waiting",
     "waiting",
     "waiting",
     "waiting"

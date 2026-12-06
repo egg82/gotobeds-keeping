@@ -1,5 +1,5 @@
 {
- "save_id": 72,
+ "save_id": 12,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -195,8 +195,6 @@
   ],
   "weeks_stuck": 0,
   "crowd": [
-   "waiting",
-   "waiting",
    "waiting",
    "waiting",
    "waiting"
