@@ -11,11 +11,11 @@ form uses leaves stock, the case's `outcome` (the reply's key, which the content
 the visit concludes on that reply (`visits.py`, `concluded`) and its beat goes behind the player. It costs no years and no
 night, hangs no ring, opens no commission and records no asker: nobody is tied by it.
 
-`FORMS` is the rules entry of each form kind: how `plan` is performed against the case the reply names. A new kind is a
-data row plus an entry here. `daylight_pick(visit)` is the pick of `visit` that performs a form, or None; `Choose` refuses
+`FORMS` is the rules entry of each form kind: where the world keeps its cases, each a `Daylit` that performs a `plan`. A
+new kind is a data row (a case and a reply naming it) plus an entry here. `daylight_pick(visit)` is the pick of `visit` that performs a form, or None; `Choose` refuses
 it (`ask.py`)."""
 
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from dataclasses import replace
 
 from ..back_room.wall import hang
@@ -25,15 +25,13 @@ from ..errors import Refused
 from ..slots import spend
 from ..state import State
 from ..stock import take
-from ..world import Called, World
+from ..world import Daylit, World
 from .customers import FRONT, SERVE_HOURS
 from .order import behind, counter
 from .visits import concluded, meet, visit_of
 
-type Perform = Callable[[World, str, tuple[str, ...]], Called]
-"""A form's rules: the case id and the plan in, what the plan caused out, or `Refused` with the form's own code."""
-
-FORMS: dict[str, Perform] = {"bottle": lambda world, case, plan: world.callings[case].seal(plan)}
+FORMS: dict[str, Callable[[World], Mapping[str, Daylit]]] = {"bottle": lambda world: world.callings}
+"""Each form kind's cases in the world, by case id."""
 
 
 def daylight_pick(visit: Visit) -> Pick | None:
@@ -53,7 +51,7 @@ def perform(state: State, world: World, command: Daylight) -> State:
     form = reply.daylight
     assert form is not None
     after = meet(spend(state, world, SERVE_HOURS), world, visit.id)
-    done = FORMS[form.kind](world, form.case, command.plan)
+    done = FORMS[form.kind](world)[form.case].seal(command.plan)
     after = hang(take(after, tuple((i, 1) for i in done.uses)), world, visit)
     after = concluded(replace(after, results=(*after.results, (visit.id, done.outcome))), world, visit, reply)
     return behind(after, state, world)

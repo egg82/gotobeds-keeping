@@ -1,6 +1,6 @@
 """Everyday bottles in `callings.json` (docs/decisions/workings.md, "Every working has an everyday form at the counter"):
 an `everyday` case has no ring, never uses the fen (no `reach` item, no subject in the fen), is made up by a reply's
-`daylight` form `bottle` on an ask visit and never owed by a reply's `calls`, and records its reply's key. The planted Lettice's bottle,
+`daylight` form `bottle` and never owed by a reply's `calls`, and records its reply's key. The planted Lettice's bottle,
 sundew and all, shows the fen check failing."""
 from typing import Any
 
@@ -51,11 +51,11 @@ def test_a_reply_owes_a_calling_back_only_and_makes_up_an_everyday_bottle_only()
     at_night = {**put(data(), ("visits", 0, "on_outcome", "o_tea", "calls"), "first"), "rings": [RING]}
     assert Problem("visits[0].on_outcome.o_tea.calls", "everyday_at_night") in check_callings(content(at_night), both)
     wrong = {**put(data(), ("visits", 0, "on_outcome", "o_tea", "daylight"), {"kind": "bottle", "case": "night"}), "rings": [RING]}
-    assert [p.reason for p in check_callings(content(wrong), both)] == ["not_ask", "not_everyday"]
+    assert [p.reason for p in check_callings(content(wrong), both)] == ["not_everyday"]
     mismatched = {**put(data(), ("visits", 0, "on_outcome", "o_tea", "daylight"), {"kind": "bottle", "case": "first"}), "rings": [RING]}
-    assert [p.reason for p in check_callings(content(mismatched), both)] == ["not_ask", "outcome_mismatch"]
+    assert [p.reason for p in check_callings(content(mismatched), both)] == ["outcome_mismatch"]
     missing = {**put(data(), ("visits", 0, "on_outcome", "o_tea", "daylight"), {"kind": "bottle", "case": "nope"}), "rings": [RING]}
-    assert check_callings(content(missing), both)[-1] == Problem("visits[0].on_outcome.o_tea.daylight.case", "unknown_id")
+    assert check_callings(content(missing), both) == ()
 
 
 def test_the_shipped_everyday_bottles_each_hang_off_one_ask_and_stay_out_of_the_fen() -> None:

@@ -293,6 +293,21 @@ years and no night, hangs no ring, opens no commission, records no asker and so 
 reply as a serve does. Letting the visitor go is a plain `next`: an ask that only makes up a bottle is a customer's
 errand, not an offer, so it has no decline and needs no echo (`Visit.is_offer`).
 
+Every daylight form shares one counter command and one reply field: `Daylight(visit, plan)` and the reply's `daylight`,
+`{kind, case}` (design ruling on #660). The kind is a field, so the bottle was moved onto it first and the knot and the
+smoking follow as data: a reply naming the kind and a case, plus the kind's entry in `FORMS`
+(`app/gotobeds_app/engine/counter/daylight.py`), with no new command, reply field or refusal. A stored log from before
+holds the bottle as `bottle`, which `from_wire` still reads as the same command. What every kind must meet is
+checked once (`app/gotobeds_app/content/daylight/checks.py`):
+
+- A daylight form works on a harm, never on a person, an animal or a thing: every subject its case's goal reaches has
+  `kind: "harm"` (a bottle subject's `kind`, which is `thing` unless the case says; the ill luck on a dairy is a harm, the
+  dairy cat an animal).
+- A form displaces an ordinary customer (design ruling on #660). It still spends its serve hour, so a slot that places
+  one carries no more customers and forms together than the busiest slot of any played day writes (`customers`, 3 in
+  `days.json`), and the day lowers its `customers` count to make room. The six bottle days place theirs on afternoons
+  where no customers are written, 1 against 3, so the rule holds for them as they stand.
+
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the
 back room's planks. A household's own water is the item `own_water`, drawn as a stoppered clay jar, so it never shares
@@ -302,7 +317,7 @@ Each result line leaves the effect open, and no customer line uses "call", "the 
 calling-back sense: that is checked in review, by a word list a writer reads, never by a gate on prose.
 
 The content check holds the data: an everyday case has no `reach` item and no subject in the fen, no `ring`, is made up
-only by a reply's `bottle` daylight form on an ask visit, never owed by a reply's `calls`, and records its reply's key
+only by a reply's `bottle` daylight form, never owed by a reply's `calls`, and records its reply's key
 (`app/gotobeds_app/content/callings/checks.py`). The sundew and the fen's waters stay with the calling back, so Wat's
 First on day 150 still brings in the fen as its new idea: its guide now calls it the first bottle for the water and
 names the two things that differ, the waterline and the price.
