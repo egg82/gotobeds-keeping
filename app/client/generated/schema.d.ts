@@ -293,6 +293,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/saves/{save_id}/rings/{ring_id}/cord": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Ring Cord
+         * @description A ring on the wall drawn as it hangs, for a screen that shows what a working is paid for: the cord of any releasing
+         *     case written for it, with the charms already off marked gone and no guided First. 404 for a ring that is not on the
+         *     wall or has no cord written.
+         */
+        get: operations["get_ring_cord_api_saves__save_id__rings__ring_id__cord_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/saves/{save_id}/commands": {
         parameters: {
             query?: never;
@@ -1455,6 +1477,22 @@ export interface components {
             /** Yours */
             yours: boolean;
         };
+        /** LongTaskEvent */
+        LongTaskEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "long_task";
+            /** Screen */
+            screen: string;
+            /** Seconds */
+            seconds: number;
+        };
         /** MakeScreen */
         MakeScreen: {
             /**
@@ -1794,6 +1832,12 @@ export interface components {
             owed_to: components["schemas"]["ForView"][];
             /** Preselected */
             preselected: string | null;
+        };
+        /** RefusedBody */
+        RefusedBody: {
+            /** Error */
+            error: string;
+            line?: components["schemas"]["LineView"] | null;
         };
         /** RefusedEvent */
         RefusedEvent: {
@@ -2431,6 +2475,8 @@ export interface components {
             guide: components["schemas"]["StepView"][];
             /** Done */
             done: string;
+            /** Takes Off */
+            takes_off: string[];
         };
         /** VisitView */
         VisitView: {
@@ -3442,6 +3488,56 @@ export interface operations {
             };
         };
     };
+    get_ring_cord_api_saves__save_id__rings__ring_id__cord_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ring_id: string;
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnthreadingView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
     post_command_api_saves__save_id__commands_post: {
         parameters: {
             query?: never;
@@ -3502,13 +3598,13 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorBody"];
                 };
             };
-            /** @description Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. */
+            /** @description Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None. */
             422: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ErrorBody"];
+                    "application/json": components["schemas"]["RefusedBody"];
                 };
             };
             /** @description `too_many_commands`: this client has sent COMMANDS_PER_CLIENT commands this UTC day (accounts/interface.py); nothing was written. */
@@ -3917,7 +4013,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["MinigameOpenEvent"] | components["schemas"]["MinigameCloseEvent"] | components["schemas"]["StepAddEvent"] | components["schemas"]["StepUndoEvent"] | components["schemas"]["RefusedEvent"] | components["schemas"]["RulesOpenEvent"] | components["schemas"]["PanelOpenEvent"] | components["schemas"]["DwellEvent"] | components["schemas"]["LeaveEvent"] | components["schemas"]["ErrorEvent"];
+                "application/json": components["schemas"]["MinigameOpenEvent"] | components["schemas"]["MinigameCloseEvent"] | components["schemas"]["StepAddEvent"] | components["schemas"]["StepUndoEvent"] | components["schemas"]["RefusedEvent"] | components["schemas"]["RulesOpenEvent"] | components["schemas"]["PanelOpenEvent"] | components["schemas"]["DwellEvent"] | components["schemas"]["LeaveEvent"] | components["schemas"]["LongTaskEvent"] | components["schemas"]["ErrorEvent"];
             };
         };
         responses: {

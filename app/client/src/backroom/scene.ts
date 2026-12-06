@@ -17,9 +17,9 @@ export interface RoomActions {
   /** Lays the threading surface for one piece of night work, the releasing surface for an owed releasing, the bottle
    * surface for an owed calling back, or the hearth for an owed forgetting, over the room. */
   openWork(work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, control: HTMLElement): void;
-  /** Unthreads a releasing that plays in one tap, from the choices row: no surface, nothing to choose. */
+  /** Opens the ring's screen for a releasing that plays in one tap: no surface, nothing to choose but to do it. */
   unthreadNow(work: ReleaseFacts, control: HTMLElement): void;
-  /** Renews a slack ring on the wall: one tap, no threading. */
+  /** Opens the screen of a slack ring on the wall, where it is renewed: no threading. */
   renew(renew: RenewFacts, control: HTMLElement): void;
   /** Stays up the night: another night's hours for tomorrow's morning. */
   stayUp(control: HTMLElement): void;
@@ -59,7 +59,7 @@ function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | Fo
   return slip;
 }
 
-/** A releasing with nothing to decide, unthreaded from the choices row in one tap, with the slip's price and note. */
+/** A releasing with nothing to decide, opened from the choices row on its ring's screen, with the slip's price and note. */
 function unthreadNow(doc: Document, work: ReleaseFacts, actions: RoomActions): HTMLElement {
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price),
     ...(work.later === '' ? [] : [el(doc, 'span', 'k', work.later)])];
@@ -134,6 +134,7 @@ function jarButton(doc: Document, actions: RoomActions, glint: boolean): HTMLEle
 export function drawBackRoom(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions,
   glint = false): HTMLElement {
   const scene = el(doc, 'div', 'counter back');
+  scene.dataset['slot'] = counter.slot.id;
   scene.append(topBand(doc, counter, room, actions), surface(doc, counter, room, lines, actions), shelf(doc, counter, actions, glint));
   return scene;
 }

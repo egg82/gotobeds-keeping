@@ -9,7 +9,12 @@ customer who is slightly off only stands out against a run of ordinary ones (des
 played morning brings ordinary customers after its story beats, each with a small reading and a line of village news.
 
 - **What decides what.** How many come is written data: each played day's `customers` (`days.json`), per front-room
-  slot, never a loose "around N". Who comes, and with what, is Chance's: the pool is `app/gotobeds_app/content/data/counter/customers.json`, each entry
+  slot, never a loose "around N", less on a story day: from the pool's `story_days.from_day` (day 32, past the premise
+  weeks, so their landing table cannot move) a played day that places a story visit in the morning or afternoon takes at
+  most the pool's `story_days.customers` in a slot (2 in the morning); a day with none keeps what it writes, or weeks 9 to
+  11 would go thin (design session ruling on #656). Only a visit that waits on nothing counts: one with a `when` may not
+  come, and whether it does cannot be read while the draw is worked out ahead of the save's state (a draw that followed it
+  broke the repeat rule on replay). A night-only beat does not count. A daylight form's displacement (`docs/decisions/workings.md`) applies on top. Who comes, and with what, is Chance's: the pool is `app/gotobeds_app/content/data/counter/customers.json`, each entry
   a plain diagnosis visit (one villager with one problem), and the draw is two shuffle bags a season, the first picking
   the villager, the second that villager's problem (`app/gotobeds_app/engine/counter/customers.py`). Since chance picks who, every
   customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
@@ -33,7 +38,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
   inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
   entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
-  that cannot come that day. Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
+  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
   a counter remedy with a recipe; no case of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
   up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and

@@ -63,6 +63,10 @@ class Release(Protocol):
         tap: `unthread` with no charms takes that set off. Pure."""
         ...
 
+    def takes_off(self, off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> tuple[str, ...]:
+        """The charms `unthread` with no charms takes off a releasing that plays in one tap; empty when it does not. Pure."""
+        ...
+
     def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
         """Take `charms` off the ring as it hangs now (the charms in `off` already gone from the cord, the subjects in
         `settled` already freed by an earlier releasing) in that order, and unthread it. Raises `Refused` with the minigame's code for a bad step (`unknown_charm`, `charm_gone`,
@@ -95,6 +99,16 @@ class Calling(Protocol):
         """The kind of each subject the case's goal comes to (`minigames.bottle.SUBJECT_KINDS`)."""
         ...
 
+    @property
+    def guided(self) -> bool:
+        """As `Daylit.guided`: a bottle made up at the counter is a daylight form too."""
+        ...
+
+
+MISS = "uncalled"
+"""The refusal code of a daylight form that performs nothing: free, unrecorded, and said by the asker at the counter (the
+reply's `daylight.miss` line)."""
+
 
 class Daylit(Protocol):
     """A case a daylight form performs at the counter (`counter/daylight.py`): what its rules entry in `FORMS` finds by
@@ -102,7 +116,13 @@ class Daylit(Protocol):
 
     def seal(self, plan: tuple[str, ...], /) -> Called:
         """Perform the form by `plan` and say what it caused. Raises `Refused` with the form's code for a bad step, or
-        one that performs nothing (a bottle's `uncalled`), so trying costs nothing. Pure."""
+        `MISS` for one that performs nothing, so trying costs nothing. Pure."""
+        ...
+
+    @property
+    def guided(self) -> bool:
+        """The case walks the player through the whole making, to the seal: its own steps say what is wrong, so it needs no
+        miss line. A teach that guides only the first layers is not guided."""
         ...
 
     @property

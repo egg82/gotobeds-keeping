@@ -44,7 +44,7 @@ export abstract class WorkingState implements PageState {
   hearing(): Partial<Hearing> {
     return { place: 'back' };
   }
-  private layer: HTMLElement | undefined;
+  protected layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   /** A working waiting on its walk-through: the server's answer, held until the player goes back. */
@@ -116,13 +116,19 @@ export abstract class WorkingState implements PageState {
     this.sending = true;
     const outcome = await postCommand(save.saveId, save.commands, kind, payload);
     this.sending = false;
-    if (outcome.kind === 'refused' || outcome.kind === 'down') {
+    if (outcome.kind === 'refused') return this.refused(control, outcome);
+    if (outcome.kind === 'down') {
       refuse(control);
       return;
     }
     this.held = outcome;
     if (outcome.kind === 'played' && this.walks) this.draw('');
     else this.finish();
+  }
+
+  /** The server refused the commit: the control shakes and the plan stays for another try. */
+  protected refused(control: HTMLElement, _outcome: Extract<Outcome, { kind: 'refused' }>): void {
+    refuse(control);
   }
 
   /** Back to the room without committing: the pencilled plan is dropped. */
