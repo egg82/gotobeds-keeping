@@ -165,6 +165,8 @@ whose heading is not in that file.
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
 - [Lines carry the scene in full sentences, and every name is introduced](decisions/presentation.md): lines are full
   sentences that read in one pass, and every name is introduced.
+- [A regional turn of phrase belongs to one speaker](decisions/presentation.md): a marker shared by two speakers is
+  the writer's habit; the speaker it suits keeps it and the rest say it plainly.
 - [A quantity, or a change in one, is a figure, never a sentence](decisions/presentation.md): stock, hours, years and
   memories are shown as numbers with at most a short label.
 - [Paper has one elevation](decisions/presentation.md): every raised paper surface casts the same shadow, and nothing
