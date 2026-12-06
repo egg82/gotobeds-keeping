@@ -64,6 +64,9 @@ export class FakeElement {
   all(): FakeElement[] {
     return this.kids.flatMap((k) => (typeof k === 'string' ? [] : [k, ...k.all()]));
   }
+  querySelectorAll<T = HTMLElement>(sel: string): T[] {
+    return this.all().filter((e) => e.matches(sel)) as unknown as T[]; // fake nodes as the page's type -- node has no DOM
+  }
   closest<T = HTMLElement>(sel: string): T | null {
     return (this.matches(sel) ? this : this.parent?.closest<T>(sel) ?? null) as T | null;
   }

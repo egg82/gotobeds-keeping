@@ -198,6 +198,8 @@ class Visit:
     settles: bool = False
     """A standing arrangement: the trade is made as the visit goes (`Next()`), with no decision, at no hours. Trade
     visits only."""
+    aftermath: str | None = None
+    """As `Scene.aftermath`: the line a slot which played the visit closes on, in place of a vignette."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))

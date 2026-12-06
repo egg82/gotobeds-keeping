@@ -174,6 +174,9 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("unknown beat", plant(["days", "played", 0, "afternoon"], ["nothing"]), ("days.played[0].afternoon[0]", "unknown_id")),
     ("vignette line", plant(["idle", "vignettes", 0, "line"], "nothing"), ("idle.vignettes[0].line", "unknown_id")),
     ("vignette season", plant(["idle", "vignettes", 4, "season"], "summer"), ("idle.vignettes[4].season", "unknown_id")),
+    ("aftermath line", plant(["scenes", 2, "aftermath"], "nothing"), ("scenes[2].aftermath", "unknown_id")),
+    ("aftermath voice", plant(["visits", 0, "aftermath"], "bryony_gran_sharp"),
+     ("visits[0].aftermath:bryony_gran_sharp", "wrong_speaker")),
     ("off pool", plant(["idle", "vignettes"], [v for v in raw()["idle"]["vignettes"] if not v.get("off")]),
      ("idle.off.winter", "empty_pool")),
 ]
