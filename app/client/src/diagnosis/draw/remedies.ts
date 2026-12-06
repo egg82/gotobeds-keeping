@@ -1,13 +1,31 @@
 // The remedies on the shelf, each with the conditions the grimoire lists it for.
+import type { CounterView } from '../../api';
 import { el } from '../../counter/dom';
+import { shortDayText } from '../../counter/facts';
 import { control, type Ui } from './control';
 
-export function drawRemedies(doc: Document, ui: Ui): HTMLElement {
+type Way = NonNullable<CounterView['give_way']>;
+
+export const GIVE_WAY_TEACHING = "Giving way costs nothing: the ring lapses on its own day. Releasing is a night's work, done by its day, and Wat pays for it.";
+
+/** What a remedy costs, from the server's days: "Costs nothing · lapses Mon 16 Mar", "Takes a night and the next morning · by Mon 16 Mar". */
+export function wayCostText(cost: Way['costs'][number]): string {
+  const day = shortDayText(cost.day);
+  return cost.kind === 'lapse' ? `Costs nothing · lapses ${day}` : `Takes a night and the next morning · by ${day}`;
+}
+
+/** The teaching line under the choice, only while the server says it is the first time it is offered. Null otherwise. */
+export function drawGiveWayTeaching(doc: Document, visit: CounterView): HTMLElement | null {
+  return visit.give_way?.first === true ? el(doc, 'p', 'shop-line dx-teach', GIVE_WAY_TEACHING) : null;
+}
+
+export function drawRemedies(doc: Document, ui: Ui, visit: CounterView): HTMLElement {
   const buttons = ui.table.remedies.map((r) => {
     const treats = r.treats.map((id) => ui.table.conditions.find((c) => c.id === id)?.name ?? id).join(' · ');
     const lit = ui.step?.lights.some((p) => p.kind === 'remedy' && p.id === r.id) ?? false;
+    const cost = visit.give_way?.costs.find((c) => c.remedy === r.id);
     const b = control(doc, ui, { kind: 'remedy', id: r.id }, `remedy:${r.id}`, `remedy${ui.plan.remedy === r.id ? ' set' : ''}${lit ? ' lit' : ''}`,
-      el(doc, 'b', '', r.name), el(doc, 'span', 'treats', treats));
+      el(doc, 'b', '', r.name), el(doc, 'span', 'treats', treats), ...(cost === undefined ? [] : [el(doc, 'span', 'way-cost', wayCostText(cost))]));
     b.setAttribute('aria-pressed', String(ui.plan.remedy === r.id));
     return b;
   });

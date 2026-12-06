@@ -166,6 +166,10 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return ()
 
     monkeypatch.setattr(sim_main, "check_reached", all_reached)
+    def all_said(world: World, runs: list[Run]) -> tuple[Failure, ...]:  # its own test: branch_contract/test_reached.py
+        return ()
+
+    monkeypatch.setattr(sim_main, "check_feast_lines", all_said)
     def all_written(world: World, runs: tuple[Run, ...]) -> tuple[Failure, ...]:  # its own test: book_contract/test_arrival.py
         return ()
 
@@ -209,17 +213,17 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out
 
 
-def test_seed_0_day_176_tells_one_assessor_stage_and_the_run_is_clean() -> None:
-    """Two of Cobb's visits (days 165 and 172, his notice and his weighing) fall on unplayed days before day 176 and used
+def test_seed_4_day_261_tells_one_assessor_stage_and_the_run_is_clean() -> None:
+    """Two of Cobb's visits (days 249 and 256, his notice and his weighing) fall on unplayed days before day 261 and used
     to be told on one played morning (#478). The case asserts that it still sets up, so a change that moves the run fails
     here rather than passing without testing anything."""
     world = library().world()
-    run = play(library(), 0, "random", 178)
+    run = play(library(), 4, "random", 263)
     assert run.failures == ()
     law = world.content.assessor
     assert law is not None
     played = {d.day for d in world.content.days.played if not d.quiet}
-    since = max(d for d in played if d < 176)
-    acting = [c.day for c in calls(run.state, world) if c.stage is not None and since < c.day < 176 and c.day not in played]
+    since = max(d for d in played if d < 261)
+    acting = [c.day for c in calls(run.state, world) if c.stage is not None and since < c.day < 261 and c.day not in played]
     assert len(acting) >= 2
-    assert len({s.scene for s in law.stages} & set(riders(run.state, world, 176))) == 1
+    assert len({s.scene for s in law.stages} & set(riders(run.state, world, 261))) == 1
