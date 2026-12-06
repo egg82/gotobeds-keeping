@@ -18,6 +18,12 @@ on #402). The
 simulator checks this as an invariant
 (`docs/engineering/simulator.md`, "Simulator").
 
+A shown date that falls in a later game year says so: "tight till Tuesday 23 February next year" on Monday 23 February,
+where the bare date read as already past (owner, 2026-12-05, #575). A game year is a calendar year. The server sends
+how many years ahead a date lies (`DayView.years_ahead`, counted from the save's today), and the one formatter on each
+side words it: the page's `dayText` and `shortDayText`, and the server's `day_text` for the lines it writes itself, such
+as a visitor's exit. A gate fails any other source that words a date inline.
+
 ## Every option works as worded, and none is offered twice
 
 Duplicate and impossible options were a recurring bug in Ostmere. An option the rules can't honour is never shown; a

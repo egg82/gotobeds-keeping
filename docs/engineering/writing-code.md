@@ -51,6 +51,7 @@ with a planted violation proving it can fail.
 | suppressions | none allowed without a rule name and a ` -- reason` on the line |
 | doc citations | backticked paths in `systems.md`, the two routers and the `docs/engineering/` files resolve, or carry `<!--planned-->` |
 | doc headings | every `docs/<path>.md, "<heading>"` citation in the tracked tree names a heading in that file, and every router entry links a heading to the file that holds it (`app/tests/gates/test_doc_headings.py`) |
+| shown dates | a date is worded only in its formatter, the page's `dayText` or the server's `day_text`, so a date in a later game year says "next year": no other client source names `day_of_month` and no other server source spells a month (`app/tests/gates/test_date_words.py`) |
 | OpenAPI drift | the committed contract and generated client types match the app |
 | household names | no tracked file names the household (names from a CI secret; skips locally) |
 | per-test time | 4 s wall clock per test, including setup and teardown (Ostmere's ceiling; `app/tests/time_gate.py`); a test over it is run once more and fails only if it is over again; each retime is logged as a `test.retimed` line, and a test retimed on three nights turns the nightly red (`tools/retimes.py`) |

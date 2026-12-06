@@ -913,6 +913,8 @@ export interface components {
             day_of_month: number;
             /** Weekday */
             weekday: string;
+            /** Years Ahead */
+            years_ahead: number;
             feast: components["schemas"]["MarkView"] | null;
             /** Village Names */
             village_names: string[];

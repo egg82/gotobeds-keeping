@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
-from .day_views import DayView, day_view
+from .day_views import DayView, day_shown
 from .line_views import LineView, line_view
 from .views.end_slot import EndSlotPreviewView, end_slot_view
 
@@ -35,7 +35,7 @@ def passing(before: engine.State, command: engine.Command, world: engine.World) 
     """The days a command passes and the shop's line on them, from the preview it takes its result from: a `wait_for`'s
     days, or the days an `end_slot` skips and an arc's line; nothing for any other command or an end of slot with no skip."""
     if isinstance(command, engine.WaitFor):
-        return [day_view(d) for d in engine.preview_wait(before, world, command.target).days], []
+        return [day_shown(before, world, d) for d in engine.preview_wait(before, world, command.target).days], []
     if isinstance(command, engine.EndSlot):
         preview = engine.preview_end_slot(before, world)
     else:
@@ -43,10 +43,10 @@ def passing(before: engine.State, command: engine.Command, world: engine.World) 
     if preview is None:
         return [], []
     line = [] if preview.skip_line is None else [line_view(world.content, preview.skip_line, before)]
-    return [day_view(d) for d in preview.skipped], line
+    return [day_shown(before, world, d) for d in preview.skipped], line
 
 
 def waitables_view(state: engine.State, world: engine.World) -> WaitablesView:
     return WaitablesView(items=[WaitableView(id=w.id, name=w.name, kind=w.kind, refused=w.refused,
-                                             arrives=None if w.preview is None else day_view(w.preview.arrives))
+                                             arrives=None if w.preview is None else day_shown(state, world, w.preview.arrives))
                                 for w in engine.waitable(state, world)])

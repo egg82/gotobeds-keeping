@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
-from .day_views import DayView, day_view
+from .day_views import DayView, day_at
 from .views.blank_list import BlankListView, blank_list_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
@@ -249,7 +249,7 @@ def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit)
     if not any(_night(r) for r in visit.on_outcome.values()) or engine.night_open(state, world, engine.due_of(state, visit)):
         return None
     until = engine.sealed_until(state, world, state.day) or state.day
-    return day_view(engine.day_facts(state, world, until))
+    return day_at(state, world, until)
 
 
 def _promising(visit: engine.Visit, outcome: str) -> tuple[str, ...]:
@@ -271,10 +271,10 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                                        else (entry.works, entry.releases, entry.calls, entry.forgets))
     aside = entry is not None and entry.set_aside
     back = engine.calls_back(state, world, visit_id) if aside else None
-    return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(engine.day_facts(state, world, due)),
+    return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_at(state, world, due),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
                       set_aside=aside, asidable=owes is not None and _accepted(state, engine.SetAside(visit_id), world),
-                      calls_back=None if back is None else CallBackView(day=day_view(engine.day_facts(state, world, back[0])),
+                      calls_back=None if back is None else CallBackView(day=day_at(state, world, back[0]),
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
                       taken=taken_term(state, world, visit_id),

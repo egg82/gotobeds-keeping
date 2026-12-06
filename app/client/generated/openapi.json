@@ -3092,6 +3092,10 @@
             "type": "string",
             "title": "Weekday"
           },
+          "years_ahead": {
+            "type": "integer",
+            "title": "Years Ahead"
+          },
           "feast": {
             "anyOf": [
               {
@@ -3163,6 +3167,7 @@
           "month",
           "day_of_month",
           "weekday",
+          "years_ahead",
           "feast",
           "village_names",
           "moon",

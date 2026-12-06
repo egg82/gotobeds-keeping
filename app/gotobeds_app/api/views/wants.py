@@ -9,7 +9,7 @@ from pydantic import BaseModel
 from ... import engine
 from ...engine.content.model_days import Want
 from ...engine.counter.wants import arrived, standing
-from ..day_views import DayView, day_view
+from ..day_views import DayView, day_at
 from ..line_views import LineView, line_view
 
 
@@ -50,7 +50,7 @@ class WantView(BaseModel):
 def _arrives(state: engine.State, world: engine.World, event: str) -> DayView | None:
     here = any(e.id == event for e in world.calendar.facts(state.day).events)
     day = state.day if here else world.calendar.next_start(state.day, event)
-    return None if day is None else day_view(engine.day_facts(state, world, day))
+    return None if day is None else day_at(state, world, day)
 
 
 def _under(state: engine.State, world: engine.World, want: Want, come: bool, now: bool, later: bool, short: bool) -> LineView | None:

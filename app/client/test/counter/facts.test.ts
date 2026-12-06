@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
-import { counterFrom, hoursFigure, takesFigure } from '../../src/counter/facts';
+import { counterFrom, dayFactsOf, dayText, hoursFigure, shortDayText, takesFigure } from '../../src/counter/facts';
 
 const base: StateView = {
   save_id: 3, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday',
@@ -39,3 +39,13 @@ assert.equal(hoursFigure({ ...counter.slot, hoursLeft: 1 })?.say, '1 hour left')
 assert.equal(hoursFigure({ ...counter.slot, hoursLeft: 0 })?.text, '0 h left');
 assert.equal(hoursFigure({ ...counter.slot, closed: true, hoursLeft: 0 }), null, 'a closed slot has no hours to show');
 assert.deepEqual(takesFigure(1), { label: 'Takes', text: '1 h', say: 'Takes 1 hour' });
+
+// A date in a later game year says so, in every wording of it.
+const feb23 = { weekday: 'tuesday', day_of_month: 23, month: 2 };
+assert.equal(dayText({ ...feb23, years_ahead: 0 }), 'Tuesday 23 February');
+assert.equal(dayText({ ...feb23, years_ahead: 1 }), 'Tuesday 23 February next year');
+assert.equal(dayText({ ...feb23, years_ahead: 2 }), 'Tuesday 23 February in 2 years');
+assert.equal(dayText({ ...feb23, years_ahead: -1 }), 'Tuesday 23 February');
+assert.equal(shortDayText({ ...feb23, years_ahead: 1 }), 'Tue 23 Feb next year');
+assert.equal(dayFactsOf({ ...base, years_ahead: 1 }).date, '2 February next year');
+assert.equal(counterFrom(base).day.date, '2 February');

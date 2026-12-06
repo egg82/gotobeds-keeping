@@ -18,7 +18,7 @@ export function slipOf(save: SaveInfo): Slip {
   if (s === null) return { number: number(save.number), date: null, place: null, feast: null };
   return {
     number: number(save.number),
-    date: dayText(s),
+    date: dayText({ ...s, years_ahead: 0 }),
     place: s.village_names.length > 0 ? s.village_names.join(' · ') : null,
     feast: s.feast?.name ?? null,
   };
