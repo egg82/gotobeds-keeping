@@ -12,7 +12,7 @@ bottle's: `callings/checks.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ...engine import FORMS, Content, Daylit, Slot
+from ...engine import FORMS, Content, Daylit, Slot, wanted
 from ..problem import Problem
 
 FRONT = (Slot.MORNING, Slot.AFTERNOON)
@@ -50,7 +50,7 @@ def _slots(content: Content) -> Iterator[Problem]:
     for i, d in enumerate(days):
         for slot in FRONT:
             forms = _placed(content, d.beats.get(slot, ()))
-            total = d.customers.get(slot, 0) + forms
+            total = wanted(content, d, slot) + forms
             if forms and busiest and total > busiest:
                 yield Problem(f"days.played[{i}].{slot.value}", "over_busiest", (f"{total}>{busiest}",))
 
