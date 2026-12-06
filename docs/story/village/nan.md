@@ -70,8 +70,8 @@ When the shop's cup goes round, Nan says it's stewed and drinks it. **[show]**
 All winter (days 1-13), since that is all she has at the counter.
 
 1. *marsh.* Day 2, after the linctus: the clipped ear (`docs/story/village/almanac.md`, "Days 1 to 5"). **[show]**
-2. *ordinary, tease.* Day 10, on her visit: the bun and the raisins (`docs/story/village/almanac.md`, "Weeks 2 to 4"). **[show]**
-3. *feast.* Day 10: "Pancakes Tuesday. I'll toss my own. Our Bryony drops them on the floor and blames the pan." **[show]**
+2. *ordinary, tease.* **Unplaced:** she has no visit on day 10. Day 10, on her visit: the bun and the raisins (`docs/story/village/almanac.md`, "Weeks 2 to 4"). **[show]**
+3. *feast.* **Unplaced:** days 1-5 are a curated premise window, and a pancake line twelve days before Shrove reads wrong. Day 10: "Pancakes Tuesday. I'll toss my own. Our Bryony drops them on the floor and blames the pan." **[show]**
 4. *ordinary.* "Tom Reeder's mother has had her best cloth up to the Bells to be pressed for Lady Day. I've told her it'll rain." Sets up the wedding, and "it'll rain yet". **[show]**
 5. *ordinary.* "Maud Thew never could brown a crust. Thirty years I beat her at the harvest supper." Past tense; it sharpens the endless pie for a player who meets it later. **[show]**
 6. *ordinary.* "Gotobed women don't marry", to the shopkeeper's face (`docs/story/village/almanac.md`, "Sayings"). **[show]**

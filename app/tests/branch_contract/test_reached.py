@@ -8,7 +8,7 @@ from dataclasses import replace
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Customer, Days, Slot, When
 from gotobeds_app.sim import Run, play
-from gotobeds_app.sim.branches.reached import CONTENT_REACHED, CUSTOMERS_ASK, DRAW_SEEDS, check_asked, check_reached
+from gotobeds_app.sim.branches.reached import CONTENT_REACHED, CUSTOMERS_ASK, DRAW_SEEDS, check_asked, check_feast_lines, check_reached
 from gotobeds_app.sim.branches.steer import steered
 from tests.sim_contract.lib import library
 
@@ -41,6 +41,22 @@ def test_a_visit_or_case_no_steered_run_reaches_goes_red():
     assert ("planted_after_tonic", "bryony_friend_awake") in tonic.readout.taken  # served, so its case is taken on
     unserved = replace(tonic, readout=replace(tonic.readout, taken=set()))
     assert planted((cordial, unserved))[0] == "bryony_friend_awake on planted_after_tonic was taken on in no steered run"
+
+
+def test_a_feast_line_no_run_says_goes_red_and_one_that_is_said_stays_quiet():
+    world = library().world()
+    feasts = [(p.id, n.line) for p in world.content.villagers for n in p.news if n.tag == "feast"]
+    assert ("wilf", "wilf_news_shrove_pancakes") in feasts
+    run = play(library(), 1, "diligent", 2, checked=False)
+
+    def unsaid(said: tuple[tuple[str, str, int], ...]) -> list[str]:
+        said_run = replace(run, state=replace(run.state, said=said))
+        return [f.violation.detail for f in check_feast_lines(world, (said_run,))]
+
+    assert len(unsaid(())) == len(feasts) and check_feast_lines(world, ()) != ()
+    assert unsaid(tuple(("somewhere", line, 10) for _, line in feasts)) == []
+    assert unsaid((("somewhere", "wilf_news_shrove_pancakes", 10),)) == [
+        f"{line}, {who}'s feast line, was said in no run" for who, line in feasts if line != "wilf_news_shrove_pancakes"]
 
 
 def _day_one(lib: Library) -> list[Run]:
