@@ -256,28 +256,6 @@ class Visit:
 
 
 @dataclass(frozen=True)
-class Ring:
-    """A keeping in place, drawn as a ring of charms on a back-room peg. `threading` is the ring threading case that
-    ties or renews it; it falls due each year on `due`, a (month, day). `name` is display text. A `calling_back` ring
-    is held by the water (story bible, Magic rules, "The worker pays"): it has no `due` and no `threading`, and never
-    slackens, lapses or offers a renewal. Every other ring has both (`content.check_rings`)."""
-    id: str
-    name: str
-    villager: str
-    """The patron whose keeping it is. Who asked for it outright, once that happens in play, is `State.asked`."""
-    kept: str | None
-    """The villager the ring keeps, whose face it shows; None for a ring that keeps someone with no portrait, or a thing."""
-    threading: str | None
-    due: tuple[int, int] | None
-    holders: tuple[str, ...]
-    """Villager ids of everyone who can't let go of the kept thing when the ring is hung; never empty."""
-    source: str
-    calling_back: bool = False
-    slack: int | None = None
-    """Days it hangs slack from its due day before it gives way; None for the shared `back_room/wall.py` `SLACK_DAYS`."""
-
-
-@dataclass(frozen=True)
 class Rumour:
     """Something customers say about a day ahead: shown on that day only while it lies beyond the certain days, and
     never as a promise (it may not come true)."""

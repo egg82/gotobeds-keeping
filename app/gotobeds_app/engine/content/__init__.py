@@ -174,9 +174,9 @@ from .error import SOURCES, ContentFormatError
 from .model_grimoire import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model_content import Content
-from .model import DaylightForm, Line, News, Pick, Piece, Reply, Ring, Rumour, Span, Term, Villager, Visit, When
+from .model import DaylightForm, Line, News, Pick, Piece, Reply, Rumour, Span, Term, Villager, Visit, When
 from .model_days import Days, PlayedDay, Riding, Scene, Unplaced, Want
-from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
+from .model_stock import CounterRemedy, Ingredient, Recipe, Ring, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
 from .model_saltcote import Child, Saltcote
 from .model_endings import ENDING_KINDS, EndingType, Endings, Stand

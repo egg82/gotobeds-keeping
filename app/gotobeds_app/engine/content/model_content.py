@@ -17,8 +17,8 @@ from .model_saltcote import Saltcote
 from .model_endings import Endings
 from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
-from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing
-from .model import Line, Ring, Rumour, Villager, Visit
+from .model_stock import CounterRemedy, Ingredient, Recipe, Ring, Sourcing
+from .model import Line, Rumour, Villager, Visit
 from .model_days import Days, PlayedDay, Scene
 
 
