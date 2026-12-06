@@ -10,8 +10,8 @@ from gotobeds_app.services import shipped
 
 WILF_ON_STEP = ("Wilf Saberton is at the door with his sleeves wet to the elbow.",
                 "I bet you a penny I can tell what's in every jar on that shelf without reading the labels.",
-                "Wilf is on the step after dark with his pail and a little brown bottle. You know the bottle: Ebba made up "
-                "those sleeping drops for his mother the winter before she went.")
+                "Wilf is on the step after dark with his pail and a little brown bottle. You know the bottle. Ebba made up "
+                "those sleeping drops for his mother, the last winter Ebba was here.")
 ABNER_ON_STEP = ("Abner Thew wipes his boots on the step, twice over, before he looks up at you.",
                  "I'm sorry, are you open? I can come back later if you're not.",
                  "Abner knocks on the open door and waits on the step beside Maud until you call him in. He used to walk "

@@ -89,7 +89,7 @@ page shows is what `Make` costs now. Wire forms: `("make", {"recipe": str[, "asi
 # The back room, costs and trust
 
 Content `rings` are keepings in place; a visit's `hangs` puts them on the wall (`State.wall`, of `Hung(ring, due,
-holders)`), and a renewal moves a due ring on a year (`back_room/wall.py`; `is_due(state, hung)`). A ring left slack
+holders)`), and a renewal moves a due ring on a year (`back_room/wall.py`; `is_due(state, hung)`; `hanging(state, world, ring)` is a ring as it hangs, or as a visit would hang it today). A ring left slack
 past `holds_through(hung)` gives way as a day begins, and one whose last holder lets go (a concluding reply's `lets_go`)
 is released; `State.released` records both. `Renew(ring)` renews a slack ring at night in one tap (`back_room/renewal.py`;
 `renewals(state, world)` lists them with price and refusal). A serve whose reply names `works` leaves the visit owed a
@@ -222,7 +222,7 @@ from .back_room.release import ReleaseWork, release_work
 from .back_room.forgetting import ForgetWork, forget_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
-from .back_room.wall import RING_STATES, SLACK_DAYS, holds_through, is_due, ring_state
+from .back_room.wall import RING_STATES, SLACK_DAYS, hanging, holds_through, is_due, ring_state
 from .standing.costs import WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, takes_last_years, walk_day, years_spent, years_after_next, room_after_next, room_shown, ROOM_SHOWN
 from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, asking, band, never_asked, trust, worth
 from .standing.you import GENDERS, NAME_MAX, said
@@ -277,7 +277,7 @@ __all__ = [
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
-    "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "RING_STATES", "RETURNED_STATES", "ring_state",
+    "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS",

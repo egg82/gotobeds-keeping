@@ -37,9 +37,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   assert.match(cls(layer, 'place-0'), /refused/);
   tap(layer, '[data-key="commit"]');
   assert.match(cls(layer, 'commit'), /refused/);
-  doc.press('Escape');
-  assert.equal(stack.depth, 1);
-  assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.attrs['aria-disabled'], 'true');
+  assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.attrs['aria-disabled'], undefined, 'Back stays live before the commit');
   assert.equal(layer.querySelector<FakeElement>('.later')?.text, 'Reg comes back in the afternoon.');
   stack.pop();
   assert.equal((doc.listeners['keydown'] ?? []).length, 0, 'leaving the page takes its key listener off');

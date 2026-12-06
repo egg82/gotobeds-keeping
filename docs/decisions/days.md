@@ -246,11 +246,17 @@ line read that often leans on no tic: no twist ending on every line, no appended
 The picker cannot see what the slot held, so a heavy beat could be followed by a loose shutter banging (the cold
 playtest, right after Ebba among the taken). A scene or visit may name an `aftermath` line instead: one short line in
 the shop's narration, specific to its beat, showing a trace of it and naming no feeling. A done slot that played such
-a beat closes on that line (the latest such beat's, if it played two), and nothing is drawn for it; the next slot draws
-as normal, since time has passed. The content check fails an aftermath naming no line or a line not in the shop's voice
+a beat closes on that line (the latest such beat's, if it played two, except that any beat's outranks a riding
+scene's, keyed on the scene being in `days.riding`: Bryony's reports of Ebba's post ride along after the morning's own
+beats, such as the coat or Maud's sage, so a report keeps its line only on a morning with no other), and nothing is
+drawn for it; the next slot draws as normal, since time has passed. The content check fails an aftermath naming no line or a line not in the shop's voice
 (`app/gotobeds_app/content/checks.py`). It is set only on beats that close their slot on a vignette in the simulator's
-runs: the walk to the third post, Ebba arriving at the back step, the coat burnt, Gran's death and the cottage let go,
-Nan Teale's death seen at Agnes, and Lettice asking to forget her brother. A beat that never comes before a closing
+runs: the walk to the third post, each of Bryony's reports of Ebba's post and Ebba arriving at the back step, the coat
+at the counter (either way it comes) and burnt late, Gran's death and the cottage let go, Nan Teale's death seen at
+Agnes, Lettice, Wilf and Hob asking to forget, Bryony asking to keep Gran and to stay seventeen, Nan Teale asking to be
+let go, the wedding called off, the cottage packed up after a no, the broken promise at seventeen, and Maud's sage
+failing. The line belongs to the beat, not to its outcome, so a visit's line holds whether the work was promised, let
+go or declined. A beat that never comes before a closing
 gets none (the ninth morning and the figure past the third post: no closing in 900 runs). The walk's aftermath is not
 the cold going out of your hand: that line ends the days skipped after the walk, said by the same End, and the ruling
 on #595 keeps a line from being said twice in one slot.

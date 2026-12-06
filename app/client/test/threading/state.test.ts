@@ -44,12 +44,10 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   assert.match(cls(layer, 'charm-tooth'), /target/);
   assert.equal(layer.querySelector<FakeElement>('.now')?.text, 'Thread the milk tooth.');
 
-  // Nothing but the lit step acts: another charm shakes and changes nothing; Escape and Back do nothing.
+  // Nothing but the lit step acts: another charm shakes and changes nothing.
   tap(layer, '[data-key="charm-bit"]');
   assert.match(cls(layer, 'charm-bit'), /refused/);
-  doc.press('Escape');
-  assert.equal(stack.depth, 1);
-  assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.attrs['aria-disabled'], 'true');
+  assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.attrs['aria-disabled'], undefined, 'Back stays live before the commit');
   stack.pop();
   assert.equal((doc.listeners['keydown'] ?? []).length, 0, 'leaving the page takes its key listener off');
 }

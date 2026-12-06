@@ -235,3 +235,10 @@ sheets) casts the same shadow, `--lift`: two art pixels down, 30% black. Nothing
 one: dark frames, plates and boards sit flat, and an inset line or a halo stays a highlight, never a shadow.
 
 - **Rejected:** a heavier shadow for sheets. A sheet is the same paper, laid over the room; its size already says it is on top.
+
+## A greyed Settle on it says what is missing
+
+Settling a diagnosis takes two picks, the condition (on its column head) and the remedy (owner, 2026-12-06, #625). While
+"Settle on it" is greyed on an unguided case, a line under the foot names the pick that is absent, keyed on the plan:
+neither, the condition only, the remedy only. It is the counter's shop line, and is gone once both are picked. The
+guided First has its guide's own words instead.
