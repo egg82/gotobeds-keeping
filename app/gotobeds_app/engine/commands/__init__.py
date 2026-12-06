@@ -34,9 +34,10 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  releasing that plays in one tap (`ReleaseWork.one_tap`), take off its one winning set.
     CallBack(visit, layers)  ("call_back", {"visit": str, "layers": [str, ...]}): call back what a commission owes at
                  night, sealing a bottle of `layers`, bottom first (`back_room/call.py`).
-    Bottle(visit, layers)  ("bottle", {"visit": str, "layers": [str, ...]}): make up the everyday bottle the ask visit
-                 at the counter's pick names, at the counter, sealing a bottle of `layers`, bottom first
-                 (`counter/bottle.py`).
+    Daylight(visit, plan)  ("daylight", {"visit": str, "plan": [str, ...]}): perform the daylight form the ask visit at
+                 the counter's pick names, at the counter, by `plan` (a bottle's layers, bottom first)
+                 (`counter/daylight.py`). A log from before the form was a field holds it as `("bottle", {"visit", "layers"})`,
+                 which `from_wire` still reads.
     Terms(visit, term)  ("terms", {"visit": str, "term": str}): take a term for the night job `visit` while its terms are
                  asked (`counter/ask.py`).
     StayUp()     ("stay_up", {}): stay up the night for another night's hours, paid by tomorrow's morning
@@ -150,9 +151,9 @@ class CallBack:
 
 
 @dataclass(frozen=True)
-class Bottle:
+class Daylight:
     visit: str
-    layers: tuple[str, ...]
+    plan: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -190,5 +191,5 @@ class IntroduceShop:
 
 
 type Command = (Wait | EndSlot | WaitFor | Next | Decline | Serve | Trade | Make | SetAside | HandOver | Thread | Renew | Name | Choose | Source
-                | Unthread | StayUp | Terms | CallBack | Bottle | Burn | FindClue | Introduce | IntroduceShop)
+                | Unthread | StayUp | Terms | CallBack | Daylight | Burn | FindClue | Introduce | IntroduceShop)
 type Payload = dict[str, object]
