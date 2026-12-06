@@ -37,7 +37,14 @@ const named = (f: Fill): string => String(f['name']);
 const lower = (f: Fill, key: string): string => String(f[key]).toLowerCase();
 
 /** "End morning", or "End morning · to night" when `lands` names where ending passes to. */
-const endLabel = (f: Fill): string => `End ${lower(f, 'slot')}${f['lands'] === undefined ? '' : ` · to ${String(f['lands'])}`}`;
+const endLabel = (f: Fill): string => `End ${lower(f, 'slot')}${f['lands'] === undefined ? '' : ` · to ${boundDate(String(f['lands']))}`}`;
+
+/** The landing's date, up to a comma, held together with non-breaking spaces: a wrapped label breaks before the date or
+ * before ", night", never inside "Sun 15 Mar". */
+function boundDate(lands: string): string {
+  const [date = '', ...rest] = lands.split(', ');
+  return [date.replace(/ /g, '\u00a0'), ...rest].join(', ');
+}
 
 export const ACTIONS = {
   go_on: { label: fixed('Go on'), outcome: 'next_line', region: 'foot' },
