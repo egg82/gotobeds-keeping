@@ -25,6 +25,16 @@ played morning brings ordinary customers after its story beats, each with a smal
   still has 7 repeats, all late in the thaw, the nearest 44 days after the first showing (5 before this rule). Green
   and harvest share no visit with an earlier season. The simulator refuses a run in which a visit comes again while
   its season held one unseen (`customer_repeat`, `app/gotobeds_app/sim/story/rounds.py`).
+  **A pool entry may wait** (design ruling on #633): `events` keeps it to the days a calendar event falls on (Josiah, on
+  the carter's Tuesdays and Fridays), and `when`, beat conditions only, keeps it to the days after the latest day those
+  beats are placed, while they stand so (Tom after Lady Day's scene, Agnes after her walk home). The entry is skipped on
+  a day it cannot come and never spent, and the season's shuffles still hold every entry, so what a `when` changes is who
+  may come on the days after its beats, never a draw before them. The reason for the day rule: the draw stays a pure
+  function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
+  inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
+  entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
+  that cannot come that day. Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
+  a counter remedy with a recipe; no case of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
   up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from

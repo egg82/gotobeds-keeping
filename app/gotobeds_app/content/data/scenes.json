@@ -324,6 +324,7 @@
   {"id": "lettice_back_for_boy_tea", "cast": ["lettice"], "lines": ["lettice_back_for_boy_tea"], "source": "draft"},
   {"id": "josiah_back_for_syrup", "cast": ["josiah"], "lines": ["josiah_back_for_syrup"], "source": "draft"},
   {"id": "lettice_back_for_jory_tea", "cast": ["lettice"], "lines": ["lettice_back_for_jory_tea"], "source": "draft"},
+  {"id": "tom_lady_day", "cast": ["tom"], "lines": ["tom_lady_day_passing"], "source": "draft"},
   {"id": "ebba_chair", "cast": [], "lines": ["ebba_chair"], "when": [{"beat": "sleep_tea_label", "is": ["seen"]}, {"beat": "ebba_chair", "is": ["unmet"]}], "source": "draft"},
   {"id": "lettice_hook", "cast": ["lettice"], "lines": ["lettice_hook_apron", "lettice_hook_ned"], "when": [{"trust": "lettice", "is": ["even", "close"]}, {"beat": "lettice_hook", "is": ["unmet"]}], "source": "draft"},
   {"id": "ebba_chair_slept", "cast": [], "lines": ["ebba_chair_slept"], "when": [{"slept": "today", "is": ["slept"]}, {"beat": "ebba_chair_slept", "is": ["unmet"]}], "source": "draft"},

@@ -9,7 +9,7 @@ from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import World, asks_wrong, away_on
+from gotobeds_app.engine import World, asks_wrong, away_on, off_on
 
 
 @dataclass
@@ -32,13 +32,15 @@ class Rounds:
     repeated: int = 0
     """Visits that came again while the season's pool held one neither seen nor used."""
 
-    def slot(self, world: World, season: str, day: int, visits: Sequence[str]) -> None:
-        """Take the ordinary customers `visits` that came in one slot of `day`, in `season`."""
+    def slot(self, world: World, season: str, day: int, visits: Sequence[str], held: frozenset[int] | None = None) -> None:
+        """Take the ordinary customers `visits` that came in one slot of `day`, in `season`; `held` is the pool entries whose
+        `when` holds (None: all), since an entry that cannot come that day is not one the draw could have taken."""
         content, pool = world.content, world.content.customers
         if pool is None:
             return
         problems: dict[str, tuple[str, ...]] = {}
-        for c in pool.of(season):
+        off = off_on(world, day, held)
+        for c in (c for c in pool.of(season) if c.visit not in off):
             problems[content.visit_by_id[c.visit].villager] = (*problems.get(content.visit_by_id[c.visit].villager, ()), c.visit)
         played = content.played_by_day.get(day)
         wrong = played is not None and played.customers_ask == "wrong"

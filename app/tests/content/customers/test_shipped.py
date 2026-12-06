@@ -33,7 +33,9 @@ def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_village
             assert counts == {Slot.MORNING: 2}, "a quiet day keeps to its own scene and two customers (#632)"
         elif 4 <= day < LIB.content.endings.day:
             season = WORLD.calendar.facts(day).season
-            free = {WORLD.content.visit_by_id[c.visit].villager for c in POOL.of(season)} - theirs(LIB.content, day)
+            marks = {m.id for m in WORLD.calendar.facts(day).events}
+            plain = [c for c in POOL.of(season) if c.when is None and (c.events is None or marks & set(c.events))]
+            free = {WORLD.content.visit_by_id[c.visit].villager for c in plain} - theirs(LIB.content, day)
             assert counts == {Slot.MORNING: min(3, len(free))}, day
     assert all(Slot.AFTERNOON not in c for c in written.values())
 
@@ -111,7 +113,7 @@ def test_the_pool_draws_from_four_families_the_villagers_share() -> None:
     assert POOL is not None
     cases = {WORLD.content.visit_by_id[c.visit].case for c in POOL.pool}
     families = {_family(WORLD.content.visit_by_id[c.visit]) for c in POOL.pool}
-    assert len(families) == 4 < len(cases), "each family's feature table is met in several readings"
+    assert len(families) == 8 < len(cases), "four families are met in several readings each; four more are thaw or harvest readings of their own"
     by_case = {c: {WORLD.content.visit_by_id[x.visit].villager for x in POOL.pool if WORLD.content.visit_by_id[x.visit].case == c}
                for c in cases}
     assert any(len(v) > 1 for v in by_case.values()), "a reading comes from more than one villager"
