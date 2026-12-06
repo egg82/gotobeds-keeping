@@ -76,3 +76,26 @@ def test_ending_the_last_night_previews_the_ring_giving_way_and_it_does(make_cli
     preview = save.client.get(f"/api/saves/{save.id}/end-slot-preview").json()
     assert [r["ring"] for r in preview["gives_way"]] == ["kit"] and preview["lapses"] == []
     assert "kit" not in [r["ring"] for r in save.send("end_slot").json()["state"]["wall"]]
+
+
+def case_ring(save: Save) -> dict[str, Any]:
+    """Kit's ring as Wat's case shows it beside "The knot's tight"; the other feature carries none."""
+    case = save.client.get(f"/api/saves/{save.id}/cases/wat_kit_keeping").json()
+    knot, wants = case["features"]
+    assert (knot["id"], wants["ring"]) == ("knot_tight", None)
+    return knot["ring"]
+
+
+def test_the_case_shows_kits_ring_before_it_hangs_tight_with_no_renewal(make_client: Maker) -> None:
+    save = Save(make_client)
+    assert save.state()["wall"] == []
+    ring = case_ring(save)
+    assert (ring["ring"], ring["is_due"], ring["renewal"]) == ("kit", False, None)
+    assert ring["due"]["day"] > save.state()["day"]
+
+
+def test_the_case_shows_a_slack_ring_as_the_wall_does_but_offers_no_renewal(make_client: Maker) -> None:
+    save = at_michaelmas(make_client)
+    on_wall = kit(save.state()["wall"])
+    assert on_wall["renewal"] is not None
+    assert case_ring(save) == {**on_wall, "renewal": None}

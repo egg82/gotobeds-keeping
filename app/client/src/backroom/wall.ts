@@ -34,6 +34,14 @@ function hung(doc: Document, ring: RingFacts, onRenew: OnRenew): HTMLElement {
   return li;
 }
 
+/** One ring on its peg, read-only: the wall's own drawing with no rail and no renewal, for a screen that shows a ring as
+ * evidence. */
+export function drawRing(doc: Document, ring: RingFacts): HTMLElement {
+  const peg = el(doc, 'ul', 'keepings', hung(doc, ring, () => undefined));
+  peg.setAttribute('aria-label', ring.name);
+  return peg;
+}
+
 export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): HTMLElement {
   const wall = region(el(doc, 'ul', 'keepings', el(doc, 'li', 'rail')), 'wall');
   wall.setAttribute('aria-label', 'Keepings');

@@ -13,10 +13,10 @@ from sqlalchemy import event
 from gotobeds_app.db.engine import Database
 
 ORIGIN = {"origin": "https://testserver"}
-CASE_ROUTES = ["/api/cases/nope", "/api/threadings/nope", "/api/callings/nope", "/api/forgettings/nope"]
+CASE_ROUTES = ["/api/saves/1/cases/nope", "/api/threadings/nope", "/api/callings/nope", "/api/forgettings/nope"]
 OUT_OF_RANGE = [2**63, 2**64, 10**30, -(2**63) - 1]
 SAVE_ROUTES = [("GET", ""), ("GET", "/state"), ("GET", "/schedule"), ("GET", "/grimoire"), ("GET", "/waitable"),
-               ("GET", "/end-slot-preview"), ("DELETE", ""), ("POST", "/commands")]
+               ("GET", "/end-slot-preview"), ("GET", "/cases/bryony_gran_tired"), ("DELETE", ""), ("POST", "/commands")]
 
 
 def fail_reads(client: TestClient, times: int) -> Callable[[], None]:

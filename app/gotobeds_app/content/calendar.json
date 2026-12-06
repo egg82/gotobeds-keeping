@@ -7,7 +7,8 @@
     {"id": "may_day", "name": "May Day", "when": {"each_year": [{"from": "05-01"}]}},
     {"id": "lammas", "name": "Lammas", "when": {"each_year": [{"from": "08-01"}]}},
     {"id": "michaelmas", "name": "Michaelmas", "when": {"each_year": [{"from": "09-29"}]}},
-    {"id": "martinmas", "name": "Martinmas", "when": {"each_year": [{"from": "11-11"}]}}
+    {"id": "martinmas", "name": "Martinmas", "when": {"each_year": [{"from": "11-11"}]}},
+    {"id": "christmas", "name": "Christmas", "when": {"each_year": [{"from": "12-25"}]}}
   ],
   "events": [
     {"id": "carter", "name": "The carter", "village_name": "Carter", "when": {"weekdays": ["tuesday", "friday"]}},

@@ -5,7 +5,10 @@ counts its streams' draws in `State.draws`, nothing more, so a replay says the s
 Two draws per closing, each a shuffle bag (`chance.py`): stream `idle.off` from `off_one_in` tokens, one of them off,
 says whether this is the off one; then `idle.<plain|off>.<season>` picks the vignette from that season's pool of its
 kind. Each stream is always drawn with the same items in the same order, so every run of `off_one_in` closings holds
-exactly one off vignette and no vignette repeats before its pool has come round."""
+exactly one off vignette and no vignette repeats before its pool has come round.
+
+A slot that played a beat naming an `aftermath` line closes on that line instead, and nothing is drawn for it: the bags
+carry on at the next closing, so the guarantees above hold over the vignettes actually said."""
 
 from dataclasses import dataclass
 
@@ -15,6 +18,7 @@ from ..day import Slot
 from ..endings.after import frozen
 from ..passing.empty import is_empty
 from .introduce import holds_slot
+from .order import slot_beats
 from ..slots import spend
 from ..state import State
 from ..world import World
@@ -39,6 +43,16 @@ def _draw(state: State, world: World) -> Drawn | None:
     return Drawn(vignette, after)
 
 
+def aftermath(state: State, world: World) -> str | None:
+    """The `aftermath` line of the latest beat concluded in this slot that names one; None when none did. Every beat
+    concluded in the slot is among its beats behind the player (`order.py`), and a lapse (`"none"`) is no beat played."""
+    lines = world.content.aftermath_by_beat
+    if not lines:
+        return None
+    behind = set(slot_beats(state, world, state.day, state.slot)[:state.beat])
+    return next((lines[b] for b, r in reversed(state.results) if b in behind and b in lines and r != "none"), None)
+
+
 def slot_done(state: State, world: World) -> bool:
     """The slot holds nothing more: nobody at the counter or still to come to it, and nothing to do that anything open
     is owed (`passing/empty.py`, `is_empty`; making ahead never holds a slot). A guided First's steps are held by its beat
@@ -49,17 +63,32 @@ def slot_done(state: State, world: World) -> bool:
 
 def closing(state: State, world: World) -> Vignette | None:
     """The vignette the slot closes on: the next draw, in a front-room slot that is done; None otherwise, at night, with
-    no idle content, or once an ending is fixed (nothing but the time moves then, `endings/after.py`)."""
-    if frozen(state) or not slot_done(state, world):
+    no idle content, once an ending is fixed (nothing but the time moves then, `endings/after.py`), or when the slot
+    closes on a beat's `aftermath` line instead."""
+    if frozen(state) or not slot_done(state, world) or aftermath(state, world) is not None:
         return None
     drawn = _draw(state, world)
     return None if drawn is None else drawn.vignette
 
 
+def closing_line(state: State, world: World) -> str | None:
+    """The line id a done front-room slot closes on: its beat's `aftermath` line, else its vignette's; None as
+    `closing` says."""
+    if state.slot not in FRONT_SLOTS or frozen(state) or not slot_done(state, world):
+        return None
+    line = aftermath(state, world)
+    if line is not None:
+        return line
+    vignette = closing(state, world)
+    return None if vignette is None else vignette.line
+
+
 def close(state: State, world: World) -> State:
     """`state` with its closing vignette's draws counted (`EndSlot` from a slot with nothing more in it), or unchanged
-    when it has none. An introduction step pending does not change it, so no logged `EndSlot` draws differently for one."""
-    drawn = _draw(state, world) if not frozen(state) and is_empty(state, world) else None
+    when it has none or closes on an `aftermath` line. An introduction step pending does not change it, so no logged
+    `EndSlot` draws differently for one."""
+    drawn = (_draw(state, world) if not frozen(state) and is_empty(state, world) and aftermath(state, world) is None
+             else None)
     return state if drawn is None else drawn.state
 
 

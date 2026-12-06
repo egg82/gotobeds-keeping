@@ -84,6 +84,12 @@ class Content:
         return out
 
     @cached_property
+    def aftermath_by_beat(self) -> dict[str, str]:
+        """Each beat's `aftermath` line, for the scenes and visits that name one (`counter/idle.py`)."""
+        beats = (*self.scenes, *self.visits)
+        return {b.id: b.aftermath for b in beats if b.aftermath is not None}
+
+    @cached_property
     def scene_by_id(self) -> dict[str, Scene]:
         return {s.id: s for s in self.scenes}
 
