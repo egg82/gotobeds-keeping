@@ -16,7 +16,8 @@ stage:    {"id", "name": str (what a visit at this stage does, as the page says 
            "book_away_days"?: int (Ebba's recipe book goes to the county for this many days),
            "seal_nights"?: int (the back room is sealed for this many nights, from the visit's own), "source"}
 sign:     {"id", "from": stage id (shown while he stands at that stage or higher), "line": line id,
-           "label": str (a few words for beside the chalk: display text only), "source"}
+           "label": str (a few words for beside the chalk: display text only),
+           "instead_of"?: line id (a scene says this sign's line in that line's place while the sign shows), "source"}
 ```
 
 Ids are unique per list (`duplicate_id`); a `level` not above the stage before is `bad_value`; a `warning_from` naming no
@@ -56,6 +57,8 @@ class Sign:
     label: str
     """A few words, shown beside the church door's chalk; the line says it in full."""
     source: str
+    instead_of: str | None = None
+    """A line id: every scene says the sign's line where it would say that line while the sign shows."""
 
 
 @dataclass(frozen=True)
@@ -80,9 +83,10 @@ def _stage(data: Any, where: str) -> Stage:
 
 
 def _sign(data: Any, where: str) -> Sign:
-    o = obj(data, where, ("id", "from", "line", "label", "source"))
+    o = obj(data, where, ("id", "from", "line", "label", "source"), ("instead_of",))
     return Sign(text(o["id"], at(where, "id")), text(o["from"], at(where, "from")), text(o["line"], at(where, "line")),
-                text(o["label"], at(where, "label")), source(o, where))
+                text(o["label"], at(where, "label")), source(o, where),
+                text(o["instead_of"], at(where, "instead_of")) if "instead_of" in o else None)
 
 
 @faults_as(ContentFormatError)

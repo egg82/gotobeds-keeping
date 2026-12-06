@@ -211,6 +211,15 @@ is learned on meeting him, not on the weighing. Wat's warning still rides a play
   county's form without having met the man who left it.
 - **Rejected:** a played day made for every Thursday he comes. A visit that reaches no stage earns no played day.
 
+## The no-tea sign and Cobb's cup
+
+Design ruling on #725. On a day the `no_tea` sign shows, the plaque says Cobb refuses the cup unasked, so his scenes do not
+offer it: wherever a scene would say `cobb_call_cup` (the call a stage's own day opens on, and the placed Thursday
+calls) it says the sign's own line, `sign_no_tea`, and the cup line stays on days the sign does not show. The swap is
+data: a sign names the line it stands in for (`instead_of` in `assessor.json`), and it applies while the sign shows,
+read from the stage the door stands at, the state the plaque reads, never from the lines' text (`scene_lines`). The
+sign's line is said by the scene alone, once, and the simulator's repeated-line check watches that.
+
 ## Cobb counts the Saltcote children
 
 Forty years ago the hamlet of Saltcote had its children kept from the sickness, and forty-one have stood in its shallows
