@@ -26,18 +26,18 @@ def main(database: str, out: str) -> None:
     from gotobeds_app.content.forgettings import forget_tables_of
     from gotobeds_app.services import shipped
     from tests.api.seeding.played import listed, until
-    from tests.api.seeded import seed
+    from tests.api.seeded import seed, world_of
     from tests.api.test_make_http import Save
     from tests.minigames.forget.sample import bundle, first
 
     app = create_app()
     samples = forget_tables_of({"first": first(), "bundle": bundle()})
     app.state.services = replace(app.state.services, forgettings={**app.state.services.forgettings, **samples})
-    world = app.state.services.world
     with TestClient(app, base_url="https://testserver") as client:
         save = Save.of(client, client.post("/api/saves", headers=W).json()["save_id"])
         with psycopg.connect(database, autocommit=True) as db:  # the API deals a random seed and has no field to name one
             assert db.execute("UPDATE saves SET seed = %s WHERE id = %s AND commands = 0", (SEED, save.id)).rowcount == 1
+        world = world_of(save)
         seed(save, until(shipped(), world, "obliging", SEED, listed(engine.forget_work, world, VISIT)))
 
         def write(name: str, body: object) -> None:

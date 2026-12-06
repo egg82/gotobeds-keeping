@@ -24,16 +24,16 @@ def main(database: str, out: str) -> None:
     from gotobeds_app.api.app import create_app
     from gotobeds_app.services import shipped
     from tests.api.seeding.played import listed, until
-    from tests.api.seeded import seed
+    from tests.api.seeded import seed, world_of
     from tests.api.test_make_http import Save
 
     app = create_app()
-    world = app.state.services.world
     with TestClient(app, base_url="https://testserver") as client:
         def night_of(player: str, visit: str) -> Save:
             save = Save.of(client, client.post("/api/saves", headers=W).json()["save_id"])
             with psycopg.connect(database, autocommit=True) as db:  # the API deals a random seed and has no field to name one
                 assert db.execute("UPDATE saves SET seed = %s WHERE id = %s AND commands = 0", (SEED, save.id)).rowcount == 1
+            world = world_of(save)
             seed(save, until(shipped(), world, player, SEED, listed(engine.release_work, world, visit)))
             return save
 
