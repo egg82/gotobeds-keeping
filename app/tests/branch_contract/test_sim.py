@@ -100,7 +100,11 @@ def test_the_per_pr_sweep_keeps_one_branch_per_class_and_one_decline():
 @pytest.mark.parametrize(("beat", "state"), _per_pr())
 def test_every_shipped_branch_comes_with_nothing_broken(beat: str, state: str):
     branches = check_branches(library(), frozenset({beat}), frozenset({state}), checked=False)
-    assert [(br.beat, br.state, br.came, br.failures) for br in branches] == [(beat, state, True, ())]
+    when = next(b.when for b in (*library().content.scenes, *library().content.visits) if b.id == beat)
+    assert when is not None
+    steered = sum(state in c.states for c in when.conditions)
+    assert steered
+    assert [(br.beat, br.state, br.came, br.failures) for br in branches] == [(beat, state, True, ())] * steered
 
 
 def _with_scene(lib: Library, scene: Scene, day: int) -> Library:

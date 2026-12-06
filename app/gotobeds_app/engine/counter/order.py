@@ -28,6 +28,7 @@ from ..passing.kept import Kept
 from ..state import State
 from ..world import World
 from .customers import coming
+from .terms import asking
 from .riding import riding
 
 
@@ -91,12 +92,18 @@ def showing(state: State, world: World) -> tuple[int, str] | None:
     if None in kept:
         return kept[None]
     queue = state.next_up
-    at = next(((k - len(queue), b) for k, b in enumerate(queue) if comes(state, world, b)), None)
+    at = next(((k - len(queue), b) for k, b in enumerate(queue) if _stays(state, world, b)), None)
     if at is None:
         beats = slot_beats(state, world, state.day, state.slot)
         at = next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
     kept[None] = at
     return at
+
+
+def _stays(state: State, world: World, beat: str) -> bool:
+    """`beat`, held in `next_up`, still comes: its `when` holds, or its price is still being asked (it was at the counter
+    when the pick that owes the work made its own `when` fail)."""
+    return comes(state, world, beat) or asking(state, beat) is not None
 
 
 def counter(state: State, world: World) -> str | None:
@@ -129,7 +136,7 @@ def hold(before: State, after: State, world: World) -> State:
     if (after.beat, after.next_up) != (before.beat, before.next_up):
         return _brought_on(before, after, world, was)
     now = showing(after, world)
-    if now is None or now == was or not comes(after, world, was[1]):
+    if now is None or now == was or not _stays(after, world, was[1]):
         return after
     queue = after.next_up
     if was[0] < 0:

@@ -186,17 +186,17 @@
    "serve_refused": null,
    "remedy_from": [
     {
-     "remedy": "barley_water",
+     "remedy": "willow",
      "kind": "shelf",
      "needs": []
     },
     {
-     "remedy": "ginger",
+     "remedy": "mustard",
      "kind": "shelf",
      "needs": []
     },
     {
-     "remedy": "peppermint",
+     "remedy": "witch_hazel",
      "kind": "shelf",
      "needs": []
     }

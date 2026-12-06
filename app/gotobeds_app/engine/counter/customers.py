@@ -2,22 +2,28 @@
 How many come in a slot is written data: the played day's `customers`. Who comes, and with what, is Chance's, so every
 one of them pays the same and moves no trust.
 
-The draws run through each season's played days in order, slot by slot. A season deals its villagers in rounds: round
-`k` is block `k` of stream `customers.<season>` (`chance.py`, `nth`), so a slot takes, of the villagers with visits left who
-can come, the one who has had the fewest turns, the earliest in that round's shuffle. A villager who cannot come (already in
-the slot, brought by the day's own beats, or, on a day whose `customers_ask` is `"wrong"`, with no visit asking for the wrong
-remedy) keeps their turns and comes first once they can; they never hold the slot. So no villager comes twice while another
-with visits left who could have come that slot has not come once. Then `customers.<season>.<villager>` picks that villager's
-problem from their visits in the season's pool, and on a wrong day passes over (and spends) any they ask right (`asks_wrong`). Nobody comes
-twice in a slot, and no villager-and-problem pair comes again in a season: a villager whose bag is spent stays out of the
-draw until the season turns, and a slot with nobody who can come has fewer than its written count. The count of every
-stream at any slot is fixed by the calendar and the content, so no draw is kept on the state: the same seed brings the same
-customers to the same slot, and replay never sees a draw."""
+The draws run through the played days in order, slot by slot, each season name keeping its own bag. A season deals its
+villagers in rounds: round `k` is block `k` of stream `customers.<season>` (`chance.py`, `nth`), so a slot takes, of the
+villagers with visits left who can come, the one who has had the fewest turns, the earliest in that round's shuffle. A
+villager who cannot come (already in the slot, brought by the day's own beats, or, on a day whose `customers_ask` is
+`"wrong"`, with no visit asking for the wrong remedy) keeps their turns and comes first once they can; they never hold the
+slot. So no villager comes twice while another with visits left who could have come that slot has not come once. Then
+`customers.<season>.<villager>` orders that villager's problems from their visits in the season's pool, and the draw takes
+the first left, on a wrong day passing over (and spending) any they ask right (`asks_wrong`). Nobody comes twice in a
+slot, and no villager-and-problem pair comes again in a season.
 
-from collections.abc import Callable
+A visit that came in any earlier slot of the game is seen. While the season's bag holds a visit not yet seen, a seen one
+counts as no visit left: it is skipped, never spent, and no villager holding only seen visits is drawn. Once every visit
+left in the bag is seen, the seen ones come back. A slot with nobody who can come has fewer than its written count. The
+count of every stream at any slot is fixed by the calendar and the content, and so is what was seen, so no draw is kept
+on the state: the same seed brings the same customers to the same slot, and replay never sees a draw. Before any season
+has turned nothing is seen but what the season itself drew, so the first season's draws are those of the rule without
+seen."""
+
+from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 
-from ..chance import nth
+from ..chance import block
 from ..content import Content, Customers, Visit
 from ..day import Slot
 from ..passing.kept import Kept
@@ -29,7 +35,7 @@ SERVE_HOURS = 1
 """Hours serving an ordinary customer takes, flat: the remedy is made up on the spot (design ruling on #428). Story visits
 cost nothing to serve."""
 
-_kept = Kept[tuple[int, str], dict[tuple[int, Slot], tuple[str, ...]]]()
+_kept = Kept[int, dict[tuple[int, Slot], tuple[str, ...]]]()
 
 
 def theirs(content: Content, day: int) -> frozenset[str]:
@@ -41,10 +47,6 @@ def theirs(content: Content, day: int) -> frozenset[str]:
         visit, scene = content.visit_by_id.get(b), content.scene_by_id.get(b)
         out |= {visit.villager} if visit is not None else set(scene.cast) if scene is not None else set()
     return frozenset(out)
-
-
-def _villagers(content: Content, pool: Customers, season: str) -> tuple[str, ...]:
-    return tuple(dict.fromkeys(content.visit_by_id[c.visit].villager for c in pool.of(season)))
 
 
 def asks_wrong(visit: Visit) -> bool:
@@ -60,66 +62,93 @@ def away_on(content: Content, day: int, villagers: tuple[str, ...], problems: di
     return theirs(content, day) | none_wrong
 
 
-def _problem(content: Content, seed: int, stream: str, drawn: dict[str, int], who: str, problems: tuple[str, ...],
-             wrong: bool) -> str | None:
-    """`who`'s next problem from their bag, or None once it is spent. On a day whose customers ask wrong it passes over
-    (and spends) any they ask right."""
-    while drawn[who] < len(problems):
-        visit = nth(seed, stream, drawn[who], problems)
-        drawn[who] += 1
-        if not wrong or asks_wrong(content.visit_by_id[visit]):
-            return visit
-    return None
-
-
 @dataclass
 class _Round:
     """A season's turns: how many each villager has had, and so who is next."""
     seed: int
     season: str
     villagers: tuple[str, ...]
-    problems: dict[str, tuple[str, ...]]
-    drawn: dict[str, int]
     turns: dict[str, int] = field(default_factory=dict[str, int])
+    shuffles: dict[int, list[str]] = field(default_factory=dict[int, list[str]])
 
     def take(self, can: Callable[[str], bool]) -> str | None:
-        """The villager with visits left who `can` come and has had the fewest turns, the earliest in that round's shuffle
-        among them (round `k` is block `k` of the stream, `chance.py`, `nth`); None when no one can. A villager who could
-        not come keeps their turns, so comes first once they can, and never holds the slot."""
-        n = len(self.villagers)
+        """The villager who `can` come and has had the fewest turns, the earliest in that round's shuffle among them
+        (round `k` is block `k` of the stream, `chance.py`, `nth`); None when no one can. A villager who could not come
+        keeps their turns, so comes first once they can, and never holds the slot."""
 
         def key(v: str) -> tuple[int, int]:
             k = self.turns.get(v, 0)
-            return k, [nth(self.seed, f"customers.{self.season}", k * n + i, self.villagers) for i in range(n)].index(v)
+            if k not in self.shuffles:
+                self.shuffles[k] = block(self.seed, f"customers.{self.season}", k, self.villagers)
+            return k, self.shuffles[k].index(v)
 
-        free = [v for v in self.villagers if self.drawn[v] < len(self.problems[v]) and can(v)]
-        who = min(free, key=key, default=None)
+        who = min(filter(can, self.villagers), key=key, default=None)
         if who is not None:
             self.turns[who] = self.turns.get(who, 0) + 1
         return who
 
 
-def _season(world: World, pool: Customers, seed: int, season: str) -> dict[tuple[int, Slot], tuple[str, ...]]:
+@dataclass
+class _Bag:
+    """A season's draw: its round, each villager's problems in their stream's order, and the problems spent."""
+    content: Content
+    round: _Round
+    problems: dict[str, tuple[str, ...]]
+    spent: set[str] = field(default_factory=set[str])
+
+    def skips(self, seen: Collection[str]) -> Collection[str]:
+        """What the draw passes over now: `seen` while a visit left in the bag is not in it, else nothing."""
+        fresh = any(x not in self.spent and x not in seen for xs in self.problems.values() for x in xs)
+        return seen if fresh else ()
+
+    def left(self, who: str, skip: Collection[str]) -> bool:
+        return any(x not in self.spent and x not in skip for x in self.problems[who])
+
+    def pick(self, who: str, skip: Collection[str], wrong: bool) -> str | None:
+        """`who`'s next problem left and not in `skip`, or None once there is none. On a day whose customers ask wrong it
+        passes over (and spends) any they ask right."""
+        for visit in self.problems[who]:
+            if visit in self.spent or visit in skip:
+                continue
+            self.spent.add(visit)
+            if not wrong or asks_wrong(self.content.visit_by_id[visit]):
+                return visit
+        return None
+
+
+def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
+    villagers = tuple(dict.fromkeys(content.visit_by_id[c.visit].villager for c in pool.of(season)))
+    problems = dict[str, tuple[str, ...]]()
+    for v in villagers:
+        own = tuple(c.visit for c in pool.of(season) if content.visit_by_id[c.visit].villager == v)
+        problems[v] = tuple(block(seed, f"customers.{season}.{v}", 0, own))
+    return _Bag(content, _Round(seed, season, villagers), problems)
+
+
+def _draws(world: World, pool: Customers, seed: int) -> dict[tuple[int, Slot], tuple[str, ...]]:
     content = world.content
-    villagers = _villagers(content, pool, season)
-    problems = {v: tuple(c.visit for c in pool.of(season) if content.visit_by_id[c.visit].villager == v) for v in villagers}
-    drawn = {v: 0 for v in villagers}
-    rnd = _Round(seed, season, villagers, problems, drawn)
+    bags = dict[str, _Bag]()
+    seen = set[str]()
     out = dict[tuple[int, Slot], tuple[str, ...]]()
     for played in content.days.played:
-        if world.calendar.facts(played.day).season != season:
+        season = world.calendar.facts(played.day).season
+        if season is None:
             continue
+        bag = bags[season] if season in bags else bags.setdefault(season, _bag(content, pool, seed, season))
         wrong = played.customers_ask == "wrong"
-        away = away_on(content, played.day, villagers, problems, wrong)
+        away = away_on(content, played.day, bag.round.villagers, bag.problems, wrong)
         for slot in FRONT:
             came: list[str] = []
             while len(came) < played.customers.get(slot, 0):
-                who = rnd.take(lambda v: v not in away and all(content.visit_by_id[c].villager != v for c in came))
+                skip = bag.skips(seen)
+                here = {content.visit_by_id[c].villager for c in came}
+                who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v, skip))
                 if who is None:
                     break
-                visit = _problem(content, seed, f"customers.{season}.{who}", drawn, who, problems[who], wrong)
+                visit = bag.pick(who, skip, wrong)
                 if visit is not None:
                     came.append(visit)
+                    seen.add(visit)
             if came:
                 out[played.day, slot] = tuple(came)
     return out
@@ -127,15 +156,14 @@ def _season(world: World, pool: Customers, seed: int, season: str) -> dict[tuple
 
 def coming(world: World, seed: int, day: int, slot: Slot) -> tuple[str, ...]:
     """The visit ids of the ordinary customers who come in `slot` on `day`, in the order they come; none on a day that is
-    not played, at night, or with no pool. Each season's draws are worked out once per seed and content."""
+    not played, at night, or with no pool. The game's draws are worked out once per seed and content."""
     pool = world.content.customers
-    season = world.calendar.facts(day).season
-    if pool is None or season is None or slot not in FRONT:
+    if pool is None or world.calendar.facts(day).season is None or slot not in FRONT:
         return ()
     kept = _kept.of(world.content, world)
-    if (seed, season) not in kept:
-        kept[seed, season] = _season(world, pool, seed, season)
-    return kept[seed, season].get((day, slot), ())
+    if seed not in kept:
+        kept[seed] = _draws(world, pool, seed)
+    return kept[seed].get((day, slot), ())
 
 
 def serve_hours(world: World, visit: str) -> int:

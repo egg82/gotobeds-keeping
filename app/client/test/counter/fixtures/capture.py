@@ -81,6 +81,7 @@ def play(*commands, seed=SEED):
 
 s = play()
 save('counter/fixtures/bryony_state', s.get('state'))
+save('diagnosis/fixtures/case_bryony', s.get('cases/bryony_gran_tired'))
 save('counter/fixtures/waitable_day_one', s.get('waitable'))
 save('counter/fixtures/wait_preview_carter', s.get('wait-preview?target=carter'))
 save('counter/fixtures/schedule/day_one', s.get('schedule'))

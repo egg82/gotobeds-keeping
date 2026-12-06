@@ -4,9 +4,9 @@
 web game (PWA first) about keeping a missing partner's fen-village charm shop open by day and brewing forbidden things
 for desperate patrons by night. Played in sittings, not left running: game days pass only when the player spends them.
 
-The game design lives in the design doc (https://claude.ai/artifact/BBHDj4pSQ38nyPdA6FXHgc) and the story in the story
-bible (https://claude.ai/artifact/QxE5susjhirjYvgNyMwGw7; its Story tab is canonical, its Magic rules tab is for
-designers and writers). Where the bible and the design doc differ, the bible wins. The files under
+The game design lives in the design doc and the story in the story bible and the village bible, all under
+`docs/story/`, indexed by `docs/story.md` (the bible's `docs/story/magic-rules.md` is for designers and writers). Where
+the bible and the design doc differ, the bible wins. The files under
 `docs/decisions/` hold the rules the code has to keep: each section states one, says why, and names what was rejected.
 When a design-doc rule is carried into code, its section lands there in the same change, and from then on it wins where
 the two differ.
@@ -64,6 +64,8 @@ whose heading is not in that file.
   promised, and costs nothing.
 - [Every visit ends with the visitor going](decisions/counter.md): a visit ends on the visitor's last word and an exit
   line keyed on how it ended.
+- [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
+  case view shows that ring read-only beside the feature.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 
