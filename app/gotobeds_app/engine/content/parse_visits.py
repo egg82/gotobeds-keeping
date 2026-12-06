@@ -25,7 +25,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "asker", "lets_go", "pays",
-                 "credits", "terms", "stays_until", "trust", "daylight"))
+                 "credits", "terms", "stays_until", "trust", "daylight", "lapses"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = texts(r["promised"], at(w, "promised"), 1) if "promised" in r else ()
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -35,8 +35,9 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         calls = text(r["calls"], at(w, "calls")) if "calls" in r else None
         forgets = text(r["forgets"], at(w, "forgets")) if "forgets" in r else None
         daylight = _daylight(r["daylight"], at(w, "daylight")) if "daylight" in r else None
+        lapses = text(r["lapses"], at(w, "lapses")) if "lapses" in r else None
         night = (works, releases, calls, forgets)
-        if sum(x is not None for x in (hands_over, daylight, *night)) > 1 or (lets_go is not None and any((works, releases, calls))):
+        if sum(x is not None for x in (hands_over, daylight, lapses, *night)) > 1 or (lets_go is not None and any((works, releases, calls))):
             raise Fault(w, "conflicting_fields")
         stays_until = count(r["stays_until"], at(w, "stays_until")) if "stays_until" in r else None
         if stays_until is not None and calls is None:
@@ -46,7 +47,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
             raise Fault(at(w, "trust"), "unknown_field")
         out[text(key, w)] = Reply(meets, text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, asker=asker, lets_go=lets_go,
-                                  calls=calls, forgets=forgets, daylight=daylight, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
+                                  calls=calls, forgets=forgets, lapses=lapses, daylight=daylight, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
                                   terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else ())

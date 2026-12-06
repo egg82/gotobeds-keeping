@@ -104,6 +104,9 @@ class Reply:
     """The calling case this outcome owes a calling back of, sealed at night (`back_room/call.py`), or None."""
     forgets: str | None = None
     """The forgetting case this outcome owes, burnt at the hearth at night (`back_room/forgetting.py`), or None."""
+    lapses: str | None = None
+    """The ring this outcome leaves to give way by its own date, which the visit hangs (`hangs`): the serve concludes at
+    once and owes nothing, so this only says which ring the page dates beside the choice (`api/views/ways.py`)."""
     daylight: DaylightForm | None = None
     """The daylight form this ask pick performs at the counter there and then (`counter/daylight.py`), or None. For a
     bottle, the case is a calling case marked `everyday`. It owes nothing and is no night's work: the pick is performed,

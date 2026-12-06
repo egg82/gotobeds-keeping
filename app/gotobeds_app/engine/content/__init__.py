@@ -71,6 +71,7 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
                                                          "line": line id, "hands_over"?: counter remedy id,
                                                          "promised"?: [line id, ...] (at least 1), "works"?: ring id,
                                                          "releases"?: releasing case id,
+                                                         "lapses"?: ring id the visit hangs (beside no other owed work),
                                                          "forgets"?: forgetting case id,
                                                          "asker"?: villager id | "shop",
                                                          "lets_go"?: ring id, "credits"?: patron id,

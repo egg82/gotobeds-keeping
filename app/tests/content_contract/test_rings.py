@@ -156,6 +156,20 @@ def test_a_reply_cannot_work_a_calling_back_ring() -> None:
     assert [(p.where, p.reason) for p in found] == [("visits[0].on_outcome.o_tonic.works", "works_calling_back")]
 
 
+def test_a_reply_may_let_go_only_a_ring_its_visit_hangs() -> None:
+    d = with_ring(lapses="rg")
+    assert check_rings(content(d), threadings_from_data(d["threadings"])) == ()
+    del entry(d, "visits", "ann_visit")["hangs"]
+    found = check_rings(content(d), threadings_from_data(d["threadings"]))
+    assert [(p.where, p.reason) for p in found if p.reason == "lapses_not_hung"] == [("visits[0].on_outcome.o_tonic.lapses", "lapses_not_hung")]
+
+
+def test_a_reply_cannot_let_a_ring_give_way_and_owe_work() -> None:
+    d = with_ring(lapses="rg", works="rg", asker="ann", promised=["ann_tonic"])
+    with pytest.raises(ContentFormatError):
+        content(d)
+
+
 def test_the_loader_reads_rings_only_when_the_file_is_there(tmp_path: Path) -> None:
     assert load_content(write(data(), tmp_path / "without"), calendar()).content.rings == ()
     d = with_ring(works="rg", asker="ann", promised=["ann_tonic"])
