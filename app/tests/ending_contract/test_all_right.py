@@ -63,7 +63,7 @@ def test_the_village_comes_by_on_the_ending_day_s_afternoon_in_every_version(col
 def test_the_causeway_is_empty_on_the_clear_ninth_of_march_and_the_carter_comes_on_the_friday(
         colouring: str, opens: str, closes: str):
     later = [(d, s, b) for d, s, b in _seen(_in(colouring)) if d > ENDING_DAY]
-    assert later == [*((CLEAR, Slot.MORNING, b) for b in (opens, "allright_causeway", "allright_list", closes)),
+    assert later == [*((CLEAR, Slot.MORNING, b) for b in (opens, "allright_causeway", "allright_list", closes, "allright_apron")),
                      (FRIDAY, Slot.MORNING, "allright_carter")]
     assert shipped_world().calendar.facts(CLEAR).weather is None, "the causeway is seen on a clear morning"
     assert shipped_world().calendar.facts(FRIDAY).weekday == "friday"
