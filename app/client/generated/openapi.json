@@ -3018,6 +3018,28 @@
               }
             ],
             "title": "Serve Refused"
+          },
+          "serve_from": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "shelf",
+                  "made"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Serve From"
+          },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedView"
+            },
+            "type": "array",
+            "title": "Needs"
           }
         },
         "type": "object",
@@ -3038,7 +3060,9 @@
           "blank_list",
           "owing",
           "serve_hours",
-          "serve_refused"
+          "serve_refused",
+          "serve_from",
+          "needs"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."

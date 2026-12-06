@@ -1,5 +1,5 @@
 {
- "save_id": 69,
+ "save_id": 125,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -186,7 +186,9 @@
   "blank_list": null,
   "owing": null,
   "serve_hours": 1,
-  "serve_refused": "not_enough_hours"
+  "serve_refused": "not_enough_hours",
+  "serve_from": "shelf",
+  "needs": []
  },
  "ledger": [
   {

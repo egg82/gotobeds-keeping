@@ -1,11 +1,13 @@
-"""Where a make's ingredients come from (#576): a stood-down make lists what the stock lacks and its sources, and an
-owed note says the same. Each field keys on content fields, never on a name."""
+"""Where a make's or a remedy's ingredients come from (#576, #580): a stood-down make lists what the stock lacks and its
+sources, an owed note says the same, and a diagnosis visit says before the serve whether its remedy is a jar from
+Ebba's shelf or must be made, and from what. Each field keys on content fields, never on a name."""
 from collections.abc import Callable
 from dataclasses import replace
 from functools import cache
 from typing import Any
 
 from gotobeds_app import engine
+from gotobeds_app.api.counter_views import counter_view
 from gotobeds_app.api.stock_views import recipes_view
 from gotobeds_app.api.views.sources import NeedView
 from gotobeds_app.api.views.wall.ledger import ledger_view
@@ -39,6 +41,30 @@ def _owed_sleep_tea() -> engine.State:
 
 def _need(view: NeedView) -> tuple[str, int, list[dict[str, Any]]]:
     return view.ingredient.id, view.count, [s.model_dump() for s in view.sources]
+
+
+def test_bryonys_card_says_her_remedy_must_be_made_and_needs_valerian_from_the_herb_bed_or_her():
+    card = counter_view(engine.new_game(1, world()), world())
+    assert card is not None and (card.beat, card.serve_from, card.serve_hours) == (CASE, "made", 0)
+    assert [_need(n) for n in card.needs] == [
+        ("valerian", 1, [HERB_BED, {"kind": "trade", "name": None, "who": BRYONY, "slot": None, "weekdays": []}])]
+
+
+def test_a_visit_whose_replies_hand_nothing_over_says_nothing_of_where_it_comes_from():
+    visits = tuple(v if v.id != CASE else replace(v, on_outcome={k: replace(r, hands_over=None, promised=())
+                                                                for k, r in v.on_outcome.items()}) for v in world().content.visits)
+    planted = replace(world(), content=replace(world().content, visits=visits))
+    card = counter_view(engine.new_game(1, planted), planted)
+    assert card is not None and (card.serve_from, card.needs) == (None, [])
+
+
+def test_an_ordinary_customer_is_served_from_the_shelf_and_a_scene_is_neither():
+    state = _until(engine.apply(engine.new_game(1, world()), engine.Next(), world()),
+                   lambda s: engine.is_customer(world(), engine.counter(s, world()) or ""))
+    card = counter_view(state, world())
+    assert card is not None and (card.serve_from, card.needs, card.serve_hours) == ("shelf", [], engine.SERVE_HOURS)
+    scene = counter_view(engine.apply(engine.new_game(1, world()), engine.Next(), world()), world())
+    assert scene is not None and (scene.kind, scene.serve_from, scene.needs) == ("scene", None, [])
 
 
 def test_an_owed_note_lists_what_its_recipe_lacks_only_while_none_is_held_or_set_aside():

@@ -12,6 +12,7 @@ import { el } from '../dom';
 import { costFigures, refusedName, takesFigure, type SlotFacts } from '../facts';
 import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
 import { costEls, figureEl } from '../figure';
+import { namesText } from '../needs';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
 
@@ -182,25 +183,36 @@ function tradeCard(doc: Document, trade: NonNullable<CounterView['trade']>): HTM
   return card;
 }
 
-/** A diagnosis whose serve takes hours: whose serve it is and what it takes ("Serving Ivy · Takes 1 h", the name from
- * the visit's `who`), and, when the slot has fewer, what is left ("0 h left"). Its accessible name is whose it is. */
+/** A diagnosis whose remedy is a jar from Ebba's shelf (`serve_from`): where it comes from and what serving takes ("From
+ * Ebba's shelf · Takes 1 h"), and, when the slot has fewer, what is left ("0 h left"). Its accessible name is whose serve
+ * it is ("Serving Ivy", the name from the visit's `who`). */
 function costCard(doc: Document, visit: CounterView, slot: SlotFacts | null): HTMLElement {
-  const whose = `Serving ${firstName(visit)}`;
   const [takes, ...left] = costEls(doc, costFigures(visit.serve_hours, visit.serve_refused, slot));
-  const row = el(doc, 'span', 'cost-row', el(doc, 'span', 'k whose', whose), ' · ', ...(takes === undefined ? [] : [takes]));
+  const row = el(doc, 'span', 'cost-row', el(doc, 'span', 'k whose', "From Ebba's shelf"), ' · ', ...(takes === undefined ? [] : [takes]));
   const card = el(doc, 'div', 'case-slot trade-card cost-card', row, ...left);
   card.setAttribute('role', 'group');
-  card.setAttribute('aria-label', whose);
+  card.setAttribute('aria-label', `Serving ${firstName(visit)}`);
+  return card;
+}
+
+/** A diagnosis whose remedy must be made (`serve_from`): "Must be made · needs valerian", the needs from its recipe's
+ * inputs (`needs`). Its accessible name is whose remedy it is. */
+function madeCard(doc: Document, visit: CounterView): HTMLElement {
+  const row = el(doc, 'span', 'cost-row', el(doc, 'span', 'k whose', 'Must be made'), ' · ', `needs ${namesText(visit.needs)}`);
+  const card = el(doc, 'div', 'case-slot trade-card cost-card made-card', row);
+  card.setAttribute('role', 'group');
+  card.setAttribute('aria-label', `For ${firstName(visit)}`);
   return card;
 }
 
 /** The card on the counter top beside the buttons: a trade's terms, what each of a patron's terms brings in, Ebba's
- * list, or what serving an ordinary customer takes. Any other diagnosis has none: its case opens from the choices row's
- * "Look into it", the one control that does. */
+ * list, or where a diagnosis's remedy comes from (Ebba's shelf, with what serving takes, or made, with what it needs).
+ * Any other diagnosis has none: its case opens from the choices row's "Look into it", the one control that does. */
 export function drawWork(doc: Document, visit: CounterView | null, ready: boolean, slot: SlotFacts | null = null): HTMLElement {
   if (visit === null || !ready) return el(doc, 'div', 'case-slot none');
-  if (visit.kind === 'diagnosis' && visit.serve_hours > 0) return costCard(doc, visit, slot);
   if (visit.terms != null) return termsCard(doc, visit.terms);
+  if (visit.kind === 'diagnosis' && visit.serve_from === 'shelf') return costCard(doc, visit, slot);
+  if (visit.kind === 'diagnosis' && visit.serve_from === 'made') return madeCard(doc, visit);
   if (visit.kind === 'trade' && visit.trade !== null) return tradeCard(doc, visit.trade);
   if (visit.blank_list !== null) return listCard(doc, visit.blank_list);
   return el(doc, 'div', 'case-slot none');

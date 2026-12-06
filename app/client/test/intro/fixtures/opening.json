@@ -1,5 +1,5 @@
 {
- "save_id": 49,
+ "save_id": 165,
  "commands": 1,
  "day": 1,
  "month": 2,
@@ -229,7 +229,38 @@
   "blank_list": null,
   "owing": null,
   "serve_hours": 0,
-  "serve_refused": null
+  "serve_refused": null,
+  "serve_from": "made",
+  "needs": [
+   {
+    "ingredient": {
+     "id": "valerian",
+     "name": "Valerian",
+     "icon": "valerian"
+    },
+    "count": 1,
+    "sources": [
+     {
+      "kind": "herb_bed",
+      "name": null,
+      "who": null,
+      "slot": "afternoon",
+      "weekdays": []
+     },
+     {
+      "kind": "trade",
+      "name": null,
+      "who": {
+       "id": "bryony",
+       "name": "Bryony Teale",
+       "portrait": "bryony"
+      },
+      "slot": null,
+      "weekdays": []
+     }
+    ]
+   }
+  ]
  },
  "ledger": [],
  "wants": [],

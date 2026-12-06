@@ -892,6 +892,10 @@ export interface components {
             serve_hours: number;
             /** Serve Refused */
             serve_refused: ("not_enough_hours" | "slot_closed") | null;
+            /** Serve From */
+            serve_from: ("shelf" | "made") | null;
+            /** Needs */
+            needs: components["schemas"]["NeedView"][];
         };
         /** CustomerPageView */
         CustomerPageView: {

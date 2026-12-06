@@ -14,14 +14,18 @@ played morning brings ordinary customers after its story beats, each with a smal
   the villager, the second that villager's problem (`app/gotobeds_app/engine/counter/customers.py`). Since chance picks who, every
   customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
   echoes, and none ever trades.
-- **What serving one spends: an hour, never stock.** The remedy is a shelf preparation made up there and then, so every
-  serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
+- **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
+  up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
   the counter view's `serve_hours`. With fewer hours left the server refuses the serve (`not_enough_hours`, or
   `slot_closed`) and says so in `serve_refused`; the page stands "Look into it" down as End stands down (#413), greyed,
   its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. The card
-  says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
-  accessible name (#433). A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
+  says where the remedy comes from and what serving costs, "From Ebba's shelf · Takes 1 h", and its accessible name says
+  whose serve it is, "Serving Ivy", from the visit's `who` (#433, #580). A story visit whose reply hands over a counter
+  remedy shows instead, before the commit, that it must be made and from what, "Must be made · needs valerian", from the
+  recipe's inputs. Both key on the counter view's `serve_from` (`shelf` for a pool visit, `made` when a reply names
+  `hands_over`) and `needs`, never on a remedy's name; a story visit whose replies hand nothing over shows no card. So
+  comfrey ointment goes out with no comfrey in stock, and Fog syrup waits on comfrey, and the counter says why. A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
   mortar recipe and a want's note share one style rule. Letting a
   customer go is free. **No discount for mastery** (design ruling closing #430): hours are whole, so the only cheaper
   serve is a free one, which is the click-through this price stops (every recipe's falling hours likewise end at 1, never

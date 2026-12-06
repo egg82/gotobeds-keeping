@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 96,
+  "save_id": 152,
   "commands": 29,
   "day": 10,
   "month": 2,
@@ -135,7 +135,9 @@
    "blank_list": null,
    "owing": null,
    "serve_hours": 1,
-   "serve_refused": null
+   "serve_refused": null,
+   "serve_from": "shelf",
+   "needs": []
   },
   "ledger": [
    {
