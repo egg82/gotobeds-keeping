@@ -60,6 +60,9 @@ def test_the_guided_release_frees_her_nights_sleeps_through_the_morning_and_leav
     assert (work.release, work.ring, work.sleeps, work.refused) == (RELEASE, "maud", state.day + 1, None)
     after = apply(state, Unthread(VISIT, guided_plan()), world)
     assert dict(after.results)[VISIT] == "maud_sleeps"
+    closing = next(x for x in LIB.content.lines if x.id == "maud_sleeps")
+    taken = LIB.unthreadings[RELEASE].case.charm(guided_plan()[0]).name.lower()
+    assert taken in "".join(s.text for s in closing.spans).lower(), "the closing line names the charm the First took off"
     assert after.slept == (state.day + 1,) and trust(after, "abner") > 0
     assert [h.ring for h in after.wall] == [h.ring for h in state.wall] and "maud" in [h.ring for h in after.wall]
 

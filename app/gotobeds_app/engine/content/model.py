@@ -21,6 +21,9 @@ class Villager:
     arrival: tuple[str, ...] = ()
     """The line ids read before the first beat that brings them to the counter: they come in and greet the shopkeeper
     (`standing/met.py`, `arriving`). Empty for the keeper."""
+    news: tuple["News", ...] = ()
+    """News candidates for every one of this villager's diagnosis visits, checked before the visit's own list: each has a
+    `when` and is said once a save, like a visit's own (`counter/news.py`)."""
 
 
 @dataclass(frozen=True)

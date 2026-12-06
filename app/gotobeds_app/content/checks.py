@@ -6,6 +6,7 @@ from collections.abc import Iterator, Mapping
 from ..engine import BANDS, Calendar, Content, Paid, Term, Visit
 from ..minigames.diagnosis import Case, check_case
 from .arrivals.checks import check_arrivals
+from .news.checks import check_speaker_news
 from .problem import Problem
 from .riding.checks import check_riding
 from .when_checks import conditions
@@ -107,10 +108,11 @@ def _aftermaths(content: Content) -> list[tuple[str, str]]:
 def _speech(content: Content) -> Iterator[Problem]:
     by_id = {x.id: x for x in content.lines}
     heard: set[str] = set()
-    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *(n.line for n in v.news))}
+    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *(n.line for n in v.news))} | {n.line for v in content.villagers for n in v.news}
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
+    speakers += [(f"villagers[{i}].news", tuple(n.line for n in v.news), {v.id}) for i, v in enumerate(content.villagers)]
     speakers += [(f"scenes[{i}].wants", (s.wants.line, s.wants.come, s.wants.now, s.wants.later, s.wants.short, s.wants.let_go), set[str]()) for i, s in enumerate(content.scenes) if s.wants]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"{w}.aftermath", (line,), set[str]()) for w, line in _aftermaths(content)]
@@ -295,4 +297,4 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(content, cases), *check_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
-            *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar))
+            *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content))
