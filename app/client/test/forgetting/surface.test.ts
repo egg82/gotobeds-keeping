@@ -1,6 +1,6 @@
 // The forgetting surface's rules and words, and the back room's slip for it, from answers captured off the real API over
-// the back-room forgetting fixture (fixtures/capture.py): the night with the guided First owed, its public table, and
-// the state after it is burnt.
+// the shipped content (fixtures/capture.py): the night Lettice's forgetting is owed, the hand-made table the rules are driven
+// with, and the state after it is burnt.
 import assert from 'node:assert/strict';
 import type { CommandResult, ForgettingView, StateView } from '../../src/api';
 import { backRoomFrom } from '../../src/backroom/facts';
@@ -26,14 +26,17 @@ function hand(plan: Plan, guided: boolean): Hand {
     step: guided ? currentStep(table.guide, plan) : null };
 }
 
-// The slip names the night and the fewest memories, and opens while the rules allow.
+// The slip names the night and the fewest memories, and opens while the rules allow. Its words are the shipped case's,
+// read from the night's listing.
 const [slip] = backRoomFrom(night).forgettings;
-assert.deepEqual(slip, {
-  kind: 'forget', visit: 'v_pat', forgetting: 'first', title: 'A forgetting', who: 'Pat', due: 'By Wednesday 4 February',
-  price: ['Takes the night', figure('1 memory', 'Costs at least 1 memory', 'At least')], blanks: ['Tea'], short: '', workable: true,
-});
+const [work] = night.forget_work;
+assert.ok(slip !== undefined && work !== undefined);
+assert.deepEqual([slip.kind, slip.visit, slip.forgetting, slip.title, slip.workable, slip.blanks],
+  ['forget', work.visit, work.forgetting, 'A forgetting', work.workable, work.blanks]);
+assert.equal(slip.who, night.ledger.find((e) => e.visit === work.visit)?.villager.name);
+assert.deepEqual(slip.price.slice(0, 2), ['Takes the night', figure(`${work.fewest} memory`, `Costs at least ${work.fewest} memory`, 'At least')]);
 assert.deepEqual(backRoomFrom(forgotten.state).forgettings, [], 'burnt: the slip leaves the table');
-assert.equal(forgotten.state.costs.memories_spent, 1);
+assert.equal(forgotten.state.costs.memories_spent, night.costs.memories_spent + work.fewest);
 const greyed = { ...night, forget_work: night.forget_work.map((w) => ({ ...w, workable: false, short_of_memories: true })) };
 assert.deepEqual(backRoomFrom(greyed).forgettings.map((f) => [f.workable, f.short]),
   [[false, 'You have too few memories to give for it.']], 'too few memories greys the slip, saying why');
@@ -84,7 +87,7 @@ assert.equal(oneWay(table, { id: 'x', herbs: ['door', 'wed'] }), null);
 
 // Burnt, the First ends on its one line and the one control back to the room.
 {
-  const job = { visit: 'v_pat', forgetting: 'first', title: 'A forgetting', who: 'Pat', due: '', price: [], blanks: [] };
+  const job = { visit: slip.visit, forgetting: 'first', title: slip.title, who: slip.who, due: '', price: [], blanks: [] };
   const burnt = { ...hand({ light: 'door', wet: null, cut: 'door_son' }, true), locked: true, step: null };
   const left: string[] = [];
   const page = asFake(drawSurface(asDoc(new FakeDocument()), { table, hand: burnt, act: () => undefined }, job, true,

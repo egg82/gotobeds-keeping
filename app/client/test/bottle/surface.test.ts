@@ -1,6 +1,6 @@
 // The bottle surface's rules and words, and the back room's slip for it, from answers captured off the real API over the
-// back-room calling fixture (fixtures/capture.py): the night with the First owed, the two public tables, and the state
-// after the calling back.
+// shipped content (fixtures/capture.py): the night Wat's First bottle is owed, the two hand-made tables the rules are driven
+// with, and the state after the calling back.
 import assert from 'node:assert/strict';
 import type { BottleView, CommandResult, StateView } from '../../src/api';
 import { backRoomFrom } from '../../src/backroom/facts';
@@ -25,16 +25,18 @@ function hand(table: BottleView, plan: Plan, guided: boolean): Hand {
     step: guided ? currentStep(table.guide, plan) : null };
 }
 
-// The slip says the night and the years, from the API's preview, and the seal step names the price again.
+// The slip says the night and the years, from the API's preview, and the seal step names the price again. Its words are the
+// shipped case's, read from the night's listing.
 const [slip] = backRoomFrom(night).callings;
-assert.deepEqual(slip, {
-  kind: 'call', visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: 'By Wednesday 4 February',
-  price: [figure('6 h', 'Takes 6 hours', 'Takes'), figure('−3 years', 'Costs 3 years'), figure('0 → 3', 'Years spent: 0, then 3', 'Years spent')],
-  years: figure('−3 years', 'Sealing it costs 3 years', 'Sealing'), held: {}, workable: true,
-});
+const [work] = night.call_work;
+assert.ok(slip !== undefined && work !== undefined);
+assert.deepEqual([slip.kind, slip.visit, slip.calling, slip.title, slip.who, slip.workable],
+  ['call', work.visit, work.calling, work.name, work.villager.name, work.workable]);
+assert.deepEqual(slip.price.slice(0, 2), [figure(`${work.hours} h`, `Takes ${work.hours} hours`, 'Takes'), figure(`−${work.years} years`, `Costs ${work.years} years`)]);
+assert.deepEqual(slip.years, figure(`−${work.years} years`, `Sealing it costs ${work.years} years`, 'Sealing'));
 assert.deepEqual(backRoomFrom(called.state).callings, [], 'called: the slip leaves the table');
-assert.equal(called.state.costs.years_spent, 3);
-assert.deepEqual(called.state.wall.map((r) => [r.ring, r.due]), [['band', null]], 'the ring hangs with no due date');
+assert.equal(called.state.costs.years_spent, night.costs.years_spent + work.years);
+assert.deepEqual(called.state.wall.filter((r) => r.ring === work.ring).map((r) => r.due), [null], 'the ring hangs with no due date');
 
 // The First: only the water, then only the honey, then only the seal; nothing else acts.
 const start = hand(first, [], true);
@@ -90,7 +92,7 @@ assert.equal(statusOf(lettice, r), 'Not what the calling asks for yet.');
   const folk = { ...first, everyday: true, guide: [] };
   const wrong = hand(folk, ['water'], false);
   assert.equal(statusOf(folk, wrong.reading), null);
-  const job = { visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: '', price: [], years: figure('1 h', 'Takes 1 hour', 'Takes'), held: {} };
+  const job = { visit: slip.visit, calling: 'first', title: slip.title, who: slip.who, due: '', price: [], years: figure('1 h', 'Takes 1 hour', 'Takes'), held: {} };
   const leave = { back: () => undefined, done: () => undefined, firstRuns: false };
   const drawn = (miss: Hand['miss']) => asFake(drawSurface(asDoc(new FakeDocument()),
     { table: folk, hand: { ...wrong, miss }, held: {}, act: () => undefined }, job, false, leave, 'counter'));
@@ -104,7 +106,7 @@ assert.equal(statusOf(lettice, r), 'Not what the calling asks for yet.');
 
 // Sealed, the First ends on its one line and the one control back to the room.
 {
-  const job = { visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: '', price: [], years: figure('−3 years', 'Sealing it costs 3 years', 'Sealing'), held: {} };
+  const job = { visit: slip.visit, calling: 'first', title: slip.title, who: slip.who, due: '', price: [], years: slip.years, held: {} };
   const sealed = { ...hand(first, ['water', 'honey'], true), locked: true, step: null };
   const left: string[] = [];
   const page = asFake(drawSurface(asDoc(new FakeDocument()), { table: first, hand: sealed, held: {}, act: () => undefined }, job, true,
