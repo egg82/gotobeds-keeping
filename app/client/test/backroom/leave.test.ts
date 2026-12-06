@@ -2,7 +2,8 @@
 // text"): for every kind of night work, guided First or not, the Back control and Escape leave with no answer and send
 // nothing, and Back is live before the commit.
 import assert from 'node:assert/strict';
-import type { BottleView, ForgettingView, Outcome, ThreadingView, UnthreadingView } from '../../src/api';
+import type { BottleView, ForgettingView, Outcome, StateView, ThreadingView, UnthreadingView } from '../../src/api';
+import { backRoomFrom } from '../../src/backroom/facts';
 import { BottleState } from '../../src/bottle/state';
 import { figure } from '../../src/counter/figure';
 import { ForgettingState } from '../../src/forgetting/state';
@@ -14,17 +15,20 @@ import bottleJson from '../bottle/fixtures/first.json';
 import forgettingJson from '../forgetting/fixtures/first.json';
 import threadingJson from '../threading/fixtures/kit_keeping.json';
 import unthreadingJson from '../unthreading/fixtures/first.json';
+import unthreadNightJson from '../unthreading/fixtures/release_night.json';
 
 stubObserver();
 const at = { saveId: 7, commands: 3 };
-const base = { visit: 'v_pat', title: 'T', who: 'Pat', due: 'Wednesday', price: [] };
+const [slip] = backRoomFrom(unthreadNightJson as StateView).releases;
+assert.ok(slip !== undefined);
+const base = { visit: slip.visit, title: slip.title, who: slip.who, due: slip.due, price: [] };
 
 type Make = (stack: StateStack, guided: boolean, onDone: (o: Outcome | null) => void) => void;
 const kinds: Record<string, Make> = {
   threading: (stack, guided, onDone) => {
     const table = threadingJson as ThreadingView;
     stack.push(new ThreadingState(stack, { ...at, table: guided ? table : { ...table, guide: [] },
-      job: { ...base, tie: { kind: 'thread', visit: 'v_pat' }, threading: table.id } }, onDone));
+      job: { ...base, tie: { kind: 'thread', visit: base.visit }, threading: table.id } }, onDone));
   },
   unthreading: (stack, guided, onDone) => {
     const table = unthreadingJson as UnthreadingView;
