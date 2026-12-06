@@ -29,10 +29,14 @@ as a visitor's exit. A gate fails any other source that words a date inline.
 Duplicate and impossible options were a recurring bug in Ostmere. An option the rules can't honour is never shown; a
 refused action pulses visually and never explains itself in text.
 
+## A night action the server would refuse at no cost is greyed
+
+A night action the server would refuse at no cost is greyed, with the reason under it, never left live to fail.
+
 ## A refused seal at the counter is the asker's to answer
 
-An exception to the rule above, for a folk bottle (a daylight form). The rule has an option the rules cannot honour
-greyed and its reason given; for a folk bottle, greying Seal until the bottle is right would itself be the coach, and a
+The exception to "A night action the server would refuse at no cost is greyed", for a folk bottle (a daylight form). The
+parent rule has such an action greyed and its reason given; for a folk bottle, greying Seal until the bottle is right would itself be the coach, and a
 live verdict line ("That is not how folk make it yet.") the same. So Seal stays live and a miss is refused free and
 unrecorded (`uncalled`: no hour spent, nothing written), and the refusal carries the asker's own line, the reply's
 `daylight.miss`, which the counter shows them saying: the player hears that it is wrong and not how. The surface still

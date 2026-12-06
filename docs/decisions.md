@@ -38,6 +38,8 @@ whose heading is not in that file.
   doesn't is a defect.
 - [Every option works as worded, and none is offered twice](decisions/principles.md): an option the rules can't honour
   is never shown.
+- [A night action the server would refuse at no cost is greyed](decisions/principles.md): with the reason under it,
+  never left live to fail.
 - [A refused seal at the counter is the asker's to answer](decisions/principles.md): a folk bottle's miss is refused free
   and the asker says it is wrong, so Seal stays live and the unguided surface gives no verdict.
 - [Choices are open sets](decisions/principles.md): being right never unlocks a special line or option; the answer lives
