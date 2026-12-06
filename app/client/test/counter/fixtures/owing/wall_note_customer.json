@@ -1,0 +1,656 @@
+{
+ "save_id": 50,
+ "commands": 3,
+ "day": 1,
+ "month": 2,
+ "day_of_month": 2,
+ "weekday": "monday",
+ "feast": {
+  "id": "candlemas",
+  "name": "Candlemas",
+  "hour": null
+ },
+ "village_names": [],
+ "moon": "waning_gibbous",
+ "season": "winter",
+ "weather": "fog",
+ "slot": "morning",
+ "slot_closed": false,
+ "hours_left": 4,
+ "counter": {
+  "beat": "amos_cough_chesty",
+  "kind": "diagnosis",
+  "who": [
+   {
+    "id": "amos",
+    "name": "Amos Rook",
+    "portrait": "amos"
+   }
+  ],
+  "lines": [
+   {
+    "id": "amos_arrives",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Amos Rook ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "comes over from the church across the street",
+      "points_at": [],
+      "cue": "door"
+     },
+     {
+      "text": " with chalk dust on his fingers.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   },
+   {
+    "id": "amos_greets",
+    "speaker": {
+     "kind": "villager",
+     "id": "amos",
+     "name": "Amos Rook"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "I'll be quick. The water mark can wait till Saturday, but the bell rope's fraying, and nobody else will climb the tower to see to it.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   },
+   {
+    "id": "amos_cough_chesty_ask",
+    "speaker": {
+     "kind": "villager",
+     "id": "amos",
+     "name": "Amos Rook"
+    },
+    "mood": "worried",
+    "spans": [
+     {
+      "text": "I'd like some ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "coltsfoot",
+      "points_at": [
+       {
+        "kind": "condition",
+        "id": "dry_cough"
+       }
+      ],
+      "cue": null
+     },
+     {
+      "text": " for this cough, if you'd make some up.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   },
+   {
+    "id": "amos_cough_chesty_signs",
+    "speaker": {
+     "kind": "villager",
+     "id": "amos",
+     "name": "Amos Rook"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "When I climb the tower stair every cough comes wet and loose, and I bring up phlegm at the top",
+      "points_at": [
+       {
+        "kind": "feature",
+        "id": "rattles"
+       }
+      ],
+      "cue": null
+     },
+     {
+      "text": ". ",
+      "points_at": [],
+      "cue": null
+     },
+     {
+      "text": "I've no fever",
+      "points_at": [
+       {
+        "kind": "feature",
+        "id": "feverish"
+       }
+      ],
+      "cue": null
+     },
+     {
+      "text": ". I'd know if I had.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   },
+   {
+    "id": "amos_cough_chesty_news",
+    "speaker": {
+     "kind": "villager",
+     "id": "amos",
+     "name": "Amos Rook"
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "I swept the church on Saturday and found three hymn books nobody has opened in years.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null
+   }
+  ],
+  "case": "cough_chesty",
+  "guided": false,
+  "trade": null,
+  "picks": null,
+  "guides_make": null,
+  "terms": null,
+  "sealed_until": null,
+  "declinable": false,
+  "deferrable": false,
+  "blank_list": null,
+  "owing": null,
+  "serve_hours": 1,
+  "serve_refused": null,
+  "remedy_from": [
+   {
+    "remedy": "elder_rob",
+    "kind": "shelf",
+    "needs": []
+   },
+   {
+    "remedy": "coltsfoot",
+    "kind": "shelf",
+    "needs": []
+   },
+   {
+    "remedy": "horehound",
+    "kind": "shelf",
+    "needs": []
+   }
+  ]
+ },
+ "ledger": [
+  {
+   "visit": "bryony_gran_tired",
+   "villager": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "due": {
+    "day": 13,
+    "month": 2,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "owes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "works": null,
+   "releases": null,
+   "calls": null,
+   "forgets": null,
+   "set_aside": false,
+   "needs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1,
+     "short": 0,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      },
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "bryony",
+        "name": "Bryony Teale",
+        "portrait": "bryony"
+       },
+       "slot": null,
+       "weekdays": []
+      }
+     ]
+    }
+   ],
+   "asidable": false,
+   "calls_back": null,
+   "terms": [],
+   "taken": null,
+   "declinable": false
+  }
+ ],
+ "wants": [],
+ "stock": [
+  {
+   "id": "bottled_stock",
+   "kind": "remedy",
+   "name": "Bottled remedies for Coldhythe",
+   "icon": "water",
+   "count": 1
+  },
+  {
+   "id": "reed_salve",
+   "kind": "remedy",
+   "name": "Salve for reed cuts",
+   "icon": "honey",
+   "count": 1
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 1
+  }
+ ],
+ "recipes": [
+  {
+   "id": "sleep_tea",
+   "makes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": null,
+   "missing": [],
+   "owed_to": [
+    {
+     "visit": "bryony_gran_tired",
+     "villager": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "due": {
+      "day": 13,
+      "month": 2,
+      "day_of_month": 14,
+      "weekday": "saturday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Chalk"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "chalk",
+        "name": "The chalk",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     }
+    }
+   ],
+   "preselected": "bryony_gran_tired"
+  }
+ ],
+ "sourcing": [],
+ "wall": [],
+ "night_work": [],
+ "release_work": [],
+ "call_work": [],
+ "forget_work": [],
+ "stay_up": null,
+ "trust": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "trust": 0
+  }
+ ],
+ "costs": {
+  "years_spent": 0,
+  "next_keeping_years": 3,
+  "years_limit": 45,
+  "takes_last_years": false,
+  "years_after_next": 3,
+  "room_after_next": null,
+  "mornings_slept": 0,
+  "sleep_band": 0,
+  "memories_spent": 0,
+  "next_memory": null,
+  "forgot_ebba": false,
+  "kept_label": null
+ },
+ "chalk": {
+  "readings": [
+   {
+    "inches": 52,
+    "stuck": false
+   },
+   {
+    "inches": 54,
+    "stuck": false
+   },
+   {
+    "inches": 56,
+    "stuck": false
+   },
+   {
+    "inches": 58,
+    "stuck": false
+   }
+  ],
+  "weeks_stuck": 0
+ },
+ "figures": [],
+ "assessor": {
+  "level": 0,
+  "stage": null,
+  "stages": [
+   {
+    "id": "weighs",
+    "name": "weighs your rare stock against the ledger",
+    "label": "weighs your stock",
+    "level": 1,
+    "book_away_days": 0,
+    "seal_nights": 0
+   },
+   {
+    "id": "notice",
+    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "label": "notice; book taken",
+    "level": 2,
+    "book_away_days": 14,
+    "seal_nights": 0
+   },
+   {
+    "id": "seal",
+    "name": "seals the back room",
+    "label": "back room sealed",
+    "level": 3,
+    "book_away_days": 0,
+    "seal_nights": 5
+   }
+  ],
+  "last_visit": null,
+  "next_visit": {
+   "on": {
+    "day": 4,
+    "month": 2,
+    "day_of_month": 5,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "known": true,
+   "stage": null,
+   "if_stuck": null,
+   "if_moving": null
+  },
+  "book_back": null,
+  "sealed": null,
+  "warning": [],
+  "signs": [],
+  "count": null
+ },
+ "you": {
+  "name": "Ysolde",
+  "gender": "she",
+  "genders": [
+   "she",
+   "he",
+   "they"
+  ],
+  "name_max": 24
+ },
+ "opening": null,
+ "slot_done": false,
+ "closing": null,
+ "offered_wait": null,
+ "shelves": [
+  {
+   "id": "front",
+   "name": "The shelf by the door",
+   "jars": [
+    {
+     "id": "coltsfoot",
+     "label": "Coltsfoot",
+     "icon": "jar_flask_gold",
+     "mark": 3
+    },
+    {
+     "id": "goose_grease",
+     "label": "Goose fat",
+     "icon": "jar_flask_grey",
+     "mark": 0
+    },
+    {
+     "id": "feverfew",
+     "label": "Feverfew",
+     "icon": "jar_vial",
+     "mark": 4
+    },
+    {
+     "id": "horehound",
+     "label": "Horehound",
+     "icon": "jar_flask_red",
+     "mark": 1
+    },
+    {
+     "id": "elder_rob",
+     "label": "Elder rob",
+     "icon": "jar_flask_blue",
+     "mark": 2
+    }
+   ],
+   "clue": [],
+   "found": false
+  },
+  {
+   "id": "ebba",
+   "name": "Ebba's shelf",
+   "jars": [
+    {
+     "id": "yarrow",
+     "label": "Yarrow",
+     "icon": "jar_pink",
+     "mark": 4
+    },
+    {
+     "id": "tansy",
+     "label": "Tansy",
+     "icon": "jar_tall_green",
+     "mark": 1
+    },
+    {
+     "id": "henbane",
+     "label": "Henbane",
+     "icon": "jar_squat",
+     "mark": 5
+    },
+    {
+     "id": "rue",
+     "label": "Rue",
+     "icon": "jar_tall_red",
+     "mark": 0
+    },
+    {
+     "id": "vervain",
+     "label": "Vervain",
+     "icon": "jar_wide_blue",
+     "mark": 3
+    },
+    {
+     "id": "mugwort",
+     "label": "Mugwort",
+     "icon": "jar_capped",
+     "mark": 2
+    }
+   ],
+   "clue": [
+    {
+     "id": "shelf_ebba_clue",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    }
+   ],
+   "found": false
+  }
+ ],
+ "introductions": {
+  "on": true,
+  "step": null,
+  "greyed": [
+   {
+    "id": "back_room",
+    "points_at": "to_back_room",
+    "line": "There is work waiting in the back room tonight. Go through to do it."
+   },
+   {
+    "id": "grimoire",
+    "points_at": "open_grimoire",
+    "line": "The grimoire holds what you have learned so far, and Ebba's own notes. Reading it takes no time."
+   },
+   {
+    "id": "calendar",
+    "points_at": "open_calendar",
+    "line": "The calendar shows when each note on the wall falls due, and which days the cart comes."
+   },
+   {
+    "id": "window",
+    "points_at": "open_window",
+    "line": "The window looks out on the causeway, and on the church door, where the height of the water is chalked."
+   },
+   {
+    "id": "end",
+    "points_at": "end_slot",
+    "line": "End moves on to the next part of the day and leaves any hours unspent. If promised work would be missed, it asks first."
+   }
+  ]
+ }
+}
