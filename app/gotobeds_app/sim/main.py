@@ -8,7 +8,7 @@ from .. import logs
 from gotobeds_app.content import Library, load_content
 from gotobeds_app.content.ceilings import built, shipped, spread
 
-from .branches import check_asked, check_branches, check_floor, check_introductions, check_names, check_reached, check_shop, check_term_bands
+from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_named, print_nights, print_slept, print_not_checked,
@@ -95,7 +95,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         print_named(named)
         failures += named.failures
         steered.append(named.run)
-    unreached = check_reached(world, steered)
+    unreached = check_reached(world, steered) + check_feast_lines(world, [*steered, *paced])
     print_reached(world, len(steered), unreached)
     failures += unreached
     asked, wrong = check_asked(world, steered)

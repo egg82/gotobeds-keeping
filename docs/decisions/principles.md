@@ -52,6 +52,7 @@ steered runs are the branch, term-band and name runs, so a gated visit is reache
 already gets.
 An ordinary customer's day is chance by design and never decides progress, so a pool visit is also reached when the
 real draw brings it on any of seeds 1 to 50 (`DRAW_SEEDS`, a fixed set of draws read, not runs played; design session on #520).
+A news candidate tagged `feast` is reached when some steered or paced run of the sweep says it; one no run says fails the sweep naming it.
 
 ## One action, one word, one place
 
