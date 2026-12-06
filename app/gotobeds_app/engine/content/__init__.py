@@ -129,7 +129,7 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       "decline": the label of the note's turn-down button} (a want put on the ledger as the scene is
                       seen: its note while the event's goods are to come, once they have, under that while the recipe
                       can be made now, while a slot refuses making, or while only the hours refuse it, and the end-of-slot sheet's line)}
-ring:       {"id", "name", "villager": id (the patron whose keeping it is), "threading": ring threading case id, "due": "MM-DD" (the day
+ring:       {"id", "name", "villager": id (the patron whose keeping it is), "kept": villager id | null (who the ring keeps, whose face it shows; null for someone with no portrait or a thing), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}
 rumour:     {"id", "day": int >= 1 (the game day it is about), "line": line id (any villager may speak it),
