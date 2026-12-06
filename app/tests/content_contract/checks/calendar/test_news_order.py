@@ -1,8 +1,6 @@
 """A villager's dated news candidates run thread and marsh, then feast, then ordinary."""
 from typing import Any
 
-import pytest
-
 from gotobeds_app.content.news.order import check_news_order
 from gotobeds_app.services import shipped
 from tests.content_contract.build import content, data
@@ -37,7 +35,6 @@ def test_a_feast_before_a_thread_or_an_ordinary_before_a_feast_is_named() -> Non
     assert problems(dated("ordinary", "c"), feast) == [("villagers[1].news[1]", "news_out_of_order")]
 
 
-@pytest.mark.xfail(strict=True, reason="#699: candidates of seasons that never meet are compared")
 def test_candidates_of_seasons_that_never_meet_are_not_compared() -> None:
     assert problems(in_season("winter", "ordinary", "a"), in_season("green", "thread", "b")) == []
 

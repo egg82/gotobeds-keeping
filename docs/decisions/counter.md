@@ -147,7 +147,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
   days near its feast. A villager's candidates are in data order marsh and thread, then feast, then ordinary, so a feast
-  line beats the seasonal ordinary ones and never a thread's (`content/news/order.py`). A feast line no run of the sweep
+  line beats the seasonal ordinary ones and never a thread's (`content/news/order.py`). Two candidates that name seasons
+  with none in common are never offered together, so the order check does not compare them: a list may run by season. A feast line no run of the sweep
   says fails it (`docs/decisions/principles.md`, "Every visit and case is reached"); a feast with no reach is reported,
   never given a wider window, and a regular is not owed one.
 - **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
