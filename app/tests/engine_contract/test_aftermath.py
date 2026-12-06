@@ -3,8 +3,10 @@ more in it closes on a vignette, and the odd one is off"): a done slot that play
 that line, the latest one's if it played two, and draws nothing; the next slot draws as normal."""
 from dataclasses import replace
 
-from gotobeds_app.engine import (NO_CONTENT, Command, Days, EndSlot, Next, PlayedDay, Scene, Slot, State, World, apply,
-                                 calendar_from_data, closing, closing_line, new_game, replay)
+import pytest
+
+from gotobeds_app.engine import (NO_CONTENT, Command, Days, EndSlot, Next, PlayedDay, Riding, Scene, Slot, State, Visit,
+                                 World, apply, calendar_from_data, closing, closing_line, new_game, replay)
 
 from .test_idle import IDLE, SEASONS
 
@@ -68,3 +70,17 @@ def test_a_heavy_beat_not_yet_played_or_played_at_night_names_nothing() -> None:
     assert closing_line(played, world(("heavy",))) == "l_heavy"
     at_night = replace(played, slot=Slot.NIGHT, hours_left=6)
     assert closing_line(at_night, world((), night=("heavy",))) is None
+
+
+@pytest.mark.parametrize("first", ["coat", "sage"])
+def test_any_other_beats_line_outranks_a_riding_scenes_that_came_after_it(first: str) -> None:
+    visit = Visit("coat", "pat", "ask", (), None, (), {}, False, None, (), (), "draft", aftermath="l_coat")
+    sage = Scene("sage", (), (), "draft", aftermath="l_sage")
+    report = Scene("report", (), (), "draft", aftermath="l_report")
+    beats = {Slot.MORNING: (first,), Slot.AFTERNOON: (), Slot.NIGHT: ()}
+    days = Days((PlayedDay(1, beats, False, "draft"),), (), (Riding("report"),))
+    w = World(CALENDAR, replace(NO_CONTENT, idle=IDLE, days=days, scenes=(sage, report), visits=(visit,)))
+    state = State(seed=5, day=1, slot=Slot.MORNING, hours_left=4, turn=2, beat=2,
+                  results=((first, "seen"), ("report", "seen")))
+    assert closing_line(state, w) == f"l_{first}"
+    assert closing_line(replace(state, results=(("report", "seen"),)), w) == "l_report", "a report alone keeps its line"

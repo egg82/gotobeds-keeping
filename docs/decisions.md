@@ -168,6 +168,8 @@ whose heading is not in that file.
   lines are still said outright.
 - [A diagnosis clue shows its fact, and one per case names it](decisions/presentation.md): past the plain start, each
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
+- [A greyed Settle on it says what is missing](decisions/presentation.md): a line under it names the pick, condition
+  or remedy, the plan still lacks.
 - [Lines carry the scene in full sentences, and every name is introduced](decisions/presentation.md): lines are full
   sentences that read in one pass, and every name is introduced.
 - [A regional turn of phrase belongs to one speaker](decisions/presentation.md): a marker shared by two speakers is

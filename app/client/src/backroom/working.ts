@@ -35,7 +35,7 @@ export interface Leave {
   back(): void;
   /** Back to the room after a working walked through. */
   done(): void;
-  /** A guided First runs: there is no leaving it half done. */
+  /** A guided First runs: the draws leave out Undo and Start again. */
   firstRuns: boolean;
 }
 
@@ -54,7 +54,7 @@ export abstract class WorkingState implements PageState {
   /** `walked`: a reload found this working's commit played and its walk-through open, with no answer to hand back. */
   constructor(protected readonly stack: StateStack, private readonly onDone: Done, private readonly walked = false) {}
 
-  /** A guided First runs: Escape and Back do nothing until it is done. */
+  /** A guided First runs: its steps are the only plan controls that act. */
   protected abstract get firstRuns(): boolean;
   /** A played commit waits on the case's walk-through before going back to the room. */
   protected abstract get walks(): boolean;
@@ -84,7 +84,7 @@ export abstract class WorkingState implements PageState {
     this.observer = new ResizeObserver(() => applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight)));
     this.observer.observe(layer);
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
-    this.onKey = (e) => { if (e.key === 'Escape' && !this.firstRuns && !this.locked) this.leave(); };
+    this.onKey = (e) => { if (e.key === 'Escape' && !this.locked) this.leave(); };
     layer.ownerDocument.addEventListener('keydown', this.onKey);
     this.draw('');
   }

@@ -5,7 +5,7 @@ import { actionButton, labelOf, region, tag, type ActionId } from './vocabulary'
 /** Where a working goes back to. */
 export type Room = 'counter' | 'back room';
 
-/** Leaving without committing: inert with `back` null (a guided First, or a commit in flight). `key` lets focus come back
+/** Leaving without committing: inert with `back` null (once the commit is sent). `key` lets focus come back
  * to it on a redraw. */
 export function leaveButton(doc: Document, room: Room, back: (() => void) | null): HTMLButtonElement {
   const button = actionButton(doc, 'back_to_room', { room }, 'obj back', back);

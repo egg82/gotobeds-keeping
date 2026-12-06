@@ -62,7 +62,7 @@ export class BottleState extends WorkingState {
     return this.work.table.guide.length > 0;
   }
 
-  /** A guided First (a guide ending in a seal) runs: there is no leaving it half done. */
+  /** A guided First (a guide ending in a seal) runs: Undo and Start again are not offered. */
   protected get firstRuns(): boolean {
     return this.work.table.guide.some((s) => s.act === 'seal');
   }

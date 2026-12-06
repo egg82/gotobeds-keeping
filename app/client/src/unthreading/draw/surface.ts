@@ -48,7 +48,7 @@ function planBox(doc: Document, ui: Ui): HTMLElement {
 
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
   if (walking) return el(doc, 'div', 'th-foot');
-  const leaving = !ui.hand.guided && !ui.hand.locked;
+  const leaving = !ui.hand.locked;
   const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
   const undo = control(doc, ui, { kind: 'undo' }, 'undo', 'again', 'Undo');
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
