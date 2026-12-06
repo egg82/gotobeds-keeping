@@ -1,9 +1,9 @@
 // What lies over the counter, built from the screen a place names: the counter opens each sheet and the back room from
-// its edge shelf through here, and a reload opens what the place kept, as it was drawn, with the diagnosis while its
-// visit is at the counter and the opening's lines while they are served.
+// its edge shelf through here, and a reload opens what the place kept, as it was drawn, with the diagnosis or an everyday
+// bottle while its visit is at the counter and the opening's lines while they are served.
 import type { CounterView, PlaceView, Screen, WalkView } from '../api';
 import { BackRoomState, type Links } from '../backroom/state';
-import type { Plan } from '../diagnosis/reading';
+import type { Pencilled } from './talk/surface';
 import { GrimoireSheet } from '../grimoire/sheet';
 import type { PageState, StateStack } from '../shell/stack';
 import { counterFrom, type Counter } from './facts';
@@ -16,7 +16,7 @@ import { SourceSheet } from './source/sheet';
 import type { Send } from './talk/choices';
 import { EndSheet } from './time/end';
 import { WaitOfferSheet } from './time/offer';
-import { WindowSheet } from './window-sheet';
+import { WindowSheet } from './window/window-sheet';
 
 /** What the screens need from the counter beneath. */
 export interface Over {
@@ -29,7 +29,7 @@ export interface Over {
   links(): Links;
   named(counter: Counter): void;
   /** `walked`: the visit a walk-through a reload found open was drawn for, the counter's no longer. */
-  openCase(pencilled: Plan, walked?: CounterView): void;
+  openCase(pencilled: Pencilled, walked?: CounterView): void;
 }
 
 /** The state `screen` names, `above` laid on the back room in turn and `walk` what a walk-through on top is drawn from;
@@ -45,7 +45,12 @@ export function screenOf(screen: Screen, above: Screen | null, over: Over, walk:
     case 'diagnosis': {
       const visit = screen.walked ? (walk === null ? null : counterFrom(walk.state).visit) : counter.visit;
       const plan = { marks: screen.marks, condition: screen.condition ?? null, remedy: screen.remedy ?? null };
-      if (visit?.beat === screen.visit) over.openCase(plan, screen.walked ? visit : undefined);
+      if (visit?.beat === screen.visit) over.openCase({ plan }, screen.walked ? visit : undefined);
+      return null;
+    }
+    case 'bottle': {
+      const visit = screen.walked ? (walk === null ? null : counterFrom(walk.state).visit) : counter.visit;
+      if (visit?.beat === screen.visit) over.openCase({ list: screen.plan ?? [] }, screen.walked ? visit : undefined);
       return null;
     }
     case 'window': return new WindowSheet(stack, counter);

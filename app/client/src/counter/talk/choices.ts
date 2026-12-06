@@ -14,6 +14,7 @@ import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
 import { costEls, figureEl } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
+import { bottlePick } from '../../bottle/counter';
 
 /** `control` is the button that was tapped, so a refusal can shake it. */
 export type Payload = Record<string, string | number>;
@@ -44,8 +45,10 @@ export function choiceSpecs(visit: CounterView): Spec[] {
   }
   const decline: Spec[] = visit.declinable ? [{ ...spec('turn_down', { visit: visit.beat }, 'decline', { visit: visit.beat }), quiet: true }] : [];
   if (visit.kind === 'ask') {
-    const picks = (visit.picks ?? []).map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
-    return [...(picks.length > 0 ? picks : [letGo]), ...decline];
+    const picks = (visit.picks ?? []).filter((p) => p.bottle === null)
+      .map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
+    const quiet = bottlePick(visit) !== null ? { quiet: true as const } : {};
+    return [...(picks.length > 0 ? picks : [{ ...letGo, ...quiet }]), ...decline];
   }
   if (visit.kind === 'diagnosis') {
     const later = visit.deferrable ? [{ ...spec('keep_for_later', {}, 'next'), quiet: true as const }]
@@ -78,8 +81,11 @@ export function goOnSpec(visit: CounterView | null): Spec | null {
   return plain && choiceSpecs(visit).length === 0 ? spec('go_on', {}, 'next') : null;
 }
 
-/** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First). */
+/** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First); for an ask
+ * whose pick makes up an everyday bottle, that pick, which opens the bottle over the counter (`openCase` opens either). */
 export function lookOffer(visit: CounterView, openCase: (control: HTMLElement) => void): Offer | null {
+  const bottle = bottlePick(visit);
+  if (bottle !== null) return offer('pick', { name: bottle.name }, openCase);
   return visit.kind === 'diagnosis' && visit.terms == null
     ? { ...offer('look_into_it', {}, openCase), ...(visit.guided === true ? { lit: true as const } : {}) } : null;
 }
@@ -129,6 +135,7 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   const look = lookOffer(visit, openCase);
   if (look !== null) box.append(visit.serve_refused !== null ? stoodDownLook(doc, look, visit) : offerButton(doc, look, 'obj choice primary'));
   box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
+  if (visit.terms != null) box.append(termsCard(doc, visit.terms));
   return box;
 }
 
@@ -162,8 +169,10 @@ function listCard(doc: Document, list: BlankListView): HTMLElement {
   return el(doc, 'div', 'case-slot list-card', sheet(doc, listOf(list)));
 }
 
-function termsCard(doc: Document, terms: TermView[]): HTMLElement {
-  const card = el(doc, 'div', 'case-slot trade-card terms-card');
+/** The one card every price choice is read from, drawn directly under those choices at the counter and on the wall. It is
+ * not a `case-slot`: the room's refresh swaps the first of those for the counter top's card. */
+export function termsCard(doc: Document, terms: TermView[]): HTMLElement {
+  const card = el(doc, 'div', 'trade-card terms-card');
   const kinds = { rarity: 'Rarity', secret: 'Secret', nothing: 'Nothing' } as const;
   card.append(...terms.map((t) => pair(doc, kinds[t.kind], ...bringsBlock(doc, t))), el(doc, 'b', 'cost', 'Paid when the work is done'));
   return card;
@@ -194,13 +203,12 @@ function costCard(doc: Document, visit: CounterView, slot: SlotFacts | null): HT
   return card;
 }
 
-/** The card on the counter top beside the buttons: a trade's terms, what each of a patron's terms brings in, Ebba's
- * list, or what serving an ordinary customer takes. Any other diagnosis has none: its case opens from the choices row's
+/** The card on the counter top beside the buttons: a trade's terms, Ebba's list, or what serving an ordinary customer
+ * takes (a patron's price has its card under its choices, `termsCard`). Any other diagnosis has none: its case opens from the choices row's
  * "Look into it", the one control that does. */
 export function drawWork(doc: Document, visit: CounterView | null, ready: boolean, slot: SlotFacts | null = null): HTMLElement {
   if (visit === null || !ready) return el(doc, 'div', 'case-slot none');
   if (visit.kind === 'diagnosis' && visit.serve_hours > 0) return costCard(doc, visit, slot);
-  if (visit.terms != null) return termsCard(doc, visit.terms);
   if (visit.kind === 'trade' && visit.trade !== null) return tradeCard(doc, visit.trade);
   if (visit.blank_list !== null) return listCard(doc, visit.blank_list);
   return el(doc, 'div', 'case-slot none');

@@ -10,7 +10,7 @@ import pytest
 from gotobeds_app.engine import EndSlot, Next, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.sim.story.endings import check_ending
-from tests.ending_contract.shipped_walk import fixed, kit_fate, result_sets, seen, shipped_world, standing_in, walk
+from tests.ending_contract.shipped_walk import cobb_unmet, fixed, kit_fate, result_sets, seen, shipped_world, standing_in, walk
 
 ENDING_DAY, CANDLEMAS = 284, 366
 """The ending day, Thursday 12 November; Tuesday 2 February."""
@@ -102,6 +102,7 @@ def test_the_freeze_lets_the_candlemas_queue_write_the_first_meeting_with_mr_cob
     w, state = shipped_world(), _in("light")
     while counter(state, w) != "broker_queue":
         state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
+    state = cobb_unmet(state)
     after = apply(state, Next(), w)
     assert [x for x, _ in after.learned[len(state.learned):]] == ["cobb_inspector", "cobb_church_door"]
     assert check_ending(state, after, w) == []

@@ -83,7 +83,8 @@ class ThreadingScreen(Worked):
 
 
 class PlanScreen(Worked):
-    """A releasing's charms taken off, or a bottle's layers put in, in order."""
+    """A releasing's charms taken off, or a bottle's layers put in, in order. A bottle opens over the back room for a
+    calling back, or straight over the counter for an everyday bottle."""
 
     screen: Literal["unthreading", "bottle"]
     plan: list[Id] = Field(default=[], max_length=MANY)
@@ -107,7 +108,7 @@ Screen = Annotated[PlainScreen | CalendarScreen | ShelvesScreen | GrimoireScreen
                    Field(discriminator="screen")]
 
 OVER_COUNTER = {"calendar", "window", "shelves", "grimoire", "make", "source", "wait", "end_slot", "diagnosis", "opening",
-                "back_room"}
+                "back_room", "bottle"}
 OVER_BACK_ROOM = {"calendar", "window", "grimoire", "jars", "end_slot", "threading", "unthreading", "bottle", "forgetting"}
 
 

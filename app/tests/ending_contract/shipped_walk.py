@@ -91,6 +91,17 @@ def fixed(ending: str, kind: str, colouring: str, door: str | None = None, resul
                    terms=(*state.terms, *terms))
 
 
+COBB_MET = ("cobb_inspector", "cobb_church_door")
+"""What meeting Mr Cobb writes in the grimoire."""
+
+
+def cobb_unmet(state: State) -> State:
+    """`state` as if Mr Cobb were not yet met: the walk lets his everyday bottle visit go on day 176, which meets him, and
+    a test of his first meeting at an ending's scene needs him unmet."""
+    return replace(state, met=tuple(m for m in state.met if m != "cobb"),
+                   learned=tuple(e for e in state.learned if e[0] not in COBB_MET))
+
+
 def seen(state: State, until: int) -> tuple[list[tuple[int, Slot, str]], State]:
     """Every beat seen from `state` to the end of day `until`, with its day and slot, and the state reached."""
     w, out = shipped_world(), list[tuple[int, Slot, str]]()

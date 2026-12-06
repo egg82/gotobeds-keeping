@@ -624,9 +624,9 @@ export interface components {
         };
         /**
          * BottleView
-         * @description A calling back to seal: put `items` in as layers, bottom first, each at most once and at most `layers` of them, so
-         *     that exactly the subjects `comes` come, gentle as `gentle` says. The `call_back` command sends the item ids bottom
-         *     first. It carries no answer: which bottles call, and what each would lead to, stay on the server.
+         * @description A bottle to seal: put `items` in as layers, bottom first, each at most once and at most `layers` of them, so
+         *     that exactly the subjects `comes` come, gentle as `gentle` says. The `call_back` command (the `bottle` command for an
+         *     `everyday` one) sends the item ids bottom first. It carries no answer: which bottles call, and what each would lead to, stay on the server.
          */
         BottleView: {
             /** Id */
@@ -645,6 +645,8 @@ export interface components {
             guide: components["schemas"]["BottleStepView"][];
             /** Done */
             done: string;
+            /** Everyday */
+            everyday: boolean;
         };
         /** BringView */
         BringView: {
@@ -1648,6 +1650,8 @@ export interface components {
             pick: string;
             /** Name */
             name: string;
+            /** Bottle */
+            bottle: string | null;
         };
         /** PlaceBody */
         PlaceBody: {
@@ -1701,7 +1705,8 @@ export interface components {
         };
         /**
          * PlanScreen
-         * @description A releasing's charms taken off, or a bottle's layers put in, in order.
+         * @description A releasing's charms taken off, or a bottle's layers put in, in order. A bottle opens over the back room for a
+         *     calling back, or straight over the counter for an everyday bottle.
          */
         PlanScreen: {
             /** Visit */

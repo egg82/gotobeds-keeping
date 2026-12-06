@@ -129,18 +129,23 @@ def after_day_54(results: tuple[tuple[str, str], ...], burnt: tuple[tuple[str, s
     return at(176, results=(*burnt, *state.results), learned=state.learned)
 
 
+def toms(state: State) -> list[str]:
+    """The beats that come to the counter, but Mr Cobb's everyday bottle, which shares day 176's afternoon."""
+    return [b for b in beats_at_counter(state) if b != "cobb_bottle"]
+
+
 def test_tom_comes_on_day_176_after_either_route_where_bryony_tells_him_no_herself() -> None:
     assert (DAYS["tom_forget"], DAYS["echo_tom_forget"], VISITS["tom_forget"].due_in_days) == (176, 215, 10)
-    came = {route: beats_at_counter(after_day_54(r, BURNT)) for route, r in TOLD.items()}
+    came = {route: toms(after_day_54(r, BURNT)) for route, r in TOLD.items()}
     assert came == {"told on day 4": ["tom_forget"], "told on day 46": ["tom_forget"], "married": []}
-    assert beats_at_counter(after_day_54(TOLD["told on day 4"])) == []
+    assert toms(after_day_54(TOLD["told on day 4"])) == []
 
 
 def test_tom_does_not_come_after_gran_s_release_alone() -> None:
     freed = (("bryony_keep_gran", "gran_kept"), ("nan_undo_gran", "gran_freed"), *TOLD["married"])
     state = at(176, results=(*BURNT, *freed), learned=(("list_bryony_gran", 89),))
-    assert beats_at_counter(state) == []
-    assert beats_at_counter(replace(state, learned=(*state.learned, *TOM))) == ["tom_forget"], "the probe can see him"
+    assert toms(state) == []
+    assert toms(replace(state, learned=(*state.learned, *TOM))) == ["tom_forget"], "the probe can see him"
 
 
 def test_toms_bundle_has_five_winners_and_two_keep_the_summer_they_were_fifteen() -> None:

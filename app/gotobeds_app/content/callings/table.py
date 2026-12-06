@@ -57,6 +57,8 @@ class BottleTable:
     """The guide's steps in order; empty for a case with none. With no "seal" step it is a teach: once its layers are in,
     the player plays alone."""
     done: str
+    everyday: bool = False
+    """An everyday bottle, made up at the counter in a crock; False for a calling back."""
 
 
 def _step(step: bottle.Step) -> BottleStep:
@@ -66,13 +68,14 @@ def _step(step: bottle.Step) -> BottleStep:
     return BottleStep("seal", None, lights, step.do, step.why)
 
 
-def bottle_table_of(case: bottle.Case) -> BottleTable:
+def bottle_table_of(case: bottle.Case, everyday: bool = False) -> BottleTable:
     guide = case.guide
     return BottleTable(case.id, tuple(BottleItem(i.id, i.name, i.kind, i.calls, i.ingredient, i.rule) for i in case.items),
                        tuple(BottleSubject(s.id, s.name, s.living, s.fen) for s in case.subjects),
                        case.goal.comes, case.goal.gentle, case.layers,
-                       () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done)
+                       () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done,
+                       everyday)
 
 
 def bottle_tables_of(callings: Mapping[str, BottleCalling]) -> Mapping[str, BottleTable]:
-    return MappingProxyType({id: bottle_table_of(c.case) for id, c in callings.items()})
+    return MappingProxyType({id: bottle_table_of(c.case, c.everyday) for id, c in callings.items()})

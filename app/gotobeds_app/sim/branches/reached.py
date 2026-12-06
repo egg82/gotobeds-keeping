@@ -1,9 +1,9 @@
 """Every visit in content comes, and every case it carries is taken on, in at least one steered run of the sweep (the
 branch, term-band and name runs): content nobody can reach fails the build instead of shipping unseen
 (docs/decisions/principles.md, "Every visit and case is reached"). The list is the content's own: each visit, its
-diagnosis case, and the ring, releasing, calling back or forgetting each of its replies owes. A visit comes once it has
-a result or stands on the ledger; a case is taken on once the run serves the visit's diagnosis or promises the reply's
-night work (`Readout.taken`). An ordinary customer's day is chance by design, so a pool visit with no `when` also comes,
+diagnosis case, and the ring, releasing, calling back or forgetting each of its replies owes, or everyday bottle it
+makes up. A visit comes once it has a result or stands on the ledger; a case is taken on once the run serves the visit's
+diagnosis, promises the reply's night work or makes up its bottle (`Readout.taken`). An ordinary customer's day is chance by design, so a pool visit with no `when` also comes,
 and its case is taken on, when the real draw (`coming`) brings it to any played front-room slot for a seed in
 `DRAW_SEEDS`. In the same runs, every customer who comes on a day asking for customers who ask wrong does
 (`check_asked`)."""
@@ -24,8 +24,9 @@ reads draws and plays no run; it is fixed here and never widened to make a visit
 
 
 def carried(visit: Visit) -> tuple[str, ...]:
-    """The cases `visit` carries, in data order: its diagnosis case, then what each reply owes at night."""
-    owed = (x for r in visit.on_outcome.values() for x in (r.works, r.releases, r.calls, r.forgets) if x is not None)
+    """The cases `visit` carries, in data order: its diagnosis case, then what each reply owes at night or bottles at the
+    counter."""
+    owed = (x for r in visit.on_outcome.values() for x in (r.works, r.releases, r.calls, r.forgets, r.bottles) if x is not None)
     return tuple(dict.fromkeys((*((visit.case,) if visit.case else ()), *owed)))
 
 

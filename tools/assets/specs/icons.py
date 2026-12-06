@@ -7,7 +7,7 @@ PICKS: dict[str, tuple[int, int]] = {
     "myrtle": (4, 18), "comfrey": (0, 18), "sage": (14, 18), "angelica": (6, 18), "valerian": (8, 18),
     "jar_grey": (13, 17), "jar_gold": (15, 17), "pot": (14, 17), "kettle": (11, 17), "mortar": (13, 53),
     "water": (8, 17), "locket": (4, 26), "mirror": (6, 26), "honey": (12, 17), "salt": (2, 16),
-    "tooth": (10, 55), "bit": (6, 50), "ring_wat": (1, 50), "ring_gold": (3, 50), "ring_silver": (6, 50), "ribbon": (2, 51),
+    "own_water": (0, 17), "tooth": (10, 55), "bit": (6, 50), "ring_wat": (1, 50), "ring_gold": (3, 50), "ring_silver": (6, 50), "ribbon": (2, 51),
     "feather": (3, 51), "lead": (1, 53), "button": (0, 50), "nail": (6, 55), "stone": (9, 53), "grass": (14, 19),
     "note": (6, 24), "calendar": (1, 24), "book": (3, 23), "lantern": (11, 24), "fish": (4, 54),
     "reed_herb": (14, 19), "moss": (14, 18), "taper": (15, 26),

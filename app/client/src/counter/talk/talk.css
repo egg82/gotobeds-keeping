@@ -52,6 +52,18 @@
   width: calc(var(--iu) * 4px); height: calc(var(--iu) * 4px); background: var(--art-pin_head) 0 0 / 100% 100%; image-rendering: pixelated; }
 .note .who { font-weight: 400; overflow-wrap: anywhere; }
 .note .due { font-size: .85em; color: var(--g3); }
+/* A price asked from the wall: its choices, then the counter's card directly under them, stacked under the note's lines. */
+.note .terms-ask { grid-column: 1 / -1; display: grid; gap: calc(var(--iu) * 2px); margin-top: .3em; }
+/* On a phone a price grows the band to fit its card; past what the screen holds the room scrolls, and a fade at its
+   foot (`data-more` on the layer, `more.ts`) shows there is more under it. The controls stay clear and live. */
+[data-layout="tall"] .talk { min-height: auto; }
+[data-layout="tall"] .counter:has(.terms-card) { grid-area: 1 / 1; height: max-content;
+  grid-template-rows: minmax(min-content, 1fr) max(14em, 42dvh) calc(var(--u) * 23px); }
+.counter-layer[data-layout="tall"]:has(.terms-card)::after { content: ""; grid-area: 1 / 1; align-self: end; position: sticky; bottom: 0; z-index: 5;
+  height: 3.5em; pointer-events: none; opacity: 0; background: linear-gradient(transparent, var(--g0)); }
+.counter-layer[data-layout="tall"][data-more]:has(.terms-card)::after { opacity: 1; }
+.note .terms-asks { display: grid; gap: calc(var(--iu) * 2px); }
+.note .terms-asks .obj { min-height: 0; justify-content: flex-start; text-align: left; font-size: .9em; }
 
 /* The choices under the slip, two to a row on a wide screen; the card they act on sits on the counter top. */
 .talk .say { display: grid; }
@@ -59,7 +71,7 @@
 .choices { flex: none; }
 .choices:empty { display: none; }
 .choices .obj { width: 100%; height: 100%; min-height: 2.6em; justify-content: flex-start; text-align: left; font-size: 1.05em; }
-.choices .shop-line { grid-column: 1 / -1; }
+.choices .shop-line, .choices .terms-card { grid-column: 1 / -1; }
 /* The choice that takes the work up is lit and spans the row; a way of letting go is quiet: the plain frame without the
    lit one's weight, smaller type (the dashed frame is for what cannot be used now), and on a note the paper button. */
 .choices .primary { grid-column: 1 / -1; --fr: var(--f-live_hi); min-height: 3em; font-size: 1.15em; }
@@ -67,14 +79,14 @@
 .choices .obj.quiet { font-size: .95em; }
 .note .obj.quiet { --fr: var(--f-pb); color: var(--g1); }
 .shop-line { margin: 0; padding: .35em .6em; background: rgba(17, 23, 21, .8); border-left: calc(var(--u) * 1px) solid var(--amb); color: var(--g8); }
-.case-slot { color: var(--g1); }
+.case-slot, .choices .terms-card { color: var(--g1); }
 .trade-card, .diagnosis-slot { height: auto; min-height: 4em; padding: .45em .7em; display: grid; gap: .2em; align-content: center; text-align: left; font: inherit; }
 .diagnosis-slot { cursor: pointer; color: var(--g1); }
 .diagnosis-slot:focus-visible { outline: calc(var(--u) * 2px) solid var(--amb); outline-offset: 2px; }
 .trade-card .pair { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: .4em; align-items: center; }
 .trade-card .v { display: flex; flex-wrap: wrap; gap: .2em .8em; }
-.case-slot .k { color: var(--g4); font-size: .85em; }
-.case-slot .item { display: inline-flex; align-items: center; gap: .3em; }
+.case-slot .k, .terms-card .k { color: var(--g4); font-size: .85em; }
+.case-slot .item, .terms-card .item { display: inline-flex; align-items: center; gap: .3em; }
 .trade-card .item { display: grid; gap: .05em; align-items: start; }
 .trade-card .what { display: inline-flex; align-items: center; gap: .3em; }
 .trade-card .hold, .trade-card .used { color: var(--g4); font-size: .85em; }

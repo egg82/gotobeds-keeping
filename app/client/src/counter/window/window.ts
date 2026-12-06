@@ -4,15 +4,15 @@
 // (room/chalk.ts). On a clear morning a still figure stands at each post the server names, drawn at that post's depth so
 // the nearer fog bands drift across it; the window never says who it is. Figures at one post stand a sprite's width apart.
 // A scene's view from the back door (counter/backdrop.ts) adds the step across the foreground, any figure at post 0 on it.
-import type { ChalkView } from '../api';
-import { el } from './dom';
-import { sprite } from './art';
-import type { Hour } from './room/hour';
-import { propId, sillOf, weathered, type Sky } from './room/season';
-import { depths, type Depth } from './room/view';
-import { lookOf } from './room/falling';
-import { fall } from './room/weatherdraw';
-import { drawDoor } from './room/chalk';
+import type { ChalkView } from '../../api';
+import { el } from '../dom';
+import { sprite } from '../art';
+import type { Hour } from '../room/hour';
+import { propId, sillOf, weathered, type Sky } from '../room/season';
+import { depths, type Depth } from '../room/view';
+import { lookOf } from '../room/falling';
+import { fall } from '../room/weatherdraw';
+import { drawDoor } from '../room/chalk';
 
 /** What the view shows besides the hour and the sky. `labelled`: each post carries its number (the window sheet). `step`:
  * the view is from the back door, so its step crosses the foreground and a figure at post 0 stands on it. */

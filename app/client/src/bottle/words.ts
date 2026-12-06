@@ -1,6 +1,6 @@
 // The live reading in words: beside each layer what it calls now, the line saying who would come, the goal, and whether
-// sealing answers the calling. Each phrase is picked by a field (a call's subjects, `gentle`, `far`; a subject's `fen`),
-// never by matching text.
+// sealing answers the calling. An everyday bottle (the table's `everyday`) reads what it catches instead, in folk words.
+// Each phrase is picked by a field (a call's subjects, `gentle`, `far`; a subject's `fen`), never by matching text.
 import type { BottleView } from '../api';
 import type { Call, Reading } from './reading';
 
@@ -26,16 +26,25 @@ function mood(gentle: boolean): string {
   return gentle ? 'gentle' : 'angry';
 }
 
-/** What layer `i` makes now: "calls the drowned, angry", "opens the way into the fen", or "does nothing". */
+/** What layer `i` makes now: "calls the drowned, angry", "opens the way into the fen", or "does nothing"; in an
+ * everyday bottle "catches the damp, angry" or "catches nothing". */
 export function captionOf(table: BottleView, reading: Reading, i: number): string {
   const call: Call | null = reading.calls[i] ?? null;
   if (call === null) return 'does nothing';
+  if (table.everyday) return call.who.length === 0 ? 'catches nothing' : `catches ${names(table, call.who)}, ${mood(call.gentle)}`;
   if (call.who.length === 0) return call.far ? 'opens the way into the fen' : 'calls no one';
   return `calls ${names(table, call.who)}, ${mood(call.gentle)}`;
 }
 
+/** An everyday bottle's live reading: what it would catch as it stands. */
+function catchesOf(table: BottleView, reading: Reading): string {
+  if (reading.comes.length === 0) return 'It catches nothing. The crock is only a crock.';
+  return `It catches ${names(table, reading.comes)}, ${mood(reading.gentle)}.`;
+}
+
 /** Who the bottle would bring as it stands: the bottle's live reading in a line. */
 export function comesOf(table: BottleView, reading: Reading): string {
+  if (table.everyday) return catchesOf(table, reading);
   const top = reading.calls.length > 0 ? reading.calls[reading.calls.length - 1] ?? null : null;
   const left = top === null ? [] : top.who.filter((s) => !reading.comes.includes(s));
   const stay = left.length === 0 ? '' : ` ${capital(names(table, left))} ${left.length === 1 ? 'stays' : 'stay'} in the fen.`;
@@ -46,11 +55,13 @@ export function comesOf(table: BottleView, reading: Reading): string {
 
 /** The goal line over the bottle: "Jory comes alone, gentle." or "Jory and Lettice come, angry, and no one else." */
 export function goalOf(table: BottleView): string {
+  if (table.everyday) return `Catch ${names(table, table.comes)} and nothing else, ${mood(table.gentle)}.`;
   const who = capital(names(table, table.comes));
   return table.comes.length === 1 ? `${who} comes alone, ${mood(table.gentle)}.` : `${who} come, ${mood(table.gentle)}, and no one else.`;
 }
 
 /** The reading's verdict in a line: what sealing the bottle as it stands would do. */
-export function statusOf(reading: Reading): string {
-  return reading.status === 'answered' ? 'Sealing this bottle answers the calling.' : 'Not what the calling asks for yet.';
+export function statusOf(table: BottleView, reading: Reading): string {
+  if (table.everyday) return reading.status === 'answered' ? 'Seal it now and it is made up the way folk make it.' : 'That is not how folk make it yet.';
+  return reading.status === 'answered' ? 'Seal it now and the call takes hold.' : 'Not what the calling asks for yet.';
 }

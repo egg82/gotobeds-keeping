@@ -4,9 +4,9 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import (Burn, Choose, Command, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind,
+from gotobeds_app.engine import (Bottle, Burn, Choose, Command, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
-                                 slot_beats)
+                                 bottle_pick, slot_beats)
 
 from .story.measured import MEASURED
 from .story.nights import Nights
@@ -31,6 +31,8 @@ MINUTES_CALLING_BACK = 6.0
 """A bottle sealed at night."""
 MINUTES_FORGETTING = 6.0
 """A bundle burnt at night."""
+MINUTES_BOTTLE = 6.0
+"""An everyday bottle made up at the counter."""
 MINUTES_RENEW = 0.0
 MINUTES_WAIT = 0.0
 MINUTES_SCENE = 2.0
@@ -53,7 +55,7 @@ MINUTES_INTRODUCE = 0.0
 
 MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HAND_OVER, "set_aside": MINUTES_SET_ASIDE, "keeping": MINUTES_KEEPING,
            "releasing": MINUTES_RELEASING, "calling_back": MINUTES_CALLING_BACK, "forgetting": MINUTES_FORGETTING,
-           "renew": MINUTES_RENEW, "wait": MINUTES_WAIT, "scene": MINUTES_SCENE, "let_go": MINUTES_LET_GO,
+           "bottle": MINUTES_BOTTLE, "renew": MINUTES_RENEW, "wait": MINUTES_WAIT, "scene": MINUTES_SCENE, "let_go": MINUTES_LET_GO,
            "closes_terms": MINUTES_CLOSES_TERMS, "trade": MINUTES_TRADE, "decline": MINUTES_DECLINE,
            "choose": MINUTES_CHOOSE, "terms": MINUTES_TERMS, "source": MINUTES_SOURCE, "end_slot": MINUTES_END_SLOT,
            "wait_for": MINUTES_WAIT_FOR, "stay_up": MINUTES_STAY_UP, "find_clue": MINUTES_FIND_CLUE,
@@ -191,7 +193,7 @@ class Readout:
         let_go = kind == "let_go" and is_customer(world, counter(before, world) or "")
         self.customer_minutes += MINUTES[kind] if served or let_go else 0.0
         self.pacing.record(world.calendar.facts(before.day).season or "-", kind, served or let_go, MINUTES[kind], real)
-        if isinstance(command, Serve | Choose):
+        if isinstance(command, Serve | Choose | Bottle):
             self.taken.update(_taken(after, world, command))
         self.makes += isinstance(command, Make)
         owing = {o.visit for o in before.ledger if o.owes is not None}
@@ -228,10 +230,13 @@ class Readout:
         return out
 
 
-def _taken(after: State, world: World, command: Serve | Choose) -> set[tuple[str, str]]:
-    """The cases `command`, a serve or an ask's choice, took on: a served visit's diagnosis case, and whatever night work
-    the ledger now owes for the visit."""
-    case = next((v.case for v in world.content.visits if v.id == command.visit), None) if isinstance(command, Serve) else None
+def _taken(after: State, world: World, command: Serve | Choose | Bottle) -> set[tuple[str, str]]:
+    """The cases `command`, a serve, an ask's choice or an everyday bottle, took on: a served visit's diagnosis case, a
+    bottle's calling case, and whatever night work the ledger now owes for the visit."""
+    visit = next((v for v in world.content.visits if v.id == command.visit), None)
+    pick = bottle_pick(visit) if visit is not None and isinstance(command, Bottle) else None
+    case = (visit.case if visit is not None and isinstance(command, Serve)
+            else visit.on_outcome[pick.outcome].bottles if visit is not None and pick is not None else None)
     owed = {(o.visit, x) for o in after.ledger if o.visit == command.visit
             for x in (o.works, o.releases, o.calls, o.forgets) if x is not None}
     return owed | ({(command.visit, case)} if case is not None else set())

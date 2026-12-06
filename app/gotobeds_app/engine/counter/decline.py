@@ -1,7 +1,8 @@
 """Turning an offer down (the design doc, "Commissions": declining is always allowed and costs a small, named echo;
 docs/decisions/counter.md, "Declining is a verb on every offer").
 
-An offer is a visit that asks for work (`Visit.is_offer`): a diagnosis visit with a `due_in_days`, or an ask visit.
+An offer is a visit that asks for work (`Visit.is_offer`): a diagnosis visit with a `due_in_days`, or an ask visit whose
+picks owe work (one that only makes up an everyday bottle is let go, not declined).
 `is_offer(world, beat)` says whether a beat is one.
 
 `Decline(visit)`: turns down `visit`, the offer at the counter or a commission on the ledger not yet promised. Free, in
@@ -27,7 +28,7 @@ DECLINED = "declined"
 
 
 def is_offer(world: World, beat: str) -> bool:
-    """`beat` is an offer: a diagnosis visit that opens a commission, or an ask visit."""
+    """`beat` is an offer: a diagnosis visit that opens a commission, or an ask visit whose picks owe work."""
     visit = visit_of(world, beat)
     return visit is not None and visit.is_offer
 

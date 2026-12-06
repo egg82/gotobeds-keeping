@@ -80,8 +80,9 @@ class Called:
 
 class Calling(Protocol):
     @property
-    def ring(self) -> str:
-        """The content ring the calling back hangs: a `calling_back` ring, held by the water, with no due date."""
+    def ring(self) -> str | None:
+        """The content ring the calling back hangs: a `calling_back` ring, held by the water, with no due date. None for
+        an everyday bottle, which hangs nothing; the content checks keep it off every reply that owes a calling back."""
         ...
 
     def seal(self, layers: tuple[str, ...]) -> Called:

@@ -10,7 +10,7 @@ import pytest
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.counter.order import slot_beats
 from gotobeds_app.sim.story.endings import changed_after, check_ending
-from tests.ending_contract.shipped_walk import overriding, shipped_world, walk
+from tests.ending_contract.shipped_walk import cobb_unmet, overriding, shipped_world, walk
 
 KEPT = "honest_kit_kept"
 """The walked save lets Wat go unanswered at both of Kit's visits, so Kit is still kept."""
@@ -116,7 +116,7 @@ def _at_cobb() -> State:
     w, state = shipped_world(), _in("years", "bryony")
     while counter(state, w) != "cobb_back_door":
         state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
-    return state
+    return cobb_unmet(state)
 
 
 def test_the_freeze_lets_the_assessor_s_knock_write_his_first_meeting():

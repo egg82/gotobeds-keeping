@@ -46,6 +46,10 @@ class PickView(BaseModel):
     pick: str
     """What a `choose` command names as `pick`."""
     name: str
+    bottle: str | None
+    """For a pick that makes up an everyday bottle, its calling case id, for `GET /api/callings/{case_id}`: the page
+    opens the bottle over the counter and seals it with a `bottle` command, never a `choose` (which refuses it). None
+    for any other pick."""
 
 
 class OwingView(BaseModel):
@@ -117,9 +121,10 @@ class CounterView(BaseModel):
     """A remedy the shop owes one of `who` from a commission on the ledger, made or not yet; None when nothing is owed."""
     serve_hours: int
     """The hours a `serve` of this visit takes: an ordinary customer's remedy is made up on the spot (the page shows
-    "Takes 1 h" before the commit); 0 when serving is free, and for any beat that is not a diagnosis."""
+    "Takes 1 h" before the commit); for an ask visit with a bottle pick, the hours its `bottle` command takes; 0 when
+    serving is free, and for any other beat."""
     serve_refused: Literal["not_enough_hours", "slot_closed"] | None
-    """Why a `serve` of this visit would be refused for its hours now (the slot has fewer left, or is shut), so the page
+    """Why a `serve` (or a bottle pick's `bottle`) of this visit would be refused for its hours now (the slot has fewer left, or is shut), so the page
     stands its serve down beside letting the visitor go; None when the hours allow it or it takes none."""
     remedy_from: list[RemedyFromView]
     """For a diagnosis visit, where each of its case's remedies comes from, in the case's order, for the page to show
@@ -202,7 +207,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     shut = _sealed_until(state, world, visit)
     if asking is not None:
         ids = _promising(visit, asking.outcome or "")
-    picks = [PickView(pick=p.outcome, name=p.name) for p in visit.picks
+    picks = [PickView(pick=p.outcome, name=p.name, bottle=_bottles(visit, p.outcome)) for p in visit.picks
              if shut is None or not _night(visit.on_outcome.get(p.outcome))] if visit.kind == "ask" and asking is None else None
     trade = trade_view(state, world, visit) if visit.kind == "trade" else None
     kind: Literal["diagnosis", "trade", "ask"] = "diagnosis" if diagnosis else "ask" if visit.kind == "ask" else "trade"
@@ -211,7 +216,8 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
                        declinable=not guided and accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided and visit.due_in_days is not None,
-                       serve_hours=(hours := engine.serve_hours(world, visit.id) if diagnosis else 0),
+                       serve_hours=(hours := engine.serve_hours(world, visit.id) if diagnosis
+                                    else engine.SERVE_HOURS if visit.kind == "ask" and engine.bottle_pick(visit) else 0),
                        serve_refused=_serve_refused(state, world, hours), remedy_from=_remedy_from(state, world, visit),
                        blank_list=None,
                        owing=_owing(state, world, beat, (visit.villager,)))
@@ -231,6 +237,11 @@ def _remedy_from(state: engine.State, world: engine.World, visit: engine.Visit) 
         elif reply is not None and reply.hands_over is not None:
             out.append(RemedyFromView(remedy=remedy, kind="made", needs=inputs_for(state, world, reply.hands_over)))
     return out
+
+
+def _bottles(visit: engine.Visit, outcome: str) -> str | None:
+    reply = visit.on_outcome.get(outcome)
+    return None if reply is None else reply.bottles
 
 
 def _night(reply: engine.Reply | None) -> bool:
