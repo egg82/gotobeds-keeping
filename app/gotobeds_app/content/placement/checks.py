@@ -19,6 +19,7 @@ def check_placement(content: Content) -> Iterator[Problem]:
     if content.assessor is not None:
         placed += [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(content.assessor.stages)]
         placed += [("assessor.warning", content.assessor.warning)] if content.assessor.warning is not None else []
+        placed += [("assessor.call", content.assessor.call)] if content.assessor.call is not None else []
     placed += [("figure.at_step", content.figure.at_step)] if content.figure is not None else []
     placed += [(f"customers.pool[{i}].visit", c.visit) for i, c in enumerate(content.customers.pool)] if content.customers else []
     if content.endings is not None:

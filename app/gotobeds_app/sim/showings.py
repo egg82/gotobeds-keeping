@@ -1,13 +1,14 @@
 """What each showing at the counter reads (docs/decisions/counter.md, "A line plays once per showing"; "Lines carry the
 scene in full sentences, and every name is introduced"). A showing is a beat at the counter, from when it arrives until
 the counter moves to another. No line id is shown twice in one day, unless the scene carrying it is `repeatable`, and a
-villager's arrival lines play once in a game, whatever day it comes round to. A
+villager's arrival lines play once in a game, whatever day it comes round to, and so do an ordinary customer's ask and
+signs: a case family that comes back opens on its `again` line. A
 showing that is someone's first meeting opens on their arrival, with a line in their own voice, before the beat's own
 lines: never on the beat's ask alone."""
 
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import Slot, State, World, arriving, counter, met, request_lines
+from gotobeds_app.engine import Slot, State, World, arriving, counter, met, request_lines, scene_lines
 
 from .violation import ARRIVAL, LINE_TWICE, Violation
 
@@ -25,7 +26,7 @@ def lines_of(world: World, beat: str, state: State) -> tuple[tuple[str, ...], bo
     arrival = arriving(state, content, cast_of(world, beat))
     scene = content.scene_by_id.get(beat)
     if scene is not None:
-        return (*arrival, *scene.lines), scene.repeatable
+        return (*arrival, *scene_lines(state, world, scene.lines)), scene.repeatable
     visit = content.visit_by_id[beat]
     return (*arrival, *visit.opening, *request_lines(state, world, visit)), False
 
@@ -58,6 +59,21 @@ class Showings:
     """Line id to the beat that showed it, today."""
     arrived: dict[str, str] = field(default_factory=lambda: dict[str, str]())
     """Arrival line id to the beat that showed it, in the whole run."""
+    asked: dict[str, str] = field(default_factory=lambda: dict[str, str]())
+    """A customer's ask and signs line id to the beat that showed it, in the whole run."""
+
+    def returns(self, beat: str, ids: tuple[str, ...], world: World, day: int) -> list[Violation]:
+        """A violation for each ask or signs line of `beat`, a customer with a return line, that an earlier showing read,
+        and for a case family that has been asked before whose showing does not open on its return line."""
+        visit = world.content.visit_by_id.get(beat)
+        if visit is None or visit.again is None:
+            return []
+        found = [Violation(LINE_TWICE, f"day {day}: {line} shown by {beat} and again, after {self.asked[line]}")
+                 for line in visit.request[:2] if line in ids and line in self.asked]
+        if visit.request[0] in self.asked and visit.again not in ids:
+            found.append(Violation(LINE_TWICE, f"day {day}: {beat} came back without its return line {visit.again}"))
+        self.asked.update({line: beat for line in visit.request[:2] if line in ids})
+        return found
 
     def record(self, after: State, world: World) -> list[Violation]:
         """Note what `after` puts at the counter; a line already shown today by another showing, and a first meeting
@@ -79,4 +95,4 @@ class Showings:
                   for line in arrival if line in self.arrived and line not in self.shown]
         self.shown.update({line: beat for line in ids})
         self.arrived.update({line: beat for line in arrival})
-        return [*found, *arrivals(after, world, beat, ids)]
+        return [*found, *self.returns(beat, ids, world, after.day), *arrivals(after, world, beat, ids)]

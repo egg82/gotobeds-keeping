@@ -6,6 +6,8 @@ Format, in `assessor.json` (an optional content kind; without it nobody comes):
 assessor: {"visits_on": calendar event id, "stages": [stage, ...] (at least 1, `level` rising),
            "warning"?: scene id (the day before a visit at `warning_from` or higher; the scene's own `when` decides
            who warns), "warning_from"?: stage id (default the first stage),
+           "call"?: scene id (comes first on the afternoon a visit reaches a stage that no played morning carries, and
+           then the stage's scene),
            "signs": [sign, ...], "source"}
 stage:    {"id", "name": str (what a visit at this stage does, as the page says it after "Cobb"),
            "label": str (one or two plain words for it, where the page has no room for the name),
@@ -14,22 +16,19 @@ stage:    {"id", "name": str (what a visit at this stage does, as the page says 
            "book_away_days"?: int (Ebba's recipe book goes to the county for this many days),
            "seal_nights"?: int (the back room is sealed for this many nights, from the visit's own), "source"}
 sign:     {"id", "from": stage id (shown while he stands at that stage or higher), "line": line id,
-           "label": str (a few words for beside the chalk: display text only), "source"}
+           "label": str (a few words for beside the chalk: display text only),
+           "instead_of"?: line id (a scene says this sign's line in that line's place while the sign shows), "source"}
 ```
 
 Ids are unique per list (`duplicate_id`); a `level` not above the stage before is `bad_value`; a `warning_from` naming no
 stage is `unknown_id`. What the ids name is
 checked across kinds (`content/checks.py`). The numbers are placeholders under #64."""
 
-from dataclasses import dataclass, fields
+from dataclasses import dataclass
 from typing import Any
 
 from ..fields import Fault, at, count, faults_as, listed, obj, text, unique
 from .error import ContentFormatError, source
-
-
-TELLING = frozenset({"id", "name", "label", "level", "scene", "source"})
-"""The `Stage` fields that only say what the page shows or where the stage sits; every other field is an effect."""
 
 
 @dataclass(frozen=True)
@@ -48,11 +47,6 @@ class Stage:
     seal_nights: int = 0
     """Nights the back room is sealed from a visit at this stage, its own night first; 0: none."""
 
-    @property
-    def has_effect(self) -> bool:
-        """Whether a visit at this stage does anything beyond the telling: any field outside `TELLING` is an effect."""
-        return any(getattr(self, f.name) for f in fields(self) if f.name not in TELLING)
-
 
 @dataclass(frozen=True)
 class Sign:
@@ -63,6 +57,8 @@ class Sign:
     label: str
     """A few words, shown beside the church door's chalk; the line says it in full."""
     source: str
+    instead_of: str | None = None
+    """A line id: every scene says the sign's line where it would say that line while the sign shows."""
 
 
 @dataclass(frozen=True)
@@ -74,6 +70,8 @@ class Assessor:
     warning: str | None = None
     warning_from: int = 1
     """The lowest `level` whose visit Wat warns of: the `warning_from` stage's."""
+    call: str | None = None
+    """The scene that opens a visit played on its own afternoon, ahead of the stage's scene."""
 
 
 def _stage(data: Any, where: str) -> Stage:
@@ -85,14 +83,15 @@ def _stage(data: Any, where: str) -> Stage:
 
 
 def _sign(data: Any, where: str) -> Sign:
-    o = obj(data, where, ("id", "from", "line", "label", "source"))
+    o = obj(data, where, ("id", "from", "line", "label", "source"), ("instead_of",))
     return Sign(text(o["id"], at(where, "id")), text(o["from"], at(where, "from")), text(o["line"], at(where, "line")),
-                text(o["label"], at(where, "label")), source(o, where))
+                text(o["label"], at(where, "label")), source(o, where),
+                text(o["instead_of"], at(where, "instead_of")) if "instead_of" in o else None)
 
 
 @faults_as(ContentFormatError)
 def assessor_from_data(data: Any, where: str = "") -> Assessor:
-    o = obj(data, where, ("visits_on", "stages", "signs", "source"), ("warning", "warning_from"))
+    o = obj(data, where, ("visits_on", "stages", "signs", "source"), ("warning", "warning_from", "call"))
     sw, gw = at(where, "stages"), at(where, "signs")
     stages = tuple(_stage(s, f"{sw}[{i}]") for i, s in enumerate(listed(o["stages"], sw, 1)))
     signs = tuple(_sign(s, f"{gw}[{i}]") for i, s in enumerate(listed(o["signs"], gw)))
@@ -107,4 +106,5 @@ def assessor_from_data(data: Any, where: str = "") -> Assessor:
     level = next((s.level for s in stages if s.id == first), None)
     if level is None:
         raise Fault(fw, "unknown_id")
-    return Assessor(text(o["visits_on"], at(where, "visits_on")), stages, signs, source(o, where), warning, level)
+    call = text(o["call"], at(where, "call")) if "call" in o else None
+    return Assessor(text(o["visits_on"], at(where, "visits_on")), stages, signs, source(o, where), warning, level, call)

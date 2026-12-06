@@ -21,7 +21,7 @@ from dataclasses import replace
 
 from ..day import Slot
 from ..endings.after import beats_on
-from ..marsh.assessor import riders
+from ..marsh.assessor import own_scene, riders
 from ..marsh.figure import at_dawn
 from ..passing.beat_state import comes
 from ..passing.kept import Kept
@@ -39,8 +39,10 @@ def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
 
 
 def _own(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
-    """The placed beats, then the ordinary customers Chance brings to the slot (`customers.py`)."""
-    return placed(world, day, slot) + coming(world, state.seed, day, slot, holding(state, world))
+    """The placed beats, then the ordinary customers Chance brings to the slot (`customers.py`), then in the afternoon
+    the Assessor's scene of a day no played morning carries (`marsh/assessor.py`, `own_scene`)."""
+    own = own_scene(state, world, day) if slot is Slot.AFTERNOON else ()
+    return placed(world, day, slot) + coming(world, state.seed, day, slot, holding(state, world)) + own
 
 
 def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:

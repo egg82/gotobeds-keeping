@@ -40,10 +40,11 @@ def test_the_ninth_shutters_morning_carries_its_own_scene_and_two_customers_and_
     assert played[36].quiet and played[36].customers == {Slot.MORNING: 2}
 
 
-def test_his_news_waits_for_the_next_day_that_is_not_quiet_so_day_37_keeps_it() -> None:
-    state = day(37, workings=STUCK)
-    assert "cobb_seals" in slot_beats(state, WORLD, 37, Slot.MORNING)
+def test_his_seal_is_told_on_its_own_thursday_afternoon_and_never_rides_onto_the_ninth_shutters() -> None:
+    state = day(25, workings=STUCK)
+    assert "cobb_seals" in slot_beats(state, WORLD, 25, Slot.AFTERNOON)
     assert "cobb_seals" not in slot_beats(replace(state, day=36), WORLD, 36, Slot.MORNING)
+    assert "cobb_seals" not in slot_beats(replace(state, day=37), WORLD, 37, Slot.MORNING)
 
 
 def test_a_morning_slept_through_is_skipped_on_the_ninth_shutters_and_waits_for_the_next_slept_played_morning() -> None:

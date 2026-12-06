@@ -15,6 +15,10 @@ played day's count can be met.
   visit would otherwise leave with the served one.
 - `meets_not_winner` at `customers.pool[i].visit` for a visit whose `real_problem` outcomes are not exactly the outcomes
   of its case's winning answers, since a wrong serve's exit (`missed`) keys on `meets` as the solver's verdict.
+- `again_missing` at `customers.pool[i].visit` for a visit of a case family that more than one pool visit belongs to
+  (the same villager, the same first request line) with no `again` line, and `again_span` for one whose `again` line does
+  not point at the same pieces as its first request line: the asked span is the customer's own guess, a clue a return
+  keeps (`engine/counter/customers.py`, `family`).
 - `no_customers` at `days.played[i].customers` for a day whose season has no pool to draw from (or no pool at all);
   `too_many_customers` at `days.played[i].customers.<slot>` for more than the season's pool has villagers, less those the
   day's own beats bring (`engine/counter/customers.py`, `theirs`);
@@ -23,10 +27,11 @@ played day's count can be met.
 
 A pool visit counts as placed (`content/placement/checks.py`)."""
 
+from collections import Counter
 from collections.abc import Iterator, Mapping
 
 from ...engine import Calendar, Content, Customer, Customers, Visit, placed_day
-from ...engine.counter.customers import asks_wrong, theirs
+from ...engine.counter.customers import asks_wrong, family, theirs
 from ...minigames.diagnosis import Case, winners
 from ..problem import Problem
 
@@ -70,10 +75,30 @@ def _pool(content: Content, calendar: Calendar, pool: Customers, cases: Mapping[
         yield from _when(content, c, w)
 
 
+def _points(content: Content, line: str) -> set[tuple[str, str]]:
+    found = next((x for x in content.lines if x.id == line), None)
+    return {(p.kind, p.id) for s in (found.spans if found else ()) for p in s.points_at}
+
+
+def _returns(content: Content, pool: Customers) -> Iterator[Problem]:
+    sizes = Counter(family(content, c.visit) for c in pool.pool if c.visit in content.visit_by_id)
+    for i, c in enumerate(pool.pool):
+        visit = content.visit_by_id.get(c.visit)
+        if visit is None or not visit.request:
+            continue
+        w = f"customers.pool[{i}].visit"
+        if visit.again is None:
+            if sizes[family(content, c.visit)] > 1:
+                yield Problem(w, "again_missing")
+        elif _points(content, visit.again) != _points(content, visit.request[0]):
+            yield Problem(w, "again_span")
+
+
 def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
     pool = content.customers
     if pool is not None:
         yield from _pool(content, calendar, pool, cases)
+        yield from _returns(content, pool)
     for i, d in enumerate(content.days.played):
         if not d.customers:
             continue
