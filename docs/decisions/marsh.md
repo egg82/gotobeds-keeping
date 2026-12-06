@@ -71,8 +71,9 @@ next. Rings a visit hangs were worked before the save began and stick nothing. E
 will stick the next chalk, counting this week's workings and releasings so far, so the Assessor's ladder is seen coming
 (design ruling on #89, 2026-12-01).
 
-**The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a word,
-moved or still, and the day strip and the door's label say the newest: "Water mark: moved", or "Water mark: still 2
+**The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a chalk stroke
+drawn in code at the reading's height (a still week repeats the height before it; no art, no words on the door), and the
+day strip and the door's label say the newest in words: "Water mark: moved", or "Water mark: still 2
 Saturdays" counting the run up (never "still 0"). A working's preview says what the door will read on Saturday in four
 strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door will read still on
 Saturday", "... moved on Saturday all the same", "... still on Saturday all the same", "... moved on Saturday"). The window
