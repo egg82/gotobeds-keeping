@@ -19,6 +19,7 @@ from .story.pace import pace_failures, step_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import measure
+from .sweep.shard import parse, use
 from .branches.pool import Forked
 from gotobeds_app.engine import World
 
@@ -151,13 +152,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="run only the player policies' reach readout, seeds 1..N each (the nightly runs it on its own)")
     parser.add_argument("--endings", action="store_true",
                         help="run only the scenes that wait on an ending, each steered to it (the nightly runs it on its own)")
+    parser.add_argument("--shard", default="1/1", metavar="I/N",
+                        help="check the invariants of shard I of N of the runs (every run is still played): the N jobs together check each once")
     parser.add_argument("--jobs", type=int, default=1,
                         help="processes the seeded, branch, floor and reach runs are played across (CI passes its runner's cores)")
     args = parser.parse_args(argv)
+    use(parse(args.shard))
     logs.setup()
     library = load_content()
     failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs) if args.reach else \
         endings(library, args.jobs) if args.endings else simulate(library, args.seeds, args.days, args.jobs)
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
-              floor=args.floor, reach=args.reach, endings=args.endings, violations=len(failures))
+              shard=args.shard, floor=args.floor, reach=args.reach, endings=args.endings, violations=len(failures))
     return 1 if failures else 0

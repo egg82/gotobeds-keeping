@@ -211,7 +211,7 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "policy=aims_one aim=nine_nights ending=the_shop target=- measured=0.0" in out  # the shop's target stays null
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
     assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 customers=5.0 band=10-14 runs=1 hours_model=12.5 hours_measured=0.0 unpriced_kinds=0" in out
-    assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out
+    assert "event=sim.done seeds=1 shard=1/1 floor=false reach=true endings=false violations=0" in out
 
 
 def _merged_morning(world: World) -> tuple[State, int, set[str]] | None:
