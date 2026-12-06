@@ -349,9 +349,20 @@ narration; the places are what goes on the thread and keep `MAX_PLACES` like any
 ring never names an everyday threading, and the result it records is its reply's key
 (`app/gotobeds_app/content/threadings.py`, `check_knots`).
 
+Every daylight knot is tied on an open thread with two loose ends, so a place at an end has one neighbour and a holder or
+rooter there acts one way only; the keeping keeps the closed ring, and its wrap-around neighbour is what the night
+teaches (design ruling on #713, from the third cold playtest: the keeping read as "a solved puzzle on a darker board").
+It is a topology flag on the one cord rule, not a second rule: `Case.open`, set from `everyday`, read by `read_cord`
+through `neighbours`, and a knot's rings are the same up to reversal only, since an open thread cannot be turned
+(`app/gotobeds_app/minigames/ring/rules.py`, `solver.py`). Unthreading reads the cord left on the wall and stays closed.
+No daylight knot is placed on a day from the day a visit asks for a threaded keeping through its `due_in_days`
+(`app/gotobeds_app/content/placement/checks.py`, `knot_in_keeping_window`), so the keeping's first solo play is never the
+day of a knot. The open thread is the knot's own teaching: the guided First puts the name at an end, where one holder
+beside it is enough, and the rooter's work comes in the later knots.
+
 Four knots ship, in teaching order, each an afternoon ask on a day already played that writes no customers in the
-afternoon: Susan's sprain thread, asked through Wilf after the ice (the guided First, the day after the walk plus 15,
-day 22), Wilf's wart thread from the lode (a second charm that frees, day 120), Hob's sprain thread at haysel (the lead
+afternoon: Susan's sprain thread, asked through Wilf after the ice (the guided First, the day after the walk plus 13,
+day 20, two days before Gran's keeping is asked), Wilf's wart thread from the lode (a second charm that frees, day 120), Hob's sprain thread at haysel (the lead
 shot, day 150: no played day falls in late June, and the almanac's July still has the hay on the washes) and Agnes's
 first wart, only once `agnes_walks_home` was seen (all of them combined, day 185). Wilf and Hob are counter regulars, so
 the day that brings one draws its morning from a pool without him; days 120 and 150 write two morning customers, not
@@ -370,8 +381,8 @@ calling-back sense: that is checked in review, by a word list a writer reads, ne
 
 The knot is told from the keeping by its vessel too (design ruling on #697). It is drawn as a thread lying on the counter
 seen from above, so nothing pulls it down: thin, each stretch between places bowing slightly outward, away from the ring's
-middle, by an amount fixed per case and stretch (never random per draw), so the whole reads as one slack loop and not a
-diamond. It is in the asker's own thread colour only where the case's own charm is the asker's thread (`thread` on the
+middle, by an amount fixed per case and stretch (never random per draw), so the whole reads as one slack thread and not a
+diamond. It is not closed: its two ends hang loose past the first and last places. It is in the asker's own thread colour only where the case's own charm is the asker's thread (`thread` on the
 case, `#rrggbb`; Wilf's stocking wool, and not Hob's, whose dairy cloth is the page's default colour), otherwise the page's
 own. A charm sits in a tied knot on it with its icon hanging from the knot, never in a round medallion. The keeping's
 closed white circle and the amber held glow are the night keeping's alone, so a knot draws no amber stretches. The places
