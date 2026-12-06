@@ -357,7 +357,7 @@ recipes a player on no patron's route can have made by the ask's day, those know
 inputs the herb bed, a calendar event or an ungated trade visit offers (`app/gotobeds_app/content/forgettings/afford.py`, checked at
 load). The chestnut bottle never counts, since its horse chestnuts come only as a patron's terms. A case short of
 recipes is a content defect, refused unless held in `afford_held.json` with the issue that fixes it, a list that may
-only shrink and fails on a held case now in reach. Tom's is held under #303: his cheapest burn takes three memories and
+only shrink and fails on a held case now in reach. Tom's is held under #599: his cheapest burn takes three memories and
 only the sleep tea and the fog syrup are offered by day 176 (the angelica draught comes on day 185, inside his ten
 days). The simulator counts the same recipes (`recipes_offered`). For an outcome they cannot pay for (a lost wish, one
 herb dearer), its branch run also takes Wat's horse chestnuts on his last visit before the ask and makes the chestnut
