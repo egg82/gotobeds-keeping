@@ -19,7 +19,7 @@ def _said(before: engine.State, after: engine.State, command: engine.Command,
           world: engine.World) -> tuple[list[LineView], str | None]:
     """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
     the visit or of a `hand_over`, or of each remedy set aside that a `next` saw taken (`handed`), or of the diagnosis whose promised work a `thread`, `unthread`, `call_back` or `burn`
-    did; a `bottle` says its pick's lines then its reply's, meeting what the reply meets; a `serve` that leaves
+    did; a `daylight` says its pick's lines then its reply's, meeting what the reply meets; a `serve` that leaves
     the visit owed says its `promised` lines, meeting nothing yet; a `make` stopped by a kept input says its
     unchanged line (meeting nothing); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
     answer to what was asked, meeting nothing; any other says nothing."""
@@ -27,9 +27,9 @@ def _said(before: engine.State, after: engine.State, command: engine.Command,
         entry = next(o for o in before.ledger if o.visit == command.visit)
         reply = next(v for v in world.content.visits if v.id == command.visit).on_outcome[entry.outcome or ""]
         return [line_view(world.content, reply.line, after)], reply.meets
-    if isinstance(command, engine.Bottle):
+    if isinstance(command, engine.Daylight):
         visit = next(v for v in world.content.visits if v.id == command.visit)
-        pick = engine.bottle_pick(visit)
+        pick = engine.daylight_pick(visit)
         assert pick is not None
         reply = visit.on_outcome[pick.outcome]
         return [line_view(world.content, ln, after) for ln in (*pick.lines, reply.line)], reply.meets

@@ -12,6 +12,7 @@ from ..minigames import forget, ring
 from ..minigames.diagnosis import Case
 from .calendar import load_calendar
 from .callings import BottleCalling, callings_from_data, check_callings
+from .daylight import check_daylight
 from .cases import cases_from_data
 from .ceilings import check_ceilings
 from .checks import Problem, check_content
@@ -28,7 +29,8 @@ from .unthread_checks import check_unthreadings
 from .unthreadings import Unthreading, unthreadings_from_data
 from .terms.readers import check_term_readers
 from .offers.second_chance import check_second_chances
-from .when_checks import check_echoes, check_saltcote, check_whens
+from .saltcote.checks import check_saltcote
+from .when_checks import check_echoes, check_whens
 
 DATA = Path(__file__).with_name("data")
 IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelves.json"), "endings": Path("story", "endings.json"),
@@ -108,7 +110,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_tied_released(content, threadings, unthreadings)
                 + check_book(content, cal)
-                + check_callings(content, callings) + check_forgettings(content, forgettings)
+                + check_callings(content, callings) + check_daylight(content, {"bottle": callings}) + check_forgettings(content, forgettings)
                 + check_affordable(content, cal, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)

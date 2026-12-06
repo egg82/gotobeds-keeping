@@ -37,7 +37,7 @@ for (const r of [herAsking, yours]) {
 // primary offer, never a `choose`, and letting the visitor go stays, quiet; its job is priced at the serve hour.
 {
   const errand = { ...visit, beat: 'wilf_bottle', declinable: false, serve_hours: 1,
-    picks: [{ pick: 'wilf_step_made', name: 'Make up the charm', bottle: 'wilf_step' }] };
+    picks: [{ pick: 'wilf_step_made', name: 'Make up the charm', daylight: { kind: 'bottle', case: 'wilf_step' } }] };
   const opened: string[] = [];
   assert.deepEqual(lookOffer(errand, () => opened.push('bottle'))?.label, 'Make up the charm');
   assert.deepEqual(choiceSpecs(errand).map((s) => [s.command.kind, s.quiet]), [['next', true]]);

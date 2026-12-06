@@ -89,12 +89,12 @@
    {
     "pick": "bryony_asked",
     "name": "Let her finish",
-    "bottle": null
+    "daylight": null
    },
    {
     "pick": "you_asked",
     "name": "Ask for it yourself",
-    "bottle": null
+    "daylight": null
    }
   ],
   "guides_make": null,
@@ -476,7 +476,12 @@
     "stuck": false
    }
   ],
-  "weeks_stuck": 0
+  "weeks_stuck": 0,
+  "crowd": [
+   "waiting",
+   "waiting",
+   "waiting"
+  ]
  },
  "figures": [],
  "assessor": {

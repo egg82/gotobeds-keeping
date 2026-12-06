@@ -2595,12 +2595,24 @@
           "weeks_stuck": {
             "type": "integer",
             "title": "Weeks Stuck"
+          },
+          "crowd": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "waiting",
+                "passing"
+              ]
+            },
+            "type": "array",
+            "title": "Crowd"
           }
         },
         "type": "object",
         "required": [
           "readings",
-          "weeks_stuck"
+          "weeks_stuck",
+          "crowd"
         ],
         "title": "ChalkView",
         "description": "The church door, seen through the shop window."
@@ -3211,6 +3223,25 @@
         ],
         "title": "DayView",
         "description": "One day of the calendar, as a wait shows the days it passes."
+      },
+      "DaylightView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "case": {
+            "type": "string",
+            "title": "Case"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "case"
+        ],
+        "title": "DaylightView",
+        "description": "A daylight form a pick performs."
       },
       "DiagnosisScreen": {
         "properties": {
@@ -5438,23 +5469,22 @@
             "type": "string",
             "title": "Name"
           },
-          "bottle": {
+          "daylight": {
             "anyOf": [
               {
-                "type": "string"
+                "$ref": "#/components/schemas/DaylightView"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Bottle"
+            ]
           }
         },
         "type": "object",
         "required": [
           "pick",
           "name",
-          "bottle"
+          "daylight"
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."

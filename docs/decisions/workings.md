@@ -286,12 +286,29 @@ slice; the knot, the untying and the herb-burning forms follow once it has been 
 session ruling on #594, approved by the owner on the condition that it is done well).
 
 An everyday bottle is a witch bottle case marked `everyday` in `app/gotobeds_app/content/data/callings.json`, played through the same rules and
-solver, with no new system. It is a pick of an ask visit whose reply `bottles` the case; that pick is sealed at the
-counter by the `bottle` command, never chosen (`app/gotobeds_app/engine/counter/bottle.py`). It is served as an ordinary
+solver, with no new system. It is a pick of an ask visit whose reply's `daylight` form is a `bottle` of the case; that pick is sealed at the
+counter by the `daylight` command, never chosen (`app/gotobeds_app/engine/counter/daylight.py`). It is served as an ordinary
 customer's remedy is, on the spot, in the morning or afternoon, for the flat serve hour (`SERVE_HOURS`). It costs no
 years and no night, hangs no ring, opens no commission, records no asker and so ties nobody. The visit concludes on the
 reply as a serve does. Letting the visitor go is a plain `next`: an ask that only makes up a bottle is a customer's
 errand, not an offer, so it has no decline and needs no echo (`Visit.is_offer`).
+
+Every daylight form shares one counter command and one reply field: `Daylight(visit, plan)` and the reply's `daylight`,
+`{kind, case}` (design ruling on #660). The kind is a field, so the bottle was moved onto it first and the knot and the
+smoking follow as data: a reply naming the kind and a case, plus the kind's entry in `FORMS`
+(`app/gotobeds_app/engine/counter/daylight.py`), with no new command, reply field or refusal. A stored log from before
+holds the bottle as `bottle`, which `from_wire` still reads as the same command. What every kind must meet is
+checked once (`app/gotobeds_app/content/daylight/checks.py`):
+
+- A daylight form works on a harm, never on a person, an animal or a thing: every subject its case's goal reaches has
+  `kind: "harm"` (a bottle subject's `kind`, which is `thing` unless the case says; the ill luck on a dairy is a harm, the
+  dairy cat an animal).
+- A form displaces an ordinary customer (design ruling on #660). It still spends its serve hour, so a slot that places
+  one carries no more customers and forms together than the busiest slot of any played day writes (`customers`, 3 in
+  `days.json`), and the day lowers its `customers` count to make room. The six bottle days place theirs on afternoons
+  where no customers are written, 1 against 3, so the rule holds for them as they stand. The reason: the counter never
+  grows, and the playtest found a crowded counter rote. The design session accepted this form of the rule (customers
+  plus forms in a slot no more than the busiest slot any played day has).
 
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the
@@ -302,7 +319,7 @@ Each result line leaves the effect open, and no customer line uses "call", "the 
 calling-back sense: that is checked in review, by a word list a writer reads, never by a gate on prose.
 
 The content check holds the data: an everyday case has no `reach` item and no subject in the fen, no `ring`, is made up
-only by a reply's `bottles` on an ask visit, never owed by a reply's `calls`, and records its reply's key
+only by a reply's `bottle` daylight form, never owed by a reply's `calls`, and records its reply's key
 (`app/gotobeds_app/content/callings/checks.py`). The sundew and the fen's waters stay with the calling back, so Wat's
 First on day 150 still brings in the fen as its new idea: its guide now calls it the first bottle for the water and
 names the two things that differ, the waterline and the price.
@@ -315,7 +332,7 @@ beats on days already played, placed where the customer draw keeps its count. No
 costs nothing, and each later case teaches its own new idea.
 
 - **Rejected:** reusing `call_back` at the counter. Every reader of it (the night listing, the price rules, the
-  simulator's harmful and back-room work) treats it as night work, so an everyday bottle is its own command.
+  simulator's harmful and back-room work) treats it as night work, so an everyday form is its own command, `daylight`.
 - **Rejected:** owing the bottle on the ledger and handing it over through set-aside. Nothing is promised and nobody is
   tied, so nothing waits: the customer stands at the counter while it is made, as an ordinary customer does.
 - **Rejected:** keying later bottles on the First made, as Moss keys on Wat's. A calling back's First pays years and

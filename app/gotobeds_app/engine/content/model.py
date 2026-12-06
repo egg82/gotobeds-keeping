@@ -75,6 +75,14 @@ class Line:
 
 
 @dataclass(frozen=True)
+class DaylightForm:
+    """A daylight form a reply performs at the counter: its `kind` keys the rules (`counter/daylight.py`, `FORMS`) and
+    `case` is the case of that kind it plays."""
+    kind: str
+    case: str
+
+
+@dataclass(frozen=True)
 class Reply:
     """What serving a diagnosis remedy with this `outcome` id means: `meets` is `"real_problem"`, `"request"` or
     `"neither"`; `line` is what the villager says."""
@@ -93,9 +101,10 @@ class Reply:
     """The calling case this outcome owes a calling back of, sealed at night (`back_room/call.py`), or None."""
     forgets: str | None = None
     """The forgetting case this outcome owes, burnt at the hearth at night (`back_room/forgetting.py`), or None."""
-    bottles: str | None = None
-    """The everyday bottle this ask pick makes up at the counter there and then (`counter/bottle.py`), a calling case
-    marked `everyday`, or None. It owes nothing and is no night's work: the pick is sealed, never chosen."""
+    daylight: DaylightForm | None = None
+    """The daylight form this ask pick performs at the counter there and then (`counter/daylight.py`), or None. For a
+    bottle, the case is a calling case marked `everyday`. It owes nothing and is no night's work: the pick is performed,
+    never chosen."""
     stays_until: int | None = None
     """The last day a lapsed commission for this reply's `calls` can still be called back, from the night listing, as
     the guided First (`back_room/call.py`); None: a lapse ends it. Set only beside `calls`."""
@@ -156,8 +165,15 @@ class Pick:
 
 
 @dataclass(frozen=True)
+class News:
+    """One candidate for a diagnosis visit's village news: the line, said when `when` holds (None: always)."""
+    line: str
+    when: When | None = None
+
+
+@dataclass(frozen=True)
 class Visit:
-    """Someone at the counter. Kind `"diagnosis"` uses `case`, `request`, `on_outcome`, `guided`, `due_in_days`; kind
+    """Someone at the counter. Kind `"diagnosis"` uses `case`, `request`, `news`, `on_outcome`, `guided`, `due_in_days`; kind
     `"trade"` uses `offers` and `wants`; kind `"ask"` uses `picks`, `on_outcome` and `due_in_days`. Fields of the other
     kinds are empty."""
     id: str
@@ -203,6 +219,9 @@ class Visit:
     visits only."""
     aftermath: str | None = None
     """As `Scene.aftermath`: the line a slot which played the visit closes on, in place of a vignette."""
+    news: tuple[News, ...] = ()
+    """The village news said after `request`, as an ordered list of candidates: the first whose `when` holds is said, so
+    the last has none and the visit always has news. Empty for a visit with none (`counter/news.py`, `request_lines`)."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
@@ -216,10 +235,10 @@ class Visit:
 
     @property
     def lines(self) -> tuple[str, ...]:
-        """Every line id the visit can say: opening, request, each pick's lines, then each reply's line, promised line
-        and terms' lines in data order."""
+        """Every line id the visit can say: opening, request, each news candidate, each pick's lines, then each reply's
+        line, promised line and terms' lines in data order."""
         replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms)))
-        return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
+        return (*self.opening, *self.request, *(n.line for n in self.news), *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
 
 
 @dataclass(frozen=True)
