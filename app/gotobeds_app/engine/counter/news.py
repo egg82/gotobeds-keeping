@@ -1,25 +1,34 @@
 """What a diagnosis visit says at the counter after its opening: the request lines, then one news line.
 
-The news is chosen from the visit's candidates in order. A candidate with a `when` is said at most once a save: it is
+The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) come before the visit's list. A candidate with a `when` is said at most once a save: it is
 taken while its `when` holds and no visit has said it, and the visit then keeps it (written to `State.said` when the
 visit comes to the counter, `with_news_said`, as `said.py` records). The last candidate has no `when` and repeats freely.
 No chance is involved."""
 
-from ..content import Visit
+from ..content import News, Visit
 from ..passing.beat_state import holds
-from ..standing.years_line import keyed, note_shown
 from ..state import State
 from ..world import World
 from .order import counter
 from .said import note_said, said_at, was_said
 
 
+def candidates(world: World, visit: Visit) -> tuple[News, ...]:
+    """The news a visit may say, in order: its villager's own candidates, then the visit's list; none for a visit with no
+    news of its own."""
+    if not visit.news:
+        return ()
+    speaker = next((v for v in world.content.villagers if v.id == visit.villager), None)
+    return visit.news if speaker is None else (*speaker.news, *visit.news)
+
+
 def news_line(state: State, world: World, visit: Visit) -> str | None:
     """The visit's news now, or None for a visit with no news."""
+    options = candidates(world, visit)
     kept = said_at(state, visit.id)
-    if kept is not None and any(n.line == kept for n in visit.news):
+    if kept is not None and any(n.line == kept for n in options):
         return kept
-    return next((n.line for n in visit.news if n.when is None or (not was_said(state, n.line) and holds(state, world, n.when))), None)
+    return next((n.line for n in options if n.when is None or (not was_said(state, n.line) and holds(state, world, n.when))), None)
 
 
 def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
@@ -33,8 +42,5 @@ def with_news_said(state: State, world: World) -> State:
     visit = world.content.visit_by_id.get(counter(state, world) or "")
     if visit is None or not visit.news:
         return state
-    chosen = next((n for n in visit.news if n.line == news_line(state, world, visit)), None)
-    if chosen is None or chosen.when is None:
-        return state
-    kept = note_said(state, visit.id, chosen.line)
-    return note_shown(kept, chosen.line) if keyed(chosen.when) and kept is not state else kept
+    chosen = next((n for n in candidates(world, visit) if n.line == news_line(state, world, visit)), None)
+    return state if chosen is None or chosen.when is None else note_said(state, visit.id, chosen.line)
