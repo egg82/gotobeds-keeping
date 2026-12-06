@@ -8,7 +8,7 @@ Every sprite, prop and portrait comes from the owned packs (Time Fantasy first);
 In-game text uses the pixel font Pixelify Keeping, frames are pixel-square, and keepings are drawn as charm rings on pegs.
 Pixelify Keeping is Pixelify Sans 1.000 with one glyph redrawn: upstream's B has one counter and reads as G, and no
 upstream release fixes it, so the bundled derivative draws B with two (#220; the change is noted at the top of its OFL
-text). Ebba's hand is the same face slanted. Neither font ships an italic, and a slant is synthesized only where it
+text). Ebba's hand is the same face slanted, except in the grimoire, where it is set in Atkinson Hyperlegible (already bundled for the Plain font) so her lines and the player's read as two hands at a glance, checked in a browser by `app/client/render/fit/hands.mjs`; under the Plain font the slant and the violet carry it. Neither font ships an italic, and a slant is synthesized only where it
 means something: Ebba's hand, and the calendar's rumours. Narration (the shop's own lines, which carry no name) reads apart from speech by its dim ink and a thin rule
 in that ink at its left with the text indented off it, in both fonts, in the talk slip and the diagnosis request alike
 (design session, on #548); the opening's page is all narration, with no speech to set it apart from, and keeps its own
