@@ -10,7 +10,7 @@ from .news.checks import check_speaker_news
 from .problem import Problem
 from .riding.checks import check_riding
 from .when_checks import conditions
-from .placement.checks import check_placement
+from .placement.checks import check_placement, check_quiet_thursday
 from .customers.checks import check_customers
 from .exits.checks import check_exits
 from .days_passed.checks import check_days_passed, fragments
@@ -108,7 +108,7 @@ def _aftermaths(content: Content) -> list[tuple[str, str]]:
 def _speech(content: Content) -> Iterator[Problem]:
     by_id = {x.id: x for x in content.lines}
     heard: set[str] = set()
-    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *(n.line for n in v.news))} | {n.line for v in content.villagers for n in v.news}
+    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *((v.again,) if v.again else ()), *(n.line for n in v.news))} | {n.line for v in content.villagers for n in v.news}
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
@@ -214,14 +214,12 @@ def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
     if not any(e.id == law.visits_on for e in calendar.events):
         yield Problem("assessor.visits_on", "unknown_id")
     scenes, stages, lines = {s.id for s in content.scenes}, {s.id for s in law.stages}, {x.id for x in content.lines}
-    yield from (Problem(f"assessor.stages[{i}].scene", "unknown_id") for i, s in enumerate(law.stages) if s.scene not in scenes)
-    if law.warning is not None and law.warning not in scenes:
-        yield Problem("assessor.warning", "unknown_id")
+    named = [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(law.stages)]
+    yield from (Problem(where, "unknown_id") for where, scene in [*named, ("assessor.warning", law.warning), ("assessor.call", law.call)]
+                if scene is not None and scene not in scenes)
     for i, sign in enumerate(law.signs):
-        if sign.start not in stages:
-            yield Problem(f"assessor.signs[{i}].from", "unknown_id")
-        if sign.line not in lines:
-            yield Problem(f"assessor.signs[{i}].line", "unknown_id")
+        refs = (("from", sign.start, stages), ("line", sign.line, lines), ("instead_of", sign.instead_of, lines))
+        yield from (Problem(f"assessor.signs[{i}].{k}", "unknown_id") for k, v, known in refs if v is not None and v not in known)
 
 
 def _figure(content: Content) -> Iterator[Problem]:
@@ -295,6 +293,6 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
     Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals, the days-passed fragments); empty
     means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(content, cases), *check_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
+            *_recipes(content), *_cases(content, cases), *check_placement(content), *check_quiet_thursday(content, calendar), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
             *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content))

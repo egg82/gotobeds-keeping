@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 210,
+  "commands": 215,
   "day": 150,
   "month": 7,
   "day_of_month": 1,
@@ -47,17 +47,17 @@
     "count": 1
    },
    {
-    "id": "horse_chestnut",
-    "kind": "ingredient",
-    "name": "Horse chestnuts",
-    "icon": "chestnut",
-    "count": 2
-   },
-   {
     "id": "sage",
     "kind": "ingredient",
     "name": "Sage",
     "icon": "sage",
+    "count": 1
+   },
+   {
+    "id": "sundew",
+    "kind": "ingredient",
+    "name": "Sundew",
+    "icon": "sundew",
     "count": 1
    }
   ],
@@ -505,17 +505,25 @@
   "closing": null,
   "offered_wait": null,
   "end_lands": {
-   "slot": "morning",
+   "slot": "afternoon",
    "day": {
-    "day": 162,
+    "day": 158,
     "month": 7,
-    "day_of_month": 13,
-    "weekday": "monday",
+    "day_of_month": 9,
+    "weekday": "thursday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Cobb"
+    ],
     "moon": "waning_crescent",
-    "events": [],
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
     "closed": [],
     "season": "green",
     "weather": "fog"
@@ -675,7 +683,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 210,
+  "after": 215,
   "said": [
    {
     "line": {

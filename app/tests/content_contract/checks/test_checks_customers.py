@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 
 from gotobeds_app.engine import ContentFormatError, Slot, wanted
-from tests.content_contract.build import Data, content, data, line, listing, put
+from tests.content_contract.build import Data, content, data, line, listing, put, span
 
 
 def pooled() -> Data:
@@ -150,3 +150,48 @@ def test_an_entry_waiting_on_a_beat_no_day_places_is_not_placed() -> None:
     d = pooled()
     d["customers"]["pool"][0]["when"] = {"beat": "bo_cough", "is": ["seen"]}
     assert ("customers.pool[0].when", "not_placed", ()) in listing(d)
+
+
+def sized() -> Data:
+    """`pooled()` with a second, larger size of Bo's cough that opens on the same ask, and a return line for each."""
+    d = pooled()
+    first = d["visits"][-1]
+    d["lines"] += [line("bo_asked", "bo", None, spans=[span("This cough, and "), span("tea", ("condition", "c_tired"))]),
+                   line("bo_back", "bo", None, spans=[span("It's back, and I'd like "), span("tea", ("condition", "c_tired"))])]
+    d["lines"] = [x for x in d["lines"] if x["id"] != "bo_ask"]
+    first["request"] = ["bo_asked"]
+    first["again"] = "bo_back"
+    second = {**first, "id": "bo_cough_big", "again": "bo_back"}
+    d["visits"].append(second)
+    d["customers"]["pool"].append({"visit": "bo_cough_big", "source": "draft"})
+    d["days"]["played"][1]["morning"] = []
+    return d
+
+
+def test_a_family_of_two_sizes_each_with_a_return_that_points_where_the_ask_does_is_sound() -> None:
+    d = sized()
+    assert listing(d) == []
+    assert content(d).visit_by_id["bo_cough"].again == "bo_back"
+
+
+def test_a_size_of_a_family_with_no_return_line_is_again_missing() -> None:
+    d = sized()
+    del d["visits"][-1]["again"]
+    assert ("customers.pool[1].visit", "again_missing", ()) in listing(d)
+
+
+def test_a_return_that_points_at_another_condition_than_the_ask_is_again_span() -> None:
+    d = sized()
+    d["lines"][-1] = line("bo_back", "bo", None, spans=[span("It's back, and I'd like "), span("cordial", ("condition", "c_low"))])
+    assert ("customers.pool[0].visit", "again_span", ()) in listing(d)
+
+
+def test_a_recur_gap_parses_and_must_be_a_positive_count() -> None:
+    d = pooled()
+    d["customers"]["recur_gap"] = 28
+    pool = content(d).customers
+    assert pool is not None and pool.recur_gap == 28
+    d["customers"]["recur_gap"] = 0
+    with pytest.raises(ContentFormatError) as raised:
+        content(d)
+    assert (raised.value.where, raised.value.reason) == ("customers.recur_gap", "bad_value")

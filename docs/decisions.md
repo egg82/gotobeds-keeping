@@ -24,7 +24,7 @@ whose heading is not in that file.
 - [Every played day is worth playing](decisions/days.md): a day is played only when something important or fun fills it;
   any other day passes as one line.
 - [A quiet day is one whose own scene wants the morning to itself](decisions/days.md): a played day marked `quiet` has no
-  riding scene and no Assessor's news; his waits for the next day that is not quiet.
+  riding scene; the Assessor's stages are told on their own Thursday, so none rides onto it.
 - [The game is deterministic; chance decides flavour only](decisions/days.md): a save is its seed plus its commands, and
   chance picks who comes and what they say, never whether something can be done.
 - [A slot with nothing more in it closes on a vignette, and the odd one is off](decisions/days.md): when a slot is done
@@ -107,6 +107,10 @@ whose heading is not in that file.
   name written sticks Saturday's chalk reading.
 - [The Assessor reads the chalk](decisions/marsh.md): Cobb's stage rises with each stuck reading and falls with each
   moving one.
+- [The no-tea sign and Cobb's cup](decisions/marsh.md): on a day the no-tea sign shows, his scenes open on the sign's line,
+  not the cup offered and declined.
+- [A stage's day is played](decisions/marsh.md): a day on which Cobb's visit reaches a stage is never folded into passed days; a skip or
+  wait stops there and his scene plays that afternoon, with the cup first on a day nobody played.
 - [A regular's sign points at one patron's work, and only once the shop has done it](decisions/marsh.md): a regular's
   sign of the magic keys on the working it points at, so a save without that working never sees it.
 - [Cobb counts the Saltcote children](decisions/marsh.md): April's count of the Saltcote children reads forty-one if
@@ -195,3 +199,5 @@ whose heading is not in that file.
   memories are shown as numbers with at most a short label.
 - [Paper has one elevation](decisions/presentation.md): every raised paper surface casts the same shadow, and nothing
   else casts one.
+- [Captions draw above the cord](decisions/presentation.md): on a ring's own screen each caption plate is opaque, above the
+  cord and its stretches.

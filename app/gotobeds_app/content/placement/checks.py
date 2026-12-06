@@ -4,7 +4,7 @@ ordinary customers' pool (the reasons: `content/__init__.py`), and a played day'
 from collections import Counter
 from collections.abc import Iterator
 
-from ...engine import Content
+from ...engine import Calendar, Content
 from ..problem import Problem
 
 
@@ -19,6 +19,7 @@ def check_placement(content: Content) -> Iterator[Problem]:
     if content.assessor is not None:
         placed += [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(content.assessor.stages)]
         placed += [("assessor.warning", content.assessor.warning)] if content.assessor.warning is not None else []
+        placed += [("assessor.call", content.assessor.call)] if content.assessor.call is not None else []
     placed += [("figure.at_step", content.figure.at_step)] if content.figure is not None else []
     placed += [(f"customers.pool[{i}].visit", c.visit) for i, c in enumerate(content.customers.pool)] if content.customers else []
     if content.endings is not None:
@@ -37,3 +38,11 @@ def check_placement(content: Content) -> Iterator[Problem]:
             yield Problem(f"days.played[{i}]", "missing_skip_line")
         if not d.ends_arc and d.skip_line is not None:
             yield Problem(f"days.played[{i}].skip_line", "skip_line_without_ends_arc")
+
+
+def check_quiet_thursday(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    """No quiet day is a Thursday, the day the Assessor's stage is told (docs/decisions/days.md, "A quiet day is one
+    whose own scene wants the morning to itself")."""
+    for i, d in enumerate(content.days.played):
+        if d.quiet and calendar.facts(d.day).weekday == "thursday":
+            yield Problem(f"days.played[{i}].quiet", "quiet_on_thursday")
