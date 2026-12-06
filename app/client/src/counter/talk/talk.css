@@ -53,10 +53,10 @@
 /* A price asked from the wall: the counter's card, then its choices, stacked under the note's lines. */
 .note .terms-ask { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--iu) * 2px) calc(var(--iu) * 4px); margin-top: .3em; }
 .note .terms-ask .terms-card { flex: 1 1 14em; }
-/* On a phone the band is short: the talk keeps its own row, and a price that outgrows it lies over the counter top
-   until it is answered. */
+/* On a phone the band is short: the talk keeps its own row, and a price that outgrows it scrolls the band, since the
+   player may act around it (the controls under it stay clear and live). */
 [data-layout="tall"] .talk { min-height: auto; }
-.band-top:has(.terms-ask) { position: relative; z-index: 4; }
+[data-layout="tall"] .band-top:has(.terms-ask) { overflow-y: auto; }
 .note .terms-asks { flex: 1 1 14em; display: grid; gap: calc(var(--iu) * 2px); }
 .note .terms-asks .obj { min-height: 0; justify-content: flex-start; text-align: left; font-size: .9em; }
 

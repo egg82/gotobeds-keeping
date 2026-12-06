@@ -3,6 +3,7 @@ it, becomes a `TermView` whose kind says which row of the card it fills and whos
 import pytest
 
 from gotobeds_app import engine
+from gotobeds_app.api.counter_views import counter_view, ledger_view
 from gotobeds_app.api.views.terms import term_view
 from gotobeds_app.services import shipped
 
@@ -33,3 +34,25 @@ def test_every_price_choice_offers_nothing_as_its_last_row() -> None:
     for visit in WORLD.content.visits:
         for outcome, reply in visit.on_outcome.items():
             assert not reply.terms or reply.terms[-1].kind == "nothing", f"{visit.id}:{outcome}"
+
+
+@pytest.mark.parametrize("pick", ["bryony_asked", "you_asked"])
+def test_both_of_bryonys_picks_ask_the_same_card_at_the_counter(pick: str) -> None:
+    state = _at_keep_gran()
+    asked = engine.apply(state, engine.Choose("bryony_keep_gran", pick), WORLD)
+    view = counter_view(asked, WORLD)
+    assert view is not None and view.beat == "bryony_keep_gran" and view.terms is not None
+    assert [(t.kind, [h.id for h in t.brings]) for t in view.terms] == [("rarity", ["sundew"]), ("nothing", [])]
+    assert all(e.terms == [] for e in ledger_view(asked, WORLD)), "asked at the counter, not from the wall"
+
+
+_KEPT: list[engine.State] = []
+
+
+def _at_keep_gran() -> engine.State:
+    if not _KEPT:
+        state = engine.new_game(1, WORLD)
+        while engine.counter(state, WORLD) != "bryony_keep_gran":
+            state = engine.apply(state, engine.EndSlot(), WORLD)
+        _KEPT.append(state)
+    return _KEPT[0]
