@@ -4,7 +4,7 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.engine import ContentFormatError, Slot
+from gotobeds_app.engine import ContentFormatError, Slot, wanted
 from tests.content_contract.build import Data, content, data, line, listing, put
 
 
@@ -26,6 +26,17 @@ def test_a_plain_pool_visit_placed_by_the_pool_alone_is_sound_and_parses_to_its_
     c = content(d)
     assert c.customers is not None and c.customers.visits == {"bo_cough"} and c.customers.of(None)[0].seasons is None
     assert dict(c.days.played[1].customers) == {Slot.MORNING: 1} and dict(c.days.played[0].customers) == {}
+
+
+def test_a_story_day_from_the_set_day_brings_fewer_customers_and_other_days_the_written_count() -> None:
+    d = pooled()
+    d["customers"]["story_days"] = {"from_day": 5, "customers": {"morning": 1}}
+    d["days"]["played"] += [{"day": n, "morning": b, "afternoon": [], "night": [], "customers": {"morning": 2}, "source": "design"}
+                            for n, b in ((4, ["bo_cough"]), (5, []), (6, ["bo_cough"]))]
+    c = content(d)
+    got = {p.day: wanted(c, p, Slot.MORNING) for p in c.days.played if p.day > 2}
+    assert got == {4: 2, 5: 2, 6: 1}
+    assert c.customers is not None and c.customers.story_days is not None and c.customers.story_days.from_day == 5
 
 
 @pytest.mark.parametrize(("field", "value"), [
