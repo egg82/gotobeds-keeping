@@ -63,7 +63,7 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
              gender to say a pronoun for (`standing/you.py`)
   piece:    {"kind": "feature" | "condition" | "remedy", "id"}     an id in the visit's diagnosis case
 visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" | "left" | "declined" | "traded" | "missed": line id}
-            (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: as a scene's, ...}
+            (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: and "heavy"?: as a scene's, ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "news"?: [{"line": line id, "when"?: when}, ...] (at least 1; said after the request: the first whose
                       "when" holds, so the last carries none; `counter/news.py`),
@@ -131,7 +131,9 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       "decline": the label of the note's turn-down button} (a want put on the ledger as the scene is
                       seen: its note while the event's goods are to come, once they have, under that while the recipe
                       can be made now, while a slot refuses making, or while only the hours refuse it, and the end-of-slot sheet's line),
-             "aftermath"?: line id in the shop's voice (a done slot that played the scene closes on it, no vignette drawn)}
+             "aftermath"?: line id in the shop's voice (a done slot that played the scene closes on it, no vignette drawn),
+             "heavy"?: bool (default false; a heavy beat's slot closes on its `aftermath`, else a warm line, and the next
+                      slot of the day on a warm line)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "kept": villager id | null (who the ring keeps, whose face it shows; null for someone with no portrait or a thing), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}

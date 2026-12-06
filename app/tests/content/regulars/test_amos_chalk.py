@@ -12,7 +12,7 @@ CHALK = "amos_chalk_moved"
 
 def amos_news(seed: int, player: str = "diligent") -> tuple[list[tuple[int, str, str, bool]], tuple[tuple[str, str, int], ...]]:
     """(day, visit, news line, mark moving after two Saturdays chalked) for each Amos customer visit that comes to the counter in a diligent run, and
-    what the run left in `State.said`."""
+    what Amos's visits left in `State.said`."""
     run = play(LIB, seed, player, 40, checked=False)
     state, seen = engine.new_game(seed, WORLD), list[tuple[int, str, str, bool]]()
     for command in run.log:
@@ -23,7 +23,7 @@ def amos_news(seed: int, player: str = "diligent") -> tuple[list[tuple[int, str,
                       and engine.hold_band(state, WORLD, "chalked") in ("two", "many"))
             seen.append((state.day, visit.id, engine.request_lines(state, WORLD, visit)[-1], moving))
         state = engine.apply(state, command, WORLD)
-    return seen, state.said
+    return seen, tuple(w for w in state.said if w[0].startswith("amos_"))
 
 
 def test_the_chalk_line_is_said_once_to_the_first_visit_after_two_chalked_Saturdays_that_finds_the_mark_moving() -> None:

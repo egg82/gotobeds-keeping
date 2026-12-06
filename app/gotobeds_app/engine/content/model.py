@@ -219,6 +219,8 @@ class Visit:
     visits only."""
     aftermath: str | None = None
     """As `Scene.aftermath`: the line a slot which played the visit closes on, in place of a vignette."""
+    heavy: bool = False
+    """As `Scene.heavy`."""
     news: tuple[News, ...] = ()
     """The village news said after `request`, as an ordered list of candidates: the first whose `when` holds is said, so
     the last has none and the visit always has news. Empty for a visit with none (`counter/news.py`, `request_lines`)."""
