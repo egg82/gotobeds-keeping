@@ -136,3 +136,27 @@ def refused_for_hours(state: State, world: World, recipe: Recipe) -> HoursRefusa
     except Refused:
         return None
     return "slot_closed" if reason == "slot_closed" else "not_enough_hours"
+
+
+StandDown = Literal["slot_closed", "not_enough_hours", "not_in_stock"]
+
+
+def stood_down(state: State, world: World, recipe: Recipe) -> StandDown | None:
+    """The code `Make(recipe)` is refused with now when only the hours or the stock stand in the way: every check before
+    the hours passes. The hours are checked first, so a make short of both gives the hours' code. None when it is
+    accepted or refused otherwise (not known, the night, the book away, an ending fixed)."""
+    if frozen(state):
+        return None
+    try:
+        make(state, world, Make(recipe.id))
+    except Refused as refused:
+        reason = refused.reason
+    else:
+        return None
+    return "slot_closed" if reason == "slot_closed" else "not_enough_hours" if reason == "not_enough_hours" \
+        else "not_in_stock" if reason == "not_in_stock" else None
+
+
+def short_of(state: State, inputs: tuple[tuple[str, int], ...]) -> tuple[tuple[str, int], ...]:
+    """Each of `inputs` the shop holds fewer of than it takes, with how many more it needs, in their order."""
+    return tuple((x, n - state.held(x)) for x, n in inputs if state.held(x) < n)

@@ -1,5 +1,6 @@
 """The diagnosis minigame's case as the engine's `Diagnosis`: the only place the two meet."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 
 from ..engine import Refused
@@ -21,3 +22,6 @@ class CaseDiagnosis:
         if result.kind == "fizzled":
             raise Refused("fizzled")
         return self.case.remedy(result.remedy).outcome
+
+    def outcomes(self) -> Mapping[str, str]:
+        return {r.id: r.outcome for r in self.case.remedies}
