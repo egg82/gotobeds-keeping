@@ -2801,5 +2801,13 @@
   {"id": "amos_knew_leaf", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "That's mine. A mark for every Saturday it stuck. That winter it stuck 17 Saturdays running. I've not had a run like it since the Saltcote winter."},
   {"id": "amos_knew_chair", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When he has gone across to the church, you turn Ebba's chair to face the wall."},
   {"id": "nine_ebba_apron", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba hangs her wet apron on the hook beside the blue one."},
-  {"id": "allright_apron", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You fill the jars in her blue apron, and before the day is out it has linctus down the front."}
+  {"id": "allright_apron", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You fill the jars in her blue apron, and before the day is out it has linctus down the front."},
+  {"id": "hob_news_byre", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Cows are in for the winter. They stand in the byre and look at me as if I'd done it."},
+  {"id": "hob_news_ice_trough", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Ice on the trough again. I broke it with the pail, and the cows let me go first."},
+  {"id": "ivy_news_dug_run", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "I've dug the run over. The hens follow the fork about as if I were handing out cake."},
+  {"id": "josiah_news_frost_road", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Frost on the Coldhythe road, friend. The horse went the whole way on tiptoe."},
+  {"id": "tom_news_reed_off", "speaker": "tom", "mood": "neutral", "source": "draft", "text": "Reed's off the beds. Best of it to Abner. The rest is stacked by the staithe."},
+  {"id": "ivy_news_hen_laid", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The brown hen's laid, snow and all. First since Martinmas. Lettice said she must have asked, and they all laughed at the Bells."},
+  {"id": "wilf_news_maud_pie", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Maud Thew gave me pie over the fence. She said it wants more pepper. She always says that."},
+  {"id": "ivy_news_grey_year", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "A year yesterday. I've put the grey on. People keep looking at my sleeves."}
 ]

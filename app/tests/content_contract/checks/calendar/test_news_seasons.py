@@ -1,9 +1,13 @@
 """The season rule on a villager's own news: from the first season their lines name to the last, each has at least two
 `ordinary` lines, and the `marsh` ones never outnumber them."""
+import json
+import shutil
+from pathlib import Path
 from typing import Any
 
 import pytest
 
+from gotobeds_app.content.load import DATA, ContentCheckError, load_content
 from gotobeds_app.content.news.by_season import check_news_seasons
 from gotobeds_app.engine.calendar_parse import calendar_from_data
 from gotobeds_app.services import shipped
@@ -53,15 +57,18 @@ def test_a_line_naming_no_season_counts_toward_none() -> None:
     assert problems(line("ordinary", "cold"), free, free) == [("villagers[1].news.cold", "too_few_ordinary")]
 
 
-@pytest.mark.xfail(strict=True, reason="four speaker-seasons still need an ordinary line: Hob winter, Ivy thaw, Josiah winter, Tom thaw")
 def test_the_shipped_news_keeps_the_season_rules() -> None:
     lib = shipped()
     assert list(check_news_seasons(lib.content, lib.calendar)) == []
 
 
-def test_the_shipped_news_breaks_the_rule_only_where_it_is_known_to() -> None:
-    lib = shipped()
-    named = {(lib.content.villagers[int(p.where.split("[")[1].split("]")[0])].id, p.where.rsplit(".", 1)[1], p.reason)
-             for p in check_news_seasons(lib.content, lib.calendar)}
-    assert named == {("hob", "winter", "too_few_ordinary"), ("ivy", "thaw", "too_few_ordinary"),
-                     ("josiah", "winter", "too_few_ordinary"), ("tom", "thaw", "too_few_ordinary")}
+def test_the_loader_refuses_shipped_news_with_a_season_short_of_ordinary_lines(tmp_path: Path) -> None:
+    shutil.copytree(DATA, tmp_path / "data")
+    path = tmp_path / "data" / "villagers.json"
+    villagers = json.loads(path.read_text())
+    hob = next(v for v in villagers if v["id"] == "hob")
+    hob["news"] = [n for n in hob["news"] if n["line"] != "hob_news_byre"]
+    path.write_text(json.dumps(villagers))
+    with pytest.raises(ContentCheckError) as raised:
+        load_content(tmp_path / "data")
+    assert [(p.where.split(".")[-1], p.reason) for p in raised.value.problems if "news." in p.where] == [("winter", "too_few_ordinary")]
