@@ -1264,6 +1264,8 @@ export interface components {
             memory: string | null;
             /** Effect */
             effect: string | null;
+            /** Icon */
+            icon: string | null;
             /** Kind */
             kind: string;
             /** Catches From */

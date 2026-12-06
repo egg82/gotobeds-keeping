@@ -21,7 +21,7 @@ def table_of(case: Case) -> dict[str, Any]:
     t = forget_table_of(case)
     return {
         "id": t.id, "everyday": t.smoke, "burn": list(t.burn), "spare": list(t.spare), "wish": t.wish, "guide": [], "done": "",
-        "herbs": [{"id": h.id, "short": h.short, "memory": h.memory, "effect": h.effect, "kind": h.kind, "catches_from": h.catches_from,
+        "herbs": [{"id": h.id, "short": h.short, "memory": h.memory, "effect": h.effect, "icon": h.icon, "kind": h.kind, "catches_from": h.catches_from,
                    "passes_to": h.passes_to, "rule": h.rule, "x": h.x, "y": h.y} for h in t.herbs],
         "height": t.height,
         "ties": [{"id": i, "herbs": [a, b]} for i, a, b in t.ties],

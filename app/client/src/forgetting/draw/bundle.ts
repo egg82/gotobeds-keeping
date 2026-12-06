@@ -93,7 +93,7 @@ function herb(doc: Document, ui: Ui, h: ForgettingView['herbs'][number]): HTMLEl
   const lit = plan.light === h.id && reading.burnt.includes(h.id);
   const burns = reading.burnt.includes(h.id);
   const frame = lit ? 'lit' : burns ? 'char' : plan.wet === h.id ? 'wet' : '';
-  const pad = el(doc, 'span', `fg-pad ${frame}`, sprite(doc, 'icons', ICON[h.kind] ?? 'reed_herb', 'fg-icon', 'var(--iu)'));
+  const pad = el(doc, 'span', `fg-pad ${frame}`, sprite(doc, 'icons', h.icon ?? ICON[h.kind] ?? 'reed_herb', 'fg-icon', 'var(--iu)'));
   if (lit) pad.append(el(doc, 'span', 'sprite fg-fire'));
   const caption = captionOf(ui.table, plan, reading, h.id);
   const tools = [tool(doc, ui, { kind: 'light', herb: h.id }, plan.light === h.id, 'Light', h.short)];

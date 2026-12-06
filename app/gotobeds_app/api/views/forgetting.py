@@ -22,6 +22,8 @@ class HerbView(BaseModel):
     """What it holds, as it reads inside a sentence; None for moss that holds nothing and for every herb of a smoke."""
     effect: str | None
     """For a smoke's herb, what its smoke does, as it reads after "smoke"; None otherwise."""
+    icon: str | None
+    """The icon it is drawn with; None for its kind's."""
     kind: str
     """"reed" (burns, and passes fire along every tie), "myrtle" (burns one way) or "moss" (never burns)."""
     catches_from: str | None
@@ -94,7 +96,7 @@ def get_forgetting(case_id: str, account: Account, svc: Svc) -> ForgettingView:
     return ForgettingView(
         id=table.id, everyday=table.smoke, burn=list(table.burn), spare=list(table.spare), wish=table.wish, done=table.done,
         height=table.height,
-        herbs=[HerbView(id=h.id, short=h.short, memory=h.memory, effect=h.effect, kind=h.kind, catches_from=h.catches_from,
+        herbs=[HerbView(id=h.id, short=h.short, memory=h.memory, effect=h.effect, icon=h.icon, kind=h.kind, catches_from=h.catches_from,
                         passes_to=h.passes_to, rule=h.rule, x=h.x, y=h.y) for h in table.herbs],
         ties=[TieView(id=i, herbs=[a, b]) for i, a, b in table.ties],
         guide=[BurnStepView(act=s.act, herb=s.herb, tie=s.tie, lights=[PieceView(kind=k, id=i) for k, i in s.lights],

@@ -24,12 +24,13 @@ class Herb:
     `short` is its label on the bundle ("Door"); `memory` what it holds, as it reads inside a sentence ("barring the
     door"), set on every herb that can burn in a forgetting, since each one burnt costs the worker a memory of their own;
     `effect` what its smoke does, as it reads after "smoke" ("sweetens the air"), set instead of `memory` on every herb that
-    can burn in a smoke (`Case.smoke`); `rule` is its one shown line; `at` where its card sits on the hearth (`layout.py`: `x` a percentage of the bundle's width, `y`
+    can burn in a smoke (`Case.smoke`); `icon` the id of the icon sheet's picture it is drawn with, None for its kind's; `rule` is its one shown line; `at` where its card sits on the hearth (`layout.py`: `x` a percentage of the bundle's width, `y`
     in em from its top)."""
     id: str
     short: str
     memory: str | None
     effect: str | None
+    icon: str | None
     kind: Kind
     catches_from: str | None
     passes_to: str | None

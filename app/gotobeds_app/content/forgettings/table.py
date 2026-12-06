@@ -14,6 +14,7 @@ class ForgetHerb:
     short: str
     memory: str | None
     effect: str | None
+    icon: str | None
     kind: str
     """"reed", "myrtle" or "moss"."""
     catches_from: str | None
@@ -69,7 +70,7 @@ def _step(step: forget.Step) -> ForgetStep:
 
 def forget_table_of(case: forget.Case) -> ForgetTable:
     guide = case.guide
-    return ForgetTable(case.id, case.smoke, tuple(ForgetHerb(h.id, h.short, h.memory, h.effect, h.kind, h.catches_from, h.passes_to, h.rule, *h.at)
+    return ForgetTable(case.id, case.smoke, tuple(ForgetHerb(h.id, h.short, h.memory, h.effect, h.icon, h.kind, h.catches_from, h.passes_to, h.rule, *h.at)
                                       for h in case.herbs),
                        tuple((t.id, *t.herbs) for t in case.ties), case.burn, case.spare, case.wish,
                        () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done, case.height)

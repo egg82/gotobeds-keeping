@@ -7,6 +7,7 @@ level.
                "at": {"x": number, "y": number},    # where its card sits (`layout.py`)
                "memory": str,                       # a forgetting's herb: what the herb holds
                "effect": str,                       # a smoke's herb: what its smoke does
+               "icon": str,                         # optional: the icon it is drawn with, else its kind's
                "catches_from": herb id,             # required for myrtle, refused otherwise
                "passes_to": herb id}, ...],         # optional, myrtle only
  "ties":     [{"id": str, "herbs": [herb id, herb id]}, ...],
@@ -60,7 +61,7 @@ def _spot(data: Any, w: str) -> tuple[float, float]:
 
 
 def _herb(row: Any, w: str, ids: list[str]) -> Herb:
-    r = obj(row, w, ("id", "short", "kind", "rule", "at"), ("memory", "effect", "catches_from", "passes_to"))
+    r = obj(row, w, ("id", "short", "kind", "rule", "at"), ("memory", "effect", "icon", "catches_from", "passes_to"))
     kind = _kind(choice(r["kind"], w + ".kind", KINDS))
     if kind != "moss" and "memory" not in r and "effect" not in r:
         raise CaseFormatError(w + ".memory", "not_a_memory")
@@ -78,10 +79,11 @@ def _herb(row: Any, w: str, ids: list[str]) -> Herb:
         raise CaseFormatError(w + ".catches_from", "missing_field")
     memory = text(r["memory"], w + ".memory") if "memory" in r else None
     effect = text(r["effect"], w + ".effect") if "effect" in r else None
+    icon = text(r["icon"], w + ".icon") if "icon" in r else None
     short = text(r["short"], w + ".short")
     if len(short) > layout.SHORT_MOST:
         raise CaseFormatError(w + ".short", "too_long")
-    return Herb(text(r["id"], w + ".id"), short, memory, effect, kind, ends["catches_from"],
+    return Herb(text(r["id"], w + ".id"), short, memory, effect, icon, kind, ends["catches_from"],
                 ends["passes_to"], text(r["rule"], w + ".rule"), _spot(r["at"], w + ".at"))
 
 

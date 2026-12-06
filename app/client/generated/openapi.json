@@ -4165,6 +4165,17 @@
             ],
             "title": "Effect"
           },
+          "icon": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Icon"
+          },
           "kind": {
             "type": "string",
             "title": "Kind"
@@ -4210,6 +4221,7 @@
           "short",
           "memory",
           "effect",
+          "icon",
           "kind",
           "catches_from",
           "passes_to",
