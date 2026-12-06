@@ -11,6 +11,7 @@ import type { Job } from '../state';
 import { goalOf, priceOf, statusOf } from '../words';
 import { drawBundle } from './bundle';
 import { control, type Ui } from './control';
+import { revealOnOpen } from '../../backroom/rules';
 import { traceRules } from '../../telemetry';
 
 function pips(doc: Document, total: number, on: number): HTMLElement {
@@ -24,7 +25,7 @@ function rulesBox(doc: Document, ui: Ui): HTMLElement {
   const seen = new Set<string>();
   const rules = ui.table.herbs.filter((h) => !seen.has(h.rule) && seen.add(h.rule))
     .map((h) => el(doc, 'li', '', el(doc, 'b', '', h.short), el(doc, 'span', '', h.rule)));
-  return traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules)));
+  return revealOnOpen(traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules))));
 }
 
 function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () => void): HTMLElement {
