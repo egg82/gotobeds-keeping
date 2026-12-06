@@ -37,7 +37,7 @@
             {"line": "hob_news_vestry_mark", "when": {"calendar": "michaelmas", "within": [1, 30]}, "tag": "thread"},
             {"line": "hob_news_milk_jug", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "bryony_keep_gran", "is": ["gran_kept"]}], "tag": "ordinary"},
             {"line": "hob_news_cheeses", "when": {"season": "today", "is": ["harvest"]}, "tag": "ordinary"},
-            {"line": "hob_news_heifer_bought", "when": {"season": "today", "is": ["winter"]}, "tag": "thread"},
+            {"line": "hob_news_heifer_bought", "when": [{"season": "today", "is": ["winter"]}, {"calendar": "candlemas", "within": [2, 30]}], "tag": "thread"},
             {"line": "hob_news_heifer_gate", "when": {"season": "today", "is": ["thaw"]}, "tag": "ordinary"},
             {"line": "hob_news_calves", "when": {"season": "today", "is": ["thaw"]}, "tag": "ordinary"},
             {"line": "hob_news_pats", "when": {"season": "today", "is": ["green"]}, "tag": "ordinary"},
