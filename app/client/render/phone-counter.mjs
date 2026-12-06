@@ -146,17 +146,17 @@ async function markTold(browser, size, plant) {
     const shown = (e) => e !== null && e.offsetParent !== null && e.getClientRects().length > 0;
     const water = document.querySelector('.plaque .water');
     const door = document.querySelector('.win .church-door');
-    return { water: shown(water) ? water.textContent : null, marks: shown(door) ? [...door.querySelectorAll('.mark')].map((m) => m.textContent) : null,
+    return { water: shown(water) ? water.textContent : null, strokes: shown(door) ? door.querySelectorAll('.stroke').length : null, label: door === null ? null : door.getAttribute('aria-label'),
       crowd: [...document.querySelectorAll('.win .crowd')].filter(shown).map((c) => c.classList.contains('waiting') ? 'waiting' : 'passing') };
   });
   await page.close();
   const week = state.chalk.weeks_stuck === 0 ? 'moved' : `still ${state.chalk.weeks_stuck} ${state.chalk.weeks_stuck === 1 ? 'Saturday' : 'Saturdays'}`;
-  const readings = state.chalk.readings.map((r) => (r.stuck ? 'still' : 'moved'));
   const out = [];
   if (size[0] < DESKTOP[0]) {
     if (got.water === null || !got.water.startsWith(`Water mark: ${week}`)) out.push('the day strip does not say how the week reads');
   } else {
-    if (got.marks === null || got.marks.join() !== readings.join()) out.push('the church door does not show the readings');
+    if (got.strokes !== state.chalk.readings.length) out.push('the church door does not draw a stroke per reading');
+    if (got.label !== `Water mark: ${week}`) out.push('the church door does not say how the week reads');
     if (got.crowd.join() !== state.chalk.crowd.join()) out.push('the window does not show who is at the door');
   }
   return out;

@@ -1,6 +1,7 @@
 // The church door across the way, seen at the window's edge: the sexton's last readings of the water, chalked one under
-// another as moved or still, the newest at the foot. The server decides whether each stuck; the page only writes it. No
-// owned sprite is a church door, so the door is the planks tile with the words set in the pixel font.
+// another as a chalk stroke at the reading's height, the newest at the foot. The server decides whether each stuck; the
+// page only draws it, and the words stay in the label. No owned sprite is a church door, so the door is the planks tile
+// with code-drawn strokes, as the cords are.
 import type { ChalkView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
@@ -23,9 +24,13 @@ export function waterText(chalk: ChalkView, nextVisit: string | null = null): st
   return `${chalkLabel(chalk)}${nextVisit === null ? '' : ` · ${nextVisit}`}`;
 }
 
-/** The door's chalk, a word a week, oldest first. */
-export function doorMarks(chalk: ChalkView): string[] {
-  return chalk.readings.map((r) => (r.stuck ? 'still' : 'moved'));
+/** Where each of the door's readings sits in its row, 0 at the foot to 1 at the top, oldest first: the readings' inches
+ * spread over the span of these four, so a still reading repeats the height before it and a door that never moved sits mid-row. */
+export function strokeHeights(chalk: ChalkView): number[] {
+  const inches = chalk.readings.map((r) => r.inches);
+  const low = Math.min(...inches);
+  const span = Math.max(...inches) - low;
+  return inches.map((n) => (span === 0 ? 0.5 : (n - low) / span));
 }
 
 /** The villagers at the door, one per entry the server names, in the order it names them: `waiting` ones face the door,
@@ -43,7 +48,13 @@ const CROWD_FIGURES = 5;
 
 export function drawDoor(doc: Document, chalk: ChalkView): HTMLElement {
   const door = el(doc, 'span', 'church-door');
-  for (const mark of doorMarks(chalk)) door.append(el(doc, 'span', 'mark', mark));
+  for (const height of strokeHeights(chalk)) {
+    const row = el(doc, 'span', 'row');
+    const stroke = el(doc, 'span', 'stroke');
+    stroke.style.setProperty('--h', height.toFixed(2));
+    row.append(stroke);
+    door.append(row);
+  }
   door.setAttribute('role', 'img');
   door.setAttribute('aria-label', chalkLabel(chalk));
   return door;

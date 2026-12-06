@@ -39,8 +39,8 @@
 .view .fall.rain { color: var(--g6); }
 
 /* The church door through the window's lower right pane (room/chalk.ts), placed in window units so it stays inside the
-   pane at any scale: the planks tile, darkened, with the water mark's last readings chalked one under another in the
-   pixel font, so a stuck run reads as one number repeated. */
+   pane at any scale: the planks tile, darkened, with the water mark's last readings chalked one under another as strokes,
+   each at its reading's height within its row (--h, 0 to 1), so a stuck run reads as one height repeated. */
 .view .church-door {
   position: absolute; right: calc(1.25px * var(--wu)); bottom: calc(2.2px * var(--wu)); z-index: 2;
   width: calc(2.5px * var(--wu)); height: calc(3.5px * var(--wu)); box-sizing: border-box;
@@ -49,9 +49,10 @@
   background: var(--art-planks) 0 0 / calc(32px * var(--vk)) calc(16px * var(--vk)) repeat; image-rendering: pixelated;
 }
 .church-door::before { content: ""; position: absolute; inset: 0; background: rgb(17 23 21 / .6); }
-.church-door .mark {
-  position: relative; font-family: var(--pixel); font-size: calc(.68px * var(--wu)); line-height: 1; color: var(--g8);
-  opacity: .92; white-space: nowrap;
+.church-door .row { position: relative; width: 80%; height: calc(.5px * var(--wu)); }
+.church-door .stroke {
+  position: absolute; left: 0; right: 0; bottom: calc(var(--h) * .35px * var(--wu)); height: calc(.14px * var(--wu));
+  background: var(--g8); opacity: .92;
 }
 
 /* The Saturday crowd (room/chalk.ts): the villagers at the church door, across the street, in window units like the door, their
