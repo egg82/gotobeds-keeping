@@ -64,7 +64,7 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
   assert.deepEqual(open([...fits, null]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null, walked: false }, 'too many places');
   assert.deepEqual(open(['not_a_charm', ...fits.slice(1)]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null, walked: false });
   assert.deepEqual(open([charm, charm, ...fits.slice(2)]).state.keep(), { screen: 'threading', visit: 'v_kit', ring: empty, picked: null, walked: false }, 'one charm twice');
-  const full = table.charms.slice(0, table.places).map((c) => c.id);
+  const full = ['tooth', 'bit', 'feather', 'grass'];
   const unguided = open(full);
   const server = serve({ status: 200, body: { state: {}, said: [], passed: [], meets: [], place: {} } });
   tap(unguided.layer, '[data-key="commit"]');

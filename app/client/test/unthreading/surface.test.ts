@@ -23,7 +23,7 @@ function hand(plan: Plan, guided: boolean): Hand {
 // The slip names the morning slept through in the ruling's words, and who comes back later.
 const [slip] = backRoomFrom(night).releases;
 assert.deepEqual(slip, {
-  kind: 'release', visit: 'v_pat', release: 'first', guided: true, title: 'R', who: 'Pat', due: 'By Wednesday 4 February',
+  kind: 'release', ring: 'r', visit: 'v_pat', release: 'first', guided: true, title: 'R', who: 'Pat', due: 'By Wednesday 4 February',
   price: ['Takes the night', "You'll sleep through tomorrow morning"], later: 'Reg comes back in the afternoon.', workable: true,
   oneTap: false,
 });
@@ -43,8 +43,12 @@ assert.ok(allows(taken, { kind: 'commit' }) && !allows(taken, { kind: 'undo' }) 
 // Unguided: any charm comes off until the hours are spent or the reading settles; Undo needs something taken.
 const free = hand([], false);
 assert.ok(allows(free, { kind: 'take', charm: 'thread' }) && !allows(free, { kind: 'undo' }) && !allows(free, { kind: 'commit' }));
-const spent = hand(['thread'], false);
-assert.ok(!allows(spent, { kind: 'take', charm: 'lead' }) && allows(spent, { kind: 'undo' }) && allows(spent, { kind: 'commit' }));
+const spent = hand(['lead'], false);
+assert.ok(!allows(spent, { kind: 'take', charm: 'thread' }) && allows(spent, { kind: 'undo' }) && allows(spent, { kind: 'commit' }));
+// A plan that does not release is greyed, not left to shake: Unthread it waits for the reading to say so.
+const spoils = hand(['thread'], false);
+assert.ok(allows(spoils, { kind: 'undo' }) && !allows(spoils, { kind: 'commit' }), 'a plan that spoils the keeping');
+assert.ok(allows({ ...spoils, plan: ['lead'], reading: readingOf(table, ['lead']) }, { kind: 'commit' }));
 assert.ok(!allows({ ...free, locked: true }, { kind: 'take', charm: 'lead' }));
 
 // The words: captions read the closed-up cord, the subjects stand against the goal, the status says what unthreading does.

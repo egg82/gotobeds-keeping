@@ -10,7 +10,8 @@ import type { Job as ForgetJob } from '../forgetting/state';
 import type { Job as ReleaseJob } from '../unthreading/state';
 import { laterText } from '../unthreading/words';
 
-/** Renewing a slack ring, as its frame offers it: one tap sends `renew`, with no threading to play. */
+/** Renewing a slack ring, as its frame offers it: the tap opens the ring's screen, whose "Tie it again" sends `renew`, with no
+ * threading to play. */
 export interface RenewFacts {
   ring: string;
   title: string;
@@ -20,6 +21,8 @@ export interface RenewFacts {
   /** What renewing it costs, shown on the control before it is tapped: the night's hours and the years. */
   price: Part[];
   workable: boolean;
+  /** Why `renew` would be refused now, the server's code; null while workable. */
+  refused: string | null;
 }
 
 export interface RingFacts {
@@ -90,7 +93,16 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     price: priced([takesFigure(renewal.hours), costFigure(renewal.years), markText(renewal.sticks_mark, false),
       yearsAfterParts(costs), lastYearsText(costs)]),
     workable: renewal.workable,
+    refused: renewal.refused,
   };
+}
+
+/** The line under a greyed Renew, keyed on the server's refusal code; none for a code with no line. */
+export function renewWhy(refused: string | null): string | null {
+  if (refused === 'not_night') return 'Rings are tied again at night.';
+  if (refused === 'not_enough_hours') return 'Not enough of the night is left to tie it again.';
+  if (refused === 'slot_closed') return 'Nothing more can be done tonight.';
+  return null;
 }
 
 /** What the wall says of a ring: its slack days, its due day, or, for a calling back, that it has no due date. */
@@ -143,6 +155,8 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
 /** A commission's owed releasing, as its slip offers it and the releasing surface names it. */
 export interface ReleaseFacts extends ReleaseJob {
   kind: 'release';
+  /** The wall ring it releases from, whose screen a one-tap releasing opens. */
+  ring: string;
   workable: boolean;
   /** It has one winning charm set and no guided First, so its slip unthreads it in one tap, with no surface. */
   oneTap: boolean;
@@ -153,6 +167,7 @@ export interface ReleaseFacts extends ReleaseJob {
 export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView): ReleaseFacts {
   return {
     kind: 'release',
+    ring: work.ring,
     visit: work.visit,
     release: work.release,
     guided: costs.mornings_slept === 0,

@@ -1,6 +1,6 @@
 // A releasing in the back room, from the releasing fixture's night (unthreading/fixtures/capture.py): the guided First's
 // slip on the table opens its surface; a releasing the API lists as `one_tap` has no slip, and one tap in the choices
-// row unthreads it, with the slip's price and note, and no surface opens.
+// row opens its ring's screen, with the slip's price and note, and no releasing surface opens.
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { backRoomFrom, type ReleaseFacts } from '../../src/backroom/facts';
@@ -32,7 +32,7 @@ function room(view: StateView, sel: string): { opened: string[]; now: ReleaseFac
 {
   const work = night.release_work.map((w) => ({ ...w, one_tap: true }));
   const { opened, now, hit, drawn } = room({ ...night, release_work: work }, '.unthread-now');
-  assert.deepEqual([opened, now.map((w) => w.visit)], [[], ['v_pat']], 'one tap unthreads it: no surface opens');
+  assert.deepEqual([opened, now.map((w) => w.visit)], [[], ['v_pat']], 'one tap opens its ring: no releasing surface opens');
   assert.equal(hit.dataset['action'], 'unthread_now');
   assert.equal(hit.closest<FakeElement>('[data-region="choices"]')?.dataset['region'], 'choices');
   assert.match(hit.text, /^Unthread R/, 'the control says what the tap does');

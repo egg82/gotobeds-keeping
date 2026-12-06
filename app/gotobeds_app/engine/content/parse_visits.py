@@ -54,8 +54,9 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
 
 
 def _daylight(data: Any, where: str) -> DaylightForm:
-    o = obj(data, where, ("kind", "case"))
-    return DaylightForm(text(o["kind"], at(where, "kind")), text(o["case"], at(where, "case")))
+    o = obj(data, where, ("kind", "case"), ("miss",))
+    return DaylightForm(text(o["kind"], at(where, "kind")), text(o["case"], at(where, "case")),
+                        text(o["miss"], at(where, "miss")) if "miss" in o else None)
 
 
 def _pays(data: Any, where: str) -> tuple[tuple[str, int], ...]:

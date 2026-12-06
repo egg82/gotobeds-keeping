@@ -12,11 +12,11 @@
     "test:render:layout": "npm run test:render:phone && npm run test:render:story",
     "test:render:phone": "node render/phone-counter.mjs && node render/front-motion.mjs && node render/settings-volume.mjs",
     "test:render:story": "node render/opening.mjs && node render/scenes.mjs",
-    "test:render:actions": "node render/actions.mjs && node render/settle-line.mjs && node render/scene-moves.mjs && node render/back-room-choices.mjs",
+    "test:render:actions": "node render/actions.mjs && node render/settle-line.mjs && node render/tie-off-line.mjs && node render/greyed-actions.mjs && node render/scene-moves.mjs && node render/back-room-choices.mjs && node render/night-room.mjs",
     "test:render:resume": "node render/resume.mjs",
     "test:render:reload": "node render/reload.mjs",
     "test:render:reload-walk": "node render/reload-walk.mjs",
-    "test:render:fit": "node render/fit/fit.mjs && node render/fit/wall-note.mjs && node render/fit/rules-reveal.mjs",
+    "test:render:fit": "node render/fit/fit.mjs && node render/fit/wall-note.mjs && node render/fit/rules-reveal.mjs && node render/fit/hands.mjs",
     "typecheck": "tsc --noEmit",
     "types": "openapi-typescript generated/openapi.json -o generated/schema.d.ts"
   },

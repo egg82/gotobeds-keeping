@@ -7,7 +7,7 @@ import { priceEl } from '../../counter/figure';
 import { commitControl, leaveButton, workingRegion } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
-import { goalOf } from '../words';
+import { goalOf, missLine } from '../words';
 import { control, type Ui } from './control';
 import { drawRing } from './ring';
 import { drawCharms, drawStatus, guideBox } from './side';
@@ -23,7 +23,10 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave):
   const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Again');
   const tie = commitControl('tie_off', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
-  return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), priceEl(doc, work.price), tie));
+  const miss = missLine(ui.table, ui.hand.ring, ui.reading, ui.hand.guided);
+  const why = miss === null ? [] : [el(doc, 'p', 'shop-line missing', miss)];
+  why.forEach((p) => p.setAttribute('role', 'status'));
+  return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), priceEl(doc, work.price), tie, ...why));
 }
 
 export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {

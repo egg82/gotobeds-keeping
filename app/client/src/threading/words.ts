@@ -34,6 +34,17 @@ export function statusOf(table: ThreadingView, reading: Reading): string {
   return STATES[reading.verdict](subjectName(table, table.goal));
 }
 
+/** What a greyed "Tie off" still wants: the ring as threaded frees or leaves unheld the one it is for. Null while the
+ * ring has an empty place, when it ties off, on a guided First (whose own words say what to do), and for a verdict that
+ * has no line. */
+export function missLine(table: ThreadingView, ring: Ring, reading: Reading, guided: boolean): string | null {
+  if (guided || ring.some((c) => c === null) || table.holds.includes(reading.verdict)) return null;
+  const name = subjectName(table, table.goal);
+  if (reading.verdict === 'freed') return `As it's threaded, this ring frees ${name}. Tie off once it holds fast.`;
+  if (reading.verdict === 'unheld') return `As it's threaded, nothing holds ${name}. Tie off once it holds fast.`;
+  return null;
+}
+
 /** The goal line over the ring. */
 export function goalOf(table: ThreadingView): string {
   return `Hold ${subjectName(table, table.goal)}.`;
