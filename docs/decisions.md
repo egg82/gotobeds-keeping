@@ -63,6 +63,8 @@ whose heading is not in that file.
   promised, and costs nothing.
 - [Every visit ends with the visitor going](decisions/counter.md): a visit ends on the visitor's last word and an exit
   line keyed on how it ended.
+- [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
+  case view shows that ring read-only beside the feature.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 

@@ -3,11 +3,13 @@
  "features": [
   {
    "id": "gran_opinions",
-   "name": "Gran still has opinions"
+   "name": "Gran still has opinions",
+   "ring": null
   },
   {
    "id": "bryony_yawning",
-   "name": "Bryony is yawning"
+   "name": "Bryony is yawning",
+   "ring": null
   }
  ],
  "conditions": [

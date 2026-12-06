@@ -337,15 +337,18 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
-    "/api/cases/{case_id}": {
+    "/api/saves/{save_id}/cases/{case_id}": {
         parameters: {
             query?: never;
             header?: never;
             path?: never;
             cookie?: never;
         };
-        /** Get Case */
-        get: operations["get_case_api_cases__case_id__get"];
+        /**
+         * Get Case
+         * @description The case's table, with each feature's evidence ring as the save's state shows it.
+         */
+        get: operations["get_case_api_saves__save_id__cases__case_id__get"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1064,6 +1067,7 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            ring: components["schemas"]["RingView"] | null;
         };
         /**
          * ForView
@@ -3560,12 +3564,13 @@ export interface operations {
             };
         };
     };
-    get_case_api_cases__case_id__get: {
+    get_case_api_saves__save_id__cases__case_id__get: {
         parameters: {
             query?: never;
             header?: never;
             path: {
                 case_id: string;
+                save_id: number;
             };
             cookie?: never;
         };
@@ -3582,6 +3587,15 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

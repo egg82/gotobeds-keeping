@@ -15,7 +15,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   see it: places, charms, subjects, goal and its guided First's steps and closing line; never which verdicts hold or their
   `outcome` ids.
 - `tables_of(cases) -> Mapping[str, CaseTable]` (`tables.py`): each case's public table: features, conditions with the
-  grimoire's `has` marks, remedies with the conditions they treat. The case's truth and each remedy's `outcome` id are
+  grimoire's `has` marks, remedies with the conditions they treat, a feature's evidence `ring` when it has one
+  (`unknown_id` at `cases.<case id>.features[i].ring` for a ring content does not have). The case's truth and each remedy's `outcome` id are
   never in it.
 - `cases_from_data(data) -> dict[str, Case]`: the list of cases by id. Errors are `ContentFormatError`: `bad_type` at
   `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with

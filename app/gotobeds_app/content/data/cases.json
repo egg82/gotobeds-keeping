@@ -24,7 +24,7 @@
   {
     "id": "wat_kit_keeping",
     "features": [
-      {"id": "knot_tight", "name": "The knot's tight"},
+      {"id": "knot_tight", "name": "The knot's tight", "ring": "kit"},
       {"id": "kit_wants_out", "name": "Kit wants it to stop"}
     ],
     "conditions": [

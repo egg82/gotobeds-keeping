@@ -124,3 +124,10 @@ def test_size_bounds_on_features_and_conditions() -> None:
     assert refusal(mutated(["features"], [])) == ("features", "too_few")
     many = [{"id": f"f{i}", "name": "n"} for i in range(11)]
     assert refusal(mutated(["features"], many)) == ("features", "too_many")
+
+
+def test_a_feature_may_name_the_ring_that_is_its_evidence() -> None:
+    assert case_from_data(base_data()).features[0].ring is None
+    assert case_from_data(mutated(["features", 0, "ring"], "kit")).features[0].ring == "kit"
+    assert refusal(mutated(["features", 0, "ring"], "")) == ("features[0].ring", "bad_type")
+    assert refusal(mutated(["features", 0, "ring"], 3)) == ("features[0].ring", "bad_type")

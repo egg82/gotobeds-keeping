@@ -1334,13 +1334,14 @@
         }
       }
     },
-    "/api/cases/{case_id}": {
+    "/api/saves/{save_id}/cases/{case_id}": {
       "get": {
         "tags": [
           "play"
         ],
         "summary": "Get Case",
-        "operationId": "get_case_api_cases__case_id__get",
+        "description": "The case's table, with each feature's evidence ring as the save's state shows it.",
+        "operationId": "get_case_api_saves__save_id__cases__case_id__get",
         "parameters": [
           {
             "name": "case_id",
@@ -1349,6 +1350,15 @@
             "schema": {
               "type": "string",
               "title": "Case Id"
+            }
+          },
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
             }
           }
         ],
@@ -1362,6 +1372,16 @@
                 }
               }
             }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
           },
           "503": {
             "content": {
@@ -3582,12 +3602,23 @@
           "name": {
             "type": "string",
             "title": "Name"
+          },
+          "ring": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RingView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "id",
-          "name"
+          "name",
+          "ring"
         ],
         "title": "FeatureView"
       },

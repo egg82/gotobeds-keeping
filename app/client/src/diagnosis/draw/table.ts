@@ -1,6 +1,9 @@
 // The table: features down the side, conditions across, what the grimoire says in each cell. A pencil mark sits on the
 // feature; a condition a mark disagrees with is crossed out, in its column and by the cells that clash.
+import { ringFacts } from '../../backroom/facts';
+import { drawRing } from '../../backroom/wall';
 import { el } from '../../counter/dom';
+import type { FeatureView } from '../../api';
 import type { Piece } from '../guide/engine';
 import { control, type Ui } from './control';
 
@@ -10,7 +13,7 @@ function isLit(ui: Ui, piece: Piece): boolean {
   return ui.step?.lights.some((p) => p.kind === piece.kind && p.id === piece.id) ?? false;
 }
 
-function featureHead(doc: Document, ui: Ui, id: string, name: string): HTMLElement {
+function featureHead(doc: Document, ui: Ui, id: string, name: string, ring: FeatureView['ring']): HTMLElement {
   const mark = ui.plan.marks[id];
   const buttons = (['yes', 'no'] as const).map((m) => {
     const b = control(doc, ui, { kind: 'mark', feature: id, mark: m }, `mark:${id}:${m}`, `mark mark-${m}`, SAYS[m] ?? m);
@@ -19,7 +22,8 @@ function featureHead(doc: Document, ui: Ui, id: string, name: string): HTMLEleme
     if (mark === m) b.classList.add('set');
     return b;
   });
-  const head = el(doc, 'th', isLit(ui, { kind: 'feature', id }) ? 'feature lit' : 'feature', el(doc, 'span', 'name', name), el(doc, 'span', 'marks', ...buttons));
+  const head = el(doc, 'th', isLit(ui, { kind: 'feature', id }) ? 'feature lit' : 'feature', el(doc, 'span', 'name', name),
+    ...(ring === null ? [] : [drawRing(doc, ringFacts(ring, null))]), el(doc, 'span', 'marks', ...buttons));
   head.scope = 'row';
   return head;
 }
@@ -46,7 +50,7 @@ export function drawTable(doc: Document, ui: Ui): HTMLElement {
   const { table } = ui;
   const head = el(doc, 'tr', '', el(doc, 'td', 'corner'), ...table.conditions.map((c) => conditionHead(doc, ui, c.id, c.name)));
   const rows = table.features.map((f) =>
-    el(doc, 'tr', '', featureHead(doc, ui, f.id, f.name), ...table.conditions.map((c) => cell(doc, ui, c.id, f.id, c.has[f.id] ?? 'either'))));
+    el(doc, 'tr', '', featureHead(doc, ui, f.id, f.name, f.ring), ...table.conditions.map((c) => cell(doc, ui, c.id, f.id, c.has[f.id] ?? 'either'))));
   const grid = el(doc, 'table', 'dx-table', el(doc, 'thead', '', head), el(doc, 'tbody', '', ...rows));
   return el(doc, 'div', 'dx-table-wrap', grid);
 }
