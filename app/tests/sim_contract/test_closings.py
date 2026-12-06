@@ -176,3 +176,21 @@ def test_a_villager_away_that_day_does_not_make_a_second_visit_a_jump() -> None:
 def test_the_shipped_draw_never_jumps_a_round() -> None:
     run = play(library(), 1, "obliging", EARLY)
     assert run.readout.rounds.jumped == 0 and set(run.readout.rounds.spread) >= {"winter"}
+    assert run.readout.rounds.repeated == 0, "no visit seen in the winter comes again in the thaw's first days"
+
+
+def test_a_visit_coming_again_while_the_season_holds_an_unseen_one_is_a_repeat() -> None:
+    world = library().world()
+    pool = world.content.customers
+    assert pool is not None
+    thaw = {c.visit for c in pool.of("thaw")}
+    both = sorted(c.visit for c in pool.of(ROUND_SEASON) if c.visit in thaw)
+    day, later = _free_day(), next(d for d in range(60, 200) if d not in world.content.played_by_day)
+    rounds = Rounds()
+    rounds.slot(world, ROUND_SEASON, day, [both[0]])
+    rounds.slot(world, "thaw", later, [both[0]])
+    assert rounds.repeated == 1, "the control: a winter visit again in the thaw, with the thaw's unseen left, goes red"
+    spent = Rounds(seen={c.visit for c in pool.of("thaw")} - {both[1]})
+    spent.slot(world, "thaw", later, [both[1]])
+    spent.slot(world, "thaw", later, [both[0]])
+    assert spent.repeated == 0, "once the thaw's unseen visits have all come, a seen one may come again"
