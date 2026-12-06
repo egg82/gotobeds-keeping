@@ -33,6 +33,7 @@ async function frame(name, width, height, tie) {
     sockets: document.querySelectorAll('.th-ring .sk').length,
     bare: document.querySelectorAll('.th-ring .knot-bare').length,
     held: document.querySelectorAll('.th-ring .knot-held').length,
+    spans: (document.querySelector('.th-ring .thread')?.getAttribute('d') ?? '').split(/(?=[MQ])/).map((c) => c[0]).join(''),
     amber: [...document.querySelectorAll('.th-ring svg *')].filter((n) => /232, 168, 78/.test(getComputedStyle(n).stroke)).length,
   }));
   if (process.env.SHOTS !== undefined) {
@@ -46,7 +47,7 @@ async function frame(name, width, height, tie) {
 for (const [width, height] of [[1280, 800], [390, 844]]) {
   const cold = await frame('knot', width, height, false);
   check(`${width}px cold knot: thread in the case's colour, four bare places (${JSON.stringify(cold)})`,
-    cold.thread === 'rgb(82, 77, 70)' && cold.bare === 4 && cold.held === 0 && cold.cord === 0 && cold.sockets === 0 && cold.amber === 0);
+    cold.thread === 'rgb(82, 77, 70)' && cold.bare === 4 && cold.held === 0 && cold.cord === 0 && cold.sockets === 0 && cold.amber === 0 && cold.spans === 'MQQQQ');
   const tied = await frame('knot', width, height, true);
   check(`${width}px tied knot: four knots held, no cord circle, no amber (${JSON.stringify(tied)})`,
     tied.held === 4 && tied.bare === 0 && tied.cord === 0 && tied.sockets === 0 && tied.amber === 0);

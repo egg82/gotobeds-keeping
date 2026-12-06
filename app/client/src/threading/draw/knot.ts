@@ -23,17 +23,20 @@ function svgEl(doc: Document, tag: string, attrs: Record<string, string>): SVGEl
   return node;
 }
 
-/** The thread round the `n` places: each stretch a curve that sags a little toward the middle, no two quite alike. */
+/** The thread round the `n` places: each stretch hangs in a shallow curve that dips toward the ground, a little more
+ * or less from one to the next. Its dip is a share of the stretch's length, so a long stretch sags more than a short one. */
 export function threadPath(n: number): string {
   const spots = Array.from({ length: n }, (_, i) => at(i, n));
   const [first = [MID, MID]] = spots;
   let d = `M${first[0].toFixed(1)} ${first[1].toFixed(1)}`;
   spots.forEach(([x, y], i) => {
     const [nx, ny] = spots[(i + 1) % n] ?? first;
-    const sag = 5 + ((i * 7) % 4);
-    const [mx, my] = [(x + nx) / 2, (y + ny) / 2];
-    const len = Math.hypot(MID - mx, MID - my) || 1;
-    d += ` Q${(mx + ((MID - mx) / len) * sag).toFixed(1)} ${(my + ((MID - my) / len) * sag).toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`;
+    const [dx, dy] = [nx - x, ny - y];
+    const len = Math.hypot(dx, dy) || 1;
+    const lower = dx >= 0;  // the chord's normal that points down the page (toward the ground)
+    const [px, py] = lower ? [-dy / len, dx / len] : [dy / len, -dx / len];
+    const sag = len * (0.16 + 0.03 * ((i * 7) % 3));
+    d += ` Q${((x + nx) / 2 + px * sag).toFixed(1)} ${((y + ny) / 2 + py * sag).toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`;
   });
   return d;
 }
