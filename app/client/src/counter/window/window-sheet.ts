@@ -1,15 +1,15 @@
 // The window as its own sheet, opened from the edge shelf (the mock-up's section 6): the same layered view as the
 // window's glass, larger, in a wooden pane, each causeway post numbered from the shop outward. Closed by its button or
 // Escape. It draws the hour, the sky and the figure the counter already holds, so opening it asks the server nothing.
-import type { Screen } from '../api';
-import type { PageState, StateStack } from '../shell/stack';
-import { el } from './dom';
-import type { Counter } from './facts';
-import { hourOf } from './room/hour';
-import { skyOf } from './room/season';
-import { applyScale, scaleFor } from './scale';
+import type { Screen } from '../../api';
+import type { PageState, StateStack } from '../../shell/stack';
+import { el } from '../dom';
+import type { Counter } from '../facts';
+import { hourOf } from '../room/hour';
+import { skyOf } from '../room/season';
+import { applyScale, scaleFor } from '../scale';
 import { drawView } from './window';
-import { actionButton, sheetOf } from '../actions/vocabulary';
+import { actionButton, sheetOf } from '../../actions/vocabulary';
 
 /** The backdrop's size in its own pixels: the pane's view scale is the whole number that makes it cover the pane. */
 export const BACKDROP = 128;

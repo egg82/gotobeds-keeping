@@ -11,7 +11,7 @@ import { el } from '../dom';
 import { costFigures, dayFactsOf, dayText, type SlotFacts } from '../facts';
 import { namesText, needsLines } from '../needs';
 import { priceEl } from '../figure';
-import type { Send } from './choices';
+import { termsCard, type Send } from './choices';
 import { actionButton, decision, region } from '../../actions/vocabulary';
 
 /** What one note says and offers: `owes` names what a settled diagnosis is owed (a remedy, or a keeping threaded at
@@ -78,7 +78,7 @@ export function noteOf(entry: LedgerView, today = 0): Note {
   };
 }
 
-function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
+function drawNote(doc: Document, note: Note, offered: TermView[], send: Send): HTMLElement {
   const li = decision(el(doc, 'li', 'note', el(doc, 'b', 'who', note.who)));
   li.dataset['visit'] = note.visit;
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
@@ -86,7 +86,10 @@ function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
   li.append(el(doc, 'span', 'due', note.due));
   if (note.asked !== null) li.append(el(doc, 'span', 'asked', note.asked));
   const visit = note.visit;
-  for (const term of note.terms) li.append(actionButton(doc, 'note_term', { name: term.label, visit }, 'obj hand', (b) => send('terms', term.payload, b)));
+  if (note.terms.length > 0) {
+    const asks = note.terms.map((term) => actionButton(doc, 'note_term', { name: term.label, visit }, 'obj', (b) => send('terms', term.payload, b)));
+    li.append(el(doc, 'div', 'terms-ask', el(doc, 'div', 'terms-asks', ...asks), termsCard(doc, offered)));
+  }
   if (note.aside !== null) {
     const aside = note.aside;
     li.append(actionButton(doc, 'set_aside', { visit }, 'obj hand', (b) => send(aside.kind, aside.payload, b)));
@@ -133,7 +136,7 @@ export function drawLedger(doc: Document, entries: LedgerView[], send: Send, wan
   slot: SlotFacts | null = null, offered: string[] = []): HTMLElement {
   const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
-  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today), send));
+  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today), entry.terms, send));
   for (const want of wants) wall.append(drawWant(doc, want, send, today, slot, offered));
   return wall;
 }

@@ -15,6 +15,7 @@ import { drawCounter } from './scene';
 import { refuse } from './dom';
 import { noticeOf } from './notices';
 import { loadCounter, type Loaded } from './load';
+import { trackMore } from './more';
 import { applyScale, scaleFor } from './scale';
 import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
@@ -52,6 +53,7 @@ export class CounterState implements PageState {
   enter(layer: HTMLElement): void {
     this.layer = layer;
     layer.classList.add('counter-layer');
+    trackMore(layer);
     this.observer = new ResizeObserver(() => this.fit());
     this.observer.observe(layer);
     this.fit();

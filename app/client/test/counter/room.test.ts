@@ -9,7 +9,7 @@ import { depths } from '../../src/counter/room/view';
 import bryonyState from './fixtures/bryony_state.json';
 import nightEmpty from './fixtures/night_empty_counter.json';
 import walkScene from './fixtures/walk_scene.json';
-import { viewScale } from '../../src/counter/window-sheet';
+import { viewScale } from '../../src/counter/window/window-sheet';
 
 const morning = counterFrom(bryonyState as StateView).slot;
 assert.equal(stageOf(morning), 0, 'a fresh morning is the early stage');

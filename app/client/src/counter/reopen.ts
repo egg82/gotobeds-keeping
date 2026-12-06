@@ -16,7 +16,7 @@ import { SourceSheet } from './source/sheet';
 import type { Send } from './talk/choices';
 import { EndSheet } from './time/end';
 import { WaitOfferSheet } from './time/offer';
-import { WindowSheet } from './window-sheet';
+import { WindowSheet } from './window/window-sheet';
 
 /** What the screens need from the counter beneath. */
 export interface Over {
