@@ -127,6 +127,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   moving. A harvest case has a fourth condition (a tight chest, a weeping rash, colic, lumbago) that one of the
   family's remedies treats beside its own condition, so a harvest reading needs three marks read, where the earlier
   bags need two. The second winter's played days write no customers, so no reading is grown for it.
+  Amos's sleep visit and the three tooth visits (Hob, Amos, Josiah) have a green copy and no harvest copy yet (#735).
+  The sleep copy adds whether they have lost someone lately, the tooth copies whether the mouth tastes foul. In the green tooth table the wind
+  condition takes a swollen cheek either way, because with `swollen: no` one mark would single out the abscess.
 - **A visit's news is an ordered list of candidates** (#634). A diagnosis visit's `news` is a list of `{line, when?}` said
   after its `request`: the first whose `when` holds is said, so the last has none and the loader refuses a list whose
   last entry has one. It reads the same conditions as any content `when` (`hold`, `beat`, `trust` and the rest), is
