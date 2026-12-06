@@ -57,8 +57,9 @@ Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in Fe
 tight one offers nothing to renew. Renewing is one action on the ring's own screen, with no threading to play: the wall's
 "Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
 (design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that
-plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unhook the
-charm" does it. Opening the screen costs nothing and "Not yet" holds the focus; the screen is not kept over a reload. New keepings stay threading puzzles and renewals ask no
+plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unthread it"
+does it. The screen draws the ring's cord as the releasing surface does, every charm in its place and none acting, with the kept
+face inside; the page is not told which charms the releasing takes off, so none is marked; a ring with no cord written is drawn as the wall hangs it. Opening the screen costs nothing and "Not yet" holds the focus; the screen is not kept over a reload. New keepings stay threading puzzles and renewals ask no
 new answer (owner, 2026-12-01, #304): a ring already tied needs none. Mother Sedge's three rings and
 Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
 First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's

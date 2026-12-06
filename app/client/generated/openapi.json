@@ -1066,6 +1066,78 @@
         }
       }
     },
+    "/api/saves/{save_id}/rings/{ring_id}/cord": {
+      "get": {
+        "tags": [
+          "play"
+        ],
+        "summary": "Get Ring Cord",
+        "description": "A ring on the wall drawn as it hangs, for a screen that shows what a working is paid for: the cord of any releasing\ncase written for it, with the charms already off marked gone and no guided First. 404 for a ring that is not on the\nwall or has no cord written.",
+        "operationId": "get_ring_cord_api_saves__save_id__rings__ring_id__cord_get",
+        "parameters": [
+          {
+            "name": "ring_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Ring Id"
+            }
+          },
+          {
+            "name": "save_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Save Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnthreadingView"
+                }
+              }
+            }
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorBody"
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        }
+      }
+    },
     "/api/saves/{save_id}/commands": {
       "post": {
         "tags": [

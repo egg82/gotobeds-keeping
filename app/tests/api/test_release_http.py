@@ -75,3 +75,12 @@ def test_a_case_opens_on_its_ring_as_the_save_left_it(make_client: Maker) -> Non
     assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
     assert table["gone"] == ["lead"]
     assert table["settled"] == []
+
+
+def test_a_ring_on_the_wall_is_drawn_from_its_cord_without_a_guide(make_client: Maker) -> None:
+    save = release_save(make_client)
+    owed_at_night(save)
+    cord = save.client.get(f"/api/saves/{save.id}/rings/r/cord").json()
+    assert [c["id"] for c in cord["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
+    assert (cord["guide"], cord["done"]) == ([], "")
+    assert save.client.get(f"/api/saves/{save.id}/rings/nope/cord").status_code == 404

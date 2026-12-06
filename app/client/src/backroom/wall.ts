@@ -11,7 +11,7 @@ import type { RenewFacts, RingFacts } from './facts';
 /** Opens a slack ring's screen, where it is renewed. */
 export type OnRenew = (renew: RenewFacts, control: HTMLElement) => void;
 
-function face(doc: Document, ring: RingFacts): HTMLElement[] {
+export function face(doc: Document, ring: RingFacts): HTMLElement[] {
   if (ring.face === null) return [];
   const portrait = sprite(doc, 'faces', ring.face, 'face', 'max(1, round(down, calc(var(--iu) / 2), 1))');
   return [el(doc, 'span', 'med', sprite(doc, 'rings', 'disc', '', 'var(--iu)'), portrait)];

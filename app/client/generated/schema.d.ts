@@ -293,6 +293,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/saves/{save_id}/rings/{ring_id}/cord": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Ring Cord
+         * @description A ring on the wall drawn as it hangs, for a screen that shows what a working is paid for: the cord of any releasing
+         *     case written for it, with the charms already off marked gone and no guided First. 404 for a ring that is not on the
+         *     wall or has no cord written.
+         */
+        get: operations["get_ring_cord_api_saves__save_id__rings__ring_id__cord_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/saves/{save_id}/commands": {
         parameters: {
             query?: never;
@@ -3394,6 +3416,56 @@ export interface operations {
             header?: never;
             path: {
                 case_id: string;
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnthreadingView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_ring_cord_api_saves__save_id__rings__ring_id__cord_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ring_id: string;
                 save_id: number;
             };
             cookie?: never;

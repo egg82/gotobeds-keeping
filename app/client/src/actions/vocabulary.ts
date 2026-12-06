@@ -91,7 +91,7 @@ export const ACTIONS = {
   wait_go: { label: fixed('Wait'), outcome: 'spends_time', region: 'sheet' },
   not_yet: { label: fixed('Not yet'), outcome: 'goes', region: 'sheet' },
   tie_again: { label: fixed('Tie it again'), outcome: 'commits', region: 'sheet' },
-  unhook_charm: { label: fixed('Unhook the charm'), outcome: 'commits', region: 'sheet' },
+  unthread_sheet: { label: fixed('Unthread it'), outcome: 'commits', region: 'sheet', same: 'unthread' },
   end_slot_go: { label: endLabel, outcome: 'spends_time', region: 'sheet', passes: true },
 
   back_to_room: { label: (f) => `Back to the ${String(f['room'])}`, outcome: 'goes', region: 'working' },
