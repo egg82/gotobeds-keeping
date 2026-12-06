@@ -13,6 +13,15 @@ def _at(day: int, slot: Slot) -> tuple[int, int]:
     return day, list(Slot).index(slot)
 
 
+def _awake(state: State, due: tuple[int, int]) -> tuple[int, int]:
+    """`due`, moved on past a slot the shopkeeper sleeps through: a night's releasing makes the next morning slept through,
+    and the villager then calls back in the slot after it."""
+    day, i = due
+    while state.asleep(day, list(Slot)[i]):
+        i += 1
+    return day, i
+
+
 @dataclass
 class Collected:
     """Per commission with a remedy set aside, the slot its villager was to call back in, as shown when set aside."""
@@ -29,6 +38,8 @@ class Collected:
                 self.due[o.visit] = _at(day, slot)
         now = _at(after.day, after.slot)
         left = {o.visit for o in after.ledger if o.set_aside}
+        for visit in self.due:
+            self.due[visit] = _awake(after, self.due[visit])
         for visit in sorted(self.due):
             if visit not in left:
                 del self.due[visit]

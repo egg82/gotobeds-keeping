@@ -84,7 +84,7 @@ const plants = {
   'jars over a button': '.blanks { position: fixed !important; left: 0 !important; bottom: 0 !important; top: auto !important; }',
   'Mortar wrapped onto a second row': '.surface { flex-wrap: wrap !important; } .surface > .obj + .obj + .obj { flex: 0 0 100% !important; }',
   'a stray jar row away from the buttons': '.blanks { order: -1 !important; margin-right: 200px !important; }',
-  'counter riding above the room line': '.stock { height: 800px !important; }',
+  'counter riding above the room line': '.stock { height: 800px !important; } [data-layout="tall"] .counter { height: 100% !important; grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px) !important; }',
 };
 const only = (...names) => Object.fromEntries(names.map((n) => [n, plants[n]]));
 for (const size of SIZES) {
