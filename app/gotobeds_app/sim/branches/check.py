@@ -140,6 +140,15 @@ def left_alone(world: World, beats: Iterable[str], but: str | None = None) -> tu
                  if v.second_chance_of in set(beats))
 
 
+def _performed(world: World, beat: str) -> tuple[Aim, ...]:
+    """A gated ask whose pick performs a daylight form, aimed at that pick, as `left_alone` aims a second chance: the run
+    steered to bring it also takes the form when it comes, ahead of owed work that would spend the slot's hours."""
+    visit = world.content.visit_by_id.get(beat)
+    pick = None if visit is None else next((p.outcome for p in visit.picks if (r := visit.on_outcome.get(p.outcome))
+                                           is not None and r.daylight is not None), None)
+    return () if pick is None else ((beat, pick),)
+
+
 def _placed_on(world: World, beat: str) -> int:
     return next(d.day for d in world.content.days.played if any(beat in b for b in d.beats.values()))
 
@@ -193,7 +202,8 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
                 held = {b for b, _ in extra[0]}
                 body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
-                steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1, (*extra[0], *body, *rest, *extra[1])))
+                steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
+                               (*extra[0], *body, *_performed(world, beat), *rest, *extra[1])))
                 judges.append(_judge(world, beat, c, state))
     return tuple(play_judged(library, steers, judges, jobs, checked))
 
