@@ -1,6 +1,6 @@
 """A deadline leaves the player a slot to act in: the simulator's check and the content loader's both go red when every
 slot the action needs is closed in the window, and stay quiet when an earlier night is open or the shipped content is
-played."""
+played, and the call-back check follows a call-back a slept morning moves."""
 import json
 import shutil
 from dataclasses import replace
@@ -9,7 +9,8 @@ from pathlib import Path
 from gotobeds_app.content import load_content
 from gotobeds_app.content.deadline_checks import check_deadlines
 from gotobeds_app.content.load import DATA
-from gotobeds_app.engine import Content, Hung, Open, SLACK_DAYS, Slot, new_game
+from gotobeds_app.engine import Content, Hung, Open, SLACK_DAYS, Slot, State, calls_back, new_game
+from gotobeds_app.sim.collected import Collected
 from gotobeds_app.sim.deadlines import check_deadlines as check_state
 from tests.sim_contract.lib import library
 
@@ -101,3 +102,37 @@ def test_the_loader_accepts_a_ring_dated_into_the_nine_nights(tmp_path: Path):
     rings[0]["due"] = f"{on.month:02d}-{on.day:02d}"
     (tmp_path / "data" / "rings.json").write_text(json.dumps(rings), encoding="utf-8")
     load_content(tmp_path / "data")
+
+
+CALLER = "josiah_fog_cough"
+
+
+def _setup() -> tuple[State, State, State, Collected]:
+    """Set aside on day 32 afternoon with day 33's morning awake, then the night makes it slept through."""
+    w = library().world()
+    base = new_game(1, w)
+    returns = w.content.visit_by_id[CALLER].returns
+    aside = replace(base, day=32, slot=Slot.AFTERNOON, ledger=(Open(CALLER, 40, owes="x", set_aside=True),))
+    slept = replace(aside, slot=Slot.NIGHT, slept=(33,))
+    woken = replace(slept, day=33, slot=Slot.AFTERNOON, next_up=(returns,))
+    return aside, slept, woken, Collected()
+
+
+def test_a_morning_slept_through_moves_the_call_back_to_the_afternoon_without_a_violation() -> None:
+    w = library().world()
+    aside, slept, woken, collected = _setup()
+    assert calls_back(woken, w, CALLER) == (33, Slot.AFTERNOON)
+    assert collected.record(replace(aside, ledger=()), aside, w) == []
+    assert collected.record(aside, slept, w) == []
+    assert collected.record(slept, woken, w) == []
+
+
+def test_the_return_not_brought_in_the_awake_slot_still_goes_red() -> None:
+    w = library().world()
+    aside, slept, woken, collected = _setup()
+    collected.record(replace(aside, ledger=()), aside, w)
+    collected.record(aside, slept, w)
+    missed = replace(woken, next_up=())
+    assert collected.record(slept, missed, w) == []
+    found = collected.record(missed, replace(missed, slot=Slot.NIGHT), w)
+    assert [v.invariant for v in found] == ["not_collected"]
