@@ -106,10 +106,12 @@
     ],
     "forgetting": [
       {"case": "lettice_brother", "pieces": 3},
+      {"case": "wilf_sickroom", "pieces": 3},
       {"case": "wilf_agnes", "pieces": 4},
       {"case": "ivy_husband", "pieces": 4},
       {"case": "tom_bryony", "pieces": 5},
-      {"case": "hob_moss_gone", "pieces": 5}
+      {"case": "hob_moss_gone", "pieces": 5},
+      {"case": "bells_sickroom", "pieces": 4}
     ]
   }
 }

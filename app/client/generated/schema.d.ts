@@ -1155,7 +1155,10 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
         };
-        /** ForgettingScreen */
+        /**
+         * ForgettingScreen
+         * @description A bundle burnt over the back room, or a smoke bound straight over the counter.
+         */
         ForgettingScreen: {
             /** Visit */
             visit: string;
@@ -1185,6 +1188,8 @@ export interface components {
         ForgettingView: {
             /** Id */
             id: string;
+            /** Everyday */
+            everyday: boolean;
             /** Herbs */
             herbs: components["schemas"]["HerbView"][];
             /** Height */
@@ -1257,6 +1262,10 @@ export interface components {
             short: string;
             /** Memory */
             memory: string | null;
+            /** Effect */
+            effect: string | null;
+            /** Icon */
+            icon: string | null;
             /** Kind */
             kind: string;
             /** Catches From */

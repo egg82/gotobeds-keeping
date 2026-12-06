@@ -5,14 +5,16 @@ their checks, and each case as the engine's `Forgetting`: the only place the two
 not pass, detail its failure codes; `thread_crosses_card` at the same path for a case whose thread runs through a
 card it does not tie or whose knot lands on one, at the phone's width or the desktop's, detail each as
 `<width>:<tie id>:<herb id>`; then per visit reply naming `forgets`, `unknown_id` at
-`visits[i].on_outcome.<k>.forgets` for a case not here and `owes_without_due` there when the visit has no
-`due_in_days`."""
+`visits[i].on_outcome.<k>.forgets` for a case not here, `everyday_forgotten` there for a smoke (a smoke is burnt at the counter,
+never at night) and `owes_without_due` there when the visit has no `due_in_days`; per reply whose `daylight` form is a
+`smoke` of a case here: `not_smoke` at `.daylight.case` when the case holds memories, and `outcome_mismatch` there when its
+outcome is not `<k>` (the result a smoke records is the reply's key)."""
 
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
 from typing import Any, TypeGuard
 
-from ...engine import Content, ContentFormatError, Forgotten, Refused
+from ...engine import MISS, Called, Content, ContentFormatError, Forgotten, Refused
 from ...minigames import forget
 from ..problem import Problem
 
@@ -44,15 +46,26 @@ def _problems(content: Content, forgettings: Mapping[str, forget.Case]) -> Itera
             yield Problem(f"forgettings.{case_id}", "case_fails", verdict.failures)
         if found := forget.layout.crossings({h.id: h.at for h in case.herbs}, [(t.id, *t.herbs) for t in case.ties]):
             yield Problem(f"forgettings.{case_id}", "thread_crosses_card", tuple(found))
+    yield from _replies(content, forgettings)
+
+
+def _replies(content: Content, forgettings: Mapping[str, forget.Case]) -> Iterator[Problem]:
     for i, v in enumerate(content.visits):
         for k, reply in v.on_outcome.items():
-            if reply.forgets is None:
-                continue
-            where = f"visits[{i}].on_outcome.{k}.forgets"
-            if reply.forgets not in forgettings:
-                yield Problem(where, "unknown_id")
-            if v.due_in_days is None:
-                yield Problem(where, "owes_without_due")
+            if reply.forgets is not None:
+                where = f"visits[{i}].on_outcome.{k}.forgets"
+                if reply.forgets not in forgettings:
+                    yield Problem(where, "unknown_id")
+                elif forgettings[reply.forgets].smoke:
+                    yield Problem(where, "everyday_forgotten")
+                if v.due_in_days is None:
+                    yield Problem(where, "owes_without_due")
+            form = reply.daylight
+            case = forgettings.get(form.case) if form is not None and form.kind == "smoke" else None
+            if case is not None and not case.smoke:
+                yield Problem(f"visits[{i}].on_outcome.{k}.daylight.case", "not_smoke")
+            if case is not None and case.outcomes["done"] != k:
+                yield Problem(f"visits[{i}].on_outcome.{k}.daylight.case", "outcome_mismatch")
 
 
 def check_forgettings(content: Content, forgettings: Mapping[str, forget.Case]) -> tuple[Problem, ...]:
@@ -81,3 +94,31 @@ class HearthForgetting:
         if result.outcome is None:
             raise Refused("unforgotten")
         return Forgotten(result.outcome, len(result.burnt))
+
+
+@dataclass(frozen=True)
+class HearthSmoke:
+    """A smoke as a daylight form: the forgetting's rules and solver, bound at the counter for the household to light, so
+    nobody forgets anything and it costs no memory."""
+    case: forget.Case
+
+    @property
+    def reaches(self) -> tuple[str, ...]:
+        """A smoke works on a sickroom's air, never on a person, an animal or a thing."""
+        return ()
+
+    @property
+    def guided(self) -> bool:
+        return self.case.guide is not None
+
+    def seal(self, plan: tuple[str, ...], /) -> Called:
+        """The bundle of `plan` (the herb to light, the herb to wet and the tie to cut, an empty string for none) bound: its
+        `outcome` id, or the minigame's refusals; a bundle that does not do it is `MISS`."""
+        light, wet, cut = (plan + ("", "", ""))[:3]
+        try:
+            result = forget.commit(self.case, forget.Plan(light, wet or None, cut or None))
+        except forget.Refused as refused:
+            raise Refused(refused.reason) from None
+        if result.outcome is None:
+            raise Refused(MISS)
+        return Called(result.outcome)

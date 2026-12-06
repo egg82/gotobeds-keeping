@@ -1,6 +1,6 @@
 """The page mirrors the forgetting `reading` in TypeScript (client/src/forgetting/reading.ts). Its test reads
 client/test/forgetting/fixtures/readings.json, generated here from the Python rules over every plan of the prototype's
-First and seven-herb bundle and the shipped First, including the plans that light moss or nothing. This test fails when
+First and seven-herb bundle, the shipped First and the two shipped smokes, including the plans that light moss or nothing. This test fails when
 that file is not what the rules give; regenerate it with `python -m tests.minigames.forget.test_client_readings` from
 app/."""
 import json
@@ -20,8 +20,8 @@ def table_of(case: Case) -> dict[str, Any]:
     """The case as `GET /api/forgettings/{id}` gives it, without the guide (the reading never reads it)."""
     t = forget_table_of(case)
     return {
-        "id": t.id, "burn": list(t.burn), "spare": list(t.spare), "wish": t.wish, "guide": [], "done": "",
-        "herbs": [{"id": h.id, "short": h.short, "memory": h.memory, "kind": h.kind, "catches_from": h.catches_from,
+        "id": t.id, "everyday": t.smoke, "burn": list(t.burn), "spare": list(t.spare), "wish": t.wish, "guide": [], "done": "",
+        "herbs": [{"id": h.id, "short": h.short, "memory": h.memory, "effect": h.effect, "icon": h.icon, "kind": h.kind, "catches_from": h.catches_from,
                    "passes_to": h.passes_to, "rule": h.rule, "x": h.x, "y": h.y} for h in t.herbs],
         "height": t.height,
         "ties": [{"id": i, "herbs": [a, b]} for i, a, b in t.ties],
@@ -39,8 +39,8 @@ def readings_of(case: Case) -> list[dict[str, Any]]:
 
 
 def generated() -> list[dict[str, Any]]:
-    shipped = library().forgettings["lettice_brother"]
-    return [{"table": table_of(c), "readings": readings_of(c)} for c in (first(), bundle(), shipped)]
+    shipped = [library().forgettings[i] for i in ("lettice_brother", "wilf_sickroom", "bells_sickroom")]
+    return [{"table": table_of(c), "readings": readings_of(c)} for c in (first(), bundle(), *shipped)]
 
 
 def test_the_page_fixture_is_what_the_rules_give() -> None:

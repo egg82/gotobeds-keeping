@@ -64,7 +64,7 @@ def test_a_screen_that_is_not_one_of_the_shapes_is_refused_and_the_kept_place_st
     write(save, 0, [{"screen": "window"}])
     refused = [
         [{"screen": "cellar"}],
-        [{"screen": "forgetting", "visit": "wat_kit_renewal"}],
+        [{"screen": "unthreading", "visit": "wat_kit_renewal", "plan": ["water"]}],
         [{"screen": "calendar"}, {"screen": "window"}],
         [{"screen": "back_room"}, {"screen": "shelves"}],
         [{"screen": "back_room"}, {"screen": "jars"}, {"screen": "jars"}],

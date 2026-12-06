@@ -4,7 +4,7 @@ from ..sheets import ICONS_16
 from ..source import icon_cell
 
 PICKS: dict[str, tuple[int, int]] = {
-    "myrtle": (4, 18), "comfrey": (0, 18), "sage": (14, 18), "angelica": (6, 18), "valerian": (8, 18),
+    "myrtle": (4, 18), "comfrey": (0, 18), "sage": (14, 18), "rosemary": (7, 18), "rue": (1, 18), "angelica": (6, 18), "valerian": (8, 18),
     "jar_grey": (13, 17), "jar_gold": (15, 17), "pot": (14, 17), "kettle": (11, 17), "mortar": (13, 53),
     "water": (8, 17), "locket": (4, 26), "mirror": (6, 26), "honey": (12, 17), "salt": (2, 16),
     "own_water": (0, 17), "tooth": (10, 55), "bit": (6, 50), "ring_wat": (1, 50), "ring_gold": (3, 50), "ring_silver": (6, 50), "ribbon": (2, 51),

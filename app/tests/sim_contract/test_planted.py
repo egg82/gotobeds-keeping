@@ -18,6 +18,7 @@ from gotobeds_app.sim import replay as replay_check
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim.story import ways
 from gotobeds_app.sim.story.ways import check_ways
+from tests.content.customers.story_world import apart_from
 from tests.sim_contract.lib import day_one_world, library
 
 
@@ -206,7 +207,7 @@ def test_a_way_closing_through_a_visit_not_yet_on_the_calendar_goes_red():
 
 
 def test_a_visit_that_could_finish_a_way_shown_closed_coming_to_the_counter_goes_red(monkeypatch: pytest.MonkeyPatch):
-    world = library().world()
+    world = apart_from(library(), ("lettice_smoke",)).world()  # first in day 246's afternoon: these are about Wat
     start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
     back = apply(apply(replace(owed, stock=(("sleep_tea", 1),)), SetAside("wat_kit_cough"), world), EndSlot(), world)  # calls back after noon
@@ -233,7 +234,7 @@ def _dated(monkeypatch: pytest.MonkeyPatch, by: Callable[[State], int], slot: Sl
 
 
 def test_a_way_closing_with_time_alone_before_its_last_chances_end_goes_red(monkeypatch: pytest.MonkeyPatch):
-    world = library().world()
+    world = apart_from(library(), ("lettice_smoke",)).world()  # first in day 246's afternoon: these are about Wat
     start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
     afternoon = apply(owed, EndSlot(), world)  # no tea set aside by noon: he cannot call back before his offer
@@ -257,7 +258,7 @@ def test_a_way_closed_by_the_working_that_pays_the_last_years_is_not_time_alone(
 
 
 def test_a_way_closing_with_time_alone_within_its_last_chances_slot_goes_red(monkeypatch: pytest.MonkeyPatch):
-    world = library().world()
+    world = apart_from(library(), ("lettice_smoke",)).world()  # first in day 246's afternoon: these are about Wat
     start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
     afternoon = apply(owed, EndSlot(), world)

@@ -7,10 +7,11 @@ from typing import Any
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import SLOT_HOURS, Burn, Choose, Decline, Hung, Next, Slot, State, apply, counter, forget_work, ring_state
 from gotobeds_app.minigames import forget
+from tests.content.customers.story_world import apart_from
 from tests.content.test_wat_later_visits import beats_at_counter, morning, to_night
 
 LIB = shipped()
-WORLD = LIB.world()
+WORLD = apart_from(LIB, ("lettice_smoke",)).world()  # first in day 246's afternoon, ahead of Hob: these are about Hob
 DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
 VISITS = {v.id: v for v in LIB.content.visits}
 BURNT = (("lettice_forget", "brother_burnt"),)

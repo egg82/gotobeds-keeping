@@ -81,7 +81,7 @@ export function goOnSpec(visit: CounterView | null): Spec | null {
 }
 
 /** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First); for an ask
- * whose pick performs a daylight form (an everyday bottle or a knot), that pick, which opens the form over the counter
+ * whose pick performs a daylight form (an everyday bottle, a knot or a smoke), that pick, which opens the form over the counter
  * (`openCase` opens any of them). */
 export function lookOffer(visit: CounterView, openCase: (control: HTMLElement) => void): Offer | null {
   const form = visit.kind === 'ask' && visit.terms == null ? (visit.picks ?? []).find((p) => p.daylight !== null) : undefined;

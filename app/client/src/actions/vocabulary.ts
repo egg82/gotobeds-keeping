@@ -100,6 +100,7 @@ export const ACTIONS = {
   unthread: { label: fixed('Unthread it'), outcome: 'commits', region: 'working' },
   seal: { label: fixed('Seal it'), outcome: 'commits', region: 'working' },
   light_bundle: { label: fixed('Light the bundle'), outcome: 'commits', region: 'working' },
+  bind_bundle: { label: fixed('Bind the bundle'), outcome: 'commits', region: 'working' },
 } as const satisfies Record<string, Action>;
 
 export type ActionId = keyof typeof ACTIONS;
