@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { choiceSpecs } from '../../src/counter/talk/choices';
+import { choiceSpecs, lookOffer } from '../../src/counter/talk/choices';
+import { counterJob } from '../../src/bottle/counter';
 import askState from './fixtures/keep_gran_ask.json';
 import bryonyAsked from './fixtures/keep_gran_bryony_asked.json';
 import youAsked from './fixtures/keep_gran_you_asked.json';
@@ -30,4 +31,18 @@ for (const r of [herAsking, yours]) {
   assert.equal(r.meets, null);
   assert.deepEqual(r.state.ledger.map((e) => [e.visit, e.works]), [['bryony_keep_gran', 'gran']], 'either way Gran is owed a keeping');
   assert.deepEqual(r.state.night_work.map((w) => [w.ring, w.workable]), [['gran', false]], 'threaded at night, not now');
+}
+
+// An ask whose pick makes up an everyday bottle (the API's `bottle`): that pick opens the bottle over the counter as the
+// primary offer, never a `choose`, and letting the visitor go stays, quiet; its job is priced at the serve hour.
+{
+  const errand = { ...visit, beat: 'wilf_bottle', declinable: false, serve_hours: 1,
+    picks: [{ pick: 'wilf_step_made', name: 'Make up the charm', bottle: 'wilf_step' }] };
+  const opened: string[] = [];
+  assert.deepEqual(lookOffer(errand, () => opened.push('bottle'))?.label, 'Make up the charm');
+  assert.deepEqual(choiceSpecs(errand).map((s) => [s.command.kind, s.quiet]), [['next', true]]);
+  const job = counterJob(errand, [{ ...counter.stock[0]!, id: 'salt', count: 2 }]);
+  assert.deepEqual([job?.calling, job?.visit, job?.price.map((p) => (typeof p === 'string' ? p : p.say)), job?.held], [
+    'wilf_step', 'wilf_bottle', ['Takes 1 hour'], { salt: 2 }]);
+  assert.equal(counterJob(visit, counter.stock), null, 'a pick that owes night work makes no bottle job');
 }

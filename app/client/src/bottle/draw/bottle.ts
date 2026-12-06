@@ -2,7 +2,8 @@
 // item's cut icon (the item id is its icon id, as a charm's is) and what that layer calls now; the empty layers still
 // to fill are drawn as dashed slots, the next one marked. The items lie in a tray below, each a button that puts it in
 // as the top layer; one already in is dimmed. No bottle sprite fits in the cut set, so the glass is the counter's
-// pixel frame, as the mock-up's bottle is a bordered column.
+// pixel frame, as the mock-up's bottle is a bordered column. An everyday bottle is the tall brown crock instead: the cut
+// crock stands where the cork was, and the column is earthenware, not glass.
 import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
 import { captionOf } from '../words';
@@ -24,6 +25,10 @@ export function drawBottle(doc: Document, ui: Ui): HTMLElement {
   const rows: HTMLElement[] = [];
   for (let at = ui.hand.layers - 1; at >= 0; at--) rows.push(layerRow(doc, ui, at));
   const body = el(doc, 'ol', 'bt-body', ...rows);
+  if (ui.table.everyday) {
+    body.setAttribute('aria-label', 'The crock, top layer first');
+    return el(doc, 'div', 'bt-bottle crock', sprite(doc, 'props', 'crock', 'bt-crock', 'calc(var(--iu) * 3)'), body);
+  }
   body.setAttribute('aria-label', 'The bottle, top layer first');
   return el(doc, 'div', 'bt-bottle', el(doc, 'span', 'bt-cork'), body);
 }

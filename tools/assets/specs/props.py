@@ -1,8 +1,9 @@
 """Furniture and small props for the shop interior: Hometown's interior sheet recoloured to the tan wood, a door, a
-window with its glass punched out, and the two edited icons (the knotted cord, the pinned bottle)."""
+window with its glass punched out, the two edited icons (the knotted cord, the pinned bottle), and the tall brown crock
+from the town sheet, the everyday bottle's vessel, recoloured like the rest (only its dark mouth changes)."""
 from ..edits import knotted_cord, pinned_bottle, teal_to_tan, window_cut
 from ..model import Cut
-from ..sheets import HOMETOWN_DOORS, HOMETOWN_INSIDE, ICONS_16
+from ..sheets import HOMETOWN_DOORS, HOMETOWN_INSIDE, HOMETOWN_TOWN, ICONS_16
 from ..source import Source, crop, icon_cell
 
 Box = tuple[int, int, int, int]
@@ -31,5 +32,6 @@ def cuts() -> list[Cut]:
         Cut("door", "props", lambda src: teal_to_tan(crop(src.load("door", HOMETOWN_DOORS), 16, 0, 16, 32))),
         Cut("cord_knots", "props", lambda src: rope(src, "cord_knots")),
         Cut("cord_icon", "props", lambda src: rope(src, "cord_icon").crop((0, 0, 16, 18))),
+        Cut("crock", "props", lambda src: teal_to_tan(crop(src.load("crock", HOMETOWN_TOWN), 49, 114, 14, 21))),
         Cut("bottle_pins", "props", lambda src: pinned_bottle(icon_cell(src, "bottle_pins", ICONS_16, 4, 17))),
     ]

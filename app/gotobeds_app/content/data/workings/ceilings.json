@@ -62,10 +62,16 @@
       {"case": "abner_maud_water", "pieces": 5}
     ],
     "bottle": [
+      {"case": "wilf_step", "pieces": 3},
+      {"case": "hob_dairy", "pieces": 4},
+      {"case": "tom_door", "pieces": 4},
+      {"case": "josiah_stable", "pieces": 5},
       {"case": "wat_browband", "pieces": 3},
       {"case": "hob_moss", "pieces": 3},
+      {"case": "cobb_doorstep", "pieces": 5},
       {"case": "ivy_ring", "pieces": 4},
       {"case": "amos_bell", "pieces": 4},
+      {"case": "ivy_hens", "pieces": 5},
       {"case": "josiah_shawl", "pieces": 5}
     ],
     "threading": [

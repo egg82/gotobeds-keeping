@@ -14,6 +14,7 @@ import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
 import { costEls, figureEl } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
+import { bottlePick } from '../../bottle/counter';
 
 /** `control` is the button that was tapped, so a refusal can shake it. */
 export type Payload = Record<string, string | number>;
@@ -44,8 +45,10 @@ export function choiceSpecs(visit: CounterView): Spec[] {
   }
   const decline: Spec[] = visit.declinable ? [{ ...spec('turn_down', { visit: visit.beat }, 'decline', { visit: visit.beat }), quiet: true }] : [];
   if (visit.kind === 'ask') {
-    const picks = (visit.picks ?? []).map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
-    return [...(picks.length > 0 ? picks : [letGo]), ...decline];
+    const picks = (visit.picks ?? []).filter((p) => p.bottle === null)
+      .map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
+    const quiet = bottlePick(visit) !== null ? { quiet: true as const } : {};
+    return [...(picks.length > 0 ? picks : [{ ...letGo, ...quiet }]), ...decline];
   }
   if (visit.kind === 'diagnosis') {
     const later = visit.deferrable ? [{ ...spec('keep_for_later', {}, 'next'), quiet: true as const }]
@@ -78,8 +81,11 @@ export function goOnSpec(visit: CounterView | null): Spec | null {
   return plain && choiceSpecs(visit).length === 0 ? spec('go_on', {}, 'next') : null;
 }
 
-/** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First). */
+/** A diagnosis's first choice: open its case, the primary action (lit while the visit is the guided First); for an ask
+ * whose pick makes up an everyday bottle, that pick, which opens the bottle over the counter (`openCase` opens either). */
 export function lookOffer(visit: CounterView, openCase: (control: HTMLElement) => void): Offer | null {
+  const bottle = bottlePick(visit);
+  if (bottle !== null) return offer('pick', { name: bottle.name }, openCase);
   return visit.kind === 'diagnosis' && visit.terms == null
     ? { ...offer('look_into_it', {}, openCase), ...(visit.guided === true ? { lit: true as const } : {}) } : null;
 }

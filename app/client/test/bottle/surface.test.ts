@@ -70,8 +70,20 @@ assert.equal(comesOf(lettice, readingOf(lettice, ['honey'])), 'Nothing comes. Th
 assert.equal(captionOf(lettice, readingOf(lettice, ['honey']), 0), 'does nothing');
 assert.equal(goalOf(lettice), 'Jory comes alone, gentle.');
 assert.equal(goalOf({ ...lettice, comes: ['jory', 'lettice'], gentle: false }), 'Jory and lettice come, angry, and no one else.');
-assert.equal(statusOf(readingOf(lettice, ['sundew', 'water', 'braid', 'mirror', 'honey'])), 'Sealing this bottle answers the calling.');
-assert.equal(statusOf(r), 'Not what the calling asks for yet.');
+assert.equal(statusOf(lettice, readingOf(lettice, ['sundew', 'water', 'braid', 'mirror', 'honey'])), 'Seal it now and the call takes hold.');
+assert.equal(statusOf(lettice, r), 'Not what the calling asks for yet.');
+
+// An everyday bottle reads what it catches, in folk words, and never "calls".
+{
+  const crock = { ...first, everyday: true };
+  const caught = readingOf(crock, ['water']);
+  assert.equal(captionOf(crock, caught, 0), 'catches band, angry');
+  assert.equal(comesOf(crock, caught), 'It catches band, angry.');
+  assert.equal(comesOf(crock, readingOf(crock, ['honey'])), 'It catches nothing. The crock is only a crock.');
+  assert.equal(goalOf(crock), 'Catch band and nothing else, gentle.');
+  assert.equal(statusOf(crock, readingOf(crock, ['water', 'honey'])), 'Seal it now and it is made up the way folk make it.');
+  assert.equal(statusOf(crock, caught), 'That is not how folk make it yet.');
+}
 
 // Sealed, the First ends on its one line and the one control back to the room.
 {
@@ -79,7 +91,7 @@ assert.equal(statusOf(r), 'Not what the calling asks for yet.');
   const sealed = { ...hand(first, ['water', 'honey'], true), locked: true, step: null };
   const left: string[] = [];
   const page = asFake(drawSurface(asDoc(new FakeDocument()), { table: first, hand: sealed, held: {}, act: () => undefined }, job, true,
-    { back: () => left.push('back'), done: () => left.push('done'), firstRuns: true }));
+    { back: () => left.push('back'), done: () => left.push('done'), firstRuns: true }, 'back room'));
   assert.deepEqual(closingOf(page), { line: first.done, shape: ['p', 'button'], live: ['Back to the back room'] });
   page.querySelector<FakeElement>('[data-key="leave"]')!.click();
   assert.deepEqual(left, ['done']);

@@ -161,7 +161,7 @@ def _ask(v: Visit, w: str) -> Iterator[Problem]:
     yield from (Problem(f"{w}.on_outcome", "missing_outcome", (o,)) for o in picked if o not in v.on_outcome)
     yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in picked)
     yield from (Problem(f"{w}.on_outcome.{k}.works", "ask_without_work") for k, r in v.on_outcome.items()
-                if not r.at_night)
+                if not r.at_night and r.bottles is None)
 
 
 def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:

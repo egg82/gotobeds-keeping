@@ -4,7 +4,7 @@ way a stored command becomes one, so a log holds no engine types."""
 from collections.abc import Callable
 from typing import TypeGuard
 
-from . import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Payload,
+from . import (Bottle, Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Payload,
                        Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor)
 from ..errors import Refused
 
@@ -45,6 +45,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "unthread", {"visit": visit, "charms": list(charms)}
         case CallBack(visit=visit, layers=layers):
             return "call_back", {"visit": visit, "layers": list(layers)}
+        case Bottle(visit=visit, layers=layers):
+            return "bottle", {"visit": visit, "layers": list(layers)}
         case StayUp():
             return "stay_up", {}
         case Terms(visit=visit, term=term):
@@ -117,6 +119,7 @@ _FIELDS: dict[str, tuple[frozenset[str], Callable[[Payload], Command]]] = {
     "source": (frozenset({"sourcing"}), lambda p: Source(_str(p, "sourcing"))),
     "unthread": (frozenset({"visit", "charms"}), lambda p: Unthread(_str(p, "visit"), _strs(p, "charms"))),
     "call_back": (frozenset({"visit", "layers"}), lambda p: CallBack(_str(p, "visit"), _strs(p, "layers"))),
+    "bottle": (frozenset({"visit", "layers"}), lambda p: Bottle(_str(p, "visit"), _strs(p, "layers"))),
     "stay_up": (frozenset(), lambda p: StayUp()),
     "terms": (frozenset({"visit", "term"}), lambda p: Terms(_str(p, "visit"), _str(p, "term"))),
     "find_clue": (frozenset({"shelf"}), lambda p: FindClue(_str(p, "shelf"))),

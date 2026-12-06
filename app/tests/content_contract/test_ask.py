@@ -51,13 +51,19 @@ def test_malformed_ask_data_is_refused_at_its_path(path: tuple[Any, ...], value:
     assert (e.value.where, e.value.reason) == (where, reason)
 
 
-@pytest.mark.parametrize("field", ["picks", "due_in_days", "on_outcome"])
-def test_an_ask_visit_needs_its_picks_replies_and_due_day(field: str) -> None:
+@pytest.mark.parametrize("field", ["picks", "on_outcome"])
+def test_an_ask_visit_needs_its_picks_and_replies(field: str) -> None:
     d = with_ask()
     del entry(d, "visits", "ann_asks")[field]
     with pytest.raises(ContentFormatError) as e:
         content(d)
     assert (e.value.where, e.value.reason) == (f"visits[2].{field}", "missing_field")
+
+
+def test_an_ask_that_owes_work_needs_a_due_day() -> None:
+    d = with_ask()
+    del entry(d, "visits", "ann_asks")["due_in_days"]
+    assert ("visits[2].on_outcome.o_hers.works", "owes_without_due") in [(w, r) for w, r, _ in listing(d)]
 
 
 def test_each_pick_has_a_reply_and_each_reply_a_pick_and_a_keeping() -> None:

@@ -50,9 +50,9 @@ class BottleStepView(BaseModel):
 
 
 class BottleView(BaseModel):
-    """A calling back to seal: put `items` in as layers, bottom first, each at most once and at most `layers` of them, so
-    that exactly the subjects `comes` come, gentle as `gentle` says. The `call_back` command sends the item ids bottom
-    first. It carries no answer: which bottles call, and what each would lead to, stay on the server."""
+    """A bottle to seal: put `items` in as layers, bottom first, each at most once and at most `layers` of them, so
+    that exactly the subjects `comes` come, gentle as `gentle` says. The `call_back` command (the `bottle` command for an
+    `everyday` one) sends the item ids bottom first. It carries no answer: which bottles call, and what each would lead to, stay on the server."""
 
     id: str
     items: list[BottleItemView]
@@ -65,11 +65,15 @@ class BottleView(BaseModel):
     the player plays alone."""
     done: str
     """The line the guided First ends on; empty when not guided."""
+    everyday: bool
+    """An everyday bottle, made up at the counter for the visitor there by the `bottle` command: a brown crock on the
+    counter by day, costing the serve hour and nothing else. False for a calling back, sealed in the back room."""
 
 
 def bottle_view(table: BottleTable) -> BottleView:
     return BottleView(
         id=table.id, comes=list(table.comes), gentle=table.gentle, layers=table.layers, done=table.done,
+        everyday=table.everyday,
         items=[BottleItemView(id=i.id, name=i.name, kind=i.kind, calls=list(i.calls), ingredient=i.ingredient, rule=i.rule)
                for i in table.items],
         subjects=[BottleSubjectView(id=s.id, name=s.name, living=s.living, fen=s.fen) for s in table.subjects],

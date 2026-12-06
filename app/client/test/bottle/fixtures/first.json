@@ -83,5 +83,6 @@
    "why": "Each layer acts on the one beneath it."
   }
  ],
- "done": "The bottle is sealed."
+ "done": "The bottle is sealed.",
+ "everyday": false
 }

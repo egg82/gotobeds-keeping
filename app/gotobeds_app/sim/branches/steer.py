@@ -7,13 +7,14 @@ from collections.abc import Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    DECLINED, TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, SetAside,
+    DECLINED, TRADE_HOURS, Burn, CallBack, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, SetAside,
     Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable,
     memories_at_stake, offers, standing, stopped, takes_last_years,
 )
 from gotobeds_app.minigames import forget
 
 from ..players import Player, source_for, working_player
+from ..players.picks import take
 from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]
@@ -94,7 +95,7 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
         if not at_counter or any(o.visit == visit.id for o in state.ledger):
             return None
         pick = aim if aim in visit.on_outcome else visit.picks[0].outcome
-        return Next() if aim == "left" else Choose(visit.id, pick)
+        return Next() if aim == "left" else take(library, visit, pick)
     if now not in ("unmet", "open") or (now == "unmet" and not at_counter):
         return None
     if aim in ("none", "open", "left"):

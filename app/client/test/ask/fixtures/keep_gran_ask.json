@@ -88,11 +88,13 @@
   "picks": [
    {
     "pick": "bryony_asked",
-    "name": "Let her finish"
+    "name": "Let her finish",
+    "bottle": null
    },
    {
     "pick": "you_asked",
-    "name": "Ask for it yourself"
+    "name": "Ask for it yourself",
+    "bottle": null
    }
   ],
   "guides_make": null,
