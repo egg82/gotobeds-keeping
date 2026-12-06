@@ -155,8 +155,8 @@ def test_a_branch_waiting_on_a_later_beat_goes_red():
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
 
 
-PLACED_DAY = 4
-"""The day Bryony's first visit is placed on: the cheapest steered run a beat waiting on a beat has."""
+PLACED_DAY = 5
+"""The day after Bryony's first visit, with nothing placed on it: the cheapest steered run a beat waiting on a beat has."""
 
 
 def _placed(kind: str) -> When:
@@ -171,13 +171,17 @@ def _placed(kind: str) -> When:
     return When(None, ("in",), calendar=feast, within=(-400, 400))
 
 
-@pytest.mark.xfail(strict=True, raises=KeyError, reason="#686: a season, weather or calendar condition crashes the checker")
 @pytest.mark.parametrize("kind", ["season", "weather", "calendar"])
 def test_a_condition_the_day_fixes_is_left_unsteered_beside_a_beat(kind: str):
     placed = _placed(kind)
     scene = Scene("placed_beside", (), ("gran_ring_tied",), "draft", replace(When("bryony_gran_tired", ("bryony_sleep_tea",)), also=(placed,)))
     branches = check_branches(_with_scene(library(), scene, PLACED_DAY), frozenset({"placed_beside"}), checked=False)
     assert [(br.state, br.came, br.failures) for br in branches] == [("bryony_sleep_tea", True, ())]
+
+
+def test_a_kind_of_condition_the_checker_does_not_know_fails_naming_it():
+    with pytest.raises(ValueError, match="years"):
+        condition_kind(When(None, ("short",), years="spent"))
 
 
 @pytest.mark.parametrize("band", ["wary", "even", "close"])
