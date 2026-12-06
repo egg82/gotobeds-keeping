@@ -65,6 +65,8 @@ def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client:
     assert "kit_kept" not in str(body) and body["holds"] == ["fast"] and body["everyday"] is False
     knot = client.get("/api/threadings/wilf_sprain").json()
     assert knot["everyday"] is True and "wilf_sprain_tied" not in str(knot), "a knot is served the same way, marked everyday"
+    assert (body["thread"], knot["thread"]) == (None, "#524d46"), "Wilf's stocking wool is the one case with a thread colour"
+    assert client.get("/api/threadings/wilf_warts").json()["thread"] is None
     assert client.get("/api/threadings/nothing").status_code == 404
     assert client.post("/api/threadings/kit_keeping", headers=W).status_code == 405
 

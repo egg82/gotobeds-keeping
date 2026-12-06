@@ -96,6 +96,8 @@ class Case:
     goal: str
     holds: Mapping[str, str]
     guide: Guide | None
+    thread: str | None = None
+    """The colour of the thread a daylight knot is drawn in, `#rrggbb`; None for the page's own thread."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "holds", freeze(self.holds))

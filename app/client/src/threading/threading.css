@@ -89,3 +89,17 @@
 @keyframes th-glow { 50% { outline-color: var(--amb-glow); } }
 .th .obj.target.refused { animation: refuse .3s steps(4); }
 :root[data-motion="off"] .th .obj.target { animation: none; }
+
+/* A daylight knot's cord and knots, drawn in code (draw/knot.ts): a thin slack thread in the asker's colour (`--thread`,
+   from the case; the linen default otherwise) and a tied knot with the charm hanging from it, nothing of the keeping's
+   white circle or amber glow. The places sit where the keeping's do. */
+.th-knot { --thread: #5b4636; }
+.th-knot .knot-cord { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.th-knot .thread { fill: none; stroke: var(--thread); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.th-knot .socket { position: relative; }
+.th-knot .knot-held { height: calc(30px * var(--iu)); align-items: end; }
+.th-knot .knot-tie { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.th-knot .loop { fill: none; stroke: var(--thread); stroke-width: 2.2; }
+.th-knot .turn { fill: var(--thread); }
+.th-knot .gap { fill: none; stroke: var(--thread); stroke-width: 1.6; opacity: .75; }
+.th-knot .knot-held .charm-icon { position: relative; }

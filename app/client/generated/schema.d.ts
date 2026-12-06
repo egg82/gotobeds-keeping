@@ -2433,6 +2433,8 @@ export interface components {
             done: string;
             /** Everyday */
             everyday: boolean;
+            /** Thread */
+            thread: string | null;
         };
         /** TieView */
         TieView: {

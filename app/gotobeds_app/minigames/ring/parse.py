@@ -10,10 +10,13 @@
                "kind": "harm" | "villager" | "animal" | "thing"}, ...],   # kind optional, "thing" when absent
  "goal":     subject id,
  "holds":    {"fast" | "asked": outcome id},        # at least one
- "guide":    {...}}                                 # optional: the guided First (`guide.py`)
+ "guide":    {...},                                 # optional: the guided First (`guide.py`)
+ "thread":   "#rrggbb"}                             # optional: the colour a daylight knot's thread is drawn in
 ```
 Ids are non-empty strings, unique within their list; a case offers at least as many charms as places and at most
 `MAX_CHARMS`."""
+import re
+from collections.abc import Mapping
 from typing import Any
 
 from .fields import CaseFormatError, choice, count, mapping, obj, rows, text, unique
@@ -85,9 +88,18 @@ def _holds(data: Any) -> dict[str, str]:
     return {v: text(given[v], f"holds.{v}") for v in given}
 
 
+def _thread(top: Mapping[str, Any]) -> str | None:
+    if "thread" not in top:
+        return None
+    colour = text(top["thread"], "thread")
+    if re.fullmatch(r"#[0-9a-f]{6}", colour) is None:
+        raise CaseFormatError("thread", "bad_value")
+    return colour
+
+
 def case_from_data(data: Any) -> Case:
     """The `Case` that `data` describes, or `CaseFormatError`."""
-    top = obj(data, "", TOP, ("guide",))
+    top = obj(data, "", TOP, ("guide", "thread"))
     places = count(top["places"], "places", 2, MAX_PLACES)
     subjects = subjects_from(top["subjects"])
     sids = [s.id for s in subjects]
@@ -96,4 +108,4 @@ def case_from_data(data: Any) -> Case:
     if goal not in sids:
         raise CaseFormatError("goal", "unknown_id")
     guide = guide_from_data(top["guide"], [c.id for c in charms], sids) if "guide" in top else None
-    return Case(text(top["id"], "id"), places, charms, subjects, goal, _holds(top["holds"]), guide)
+    return Case(text(top["id"], "id"), places, charms, subjects, goal, _holds(top["holds"]), guide, _thread(top))
