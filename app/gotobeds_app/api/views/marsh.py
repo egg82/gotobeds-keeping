@@ -1,5 +1,7 @@
 """The marsh's hold as the play routes show it: the water mark chalked on the church door."""
 
+from typing import Literal
+
 from pydantic import BaseModel
 
 from ... import engine
@@ -7,7 +9,7 @@ from ... import engine
 
 class ChalkReadingView(BaseModel):
     inches: int
-    """The level the sexton chalked: the page writes it in feet and inches."""
+    """The level the sexton chalked, in inches, for the rules: the page shows `stuck`, not the number."""
     stuck: bool
     """It did not move from the reading before."""
 
@@ -19,6 +21,9 @@ class ChalkView(BaseModel):
     """The last readings chalked one under another, oldest first; the last is the mark as it stands."""
     weeks_stuck: int
     """Readings in a row, up to the latest, that did not move."""
+    crowd: list[Literal["waiting", "passing"]]
+    """Who is at the church door, one entry each: waiting for the chalk while the mark moves, passing it by on the first
+    still Saturday, and nobody from the second."""
 
 
 def chalk_view(state: engine.State, world: engine.World) -> ChalkView | None:
@@ -26,4 +31,4 @@ def chalk_view(state: engine.State, world: engine.World) -> ChalkView | None:
     if mark is None:
         return None
     return ChalkView(readings=[ChalkReadingView(inches=r.inches, stuck=r.stuck) for r in mark.shown],
-                     weeks_stuck=mark.weeks_stuck)
+                     weeks_stuck=mark.weeks_stuck, crowd=list(mark.crowd))

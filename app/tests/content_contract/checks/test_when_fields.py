@@ -5,11 +5,11 @@ from dataclasses import fields
 import pytest
 
 from gotobeds_app.engine import When
-from gotobeds_app.engine.content.parse_visits import CONDITION_KEYS, when_from_data
+from gotobeds_app.engine.content.kinds.when_data import CONDITION_KEYS, when_from_data
 
 SAMPLES: dict[str, str | list[str]] = {
     "beat": "a", "trust": "a", "hold": "a", "asked": "a", "terms": "a", "ending": "a", "door": "a", "fiction": "a",
-    "way": "a", "ring": "a", "heavier": ["a", "b"], "fate": "a", "returned": "today", "slept": "today", "clue": "a",
+    "way": "a", "ring": "a", "heavier": ["a", "b"], "fate": "a", "returned": "today", "slept": "today", "clue": "a", "said": "a",
 }
 """One value of each condition kind's key, as the data writes it."""
 

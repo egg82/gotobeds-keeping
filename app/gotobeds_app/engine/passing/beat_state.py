@@ -5,11 +5,12 @@ terms that patron was paid on (`counter/terms.py`); for one on `ending`, on the 
 (`endings/pick.py`), for one on `fiction`, on the colouring of the ending reached when it carries that fiction, and
 for one on `way`, on how far that patron's way has come (`standing/pages.py`), for one on `ring`, on where that ring
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
-(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning is slept through, for one on `clue`, on whether a shelf's clue has been seen, and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`). A
+(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning is slept through, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
 from ..content import When
+from ..counter.said import was_said
 from ..counter.clue import seen as clue_seen
 from ..counter.terms import last_kind
 from ..endings.colour import heavier
@@ -39,7 +40,13 @@ CLUE_STATES = ("seen", "unseen")
 """Where a `when` on `clue` stands: that shelf's clue is on `State.clues`, or is not (`counter/clue.py`)."""
 
 
+SAID_STATES = ("said", "unsaid")
+"""Where a `when` on `said` stands: that news line has come to the counter (`State.said`), or has not."""
+
+
 def _at(state: State, world: World, c: When) -> str:
+    if c.said is not None:
+        return "said" if was_said(state, c.said) else "unsaid"
     if c.slept is not None:
         return "slept" if state.day in state.slept else "awake"
     if c.clue is not None:

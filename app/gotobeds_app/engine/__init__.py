@@ -211,7 +211,7 @@ from .content import EARNED_BY, Achievement, Assessor, Book, Child, Customer, Cu
 from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
-    Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, When, content_from_data, days_from_data,
+    Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, News, When, content_from_data, days_from_data,
     ingredient_from_data, line_from_data,
     recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data,
     visit_from_data,
@@ -246,7 +246,7 @@ from .endings.after import about_ending, frozen, has_scenes, scene_step
 from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
-from .passing.beat_state import CLUE_STATES, RETURNED_STATES, SLEPT_STATES, holds, standing, when_of
+from .passing.beat_state import CLUE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, short_of, stood_down, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
@@ -254,6 +254,7 @@ from .play import Refused, apply, new_game, replay
 from .state import Coming, Hung, Open, State, state_from_wire, state_to_wire
 from .stored.upgrades import FORMAT, Unreadable, state_from_stored
 from .counter.order import counter, slot_beats
+from .counter.news import request_lines
 from .counter.customers import SERVE_HOURS, asks_wrong, away_on, coming, is_customer, serve_hours
 from .slots import spend
 from .counter.visits import TRADE_HOURS, due_of, night_open, owe, owed, settle_trade
@@ -274,7 +275,7 @@ from .wait import Due, WaitPreview, preview_wait
 __all__ = [
     "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "settle_trade", "Next", "beat_kind", "BEAT_KINDS", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "EndSlot", "FindClue", "clue_seen", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply", "Riding",
-    "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
+    "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "Visit", "News", "request_lines", "SAID_STATES", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "stood_down", "short_of", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",

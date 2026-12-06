@@ -2595,12 +2595,24 @@
           "weeks_stuck": {
             "type": "integer",
             "title": "Weeks Stuck"
+          },
+          "crowd": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "waiting",
+                "passing"
+              ]
+            },
+            "type": "array",
+            "title": "Crowd"
           }
         },
         "type": "object",
         "required": [
           "readings",
-          "weeks_stuck"
+          "weeks_stuck",
+          "crowd"
         ],
         "title": "ChalkView",
         "description": "The church door, seen through the shop window."

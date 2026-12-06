@@ -360,7 +360,12 @@
      "stuck": false
     }
    ],
-   "weeks_stuck": 0
+   "weeks_stuck": 0,
+   "crowd": [
+    "waiting",
+    "waiting",
+    "waiting"
+   ]
   },
   "figures": [],
   "assessor": {

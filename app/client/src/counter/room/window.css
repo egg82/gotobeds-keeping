@@ -54,6 +54,16 @@
   opacity: .92; white-space: nowrap;
 }
 
+/* The Saturday crowd (room/chalk.ts): the villagers at the church door, across the street, in window units like the door, their
+   feet on its base line and about half its height (the kit's frames at half the window's art scale). They stand in the door's
+   pane, to the left of its board: those waiting for the chalk in a knot that runs back to the window's middle bar, the last
+   one partly behind it; the one passing on the first still Saturday just clear of the board, going left. */
+.view .crowd {
+  position: absolute; bottom: calc(2.2px * var(--wu)); z-index: 2; image-rendering: pixelated; filter: brightness(.82);
+}
+.view .crowd.waiting { right: calc((3.9px + var(--i) * .4px) * var(--wu)); }
+.view .crowd.passing { right: calc(3.9px * var(--wu)); }
+
 /* The still figure (window.ts): the scenery sprite turned to silhouette, on the near verge of the causeway, the post's side
    (clear of the window's middle bar at the far post, and of the church door at the near ones), the nth at a post a sprite's
    width further toward the road, with her feet on the post's base line (the sprite's bottom 7 rows are her ground shadow), at two fifths of the post's whole-number

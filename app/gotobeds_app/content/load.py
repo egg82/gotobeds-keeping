@@ -29,7 +29,8 @@ from .unthread_checks import check_unthreadings
 from .unthreadings import Unthreading, unthreadings_from_data
 from .terms.readers import check_term_readers
 from .offers.second_chance import check_second_chances
-from .when_checks import check_echoes, check_saltcote, check_whens
+from .saltcote.checks import check_saltcote
+from .when_checks import check_echoes, check_whens
 
 DATA = Path(__file__).with_name("data")
 IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelves.json"), "endings": Path("story", "endings.json"),

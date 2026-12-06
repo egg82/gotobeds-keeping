@@ -165,8 +165,15 @@ class Pick:
 
 
 @dataclass(frozen=True)
+class News:
+    """One candidate for a diagnosis visit's village news: the line, said when `when` holds (None: always)."""
+    line: str
+    when: When | None = None
+
+
+@dataclass(frozen=True)
 class Visit:
-    """Someone at the counter. Kind `"diagnosis"` uses `case`, `request`, `on_outcome`, `guided`, `due_in_days`; kind
+    """Someone at the counter. Kind `"diagnosis"` uses `case`, `request`, `news`, `on_outcome`, `guided`, `due_in_days`; kind
     `"trade"` uses `offers` and `wants`; kind `"ask"` uses `picks`, `on_outcome` and `due_in_days`. Fields of the other
     kinds are empty."""
     id: str
@@ -212,6 +219,9 @@ class Visit:
     visits only."""
     aftermath: str | None = None
     """As `Scene.aftermath`: the line a slot which played the visit closes on, in place of a vignette."""
+    news: tuple[News, ...] = ()
+    """The village news said after `request`, as an ordered list of candidates: the first whose `when` holds is said, so
+    the last has none and the visit always has news. Empty for a visit with none (`counter/news.py`, `request_lines`)."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
@@ -225,10 +235,10 @@ class Visit:
 
     @property
     def lines(self) -> tuple[str, ...]:
-        """Every line id the visit can say: opening, request, each pick's lines, then each reply's line, promised line
-        and terms' lines in data order."""
+        """Every line id the visit can say: opening, request, each news candidate, each pick's lines, then each reply's
+        line, promised line and terms' lines in data order."""
         replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms)))
-        return (*self.opening, *self.request, *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
+        return (*self.opening, *self.request, *(n.line for n in self.news), *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
 
 
 @dataclass(frozen=True)

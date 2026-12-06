@@ -212,7 +212,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     diagnosis = visit.kind == "diagnosis"
     guided = diagnosis and visit.guided
     asking = engine.asking_terms(state, visit.id)
-    ids = (*engine.arriving(state, content, (visit.villager,)), *visit.opening, *(visit.request if diagnosis else ()))
+    ids = (*engine.arriving(state, content, (visit.villager,)), *visit.opening, *(engine.request_lines(state, world, visit) if diagnosis else ()))
     shut = _sealed_until(state, world, visit)
     if asking is not None:
         ids = _promising(visit, asking.outcome or "")

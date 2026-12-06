@@ -55,7 +55,8 @@ def test_a_planted_golden_of_the_wrong_shape_does_not_load():
 
 
 def test_a_planted_format_with_no_step_strands_its_goldens(monkeypatch: pytest.MonkeyPatch):
-    fmt, path = goldens()[0]
+    """The newest format's golden, so the identity steps planted below carry a state the current form already holds."""
+    fmt, path = goldens()[-1]
     monkeypatch.setattr(upgrades, "FORMAT", engine.FORMAT + 1)
     monkeypatch.setattr(upgrades, "UPGRADES", {})
     with pytest.raises(ValueError, match=r"no step for FORMAT \d+->\d+"):
