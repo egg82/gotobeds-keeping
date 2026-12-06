@@ -81,7 +81,6 @@
             {"line": "amos_sit_down", "when": {"years": "spent", "is": ["first", "plain"]}, "tag": "ordinary"},
             {"line": "amos_news_funeral_bell", "when": {"beat": "agnes_walks_home", "is": ["seen"]}, "tag": "thread"},
             {"line": "amos_news_vestry_list", "when": {"calendar": "michaelmas", "within": [1, 30]}, "tag": "thread"},
-            {"line": "amos_news_shrove_bell", "when": {"calendar": "shrove_tuesday", "within": [-7, -1]}, "tag": "feast"},
             {"line": "amos_news_clock", "when": {"season": "today", "is": ["winter"]}, "tag": "ordinary"},
             {"line": "amos_news_old_hundredth", "when": {"season": "today", "is": ["winter"]}, "tag": "ordinary"},
             {"line": "amos_news_low_corner", "when": {"season": "today", "is": ["thaw"]}, "tag": "ordinary"},

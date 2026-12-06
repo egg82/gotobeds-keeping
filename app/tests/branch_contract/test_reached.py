@@ -46,7 +46,7 @@ def test_a_visit_or_case_no_steered_run_reaches_goes_red():
 def test_a_feast_line_no_run_says_goes_red_and_one_that_is_said_stays_quiet():
     world = library().world()
     feasts = [(p.id, n.line) for p in world.content.villagers for n in p.news if n.tag == "feast"]
-    assert ("amos", "amos_news_shrove_bell") in feasts
+    assert ("wilf", "wilf_news_shrove_pancakes") in feasts
     run = play(library(), 1, "diligent", 2, checked=False)
 
     def unsaid(said: tuple[tuple[str, str, int], ...]) -> list[str]:
@@ -55,8 +55,8 @@ def test_a_feast_line_no_run_says_goes_red_and_one_that_is_said_stays_quiet():
 
     assert len(unsaid(())) == len(feasts) and check_feast_lines(world, ()) != ()
     assert unsaid(tuple(("somewhere", line, 10) for _, line in feasts)) == []
-    assert unsaid((("somewhere", "amos_news_shrove_bell", 10),)) == [
-        f"{line}, {who}'s feast line, was said in no run" for who, line in feasts if line != "amos_news_shrove_bell"]
+    assert unsaid((("somewhere", "wilf_news_shrove_pancakes", 10),)) == [
+        f"{line}, {who}'s feast line, was said in no run" for who, line in feasts if line != "wilf_news_shrove_pancakes"]
 
 
 def _day_one(lib: Library) -> list[Run]:

@@ -79,7 +79,7 @@ Part of the village bible; the index is `docs/story.md`.
 3. *ordinary, Ebba.* "She sang the Old Hundredth ahead of the rest of us every Sunday for twenty years, and told me it was us." **[show]**
 
 **Thaw**
-4. *feast.* Before day 16: "I'm to ring the handbell for the pancakes on Tuesday. They never wait for the end of it. I ring it to the end anyway." **[show]**
+4. *feast.* **Unplaced:** his only winter visit is day 10, where it would displace an Ebba line; Wilf's Shrove line carries the bell. Before day 16: "I'm to ring the handbell for the pancakes on Tuesday. They never wait for the end of it. I ring it to the end anyway." **[show]**
 5. *marsh.* Weeks 3-4, a week the mark moved: the chalk line (`docs/story/village/almanac.md`, "Weeks 2 to 4"). **[show]**
 6. *ordinary.* "The low corner's under water again. I bailed two graves this morning that nobody's due to use." **[show]**
 

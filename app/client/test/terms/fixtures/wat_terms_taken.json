@@ -152,7 +152,7 @@
      "light": null
     },
     {
-     "id": "amos_news_shrove_bell",
+     "id": "amos_news_clock",
      "speaker": {
       "kind": "villager",
       "id": "amos",
@@ -161,7 +161,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "I'm to ring the handbell for the pancakes on Tuesday. They never wait for the end of it. I ring it to the end anyway.",
+       "text": "I've wound the clock and it's lost four minutes since Saturday. I've told it.",
        "points_at": [],
        "cue": null
       }
