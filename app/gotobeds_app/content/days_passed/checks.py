@@ -2,7 +2,8 @@
 `api/views/days/passed.py`):
 
 - `unknown_id` at `days_passed.counts.<case>`, `days_passed.feasts.<case>`, `days_passed.events[i].lines.<case>` (no
-  such line), `days_passed.events[i].event` (no such calendar event) or `days_passed.events[i].met` (no such villager).
+  such line), `days_passed.events[i].event` (no such calendar event), `days_passed.events[i].met` (no such villager)
+  or `days_passed.events[i].outranks` (no such event among the fragments).
 - `not_shop` at a fragment's path: every fragment is said in the shop's voice.
 - `wrong_cases` at `days_passed.counts`, `days_passed.feasts` or `days_passed.events[i].lines`: the cases named are
   not exactly the ones needed (`COUNT_CASES`, `FEAST_CASES`, or the event's kind by `cases_of`), so no fact can go
@@ -47,6 +48,8 @@ def check_days_passed(content: Content, calendar: Calendar) -> Iterator[Problem]
             yield Problem(f"days_passed.events[{i}].event", "unknown_id")
         if e.met is not None and e.met not in villagers:
             yield Problem(f"days_passed.events[{i}].met", "unknown_id")
+        if not set(e.outranks) <= {x.event for x in passed.events}:
+            yield Problem(f"days_passed.events[{i}].outranks", "unknown_id")
         cases = set(cases_of(e.event, chalked_on, assessed_on))
         if set(e.lines) != cases:
             yield Problem(f"days_passed.events[{i}].lines", "wrong_cases")

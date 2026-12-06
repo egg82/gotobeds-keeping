@@ -45,10 +45,10 @@ cheated of time:
   last day the pages end on that day's `skip_line`, in the shop's voice. Any other pass, a wait's too, ends on one line
   of at most two sentences the server composes from what passed, so the player can tell empty days from missed story:
   how long, the feasts among the days, the carter's days, Saturday's chalk and whether it moved, and a Thursday Mr Cobb
-  read the door and did not come in, always in a sentence of his own and left out when two other things are said. Over
-  14 days only the feasts are said, and the chalk if it stood still at least once; over 30 days the count is in months
-  (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole). No day carrying a calendar
-  event is called quiet. Each fact is an authored fragment picked by event id and count
+  read the door and did not come in. When Cobb is said his is the second sentence and the carter is left out. Over 14
+  days only the feasts are said, and the chalk if it stood still at least once; over 30 days the count is in months
+  (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
+  more past it). No day carrying a calendar event is called quiet. Each fact is an authored fragment picked by event id and count
   (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them.
   The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,

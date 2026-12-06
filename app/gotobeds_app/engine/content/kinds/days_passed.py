@@ -4,16 +4,18 @@ text. Format, in `counter/days_passed.json` (an optional content kind; without i
 
 ```
 days_passed: {"counts": {case: line id, ...} (`COUNT_CASES`: how much time went by), "feasts": {case: line id, ...}
-              (`FEAST_CASES`, for the feasts among them), "events": [event, ...], "and": str (what joins two fragments
-              into one sentence), "numbers": [str, ...] (the words for 1 to 19), "tens": [str, ...] (twenty to
+              (`FEAST_CASES`, for the feasts among them), "events": [event, ...], "and": str (what joins the last two
+              fragments of a sentence), "then": str (what joins the others), "numbers": [str, ...] (the words for 1 to 19), "tens": [str, ...] (twenty to
               ninety), "hundred": str, "source"}
 event:       {"event": calendar event id, "met"?: villager id (said only once the player has met them),
-              "alone"?: bool (always its own sentence; default false), "long"?: [case, ...] (the cases still said
+              "alone"?: bool (always its own sentence; default false), "outranks"?: [event id, ...] (events left
+              unsaid when this one is said), "long"?: [case, ...] (the cases still said
               over a pass longer than `LONG_PASS` days; default none), "lines": {case: line id, ...}, "source"}
 ```
 
-The line is at most two sentences: the count, joined with one fragment when the rest would not fit, then the other
-fragments, or the one event that stands `alone` when at most one other fragment is said (it is left out otherwise).
+The line is at most two sentences. When an event that stands `alone` is said, the count takes every other fragment but
+those it `outranks`, and the event's sentence is the second; else the count, joined with one fragment when three are
+said, then the other fragments.
 
 The cases an event's `lines` must name follow from what the event is: the calendar water's `read_on` event the chalk
 cases (`CHALK_CASES`), the Assessor's `visits_on` event his (`ASSESSOR_CASES`), any other the counted ones
@@ -31,11 +33,12 @@ LONG_PASS = 14
 MONTHS_PAST = 30
 """Days past which the count is in months."""
 MONTH_DAYS = 30.4
-"""Days in a month for that count: the months are rounded to the nearest whole (half up), and "nearly" said when the
-days fall short of the whole."""
-COUNT_CASES = ("day", "day_quiet", "days", "days_quiet", "month", "months", "nearly_months")
-"""One day or several (`count`), each with a `_quiet` form for days that carry no calendar event; one month, several,
-or nearly several (`count`), past `MONTHS_PAST` days."""
+"""Days in a month for that count: the months are rounded to the nearest whole (half up), "nearly" said when the days
+fall short of the whole, and "over" when they run past it by `OVER_DAYS` or more."""
+OVER_DAYS = 7
+COUNT_CASES = ("day", "day_quiet", "days", "days_quiet", "month", "month_over", "months", "months_over", "nearly_months")
+"""One day or several (`count`), each with a `_quiet` form for days that carry no calendar event; one month or over
+one, several, over several or nearly several (`count`), past `MONTHS_PAST` days."""
 COUNTED_CASES = ("one", "two", "many")
 """Once (`weekday`; a feast's `feast` too), twice (`first`, `last`: weekdays, or the two feasts' names), three times
 or more (feasts: the first's and last's names as `first`, `last`)."""
@@ -67,6 +70,7 @@ class EventLines:
     source: str
     alone: bool = False
     long: tuple[str, ...] = ()
+    outranks: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -75,17 +79,23 @@ class DaysPassed:
     feasts: Mapping[str, str]
     events: tuple[EventLines, ...]
     joiner: str
+    then: str
     numbers: tuple[str, ...]
     tens: tuple[str, ...]
     hundred: str
     source: str
 
     @staticmethod
-    def months(days: int) -> tuple[int, bool]:
-        """`days` as whole months, rounded half up at `MONTH_DAYS` a month, and whether that falls short ("nearly")."""
-        exact = days / MONTH_DAYS
-        whole = int(exact + 0.5)
-        return whole, exact < whole
+    def months(days: int) -> tuple[int, str]:
+        """`days` as whole months, rounded half up at `MONTH_DAYS` a month, and `"nearly"` when that falls short,
+        `"over"` when the days run `OVER_DAYS` or more past it, else `""`."""
+        whole = int(days / MONTH_DAYS + 0.5)
+        past = days - whole * MONTH_DAYS
+        return whole, "nearly" if past < 0 else "over" if past >= OVER_DAYS else ""
+
+    def listed(self, parts: list[str]) -> str:
+        """`parts` joined as one sentence's run: `then` between each, `joiner` before the last."""
+        return self.joiner.join([self.then.join(parts[:-1]), parts[-1]]) if len(parts) > 2 else self.joiner.join(parts)
 
     def number(self, n: int) -> str:
         """`n` (1 to 999) in words, "and" after the hundreds as the shop says it; the figures past that."""
@@ -108,20 +118,22 @@ def _lines(data: Any, where: str) -> Mapping[str, str]:
 
 
 def _event(data: Any, where: str) -> EventLines:
-    o = obj(data, where, ("event", "lines", "source"), ("met", "alone", "long"))
+    o = obj(data, where, ("event", "lines", "source"), ("met", "alone", "long", "outranks"))
     met = text(o["met"], at(where, "met")) if "met" in o else None
     alone = flag(o["alone"], at(where, "alone")) if "alone" in o else False
     long = texts(o["long"], at(where, "long"), 1) if "long" in o else ()
+    outranks = texts(o["outranks"], at(where, "outranks"), 1) if "outranks" in o else ()
     return EventLines(text(o["event"], at(where, "event")), met, _lines(o["lines"], at(where, "lines")), source(o, where),
-                      alone, long)
+                      alone, long, outranks)
 
 
 @faults_as(ContentFormatError)
 def days_passed_from_data(data: Any, where: str = "") -> DaysPassed:
-    o = obj(data, where, ("counts", "feasts", "events", "and", "numbers", "tens", "hundred", "source"))
+    o = obj(data, where, ("counts", "feasts", "events", "and", "then", "numbers", "tens", "hundred", "source"))
     ew = at(where, "events")
     events = tuple(_event(e, f"{ew}[{i}]") for i, e in enumerate(listed(o["events"], ew)))
     unique([e.event for e in events], ew)
-    return DaysPassed(_lines(o["counts"], at(where, "counts")), _lines(o["feasts"], at(where, "feasts")), events, text(o["and"], at(where, "and")),
+    return DaysPassed(_lines(o["counts"], at(where, "counts")), _lines(o["feasts"], at(where, "feasts")), events,
+                      text(o["and"], at(where, "and")), text(o["then"], at(where, "then")),
                       texts(o["numbers"], at(where, "numbers"), 19), texts(o["tens"], at(where, "tens"), 8),
                       text(o["hundred"], at(where, "hundred")), source(o, where))

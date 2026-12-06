@@ -78,9 +78,12 @@ def test_counts_are_said_in_words() -> None:
         "two hundred and thirteen"]
 
 
-def test_months_round_half_up_and_say_nearly_when_short() -> None:
-    assert [PASSED.months(n) for n in (31, 45, 46, 60, 61, 127, 145, 152)] == [
-        (1, False), (1, False), (2, True), (2, True), (2, False), (4, False), (5, True), (5, False)]
+def test_months_round_half_up_and_say_nearly_when_short_and_over_a_week_past() -> None:
+    assert [PASSED.months(n) for n in (31, 37, 38, 42, 45, 46, 60, 61, 67, 68, 127, 145, 152)] == [
+        (1, ""), (1, ""), (1, "over"), (1, "over"), (1, "over"), (2, "nearly"), (2, "nearly"), (2, ""), (2, ""),
+        (2, "over"), (4, ""), (5, "nearly"), (5, "")]
+    assert said(range(8, 50)) == sentence(count("month_over"))  # 42 days
+    assert said(range(8, 76)).startswith(sentence(count("months_over", 2)))  # 68 days
     assert said(range(8, 38)).startswith(count("days", 30).capitalize())  # thirty days is still days
     assert said(range(8, 39)) == sentence(count("month"))  # 31 days, the chalk moving every week
     assert said(range(8, 69)).startswith(sentence(count("months", 2)))  # 61 days
@@ -94,16 +97,18 @@ def test_the_ruled_long_example() -> None:
 
 def test_the_carter_by_how_often_his_days_fell() -> None:
     assert said(range(2, 4), met=MET) == sentence(count("days", 2)) + " " + sentence(frag(CARTER["one"], weekday="Tuesday"))
-    many = said(range(8, 20), met=MET)  # 12 days: the carter and the chalk; Cobb has no room
+    many = said(range(8, 20), met=("josiah",))  # 12 days: the carter and the chalk, Cobb unmet
     assert many == sentence(count("days", 12)) + " " + sentence(frag(CARTER["many"]),
                                                                  frag(CHALK["moved"], weekday="Saturday"))
 
 
-def test_cobb_is_his_own_sentence_beside_one_other_fragment() -> None:
+def test_cobb_is_the_second_sentence_and_the_carter_drops() -> None:
     assert said(range(4, 5), met=MET) == sentence(count("day")) + " " + sentence(frag(COBB["idle"], weekday="Thursday"))
     two = said(range(9, 13), met=MET)  # Tuesday to Friday: the carter twice, Cobb on Thursday, no chalk
-    assert two == " ".join([sentence(count("days", 4), frag(CARTER["two"], first="Tuesday", last="Friday")),
-                            sentence(frag(COBB["idle"], weekday="Thursday"))])
+    assert two == sentence(count("days", 4)) + " " + sentence(frag(COBB["idle"], weekday="Thursday"))
+    feast = said(range(LADY_DAY - 5, LADY_DAY + 2), met=MET)  # Friday to Thursday: the feast and the chalk join the count
+    run = PASSED.listed([count("days", 7), frag(PASSED.feasts["one"], feast="Lady Day"), frag(CHALK["moved"], weekday="Saturday")])
+    assert feast == sentence(run) + " " + sentence(frag(COBB["idle"], weekday="Thursday"))
     every = said(range(10, 21), met=("cobb",))  # the carter unmet: the chalk and Cobb on both Thursdays
     assert every == " ".join([sentence(count("days", 11), frag(CHALK["moved_every"], weekday="Saturday")),
                               sentence(frag(COBB["idle_every"], weekday="Thursday"))])
@@ -139,7 +144,7 @@ def test_a_feast_among_the_days() -> None:
 
 
 def test_three_fragments_put_the_feast_with_the_count() -> None:
-    seven = said(range(LADY_DAY - 5, LADY_DAY + 2), met=MET)  # Friday to Thursday: Cobb has no room
+    seven = said(range(LADY_DAY - 5, LADY_DAY + 2), met=("josiah",))  # Friday to Thursday, Cobb unmet
     assert seven == " ".join([sentence(count("days", 7), frag(PASSED.feasts["one"], feast="Lady Day")),
                               sentence(frag(CARTER["two"], first="Friday", last="Tuesday"),
                                        frag(CHALK["moved"], weekday="Saturday"))])

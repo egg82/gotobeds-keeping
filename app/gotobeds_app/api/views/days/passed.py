@@ -78,8 +78,9 @@ def _opener(passed: DaysPassed, days: list[engine.DayFacts]) -> Said:
         return (passed.counts[f"day{quiet}"], {}) if one.feast is None else (passed.feasts[f"only{quiet}"], {"feast": _feast(one)})
     if len(days) <= MONTHS_PAST:
         return passed.counts[f"days{quiet}"], {"count": passed.number(len(days))}
-    whole, nearly = passed.months(len(days))
-    case = "month" if whole == 1 else "nearly_months" if nearly else "months"
+    whole, by = passed.months(len(days))
+    unit = "month" if whole == 1 else "months"
+    case = "nearly_months" if by == "nearly" else f"{unit}_over" if by == "over" else unit
     return passed.counts[case], {"count": passed.number(whole)}
 
 
@@ -99,11 +100,17 @@ def _sentence(text: str) -> str:
     return f"{text[:1].upper()}{text[1:]}."
 
 
-def _sentences(passed: DaysPassed, opener: str, joined: list[str], alone: list[str]) -> list[str]:
-    """At most two: the count, then the fragments, the count taking one of them when three are said; an `alone`
-    event's sentence only beside at most one other fragment, which then joins the count."""
-    if alone and len(joined) <= 1:
-        return [passed.joiner.join([opener, *joined]), alone[0]]
+def _sentences(passed: DaysPassed, opener: str, joined: list[tuple[str, str]],
+               alone: list[tuple[EventLines, str]]) -> list[str]:
+    """At most two. With an `alone` event said: the count and every other fragment but those it outranks, then the
+    event's own sentence. Else the count, then the fragments, the count taking one of them when three are said."""
+    if alone:
+        event, said = alone[0]
+        return [passed.listed([opener, *(text for of, text in joined if of not in event.outranks)]), said]
+    return _plain(passed, opener, [text for _, text in joined])
+
+
+def _plain(passed: DaysPassed, opener: str, joined: list[str]) -> list[str]:
     if len(joined) == 3:
         return [passed.joiner.join([opener, joined[0]]), passed.joiner.join(joined[1:])]
     return [opener, passed.joiner.join(joined)] if joined else [opener]
@@ -115,12 +122,16 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     passed = world.content.days_passed
     if passed is None or not days:
         return None
-    joined = [_said(world, state, *f) for f in _feasts(passed, days)]
-    alone: list[str] = []
+    joined = [("", _said(world, state, *f)) for f in _feasts(passed, days)]
+    alone: list[tuple[EventLines, str]] = []
     for e in passed.events:
         said = _event(e, days, state, world)
-        if said is not None:
-            (alone if e.alone else joined).append(_said(world, state, *said))
+        if said is None:
+            continue
+        if e.alone:
+            alone.append((e, _said(world, state, *said)))
+        else:
+            joined.append((e.event, _said(world, state, *said)))
     text = " ".join(_sentence(s) for s in _sentences(passed, _said(world, state, *_opener(passed, days)), joined, alone))
     return LineView(id=LINE_ID, speaker=speaker_view(world.content, "shop"), mood="neutral",
                     spans=[SpanView(text=text, points_at=[], cue=None)])
