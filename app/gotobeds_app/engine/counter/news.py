@@ -9,6 +9,7 @@ from ..content import News, Visit
 from ..passing.beat_state import holds
 from ..state import State
 from ..world import World
+from .customers import holding, returning
 from .order import counter
 from .said import note_said, said_at, was_said
 
@@ -32,9 +33,12 @@ def news_line(state: State, world: World, visit: Visit) -> str | None:
 
 
 def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
-    """The lines a diagnosis visit says after its opening."""
+    """The lines a diagnosis visit says after its opening. A customer whose case family has come before says its `again`
+    line in place of the first two request lines, so the ask and the signs are never said twice."""
     line = news_line(state, world, visit)
-    return visit.request if line is None else (*visit.request, line)
+    back = visit.again is not None and returning(world, state.seed, state.day, visit.id, holding(state, world))
+    request = (visit.again, *visit.request[2:]) if back and visit.again is not None else visit.request
+    return request if line is None else (*request, line)
 
 
 def with_news_said(state: State, world: World) -> State:
