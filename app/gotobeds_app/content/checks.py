@@ -93,6 +93,14 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
     yield from (Problem(f"days.played[{i}].skip_line", "unknown_id") for i, d in enumerate(content.days.played)
                 if d.skip_line is not None and d.skip_line not in lines)
     yield from (Problem(f"rumours[{i}].line", "unknown_id") for i, r in enumerate(content.rumours) if r.line not in lines)
+    yield from (Problem(f"{w}.aftermath", "unknown_id") for w, line in _aftermaths(content) if line not in lines)
+
+
+def _aftermaths(content: Content) -> list[tuple[str, str]]:
+    """(where, line id) for each scene's and visit's `aftermath`."""
+    beats = [(f"scenes[{i}]", s.aftermath) for i, s in enumerate(content.scenes)]
+    beats += [(f"visits[{i}]", v.aftermath) for i, v in enumerate(content.visits)]
+    return [(w, line) for w, line in beats if line is not None]
 
 
 def _speech(content: Content) -> Iterator[Problem]:
@@ -104,6 +112,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
     speakers += [(f"scenes[{i}].wants", (s.wants.line, s.wants.come, s.wants.now, s.wants.later, s.wants.short, s.wants.let_go), set[str]()) for i, s in enumerate(content.scenes) if s.wants]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
+    speakers += [(f"{w}.aftermath", (line,), set[str]()) for w, line in _aftermaths(content)]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     signs = content.assessor.signs if content.assessor is not None else ()
     speakers += [("figure", (content.figure.passing,), set[str]())] if content.figure is not None else []
