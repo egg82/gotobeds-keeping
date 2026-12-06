@@ -83,6 +83,14 @@ class LeaveEvent(_Event):
     case: Id | None = None
 
 
+class LongTaskEvent(_Event):
+    kind: Literal["long_task"]
+    screen: Id
+    """The topmost screen when the page's main thread stalled."""
+    seconds: Seconds
+    """How long it was blocked."""
+
+
 class ErrorEvent(_Event):
     kind: Literal["error"]
     name: Annotated[str, StringConstraints(pattern=r"^[A-Za-z_$][\w$]{0,39}$")]
@@ -92,7 +100,7 @@ class ErrorEvent(_Event):
 
 
 PageEvent = Annotated[MinigameOpenEvent | MinigameCloseEvent | StepAddEvent | StepUndoEvent | RefusedEvent | RulesOpenEvent
-                      | PanelOpenEvent | DwellEvent | LeaveEvent | ErrorEvent, Field(discriminator="kind")]
+                      | PanelOpenEvent | DwellEvent | LeaveEvent | LongTaskEvent | ErrorEvent, Field(discriminator="kind")]
 
 
 def fields_of(event: _Event) -> dict[str, object]:

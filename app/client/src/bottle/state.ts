@@ -3,7 +3,7 @@
 // as the `call_back` command (`bottle` for an everyday one), and what it costs (the night and the years, or the hour) is
 // shown beside the control before it is tapped.
 import './bottle.css';
-import type { BottleView, Screen } from '../api';
+import type { BottleView, LineView, Outcome, Screen } from '../api';
 import type { Room } from '../actions/working';
 import type { Hearing } from '../shell/stack';
 import type { Figure, Part } from '../counter/figure';
@@ -13,6 +13,7 @@ import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
 import { currentStep, type Action, type Hand } from './guide';
 import { readingOf, type Plan } from './reading';
+import { refuse } from '../counter/dom';
 import { traceStep } from '../telemetry';
 
 export type { Done } from '../backroom/working';
@@ -47,6 +48,8 @@ export class BottleState extends WorkingState {
     return { place: this.work.table.everyday ? 'shop' : 'back' };
   }
   private pencil: Plan;
+  /** What the asker said to the seal that last missed: gone once the plan changes. */
+  private miss: LineView | null = null;
 
   /** `pencilled`: the layers put in as a reload found them, kept while each is still one of this case's items. */
   constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: readonly string[], walked = false) {
@@ -75,7 +78,7 @@ export class BottleState extends WorkingState {
     const { table, job } = this.work;
     const { locked } = this;
     const hand: Hand = { plan: this.pencil, reading: readingOf(table, this.pencil), layers: table.layers, guided: this.guided,
-      locked, step: this.guided && !locked ? currentStep(table.guide, this.pencil) : null };
+      locked, miss: this.miss, step: this.guided && !locked ? currentStep(table.guide, this.pencil) : null };
     return { table, hand, held: job.held, act: (action, control) => this.act(action, control) };
   }
 
@@ -85,6 +88,14 @@ export class BottleState extends WorkingState {
 
   protected surface(doc: Document, walking: boolean, leave: Leave): HTMLElement {
     return drawSurface(doc, this.ui(), this.work.job, walking, leave, this.room);
+  }
+
+  protected refused(control: HTMLElement, outcome: Extract<Outcome, { kind: 'refused' }>): void {
+    if (outcome.line === null) return super.refused(control, outcome);
+    this.miss = outcome.line;
+    this.draw('seal');
+    const seal = this.layer?.querySelector<HTMLElement>('[data-key="seal"]');
+    if (seal) refuse(seal);
   }
 
   private act(action: Action, control: HTMLElement): void {
@@ -104,6 +115,7 @@ export class BottleState extends WorkingState {
         this.pencil = [];
         break;
     }
+    this.miss = null;
     traceStep(control, action.kind === 'undo' || action.kind === 'clear');
     this.draw(control.dataset['key'] ?? '');
   }

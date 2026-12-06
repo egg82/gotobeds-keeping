@@ -82,6 +82,9 @@ def test_an_unknown_kind_is_refused_and_not_logged(client: TestClient, lines: Li
     {"kind": "error", "name": "T" * 41, "source": "main.js:3"},         # a class name past its cap
     {"kind": "error", "name": "TypeError", "source": PLANTED},           # text where a source goes
     {"kind": "dwell", "save": 2, "line": "l1", "seconds": -1},          # a duration out of range
+    {"kind": "long_task", "screen": PLANTED, "seconds": 1.2},           # text where a screen goes
+    {"kind": "long_task", "screen": "counter", "seconds": -1},          # a duration out of range
+    {"kind": "long_task", "screen": "counter"},                         # a stall with no duration
 ])
 def test_text_or_an_oversized_field_never_reaches_the_log(client: TestClient, lines: Lines, planted: dict[str, object]):
     assert post(client, planted).status_code == 422
@@ -115,3 +118,11 @@ def test_an_error_message_is_dropped_not_logged(client: TestClient, lines: Lines
     assert post(client, {"kind": "error", "name": "TypeError", "source": "main.js:3", "message": PLANTED}).status_code == 204
     [line] = lines()
     assert "message=" not in line and "Bryony" not in line
+
+
+def test_a_long_task_logs_its_screen_and_duration_and_drops_extras(client: TestClient, lines: Lines):
+    assert post(client, {"kind": "long_task", "save": 3, "screen": "counter", "seconds": 1.4, "text": PLANTED}).status_code == 204
+    [line] = lines()
+    got = fields(line)
+    assert (got["kind"], got["screen"], got["seconds"]) == ("long_task", "counter", "1.4")
+    assert "text=" not in line and "Bryony" not in line

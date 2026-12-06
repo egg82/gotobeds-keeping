@@ -1178,11 +1178,11 @@
             }
           },
           "422": {
-            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation.",
+            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
+                  "$ref": "#/components/schemas/RefusedBody"
                 }
               }
             }
@@ -1772,6 +1772,9 @@
                     "$ref": "#/components/schemas/LeaveEvent"
                   },
                   {
+                    "$ref": "#/components/schemas/LongTaskEvent"
+                  },
+                  {
                     "$ref": "#/components/schemas/ErrorEvent"
                   }
                 ],
@@ -1788,6 +1791,7 @@
                     "panel_open": "#/components/schemas/PanelOpenEvent",
                     "dwell": "#/components/schemas/DwellEvent",
                     "leave": "#/components/schemas/LeaveEvent",
+                    "long_task": "#/components/schemas/LongTaskEvent",
                     "error": "#/components/schemas/ErrorEvent"
                   }
                 }
@@ -4951,6 +4955,59 @@
         ],
         "title": "ListLineView"
       },
+      "LongTaskEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "long_task",
+            "title": "Kind"
+          },
+          "screen": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Screen"
+          },
+          "seconds": {
+            "type": "number",
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "screen",
+          "seconds"
+        ],
+        "title": "LongTaskEvent"
+      },
       "MakeScreen": {
         "properties": {
           "screen": {
@@ -5978,6 +6035,29 @@
         ],
         "title": "RecipeView",
         "description": "A recipe the `make` command accepts now, or would but for the hours or the stock (`refused`)."
+      },
+      "RefusedBody": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "RefusedBody"
       },
       "RefusedEvent": {
         "properties": {

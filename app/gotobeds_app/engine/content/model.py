@@ -83,6 +83,9 @@ class DaylightForm:
     `case` is the case of that kind it plays."""
     kind: str
     case: str
+    miss: str | None = None
+    """The id of the line the asker says when the form is refused `MISS` (nothing performed, nothing recorded); required
+    by the content checks for every case without a guide (`content/daylight/checks.py`)."""
 
 
 @dataclass(frozen=True)
@@ -243,8 +246,9 @@ class Visit:
     @property
     def lines(self) -> tuple[str, ...]:
         """Every line id the visit can say: opening, request, each news candidate, each pick's lines, then each reply's
-        line, promised line and terms' lines in data order."""
-        replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms)))
+        line, promised line, terms' lines and daylight miss line in data order."""
+        replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms),
+                                                                 *((r.daylight.miss,) if r.daylight and r.daylight.miss else ())))
         return (*self.opening, *self.request, *(n.line for n in self.news), *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
 
 
