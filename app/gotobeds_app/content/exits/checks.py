@@ -43,7 +43,7 @@ def reachable(v: Visit) -> set[str]:
         out |= {"owed", "served"}
     if any(r.owes_work and r.hands_over is None for r in replies):
         out.add("promised")
-    if (v.kind == "diagnosis" and any(not r.owes_work for r in replies)) or any(r.bottles is not None for r in replies):
+    if (v.kind == "diagnosis" and any(not r.owes_work for r in replies)) or any(r.daylight is not None for r in replies):
         out.add("served")
     if "missed" in v.leaves and any(r.meets != "real_problem" for r in replies):
         out.add("missed")

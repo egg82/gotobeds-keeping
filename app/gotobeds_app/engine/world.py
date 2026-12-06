@@ -90,6 +90,26 @@ class Calling(Protocol):
         (`unknown_item`, `item_used`, `bottle_full`), or `uncalled` when the bottle calls the wrong thing. Pure."""
         ...
 
+    @property
+    def reaches(self) -> tuple[str, ...]:
+        """The kind of each subject the case's goal comes to (`minigames.bottle.SUBJECT_KINDS`)."""
+        ...
+
+
+class Daylit(Protocol):
+    """A case a daylight form performs at the counter (`counter/daylight.py`): what its rules entry in `FORMS` finds by
+    case id."""
+
+    def seal(self, plan: tuple[str, ...], /) -> Called:
+        """Perform the form by `plan` and say what it caused. Raises `Refused` with the form's code for a bad step, or
+        one that performs nothing (a bottle's `uncalled`), so trying costs nothing. Pure."""
+        ...
+
+    @property
+    def reaches(self) -> tuple[str, ...]:
+        """The kind of each subject the form's goal reaches: all of them "harm" (the content check)."""
+        ...
+
 
 @dataclass(frozen=True)
 class Forgotten:
