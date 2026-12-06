@@ -26,9 +26,9 @@ from ..state import State
 
 SLEEP_BANDS = (1, 3, 6)
 """Mornings slept at which the shop looks one step later."""
-YEARS_BANDS = (("none", 0), ("first", 3), ("plain", 18))
-"""(band, the fewest years spent it needs), lowest first: "first" is the first working that costs years, "plain" the
-fourth keeping's running total; the street's lines key on them (`years_line.py`)."""
+YEARS_BANDS = (("none", 0), ("first", 3), ("second", 7), ("third", 12), ("plain", 18))
+"""(band, the fewest years spent it needs), lowest first: each of "first", "second", "third" and "plain" is the running
+total after that keeping; the street's lines key on them (`years_line.py`)."""
 PRICE_OVER_COUNT = 2
 """The k-th keeping costs k + this many years."""
 YEARS_LIMIT = 45

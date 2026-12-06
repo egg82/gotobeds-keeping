@@ -6,7 +6,8 @@ the causeway, post 6 to post 1, never the back step. A content change that moves
 
 The scenes that wait on the back step (`step_scenes`) must come in some run that reaches it, over the seeds the yes
 policy is played with, unless `pace_held.json` holds them under an issue (`scenes/held.py`). A route that names a `scene`
-(the front-door signs only a particular way of playing reaches) must bring that scene itself."""
+(the front-door signs only a particular way of playing reaches) must bring that scene itself. So must each scene that
+waits on the years spent (`years_scenes`): the regulars' remarks on the shopkeeper's looks."""
 
 from dataclasses import replace
 from pathlib import Path
@@ -47,6 +48,22 @@ def step_scenes(world: World) -> tuple[str, ...]:
                                     for c in when.conditions):
             found.append(riding.scene)
     return tuple(found)
+
+
+def years_scenes(world: World) -> tuple[str, ...]:
+    """The scenes whose `when` reads the years spent, riding or not, in content order."""
+    return tuple(s.id for s in world.content.scenes if s.when is not None and s.when.on_years)
+
+
+def years_failures(world: World, runs: tuple[Run, ...]) -> tuple[Failure, ...]:
+    """A failure for each scene that waits on the years (`years_scenes`) that came in none of `runs`: one that rides in
+    no day's `days.riding`, or whose band no run reaches before its regular's visit. Nothing is held."""
+    if not runs:
+        return ()
+    came = {b for r in runs for b, _ in r.state.results}
+    bare = replace(runs[0], failures=())
+    branches = tuple(Branch(s, "in its band", bare, s in came, "the years spent") for s in years_scenes(world))
+    return judged(branches, {}, "pace")
 
 
 def pace_failures(library: Library, policies: tuple[Policy, ...] | None = None, until: int | None = None,
