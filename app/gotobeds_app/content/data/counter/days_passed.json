@@ -1,0 +1,25 @@
+{
+  "counts": {"day": "days_passed_day", "day_quiet": "days_passed_day_quiet", "days": "days_passed_days",
+             "days_quiet": "days_passed_days_quiet", "month": "days_passed_month", "month_over": "days_passed_month_over",
+             "months": "days_passed_months", "months_over": "days_passed_months_over",
+             "nearly_months": "days_passed_nearly_months"},
+  "feasts": {"only": "days_passed_feast_only", "only_quiet": "days_passed_feast_only_quiet",
+             "one": "days_passed_feast_one", "two": "days_passed_feast_two", "many": "days_passed_feast_many"},
+  "events": [
+    {"event": "carter", "met": "josiah", "source": "design", "lines": {
+      "one": "days_passed_carter_one", "two": "days_passed_carter_two", "many": "days_passed_carter_many"}},
+    {"event": "chalk", "source": "design", "long": ["still", "still_every", "still_then_moved", "mixed"], "lines": {
+      "moved": "days_passed_chalk_moved", "moved_every": "days_passed_chalk_moved_every",
+      "still": "days_passed_chalk_still", "still_every": "days_passed_chalk_still_every",
+      "still_then_moved": "days_passed_chalk_still_then_moved", "mixed": "days_passed_chalk_mixed"}},
+    {"event": "cobb", "met": "cobb", "alone": true, "outranks": ["carter"], "source": "design", "lines": {
+      "idle": "days_passed_cobb_idle", "idle_every": "days_passed_cobb_idle_every"}}
+  ],
+  "and": ", and ",
+  "then": ", ",
+  "numbers": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+              "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
+  "tens": ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"],
+  "hundred": "hundred",
+  "source": "design"
+}

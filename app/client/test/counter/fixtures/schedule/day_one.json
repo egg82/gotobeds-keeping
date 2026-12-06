@@ -6,6 +6,7 @@
     "month": 2,
     "day_of_month": 2,
     "weekday": "monday",
+    "years_ahead": 0,
     "feast": {
      "id": "candlemas",
      "name": "Candlemas",
@@ -58,6 +59,7 @@
     "month": 2,
     "day_of_month": 3,
     "weekday": "tuesday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -128,6 +130,7 @@
     "month": 2,
     "day_of_month": 4,
     "weekday": "wednesday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",
@@ -148,6 +151,7 @@
     "month": 2,
     "day_of_month": 5,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
@@ -203,6 +207,7 @@
     "month": 2,
     "day_of_month": 6,
     "weekday": "friday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -252,6 +257,7 @@
     "month": 2,
     "day_of_month": 7,
     "weekday": "saturday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Chalk"
@@ -301,6 +307,7 @@
     "month": 2,
     "day_of_month": 8,
     "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",

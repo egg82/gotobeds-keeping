@@ -1,7 +1,6 @@
 // Where the player is reading at the counter, as the server keeps it (`PlaceView`): the counter draws its talk from the
 // place and tells the server each time the reading moves, so leaving to the menu and coming back draws the same thing.
 import { putPlace, type Answer, type PlaceView, type Screen } from '../../api';
-import { daysLine } from '../time/passing';
 import type { Item } from './talk';
 
 /** The start of a beat at log length `after`: nothing said, the first line, no pages open, no screen open. */
@@ -15,11 +14,10 @@ export function placeAt(after: number, found: Answer<PlaceView>): PlaceView {
   return found.ok && found.value.after === after ? found.value : startPlace(after);
 }
 
-/** What the slip reads before the beat's own lines: what the command said, and when days passed with no shop line of
- * their own, the shop's line for them (`time/passing.ts`). */
+/** What the slip reads before the beat's own lines: what the command said, the server's one line for any days that
+ * passed among them. */
 export function repliesOf(place: PlaceView): Item[] {
-  const days = daysLine(place);
-  return [...place.said, ...(days === null ? [] : [{ line: days, people: [] }])];
+  return place.said;
 }
 
 type Write = { saveId: number; after: number; index: number; pages: boolean; screens: Screen[] };

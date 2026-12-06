@@ -12,7 +12,7 @@ from tests.content_contract.build import calendar, content, data, entry, listing
 
 
 def ring(**extra: Any) -> dict[str, Any]:
-    return {"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29", "holders": ["ann"], "source": "draft",
+    return {"id": "rg", "name": "Ring", "villager": "ann", "kept": None, "threading": "ring_a", "due": "09-29", "holders": ["ann"], "source": "draft",
             **extra}
 
 
@@ -53,6 +53,26 @@ def test_malformed_ring_data_is_refused_at_its_path(path: tuple[Any, ...], value
     with pytest.raises(ContentFormatError) as e:
         content(d)
     assert (e.value.where, e.value.reason) == (where, reason)
+
+
+def test_a_ring_names_who_it_keeps_or_no_one() -> None:
+    d = with_ring()
+    d["rings"].append(ring(id="rg2", kept="ann"))
+    assert [(r.id, r.kept) for r in content(d).rings] == [("rg", None), ("rg2", "ann")]
+
+
+def test_a_ring_without_kept_is_refused() -> None:
+    d = with_ring()
+    del d["rings"][0]["kept"]
+    with pytest.raises(ContentFormatError) as e:
+        content(d)
+    assert (e.value.where, e.value.reason) == ("rings[0].kept", "missing_field")
+
+
+def test_a_ring_that_keeps_nobody_known_is_refused() -> None:
+    d = with_ring()
+    d["rings"][0]["kept"] = "nobody"
+    assert [(w, r) for w, r, _ in listing(d)] == [("rings[0].kept", "unknown_id")]
 
 
 def test_a_ring_names_its_own_slack_or_takes_the_shared_days() -> None:

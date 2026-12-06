@@ -10,7 +10,7 @@ from tests.content_contract.build import content, data, entry, listing
 
 def with_ring(holders: tuple[str, ...] = ("ann",), **reply: Any) -> dict[str, Any]:
     d = data()
-    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "threading": "ring_a", "due": "09-29",
+    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "kept": None, "threading": "ring_a", "due": "09-29",
                    "holders": list(holders), "source": "draft"}]
     entry(d, "visits", "ann_visit")["on_outcome"]["o_tonic"] |= reply
     return d

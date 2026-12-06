@@ -31,6 +31,7 @@
     "month": 2,
     "day_of_month": 14,
     "weekday": "saturday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Chalk"
@@ -56,6 +57,7 @@
    "calls": null,
    "forgets": null,
    "set_aside": true,
+   "needs": [],
    "asidable": false,
    "calls_back": {
     "day": {
@@ -63,6 +65,7 @@
      "month": 2,
      "day_of_month": 2,
      "weekday": "monday",
+     "years_ahead": 0,
      "feast": {
       "id": "candlemas",
       "name": "Candlemas",
@@ -99,7 +102,62 @@
    "count": 1
   }
  ],
- "recipes": [],
+ "recipes": [
+  {
+   "id": "sleep_tea",
+   "makes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      },
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "bryony",
+        "name": "Bryony Teale",
+        "portrait": "bryony"
+       },
+       "slot": null,
+       "weekdays": []
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null
+  }
+ ],
  "sourcing": [],
  "wall": [],
  "night_work": [],
@@ -213,6 +271,7 @@
     "month": 2,
     "day_of_month": 5,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
@@ -389,7 +448,7 @@
    {
     "id": "end",
     "points_at": "end_slot",
-    "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be missed."
+    "line": "End moves on to the next part of the day and leaves any hours unspent. If promised work would be missed, it asks first."
    }
   ]
  }

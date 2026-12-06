@@ -46,7 +46,7 @@ def content_data() -> dict[str, Any]:
         "scenes": [],
         "days": {"played": [{"day": 1, "morning": ["v_pat", "v_reg"], "afternoon": [], "night": [], "source": "draft"}],
                  "unplaced": []},
-        "rings": [{"id": "r", "name": "R", "villager": "pat", "threading": "k", "due": "02-05", "holders": ["pat"], "source": "draft"}],
+        "rings": [{"id": "r", "name": "R", "villager": "pat", "kept": None, "threading": "k", "due": "02-05", "holders": ["pat"], "source": "draft"}],
     }
 
 
@@ -59,6 +59,9 @@ class Case:
         if remedy not in self.TABLE:
             raise Refused("unknown_remedy")
         return self.TABLE[remedy]
+
+    def outcomes(self) -> dict[str, str]:
+        return dict(self.TABLE)
 
 
 class Keeping:

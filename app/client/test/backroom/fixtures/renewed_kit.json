@@ -57,11 +57,13 @@
      "name": "Wat Fenner",
      "portrait": "wat"
     },
+    "kept": null,
     "due": {
      "day": 605,
      "month": 9,
      "day_of_month": 29,
      "weekday": "wednesday",
+     "years_ahead": 1,
      "feast": {
       "id": "michaelmas",
       "name": "Michaelmas",
@@ -80,6 +82,7 @@
      "month": 10,
      "day_of_month": 2,
      "weekday": "saturday",
+     "years_ahead": 1,
      "feast": null,
      "village_names": [
       "Chalk"
@@ -106,6 +109,7 @@
      "name": "Abner Thew",
      "portrait": "abner"
     },
+    "kept": null,
     "due": null,
     "is_due": false,
     "holds_through": null,
@@ -123,6 +127,7 @@
     "month": 9,
     "day_of_month": 30,
     "weekday": "wednesday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",
@@ -239,6 +244,7 @@
      "month": 9,
      "day_of_month": 24,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
@@ -265,6 +271,7 @@
      "month": 10,
      "day_of_month": 1,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
@@ -296,6 +303,7 @@
      "month": 4,
      "day_of_month": 23,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
@@ -484,6 +492,34 @@
       "portrait": "abner"
      }
     ]
+   },
+   {
+    "line": {
+     "id": "days_passed",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Twenty-four days go by.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": [
+     {
+      "id": "abner",
+      "name": "Abner Thew",
+      "portrait": "abner"
+     }
+    ]
    }
   ],
   "passed": [
@@ -492,6 +528,7 @@
     "month": 9,
     "day_of_month": 5,
     "weekday": "saturday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Chalk"
@@ -513,6 +550,7 @@
     "month": 9,
     "day_of_month": 6,
     "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_crescent",
@@ -526,6 +564,7 @@
     "month": 9,
     "day_of_month": 7,
     "weekday": "monday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_crescent",
@@ -539,6 +578,7 @@
     "month": 9,
     "day_of_month": 8,
     "weekday": "tuesday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -560,6 +600,7 @@
     "month": 9,
     "day_of_month": 9,
     "weekday": "wednesday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_crescent",
@@ -573,6 +614,7 @@
     "month": 9,
     "day_of_month": 10,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
@@ -594,6 +636,7 @@
     "month": 9,
     "day_of_month": 11,
     "weekday": "friday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -615,6 +658,7 @@
     "month": 9,
     "day_of_month": 12,
     "weekday": "saturday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Chalk"
@@ -636,6 +680,7 @@
     "month": 9,
     "day_of_month": 13,
     "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waxing_crescent",
@@ -649,6 +694,7 @@
     "month": 9,
     "day_of_month": 14,
     "weekday": "monday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waxing_crescent",
@@ -662,6 +708,7 @@
     "month": 9,
     "day_of_month": 15,
     "weekday": "tuesday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -683,6 +730,7 @@
     "month": 9,
     "day_of_month": 16,
     "weekday": "wednesday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waxing_crescent",
@@ -696,6 +744,7 @@
     "month": 9,
     "day_of_month": 17,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
@@ -717,6 +766,7 @@
     "month": 9,
     "day_of_month": 18,
     "weekday": "friday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -738,6 +788,7 @@
     "month": 9,
     "day_of_month": 19,
     "weekday": "saturday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Chalk"
@@ -759,6 +810,7 @@
     "month": 9,
     "day_of_month": 20,
     "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waxing_gibbous",
@@ -772,6 +824,7 @@
     "month": 9,
     "day_of_month": 21,
     "weekday": "monday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waxing_gibbous",
@@ -785,6 +838,7 @@
     "month": 9,
     "day_of_month": 22,
     "weekday": "tuesday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -806,6 +860,7 @@
     "month": 9,
     "day_of_month": 23,
     "weekday": "wednesday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waxing_gibbous",
@@ -819,6 +874,7 @@
     "month": 9,
     "day_of_month": 24,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
@@ -840,6 +896,7 @@
     "month": 9,
     "day_of_month": 25,
     "weekday": "friday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -861,6 +918,7 @@
     "month": 9,
     "day_of_month": 26,
     "weekday": "saturday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Chalk"
@@ -882,6 +940,7 @@
     "month": 9,
     "day_of_month": 27,
     "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",
@@ -895,6 +954,7 @@
     "month": 9,
     "day_of_month": 28,
     "weekday": "monday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",

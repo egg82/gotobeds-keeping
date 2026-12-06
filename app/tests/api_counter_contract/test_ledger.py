@@ -8,7 +8,7 @@ from .play import CASE, SERVE, Maker, keys_anywhere, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
 WAT = "wat_kit_renewal"
-DUE_KEYS = {"day", "month", "day_of_month", "weekday", "feast", "village_names", "moon", "events", "closed", "season", "weather"}
+DUE_KEYS = {"day", "month", "day_of_month", "weekday", "years_ahead", "feast", "village_names", "moon", "events", "closed", "season", "weather"}
 
 
 def test_the_ledger_is_empty_until_a_commission_is_let_go(make_client: Maker):
@@ -96,4 +96,4 @@ def test_waiting_for_a_day_lets_todays_beats_go_and_reports_the_days_passed(make
     state = result["state"]
     assert (state["day"], state["weekday"], state["counter"]["beat"]) == (2, "tuesday", "josiah_cart")
     assert [entry["visit"] for entry in state["ledger"]] == [CASE]
-    assert ([s["id"] for s in result["said"]], result["meets"]) == (["bryony_goes_left"], None)
+    assert ([s["id"] for s in result["said"]], result["meets"]) == (["bryony_goes_left", "days_passed"], None)

@@ -165,7 +165,8 @@
    "blank_list": null,
    "owing": null,
    "serve_hours": 0,
-   "serve_refused": null
+   "serve_refused": null,
+   "remedy_from": []
   },
   "ledger": [],
   "wants": [],
@@ -213,6 +214,207 @@
     "forgotten": false,
     "hours": 2,
     "refused": null,
+    "missing": [],
+    "owed_to": [],
+    "preselected": null
+   },
+   {
+    "id": "salt_eel",
+    "makes": {
+     "id": "salted_eel",
+     "name": "Salted eel"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "cold_eel",
+       "name": "Eel",
+       "icon": "fish"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "salt",
+       "name": "Salt",
+       "icon": "salt"
+      },
+      "count": 1
+     }
+    ],
+    "author": "ebba",
+    "forgotten": false,
+    "hours": 2,
+    "refused": "not_in_stock",
+    "missing": [
+     {
+      "ingredient": {
+       "id": "cold_eel",
+       "name": "Eel",
+       "icon": "fish"
+      },
+      "count": 1,
+      "short": 1,
+      "sources": [
+       {
+        "kind": "trade",
+        "name": null,
+        "who": {
+         "id": "wilf",
+         "name": "Wilf Saberton",
+         "portrait": "wilf"
+        },
+        "slot": null,
+        "weekdays": []
+       }
+      ]
+     }
+    ],
+    "owed_to": [],
+    "preselected": null
+   },
+   {
+    "id": "fog_syrup",
+    "makes": {
+     "id": "fog_syrup",
+     "name": "Fog syrup"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "angelica",
+       "name": "Angelica",
+       "icon": "angelica"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "comfrey",
+       "name": "Comfrey",
+       "icon": "comfrey"
+      },
+      "count": 1
+     }
+    ],
+    "author": "you",
+    "forgotten": false,
+    "hours": 2,
+    "refused": "not_in_stock",
+    "missing": [
+     {
+      "ingredient": {
+       "id": "angelica",
+       "name": "Angelica",
+       "icon": "angelica"
+      },
+      "count": 1,
+      "short": 1,
+      "sources": [
+       {
+        "kind": "herb_bed",
+        "name": null,
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": []
+       }
+      ]
+     },
+     {
+      "ingredient": {
+       "id": "comfrey",
+       "name": "Comfrey",
+       "icon": "comfrey"
+      },
+      "count": 1,
+      "short": 1,
+      "sources": [
+       {
+        "kind": "herb_bed",
+        "name": null,
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": []
+       }
+      ]
+     }
+    ],
+    "owed_to": [],
+    "preselected": null
+   },
+   {
+    "id": "chestnut_bottle",
+    "makes": {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "horse_chestnut",
+       "name": "Horse chestnuts",
+       "icon": "chestnut"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "spirits",
+       "name": "Spirits",
+       "icon": "spirits"
+      },
+      "count": 1
+     }
+    ],
+    "author": "ebba",
+    "forgotten": false,
+    "hours": 2,
+    "refused": "not_in_stock",
+    "missing": [
+     {
+      "ingredient": {
+       "id": "horse_chestnut",
+       "name": "Horse chestnuts",
+       "icon": "chestnut"
+      },
+      "count": 1,
+      "short": 1,
+      "sources": [
+       {
+        "kind": "trade",
+        "name": null,
+        "who": {
+         "id": "wat",
+         "name": "Wat Fenner",
+         "portrait": "wat"
+        },
+        "slot": null,
+        "weekdays": []
+       }
+      ]
+     },
+     {
+      "ingredient": {
+       "id": "spirits",
+       "name": "Spirits",
+       "icon": "spirits"
+      },
+      "count": 1,
+      "short": 1,
+      "sources": [
+       {
+        "kind": "event",
+        "name": "The carter",
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": [
+         "tuesday",
+         "friday"
+        ]
+       }
+      ]
+     }
+    ],
     "owed_to": [],
     "preselected": null
    }
@@ -228,6 +430,7 @@
      "month": 3,
      "day_of_month": 12,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
@@ -285,11 +488,13 @@
      "name": "Wat Fenner",
      "portrait": "wat"
     },
+    "kept": null,
     "due": {
      "day": 240,
      "month": 9,
      "day_of_month": 29,
      "weekday": "tuesday",
+     "years_ahead": 0,
      "feast": {
       "id": "michaelmas",
       "name": "Michaelmas",
@@ -316,6 +521,7 @@
      "month": 10,
      "day_of_month": 2,
      "weekday": "friday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Carter"
@@ -342,6 +548,7 @@
      "name": "Abner Thew",
      "portrait": "abner"
     },
+    "kept": null,
     "due": null,
     "is_due": false,
     "holds_through": null,
@@ -458,6 +665,7 @@
      "month": 3,
      "day_of_month": 5,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
@@ -484,6 +692,7 @@
      "month": 3,
      "day_of_month": 12,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
@@ -641,6 +850,7 @@
    "month": 3,
    "day_of_month": 8,
    "weekday": "sunday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_gibbous",
@@ -654,6 +864,7 @@
    "month": 3,
    "day_of_month": 9,
    "weekday": "monday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_gibbous",
@@ -663,17 +874,61 @@
    "weather": null
   }
  ],
- "said": [],
+ "said": [
+  {
+   "id": "days_passed",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Two quiet days go by.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
+  }
+ ],
  "place": {
   "screens": [],
   "after": 133,
-  "said": [],
+  "said": [
+   {
+    "line": {
+     "id": "days_passed",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Two quiet days go by.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    "people": []
+   }
+  ],
   "passed": [
    {
     "day": 35,
     "month": 3,
     "day_of_month": 8,
     "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",
@@ -687,6 +942,7 @@
     "month": 3,
     "day_of_month": 9,
     "weekday": "monday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",

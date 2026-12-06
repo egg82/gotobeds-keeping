@@ -127,6 +127,6 @@ export function bookAwayText(a: AssessorView | null, forgotEbba = false): string
 }
 
 /** What a visit at the counter says when the seal leaves no night for its work. */
-export function sealedText(until: { weekday: string; day_of_month: number; month: number }): string {
+export function sealedText(until: Parameters<typeof dayText>[0]): string {
   return `The back room is sealed until ${dayText(until)}. Nothing that needs a night can be taken on.`;
 }

@@ -39,7 +39,7 @@ def test_renewing_kits_keeping_is_offered_at_night_and_threading_it_pays_and_say
     state = sent["state"]
     [ring] = state["wall"]
     assert (ring["ring"], ring["name"], ring["asked_by"]["id"], ring["is_due"]) == ("kit", "Kit's keeping", "wat", False)
-    assert (ring["due"]["month"], ring["due"]["day_of_month"]) == (9, 29)
+    assert (ring["due"]["month"], ring["due"]["day_of_month"]) == (9, 29) and ring["kept"] is None
     [owed] = [e for e in state["ledger"] if e["visit"] == VISIT]
     assert (owed["works"], owed["owes"]) == ("kit", None)
     [work] = state["night_work"]

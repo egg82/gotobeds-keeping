@@ -29,6 +29,7 @@
     "month": 2,
     "day_of_month": 14,
     "weekday": "saturday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Chalk"
@@ -54,6 +55,37 @@
    "calls": null,
    "forgets": null,
    "set_aside": false,
+   "needs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1,
+     "short": 0,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      },
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "bryony",
+        "name": "Bryony Teale",
+        "portrait": "bryony"
+       },
+       "slot": null,
+       "weekdays": []
+      }
+     ]
+    }
+   ],
    "asidable": false,
    "calls_back": null,
    "terms": [],
@@ -156,6 +188,7 @@
    "forgotten": false,
    "hours": 2,
    "refused": "not_enough_hours",
+   "missing": [],
    "owed_to": [
     {
      "visit": "bryony_gran_tired",
@@ -169,6 +202,7 @@
       "month": 2,
       "day_of_month": 14,
       "weekday": "saturday",
+      "years_ahead": 0,
       "feast": null,
       "village_names": [
        "Chalk"
@@ -217,6 +251,83 @@
    "forgotten": false,
    "hours": 2,
    "refused": "not_enough_hours",
+   "missing": [],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "chestnut_bottle",
+   "makes": {
+    "id": "bottled_stock",
+    "name": "Bottled remedies for Coldhythe"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "horse_chestnut",
+      "name": "Horse chestnuts",
+      "icon": "chestnut"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "spirits",
+      "name": "Spirits",
+      "icon": "spirits"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_enough_hours",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "horse_chestnut",
+      "name": "Horse chestnuts",
+      "icon": "chestnut"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "wat",
+        "name": "Wat Fenner",
+        "portrait": "wat"
+       },
+       "slot": null,
+       "weekdays": []
+      }
+     ]
+    },
+    {
+     "ingredient": {
+      "id": "spirits",
+      "name": "Spirits",
+      "icon": "spirits"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ]
+      }
+     ]
+    }
+   ],
    "owed_to": [],
    "preselected": null
   }
@@ -334,6 +445,7 @@
     "month": 2,
     "day_of_month": 5,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"

@@ -41,8 +41,9 @@ class Span:
     text; `text` is what it says until the player has a name and gender to say instead (`standing/you.py`)."""
     fills: str | None = None
     """What fills this span where the line is said, one of `FILLS`: the visitor's first name (`"visitor"`) or the day
-    their commission falls due (`"due"`), from the same calendar function the ledger shows it by; `text` stands in
-    where there is nothing to fill it from."""
+    their commission falls due (`"due"`), from the same calendar function the ledger shows it by; or, in a days-passed
+    fragment (`kinds/days_passed.py`), the count in words (`"count"`), a weekday (`"weekday"`, `"first"`,
+    `"last"`) or a feast's name (`"feast"`); `text` stands in where there is nothing to fill it from."""
 
 
 @dataclass(frozen=True)
@@ -224,6 +225,8 @@ class Ring:
     name: str
     villager: str
     """The patron whose keeping it is. Who asked for it outright, once that happens in play, is `State.asked`."""
+    kept: str | None
+    """The villager the ring keeps, whose face it shows; None for a ring that keeps someone with no portrait, or a thing."""
     threading: str | None
     due: tuple[int, int] | None
     holders: tuple[str, ...]

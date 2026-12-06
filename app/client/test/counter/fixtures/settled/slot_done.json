@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 7,
+  "save_id": 67,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -65,6 +65,7 @@
     "forgotten": false,
     "hours": 2,
     "refused": null,
+    "missing": [],
     "owed_to": [],
     "preselected": null
    }
@@ -182,6 +183,7 @@
      "month": 2,
      "day_of_month": 5,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
