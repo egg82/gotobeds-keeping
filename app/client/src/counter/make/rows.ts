@@ -54,7 +54,7 @@ export function rowOf(recipe: RecipeView, slot: SlotFacts | null = null): Row {
     cost: costFigures(recipe.hours, recipe.refused === 'not_in_stock' ? null : recipe.refused, slot),
     refused: recipe.refused,
     needs: needsLines(recipe.missing),
-    short: namesText(recipe.missing),
+    short: namesText(recipe.missing, true),
     hours: recipe.hours,
     author: recipe.author,
     forgotten: recipe.forgotten,

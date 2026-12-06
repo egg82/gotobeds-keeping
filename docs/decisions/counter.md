@@ -20,12 +20,16 @@ played morning brings ordinary customers after its story beats, each with a smal
   the counter view's `serve_hours`. With fewer hours left the server refuses the serve (`not_enough_hours`, or
   `slot_closed`) and says so in `serve_refused`; the page stands "Look into it" down as End stands down (#413), greyed,
   its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. The card
-  says where the remedy comes from and what serving costs, "From Ebba's shelf · Takes 1 h", and its accessible name says
-  whose serve it is, "Serving Ivy", from the visit's `who` (#433, #580). A story visit whose reply hands over a counter
-  remedy shows instead, before the commit, that it must be made and from what, "Must be made · needs valerian", from the
-  recipe's inputs. Both key on the counter view's `serve_from` (`shelf` for a pool visit, `made` when a reply names
-  `hands_over`) and `needs`, never on a remedy's name; a story visit whose replies hand nothing over shows no card. So
-  comfrey ointment goes out with no comfrey in stock, and Fog syrup waits on comfrey, and the counter says why. A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
+  says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
+  accessible name (#433). **Where a remedy comes from shows once it is picked** (design ruling on #580): in the case,
+  after a remedy is picked and before the commit, the foot says "From Ebba's shelf · Takes 1 h" for a customer's
+  remedy, or, for a remedy whose reply hands over a counter remedy, "Must be made · uses valerian, needs comfrey", from
+  the recipe's inputs: "uses" for what the stock holds, "needs" for what it lacks. It keys on the counter view's
+  `remedy_from` (per case remedy: `shelf` for a pool visit, `made` with its recipe's `needs` and each input's `short`),
+  never on a remedy's name, and a remedy with neither says nothing. The options themselves stay unmarked: marking one
+  "must be made" would name the answer in four of the six visits that have one
+  (`docs/decisions/principles.md, "Choices are open sets"`). So comfrey ointment goes out with no comfrey in stock,
+  Fog syrup waits on comfrey, and the counter says why once the player has chosen. A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
   mortar recipe and a want's note share one style rule. Letting a
   customer go is free. **No discount for mastery** (design ruling closing #430): hours are whole, so the only cheaper
   serve is a free one, which is the click-through this price stops (every recipe's falling hours likewise end at 1, never
@@ -175,7 +179,8 @@ A known recipe the hours or the stock refuse stays on the mortar's sheet, its Ma
 the card says what it lacks and where each comes from, "Needs comfrey · Ebba's herb bed, afternoons" (the recipe's
 `missing`: each input held too few times, with how many more and the sources its ingredient's `from` lists, the first
 of them named), and a commission owed that remedy, with none on the shelf or set aside, says the same on its wall note
-(the ledger's `needs`; design ruling on #576). The sources are the ingredients' content, never a second copy: the herb
+(the ledger's `needs`, every input with what the stock lacks, `short`; design ruling on #576). A needs line lists only
+what is missing; a note whose make lacks nothing says what it uses, "Uses valerian". The sources are the ingredients' content, never a second copy: the herb
 bed and an event come in the afternoon (their sourcing is the afternoon's), an event on the weekdays the calendar gives
 it, a trade or a forager with their villager.
 

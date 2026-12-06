@@ -33,11 +33,14 @@ class SourceView(BaseModel):
 
 
 class NeedView(BaseModel):
-    """An ingredient a remedy needs, how many, and every way it reaches the shop."""
+    """An ingredient a remedy's recipe takes, how many, how many more the shop needs, and every way it reaches the shop."""
 
     ingredient: IngredientView
     count: int
-    """How many: what the recipe takes, or, where the field says so, how many more than the shop holds."""
+    """How many the recipe takes."""
+    short: int
+    """How many more than the shop holds now: 0 when the stock covers it (the page says "uses"), else what it lacks (the
+    page says "needs")."""
     sources: list[SourceView]
     """In the order the ingredient's content lists them; empty when nothing brings it in."""
 
@@ -53,15 +56,16 @@ def _source(world: engine.World, supply: engine.Supply) -> SourceView:
     return SourceView(kind="herb_bed", name=None, who=None, slot="afternoon", weekdays=[])
 
 
-def need_views(world: engine.World, items: tuple[tuple[str, int], ...]) -> list[NeedView]:
-    """Each (ingredient id, count) of `items` with where it comes from."""
+def need_views(state: engine.State, world: engine.World, items: tuple[tuple[str, int], ...]) -> list[NeedView]:
+    """Each (ingredient id, count) of `items`, with how many more `state` needs of it and where it comes from."""
     ingredients = {i.id: i for i in world.content.ingredients}
+    short = dict(engine.short_of(state, items))
     return [NeedView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n,
-                     sources=[_source(world, s) for s in ingredients[x].supplies]) for x, n in items]
+                     short=short.get(x, 0), sources=[_source(world, s) for s in ingredients[x].supplies]) for x, n in items]
 
 
-def missing_for(state: engine.State, world: engine.World, remedy: str) -> list[NeedView]:
-    """What the shop lacks to make `remedy` now: its recipe's inputs held fewer times than it takes, each with how many
-    more. Empty when the stock covers it, or when no recipe makes it."""
+def inputs_for(state: engine.State, world: engine.World, remedy: str) -> list[NeedView]:
+    """The inputs of the recipe that makes `remedy`, in its order, each with what the shop lacks now; empty when no
+    recipe makes it."""
     recipe = engine.recipe_for(world, remedy)
-    return [] if recipe is None else need_views(world, engine.short_of(state, recipe.inputs))
+    return [] if recipe is None else need_views(state, world, recipe.inputs)

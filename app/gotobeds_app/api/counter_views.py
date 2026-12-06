@@ -9,7 +9,7 @@ from .day_views import DayView, day_view
 from .views.blank_list import BlankListView, blank_list_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
-from .views.sources import NeedView, need_views
+from .views.sources import NeedView, inputs_for
 from .views.terms import TermView, offered_terms
 
 
@@ -61,6 +61,18 @@ class OwingView(BaseModel):
     note offers it; letting them go without it is the counter's choice."""
 
 
+class RemedyFromView(BaseModel):
+    """Where one remedy of a diagnosis visit's case comes from."""
+
+    remedy: str
+    """The case's remedy id: what `serve` names as `remedy`."""
+    kind: Literal["shelf", "made"]
+    """`shelf`: a jar from Ebba's shelf, for an ordinary customer (no stock is taken; serving takes `serve_hours`).
+    `made`: the reply it leads to hands over a counter remedy, made from its recipe (`needs`)."""
+    needs: list[NeedView]
+    """With `made`: the recipe's inputs, each with what the shop lacks now; empty with `shelf`."""
+
+
 class CounterView(BaseModel):
     """The beat at the counter: a visit or a scene, and what to show of it now."""
 
@@ -109,14 +121,11 @@ class CounterView(BaseModel):
     serve_refused: Literal["not_enough_hours", "slot_closed"] | None
     """Why a `serve` of this visit would be refused for its hours now (the slot has fewer left, or is shut), so the page
     stands its serve down beside letting the visitor go; None when the hours allow it or it takes none."""
-    serve_from: Literal["shelf", "made"] | None
-    """Where a diagnosis visit's remedy comes from, shown before the commit: `shelf` for an ordinary customer, whose
-    remedies are jars from Ebba's shelf (no stock is taken, and serving takes `serve_hours`); `made` when a reply hands
-    over a counter remedy, which must be made from its recipe (`needs`). None for any other visit, and for a beat that
-    is not a diagnosis."""
-    needs: list[NeedView]
-    """With `serve_from` `made`: the inputs of the recipes that make the remedies its replies hand over, each with the
-    count its recipe takes and where it comes from, in recipe order; empty otherwise."""
+    remedy_from: list[RemedyFromView]
+    """For a diagnosis visit, where each of its case's remedies comes from, in the case's order, for the page to show
+    once that remedy is picked and before the commit, never on the options themselves (marking them would name the
+    answer; docs/decisions/principles.md, "Choices are open sets"). A remedy with neither source is left out. Empty for
+    any other beat."""
 
 
 def accepted(state: engine.State, command: engine.Command, world: engine.World) -> bool:
@@ -183,7 +192,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                            lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast), *scene.lines)],
                            case=None, guided=None, trade=None,
                            picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
-                           serve_from=None, needs=[],
+                           remedy_from=[],
                            owing=_owing(state, world, beat, scene.cast),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
@@ -197,33 +206,31 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
              if shut is None or not _night(visit.on_outcome.get(p.outcome))] if visit.kind == "ask" and asking is None else None
     trade = trade_view(state, world, visit) if visit.kind == "trade" else None
     kind: Literal["diagnosis", "trade", "ask"] = "diagnosis" if diagnosis else "ask" if visit.kind == "ask" else "trade"
-    source = _serve_from(world, visit)
     return CounterView(beat=beat, kind=kind, who=[person(content, visit.villager)],
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
                        declinable=not guided and accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided and visit.due_in_days is not None,
                        serve_hours=(hours := engine.serve_hours(world, visit.id) if diagnosis else 0),
-                       serve_refused=_serve_refused(state, world, hours), serve_from=source[0], needs=source[1],
+                       serve_refused=_serve_refused(state, world, hours), remedy_from=_remedy_from(state, world, visit),
                        blank_list=None,
                        owing=_owing(state, world, beat, (visit.villager,)))
 
 
-def _serve_from(world: engine.World, visit: engine.Visit) -> tuple[Literal["shelf", "made"] | None, list[NeedView]]:
-    """`serve_from` and `needs` for `visit`: keyed on the pool (`is_customer`) and the replies' `hands_over`."""
-    if visit.kind != "diagnosis":
-        return None, []
-    if engine.is_customer(world, visit.id):
-        return "shelf", []
-    recipes = [r for m in dict.fromkeys(r.hands_over for r in visit.on_outcome.values() if r.hands_over is not None)
-               if (r := engine.recipe_for(world, m)) is not None]
-    if not recipes:
-        return None, []
-    inputs: dict[str, int] = {}
-    for recipe in recipes:
-        for x, n in recipe.inputs:
-            inputs[x] = max(inputs.get(x, 0), n)
-    return "made", need_views(world, tuple(inputs.items()))
+def _remedy_from(state: engine.State, world: engine.World, visit: engine.Visit) -> list[RemedyFromView]:
+    """`remedy_from` for `visit`: keyed on the pool (`is_customer`) and each remedy's reply's `hands_over`."""
+    case = world.cases.get(visit.case or "") if visit.kind == "diagnosis" else None
+    if case is None:
+        return []
+    shelf = engine.is_customer(world, visit.id)
+    out: list[RemedyFromView] = []
+    for remedy, outcome in case.outcomes().items():
+        reply = visit.on_outcome.get(outcome)
+        if shelf:
+            out.append(RemedyFromView(remedy=remedy, kind="shelf", needs=[]))
+        elif reply is not None and reply.hands_over is not None:
+            out.append(RemedyFromView(remedy=remedy, kind="made", needs=inputs_for(state, world, reply.hands_over)))
+    return out
 
 
 def _night(reply: engine.Reply | None) -> bool:

@@ -7,7 +7,7 @@ from functools import cache
 from typing import Any
 
 from gotobeds_app import engine
-from gotobeds_app.api.counter_views import counter_view
+from gotobeds_app.api.counter_views import CounterView, counter_view
 from gotobeds_app.api.stock_views import recipes_view
 from gotobeds_app.api.views.sources import NeedView
 from gotobeds_app.api.views.wall.ledger import ledger_view
@@ -39,15 +39,26 @@ def _owed_sleep_tea() -> engine.State:
     return engine.apply(engine.new_game(1, world()), engine.Serve(CASE, "bryony_sleepless", "sleep_tea"), world())
 
 
-def _need(view: NeedView) -> tuple[str, int, list[dict[str, Any]]]:
-    return view.ingredient.id, view.count, [s.model_dump() for s in view.sources]
+def _need(view: NeedView) -> tuple[str, int, int, list[dict[str, Any]]]:
+    return view.ingredient.id, view.count, view.short, [s.model_dump() for s in view.sources]
 
 
-def test_bryonys_card_says_her_remedy_must_be_made_and_needs_valerian_from_the_herb_bed_or_her():
-    card = counter_view(engine.new_game(1, world()), world())
-    assert card is not None and (card.beat, card.serve_from, card.serve_hours) == (CASE, "made", 0)
-    assert [_need(n) for n in card.needs] == [
-        ("valerian", 1, [HERB_BED, {"kind": "trade", "name": None, "who": BRYONY, "slot": None, "weekdays": []}])]
+BRYONY_TRADES: dict[str, Any] = {"kind": "trade", "name": None, "who": BRYONY, "slot": None, "weekdays": []}
+
+
+def _from(card: CounterView | None) -> list[tuple[str, str, list[tuple[str, int, int, list[dict[str, Any]]]]]]:
+    assert card is not None
+    return [(f.remedy, f.kind, [_need(n) for n in f.needs]) for f in card.remedy_from]
+
+
+def test_only_bryonys_sleep_tea_is_marked_made_and_it_says_what_it_uses_or_lacks():
+    new = engine.new_game(1, world())
+    card = counter_view(new, world())
+    assert card is not None and (card.beat, card.serve_hours) == (CASE, 0)
+    assert _from(card) == [("sleep_tea", "made", [("valerian", 1, 0, [HERB_BED, BRYONY_TRADES])])], \
+        "keyed by the remedy picked: the tonic and the cordial hand nothing over, so they say nothing"
+    bare = replace(new, stock=tuple((x, n) for x, n in new.stock if x != "valerian"))
+    assert _from(counter_view(bare, world())) == [("sleep_tea", "made", [("valerian", 1, 1, [HERB_BED, BRYONY_TRADES])])]
 
 
 def test_a_visit_whose_replies_hand_nothing_over_says_nothing_of_where_it_comes_from():
@@ -55,26 +66,28 @@ def test_a_visit_whose_replies_hand_nothing_over_says_nothing_of_where_it_comes_
                                                                 for k, r in v.on_outcome.items()}) for v in world().content.visits)
     planted = replace(world(), content=replace(world().content, visits=visits))
     card = counter_view(engine.new_game(1, planted), planted)
-    assert card is not None and (card.serve_from, card.needs) == (None, [])
+    assert card is not None and card.remedy_from == []
 
 
-def test_an_ordinary_customer_is_served_from_the_shelf_and_a_scene_is_neither():
+def test_every_remedy_of_an_ordinary_customer_is_from_the_shelf_and_a_scene_has_none():
     state = _until(engine.apply(engine.new_game(1, world()), engine.Next(), world()),
                    lambda s: engine.is_customer(world(), engine.counter(s, world()) or ""))
     card = counter_view(state, world())
-    assert card is not None and (card.serve_from, card.needs, card.serve_hours) == ("shelf", [], engine.SERVE_HOURS)
+    assert card is not None and card.case is not None and card.serve_hours == engine.SERVE_HOURS
+    assert _from(card) == [(r, "shelf", []) for r in world().cases[card.case].outcomes()]
+    assert len(card.remedy_from) == 3
     scene = counter_view(engine.apply(engine.new_game(1, world()), engine.Next(), world()), world())
-    assert scene is not None and (scene.kind, scene.serve_from, scene.needs) == ("scene", None, [])
+    assert scene is not None and (scene.kind, scene.remedy_from) == ("scene", [])
 
 
-def test_an_owed_note_lists_what_its_recipe_lacks_only_while_none_is_held_or_set_aside():
+def test_an_owed_note_lists_its_recipe_with_what_it_lacks_only_while_none_is_held_or_set_aside():
     owed = _owed_sleep_tea()
     entry = next(e for e in ledger_view(owed, world()) if e.visit == CASE)
-    assert entry.owes is not None and entry.owes.id == "sleep_tea" and entry.needs == [], "the stock holds the valerian"
+    assert entry.owes is not None and entry.owes.id == "sleep_tea"
+    assert [_need(n) for n in entry.needs] == [("valerian", 1, 0, [HERB_BED, BRYONY_TRADES])], "the stock holds the valerian"
     short = replace(owed, stock=tuple((x, n) for x, n in owed.stock if x != "valerian"))
     entry = next(e for e in ledger_view(short, world()) if e.visit == CASE)
-    assert [_need(n) for n in entry.needs] == [
-        ("valerian", 1, [HERB_BED, {"kind": "trade", "name": None, "who": BRYONY, "slot": None, "weekdays": []}])]
+    assert [_need(n) for n in entry.needs] == [("valerian", 1, 1, [HERB_BED, BRYONY_TRADES])]
     held = replace(short, stock=(*short.stock, ("sleep_tea", 1)))
     assert next(e for e in ledger_view(held, world()) if e.visit == CASE).needs == [], "one on the shelf can be set aside"
 
@@ -85,9 +98,9 @@ def test_a_make_the_stock_refuses_is_listed_stood_down_with_what_it_lacks_and_wh
     bottle = views["chestnut_bottle"]
     assert bottle.refused == "not_in_stock"
     assert [_need(n) for n in bottle.missing] == [
-        ("horse_chestnut", 1, [{"kind": "trade", "name": None, "who": {"id": "wat", "name": "Wat Fenner", "portrait": "wat"},
+        ("horse_chestnut", 1, 1, [{"kind": "trade", "name": None, "who": {"id": "wat", "name": "Wat Fenner", "portrait": "wat"},
                                 "slot": None, "weekdays": []}]),
-        ("spirits", 1, [CARTER])]
+        ("spirits", 1, 1, [CARTER])]
     assert all(r.missing == [] for r in views.values() if r.refused is None)
 
 

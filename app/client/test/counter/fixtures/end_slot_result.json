@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 71,
+  "save_id": 11,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -147,6 +147,7 @@
        "icon": "chestnut"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "trade",
@@ -168,6 +169,7 @@
        "icon": "spirits"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "event",

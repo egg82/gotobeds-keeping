@@ -1,5 +1,5 @@
 {
- "save_id": 110,
+ "save_id": 50,
  "commands": 5,
  "day": 1,
  "month": 2,
@@ -129,6 +129,7 @@
       "icon": "valerian"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "herb_bed",

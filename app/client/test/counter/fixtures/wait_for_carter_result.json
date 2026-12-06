@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 132,
+  "save_id": 16,
   "commands": 6,
   "day": 2,
   "month": 2,
@@ -204,8 +204,7 @@
    "owing": null,
    "serve_hours": 0,
    "serve_refused": null,
-   "serve_from": null,
-   "needs": []
+   "remedy_from": []
   },
   "ledger": [
    {
@@ -387,6 +386,7 @@
        "icon": "salt"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "event",
@@ -451,6 +451,7 @@
        "icon": "chestnut"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "trade",
@@ -472,6 +473,7 @@
        "icon": "spirits"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "event",

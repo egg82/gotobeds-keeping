@@ -60,6 +60,9 @@ class Case:
             raise Refused("unknown_remedy")
         return self.TABLE[remedy]
 
+    def outcomes(self) -> dict[str, str]:
+        return dict(self.TABLE)
+
 
 class Keeping:
     def tie(self, charms: tuple[str, ...]) -> str:

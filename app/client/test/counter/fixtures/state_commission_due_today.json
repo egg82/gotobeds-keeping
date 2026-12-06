@@ -1,5 +1,5 @@
 {
- "save_id": 93,
+ "save_id": 33,
  "commands": 132,
  "day": 35,
  "month": 3,
@@ -167,6 +167,7 @@
       "icon": "fish"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "trade",
@@ -221,6 +222,7 @@
       "icon": "angelica"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "herb_bed",
@@ -238,6 +240,7 @@
       "icon": "comfrey"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "herb_bed",
@@ -288,6 +291,7 @@
       "icon": "chestnut"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "trade",
@@ -309,6 +313,7 @@
       "icon": "spirits"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "event",

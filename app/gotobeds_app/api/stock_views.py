@@ -59,8 +59,8 @@ class RecipeView(BaseModel):
     or the shop holds too few of an input), the code the `make` command gives, the hours' before the stock's: the sheet
     shows it stood down, with the hours left or what it needs. None when `make` accepts it."""
     missing: list[NeedView]
-    """The inputs the shop holds too few of now, each with how many more it needs and where it comes from, in the
-    recipe's order; empty when the stock covers it. Set whenever the stock falls short, even when `refused` gives the
+    """The inputs the shop holds too few of now (`short` above 0), each with where it comes from, in the recipe's order;
+    empty when the stock covers it. Set whenever the stock falls short, even when `refused` gives the
     hours' code."""
     owed_to: list[ForView]
     """The owed commissions, in ledger order, that the remedy it makes could be set aside for at once (`make` with
@@ -104,7 +104,7 @@ def recipes_view(state: engine.State, world: engine.World) -> list[RecipeView]:
             continue
         owed = _for(state, world, r)
         out.append(RecipeView(id=r.id, makes=CounterRemedyView(id=r.makes, name=remedies[r.makes].name), hours=engine.hours_now(state, r),
-                              refused=refused, missing=need_views(world, engine.short_of(state, r.inputs)),
+                              refused=refused, missing=[n for n in need_views(state, world, r.inputs) if n.short > 0],
                               author="you" if r.author == "you" else "ebba", forgotten=r.id in state.forgotten,
                               inputs=[InputView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon),
                                                 count=n) for x, n in r.inputs],

@@ -892,10 +892,8 @@ export interface components {
             serve_hours: number;
             /** Serve Refused */
             serve_refused: ("not_enough_hours" | "slot_closed") | null;
-            /** Serve From */
-            serve_from: ("shelf" | "made") | null;
-            /** Needs */
-            needs: components["schemas"]["NeedView"][];
+            /** Remedy From */
+            remedy_from: components["schemas"]["RemedyFromView"][];
         };
         /** CustomerPageView */
         CustomerPageView: {
@@ -1488,12 +1486,14 @@ export interface components {
         };
         /**
          * NeedView
-         * @description An ingredient a remedy needs, how many, and every way it reaches the shop.
+         * @description An ingredient a remedy's recipe takes, how many, how many more the shop needs, and every way it reaches the shop.
          */
         NeedView: {
             ingredient: components["schemas"]["IngredientView"];
             /** Count */
             count: number;
+            /** Short */
+            short: number;
             /** Sources */
             sources: components["schemas"]["SourceView"][];
         };
@@ -1797,6 +1797,21 @@ export interface components {
             sticks_mark: boolean | null;
             /** One Tap */
             one_tap: boolean;
+        };
+        /**
+         * RemedyFromView
+         * @description Where one remedy of a diagnosis visit's case comes from.
+         */
+        RemedyFromView: {
+            /** Remedy */
+            remedy: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "shelf" | "made";
+            /** Needs */
+            needs: components["schemas"]["NeedView"][];
         };
         /** RemedyView */
         RemedyView: {

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 112,
+  "save_id": 52,
   "commands": 17,
   "day": 2,
   "month": 2,
@@ -121,6 +121,7 @@
        "icon": "valerian"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "herb_bed",
@@ -214,6 +215,7 @@
        "icon": "chestnut"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "trade",
@@ -235,6 +237,7 @@
        "icon": "spirits"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "event",

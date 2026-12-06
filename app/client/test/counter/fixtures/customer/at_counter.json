@@ -1,5 +1,5 @@
 {
- "save_id": 124,
+ "save_id": 8,
  "commands": 3,
  "day": 1,
  "month": 2,
@@ -187,8 +187,23 @@
   "owing": null,
   "serve_hours": 1,
   "serve_refused": null,
-  "serve_from": "shelf",
-  "needs": []
+  "remedy_from": [
+   {
+    "remedy": "elder_rob",
+    "kind": "shelf",
+    "needs": []
+   },
+   {
+    "remedy": "coltsfoot",
+    "kind": "shelf",
+    "needs": []
+   },
+   {
+    "remedy": "horehound",
+    "kind": "shelf",
+    "needs": []
+   }
+  ]
  },
  "ledger": [
   {
@@ -301,6 +316,7 @@
       "icon": "valerian"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "herb_bed",

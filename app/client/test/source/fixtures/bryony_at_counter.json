@@ -1,5 +1,5 @@
 {
- "save_id": 158,
+ "save_id": 42,
  "commands": 14,
  "day": 4,
  "month": 2,
@@ -180,8 +180,7 @@
   "owing": null,
   "serve_hours": 0,
   "serve_refused": null,
-  "serve_from": null,
-  "needs": []
+  "remedy_from": []
  },
  "ledger": [],
  "wants": [],
@@ -272,6 +271,7 @@
       "icon": "valerian"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "herb_bed",
@@ -333,6 +333,7 @@
       "icon": "fish"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "trade",
@@ -387,6 +388,7 @@
       "icon": "chestnut"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "trade",
@@ -408,6 +410,7 @@
       "icon": "spirits"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "event",

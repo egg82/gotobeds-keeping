@@ -1,5 +1,5 @@
 {
- "save_id": 117,
+ "save_id": 1,
  "commands": 0,
  "day": 1,
  "month": 2,
@@ -230,33 +230,39 @@
   "owing": null,
   "serve_hours": 0,
   "serve_refused": null,
-  "serve_from": "made",
-  "needs": [
+  "remedy_from": [
    {
-    "ingredient": {
-     "id": "valerian",
-     "name": "Valerian",
-     "icon": "valerian"
-    },
-    "count": 1,
-    "sources": [
+    "remedy": "sleep_tea",
+    "kind": "made",
+    "needs": [
      {
-      "kind": "herb_bed",
-      "name": null,
-      "who": null,
-      "slot": "afternoon",
-      "weekdays": []
-     },
-     {
-      "kind": "trade",
-      "name": null,
-      "who": {
-       "id": "bryony",
-       "name": "Bryony Teale",
-       "portrait": "bryony"
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
       },
-      "slot": null,
-      "weekdays": []
+      "count": 1,
+      "short": 0,
+      "sources": [
+       {
+        "kind": "herb_bed",
+        "name": null,
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": []
+       },
+       {
+        "kind": "trade",
+        "name": null,
+        "who": {
+         "id": "bryony",
+         "name": "Bryony Teale",
+         "portrait": "bryony"
+        },
+        "slot": null,
+        "weekdays": []
+       }
+      ]
      }
     ]
    }

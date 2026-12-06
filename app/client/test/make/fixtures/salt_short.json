@@ -1,5 +1,5 @@
 {
- "save_id": 86,
+ "save_id": 26,
  "commands": 8,
  "day": 2,
  "month": 2,
@@ -54,7 +54,37 @@
    "calls": null,
    "forgets": null,
    "set_aside": false,
-   "needs": [],
+   "needs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1,
+     "short": 0,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      },
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "bryony",
+        "name": "Bryony Teale",
+        "portrait": "bryony"
+       },
+       "slot": null,
+       "weekdays": []
+      }
+     ]
+    }
+   ],
    "asidable": false,
    "calls_back": null,
    "terms": [],
@@ -259,6 +289,7 @@
       "icon": "chestnut"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "trade",
@@ -280,6 +311,7 @@
       "icon": "spirits"
      },
      "count": 1,
+     "short": 1,
      "sources": [
       {
        "kind": "event",

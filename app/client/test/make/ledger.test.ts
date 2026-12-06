@@ -44,6 +44,11 @@ assert.deepEqual(noteText, ["Needs valerian · Ebba's herb bed, afternoons"]);
 const fromBryony = { ...cartEntry.needs[0]!, sources: cartEntry.needs[0]!.sources.filter((s) => s.kind === 'trade') };
 assert.deepEqual(noteOf({ ...cartEntry, needs: [fromBryony] }).needs, ['Needs valerian · Traded by Bryony'], 'the first source listed names the line');
 assert.deepEqual(noteOf({ ...cartEntry, needs: [] }).needs, [], 'nothing needed, nothing said');
+assert.deepEqual(noteOf({ ...cartEntry, needs: [{ ...cartEntry.needs[0]!, short: 0 }] }).needs, ['Uses valerian'],
+  'the stock covers it: the note says what it uses, keyed on short');
+const comfreyShort = { ...cartEntry.needs[0]!, ingredient: { id: 'comfrey', name: 'Comfrey', icon: null }, short: 1 };
+assert.deepEqual(noteOf({ ...cartEntry, needs: [{ ...cartEntry.needs[0]!, short: 0 }, comfreyShort] }).needs,
+  ["Needs comfrey · Ebba's herb bed, afternoons"], 'a needs line lists only what is missing');
 
 // Made for her: the note says whom it was made for and when she calls back for it, and offers nothing: her return takes it.
 const made = (madeTea as CommandResult).state;

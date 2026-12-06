@@ -1,11 +1,13 @@
 // The work surface, drawn whole from the plan: the request, the guide's words (or the rules, on demand), the table with its
-// live reading, the remedies, and the two controls that leave it. Nothing else of the shop is on it.
+// live reading, the remedies, and the two controls that leave it. Nothing else of the shop is on it. Once a remedy is picked,
+// the foot says where it comes from before the commit (the API's `remedy_from`); the remedies themselves stay unmarked.
 import type { CounterView } from '../../api';
 import { el } from '../../counter/dom';
 import { commitControl, leaveButton, workingRegion } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import { takesFigure } from '../../counter/facts';
 import { figureEl } from '../../counter/figure';
+import { usesNeedsText } from '../../counter/needs';
 import type { Script } from '../guide/engine';
 import { control, type Ui } from './control';
 import { drawDone, drawStep } from './guidebox';
@@ -26,14 +28,26 @@ function guideBox(doc: Document, ui: Ui, script: Script | null, walking: boolean
   return walking ? drawDone(doc, script, () => leave.done()) : drawStep(doc, script, ui);
 }
 
-/** The way back and the commit; before an ordinary customer's commit, what serving takes ("Takes 1 h"). */
+/** Where the picked remedy comes from, by the API's `remedy_from` for it: "From Ebba's shelf" or "Must be made · uses
+ * valerian, needs comfrey". Null before a remedy is picked, and for one with neither source. */
+export function sourceLine(visit: CounterView, remedy: string | null): string | null {
+  const from = visit.remedy_from.find((f) => f.remedy === remedy);
+  if (from === undefined) return null;
+  return from.kind === 'shelf' ? "From Ebba's shelf" : `Must be made · ${usesNeedsText(from.needs)}`;
+}
+
+/** The way back and the commit; before an ordinary customer's commit, what serving takes ("Takes 1 h"), and once a remedy
+ * is picked, where it comes from ahead of it. */
 function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave: Leave): HTMLElement {
   const commit = commitControl('settle_on_it', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
   const leaving = !ui.guided && !ui.locked;
   if (walking) return el(doc, 'div', 'dx-foot');
   const back = leaveButton(doc, 'counter', leaving ? () => leave.back() : null);
   const cost = visit.serve_hours > 0 ? [figureEl(doc, takesFigure(visit.serve_hours), 'cost')] : [];
-  return workingRegion(el(doc, 'div', 'dx-foot', back, ...cost, commit));
+  const source = sourceLine(visit, ui.plan.remedy);
+  const where = source === null ? [] : [el(doc, 'span', 'source', source), ...(cost.length > 0 ? [' · '] : [])];
+  const middle = where.length + cost.length === 0 ? [] : [el(doc, 'span', 'dx-cost', ...where, ...cost)];
+  return workingRegion(el(doc, 'div', 'dx-foot', back, ...middle, commit));
 }
 
 export function drawSurface(doc: Document, ui: Ui, visit: CounterView, script: Script | null, walking: boolean, leave: Leave): HTMLElement {

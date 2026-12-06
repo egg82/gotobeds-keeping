@@ -9,7 +9,7 @@ from .... import engine
 from ...counter_views import accepted
 from ...day_views import DayView, day_view
 from ..items import CounterRemedyView, PersonView, person
-from ..sources import NeedView, missing_for
+from ..sources import NeedView, inputs_for
 from ..terms import TermView, offered_terms, taken_term
 
 
@@ -42,9 +42,9 @@ class LedgerView(BaseModel):
     set_aside: bool
     """One of `owes` is set aside for it: its villager calls back for it at `calls_back`, and it no longer lapses."""
     needs: list[NeedView]
-    """While `owes` is owed with none set aside and none on the shelf: the inputs of the recipe that makes it that the
-    shop holds too few of, each with how many more and where it comes from (what the mortar's card for it says).
-    Empty otherwise, and when the stock covers the recipe."""
+    """While `owes` is owed with none set aside and none on the shelf: every input of the recipe that makes it, each with
+    what the shop lacks (`short`) and where it comes from. The note says what is missing, as the mortar's card does, or
+    what it uses when nothing is. Empty otherwise."""
     asidable: bool
     """A `set_aside` command naming `visit` would be accepted now: it is owed, none is set aside, and the shelf holds one."""
     calls_back: CallBackView | None
@@ -75,7 +75,7 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     short = owes is not None and not aside and state.held(owes.id) == 0
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(engine.day_facts(state, world, due)),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
-                      set_aside=aside, needs=missing_for(state, world, owes.id) if owes is not None and short else [],
+                      set_aside=aside, needs=inputs_for(state, world, owes.id) if owes is not None and short else [],
                       asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),
                       calls_back=None if back is None else CallBackView(day=day_view(engine.day_facts(state, world, back[0])),
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),

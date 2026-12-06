@@ -156,23 +156,12 @@ assert.deepEqual(down.map((b) => [b.dataset['action'], b.dataset['stoodDown'], b
   [['look_into_it', '', 'true'], ['let_go', undefined, undefined]], 'the serve stands down; letting them go stays');
 assert.equal(down[0]?.attrs['aria-label'], 'Look into it: takes 1 hour, more than are left');
 
-// The card says where the remedy comes from (`serve_from`: a jar from Ebba's shelf) and what serving takes; its
-// accessible name says whose serve it is, from the visit's `who` (never its lines). With the hours gone the hours left
-// follow on their own row (#580).
+// The card says whose serve it costs, from the visit's `who` (never its lines), in its text and its accessible name; with
+// the hours gone the hours left follow on their own row.
 const card = asFake(drawWork(asDoc(new FakeDocument()), here.visit, true, here.slot));
 const who = here.visit?.who[0]?.name.split(' ')[0] ?? '';
-assert.equal(here.visit?.serve_from, 'shelf');
-assert.deepEqual([card.querySelector<FakeElement>('.whose')?.text, card.attrs['role'], card.attrs['aria-label']],
-  ["From Ebba's shelf", 'group', `Serving ${who}`]);
-assert.equal(card.querySelector<FakeElement>('.cost-row')?.text, "From Ebba's shelf · Takes 1 h", 'one row: where from, then what it takes');
-assert.equal(asFake(drawWork(asDoc(new FakeDocument()), { ...here.visit!, serve_from: null }, true, here.slot)).className,
-  'case-slot none', 'the card keys on serve_from, not on the hours');
-// A remedy that must be made says so before the serve, with its recipe's inputs from `needs` (Bryony's sleep tea).
-assert.equal(bryony.visit?.serve_from, 'made');
-const madeCard = asFake(drawWork(asDoc(new FakeDocument()), bryony.visit, true, bryony.slot));
-assert.deepEqual([madeCard.querySelector<FakeElement>('.cost-row')?.text, madeCard.attrs['aria-label']], ['Must be made · needs valerian', 'For Bryony']);
-const twoNeeds = { ...bryony.visit!, needs: [...bryony.visit!.needs, { ...bryony.visit!.needs[0]!, ingredient: { id: 'comfrey', name: 'Comfrey', icon: null }, count: 2 }] };
-assert.equal(asFake(drawWork(asDoc(new FakeDocument()), twoNeeds, true, bryony.slot)).querySelector<FakeElement>('.cost-row')?.text,
-  'Must be made · needs valerian and comfrey ×2', 'the needs follow the field');
+assert.deepEqual([who === '' ? null : card.querySelector<FakeElement>('.whose')?.text, card.attrs['role'], card.attrs['aria-label']],
+  [`Serving ${who}`, 'group', `Serving ${who}`]);
+assert.equal(card.querySelector<FakeElement>('.cost-row')?.text, `Serving ${who} · Takes 1 h`, 'one row: whose, then what it takes');
 const renamed = asFake(drawWork(asDoc(new FakeDocument()), { ...here.visit!, who: [{ ...here.visit!.who[0]!, name: 'Agnes Cole' }] }, true, here.slot));
 assert.equal(renamed.attrs['aria-label'], 'Serving Agnes', 'the name follows the field');

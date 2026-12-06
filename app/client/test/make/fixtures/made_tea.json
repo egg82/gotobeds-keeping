@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 135,
+  "save_id": 19,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -75,8 +75,7 @@
    "owing": null,
    "serve_hours": 0,
    "serve_refused": null,
-   "serve_from": null,
-   "needs": []
+   "remedy_from": []
   },
   "ledger": [
    {
@@ -189,6 +188,7 @@
        "icon": "valerian"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "herb_bed",

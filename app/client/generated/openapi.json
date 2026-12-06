@@ -3019,27 +3019,12 @@
             ],
             "title": "Serve Refused"
           },
-          "serve_from": {
-            "anyOf": [
-              {
-                "type": "string",
-                "enum": [
-                  "shelf",
-                  "made"
-                ]
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Serve From"
-          },
-          "needs": {
+          "remedy_from": {
             "items": {
-              "$ref": "#/components/schemas/NeedView"
+              "$ref": "#/components/schemas/RemedyFromView"
             },
             "type": "array",
-            "title": "Needs"
+            "title": "Remedy From"
           }
         },
         "type": "object",
@@ -3061,8 +3046,7 @@
           "owing",
           "serve_hours",
           "serve_refused",
-          "serve_from",
-          "needs"
+          "remedy_from"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -4997,6 +4981,10 @@
             "type": "integer",
             "title": "Count"
           },
+          "short": {
+            "type": "integer",
+            "title": "Short"
+          },
           "sources": {
             "items": {
               "$ref": "#/components/schemas/SourceView"
@@ -5009,10 +4997,11 @@
         "required": [
           "ingredient",
           "count",
+          "short",
           "sources"
         ],
         "title": "NeedView",
-        "description": "An ingredient a remedy needs, how many, and every way it reaches the shop."
+        "description": "An ingredient a remedy's recipe takes, how many, how many more the shop needs, and every way it reaches the shop."
       },
       "NextVisitView": {
         "properties": {
@@ -5919,6 +5908,37 @@
         ],
         "title": "ReleaseWorkView",
         "description": "A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit\npreview."
+      },
+      "RemedyFromView": {
+        "properties": {
+          "remedy": {
+            "type": "string",
+            "title": "Remedy"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "shelf",
+              "made"
+            ],
+            "title": "Kind"
+          },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedView"
+            },
+            "type": "array",
+            "title": "Needs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "remedy",
+          "kind",
+          "needs"
+        ],
+        "title": "RemedyFromView",
+        "description": "Where one remedy of a diagnosis visit's case comes from."
       },
       "RemedyView": {
         "properties": {

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 152,
+  "save_id": 36,
   "commands": 29,
   "day": 10,
   "month": 2,
@@ -136,8 +136,23 @@
    "owing": null,
    "serve_hours": 1,
    "serve_refused": null,
-   "serve_from": "shelf",
-   "needs": []
+   "remedy_from": [
+    {
+     "remedy": "barley_water",
+     "kind": "shelf",
+     "needs": []
+    },
+    {
+     "remedy": "ginger",
+     "kind": "shelf",
+     "needs": []
+    },
+    {
+     "remedy": "peppermint",
+     "kind": "shelf",
+     "needs": []
+    }
+   ]
   },
   "ledger": [
    {
@@ -330,6 +345,7 @@
        "icon": "fish"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "trade",
@@ -384,6 +400,7 @@
        "icon": "chestnut"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "trade",
@@ -405,6 +422,7 @@
        "icon": "spirits"
       },
       "count": 1,
+      "short": 1,
       "sources": [
        {
         "kind": "event",

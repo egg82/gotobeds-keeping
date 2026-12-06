@@ -9,7 +9,7 @@
 import type { LedgerView, RecipeView, TermView, WantView } from '../../api';
 import { el } from '../dom';
 import { costFigures, dayFactsOf, dayText, type SlotFacts } from '../facts';
-import { needsLines } from '../needs';
+import { namesText, needsLines } from '../needs';
 import { priceEl } from '../figure';
 import type { Send } from './choices';
 import { actionButton, decision, region } from '../../actions/vocabulary';
@@ -21,7 +21,8 @@ export interface Note {
   visit: string;
   who: string;
   owes: string | null;
-  /** What the owed remedy's make lacks, a line per first source (the API's `needs`); empty while it lacks nothing. */
+  /** What the owed remedy's make lacks, a line per first source, or, lacking nothing, what it uses ("Uses valerian"), from
+   * the API's `needs`; empty when it sends none (a remedy on the shelf, set aside, or not owed). */
   needs: string[];
   due: string;
   aside: { kind: 'set_aside'; payload: { visit: string } } | null;
@@ -54,6 +55,13 @@ function owesText(entry: LedgerView, first: string): string | null {
   return entry.works !== null ? 'Keeping owed' : entry.forgets !== null ? 'Forgetting owed' : null;
 }
 
+/** What an owed note says of the remedy's make: what it lacks and where that comes from, or what it uses when the stock
+ * covers it. */
+function noteNeeds(needs: LedgerView['needs']): string[] {
+  const lacking = needsLines(needs);
+  return lacking.length > 0 || needs.length === 0 ? lacking : [`Uses ${namesText(needs)}`];
+}
+
 /** `today`: the day number the note is read on, for when a villager calls back. */
 export function noteOf(entry: LedgerView, today = 0): Note {
   const first = entry.villager.name.split(' ')[0] ?? entry.villager.name;
@@ -61,7 +69,7 @@ export function noteOf(entry: LedgerView, today = 0): Note {
     visit: entry.visit,
     who: entry.villager.name,
     owes: owesText(entry, first),
-    needs: needsLines(entry.needs),
+    needs: noteNeeds(entry.needs),
     due: entry.calls_back !== null ? `${first} calls back for it ${callBackWhen(entry.calls_back, today)}.` : `By ${dayText(entry.due)}`,
     aside: entry.asidable ? { kind: 'set_aside', payload: { visit: entry.visit } } : null,
     decline: entry.declinable ? { kind: 'decline', payload: { visit: entry.visit } } : null,
