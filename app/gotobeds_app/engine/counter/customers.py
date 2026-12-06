@@ -1,5 +1,7 @@
 """Who of the front room's ordinary customers comes (docs/decisions/counter.md, "The front room's ordinary customers").
-How many come in a slot is written data: the played day's `customers`. Who comes, and with what, is Chance's, so every
+How many come in a slot is written data, the played day's `customers`, less one for each daylight form the slot places
+(`wanted`: a form displaces a customer, docs/decisions/workings.md, "Every working has an everyday form at the
+counter"). Who comes, and with what, is Chance's, so every
 one of them pays the same and moves no trust.
 
 The draws run through the played days in order, slot by slot, each season name keeping its own bag. A season deals its
@@ -39,6 +41,12 @@ SERVE_HOURS = 1
 cost nothing to serve."""
 
 _kept = Kept[tuple[int, frozenset[int] | None], dict[tuple[int, Slot], tuple[str, ...]]]()
+
+
+def places_form(content: Content, beat: str) -> bool:
+    """`beat` is an ask visit with a pick whose reply performs a daylight form."""
+    visit = content.visit_by_id.get(beat)
+    return visit is not None and any(r.daylight is not None for r in visit.on_outcome.values())
 
 
 def placed_day(content: Content, beat: str) -> int | None:
@@ -162,16 +170,19 @@ def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
 
 
 def wanted(content: Content, played: PlayedDay, slot: Slot) -> int:
-    """How many ordinary customers `played` brings in `slot`, the one home of that number: what the day writes, capped on a story day (a slot's own displacements come off the capped count), from the pool's
-    `story_days` day on: a day that places, in a front-room slot, a visit that waits on nothing. A visit with a `when` may
-    not come, and whether it does cannot be read here, since the draw is worked out ahead of the save's state."""
+    """How many ordinary customers `played` brings in `slot`, the one home of that number: what the day writes, capped on
+    a story day, from the pool's `story_days` day on (a day that places, in a front-room slot, a visit that waits on
+    nothing), then less one for each daylight form the slot places, never below none (a form takes a customer's place and
+    still spends its hour). A visit with a `when` may not come, and whether it does cannot be read here, since the draw is
+    worked out ahead of the save's state."""
     written = played.customers.get(slot, 0)
     story = None if content.customers is None else content.customers.story_days
-    if story is None or played.day < story.from_day or slot not in story.customers:
-        return written
-    visits = (content.visit_by_id[b] for s in FRONT for b in played.beats[s] if b in content.visit_by_id)
-    capped = min(written, story.customers[slot]) if any(v.when is None for v in visits) else written
-    return capped
+    capped = written
+    if story is not None and played.day >= story.from_day and slot in story.customers:
+        visits = (content.visit_by_id[b] for s in FRONT for b in played.beats[s] if b in content.visit_by_id)
+        capped = min(written, story.customers[slot]) if any(v.when is None for v in visits) else written
+    forms = sum(1 for b in played.beats.get(slot, ()) if places_form(content, b))
+    return max(0, capped - forms)
 
 
 def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None) -> dict[tuple[int, Slot], tuple[str, ...]]:
@@ -189,7 +200,8 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
         off = off_on(world, played.day, held)
         for slot in FRONT:
             came: list[str] = []
-            while len(came) < wanted(content, played, slot):
+            count = wanted(content, played, slot)
+            while len(came) < count:
                 skip = bag.skips(seen, off)
                 here = {content.visit_by_id[c].villager for c in came}
                 who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v, skip))

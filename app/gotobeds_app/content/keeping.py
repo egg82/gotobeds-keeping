@@ -1,10 +1,10 @@
-"""The ring minigames' cases as the engine's `Keeping` (a threading) and `Release` (an unthreading): the only place the
-two meet."""
+"""The ring minigames' cases as the engine's `Keeping` (a threading), `Daylit` (a daylight knot: an everyday threading
+tied at the counter) and `Release` (an unthreading): the only place the two meet."""
 
 from dataclasses import dataclass
 from functools import cache
 
-from ..engine import Refused, Released
+from ..engine import MISS, Called, Refused, Released
 from ..minigames import ring
 from ..minigames.ring import unthread
 from .unthreadings import hanging
@@ -27,6 +27,31 @@ class RingKeeping:
         if result.outcome is None:
             raise Refused("slack")
         return result.outcome
+
+
+@dataclass(frozen=True)
+class RingKnot(RingKeeping):
+    """An everyday threading as a daylight form: the same rules, tied at the counter, using up no stock."""
+
+    @property
+    def reaches(self) -> tuple[str, ...]:
+        """The kind of the case's goal: what the knot holds."""
+        return tuple(s.kind for s in self.case.subjects if s.id == self.case.goal)
+
+    @property
+    def guided(self) -> bool:
+        """A ring guide always walks to the tie-off, so any guide is a guided First."""
+        return self.case.guide is not None
+
+    def seal(self, plan: tuple[str, ...], /) -> Called:
+        """The knot of `plan` (charm ids by place) tied off: its `outcome` id, or `tie`'s refusals, a ring that does not
+        hold being `MISS`."""
+        try:
+            return Called(self.tie(plan))
+        except Refused as refused:
+            if refused.reason != "slack":
+                raise
+            raise Refused(MISS) from None
 
 
 @dataclass(frozen=True)

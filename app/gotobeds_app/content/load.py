@@ -17,13 +17,13 @@ from .cases import cases_from_data
 from .ceilings import check_ceilings
 from .checks import Problem, check_content
 from .diagnosis import CaseDiagnosis
-from .keeping import RingKeeping, RingRelease
+from .keeping import RingKeeping, RingKnot, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
 from .forgettings import HearthForgetting, check_affordable, check_forgettings, forgettings_from_data
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
-from .threadings import check_rings, check_threadings, threadings_from_data
+from .threadings import check_knots, check_rings, check_threadings, knots_of, threadings_from_data
 from .rings.tied_released import check_tied_released
 from .unthread_checks import check_unthreadings
 from .unthreadings import Unthreading, unthreadings_from_data
@@ -32,6 +32,7 @@ from .offers.second_chance import check_second_chances
 from .saltcote.checks import check_saltcote
 from .when_checks import check_echoes, check_whens
 from .news.by_season import check_news_seasons
+from .news.order import check_news_order
 from .news.calendar_when import check_calendar_whens
 
 DATA = Path(__file__).with_name("data")
@@ -65,15 +66,18 @@ class Library:
     unthreadings: Mapping[str, Unthreading] = NO_UNTHREADINGS
     callings: Mapping[str, BottleCalling] = NO_CALLINGS
     forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS
+    knots: frozenset[str] = frozenset()
+    """The threading cases marked `everyday`: daylight knots, tied at the counter."""
 
     def world(self) -> World:
         """What a save is played against: the calendar, the content, each diagnosis case as the engine's `Diagnosis`,
-        each threading case as its `Keeping`, each releasing case as its `Release`, each calling case as its `Calling`
-        and each forgetting case as its `Forgetting`."""
+        each threading case as its `Keeping`, each releasing case as its `Release`, each calling case as its `Calling`,
+        each forgetting case as its `Forgetting` and each knot as its `Daylit`."""
         return World(self.calendar, self.content, {id: CaseDiagnosis(case) for id, case in self.cases.items()},
                      {id: RingKeeping(case) for id, case in self.threadings.items()},
                      {id: RingRelease(u.ring, u.case) for id, u in self.unthreadings.items()}, self.callings,
-                     {id: HearthForgetting(case) for id, case in self.forgettings.items()})
+                     {id: HearthForgetting(case) for id, case in self.forgettings.items()},
+                     {id: RingKnot(self.threadings[id]) for id in self.knots})
 
 
 def _read(path: Path) -> Any:
@@ -102,7 +106,9 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     content = content_from_data({kind: _read(path) for kind, path in files.items()
                                  if kind in CONTENT_KINDS or path.exists()})
     cases = cases_from_data(_read(data_dir / "cases.json"))
-    threadings = threadings_from_data(_read(data_dir / "threadings.json"))
+    threadings_data = _read(data_dir / "threadings.json")
+    threadings = threadings_from_data(threadings_data)
+    knots = knots_of(threadings_data)
     unthreadings_file = data_dir / "unthreadings.json"
     unthreadings = unthreadings_from_data(_read(unthreadings_file)) if unthreadings_file.exists() else {}
     callings_file = data_dir / "callings.json"
@@ -112,9 +118,11 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_tied_released(content, threadings, unthreadings)
                 + check_book(content, cal)
-                + check_callings(content, callings) + check_daylight(content, {"bottle": callings}) + check_forgettings(content, forgettings)
+                + check_callings(content, callings) + check_daylight(content, {"bottle": callings, "knot": {k: RingKnot(threadings[k]) for k in knots}})
+                + check_knots(content, threadings, knots) + check_forgettings(content, forgettings)
                 + check_affordable(content, cal, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_calendar_whens(content, cal) + tuple(check_news_seasons(content, cal))
+                + tuple(check_news_order(content))
                 + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
@@ -124,4 +132,4 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     if problems:
         raise ContentCheckError(problems)
     return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings), MappingProxyType(unthreadings),
-                   MappingProxyType(callings), MappingProxyType(forgettings))
+                   MappingProxyType(callings), MappingProxyType(forgettings), knots)

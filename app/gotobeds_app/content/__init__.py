@@ -9,7 +9,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   holds `content`, `cases` (case id to `Case`, read-only), `calendar` and `threadings` (case id to `ring.Case`,
   read-only; empty when a `Library` is built without them), and `world()` gives the engine's `World` of all three (each case wrapped to the engine's `Diagnosis`:
   `diagnosis.py`; `serve` raises `Refused("fizzled")` for a pairing the grimoire does not list; each threading case
-  wrapped to its `Keeping`: `keeping.py`; `tie` raises `Refused("slack")` for a ring that does not hold). Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
+  wrapped to its `Keeping`: `keeping.py`; `tie` raises `Refused("slack")` for a ring that does not hold; each threading
+  marked `everyday`, listed in `Library.knots`, also as a daylight knot, `RingKnot`). Malformed data raises `engine.ContentFormatError`; data of sound shape that fails a check raises
   `ContentCheckError`, whose `problems` holds every `Problem` found.
 - `ring_tables_of(threadings) -> Mapping[str, RingTable]` (`ring_tables.py`): each ring threading case as the page may
   see it: places, charms, subjects, goal and its guided First's steps and closing line; never which verdicts hold or their
@@ -22,7 +23,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with
   the case format's own reason; `duplicate_id` at `cases[i].id`.
 - `threadings_from_data(data) -> dict[str, ring.Case]` (`threadings.py`): the same for ring threading cases, under
-  `threadings`. `check_threadings(threadings) -> tuple[Problem, ...]`: `case_fails` at `threadings.<case id>` for each
+  `threadings`, knots included (`knots_of(data)`: the ids marked `everyday`; `check_knots`: a knot hangs no ring and
+  records its reply's key). `check_threadings(threadings) -> tuple[Problem, ...]`: `case_fails` at `threadings.<case id>` for each
   case `minigames.ring.check_case` does not pass (which plays its guided First), detail its failure codes.
   `check_rings(content, threadings)`: `unknown_id` at `rings[i].threading` for a ring whose case is not among them; for a
   `calling_back` ring `calling_back_dated` at `rings[i].due` and `calling_back_threaded` at `rings[i].threading` when it

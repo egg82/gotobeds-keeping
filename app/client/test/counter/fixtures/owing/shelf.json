@@ -67,6 +67,7 @@
   },
   "serve_hours": 0,
   "serve_refused": null,
+  "give_way": null,
   "remedy_from": []
  },
  "ledger": [

@@ -4,7 +4,7 @@ from typing import Any
 
 from ..fields import at, count, faults_as, flag, month_day, obj, text, texts
 from .error import ContentFormatError, source
-from .model import Ring
+from .model_stock import Ring
 
 
 @faults_as(ContentFormatError)

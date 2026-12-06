@@ -15,6 +15,13 @@
    "refused": "played_day_between"
   },
   {
+   "id": "shrove_tuesday",
+   "name": "Shrove Tuesday",
+   "kind": "feast",
+   "arrives": null,
+   "refused": "played_day_between"
+  },
+  {
    "id": "lady_day",
    "name": "Lady Day",
    "kind": "feast",
@@ -22,8 +29,22 @@
    "refused": "played_day_between"
   },
   {
+   "id": "easter",
+   "name": "Easter Sunday",
+   "kind": "feast",
+   "arrives": null,
+   "refused": "played_day_between"
+  },
+  {
    "id": "may_day",
    "name": "May Day",
+   "kind": "feast",
+   "arrives": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "midsummer_eve",
+   "name": "Midsummer Eve",
    "kind": "feast",
    "arrives": null,
    "refused": "played_day_between"
@@ -38,6 +59,13 @@
   {
    "id": "michaelmas",
    "name": "Michaelmas",
+   "kind": "feast",
+   "arrives": null,
+   "refused": "played_day_between"
+  },
+  {
+   "id": "bonfire_night",
+   "name": "Bonfire night",
    "kind": "feast",
    "arrives": null,
    "refused": "played_day_between"
