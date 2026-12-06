@@ -2520,7 +2520,7 @@
   {"id": "josiah_bottle_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"Next time I'm through, then,\" Josiah says, and "}, {"text": "goes out", "cue": "door"}, {"text": "."}]},
   {"id": "cobb_bottle_without", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Mr Cobb takes a stoppered phial from his coat and stands it on the counter, as if he isn't sure of the rules."},
   {"id": "cobb_bottle_not_county", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "Before anything else, this is a private matter, not the county's. I should like that understood."},
-  {"id": "cobb_bottle_wife", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "Mrs Cobb would like a bottle for her doorstep in the low town, against the damp coming in. Josiah brought her water down in that phial. He tells me he carries what he's given."},
+  {"id": "cobb_bottle_wife", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "Mrs Cobb would like a bottle for her doorstep in the low town, against the damp coming in. I carried her water down myself, in that phial. I would not trust it to the carter."},
   {"id": "cobb_bottle_pins", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "She has sent a thread from her shawl, and a pin from her sewing box. The law has nothing to say about pins. I looked."},
   {"id": "you_make_cobb_charm", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You seal the crock and set it on the counter in front of him."},
   {"id": "cobb_charm_made", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "Thank you. Mrs Cobb will put it under her step tonight. If the damp stays out, I'm not obliged to know why."},
