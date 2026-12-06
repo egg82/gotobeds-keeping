@@ -326,10 +326,13 @@ checked once (`app/gotobeds_app/content/daylight/checks.py`):
 - A daylight form works on a harm, never on a person, an animal or a thing: every subject its case's goal reaches has
   `kind: "harm"` (a bottle subject's `kind`, which is `thing` unless the case says; the ill luck on a dairy is a harm, the
   dairy cat an animal).
-- A form displaces an ordinary customer (design ruling on #660). It still spends its serve hour, so a slot that places
-  one carries no more customers and forms together than the busiest slot of any played day writes (`customers`, 3 in
-  `days.json`), and the day lowers its `customers` count to make room. The six bottle days place theirs on afternoons
-  where no customers are written, 1 against 3, so the rule holds for them as they stand. The reason: the counter never
+- A form displaces an ordinary customer (design rulings on #660 and #657). It still spends its serve hour, and the slot
+  that places it draws one customer fewer than its `customers` count writes, never fewer than none
+  (`app/gotobeds_app/engine/counter/customers.py`, `wanted`, the one home of a slot's count), so no day's data has to remember to lower it. The
+  content check is a ceiling on the worst a day could be written: a slot's written customers plus its forms are no more
+  than the busiest slot of any played day writes (3 in `days.json`), read before the draw displaces anyone (design
+  session on PR #694). The six bottle days place theirs on afternoons where no customers are written, 1 against 3, so the
+  rule holds for them as they stand and no draw changed. The reason: the counter never
   grows, and the playtest found a crowded counter rote. The design session accepted this form of the rule (customers
   plus forms in a slot no more than the busiest slot any played day has).
 
@@ -337,6 +340,25 @@ A miss at the counter is refused `uncalled`, free and unrecorded, and the reply'
 asker (`docs/decisions/principles.md`, "A refused seal at the counter is the asker's to answer"); the engine's signal is
 `MISS` in the `Daylit` protocol (`app/gotobeds_app/engine/world.py`), so a new kind raises it and the same field and
 check serve it.
+
+The knot is Ring threading's daylight form (#657): an everyday threading, a case in `threadings.json` marked
+`everyday`, played through the same rules and solver and tied at the counter by a reply's `knot` daylight form. Its
+subject is the harm, never the person: a sprain thread names the sprain, holds it and roots it; the keeping holds a
+person, and the knot holds the ill (design ruling on #657). The nine knots are the thread itself, said in the
+narration; the places are what goes on the thread and keep `MAX_PLACES` like any ring. It hangs no ring, so a content
+ring never names an everyday threading, and the result it records is its reply's key
+(`app/gotobeds_app/content/threadings.py`, `check_knots`).
+
+Four knots ship, in teaching order, each an afternoon ask on a day already played that writes no customers in the
+afternoon: Susan's sprain thread, asked through Wilf after the ice (the guided First, the day after the walk plus 15,
+day 22), Wilf's wart thread from the lode (a second charm that frees, day 120), Hob's sprain thread at haysel (the lead
+shot, day 150: no played day falls in late June, and the almanac's July still has the hay on the washes) and Agnes's
+first wart, only once `agnes_walks_home` was seen (all of them combined, day 185). Wilf and Hob are counter regulars, so
+the day that brings one draws its morning from a pool without him; days 120 and 150 write two morning customers, not
+three. The surface is the threading's, over the counter by day for the hour, committing `daylight`. A ring
+that does not hold is the knot's miss: refused `uncalled`, and the asker says the reply's `daylight.miss` line. The
+three unguided knots carry one each; Susan's guided First can only be tied right, so, like Wilf's guided bottle, it has
+none. Like the folk bottle, an unguided knot shows no live verdict and its Tie off is never greyed.
 
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the

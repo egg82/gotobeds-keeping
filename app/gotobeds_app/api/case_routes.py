@@ -123,6 +123,9 @@ class ThreadingView(BaseModel):
     """The guided First, in order; empty when the case is not guided."""
     done: str
     """The line the guided First ends on; empty when not guided."""
+    everyday: bool
+    """A daylight knot, tied at the counter for the visitor there by the `daylight` command (charm ids in place order as
+    its `plan`), over the counter by day, for the serve hour."""
 
 
 @router.get("/threadings/{case_id}", response_model=ThreadingView, responses={404: {"model": ErrorBody}})
@@ -131,7 +134,7 @@ def get_threading(case_id: str, account: Account, svc: Svc) -> ThreadingView:
     if account is None or table is None:
         raise NotFound()
     return ThreadingView(
-        id=table.id, places=table.places, goal=table.goal, done=table.done, holds=list(table.holds),
+        id=table.id, places=table.places, goal=table.goal, done=table.done, holds=list(table.holds), everyday=table.everyday,
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
         subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
         guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,

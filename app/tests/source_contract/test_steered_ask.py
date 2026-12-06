@@ -24,7 +24,7 @@ def _asked_on(run: Run, sourcing: str) -> set[int]:
     return days
 
 
-@pytest.mark.parametrize(("seed", "asked", "day"), [(4, 4, 7), (8, 71, 74)])
+@pytest.mark.parametrize(("seed", "asked", "day"), [(4, 4, 7), (9, 71, 74)])
 def test_a_run_steered_to_ask_bryony_for_sundew_keeps_its_calendar(seed: int, asked: int, day: int):
     """Regression: a sundew asked for on day 4 or 71 comes two days later, and her basket's day was once already shown
     certain. The run is steered to ask whenever she is at the counter, so the asking is reached on purpose."""

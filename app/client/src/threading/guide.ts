@@ -2,7 +2,7 @@
 // a guided First runs (the case's `guide`, from the API), only its current step's action acts and the rest are drawn
 // dimmed and inert (docs/decisions/teaching.md, "Minigames teach by trying, not by text"); the step a ring is on
 // follows the server's `current_step` (gotobeds_app/minigames/ring/guide.py).
-import type { ThreadingView } from '../api';
+import type { LineView, ThreadingView } from '../api';
 import type { Ring } from './reading';
 
 export type Step = ThreadingView['guide'][number];
@@ -21,8 +21,11 @@ export interface Hand {
   /** The guided step now current, or null (unguided, or the walk-through). */
   step: Step | null;
   guided: boolean;
-  /** The ring as threaded reads a verdict the case ties off on (`holds`); a tie-off on any other is refused at no cost. */
+  /** The ring as threaded reads a verdict the case ties off on (`holds`); a tie-off on any other is refused at no cost.
+   * Always true for a knot: its Tie off is never greyed, and a miss is the asker's to answer. */
   holds: boolean;
+  /** What the asker said to the knot that last missed, until the ring changes; null otherwise. */
+  miss: LineView | null;
   /** The ring is tied: nothing acts but the way back. */
   locked: boolean;
 }

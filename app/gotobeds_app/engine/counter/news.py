@@ -40,7 +40,18 @@ def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
 def with_news_said(state: State, world: World) -> State:
     """`state` with the news of the visit now at the counter written down, when it is a candidate with a `when`."""
     visit = world.content.visit_by_id.get(counter(state, world) or "")
-    if visit is None or not visit.news:
+    if visit is None:
         return state
+    if not visit.news:
+        return _opening_said(state, world, visit)
     chosen = next((n for n in candidates(world, visit) if n.line == news_line(state, world, visit)), None)
     return state if chosen is None or chosen.when is None else note_said(state, visit.id, chosen.line)
+
+
+def _opening_said(state: State, world: World, visit: Visit) -> State:
+    """`state` with the opening's line written down when it is a news candidate of the visit's villager that has a `when`: an
+    opening may carry a feast line, and the villager then says it no more as news."""
+    speaker = next((v for v in world.content.villagers if v.id == visit.villager), None)
+    once = {n.line for n in (() if speaker is None else speaker.news) if n.when is not None}
+    line = next((x for x in visit.opening if x in once), None)
+    return state if line is None else note_said(state, visit.id, line)

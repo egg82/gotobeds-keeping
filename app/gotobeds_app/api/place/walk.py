@@ -14,9 +14,10 @@ from ..play_views import StateView, state_view
 from .screens import Worked
 from .views import PlaceView
 
-COMMITS = {"diagnosis": ("serve",), "threading": ("thread",), "unthreading": ("unthread",), "bottle": ("call_back", "daylight"),
+COMMITS = {"diagnosis": ("serve",), "threading": ("thread", "daylight"), "unthreading": ("unthread",), "bottle": ("call_back", "daylight"),
            "forgetting": ("burn",)}
-"""The commands each surface commits with: a bottle's is `daylight` over the counter, `call_back` over the back room."""
+"""The commands each surface commits with: a bottle's or a knot's is `daylight` over the counter, `call_back` or
+`thread` over the back room."""
 
 
 class WalkView(BaseModel):

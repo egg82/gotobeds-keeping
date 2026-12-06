@@ -171,6 +171,9 @@ class World:
     """Calling case id to case; every `Reply.calls` in `content` is a key (the content checks guarantee it)."""
     forgettings: Mapping[str, Forgetting] = field(default_factory=dict[str, Forgetting])
     """Forgetting case id to case; every `Reply.forgets` in `content` is a key (the content checks guarantee it)."""
+    knots: Mapping[str, Daylit] = field(default_factory=dict[str, Daylit])
+    """Daylight knot case id to case: an everyday ring threading, tied at the counter (`counter/daylight.py`); every
+    `knot` daylight form in `content` names a key (the content checks guarantee it)."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "cases", MappingProxyType(dict(self.cases)))
@@ -178,3 +181,4 @@ class World:
         object.__setattr__(self, "releases", MappingProxyType(dict(self.releases)))
         object.__setattr__(self, "callings", MappingProxyType(dict(self.callings)))
         object.__setattr__(self, "forgettings", MappingProxyType(dict(self.forgettings)))
+        object.__setattr__(self, "knots", MappingProxyType(dict(self.knots)))
