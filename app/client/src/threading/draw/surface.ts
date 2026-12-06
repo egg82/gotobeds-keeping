@@ -9,6 +9,7 @@ import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
 import { goalOf, missLine } from '../words';
 import { control, type Ui } from './control';
+import { drawKnot } from './knot';
 import { drawRing } from './ring';
 import { drawCharms, drawStatus, guideBox } from './side';
 
@@ -31,7 +32,7 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, 
 
 /** The surface over `room`: the back room's planks for a keeping, the front counter by day for a knot. */
 export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, room: Room): HTMLElement {
-  const ringSide = el(doc, 'div', 'th-left', el(doc, 'p', 'th-goal', goalOf(ui.table)), drawRing(doc, ui));
+  const ringSide = el(doc, 'div', 'th-left', el(doc, 'p', 'th-goal', goalOf(ui.table)), ui.table.everyday ? drawKnot(doc, ui) : drawRing(doc, ui));
   const side = el(doc, 'div', 'th-side', guideBox(doc, ui, walking, () => leave.done(), room), drawCharms(doc, ui), drawStatus(doc, ui));
   const backdrop = ui.table.everyday ? 'counter-day' : 'planks';
   return decision(el(doc, 'div', `th ${backdrop}`, head(doc, work), el(doc, 'div', 'th-main', ringSide, side), foot(doc, ui, work, walking, leave, room)));

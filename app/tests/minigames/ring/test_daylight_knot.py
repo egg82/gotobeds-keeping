@@ -96,3 +96,12 @@ def test_the_everyday_flag_and_the_subject_kind_are_read() -> None:
         ring.case_from_data({k: v for k, v in knot_data("person").items() if k != "everyday"})
     assert (kind.value.where, kind.value.reason) == ("subjects[0].kind", "bad_value")
     assert ring.case_from_data(plain).subjects[0].kind == "harm"
+
+
+def test_a_knots_thread_colour_is_a_hex_colour_or_absent() -> None:
+    assert ring.case_from_data({k: v for k, v in knot_data().items() if k != "everyday"}).thread is None
+    assert ring.case_from_data({k: v for k, v in knot_data().items() if k != "everyday"} | {"thread": "#524d46"}).thread == "#524d46"
+    for bad, reason in (("grey", "bad_value"), ("#FFF", "bad_value"), (7, "bad_type")):
+        with pytest.raises(ring.CaseFormatError) as err:
+            ring.case_from_data({k: v for k, v in knot_data().items() if k != "everyday"} | {"thread": bad})
+        assert (err.value.where, err.value.reason) == ("thread", reason)
