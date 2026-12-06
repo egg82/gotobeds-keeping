@@ -1772,6 +1772,9 @@
                     "$ref": "#/components/schemas/LeaveEvent"
                   },
                   {
+                    "$ref": "#/components/schemas/LongTaskEvent"
+                  },
+                  {
                     "$ref": "#/components/schemas/ErrorEvent"
                   }
                 ],
@@ -1788,6 +1791,7 @@
                     "panel_open": "#/components/schemas/PanelOpenEvent",
                     "dwell": "#/components/schemas/DwellEvent",
                     "leave": "#/components/schemas/LeaveEvent",
+                    "long_task": "#/components/schemas/LongTaskEvent",
                     "error": "#/components/schemas/ErrorEvent"
                   }
                 }
@@ -3128,6 +3132,16 @@
             ],
             "title": "Serve Refused"
           },
+          "give_way": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GiveWayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "remedy_from": {
             "items": {
               "$ref": "#/components/schemas/RemedyFromView"
@@ -3155,6 +3169,7 @@
           "owing",
           "serve_hours",
           "serve_refused",
+          "give_way",
           "remedy_from"
         ],
         "title": "CounterView",
@@ -3995,6 +4010,28 @@
         ],
         "title": "ForgettingView",
         "description": "A bundle to burn: light one herb, wet at most one so it will not catch and cut at most one tie so fire cannot\ncross it, so that every herb in `burn` burns and none in `spare` does. The `burn` command sends the plan. It carries\nno answer: which plans forget, and what each would lead to, stay on the server."
+      },
+      "GiveWayView": {
+        "properties": {
+          "first": {
+            "type": "boolean",
+            "title": "First"
+          },
+          "costs": {
+            "items": {
+              "$ref": "#/components/schemas/WayCostView"
+            },
+            "type": "array",
+            "title": "Costs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "first",
+          "costs"
+        ],
+        "title": "GiveWayView",
+        "description": "A diagnosis visit whose remedies let a ring give way or release it."
       },
       "GrimoireScreen": {
         "properties": {
@@ -4950,6 +4987,59 @@
           "yours"
         ],
         "title": "ListLineView"
+      },
+      "LongTaskEvent": {
+        "properties": {
+          "save": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Save"
+          },
+          "since": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 10000000.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Since"
+          },
+          "kind": {
+            "type": "string",
+            "const": "long_task",
+            "title": "Kind"
+          },
+          "screen": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.:\\-]{1,64}$",
+            "title": "Screen"
+          },
+          "seconds": {
+            "type": "number",
+            "maximum": 10000000.0,
+            "minimum": 0.0,
+            "title": "Seconds"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "screen",
+          "seconds"
+        ],
+        "title": "LongTaskEvent"
       },
       "MakeScreen": {
         "properties": {
@@ -8194,6 +8284,32 @@
         ],
         "title": "WantView",
         "description": "Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it\nholds the slot while its recipe can be made now, until the slot is first ended with it open. `decline` naming\n`scene` turns it down; a `make` of `recipe` clears it. The note says `line`, then `under` when set, else the\narrival `arrives` while `come` is false."
+      },
+      "WayCostView": {
+        "properties": {
+          "remedy": {
+            "type": "string",
+            "title": "Remedy"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "lapse",
+              "release"
+            ],
+            "title": "Kind"
+          },
+          "day": {
+            "$ref": "#/components/schemas/DayView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "remedy",
+          "kind",
+          "day"
+        ],
+        "title": "WayCostView"
       },
       "WayPageView": {
         "properties": {

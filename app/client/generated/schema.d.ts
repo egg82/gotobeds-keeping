@@ -921,6 +921,7 @@ export interface components {
             serve_hours: number;
             /** Serve Refused */
             serve_refused: ("not_enough_hours" | "slot_closed") | null;
+            give_way: components["schemas"]["GiveWayView"] | null;
             /** Remedy From */
             remedy_from: components["schemas"]["RemedyFromView"][];
         };
@@ -1201,6 +1202,16 @@ export interface components {
             /** Done */
             done: string;
         };
+        /**
+         * GiveWayView
+         * @description A diagnosis visit whose remedies let a ring give way or release it.
+         */
+        GiveWayView: {
+            /** First */
+            first: boolean;
+            /** Costs */
+            costs: components["schemas"]["WayCostView"][];
+        };
         /** GrimoireScreen */
         GrimoireScreen: {
             /**
@@ -1476,6 +1487,22 @@ export interface components {
             written: components["schemas"]["DayView"] | null;
             /** Yours */
             yours: boolean;
+        };
+        /** LongTaskEvent */
+        LongTaskEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "long_task";
+            /** Screen */
+            screen: string;
+            /** Seconds */
+            seconds: number;
         };
         /** MakeScreen */
         MakeScreen: {
@@ -2545,6 +2572,17 @@ export interface components {
             /** Event Name */
             event_name: string;
             arrives: components["schemas"]["DayView"] | null;
+        };
+        /** WayCostView */
+        WayCostView: {
+            /** Remedy */
+            remedy: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "lapse" | "release";
+            day: components["schemas"]["DayView"];
         };
         /** WayPageView */
         WayPageView: {
@@ -3997,7 +4035,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["MinigameOpenEvent"] | components["schemas"]["MinigameCloseEvent"] | components["schemas"]["StepAddEvent"] | components["schemas"]["StepUndoEvent"] | components["schemas"]["RefusedEvent"] | components["schemas"]["RulesOpenEvent"] | components["schemas"]["PanelOpenEvent"] | components["schemas"]["DwellEvent"] | components["schemas"]["LeaveEvent"] | components["schemas"]["ErrorEvent"];
+                "application/json": components["schemas"]["MinigameOpenEvent"] | components["schemas"]["MinigameCloseEvent"] | components["schemas"]["StepAddEvent"] | components["schemas"]["StepUndoEvent"] | components["schemas"]["RefusedEvent"] | components["schemas"]["RulesOpenEvent"] | components["schemas"]["PanelOpenEvent"] | components["schemas"]["DwellEvent"] | components["schemas"]["LeaveEvent"] | components["schemas"]["LongTaskEvent"] | components["schemas"]["ErrorEvent"];
             };
         };
         responses: {

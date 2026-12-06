@@ -166,6 +166,10 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return ()
 
     monkeypatch.setattr(sim_main, "check_reached", all_reached)
+    def all_said(world: World, runs: list[Run]) -> tuple[Failure, ...]:  # its own test: branch_contract/test_reached.py
+        return ()
+
+    monkeypatch.setattr(sim_main, "check_feast_lines", all_said)
     def all_written(world: World, runs: tuple[Run, ...]) -> tuple[Failure, ...]:  # its own test: book_contract/test_arrival.py
         return ()
 

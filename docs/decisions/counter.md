@@ -38,7 +38,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
   inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
   entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
-  that cannot come that day. Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
+  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
   a counter remedy with a recipe; no case of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
   up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
@@ -142,8 +142,14 @@ played morning brings ordinary customers after its story beats, each with a smal
   `marsh`. From the first season a villager's lines name to the last, each season keeps at least two `ordinary` lines
   and no more `marsh` lines than `ordinary` (`content/news/by_season.py`); a line that names no season counts toward
   none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
-  Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event). Feast
-  lines are not on a season (a Shrove line in April would be false) and wait for their own issue.
+  Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event).
+- **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
+  never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
+  it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
+  days near its feast. A villager's candidates are in data order marsh and thread, then feast, then ordinary, so a feast
+  line beats the seasonal ordinary ones and never a thread's (`content/news/order.py`). A feast line no run of the sweep
+  says fails it (`docs/decisions/principles.md`, "Every visit and case is reached"); a feast with no reach is reported,
+  never given a wider window, and a regular is not owed one.
 - **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
   every played day from day 10 to Martinmas has a rumour in that window (`app/tests/supply_contract/test_rumour_spread.py`
   walks them). Each is about a day the calendar holds (a feast, a church day, a market, the chalk or a carter's run),
@@ -454,3 +460,20 @@ customer's) stays a line the visitor says, pointed at by a span.
 - **Rejected:** showing the renewal on the case. Renewing is night work in the back room; offering it at the counter
   would be a second place for one action.
 - **Rejected:** the page choosing which ring a feature means from its words. The field is authored where the case is.
+
+## A choice shows what each way costs
+
+Letting a ring give way and releasing it are two ways to the same end, and only the second spends anything: a night, the
+next morning's customers and a promise to keep. Mother Sedge's case is the one that offers both (`wat_sedge_rings`), and its
+buttons said nothing of that (#645). A diagnosis reply that concludes at once and leaves a ring to give way by its own date
+carries `lapses`, the ring (`content/data/visits.json`; it must be a ring the visit hangs that has a date, `lapses_not_hung`
+at `visits[i].on_outcome.<k>.lapses`). The counter view's `give_way` then says, for each remedy, whether it lapses or releases
+and on what day: a lapse is the day the ring gives way as the day begins, a release the last day the releasing may be done
+(the commission's). The page words the day under the remedy and does no date arithmetic. `give_way.first` is true until a
+visit with such a choice has been served in the save, and the page then says in a line under the remedies what the two cost.
+
+The line says nothing of the endings: that a lapse is what Spread thin reads stays unspoken.
+
+- **Rejected:** a counter of "first time" in the page. The save is the only record that survives a reload, and it is the
+  server's to read.
+- **Rejected:** the cost on the case view. It would have to find the visit from the case, and the days are the visit's.
