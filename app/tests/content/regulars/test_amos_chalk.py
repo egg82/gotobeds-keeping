@@ -1,5 +1,5 @@
 """Amos's chalk line (`docs/story/village/amos.md`, "News he'd carry"): said once a save, at the first of his customer visits
-to come to the counter while the mark moves, and never to an earlier one or a second; every other Amos visit says its own
+to come to the counter while the mark moves, once two Saturdays have been chalked, and never to an earlier one or a second; every other Amos visit says its own
 news (`counter/news.py`)."""
 from gotobeds_app import engine
 from gotobeds_app.services import shipped
@@ -11,7 +11,7 @@ CHALK = "amos_chalk_moved"
 
 
 def amos_news(seed: int) -> tuple[list[tuple[int, str, str, bool]], tuple[tuple[str, str], ...]]:
-    """(day, visit, news line, mark moving) for each Amos customer visit that comes to the counter in a diligent run, and
+    """(day, visit, news line, mark moving after two Saturdays chalked) for each Amos customer visit that comes to the counter in a diligent run, and
     what the run left in `State.said`."""
     run = play(LIB, seed, "diligent", 40, checked=False)
     state, seen = engine.new_game(seed, WORLD), list[tuple[int, str, str, bool]]()
@@ -19,17 +19,19 @@ def amos_news(seed: int) -> tuple[list[tuple[int, str, str, bool]], tuple[tuple[
         at = engine.counter(state, WORLD)
         visit = WORLD.content.visit_by_id.get(at or "")
         if visit is not None and visit.villager == "amos" and visit.news and not any(s[1] == visit.id for s in seen):
-            moving = engine.hold_band(state, WORLD, "stuck") == "moving"
+            moving = (engine.hold_band(state, WORLD, "stuck") == "moving"
+                      and engine.hold_band(state, WORLD, "chalked") in ("two", "many"))
             seen.append((state.day, visit.id, engine.request_lines(state, WORLD, visit)[-1], moving))
         state = engine.apply(state, command, WORLD)
     return seen, state.said
 
 
-def test_the_chalk_line_is_said_once_to_the_first_visit_that_finds_the_mark_moving() -> None:
+def test_the_chalk_line_is_said_once_to_the_first_visit_after_two_chalked_Saturdays_that_finds_the_mark_moving() -> None:
     seen, written = amos_news(3)
     said = [s for s in seen if s[2] == CHALK]
     assert len(said) == 1 and len(seen) > 1, f"{seen}"
-    assert all(s[3] for s in said)
+    assert all(s[3] and s[0] >= 14 for s in said), "never before the third week: the readings before day one are not the game's own"
+    assert any(s[0] < 14 for s in seen), "Amos comes in the first two weeks, when the mark has only its readings from before day one"
     assert written == ((said[0][1], CHALK),), "only the chalk line is written, and with the visit that said it"
     assert seen.index(said[0]) == next(i for i, s in enumerate(seen) if s[3]), "the first visit with the mark moving says it"
     assert all(s[2].endswith(("_news", "_news_green", "_news_harvest")) for s in seen if s[2] != CHALK)
