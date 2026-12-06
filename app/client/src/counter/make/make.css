@@ -24,6 +24,8 @@
 .recipe .item { display: inline-flex; align-items: center; gap: .3em; }
 .recipe .make-go { justify-self: end; min-width: 7em; margin-top: .2em; }
 .recipe .make-go:disabled { opacity: .5; cursor: default; }
+/* What a make the stock refuses lacks, and where it comes from (#576); the owed note below says it the same way. */
+.recipe .needs { margin: 0; font-size: .85em; color: var(--g4); }
 /* Who a remedy someone is owed is for: each owed commission, then the shelf, as radio buttons on one wrapping row. */
 .for-whom { display: flex; flex-wrap: wrap; align-items: center; gap: .2em .9em; margin: 0; padding: 0; border: 0; min-width: 0; }
 .for-whom legend { float: left; padding: 0; margin-right: .4em; }
@@ -40,6 +42,7 @@
 .note { grid-template-columns: minmax(0, 1fr) auto; column-gap: .7em; }
 .note > :not(.hand) { grid-column: 1; }
 .note .owes { font-size: .9em; }
+.note .needs { font-size: .85em; color: var(--g3); }
 .note .hand { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 
 [data-layout="tall"] .trays { flex: 1 1 100%; flex-wrap: wrap; order: 5; }

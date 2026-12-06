@@ -206,7 +206,9 @@ code the `make` command gives), the line under says so instead, still naming the
 the eels now.", the want's `short` line, chosen by the server), and the figure adds what is left: "Takes 2 h · 1 h left"
 (#431). The mortar sheet keeps such a recipe's card too (the recipe's `refused`), with the same figures and its Make
 stood down as End stands down (#413): greyed, its name giving the reason, a tap moving the focus to the sheet's close. A
-make the stock also refuses is not offered at all. A want never lapses and moves no trust. While its recipe can be made now
+make the stock refuses keeps its card the same way, saying what it lacks and where that comes from
+(`docs/decisions/counter.md, "Making at the counter turns stock into a remedy; a kept thing doesn't change"`), but the
+want's note prices only a make that lacks nothing. A want never lapses and moves no trust. While its recipe can be made now
 it holds the slot it is in, until it is made, turned down, or first walked past: the slot ended with it open. The
 end-of-slot sheet lists it then, in the shop's voice ("The eels go unsalted today."), and empty later slots pass on
 their own. Once walked past it stays on the wall as a note, but never holds a slot or comes on an
