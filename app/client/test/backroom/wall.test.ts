@@ -1,5 +1,5 @@
-// The wall as the player meets it: a slack ring's "Renew" is one tap that hands the room the ring to renew, with its
-// price on the control; while the rules refuse it the control is inert, and a tight ring offers nothing.
+// The wall as the player meets it: a slack ring's "Renew" hands the room the ring to open, with its price on the
+// control; while the rules refuse it the control is inert, and a tight ring offers nothing.
 import assert from 'node:assert/strict';
 import type { RenewFacts, RingFacts } from '../../src/backroom/facts';
 import { drawWall } from '../../src/backroom/wall';
@@ -7,7 +7,7 @@ import { figure } from '../../src/counter/figure';
 import { FakeDocument, FakeElement, asDoc, asFake, tap } from '../dom';
 
 const renew: RenewFacts = { ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner', due: 'Gives way after Friday 2 October',
-  price: [figure('6 h', 'Takes 6 hours', 'Takes'), figure('−3 years', 'Costs 3 years')], workable: true };
+  price: [figure('6 h', 'Takes 6 hours', 'Takes'), figure('−3 years', 'Costs 3 years')], workable: true, refused: null };
 const slack: RingFacts = { ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null,
   who: 'Wat Fenner', renew };
 
@@ -19,7 +19,7 @@ function wall(rings: RingFacts[]): { layer: FakeElement; taps: RenewFacts[] } {
 {
   const { layer, taps } = wall([slack]);
   const button = tap(layer, '.renew');
-  assert.deepEqual(taps, [renew], 'one tap renews: no surface opens first');
+  assert.deepEqual(taps, [renew], 'one tap opens the ring\'s screen: nothing is paid here');
   assert.match(button.text, /Takes 6 h.*−3 years/, 'the night and the years are on the control');
   assert.equal(button.attrs['aria-label'], "Renew Kit's keeping: Takes 6 hours. Costs 3 years. Gives way after Friday 2 October.");
 }
@@ -30,6 +30,15 @@ function wall(rings: RingFacts[]): { layer: FakeElement; taps: RenewFacts[] } {
   assert.deepEqual(taps, [], 'refused by the rules, the control is inert');
   assert.match(button.text, /−3 years/, 'and still says what it would cost');
 }
+
+// A greyed Renew says why, keyed on the server's refusal code; a code with no line shows none, and a live one never does.
+for (const [refused, line] of [['not_night', 'Rings are tied again at night.'],
+  ['not_enough_hours', 'Not enough of the night is left to tie it again.'], ['slot_closed', 'Nothing more can be done tonight.'],
+  ['no_renewal', null]] as const) {
+  const { layer } = wall([{ ...slack, renew: { ...renew, workable: false, refused } }]);
+  assert.equal(layer.querySelector<FakeElement>('.why')?.text ?? null, line, refused);
+}
+assert.equal(wall([slack]).layer.querySelector('.why'), null, 'a live Renew has no line');
 
 {
   const { layer } = wall([{ ...slack, slack: false, state: 'tight till Michaelmas', renew: null }]);

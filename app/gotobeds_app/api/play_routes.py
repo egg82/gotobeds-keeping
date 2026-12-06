@@ -107,6 +107,22 @@ def get_unthreading(save_id: SaveId, case_id: str, account: Account, svc: Svc) -
     return view
 
 
+@router.get("/saves/{save_id}/rings/{ring_id}/cord", response_model=UnthreadingView,
+            responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
+def get_ring_cord(save_id: SaveId, ring_id: str, account: Account, svc: Svc) -> UnthreadingView:
+    """A ring on the wall drawn as it hangs, for a screen that shows what a working is paid for: the cord of any releasing
+    case written for it, with the charms already off marked gone and no guided First. 404 for a ring that is not on the
+    wall or has no cord written."""
+    state = current(svc, account, save_id)[1] if account is not None else None
+    case_id = next((i for i, u in svc.unthreads.items() if u.ring == ring_id), None)
+    if state is None or case_id is None or not any(h.ring == ring_id for h in state.wall):
+        raise NotFound()
+    view = unthreading_view(svc, case_id, state)
+    if view is None:
+        raise NotFound()
+    return view.model_copy(update={"guide": [], "done": "", "takes_off": []})
+
+
 @router.post("/saves/{save_id}/commands", response_model=CommandResult,
              responses={404: {"model": ErrorBody}, 409: {"model": ErrorBody},
                         422: {"model": RefusedBody, "description": "Refused, nothing written: `error` is the rules' reason, "

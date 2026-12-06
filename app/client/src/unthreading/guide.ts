@@ -44,7 +44,7 @@ export function allows(hand: Hand, action: Action): boolean {
   const { plan } = hand;
   const sound = action.kind === 'take'
     ? hand.live.includes(action.charm) && !plan.includes(action.charm) && hand.reading.status === 'open' && plan.length < hand.hours
-    : plan.length > 0;
+    : plan.length > 0 && (action.kind !== 'commit' || hand.guided || hand.reading.status === 'released');
   return sound && (hand.guided ? stepAllows(hand.step, action) : true);
 }
 

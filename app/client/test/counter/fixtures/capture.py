@@ -206,6 +206,7 @@ def at_michaelmas_night():
 
 s = at_michaelmas_night()
 save('backroom/fixtures/night_slack_kit', s.get('state'))
+save('backroom/fixtures/kit_cord', s.get('rings/kit/cord'))
 save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit')[1])
 s = at_michaelmas_night()
 kit = next(r for r in s.get('state')['wall'] if r['ring'] == 'kit')
@@ -214,6 +215,24 @@ while s.get('state')['day'] < kit['holds_through']['day']:
 while s.get('state')['slot'] != 'night':
     assert s.do('end_slot')[0] == 200
 save('backroom/fixtures/end_slot_preview_ring_gives_way', s.get('end-slot-preview'))
+
+
+def at_alms_release_night():
+    """Wat's second visit asks which of Mother Sedge's three rings to drop, and the almswoman's is released: the night owes
+    her one-tap releasing, on the shipped content."""
+    s = Save()
+    while (s.get('state')['counter'] or {}).get('beat') != 'wat_sedge_rings':
+        assert s.do('end_slot')[0] == 200
+    assert s.do('serve', visit='wat_sedge_rings', condition='alms_wrong', remedy='alms_release')[0] == 200
+    while s.get('state')['slot'] != 'night' or not s.get('state')['release_work']:
+        assert s.do('end_slot')[0] == 200
+    return s
+
+
+s = at_alms_release_night()
+save('backroom/fixtures/night_alms_release', s.get('state'))
+save('backroom/fixtures/alms_release_table', s.get('unthreadings/sedge_alms_release'))
+save('backroom/fixtures/alms_cord', s.get('rings/sedge_alms/cord'))
 
 
 def at_bryony_with_tea():

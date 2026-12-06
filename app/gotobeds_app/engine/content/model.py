@@ -172,9 +172,11 @@ class Pick:
 
 @dataclass(frozen=True)
 class News:
-    """One candidate for a diagnosis visit's village news: the line, said when `when` holds (None: always)."""
+    """One candidate for a diagnosis visit's village news: the line, said when `when` holds (None: always). A villager's
+    own candidate also carries its `tag` (`NEWS_TAGS`): what the line is for, which the season check counts."""
     line: str
     when: When | None = None
+    tag: str | None = None
 
 
 @dataclass(frozen=True)
@@ -286,6 +288,9 @@ class Rumour:
     source: str
 
 
+NEWS_TAGS = ("ordinary", "feast", "thread", "marsh")
+"""What a villager's news line is: an ordinary line of their work, kin or the village's year, a feast taken as a pleasure,
+a line that sets up or pays off a beat, or one that shows the marsh."""
 LEAVE_KINDS = ("served", "owed", "promised", "left", "declined", "traded", "missed")
 """How a visit can end with the visitor in the shop: concluded by a serve or a hand-over, owed a counter remedy they come
 back for, owed night work, let go, turned down, traded with, or served wrongly (`missed`: a pool regular's reply that does

@@ -31,6 +31,8 @@ from .terms.readers import check_term_readers
 from .offers.second_chance import check_second_chances
 from .saltcote.checks import check_saltcote
 from .when_checks import check_echoes, check_whens
+from .news.by_season import check_news_seasons
+from .news.calendar_when import check_calendar_whens
 
 DATA = Path(__file__).with_name("data")
 IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelves.json"), "endings": Path("story", "endings.json"),
@@ -112,7 +114,8 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_book(content, cal)
                 + check_callings(content, callings) + check_daylight(content, {"bottle": callings}) + check_forgettings(content, forgettings)
                 + check_affordable(content, cal, forgettings)
-                + check_whens(content, threadings, unthreadings, callings, forgettings) + check_deadlines(content, cal)
+                + check_whens(content, threadings, unthreadings, callings, forgettings) + check_calendar_whens(content, cal) + tuple(check_news_seasons(content, cal))
+                + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
                 + check_term_readers(content) + check_second_chances(content)

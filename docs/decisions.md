@@ -121,7 +121,7 @@ whose heading is not in that file.
 - [The street sees the years spent](decisions/workings.md): two bands of the years spent, first grey and plainly grey, key
   a few lines of the street, each once a save and at most one a played day.
 - [A keeping slackens, then gives way](decisions/workings.md): a keeping is paid a year at a time, hangs slack for a few
-  days when due, and is renewed in one tap.
+  days when due, and is renewed from its own screen.
 - [A releasing is paid in the morning it sleeps through](decisions/workings.md): a releasing takes the night and the
   next morning's counter, foreseen in its preview.
 - [A calling back is a sealed bottle](decisions/workings.md): the calling-back minigame: layers in a witch bottle, each
@@ -177,8 +177,13 @@ whose heading is not in that file.
   lines are still said outright.
 - [A diagnosis clue shows its fact, and one per case names it](decisions/presentation.md): past the plain start, each
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
+- [The room is darker at night](decisions/presentation.md): the counter and the back room get a darker grade and the
+  candle's amber light on the planks during the night slot, keyed on the slot id.
 - [A greyed Settle on it says what is missing](decisions/presentation.md): a line under it names the pick, condition
   or remedy, the plan still lacks.
+- [A night action the server would refuse at no cost is greyed](decisions/presentation.md): Tie off and Unthread it are
+  greyed on an unguided case, Tie off with a line saying how the ring reads, Renew with a line for its refusal; the guided
+  First is untouched.
 - [Lines carry the scene in full sentences, and every name is introduced](decisions/presentation.md): lines are full
   sentences that read in one pass, and every name is introduced.
 - [A regional turn of phrase belongs to one speaker](decisions/presentation.md): a marker shared by two speakers is

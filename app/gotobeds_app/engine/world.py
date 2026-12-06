@@ -63,6 +63,10 @@ class Release(Protocol):
         tap: `unthread` with no charms takes that set off. Pure."""
         ...
 
+    def takes_off(self, off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> tuple[str, ...]:
+        """The charms `unthread` with no charms takes off a releasing that plays in one tap; empty when it does not. Pure."""
+        ...
+
     def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
         """Take `charms` off the ring as it hangs now (the charms in `off` already gone from the cord, the subjects in
         `settled` already freed by an earlier releasing) in that order, and unthread it. Raises `Refused` with the minigame's code for a bad step (`unknown_charm`, `charm_gone`,

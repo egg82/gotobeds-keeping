@@ -126,7 +126,23 @@ played morning brings ordinary customers after its story beats, each with a smal
   record. A `when` on `said` (`{"said": "<line id>"}`, or `is: ["unsaid"]`) holds once that line was written; a content
   check refuses one naming a line that does not exist or that nothing can write. The record is stored state, so
   adding it moved the stored form to format 2 (`engine/stored/upgrades.py`).
-  A new condition on the news, such as a season, adds a `when` kind, not another field.
+  A news candidate may also wait on the calendar, by three `when` kinds that read the day's facts and never a date in the
+  data: `{"season": "today", "is": [<season id>]}`, `{"weather": "today", "is": [<weather id> or "none"]}`, and
+  `{"calendar": <feast or event id>, "within": [from, to]}` (days from the start of that feast or event, negative before it;
+  `is` is `in` or `out`, default `in`). The facts move with the day, so a visit's own `when` may not wait on them; a content
+  check (`content/news/calendar_when.py`) refuses an id the calendar lacks.
+- **A regular's news moves with the year** (#636). Each pool speaker's news is on the villager, one candidate per line,
+  each keyed on a `season`, a calendar window or a beat and never on a date, so no visit carries a copy. Every candidate
+  carries a `tag`: `ordinary` (their work, kin or the village's year), `feast`, `thread` (sets up or pays off a beat) or
+  `marsh`. From the first season a villager's lines name to the last, each season keeps at least two `ordinary` lines
+  and no more `marsh` lines than `ordinary` (`content/news/by_season.py`); a line that names no season counts toward
+  none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
+  Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event). Feast
+  lines are not on a season (a Shrove line in April would be false) and wait for their own issue.
+- **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
+  every played day from day 10 to Martinmas has a rumour in that window (`app/tests/supply_contract/test_rumour_spread.py`
+  walks them). Each is about a day the calendar holds (a feast, a church day, a market, the chalk or a carter's run),
+  placed on that day and said by whoever would carry it (`rumours.json`).
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as

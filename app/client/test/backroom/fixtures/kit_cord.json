@@ -1,0 +1,53 @@
+{
+ "id": "kit_whole",
+ "charms": [
+  {
+   "id": "tooth",
+   "name": "Milk tooth",
+   "kind": "name",
+   "names": "kit",
+   "asks": false,
+   "rule": "Names Kit to the charms beside it."
+  },
+  {
+   "id": "bit",
+   "name": "Bridle bit",
+   "kind": "hold",
+   "names": null,
+   "asks": false,
+   "rule": "Holds what the charms beside it name."
+  },
+  {
+   "id": "feather",
+   "name": "Wren's feather",
+   "kind": "free",
+   "names": null,
+   "asks": false,
+   "rule": "Frees what the charms beside it name, even if something holds it."
+  },
+  {
+   "id": "grass",
+   "name": "Fen grass",
+   "kind": "root",
+   "names": null,
+   "asks": false,
+   "rule": "Roots what the charms beside it name. A feather can't free it."
+  }
+ ],
+ "gone": [],
+ "inert": [],
+ "subjects": [
+  {
+   "id": "kit",
+   "name": "Kit"
+  }
+ ],
+ "frees": [
+  "kit"
+ ],
+ "settled": [],
+ "hours": 1,
+ "guide": [],
+ "done": "",
+ "takes_off": []
+}
