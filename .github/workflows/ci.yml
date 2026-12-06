@@ -72,7 +72,7 @@ jobs:
       - working-directory: app
         run: >-
           python -m pytest -q tests/gates/test_doc_citations.py tests/gates/test_doc_headings.py tests/gates/test_household_names.py tests/content/test_year_plan.py
-          tests/gates/test_docs_job.py tests/gates/test_dir_width.py tests/gates/test_file_size.py tests/gates/test_function_size.py
+          tests/gates/test_docs_job.py tests/gates/test_dir_width.py tests/gates/test_file_size.py tests/gates/test_function_size.py tests/gates/test_api_one_world.py
           tests/gates/test_suppressions.py
 
   # The whole suite, the structural gates in it (app/tests/gates/), in three shards dealt by measured time
