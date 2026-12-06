@@ -1477,6 +1477,22 @@ export interface components {
             /** Yours */
             yours: boolean;
         };
+        /** LongTaskEvent */
+        LongTaskEvent: {
+            /** Save */
+            save?: number | null;
+            /** Since */
+            since?: number | null;
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "long_task";
+            /** Screen */
+            screen: string;
+            /** Seconds */
+            seconds: number;
+        };
         /** MakeScreen */
         MakeScreen: {
             /**
@@ -3997,7 +4013,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["MinigameOpenEvent"] | components["schemas"]["MinigameCloseEvent"] | components["schemas"]["StepAddEvent"] | components["schemas"]["StepUndoEvent"] | components["schemas"]["RefusedEvent"] | components["schemas"]["RulesOpenEvent"] | components["schemas"]["PanelOpenEvent"] | components["schemas"]["DwellEvent"] | components["schemas"]["LeaveEvent"] | components["schemas"]["ErrorEvent"];
+                "application/json": components["schemas"]["MinigameOpenEvent"] | components["schemas"]["MinigameCloseEvent"] | components["schemas"]["StepAddEvent"] | components["schemas"]["StepUndoEvent"] | components["schemas"]["RefusedEvent"] | components["schemas"]["RulesOpenEvent"] | components["schemas"]["PanelOpenEvent"] | components["schemas"]["DwellEvent"] | components["schemas"]["LeaveEvent"] | components["schemas"]["LongTaskEvent"] | components["schemas"]["ErrorEvent"];
             };
         };
         responses: {
