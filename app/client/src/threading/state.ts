@@ -1,9 +1,11 @@
-// The threading surface as a page state pushed over the back room: it takes the screen alone
-// (docs/decisions/teaching.md, "Minigames teach by trying, not by text"). Charms are threaded in pencil for free and
-// read live; only tying off goes to the server, as the `thread` command, and what it costs is shown beside the control
-// before it is tapped.
+// The threading surface as a page state pushed over the back room, or for a daylight knot (the table's `everyday`)
+// straight over the counter: it takes the screen alone (docs/decisions/teaching.md, "Minigames teach by trying, not by
+// text"). Charms are threaded in pencil for free and read live; only tying off goes to the server, as the `thread`
+// command (`daylight` for a knot), and what it costs is shown beside the control before it is tapped.
 import type { Screen, ThreadingView } from '../api';
+import type { Room } from '../actions/working';
 import type { Part } from '../counter/figure';
+import type { Hearing } from '../shell/stack';
 import { WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
 import { uiOf, type Ui } from './draw/control';
@@ -12,8 +14,8 @@ import { currentStep, type Action, type Hand } from './guide';
 import { emptyRing, readingOf, type Ring } from './reading';
 import { traceStep } from '../telemetry';
 
-/** What tying off sends: a commission's owed threading. */
-export type Tie = { kind: 'thread'; visit: string };
+/** What tying off sends: a commission's owed threading, or the counter visitor's knot. */
+export type Tie = { kind: 'thread' | 'daylight'; visit: string };
 
 /** The night's work as the surface names it. */
 export interface Job {
@@ -38,6 +40,9 @@ export type { Done } from '../backroom/working';
 
 export class ThreadingState extends WorkingState {
   trace() { return { screen: 'threading', case: this.work.table.id }; }
+  hearing(): Partial<Hearing> {
+    return { place: this.work.table.everyday ? 'shop' : 'back' };
+  }
   private ring: Ring;
   private picked: string | null = null;
 
@@ -72,8 +77,12 @@ export class ThreadingState extends WorkingState {
     return uiOf(table, hand, readingOf(table, this.ring), (action, control) => this.act(action, control));
   }
 
+  private get room(): Room {
+    return this.work.table.everyday ? 'counter' : 'back room';
+  }
+
   protected surface(doc: Document, walking: boolean, leave: Leave): HTMLElement {
-    return drawSurface(doc, this.ui(), this.work.job, walking, leave);
+    return drawSurface(doc, this.ui(), this.work.job, walking, leave, this.room);
   }
 
   private act(action: Action, control: HTMLElement): void {
@@ -106,7 +115,8 @@ export class ThreadingState extends WorkingState {
     const charms = this.ring.filter((c): c is string => c !== null);
     if (charms.length !== this.ring.length) return;
     const { job } = this.work;
-    void this.commit(control, this.work, job.tie.kind, { visit: job.tie.visit, charms });
+    if (job.tie.kind === 'daylight') void this.commit(control, this.work, 'daylight', { visit: job.tie.visit, plan: charms });
+    else void this.commit(control, this.work, 'thread', { visit: job.tie.visit, charms });
   }
 }
 

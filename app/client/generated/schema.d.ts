@@ -2317,7 +2317,10 @@ export interface components {
             /** Page */
             page: string | null;
         };
-        /** ThreadingScreen */
+        /**
+         * ThreadingScreen
+         * @description A threading over the back room, or a daylight knot straight over the counter.
+         */
         ThreadingScreen: {
             /** Visit */
             visit: string;
@@ -2360,6 +2363,8 @@ export interface components {
             guide: components["schemas"]["StepView"][];
             /** Done */
             done: string;
+            /** Everyday */
+            everyday: boolean;
         };
         /** TieView */
         TieView: {

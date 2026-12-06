@@ -1,5 +1,6 @@
 // Beside the ring: the guide's words (or each charm's rule, on demand, once the guide has stepped back), the charms to
 // thread, and the goal as the ring reads it now.
+import type { Room } from '../../actions/working';
 import { doneBox } from '../../backroom/done';
 import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
@@ -30,8 +31,8 @@ function rulesBox(doc: Document, ui: Ui): HTMLElement {
   return revealOnOpen(traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules))));
 }
 
-export function guideBox(doc: Document, ui: Ui, walking: boolean, back: () => void): HTMLElement {
-  if (walking) return doneBox(doc, ui.table.done, back);
+export function guideBox(doc: Document, ui: Ui, walking: boolean, back: () => void, room: Room): HTMLElement {
+  if (walking) return doneBox(doc, ui.table.done, back, room);
   return ui.hand.guided ? stepBox(doc, ui) : rulesBox(doc, ui);
 }
 

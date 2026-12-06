@@ -146,3 +146,23 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   assert.equal(done.length, 1);
   server.restore();
 }
+
+// A daylight knot (the table's `everyday`): over the counter by day, its way back is to the counter, and tying it off
+// sends `daylight` with the charms in place order as its plan.
+{
+  const knot: Job = { tie: { kind: 'daylight', visit: 'wilf_knot' }, threading: 'kit_keeping', title: 'A knotted thread',
+    who: 'Wilf Saberton', due: '', price: ['Takes 1 hour'] };
+  const { layer, stack, server } = openOn({ ...unguided, everyday: true }, knot, { status: 200, body: { state: 'after' } });
+  assert.ok(layer.querySelector('.th.counter-day') !== null && layer.querySelector('.th.planks') === null);
+  assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.text, 'Back to the counter');
+  for (const [charm, at] of [['tooth', 0], ['bit', 1], ['feather', 2], ['grass', 3]] as const) {
+    tap(layer, `[data-key="charm-${charm}"]`);
+    tap(layer, `[data-key="place-${at}"]`);
+  }
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  assert.deepEqual(server.posted.map((p) => p.body), [
+    { after: 3, kind: 'daylight', payload: { visit: 'wilf_knot', plan: ['tooth', 'bit', 'feather', 'grass'] } }]);
+  assert.equal(stack.depth, 0);
+  server.restore();
+}
