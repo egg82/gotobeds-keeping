@@ -49,14 +49,14 @@ def test_a_stage_the_schedule_brings_comes_and_its_held_line_goes_stale():
                                                    "cobb_gone is held under #2 and is not checked"]
 
 
-def test_the_notice_on_thursday_60_is_warned_of_on_59_and_told_on_the_next_played_morning():
+def test_the_notice_on_thursday_60_is_warned_of_on_59_and_told_on_the_day():
     world = library().world()
     warning = replace(targets(world)[-1], visits=((67, 67),))
     branch = climb(library(), warning)
     acted = {c.day: c.stage.id for c in calls(branch.run.state, world) if c.stage is not None}
     assert branch.came and acted.get(60) == "notice" and not any(s != "weighs" for d, s in acted.items() if d != 60)
     seen = [b for b, _ in branch.run.state.results if b in ("wat_warns_cobb", "cobb_notice")]
-    assert seen == ["wat_warns_cobb", "cobb_notice"], "warned the day before, told on day 66 after a Thursday unplayed"
+    assert seen == ["wat_warns_cobb", "cobb_notice"], "warned the day before, told on Thursday 60 itself"
 
 
 def test_the_notice_on_thursday_32_is_on_the_day_strip_of_the_last_played_day_before_it():
@@ -71,15 +71,15 @@ def test_the_notice_on_thursday_32_is_on_the_day_strip_of_the_last_played_day_be
     assert (view.next_visit.on.day, view.next_visit.known, view.next_visit.stage) == (32, True, "notice")
 
 
-def test_every_stage_and_the_warning_is_a_target_on_a_day_its_scene_can_ride():
+def test_every_stage_is_a_target_on_each_visit_and_the_warning_on_each_eve_that_is_played():
     world = library().world()
     law = world.content.assessor
     assert law is not None
     found = targets(world)
     played = sorted(d.day for d in world.content.days.played)
     assert [t.scene for t in found] == [*(s.scene for s in law.stages), law.warning]
-    told = {v: next(d for d in played if d >= v) + 1 for v, _ in found[0].visits}
-    assert 60 in told and told[60] == 67, "Thursday 60 is told on the next played morning, day 66"
+    told = {v: v + 1 for v, _ in found[0].visits}
+    assert 60 in told and told[60] == 61, "Thursday 60 is told on the day, so a run plays to the day after"
     assert all(t.visits and dict(t.visits) == told for t in found if t.stage != WARNING)
     warning = found[-1]
     assert warning.visits and all(v - 1 in played and day == v for v, day in warning.visits) and warning.ahead

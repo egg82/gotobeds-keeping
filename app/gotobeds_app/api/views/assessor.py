@@ -119,7 +119,7 @@ def _last(state: engine.State, world: engine.World) -> VisitView | None:
     call = engine.last_call(state, world)
     if call is None:
         return None
-    news = _news(world, call.day, state.day)
+    news = call.stage is None and _news(world, call.day, state.day)
     lines = [] if call.stage is None else _scene_lines(state, world, call.stage.scene)
     return VisitView(on=_day(state, world, call.day), stage=None if call.stage is None else call.stage.id, lines=lines,
                      news=news)

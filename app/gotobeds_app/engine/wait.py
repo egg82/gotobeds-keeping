@@ -73,7 +73,7 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     walk = walk_day(state)
     if walk is not None and arrival >= walk:
         raise Refused("past_the_walk")
-    stop = stop_day(state)
+    stop = stop_day(state, world)
     if visits.played_between(world, state.day, arrival) or (stop is not None and stop < arrival):
         raise Refused("played_day_between")
     gone = let_go.let_go_day(state, world)

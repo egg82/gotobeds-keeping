@@ -10,9 +10,10 @@ from the visit's own. A visit is known once every reading before it is chalked, 
 sealed nights are certain from the Saturday before, and a deadline check meets them as it meets any closure."""
 
 from collections import OrderedDict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from ..content import Assessor, Recipe, Stage
+from ..endings.after import frozen
 from ..state import State
 from ..world import World
 from ..standing.blank_list import written_on
@@ -156,23 +157,43 @@ def warns_of(world: World, stage: Stage | None) -> bool:
     return law is not None and stage is not None and stage.level >= law.warning_from
 
 
+def _played(world: World, day: int) -> bool:
+    return day in world.content.played_by_day
+
+
 def riders(state: State, world: World, day: int) -> tuple[str, ...]:
-    """The scenes that ride along on `day`'s morning when it is a played day: the scene of each stage his visits read
-    since the played day before, today's included, in level order, except a stage with no effect of its own
-    (`Stage.has_effect`) below the highest of them: told with it, it would come on or after the day the
-    higher does. A stage that takes something is always told. Then Wat's warning the day before a visit he warns of (its own `when` decides whether he gives it). A
-    visit on a day nobody played is told on the next played morning; nothing is stored, since which morning that is
-    follows from the calendar."""
+    """What rides along on `day`'s morning when it is a played day: Wat's warning the day before a visit at a stage he
+    warns of (its own `when` decides who warns). The visit's own scene is the afternoon's (`own_scene`)."""
+    law = world.content.assessor
+    if law is None or law.warning is None or not _could_act(state, world):
+        return ()
+    stage = next((c.stage for c in calls(state, world) if c.day == day + 1), None)
+    return (law.warning,) if warns_of(world, stage) else ()
+
+
+def own_scene(state: State, world: World, day: int) -> tuple[str, ...]:
+    """What plays on `day`'s afternoon when his visit stands at a stage, after the day's placed beats: the stage's scene,
+    opened by the content's call unless the day is played and its own beats open it (docs/decisions/marsh.md, "A stage's day is
+    played")."""
     law = world.content.assessor
     if law is None or not _could_act(state, world):
         return ()
-    acting = {c.day: c.stage for c in calls(state, world) if c.stage is not None}
-    warn = (law.warning,) if law.warning is not None and warns_of(world, acting.get(day + 1)) else ()
-    since = max((d.day for d in world.content.days.played if d.day < day and not d.quiet), default=0)
-    news = {s.id: s for d, s in sorted(acting.items()) if since < d <= day}.values()
-    top = max((s.level for s in news), default=0)
-    told = sorted((s for s in news if s.level == top or s.has_effect), key=lambda s: s.level)
-    return (*(s.scene for s in told), *warn)
+    stage = next((c.stage for c in calls(state, world) if c.day == day), None)
+    if stage is None:
+        return ()
+    return (*(() if law.call is None or _played(world, day) else (law.call,)), stage.scene)
+
+
+def own_day(state: State, world: World) -> int | None:
+    """The first day after today, up to the last played day, on which a visit reaches a stage and no played morning
+    stops the skip already, with no further working made; None when frozen or none. The skip and the wait stop there, as
+    at a beat with nothing placed."""
+    played = world.content.days.played
+    if frozen(state) or not played or played[-1].day <= state.day or not _could_act(state, world):
+        return None
+    last = replace(state, day=played[-1].day)
+    return min((c.day for c in calls(last, world) if state.day < c.day <= last.day and c.stage is not None
+                and not _played(world, c.day)), default=None)
 
 
 @dataclass(frozen=True)
