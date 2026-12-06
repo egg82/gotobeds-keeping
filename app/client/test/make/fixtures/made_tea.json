@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 19,
+  "save_id": 79,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -114,6 +114,7 @@
     "calls": null,
     "forgets": null,
     "set_aside": true,
+    "needs": [],
     "asidable": false,
     "calls_back": {
      "day": {
@@ -157,7 +158,61 @@
     "count": 1
    }
   ],
-  "recipes": [],
+  "recipes": [
+   {
+    "id": "sleep_tea",
+    "makes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1
+     }
+    ],
+    "author": "ebba",
+    "forgotten": false,
+    "hours": 1,
+    "refused": "not_in_stock",
+    "missing": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1,
+      "sources": [
+       {
+        "kind": "herb_bed",
+        "name": null,
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": []
+       },
+       {
+        "kind": "trade",
+        "name": null,
+        "who": {
+         "id": "bryony",
+         "name": "Bryony Teale",
+         "portrait": "bryony"
+        },
+        "slot": null,
+        "weekdays": []
+       }
+      ]
+     }
+    ],
+    "owed_to": [],
+    "preselected": null
+   }
+  ],
   "sourcing": [],
   "wall": [],
   "night_work": [],

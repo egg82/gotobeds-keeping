@@ -166,6 +166,15 @@ A known recipe is made at the front counter (morning or afternoon) as one commit
 player commits, its inputs come out of the shop's stock and one counter remedy goes in. A trade is paid from stock and
 brings in what it offers. A recipe is known from the day and slot the content places it.
 
+A known recipe the hours or the stock refuse stays on the mortar's sheet, its Make stood down (the recipe's `refused`:
+`not_enough_hours`, `slot_closed` or `not_in_stock`, the code `make` gives, the hours' first). When the stock falls short
+the card says what it lacks and where each comes from, "Needs comfrey · Ebba's herb bed, afternoons" (the recipe's
+`missing`: each input held too few times, with how many more and the sources its ingredient's `from` lists, the first
+of them named), and a commission owed that remedy, with none on the shelf or set aside, says the same on its wall note
+(the ledger's `needs`; design ruling on #576). The sources are the ingredients' content, never a second copy: the herb
+bed and an event come in the afternoon (their sourcing is the afternoon's), an event on the weekdays the calendar gives
+it, a trade or a forager with their villager.
+
 Mastery is felt as free time: a recipe's hours fall with the times it has been made (a list in its data, the last entry
 holding after that, never rising), and the sheet states the hours the next make costs. A make that a kept input stops
 does not count.
@@ -183,6 +192,7 @@ that is said. This keys on the ingredient's `kept` field, never on words.
 - **Rejected:** explaining why a kept thing didn't change. The first sign is meant to be noticed, not told.
 - **Rejected:** refusing a diagnosis until the remedy is in stock. It broke the guided first puzzle in the morning and
   every saved log that had already served it.
+- **Rejected:** hiding a make the stock refuses. The Mortar went dead with Fog syrup owed and nothing said why (#576).
 
 ## A promised remedy is set aside, and collected
 

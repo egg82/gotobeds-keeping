@@ -10,10 +10,11 @@ import eelAfternoon from './fixtures/eel_afternoon.json';
 import madeForShelf from './fixtures/made_for_shelf.json';
 import madeTea from './fixtures/made_tea.json';
 import teaAfternoon from './fixtures/tea_afternoon.json';
+import orderedCart from '../source/fixtures/ordered_cart.json';
 
 // Put off undiagnosed: the villager and the date, nothing owed and nothing to set aside; it can still be turned down.
 const putOff = noteOf((wilfAfterNext as CommandResult).state.ledger[0]!);
-assert.deepEqual(putOff, { visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: null, due: 'By Saturday 14 February', aside: null,
+assert.deepEqual(putOff, { visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: null, needs: [], due: 'By Saturday 14 February', aside: null,
   decline: { kind: 'decline', payload: { visit: 'bryony_gran_tired' } }, asked: null, terms: [] });
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
@@ -25,7 +26,7 @@ assert.deepEqual(noteOf((teaAfternoon as StateView).ledger[0]!).aside, null, 'no
 const shelved = (madeForShelf as CommandResult).state;
 const shelf = noteOf(shelved.ledger[0]!, shelved.day);
 assert.deepEqual(shelf, {
-  visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: 'Sleep tea owed', due: 'By Saturday 14 February',
+  visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: 'Sleep tea owed', needs: [], due: 'By Saturday 14 February',
   aside: { kind: 'set_aside', payload: { visit: 'bryony_gran_tired' } }, decline: null, asked: null, terms: [],
 });
 const actions = (ledger: StateView['ledger']): string[] => {
@@ -33,6 +34,16 @@ const actions = (ledger: StateView['ledger']): string[] => {
   return wall.all().flatMap((e) => (e.dataset['action'] === undefined ? [] : [e.dataset['action']]));
 };
 assert.deepEqual(actions(shelved.ledger), ['set_aside']);
+
+// Owed with none on the shelf and the valerian gone to the cart: the note says what the tea needs and where it comes
+// from, the first source the API lists (#576). Built from `needs`, so another ingredient or source changes the line.
+const cartEntry = (orderedCart as CommandResult).state.ledger[0]!;
+assert.deepEqual(noteOf(cartEntry).needs, ["Needs valerian · Ebba's herb bed, afternoons"]);
+const noteText = asFake(drawLedger(asDoc(new FakeDocument()), [cartEntry], () => {})).all().filter((e) => e.className === 'needs').map((e) => e.text);
+assert.deepEqual(noteText, ["Needs valerian · Ebba's herb bed, afternoons"]);
+const fromBryony = { ...cartEntry.needs[0]!, sources: cartEntry.needs[0]!.sources.filter((s) => s.kind === 'trade') };
+assert.deepEqual(noteOf({ ...cartEntry, needs: [fromBryony] }).needs, ['Needs valerian · Traded by Bryony'], 'the first source listed names the line');
+assert.deepEqual(noteOf({ ...cartEntry, needs: [] }).needs, [], 'nothing needed, nothing said');
 
 // Made for her: the note says whom it was made for and when she calls back for it, and offers nothing: her return takes it.
 const made = (madeTea as CommandResult).state;

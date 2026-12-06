@@ -9,6 +9,7 @@ from .... import engine
 from ...counter_views import accepted
 from ...day_views import DayView, day_view
 from ..items import CounterRemedyView, PersonView, person
+from ..sources import NeedView, missing_for
 from ..terms import TermView, offered_terms, taken_term
 
 
@@ -40,6 +41,10 @@ class LedgerView(BaseModel):
     `owes`, `works`, `releases` and `calls` also None, the commission is undiagnosed (servable)."""
     set_aside: bool
     """One of `owes` is set aside for it: its villager calls back for it at `calls_back`, and it no longer lapses."""
+    needs: list[NeedView]
+    """While `owes` is owed with none set aside and none on the shelf: the inputs of the recipe that makes it that the
+    shop holds too few of, each with how many more and where it comes from (what the mortar's card for it says).
+    Empty otherwise, and when the stock covers the recipe."""
     asidable: bool
     """A `set_aside` command naming `visit` would be accepted now: it is owed, none is set aside, and the shelf holds one."""
     calls_back: CallBackView | None
@@ -55,7 +60,6 @@ class LedgerView(BaseModel):
     """A `decline` command naming `visit` would be accepted now: it is not yet diagnosed or promised."""
 
 
-
 def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
     """The commission for `visit_id` due on `due`, with what `state` owes it, if anything."""
     visit = next(v for v in world.content.visits if v.id == visit_id)
@@ -68,9 +72,11 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                                        else (entry.works, entry.releases, entry.calls, entry.forgets))
     aside = entry is not None and entry.set_aside
     back = engine.calls_back(state, world, visit_id) if aside else None
+    short = owes is not None and not aside and state.held(owes.id) == 0
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(engine.day_facts(state, world, due)),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
-                      set_aside=aside, asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),
+                      set_aside=aside, needs=missing_for(state, world, owes.id) if owes is not None and short else [],
+                      asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),
                       calls_back=None if back is None else CallBackView(day=day_view(engine.day_facts(state, world, back[0])),
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],

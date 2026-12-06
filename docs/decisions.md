@@ -52,7 +52,8 @@ whose heading is not in that file.
 - [A shelf is put in order in page state; its clue is the server's](decisions/counter.md): arranging a shelf is page
   state and sends no command; the order is authored on the shelf.
 - [Making at the counter turns stock into a remedy; a kept thing doesn't change](decisions/counter.md): making a known
-  recipe is one commitment that turns stock into one counter remedy.
+  recipe is one commitment that turns stock into one counter remedy; one the stock refuses says what it lacks and where
+  that comes from.
 - [A promised remedy is set aside, and collected](decisions/counter.md): there is no Hand over button; the choice left
   is who a scarce jar is for.
 - [A line plays once per showing](decisions/counter.md): a scene's lines play once each time it comes to the counter,

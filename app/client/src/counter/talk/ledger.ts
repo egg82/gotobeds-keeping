@@ -1,13 +1,15 @@
 // The ledger on the wall: each open commission pinned as a note with the villager, what the shop owes them once their
-// diagnosis is settled, and the day it is open through. A date, never a countdown. A note the API marks `asidable` can
+// diagnosis is settled, what its make lacks and where that comes from while none is on the shelf (the mortar card's line),
+// and the day it is open through. A date, never a countdown. A note the API marks `asidable` can
 // have a remedy from the shelf set aside for it in one tap, and one it marks `declinable` turned down: neither costs
 // hours, so nothing asks first. Once one is set aside the note says whom it was made for and when they call back for it:
 // there is nothing to hand over, since their return takes it. Below them, each want the shop has: its own line, then the
 // arrival it waits on or, once that has come, the API's line on when it can be made, and, while the mortar offers its
 // make, what it takes (with the hours left when the API says they refuse it); it can be turned down the same way.
-import type { LedgerView, TermView, WantView } from '../../api';
+import type { LedgerView, RecipeView, TermView, WantView } from '../../api';
 import { el } from '../dom';
 import { costFigures, dayFactsOf, dayText, type SlotFacts } from '../facts';
+import { needsLines } from '../needs';
 import { priceEl } from '../figure';
 import type { Send } from './choices';
 import { actionButton, decision, region } from '../../actions/vocabulary';
@@ -19,6 +21,8 @@ export interface Note {
   visit: string;
   who: string;
   owes: string | null;
+  /** What the owed remedy's make lacks, a line per first source (the API's `needs`); empty while it lacks nothing. */
+  needs: string[];
   due: string;
   aside: { kind: 'set_aside'; payload: { visit: string } } | null;
   /** Turning it down, while it is not yet promised; null otherwise. */
@@ -57,6 +61,7 @@ export function noteOf(entry: LedgerView, today = 0): Note {
     visit: entry.visit,
     who: entry.villager.name,
     owes: owesText(entry, first),
+    needs: needsLines(entry.needs),
     due: entry.calls_back !== null ? `${first} calls back for it ${callBackWhen(entry.calls_back, today)}.` : `By ${dayText(entry.due)}`,
     aside: entry.asidable ? { kind: 'set_aside', payload: { visit: entry.visit } } : null,
     decline: entry.declinable ? { kind: 'decline', payload: { visit: entry.visit } } : null,
@@ -69,6 +74,7 @@ function drawNote(doc: Document, note: Note, send: Send): HTMLElement {
   const li = decision(el(doc, 'li', 'note', el(doc, 'b', 'who', note.who)));
   li.dataset['visit'] = note.visit;
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
+  li.append(...note.needs.map((line) => el(doc, 'span', 'needs', line)));
   li.append(el(doc, 'span', 'due', note.due));
   if (note.asked !== null) li.append(el(doc, 'span', 'asked', note.asked));
   const visit = note.visit;
@@ -94,7 +100,8 @@ export function wantUnder(want: WantView, today: number): string | null {
 }
 
 /** A want: the shop's own line, what `wantUnder` says, what its make takes while the mortar offers it (`offered`, the
- * recipe ids the API lists: those it accepts and those only the hours refuse) with the hours left when they refuse it,
+ * recipe ids the API lists with nothing missing: those it accepts and those only the hours refuse) with the hours left
+ * when they refuse it,
  * and turning it down. It is never owed, so it has no due day. */
 function drawWant(doc: Document, want: WantView, send: Send, today: number, slot: SlotFacts | null, offered: string[]): HTMLElement {
   const li = decision(el(doc, 'li', 'note want', el(doc, 'b', 'who', want.line.spans.map((s) => s.text).join(''))));
@@ -104,6 +111,12 @@ function drawWant(doc: Document, want: WantView, send: Send, today: number, slot
   if (offered.includes(want.recipe)) li.append(priceEl(doc, costFigures(want.make_hours, want.make_refused, slot), 'cost'));
   li.append(actionButton(doc, 'note_decline', { name: want.decline, visit: want.scene }, 'obj hand quiet', (b) => send('decline', { visit: want.scene }, b)));
   return li;
+}
+
+/** The recipes a want's note may price: those the mortar lists with nothing missing (made now, or refused for the hours
+ * alone). A make the stock refuses is the mortar's to explain, not the want's. */
+export function offeredMakes(recipes: RecipeView[]): string[] {
+  return recipes.filter((r) => r.missing.length === 0).map((r) => r.id);
 }
 
 /** `today`: the day number the wall is read on; `slot`, the slot now, for the hours left beside a want's make; `offered`,

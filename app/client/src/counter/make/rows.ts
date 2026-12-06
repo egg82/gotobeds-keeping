@@ -1,7 +1,9 @@
 // What the mortar sheet says of each recipe the API lists: what it makes, what it uses, its hours (and the hours left when
-// the API says they refuse it), and the command that makes it. The page lists what it is given and works nothing out.
+// the API says they refuse it), what the stock lacks and where it comes from, and the command that makes it. The page
+// lists what it is given and works nothing out.
 import type { RecipeView, StockView } from '../../api';
-import { costFigures, type HoursRefusal, type SlotFacts } from '../facts';
+import { costFigures, type MakeRefusal, type SlotFacts } from '../facts';
+import { needsLines, namesText } from '../needs';
 import type { Figure } from '../figure';
 
 export interface Use {
@@ -16,8 +18,12 @@ export interface Row {
   uses: Use[];
   /** "Takes 2 h", then "1 h left" when the hours refuse it. */
   cost: Figure[];
-  /** Why the hours refuse the make now (the API's `refused`): the card's Make stands down. Null when it can be made. */
-  refused: HoursRefusal | null;
+  /** Why the hours or the stock refuse the make now (the API's `refused`): the card's Make stands down. Null when it can be made. */
+  refused: MakeRefusal | null;
+  /** What the stock lacks, a line per first source (the API's `missing`): "Needs comfrey · Ebba's herb bed, afternoons". */
+  needs: string[];
+  /** The ingredients the stock lacks, for the stood-down Make's name ("angelica and comfrey"); empty when it lacks none. */
+  short: string;
   hours: number;
   /** Whose hand the recipe is in: Ebba's slanted violet, or the shopkeeper's own upright ink. */
   author: 'ebba' | 'you';
@@ -45,8 +51,10 @@ export function rowOf(recipe: RecipeView, slot: SlotFacts | null = null): Row {
       icon: input.ingredient.icon,
       text: input.count === 1 ? input.ingredient.name : `${input.ingredient.name} ×${input.count}`,
     })),
-    cost: costFigures(recipe.hours, recipe.refused, slot),
+    cost: costFigures(recipe.hours, recipe.refused === 'not_in_stock' ? null : recipe.refused, slot),
     refused: recipe.refused,
+    needs: needsLines(recipe.missing),
+    short: namesText(recipe.missing),
     hours: recipe.hours,
     author: recipe.author,
     forgotten: recipe.forgotten,

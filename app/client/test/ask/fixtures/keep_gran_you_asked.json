@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 39,
+  "save_id": 99,
   "commands": 61,
   "day": 22,
   "month": 2,
@@ -131,6 +131,7 @@
     "calls": null,
     "forgets": null,
     "set_aside": false,
+    "needs": [],
     "asidable": false,
     "calls_back": null,
     "terms": [],
@@ -183,6 +184,135 @@
     "forgotten": false,
     "hours": 2,
     "refused": null,
+    "missing": [],
+    "owed_to": [],
+    "preselected": null
+   },
+   {
+    "id": "salt_eel",
+    "makes": {
+     "id": "salted_eel",
+     "name": "Salted eel"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "cold_eel",
+       "name": "Eel",
+       "icon": "fish"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "salt",
+       "name": "Salt",
+       "icon": "salt"
+      },
+      "count": 1
+     }
+    ],
+    "author": "ebba",
+    "forgotten": false,
+    "hours": 2,
+    "refused": "not_in_stock",
+    "missing": [
+     {
+      "ingredient": {
+       "id": "cold_eel",
+       "name": "Eel",
+       "icon": "fish"
+      },
+      "count": 1,
+      "sources": [
+       {
+        "kind": "trade",
+        "name": null,
+        "who": {
+         "id": "wilf",
+         "name": "Wilf Saberton",
+         "portrait": "wilf"
+        },
+        "slot": null,
+        "weekdays": []
+       }
+      ]
+     }
+    ],
+    "owed_to": [],
+    "preselected": null
+   },
+   {
+    "id": "chestnut_bottle",
+    "makes": {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "horse_chestnut",
+       "name": "Horse chestnuts",
+       "icon": "chestnut"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "spirits",
+       "name": "Spirits",
+       "icon": "spirits"
+      },
+      "count": 1
+     }
+    ],
+    "author": "ebba",
+    "forgotten": false,
+    "hours": 2,
+    "refused": "not_in_stock",
+    "missing": [
+     {
+      "ingredient": {
+       "id": "horse_chestnut",
+       "name": "Horse chestnuts",
+       "icon": "chestnut"
+      },
+      "count": 1,
+      "sources": [
+       {
+        "kind": "trade",
+        "name": null,
+        "who": {
+         "id": "wat",
+         "name": "Wat Fenner",
+         "portrait": "wat"
+        },
+        "slot": null,
+        "weekdays": []
+       }
+      ]
+     },
+     {
+      "ingredient": {
+       "id": "spirits",
+       "name": "Spirits",
+       "icon": "spirits"
+      },
+      "count": 1,
+      "sources": [
+       {
+        "kind": "event",
+        "name": "The carter",
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": [
+         "tuesday",
+         "friday"
+        ]
+       }
+      ]
+     }
+    ],
     "owed_to": [],
     "preselected": null
    }
