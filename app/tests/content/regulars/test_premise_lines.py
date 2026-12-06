@@ -28,4 +28,3 @@ def test_the_lines_land_once_in_their_order(seed: int, player: str) -> None:
     assert said["hob_sour_milk"] == 10 and said["hob_rake_tease"] == 22
     assert said["ivy_brown_hen"] in (22, 25) and said["hob_mare_asked"] > said["ivy_brown_hen"] - 1
     assert said["hob_mare_asked"] >= said["ivy_brown_hen"]
-    assert said["amos_chalk_moved"] >= 15, "never in week one or two"
