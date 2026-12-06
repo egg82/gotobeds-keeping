@@ -261,11 +261,23 @@ gets none (the ninth morning and the figure past the third post: no closing in 9
 the cold going out of your hand: that line ends the days skipped after the walk, said by the same End, and the ruling
 on #595 keeps a line from being said twice in one slot.
 
+A scene or visit may be marked `heavy: true` (an explicit field, never read off its words; the loader checks it is a
+bool): the walk, Agnes's arrival, Hob asking after Moss and Bryony asking to keep Gran. A heavy beat's own slot closes on
+its `aftermath` if it names one, else on a line from the warm set (`warm` in the same file, a bag of its own); the
+next done slot of the same day closes on a warm line too, and a later day goes back to the bags. A warm line fills an
+`aftermath`, never replaces it: the beat's own line still comes first, and the warm line follows in the slot after. A
+vignette may also be said once (`once` in the same file: the first closing from its `from_day`, in its `slot` if it
+names one, counted in `State.draws` as `idle.once.<id>`), and a bag vignette with a `from_day` is out of the pool until
+that day, the days that hold one back drawing from streams of their own so the bag still comes round whole. Priority at a
+closing: aftermath, warm, once, bag.
+
 A skipped draw lowers the vignette streams' counts in `State.draws` from that slot on. Under the rules a log was played
 under, nothing changes; across this change a save carries its counts in its checkpoint, so only a whole-log replay of
 a log that had already played one of these beats would say different vignettes after it, and a vignette changes
 nothing else.
 
+- **Rejected:** a heavy beat's warm line replacing its `aftermath`, which names the beat's own trace: the warm lines are
+  for the slot after, and for a heavy beat with no trace line of its own.
 - **Rejected:** drawing as usual and showing the aftermath in the vignette's place. It keeps the counts, but a skipped
   off vignette breaks the bag's one-in-`off_one_in` spacing over what is actually said.
 

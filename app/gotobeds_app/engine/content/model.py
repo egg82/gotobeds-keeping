@@ -203,6 +203,8 @@ class Visit:
     visits only."""
     aftermath: str | None = None
     """As `Scene.aftermath`: the line a slot which played the visit closes on, in place of a vignette."""
+    heavy: bool = False
+    """As `Scene.heavy`."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
