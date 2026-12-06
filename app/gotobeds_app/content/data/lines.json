@@ -302,7 +302,7 @@
   {"id": "abner_takes_sleep_tea", "speaker": "abner", "mood": "glad", "source": "draft", "text": "Thank you. I'll put it in her cup tonight. Tell me what I owe, and don't go easy on me."},
   {"id": "abner_takes_tonic", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "For me? I sleep like a stone, I told you. But I'll take it if you think I should, and I'm sorry to have taken up your time."},
   {"id": "abner_promised_release", "speaker": "abner", "mood": "worried", "source": "draft", "text": "Ebba never told me any of it could be let go. If it means she sleeps, then do it. I'm not due in Coldhythe till Sunday."},
-  {"id": "maud_sleeps", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The cord closes up where the lead token was. Down the lane, the candle in the Thews' window goes out, and you sleep until noon."},
+  {"id": "maud_sleeps", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The cord closes up where the doorstep stone was. Down the lane, the candle in the Thews' window goes out, and you sleep until noon."},
   {"id": "wilf_pail_quiet", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wilf comes up the step with his pail and sets it down without a word, which isn't like him."},
   {"id": "wilf_eels_died", "speaker": "wilf", "mood": "worried", "source": "bible", "text": "The eels from my trap behind Abner Thew's have died. Every one of them was floating when I went out this morning."},
   {"id": "wilf_sorry_eels", "speaker": "wilf", "mood": "sheepish", "source": "bible", "text": "I'm sorry. I'd got used to them looking at me, and now they're just dead eels, the same as anyone's."},
