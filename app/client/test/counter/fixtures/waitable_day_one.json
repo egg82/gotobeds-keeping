@@ -50,6 +50,13 @@
    "refused": "played_day_between"
   },
   {
+   "id": "christmas",
+   "name": "Christmas",
+   "kind": "feast",
+   "arrives": null,
+   "refused": "played_day_between"
+  },
+  {
    "id": "carter",
    "name": "The carter",
    "kind": "event",
