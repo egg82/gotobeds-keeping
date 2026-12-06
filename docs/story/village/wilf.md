@@ -53,11 +53,15 @@ Leech bites bleed for hours, which suits a boy who wants the bleeding to be impr
 
 ### Bottle for the step
 
-Susan's, after the snow, days 17-24. Proposed, like every folk form, until the everyday bottle slice decides (`docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter"). **[show]**
+Day 10, the afternoon: Susan's, sent through Wilf. The guided first bottle. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
-- **Why:** he went through the ice at the mere edge (the ice night, above). Susan wants a bottle under the cottage step. Proposed as the first bottle the player makes, and the guided one; the everyday bottle slice decides.
+- **Why:** Ebba always made up the Sabertons' step bottle, and the old one has cracked.
+- **The lines:**
+  - `wilf_bottle_mum`: "Mum says can you make up a charm for our step, against ill luck. Ebba always did ours, and the old bottle's cracked."
+  - `wilf_bottle_wee`: "That's my own wee in the jar. Mum made me. Bet you a penny nobody's ever brought you a jar of wee before."
+  - `wilf_bottle_where`: "It goes under our step at home, Mum says, and not down by the staithe. Nothing of ours goes off the staithe."
+  - `wilf_charm_made`: "Mum says she doesn't know if the bottles do anything. She just sleeps better with one under the step. I'm to bury it tonight."
 - **What goes in:** Wilf's own water, then honey.
-- Wilf: "My own water! Mum says it's to go under the step. Not by the water. Nothing of ours goes in the water."
 
 ### Ties
 
@@ -71,7 +75,8 @@ Susan's, after the snow, days 17-24. Proposed, like every folk form, until the e
 ### His year
 
 1. Days 1-2 (2-3 Feb), shipped: the cold eels on the step, the slip about the Neighbour, the dare with the drops.
-2. Days 17-24 (18-25 Feb), the snow. He takes his father's skates out at night, goes through the ice at the shallow edge to the knee, and comes in with a sprained ankle that "happened on the landing stage". Susan's bottle follows. **[show]**
+   Day 10 (Wed 11 Feb): he brings Susan's jar for the step bottle ("Bottle for the step", above). **[show]**
+2. Days 17-24 (18-25 Feb), the snow. He takes his father's skates out at night, goes through the ice at the shallow edge to the knee, and comes in with a sprained ankle that "happened on the landing stage". **[show]**
 3. Day 40 (Fri 13 Mar), shipped: the eels die (after the first release) or are still going.
 4. Day 75 (Fri 17 Apr), shipped: Agnes walks up past his door; around day 80 he asks to forget it.
 5. Green: chickenpox, after Agnes. Midsummer Eve: jumps the bonfire. **[show]**

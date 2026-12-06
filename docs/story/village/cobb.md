@@ -31,12 +31,15 @@ Part of the village bible; the index is `docs/story.md`.
 
 ### Bottle for the step
 
-July, days 160-200. Proposed, like every folk form, until the everyday bottle slice decides (`docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter"). **[show]**
+Day 176, the afternoon. It combines what came before. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
-- **Why:** a bottle for Mrs Cobb's doorstep in the low town, "against the damp coming in". He pays in full, in kind, and writes it in the ledger himself.
-- **How the water gets here:** Cobb brings Mrs Cobb's water himself, in a stoppered phial, on his Thursday.
-- **What goes in:** her water; a thread from her shawl, which narrows the call to her door and her linnet; a pin from her own sewing box, bent, which turns the linnet back; honey. Salt is a decoy.
-- Cobb: "The law has nothing to say about pins. I looked."
+- **Why:** a bottle for Mrs Cobb's doorstep in the low town, against the damp coming in. He pays in full, in kind, and writes it in the ledger himself.
+- **The lines:**
+  - `cobb_bottle_not_county`: "Before anything else, this is a private matter, not the county's. I should like that understood."
+  - `cobb_bottle_wife`: "Mrs Cobb would like a bottle for her doorstep in the low town, against the damp coming in. I carried her water down myself, in that phial. I would not trust it to the carter."
+  - `cobb_bottle_pins`: "She has sent a thread from her shawl, and a pin from her sewing box. The law has nothing to say about pins. I looked."
+  - `cobb_charm_made`: "Thank you. Mrs Cobb will put it under her step tonight. If the damp stays out, I'm not obliged to know why."
+- **What goes in:** her water; the thread from her shawl, which narrows the call to her door and her linnet; the pin from her sewing box, bent, which turns the linnet back; honey. Salt is a decoy.
 - This plants Mrs Cobb months before the back door. A player who made this bottle knows whose door it was when he comes round by the yard.
 
 ### Ties
@@ -49,7 +52,7 @@ July, days 160-200. Proposed, like every folk form, until the everyday bottle sl
 
 1. Every Thursday morning. The stage set by the chalk (bible).
 2. Day 81 (Thu 23 Apr), St George's day: the Saltcote count, by trap on the Saltcote road, back the same evening. **[show]**
-3. July: Mrs Cobb's bottle. **[show]**
+3. Day 176 (Mon 27 Jul): Mrs Cobb's bottle. **[show]**
 4. Michaelmas: the commissioners' business is not his, and he says so. **[show]**
 5. Late game, shipped and conditional: the back door.
 

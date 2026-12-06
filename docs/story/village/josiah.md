@@ -42,11 +42,16 @@ Part of the village bible; the index is `docs/story.md`.
 
 ### Bottle for the step
 
-May or June, on a carter day. Proposed, like every folk form, until the everyday bottle slice decides (`docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter"). **[show]**
+Day 89, the May fair, a Friday cart. It teaches the trap: a chestnut that catches the horse. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
 - **Why:** a bottle under the Coldhythe stable step, so the road's ill luck stays off the gelding until Martinmas, when he decides about the round. The ask is against the road's luck, never to keep the horse.
-- **What goes in:** his own water, which draws the road's ill luck and the gelding with it; bent pins to turn the horse back; honey. Decoys: salt, and a horse chestnut that narrows the call to the gelding and so catches him, which is the trap.
-- **Payoff:** at Martinmas he keeps the round another year. "Man with the tilt waggon can wait. The old boy's got a winter in him. Don't ask me if it was your bottle."
+- **The lines:**
+  - `josiah_bottle_road`: "That road's shaken me about like a sack of turnips all spring, friend, and the old horse feels every rut of it."
+  - `josiah_bottle_step`: "I'd like a bottle under the stable step at Coldhythe, against the road's ill luck. If he holds up till Martinmas, I'll do the round another year."
+  - `josiah_bottle_chestnut`: "My sister says to put a horse chestnut in, for the horse. You'll know better than she does, I expect."
+  - `josiah_charm_made`: "Under the stable step, then. If he's still pulling at Martinmas, I won't know whether to thank you or the oats."
+- **What goes in:** his own water, which draws the road's ill luck and the gelding with it; bent pins to turn the horse back; honey. Decoys: salt, and the horse chestnut, which narrows the call to the gelding and so catches him.
+- **Later payoff** (proposed, not in #618): at Martinmas he keeps the round another year. "Man with the tilt waggon can wait. The old boy's got a winter in him. Don't ask me if it was your bottle."
 
 ### Ties
 
@@ -61,7 +66,7 @@ May or June, on a carter day. Proposed, like every folk form, until the everyday
 1. Day 2 (Tue 3 Feb), shipped `josiah_cart`: salt; Mother Sedge's door; and, as the tail of that visit, the asking line (news 1). **[show]**
 2. Day 30 (Tue 3 Mar), shipped: the fog cough. On the common route the fog syrup is the first recipe you hand over in your own hand, so the first label with your name on it names Josiah. **[show]**
 3. Early March (rain 3-7 Mar): the river comes up at the bridge. Talk only; the cart always comes. **[show]**
-4. May or June: the stable bottle. **[show]**
+4. Day 89 (Fri 1 May), the May fair: the stable bottle. **[show]**
 5. Day 261 (Tue 20 Oct), shipped: the shawl.
 6. Day 284, the day after Martinmas: decides whether to sell the round. He keeps it another year. **[show]**
 

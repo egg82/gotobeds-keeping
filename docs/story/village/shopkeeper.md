@@ -76,7 +76,7 @@ At the Michaelmas vestry (day 240) Amos read Hob's name off the drainage commiss
   - "That winter you had the fever. She kept you. That's why the chalk sat where it sat."
   - Then the same two lines about the street.
 - **The player found the 58s** (`ebba_mark_stuck` learned), added to either: narration opens on the column in the back of the ledger, Ebba's 58s copied out one Saturday to a line. Then he takes the loose leaf from his coat and puts it by the scales.
-  - "That's mine. A mark for every Saturday it stuck. The longest run is that winter: 17 Saturdays. I've not had so many in a row since the Saltcote winter."
+  - "That's mine. A mark for every Saturday it stuck. That winter it stuck 17 Saturdays running. I've not had a run like it since the Saltcote winter."
   - 17 is also the length of Ebba's column behind the jars. He says nothing about her column; the player lines the two up.
 - He leaves without being answered, and the shopkeeper says nothing. Narration: "When he has gone across to the church, you turn Ebba's chair to face the wall." "We agreed you weren't to be told" belongs here, never in the pear scene, and no line before day 261 gives the agreement away.
 

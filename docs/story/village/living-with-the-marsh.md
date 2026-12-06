@@ -49,19 +49,19 @@ Mardle does what any English village of the time did against ill luck and sickne
 
 - **Never asking.** The work is going to someone who can do it and saying outright what you want kept. A folk form is done by anyone, at home or at the counter, *against* a harm: ill luck at the door, overlooking, the damp, fever air, a frightened child, a hard death. Nobody uses one to keep a person or a thing, and no request at the counter puts "keep" beside a person, animal or thing the asker loves. A request that did would be an asking, whatever its shape.
 - **Never the fen.** Nothing from the fen goes into any of them: no fen, mere, ditch or landing-stage water, no sundew, no eel, nothing cut past the second post, nothing kept. The herb bed and the dry street supply everything. Bottles go under steps and hearths on the rise, never at the waterline, which is where the calling-back bottle is sealed (shipped `wat_way_half`). Place tells the two kinds of bottle apart.
-- **Never confirmed.** Nobody learns whether it worked; the thaw, the weather or the body explains the outcome as well. A villager's report leaves it open: "Butter came Tuesday. The bottle or the thaw, you tell me." No form costs the maker years, sleep or memory, and none moves the chalk. If one did, it would be free magic. Ebba's note for the page (proposed): "Pins bent, there own water, cork it hard. Does nothing. They sleep sound after, so it does somthing."
+- **Never confirmed.** Nobody learns whether it worked; the thaw, the weather or the body explains the outcome as well. A villager's line leaves it open: "If the butter comes, I won't say it was the bottle. I won't say it wasn't, either." (`hob_charm_made`, in #618, not yet shipped) No form costs the maker years, sleep or memory, and none moves the chalk. If one did, it would be free magic. Ebba's note for the page (proposed): "Pins bent, there own water, cork it hard. Does nothing. They sleep sound after, so it does somthing."
 - **Never named as the old work.** Nobody calls any of it witchcraft; "witch" is a word the village keeps for Mother Sedge, and behind its hand for Ebba. A witch bottle is "a bottle for the step". "The Neighbour" never comes into it.
 
-**A bottle for the step** [show]. A stoneware bottle holding the household's own water, bent pins, a hair or a thread or a shaving off the door, and often honey; corked hard and buried under the doorstep or the hearth. It is against ill luck coming in at that door, and against being overlooked. The requests, in teaching order; each one's reason, contents and payoff are in the asker's file:
+**A bottle for the step** [show]. A stoneware bottle holding the household's own water, bent pins, a hair or a thread or a shaving off the door, and often honey; corked hard and buried under the doorstep or the hearth. It is against ill luck coming in at that door, and against being overlooked. The requests, in teaching order, are #618's (head `0ac6176f`): proposed, not yet shipped. Each one's lines, contents and payoff are quoted in the asker's file:
 
 | Asker | When | What it teaches | Where |
 | --- | --- | --- | --- |
-| Susan, through Wilf | after the snow, days 17-24 | the call, then honey; proposed as the guided first bottle | `docs/story/village/wilf.md`, "Bottle for the step" |
-| Hob | the thaw frosts, around days 20-35 | pins | `docs/story/village/hob.md`, "Bottle for the step" |
-| Tom | before Lady Day, days 40-50 | a shaving to narrow it | `docs/story/village/tom.md`, "Bottle for the step" |
-| Josiah | May or June, on a carter day | a trap among the choices | `docs/story/village/josiah.md`, "Bottle for the step" |
-| Cobb | July, days 160-200 | combined | `docs/story/village/cobb.md`, "Bottle for the step" |
-| Ivy | September or October, days 220-250 | combined | `docs/story/village/ivy.md`, "Bottle for the step" |
+| Susan, through Wilf | day 10 | the call, then honey; the guided first bottle | `docs/story/village/wilf.md`, "Bottle for the step" |
+| Hob | day 30, in the frosts | pins | `docs/story/village/hob.md`, "Bottle for the step" |
+| Tom | day 46, before Lady Day | a shaving to narrow it | `docs/story/village/tom.md`, "Bottle for the step" |
+| Josiah | day 89, the May fair | a trap among the choices | `docs/story/village/josiah.md`, "Bottle for the step" |
+| Cobb | day 176 | combined | `docs/story/village/cobb.md`, "Bottle for the step" |
+| Ivy | day 215 | combined | `docs/story/village/ivy.md`, "Bottle for the step" |
 
 Who won't: Nan will have no bottle under her own step [under: a bottle turns things back from a door, and hers is on the latch for Agnes]. Bryony won't give a hair for Tom's. The shop's own step never has one, since on screen it would read as the reason Ebba can't come in.
 

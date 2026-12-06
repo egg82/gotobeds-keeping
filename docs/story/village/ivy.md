@@ -53,16 +53,21 @@ Part of the village bible; the index is `docs/story.md`.
 2. The snow week (days 17-24): the brown hen lays her first egg, in the snow, before any hen on the street. At the Bells, Lettice says the hen must have asked, and everyone laughs. Ivy reports it at her next visit and says nothing after it. The tease's first hearing, and it falls flat on the one person it is true of.
 3. Thaw: all the hens lay hard. Easter: she dyes eggs in onion skins for the Bells' children.
 4. Green: the brown hen goes broody and sits a clutch. Chicks in May.
-5. Harvest: the hens moult and go off lay; she fears they've been overlooked, and asks for a bottle (below).
+5. Harvest: the hens moult and go off lay; she fears they've been overlooked, and on day 215 asks for a bottle (below).
 6. Martinmas, in grey: they're laying again.
 
 ### Bottle for the step
 
-September or October, days 220-250. Proposed, like every folk form, until the everyday bottle slice decides (`docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter"). **[show]**
+Day 215, the afternoon, when the hens moult and go off lay. It combines what came before. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
-- **Why:** the hens have gone off lay, feathers all over the run, and she fears someone has overlooked them; she sells eggs to half the street. They are moulting and will lay again by Martinmas.
-- **What goes in:** her own water; a thread pulled from her black, which narrows the call to her hen-house; bent pins to turn back the hens themselves; honey. Salt is a decoy.
-- **Payoff,** at Martinmas, in grey: "They're laying again. I don't care which of us did it."
+- **Why:** she fears someone has overlooked the hens; she sells eggs to half the street. They are moulting and will lay again by Martinmas.
+- **The lines:**
+  - `ivy_bottle_laying`: "My hens have stopped laying. Every one of them stopped at once. I sell eggs to half the street, and now I've none to sell."
+  - `ivy_bottle_overlooked`: "I'm afraid someone has overlooked them. I mean someone has wished them ill. There are feathers all over the run, like a pillow burst."
+  - `ivy_bottle_thread`: "I'd like a bottle for the hen-house step, against the ill wish. I've pulled a thread from my black, and I'd like pins in, so the hens themselves come to no harm."
+  - `ivy_charm_made`: "Thank you. If they lay again, I won't mind whether it was this or the weather. I'm sorry, that sounds ungrateful."
+- **What goes in:** her own water; the thread from her black, which narrows the call to her hen-house; bent pins to turn back the hens themselves; honey. Salt is a decoy.
+- **Later payoff** (proposed, not in #618), at Martinmas, in grey: "They're laying again. I don't care which of us did it."
 
 ### Ties
 

@@ -38,12 +38,15 @@ Part of the village bible; the index is `docs/story.md`.
 
 ### Bottle for the step
 
-On Nan's orders, before Lady Day, days 40-50. Proposed, like every folk form, until the everyday bottle slice decides (`docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter"). **[show]**
+Day 46, the afternoon, before Lady Day, for the new door of the staithe cottage. It teaches the shaving that narrows it. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
-- **Why:** the new door of the staithe cottage. Nan says a new door wants one.
+- **The lines:**
+  - `tom_bottle_mother`: "My mother says a new door wants a bottle under its step before Lady Day."
+  - `tom_bottle_cottage`: "It's the staithe cottage. It'll be mine and Bryony's from Lady Day. I've brought my own water, and a shaving off the new door."
+  - `tom_bottle_hair`: "Bryony wouldn't give me a hair for it. She'll have nothing of hers in a bottle. So it's only my water in it."
+  - `tom_charm_made`: "I'll bury it under the step tonight. I don't know if it does anything."
 - **What goes in:** his own water, which draws the ill luck at his door and at next door's; a shaving off the new door narrows it to his; honey.
-- **The refusals,** in his words: "Nan says we're to have one under the new door. She says she'll have nothing under hers." And: "Just mine, then. Bryony'd have nothing of hers in a bottle."
-- **Payoff:** at Michaelmas the bottle comes back to the shop unopened. "I've let the cottage go. I won't leave this under a door that isn't mine." It sits on the shelf from then on. **[show]**
+- **Later payoff** (proposed, not in #618), on the routes where Bryony calls the wedding off: at Michaelmas the bottle comes back to the shop unopened. "I've let the cottage go. I won't leave this under a door that isn't mine." It sits on the shelf from then on. On the married routes it stays under the staithe cottage's door. **[show]**
 
 ### Ties
 
@@ -52,10 +55,16 @@ On Nan's orders, before Lady Day, days 40-50. Proposed, like every folk form, un
 ### His year
 
 1. Day 4 (Thu 5 Feb), shipped: Bryony asks for a cough for him; he hasn't one.
-2. Days 40-50: the cottage bottle. **[show]**
+2. Day 46: the cottage bottle. **[show]**
+
+Items 3 to 5 are the routes where Bryony calls the wedding off (`bryony_called_it_off` or `bryony_called_it_off_late`).
+
 3. Around Lady Day (day 52): the wedding is off. He has already paid the quarter on the staithe cottage. **[show]**
-4. Day 176 (Mon 27 Jul), shipped: asks to forget her.
+4. Day 176 (Mon 27 Jul), shipped: asks to forget her. `tom_forget` comes only when Bryony's entry on Ebba's list is the one learned from her calling it off (a `when` on her fate: `list_bryony_tom` or `list_bryony_tom_late`) and Lettice's forgetting has been worked (`lettice_forget` is `brother_burnt`).
 5. September: the horkey. Michaelmas (day 240): gives up the staithe cottage, having paid for it empty all summer, and brings the bottle back. **[show]**
+
+On the married routes, he and Bryony live in the staithe cottage from Lady Day, and the bottle stays under its door.
+
 6. December: first reed of the new season to Abner. **[show]**
 
 ### News he'd carry
@@ -72,7 +81,7 @@ On Nan's orders, before Lady Day, days 40-50. Proposed, like every folk form, un
 
 **Harvest**
 7. *feast.* "I was at the horkey. They made me sing. Nobody threw anything." **[show]**
-8. *thread.* Michaelmas: "I've given Lettice the key back. I'd paid her to Michaelmas anyway." **[show]**
+8. *thread.* Michaelmas, on the called-off routes: "I've given Lettice the key back. I'd paid her to Michaelmas anyway." **[show]**
 
 **Winter (second)**
 9. *ordinary.* "First reed of the year to Abner. He says it's the best I've cut." **[show]**

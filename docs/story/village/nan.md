@@ -38,11 +38,10 @@ When the shop's cup goes round, Nan says it's stewed and drinks it. **[show]**
 ### Want and secret
 
 - Want: to see Bryony married (bible). **[show]**
-- Secret: her door has stood on the latch every night for forty years. This is what holding on looks like day to day. **[under]** The latch reaches the screen without a reason, four times:
+- Secret: her door has stood on the latch every night for forty years. This is what holding on looks like day to day. **[under]** The latch reaches the screen without a reason, three times:
   1. Bryony, February news: "Gran won't have the door bolted. Not in this frost, not ever."
-  2. Tom, ordering the cottage bottle: "Nan says we're to have one under the new door. She says she'll have nothing under hers."
-  3. A winter night vignette: "Up the street, Nan Teale's door stands an inch open on its latch, frost or no."
-  4. `agnes_walks_home` (proposed new line on that channel): "She goes up the street to Nan Teale's door, lifts the latch, and goes in." That night Bryony bolts the empty cottage for the first time (`docs/story/village/agnes.md`, "Life").
+  2. A winter night vignette: "Up the street, Nan Teale's door stands an inch open on its latch, frost or no."
+  3. `agnes_walks_home` (proposed new line on that channel): "She goes up the street to Nan Teale's door, lifts the latch, and goes in." That night Bryony bolts the empty cottage for the first time (`docs/story/village/agnes.md`, "Life").
 
 ### Ties
 

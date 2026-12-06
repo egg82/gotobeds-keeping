@@ -55,11 +55,16 @@ Cowpox is real: milkers caught it from cows' teats, and country people knew it k
 
 ### Bottle for the step
 
-Thaw frost, around days 20-35. Proposed, like every folk form, until the everyday bottle slice decides (`docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter"). **[show]**
+Day 30, the afternoon, in the thaw frosts. It teaches the bent pins. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
-- **Why:** the butter won't come. "My mother had one under the dairy step. It's rusted through." The real cause is cream too cold in the frost; Ebba's label can say so: "Warm the cream, not the bottle."
+- **Why:** the butter won't come. The real cause is cream too cold in the frost, and Ebba's label says so (`hob_charm_label`): "Warm the cream, not the bottle."
+- **The lines:**
+  - `hob_bottle_butter`: "Butter won't come. I've churned till my arm's dead, and it sits there thin as whey."
+  - `hob_bottle_mother`: "My mother had a bottle under the dairy step. It's rusted through. I'd like another, against whatever's got into the churn."
+  - `hob_bottle_cat`: "That's my own water in the jug. And put pins in. The cat sleeps on that step, and I won't have her drawn into it."
+  - `hob_charm_made`: "If the butter comes, I won't say it was the bottle. I won't say it wasn't, either."
 - **What goes in:** his own water, which draws the ill luck and the dairy cat with it; bent pins turn the cat back; honey.
-- **Payoff:** "Butter came Tuesday. The bottle or the thaw, I won't say." If the sweet churn has played: "I had a bottle off you for butter that wouldn't come. There's no bottle for milk that won't turn."
+- **Later payoff** (proposed, not in #618): "Butter came Tuesday. The bottle or the thaw, I won't say." If the sweet churn has played: "I had a bottle off you for butter that wouldn't come. There's no bottle for milk that won't turn."
 
 ### Ties
 
@@ -77,7 +82,7 @@ Thaw frost, around days 20-35. Proposed, like every folk form, until the everyda
 
 1. Day 1-2 (Mon 2 - Tue 3 Feb). He buys the red heifer, in calf, at Coldhythe's Candlemas market and walks her down behind Josiah's Tuesday cart. In the thaw she learns to lift the paddock gate with her nose and turns up in Wat's yard, and Moss fetches her back. **[show]** Sets up July.
 2. Around day 10-15. His churn sours on time and he's pleased; then the churn left standing stays sweet (shipped, day 15). **[show]**
-3. Frost, days 20-35: the butter won't come; the bottle. **[show]**
+3. Day 30 (Tue 3 Mar), in the frosts: the butter won't come; the bottle. **[show]**
 4. April: the heifer gets into the churchyard and eats Amos's primroses. **[show]**
 5. May: Bryony's mint comes up in his churn trough. Mid-May (around day 100-110): the red heifer calves a heifer calf, and the cowpox follows. **[show]**
 6. Early June (around day 125-135). The commissioners' surveyor on the drove with chains and stakes. Hob puts his mark on the occupiers' list. **[under]** Late June: haysel.
