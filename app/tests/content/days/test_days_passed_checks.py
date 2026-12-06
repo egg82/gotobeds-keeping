@@ -28,12 +28,16 @@ def test_the_shipped_fragments_are_sound() -> None:
 
 
 def test_each_fault_is_found() -> None:
-    assert problems(one="no_such_line") == [("days_passed.one", "unknown_id")]
-    assert problems(many="walk_hand") == []  # a shop line of another scene is still a shop line
-    assert problems(many="josiah_salt_in") == [("days_passed.many", "not_shop")]
+    counts = dict(PASSED.counts)
+    assert problems(counts={**counts, "day": "no_such_line"}) == [("days_passed.counts.day", "unknown_id")]
+    assert problems(counts={**counts, "days": "walk_hand"}) == []  # a shop line of another scene is still a shop line
+    assert problems(counts={**counts, "days": "josiah_salt_in"}) == [("days_passed.counts.days", "not_shop")]
+    assert problems(counts={k: v for k, v in counts.items() if k != "month"}) == [("days_passed.counts", "wrong_cases")]
     assert problems(feasts={k: v for k, v in PASSED.feasts.items() if k != "only"}) == [("days_passed.feasts", "wrong_cases")]
     carter = replace(PASSED.events[0], event="no_such_event", met="nobody")
     assert problems(events=(carter, *PASSED.events[1:])) == [("days_passed.events[0].event", "unknown_id"),
                                                              ("days_passed.events[0].met", "unknown_id")]
     chalk = replace(PASSED.events[1], lines=dict(PASSED.events[0].lines))
     assert problems(events=(PASSED.events[0], chalk, *PASSED.events[2:])) == [("days_passed.events[1].lines", "wrong_cases")]
+    stray = replace(PASSED.events[0], long=("still",))  # the carter has no chalk case
+    assert problems(events=(stray, *PASSED.events[1:])) == [("days_passed.events[0].long", "wrong_cases")]
