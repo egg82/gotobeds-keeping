@@ -56,6 +56,8 @@ BY_HAND: dict[str, str] = {
     "threading/fixtures/readings.json": "generated from the rules; tests/minigames/ring/test_client_readings.py holds it to them",
     "unthreading/fixtures/readings.json": "generated from the rules; tests/minigames/unthread/test_client_readings.py holds it to them",
     "sound/fixtures/sizes.json": "read from a cut asset set's manifest, which only the sites' assets volumes hold (its capture.py takes that set)",
+    "counter/fixtures/walked_day150_full_stock.json": "a captured day-150 walk with its stock raised to every ingredient "
+    "and remedy the content holds, which no walk reaches; render/jars/tall-stock.mjs reads only its stock trays",
 }
 
 
