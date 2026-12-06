@@ -120,7 +120,7 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
         raise Stale(stored.info.commands)
     before = loaded(svc, account, save_id, stored)[1]
     state = engine.apply(before, command, svc.world)
-    passed, skip_said = passing(before, command, svc.world)
+    passed, skip_said = passing(before, state, command, svc.world)
     said, meets = said_lines(before, state, command, svc.world)
     place = next_place(save_id, stored.place, before, state, command, said + skip_said, passed, svc.world)
     kind, payload = engine.to_wire(command)

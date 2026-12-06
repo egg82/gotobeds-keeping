@@ -7,6 +7,7 @@ from functools import cached_property
 
 from .assessor import Assessor
 from .kinds.customers import Customers
+from .kinds.days_passed import DaysPassed
 from .kinds.figure import Figure
 from .kinds.idle import Idle
 from .kinds.introductions import Introduction
@@ -57,6 +58,8 @@ class Content:
     """How the shop's controls and mechanics are introduced, in priority order; empty: nothing is (`kinds/introductions.py`)."""
     customers: Customers | None = None
     """The pool the front room's ordinary customers are drawn from; None: nobody comes but the story's beats."""
+    days_passed: DaysPassed | None = None
+    """The fragments the shop's line for days passed unplayed is made of (`kinds/days_passed.py`); None: no line."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:
@@ -79,6 +82,12 @@ class Content:
             if v.second_chance_of is not None:
                 out.setdefault(v.second_chance_of, v.id)
         return out
+
+    @cached_property
+    def aftermath_by_beat(self) -> dict[str, str]:
+        """Each beat's `aftermath` line, for the scenes and visits that name one (`counter/idle.py`)."""
+        beats = (*self.scenes, *self.visits)
+        return {b.id: b.aftermath for b in beats if b.aftermath is not None}
 
     @cached_property
     def scene_by_id(self) -> dict[str, Scene]:

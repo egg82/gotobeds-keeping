@@ -96,4 +96,4 @@ def test_waiting_for_a_day_lets_todays_beats_go_and_reports_the_days_passed(make
     state = result["state"]
     assert (state["day"], state["weekday"], state["counter"]["beat"]) == (2, "tuesday", "josiah_cart")
     assert [entry["visit"] for entry in state["ledger"]] == [CASE]
-    assert ([s["id"] for s in result["said"]], result["meets"]) == (["bryony_goes_left"], None)
+    assert ([s["id"] for s in result["said"]], result["meets"]) == (["bryony_goes_left", "days_passed"], None)
