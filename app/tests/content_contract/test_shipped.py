@@ -46,7 +46,7 @@ def test_every_visit_and_scene_is_placed_exactly_once(lib: Library) -> None:
     placed += [u.beat for u in c.days.unplaced] + [r.scene for r in c.days.riding] + [v.returns for v in c.visits if v.returns]
     placed += [c.book.opening.scene] if c.book.opening is not None else []
     if c.assessor is not None:
-        placed += [s.scene for s in c.assessor.stages] + ([c.assessor.warning] if c.assessor.warning else [])
+        placed += [s.scene for s in c.assessor.stages] + [x for x in (c.assessor.warning, c.assessor.call) if x]
     if c.figure is not None:
         placed += [c.figure.at_step]
     if c.endings is not None:
