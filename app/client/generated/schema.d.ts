@@ -921,6 +921,7 @@ export interface components {
             serve_hours: number;
             /** Serve Refused */
             serve_refused: ("not_enough_hours" | "slot_closed") | null;
+            give_way: components["schemas"]["GiveWayView"] | null;
             /** Remedy From */
             remedy_from: components["schemas"]["RemedyFromView"][];
         };
@@ -1200,6 +1201,16 @@ export interface components {
             guide: components["schemas"]["BurnStepView"][];
             /** Done */
             done: string;
+        };
+        /**
+         * GiveWayView
+         * @description A diagnosis visit whose remedies let a ring give way or release it.
+         */
+        GiveWayView: {
+            /** First */
+            first: boolean;
+            /** Costs */
+            costs: components["schemas"]["WayCostView"][];
         };
         /** GrimoireScreen */
         GrimoireScreen: {
@@ -2566,6 +2577,17 @@ export interface components {
             /** Event Name */
             event_name: string;
             arrives: components["schemas"]["DayView"] | null;
+        };
+        /** WayCostView */
+        WayCostView: {
+            /** Remedy */
+            remedy: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "lapse" | "release";
+            day: components["schemas"]["DayView"];
         };
         /** WayPageView */
         WayPageView: {

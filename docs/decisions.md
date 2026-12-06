@@ -72,6 +72,8 @@ whose heading is not in that file.
   line keyed on how it ended.
 - [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
   case view shows that ring read-only beside the feature.
+- [A choice shows what each way costs](decisions/counter.md): a remedy that lets a ring give way or releases it says which,
+  and on what day, from the server; the first time, a line says what the two cost.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 

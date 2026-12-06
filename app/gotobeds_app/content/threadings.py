@@ -57,7 +57,8 @@ def check_rings(content: Content, threadings: Mapping[str, ring.Case]) -> tuple[
     """`unknown_id` at `rings[i].threading` for each ring whose threading case is not in `threadings`. A `calling_back`
     ring is held by the water: `calling_back_dated` at `rings[i].due`, `calling_back_threaded` at
     `rings[i].threading` or `calling_back_slack` at `rings[i].slack` when it carries any, and `works_calling_back` at
-    `visits[i].on_outcome.<k>.works` for a reply working it. Any other ring needs a threading when a reply works it or no visit hangs it, since the shop ties it first
+    `visits[i].on_outcome.<k>.works` for a reply working it. A reply's `lapses` names a ring its visit hangs that is not a
+    calling back, or `lapses_not_hung` at `visits[i].on_outcome.<k>.lapses`. Any other ring needs a threading when a reply works it or no visit hangs it, since the shop ties it first
     (`missing_threading`); a ring a visit hangs and no reply works is only ever renewed from the wall, in one tap, and
     needs none. Its `due` comes with it only when a visit `hangs` it, worked before the shop had it (`missing_due`), and
     never when the shop is the first to tie it, since a ring is dated by the night it is threaded (`dated_unhung`)."""
@@ -89,6 +90,8 @@ def _ring_problems(content: Content, threadings: Mapping[str, ring.Case]) -> Ite
         for k, reply in v.on_outcome.items():
             if reply.works in held:
                 yield Problem(f"visits[{i}].on_outcome.{k}.works", "works_calling_back")
+            if reply.lapses is not None and (reply.lapses not in v.hangs or reply.lapses in held):
+                yield Problem(f"visits[{i}].on_outcome.{k}.lapses", "lapses_not_hung")
 
 
 def check_threadings(threadings: Mapping[str, ring.Case]) -> tuple[Problem, ...]:

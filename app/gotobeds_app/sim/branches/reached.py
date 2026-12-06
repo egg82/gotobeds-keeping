@@ -60,6 +60,16 @@ def check_reached(world: World, runs: Iterable[Run]) -> tuple[Failure, ...]:
     return tuple(Failure(0, "reached", Violation(CONTENT_REACHED, d), ()) for d in out)
 
 
+def check_feast_lines(world: World, runs: Iterable[Run]) -> tuple[Failure, ...]:
+    """One failure per news candidate a villager tags `feast` that no run of `runs` said (`State.said` holds it), in content
+    order: a feast line nobody can hear is wasted data (docs/decisions/principles.md, "Every visit and case is reached"). The
+    runs are the sweep's steered and paced ones, which play the year's customers; a feast with no reach is reported, never
+    given a wider window."""
+    said = {line for run in runs for _, line, _ in run.state.said}
+    return tuple(Failure(0, "reached", Violation(CONTENT_REACHED, f"{line}, {p.id}'s feast line, was said in no run"), ())
+                 for p in world.content.villagers for n in p.news if n.tag == "feast" and (line := n.line) not in said)
+
+
 def check_asked(world: World, runs: Iterable[Run]) -> tuple[int, tuple[Failure, ...]]:
     """How many customers came on a played day whose `customers_ask` is `"wrong"` across `runs`, and one failure per
     customer among them who asks for the right remedy (`asks_wrong`), so the day's lesson that the ask isn't the need

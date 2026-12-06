@@ -187,6 +187,7 @@
   "owing": null,
   "serve_hours": 1,
   "serve_refused": null,
+  "give_way": null,
   "remedy_from": [
    {
     "remedy": "elder_rob",

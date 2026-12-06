@@ -2894,5 +2894,9 @@
   {"id": "agnes_wart_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Agnes looks at her wart again on the way out, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]},
   {"id": "wilf_warts_miss", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "That's not right. I counted. Do it again and I'll count again."},
   {"id": "hob_knot_miss", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "That's not how my mother did it. Do it again."},
-  {"id": "agnes_wart_miss", "speaker": "agnes", "mood": "neutral", "source": "draft", "text": "That's not how Mam does it."}
+  {"id": "agnes_wart_miss", "speaker": "agnes", "mood": "neutral", "source": "draft", "text": "That's not how Mam does it."},
+  {"id": "wilf_news_shrove_pancakes", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "I ate nine pancakes. Mum counted. Amos rang the bell and I was still eating."},
+  {"id": "ivy_news_easter_eggs", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "I've done the eggs in onion skins for the children at the Bells. Brown as conkers. The new girl ate two before I'd finished."},
+  {"id": "hob_news_midsummer_bonfire", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "They had the bonfire on the staithe green. Wilf Saberton jumped it three times and lost an eyebrow. I'd have done the same at his age."},
+  {"id": "wilf_news_bonfire_guy", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Me and Kit and young Jory have made a guy. He's got Amos's old hat on. Amos doesn't know."}
 ]

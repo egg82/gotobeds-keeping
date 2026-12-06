@@ -152,8 +152,9 @@ function shelves(doc: Document, counter: Counter | null, actions: Actions, guide
 
 function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const top = region(el(doc, 'div', 'surface region planks'), 'surface');
-  if (counter !== null) top.append(...blankRow(doc, counter.blanks), drawStock(doc, counter.stock));
+  if (counter !== null) top.append(drawStock(doc, counter.stock));
   top.append(parts.work, el(doc, 'span', 'spacer'));
+  if (counter !== null) top.append(...blankRow(doc, counter.blanks));
   top.append(shelves(doc, counter, actions, guide), supplies(doc, counter, actions, guide), mortar(doc, counter, actions, guide),
     candle(doc, hourOf(counter?.slot ?? null)));
   return top;

@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from .. import engine
 from .day_views import DayView, day_at
 from .views.blank_list import BlankListView, blank_list_view
+from .views.wall.give_way import GiveWayView, give_way_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
 from .views.sources import NeedView, inputs_for
@@ -135,6 +136,9 @@ class CounterView(BaseModel):
     serve_refused: Literal["not_enough_hours", "slot_closed"] | None
     """Why a `serve` (or a daylight pick's `daylight`) of this visit would be refused for its hours now (the slot has fewer left, or is shut), so the page
     stands its serve down beside letting the visitor go; None when the hours allow it or it takes none."""
+    give_way: GiveWayView | None
+    """For a diagnosis visit whose remedies let a ring give way or release it: what each costs, and whether to teach the
+    choice; None for any other beat."""
     remedy_from: list[RemedyFromView]
     """For a diagnosis visit, where each of its case's remedies comes from, in the case's order, for the page to show
     once that remedy is picked and before the commit, never on the options themselves (marking them would name the
@@ -206,7 +210,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                            lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast), *scene.lines)],
                            case=None, guided=None, trade=None,
                            picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
-                           remedy_from=[],
+                           give_way=None, remedy_from=[],
                            owing=_owing(state, world, beat, scene.cast),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
     diagnosis = visit.kind == "diagnosis"
@@ -227,7 +231,8 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        declinable=not guided and accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided and visit.due_in_days is not None,
                        serve_hours=(hours := engine.serve_hours(world, visit.id) if diagnosis
                                     else engine.SERVE_HOURS if visit.kind == "ask" and engine.daylight_pick(visit) else 0),
-                       serve_refused=_serve_refused(state, world, hours), remedy_from=_remedy_from(state, world, visit),
+                       serve_refused=_serve_refused(state, world, hours), give_way=give_way_view(state, world, visit),
+                       remedy_from=_remedy_from(state, world, visit),
                        blank_list=None,
                        owing=_owing(state, world, beat, (visit.villager,)))
 
