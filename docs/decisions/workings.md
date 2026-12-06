@@ -295,7 +295,8 @@ errand, not an offer, so it has no decline and needs no echo (`Visit.is_offer`).
 
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the
-back room's planks. The everyday surface reads what the bottle catches, in folk words ("Catch the damp at Mrs Cobb's
+back room's planks. A household's own water is the item `own_water`, drawn as a stoppered clay jar, so it never shares
+the blue glass bottle that is Wat's landing-stage `water`. The everyday surface reads what the bottle catches, in folk words ("Catch the damp at Mrs Cobb's
 door and nothing else, gentle"), never what it calls or who comes, and its price is the hour. Item rules say "folk say".
 Each result line leaves the effect open, and no customer line uses "call", "the water", "the marsh" or "keep" in the
 calling-back sense: that is checked in review, by a word list a writer reads, never by a gate on prose.
