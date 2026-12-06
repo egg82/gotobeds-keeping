@@ -425,7 +425,8 @@
    ],
    "workable": true,
    "sticks_mark": false,
-   "one_tap": true
+   "one_tap": true,
+   "line": "There's only the one way to take this cord down."
   }
  ],
  "call_work": [],
