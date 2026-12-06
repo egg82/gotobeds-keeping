@@ -7,6 +7,7 @@ from ..engine import YOURS, HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, C
 from ..minigames import diagnosis, forget, ring
 from .callings import BottleCalling
 from .unthreadings import Unthreading
+from .endings.checks import ending_when
 from .news.checks import said_when
 from .problem import Problem
 from .when_checks import NO_FORGETTINGS, asked_when, beat_states, conditions, hold_when, trust_when
@@ -126,6 +127,9 @@ def _condition(content: Content, cases: _Cases, where: str, when: When, alone: b
         return
     if when.said is not None:
         yield from said_when(content, where, when, False)
+        return
+    if when.on_ending:
+        yield from ending_when(content, where, when, "", False)
         return
     if when.hold is not None:
         yield from hold_when(where, when, False)

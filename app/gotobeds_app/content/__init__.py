@@ -112,7 +112,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `duplicate_finish` there for a second finishing entry on the same page; for a `learned` on `used`, `unknown_id` at `.learned.used` for no ingredient, `never_used`
   there for one that is kept or that no recipe takes; for a `learned` on `recipe`, `unknown_id` at `.learned.recipe`
   for no recipe (it cannot hold at the start: nothing has been made yet); `unknown_id` at `.learned.met` for no villager
-  and at `.learned.shown` for no visit or scene; for a `learned` on a beat, trust or the hold, the `when` checks above as
+  and at `.learned.shown` for no visit or scene; for a `learned` on a beat, trust, the hold or an ending (`ending_when`), the `when` checks above as
   for a scene, each condition of a list at `.learned[j]` (`unknown_id` at `.learned.beat` for no beat), and, for a lone
   condition, `holds_at_start` at `.learned.is[j]` for `unmet`, `never` asked, or
   the band trust or the hold starts in (its reading's first band), since that entry would be on the page from the start; `unknown_id` at `.closes` for no

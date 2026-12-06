@@ -102,3 +102,7 @@ def test_a_list_learned_checks_each_condition_and_holds_at_start_only_as_a_whole
                     gb.entry("c", {"asked": "wilf", "is": ["never"]})) == [
         ("grimoire.entries[1].learned[0].beat", "unknown_id"), ("grimoire.entries[1].learned[1].asked", "unknown_id"),
         ("grimoire.entries[2].learned.is[0]", "holds_at_start")]
+
+
+def test_learned_on_an_ending_names_an_ending_the_content_has() -> None:
+    assert problems(gb.entry("a", [{"ending": "nowhere", "is": ["light"]}])) == [("grimoire.entries[0].learned.ending", "unknown_id")]
