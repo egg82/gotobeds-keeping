@@ -86,7 +86,7 @@
 .dx-remedies .remedy.set { background: var(--amb); color: var(--g0); }
 .dx-remedies .remedy.set .treats { color: var(--g1); }
 
-.dx-foot { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3px); }
+.dx-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3px); }
 .dx-foot .spacer { flex: 1; }
 .dx-foot .commit { min-width: 11em; }
 
@@ -101,3 +101,5 @@
 /* On a narrow screen the line takes its own row above the two controls, so it never breaks between them. */
 [data-layout="tall"] .dx-foot { flex-wrap: wrap; }
 [data-layout="tall"] .dx-foot .dx-cost { order: -1; flex-basis: 100%; justify-content: center; }
+/* What a greyed Settle on it still wants: a line under the foot's controls, as the counter's shop line reads. */
+.dx-foot .missing { flex: 1 0 100%; box-sizing: border-box; order: 2; }
