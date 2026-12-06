@@ -35,6 +35,10 @@ ring's releasing cord is one of its threading's holding rings (`app/gotobeds_app
 
 The witch bottle, unthreading and forgetting each first appear at the patron beat that first needs them (owner, 2026-11-30).
 
+A night's working can always be left before its commit, guided First or not: Back and Escape drop the pencilled plan, send
+nothing, and the First starts again from its first step when the card is opened next. Opening a card costs nothing; only the
+commit does (owner's design session, #623). The dimmed and inert controls of a guided step are the plan's own.
+
 Every guided First ends on one short line in the shop's voice saying this one is done, and one control that goes
 straight back where the working leads, with nothing between them (owner, 2026-12-01). The line is a beat, not a lesson:
 it never explains why the answer worked, and each working writes its own (`done` in the guide's data; diagnosis's is in

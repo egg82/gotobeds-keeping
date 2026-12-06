@@ -14,7 +14,7 @@ export async function openCase(
 ): Promise<boolean> {
   const id = caseOf(visit);
   if (id === null) return false;
-  const table = await getCase(id, fetcher);
+  const table = await getCase(saveId, id, fetcher);
   if (!table.ok) return false;
   const script = visit.guided === true ? scriptFor(id) : null;
   stack.push(new DiagnosisState(stack, { saveId, commands, visit, table: table.value, script }, onDone, pencilled, walked));

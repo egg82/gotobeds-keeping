@@ -10,7 +10,7 @@ import { sprite } from '../art';
 import { el } from '../dom';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
-import { arranged, inOrder, stroke, swap } from './order';
+import { arranged, inOrder, meets, stroke, swap } from './order';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
 
 const SVG = 'http://www.w3.org/2000/svg';
@@ -29,6 +29,14 @@ function pencil(doc: Document, mark: number, count: number): SVGSVGElement {
   for (const [k, v] of [['x1', '-2'], ['y1', String(from)], ['x2', '102'], ['y2', String(to)]] as const) line.setAttribute(k, v);
   svg.append(line);
   return svg;
+}
+
+/** The small pencil tick where two neighbouring labels' pieces meet, on the right-hand label's left edge. */
+function join(doc: Document, mark: number, count: number): HTMLElement {
+  const tick = el(doc, 'span', 'join');
+  tick.style.setProperty('top', `${stroke(mark, count).from}%`);
+  tick.setAttribute('aria-hidden', 'true');
+  return tick;
 }
 
 function clueSlip(doc: Document, lines: LineView[]): HTMLElement {
@@ -66,11 +74,14 @@ class ShelfRow {
   private jar(jar: JarView, i: number): HTMLButtonElement {
     const tag = el(this.doc, 'span', 'jar-tag', el(this.doc, 'span', 'name ebba', jar.label));
     tag.append(pencil(this.doc, jar.mark, this.jars.length));
+    const before = this.jars[i - 1];
+    const joined = before !== undefined && meets(before, jar);
+    if (joined) tag.append(join(this.doc, jar.mark, this.jars.length));
     const b = el(this.doc, 'button', 'jar', sprite(this.doc, 'icons', jar.icon, 'icon grade', 'calc(var(--su) * 2)'), tag);
     b.type = 'button';
     b.dataset['control'] = 'jar';
     b.setAttribute('aria-pressed', String(this.lifted === i));
-    b.setAttribute('aria-label', `${jar.label}, its pencil mark at ${jar.mark + 1} of ${this.jars.length}`);
+    b.setAttribute('aria-label', `${jar.label}, its pencil mark at ${jar.mark + 1} of ${this.jars.length}${joined ? ', joined to the jar before' : ''}`);
     b.addEventListener('click', () => this.tap(i));
     return b;
   }
