@@ -578,7 +578,8 @@
       "line": "idle_fen_shutter",
       "from_day": 8,
       "slot": "afternoon",
-      "source": "draft"
+      "source": "draft",
+      "calm": true
     },
     {
       "id": "staithe_throw",

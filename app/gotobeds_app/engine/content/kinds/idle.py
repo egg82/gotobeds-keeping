@@ -10,7 +10,8 @@ idle:      {"off_one_in": int >= 2 (one closing in every this many, in each run 
 vignette:  {"id", "line": line id (what the slot closes on), "off"?: bool (default false: an ordinary one),
             "season"?: calendar season id (default: any season),
             "from_day"?: int >= 2 (the bag holds it back before this game day), "slot"?: "morning" | "afternoon" (only a
-            `once` one: the slot it is said in; `from_day` there is the first day it may be said), "source"}
+            `once` one: the slot it is said in; `from_day` there is the first day it may be said), "calm"?: bool (only a `once`
+            one: never straight after a heavy beat), "source"}
 ```
 
 A vignette id repeated is `duplicate_id` at the repeat's `id`. What the ids name, and that every season has both kinds,
@@ -35,6 +36,8 @@ class Vignette:
     """A bag vignette: held back before this game day. A `once` one: the first day it may be said."""
     slot: str | None = None
     """A `once` vignette: the front-room slot it is said in; None for either."""
+    calm: bool = False
+    """A `once` vignette: never said straight after a heavy beat (the slot it concluded in, or the next of the day)."""
 
 
 @dataclass(frozen=True)
@@ -58,12 +61,13 @@ class Idle:
 
 
 def _vignette(data: Any, where: str) -> Vignette:
-    o = obj(data, where, ("id", "line", "source"), ("off", "season", "from_day", "slot"))
+    o = obj(data, where, ("id", "line", "source"), ("off", "season", "from_day", "slot", "calm"))
     off = flag(o["off"], at(where, "off")) if "off" in o else False
     season = text(o["season"], at(where, "season")) if "season" in o else None
     return Vignette(text(o["id"], at(where, "id")), text(o["line"], at(where, "line")), off, season, source(o, where),
                     count(o["from_day"], at(where, "from_day"), 2) if "from_day" in o else None,
-                    choice(o["slot"], at(where, "slot"), ("morning", "afternoon")) if "slot" in o else None)
+                    choice(o["slot"], at(where, "slot"), ("morning", "afternoon")) if "slot" in o else None,
+                    flag(o["calm"], at(where, "calm")) if "calm" in o else False)
 
 
 @faults_as(ContentFormatError)

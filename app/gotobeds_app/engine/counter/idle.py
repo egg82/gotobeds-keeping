@@ -10,8 +10,9 @@ exactly one off vignette and no vignette repeats before its pool has come round.
 A closing is the first of these that applies, and only the last draws from the season's bags, so the guarantees above
 hold over the vignettes actually said:
 - a slot that played a beat naming an `aftermath` line closes on that line;
-- a slot that played a `heavy` beat with no `aftermath`, and the next slot of that day, close on a line drawn from the
-  `warm` set (stream `idle.warm`); a later day is back to the bags, and a warm line fills an `aftermath`, never replaces it;
+- each `heavy` beat is owed one line from the `warm` set (stream `idle.warm`) at the first closing that is not an
+  `aftermath` line: its own slot's, else the next that day, else the first closing of the next played day, else it is
+  dropped (`warm.py`); two warm lines never close in a row, and an `aftermath` is filled, never replaced;
 - a `once` vignette is said at the first closing from its `from_day` (in its `slot`, if it names one), then never again
   (stream `idle.once.<id>` counts it said);
 - a bag vignette with a `from_day` is out of the pool before that day, and a day that holds one back draws from streams
@@ -25,6 +26,7 @@ from ..day import Slot
 from ..endings.after import frozen
 from ..passing.empty import is_empty
 from .introduce import holds_slot
+from . import warm
 from .order import slot_beats
 from ..slots import spend
 from ..state import State
@@ -70,33 +72,40 @@ def _heavy(state: State, world: World) -> bool:
 
 
 def _said(state: State, vignette: Vignette) -> bool:
+    """A `once` vignette has been said. With `_mark_said`, the only place that keeps this."""
     return state.drawn(f"idle.once.{vignette.id}") > 0
+
+
+def _mark_said(state: State, vignette: Vignette) -> State:
+    return replace(state, draws=tuple(sorted((*state.draws, (f"idle.once.{vignette.id}", 1)))))
 
 
 def _once(state: State, world: World, idle: Idle) -> Vignette | None:
     """The first `once` vignette that may be said now and has not been."""
+    calm = not _heavy(state, world)
     return next((v for v in idle.once if not _said(state, v) and state.day >= (v.from_day or 0)
-                 and v.slot in (None, state.slot.value)), None)
+                 and v.slot in (None, state.slot.value) and (calm or not v.calm)), None)
 
 
 def _closing(state: State, world: World) -> Closing | None:
-    """What a front-room slot that is done closes on, in this order: its beat's `aftermath` line; a warm line, when
-    the slot or the one before it on the day played a heavy beat; a `once` vignette; the season's bags. None at night,
+    """What a front-room slot that is done closes on, in this order: its beat's `aftermath` line; the warm line a heavy
+    beat is owed (`warm.py`); a `once` vignette; the season's bags. None at night,
     with no idle content (an `aftermath` line still counts), or once an ending is fixed (`endings/after.py`)."""
     idle = world.content.idle
     if state.slot not in FRONT_SLOTS or frozen(state):
         return None
+    due, state = warm.owed(state, world, _heavy(state, world)) if idle is not None and idle.warm else (False, state)
     line = aftermath(state, world)
     if line is not None:
         return Closing(line, None, state)
     if idle is None:
         return None
-    if idle.warm and _heavy(state, world):
+    if due:
         vignette, after = draw(state, "idle.warm", idle.warm)
-        return Closing(vignette.line, vignette, after)
+        return Closing(vignette.line, vignette, warm.paid(after, world))
     once = _once(state, world, idle)
     if once is not None:
-        return Closing(once.line, once, replace(state, draws=tuple(sorted((*state.draws, (f"idle.once.{once.id}", 1))))))
+        return Closing(once.line, once, _mark_said(state, once))
     season, held = world.calendar.facts(state.day).season, idle.held(world.calendar.facts(state.day).season, state.day)
     suffix = "" if held is None else f".before{held}"
     off, after = draw(state, "idle.off", (True,) + (False,) * (idle.off_one_in - 1))
