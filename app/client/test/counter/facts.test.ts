@@ -8,7 +8,8 @@ const base: StateView = {
   feast: { id: 'candlemas', name: 'Candlemas', hour: null }, village_names: ['Carter'], moon: 'waning_gibbous', season: 'winter', weather: null,
   slot: 'morning', slot_closed: false, hours_left: 4, counter: null, ledger: [], stock: [], recipes: [], sourcing: [],
   wall: [], night_work: [], release_work: [], call_work: [], forget_work: [], stay_up: null, trust: [],
-  costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, takes_last_years: false, years_after_next: 3, room_after_next: null, mornings_slept: 0, sleep_band: 0, memories_spent: 0, next_memory: null, forgot_ebba: false, kept_label: null },
+  costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, takes_last_years: false, years_after_next: 3, room_after_next: null, mornings_slept: 0, sleep_band: 0, memories_spent: 0, next_memory: null, forgot_ebba: false, kept_label: null,
+    blank_line: { id: 'blank_jar_tap', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', backdrop: null, light: null, figures: [], spans: [{ text: 'The label is blank.', cue: null, points_at: [] }] } },
   chalk: null, figures: [], assessor: null,
   you: { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 }, opening: null,
   introductions: { on: false, step: null, greyed: [] },
@@ -24,9 +25,9 @@ assert.equal(counter.day.feast, 'Candlemas');
 assert.equal(counter.day.moon, 'Waning gibbous');
 assert.deepEqual([counter.day.season, counter.day.weather], ['winter', null]);
 assert.equal(counter.slot.label, 'Morning');
-assert.deepEqual(counter.blanks, { spent: 0, kept: null, forgotEbba: false });
+assert.deepEqual(counter.blanks, { spent: 0, kept: null, forgotEbba: false, line: 'The label is blank.' });
 const forgot = counterFrom({ ...base, costs: { ...base.costs, memories_spent: 4, forgot_ebba: true, kept_label: { name: 'Ebba' } } });
-assert.deepEqual(forgot.blanks, { spent: 4, kept: { name: 'Ebba' }, forgotEbba: true }, 'the kept label rides with the blanks');
+assert.deepEqual(forgot.blanks, { spent: 4, kept: { name: 'Ebba' }, forgotEbba: true, line: 'The label is blank.' }, 'the kept label rides with the blanks');
 assert.equal(counter.visit, null, 'no beat at the counter is drawn as an empty counter');
 assert.equal(counter.day.date, '2 February');
 assert.equal(counter.day.number, 0);

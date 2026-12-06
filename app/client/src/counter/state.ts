@@ -109,6 +109,7 @@ export class CounterState implements PageState {
       endSlot: (control: HTMLElement) => { if (this.counter !== null && !this.sending) void endSlot(this.stack, this.counter, (k, p, c) => this.send(k, p, c), control); },
       openBackRoom: () => this.open({ screen: 'back_room', table: null }),
       advance: () => this.advance(),
+      say: (line: string) => { this.message = line; if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); },
       openCase: (control: HTMLElement) => this.openCase(control),
       send: (kind: string, payload: Payload, control: HTMLElement) => this.send(kind, payload, control),
       introduce: (intro: string, _line: string | null, then: () => void) => this.introduce(intro, then),

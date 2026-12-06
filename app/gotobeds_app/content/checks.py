@@ -118,7 +118,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"{w}.aftermath", (line,), set[str]()) for w, line in _aftermaths(content)]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     signs = content.assessor.signs if content.assessor is not None else ()
-    speakers += [("figure", (content.figure.passing,), set[str]())] if content.figure is not None else []
+    speakers += [("figure", (content.figure.passing, content.figure.jar), set[str]())] if content.figure is not None else []
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(signs)]
     vignettes = (*content.idle.vignettes, *content.idle.warm, *content.idle.once) if content.idle is not None else ()
     speakers += [(f"idle.vignettes[{i}]", (g.line,), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
@@ -225,8 +225,8 @@ def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
 def _figure(content: Content) -> Iterator[Problem]:
     figure = content.figure
     if figure is not None:
-        if figure.passing not in {x.id for x in content.lines}:
-            yield Problem("figure.passing", "unknown_id")
+        lines = {x.id for x in content.lines}
+        yield from (Problem(f"figure.{field}", "unknown_id") for field in ("passing", "jar") if getattr(figure, field) not in lines)
 
 
 def _idle(content: Content, calendar: Calendar) -> Iterator[Problem]:

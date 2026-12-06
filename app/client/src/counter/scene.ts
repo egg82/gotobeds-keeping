@@ -37,6 +37,8 @@ export interface Actions extends Hands {
   toTitle(): void;
   /** Goes through to the back room; offered at night only. */
   openBackRoom(): void;
+  /** Says `line` in the choices row, as a refused tap's line is; nothing is sent. */
+  say(line: string): void;
 }
 
 /** The label under the window: the day (weekday, the village's name, the feast, the moon), the slot with its hours, the
@@ -154,7 +156,7 @@ function surface(doc: Document, counter: Counter | null, parts: Parts, actions: 
   const top = region(el(doc, 'div', 'surface region planks'), 'surface');
   if (counter !== null) top.append(drawStock(doc, counter.stock));
   top.append(parts.work, el(doc, 'span', 'spacer'));
-  if (counter !== null) top.append(...blankRow(doc, counter.blanks));
+  if (counter !== null) top.append(...blankRow(doc, counter.blanks, actions.say));
   top.append(shelves(doc, counter, actions, guide), supplies(doc, counter, actions, guide), mortar(doc, counter, actions, guide),
     candle(doc, hourOf(counter?.slot ?? null)));
   return top;
