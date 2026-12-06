@@ -119,3 +119,8 @@ def test_a_morning_slept_without_a_releasing_loosens_nothing() -> None:
 def test_who_stands_at_the_door_thins_as_the_mark_sticks(day: int, keepings: tuple[int, ...], crowd: tuple[str, ...]) -> None:
     mark = chalk(on(day, keepings), W)
     assert mark is not None and mark.crowd == crowd
+
+
+@pytest.mark.parametrize(("day", "band"), [(1, "none"), (6, "one"), (13, "two"), (20, "many"), (34, "many")])
+def test_the_chalked_band_counts_saturdays_since_day_one_not_the_readings_before_it(day: int, band: str) -> None:
+    assert hold_band(on(day), W, "chalked") == band
