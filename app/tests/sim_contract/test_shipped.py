@@ -5,7 +5,7 @@ import pytest
 from gotobeds_app.content import Library
 from gotobeds_app.engine.marsh.assessor import riders
 from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
-from gotobeds_app.sim.branches.check import RIDING_UNSTEERED
+from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
 from gotobeds_app.sim.replay import check_replay
@@ -139,7 +139,7 @@ def test_what_cannot_be_checked_yet_is_named():
     runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the
     forager's price as paid (`sim/deadlines.py`), named on import. The Assessor's scenes are checked in the sweep and the
     beats waiting on an ending nightly (`sim/scenes/`)."""
-    assert set(NOT_CHECKED) <= {RIDING_UNSTEERED, CALLING_WANTS}
+    assert set(NOT_CHECKED) <= {RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, CALLING_WANTS}
     assert CALLING_WANTS in NOT_CHECKED
 
 

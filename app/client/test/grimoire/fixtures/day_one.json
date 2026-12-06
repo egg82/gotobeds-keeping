@@ -208,7 +208,18 @@
     "trades": "She kept this shop and traded with the whole village.",
     "ebba": []
    },
-   "entries": []
+   "entries": [
+    {
+     "id": "ebba_sat_up",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "The winter I had the fever, Ebba sat up in her chair by the stove every night, and never came up to bed.",
+     "written": null,
+     "who": null,
+     "closed_by": null,
+     "record": null
+    }
+   ]
   }
  ],
  "ways": [],
