@@ -5,6 +5,7 @@ import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
 import { statusOf } from '../words';
 import { control, type Ui } from './control';
+import { revealOnOpen } from '../../backroom/rules';
 import { traceRules } from '../../telemetry';
 
 function pips(doc: Document, total: number, at: number): HTMLElement {
@@ -26,7 +27,7 @@ function stepBox(doc: Document, ui: Ui): HTMLElement {
 
 function rulesBox(doc: Document, ui: Ui): HTMLElement {
   const rules = ui.table.charms.map((c) => el(doc, 'li', '', el(doc, 'b', '', c.name), el(doc, 'span', '', c.rule)));
-  return traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules)));
+  return revealOnOpen(traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules))));
 }
 
 export function guideBox(doc: Document, ui: Ui, walking: boolean, back: () => void): HTMLElement {
