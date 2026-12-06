@@ -1,6 +1,7 @@
 """The named player policies (`sim/policies/`): what each aims at is data, its aims come from the run's seed, and a policy's
 choices are tested on the shipped content's visits, never by walking a year."""
 import json
+import logging
 import random
 from dataclasses import replace
 from pathlib import Path
@@ -13,6 +14,7 @@ from gotobeds_app.engine.counter import order
 from gotobeds_app.engine.marsh import figure
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import Run, play
+from gotobeds_app.sim.main import named_pace_failures
 from gotobeds_app.sim.branches.placed import LET_GO
 from gotobeds_app.sim.branches.routes import load_routes
 from gotobeds_app.sim.policies import Policy, load_policies, variants
@@ -207,6 +209,17 @@ def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_hel
     assert {f.violation.detail.split()[0] for f in step_failures(WORLD, runs, {})} >= {"bryony_comes_by_front"}
     came = step_failures(WORLD, runs, {**held, "ebba_post_0": 405})
     assert [f.violation.detail for f in came] == ["ebba_post_0 is held under #405 and came"]
+
+
+def test_every_counted_pace_and_step_failure_is_logged_with_its_seed_and_player(caplog: pytest.LogCaptureFixture):
+    caplog.set_level(logging.INFO)
+    assert named_pace_failures(WORLD, (), ()) == [] and not caplog.records  # control: nothing counted, nothing logged
+    planted = replace(YES, ebba="partway")
+    runs, pace = pace_failures(shipped(), (planted,), PACE_DAY, seeds=1)
+    counted_failures = named_pace_failures(WORLD, runs, pace)
+    lines = [dict(getattr(r, "fields", {})) for r in caplog.records if r.getMessage() == "sim.violation"]
+    assert counted_failures and len(lines) == len(counted_failures)
+    assert {(line["seed"], line["player"], line["invariant"]) for line in lines} >= {(f.seed, f.player, EBBA_PACE) for f in pace}
 
 
 ROUTES = {"amos_comes_by_front": "keeps_the_years", "bryony_comes_by_front": "lets_bryony_down"}

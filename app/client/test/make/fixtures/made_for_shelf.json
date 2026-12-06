@@ -74,7 +74,8 @@
    "blank_list": null,
    "owing": null,
    "serve_hours": 0,
-   "serve_refused": null
+   "serve_refused": null,
+   "remedy_from": []
   },
   "ledger": [
    {
@@ -115,6 +116,7 @@
     "calls": null,
     "forgets": null,
     "set_aside": false,
+    "needs": [],
     "asidable": true,
     "calls_back": null,
     "terms": [],
@@ -146,7 +148,93 @@
     "count": 1
    }
   ],
-  "recipes": [],
+  "recipes": [
+   {
+    "id": "sleep_tea",
+    "makes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1
+     }
+    ],
+    "author": "ebba",
+    "forgotten": false,
+    "hours": 1,
+    "refused": "not_in_stock",
+    "missing": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1,
+      "short": 1,
+      "sources": [
+       {
+        "kind": "herb_bed",
+        "name": null,
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": []
+       },
+       {
+        "kind": "trade",
+        "name": null,
+        "who": {
+         "id": "bryony",
+         "name": "Bryony Teale",
+         "portrait": "bryony"
+        },
+        "slot": null,
+        "weekdays": []
+       }
+      ]
+     }
+    ],
+    "owed_to": [
+     {
+      "visit": "bryony_gran_tired",
+      "villager": {
+       "id": "bryony",
+       "name": "Bryony Teale",
+       "portrait": "bryony"
+      },
+      "due": {
+       "day": 13,
+       "month": 2,
+       "day_of_month": 14,
+       "weekday": "saturday",
+       "years_ahead": 0,
+       "feast": null,
+       "village_names": [
+        "Chalk"
+       ],
+       "moon": "waning_crescent",
+       "events": [
+        {
+         "id": "chalk",
+         "name": "The chalk",
+         "hour": null
+        }
+       ],
+       "closed": [],
+       "season": "winter",
+       "weather": "fog"
+      }
+     }
+    ],
+    "preselected": "bryony_gran_tired"
+   }
+  ],
   "sourcing": [],
   "wall": [],
   "night_work": [],
