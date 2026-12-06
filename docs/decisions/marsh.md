@@ -143,6 +143,10 @@ effects (the book going, the seal) happen on the Thursday as before; only the te
 
 - **Rejected:** a played day earned by his visit. "A visit alone never earns a played day" stands.
 
+**Cobb is introduced on day 4** (design ruling on #643). His note first shows on the plaque on day 4 on every route, his own first Thursday, long before any stage scene can ride (the first is day 18), so `cobb_introduced` is a scene placed on day 4's afternoon, once by being a placed beat. It carries only the moving reading, since no chalk has been read by day 4; there is no not-moving variant and no field for it to take a stage scene's place.
+
+- **Rejected:** introducing him on the first day a stage note or scene shows. That is a Monday, Friday or Saturday on most routes, never his Thursday.
+
 **The ladder starts one step lower than the bible's weeks** (same ruling): weighs at one stuck reading, the notice at
 two, the seal at three. Before day 81, content can stick at most two readings running, so on the old ladder no player
 got past a weighing, and a law that never bites makes the forbidden work free. The numbers stay placeholders under

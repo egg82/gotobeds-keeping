@@ -333,5 +333,6 @@
   {"id": "amos_street_knew_untold", "cast": ["amos"], "lines": ["amos_knew_fever", "amos_knew_street", "amos_knew_agreed"], "when": {"beat": "abner_offer", "is": ["unmet"]}, "source": "draft"},
   {"id": "amos_street_knew_58s", "cast": ["amos"], "lines": ["amos_knew_column", "amos_knew_leaf"], "when": {"clue": "ebba", "is": ["seen"]}, "source": "draft"},
   {"id": "amos_street_knew_chair", "cast": [], "lines": ["amos_knew_chair"], "source": "draft"},
-  {"id": "allright_apron", "cast": [], "lines": ["allright_apron"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "draft"}
+  {"id": "allright_apron", "cast": [], "lines": ["allright_apron"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "draft"},
+  {"id": "cobb_introduced", "cast": ["cobb"], "lines": ["cobb_intro_trap", "cobb_intro_name", "cobb_intro_door", "cobb_intro_law", "cobb_intro_tea", "cobb_intro_bells"], "source": "design"}
 ]

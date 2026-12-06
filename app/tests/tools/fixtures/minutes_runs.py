@@ -7,7 +7,7 @@ from gotobeds_app.sim.run import Run, play
 
 RUNS: tuple[tuple[int, str, tuple[Aim, ...]], ...] = (
     (1, "obliging", ()),
-    (7, "random", (("bryony_keep_gran", "terms:closed"), ("abner_years_again", "declined"))),
+    (2, "random", (("bryony_keep_gran", "terms:closed"), ("abner_years_again", "declined"))),
 )
 """(seed, player, aims). The obliging run plays every night working, a trade and waits; the random one is steered into
 closing a terms asking, declining a visit and setting aside the remedy a commission owes."""

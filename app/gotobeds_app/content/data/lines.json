@@ -2738,5 +2738,11 @@
   {"id": "hob_early_night", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "You want an early night. I'd send you to bed myself if you were one of mine."},
   {"id": "amos_sit_down", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Sit down a minute. I'm in no hurry, and the clock's wound."},
   {"id": "ivy_tea_back", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ivy pushes the sleep tea back across the counter. \"You have that one,\" she says, and goes."},
-  {"id": "idle_small_girl", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A small girl in the doorway stares at you until her mother turns her round by the shoulder."}
+  {"id": "idle_small_girl", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A small girl in the doorway stares at you until her mother turns her round by the shoulder."},
+  {"id": "cobb_intro_trap", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A trap pulls up across the street. A man in a black coat stands in front of the church door with a notebook, then crosses to yours."},
+  {"id": "cobb_intro_name", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "Pellam Cobb, inspector of remedies, for the county. I come on Thursdays."},
+  {"id": "cobb_intro_door", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "The door says the water is moving. I am obliged to it."},
+  {"id": "cobb_intro_law", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "When it stands still of a Saturday, the law asks me to weigh your rare stock against your ledger. Whatever the ledger can't account for, I write down."},
+  {"id": "cobb_intro_tea", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "No, thank you. I may not accept anything from a shop I inspect. Not even tea."},
+  {"id": "cobb_intro_bells", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He drives on down to the Bells."}
 ]

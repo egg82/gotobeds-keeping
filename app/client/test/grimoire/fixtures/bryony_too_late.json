@@ -1132,6 +1132,94 @@
   },
   {
    "villager": {
+    "id": "cobb",
+    "name": "Pellam Cobb",
+    "portrait": "cobb"
+   },
+   "book": {
+    "villager": {
+     "id": "cobb",
+     "name": "Pellam Cobb",
+     "portrait": "cobb"
+    },
+    "trades": "He buys nothing. He weighs what is on the shelves and writes it down.",
+    "ebba": []
+   },
+   "entries": [
+    {
+     "id": "cobb_inspector",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Mr Pellam Cobb is the county's inspector of remedies. He weighs what is on my shelves against my ledger.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "cobb",
+      "name": "Pellam Cobb",
+      "portrait": "cobb"
+     },
+     "closed_by": null,
+     "record": null
+    },
+    {
+     "id": "cobb_church_door",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "He reads the water mark on the church door before he crosses to the shop.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "cobb",
+      "name": "Pellam Cobb",
+      "portrait": "cobb"
+     },
+     "closed_by": null,
+     "record": null
+    }
+   ]
+  },
+  {
+   "villager": {
     "id": "tom",
     "name": "Tom Reeder",
     "portrait": "tom"
