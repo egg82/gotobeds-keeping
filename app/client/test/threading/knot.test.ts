@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { ThreadingView } from '../../src/api';
 import { StateStack } from '../../src/shell/stack';
 import { ThreadingState, type Job } from '../../src/threading/state';
-import { threadPath } from '../../src/threading/draw/knot';
+import { captionUp, HEIGHT, pointOf, threadPath, WIDTH } from '../../src/threading/draw/knot';
 import { FakeDocument, FakeElement, asDom, stubObserver, tap } from '../dom';
 import kitJson from './fixtures/kit_keeping.json';
 
@@ -53,17 +53,18 @@ const svg = (layer: FakeElement, cls: string): boolean => layer.all().some((e) =
   assert.notEqual(threadPath(5, 'hob_sprain'), d, 'another case sags otherwise');
   for (let n = 3; n <= 7; n++) {
     const pts = [...threadPath(n, 'wilf_sprain').matchAll(/[MQ]?(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
+    const places = Array.from({ length: n }, (_, i) => pointOf(i, n, 'wilf_sprain'));
+    for (let i = 1; i < n; i++) assert.ok(places[i]![0] > places[i - 1]![0], `${n} places: place ${i} is right of place ${i - 1}, in order along one line`);
+    const [head, tail] = [pts[0]!, pts[pts.length - 1]!];
+    assert.ok(head[0] < places[0]![0] && head[1] > places[0]![1], `${n} places: a loose end trails down past the first place`);
+    assert.ok(tail[0] > places[n - 1]![0] && tail[1] > places[n - 1]![1], `${n} places: a loose end trails down past the last place`);
+    assert.ok(Math.hypot(head[0] - tail[0], head[1] - tail[1]) > WIDTH / 2, `${n} places: the two loose ends hang apart, the thread does not close`);
     for (let i = 0; i <= n; i++) {
-      const [a, c, b] = [pts[i * 2], pts[i * 2 + 1], pts[i * 2 + 2]];
-      assert.ok(a !== undefined && c !== undefined && b !== undefined);
-      const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] as const;
-      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
-      const off = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / len;
-      assert.ok(off > 0.1 * len, `${n} places: stretch ${i} is a curve, not a straight line (${off.toFixed(1)} off a ${len.toFixed(1)} chord)`);
-      assert.ok((c[0] - mid[0]) * (mid[0] - 75) + (c[1] - mid[1]) * (mid[1] - 75) > 0, `${n} places: stretch ${i} bows away from the middle`);
+      const [a, c, b] = [pts[i * 2]!, pts[i * 2 + 1]!, pts[i * 2 + 2]!];
+      assert.ok(c[1] > (a[1] + b[1]) / 2, `${n} places: stretch ${i} hangs below its chord`);
     }
-    const [head, tail] = [pts[0], pts[pts.length - 1]];
-    assert.ok(head !== undefined && tail !== undefined);
-    assert.ok(Math.hypot(head[0] - tail[0], head[1] - tail[1]) > 10, `${n} places: the two loose ends hang apart, the thread does not close`);
+    for (const [x, y] of places) assert.ok(x > 0 && x < WIDTH && y > 0 && y < HEIGHT, `${n} places: every place is inside the box`);
   }
+  assert.deepEqual([0, 1, 2, 3].map((i) => captionUp(i, 4)), [true, false, true, true], 'the end places keep their captions above the loose ends');
+  assert.deepEqual([0, 1, 2, 3, 4].map((i) => captionUp(i, 5)), [true, false, true, false, true]);
 }

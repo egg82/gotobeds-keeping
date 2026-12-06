@@ -48,8 +48,24 @@ function keepingSocket(doc: Document, ui: Ui, at: number, charm: CharmView | und
   return socket;
 }
 
-/** A place on the cord: its control round `socket` (the variant's own drawing of the empty place or the charm), and its caption. */
-export function place(doc: Document, ui: Ui, at: number, socketOf: Socket = keepingSocket): HTMLElement {
+/** Where place `at` of `n` sits in the cord's box, as `left` and `top` shares, and whether its caption goes above it. */
+export interface Spot {
+  left: string;
+  top: string;
+  up?: boolean;
+  /** The widest the caption may be, as a share of the cord's box, when the variant wraps it. */
+  room?: number;
+}
+
+/** The keeping's spot: round the cord's circle, the first at the top and the rest clockwise. */
+function onCircle(at: number, n: number): Spot {
+  const a = (-90 + (at * 360) / n) * (Math.PI / 180);
+  return { left: `${(50 + RADIUS_SHARE * 100 * Math.cos(a)).toFixed(2)}%`, top: `${(50 + RADIUS_SHARE * 100 * Math.sin(a)).toFixed(2)}%` };
+}
+
+/** A place on the cord: its control round `socket` (the variant's own drawing of the empty place or the charm), its
+ * caption, and where it sits (`spotOf`, the circle unless the variant lays its places out otherwise). */
+export function place(doc: Document, ui: Ui, at: number, socketOf: Socket = keepingSocket, spotOf: (at: number, n: number) => Spot = onCircle): HTMLElement {
   const { hand, table } = ui;
   const charm = table.charms.find((c) => c.id === hand.ring[at]);
   const socket = socketOf(doc, ui, at, charm);
@@ -58,11 +74,12 @@ export function place(doc: Document, ui: Ui, at: number, socketOf: Socket = keep
   const button = control(doc, ui, action, `place-${at}`, 'place', socket);
   button.setAttribute('aria-label', label);
   const caption = captionOf(table, hand.ring, ui.reading, at);
-  const a = (-90 + (at * 360) / hand.ring.length) * (Math.PI / 180);
-  const spot = el(doc, 'div', 'spot', button);
+  const where = spotOf(at, hand.ring.length);
+  const spot = el(doc, 'div', where.up === true ? 'spot up' : 'spot', button);
   if (charm !== undefined) spot.append(el(doc, 'span', 'cap', el(doc, 'b', '', charm.name), caption ?? ''));
-  spot.style.left = `${(50 + RADIUS_SHARE * 100 * Math.cos(a)).toFixed(2)}%`;
-  spot.style.top = `${(50 + RADIUS_SHARE * 100 * Math.sin(a)).toFixed(2)}%`;
+  spot.style.left = where.left;
+  spot.style.top = where.top;
+  if (where.room !== undefined) spot.style.setProperty('--room', String(where.room));
   return spot;
 }
 
