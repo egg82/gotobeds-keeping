@@ -16,6 +16,8 @@ class RenewalView(BaseModel):
     """Years renewing it costs the shopkeeper; exactly what it costs."""
     workable: bool
     """`renew` would be accepted now: it is night and the night has the hours. One tap renews it; there is no threading."""
+    refused: str | None
+    """Why `renew` would be refused now, the engine's code (`not_night`, `not_enough_hours`, `slot_closed`); None when workable."""
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
@@ -150,7 +152,7 @@ class CostsView(BaseModel):
 
 
 def _renewal(r: engine.Renewal, sticks: bool | None) -> RenewalView:
-    return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, sticks_mark=sticks)
+    return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, refused=r.refused, sticks_mark=sticks)
 
 
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewable: bool = True) -> RingView:

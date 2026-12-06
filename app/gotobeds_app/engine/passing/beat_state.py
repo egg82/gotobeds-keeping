@@ -45,7 +45,17 @@ SAID_STATES = ("said", "unsaid")
 """Where a `when` on `said` stands: that news line has come to the counter (`State.said`), or has not."""
 
 
+CALENDAR_STATES = ("in", "out")
+"""Where a `when` on `calendar` stands: today falls inside its window around that feast or event, or outside it."""
+
+
 def _at(state: State, world: World, c: When) -> str:
+    if c.season is not None:
+        return world.calendar.facts(state.day).season or "none"
+    if c.weather is not None:
+        return world.calendar.facts(state.day).weather or "none"
+    if c.calendar is not None and c.within is not None:
+        return "in" if world.calendar.within(state.day, c.calendar, *c.within) else "out"
     if c.said is not None:
         return "said" if was_said(state, c.said) else "unsaid"
     if c.years is not None:
