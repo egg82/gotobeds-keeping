@@ -273,9 +273,9 @@ from the warm set (`warm` in the same file, a bag of its own) at the first closi
 own slot's, else the next closing that day. A beat that ends its day (the walk, an asking answered at night) hands the line
 to the first closing of the next played day, which is why day 10's morning closes warm after the walk; an `aftermath` there
 moves it to the next closing that day, and it is dropped if there is none. Two warm lines never close in a row, so a second
-heavy beat waits one closing. A warm line fills an `aftermath`, never replaces it. The debt is derived from the save's
-results and kept in `State.draws` (`idle.warm.*`, `engine/counter/warm.py`), so replay and checkpoints carry it with no new
-state field. A vignette may also be said once (`once` in the same file: the first closing from its `from_day`, in its `slot`
+heavy beat waits one closing. A warm line fills an `aftermath`, never replaces it. The debt is read from the save's
+results against `State.warm` (what was settled, the days it may be paid on, whether the last closing was warm), written
+only by `engine/counter/warm.py` and added at stored format 3. A vignette may also be said once (`once` in the same file: the first closing from its `from_day`, in its `slot`
 if it names one, written to `State.said`; `calm` keeps it from following a heavy beat straight on), and
 a bag vignette with a `from_day` is out of the pool until that day, the days that hold one back drawing from streams of
 their own so the bag still comes round whole. Priority at a closing: aftermath, warm, once, bag.

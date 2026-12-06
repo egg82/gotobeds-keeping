@@ -4,7 +4,7 @@ an `aftermath`, never replaces it. A `once` vignette is said at the first closin
 back from early days draws from streams of its own."""
 from dataclasses import replace
 
-from gotobeds_app.engine import (NO_CONTENT, Command, Days, EndSlot, Idle, Next, PlayedDay, Scene, Slot, State, Vignette,
+from gotobeds_app.engine import (NO_CONTENT, Command, Days, EndSlot, Idle, Next, PlayedDay, Scene, Slot, State, Vignette, Warm,
                                  World, apply, calendar_from_data, closing_line, new_game, replay)
 
 from gotobeds_app.engine.counter.said import was_said
@@ -38,10 +38,10 @@ def lines(w: World, log: list[Command], seed: int = 5) -> list[str | None]:
     return said
 
 
-def at(w: World, day: int, slot: Slot, results: tuple[tuple[str, str], ...], draws: tuple[tuple[str, int], ...] = ()) -> State:
+def at(w: World, day: int, slot: Slot, results: tuple[tuple[str, str], ...], warm: Warm = Warm()) -> State:
     """A state at the start of a slot, nothing at the counter (`beat` past the slot's beats), with `results` behind it."""
     return replace(new_game(5, w), day=day, slot=slot, hours_left=4, beat=len(w.content.days.played[0].beats[slot]) if day == 1 else 0,
-                   results=results, draws=draws)
+                   results=results, warm=warm)
 
 
 def close_on(state: State, w: World) -> State:
@@ -86,10 +86,10 @@ def test_an_aftermath_on_that_first_closing_moves_the_warm_line_to_the_next_clos
 def test_a_warm_line_nobody_could_take_is_dropped_by_the_end_of_the_next_played_day() -> None:
     w = world(("plain",), days=4)
     heavy = (("heavy", "seen"),)
-    day2 = at(w, 2, Slot.MORNING, heavy, (("idle.warm.first", 1), ("idle.warm.next", 2)))
+    day2 = at(w, 2, Slot.MORNING, heavy, Warm(first=1, later=2))
     day3 = replace(day2, day=3)
     assert closing_line(day3, w) not in WARM_LINES
-    assert dict(close_on(day3, w).draws)["idle.warm.mark"] == 1, "settled by being dropped"
+    assert close_on(day3, w).warm.settled == 1, "settled by being dropped"
     assert closing_line(replace(close_on(day3, w), day=4), w) not in WARM_LINES
 
 
@@ -108,7 +108,7 @@ def test_two_heavy_beats_owe_two_lines_never_in_a_row() -> None:
 def test_a_calm_vignette_waits_out_a_heavy_beat() -> None:
     calm = Idle(4, VIGNETTES, "draft", WARM, (Vignette("calm", "l_calm", False, None, "draft", calm=True),))
     w = world(("heavy",), idle=calm)
-    heavy = at(w, 1, Slot.MORNING, (("heavy", "seen"),), (("idle.warm.rest", 1),))
+    heavy = at(w, 1, Slot.MORNING, (("heavy", "seen"),), Warm(rest=True))
     assert closing_line(heavy, w) != "l_calm"
     assert closing_line(at(w, 1, Slot.MORNING, ()), w) == "l_calm"
 

@@ -70,6 +70,18 @@ class Coming:
 
 
 @dataclass(frozen=True)
+class Warm:
+    """What a heavy beat is still owed in warm lines (`counter/warm.py`, the only writer). `settled`: how many of
+    `State.results` were settled, so the heavy beats after it are owed a line. `first` and `later`: the days the debt may be
+    paid on, the day it was first seen at a closing and the first later day one came (0: not yet). `rest`: the last closing
+    was a warm line, so the next is not."""
+    settled: int = 0
+    first: int = 0
+    later: int = 0
+    rest: bool = False
+
+
+@dataclass(frozen=True)
 class State:
     seed: int
     day: int
@@ -188,6 +200,9 @@ class State:
     """(where, line id) for each once-limited line that was shown, in order: `where` is what showed it (a visit id for a
     news candidate with a `when`), and the record is what a later once-limited line and a `when` on `said` read
     (`counter/said.py`). A line that may repeat is never written. Added at format 2."""
+
+    warm: Warm = Warm()
+    """The warm lines heavy beats are still owed (`counter/warm.py`). Added at format 3."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
