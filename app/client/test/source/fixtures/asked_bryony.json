@@ -90,12 +90,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Mind, ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "he's never had a cough in his life",
+       "text": "He's never had a cough in his life",
        "points_at": [
         {
          "kind": "feature",
