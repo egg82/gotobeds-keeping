@@ -356,6 +356,24 @@
  "slot_done": false,
  "closing": null,
  "offered_wait": null,
+ "end_lands": {
+  "slot": "night",
+  "day": {
+   "day": 241,
+   "month": 9,
+   "day_of_month": 30,
+   "weekday": "wednesday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_gibbous",
+   "events": [],
+   "closed": [],
+   "season": "harvest",
+   "weather": "fog"
+  },
+  "past_next": true
+ },
  "shelves": [
   {
    "id": "front",

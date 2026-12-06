@@ -3397,6 +3397,34 @@
         ],
         "title": "DwellEvent"
       },
+      "EndLandsView": {
+        "properties": {
+          "slot": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "night"
+            ],
+            "title": "Slot"
+          },
+          "day": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "past_next": {
+            "type": "boolean",
+            "title": "Past Next"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slot",
+          "day",
+          "past_next"
+        ],
+        "title": "EndLandsView",
+        "description": "Where `end_slot` would land, for the End control's label; the engine's own preview, so it is what the command does."
+      },
       "EndSlotPreviewView": {
         "properties": {
           "ahead": {
@@ -7090,6 +7118,9 @@
               }
             ]
           },
+          "end_lands": {
+            "$ref": "#/components/schemas/EndLandsView"
+          },
           "shelves": {
             "items": {
               "$ref": "#/components/schemas/ShelfView"
@@ -7139,6 +7170,7 @@
           "slot_done",
           "closing",
           "offered_wait",
+          "end_lands",
           "shelves",
           "introductions"
         ],
