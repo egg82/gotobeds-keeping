@@ -61,18 +61,19 @@
    what --w holds the columns overlap, later in front, so the buttons keep their one row at one jar or five. The row is as
    tall as the candle already makes it. (--n is the count, --pairs the phone's columns.) */
 .surface .spacer { margin-left: -2.4%; }
-.blanks { display: flex; flex: none; align-items: flex-end; gap: calc(var(--iu) * 2px); align-self: flex-end; }
-.jars { --jar: calc(16px * var(--iu)); --w: calc(var(--iu) * 90px); --gaps: calc(var(--n) - 1); --rows: 1;
+.blanks { --jar: calc(16px * var(--iu)); display: flex; flex: none; align-items: center; gap: calc(var(--iu) * 2px); }
+.jars { --w: calc(var(--iu) * 90px); --gaps: calc(var(--n) - 1); --rows: 1;
   --step: min(calc(var(--jar) + var(--iu) * 2px), calc((var(--w) - var(--jar)) / max(1, var(--gaps))));
   display: grid; grid-auto-flow: column; grid-auto-columns: var(--step); grid-template-rows: repeat(var(--rows), var(--jar));
   width: calc(var(--jar) + var(--gaps) * var(--step)); }
-[data-layout="tall"] .jars { --w: calc(var(--iu) * 33px); --gaps: calc(var(--pairs) - 1); --rows: 2; }
-[data-layout="tall"] .jars .ebba-jar:nth-child(odd) { grid-row: 2; }
-[data-layout="tall"] .jars .ebba-jar:nth-child(even) { grid-row: 1; }
+[data-layout="tall"] .jars { --w: calc(var(--iu) * 33px); --gaps: calc(var(--pairs) - 1); }
+[data-layout="tall"] .jars.tiered { --rows: 2; }
+[data-layout="tall"] .jars.tiered .ebba-jar:nth-child(odd) { grid-row: 2; }
+[data-layout="tall"] .jars.tiered .ebba-jar:nth-child(even) { grid-row: 1; }
 .ebba-jar { position: relative; width: var(--jar); height: var(--jar); line-height: 0; }
 .ebba-jar .jar-label { --fw: calc(var(--iu) * 1px); position: absolute; left: calc(var(--jar) * .22); top: calc(var(--jar) * .55);
   width: calc(var(--jar) * .56); height: calc(var(--jar) * .26); min-width: 0; min-height: 0; margin: 0; padding: 0; box-sizing: border-box;
   box-shadow: none; }
 .recipe.forgotten .jar-label.blank { justify-self: start; }
-/* The label kept back, beside the blanks: the same paper, and in the shopkeeper's upright hand when it has a name. */
+/* The label kept back, beside the jars: one it can't place is another of the jars, and one with a name is the same paper in the shopkeeper's upright hand. */
 .jar-label.kept { display: inline-block; min-width: 4.5em; margin: 0; color: var(--g1); }

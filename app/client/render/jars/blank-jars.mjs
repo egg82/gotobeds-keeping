@@ -1,5 +1,5 @@
 // A real-browser check that Ebba's jars (one per memory spent, up to the five recipes) sit in the counter's row, cover no
-// button, leave the counter's buttons in their one row and push nothing above the room line, on a phone and a wide screen.
+// button, sit beside Shelves on the buttons' line, leave the counter's buttons in their one row and push nothing above the room line, on a phone and a wide screen.
 // Measures the jar row against every visible button's box; a planted overlap, wrap or rise must go red. The page is
 // the built bundle with its API stubbed from a captured fixture and no art (a missing sprite keeps its box).
 // Usage: npm run build && node render/jars/blank-jars.mjs. Browser: playwright-core's own, or the binary named by CHROME.
@@ -7,11 +7,11 @@ import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const SIZES = [[390, 844], [1280, 800]];
-const SPENT = 5;
+let spent = 5; // memories spent on the page being measured
+const NEAR = 48; // CSS px: a little over the counter top's own gap between things (30 at 1280)
 const state = JSON.parse(readFileSync('test/counter/fixtures/bryony_state.json', 'utf8'));
 state.you = { ...state.you, name: 'Ysolde', gender: 'she' }; // a named save skips the opening and goes straight to the counter
 state.opening = null;
-state.costs = { ...state.costs, memories_spent: SPENT };
 const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
 const JSON_BODIES = { '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/saves/1/state': state, '/api/me': { account: true } };
 
@@ -39,13 +39,21 @@ function measure() {
  * the jars may not move anything else on the counter top. */
 function violations(m, bare) {
   const out = [];
-  if (m.jars.length !== SPENT) out.push(`drew ${m.jars.length} jars for ${SPENT} memories spent`);
+  if (m.jars.length !== spent) out.push(`drew ${m.jars.length} jars for ${spent} memories spent`);
   if (m.buttons.length === 0) out.push('measured no buttons');
   const tops = new Set(m.tools.map((t) => Math.round(t.top)));
   if (m.tools.length < 3 || tops.size > 1) out.push(`the counter's buttons are on ${tops.size} rows (${m.tools.length} measured)`);
   const others = (list) => list.filter((e) => e.name !== 'blanks');
   others(m.risen).forEach((e, i) => { if (Math.abs(e.top - others(bare.risen)[i].top) > 0.5) out.push(`the jars move ${e.name}`); });
   for (const e of m.risen) if (e.top < m.surface.top - 0.5) out.push(`${e.name} rides above the room line`);
+  const shelves = m.tools.find((t) => t.name.startsWith('Shelves'));
+  if (shelves === undefined || m.jars.length === 0) out.push('measured no Shelves button or no jars');
+  else {
+    const right = Math.max(...m.jars.map((j) => j.right));
+    const middle = (Math.min(...m.jars.map((j) => j.top)) + Math.max(...m.jars.map((j) => j.bottom))) / 2;
+    if (shelves.left - right < 0 || shelves.left - right > NEAR) out.push(`the jars are ${Math.round(shelves.left - right)}px from Shelves, not within ${NEAR}`);
+    if (Math.abs(middle - (shelves.top + shelves.bottom) / 2) > 2) out.push('the jars are not on the line of the buttons');
+  }
   m.jars.forEach((j, i) => {
     if (j.left < m.surface.left || j.right > m.surface.right || j.top < m.surface.top || j.bottom > m.surface.bottom) out.push(`jar ${i + 1} leaves the counter top`);
     for (const b of m.buttons) {
@@ -56,6 +64,7 @@ function violations(m, bare) {
 }
 
 async function counterAt(browser, [width, height], plant) {
+  state.costs = { ...state.costs, memories_spent: spent };
   const page = await browser.newPage({ viewport: { width, height } });
   await stub(page);
   await page.goto('http://gb.test/');
@@ -71,19 +80,24 @@ async function counterAt(browser, [width, height], plant) {
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 let failed = false;
+const plants = {
+  'jars over a button': '.blanks { position: fixed !important; left: 0 !important; bottom: 0 !important; top: auto !important; }',
+  'Mortar wrapped onto a second row': '.surface { flex-wrap: wrap !important; } .surface > .obj + .obj + .obj { flex: 0 0 100% !important; }',
+  'a stray jar row away from the buttons': '.blanks { order: -1 !important; margin-right: 200px !important; }',
+  'counter riding above the room line': '.stock { height: 800px !important; }',
+};
+const only = (...names) => Object.fromEntries(names.map((n) => [n, plants[n]]));
 for (const size of SIZES) {
-  const real = violations(...(await counterAt(browser, size)));
-  console.log(`${size[0]} wide, jars clear of every button: ${real.length === 0 ? 'ok' : real.join('; ')}`);
-  const plants = {
-    'jars over a button': '.blanks { position: fixed !important; left: 0 !important; bottom: 0 !important; top: auto !important; }',
-    'Mortar wrapped onto a second row': '.surface { flex-wrap: wrap !important; } .surface > .obj + .obj + .obj { flex: 0 0 100% !important; }',
-    'counter riding above the room line': '.stock { height: 800px !important; }',
-  };
-  if (real.length > 0) failed = true;
-  for (const [name, css] of Object.entries(plants)) {
-    const caught = violations(...(await counterAt(browser, size, css)));
-    console.log(`${size[0]} wide, plant "${name}": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
-    if (caught.length === 0) failed = true;
+  for (const [n, planted] of [[1, only('a stray jar row away from the buttons')], [5, plants]]) {
+    spent = n;
+    const real = violations(...(await counterAt(browser, size)));
+    console.log(`${size[0]} wide, ${n} jar${n === 1 ? '' : 's'} beside Shelves and clear of every button: ${real.length === 0 ? 'ok' : real.join('; ')}`);
+    if (real.length > 0) failed = true;
+    for (const [name, css] of Object.entries(planted)) {
+      const caught = violations(...(await counterAt(browser, size, css)));
+      console.log(`${size[0]} wide, ${n} jar${n === 1 ? '' : 's'}, plant "${name}": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
+      if (caught.length === 0) failed = true;
+    }
   }
 }
 await browser.close();

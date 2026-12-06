@@ -12,21 +12,23 @@ export function blankLabel(doc: Document): HTMLElement {
   return label;
 }
 
-/** One of Ebba's jars on the counter: the jar's glass with a blank paper label on its face. */
-export function blankJar(doc: Document): HTMLElement {
+/** A jar on the counter: the jar's glass with a blank paper label on its face, said as `say`. */
+function jarSaying(doc: Document, say: string): HTMLElement {
   const jar = el(doc, 'span', 'ebba-jar', sprite(doc, 'icons', 'jar_wide_blue', 'icon grade', 'var(--iu)'), el(doc, 'span', 'jar-label ebba blank'));
   jar.setAttribute('role', 'img');
-  jar.setAttribute('aria-label', 'A blank label: a memory spent');
+  jar.setAttribute('aria-label', say);
   return jar;
+}
+
+/** One of Ebba's jars: a memory spent. */
+export function blankJar(doc: Document): HTMLElement {
+  return jarSaying(doc, 'A blank label: a memory spent');
 }
 
 /** The label kept back: in the shopkeeper's upright hand with the name on it, or one they can't place. */
 export function keptLabel(doc: Document, kept: KeptLabelView): HTMLElement {
   if (kept.name !== null) return el(doc, 'span', 'jar-label kept', kept.name);
-  const label = el(doc, 'span', 'jar-label ebba blank kept');
-  label.setAttribute('role', 'img');
-  label.setAttribute('aria-label', "A label you can't place");
-  return label;
+  return jarSaying(doc, "A label you can't place");
 }
 
 export interface Blanks {
@@ -44,6 +46,7 @@ export function blankRow(doc: Document, b: Blanks): HTMLElement[] {
   const jars = el(doc, 'div', 'jars', ...Array.from({ length: b.spent }, () => blankJar(doc)));
   jars.style.setProperty('--n', String(b.spent));
   jars.style.setProperty('--pairs', String(Math.ceil(b.spent / 2)));
+  jars.classList.toggle('tiered', b.spent > 1);
   const row = el(doc, 'div', 'blanks', ...(b.spent > 0 ? [jars] : []), ...kept);
   row.setAttribute('aria-label', b.forgotEbba ? 'The jars' : "Ebba's jars");
   return [row];
