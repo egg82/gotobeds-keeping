@@ -4,7 +4,9 @@ whatever its kind, so a new kind needs a `FORMS` entry and its cases in `forms` 
 Per visit reply naming a `daylight` form: `unknown_form` at `visits[i].on_outcome.<k>.daylight.kind` for a kind `FORMS`
 has no rules for; `not_ask` at `.daylight` on a visit that is not an ask; `unknown_id` at `.daylight.case` for a case the
 kind does not have; `not_harm` there, detail the kinds that are not, when a subject the case's goal reaches is not a harm
-(a form never works on a villager, an animal or a thing: it reaches the ill itself). Then per played day: `over_busiest`
+(a form never works on a villager, an animal or a thing: it reaches the ill itself); `missing_field` at `.daylight.miss` when the case has no guide
+and the reply names no line for the asker to say when the form is refused as a miss (a guided case's own steps say what is wrong), and
+`unknown_id` there for a line content does not have (the visit's speech checks hold the asker to the villager). Then per played day: `over_busiest`
 at `days.played[i].<slot>`, detail `<customers + forms>><busiest>`, when a front slot's ordinary customers (its written
 count less one per form, `engine.customers_in`) plus the daylight forms it places come to more than the busiest count
 any played day writes for a slot (none when no day writes one), so the counter does not grow (each takes the serve
@@ -20,6 +22,7 @@ FRONT = (Slot.MORNING, Slot.AFTERNOON)
 
 
 def _replies(content: Content, forms: Mapping[str, Mapping[str, Daylit]]) -> Iterator[Problem]:
+    lines = {x.id for x in content.lines}
     for i, v in enumerate(content.visits):
         for k, r in v.on_outcome.items():
             form = r.daylight
@@ -37,6 +40,10 @@ def _replies(content: Content, forms: Mapping[str, Mapping[str, Daylit]]) -> Ite
             bad = tuple(dict.fromkeys(x for x in case.reaches if x != "harm"))
             if bad:
                 yield Problem(f"{w}.case", "not_harm", bad)
+            if not case.guided and form.miss is None:
+                yield Problem(f"{w}.miss", "missing_field")
+            if form.miss is not None and form.miss not in lines:
+                yield Problem(f"{w}.miss", "unknown_id")
 
 
 def _slots(content: Content) -> Iterator[Problem]:

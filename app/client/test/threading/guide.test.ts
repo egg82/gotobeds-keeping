@@ -4,13 +4,14 @@ import assert from 'node:assert/strict';
 import type { ThreadingView } from '../../src/api';
 import { allows, currentStep, isTarget, type Action, type Hand } from '../../src/threading/guide';
 import { emptyRing, readingOf, type Ring } from '../../src/threading/reading';
-import { captionOf, goalOf, statusOf } from '../../src/threading/words';
+import { captionOf, goalOf, missLine, statusOf } from '../../src/threading/words';
 import served from './fixtures/kit_keeping.json';
 
 const kit = served as ThreadingView;
 const guided = (ring: Ring, picked: string | null = null): Hand =>
-  ({ ring, picked, guided: true, locked: false, step: currentStep(kit.guide, ring) });
-const free = (ring: Ring, picked: string | null = null): Hand => ({ ring, picked, guided: false, locked: false, step: null });
+  ({ ring, picked, guided: true, holds: false, locked: false, step: currentStep(kit.guide, ring) });
+const free = (ring: Ring, picked: string | null = null): Hand =>
+  ({ ring, picked, guided: false, holds: kit.holds.includes(readingOf(kit, ring).verdict), locked: false, step: null });
 const pick = (charm: string): Action => ({ kind: 'pick', charm });
 const place = (at: number): Action => ({ kind: 'place', at });
 
@@ -41,7 +42,10 @@ assert.equal(allows(free(first, 'feather'), place(1)), true);
 assert.equal(allows(free(first), { kind: 'lift', at: 0 }), true);
 assert.equal(allows(free(first), { kind: 'lift', at: 1 }), false);
 assert.equal(allows(free(first), { kind: 'commit' }), false);
-assert.equal(allows(free(['tooth', 'bit', 'grass', 'feather']), { kind: 'commit' }), true, 'a ring that will not hold can still be tried');
+assert.equal(allows(free(full), { kind: 'commit' }), true, 'a ring that holds fast can be tied off');
+assert.equal(allows(free(['tooth', 'bit', 'grass', 'feather']), { kind: 'commit' }), false, 'a ring that frees Kit is greyed, not left to shake');
+assert.equal(allows(free(['tooth', 'grass', 'bit', 'feather']), { kind: 'commit' }), false, 'a ring that holds nothing is greyed');
+assert.equal(allows({ ...guided(full), holds: false }, { kind: 'commit' }), true, 'the guided First is as it was');
 assert.equal(isTarget(free(empty), pick('tooth')), false, 'nothing glows unguided');
 
 // The words: each charm says what it does now, and the goal reads from the verdict.
@@ -56,3 +60,13 @@ assert.equal(captionOf(kit, apart, readingOf(kit, apart), 0), 'holds nothing');
 assert.equal(captionOf(kit, apart, readingOf(kit, apart), 1), null);
 assert.equal(statusOf(kit, readingOf(kit, empty)), 'Kit not held');
 assert.equal(goalOf(kit), 'Hold Kit.');
+
+// What a greyed Tie off says: one line for a ring that frees the subject, one for a ring that holds nothing; none while a
+// place is empty, when the ring holds, or on the guided First.
+const lineOf = (ring: Ring, isGuided = false): string | null => missLine(kit, ring, readingOf(kit, ring), isGuided);
+assert.equal(lineOf(freed), "As it's threaded, this ring frees Kit. Tie off once it holds fast.");
+assert.equal(lineOf(['tooth', 'grass', 'bit', 'feather']), "As it's threaded, nothing holds Kit. Tie off once it holds fast.");
+assert.equal(lineOf(full), null);
+assert.equal(lineOf(freed, true), null);
+assert.equal(lineOf(['tooth', 'bit', 'grass', null]), null);
+assert.equal(lineOf(empty), null);

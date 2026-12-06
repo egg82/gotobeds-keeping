@@ -43,6 +43,9 @@ class RingTable:
     subjects: tuple[tuple[str, str], ...]
     """(id, name) of each subject a charm can name."""
     goal: str
+    holds: tuple[str, ...]
+    """The verdicts the goal can read for the ring to hold (a tie-off on any other is refused at no cost); never what
+    each leads to."""
     steps: tuple[RingStep, ...]
     """The guided First's steps in order; empty for a case with no guide."""
     done: str
@@ -62,6 +65,7 @@ def ring_table_of(case: ring.Case, everyday: bool = False) -> RingTable:
     guide = case.guide
     return RingTable(case.id, case.places, tuple(RingCharm(c.id, c.name, c.kind, c.names, c.asks, c.rule) for c in case.charms),
                      tuple((s.id, s.name) for s in case.subjects), case.goal,
+                     tuple(case.holds),
                      () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done, everyday)
 
 

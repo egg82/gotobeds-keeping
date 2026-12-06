@@ -17,6 +17,7 @@ from tests.visits_contract.build import calendar, refusal
 class Stub:
     """A made-up form's case: any plan of two steps performs it, using up what the plan names."""
     reaches: tuple[str, ...] = ("harm",)
+    guided: bool = True
 
     def seal(self, plan: tuple[str, ...], /) -> Called:
         if len(plan) != 2:

@@ -2,12 +2,14 @@
    Palette ramp and amber accent are the screen mock-up's (game-design/ui-v2). */
 @import './room/frames.css';
 @import './room/window.css';
+@import './room/night.css';
 .counter-layer, .sheet-layer {
   --px: calc(var(--u) * 1px);
   --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
   --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
   --amb: #e8a84e; --amb-glow: rgba(232, 168, 78, .42);
   --grade: grayscale(.62) sepia(.28) hue-rotate(52deg) saturate(.8) brightness(.78);
+  --grade-back: grayscale(.66) sepia(.28) hue-rotate(52deg) saturate(.75) brightness(.46);
   font-size: calc(max(13px, calc(var(--u) * 2.2px)) * var(--ts, 1));
   line-height: 1.25;
   text-align: left;

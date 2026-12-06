@@ -5,7 +5,8 @@ case is performed, never chosen, and served as an ordinary customer's remedy is,
 `Daylight(visit, plan)`: refusals, in order: `not_here` (`visit` is not the ask visit at the counter, or no pick of it
 names a daylight form), `wrong_slot` (only the morning and afternoon are the counter's), `slot_closed` and
 `not_enough_hours` as a `Wait` of `customers.SERVE_HOURS` would be, then the form's own codes (`FORMS`; for a bottle,
-`World.callings`' `seal`: `uncalled` when the bottle catches the wrong thing, so the player tries again for nothing),
+`World.callings`' `seal`: `uncalled` (`MISS`) when the bottle catches the wrong thing, so the player tries again for
+nothing, and the refusal carries the reply's `daylight.miss` line for the asker to say),
 then `not_in_stock` for an ingredient the form uses up that is not held. When it works: the serve hour is spent, what the
 form uses leaves stock, the case's `outcome` (the reply's key, which the content checks hold it to) is the visit's result,
 the visit concludes on that reply (`visits.py`, `concluded`) and its beat goes behind the player. It costs no years and no
@@ -25,7 +26,7 @@ from ..errors import Refused
 from ..slots import spend
 from ..state import State
 from ..stock import take
-from ..world import Daylit, World
+from ..world import MISS, Daylit, World
 from .customers import FRONT, SERVE_HOURS
 from .order import behind, counter
 from .visits import concluded, meet, visit_of
@@ -52,7 +53,10 @@ def perform(state: State, world: World, command: Daylight) -> State:
     form = reply.daylight
     assert form is not None
     after = meet(spend(state, world, SERVE_HOURS), world, visit.id)
-    done = FORMS[form.kind](world)[form.case].seal(command.plan)
+    try:
+        done = FORMS[form.kind](world)[form.case].seal(command.plan)
+    except Refused as refused:
+        raise Refused(refused.reason, form.miss if refused.reason == MISS else None) from None
     after = hang(take(after, tuple((i, 1) for i in done.uses)), world, visit)
     after = concluded(replace(after, results=(*after.results, (visit.id, done.outcome))), world, visit, reply)
     return behind(after, state, world)

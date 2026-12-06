@@ -108,8 +108,8 @@ class StepView(BaseModel):
 
 class ThreadingView(BaseModel):
     """A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds
-    `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and
-    what each would lead to, stay on the server."""
+    `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which verdicts hold are
+    here (so the page can grey a tie-off that would be refused), but what each would lead to stays on the server."""
 
     id: str
     places: int
@@ -117,6 +117,8 @@ class ThreadingView(BaseModel):
     subjects: list[SubjectView]
     goal: str
     """The subject id the keeping is for."""
+    holds: list[str]
+    """The goal's verdicts (`freed`, `unheld`, `asked`, `fast`) a tie-off holds on; on any other it is refused at no cost."""
     guide: list[StepView]
     """The guided First, in order; empty when the case is not guided."""
     done: str
@@ -132,7 +134,7 @@ def get_threading(case_id: str, account: Account, svc: Svc) -> ThreadingView:
     if account is None or table is None:
         raise NotFound()
     return ThreadingView(
-        id=table.id, places=table.places, goal=table.goal, done=table.done, everyday=table.everyday,
+        id=table.id, places=table.places, goal=table.goal, done=table.done, holds=list(table.holds), everyday=table.everyday,
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
         subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
         guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,
@@ -171,6 +173,9 @@ class UnthreadingView(BaseModel):
     """The guided First, in order (`act` "take" or "commit"); empty when the case is not guided."""
     done: str
     """The line the guided First ends on; empty when not guided."""
+    takes_off: list[str]
+    """The charms a releasing that plays in one tap takes off, exactly those `unthread` with no charms removes, so the
+    page can show them coming off; empty for any other case, whose answer stays on the server."""
 
 
 def unthreading_view(svc: Services, case_id: str, state: engine.State) -> UnthreadingView | None:
@@ -181,7 +186,9 @@ def unthreading_view(svc: Services, case_id: str, state: engine.State) -> Unthre
     table = svc.unthread_table(case_id, state.wall)
     if table is None:
         return None
-    return UnthreadingView(
+    hung = next((h for h in state.wall if h.ring == svc.unthreads[case_id].ring), None)
+    takes_off = svc.world.releases[case_id].takes_off(*((hung.off, hung.settled) if hung else ((), ())))
+    return UnthreadingView(takes_off=list(takes_off),
         id=table.id, frees=list(table.frees), settled=list(table.settled), hours=table.hours, done=table.done,
         gone=list(table.gone), inert=list(table.inert),
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],

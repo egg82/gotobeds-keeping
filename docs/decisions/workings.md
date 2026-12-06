@@ -71,14 +71,19 @@ was paid by whoever worked it before, so a dead worker's keeping runs to the end
 (Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
 night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
 Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
-tight one offers nothing to renew. Renewing is one tap on the ring's frame, with no threading to play: it takes the
-night and the years, and the frame says both before the tap. New keepings stay threading puzzles and renewals become
-one tap (owner, 2026-12-01, #304): a ring already tied needs no new answer. Mother Sedge's three rings and
+tight one offers nothing to renew. Renewing is one action on the ring's own screen, with no threading to play: the wall's
+"Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
+(design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that
+plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unthread it"
+does it. The screen draws the ring's cord as the releasing surface does, every charm in its place and none acting, with the kept
+face inside; a releasing that plays in one tap says which charms it takes off (`takes_off` on its case's table, exactly what
+`unthread` with no charms removes, and empty for any case the player plays), and those are drawn crossed and numbered; a ring with no cord written is drawn as the wall hangs it. Opening the screen costs nothing and "Not yet" holds the focus; the screen is not kept over a reload. New keepings stay threading puzzles and renewals ask no
+new answer (owner, 2026-12-01, #304): a ring already tied needs none. Mother Sedge's three rings and
 Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
 First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
 "renew by Fri" on a Monday says the same, and any four days hold one of Josiah's cart days (Tuesday and Friday), so an
 ingredient for the renewal can always arrive in time. It is still a tuning number, set by play. Mother Sedge's three
-rings hang slack for one night each (`slack` in `rings.json`): they are renewed in one tap with nothing to make, so
+rings hang slack for one night each (`slack` in `rings.json`): they are renewed from the ring's screen with nothing to make, so
 their one night needs no cart day. A stay-up is deliberately left as the way out of their crowded night: a night bought
 with sleep, stated before the player commits. Day 47 is not a played day, so a stay-up on night 46 costs the sleep and
 no counter; a skipped morning costs no more than the spend.
@@ -328,6 +333,11 @@ checked once (`app/gotobeds_app/content/daylight/checks.py`):
   rule holds for them as they stand and no draw changed. The reason: the counter never
   grows, and the playtest found a crowded counter rote. The design session accepted this form of the rule (customers
   plus forms in a slot no more than the busiest slot any played day has).
+
+A miss at the counter is refused `uncalled`, free and unrecorded, and the reply's `daylight.miss` line is said by the
+asker (`docs/decisions/principles.md`, "A refused seal at the counter is the asker's to answer"); the engine's signal is
+`MISS` in the `Daylit` protocol (`app/gotobeds_app/engine/world.py`), so a new kind raises it and the same field and
+check serve it.
 
 The knot is Ring threading's daylight form (#657): an everyday threading, a case in `threadings.json` marked
 `everyday`, played through the same rules and solver and tied at the counter by a reply's `knot` daylight form. Its
