@@ -162,15 +162,16 @@ def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
 
 
 def wanted(content: Content, played: PlayedDay, slot: Slot) -> int:
-    """How many ordinary customers `played` brings in `slot`: what the day writes, less on a story day (a played day that
-    places a visit that is not the pool's) from the pool's `story_days` day on."""
+    """How many ordinary customers `played` brings in `slot`, the one home of that number: what the day writes, capped on a story day (a slot's own displacements come off the capped count), from the pool's
+    `story_days` day on: a day that places, in a front-room slot, a visit that waits on nothing. A visit with a `when` may
+    not come, and whether it does cannot be read here, since the draw is worked out ahead of the save's state."""
     written = played.customers.get(slot, 0)
     story = None if content.customers is None else content.customers.story_days
     if story is None or played.day < story.from_day or slot not in story.customers:
         return written
-    if not any(b in content.visit_by_id for beats in played.beats.values() for b in beats):
-        return written
-    return min(written, story.customers[slot])
+    visits = (content.visit_by_id[b] for s in FRONT for b in played.beats[s] if b in content.visit_by_id)
+    capped = min(written, story.customers[slot]) if any(v.when is None for v in visits) else written
+    return capped
 
 
 def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None) -> dict[tuple[int, Slot], tuple[str, ...]]:

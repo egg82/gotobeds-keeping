@@ -10,9 +10,11 @@ played morning brings ordinary customers after its story beats, each with a smal
 
 - **What decides what.** How many come is written data: each played day's `customers` (`days.json`), per front-room
   slot, never a loose "around N", less on a story day: from the pool's `story_days.from_day` (day 32, past the premise
-  weeks, so their landing table cannot move) a played day that places a story visit brings at most the pool's
-  `story_days.customers` in a slot (2 in the morning), and a day with none keeps what it writes, or weeks 9 to 11 would
-  go thin (design session ruling on #656). A daylight form's displacement (`docs/decisions/workings.md`) applies on top. Who comes, and with what, is Chance's: the pool is `app/gotobeds_app/content/data/counter/customers.json`, each entry
+  weeks, so their landing table cannot move) a played day that places a story visit in the morning or afternoon takes at
+  most the pool's `story_days.customers` in a slot (2 in the morning); a day with none keeps what it writes, or weeks 9 to
+  11 would go thin (design session ruling on #656). Only a visit that waits on nothing counts: one with a `when` may not
+  come, and whether it does cannot be read while the draw is worked out ahead of the save's state (a draw that followed it
+  broke the repeat rule on replay). A night-only beat does not count. A daylight form's displacement (`docs/decisions/workings.md`) applies on top. Who comes, and with what, is Chance's: the pool is `app/gotobeds_app/content/data/counter/customers.json`, each entry
   a plain diagnosis visit (one villager with one problem), and the draw is two shuffle bags a season, the first picking
   the villager, the second that villager's problem (`app/gotobeds_app/engine/counter/customers.py`). Since chance picks who, every
   customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
