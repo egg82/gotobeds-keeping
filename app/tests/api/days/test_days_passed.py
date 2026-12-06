@@ -6,6 +6,8 @@ Day 1 is Monday 2 February: Tuesdays and Fridays are the carter's, Thursdays Cob
 Sundays and Mondays carry no event outside the nine nights and the May fair."""
 from dataclasses import replace
 
+import pytest
+
 from gotobeds_app import engine
 from gotobeds_app.api.line_views import line_view
 from gotobeds_app.api.views.days.passed import days_passed_line
@@ -127,6 +129,17 @@ def test_the_chalk_by_its_readings() -> None:
     both = replace(START, workings=((2, "keeping"), (3, "keeping"), (9, "keeping"), (10, "keeping")))
     assert said(range(5, 15), both).endswith(" " + sentence(frag(CHALK["still_every"], weekday="Saturday")))
     assert said(range(5, 15), WORKED).endswith(" " + sentence(frag(CHALK["mixed"], weekday="Saturday")))
+
+
+NAMED = replace(WORKED, learned=(("list_lettice", 11),))
+"""The same week as `WORKED`, with a name written on Ebba's list on day 11 (Thursday)."""
+
+
+@pytest.mark.xfail(strict=True, reason="#716: a name written in a week the workings would have stuck has no case of its own")
+def test_a_name_that_moved_the_mark_has_its_own_chalk_case() -> None:
+    named = said(range(12, 15), NAMED)
+    assert named == sentence(count("days", 3)) + " " + sentence(frag(CHALK["named"], weekday="Saturday"))
+    assert said(range(12, 15), WORKED) == sentence(count("days", 3)) + " " + sentence(frag(CHALK["still"], weekday="Saturday"))
 
 
 def test_a_long_pass_keeps_the_feasts_and_a_chalk_that_stood_still() -> None:
