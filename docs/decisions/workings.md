@@ -337,6 +337,14 @@ narration; the places are what goes on the thread and keep `MAX_PLACES` like any
 ring never names an everyday threading, and the result it records is its reply's key
 (`app/gotobeds_app/content/threadings.py`, `check_knots`).
 
+Four knots ship, in teaching order, each an afternoon ask on a day already played that writes no customers in the
+afternoon: Susan's sprain thread, asked through Wilf after the ice (the guided First, the day after the walk plus 15,
+day 22), Wilf's wart thread from the lode (a second charm that frees, day 120), Hob's sprain thread at haysel (the lead
+shot, day 150: no played day falls in late June, and the almanac's July still has the hay on the washes) and Agnes's
+first wart, only once `agnes_walks_home` was seen (all of them combined, day 185). Wilf and Hob are counter regulars, so
+the day that brings one draws its morning from a pool without him; days 120 and 150 write two morning customers, not
+three. The surface is the threading's, over the counter by day for the hour, committing `daylight`.
+
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the
 back room's planks. A household's own water is the item `own_water`, drawn as a stoppered clay jar, so it never shares
