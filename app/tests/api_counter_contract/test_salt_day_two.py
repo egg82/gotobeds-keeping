@@ -30,13 +30,15 @@ def test_before_the_cart_the_note_says_the_carter_comes_today(make_client: Maker
     tuesday = play.send("end_slot").json()["state"]
     text, come, now, arrives = note(tuesday)
     assert (tuesday["day"], text, come, now, arrives["day"]) == (2, "You need salt for the eels.", False, None, 2)
-    assert "salt_eel" not in [r["id"] for r in tuesday["recipes"]], "no salt yet: nothing to salt the eels with"
+    [eels] = [r for r in tuesday["recipes"] if r["id"] == "salt_eel"]
+    assert (eels["refused"], [m["ingredient"]["id"] for m in eels["missing"]]) == ("not_in_stock", ["salt"]), \
+        "no salt yet: the eels' make is stood down, saying it needs salt"
 
 
 def test_after_the_cart_the_mortar_is_lit_with_the_eels_and_the_morning_is_held(make_client: Maker):
     state = morning_after_the_cart(make_client).state().json()
     assert note(state) == ("The salt has come.", True, "You can salt the eels now.", None), "it never names the carter again"
-    assert "salt_eel" in [r["id"] for r in state["recipes"]]
+    assert [(r["id"], r["refused"]) for r in state["recipes"] if r["id"] == "salt_eel"] == [("salt_eel", None)]
     assert (state["counter"], state["slot"], state["slot_done"]) == (None, "morning", False)
 
 
@@ -72,7 +74,7 @@ def test_ending_the_morning_walks_past_it_and_it_never_holds_again_though_its_no
 def test_with_the_hours_short_the_eels_say_why_in_the_code_make_gives(make_client: Maker):
     play = morning_after_the_cart(make_client)
     before = play.state().json()
-    assert [(r["id"], r["refused"]) for r in before["recipes"]] == [("sleep_tea", None), ("salt_eel", None)]
+    assert [(r["id"], r["refused"]) for r in before["recipes"]] == [("sleep_tea", None), ("salt_eel", None), ("chestnut_bottle", "not_in_stock")]
     assert (before["wants"][0]["make_hours"], before["wants"][0]["make_refused"], before["wants"][0]["under"]["id"]) == (2, None, "want_salt_now")
     assert play.send("wait", {"hours": before["hours_left"] - 1}).status_code == 200
     short = play.state().json()
@@ -82,17 +84,19 @@ def test_with_the_hours_short_the_eels_say_why_in_the_code_make_gives(make_clien
     for recipe in short["recipes"]:
         refused = play.send("make", {"recipe": recipe["id"]})
         assert (refused.status_code, refused.json()["error"]) == (422, recipe["refused"]), recipe["id"]
-    assert [r["id"] for r in short["recipes"]] == ["sleep_tea", "salt_eel"], "a make the hours refuse is still listed"
+    assert [r["id"] for r in short["recipes"]] == ["sleep_tea", "salt_eel", "chestnut_bottle"], "a make the hours refuse is still listed"
 
 
-def test_a_make_the_stock_also_refuses_is_not_offered_however_short_the_hours(make_client: Maker):
+def test_a_make_the_stock_also_refuses_gives_the_hours_code_and_still_says_what_it_needs(make_client: Maker):
     play = night(make_client)
     for kind, payload in (("trade", {"visit": "wilf_eels"}), ("next", {}), ("end_slot", {})):
         assert play.send(kind, payload).status_code == 200
     tuesday = play.state().json()
     assert play.send("wait", {"hours": tuesday["hours_left"]}).status_code == 200
     spent = play.state().json()
-    assert "salt_eel" not in [r["id"] for r in spent["recipes"]], "no salt: nothing to salt the eels with"
+    [eels] = [r for r in spent["recipes"] if r["id"] == "salt_eel"]
+    assert (eels["refused"], [m["ingredient"]["id"] for m in eels["missing"]]) == ("not_enough_hours", ["salt"]), \
+        "make checks the hours first, and the card still names the salt more hours would not bring"
     assert "salt" not in [item["id"] for item in spent["stock"]]
     assert spent["wants"][0]["under"] is None, "no salt: the note says nothing of the time"
     assert (spent["wants"][0]["make_refused"], play.send("make", {"recipe": "salt_eel"}).json()["error"]) == (None, "not_enough_hours"), \
