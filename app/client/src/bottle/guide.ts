@@ -3,7 +3,7 @@
 // step's action acts (docs/decisions/teaching.md, "Minigames teach by trying, not by text"); a teach (a guide with no
 // seal) steps back once its layers are in. The step a plan is on follows the server's `current_step`
 // (gotobeds_app/minigames/bottle/guide.py).
-import type { BottleView } from '../api';
+import type { BottleView, LineView } from '../api';
 import type { Plan, Reading } from './reading';
 
 export type Step = BottleView['guide'][number];
@@ -22,6 +22,8 @@ export interface Hand {
   /** The guided step now current, or null (unguided, a teach stepped back, or the walk-through). */
   step: Step | null;
   guided: boolean;
+  /** What the asker said to the last seal that missed, until the plan changes; null otherwise. */
+  miss: LineView | null;
   /** The calling back is done: nothing acts but the way back. */
   locked: boolean;
 }

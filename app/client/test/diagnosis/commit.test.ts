@@ -17,7 +17,7 @@ const answering = (body: unknown, status: number): typeof fetch => async () => n
 const payload = { visit: 'bryony_gran_tired', condition: 'gran_tired', remedy: 'cordial' };
 
 const refused = await postCommand(bryony.saveId, 0, 'serve', payload, answering(fizzled, 422));
-assert.deepEqual(refused, { kind: 'refused', code: 'fizzled' });
+assert.deepEqual(refused, { kind: 'refused', code: 'fizzled', line: null });
 const held = await settle(bryony, refused);
 assert.deepEqual(held, { kind: 'held', message: null }, 'a fizzle changes nothing and says nothing');
 

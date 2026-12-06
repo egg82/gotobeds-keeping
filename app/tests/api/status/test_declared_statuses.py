@@ -88,7 +88,8 @@ def test_422_is_the_apis_error_body_on_exactly_the_operations_that_can_fail_vali
     for method, path, op in operations(spec):
         declared = op["responses"].get("422")
         if declared is not None:
-            assert declared["content"]["application/json"]["schema"] == {"$ref": "#/components/schemas/ErrorBody"}, (method, path)
+            body = "RefusedBody" if path.endswith("/commands") else "ErrorBody"  # a command's refusal can carry the asker's line
+            assert declared["content"]["application/json"]["schema"] == {"$ref": f"#/components/schemas/{body}"}, (method, path)
         assert (declared is not None) == can_fail_validation(op), (method, path)
         seen += declared is not None
     assert seen > 10  # control: the spec carries the operations that answer 422
