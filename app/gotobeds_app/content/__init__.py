@@ -51,7 +51,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_achievements(content)` (`grimoire_checks.py`): `unknown_id` at `achievements[i].earned_by.<kind>` for a `way`
   patron whose page has no finishing piece, a `named` patron with no line on Ebba's list (other than `"any"`), a
   `saltcote` other than `"changed"` or with no count, a `working` that is no kind of working, or a `met` no reply meets.
-  `check_saltcote(content, calendar, threadings, unthreadings)` (`when_checks.py`): `not_visit_day` at
+  `check_saltcote(content, calendar, threadings, unthreadings)` (`saltcote/checks.py`): `not_visit_day` at
   `saltcote.day` for a day that is not one of the Assessor's visit days; per child, `unknown_id` at
   `saltcote.children[i].home` for no scene, `home_after_count` there for a home scene placed on or after the count
   day; and for each condition of its `stands`, `unsettled_state` for a condition that is not on a beat, or a state a
@@ -130,7 +130,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
 
   1. References. `unknown_id` for: a line `speaker` that is neither `"shop"` nor a villager (`lines[i].speaker`); an
      ingredient supply naming an unknown calendar event (`event`) or villager (`trade`, `forage`)
-     (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `on_outcome.<k>.line`,
+     (`ingredients[i].from[j]`); a visit's `villager`, `case`, `opening[j]`, `request[j]`, `news[j].line`, `on_outcome.<k>.line`,
      `offers[j]`, `wants[j]` or `hangs[j]` (no ring) (`visits[i].<field>`), an `on_outcome.<k>.hands_over` naming no
      counter remedy, an `on_outcome.<k>.promised[j]` naming no line, a `leaves.<kind>` naming no line, a scene's `leaves` naming no line, an `on_outcome.<k>.works` naming no ring, an
      `on_outcome.<k>.asker` that is neither `"shop"` nor a villager, an `on_outcome.<k>.lets_go` naming no ring (or
@@ -153,7 +153,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   3. Visits. For a diagnosis visit whose case exists: `missing_outcome` at `visits[i].on_outcome`, detail
      `(outcome id,)`, for each `outcome` id of the case's remedies with no entry (sorted by id); `unknown_outcome` at
      `visits[i].on_outcome.<k>` for an entry no remedy of the case has; `unknown_id` at
-     `visits[i].request[j]:<line id>.spans[k].points_at[m]` for a piece whose id is not a feature, condition or remedy
+     `visits[i].request[j]:<line id>.spans[k].points_at[m]` (or `visits[i].news[j]:...`) for a piece whose id is not a feature, condition or remedy
      (by its `kind`) of the case; `guided_without_links` at `visits[i].request` when `guided` is true and no request
      line has a `points_at`. For a trade visit: `not_offered_by` at `visits[i].offers[j]` when the ingredient exists
      but has no `trade` supply naming the visit's villager. For an ask visit: `missing_outcome` at
@@ -232,7 +232,7 @@ from .forgettings import ForgetTable, forget_tables_of
 from .tables import CaseTable, table_of, tables_of
 from .book_checks import check_book
 from .grimoire_checks import check_achievements, check_grimoire
-from .when_checks import check_saltcote
+from .saltcote.checks import check_saltcote
 from .when_checks import check_whens
 from .threadings import check_rings, check_threadings, threadings_from_data
 

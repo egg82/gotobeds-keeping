@@ -43,6 +43,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
             yield Problem(f"{w}.case", "unknown_id")
         for field, ids in (("opening", v.opening), ("request", v.request)):
             yield from (Problem(f"{w}.{field}[{j}]", "unknown_id") for j, x in enumerate(ids) if x not in lines)
+        yield from (Problem(f"{w}.news[{j}].line", "unknown_id") for j, n in enumerate(v.news) if n.line not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.line", "unknown_id") for k, r in v.on_outcome.items() if r.line not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.hands_over", "unknown_id") for k, r in v.on_outcome.items()
                     if r.hands_over is not None and r.hands_over not in remedies)
@@ -106,7 +107,7 @@ def _aftermaths(content: Content) -> list[tuple[str, str]]:
 def _speech(content: Content) -> Iterator[Problem]:
     by_id = {x.id: x for x in content.lines}
     heard: set[str] = set()
-    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in v.request}
+    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *(n.line for n in v.news))}
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
@@ -147,11 +148,12 @@ def _diagnosis(v: Visit, w: str, content: Content, case: Case) -> Iterator[Probl
     yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in outcomes)
     pieces = _case_pieces(case)
     by_id = {x.id: x for x in content.lines}
-    for j, x in enumerate(v.request):
+    said = [(f"{w}.request[{j}]", x) for j, x in enumerate(v.request)] + [(f"{w}.news[{j}]", n.line) for j, n in enumerate(v.news)]
+    for at, x in said:
         for k, span in enumerate(by_id[x].spans if x in by_id else ()):
             for m, p in enumerate(span.points_at):
                 if p.id not in pieces[p.kind]:
-                    yield Problem(f"{w}.request[{j}]:{x}.spans[{k}].points_at[{m}]", "unknown_id")
+                    yield Problem(f"{at}:{x}.spans[{k}].points_at[{m}]", "unknown_id")
     if v.guided and not any(by_id[x].linked for x in v.request if x in by_id):
         yield Problem(f"{w}.request", "guided_without_links")
 
@@ -161,7 +163,7 @@ def _ask(v: Visit, w: str) -> Iterator[Problem]:
     yield from (Problem(f"{w}.on_outcome", "missing_outcome", (o,)) for o in picked if o not in v.on_outcome)
     yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in picked)
     yield from (Problem(f"{w}.on_outcome.{k}.works", "ask_without_work") for k, r in v.on_outcome.items()
-                if not r.at_night and r.bottles is None)
+                if not r.at_night and r.daylight is None)
 
 
 def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:

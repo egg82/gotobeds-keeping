@@ -4,6 +4,7 @@ from collections.abc import Iterable
 from dataclasses import replace
 
 from .counter import let_go, visits
+from .counter.news import with_news_said
 from .counter.ask import ask_terms, choose
 from .counter.clue import find_clue
 from .counter.introduce import introduce, switch, used
@@ -12,13 +13,13 @@ from .counter.hand_over import hand_over
 from .counter.idle import close, wait
 from .counter.decline import decline
 from .back_room.call import call_back
-from .counter.bottle import make_up
+from .counter.daylight import perform
 from .back_room.forgetting import burn
 from .back_room.night import thread
 from .back_room.release import unthread
 from .back_room.renewal import renew_ring
 from .back_room.stay_up import stay_up
-from .commands import (Bottle, Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Thread, Trade,
+from .commands import (Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Thread, Trade,
                        Terms, Unthread, Wait, WaitFor)
 from .day import Slot
 from .end_slot import run_end_slot, settle
@@ -41,7 +42,7 @@ __all__ = ["Refused", "apply", "new_game", "replay"]
 
 def new_game(seed: int, world: World) -> State:
     start = State(seed=seed, day=1, slot=Slot.MORNING, hours_left=0, turn=0, stock=opening(world.content))
-    return fix(write(settle(enter(start, world, 1, Slot.MORNING), world), world), world)
+    return with_news_said(fix(write(settle(enter(start, world, 1, Slot.MORNING), world), world), world), world)
 
 
 def _wait_for(state: State, world: World, target: str) -> State:
@@ -94,8 +95,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = stay_up(state, world)
         case CallBack():
             after = call_back(state, world, command)
-        case Bottle():
-            after = make_up(state, world, command)
+        case Daylight():
+            after = perform(state, world, command)
         case Terms():
             after = ask_terms(state, world, command)
         case Burn():
@@ -106,7 +107,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = introduce(state, world, command)
         case IntroduceShop():
             after = switch(state, command)
-    return replace(used(state, let_go.followed(state, after, world), command, world), turn=state.turn + 1)
+    after = replace(used(state, let_go.followed(state, after, world), command, world), turn=state.turn + 1)
+    return with_news_said(after, world)
 
 
 def replay(seed: int, commands: Iterable[Command], world: World, start: State | None = None) -> State:

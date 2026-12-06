@@ -23,8 +23,9 @@ class When:
     fate in Everyone else is all right, or `"unmet"`: it holds once one named is written, or, for `"unmet"`, while none
     is (`endings/fixed.py`, `fate_holds`): which way they let go. With `returned` set, `states` name whether a return scene
     was shown this day (`RETURNED_STATES`). With `slept` set, `states` name whether this day's morning is slept through
-    (`SLEPT_STATES`); with `clue` set, whether that shelf's clue has been seen (`CLUE_STATES`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept` and `clue` is set; `also` holds further conditions, all of which must hold too."""
+    (`SLEPT_STATES`); with `clue` set, whether that shelf's clue has been seen (`CLUE_STATES`); with `said` set, whether that once-limited line was shown (`SAID_STATES`, `State.said`).
+    Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue` and `said` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -57,6 +58,8 @@ class When:
     """`"today"` when `states` name whether this day's morning is slept through (`State.slept`; `SLEPT_STATES`), or None."""
     clue: str | None = None
     """The shelf whose clue `states` name as seen or not (`State.clues`; `CLUE_STATES`), or None."""
+    said: str | None = None
+    """The once-limited line whose having been shown `states` names (`State.said`; `SAID_STATES`), or None."""
 
     @property
     def on_ending(self) -> bool:

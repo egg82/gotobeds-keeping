@@ -110,6 +110,19 @@ played morning brings ordinary customers after its story beats, each with a smal
   moving. A harvest case has a fourth condition (a tight chest, a weeping rash, colic, lumbago) that one of the
   family's remedies treats beside its own condition, so a harvest reading needs three marks read, where the earlier
   bags need two. The second winter's played days write no customers, so no reading is grown for it.
+- **A visit's news is an ordered list of candidates** (#634). A diagnosis visit's `news` is a list of `{line, when?}` said
+  after its `request`: the first whose `when` holds is said, so the last has none and the loader refuses a list whose
+  last entry has one. It reads the same conditions as any content `when` (`hold`, `beat`, `trust` and the rest), is
+  one deterministic choice with no chance in it, and every ordinary customer's shipped news line is the last entry.
+  A candidate with a `when` is said at most once a save: the first one that holds and has not been said wins, and the
+  last, with no `when`, repeats freely. A visit keeps the line it said while it is at the counter.
+- **`State.said` records once-limited lines that were shown.** `(where, line, day)` is written when a once-limited line is
+  rendered (a news candidate with a `when`, at the visit's coming to the counter; a customer let go unseen writes
+  nothing), by `engine/counter/said.py` (`note_said`, `was_said`, `said_on` for what a day showed) so any closer with once-limited lines of its own uses the one
+  record. A `when` on `said` (`{"said": "<line id>"}`, or `is: ["unsaid"]`) holds once that line was written; a content
+  check refuses one naming a line that does not exist or that nothing can write. The record is stored state, so
+  adding it moved the stored form to format 2 (`engine/stored/upgrades.py`).
+  A new condition on the news, such as a season, adds a `when` kind, not another field.
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as

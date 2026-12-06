@@ -37,7 +37,7 @@ def test_hob_s_churn_comes_on_day_fifteen_only_after_kit_s_ring_was_renewed():
     assert engine.counter(renewed, WORLD) == "hob_sweet_churn"
     for untouched in ("wat_not_due", "wat_told", "none"):
         never_opened = replace(morning(15, 1), results=(("wat_kit_renewal", untouched),), wall=(KIT,))
-        assert engine.counter(never_opened, WORLD) is None, untouched
+        assert engine.counter(never_opened, WORLD) == "lettice_hook", untouched
 
 
 def test_on_day_215_hob_speaks_in_abner_s_offer_s_place_and_amos_brings_his_pear():
@@ -114,7 +114,7 @@ def test_a_regular_rides_only_on_a_day_where_a_visit_of_theirs_comes() -> None:
     declined = replace(engine.new_game(1, WORLD), day=246, workings=AT_STEP, results=(("amos_bell", "declined"),))
     assert "amos_comes_by_front" in slot_beats(declined, WORLD, 246, engine.Slot.MORNING), "his echo is his visit"
     assert {r.scene: r.villager for r in LIB.content.days.riding if r.villager} == {
-        "bryony_comes_by_front": "bryony", "hob_comes_by_front": "hob", "amos_comes_by_front": "amos"}
+        "bryony_comes_by_front": "bryony", "hob_comes_by_front": "hob", "amos_comes_by_front": "amos", "lettice_hook": "lettice"}
 
 
 def test_a_riding_scene_without_its_once_or_its_condition_is_refused() -> None:

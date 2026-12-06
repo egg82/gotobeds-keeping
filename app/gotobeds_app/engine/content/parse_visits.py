@@ -1,14 +1,14 @@
 """Parsers for visits, scenes and the played days: one JSON-shaped value in, one frozen entry out."""
 
 from collections.abc import Mapping
-from dataclasses import replace
 from types import MappingProxyType
 from typing import Any
 
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import LEAVE_KINDS, OWN_ONLY_KINDS, Pick, Reply, Term, Visit, When
+from .model import LEAVE_KINDS, OWN_ONLY_KINDS, DaylightForm, News, Pick, Reply, Term, Visit, When
+from .kinds.when_data import when_from_data
 from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced, Want
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
@@ -25,7 +25,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "asker", "lets_go", "pays",
-                 "credits", "terms", "stays_until", "trust", "bottles"))
+                 "credits", "terms", "stays_until", "trust", "daylight"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = texts(r["promised"], at(w, "promised"), 1) if "promised" in r else ()
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -34,9 +34,9 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         releases = text(r["releases"], at(w, "releases")) if "releases" in r else None
         calls = text(r["calls"], at(w, "calls")) if "calls" in r else None
         forgets = text(r["forgets"], at(w, "forgets")) if "forgets" in r else None
-        bottles = text(r["bottles"], at(w, "bottles")) if "bottles" in r else None
+        daylight = _daylight(r["daylight"], at(w, "daylight")) if "daylight" in r else None
         night = (works, releases, calls, forgets)
-        if sum(x is not None for x in (hands_over, bottles, *night)) > 1 or (lets_go is not None and any((works, releases, calls))):
+        if sum(x is not None for x in (hands_over, daylight, *night)) > 1 or (lets_go is not None and any((works, releases, calls))):
             raise Fault(w, "conflicting_fields")
         stays_until = count(r["stays_until"], at(w, "stays_until")) if "stays_until" in r else None
         if stays_until is not None and calls is None:
@@ -46,11 +46,16 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
             raise Fault(at(w, "trust"), "unknown_field")
         out[text(key, w)] = Reply(meets, text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, asker=asker, lets_go=lets_go,
-                                  calls=calls, forgets=forgets, bottles=bottles, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
+                                  calls=calls, forgets=forgets, daylight=daylight, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
                                   terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else ())
     return out
+
+
+def _daylight(data: Any, where: str) -> DaylightForm:
+    o = obj(data, where, ("kind", "case"))
+    return DaylightForm(text(o["kind"], at(where, "kind")), text(o["case"], at(where, "case")))
 
 
 def _pays(data: Any, where: str) -> tuple[tuple[str, int], ...]:
@@ -94,66 +99,28 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"),
-                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath")),
+                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath", "news")),
     "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath")),
     "ask": ((*_COMMON, "opening", "picks", "on_outcome"), ("due_in_days", "hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
                                                             "aftermath")),
 }
 
 
+def _news(data: Any, where: str) -> tuple[News, ...]:
+    """A visit's news candidates, in order; the last carries no `when`, so the first that holds always exists."""
+    out: list[News] = []
+    for i, value in enumerate(listed(data, where, 1)):
+        w = f"{where}[{i}]"
+        n = obj(value, w, ("line",), ("when",))
+        out.append(News(text(n["line"], at(w, "line")), _when(n, w)))
+    if out[-1].when is not None:
+        raise Fault(at(f"{where}[{len(out) - 1}]", "when"), "bad_value")
+    return tuple(out)
+
+
 def _when(o: Any, where: str) -> When | None:
     """The entry's optional `when`."""
     return when_from_data(o["when"], at(where, "when")) if "when" in o else None
-
-
-CONDITION_KEYS = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate", "returned", "slept", "clue")
-
-
-def _condition(data: Any, here: str) -> When:
-    w = obj(data, here, ("is",), CONDITION_KEYS)
-    named = [k for k in CONDITION_KEYS if k in w]
-    if len(named) != 1:
-        raise Fault(here, "conflicting_fields")
-    states = texts(w["is"], at(here, "is"), 1)
-    if named[0] == "heavier":
-        return When(None, states, heavier=texts(w["heavier"], at(here, "heavier")))
-    on = text(w[named[0]], at(here, named[0]))
-    if named[0] == "beat":
-        return When(on, states)
-    if named[0] == "trust":
-        return When(None, states, trust=on)
-    if named[0] == "terms":
-        return When(None, states, terms=on)
-    if named[0] == "ending":
-        return When(None, states, ending=on)
-    if named[0] == "door":
-        return When(None, states, door=on)
-    if named[0] == "fiction":
-        return When(None, states, fiction=on)
-    if named[0] == "way":
-        return When(None, states, way=on)
-    if named[0] == "ring":
-        return When(None, states, ring=on)
-    if named[0] == "fate":
-        return When(None, states, fate=on)
-    if named[0] == "returned":
-        return When(None, states, returned=on)
-    if named[0] == "slept":
-        return When(None, states, slept=on)
-    if named[0] == "clue":
-        return When(None, states, clue=on)
-    return When(None, states, hold=on) if named[0] == "hold" else When(None, states, asked=on)
-
-
-def when_from_data(data: Any, here: str) -> When:
-    """A `when`: one condition (a beat's state, a patron's trust band, a band of the marsh's hold, a villager's asking,
-    a patron's last terms, the ending's colouring, the patron at its door, the colouring of whichever ending carries a
-    fiction, how far a patron's way has come, where a ring stands, which of a pair of costs was paid more often, or
-    which list entry met a patron's fate), or a list of them that must all hold."""
-    if not isinstance(data, list):
-        return _condition(data, here)
-    first, *rest = (_condition(c, f"{here}[{i}]") for i, c in enumerate(listed(data, here, 1)))
-    return replace(first, also=tuple(rest))
 
 
 def _leaves(data: Any, where: str) -> Mapping[str, str]:
@@ -175,7 +142,7 @@ def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, 
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
                                       "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
-                                      "returns", "settles", "aftermath"))
+                                      "returns", "settles", "aftermath", "news"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -199,6 +166,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         returns=text(o["returns"], at(where, "returns")) if "returns" in o else None,
         settles=flag(o["settles"], at(where, "settles")) if "settles" in o else False,
         aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
+        news=_news(o["news"], at(where, "news")) if "news" in o else (),
     )
 
 

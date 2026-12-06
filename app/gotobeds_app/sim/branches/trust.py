@@ -32,12 +32,12 @@ SHORT = ("even", "wary", "close")
 def short_aims(world: World, first: str) -> tuple[Aim, ...] | None:
     """Aims that keep visit `first` from coming on its day, so it stands unmet: each condition of its `when`, all on
     trust, held in a band it does not name as of the day before; None when it has no `when` or one on anything else."""
-    visit = next((v for v in world.content.visits if v.id == first), None)
+    beat = world.content.visit_by_id.get(first) or world.content.scene_by_id.get(first)
     day = placed_days(world).get(first)
-    if visit is None or visit.when is None or day is None or any(c.trust is None for c in visit.when.conditions):
+    if beat is None or beat.when is None or day is None or any(c.trust is None for c in beat.when.conditions):
         return None
     out: list[Aim] = []
-    for c in visit.when.conditions:
+    for c in beat.when.conditions:
         band = next((b for b in SHORT if b not in c.states), None)
         if band is None:
             return None
