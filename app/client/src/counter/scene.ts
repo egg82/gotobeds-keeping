@@ -230,6 +230,7 @@ export function drawCounter(doc: Document, counter: Counter | null, reading: Rea
   const quiet = read && quietNow(counter, reading.talk.items[reading.index]);
   const lit = counter === null || quiet ? counter : { ...counter, introductions: { ...counter.introductions, step: null } };
   const room = el(doc, 'div', 'counter');
+  room.dataset['slot'] = counter?.slot.id ?? '';
   room.append(parts.scene, topBand(doc, lit, parts, actions), surface(doc, lit, parts, actions, guide),
     shelf(doc, lit, actions, guide !== null));
   return room;
