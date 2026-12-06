@@ -65,10 +65,22 @@ stuck when the nights since the reading before held more workings than releasing
 list in those days ("A name on Ebba's list is written once, and the water mark moves"): every working but a releasing
 counts (a keeping, a renewal, a forgetting, a calling back), and each releasing, whole or partial,
 cancels one. A stay-up costs a morning's sleep but is not a working, so it neither sticks nor loosens the mark. A stuck reading repeats the number before it; any other moves by that month's step, which the calendar
-data gives and which is never 0, so a mark that moves always shows a new number. Nothing carries from one week to the
+data gives and which is never 0, so a mark that moves always shows a new number. The numbers are for the rules: the page
+never shows feet and inches. Nothing carries from one week to the
 next. Rings a visit hangs were worked before the save began and stick nothing. Every working's preview says whether it
 will stick the next chalk, counting this week's workings and releasings so far, so the Assessor's ladder is seen coming
 (design ruling on #89, 2026-12-01).
+
+**The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a word,
+moved or still, and the day strip and the door's label say the newest: "Water mark: moved", or "Water mark: still 2
+Saturdays" counting the run up (never "still 0"). A working's preview says what the door will read on Saturday in four
+strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door will read still on
+Saturday", "... moved on Saturday all the same", "... still on Saturday all the same", "... moved on Saturday"). The window
+shows who is at the door, from the server's `crowd` (`Chalk.crowd`): five villagers wait for the chalk while the mark moves,
+two walk past on the first still Saturday, and from the second nobody is there (`docs/story/village/living-with-the-marsh.md`,
+"Customs"). The figures are standing frames of the kit's villager sheets, cut by `tools/assets/specs/scenery.py`.
+Amos's chalk line (a news candidate on `hold: stuck` moving) also waits on `hold: chalked` two or more, the Saturdays
+chalked since day one, because the readings before day one are not a week the player has lived through.
 
 The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
 shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the
@@ -102,7 +114,7 @@ suspicion follows the chalk the village can see. They show beside the church doo
 and on a narrow screen with the reading in the day strip (design ruling on #92). What his next visit brings is never the line a crowded screen drops,
 since it is the one the player can act on; the seal and the book away also show in their own places (the counter's
 sealed line, the mortar sheet). Once a visit's stage is known it folds into the day strip's chalk line as the weekday
-and the stage's `label`, one or two plain words in `assessor.json` that every stage must carry ("4′11″ · stuck 2 weeks ·
+and the stage's `label`, one or two plain words in `assessor.json` that every stage must carry ("Water mark: still 2 Saturdays ·
 Thu: notice"), and the plaque's own line for it gives way on a narrow screen; while it hangs on Saturday's mark the
 plaque's line stays. A wide screen is unchanged. His visits earn no played day: on a Thursday already played his scene
 rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next

@@ -12,7 +12,7 @@ import { propId, sillOf, weathered, type Sky } from '../room/season';
 import { depths, type Depth } from '../room/view';
 import { lookOf } from '../room/falling';
 import { fall } from '../room/weatherdraw';
-import { drawDoor } from '../room/chalk';
+import { drawCrowd, drawDoor } from '../room/chalk';
 
 /** What the view shows besides the hour and the sky. `labelled`: each post carries its number (the window sheet). `step`:
  * the view is from the back door, so its step crosses the foreground and a figure at post 0 stands on it. */
@@ -64,7 +64,7 @@ export function drawView(doc: Document, hour: Hour, sky: Sky, outlook: Outlook):
   view.style.setProperty('--light', String(air.light));
   for (const depth of depths()) view.append(...layer(doc, depth, sky, outlook));
   if (outlook.step === true) view.append(...onStep(doc, outlook.figures.filter((p) => p === BACK_STEP).length));
-  if (outlook.chalk !== null) view.append(drawDoor(doc, outlook.chalk));
+  if (outlook.chalk !== null) view.append(drawDoor(doc, outlook.chalk), ...drawCrowd(doc, outlook.chalk));
   const look = lookOf(sky.weather);
   if (look !== null) {
     const canvas = el(doc, 'canvas', `fall ${look.kind}`);

@@ -16,10 +16,12 @@ grows with each ring hung and shrinks when one ends, released, lapsed or let go.
 Content keys on bands, never the numbers (a `when` on `hold`): `SPREAD_BANDS`, `STUCK_BANDS` (for `stuck`, the run up
 to the latest reading, and `longest_stuck`, the longest run of the year so far), and `NAMES_BANDS` for
 how many names are written on Ebba's list, the marsh's grip loosening (a regular's milk souring keys on it), and
+`CHALKED_BANDS` for how many Saturdays have been chalked since day one, and
 `POST_BANDS` for where Ebba stands on the causeway (`marsh/figure.py`), which the regulars' back-door signs key on, and
 `REPORT_BANDS` for the post whose report is due this morning, which each of Bryony's reports and the gauge key on."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 from ..calendar import Calendar
 from ..standing.blank_list import list_names, written_on
@@ -39,7 +41,15 @@ POST_BANDS = ("far", "near", "step")
 """Where Ebba stands by the workings: at the far post she starts at, partway up the causeway, or at the back step."""
 REPORT_BANDS = ("none", *(str(post) for post in range(FAR_POST)))
 """The post whose report is due on a played morning, 0 the back step, or `"none"` (`figure.report_due`)."""
-HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "longest_stuck": STUCK_BANDS,
+type Who = Literal["waiting", "passing"]
+CROWD: tuple[tuple[Who, ...], ...] = (("waiting", "waiting", "waiting", "waiting", "waiting"), ("passing", "passing"))
+"""Who is at the church door while Amos chalks, by how many readings in a row have stuck: five wait while the mark moves, two
+walk past on the first still Saturday, and from the second nobody is there (docs/story/village/living-with-the-marsh.md,
+"Customs")."""
+CHALKED_BANDS = ("none", "one", "two", "many")
+"""Saturdays chalked since day one as a band: none, one, two, `"many"` for three or more. The readings before day one are not
+counted, so a line that waits on a week the mark moved waits on a real reading of the game's own."""
+HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "longest_stuck": STUCK_BANDS, "chalked": CHALKED_BANDS,
               "names": NAMES_BANDS, "post": POST_BANDS, "report": REPORT_BANDS}
 """What a `when` on `hold` may name, each with the bands it stands in."""
 
@@ -58,6 +68,11 @@ class Chalk:
     """The last `SHOWN` readings chalked on the door, oldest first; the last is the mark as it stands."""
     weeks_stuck: int
     """Readings in a row, up to the latest, that were stuck."""
+
+    @property
+    def crowd(self) -> tuple[Who, ...]:
+        """Each person at the door, `"waiting"` for the chalk or `"passing"` by it, none from the second still week."""
+        return CROWD[self.weeks_stuck] if self.weeks_stuck < len(CROWD) else ()
 
 
 def _days(calendar: Calendar, event: str, after: int, upto: int) -> list[int]:
@@ -150,6 +165,9 @@ def hold_band(state: State, world: World, reading: str) -> str:
     """The band `reading` (a key of `HOLD_BANDS`) stands in."""
     if reading == "names":
         return NAMES_BANDS[min(len(list_names(state, world)), len(NAMES_BANDS) - 1)]
+    if reading == "chalked":
+        every = readings(state, world)
+        return CHALKED_BANDS[min(0 if every is None else sum(1 for r in every if r.day > 0), len(CHALKED_BANDS) - 1)]
     if reading == "post":
         from .figure import post_on  # figure reads the ending, which reads `when`s, which read this
         at = post_on(state, state.day)

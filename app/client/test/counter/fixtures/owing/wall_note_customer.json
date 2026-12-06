@@ -155,7 +155,7 @@
     "light": null
    },
    {
-    "id": "amos_cough_chesty_news",
+    "id": "amos_chalk_moved",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -164,7 +164,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "I swept the church on Saturday and found three hymn books nobody has opened in years.",
+      "text": "Up an inch on Saturday, and five of us at the door to see it. When it stops, you'll see nobody stood there at all.",
       "points_at": [],
       "cue": null
      }
@@ -437,7 +437,14 @@
     "stuck": false
    }
   ],
-  "weeks_stuck": 0
+  "weeks_stuck": 0,
+  "crowd": [
+   "waiting",
+   "waiting",
+   "waiting",
+   "waiting",
+   "waiting"
+  ]
  },
  "figures": [],
  "assessor": {
