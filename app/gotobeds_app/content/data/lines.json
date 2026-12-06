@@ -113,6 +113,7 @@
   {"id": "days_passed_carter_many", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Josiah's cart comes and goes on its usual days"}]},
   {"id": "days_passed_chalk_moved", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "the water mark on the church door moves on "}, {"text": "Saturday", "fills": "weekday"}]},
   {"id": "days_passed_chalk_moved_every", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "the water mark on the church door moves every "}, {"text": "Saturday", "fills": "weekday"}]},
+  {"id": "days_passed_chalk_named", "speaker": "shop", "mood": "neutral", "source": "design", "spans": [{"text": "the water mark on the church door moves on "}, {"text": "Saturday", "fills": "weekday"}, {"text": ", for all your work at night"}]},
   {"id": "days_passed_chalk_still", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "the water mark on the church door stands still on "}, {"text": "Saturday", "fills": "weekday"}]},
   {"id": "days_passed_chalk_still_every", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "the water mark on the church door stands still every "}, {"text": "Saturday", "fills": "weekday"}]},
   {"id": "days_passed_chalk_still_then_moved", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "the water mark on the church door stands still on the first "}, {"text": "Saturday", "fills": "weekday"}, {"text": " and moves after that"}]},
@@ -469,6 +470,10 @@
   {"id": "hob_milk_sours", "speaker": "hob", "mood": "sheepish", "source": "draft", "text": "That churn I left standing has gone sour. Sour right through, and I stood in the dairy grinning at it like a fool. I'm a bit ashamed of how glad I was."},
   {"id": "bryony_comes_by_front", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I come by the front now. I won't go round to your back door, not with her standing on that step."},
   {"id": "hob_comes_by_front", "speaker": "hob", "mood": "worried", "source": "draft", "text": "I came in by the front door today. I'll keep clear of your back step just now."},
+  {"id": "bryony_grey_hold_still", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Hold still. You've a grey hair over your ear."},
+  {"id": "bryony_grey_gran", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "There. Gran says pull one and two come to the funeral, but Gran says a lot of things."},
+  {"id": "hob_looks_old", "speaker": "hob", "mood": "worried", "source": "draft", "text": "You look the way my dad did his last winter."},
+  {"id": "wilf_gone_old", "speaker": "wilf", "mood": "worried", "source": "draft", "text": "Mum says you've gone old. I said you were always old, but she says not like this."},
   {"id": "amos_comes_by_front", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I came in by the front. I don't go round the back of your shop at present."},
   {"id": "wat_pays_chestnuts_dear", "speaker": "wat", "mood": "cross", "source": "draft", "text": "One horse chestnut. They've gone up since you let me down over Kit, and that's my best price."},
   {"id": "bryony_basket_on_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "When you step out to shake the mat, Bryony's basket is on the step with a cloth tucked over it. She didn't knock, and the street is empty both ways."},
@@ -1938,6 +1943,11 @@
   {"id": "hob_hands_chapped_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "There's nothing in there to draw out, poultice or no poultice. Still, I'll try it."},
   {"id": "hob_hands_chapped_misses", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Well, it's split skin, not chilblains. I'll try the camphor ointment."},
   {"id": "hob_hands_chapped_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "Goose fat, the way I asked. My mother swore by it. I'll rub it in tonight."},
+  {"id": "hob_cough_chesty_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think I've "},
+    {"text": "a cold going to my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
+    {"text": " again. Ebba's elderberry syrup, if you've any. The cheeses are coming on well this month."}
+  ]},
   {"id": "hob_cough_chesty_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've got "},
     {"text": "a cold going to my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
@@ -1953,6 +1963,11 @@
   {"id": "hob_cough_chesty_asked", "speaker": "hob", "mood": "glad", "source": "draft", "text": "The same elderberry syrup Ebba gave me. Thank you."},
   {"id": "hob_cough_chesty_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Coltsfoot, is it? It's a rattle, not a tickle. The calves get one bottle for everything, so I can't complain."},
   {"id": "hob_cough_chesty_real", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "So I need to cough it up, not keep it warm. Well, the sooner it's up, the better."},
+  {"id": "hob_stomach_indigestion_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think I've taken "},
+    {"text": "a chill on the stomach", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
+    {"text": " again. Could you make me up the ginger? The bull calf went to Coldhythe market, and it fetched less than I'd said."}
+  ]},
   {"id": "hob_stomach_indigestion_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've taken "},
     {"text": "a chill on the stomach", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
@@ -1968,6 +1983,11 @@
   {"id": "hob_stomach_indigestion_other", "speaker": "hob", "mood": "cross", "source": "draft", "text": "Nothing but barley water? The herd eat better than that. I've cows to milk and I can't live on barley water."},
   {"id": "hob_stomach_indigestion_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Ah, ginger. That ought to warm it through."},
   {"id": "hob_stomach_indigestion_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "I can take peppermint water after my dinner. That's easy enough."},
+  {"id": "hob_hands_festered_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I caught my hand on the dairy door again, and I only want "},
+    {"text": "a bit of goose fat", "points_at": [{"kind": "condition", "id": "chapped"}]},
+    {"text": " on it. It's the same nail. I keep meaning to knock it back."}
+  ]},
   {"id": "hob_hands_festered_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I caught my hand on a nail in the dairy door. I only want "},
     {"text": "a bit of goose fat", "points_at": [{"kind": "condition", "id": "chapped"}]},
@@ -1983,6 +2003,11 @@
   {"id": "hob_hands_festered_real", "speaker": "hob", "mood": "sheepish", "source": "draft", "text": "A poultice, then. I'll keep it on, I promise."},
   {"id": "hob_hands_festered_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Right, camphor, if you say so."},
   {"id": "hob_hands_festered_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "You've brought the goose fat I asked for. I'll put it on."},
+  {"id": "ivy_cough_feverish_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I'm sorry, I've a cough again. I thought "},
+    {"text": "some coltsfoot would ease the tickle", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
+    {"text": ". I did try to leave it a few days first."}
+  ]},
   {"id": "ivy_cough_feverish_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "I've had a cough all week. I thought "},
     {"text": "some coltsfoot would ease the tickle", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
@@ -1998,6 +2023,11 @@
   {"id": "ivy_cough_feverish_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll take the elderberry syrup and stay indoors, as I'm told."},
   {"id": "ivy_cough_feverish_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. Coltsfoot is what I came for."},
   {"id": "ivy_cough_feverish_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Yes, I'll try the horehound."},
+  {"id": "ivy_stomach_chill_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think it's "},
+    {"text": "a chill", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
+    {"text": " again, and I'm sorry to be a bother. Could you make me up some warm ginger? I've told the landlady I'll be late with the linen."}
+  ]},
   {"id": "ivy_stomach_chill_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "My stomach has been bad. I think it's "},
     {"text": "a chill", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
@@ -2028,6 +2058,11 @@
   {"id": "ivy_hands_chilblains_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "I don't think there's anything to draw. Thank you for the poultice."},
   {"id": "ivy_hands_chilblains_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll rub the ointment in by the fire tonight."},
   {"id": "ivy_hands_chilblains_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "How kind. It's what I wanted."},
+  {"id": "ivy_cough_dry_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I'm sorry to trouble you again. Could you make me up some "},
+    {"text": "horehound", "points_at": [{"kind": "condition", "id": "chesty_cough"}]},
+    {"text": "? The brown hen has taken to sulking whenever I cough."}
+  ]},
   {"id": "ivy_cough_dry_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "Could you make me up some "},
     {"text": "horehound", "points_at": [{"kind": "condition", "id": "chesty_cough"}]},
@@ -2063,6 +2098,11 @@
   {"id": "amos_hands_chilblains_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Good, the poultice. Thank you."},
   {"id": "amos_hands_chilblains_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "I'm to rub it in by the fire, then. I've a fire, at least."},
   {"id": "amos_hands_chilblains_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "They aren't chapped. But I won't argue with you over goose fat."},
+  {"id": "amos_cough_chesty_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "This cough's back, and I'd like the "},
+    {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
+    {"text": " again. The tower stair hasn't got any shorter."}
+  ]},
   {"id": "amos_cough_chesty_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "I'd like some "},
     {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
@@ -2078,6 +2118,11 @@
   {"id": "amos_cough_chesty_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Hm. I haven't a cold. Still, I'll take the elderberry syrup home."},
   {"id": "amos_cough_chesty_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Coltsfoot, which is what I asked for. Thank you."},
   {"id": "amos_cough_chesty_real", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "So I'm to cough it up. Very well, I'll take it."},
+  {"id": "amos_stomach_indigestion_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "It's "},
+    {"text": "indigestion", "points_at": [{"kind": "condition", "id": "indigestion"}]},
+    {"text": " again, I believe, and I'd like the peppermint water. I have eaten alone since the burying this week."}
+  ]},
   {"id": "amos_stomach_indigestion_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "It's "},
     {"text": "indigestion", "points_at": [{"kind": "condition", "id": "indigestion"}]},
@@ -2093,6 +2138,11 @@
   {"id": "amos_stomach_indigestion_misses", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Barley water and nothing else, and I've no fever. Still, very well."},
   {"id": "amos_stomach_indigestion_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "It only comes on after I eat. Very well, I'll warm the ginger."},
   {"id": "amos_stomach_indigestion_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "Thank you kindly. Peppermint water after my meals, as I asked."},
+  {"id": "wilf_hands_festered_again", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I cut my hand on the reeds again and "},
+    {"text": "it's gone bad", "points_at": [{"kind": "condition", "id": "festered"}]},
+    {"text": ". Mum says I'm to have a yarrow poultice, and I'm to come to you straight away."}
+  ]},
   {"id": "wilf_hands_festered_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "I cut my hand on the reeds and "},
     {"text": "it's gone bad", "points_at": [{"kind": "condition", "id": "festered"}]},
@@ -2108,6 +2158,11 @@
   {"id": "wilf_hands_festered_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "That's the poultice Mum said. I'll keep it on, honest."},
   {"id": "wilf_hands_festered_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Can I have honey with the camphor? I haven't got chilblains, but all right."},
   {"id": "wilf_hands_festered_misses", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "It's not chapped, it's all hot. I'll use the goose fat if I can stop when it stings."},
+  {"id": "wilf_stomach_bad_again", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Mum says I've "},
+    {"text": "eaten something bad", "points_at": [{"kind": "condition", "id": "bad_food"}]},
+    {"text": " again and I'm to ask for barley water. Somebody left another pie on the landing stage."}
+  ]},
   {"id": "wilf_stomach_bad_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "Mum says I've "},
     {"text": "eaten something bad", "points_at": [{"kind": "condition", "id": "bad_food"}]},
@@ -2123,6 +2178,11 @@
   {"id": "wilf_stomach_bad_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "That's the barley water Mum said. Only that, all day? All right, I'll try."},
   {"id": "wilf_stomach_bad_misses", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "It started after I ate the pie, though. Fine, if I get honey in the ginger."},
   {"id": "wilf_stomach_bad_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Only if you say the peppermint water works. I've got a fever, though."},
+  {"id": "wilf_cough_dry_again", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Mum says I've got "},
+    {"text": "a cold on my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
+    {"text": " again and I'm to have elderberry syrup. I bet you a penny it's from the dyke."}
+  ]},
   {"id": "wilf_cough_dry_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "Mum says I've got "},
     {"text": "a cold on my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
@@ -2153,6 +2213,11 @@
   {"id": "nan_cough_chesty_other", "speaker": "nan", "mood": "cross", "source": "draft", "text": "Elderberry syrup? There's no fever, and I haven't got a cold. But I'll say nothing."},
   {"id": "nan_cough_chesty_misses", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "Coltsfoot? It rattles, I told you. It's no tickle."},
   {"id": "nan_cough_chesty_real", "speaker": "nan", "mood": "glad", "source": "draft", "text": "Good. That's what I asked for, and that's what I've got."},
+  {"id": "hob_cough_dry_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I've got "},
+    {"text": "a tickle in my throat", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
+    {"text": " again. I'd like the coltsfoot tea. I've taken on a new girl at the dairy, and she sings at the churn."}
+  ]},
   {"id": "hob_cough_dry_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I've got "},
     {"text": "a tickle in my throat", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
@@ -2168,6 +2233,11 @@
   {"id": "hob_cough_dry_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "It doesn't rattle, but I'll take the elderberry syrup."},
   {"id": "hob_cough_dry_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "Coltsfoot, the same as Ebba gave me. That's what I came for."},
   {"id": "hob_cough_dry_misses", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Nothing to bring up, but I'll take the horehound. I've drunk worse out of the dairy pail."},
+  {"id": "hob_stomach_chill_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My stomach's bad again, and I'd like "},
+    {"text": "some peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
+    {"text": ". Wat came by with the pony again while I was in the middle of the milking."}
+  ]},
   {"id": "hob_stomach_chill_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "My stomach has been churning all week. Could you make me up "},
     {"text": "some peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
@@ -2183,6 +2253,11 @@
   {"id": "hob_stomach_chill_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "I'll try the barley water, but I won't enjoy it. The calves turn their noses up at it too."},
   {"id": "hob_stomach_chill_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "I'll warm the ginger by the fire tonight. Thank you."},
   {"id": "hob_stomach_chill_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "You listened, then: peppermint water. Thank you."},
+  {"id": "ivy_hands_festered_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I'm sorry, I cut my thumb on the bread knife again, and I think "},
+    {"text": "it's gone bad", "points_at": [{"kind": "condition", "id": "festered"}]},
+    {"text": ". Could you make me up a yarrow poultice? I only had the one loaf to cut."}
+  ]},
   {"id": "ivy_hands_festered_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "I cut my thumb on the bread knife, and I think "},
     {"text": "it's gone bad", "points_at": [{"kind": "condition", "id": "festered"}]},
@@ -2198,6 +2273,11 @@
   {"id": "ivy_hands_festered_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "Thank you. A yarrow poultice is what I came for. I'll change it morning and night."},
   {"id": "ivy_hands_festered_misses", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "It's a cut, not chilblains. Thank you for the camphor ointment."},
   {"id": "ivy_hands_festered_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Of course, the goose fat. It isn't chapped, but thank you."},
+  {"id": "ivy_stomach_indigestion_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "It's my stomach again, and I came in the first day this time. I know it's probably nothing, but I would rather ask. Could you make me up some "},
+    {"text": "barley water", "points_at": [{"kind": "condition", "id": "bad_food"}]},
+    {"text": "?"}
+  ]},
   {"id": "ivy_stomach_indigestion_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've eaten something that had turned. Could you make me up some "},
     {"text": "barley water", "points_at": [{"kind": "condition", "id": "bad_food"}]},
@@ -2213,6 +2293,11 @@
   {"id": "ivy_stomach_indigestion_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "I'll have the barley water today, then. Thank you."},
   {"id": "ivy_stomach_indigestion_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Yes, I'll warm the ginger, then."},
   {"id": "ivy_stomach_indigestion_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'll take peppermint water after my meals, then. Thank you."},
+  {"id": "amos_cough_feverish_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I believe I've "},
+    {"text": "a cold gone to my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
+    {"text": " again, and I'd like the elderberry syrup. I have told the church to keep its door shut, and it has not listened."}
+  ]},
   {"id": "amos_cough_feverish_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "I believe I've "},
     {"text": "a cold gone to my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
@@ -2228,6 +2313,11 @@
   {"id": "amos_cough_feverish_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "Thank you. That's the elderberry syrup I asked for. The church will have to sweep itself for a day."},
   {"id": "amos_cough_feverish_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "It's more than a tickle, but I'll give the coltsfoot a try."},
   {"id": "amos_cough_feverish_misses", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "There's a fever with it as well. I'll try the horehound, though."},
+  {"id": "amos_hands_chapped_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My hands are bad again, and I thought "},
+    {"text": "camphor ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
+    {"text": " would do. The churchwardens have lent me a new spade, which is no kinder than the old one."}
+  ]},
   {"id": "amos_hands_chapped_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "The spade has been hard on my hands. I thought "},
     {"text": "camphor ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
@@ -2243,6 +2333,11 @@
   {"id": "amos_hands_chapped_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I can see nothing to draw out. But very well, a poultice."},
   {"id": "amos_hands_chapped_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "The ointment I asked for. I'm obliged to you."},
   {"id": "amos_hands_chapped_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "I'll rub the goose fat in at night. My father did the same."},
+  {"id": "wilf_cough_chesty_again", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Mum says I'm to have "},
+    {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
+    {"text": " for my cough again. I've lost my best hook, and Mum says that's what comes of boasting."}
+  ]},
   {"id": "wilf_cough_chesty_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "Mum says I'm to have "},
     {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
@@ -2258,6 +2353,11 @@
   {"id": "wilf_cough_chesty_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "No cold here, but I'll drink the elderberry syrup if it's sweet."},
   {"id": "wilf_cough_chesty_asked", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Mum said coltsfoot, and that's what this is. Thanks."},
   {"id": "wilf_cough_chesty_real", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Horehound? All right. I'll cough it up, then."},
+  {"id": "wilf_stomach_indigestion_again", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My belly hurts again. Mum says I've "},
+    {"text": "got a chill in it", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
+    {"text": " and I'm to ask for ginger. I bet you a penny it's not."}
+  ]},
   {"id": "wilf_stomach_indigestion_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "My belly hurts. Mum says I've "},
     {"text": "got a chill in it", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
@@ -2273,6 +2373,11 @@
   {"id": "wilf_stomach_indigestion_other", "speaker": "wilf", "mood": "cross", "source": "draft", "text": "All day on barley water? I'd rather have the bellyache. Half a day, and then I'm having my dinner."},
   {"id": "wilf_stomach_indigestion_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "The ginger Mum wanted! Thanks."},
   {"id": "wilf_stomach_indigestion_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Peppermint water after dinner? That's easy."},
+  {"id": "ivy_stomach_bad_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My stomach kept me up half the night again, and I expect I caught a chill. Could you make me up "},
+    {"text": "some warm ginger", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
+    {"text": "? I'm ashamed to come back so soon, with the hens still to see to."}
+  ]},
   {"id": "ivy_stomach_bad_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "My stomach kept me up half the night. I expect I caught a chill, sleeping cold. Could you make me up "},
     {"text": "some warm ginger", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
@@ -2288,6 +2393,11 @@
   {"id": "ivy_stomach_bad_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "Only barley water, all day? I'll do as you say. I won't keep mutton that long again."},
   {"id": "ivy_stomach_bad_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Warm ginger is what I came for. Thank you."},
   {"id": "ivy_stomach_bad_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "I've got a fever with it, but thank you for the peppermint water."},
+  {"id": "amos_hands_festered_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My thumb is troubling me again, and I'd like "},
+    {"text": "some camphor ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
+    {"text": " for it. I was mending the other post of the lych-gate, and I should have worn gloves."}
+  ]},
   {"id": "amos_hands_festered_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "My thumb has been burning since I mended the lych-gate. I'd like "},
     {"text": "some camphor ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
@@ -2303,6 +2413,11 @@
   {"id": "amos_hands_festered_real", "speaker": "amos", "mood": "sheepish", "source": "draft", "text": "A poultice to draw it, then. I'll keep it on, though the clock's winding handle won't thank me."},
   {"id": "amos_hands_festered_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Camphor, as I asked. Thank you."},
   {"id": "amos_hands_festered_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "It's hot as well as split. Goose fat, then. Very well."},
+  {"id": "wilf_stomach_chill_again", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My belly's bad again. Mum says it's from eating too fast and I'm to have "},
+    {"text": "peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
+    {"text": ". Josiah gave me a lift on his cart again, and he says I'm not to sit by the sacks."}
+  ]},
   {"id": "wilf_stomach_chill_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "My belly's bad. Mum says it's from eating too fast and I'm to have "},
     {"text": "peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
@@ -2318,6 +2433,11 @@
   {"id": "wilf_stomach_chill_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "Warm ginger? That's better than peppermint. I'll tell Mum you said."},
   {"id": "wilf_stomach_chill_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Like Mum said: peppermint water. Thanks."},
   {"id": "wilf_stomach_chill_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "If it's cold, I'll drink the barley water. I haven't eaten anything bad."},
+  {"id": "hob_ache_rheumatism_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think I've "},
+    {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
+    {"text": " again, and I'd like the cold compress. One of the heifers got through the drove gate, and I had to fetch her back."}
+  ]},
   {"id": "hob_ache_rheumatism_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've "},
     {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
@@ -2335,6 +2455,11 @@
   {"id": "hob_ache_rheumatism_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Mine's swollen, not stiff. I'll put the mustard plaster on all the same."},
   {"id": "hob_ache_rheumatism_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "That's the compress I asked for. I'll keep it on tonight."},
   {"id": "hob_ache_rheumatism_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "Willow-bark tea, is it? My mother had rheumatism. I suppose it was coming to me."},
+  {"id": "hob_ache_stiff_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think "},
+    {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
+    {"text": " is in my back again. I'd like the willow-bark tea. I've had pails to lift all week."}
+  ]},
   {"id": "hob_ache_stiff_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think "},
     {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2350,6 +2475,11 @@
   {"id": "hob_ache_stiff_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Sprained? I haven't sprained anything. I'll try the cold compress, though."},
   {"id": "hob_ache_stiff_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "That's the willow-bark tea I asked for. Thank you."},
   {"id": "hob_ache_stiff_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "A mustard plaster to warm it through? That sounds more like it. I'll put it on tonight."},
+  {"id": "hob_ache_sprain_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I think it's "},
+    {"text": "a sprain", "points_at": [{"kind": "condition", "id": "sprain"}]},
+    {"text": " again, and I'd like the cold compress. Another full churn, and I took it the wrong way."}
+  ]},
   {"id": "hob_ache_sprain_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I've done my wrist in lifting a churn. I think it's "},
     {"text": "a sprain", "points_at": [{"kind": "condition", "id": "sprain"}]},
@@ -2365,6 +2495,11 @@
   {"id": "hob_ache_sprain_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "It's my wrist, not rheumatism, but I'll drink the willow-bark tea."},
   {"id": "hob_ache_sprain_misses", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "A cow has done worse to this wrist, so I'll put the mustard plaster on. It's swollen, not stiff."},
   {"id": "hob_ache_sprain_real", "speaker": "hob", "mood": "glad", "source": "draft", "text": "That's the compress I asked for. I'll rest it when the cows learn to milk themselves."},
+  {"id": "ivy_ache_rheumatism_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I'm sorry to be back. I think it's "},
+    {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
+    {"text": " again, and could you make me up the willow-bark tea? I've been putting off the Bells' mending."}
+  ]},
   {"id": "ivy_ache_rheumatism_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "My knuckles have been aching something terrible. I think it's "},
     {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2380,6 +2515,11 @@
   {"id": "ivy_ache_rheumatism_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "I haven't hurt them. I'll hold the cold compress on anyway, and thank you."},
   {"id": "ivy_ache_rheumatism_misses", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "They're swollen, not only stiff. Thank you for the mustard plaster."},
   {"id": "ivy_ache_rheumatism_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "Thank you. Willow-bark tea is what I came for. I'll drink it morning and night."},
+  {"id": "ivy_ache_sprain_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I'm sorry, it's my ankle again. I thought it might be "},
+    {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
+    {"text": ", and could you make me up the willow-bark tea? The landlady says I'm slow with the linen this week."}
+  ]},
   {"id": "ivy_ache_sprain_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "My ankle has been aching. I thought it might be "},
     {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2396,6 +2536,11 @@
   {"id": "ivy_ache_sprain_other", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "It isn't stiff, but thank you for the mustard plaster."},
   {"id": "ivy_ache_sprain_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Yes, this is the tea I asked for. Thank you."},
   {"id": "ivy_ache_sprain_real", "speaker": "ivy", "mood": "glad", "source": "draft", "text": "I'm to keep off it with a cold compress on. I'll try, though the stairs at home won't make it easy."},
+  {"id": "amos_ache_rheumatism_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I believe I've "},
+    {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
+    {"text": " again, and I'd like the cold compress. I have been carrying the new candles up to the vestry all week."}
+  ]},
   {"id": "amos_ache_rheumatism_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "I believe I've "},
     {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
@@ -2411,6 +2556,11 @@
   {"id": "amos_ache_rheumatism_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Then a mustard plaster, though mine is swollen and not stiff. Very well."},
   {"id": "amos_ache_rheumatism_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "This is the compress I asked for. Thank you."},
   {"id": "amos_ache_rheumatism_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "Rheumatism? Well, I've dug in wet ground all my life. I'll take the willow-bark tea."},
+  {"id": "amos_ache_stiff_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I'd like the willow-bark tea again, if you'd be so good. I think "},
+    {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
+    {"text": " has got into my shoulders, and the churchwardens are a quarter behind with my wages."}
+  ]},
   {"id": "amos_ache_stiff_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "I'd like some willow-bark tea, if you'd be so good. I think "},
     {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2426,6 +2576,11 @@
   {"id": "amos_ache_stiff_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I've sprained nothing, but I'll take the cold compress home all the same."},
   {"id": "amos_ache_stiff_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Willow-bark tea, exactly as I asked. Thank you."},
   {"id": "amos_ache_stiff_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "I can manage a mustard plaster. I'll put it on tonight and see how they are by Sunday."},
+  {"id": "amos_ache_sprain_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
+    {"text": "My wrist has gone stiff again, and I'd like a mustard plaster for "},
+    {"text": "the stiffness", "points_at": [{"kind": "condition", "id": "stiffness"}]},
+    {"text": ". The clock lost four minutes this week, and I am inclined to blame my hand."}
+  ]},
   {"id": "amos_ache_sprain_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "My wrist has gone stiff since I wound the church clock on Saturday. I'd like a mustard plaster for "},
     {"text": "the stiffness", "points_at": [{"kind": "condition", "id": "stiffness"}]},
@@ -2441,6 +2596,11 @@
   {"id": "amos_ache_sprain_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Willow-bark tea, then, though it isn't rheumatism. Very well."},
   {"id": "amos_ache_sprain_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Just the plaster I asked for. Thank you."},
   {"id": "amos_ache_sprain_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "So I'm to rest it under a cold compress. Then somebody else will have to wind the clock on Saturday."},
+  {"id": "wilf_ache_stiff_again", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "Mum says it's "},
+    {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
+    {"text": " again and I'm to ask for willow-bark tea. I've caught eleven eels this week, and Mum says that's why."}
+  ]},
   {"id": "wilf_ache_stiff_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "Mum says it's "},
     {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2456,6 +2616,11 @@
   {"id": "wilf_ache_stiff_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "I didn't sprain it. I'll hold the cold compress on for a bit, but not while I'm running."},
   {"id": "wilf_ache_stiff_asked", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Mum told me to get this one. Thanks."},
   {"id": "wilf_ache_stiff_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "A mustard plaster? Does it sting? All right, I'll put it on."},
+  {"id": "wilf_ache_sprain_again", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
+    {"text": "I jumped off the landing stage again, and now my ankle's "},
+    {"text": "gone stiff", "points_at": [{"kind": "condition", "id": "stiffness"}]},
+    {"text": ". Can I have a mustard plaster for it? I bet you a penny Mum finds out before it's on."}
+  ]},
   {"id": "wilf_ache_sprain_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "I jumped off the landing stage and now my ankle's "},
     {"text": "gone stiff", "points_at": [{"kind": "condition", "id": "stiffness"}]},

@@ -21,7 +21,7 @@ from gotobeds_app.sim.policies import Policy, load_policies, variants
 from gotobeds_app.sim.policies.aims import policy_aims
 from gotobeds_app.sim.policies.runs import ending_day, measure, policy_player
 from gotobeds_app.sim.scenes.workings import working_aims
-from gotobeds_app.sim.story.pace import counted, pace_failures, step_failures, step_scenes
+from gotobeds_app.sim.story.pace import counted, pace_failures, step_failures, step_scenes, years_failures, years_scenes
 from gotobeds_app.sim.violation import EBBA_PACE
 from tests.content.customers.story_world import story_library
 
@@ -209,6 +209,17 @@ def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_hel
     assert {f.violation.detail.split()[0] for f in step_failures(WORLD, runs, {})} >= {"bryony_comes_by_front"}
     came = step_failures(WORLD, runs, {**held, "ebba_post_0": 405})
     assert [f.violation.detail for f in came] == ["ebba_post_0 is held under #405 and came"]
+
+
+def test_each_scene_on_the_years_comes_in_the_yes_run_and_a_removed_riding_entry_turns_it_red():
+    runs, _ = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
+    assert {"bryony_grey_hair", "hob_looks_old", "wilf_gone_old"} <= set(years_scenes(WORLD)), "control: the three remarks are looked at"
+    assert years_failures(WORLD, runs) == ()
+    lib = shipped()
+    days = lib.content.days
+    cut = replace(lib, content=replace(lib.content, days=replace(days, riding=tuple(r for r in days.riding if r.scene != "wilf_gone_old"))))
+    found = years_failures(cut.world(), pace_failures(cut, (YES,), PACE_DAY, seeds=1)[0])
+    assert [f.violation.detail for f in found] == ["wilf_gone_old did not come with the years spent in its band"]
 
 
 def test_every_counted_pace_and_step_failure_is_logged_with_its_seed_and_player(caplog: pytest.LogCaptureFixture):

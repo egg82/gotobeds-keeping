@@ -67,6 +67,8 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "news"?: [{"line": line id, "when"?: when}, ...] (at least 1; said after the request: the first whose
                       "when" holds, so the last carries none; `counter/news.py`),
+                      "again"?: line id (an ordinary customer's return line: said in place of the first two request lines
+                      when the villager's case family has come before; `counter/customers.py`, `returning`),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
                                                          "line": line id, "hands_over"?: counter remedy id,
                                                          "promised"?: [line id, ...] (at least 1), "works"?: ring id,

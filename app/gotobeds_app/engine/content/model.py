@@ -235,6 +235,9 @@ class Visit:
     news: tuple[News, ...] = ()
     """The village news said after `request`, as an ordered list of candidates: the first whose `when` holds is said, so
     the last has none and the visit always has news. Empty for a visit with none (`counter/news.py`, `request_lines`)."""
+    again: str | None = None
+    """An ordinary customer's return line, said in place of the first two request lines when the villager's case family
+    has come before (`counter/customers.py`, `returning`); it carries the family's asked span."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
@@ -252,7 +255,7 @@ class Visit:
         line, promised line, terms' lines and daylight miss line in data order."""
         replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms),
                                                                  *((r.daylight.miss,) if r.daylight and r.daylight.miss else ())))
-        return (*self.opening, *self.request, *(n.line for n in self.news), *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
+        return (*self.opening, *self.request, *((self.again,) if self.again else ()), *(n.line for n in self.news), *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
 
 
 @dataclass(frozen=True)

@@ -46,7 +46,7 @@ cheated of time:
   morning, and the end-slot preview shows it first. With no later played day in content there is no skip. After an arc's
   last day the pages end on that day's `skip_line`, in the shop's voice. Any other pass, a wait's too, ends on one line
   of at most two sentences the server composes from what passed, so the player can tell empty days from missed story:
-  how long, the feasts among the days, the carter's days, Saturday's chalk and whether it moved, and a Thursday Mr Cobb
+  how long, the feasts among the days, the carter's days, Saturday's chalk and whether it moved (a mark that moved only because a name was written that week says so, in a line of its own), and a Thursday Mr Cobb
   read the door and did not come in. When Cobb is said his is the second sentence and the carter is left out. Over 14
   days only the feasts are said, and the chalk if it stood still at least once; over 30 days the count is in months
   (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
@@ -100,7 +100,8 @@ was committed, never guessed once play has measured it (owner, on #308).
 
 A played day marked `quiet` carries its own beats and its ordinary customers and nothing that rides along: no riding scene
 of any kind. The Assessor never rides onto it either: each of his stages is told on its own Thursday afternoon
-(`docs/decisions/marsh.md`, "A stage's day is played"), and no quiet day is a Thursday.
+(`docs/decisions/marsh.md`, "A stage's day is played"), and no quiet day is a Thursday (`check_quiet_thursday` in
+`app/gotobeds_app/content/placement/checks.py` fails one).
 
 ## The game is deterministic; chance decides flavour only
 

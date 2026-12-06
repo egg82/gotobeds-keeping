@@ -114,7 +114,8 @@ def test_a_regular_rides_only_on_a_day_where_a_visit_of_theirs_comes() -> None:
     declined = replace(engine.new_game(1, WORLD), day=246, workings=AT_STEP, results=(("amos_bell", "declined"),))
     assert "amos_comes_by_front" in slot_beats(declined, WORLD, 246, engine.Slot.MORNING), "his echo is his visit"
     assert {r.scene: r.villager for r in LIB.content.days.riding if r.villager} == {
-        "bryony_comes_by_front": "bryony", "hob_comes_by_front": "hob", "amos_comes_by_front": "amos", "lettice_hook": "lettice"}
+        "bryony_comes_by_front": "bryony", "hob_comes_by_front": "hob", "amos_comes_by_front": "amos", "lettice_hook": "lettice",
+        "bryony_grey_hair": "bryony", "hob_looks_old": "hob", "wilf_gone_old": "wilf"}
 
 
 def test_a_riding_scene_without_its_once_or_its_condition_is_refused() -> None:
