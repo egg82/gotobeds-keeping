@@ -23,6 +23,11 @@ class Diagnosis(Protocol):
         grimoire does not list that remedy for that condition. Pure: the same arguments always give the same answer."""
         ...
 
+    def outcomes(self) -> Mapping[str, str]:
+        """Each remedy id of the case, in its order, with the `outcome` id serving it leads to, whichever condition it is
+        committed for. It says what a pick would come to, not whether the pick is allowed."""
+        ...
+
 
 class Keeping(Protocol):
     def tie(self, charms: tuple[str, ...]) -> str:

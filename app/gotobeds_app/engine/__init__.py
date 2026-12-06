@@ -82,7 +82,8 @@ it at every one's `on_hand`, and `state.held(id)` reads it. A trade pays from it
 whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes`, `Open.outcome`); `SetAside(visit)`, or `Make(recipe, aside)`, sets one aside for it, and
 its villager calls back for it at the next front-room slot (`counter/aside.py`; `calls_back(state, world, visit)`, `owed(state, visit)`). `HandOver(visit)` is kept for logs that hold it.
 `Make(recipe)` turns inputs into a remedy, except that a kept input stops it (`make.py`; `stopped(world, recipe)`,
-`makeable(state, world)`; `refused_for_hours(state, world, recipe)` when only the hours stand in the way). A recipe's `hours` fall with the times it was made (`State.made`; `hours_now(state, recipe)`), so what the
+`makeable(state, world)`; `refused_for_hours(state, world, recipe)` when only the hours stand in the way, `stood_down` when only the hours or
+the stock do, and `short_of(state, inputs)` what the stock lacks). A recipe's `hours` fall with the times it was made (`State.made`; `hours_now(state, recipe)`), so what the
 page shows is what `Make` costs now. Wire forms: `("make", {"recipe": str[, "aside": str]})`, `("set_aside", {"visit": str})`, `("hand_over", {"visit": str})`.
 
 # The back room, costs and trust
@@ -178,7 +179,7 @@ shopkeeper's last; `yours_written(state, world)` the day that last line was writ
 # The marsh's hold
 
 Derived from the save, never stored (`marsh/hold.py`). `chalk(state, world) -> Chalk | None` is the water mark: the
-last `SHOWN` readings chalked on the church door (`Reading(day, inches, stuck)`) and `weeks_stuck`; a reading is stuck
+last `SHOWN` readings (`readings(state, world)` is every one up to the day) chalked on the church door (`Reading(day, inches, stuck)`) and `weeks_stuck`; a reading is stuck
 when the week before it held more workings than releasings and no name was written on Ebba's list, and the calendar's `water` (`Water`, `water.py`) says on
 which event's days the post is read and how far a moving mark moves. `sticks_next(state, world, working)` previews
 whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `spread(state)` is the rings on
@@ -231,7 +232,7 @@ from .standing.pages import WAY_STATES, finishing_piece, pieces, progress, way_p
 from .standing.ways import Reach, on_calendar, reach
 from .standing.blank_list import ListName, list_lines, list_names, yours_written
 from .standing.achievements import earned
-from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, spread, sticks_next
+from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, readings, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
                               sealed_until, stage_now, warns_of)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
@@ -241,7 +242,7 @@ from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colou
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
 from .passing.beat_state import RETURNED_STATES, holds, standing, when_of
-from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, stopped
+from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, short_of, stood_down, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
@@ -270,7 +271,7 @@ __all__ = [
     "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "Visit", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
-    "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
+    "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "stood_down", "short_of", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR", "worth",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "about_ending", "frozen", "has_scenes", "scene_step",
     "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
@@ -283,7 +284,7 @@ __all__ = [
     "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Shown", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
-    "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "spread", "sticks_next",
+    "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "readings", "spread", "sticks_next",
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",

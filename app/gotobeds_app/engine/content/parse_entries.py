@@ -25,7 +25,7 @@ SHOWN_POSTS: dict[str, range] = {"counter": range(0), "front": range(0), "window
 LIGHTS = ("dawn", "four_am", "dusk", "lamp")
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn", "door", "back_door")
-FILLS = ("visitor", "due")
+FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast")
 AUTHORS = ("ebba", "you")
 YOU = ("address", "subject", "object", "possessive")
 

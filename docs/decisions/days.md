@@ -42,8 +42,15 @@ cheated of time:
   deadline. While anything is open the game never skips a day.
   The skip is part of ending a night: any night whose dawn finds the ledger empty lands on the next played day's
   morning, and the end-slot preview shows it first. With no later played day in content there is no skip. After an arc's
-  last day the pages end on that day's `skip_line`, in the shop's voice; any other pass ends on the page's own pass
-  line. The engine never skips with anything open, and the simulator checks that as an invariant.
+  last day the pages end on that day's `skip_line`, in the shop's voice. Any other pass, a wait's too, ends on one line
+  of at most two sentences the server composes from what passed, so the player can tell empty days from missed story:
+  how long, the feasts among the days, the carter's days, Saturday's chalk and whether it moved, and a Thursday Mr Cobb
+  read the door and did not come in. When Cobb is said his is the second sentence and the carter is left out. Over 14
+  days only the feasts are said, and the chalk if it stood still at least once; over 30 days the count is in months
+  (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
+  more past it). No day carrying a calendar event is called quiet. Each fact is an authored fragment picked by event id and count
+  (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them.
+  The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
   nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless
@@ -199,7 +206,9 @@ code the `make` command gives), the line under says so instead, still naming the
 the eels now.", the want's `short` line, chosen by the server), and the figure adds what is left: "Takes 2 h · 1 h left"
 (#431). The mortar sheet keeps such a recipe's card too (the recipe's `refused`), with the same figures and its Make
 stood down as End stands down (#413): greyed, its name giving the reason, a tap moving the focus to the sheet's close. A
-make the stock also refuses is not offered at all. A want never lapses and moves no trust. While its recipe can be made now
+make the stock refuses keeps its card the same way, saying what it lacks and where that comes from
+(`docs/decisions/counter.md, "Making at the counter turns stock into a remedy; a kept thing doesn't change"`), but the
+want's note prices only a make that lacks nothing. A want never lapses and moves no trust. While its recipe can be made now
 it holds the slot it is in, until it is made, turned down, or first walked past: the slot ended with it open. The
 end-of-slot sheet lists it then, in the shop's voice ("The eels go unsalted today."), and empty later slots pass on
 their own. Once walked past it stays on the wall as a note, but never holds a slot or comes on an
