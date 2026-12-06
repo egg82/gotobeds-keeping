@@ -20,6 +20,7 @@ how many names are written on Ebba's list, the marsh's grip loosening (a regular
 `REPORT_BANDS` for the post whose report is due this morning, which each of Bryony's reports and the gauge key on."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 from ..calendar import Calendar
 from ..standing.blank_list import list_names, written_on
@@ -39,6 +40,11 @@ POST_BANDS = ("far", "near", "step")
 """Where Ebba stands by the workings: at the far post she starts at, partway up the causeway, or at the back step."""
 REPORT_BANDS = ("none", *(str(post) for post in range(FAR_POST)))
 """The post whose report is due on a played morning, 0 the back step, or `"none"` (`figure.report_due`)."""
+type Who = Literal["waiting", "passing"]
+CROWD: tuple[tuple[Who, ...], ...] = (("waiting", "waiting", "waiting", "waiting", "waiting"), ("passing", "passing"))
+"""Who is at the church door while Amos chalks, by how many readings in a row have stuck: five wait while the mark moves, two
+walk past on the first still Saturday, and from the second nobody is there (docs/story/village/living-with-the-marsh.md,
+"Customs")."""
 HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "longest_stuck": STUCK_BANDS,
               "names": NAMES_BANDS, "post": POST_BANDS, "report": REPORT_BANDS}
 """What a `when` on `hold` may name, each with the bands it stands in."""
@@ -58,6 +64,11 @@ class Chalk:
     """The last `SHOWN` readings chalked on the door, oldest first; the last is the mark as it stands."""
     weeks_stuck: int
     """Readings in a row, up to the latest, that were stuck."""
+
+    @property
+    def crowd(self) -> tuple[Who, ...]:
+        """Each person at the door, `"waiting"` for the chalk or `"passing"` by it, none from the second still week."""
+        return CROWD[self.weeks_stuck] if self.weeks_stuck < len(CROWD) else ()
 
 
 def _days(calendar: Calendar, event: str, after: int, upto: int) -> list[int]:

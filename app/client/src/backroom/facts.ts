@@ -40,13 +40,12 @@ function dayName(day: NonNullable<RingView['due']>): string {
   return day.feast === null ? dayText(day) : `${day.feast.name}${laterYear(day)}`;
 }
 
-/** What a night's work does to the water mark at the next chalk, from the API's `sticks_mark`, so the Assessor's
- * ladder is seen coming; null when no reading comes. A releasing never sticks it, so its words say whether it still
- * does. */
+/** What a night's work does to the church door's next reading, from the API's `sticks_mark`, so the Assessor's ladder is
+ * seen coming; null when no reading comes. A releasing never sticks it, so its words say whether it still does. */
 export function markText(sticks: boolean | null, releasing: boolean): string | null {
   if (sticks === null) return null;
-  if (releasing) return sticks ? 'The water mark still sticks at the next chalk' : 'The water mark moves at the next chalk';
-  return sticks ? 'The water mark sticks at the next chalk' : 'The water mark still moves at the next chalk';
+  if (releasing) return sticks ? 'The church door will read still on Saturday all the same' : 'The church door will read moved on Saturday';
+  return sticks ? 'The church door will read still on Saturday' : 'The church door will read moved on Saturday all the same';
 }
 
 function priced(parts: (Part | Part[] | null)[]): Part[] {
