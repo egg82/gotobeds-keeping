@@ -139,6 +139,7 @@
     "name": "Wat Fenner",
     "portrait": "wat"
    },
+   "kept": null,
    "due": {
     "day": 240,
     "month": 9,
@@ -196,6 +197,7 @@
     "name": "Abner Thew",
     "portrait": "abner"
    },
+   "kept": null,
    "due": null,
    "is_due": false,
    "holds_through": null,

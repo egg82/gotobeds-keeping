@@ -1812,6 +1812,7 @@ export interface components {
             /** Name */
             name: string;
             asked_by: components["schemas"]["PersonView"];
+            kept: components["schemas"]["PersonView"] | null;
             due: components["schemas"]["DayView"] | null;
             /** Is Due */
             is_due: boolean;

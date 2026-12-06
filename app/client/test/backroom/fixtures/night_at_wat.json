@@ -153,6 +153,7 @@
     "name": "Wat Fenner",
     "portrait": "wat"
    },
+   "kept": null,
    "due": {
     "day": 240,
     "month": 9,
