@@ -368,12 +368,15 @@ door and nothing else, gentle"), never what it calls or who comes, and its price
 Each result line leaves the effect open, and no customer line uses "call", "the water", "the marsh" or "keep" in the
 calling-back sense: that is checked in review, by a word list a writer reads, never by a gate on prose.
 
-The knot is told from the keeping by its vessel too (design ruling on #697). It is drawn as a thread: thin, slightly slack
-between places, in the asker's own thread colour where the case has one (`thread` on the case, `#rrggbb`; Wilf's stocking
-wool, otherwise the page's own), and a charm sits in a tied knot on it with its icon hanging from the knot, never in a
-round medallion. The keeping's closed white circle and the amber held glow are the night keeping's alone, so a knot draws
-no amber stretches. The places and the rules stay positional. It is drawn in code by the counter variant
-(`app/client/src/threading/draw/knot.ts`); the keeping's drawing is unchanged.
+The knot is told from the keeping by its vessel too (design ruling on #697). It is drawn as a thread lying on the counter
+seen from above, so nothing pulls it down: thin, each stretch between places bowing slightly outward, away from the ring's
+middle, by an amount fixed per case and stretch (never random per draw), so the whole reads as one slack loop and not a
+diamond. It is in the asker's own thread colour only where the case's own charm is the asker's thread (`thread` on the
+case, `#rrggbb`; Wilf's stocking wool, and not Hob's, whose dairy cloth is the page's default colour), otherwise the page's
+own. A charm sits in a tied knot on it with its icon hanging from the knot, never in a round medallion. The keeping's
+closed white circle and the amber held glow are the night keeping's alone, so a knot draws no amber stretches. The places
+and the rules stay positional. It is drawn in code by the counter variant (`app/client/src/threading/draw/knot.ts`); the
+keeping's drawing is unchanged.
 
 The content check holds the data: an everyday case has no `reach` item and no subject in the fen, no `ring`, is made up
 only by a reply's `bottle` daylight form, never owed by a reply's `calls`, and records its reply's key

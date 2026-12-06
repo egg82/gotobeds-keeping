@@ -23,9 +23,17 @@ function svgEl(doc: Document, tag: string, attrs: Record<string, string>): SVGEl
   return node;
 }
 
-/** The thread round the `n` places: each stretch hangs in a shallow curve that dips toward the ground, a little more
- * or less from one to the next. Its dip is a share of the stretch's length, so a long stretch sags more than a short one. */
-export function threadPath(n: number): string {
+/** A small number in [0, 1) fixed by `id` and `i`, the same on every draw (FNV-1a over the text). */
+function jitter(id: string, i: number): number {
+  let h = 2166136261;
+  for (const c of `${id}:${i}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return ((h >>> 0) % 1000) / 1000;
+}
+
+/** The thread round the `n` places of case `id`: it lies on the counter seen from above, so each stretch bows a little
+ * outward, away from the ring's middle, by an amount fixed per case and stretch (a share of its length, varied so no two
+ * are quite alike), and the whole reads as one slack loop. */
+export function threadPath(n: number, id: string): string {
   const spots = Array.from({ length: n }, (_, i) => at(i, n));
   const [first = [MID, MID]] = spots;
   let d = `M${first[0].toFixed(1)} ${first[1].toFixed(1)}`;
@@ -33,17 +41,17 @@ export function threadPath(n: number): string {
     const [nx, ny] = spots[(i + 1) % n] ?? first;
     const [dx, dy] = [nx - x, ny - y];
     const len = Math.hypot(dx, dy) || 1;
-    const lower = dx >= 0;  // the chord's normal that points down the page (toward the ground)
-    const [px, py] = lower ? [-dy / len, dx / len] : [dy / len, -dx / len];
-    const sag = len * (0.16 + 0.03 * ((i * 7) % 3));
-    d += ` Q${((x + nx) / 2 + px * sag).toFixed(1)} ${((y + ny) / 2 + py * sag).toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`;
+    const [mx, my] = [(x + nx) / 2, (y + ny) / 2];
+    const out = (mx - MID) * -dy + (my - MID) * dx >= 0 ? 1 : -1;  // the chord's normal that points away from the middle
+    const sag = len * (0.12 + 0.12 * jitter(id, i)) * out;
+    d += ` Q${(mx - (dy / len) * sag).toFixed(1)} ${(my + (dx / len) * sag).toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`;
   });
   return d;
 }
 
-function cord(doc: Document, n: number): SVGElement {
+function cord(doc: Document, n: number, id: string): SVGElement {
   const svg = svgEl(doc, 'svg', { class: 'knot-cord', viewBox: `0 0 ${BOX} ${BOX}`, 'aria-hidden': 'true' });
-  svg.append(svgEl(doc, 'path', { class: 'thread', d: threadPath(n) }));
+  svg.append(svgEl(doc, 'path', { class: 'thread', d: threadPath(n, id) }));
   return svg;
 }
 
@@ -69,7 +77,7 @@ export function drawKnot(doc: Document, ui: Ui): HTMLElement {
   const n = ui.hand.ring.length;
   const knot = el(doc, 'div', 'th-ring th-knot');
   if (ui.table.thread != null) knot.style.setProperty('--thread', ui.table.thread);
-  knot.append(cord(doc, n));
+  knot.append(cord(doc, n, ui.table.id));
   for (let i = 0; i < n; i++) knot.append(place(doc, ui, i, socket));
   knot.setAttribute('role', 'group');
   knot.setAttribute('aria-label', 'The thread');

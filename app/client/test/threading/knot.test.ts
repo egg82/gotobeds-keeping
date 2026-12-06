@@ -46,17 +46,20 @@ const svg = (layer: FakeElement, cls: string): boolean => layer.all().some((e) =
   assert.ok(has(layer, '.cord-art') && has(layer, '.sk') && !has(layer, '.th-knot'), "the keeping's cord is the cut art");
 }
 {
-  const d = threadPath(5);
+  const d = threadPath(5, 'wilf_warts');
   assert.equal((d.match(/Q/g) ?? []).length, 5, 'one slack stretch between each pair of places, closing the loop');
-  assert.notEqual(threadPath(4), threadPath(5));
-  for (let n = 2; n <= 7; n++) {
-    const pts = [...threadPath(n).matchAll(/[MQ]?(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
+  assert.notEqual(threadPath(4, 'wilf_sprain'), threadPath(5, 'wilf_warts'));
+  assert.equal(threadPath(5, 'wilf_warts'), d, 'the same case draws the same sags every time');
+  assert.notEqual(threadPath(5, 'hob_sprain'), d, 'another case sags otherwise');
+  for (let n = 3; n <= 7; n++) {
+    const pts = [...threadPath(n, 'wilf_sprain').matchAll(/[MQ]?(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])] as const);
     for (let i = 0; i < n; i++) {
       const [a, c, b] = [pts[i * 2], pts[i * 2 + 1], pts[i * 2 + 2]];
       assert.ok(a !== undefined && c !== undefined && b !== undefined);
+      const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2] as const;
       const off = Math.abs((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])) / Math.hypot(b[0] - a[0], b[1] - a[1]);
       assert.ok(off > 3, `${n} places: stretch ${i} is a curve, not a straight line (${off.toFixed(1)} off the chord)`);
-      assert.ok(c[1] >= (a[1] + b[1]) / 2 - 0.1, `${n} places: stretch ${i} dips toward the ground`);
+      assert.ok((c[0] - mid[0]) * (mid[0] - 75) + (c[1] - mid[1]) * (mid[1] - 75) > 0, `${n} places: stretch ${i} bows away from the middle`);
     }
   }
 }
