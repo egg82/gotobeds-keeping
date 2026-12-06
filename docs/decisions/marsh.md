@@ -72,7 +72,8 @@ will stick the next chalk, counting this week's workings and releasings so far, 
 (design ruling on #89, 2026-12-01).
 
 **The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a chalk stroke
-drawn in code at the reading's height (a still week repeats the height before it; no art, no words on the door), and the
+drawn in code, long for a reading that moved and short for one that stuck, keyed on the reading's `stuck` field, so a run
+of still Saturdays is a column of stubs (no art, no words on the door), and the
 day strip and the door's label say the newest in words: "Water mark: moved", or "Water mark: still 2
 Saturdays" counting the run up (never "still 0"). A working's preview says what the door will read on Saturday in four
 strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door will read still on

@@ -14,6 +14,9 @@ const FACE = [46, 48]; // bryony's cut size in art pixels (src/counter/art.ts)
 const state = JSON.parse(readFileSync('test/counter/fixtures/bryony_state.json', 'utf8'));
 state.you = { ...state.you, name: 'Ysolde', gender: 'she' }; // a named save skips the opening and goes straight to the counter
 state.opening = null;
+// A mixed run on the door: two moved, two still, so a still reading drawn long can be told from a moved one.
+state.chalk.readings = state.chalk.readings.map((r, i) => ({ ...r, stuck: i >= 2 }));
+state.chalk.weeks_stuck = 2;
 
 function png(w, h, shade = 0x90) {
   const chunk = (type, data) => {
@@ -146,7 +149,7 @@ async function markTold(browser, size, plant) {
     const shown = (e) => e !== null && e.offsetParent !== null && e.getClientRects().length > 0;
     const water = document.querySelector('.plaque .water');
     const door = document.querySelector('.win .church-door');
-    return { water: shown(water) ? water.textContent : null, strokes: shown(door) ? door.querySelectorAll('.stroke').length : null, label: door === null ? null : door.getAttribute('aria-label'),
+    return { water: shown(water) ? water.textContent : null, strokes: shown(door) ? [...door.querySelectorAll('.stroke')].map((s) => ({ still: s.classList.contains('short'), width: s.getBoundingClientRect().width })) : null, label: door === null ? null : door.getAttribute('aria-label'),
       crowd: [...document.querySelectorAll('.win .crowd')].filter(shown).map((c) => c.classList.contains('waiting') ? 'waiting' : 'passing') };
   });
   await page.close();
@@ -155,7 +158,12 @@ async function markTold(browser, size, plant) {
   if (size[0] < DESKTOP[0]) {
     if (got.water === null || !got.water.startsWith(`Water mark: ${week}`)) out.push('the day strip does not say how the week reads');
   } else {
-    if (got.strokes !== state.chalk.readings.length) out.push('the church door does not draw a stroke per reading');
+    if (got.strokes === null || got.strokes.length !== state.chalk.readings.length) out.push('the church door does not draw a stroke per reading');
+    else {
+      const wrong = got.strokes.some((s, i) => s.still !== state.chalk.readings[i].stuck);
+      const longest = Math.max(...got.strokes.filter((s) => s.still).map((s) => s.width)), shortest = Math.min(...got.strokes.filter((s) => !s.still).map((s) => s.width));
+      if (wrong || !(longest < shortest)) out.push('the church door does not draw a still reading shorter than a moved one');
+    }
     if (got.label !== `Water mark: ${week}`) out.push('the church door does not say how the week reads');
     if (got.crowd.join() !== state.chalk.crowd.join()) out.push('the window does not show who is at the door');
   }
@@ -200,6 +208,11 @@ for (const size of [WIDTHS[1], DESKTOP]) {
   const caught = await markTold(browser, size, size[0] < DESKTOP[0] ? '.plaque .water { display: none !important; }' : '.church-door, .crowd { display: none !important; }');
   console.log(`${size[0]} wide, plant "water mark not shown": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
   if (real.length > 0 || caught.length === 0) failed = true;
+}
+{
+  const drawnLong = await markTold(browser, DESKTOP, '.church-door .stroke.short { width: 100% !important; }');
+  console.log(`${DESKTOP[0]} wide, plant "a still reading drawn long": ${drawnLong.length > 0 ? 'caught' : 'MISSED'}`);
+  if (drawnLong.length === 0) failed = true;
 }
 await browser.close();
 process.exit(failed ? 1 : 0);
