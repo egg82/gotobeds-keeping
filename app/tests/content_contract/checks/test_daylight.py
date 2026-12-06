@@ -1,6 +1,6 @@
 """The daylight checks on the shipped content (`content/daylight/checks.py`): no problem as it stands, a goal that reaches
 an animal or a villager or a thing is `not_harm` (bottles and knots alike), and a day that gives a front slot more customers and forms than the
-busiest slot of any day goes red, its customers counted after the forms displace them; the shipped bottle days are
+busiest slot of any day goes red, its customers counted as the day writes them; the shipped bottle days are
 measured to sit well inside it."""
 from collections.abc import Mapping
 from dataclasses import replace
@@ -47,17 +47,16 @@ def test_a_goal_that_reaches_an_animal_goes_red() -> None:
     assert found == Problem(f"visits[{visit}].on_outcome.wilf_step_made.daylight.case", "not_harm", ("animal",))
 
 
-def test_a_form_takes_a_customers_place_and_more_forms_than_the_busiest_slot_go_red() -> None:
+def test_a_form_that_keeps_a_full_morning_goes_red() -> None:
     lib = shipped()
     i, _, _ = _form_days("bottle")[0]
     days = list(lib.content.days.played)
     days[i] = replace(days[i], customers={Slot.MORNING: 3, Slot.AFTERNOON: 3})
     content = replace(lib.content, days=replace(lib.content.days, played=tuple(days)))
-    assert check_daylight(content, _forms()) == (), "3 written, one displaced by the form: 2 + 1"
-    four = ("wilf_bottle", "hob_bottle", "tom_bottle", "josiah_bottle")
-    days[i] = replace(days[i], beats={**days[i].beats, Slot.AFTERNOON: four}, customers={Slot.MORNING: 3})
-    planted = replace(content, days=replace(content.days, played=tuple(days)))
-    assert check_daylight(planted, _forms()) == (Problem(f"days.played[{i}].afternoon", "over_busiest", ("4>3",)),)
+    assert check_daylight(content, _forms()) == (Problem(f"days.played[{i}].afternoon", "over_busiest", ("4>3",)),), \
+        "the written count, though the draw would displace one"
+    days[i] = replace(days[i], customers={Slot.MORNING: 3, Slot.AFTERNOON: 2})
+    assert check_daylight(replace(content, days=replace(content.days, played=tuple(days))), _forms()) == ()
 
 
 def _without_miss(content: Content, visit: str) -> tuple[Content, str]:
