@@ -56,7 +56,7 @@ A `when` on `years` (`{"years": "spent", "is": [...]}`) reads the band, and read
 come today.
 
 Each such line plays once a save, and at most one comes on a played day, whichever way it comes: a news candidate
-(Hob's, Amos's and Josiah's Coldhythe saying, declared once on the villager and read before the news of every ordinary visit of theirs) or a
+(Hob's and Amos's, declared once on the villager and read before the news of every ordinary visit of theirs) or a
 closing, a vignette with a `when` that a done slot takes in place of a draw (the child in the doorway, and Ivy's tea
 after one of her visits). Both limits read `State.said`, which holds each line shown with the day it was shown: a line
 already there is not said again, and a `when` on `years` reads "none" while a line keyed on `years` was shown today.

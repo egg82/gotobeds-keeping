@@ -29,7 +29,8 @@ def check_speaker_news(content: Content) -> Iterator[Problem]:
 
 def check_speaker_reach(content: Content) -> Iterator[Problem]:
     """`unreachable_news` at `visits[i].news` for a customer pool visit with no news of its own whose villager carries news
-    candidates: a visit with no list says no news, so the villager's lines would never reach it (`counter/news.py`)."""
+    candidates: a visit with no list says no news, so the villager's lines would never reach it (`counter/news.py`). Only
+    pool visits are checked: story visits are placed beats, not draws, so they cannot strand an ordered line."""
     speakers = {p.id for p in content.villagers if p.news}
     pool = content.customers.visits if content.customers is not None else frozenset[str]()
     yield from (Problem(f"visits[{i}].news", "unreachable_news") for i, v in enumerate(content.visits)

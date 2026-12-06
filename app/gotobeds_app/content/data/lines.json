@@ -2738,6 +2738,5 @@
   {"id": "hob_early_night", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "You want an early night. I'd send you to bed myself if you were one of mine."},
   {"id": "amos_sit_down", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Sit down a minute. I'm in no hurry, and the clock's wound."},
   {"id": "ivy_tea_back", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ivy pushes the sleep tea back across the counter. \"You have that one,\" she says, and goes."},
-  {"id": "idle_small_girl", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A small girl in the doorway stares at you until her mother turns her round by the shoulder."},
-  {"id": "josiah_old_work", "speaker": "josiah", "mood": "neutral", "source": "bible", "text": "In Coldhythe they've a saying for a woman gone grey too young: she's been at the old work."}
+  {"id": "idle_small_girl", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A small girl in the doorway stares at you until her mother turns her round by the shoulder."}
 ]
