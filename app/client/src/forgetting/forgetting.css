@@ -48,8 +48,15 @@
 /* A smoke at the counter by day (`.counter-day`): the keeper binds it and the household lights it at home, so nothing here
    burns. The light point is a loose thread end, a herb that would burn shows a pale curl of smoke, and the thread fire would
    cross is pale rather than amber; fire and char stay the night hearth's. */
-.fg-loose { position: absolute; left: 4%; top: calc(100% - var(--iu) * 2px); width: calc(var(--iu) * 8px); height: calc(var(--iu) * 12px); overflow: visible;
+.fg-loose { position: absolute; width: calc(var(--iu) * 8px); height: calc(var(--iu) * 10px); overflow: visible; transform-origin: 0 0;
+  left: calc(100% + var(--iu) * 1px); top: calc(100% + var(--iu) * 1px);
   fill: none; stroke: #050605; stroke-width: calc(var(--iu) * 2px); stroke-linecap: round; pointer-events: none; z-index: 1; }
+/* the end leaves the corner facing away from the bundle's centre and runs on outward; drawn heading down-right from its anchor */
+.fg-loose[data-out$="left"] { left: calc(var(--iu) * -1px); }
+.fg-loose[data-out^="top"] { top: calc(var(--iu) * -1px); }
+.fg-loose[data-out="top-right"] { transform: scaleY(-1); }
+.fg-loose[data-out="top-left"] { transform: scale(-1, -1); }
+.fg-loose[data-out="bottom-left"] { transform: scaleX(-1); }
 .fg-smoke { position: absolute; left: 50%; bottom: 80%; translate: -50% 0; width: calc(var(--iu) * 9px); height: calc(var(--iu) * 14px); overflow: visible;
   fill: none; stroke: var(--g8); stroke-width: calc(var(--iu) * 2px); stroke-linecap: round; opacity: .75; pointer-events: none; }
 .fg-loose path, .fg-smoke path { vector-effect: non-scaling-stroke; }
