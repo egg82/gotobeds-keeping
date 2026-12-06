@@ -1,12 +1,13 @@
 // A real-browser check that a phone's counter holds the most stock the game can (10 kinds of ingredient and 6 remedies, on a
 // day-150 walked save's state) with nothing above the room line, the stock clear of the customer's talk box, and the bottom
-// bar inside the screen at the top of the page and at its foot. The page is the built bundle with its API stubbed; a
-// planted overflow and a planted unpinned bar must each go red, each at its first catch.
+// bar inside the screen at the top of the page and at its foot, and (at 375 wide) the candle on the buttons' row. The page is
+// the built bundle with its API stubbed; a planted overflow, a planted unpinned bar and a planted wrapped candle must each go
+// red, each at its first catch.
 // Usage: npm run build && node render/jars/tall-stock.mjs. Browser: playwright-core's own, or the binary named by CHROME.
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
-const SIZE = { width: 390, height: 667 };
+const SIZES = [{ width: 390, height: 667 }, { width: 375, height: 667 }];
 const state = JSON.parse(readFileSync('test/counter/fixtures/walked_day150_full_stock.json', 'utf8'));
 const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
 const JSON_BODIES = { '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/saves/1/state': state, '/api/me': { account: true } };
@@ -27,7 +28,7 @@ function measure() {
   const layer = document.querySelector('.counter-layer');
   return { height: innerHeight, scrolls: layer.scrollHeight > layer.clientHeight, surface: box(document.querySelector('.surface')),
     kids: [...document.querySelectorAll('.surface > *')].filter((e) => e.getClientRects().length > 0).map((e) => ({ name: e.className.split(' ')[0], ...box(e) })),
-    stock: box(document.querySelector('.stock')), tiles: document.querySelectorAll('.stock .held').length,
+    candle: box(document.querySelector('.candle-slot')), buttons: box(document.querySelector('.surface > .obj')), stock: box(document.querySelector('.stock')), tiles: document.querySelectorAll('.stock .held').length,
     talk: [document.querySelector('.talk'), ...document.querySelectorAll('.talk button')].map(box), bar: box(document.querySelector('.counter > .shelf')) };
 }
 
@@ -36,14 +37,15 @@ function broken(m, at) {
   if (m.tiles !== 16) return `drew ${m.tiles} tiles, not the 16 of the fullest stock`;
   const kid = m.kids.find((k) => k.top < m.surface.top - 0.5);
   if (kid !== undefined) return `${at}: ${kid.name} sits above the room line`;
+  if (m.candle.top >= m.buttons.bottom) return `${at}: the candle wrapped under the buttons' row`;
   const talk = m.talk.find((t) => t.left < m.stock.right && m.stock.left < t.right && t.top < m.stock.bottom && m.stock.top < t.bottom);
   if (talk !== undefined) return `${at}: the stock overlaps the talk box`;
   if (m.bar.top < 0 || m.bar.bottom > m.height + 0.5) return `${at}: the bottom bar is off the screen`;
   return null;
 }
 
-async function firstBreak(browser, plant) {
-  const page = await browser.newPage({ viewport: SIZE });
+async function firstBreak(browser, size, plant) {
+  const page = await browser.newPage({ viewport: size });
   await stub(page);
   await page.goto('http://gb.test/');
   await page.click('[data-plate="door"]');
@@ -63,16 +65,19 @@ async function firstBreak(browser, plant) {
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 let failed = false;
-const real = await firstBreak(browser, null);
-console.log(`390 wide, 667 high, the fullest stock: ${real ?? 'ok'}`);
-if (real !== null) failed = true;
-const plants = {
-  'the counter top fixed at its old height, the stock overflowing upward': '.counter { height: 100% !important; grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px) !important; }',
-  'the bottom bar left in the page': '.counter > .shelf { position: static !important; }',
-};
-for (const [name, css] of Object.entries(plants)) {
-  const caught = await firstBreak(browser, css);
-  console.log(`plant "${name}": ${caught === null ? 'MISSED' : `caught (${caught})`}`);
+for (const size of SIZES) {
+  const real = await firstBreak(browser, size, null);
+  console.log(`${size.width} wide, ${size.height} high, the fullest stock: ${real ?? 'ok'}`);
+  if (real !== null) failed = true;
+}
+const plants = [
+  [SIZES[0], 'the counter top fixed at its old height, the stock overflowing upward', '.counter { height: 100% !important; grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px) !important; }'],
+  [SIZES[0], 'the bottom bar left in the page', '.counter > .shelf { position: static !important; }'],
+  [SIZES[1], 'the candle wrapped under the buttons', '.surface { --gap: 2.4% !important; }'],
+];
+for (const [size, name, css] of plants) {
+  const caught = await firstBreak(browser, size, css);
+  console.log(`${size.width} wide, plant "${name}": ${caught === null ? 'MISSED' : `caught (${caught})`}`);
   if (caught === null) failed = true;
 }
 await browser.close();
