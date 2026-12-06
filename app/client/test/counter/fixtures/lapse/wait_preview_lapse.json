@@ -2,45 +2,45 @@
  "target": "carter",
  "days": [
   {
-   "day": 35,
+   "day": 28,
    "month": 3,
-   "day_of_month": 8,
+   "day_of_month": 1,
    "weekday": "sunday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],
-   "moon": "waning_gibbous",
+   "moon": "waxing_gibbous",
    "events": [],
    "closed": [],
    "season": "thaw",
    "weather": "fog"
   },
   {
-   "day": 36,
+   "day": 29,
    "month": 3,
-   "day_of_month": 9,
+   "day_of_month": 2,
    "weekday": "monday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],
-   "moon": "waning_gibbous",
+   "moon": "waxing_gibbous",
    "events": [],
    "closed": [],
    "season": "thaw",
-   "weather": null
+   "weather": "fog"
   }
  ],
  "arrives": {
-  "day": 37,
+  "day": 30,
   "month": 3,
-  "day_of_month": 10,
+  "day_of_month": 3,
   "weekday": "tuesday",
   "years_ahead": 0,
   "feast": null,
   "village_names": [
    "Carter"
   ],
-  "moon": "waning_gibbous",
+  "moon": "full",
   "events": [
    {
     "id": "carter",
@@ -50,18 +50,13 @@
   ],
   "closed": [],
   "season": "thaw",
-  "weather": "fog"
+  "weather": "rain"
  },
  "due": [
   {
-   "day": 35,
+   "day": 29,
    "kind": "commission",
-   "ref": "lettice_son_walks"
-  },
-  {
-   "day": 35,
-   "kind": "commission",
-   "ref": "abner_maud_sleep"
+   "ref": "lettice_coat_held"
   }
  ],
  "passing": []

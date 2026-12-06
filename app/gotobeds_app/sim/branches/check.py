@@ -37,6 +37,9 @@ offer's `when` is not on trust alone: a run holds trust short of it on its day (
 MEMORIES_UNSTEERED = "branch_reachable_memories"
 """Named in `NOT_CHECKED` when a forgetting's outcome costs more memories than a steered run can pay, even with the
 recipes a patron's rarities make (`memories.py`)."""
+SAVE_STATE_UNSTEERED = "branch_reachable_save_state"
+"""Named in `NOT_CHECKED` when a beat waits on a morning slept through or a shelf's clue seen: the player's own choice, which
+no steered run aims at (`tests/content/throughline/test_throughline.py` plays them)."""
 ENDING_UNSTEERED = "branch_reachable_ending"
 """Named in `CHECKED_NIGHTLY` when a beat waits on an ending: those beats are skipped here and steered per scene by the
 nightly simulator's `--endings` job (`scenes/endings.py`); here every ending is reached by the route floor's routes, and
@@ -64,12 +67,23 @@ class Branch:
 
 
 def unsteered(world: World, beat: str, c: When, state: str) -> bool:
-    """Condition `c` of `beat` names its first offer `unmet`, a state of a second chance no run is steered to."""
-    return _unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None
+    """Condition `c` of `beat` reads the save's slept mornings or seen clues, or names a first offer or scene `unmet` that
+    no run can hold short (`trust.short_aims`): no run is steered to it."""
+    return reads_save(c) or _unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None
+
+
+def reads_save(c: When) -> bool:
+    """Condition `c` reads a morning slept through or a shelf's clue seen, which a steered run never does."""
+    return c.slept is not None or c.clue is not None
 
 
 def _unmet_first(world: World, beat: str, c: When, state: str) -> bool:
-    return state == "unmet" and any(v.id == beat and v.second_chance_of == c.beat for v in world.content.visits)
+    """`beat` waits on `c.beat` unmet: it is the second chance of that offer, or that beat is another scene, which stays
+    unseen while the trust it waits on is held short."""
+    if state != "unmet":
+        return False
+    return any(v.id == beat and v.second_chance_of == c.beat for v in world.content.visits) or (
+        c.beat is not None and c.beat != beat and c.beat in world.content.scene_by_id)
 
 
 def _ahead(library: Library, world: World, beat: str, c: When, state: str, day: int) -> tuple[tuple[Aim, ...], tuple[Aim, ...]] | None:
@@ -169,6 +183,9 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
             continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
+                if reads_save(c):
+                    NOT_CHECKED[SAVE_STATE_UNSTEERED] = "no steered run sleeps through a morning or finds a shelf's clue"
+                    continue
                 extra = _ahead(library, world, beat, c, state, day)
                 if extra is None:
                     continue

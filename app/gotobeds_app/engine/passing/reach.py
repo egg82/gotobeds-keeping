@@ -150,7 +150,7 @@ def _cond(state: State, world: World, c: When, before: Pos, given: Given, path: 
         return True
     if c.asked is not None:
         return "asked" in c.states or never_asked(state, c.asked)
-    if c.ring is not None or c.heavier is not None or c.returned is not None:
+    if c.ring is not None or c.heavier is not None or c.returned is not None or c.slept is not None or c.clue is not None:
         return True
     if c.way is not None:
         return any(s != "unstarted" for s in c.states) or way_state(state, world, c.way) == "unstarted"

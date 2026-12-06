@@ -5,7 +5,7 @@ from dataclasses import fields, replace
 
 import pytest
 
-from gotobeds_app.engine import (NO_CONTENT, Assessor, Days, Make, PlayedDay, Recipe, Refused, Reply, Scene, Sign, Slot,
+from gotobeds_app.engine import (NO_CONTENT, Assessor, Days, Make, PlayedDay, Recipe, Refused, Reply, Riding, Scene, Sign, Slot,
                                  Stage, State, Visit, World, by_heart, book_back, calendar_from_data, calls, counter,
                                  enter, is_shut, level_now, make, owe, sealed_until)
 from gotobeds_app.content import check_content
@@ -144,6 +144,16 @@ def test_the_highest_stage_alone_is_told_whichever_order_the_visits_came_in() ->
     w = world(scenes=SCENES, days=_played(17, 33))
     assert {d: s for d, s in stages(state, w).items() if s} == {18: "weighs", 25: "notice", 32: "weighs"}
     assert _beats(w, state, 33) == ["pat_visit", "notice"], "weighs, notice, then weighs again: only notice"
+
+
+def test_a_quiet_day_carries_no_rider_and_his_news_waits_for_the_next_day_that_is_not_quiet() -> None:
+    empty = {s: () for s in Slot}
+    days = Days(tuple(PlayedDay(d, {**empty, Slot.MORNING: ("pat_visit",)}, False, "draft", quiet=d == 18) for d in (17, 18, 19)),
+                (), (Riding("ride"),))
+    w, state = world(scenes=(*SCENES, Scene("ride", (), (), "draft")), days=days), on(17, STUCK_FOUR[:2])
+    assert _beats(w, state, 17) == ["pat_visit", "warn", "ride"]
+    assert _beats(w, state, 18) == ["pat_visit"], "no news, no warning and no riding scene"
+    assert _beats(w, state, 19) == ["pat_visit", "weighs", "ride"], "his visit on 18 is told on the next day that is not quiet"
 
 
 def test_every_stage_field_but_the_telling_ones_counts_as_an_effect() -> None:

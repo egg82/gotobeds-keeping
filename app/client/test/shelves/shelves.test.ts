@@ -13,7 +13,7 @@ assert.deepEqual(shelves.map((s) => s.id), ['front', 'ebba']);
 const [front, ebba] = shelves as [typeof shelves[number], typeof shelves[number]];
 assert.ok(shelves.every((s) => !inOrder(s.jars)), 'every shelf is found out of order');
 assert.deepEqual(front.clue, [], 'the shelf by the door holds nothing');
-assert.deepEqual(ebba.clue.map((l) => l.id), ['shelf_ebba_clue']);
+assert.deepEqual(ebba.clue.map((l) => l.id), ['shelf_ebba_clue', 'shelf_ebba_copy']);
 
 const sorted = [...ebba.jars].sort((a, b) => a.mark - b.mark);
 assert.ok(inOrder(sorted));
