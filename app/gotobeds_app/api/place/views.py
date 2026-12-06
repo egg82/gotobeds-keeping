@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 from ... import engine, logs
 from ...saves.interface import Place
 from ..counter_views import counter_view
-from ..views.ledger import ledger_view
+from ..views.wall.ledger import ledger_view
 from ..day_views import DayView
 from ..line_views import LineView
 from ..views.items import PersonView

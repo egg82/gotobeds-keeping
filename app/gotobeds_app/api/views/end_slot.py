@@ -8,7 +8,7 @@ from pydantic import BaseModel
 from ... import engine
 from ..back_room_views import RingView, ring_view
 from ..counter_views import CounterRemedyView, PersonView, person
-from .ledger import LedgerView, ledger_entry
+from .wall.ledger import LedgerView, ledger_entry
 from ..day_views import DayView, day_view
 from ..line_views import LineView, line_view, passing_lines
 

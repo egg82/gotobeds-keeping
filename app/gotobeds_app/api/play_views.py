@@ -12,14 +12,14 @@ from .views.forgetting import ForgetWorkView, forget_work_view
 from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingView, StayUpView, TrustView, costs_view,
                               night_work_view, release_work_view, stay_up_view, trust_view, wall_view)
 from .counter_views import CounterView, counter_view
-from .views.ledger import LedgerView, ledger_view
+from .views.wall.ledger import LedgerView, ledger_view
 from .day_views import DayView, MarkView, day_view
 from .line_views import LineView, line_view, passing_lines
 from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
 from .views.front import ShelfView, shelves_view
 from .views.introductions import IntroductionsView, introductions_view
-from .views.wants import WantView, wants_view
+from .views.wall.wants import WantView, wants_view
 from .views.marsh import ChalkView, chalk_view
 from .stock_views import RecipeView, StockView, recipes_view, stock_view
 
