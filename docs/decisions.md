@@ -4,9 +4,9 @@
 web game (PWA first) about keeping a missing partner's fen-village charm shop open by day and brewing forbidden things
 for desperate patrons by night. Played in sittings, not left running: game days pass only when the player spends them.
 
-The game design lives in the design doc (https://claude.ai/artifact/BBHDj4pSQ38nyPdA6FXHgc) and the story in the story
-bible (https://claude.ai/artifact/QxE5susjhirjYvgNyMwGw7; its Story tab is canonical, its Magic rules tab is for
-designers and writers). Where the bible and the design doc differ, the bible wins. The files under
+The game design lives in the design doc and the story in the story bible, both under `docs/story/`, indexed by
+`docs/story.md` (the bible's `docs/story/magic-rules.md` is for designers and writers). Where the bible and the design
+doc differ, the bible wins. The files under
 `docs/decisions/` hold the rules the code has to keep: each section states one, says why, and names what was rejected.
 When a design-doc rule is carried into code, its section lands there in the same change, and from then on it wins where
 the two differ.
@@ -52,7 +52,8 @@ whose heading is not in that file.
 - [A shelf is put in order in page state; its clue is the server's](decisions/counter.md): arranging a shelf is page
   state and sends no command; the order is authored on the shelf.
 - [Making at the counter turns stock into a remedy; a kept thing doesn't change](decisions/counter.md): making a known
-  recipe is one commitment that turns stock into one counter remedy.
+  recipe is one commitment that turns stock into one counter remedy; one the stock refuses says what it lacks and where
+  that comes from.
 - [A promised remedy is set aside, and collected](decisions/counter.md): there is no Hand over button; the choice left
   is who a scarce jar is for.
 - [A line plays once per showing](decisions/counter.md): a scene's lines play once each time it comes to the counter,
@@ -63,6 +64,8 @@ whose heading is not in that file.
   promised, and costs nothing.
 - [Every visit ends with the visitor going](decisions/counter.md): a visit ends on the visitor's last word and an exit
   line keyed on how it ended.
+- [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
+  case view shows that ring read-only beside the feature.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 
@@ -165,6 +168,8 @@ whose heading is not in that file.
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
 - [Lines carry the scene in full sentences, and every name is introduced](decisions/presentation.md): lines are full
   sentences that read in one pass, and every name is introduced.
+- [A regional turn of phrase belongs to one speaker](decisions/presentation.md): a marker shared by two speakers is
+  the writer's habit; the speaker it suits keeps it and the rest say it plainly.
 - [A quantity, or a change in one, is a figure, never a sentence](decisions/presentation.md): stock, hours, years and
   memories are shown as numbers with at most a short label.
 - [Paper has one elevation](decisions/presentation.md): every raised paper surface casts the same shadow, and nothing

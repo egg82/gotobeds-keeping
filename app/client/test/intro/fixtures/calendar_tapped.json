@@ -230,7 +230,44 @@
    "blank_list": null,
    "owing": null,
    "serve_hours": 0,
-   "serve_refused": null
+   "serve_refused": null,
+   "remedy_from": [
+    {
+     "remedy": "sleep_tea",
+     "kind": "made",
+     "needs": [
+      {
+       "ingredient": {
+        "id": "valerian",
+        "name": "Valerian",
+        "icon": "valerian"
+       },
+       "count": 1,
+       "short": 0,
+       "sources": [
+        {
+         "kind": "herb_bed",
+         "name": null,
+         "who": null,
+         "slot": "afternoon",
+         "weekdays": []
+        },
+        {
+         "kind": "trade",
+         "name": null,
+         "who": {
+          "id": "bryony",
+          "name": "Bryony Teale",
+          "portrait": "bryony"
+         },
+         "slot": null,
+         "weekdays": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "ledger": [],
   "wants": [],
@@ -539,7 +576,7 @@
     {
      "id": "end",
      "points_at": "end_slot",
-     "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be missed."
+     "line": "End moves on to the next part of the day and leaves any hours unspent. If promised work would be missed, it asks first."
     }
    ]
   }

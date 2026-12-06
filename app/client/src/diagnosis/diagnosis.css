@@ -63,6 +63,9 @@
 [data-layout="tall"] .dx-table .corner { width: 28%; }
 .dx-table .feature { --fr: var(--f-tray); display: table-cell; text-align: left; }
 .dx-table .feature .name { display: block; margin-bottom: .35em; overflow-wrap: anywhere; }
+.dx-table .feature .keepings { padding-top: 0; min-height: 0; overflow: visible; margin-bottom: .35em; }
+.dx-table .feature .keep { min-width: 0; }
+[data-layout="tall"] .dx-table .feature .keep { padding: 0; border: 0; border-image: none; max-width: 100%; }
 .dx-table .feature .marks { display: flex; gap: calc(var(--u) * 2px); }
 .dx-table .feature .obj { flex: 1; min-width: 0; padding: .1em .3em; }
 .dx-table .feature.lit { --fr: var(--f-live); }
@@ -95,3 +98,9 @@
 @keyframes dx-glow { 50% { outline-color: var(--amb-glow); } }
 .dx .obj.target.refused { animation: refuse .3s steps(4); }
 :root[data-motion="off"] .dx .obj.target { animation: none; }
+/* Where the picked remedy comes from, ahead of what serving takes (#580). */
+.dx-foot .dx-cost { display: inline-flex; align-items: center; gap: .3em; white-space: nowrap; }
+.dx-foot .source { color: var(--g7); font-size: .9em; }
+/* On a narrow screen the line takes its own row above the two controls, so it never breaks between them. */
+[data-layout="tall"] .dx-foot { flex-wrap: wrap; }
+[data-layout="tall"] .dx-foot .dx-cost { order: -1; flex-basis: 100%; justify-content: center; }

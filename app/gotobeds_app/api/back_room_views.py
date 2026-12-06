@@ -153,10 +153,11 @@ def _renewal(r: engine.Renewal, sticks: bool | None) -> RenewalView:
     return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, sticks_mark=sticks)
 
 
-def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingView:
+def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewable: bool = True) -> RingView:
+    """`h` as the wall draws it; `renewable` False leaves out the renewal, for a ring shown read-only."""
     ring = next(r for r in world.content.rings if r.id == h.ring)
     sticks = engine.sticks_next(state, world, 1)
-    renewal = next((_renewal(r, sticks) for r in engine.renewals(state, world) if r.ring == h.ring), None)
+    renewal = next((_renewal(r, sticks) for r in engine.renewals(state, world) if r.ring == h.ring), None) if renewable else None
     through, due = (None, None) if engine.frozen(state) else (engine.holds_through(world, h), h.due)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
                     kept=None if ring.kept is None else person(world.content, ring.kept),

@@ -14,7 +14,7 @@ export const ROUTES = {
   '/api/saves/1/wait-preview': load('counter/fixtures/wait_preview_carter'),
   '/api/saves/1/grimoire': load('grimoire/fixtures/day_one'),
   '/api/achievements': { jars: [] },
-  '/api/cases/': load('diagnosis/fixtures/case_bryony'),
+  '/api/saves/1/cases/': load('diagnosis/fixtures/case_bryony'),
   '/api/threadings/': load('threading/fixtures/kit_keeping'),
   '/api/callings/': load('bottle/fixtures/first'),
   '/api/forgettings/': load('forgetting/fixtures/first'),

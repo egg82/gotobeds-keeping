@@ -8,6 +8,7 @@ from .assessor import assessor_from_data
 from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
 from .kinds.customers import customers_from_data
+from .kinds.days_passed import days_passed_from_data
 from .kinds.figure import figure_from_data
 from .kinds.idle import idle_from_data
 from .kinds.introductions import introductions_from_data
@@ -26,7 +27,7 @@ from .parse_visits import days_from_data, exits_from_data, scene_from_data, visi
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
 OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle", "shelves",
-                  "endings", "achievements", "exits", "introductions", "customers")
+                  "endings", "achievements", "exits", "introductions", "customers", "days_passed")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -57,6 +58,7 @@ def content_from_data(data: Any) -> Content:
     exits = exits_from_data(o["exits"]) if "exits" in o else None
     introductions = introductions_from_data(o["introductions"], "introductions") if "introductions" in o else ()
     customers = customers_from_data(o["customers"], "customers") if "customers" in o else None
+    days_passed = days_passed_from_data(o["days_passed"], "days_passed") if "days_passed" in o else None
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -73,4 +75,5 @@ def content_from_data(data: Any) -> Content:
             raise Fault(f"scenes[{i}].id", "duplicate_id")
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
-                   grimoire, assessor, saltcote, figure, idle, shelves, endings, achievements, exits, introductions, customers)
+                   grimoire, assessor, saltcote, figure, idle, shelves, endings, achievements, exits, introductions, customers,
+                   days_passed)

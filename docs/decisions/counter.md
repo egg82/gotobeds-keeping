@@ -14,14 +14,33 @@ played morning brings ordinary customers after its story beats, each with a smal
   the villager, the second that villager's problem (`app/gotobeds_app/engine/counter/customers.py`). Since chance picks who, every
   customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
   echoes, and none ever trades.
-- **What serving one spends: an hour, never stock.** The remedy is a shelf preparation made up there and then, so every
-  serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
+  **What has been seen is kept for the whole game** (design session ruling on #582). Most visits carry two seasons, and
+  a bag that started afresh each season let a visit seen in winter come back word for word in thaw. A visit that came in
+  any earlier slot is seen, and while the season's bag still holds a visit nobody has seen, the draw skips every seen
+  one (it is not spent) and passes over a villager whose visits left are all seen. Once every visit left in the bag has
+  been seen, the seen ones come back. What was seen follows from the seed and the calendar as the draw does, so it is
+  worked out, never kept on the state; before the first season turns nothing is seen but what that season drew, so the
+  first winter's customers, days 1 and 2 among them, are unchanged. Every thaw visit is also a winter one, so the
+  winter's customers leave the thaw about 28 unseen visits for 35 customers: over seeds 1 to 300 to day 150 each run
+  still has 7 repeats, all late in the thaw, the nearest 44 days after the first showing (5 before this rule). Green
+  and harvest share no visit with an earlier season. The simulator refuses a run in which a visit comes again while
+  its season held one unseen (`customer_repeat`, `app/gotobeds_app/sim/story/rounds.py`).
+- **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
+  up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
   the counter view's `serve_hours`. With fewer hours left the server refuses the serve (`not_enough_hours`, or
   `slot_closed`) and says so in `serve_refused`; the page stands "Look into it" down as End stands down (#413), greyed,
   its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. The card
   says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
-  accessible name (#433). A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
+  accessible name (#433). **Where a remedy comes from shows once it is picked** (design ruling on #580): in the case,
+  after a remedy is picked and before the commit, the foot says "From Ebba's shelf · Takes 1 h" for a customer's
+  remedy, or, for a remedy whose reply hands over a counter remedy, "Must be made · uses valerian, needs comfrey", from
+  the recipe's inputs: "uses" for what the stock holds, "needs" for what it lacks. It keys on the counter view's
+  `remedy_from` (per case remedy: `shelf` for a pool visit, `made` with its recipe's `needs` and each input's `short`),
+  never on a remedy's name, and a remedy with neither says nothing. The options themselves stay unmarked: marking one
+  "must be made" would name the answer in four of the six visits that have one
+  (`docs/decisions/principles.md, "Choices are open sets"`). So comfrey ointment goes out with no comfrey in stock,
+  Fog syrup waits on comfrey, and the counter says why once the player has chosen. A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
   mortar recipe and a want's note share one style rule. Letting a
   customer go is free. **No discount for mastery** (design ruling closing #430): hours are whole, so the only cheaper
   serve is a free one, which is the click-through this price stops (every recipe's falling hours likewise end at 1, never
@@ -133,7 +152,10 @@ played morning brings ordinary customers after its story beats, each with a smal
 
 The front room's arranging shelves are free time with an order to discover and no way to fail. Each jar's label
 carries a piece of Ebba's pencil line, drawn across the shelf so the jars go back in her order; the pieces meet only
-between jars whose places follow on, so the line itself is the live reading, and nothing is said in text. Moving a jar
+between jars whose places follow on, so the line itself is the live reading, and nothing is said in text. The stroke is
+heavy graphite, the same on every label; each pair that meets gets a small pencil tick at the join, so a right match
+confirms itself, and a row whose line runs unbroken draws it darker still. The shelf's teaching line points at the line
+("Ebba ran a pencil line along the labels when she put them up"). Moving a jar
 spends no time and changes nothing, so it is page state and sends no command. The order is authored on the shelf
 (`app/gotobeds_app/content/data/front/shelves.json`), never drawn by chance.
 
@@ -166,6 +188,16 @@ A known recipe is made at the front counter (morning or afternoon) as one commit
 player commits, its inputs come out of the shop's stock and one counter remedy goes in. A trade is paid from stock and
 brings in what it offers. A recipe is known from the day and slot the content places it.
 
+A known recipe the hours or the stock refuse stays on the mortar's sheet, its Make stood down (the recipe's `refused`:
+`not_enough_hours`, `slot_closed` or `not_in_stock`, the code `make` gives, the hours' first). When the stock falls short
+the card says what it lacks and where each comes from, "Needs comfrey · Ebba's herb bed, afternoons" (the recipe's
+`missing`: each input held too few times, with how many more and the sources its ingredient's `from` lists, the first
+of them named), and a commission owed that remedy, with none on the shelf or set aside, says the same on its wall note
+(the ledger's `needs`, every input with what the stock lacks, `short`; design ruling on #576). A needs line lists only
+what is missing; a note whose make lacks nothing says what it uses, "Uses valerian". The sources are the ingredients' content, never a second copy: the herb
+bed and an event come in the afternoon (their sourcing is the afternoon's), an event on the weekdays the calendar gives
+it, a trade or a forager with their villager.
+
 Mastery is felt as free time: a recipe's hours fall with the times it has been made (a list in its data, the last entry
 holding after that, never rising), and the sheet states the hours the next make costs. A make that a kept input stops
 does not count.
@@ -183,6 +215,7 @@ that is said. This keys on the ingredient's `kept` field, never on words.
 - **Rejected:** explaining why a kept thing didn't change. The first sign is meant to be noticed, not told.
 - **Rejected:** refusing a diagnosis until the remedy is in stock. It broke the guided first puzzle in the morning and
   every saved log that had already served it.
+- **Rejected:** hiding a make the stock refuses. The Mortar went dead with Fog syrup owed and nothing said why (#576).
 
 ## A promised remedy is set aside, and collected
 
@@ -350,3 +383,22 @@ coming back for it once it is made. Then she goes. A reply's `promised` is a lis
 - **Rejected:** a single shared exit per ending. Said for every visit without its own, it came round a dozen times a
   year; two or three per ending, picked by the visit, keep any one to a handful.
 - **Rejected:** the page drawing the visitor leave on its own. The page decides nothing; what is said is the server's.
+
+## A case shows the evidence it asks about
+
+A case is worked at the counter, where the back room is shut in the morning, so a feature whose only evidence hangs on
+the back-room wall would be a yes or no with nothing to read it from. Wat's "The knot's tight" asked about Kit's ring
+and showed nothing of it (#581). A feature whose evidence is a ring carries a `ring` field naming it
+(`content/data/cases.json`, a feature's `ring`); a name that is not a ring in content fails the load
+(`unknown_id` at `cases.<case id>.features[i].ring`). The case view (`GET /api/saves/{save_id}/cases/{case_id}`) sends
+that ring as the wall's own `RingView`, and the page draws it inline under the feature with the wall's drawing, with
+no renewal: it is read-only. A ring not yet on the wall (a visit's `hangs` hangs it as the visit leaves) is shown as that
+visit would hang it today, tight until its due day; one already hanging is shown as it hangs, slack when it is.
+
+Only a ring is shown. A feature whose evidence is told at the counter (every other story case's, and every ordinary
+customer's) stays a line the visitor says, pointed at by a span.
+
+- **Rejected:** a second ring drawing for the case view. The wall's drawing already says tight or slack and the due day.
+- **Rejected:** showing the renewal on the case. Renewing is night work in the back room; offering it at the counter
+  would be a second place for one action.
+- **Rejected:** the page choosing which ring a feature means from its words. The field is authored where the case is.

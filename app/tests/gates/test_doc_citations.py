@@ -1,4 +1,4 @@
-"""Every backticked path in docs/systems.md, the two routers, the decision area files and the engineering files
+"""Every backticked path in docs/systems.md, the three routers, the decision area files and the engineering files
 exists, so the docs cannot describe code that is gone. Only code-shaped tokens are checked, never the prose around them.
 
 A reference to something not built yet is followed directly by `<!--planned-->`: it is skipped while its target is
@@ -14,7 +14,7 @@ SKIP_DIRS = {"node_modules", ".git", "build", ".venv"}
 PATH = re.compile(r"^[~\w./*-]+\.(?:py|ts|mjs|md|txt|json|toml|ya?ml|sh|sql|html)$|^[\w.-]+(?:/[\w.-]+)+/$")
 TOKEN = re.compile(r"`([^`\n]+)`(<!--(planned|external)-->)?")
 # (document, floor on paths found)
-DOCS = [("docs/systems.md", 3), ("docs/decisions.md", 1), ("docs/engineering.md", 1),
+DOCS = [("docs/systems.md", 3), ("docs/decisions.md", 1), ("docs/engineering.md", 1), ("docs/story.md", 1),
         ("docs/engineering/shipping.md", 5), ("docs/engineering/writing-code.md", 5),
         ("docs/engineering/simulator.md", 10), ("docs/engineering/saves.md", 10),
         *[(f"docs/decisions/{p.name}", 1) for p in sorted((ROOT / "docs" / "decisions").glob("*.md"))]]

@@ -2,7 +2,7 @@
 
 ```
 {"id": str,
- "features":   [{"id": str, "name": str}, ...],
+ "features":   [{"id": str, "name": str, "ring"?: str}, ...],
  "conditions": [{"id": str, "name": str, "ends": str, "has": {feature id: "yes" | "no" | "either"}}, ...],
  "remedies":   [{"id": str, "name": str, "outcome": str, "did"?: str}, ...],
  "treats":     {condition id: [remedy id, ...]},
@@ -98,8 +98,9 @@ def _features(data: Any) -> tuple[Feature, ...]:
     out: list[Any] = []
     for i, row in enumerate(rows):
         w = f"features[{i}]"
-        r = _obj(row, w, ("id", "name"))
-        out.append(Feature(_text(r["id"], w + ".id"), _text(r["name"], w + ".name")))
+        r = _obj(row, w, ("id", "name", *(("ring",) if _is_map(row) and "ring" in row else ())))
+        out.append(Feature(_text(r["id"], w + ".id"), _text(r["name"], w + ".name"),
+                           _text(r["ring"], w + ".ring") if "ring" in r else None))
     _unique([f.id for f in out], "features")
     return tuple(out)
 

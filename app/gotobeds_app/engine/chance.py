@@ -31,6 +31,12 @@ def nth[T](seed: int, stream: str, n: int, items: Sequence[T]) -> T:
     return _order(seed, stream, n // len(items), items)[n % len(items)]
 
 
+def block[T](seed: int, stream: str, n: int, items: Sequence[T]) -> list[T]:
+    """Block `n` of the stream whole: the items in the order its `n * len(items)` to `(n + 1) * len(items) - 1`th draws
+    (`nth`) take them."""
+    return _order(seed, stream, n, items)
+
+
 def draw[T](state: State, stream: str, items: Sequence[T]) -> tuple[T, State]:
     """The stream's next item, and the state with its count advanced. ValueError for empty `items`."""
     n = state.drawn(stream)

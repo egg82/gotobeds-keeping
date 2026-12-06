@@ -8,6 +8,7 @@ from .. import engine
 from .counter_views import CounterRemedyView, IngredientView
 from .day_views import DayView, day_at
 from .views.items import PersonView, person
+from .views.sources import NeedView, need_views
 
 
 class StockView(BaseModel):
@@ -39,7 +40,7 @@ class ForView(BaseModel):
 
 
 class RecipeView(BaseModel):
-    """A recipe the `make` command accepts now, or would but for the hours (`refused`)."""
+    """A recipe the `make` command accepts now, or would but for the hours or the stock (`refused`)."""
 
     id: str
     """What `make` names as `recipe`."""
@@ -53,9 +54,14 @@ class RecipeView(BaseModel):
     hours: int
     """Hours of the slot `make` spends: stated before the player commits, and exactly what it costs now (it falls as the
     recipe is made more often)."""
-    refused: Literal["not_enough_hours", "slot_closed"] | None
-    """Why `make` would be refused now for the hours alone (the slot has fewer left than `hours`, or is shut), the code
-    the `make` command gives: the sheet shows it stood down with the hours left. None when `make` accepts it."""
+    refused: Literal["not_enough_hours", "slot_closed", "not_in_stock"] | None
+    """Why `make` would be refused now for the hours or the stock alone (the slot has fewer left than `hours`, is shut,
+    or the shop holds too few of an input), the code the `make` command gives, the hours' before the stock's: the sheet
+    shows it stood down, with the hours left or what it needs. None when `make` accepts it."""
+    missing: list[NeedView]
+    """The inputs the shop holds too few of now (`short` above 0), each with where it comes from, in the recipe's order;
+    empty when the stock covers it. Set whenever the stock falls short, even when `refused` gives the
+    hours' code."""
     owed_to: list[ForView]
     """The owed commissions, in ledger order, that the remedy it makes could be set aside for at once (`make` with
     `aside`): each owes that remedy and has none set aside. Empty when nobody is owed it: it goes to the shelf. The make
@@ -93,12 +99,12 @@ def recipes_view(state: engine.State, world: engine.World) -> list[RecipeView]:
     ready = {r.id for r in engine.makeable(state, world)}
     out: list[RecipeView] = []
     for r in world.content.recipes:
-        refused = None if r.id in ready else engine.refused_for_hours(state, world, r)
+        refused = None if r.id in ready else engine.stood_down(state, world, r)
         if r.id not in ready and refused is None:
             continue
         owed = _for(state, world, r)
         out.append(RecipeView(id=r.id, makes=CounterRemedyView(id=r.makes, name=remedies[r.makes].name), hours=engine.hours_now(state, r),
-                              refused=refused,
+                              refused=refused, missing=[n for n in need_views(state, world, r.inputs) if n.short > 0],
                               author="you" if r.author == "you" else "ebba", forgotten=r.id in state.forgotten,
                               inputs=[InputView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon),
                                                 count=n) for x, n in r.inputs],
