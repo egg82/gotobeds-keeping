@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine.marsh.assessor import riders
+from gotobeds_app.engine.marsh.assessor import calls, riders
 from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
@@ -209,12 +209,17 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out
 
 
-def test_seed_5_day_261_tells_one_assessor_stage_and_the_run_is_clean() -> None:
-    """Two of Cobb's visits (his notice and his weighing) fall on unplayed days before day 261 and used to be told on
-    one played morning (#478)."""
+def test_seed_0_day_176_tells_one_assessor_stage_and_the_run_is_clean() -> None:
+    """Two of Cobb's visits (days 165 and 172, his notice and his weighing) fall on unplayed days before day 176 and used
+    to be told on one played morning (#478). The case asserts that it still sets up, so a change that moves the run fails
+    here rather than passing without testing anything."""
     world = library().world()
-    run = play(library(), 5, "random", 263)
+    run = play(library(), 0, "random", 178)
     assert run.failures == ()
     law = world.content.assessor
     assert law is not None
-    assert len({s.scene for s in law.stages} & set(riders(run.state, world, 261))) == 1
+    played = {d.day for d in world.content.days.played if not d.quiet}
+    since = max(d for d in played if d < 176)
+    acting = [c.day for c in calls(run.state, world) if c.stage is not None and since < c.day < 176 and c.day not in played]
+    assert len(acting) >= 2
+    assert len({s.scene for s in law.stages} & set(riders(run.state, world, 176))) == 1
