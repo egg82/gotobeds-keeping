@@ -42,6 +42,7 @@ export type NeedView = components['schemas']['NeedView'];
 export type SourceView = components['schemas']['SourceView'];
 export type SourcingView = components['schemas']['SourcingView'];
 export type RingView = components['schemas']['RingView'];
+export type FeatureView = components['schemas']['FeatureView'];
 export type StayUpView = components['schemas']['StayUpView'];
 export type ChalkView = components['schemas']['ChalkView'];
 export type AssessorView = components['schemas']['AssessorView'];
@@ -112,9 +113,10 @@ export function putPlace(saveId: number, body: { after: number; index: number; p
   });
 }
 
-/** One diagnosis case's public table: pieces and what the grimoire says of them, never the customer's truth. */
-export function getCase(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<CaseView>> {
-  return call(fetcher, `/api/cases/${encodeURIComponent(caseId)}`);
+/** One diagnosis case's public table: pieces and what the grimoire says of them, never the customer's truth, and each
+ * feature's evidence ring as the save shows it. */
+export function getCase(saveId: number, caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<CaseView>> {
+  return call(fetcher, `/api/saves/${saveId}/cases/${encodeURIComponent(caseId)}`);
 }
 
 /** One ring threading case as the page plays it: its places, charms and guided First, never which rings hold. */

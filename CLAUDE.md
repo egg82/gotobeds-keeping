@@ -1,9 +1,9 @@
 # Gotobed's Keeping
 
 A single-player cozy-dark apothecary game for the browser (PWA first), hosted on a `yggdrasil.pub` subdomain. Game
-rules the code keeps: `docs/decisions.md`, an index with a line per decision. The design doc and story bible live in
-`docs/story/`, indexed by `docs/story.md`; where the bible and the design doc differ, the bible wins. Read the
-decisions index, then the area file under `docs/decisions/` that your change touches, before designing anything.
+rules the code keeps: `docs/decisions.md`, an index with a line per decision. The design doc, the story bible and the
+village bible live in `docs/story/`, indexed by `docs/story.md`; where the bible and the design doc differ, the bible
+wins. Read the decisions index, then the area file under `docs/decisions/` that your change touches, before designing anything.
 The queue is the Gotobed's Keeping: Work board (https://github.com/users/egg82/projects/4): issues, top first, and a PR
 that finishes one says `Closes #n` (`Part of #n` when it finishes only part).
 How code is built and shipped, the pod split, the two sites and the rules carried over from Ostmere:

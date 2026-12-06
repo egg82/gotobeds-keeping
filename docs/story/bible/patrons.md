@@ -19,6 +19,8 @@ Each patron is a version of you at a different point on the same road, from some
 
 ### Bryony Teale
 
+Her life before the game, voice, gossip and place in the street: [village/bryony.md](../village/bryony.md).
+
 Seventeen, a basket-weaver's daughter, who went plant-picking with Ebba as a girl and now forages for the shop. **Her secret:** she is marrying Tom Reeder in late March only because her gran wants to see her married. **What she wants and can't have:** to keep Gran without having to grow up herself. She has never used the magic, and the game shows whether she ever does: once she has, her way to Ebba is closed.
 
 1. **She asks** for "something for Gran, she's getting tired". **Really,** Gran is a healthy eighty-four; Bryony is the one who isn't sleeping. Due in 12 days.
@@ -29,6 +31,8 @@ Seventeen, a basket-weaver's daughter, who went plant-picking with Ebba as a gir
 If she trusts you and has never used the magic, she offers: "I've never asked it for anything. Ebba said that mattered. I know her way to the sundew." If she trusts you but has used it, she asks you to keep her at seventeen, before her birthday in ten days. As trust rises she starts saying "we" about the shop; as it falls, she still forages for you, but leaves the basket on the step and goes without coming in, so the gossip stops.
 
 ### Wat Fenner
+
+His life before the game, voice, gossip and place in the street: [village/wat.md](../village/wat.md).
 
 Horse-dealer, thirty-four, looks fifty. He once called back a drowned mare and got her exactly as she was; she hasn't shed her coat in six years. **His secret:** his son Kit has been kept at nine for two years against a lung disease. Last Christmas Kit asked him to stop the keeping and let him grow up, even if the disease came back with it, and Wat told him he'd misheard. Kit's boots have fit for two years. **What he wants and can't have:** for Kit to grow up and not die. The last person who did his work, Mother Sedge in Coldhythe, is forty-four, looks a hundred and four, and has stopped answering her door.
 
@@ -41,6 +45,8 @@ If he trusts you, he teaches you how to call someone back. If he doesn't, the ca
 
 ### Abner Thew
 
+His life before the game, voice, gossip and place in the street: [village/abner.md](../village/abner.md).
+
 Thatcher, sixty-two, gentle, pays whatever you say and apologises. His wife Maud walked into the marsh with dropsy five winters ago, and Ebba called her back four years ago. For Maud it is always the twelfth of October: the same pie every day, the same question every evening about the gate he mended four years ago, and no sleep. She waits on your step while he shops, since nothing kept can come in; he says she doesn't like the smell. **His secret:** lately he wishes she would go back. **What he wants and can't have:** "for her to be cross with me about something new."
 
 1. **He asks** you to make Maud sleep before his thatching job in Coldhythe. **Really,** no sleeping draught can touch someone kept. She needs a release, your first, paid in sleep. Due in 4 days.
@@ -51,6 +57,8 @@ Thatcher, sixty-two, gentle, pays whatever you say and apologises. His wife Maud
 If he trusts you, he gives you Ebba's route and the last thing she said to him ("The last line on my list is for the one I kept. When they stop holding on, the marsh lets me go."), and offers to carry your work out to where she stands. If he doesn't, Hob mentions Abner following Maud out into the marsh every morning. As trust rises he rethatches your roof for nothing; as it falls, he stops coming in.
 
 ### Lettice Crane
+
+Her life before the game, voice, gossip and place in the street: [village/lettice.md](../village/lettice.md).
 
 Landlady of the Five Bells. **Her secret:** her brother Jory walked into the marsh on her wedding night eleven years ago, because she bolted the door against him. He was drunk, he'd been a nuisance for years, and she was tired. He was already tied: as a boy, their mother had Mother Sedge keep him through a fever. **What she wants and can't have:** never to have had him.
 

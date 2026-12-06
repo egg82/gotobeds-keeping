@@ -5,7 +5,7 @@ import json
 import logging
 import threading
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from typing import Any
 
 import psycopg
@@ -15,6 +15,7 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
 from gotobeds_app.db import saves as rows
+from gotobeds_app.db.gate import Gate
 
 ORIGIN = {"Origin": "https://testserver"}
 LONG = 200
@@ -28,7 +29,7 @@ class Held:
 
     def __init__(self) -> None:
         self.cond = threading.Condition()
-        self.held = self.peak = 0
+        self.held = self.peak = self.arrived = 0
         self.answered: list[int] = []
         self.release = threading.Event()
 
@@ -46,6 +47,20 @@ class Held:
                 self.held -= 1
             return found
         return holding
+
+    def at_gate(self, real: Callable[..., bool]) -> Callable[..., bool]:
+        """Counts each load that has given its connection back and come to ask the gate for a turn."""
+        def asking(gate: Gate) -> bool:
+            with self.cond:
+                self.arrived += 1
+                self.cond.notify_all()
+            return real(gate)
+        return asking
+
+    def arrivals(self, n: int, refused: Callable[[], bool]) -> None:
+        """Waits for `n` loads at the gate, or for one that was refused a connection before it got there."""
+        with self.cond:
+            assert self.cond.wait_for(lambda: self.arrived == n or refused(), 10)
 
     def answer(self, status: int) -> None:
         with self.cond:
@@ -81,29 +96,35 @@ def test_many_whole_log_loads_leave_another_players_read_a_connection(
     loader = make_client(1)
     app = loader.app
     assert isinstance(app, FastAPI)
-    app.state.database.pool.timeout = 0.1   # every checkout, and any wait the app ties to it, gives up quickly here
+    app.state.database.pool.timeout = 0.1   # a load refused for want of a turn gives up after this wait
     long_id = _long_save(loader, db_url)
     other = TestClient(app, base_url="https://testserver")
     other_id = other.post("/api/saves", headers=ORIGIN).json()["save_id"]
     held = Held()
+
+    def starved() -> int:
+        return sum(1 for r in caplog.records if r.getMessage() == "db.failover"
+                   and getattr(r, "fields", {}).get("kind") == "no_connection")
     caplog.set_level(logging.WARNING, logger="gotobeds.db")
     monkeypatch.setattr(rows, "with_commands", held.wrap(rows.with_commands))
+    monkeypatch.setattr(Gate, "take", held.at_gate(Gate.take))
 
     def read(_: int) -> None:
         held.answer(loader.get(f"/api/saves/{long_id}/state").status_code)
 
     with ThreadPoolExecutor(READS) as pool:
-        futures = [pool.submit(read, i) for i in range(READS)]
+        futures: list[Future[None]] = []
+        for i in range(READS):   # one load at a time reaches the gate, so no checkout ever waits on the 0.1 s pool timeout
+            futures.append(pool.submit(read, i))
+            held.arrivals(i + 1, lambda: starved() > 0)
         assert held.settled()
         ordinary = other.get(f"/api/saves/{other_id}/state").status_code
         held.release.set()
         for f in futures:
             f.result()
     unavailable = held.answered.count(503)
-    starved = sum(1 for r in caplog.records if r.getMessage() == "db.failover"
-                  and getattr(r, "fields", {}).get("kind") == "no_connection")
     bound = app.state.database.pool.max_size // 2
     assert sorted(set(held.answered)) <= [200, 503] and held.peak >= 1
-    assert (ordinary, held.peak, unavailable, starved) == (200, bound, READS - bound, 0), (ordinary, held.peak, unavailable, starved)
+    assert (ordinary, held.peak, unavailable, starved()) == (200, bound, READS - bound, 0), (ordinary, held.peak, unavailable, starved())
     _unsnapshot(db_url, long_id)
     assert loader.get(f"/api/saves/{long_id}/state").status_code == 200   # the finished loads gave their turns back
