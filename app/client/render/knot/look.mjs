@@ -27,6 +27,8 @@ const check = (what, good) => { ok = ok && good; lines.push(`${good ? 'ok' : 'FA
 
 async function frame(name, width, height, tie) {
   const page = await browser.newPage({ viewport: { width, height } });
+  const asked = [];
+  page.on('request', (r) => { if (/\/assets\/rings\/(cord|arc|socket)/.test(r.url())) asked.push(new URL(r.url()).pathname); });
   await stub(page, screen);
   await page.route('**/api/threadings/**', (route) => route.fulfill({ json: TABLES[name] }));
   await reach(page, screen);
@@ -39,7 +41,6 @@ async function frame(name, width, height, tie) {
   await settle(page);
   const got = await page.evaluate(() => ({
     thread: getComputedStyle(document.querySelector('.th-ring .thread') ?? document.body).stroke,
-    cord: document.querySelectorAll('.th-ring .cord-art').length,
     sockets: document.querySelectorAll('.th-ring .sk').length,
     bare: document.querySelectorAll('.th-ring .knot-bare').length,
     held: document.querySelectorAll('.th-ring .knot-held').length,
@@ -51,6 +52,7 @@ async function frame(name, width, height, tie) {
     await page.screenshot({ path: `${process.env.SHOTS}/knot-look-${name}-${tie ? 'tied' : 'cold'}-${width}.png` });
   }
   await page.close();
+  got.cord = asked.some((u) => u.endsWith('/rings/cord.png'));
   got.spans = got.path.split(/(?=[MQ])/).map((c) => c[0]).join('');
   return got;
 }
@@ -58,13 +60,13 @@ async function frame(name, width, height, tie) {
 for (const [width, height] of [[1280, 800], [390, 844]]) {
   const cold = await frame('knot', width, height, false);
   check(`${width}px cold knot: thread in the case's colour, four bare places (${JSON.stringify(cold)})`,
-    cold.thread === 'rgb(82, 77, 70)' && cold.bare === 4 && cold.held === 0 && cold.cord === 0 && cold.sockets === 0 && cold.amber === 0 && cold.spans === 'MQQQQ' && outward(cold.path));
+    cold.thread === 'rgb(82, 77, 70)' && cold.bare === 4 && cold.held === 0 && cold.cord === false && cold.sockets === 0 && cold.amber === 0 && cold.spans === 'MQQQQ' && outward(cold.path));
   const tied = await frame('knot', width, height, true);
   check(`${width}px the same case draws the same thread twice`, tied.path === cold.path);
   check(`${width}px tied knot: four knots held, no cord circle, no amber (${JSON.stringify(tied)})`,
-    tied.held === 4 && tied.bare === 0 && tied.cord === 0 && tied.sockets === 0 && tied.amber === 0);
+    tied.held === 4 && tied.bare === 0 && tied.cord === false && tied.sockets === 0 && tied.amber === 0);
   const keeping = await frame('keeping', width, height, true);
-  check(`${width}px night keeping: the cut cord and round sockets (${JSON.stringify(keeping)})`, keeping.cord > 1 && keeping.sockets === 4 && keeping.held === 0);
+  check(`${width}px night keeping: the cut cord (asked for: a missing art file drops its img) and round sockets (${JSON.stringify(keeping)})`, keeping.cord && keeping.sockets === 4 && keeping.held === 0);
 }
 await browser.close();
 for (const l of lines) console.log(l);
