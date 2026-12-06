@@ -9,7 +9,7 @@ Part of the village bible; the index is `docs/story.md`.
 - Seventeen, eighteen by harvest (shipped "the summer we were fifteen"). Lives with his father, an old reed-cutter whose hands are finished, and his mother, who arranged the match with Nan. Part of what he earns goes home. **[under]**
 - A self-employed cutter on the common beds. Cuts reed December to April, standing in water to the shin; cuts sedge in summer; digs turf in May and June. Sells by the bundle, his best reed to Abner Thew for thatch, in coin and kind. Abner taught him to cut clean at the root. **[show]**
 - Owns his reed hook and a boat. He took Lettice's cottage by the staithe from Lady Day for himself and Bryony, and paid the quarter in advance: about a week's winter earnings. **[show]**
-- He is to join the counter pool from Lady Day.
+- He joins the counter pool after Lady Day's afternoon on day 54, when he passes the shop with the key to Lettice's cottage on every route (`tom_lady_day`).
 
 ### Voice
 

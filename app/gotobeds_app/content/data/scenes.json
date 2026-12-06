@@ -323,5 +323,6 @@
   {"id": "wat_back_for_tea", "cast": ["wat"], "lines": ["wat_back_for_tea"], "source": "draft"},
   {"id": "lettice_back_for_boy_tea", "cast": ["lettice"], "lines": ["lettice_back_for_boy_tea"], "source": "draft"},
   {"id": "josiah_back_for_syrup", "cast": ["josiah"], "lines": ["josiah_back_for_syrup"], "source": "draft"},
-  {"id": "lettice_back_for_jory_tea", "cast": ["lettice"], "lines": ["lettice_back_for_jory_tea"], "source": "draft"}
+  {"id": "lettice_back_for_jory_tea", "cast": ["lettice"], "lines": ["lettice_back_for_jory_tea"], "source": "draft"},
+  {"id": "tom_lady_day", "cast": ["tom"], "lines": ["tom_lady_day_passing"], "source": "draft"}
 ]
