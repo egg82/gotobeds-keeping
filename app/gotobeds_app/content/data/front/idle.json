@@ -41,7 +41,8 @@
     {
       "id": "bell",
       "line": "idle_bell",
-      "source": "draft"
+      "source": "draft",
+      "from_day": 6
     },
     {
       "id": "pedlar",
@@ -51,11 +52,6 @@
     {
       "id": "net",
       "line": "idle_net",
-      "source": "draft"
-    },
-    {
-      "id": "knock",
-      "line": "idle_knock",
       "source": "draft"
     },
     {
@@ -558,6 +554,50 @@
       "id": "grey_small_girl",
       "line": "idle_small_girl",
       "when": {"years": "spent", "is": ["plain"]},
+      "source": "draft"
+    }
+  ],
+  "warm": [
+    {
+      "id": "warm_bread",
+      "line": "idle_warm_bread",
+      "source": "draft"
+    },
+    {
+      "id": "warm_knock",
+      "line": "idle_warm_knock",
+      "source": "draft"
+    },
+    {
+      "id": "warm_kettle",
+      "line": "idle_warm_kettle",
+      "source": "draft"
+    },
+    {
+      "id": "warm_pump",
+      "line": "idle_warm_pump",
+      "source": "draft"
+    }
+  ],
+  "once": [
+    {
+      "id": "knock",
+      "line": "idle_knock",
+      "from_day": 11,
+      "source": "draft"
+    },
+    {
+      "id": "fen_shutter",
+      "line": "idle_fen_shutter",
+      "from_day": 8,
+      "slot": "afternoon",
+      "source": "draft",
+      "calm": true
+    },
+    {
+      "id": "staithe_throw",
+      "line": "idle_staithe_throw",
+      "from_day": 12,
       "source": "draft"
     }
   ]

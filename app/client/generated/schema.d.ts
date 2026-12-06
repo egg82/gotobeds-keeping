@@ -938,6 +938,16 @@ export interface components {
             /** Weather */
             weather: string | null;
         };
+        /**
+         * DaylightView
+         * @description A daylight form a pick performs.
+         */
+        DaylightView: {
+            /** Kind */
+            kind: string;
+            /** Case */
+            case: string;
+        };
         /** DiagnosisScreen */
         DiagnosisScreen: {
             /** Visit */
@@ -991,6 +1001,20 @@ export interface components {
             line: string;
             /** Seconds */
             seconds: number;
+        };
+        /**
+         * EndLandsView
+         * @description Where `end_slot` would land, for the End control's label; the engine's own preview, so it is what the command does.
+         */
+        EndLandsView: {
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "morning" | "afternoon" | "night";
+            day: components["schemas"]["DayView"];
+            /** Past Next */
+            past_next: boolean;
         };
         /**
          * EndSlotPreviewView
@@ -1652,8 +1676,7 @@ export interface components {
             pick: string;
             /** Name */
             name: string;
-            /** Bottle */
-            bottle: string | null;
+            daylight: components["schemas"]["DaylightView"] | null;
         };
         /** PlaceBody */
         PlaceBody: {
@@ -2164,6 +2187,7 @@ export interface components {
             slot_done: boolean;
             closing: components["schemas"]["LineView"] | null;
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
+            end_lands: components["schemas"]["EndLandsView"];
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
             introductions: components["schemas"]["IntroductionsView"];

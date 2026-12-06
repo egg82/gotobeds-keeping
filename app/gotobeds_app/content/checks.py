@@ -8,7 +8,6 @@ from ..minigames.diagnosis import Case, check_case
 from .arrivals.checks import check_arrivals
 from .news.checks import check_speaker_news
 from .problem import Problem
-from .news.closing import closing_when
 from .riding.checks import check_riding
 from .when_checks import conditions
 from .placement.checks import check_placement
@@ -121,7 +120,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     signs = content.assessor.signs if content.assessor is not None else ()
     speakers += [("figure", (content.figure.passing,), set[str]())] if content.figure is not None else []
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(signs)]
-    vignettes = content.idle.vignettes if content.idle is not None else ()
+    vignettes = (*content.idle.vignettes, *content.idle.warm, *content.idle.once) if content.idle is not None else ()
     speakers += [(f"idle.vignettes[{i}]", (g.line,), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
     speakers += [(f"exits.{k}", xs, set[str]()) for k, xs in (content.exits or {}).items()]
@@ -166,7 +165,7 @@ def _ask(v: Visit, w: str) -> Iterator[Problem]:
     yield from (Problem(f"{w}.on_outcome", "missing_outcome", (o,)) for o in picked if o not in v.on_outcome)
     yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in picked)
     yield from (Problem(f"{w}.on_outcome.{k}.works", "ask_without_work") for k, r in v.on_outcome.items()
-                if not r.at_night and r.bottles is None)
+                if not r.at_night and r.daylight is None)
 
 
 def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
@@ -242,12 +241,14 @@ def _idle(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield Problem(f"idle.vignettes[{i}].line", "unknown_id")
         if v.season is not None and v.season not in seasons:
             yield Problem(f"idle.vignettes[{i}].season", "unknown_id")
-        yield from closing_when(f"idle.vignettes[{i}].when", v.when)
-        if v.after is not None and all(x.id != v.after for x in content.villagers):
-            yield Problem(f"idle.vignettes[{i}].after", "unknown_id")
+    for kind, vignettes in (("warm", idle.warm), ("once", idle.once)):
+        yield from (Problem(f"idle.{kind}[{i}].line", "unknown_id") for i, v in enumerate(vignettes) if v.line not in lines)
     for season in sorted(seasons) if seasons else [None]:
         yield from (Problem(f"idle.{'off' if off else 'plain'}.{season}", "empty_pool") for off in (False, True)
                     if not idle.pool(off, season))
+        first = idle.held(season, 1)
+        yield from (Problem(f"idle.plain.{season}.before{first}", "empty_pool")
+                    for _ in (0,) if first is not None and not idle.pool(False, season, 1))
 
 
 def _shelves(content: Content) -> Iterator[Problem]:

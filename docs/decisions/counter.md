@@ -118,10 +118,11 @@ played morning brings ordinary customers after its story beats, each with a smal
   last, with no `when`, repeats freely. A visit keeps the line it said while it is at the counter. A villager may also
   carry a `news` list of candidates, each with a `when`: they are checked before the visit's own list of any of their
   diagnosis visits that has one, with the same said-once rule, so a line meant for every visit of a regular is declared
-  once on them (a per-season line for every regular needs exactly this).
+  once on them (a per-season line for every regular needs exactly this). A customer pool visit of such a villager (a diagnosis visit the pool draws) must carry a `news` list of its own (its fallback), or their lines
+  never reach it: content checks refuse one that has none (`unreachable_news`), so a pool entry added later cannot strand a line. Story visits are placed beats, not draws, so they cannot strand an ordered line and are not checked.
 - **`State.said` records once-limited lines that were shown.** `(where, line, day)` is written when a once-limited line is
   rendered (a news candidate with a `when`, at the visit's coming to the counter; a customer let go unseen writes
-  nothing), with the day it was shown, by `engine/counter/said.py` (`note_said`, `was_said`) so any closer with once-limited lines of its own uses the one
+  nothing), by `engine/counter/said.py` (`note_said`, `was_said`, `said_on` for what a day showed) so any closer with once-limited lines of its own uses the one
   record. A `when` on `said` (`{"said": "<line id>"}`, or `is: ["unsaid"]`) holds once that line was written; a content
   check refuses one naming a line that does not exist or that nothing can write. The record is stored state, so
   adding it moved the stored form to format 2 (`engine/stored/upgrades.py`).

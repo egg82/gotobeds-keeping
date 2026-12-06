@@ -113,6 +113,9 @@
   {"visit": "tom_hands_chapped", "seasons": ["thaw"], "source": "draft", "when": {"beat": "tom_lady_day", "is": ["seen"]}},
   {"visit": "agnes_ache_stiff_green", "seasons": ["green"], "source": "draft", "when": {"beat": "agnes_walks_home", "is": ["seen"]}},
   {"visit": "agnes_ache_stiff_harvest", "seasons": ["harvest"], "source": "draft", "when": {"beat": "agnes_walks_home", "is": ["seen"]}},
-  {"visit": "amos_ankles_swollen_harvest", "seasons": ["harvest"], "source": "draft"}
+  {"visit": "amos_ankles_swollen_harvest", "seasons": ["harvest"], "source": "draft"},
+  {"visit": "wilf_hands_chilblains", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "wilf_hands_festered_thumb", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "wilf_cough_feverish", "seasons": ["thaw"], "source": "draft"}
   ]
 }

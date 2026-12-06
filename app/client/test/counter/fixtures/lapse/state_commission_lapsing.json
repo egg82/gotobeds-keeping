@@ -1,6 +1,6 @@
 {
  "save_id": 34,
- "commands": 104,
+ "commands": 105,
  "day": 28,
  "month": 3,
  "day_of_month": 1,
@@ -370,8 +370,6 @@
   "crowd": [
    "waiting",
    "waiting",
-   "waiting",
-   "waiting",
    "waiting"
   ]
  },
@@ -480,6 +478,24 @@
  "slot_done": false,
  "closing": null,
  "offered_wait": null,
+ "end_lands": {
+  "slot": "afternoon",
+  "day": {
+   "day": 28,
+   "month": 3,
+   "day_of_month": 1,
+   "weekday": "sunday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waxing_gibbous",
+   "events": [],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  "past_next": false
+ },
  "shelves": [
   {
    "id": "front",

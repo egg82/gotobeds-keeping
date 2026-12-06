@@ -1,5 +1,5 @@
 [
-  {"id": "walk_to_third_post", "cast": ["bryony"], "source": "design", "lines": ["walk_clear", "walk_window", "walk_shallows", "walk_ebba", "walk_hand", "walk_cold", "bryony_wades_in", "bryony_never_asked"], "aftermath": "aftermath_walk"},
+  {"id": "walk_to_third_post", "cast": ["bryony"], "source": "design", "lines": ["walk_clear", "walk_window", "walk_shallows", "walk_ebba", "walk_hand", "walk_cold", "bryony_wades_in", "bryony_never_asked"], "aftermath": "aftermath_walk", "heavy": true},
   {"id": "wilf_eel_dare", "cast": ["wilf"], "lines": ["wilf_dare_bottle", "wilf_dare", "wilf_dare_drops", "wilf_dare_lost"], "source": "bible"},
   {"id": "sleep_tea_label", "cast": [], "lines": ["sleep_tea_label", "sleep_tea_recipe"], "guides_make": "sleep_tea", "source": "design"},
   {"id": "bryony_back_for_tea", "cast": ["bryony"], "lines": ["bryony_back_on_step"], "source": "design"},
@@ -11,7 +11,7 @@
   {"id": "bryony_still_waiting", "cast": ["bryony"], "lines": ["bryony_still_waiting"], "when": {"beat": "bryony_gran_tired", "is": ["owed"]}, "source": "draft"},
   {"id": "bryony_says_we", "cast": ["bryony"], "lines": ["bryony_walks_you_back", "bryony_we_stay_shut", "walk_coat_close"], "when": {"trust": "bryony", "is": ["close"]}, "source": "bible"},
   {"id": "bryony_sees_you_home", "cast": ["bryony"], "lines": ["bryony_walks_you_home", "walk_coat_hook"], "when": {"trust": "bryony", "is": ["wary", "even"]}, "source": "design"},
-  {"id": "bryony_jory_gossip", "cast": ["bryony"], "lines": ["bryony_black_ribbon", "lettice_jory_recalled", "bryony_wedding_night"], "source": "bible"},
+  {"id": "bryony_jory_gossip", "cast": ["bryony"], "lines": ["bryony_black_ribbon", "lettice_jory_recalled", "bryony_wedding_night", "bryony_pike_asked"], "source": "bible"},
   {"id": "wilf_eels_dead", "cast": ["wilf"], "lines": ["wilf_pail_quiet", "wilf_eels_died", "wilf_sorry_eels"], "when": {"beat": "abner_maud_sleep", "is": ["maud_sleeps"]}, "source": "bible"},
   {"id": "wilf_eels_still", "cast": ["wilf"], "lines": ["wilf_pail_lid", "wilf_eels_going"], "when": {"beat": "abner_maud_sleep", "is": ["none", "declined", "abner_sleep_tea", "abner_tonic"]}, "source": "design"},
   {"id": "bryony_lets_cottage_go", "cast": ["bryony"], "lines": ["bryony_after_funeral", "bryony_lets_cottage_go", "cottage_ring_off"], "when": {"beat": "bryony_keep_cottage", "is": ["cottage_kept"]}, "lets_go": "cottage", "source": "bible", "aftermath": "aftermath_gran_windows"},
@@ -66,10 +66,10 @@
   {"id": "abner_lingers_outside", "cast": ["abner"], "lines": ["abner_lingers_outside"], "when": {"trust": "abner", "is": ["wary"]}, "source": "draft"},
   {"id": "abner_rethatches", "cast": ["abner"], "lines": ["abner_ladder_up", "abner_roof_free"], "when": {"trust": "abner", "is": ["close"]}, "source": "bible"},
   {"id": "amos_pear", "cast": ["amos"], "lines": ["amos_brings_pear", "amos_ebba_pears", "amos_ebba_saying", "amos_back_to_church"], "source": "bible"},
-  {"id": "nan_in_for_linctus", "cast": ["nan"], "lines": ["nan_wants_linctus", "nan_honey_warm", "nan_good_dress"], "source": "bible"},
+  {"id": "nan_in_for_linctus", "cast": ["nan"], "lines": ["nan_wants_linctus", "nan_honey_warm", "nan_good_dress", "nan_bun", "nan_count_posts"], "source": "bible"},
   {"id": "nan_back_step_knees", "cast": ["nan"], "lines": ["nan_knocks_back_door", "nan_knees_stopped", "nan_not_coming_in"], "when": {"beat": "bryony_keep_gran", "is": ["gran_kept"]}, "source": "bible"},
   {"id": "nan_in_sitting", "cast": ["nan"], "lines": ["nan_sits_first", "nan_stairs_steeper"], "when": {"beat": "bryony_keep_gran", "is": ["none", "declined", "left"]}, "source": "draft"},
-  {"id": "agnes_walks_home", "cast": ["agnes"], "lines": ["agnes_mam_buried"], "when": {"beat": "bryony_keep_gran", "is": ["none", "declined", "left"]}, "source": "bible", "aftermath": "aftermath_nan"},
+  {"id": "agnes_walks_home", "cast": ["agnes"], "lines": ["agnes_mam_buried"], "when": {"beat": "bryony_keep_gran", "is": ["none", "declined", "left"]}, "source": "bible", "aftermath": "aftermath_nan", "heavy": true},
   {"id": "bryony_brings_scarf", "cast": ["bryony"], "lines": ["bryony_scarf_at_door", "bryony_gran_was_knitting", "bryony_cant_knit"], "when": {"beat": "bryony_keep_gran", "is": ["none", "declined", "left"]}, "source": "bible"},
   {"id": "ebba_post_6", "cast": ["bryony"], "lines": ["ebba_post_6"], "when": [{"trust": "bryony", "is": ["even", "close"]}, {"beat": "ebba_post_6", "is": ["unmet"]}, {"hold": "report", "is": ["6"]}], "source": "design", "aftermath": "aftermath_ebba_apron"},
   {"id": "ebba_post_5", "cast": ["bryony"], "lines": ["ebba_post_5"], "when": [{"trust": "bryony", "is": ["even", "close"]}, {"beat": "ebba_post_5", "is": ["unmet"]}, {"hold": "report", "is": ["5"]}], "source": "design", "aftermath": "aftermath_ebba_rushes"},
@@ -333,5 +333,6 @@
   {"id": "amos_street_knew_untold", "cast": ["amos"], "lines": ["amos_knew_fever", "amos_knew_street", "amos_knew_agreed"], "when": {"beat": "abner_offer", "is": ["unmet"]}, "source": "draft"},
   {"id": "amos_street_knew_58s", "cast": ["amos"], "lines": ["amos_knew_column", "amos_knew_leaf"], "when": {"clue": "ebba", "is": ["seen"]}, "source": "draft"},
   {"id": "amos_street_knew_chair", "cast": [], "lines": ["amos_knew_chair"], "source": "draft"},
-  {"id": "allright_apron", "cast": [], "lines": ["allright_apron"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "draft"}
+  {"id": "allright_apron", "cast": [], "lines": ["allright_apron"], "when": {"ending": "everyone_else", "is": ["sleep", "light"]}, "source": "draft"},
+  {"id": "cobb_introduced", "cast": ["cobb"], "lines": ["cobb_intro_trap", "cobb_intro_name", "cobb_intro_door", "cobb_intro_law", "cobb_intro_tea", "cobb_intro_bells"], "source": "design"}
 ]

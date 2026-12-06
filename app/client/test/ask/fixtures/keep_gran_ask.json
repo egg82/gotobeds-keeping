@@ -89,12 +89,12 @@
    {
     "pick": "bryony_asked",
     "name": "Let her finish",
-    "bottle": null
+    "daylight": null
    },
    {
     "pick": "you_asked",
     "name": "Ask for it yourself",
-    "bottle": null
+    "daylight": null
    }
   ],
   "guides_make": null,
@@ -480,8 +480,6 @@
   "crowd": [
    "waiting",
    "waiting",
-   "waiting",
-   "waiting",
    "waiting"
   ]
  },
@@ -590,6 +588,32 @@
  "slot_done": false,
  "closing": null,
  "offered_wait": null,
+ "end_lands": {
+  "slot": "morning",
+  "day": {
+   "day": 25,
+   "month": 2,
+   "day_of_month": 26,
+   "weekday": "thursday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "waxing_gibbous",
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  "past_next": true
+ },
  "shelves": [
   {
    "id": "front",

@@ -73,6 +73,9 @@ class EndSlotPreview:
     wants: tuple[str, ...] = ()
     """The scenes whose want held the slot (`passing/empty.py`, `holding`): ending it walks past them, so they stay on the
     wall but hold no slot again, on any day."""
+    past_next: bool = False
+    """Play lands beyond the slot that follows this one: a later slot of the day, or a later day than the next, because
+    the slots between are empty or days are skipped."""
 
 
 @dataclass(frozen=True)
@@ -153,7 +156,7 @@ def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
     skipped = tuple(day_facts(state, world, d) for d in range(state.day + 1, entered.day))
     return EndSlotPreview(tuple(ahead), state.hours_left, entered.slot, day_facts(state, world, entered.day), lapses,
                           skipped, line if skipped else None, passed(state, world, range(state.day + 1, entered.day)),
-                          wants), entered
+                          wants, (entered.slot, entered.day) != _landing(state)), entered
 
 
 def preview_end_slot(state: State, world: World) -> EndSlotPreview:

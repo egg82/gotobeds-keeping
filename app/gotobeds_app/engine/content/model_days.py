@@ -67,6 +67,9 @@ class Scene:
     aftermath: str | None = None
     """A line in the shop's voice that a slot which played the scene closes on, in place of a vignette
     (`counter/idle.py`, `aftermath`); None for the vignette."""
+    heavy: bool = False
+    """The scene is a heavy beat: its slot closes on its `aftermath`, else a warm line, and the next slot of the day on a
+    warm line (`counter/idle.py`)."""
 
 
 @dataclass(frozen=True)

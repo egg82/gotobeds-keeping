@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 35,
-  "commands": 105,
+  "commands": 106,
   "day": 30,
   "month": 3,
   "day_of_month": 3,
@@ -605,8 +605,6 @@
    "crowd": [
     "waiting",
     "waiting",
-    "waiting",
-    "waiting",
     "waiting"
    ]
   },
@@ -715,6 +713,32 @@
   "slot_done": false,
   "closing": null,
   "offered_wait": null,
+  "end_lands": {
+   "slot": "afternoon",
+   "day": {
+    "day": 30,
+    "month": 3,
+    "day_of_month": 3,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "full",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "past_next": false
+  },
   "shelves": [
    {
     "id": "front",
@@ -897,7 +921,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 105,
+  "after": 106,
   "said": [
    {
     "line": {

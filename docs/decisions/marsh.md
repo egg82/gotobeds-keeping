@@ -76,11 +76,12 @@ moved or still, and the day strip and the door's label say the newest: "Water ma
 Saturdays" counting the run up (never "still 0"). A working's preview says what the door will read on Saturday in four
 strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door will read still on
 Saturday", "... moved on Saturday all the same", "... still on Saturday all the same", "... moved on Saturday"). The window
-shows who is at the door, from the server's `crowd` (`Chalk.crowd`): five villagers wait for the chalk while the mark moves,
-two walk past on the first still Saturday, and from the second nobody is there (`docs/story/village/living-with-the-marsh.md`,
+shows who is at the door, from the server's `crowd` (`Chalk.crowd`): three villagers wait for the chalk while the mark moves,
+one walks past on the first still Saturday, and from the second nobody is there (`docs/story/village/living-with-the-marsh.md`,
 "Customs"). The figures are standing frames of the kit's villager sheets, cut by `tools/assets/specs/scenery.py`.
 Amos's chalk line (a news candidate on `hold: stuck` moving) also waits on `hold: chalked` two or more, the Saturdays
 chalked since day one, because the readings before day one are not a week the player has lived through.
+His four still-week lines are news candidates on `hold: stuck` one, two, three and four, each said once a save.
 
 The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
 shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the
@@ -141,6 +142,10 @@ Nothing is stored for it, since which morning tells a visit follows from his sta
 effects (the book going, the seal) happen on the Thursday as before; only the telling moves.
 
 - **Rejected:** a played day earned by his visit. "A visit alone never earns a played day" stands.
+
+**Cobb is introduced on day 4** (design ruling on #643). His note first shows on the plaque on day 4 on every route, his own first Thursday, long before any stage scene can ride (the first is day 18), so `cobb_introduced` is a scene placed on day 4's afternoon, once by being a placed beat. It carries only the moving reading, since no chalk has been read by day 4; there is no not-moving variant and no field for it to take a stage scene's place.
+
+- **Rejected:** introducing him on the first day a stage note or scene shows. That is a Monday, Friday or Saturday on most routes, never his Thursday.
 
 **The ladder starts one step lower than the bible's weeks** (same ruling): weighs at one stuck reading, the notice at
 two, the seal at three. Before day 81, content can stick at most two readings running, so on the old ladder no player

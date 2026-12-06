@@ -63,6 +63,21 @@ class EndSlotPreviewView(BaseModel):
     with nothing to lose it ends the slot as asked."""
 
 
+class EndLandsView(BaseModel):
+    """Where `end_slot` would land, for the End control's label; the engine's own preview, so it is what the command does."""
+
+    slot: Literal["morning", "afternoon", "night"]
+    day: DayView
+    past_next: bool
+    """Play lands beyond the next slot: a later slot than the one after this, or a later day than the next; the control
+    then names the landing."""
+
+
+def end_lands_view(state: engine.State, world: engine.World) -> EndLandsView:
+    preview = engine.preview_end_slot(state, world)
+    return EndLandsView(slot=preview.next_slot.value, day=day_shown(state, world, preview.arrives), past_next=preview.past_next)
+
+
 def _who(world: engine.World, beat: str) -> list[PersonView]:
     visit = next((v for v in world.content.visits if v.id == beat), None)
     cast = [visit.villager] if visit is not None else next(s.cast for s in world.content.scenes if s.id == beat)

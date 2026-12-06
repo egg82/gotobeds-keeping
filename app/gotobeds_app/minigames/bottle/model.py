@@ -8,6 +8,9 @@ Kind = Literal["call", "narrow", "turn_back", "gentle", "reach", "block"]
 KINDS: tuple[str, ...] = ("call", "narrow", "turn_back", "gentle", "reach", "block")
 NAMING: tuple[str, ...] = ("call", "narrow")
 """The kinds that name who they reach (`Item.calls`)."""
+SUBJECT_KINDS: tuple[str, ...] = ("harm", "villager", "animal", "thing")
+"""What a subject is. A daylight form's goal is only ever a harm (docs/decisions/workings.md, "Every working has an
+everyday form at the counter")."""
 
 
 @dataclass(frozen=True)
@@ -18,6 +21,8 @@ class Subject:
     name: str
     living: bool
     fen: bool
+    kind: str = "thing"
+    """One of `SUBJECT_KINDS`; "thing" when the case does not say."""
 
 
 @dataclass(frozen=True)

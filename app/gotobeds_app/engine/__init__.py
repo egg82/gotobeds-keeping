@@ -116,9 +116,11 @@ off the wall, recorded `"released"`. Wire form: `("unthread", {"visit": str, "ch
 A serve whose reply names `calls` leaves the visit owed a calling back (`Open.calls`); `CallBack(visit, layers)` seals
 its bottle at night through the world's `Calling`, at `keeping_price` years, hanging the case's ring with no due date
 (`Hung.called`; `back_room/call.py`, `call_work(state, world)`). Wire form: `("call_back", {"visit": str, "layers": [...]})`.
-An ask pick whose reply names `bottles` makes up an everyday bottle at the counter instead: `Bottle(visit, layers)` seals
-it there for the serve hour, with no ring, years or night (`counter/bottle.py`, `bottle_pick`). Wire form:
-`("bottle", {"visit": str, "layers": [...]})`.
+An ask pick whose reply names a `daylight` form (`DaylightForm(kind, case)`) performs it at the counter instead:
+`Daylight(visit, plan)` does it there for the serve hour, with no ring, years or night (`counter/daylight.py`,
+`daylight_pick`; `FORMS` holds each kind's rules, the bottle's being `Calling.seal`). Wire form:
+`("daylight", {"visit": str, "plan": [...]})`; a log from before holds `("bottle", {"visit": str, "layers": [...]})`, which
+`from_wire` reads as the same command.
 
 # Staying up and forgetting
 
@@ -200,7 +202,7 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Bottle, Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
+    Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
     Unthread, Wait, WaitFor)
 from .beat import KINDS as BEAT_KINDS, beat_kind
 from .commands.wire import from_wire, to_wire
@@ -208,7 +210,7 @@ from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_
 from .content import EARNED_BY, Achievement, Assessor, Book, Child, Customer, Customers, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
 from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Term, Used, grimoire_from_data
 from .content import (
-    SOURCES, Content, ContentFormatError, CounterRemedy, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
+    SOURCES, Content, ContentFormatError, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, News, When, content_from_data, days_from_data,
     ingredient_from_data, line_from_data,
     recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data,
@@ -263,9 +265,9 @@ from .counter.idle import closing, closing_line, slot_done
 from .counter.introduce import greyed, step as introduction_step
 from .supply.blocked import blocked_wait
 from .counter.decline import DECLINED, is_offer
-from .counter.bottle import bottle_pick
+from .counter.daylight import FORMS, daylight_pick
 from .slots import day_facts, enter, is_shut, years_ahead
-from .world import NO_CONTENT, Called, Calling, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
+from .world import NO_CONTENT, Called, Calling, Daylit, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
@@ -293,6 +295,6 @@ __all__ = [
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
-    "night_open", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Bottle", "bottle_pick", "CallBack", "CallWork", "Called", "Calling", "call_work",
-    "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "DECLINED", "is_offer",
+    "night_open", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work",
+    "DaylightForm", "Daylit", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "DECLINED", "is_offer",
 ]

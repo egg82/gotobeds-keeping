@@ -5,7 +5,7 @@ import { getEndSlotPreview, type EndSlotPreviewView, type Screen } from '../../a
 import type { PageState, StateStack } from '../../shell/stack';
 import { el } from '../dom';
 import { partsEl, type Part } from '../figure';
-import type { Counter } from '../facts';
+import { landingFill, type Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import type { Send } from '../talk/choices';
 import { lapseLines, letGoLines } from './letgo';
@@ -45,7 +45,7 @@ export class EndSheet implements PageState {
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const keep = actionButton(doc, 'not_yet', {}, 'obj', () => this.stack.pop());
-    const end = actionButton(doc, 'end_slot_go', { slot }, 'obj end-go', (b) => this.send('end_slot', {}, b));
+    const end = actionButton(doc, 'end_slot_go', { slot, ...landingFill(this.counter) }, 'obj end-go', (b) => this.send('end_slot', {}, b));
     const said = el(doc, 'div', 'let-go-said');
     const title = `End the ${slot}?`;
     layer.append(sheetOf(el(doc, 'div', 'sheet end-sheet', el(doc, 'b', 'sheet-title', title), said, el(doc, 'div', 'wait-foot', keep, end))));
