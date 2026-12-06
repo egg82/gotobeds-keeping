@@ -1,4 +1,5 @@
 """A diagnosis visit's news is an ordered list of candidates: the first whose `when` holds is said, and the last has none."""
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -12,8 +13,8 @@ VISIT: dict[str, Any] = {"id": "v", "villager": "p", "kind": "diagnosis", "sourc
                          "news": [{"line": "still", "when": STILL}, {"line": "plain"}]}
 
 
-def said(day: int, keepings: tuple[int, ...]) -> tuple[str, ...]:
-    return request_lines(on(day, keepings), World(calendar()), visit_from_data(VISIT))
+def said(day: int, keepings: tuple[int, ...], before: tuple[tuple[str, str], ...] = ()) -> tuple[str, ...]:
+    return request_lines(replace(on(day, keepings), said=before), World(calendar()), visit_from_data(VISIT))
 
 
 def test_the_first_candidate_whose_when_holds_is_said_after_the_request() -> None:
@@ -37,3 +38,16 @@ def test_news_is_refused_when_a_visit_could_have_none(news: list[Any], where: st
 def test_a_visit_with_no_news_says_its_request_alone() -> None:
     bare = {k: v for k, v in VISIT.items() if k != "news"}
     assert request_lines(on(14, (10,)), World(calendar()), visit_from_data(bare)) == ("ask", "signs")
+
+
+def test_a_candidate_with_a_when_is_said_once_a_save_and_the_fallback_repeats() -> None:
+    assert said(14, (10,)) == ("ask", "signs", "still")
+    assert said(14, (10,), (("other", "still"),)) == ("ask", "signs", "plain"), "a line another visit said is skipped"
+    assert said(14, (10,), (("other", "plain"),)) == ("ask", "signs", "still"), "the fallback is never counted as said"
+    assert said(14, (), (("other", "still"),)) == said(14, (), (("again", "still"),)) == ("ask", "signs", "plain")
+
+
+def test_a_visit_keeps_the_line_it_said_while_it_is_at_the_counter() -> None:
+    assert said(14, (10,), (("v", "still"),)) == ("ask", "signs", "still")
+    assert said(14, (), (("v", "still"),)) == ("ask", "signs", "still"), "the visit keeps it though the week moved"
+    assert said(14, (10,), (("v", "gone"),)) == ("ask", "signs", "still"), "a line no candidate offers is not kept"

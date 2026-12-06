@@ -14,8 +14,8 @@ from dataclasses import dataclass, field
 
 from ..state import State, Wire, state_from_wire
 
-FORMAT = 1
-"""The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began."""
+FORMAT = 2
+"""The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began; 2 adds `said`."""
 OLDEST_FORMAT = 1
 """The oldest format a checkpoint can hold: every format from here below FORMAT has a step."""
 
@@ -29,7 +29,7 @@ class Step:
     could hold that the content no longer has, each handled by `run`."""
 
 
-UPGRADES: dict[int, Step] = {}
+UPGRADES: dict[int, Step] = {1: Step(lambda data: {**data, "said": []})}
 """UPGRADES[f] carries a state stored at format f to format f + 1."""
 
 

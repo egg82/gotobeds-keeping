@@ -12,6 +12,7 @@ from ..minigames import forget, ring
 from .problem import Problem
 from .returns.when_returned import returned_when
 from .endings.checks import ending_when
+from .news.checks import said_when
 from .callings import BottleCalling
 from .unthreadings import Unthreading
 
@@ -216,6 +217,8 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from trust_when(content, at, c, beat if is_visit else None)
             if c.hold is not None:
                 yield from hold_when(at, c, is_visit)
+            if c.said is not None:
+                yield from said_when(content, at, c, is_visit)
             if c.asked is not None:
                 yield from asked_when(content, at, c, is_visit)
             if c.terms is not None:

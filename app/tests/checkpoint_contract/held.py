@@ -54,7 +54,7 @@ HELD: dict[str, tuple[str, ...]] = {
     "coming[].sourcing": ("sourcing",), "learned[].0": ("entry",), "clues[].0": ("shelf",),
     "introduced[].0": ("introduction",), "ending.id": ("ending",),
     "ledger[].releases": ("unthreading",), "ledger[].calls": ("calling",), "wall[].called.0": ("calling",),
-    "ledger[].forgets": ("forgetting",),
+    "ledger[].forgets": ("forgetting",), 
 }
 """Each stored string that is a content id, by its path in the stored form, and the kinds it may be."""
 
@@ -71,6 +71,8 @@ FREE: dict[str, str] = {
                     "`unthreading`",
     "wall[].settled[]": "a subject inside an unthreading case, as `wall[].off[]`",
     "diagnosed[].1": "a condition inside a diagnosis case, read only by the case record as history",
+    "said[].0": "what showed a once-limited line (a visit id, or another closer's own key): read only to match, so a removed one is passed over",
+    "said[].1": "a once-limited line that was shown: read only to match, so a line no content offers any more is passed over",
     "diagnosed[].2": "a remedy named inside a diagnosis case, read only by the case record as history",
 }
 """Each stored string that is not a content id this gate diffs, and why."""

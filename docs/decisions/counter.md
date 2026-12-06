@@ -104,7 +104,15 @@ played morning brings ordinary customers after its story beats, each with a smal
   after its `request`: the first whose `when` holds is said, so the last has none and the loader refuses a list whose
   last entry has one. It reads the same conditions as any content `when` (`hold`, `beat`, `trust` and the rest), is
   one deterministic choice with no chance in it, and every ordinary customer's shipped news line is the last entry.
-  A new condition, such as a season, keys on it by adding a `when` kind, not another field.
+  A candidate with a `when` is said at most once a save: the first one that holds and has not been said wins, and the
+  last, with no `when`, repeats freely. A visit keeps the line it said while it is at the counter.
+- **`State.said` records once-limited lines that were shown.** `(where, line)` is written when a once-limited line is
+  rendered (a news candidate with a `when`, at the visit's coming to the counter; a customer let go unseen writes
+  nothing), by `counter/said.py` (`note_said`, `was_said`) so any closer with once-limited lines of its own uses the one
+  record. A `when` on `said` (`{"said": "<line id>"}`, or `is: ["unsaid"]`) holds once that line was written; a content
+  check refuses one naming a line that does not exist or that nothing can write. The record is stored state, so
+  adding it moved the stored form to format 2 (`engine/stored/upgrades.py`).
+  A new condition on the news, such as a season, adds a `when` kind, not another field.
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as

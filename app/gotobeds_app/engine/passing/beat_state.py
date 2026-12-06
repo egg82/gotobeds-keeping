@@ -5,11 +5,12 @@ terms that patron was paid on (`counter/terms.py`); for one on `ending`, on the 
 (`endings/pick.py`), for one on `fiction`, on the colouring of the ending reached when it carries that fiction, and
 for one on `way`, on how far that patron's way has come (`standing/pages.py`), for one on `ring`, on where that ring
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
-(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`). A
+(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `said`, on whether that news line has come to the counter (`counter/news.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
 from ..content import When
+from ..counter.said import was_said
 from ..counter.terms import last_kind
 from ..endings.colour import heavier
 from ..endings.fixed import fate_holds
@@ -34,7 +35,13 @@ RETURNED_STATES = ("shown", "none")
 """Where a `when` on `returned` stands: a return scene was shown this day (`State.returned`), or none was."""
 
 
+SAID_STATES = ("said", "unsaid")
+"""Where a `when` on `said` stands: that news line has come to the counter (`State.said`), or has not."""
+
+
 def _at(state: State, world: World, c: When) -> str:
+    if c.said is not None:
+        return "said" if was_said(state, c.said) else "unsaid"
     if c.returned is not None:
         return "shown" if state.returned is not None and state.returned[0] == state.day else "none"
     if c.ending is not None:
