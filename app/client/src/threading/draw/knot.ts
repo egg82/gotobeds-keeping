@@ -1,6 +1,8 @@
 // A daylight knot's cord, drawn in code as the counter variant's own look: a thin, slack thread in the asker's colour
 // through the places, and a tied knot with the charm hanging from it at each place, not the keeping's white circle,
-// round sockets and amber stretches. The places sit where the keeping's do (`place`), so the rules stay positional.
+// round sockets and amber stretches. The thread is open, as the rules read it (`Case.open`): it does not come back
+// round, and an end hangs loose past the first place and past the last, with a gap between them. The places sit where
+// the keeping's do (`place`), so the rules stay positional.
 import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
 import { place, RADIUS_SHARE } from './ring';
@@ -30,15 +32,18 @@ function jitter(id: string, i: number): number {
   return ((h >>> 0) % 1000) / 1000;
 }
 
-/** The thread round the `n` places of case `id`: it lies on the counter seen from above, so each stretch bows a little
- * outward, away from the ring's middle, by an amount fixed per case and stretch (a share of its length, varied so no two
- * are quite alike), and the whole reads as one slack loop. */
+/** How far past the first and the last place a loose end hangs, in places: well short of half, so the two ends do not meet. */
+const END = 0.34;
+
+/** The thread through the `n` places of case `id`, with a loose end at each side: it lies on the counter seen from
+ * above, so each stretch bows a little outward, away from the ring's middle, by an amount fixed per case and stretch
+ * (a share of its length, varied so no two are quite alike), and the whole reads as one slack thread, not a loop. */
 export function threadPath(n: number, id: string): string {
-  const spots = Array.from({ length: n }, (_, i) => at(i, n));
-  const [first = [MID, MID]] = spots;
+  const points = [at(-END, n), ...Array.from({ length: n }, (_, i) => at(i, n)), at(n - 1 + END, n)];
+  const [first = [MID, MID]] = points;
   let d = `M${first[0].toFixed(1)} ${first[1].toFixed(1)}`;
-  spots.forEach(([x, y], i) => {
-    const [nx, ny] = spots[(i + 1) % n] ?? first;
+  points.slice(0, -1).forEach(([x, y], i) => {
+    const [nx, ny] = points[i + 1] ?? first;
     const [dx, dy] = [nx - x, ny - y];
     const len = Math.hypot(dx, dy) || 1;
     const [mx, my] = [(x + nx) / 2, (y + ny) / 2];

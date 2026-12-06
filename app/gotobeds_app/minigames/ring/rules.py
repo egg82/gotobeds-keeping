@@ -2,7 +2,8 @@
 
 The reading, the same for every keeping (the same charm always does the same thing):
 - A charm's neighbours are the occupied places directly either side of it round the cord (one when only two places
-  exist; an empty place between two charms keeps them apart).
+  exist; an empty place between two charms keeps them apart). On an open thread (`Case.open`, every daylight knot) the
+  cord does not close: the first and last places are not neighbours, so a place at an end has one neighbour.
 - A non-lead charm beside a lead is quiet and does nothing. Every other placed charm is live.
 - A live `hold`, `free` or `root` acts on the subject each live `name` beside it names.
 - A subject is freed when a free reaches it and no root does; otherwise held when a hold reaches it; otherwise unheld.
@@ -70,14 +71,15 @@ def start(case: Case) -> Plan:
     return Plan((None,) * case.places)
 
 
-def neighbours(ring: tuple[str | None, ...], i: int) -> tuple[int, ...]:
-    """The occupied places either side of place `i` (none if `i` is empty)."""
+def neighbours(ring: tuple[str | None, ...], i: int, closed: bool = True) -> tuple[int, ...]:
+    """The occupied places either side of place `i` (none if `i` is empty); `closed` false is an open thread, whose
+    ends have no neighbour beyond them."""
     n = len(ring)
     if ring[i] is None:
         return ()
     out: list[int] = []
-    for j in ((i - 1) % n, (i + 1) % n):
-        if j != i and ring[j] is not None and j not in out:
+    for j in ((i - 1) % n, (i + 1) % n) if closed else (i - 1, i + 1):
+        if 0 <= j < n and j != i and ring[j] is not None and j not in out:
             out.append(j)
     return tuple(out)
 
@@ -85,20 +87,20 @@ def neighbours(ring: tuple[str | None, ...], i: int) -> tuple[int, ...]:
 type CharmOf = Callable[[str], Charm]
 
 
-def _quiet(charm: CharmOf, ring: tuple[str | None, ...]) -> tuple[bool, ...]:
+def _quiet(charm: CharmOf, ring: tuple[str | None, ...], closed: bool) -> tuple[bool, ...]:
     def kind(i: int) -> str:
         c = ring[i]
         return "" if c is None else charm(c).kind
-    return tuple(c is not None and kind(i) != "lead" and any(kind(j) == "lead" for j in neighbours(ring, i))
+    return tuple(c is not None and kind(i) != "lead" and any(kind(j) == "lead" for j in neighbours(ring, i, closed))
                  for i, c in enumerate(ring))
 
 
-def _acts(charm: CharmOf, ring: tuple[str | None, ...], quiet: tuple[bool, ...]) -> tuple[Act, ...]:
+def _acts(charm: CharmOf, ring: tuple[str | None, ...], quiet: tuple[bool, ...], closed: bool) -> tuple[Act, ...]:
     out: list[Act] = []
     for i, c in enumerate(ring):
         if c is None or quiet[i] or charm(c).kind not in ACTORS:
             continue
-        for j in neighbours(ring, i):
+        for j in neighbours(ring, i, closed):
             namer = charm(ring[j] or "")
             if not quiet[j] and namer.kind == "name" and namer.names is not None:
                 out.append(Act(i, j, namer.names, charm(c).kind))
@@ -114,12 +116,12 @@ def _subject(charm: CharmOf, ring: tuple[str | None, ...], acts: tuple[Act, ...]
     return SubjectReading(state, asked, rooted)
 
 
-def read_cord(charm: CharmOf, subjects: Iterable[str], ring: tuple[str | None, ...]
+def read_cord(charm: CharmOf, subjects: Iterable[str], ring: tuple[str | None, ...], closed: bool = True
               ) -> tuple[tuple[int, ...], tuple[Act, ...], Mapping[str, SubjectReading]]:
     """The reading of any cord (module docstring): the quiet places, every act and each of `subjects`' reading. `charm`
-    looks a charm up by id. Threading reads its plan with it, and unthreading the cord left once charms come off."""
-    quiet = _quiet(charm, ring)
-    acts = _acts(charm, ring, quiet)
+    looks a charm up by id; `closed` false reads an open thread. Threading reads its plan with it, and unthreading the cord left once charms come off."""
+    quiet = _quiet(charm, ring, closed)
+    acts = _acts(charm, ring, quiet, closed)
     return (tuple(i for i, q in enumerate(quiet) if q), acts,
             {s: _subject(charm, ring, acts, s) for s in subjects})
 
@@ -134,7 +136,7 @@ def _verdict(r: SubjectReading) -> Verdict:
 
 def reading(case: Case, plan: Plan) -> Reading:
     """The live reading of `plan`'s ring, full or not (module docstring)."""
-    quiet, acts, subjects = read_cord(case.charm, (s.id for s in case.subjects), plan.ring)
+    quiet, acts, subjects = read_cord(case.charm, (s.id for s in case.subjects), plan.ring, not case.open)
     return Reading(quiet, acts, subjects, _verdict(subjects[case.goal]))
 
 

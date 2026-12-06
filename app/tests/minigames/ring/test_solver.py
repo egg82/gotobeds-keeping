@@ -1,5 +1,6 @@
 """The solver: rings are counted once per turning and flipping, and each check fails on a planted bad case (and only
 that one)."""
+from dataclasses import replace
 from itertools import permutations
 from typing import Any
 
@@ -12,6 +13,13 @@ def test_canonical_is_the_same_for_every_turning_and_flipping() -> None:
     forms = {canonical(r[k:] + r[:k]) for k in range(4)} | {canonical((r[::-1])[k:] + (r[::-1])[:k]) for k in range(4)}
     assert forms == {("a", "b", "c", "d")}
     assert canonical(("a", "c", "b", "d")) != canonical(r)
+
+
+def test_an_open_thread_is_the_same_only_when_reversed() -> None:
+    r = ("a", "b", "c", "d")
+    assert canonical(r[::-1], closed=False) == canonical(r, closed=False) == ("a", "b", "c", "d")
+    assert canonical(("b", "c", "d", "a"), closed=False) != canonical(r, closed=False), "turning it is a different thread"
+    assert (len(rings(small())), len(rings(replace(small(), open=True)))) == (4, 12)
 
 
 def test_the_reading_depends_only_on_who_sits_beside_whom() -> None:

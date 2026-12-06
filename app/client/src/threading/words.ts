@@ -15,7 +15,7 @@ export function captionOf(table: ThreadingView, ring: Ring, reading: Reading, i:
   if (charm === undefined) return null;
   if (reading.quiet.includes(i)) return 'quiet';
   if (charm.kind === 'name') return charm.names === null ? null : `names ${subjectName(table, charm.names)}`;
-  if (charm.kind === 'lead') return neighbours(ring, i).some((j) => reading.quiet.includes(j)) ? 'quiets beside it' : 'quiets nothing';
+  if (charm.kind === 'lead') return neighbours(ring, i, !table.everyday).some((j) => reading.quiet.includes(j)) ? 'quiets beside it' : 'quiets nothing';
   const verb = VERBS[charm.kind];
   if (verb === undefined) return null;
   const on = [...new Set(reading.acts.filter((a) => a.by === i).map((a) => subjectName(table, a.subject)))];

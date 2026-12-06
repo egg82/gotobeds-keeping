@@ -1,6 +1,6 @@
-// A daylight knot is drawn as a thread with tied knots, in the case's own thread colour, and shows none of the night
-// keeping's white circle, round sockets or amber stretches; the keeping beside it still does. SHOTS=<dir> saves the
-// frames. Usage: npm run build && node render/knot/look.mjs
+// A daylight knot is drawn as an open thread with tied knots and two loose ends, in the case's own thread colour, and
+// shows none of the night keeping's white circle, round sockets or amber stretches; the keeping beside it still does.
+// SHOTS=<dir> saves the frames. Usage: npm run build && node render/knot/look.mjs
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { ROUTES, SCREENS } from '../screens.mjs';
@@ -10,6 +10,12 @@ const screen = SCREENS.find((s) => s.name === 'threading');
 const kit = { ...ROUTES['/api/threadings/'], guide: [] };
 const TABLES = { knot: { ...kit, everyday: true, thread: '#524d46' }, keeping: kit };
 const RING = ['tooth', 'bit', 'feather', 'grass'];
+/** The open thread: its two loose ends hang apart, the first and last points of the path are not the same place. */
+function endsHang(d) {
+  const pts = [...d.matchAll(/[MQ]?(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
+  const [a, b] = [pts[0], pts[pts.length - 1]];
+  return Math.hypot(a[0] - b[0], a[1] - b[1]) > 10;
+}
 /** Every stretch's control point lies on the side of its chord away from the ring's middle (the cord is 150 wide). */
 function outward(d) {
   const pts = [...d.matchAll(/[MQ]?(-?[\d.]+) (-?[\d.]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
@@ -60,7 +66,7 @@ async function frame(name, width, height, tie) {
 for (const [width, height] of [[1280, 800], [390, 844]]) {
   const cold = await frame('knot', width, height, false);
   check(`${width}px cold knot: thread in the case's colour, four bare places (${JSON.stringify(cold)})`,
-    cold.thread === 'rgb(82, 77, 70)' && cold.bare === 4 && cold.held === 0 && cold.cord === false && cold.sockets === 0 && cold.amber === 0 && cold.spans === 'MQQQQ' && outward(cold.path));
+    cold.thread === 'rgb(82, 77, 70)' && cold.bare === 4 && cold.held === 0 && cold.cord === false && cold.sockets === 0 && cold.amber === 0 && cold.spans === 'MQQQQQ' && outward(cold.path) && endsHang(cold.path));
   const tied = await frame('knot', width, height, true);
   check(`${width}px the same case draws the same thread twice`, tied.path === cold.path);
   check(`${width}px tied knot: four knots held, no cord circle, no amber (${JSON.stringify(tied)})`,
