@@ -60,7 +60,7 @@
    They never grow the row: a wide screen lays them in one line, a phone in two tiers (the first jar at the bottom), and past
    what --w holds the columns overlap, later in front, so the buttons keep their one row at one jar or five. The row is as
    tall as the candle already makes it. (--n is the count, --pairs the phone's columns.) */
-.surface .spacer { margin-left: -2.4%; }
+.surface .spacer { margin-left: calc(var(--gap) * -1); }
 .blanks { --jar: calc(16px * var(--iu)); display: flex; flex: none; align-items: center; gap: calc(var(--iu) * 2px); }
 .jars { --w: calc(var(--iu) * 90px); --gaps: calc(var(--n) - 1); --rows: 1;
   --step: min(calc(var(--jar) + var(--iu) * 2px), calc((var(--w) - var(--jar)) / max(1, var(--gaps))));
