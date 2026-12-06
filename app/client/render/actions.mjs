@@ -7,7 +7,7 @@
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { collect, violations } from './actions-check.mjs';
+import { collect, placed, termsGap, violations } from './actions-check.mjs';
 import { SCREENS } from './screens.mjs';
 import { reach, stub } from './stage.mjs';
 
@@ -25,8 +25,9 @@ async function drawn(browser, screen, [width, height], plant) {
     await page.screenshot({ path: `${process.env.SHOTS}/${screen.name.replace(/[^a-z0-9]+/gi, '-')}-${width}.png` });
   }
   const got = await page.evaluate(collect);
+  const gap = screen.terms === true ? placed(await page.evaluate(termsGap)) : null;
   await page.close();
-  return violations(got, ACTIONS, labelOf);
+  return [...violations(got, ACTIONS, labelOf), ...(gap === null ? [] : [gap])];
 }
 
 /** Breakages put into a drawn screen, each of which the gate must report: [screen, change]. */
@@ -57,6 +58,11 @@ const PLANTS = {
     document.querySelector('[data-greyed]').removeAttribute('aria-label');
   }],
   'Menu greyed': ['introduce: the bar greyed at the opening', () => { document.querySelector('[data-action="menu"]').dataset.greyed = 'menu'; }],
+  'the terms card above its choices': ['terms decision', () => {
+    const card = document.querySelector('.terms-card');
+    card.parentElement.prepend(card);
+  }],
+  'the terms card a screen below its choices on the wall': ['terms asked from the wall', () => { document.querySelector('.terms-card').style.marginTop = '300px'; }],
   'a bar control drawn twice': ['resting, with a commission on the wall', () => {
     const calendar = document.querySelector('[data-action="open_calendar"]');
     calendar.after(calendar.cloneNode(true));

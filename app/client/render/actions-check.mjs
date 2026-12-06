@@ -77,3 +77,21 @@ export function violations(drawn, actions, labelOf) {
   }
   return out;
 }
+
+/** Where a price's card sits against the choices it is read from (runs in the page): the pixels from the lowest of the
+ * price choices to the card's top, or null when the screen draws no card. */
+export function termsGap() {
+  const card = document.querySelector('.terms-card');
+  if (card === null) return null;
+  const asks = [...card.parentElement.querySelectorAll('[data-action="ask_term"], [data-action="note_term"]')];
+  if (asks.length === 0) return 'no price choices beside the card';
+  return Math.round(card.getBoundingClientRect().top - Math.max(...asks.map((b) => b.getBoundingClientRect().bottom)));
+}
+
+/** The card sits directly under its choices, a few pixels below the last: never above, never a screen away. */
+export const NEAR = 24;
+export function placed(gap) {
+  if (gap === null) return 'no terms card drawn';
+  if (typeof gap === 'string') return gap;
+  return gap >= 0 && gap <= NEAR ? null : `the terms card's top is ${gap}px from its last choice, not 0 to ${NEAR}`;
+}
