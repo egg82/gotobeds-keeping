@@ -12,8 +12,8 @@ import { el } from './dom';
 import type { Counter } from './facts';
 import { hourOf, lightHour } from './room/hour';
 import { skyOf } from './room/season';
-import { drawView } from './window';
-import { BACKDROP, viewScale } from './window-sheet';
+import { drawView } from './window/window';
+import { BACKDROP, viewScale } from './window/window-sheet';
 import { laneFor } from '../front/geometry';
 import { drawLane } from '../front/lane';
 
