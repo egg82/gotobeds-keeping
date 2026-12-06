@@ -2,6 +2,8 @@
 
 Part of the story bible; the index is `docs/story.md`.
 
+The everyday village, its places, customs and each regular's whole life, is the village bible: [story/village/](../village/).
+
 ## Mardle and its people
 
 One street, a church, an inn called the Five Bells, and a landing stage on the water. People cut reed and peat, set eel traps and shoot duck in winter. Fog most mornings: from the shop door you can see two posts of the causeway into the marsh, three on a good day. The parish has voted down the county's plan to drain the fen three times, and that is all the politics there is.
