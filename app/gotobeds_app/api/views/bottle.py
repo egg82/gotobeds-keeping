@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 from ... import engine
 from ...services import BottleTable
-from ..day_views import DayView, day_view
+from ..day_views import DayView, day_at
 from .items import PersonView, person
 
 
@@ -109,7 +109,7 @@ def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkVie
     names = {r.id: r.name for r in world.content.rings}
     patrons = {v.id: v.villager for v in world.content.visits}
     def day(n: int | None) -> DayView | None:
-        return None if n is None else day_view(engine.day_facts(state, world, n))
+        return None if n is None else day_at(state, world, n)
     return [CallWorkView(visit=w.visit, calling=w.calling, villager=person(world.content, patrons[w.visit]), ring=w.ring,
                          name=names[w.ring], due=day(w.due), stays_until=day(w.stays_until), hours=w.hours, years=w.years,
                          workable=w.refused is None,

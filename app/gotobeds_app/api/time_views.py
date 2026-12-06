@@ -6,7 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
-from .day_views import DayView, day_view
+from .day_views import DayView, day_shown
 from .line_views import LineView, line_view
 from .views.days.passed import days_passed_line
 from .views.end_slot import EndSlotPreviewView, end_slot_view
@@ -46,10 +46,10 @@ def passing(before: engine.State, after: engine.State, command: engine.Command,
     else:
         return [], []
     line = days_passed_line(after, world, days) if own is None else line_view(world.content, own, before)
-    return [day_view(d) for d in days], [] if line is None else [line]
+    return [day_shown(before, world, d) for d in days], [] if line is None else [line]
 
 
 def waitables_view(state: engine.State, world: engine.World) -> WaitablesView:
     return WaitablesView(items=[WaitableView(id=w.id, name=w.name, kind=w.kind, refused=w.refused,
-                                             arrives=None if w.preview is None else day_view(w.preview.arrives))
+                                             arrives=None if w.preview is None else day_shown(state, world, w.preview.arrives))
                                 for w in engine.waitable(state, world)])

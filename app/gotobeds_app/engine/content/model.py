@@ -225,6 +225,8 @@ class Ring:
     name: str
     villager: str
     """The patron whose keeping it is. Who asked for it outright, once that happens in play, is `State.asked`."""
+    kept: str | None
+    """The villager the ring keeps, whose face it shows; None for a ring that keeps someone with no portrait, or a thing."""
     threading: str | None
     due: tuple[int, int] | None
     holders: tuple[str, ...]

@@ -33,6 +33,7 @@
    "month": 2,
    "day_of_month": 12,
    "weekday": "thursday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [
     "Cobb"
@@ -59,6 +60,7 @@
    "month": 2,
    "day_of_month": 19,
    "weekday": "thursday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [
     "Cobb"

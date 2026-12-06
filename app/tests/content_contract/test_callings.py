@@ -15,7 +15,7 @@ from gotobeds_app.minigames import bottle
 from tests.content_contract.build import GONE, calendar, content, data, put, write
 from tests.minigames.bottle.sample import first_data, lettice_data
 
-RING = {"id": "r", "name": "R", "villager": "ann", "calling_back": True, "holders": ["ann"], "source": "draft"}
+RING = {"id": "r", "name": "R", "villager": "ann", "kept": None, "calling_back": True, "holders": ["ann"], "source": "draft"}
 SUNDEW = {"id": "sundew", "name": "Sundew", "from": [{"kind": "forage", "villager": "ann"}], "source": "draft"}
 
 

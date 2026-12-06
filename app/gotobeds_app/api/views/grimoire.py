@@ -9,7 +9,7 @@ from pydantic import BaseModel
 
 from ... import engine
 from ..counter_views import PageView
-from ..day_views import DayView, day_view
+from ..day_views import DayView, day_at
 from .blank_list import BlankListView, blank_list_view
 from .case_record import CaseRecordView, Named, case_record
 from .items import IngredientView, PersonView, person
@@ -102,7 +102,7 @@ def _entries(state: engine.State, world: engine.World, about: tuple[str, str], n
     closer = {e.closes: e.id for e in shown if e.closes is not None}
     return [EntryView(id=e.id, hand="mine" if e.hand == "mine" else "ebba",
                       kind="fact" if e.kind == "fact" else "guess" if e.kind == "guess" else "gap", text=e.text,
-                      written=day_view(engine.day_facts(state, world, days[e.id])) if e.id in days else None,
+                      written=day_at(state, world, days[e.id]) if e.id in days else None,
                       who=_who(world, e.learned), closed_by=closer.get(e.id),
                       record=case_record(state, world, named, e)) for e in shown]
 
@@ -111,7 +111,7 @@ def _ingredient(state: engine.State, world: engine.World, x: engine.Ingredient, 
     names = {t.id: t.name for t in world.content.grimoire.tags}
     known = engine.tags_known(state, world, x)
     used = dict(state.used)
-    learned = day_view(engine.day_facts(state, world, used[x.id])) if known and x.id in used and not \
+    learned = day_at(state, world, used[x.id]) if known and x.id in used and not \
         any(s.kind == "herb_bed" for s in x.supplies) else None
     return IngredientPageView(
         ingredient=IngredientView(id=x.id, name=x.name, icon=x.icon),

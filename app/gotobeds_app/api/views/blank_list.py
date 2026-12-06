@@ -5,7 +5,7 @@ was written. The server decides every name (`engine.list_names`); the page only 
 from pydantic import BaseModel
 
 from ... import engine
-from ..day_views import DayView, day_view
+from ..day_views import DayView, day_at
 
 
 class ListLineView(BaseModel):
@@ -30,10 +30,10 @@ def blank_list_view(state: engine.State, world: engine.World, notes_shown: bool)
     if not names and not notes_shown:
         return None
     text = {e.id: e.text for e in world.content.grimoire.entries}
-    lines = [ListLineView(name=text[n.entry], written=day_view(engine.day_facts(state, world, n.day)), yours=False) for n in names]
+    lines = [ListLineView(name=text[n.entry], written=day_at(state, world, n.day), yours=False) for n in names]
     blanks = engine.list_lines(world) - 1 - len(lines)
     lines += [ListLineView(name=None, written=None, yours=False) for _ in range(blanks)]
     day = engine.yours_written(state, world)
     yours = ListLineView(name=None, written=None, yours=True) if day is None else \
-        ListLineView(name=state.name, written=day_view(engine.day_facts(state, world, day)), yours=True)
+        ListLineView(name=state.name, written=day_at(state, world, day), yours=True)
     return BlankListView(lines=[*lines, yours], pinned=bool(names))
