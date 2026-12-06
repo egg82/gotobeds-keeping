@@ -278,6 +278,49 @@ owner loosens a check. The design doc's "two bottle layers" are the First's laye
   called-back thing is kept, and every keeping is a ring.
 - **Rejected:** sundew acting on the call beneath it, as every other layer does. The ruling has it beneath the call.
 
+## Every working has an everyday form at the counter
+
+Every working has an everyday folk form, done at the counter for an ordinary customer. Vessel, room and cost tell the two
+forms apart: the folk form never asks, never uses the fen and never confirms an effect. The bottle comes first, as one
+slice; the knot, the untying and the herb-burning forms follow once it has been measured and cold-tested (design
+session ruling on #594, approved by the owner on the condition that it is done well).
+
+An everyday bottle is a witch bottle case marked `everyday` in `app/gotobeds_app/content/data/callings.json`, played through the same rules and
+solver, with no new system. It is a pick of an ask visit whose reply `bottles` the case; that pick is sealed at the
+counter by the `bottle` command, never chosen (`app/gotobeds_app/engine/counter/bottle.py`). It is served as an ordinary
+customer's remedy is, on the spot, in the morning or afternoon, for the flat serve hour (`SERVE_HOURS`). It costs no
+years and no night, hangs no ring, opens no commission, records no asker and so ties nobody. The visit concludes on the
+reply as a serve does. Letting the visitor go is a plain `next`: an ask that only makes up a bottle is a customer's
+errand, not an offer, so it has no decline and needs no echo (`Visit.is_offer`).
+
+The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
+sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the
+back room's planks. The everyday surface reads what the bottle catches, in folk words ("Catch the damp at Mrs Cobb's
+door and nothing else, gentle"), never what it calls or who comes, and its price is the hour. Item rules say "folk say".
+Each result line leaves the effect open, and no customer line uses "call", "the water", "the marsh" or "keep" in the
+calling-back sense: that is checked in review, by a word list a writer reads, never by a gate on prose.
+
+The content check holds the data: an everyday case has no `reach` item and no subject in the fen, no `ring`, is made up
+only by a reply's `bottles` on an ask visit, never owed by a reply's `calls`, and records its reply's key
+(`app/gotobeds_app/content/callings/checks.py`). The sundew and the fen's waters stay with the calling back, so Wat's
+First on day 150 still brings in the fen as its new idea: its guide now calls it the first bottle for the water and
+names the two things that differ, the waterline and the price.
+
+Six bottles ship, in teaching order, each a regular in their own voice: Wilf's for his mother's step (the guided First,
+day 10), Hob's dairy step (the bent pins, taught in two guided steps, day 30), Tom's new door (the shaving that narrows
+it, taught the same way, day 46), Josiah's stable step (a chestnut that catches the horse is the trap, day 89), Mrs
+Cobb's doorstep (day 176) and Ivy's hen-house (day 215), the last two combining what came before. All are afternoon
+beats on days already played, placed where the customer draw keeps its count. None waits on another: a missed First
+costs nothing, and each later case teaches its own new idea.
+
+- **Rejected:** reusing `call_back` at the counter. Every reader of it (the night listing, the price rules, the
+  simulator's harmful and back-room work) treats it as night work, so an everyday bottle is its own command.
+- **Rejected:** owing the bottle on the ledger and handing it over through set-aside. Nothing is promised and nobody is
+  tied, so nothing waits: the customer stands at the counter while it is made, as an ordinary customer does.
+- **Rejected:** keying later bottles on the First made, as Moss keys on Wat's. A calling back's First pays years and
+  must be learned before the fen; a missed everyday First would have cut the whole slice for nothing.
+- **Rejected:** Lettice's bottle for the Bells' kitchen girl: her arc is crowded, as the review allowed.
+
 ## A forgetting is a bundle burnt, paid a memory per herb
 
 A forgetting is fire spreading through a bound bundle at the hearth (design doc, the minigames paragraph; the mock-up's

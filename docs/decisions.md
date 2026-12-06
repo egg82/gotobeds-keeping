@@ -116,6 +116,8 @@ whose heading is not in that file.
   next morning's counter, foreseen in its preview.
 - [A calling back is a sealed bottle](decisions/workings.md): the calling-back minigame: layers in a witch bottle, each
   acting on the one beneath.
+- [Every working has an everyday form at the counter](decisions/workings.md): an everyday bottle is a case marked
+  `everyday`, made up at the counter for the serve hour in a brown crock, with no ring, years, night or fen.
 - [A forgetting is a bundle burnt, paid a memory per herb](decisions/workings.md): the forgetting minigame: fire through
   a bound bundle, each burnt herb a memory gone.
 

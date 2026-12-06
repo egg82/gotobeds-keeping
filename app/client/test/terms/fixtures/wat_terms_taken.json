@@ -15,42 +15,37 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "wilf_stomach_chill",
+   "beat": "amos_ache_rheumatism",
    "kind": "diagnosis",
    "who": [
     {
-     "id": "wilf",
-     "name": "Wilf Saberton",
-     "portrait": "wilf"
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
     }
    ],
    "lines": [
     {
-     "id": "wilf_stomach_chill_ask",
+     "id": "amos_arrives",
      "speaker": {
-      "kind": "villager",
-      "id": "wilf",
-      "name": "Wilf Saberton"
+      "kind": "shop",
+      "id": null,
+      "name": null
      },
-     "mood": "worried",
+     "mood": "neutral",
      "spans": [
       {
-       "text": "My belly's bad. Mum says it's from eating too fast and I'm to have ",
+       "text": "Amos Rook ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "peppermint water",
-       "points_at": [
-        {
-         "kind": "condition",
-         "id": "indigestion"
-        }
-       ],
-       "cue": null
+       "text": "comes over from the church across the street",
+       "points_at": [],
+       "cue": "door"
       },
       {
-       "text": ".",
+       "text": " with chalk dust on his fingers.",
        "points_at": [],
        "cue": null
       }
@@ -60,20 +55,73 @@
      "light": null
     },
     {
-     "id": "wilf_stomach_chill_signs",
+     "id": "amos_greets",
      "speaker": {
       "kind": "villager",
-      "id": "wilf",
-      "name": "Wilf Saberton"
+      "id": "amos",
+      "name": "Amos Rook"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "It hurts the same whether I've eaten or not",
+       "text": "I'll be quick. The water mark can wait till Saturday, but the bell rope's fraying, and nobody else will climb the tower to see to it.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "amos_ache_rheumatism_ask",
+     "speaker": {
+      "kind": "villager",
+      "id": "amos",
+      "name": "Amos Rook"
+     },
+     "mood": "worried",
+     "spans": [
+      {
+       "text": "I believe I've ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "sprained my knee",
+       "points_at": [
+        {
+         "kind": "condition",
+         "id": "sprain"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": " on the tower stair. A cold compress would set it right, if you'd make one up.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "amos_ache_rheumatism_signs",
+     "speaker": {
+      "kind": "villager",
+      "id": "amos",
+      "name": "Amos Rook"
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "It has swollen round the joint",
        "points_at": [
         {
          "kind": "feature",
-         "id": "after_food"
+         "id": "swollen"
         }
        ],
        "cue": null
@@ -84,11 +132,11 @@
        "cue": null
       },
       {
-       "text": "Josiah gave me a lift on his cart, and he said I was giving off heat like a bread oven",
+       "text": "Through a dry week I hardly know it's there, but when the rain sets in I limp the length of the churchyard",
        "points_at": [
         {
          "kind": "feature",
-         "id": "feverish"
+         "id": "damp"
         }
        ],
        "cue": null
@@ -104,16 +152,16 @@
      "light": null
     },
     {
-     "id": "wilf_stomach_chill_news",
+     "id": "amos_ache_rheumatism_news",
      "speaker": {
       "kind": "villager",
-      "id": "wilf",
-      "name": "Wilf Saberton"
+      "id": "amos",
+      "name": "Amos Rook"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "Somebody let the geese out at the inn, and they went right up the street. I caught three of them.",
+       "text": "The churchwardens want the churchyard path relaid. I've told them I've only the one pair of hands.",
        "points_at": [],
        "cue": null
       }
@@ -123,7 +171,7 @@
      "light": null
     }
    ],
-   "case": "stomach_chill",
+   "case": "ache_rheumatism",
    "guided": false,
    "trade": null,
    "picks": null,

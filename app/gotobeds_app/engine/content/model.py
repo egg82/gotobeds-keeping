@@ -92,6 +92,9 @@ class Reply:
     """The calling case this outcome owes a calling back of, sealed at night (`back_room/call.py`), or None."""
     forgets: str | None = None
     """The forgetting case this outcome owes, burnt at the hearth at night (`back_room/forgetting.py`), or None."""
+    bottles: str | None = None
+    """The everyday bottle this ask pick makes up at the counter there and then (`counter/bottle.py`), a calling case
+    marked `everyday`, or None. It owes nothing and is no night's work: the pick is sealed, never chosen."""
     stays_until: int | None = None
     """The last day a lapsed commission for this reply's `calls` can still be called back, from the night listing, as
     the guided First (`back_room/call.py`); None: a lapse ends it. Set only beside `calls`."""
@@ -203,8 +206,10 @@ class Visit:
 
     @property
     def is_offer(self) -> bool:
-        """It offers work the player may turn down: a diagnosis visit with a due day, or an ask visit."""
-        return self.kind == "ask" or (self.kind == "diagnosis" and self.due_in_days is not None)
+        """It offers work the player may turn down: a diagnosis visit with a due day, or an ask visit whose picks owe work.
+        An ask that only makes up an everyday bottle is a customer's errand, let go as an ordinary customer is."""
+        return ((self.kind == "ask" and any(r.owes_work for r in self.on_outcome.values()))
+                or (self.kind == "diagnosis" and self.due_in_days is not None))
 
     @property
     def lines(self) -> tuple[str, ...]:

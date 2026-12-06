@@ -157,7 +157,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      but has no `trade` supply naming the visit's villager. For an ask visit: `missing_outcome` at
      `visits[i].on_outcome`, detail `(outcome id,)`, for each pick's `outcome` with no entry (in pick order);
      `unknown_outcome` at `visits[i].on_outcome.<k>` for an entry no pick names; `ask_without_work` at
-     `visits[i].on_outcome.<k>.works` for an entry promising neither a keeping nor a releasing. Then, per `on_outcome` entry in data order:
+     `visits[i].on_outcome.<k>.works` for an entry that owes no night work and makes up no everyday bottle. Then, per `on_outcome` entry in data order:
      `owes_without_due` at `visits[i].on_outcome.<k>.hands_over` or `.works` when it names that but the visit has no
      `due_in_days` (an owed visit needs a due day); `promised_without_hands_over` at `visits[i].on_outcome.<k>.promised`
      when it names `promised` but neither `hands_over` nor `works` (the line could never be said);

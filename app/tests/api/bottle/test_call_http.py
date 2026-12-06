@@ -40,7 +40,8 @@ def test_the_listing_is_the_seal_preview_with_its_years(make_client: Maker) -> N
 def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
     save = _fixture(make_client)
     table = save.client.get("/api/callings/lettice").json()
-    assert set(table) == {"id", "items", "subjects", "comes", "gentle", "layers", "guide", "done"}
+    assert set(table) == {"id", "items", "subjects", "comes", "gentle", "layers", "guide", "done", "everyday"}
+    assert table["everyday"] is False
     assert [i["id"] for i in table["items"]] == ["water", "braid", "mirror", "honey", "salt", "sundew"]
     assert table["items"][5]["ingredient"] == "sundew" and table["subjects"][1]["fen"] is True
     assert (table["comes"], table["gentle"], table["layers"]) == (["jory"], True, 5)

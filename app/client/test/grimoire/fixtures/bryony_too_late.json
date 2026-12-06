@@ -1137,6 +1137,23 @@
   },
   {
    "villager": {
+    "id": "tom",
+    "name": "Tom Reeder",
+    "portrait": "tom"
+   },
+   "book": {
+    "villager": {
+     "id": "tom",
+     "name": "Tom Reeder",
+     "portrait": "tom"
+    },
+    "trades": "He buys and sells nothing here. He cuts reed in the beds for his living.",
+    "ebba": []
+   },
+   "entries": []
+  },
+  {
+   "villager": {
     "id": "wat",
     "name": "Wat Fenner",
     "portrait": "wat"

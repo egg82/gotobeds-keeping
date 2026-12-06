@@ -13,7 +13,7 @@ export function artUrl(kind: Kind, id: string): string {
 export const SIZE: Record<string, readonly [number, number]> = {
   'faces/bryony': [46, 48], 'faces/coldhythe': [48, 48], 'faces/kit': [48, 48], 'faces/lettice': [43, 48],
   'faces/nan': [48, 48], 'faces/josiah': [45, 48], 'faces/wilf': [48, 48], 'rings/tight': [56, 72], 'rings/slack': [56, 72], 'rings/disc': [24, 24], 'rings/socket': [22, 22],
-  'rings/socket_empty': [22, 22], 'rings/socket_live': [22, 22], 'props/door': [16, 28], 'props/cord_icon': [14, 16], 'props/cord_knots': [16, 26], 'props/window_frame': [14, 14],
+  'rings/socket_empty': [22, 22], 'rings/socket_live': [22, 22], 'props/door': [16, 28], 'props/crock': [14, 21], 'props/cord_icon': [14, 16], 'props/cord_knots': [16, 26], 'props/window_frame': [14, 14],
   'scenery/post': [4, 12], 'scenery/figure': [17, 30], 'scenery/reeds': [24, 31], 'scenery/fen_tuft_a': [9, 14],
   'scenery/fen_tuft_b': [16, 16], 'scenery/fen_tree': [14, 27], 'scenery/fen_stump_a': [14, 14],
   'scenery/fen_stump_b': [16, 13], 'scenery/fen_rock_a': [14, 9], 'scenery/fen_rock_b': [9, 7],

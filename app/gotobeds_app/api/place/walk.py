@@ -14,8 +14,9 @@ from ..play_views import StateView, state_view
 from .screens import Worked
 from .views import PlaceView
 
-COMMITS = {"diagnosis": "serve", "threading": "thread", "unthreading": "unthread", "bottle": "call_back", "forgetting": "burn"}
-"""The command each surface commits with."""
+COMMITS = {"diagnosis": ("serve",), "threading": ("thread",), "unthreading": ("unthread",), "bottle": ("call_back", "bottle"),
+           "forgetting": ("burn",)}
+"""The commands each surface commits with: a bottle's is `bottle` over the counter, `call_back` over the back room."""
 
 
 class WalkView(BaseModel):
@@ -48,7 +49,7 @@ def kept_place(svc: Services, account: int, save_id: int, view: PlaceView) -> Ke
 
 def _walk(svc: Services, stored: Stored, view: PlaceView, top: Worked) -> WalkView | None:
     last = stored.tail[-1] if stored.tail else None
-    if (last is None or stored.info.commands != view.after or last.kind != COMMITS[str(top.model_dump()["screen"])]
+    if (last is None or stored.info.commands != view.after or last.kind not in COMMITS[str(top.model_dump()["screen"])]
             or last.payload.get("visit") != top.visit):
         return None
     before = engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail[:-1]], svc.world)

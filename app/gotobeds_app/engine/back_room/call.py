@@ -106,7 +106,7 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
 
 
 def _listed(state: State, world: World, o: Open, calling: str, due: int | None, stays: int | None = None) -> CallWork:
-    return CallWork(o.visit, calling, world.callings[calling].ring, due, stays, NIGHT_WORK_HOURS, keeping_price(state),
+    return CallWork(o.visit, calling, world.callings[calling].ring or "", due, stays, NIGHT_WORK_HOURS, keeping_price(state),
                     _refusal(state, world, o.visit))
 
 
@@ -136,7 +136,7 @@ def call_back(state: State, world: World, command: CallBack) -> State:
     case = world.callings[calling]
     done = case.seal(command.layers)
     after = take(after, tuple((i, 1) for i in done.uses))
-    after = _hang(pay_calling_back(after), world, case.ring, calling)
+    after = _hang(pay_calling_back(after), world, case.ring or "", calling)
     visit = visit_of(world, entry.visit)
     if entry in state.ledger:
         if visit is not None and entry.outcome is not None:

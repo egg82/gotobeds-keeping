@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 40,
-  "commands": 213,
+  "commands": 215,
   "day": 240,
   "month": 9,
   "day_of_month": 29,
@@ -453,11 +453,11 @@
  "said": [],
  "place": {
   "screens": [],
-  "after": 213,
+  "after": 215,
   "said": [
    {
     "line": {
-     "id": "abner_years_again_goes_left",
+     "id": "ivy_bottle_goes_left",
      "speaker": {
       "kind": "shop",
       "id": null,
@@ -466,12 +466,12 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "\"I won't ask you again. I'm sorry I did.\" ",
+       "text": "\"I'll come back when you're less busy,\" Ivy says, and ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "Abner is out of the door before you can say otherwise",
+       "text": "slips out",
        "points_at": [],
        "cue": "door"
       },
@@ -487,9 +487,9 @@
     },
     "people": [
      {
-      "id": "abner",
-      "name": "Abner Thew",
-      "portrait": "abner"
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
      }
     ]
    }

@@ -1,11 +1,11 @@
 // The bottle surface, drawn whole from the hand: the calling's name and the goal, the bottle as pencilled with the items
 // beside it, the guide or the rules, the live reading of who would come, and at the foot what sealing costs (the night
-// and the years) beside the control that does it. The mock-up's "A layered witch bottle".
+// and the years, or an everyday bottle's hour) beside the control that does it. The mock-up's "A layered witch bottle".
 import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
 import { el } from '../../counter/dom';
 import { figureEl, priceEl } from '../../counter/figure';
-import { commitControl, leaveButton, workingRegion } from '../../actions/working';
+import { commitControl, leaveButton, workingRegion, type Room } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
 import { comesOf, goalOf, statusOf } from '../words';
@@ -26,8 +26,8 @@ function rulesBox(doc: Document, ui: Ui): HTMLElement {
   return traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules)));
 }
 
-function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () => void): HTMLElement {
-  if (walking) return doneBox(doc, ui.table.done, done);
+function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () => void, room: Room): HTMLElement {
+  if (walking) return doneBox(doc, ui.table.done, done, room);
   const step = ui.hand.step;
   if (!ui.hand.guided || step === null) return rulesBox(doc, ui);
   const steps = ui.table.guide;
@@ -39,25 +39,27 @@ function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () =
 }
 
 function readingBox(doc: Document, ui: Ui): HTMLElement {
-  const now = el(doc, 'p', 'th-reading', ui.hand.plan.length === 0 ? 'The bottle is empty.' : `Now: ${comesOf(ui.table, ui.hand.reading)}`);
+  const now = el(doc, 'p', 'th-reading', ui.hand.plan.length === 0 ? (ui.table.everyday ? 'The crock is empty.' : 'The bottle is empty.') : `Now: ${comesOf(ui.table, ui.hand.reading)}`);
   now.setAttribute('aria-live', 'polite');
-  return el(doc, 'div', 'bt-read', now, el(doc, 'p', 'bt-status', statusOf(ui.hand.reading)));
+  return el(doc, 'div', 'bt-read', now, el(doc, 'p', 'bt-status', statusOf(ui.table, ui.hand.reading)));
 }
 
-function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
+function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, room: Room): HTMLElement {
   if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !leave.firstRuns && !ui.hand.locked;
-  const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
+  const back = leaveButton(doc, room, leaving ? () => leave.back() : null);
   const undo = control(doc, ui, { kind: 'undo' }, 'undo', 'again', 'Take out the top layer');
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
   const seal = commitControl('seal', (label) => control(doc, ui, { kind: 'seal' }, 'seal', 'commit', label));
   return workingRegion(el(doc, 'div', 'th-foot', back, ...(leave.firstRuns ? [] : [undo, again]), priceEl(doc, work.price), seal));
 }
 
-export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
+/** The surface over `room`: the back room's planks for a calling back, the front counter by day for an everyday bottle. */
+export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, room: Room): HTMLElement {
   const sub = [work.who, work.due].filter((s) => s !== '').join(' · ');
   const head = el(doc, 'div', 'th-head', el(doc, 'b', 'title', work.title), el(doc, 'span', 'sub', sub));
   const left = el(doc, 'div', 'th-left bt-left', el(doc, 'p', 'th-goal', goalOf(ui.table)), drawBottle(doc, ui), drawTray(doc, ui));
-  const side = el(doc, 'div', 'th-side', guideBox(doc, ui, work, walking, () => leave.done()), readingBox(doc, ui));
-  return decision(el(doc, 'div', 'th bt planks', head, el(doc, 'div', 'th-main', left, side), foot(doc, ui, work, walking, leave)));
+  const side = el(doc, 'div', 'th-side', guideBox(doc, ui, work, walking, () => leave.done(), room), readingBox(doc, ui));
+  const backdrop = ui.table.everyday ? 'counter-day' : 'planks';
+  return decision(el(doc, 'div', `th bt ${backdrop}`, head, el(doc, 'div', 'th-main', left, side), foot(doc, ui, work, walking, leave, room)));
 }
