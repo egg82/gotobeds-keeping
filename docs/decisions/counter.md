@@ -141,7 +141,10 @@ played morning brings ordinary customers after its story beats, each with a smal
 
 The front room's arranging shelves are free time with an order to discover and no way to fail. Each jar's label
 carries a piece of Ebba's pencil line, drawn across the shelf so the jars go back in her order; the pieces meet only
-between jars whose places follow on, so the line itself is the live reading, and nothing is said in text. Moving a jar
+between jars whose places follow on, so the line itself is the live reading, and nothing is said in text. The stroke is
+heavy graphite, the same on every label; each pair that meets gets a small pencil tick at the join, so a right match
+confirms itself, and a row whose line runs unbroken draws it darker still. The shelf's teaching line points at the line
+("Ebba ran a pencil line along the labels when she put them up"). Moving a jar
 spends no time and changes nothing, so it is page state and sends no command. The order is authored on the shelf
 (`app/gotobeds_app/content/data/front/shelves.json`), never drawn by chance.
 
