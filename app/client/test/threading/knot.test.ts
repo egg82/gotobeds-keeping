@@ -61,7 +61,8 @@ const svg = (layer: FakeElement, cls: string): boolean => layer.all().some((e) =
     assert.ok(Math.hypot(head[0] - tail[0], head[1] - tail[1]) > WIDTH / 2, `${n} places: the two loose ends hang apart, the thread does not close`);
     for (let i = 0; i <= n; i++) {
       const [a, c, b] = [pts[i * 2]!, pts[i * 2 + 1]!, pts[i * 2 + 2]!];
-      assert.ok(c[1] > (a[1] + b[1]) / 2, `${n} places: stretch ${i} hangs below its chord`);
+      const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      assert.ok(c[1] - (a[1] + b[1]) / 2 >= 0.1 * len, `${n} places: stretch ${i} dips well below its chord, as a hanging thread sags between knots`);
     }
     for (const [x, y] of places) assert.ok(x > 0 && x < WIDTH && y > 0 && y < HEIGHT, `${n} places: every place is inside the box`);
   }

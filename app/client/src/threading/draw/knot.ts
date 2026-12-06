@@ -35,12 +35,12 @@ function jitter(id: string, i: number): number {
 /** The point of place `i` of `n` on the thread of case `id`: evenly spaced left to right, each a little off the line by an
  * amount fixed per case and place, so the thread reads as slack and not ruled. */
 export function pointOf(i: number, n: number, id: string): [number, number] {
-  return [MARGIN + ((WIDTH - 2 * MARGIN) * i) / (n - 1), LINE + (jitter(id, i) - 0.5) * 9];
+  return [MARGIN + ((WIDTH - 2 * MARGIN) * i) / (n - 1), LINE + (jitter(id, i) - 0.5) * 4];
 }
 
 /** The thread through the `n` places of case `id`, with a loose end trailing down past each end place: each stretch
  * between places hangs below its chord, by a share of its length fixed per case and stretch (varied so no two are quite
- * alike). */
+ * alike), and the places sit only a little off the line, so the thread reads as sagging between its knots. */
 export function threadPath(n: number, id: string): string {
   const spots = Array.from({ length: n }, (_, i) => pointOf(i, n, id));
   const first = spots[0] ?? [MARGIN, LINE];
@@ -51,7 +51,7 @@ export function threadPath(n: number, id: string): string {
   points.slice(0, -1).forEach(([x, y], i) => {
     const [nx, ny] = points[i + 1] ?? start;
     const len = Math.hypot(nx - x, ny - y);
-    const sag = len * (0.06 + 0.07 * jitter(id, n + i));
+    const sag = len * (0.15 + 0.08 * jitter(id, n + i));
     d += ` Q${((x + nx) / 2).toFixed(1)} ${((y + ny) / 2 + sag).toFixed(1)} ${nx.toFixed(1)} ${ny.toFixed(1)}`;
   });
   return d;
