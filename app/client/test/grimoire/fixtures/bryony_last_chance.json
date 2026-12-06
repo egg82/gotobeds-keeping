@@ -322,7 +322,7 @@
     },
     "trades": "He brings a pear every autumn, because Ebba liked them.",
     "ebba": [
-     "Amos, for his shoulder after a cold Sunday in the bell tower. Rub it in warm."
+     "Amos, for his shoulder after a cold Saturday winding the church clock. Rub it in warm."
     ]
    },
    "entries": [
@@ -330,7 +330,7 @@
      "id": "amos_sexton",
      "hand": "mine",
      "kind": "fact",
-     "text": "He is the sexton. He rings the church bell, and every Saturday he chalks the water mark on the church door.",
+     "text": "He is the sexton. Every Saturday he chalks the water mark on the church door, then climbs the tower to wind the church clock.",
      "written": {
       "day": 1,
       "month": 2,
