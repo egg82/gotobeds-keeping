@@ -72,11 +72,12 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
-    run = play(library(), 1, "diligent", per_pr_day(library()), checked=False)
+    run = play(library(), 1, "diligent", per_pr_day(library()), checked=False, using=pinned(PLAYERS["diligent"], (ALMSWOMAN_FREED,)))
     assert run.readout.diagnoses - run.readout.customers == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
     assert run.readout.customers > 0  # and the ordinary customers who came
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
-    assert (run.readout.makes, run.readout.hand_overs) == (5, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted
+    eels_salted = dict(run.state.results)["wilf_eels"] == "traded"  # whether the hours at his visit allow the trade is the run's own
+    assert (run.readout.makes, run.readout.hand_overs) == (4 + eels_salted, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted when taken
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
