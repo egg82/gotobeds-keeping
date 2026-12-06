@@ -8,6 +8,7 @@ from typing import Any, TypeGuard, Union, get_args, get_origin, get_type_hints
 
 from .day import Slot
 from .endings.reached import Reached
+from .counter.warm import Warm
 
 
 @dataclass(frozen=True)
@@ -67,18 +68,6 @@ class Coming:
     day: int
     sourcing: str
     arrived: bool = False
-
-
-@dataclass(frozen=True)
-class Warm:
-    """What a heavy beat is still owed in warm lines (`counter/warm.py`, the only writer). `settled`: how many of
-    `State.results` were settled, so the heavy beats after it are owed a line. `first` and `later`: the days the debt may be
-    paid on, the day it was first seen at a closing and the first later day one came (0: not yet). `rest`: the last closing
-    was a warm line, so the next is not."""
-    settled: int = 0
-    first: int = 0
-    later: int = 0
-    rest: bool = False
 
 
 @dataclass(frozen=True)

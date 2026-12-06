@@ -249,7 +249,8 @@ from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refus
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
-from .state import Coming, Hung, Open, State, Warm, state_from_wire, state_to_wire
+from .state import Coming, Hung, Open, State, state_from_wire, state_to_wire
+from .counter.warm import Warm
 from .stored.upgrades import FORMAT, Unreadable, state_from_stored
 from .counter.order import counter, slot_beats
 from .counter.news import request_lines
