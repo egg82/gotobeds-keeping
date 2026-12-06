@@ -1,6 +1,7 @@
 // The ring on the brewing table: the cut set's grey cord, an amber stretch over it between every two charms acting on
 // each other, and a socket at each place with the charm's icon and what it does now. Places sit on the cord's circle,
 // the first at the top and the rest clockwise, as tools/assets/specs/rings.py draws the cord and its stretches.
+import type { ThreadingView } from '../../api';
 import { artUrl, sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
 import type { Hand } from '../guide';
@@ -9,7 +10,12 @@ import { captionOf } from '../words';
 import { control, type Ui } from './control';
 
 /** specs/rings.py's RADIUS over its CORD, as a share of the cord sprite's width. */
-const RADIUS_SHARE = 54 / 150;
+export const RADIUS_SHARE = 54 / 150;
+
+type CharmView = ThreadingView['charms'][number];
+
+/** How a variant draws the place `at`: its empty mark, or `charm` tied there. */
+export type Socket = (doc: Document, ui: Ui, at: number, charm: CharmView | undefined) => HTMLElement;
 
 function art(doc: Document, id: string): HTMLImageElement {
   const img = doc.createElement('img');
@@ -36,11 +42,17 @@ function socketArt(hand: Hand, ui: Ui, at: number): string {
   return ui.target({ kind: 'place', at }) ? 'socket_live' : 'socket_empty';
 }
 
-function place(doc: Document, ui: Ui, at: number): HTMLElement {
+function keepingSocket(doc: Document, ui: Ui, at: number, charm: CharmView | undefined): HTMLElement {
+  const socket = el(doc, 'span', 'socket', sprite(doc, 'rings', socketArt(ui.hand, ui, at), 'sk', 'var(--iu)'));
+  if (charm !== undefined) socket.append(sprite(doc, 'icons', charm.id, 'charm-icon', 'var(--iu)'));
+  return socket;
+}
+
+/** A place on the cord: its control round `socket` (the variant's own drawing of the empty place or the charm), and its caption. */
+export function place(doc: Document, ui: Ui, at: number, socketOf: Socket = keepingSocket): HTMLElement {
   const { hand, table } = ui;
   const charm = table.charms.find((c) => c.id === hand.ring[at]);
-  const socket = el(doc, 'span', 'socket', sprite(doc, 'rings', socketArt(hand, ui, at), 'sk', 'var(--iu)'));
-  if (charm !== undefined) socket.append(sprite(doc, 'icons', charm.id, 'charm-icon', 'var(--iu)'));
+  const socket = socketOf(doc, ui, at, charm);
   const action = charm === undefined ? { kind: 'place' as const, at } : { kind: 'lift' as const, at };
   const label = charm === undefined ? `Place ${at + 1}, empty` : `Place ${at + 1}: ${charm.name}`;
   const button = control(doc, ui, action, `place-${at}`, 'place', socket);
