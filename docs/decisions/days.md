@@ -100,7 +100,8 @@ was committed, never guessed once play has measured it (owner, on #308).
 
 A played day marked `quiet` carries its own beats and its ordinary customers and nothing that rides along: no riding scene
 of any kind. The Assessor never rides onto it either: each of his stages is told on its own Thursday afternoon
-(`docs/decisions/marsh.md`, "A stage's day is played"), and no quiet day is a Thursday.
+(`docs/decisions/marsh.md`, "A stage's day is played"), and no quiet day is a Thursday (`check_quiet_thursday` in
+`app/gotobeds_app/content/placement/checks.py` fails one).
 
 ## The game is deterministic; chance decides flavour only
 
