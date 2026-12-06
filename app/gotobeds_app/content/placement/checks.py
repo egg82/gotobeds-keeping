@@ -4,7 +4,7 @@ ordinary customers' pool (the reasons: `content/__init__.py`), and a played day'
 from collections import Counter
 from collections.abc import Iterator
 
-from ...engine import Content
+from ...engine import Calendar, Content
 from ..problem import Problem
 
 
@@ -38,3 +38,11 @@ def check_placement(content: Content) -> Iterator[Problem]:
             yield Problem(f"days.played[{i}]", "missing_skip_line")
         if not d.ends_arc and d.skip_line is not None:
             yield Problem(f"days.played[{i}].skip_line", "skip_line_without_ends_arc")
+
+
+def check_quiet_thursday(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    """No quiet day is a Thursday, the day the Assessor's stage is told (docs/decisions/days.md, "A quiet day is one
+    whose own scene wants the morning to itself")."""
+    for i, d in enumerate(content.days.played):
+        if d.quiet and calendar.facts(d.day).weekday == "thursday":
+            yield Problem(f"days.played[{i}].quiet", "quiet_on_thursday")
