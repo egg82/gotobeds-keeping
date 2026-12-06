@@ -154,6 +154,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   after the line that brings the villager in and before the ask (Wilf's knot visit on day 22 and Hob's on day 150, the played days that hold their windows' only customers): the
   engine writes it to `State.said` when the visit comes to the counter, so the villager says it no more as news and the
   sweep counts it said (`gotobeds_app/engine/counter/news.py`, `with_news_said`).
+- **Cobb's Thursdays are placed scenes, not customers** (#643). He accepts nothing from a shop he inspects, so he never
+  comes through the pool. Days 25, 46, 81 and 284 each place one scene of his, gated on his introduction having been
+  seen: the cup offered and declined, then one news line. The first three come in the afternoon, and day 284's at the end
+  of the morning. Day 81's has no further condition, so he calls on every
+  route; a stuck-mark line cannot be placed while the branch check steers no hold band. Day 284 has two, keyed on whether Gran was
+  kept. A scene costs the customer slot cap nothing, since neither the story-day cap nor the daylight cap counts scenes.
 - **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
   every played day from day 10 to Martinmas has a rumour in that window (`app/tests/supply_contract/test_rumour_spread.py`
   walks them). Each is about a day the calendar holds (a feast, a church day, a market, the chalk or a carter's run),
