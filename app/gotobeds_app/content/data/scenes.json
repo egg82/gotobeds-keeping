@@ -19,6 +19,7 @@
   {"id": "cobb_weighs", "cast": ["cobb"], "lines": ["cobb_weigh_form", "cobb_weigh_signed"], "source": "bible"},
   {"id": "cobb_notice", "cast": ["cobb"], "lines": ["cobb_notice_door", "cobb_notice_text"], "source": "bible"},
   {"id": "cobb_seals", "cast": ["cobb"], "lines": ["cobb_seal_wax", "cobb_seal_order"], "source": "bible"},
+  {"id": "cobb_introduced", "cast": ["cobb"], "lines": ["cobb_intro_trap", "cobb_intro_name", "cobb_intro_door", "cobb_intro_law", "cobb_intro_tea", "cobb_intro_bells"], "source": "design"},
   {"id": "wat_warns_cobb", "cast": ["wat"], "lines": ["wat_drops_voice", "wat_cobb_tomorrow"], "when": {"trust": "wat", "is": ["close"]}, "source": "bible"},
   {"id": "bryony_knows_gran_freed", "cast": ["bryony"], "lines": ["bryony_gran_on_the_stairs"], "when": {"beat": "nan_undo_gran", "is": ["gran_freed"]}, "source": "design"},
   {"id": "abner_sage_failed", "cast": ["abner"], "lines": ["abner_sage_nothing"], "when": {"beat": "abner_maud_yesterday", "is": ["abner_sage"]}, "source": "bible", "aftermath": "aftermath_sage"},
