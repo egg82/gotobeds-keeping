@@ -10,7 +10,7 @@ from .news.checks import check_speaker_news
 from .problem import Problem
 from .riding.checks import check_riding
 from .when_checks import conditions
-from .placement.checks import check_placement
+from .placement.checks import check_placement, check_quiet_thursday
 from .customers.checks import check_customers
 from .exits.checks import check_exits
 from .days_passed.checks import check_days_passed, fragments
@@ -295,6 +295,6 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
     Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals, the days-passed fragments); empty
     means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(content, cases), *check_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
+            *_recipes(content), *_cases(content, cases), *check_placement(content), *check_quiet_thursday(content, calendar), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
             *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content))
