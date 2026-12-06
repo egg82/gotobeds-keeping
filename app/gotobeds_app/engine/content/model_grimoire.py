@@ -86,6 +86,9 @@ class Entry:
     source: str
     finishes: bool = False
     """On a way's page: writing this entry finishes the way."""
+    counts_when_learned: bool = False
+    """On a way's page: the entry is no piece of it, neither a blank line nor in its count, until it is written (a piece
+    only one route can write must not hold the page short for good)."""
     went: tuple[tuple[str, str], ...] = ()
     """A case record's (outcome id, how it went) for each outcome its visit can conclude with, in data order; empty on
     any other entry. A case record's `text` is what was asked."""
