@@ -195,3 +195,5 @@ whose heading is not in that file.
   memories are shown as numbers with at most a short label.
 - [Paper has one elevation](decisions/presentation.md): every raised paper surface casts the same shadow, and nothing
   else casts one.
+- [Captions draw above the cord](decisions/presentation.md): on a ring's own screen each caption plate is opaque, above the
+  cord and its stretches.
