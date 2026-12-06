@@ -19,8 +19,9 @@ from gotobeds_app.sim.showings import Showings
 from gotobeds_app.sim.violation import Violation
 from tests.sim_contract.lib import day_one_world, library
 
-EARLY = 20
-"""A day into the thaw: the run reaches the first year's first two seasons without playing the whole year."""
+EARLY = 25
+"""Into the thaw: the run reaches the first year's first two seasons without playing the whole year, and past day 22,
+its first thaw slot to close on a vignette (day 15's closes on Bryony's first report of Ebba's post)."""
 
 
 def test_a_run_counts_each_slot_it_ends_on_a_vignette():
