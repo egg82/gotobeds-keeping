@@ -102,7 +102,7 @@ export function needsName(counter: Counter): boolean {
   return counter.commands === 0 && counter.you.name === null;
 }
 
-function capitalise(word: string): string {
+export function capitalise(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
@@ -195,7 +195,12 @@ export function costFigures(hours: number, refused: HoursRefusal | null, slot: S
   return left === null ? [takesFigure(hours)] : [takesFigure(hours), left];
 }
 
-/** A stood-down control's accessible name: what it is, what it takes and why the hours refuse it. */
-export function refusedName(label: string, hours: number, refused: HoursRefusal): string {
-  return `${label}: takes ${plural(hours, 'hour')}, ${refused === 'slot_closed' ? 'the slot is closed' : 'more than are left'}`;
+/** Why a make is refused for the hours or the stock, as the API's recipe `refused` says it. */
+export type MakeRefusal = HoursRefusal | 'not_in_stock';
+
+/** A stood-down control's accessible name: what it is, what it takes and why the hours refuse it, then what the stock
+ * lacks (`short`, "angelica and comfrey") when it lacks anything. */
+export function refusedName(label: string, hours: number, refused: MakeRefusal, short = ''): string {
+  const hoursWhy = refused === 'slot_closed' ? ', the slot is closed' : refused === 'not_enough_hours' ? ', more than are left' : '';
+  return `${label}: takes ${plural(hours, 'hour')}${hoursWhy}${short === '' ? '' : `, needs ${short}`}`;
 }
