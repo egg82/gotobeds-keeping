@@ -66,6 +66,14 @@ const PLANTS = {
   'the terms card a screen below its choices on the wall': ['terms asked from the wall', () => { document.querySelector('.terms-card').style.marginTop = '300px'; }],
   'the foot fade left on at the end of the scroll': ['terms asked from the wall', () => { document.head.append(Object.assign(document.createElement('style'), { textContent: '.counter-layer::after { opacity: 1 !important; }' })); }, true],
   'the foot fade never shown': ['terms asked from the wall', () => { document.head.append(Object.assign(document.createElement('style'), { textContent: '.counter-layer::after { opacity: 0 !important; }' })); }, true],
+  'End naming the wrong landing': ['resting, the slot done', () => {
+    const end = document.querySelector('[data-action="end_slot"]');
+    end.lastElementChild.textContent = 'End night \u00b7 to night';
+  }],
+  'End breaking its date at a plain space': ['ask decision', () => {
+    const end = document.querySelector('[data-action="end_slot"]');
+    end.lastElementChild.textContent = end.textContent.replaceAll('\u00a0', ' ');
+  }],
   'a bar control drawn twice': ['resting, with a commission on the wall', () => {
     const calendar = document.querySelector('[data-action="open_calendar"]');
     calendar.after(calendar.cloneNode(true));

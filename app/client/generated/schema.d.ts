@@ -1003,6 +1003,20 @@ export interface components {
             seconds: number;
         };
         /**
+         * EndLandsView
+         * @description Where `end_slot` would land, for the End control's label; the engine's own preview, so it is what the command does.
+         */
+        EndLandsView: {
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "morning" | "afternoon" | "night";
+            day: components["schemas"]["DayView"];
+            /** Past Next */
+            past_next: boolean;
+        };
+        /**
          * EndSlotPreviewView
          * @description What an `end_slot` command would do, exactly.
          */
@@ -2173,6 +2187,7 @@ export interface components {
             slot_done: boolean;
             closing: components["schemas"]["LineView"] | null;
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
+            end_lands: components["schemas"]["EndLandsView"];
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
             introductions: components["schemas"]["IntroductionsView"];

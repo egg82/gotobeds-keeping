@@ -83,6 +83,9 @@ export interface Counter {
   offeredWait: OfferedWaitView | null;
   /** The slot holds nothing more: the slip closes on `closing` and its "Go on" ends the slot. */
   slotDone: boolean;
+  /** Where End lands when that is beyond the next slot ("night", "Fri 27 Mar", "Sat 28 Mar, afternoon"), as the API says
+   * (`end_lands`); null when it lands on the next slot, and the control says no more than "End morning". */
+  endLands: string | null;
   /** The vignette a done front-room slot closes on; null when the slot is not done, or at night. */
   closing: LineView | null;
   /** The front room's arranging shelves, as each is found. */
@@ -151,6 +154,7 @@ export function counterFrom(state: StateView): Counter {
     opening: state.opening,
     offeredWait: state.offered_wait,
     slotDone: state.slot_done,
+    endLands: endLandsText(state),
     closing: state.closing,
     shelves: state.shelves,
     chalk: state.chalk,
@@ -173,6 +177,20 @@ export function untilNightText(day: Pick<DayView, 'weekday'>): string {
 /** "Tue 10 Mar": `dayText` short, for a line that must fit the plaque. */
 export function shortDayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month' | 'years_ahead'>): string {
   return `${capitalise(day.weekday).slice(0, 3)} ${day.day_of_month} ${(MONTHS[day.month - 1] ?? '').slice(0, 3)}${laterYear(day)}`.trim();
+}
+
+/** Where End would land, named only when it passes more than the next slot: the slot alone within today, else the day
+ * (`shortDayText`) with the slot unless it is the morning. */
+function endLandsText(state: StateView): string | null {
+  const { slot, day, past_next: past } = state.end_lands;
+  if (!past) return null;
+  if (day.day === state.day) return slot;
+  return slot === 'morning' ? shortDayText(day) : `${shortDayText(day)}, ${slot}`;
+}
+
+/** The End label's `lands` fill, present only when End passes more than the next slot. */
+export function landingFill(counter: Counter | null): { lands?: string } {
+  return counter?.endLands == null ? {} : { lands: counter.endLands };
 }
 
 /** "Takes 2 h": what a commitment costs, shown on its card before the button that spends it. */

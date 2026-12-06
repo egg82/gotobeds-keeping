@@ -106,6 +106,30 @@
   "slot_done": true,
   "closing": null,
   "offered_wait": null,
+  "end_lands": {
+   "slot": "morning",
+   "day": {
+    "day": 2,
+    "month": 2,
+    "day_of_month": 3,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": null,
+    "events": [
+     {
+      "id": "tue",
+      "name": "Tue",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": null,
+    "weather": null
+   },
+   "past_next": false
+  },
   "shelves": [],
   "introductions": {
    "on": false,
