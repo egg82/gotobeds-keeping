@@ -107,6 +107,8 @@ whose heading is not in that file.
   name written sticks Saturday's chalk reading.
 - [The Assessor reads the chalk](decisions/marsh.md): Cobb's stage rises with each stuck reading and falls with each
   moving one.
+- [A stage's day is played](decisions/marsh.md): a day on which Cobb's visit reaches a stage is never folded into passed days; a skip or
+  wait stops there and his scene plays that afternoon, with the cup first on a day nobody played.
 - [A regular's sign points at one patron's work, and only once the shop has done it](decisions/marsh.md): a regular's
   sign of the magic keys on the working it points at, so a save without that working never sees it.
 - [Cobb counts the Saltcote children](decisions/marsh.md): April's count of the Saltcote children reads forty-one if

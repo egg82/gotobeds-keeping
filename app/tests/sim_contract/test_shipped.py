@@ -3,7 +3,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine.marsh.assessor import calls, riders
+from gotobeds_app.engine.marsh.assessor import calls, own_day, own_scene
 from gotobeds_app.engine import Choose, Reached, State, World, keepings_paid, new_game, walk_day, when_of
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
@@ -214,32 +214,16 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out
 
 
-def _merged_morning(world: World) -> tuple[State, int, set[str]] | None:
-    """A built state and the played morning after Cobb's weighing and a higher stage both fell on unplayed days: keepings
-    every night for three weeks make him climb a stage a week from where they start, and the first start that leaves such a
-    gap in the shipped calendar is returned with the ids of the stages that fell in it."""
-    played = sorted({d.day for d in world.content.days.played if not d.quiet})
-    for start in range(1, played[-1] - 28):
-        state = on(start + 28, tuple(range(start, start + 21)))
-        stages = {c.day: c.stage for c in calls(state, world) if c.stage is not None}
-        for since, day in zip(played, played[1:]):
-            gap = {s.id for d, s in stages.items() if since < d <= day and d not in played}
-            if "weighs" in gap and len(gap) > 1:
-                return replace(state, day=day), day, gap
-    return None
-
-
-def test_a_weighing_is_not_told_on_the_morning_a_higher_stage_is() -> None:
-    """The weighing and a higher stage fall on unplayed days before a played morning (#478): that morning tells the higher
-    one and not the weighing, which has no effect of its own. The state is built, not played, so the case asserts that the
-    shipped calendar still holds such a morning and fails loudly, rather than passing untested, if it does not."""
+def test_the_weighing_on_an_unplayed_thursday_stops_a_skip_and_is_played_that_afternoon() -> None:
+    """Keepings every night from day one climb Cobb a stage a week; the first Thursday the shipped calendar leaves unplayed
+    and he stands at a stage on is a stop, and its afternoon opens on his call and tells the stage (#715). The state is
+    built, not played, so the case fails loudly, rather than passing untested, if the calendar has no such Thursday."""
     world = library().world()
     law = world.content.assessor
-    assert law is not None
-    merged = _merged_morning(world)
-    assert merged is not None, "no played morning follows Cobb's weighing and a higher stage on unplayed days"
-    state, day, gap = merged
-    told = set(riders(state, world, day))
-    weighs = next(s for s in law.stages if s.id == "weighs")
-    assert weighs.scene not in told and not weighs.has_effect
-    assert {s.scene for s in law.stages if s.id in gap and s.id != "weighs"} <= told
+    assert law is not None and law.call is not None
+    played = {d.day for d in world.content.days.played}
+    found = [(own_day(state, world), state) for start in range(15, 60) if (state := on(start, tuple(range(1, start))))]
+    day, state = next(((d, s) for d, s in found if d is not None and d not in played), (None, None))
+    assert day is not None and state is not None, "no unplayed Thursday stage follows keepings every night"
+    stage = next(c.stage for c in calls(replace(state, day=day), world) if c.day == day)
+    assert stage is not None and own_scene(replace(state, day=day), world, day) == (law.call, stage.scene)

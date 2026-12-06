@@ -20,6 +20,8 @@ puts them on days. Where the bible and this table differ, the bible wins and the
 - **A fork is a `when`.** A visit that comes only after an earlier result names the beat and the states it waits on,
   and is placed past that beat's due day plus the certain days (`content/when_checks.py`'s `when_too_soon`).
 - **Regulars ride along.** A regular, a rumour or a sign never earns a played day; each is listed on a patron's day.
+  Cobb's visit is the one exception that is not on a row: a Thursday he reaches a stage on is played that afternoon,
+  wherever it falls (`docs/decisions/marsh.md`, "A stage's day is played").
   Ebba's figure has no rows either: Bryony's report of her post rides along on any played day, the first she gives followed by her saying it is your holding on that brings Ebba nearer (`ebba_gauge`), and her line at the back
   step opens every morning (`docs/decisions/marsh.md`, "Ebba comes up the causeway with the forbidden work"). Two signs have no
   row because they come when their condition first holds, whichever played day that is: Hob's milk going sour on the

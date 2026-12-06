@@ -117,31 +117,32 @@ since it is the one the player can act on; the seal and the book away also show 
 sealed line, the mortar sheet). Once a visit's stage is known it folds into the day strip's chalk line as the weekday
 and the stage's `label`, one or two plain words in `assessor.json` that every stage must carry ("Water mark: still 2 Saturdays ·
 Thu: notice"), and the plaque's own line for it gives way on a narrow screen; while it hangs on Saturday's mark the
-plaque's line stays. A wide screen is unchanged. His visits earn no played day: on a Thursday already played his scene
-rides along, as Wat's warning does on a played Wednesday, and an unplayed visit lands in the state and on the next
-played day's plaque.
+plaque's line stays. A wide screen is unchanged. A visit that reaches no stage earns no played day and passes with the days around it
+("Every played day is worth playing"); one that reaches a stage is played ("A stage's day is played").
 
 **The day block names the water mark on a narrow screen only** (#422). On a wide screen
 the window beside the day block already shows the readings chalked on the church door, so the block does not say them
 again; a phone's window is too small to read the door, so the day strip says the mark in words. Both are drawn from the
 state's `chalk`, never from text, and `app/client/render/phone-counter.mjs` checks each width tells it.
 
-**A visit nobody played is told on the next played morning** (design ruling on #380, 2026-12-02). Its stage's scene
-rides after that morning's beats, where a played Thursday's rides, and its lines are news found after the fact: the
-county's form under the ledger, the notice pinned inside the door and the shelf where the book stood, the wax on the
-back-room latch. Read on a played Thursday, the same lines are what she finds once he has gone. The lines name no
-number or stage the data owns: how long the book is away and which nights are sealed show on the mortar sheet and
-the counter's sealed line, and what his next visit brings shows on the chalk line, so a retuned ladder leaves no line
-stale. The morning tells the
-highest stage read since the played day before, and any lower one only if it carries an effect (`Stage.has_effect`,
-every `Stage` field outside `TELLING`; design ruling on #478). A weighing told beside the notice would warn of what has
-already happened, so it is dropped, whichever order the visits came in; a notice told beside the seal stays, since it
-is how the player hears the book is taken, and the two come in level order. `cobb_inspector` is learned on meeting him,
-not on the weighing.
-Nothing is stored for it, since which morning tells a visit follows from his stage and the calendar's played days. The
-effects (the book going, the seal) happen on the Thursday as before; only the telling moves.
+**A stage's day is played** (design ruling on #715, superseding #380 and #478). A day on which his visit reaches a stage is never folded into a run
+of passed days: the skip and a wait stop at it, as at the dawn Ebba reaches the back step, and its preview names it. The
+stage's scene plays on that day's afternoon, after the day's placed beats, so the player is there for the weighing, the
+notice and the seal. The scene's lines name no number or stage the data owns (how long the book is away and which nights
+are sealed show on the mortar sheet and the counter's sealed line, and what his next visit brings shows on the chalk line),
+so a retuned ladder leaves no line stale. On a day nobody played, `assessor.json`'s `call` scene comes first, his offered
+and declined cup, as on his placed Thursdays; a day already played opens on its own beats, which carry that. The weighing
+reads as the shop sees it: the cup refused, the brass scales out of his coat and every jar on the top shelf weighed and
+written down, and the county form left under the ledger, which stays the trace, ending on the line the form carries about
+what the law will ask if the mark stands still again. Nothing is stored for it: whether a day holds a stage follows from his
+ladder, and the ladder from the workings, which a skip or wait does not add to, so the stop is as certain as the visit. A visit
+that reaches no stage is still folded, and the passed-days line says Cobb read the door and did not come in. `cobb_inspector`
+is learned on meeting him, not on the weighing. Wat's warning still rides a played morning the day before.
 
-- **Rejected:** a played day earned by his visit. "A visit alone never earns a played day" stands.
+- **Rejected:** the earlier ruling that his scene rides the next played morning with the highest stage read since the played
+  day before (`Stage.has_effect`). It left the weighing, the one stage with no effect, unseen, and the player found the
+  county's form without having met the man who left it.
+- **Rejected:** a played day made for every Thursday he comes. A visit that reaches no stage earns no played day.
 
 **Cobb is introduced on day 4** (design ruling on #643). His note first shows on the plaque on day 4 on every route, his own first Thursday, long before any stage scene can ride (the first is day 18), so `cobb_introduced` is a scene placed on day 4's afternoon, once by being a placed beat. It carries only the moving reading, since no chalk has been read by day 4; there is no not-moving variant and no field for it to take a stage scene's place.
 
@@ -185,8 +186,7 @@ teaching comes only when the first was not sealed, and Hob's forgetting only whe
 
 - **Rejected:** his stage keyed straight on weeks stuck. One moving week would clear him entirely, where the bible
   moves him back a stage.
-- **Rejected:** a recurring Thursday played day for him. A visit alone never earns a played day ("Every played day is
-  worth playing").
+- **Rejected:** a recurring Thursday played day for him. Only a visit that reaches a stage earns one ("A stage's day is played").
 When the back room comes to serve three parishes, which only an ending's fiction says (`three_parishes`, above), Mr
 Cobb stops reading the church door and one evening knocks at the back door himself, asking a keeping at Wat's price
 and writing it in the notebook he kept for the door (`cobb_back_door`, ruling on #179). It is a scene in that ending's
@@ -225,7 +225,7 @@ read. It is shown from the count day on and must not change after it, so each ch
 settled states, decided before the count day, and a child's walk home (its `home` scene) is placed before that day.
 The simulator fails a count that moves after its day, a child counted gone whose walk home never came, and a child
 counted standing whose walk home did. Cobb counts on Thursday 23 April, the day of Wat's third visit, so the count is on
-that day's plaque; were the day unplayed, it would land on the next played day's, the way his other unplayed visits do.
+that day's plaque; were the day unplayed, it would land on the next played day's plaque.
 
 The rest of what Nan's life decides belongs to the endings. The Released ending has the count drop to forty, and Kit
 sent to Saltcote adds one to next April's count: that is Wat's fourth visit's result, `kit_to_saltcote`,

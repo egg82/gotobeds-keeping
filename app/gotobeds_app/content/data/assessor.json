@@ -28,6 +28,7 @@
       "source": "bible"
     }
   ],
+  "call": "cobb_calls",
   "warning": "wat_warns_cobb",
   "warning_from": "notice",
   "signs": [

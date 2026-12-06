@@ -217,6 +217,8 @@ def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
     yield from (Problem(f"assessor.stages[{i}].scene", "unknown_id") for i, s in enumerate(law.stages) if s.scene not in scenes)
     if law.warning is not None and law.warning not in scenes:
         yield Problem("assessor.warning", "unknown_id")
+    if law.call is not None and law.call not in scenes:
+        yield Problem("assessor.call", "unknown_id")
     for i, sign in enumerate(law.signs):
         if sign.start not in stages:
             yield Problem(f"assessor.signs[{i}].from", "unknown_id")

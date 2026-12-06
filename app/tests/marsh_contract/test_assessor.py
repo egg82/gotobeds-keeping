@@ -1,7 +1,7 @@
 """The Assessor (`engine/marsh/assessor.py`): his ladder read from the chalk, his visits, the book away, the sealed back
 room and the scenes that ride along. The calendar is build.py's (chalk on Saturdays: days 6, 13, 20, 27, 34) with
 Cobb on Thursdays (days 4, 11, 18, 25, 32, 39)."""
-from dataclasses import fields, replace
+from dataclasses import replace
 
 import pytest
 
@@ -9,7 +9,7 @@ from gotobeds_app.engine import (NO_CONTENT, Assessor, Days, Make, PlayedDay, Re
                                  Stage, State, Visit, World, by_heart, book_back, calendar_from_data, calls, counter,
                                  enter, is_shut, level_now, make, owe, sealed_until)
 from gotobeds_app.content import check_content
-from gotobeds_app.engine.content.assessor import TELLING, assessor_from_data
+from gotobeds_app.engine.content.assessor import assessor_from_data
 from gotobeds_app.engine.content.error import ContentFormatError
 from tests.marsh_contract.build import calendar_data, on
 
@@ -105,78 +105,55 @@ def _played(*days: int) -> Days:
 SCENES = tuple(Scene(i, (), (), "draft") for i in ("pat_visit", "weighs", "notice", "seal", "warn"))
 
 
-def _beats(w: World, state: State, day: int) -> list[str | None]:
-    s, out = replace(state, day=day, slot=Slot.MORNING, beat=0), list[str | None]()
+def _beats(w: World, state: State, day: int, slot: Slot = Slot.MORNING) -> list[str | None]:
+    s, out = replace(state, day=day, slot=slot, beat=0), list[str | None]()
     while (at := counter(s, w)) is not None:
         out.append(at)
         s = replace(s, beat=s.beat + 1)
     return out
 
 
-def test_on_a_played_day_his_scene_rides_along_and_wat_warns_the_day_before() -> None:
+def test_wat_warns_on_a_played_morning_the_day_before_a_visit() -> None:
     w, state = world(scenes=SCENES, days=_played(17, 18, 25)), on(17, STUCK_FOUR[:2])
-    assert _beats(w, state, 17) == ["pat_visit", "warn"] and _beats(w, state, 18) == ["pat_visit", "weighs"]
+    assert _beats(w, state, 17) == ["pat_visit", "warn"] and _beats(w, state, 18) == ["pat_visit"]
     assert _beats(w, state, 25) == ["pat_visit"], "two weeks stuck then a moving one: he stands below the first stage"
 
 
-def test_a_visit_on_a_day_nobody_played_is_told_once_on_the_next_played_morning() -> None:
+def test_a_visit_at_a_stage_is_played_on_its_own_afternoon_whether_or_not_the_day_is_played() -> None:
     state = on(17, STUCK_FOUR[:3])
     assert {d: s for d, s in stages(replace(state, day=27), world()).items() if s} == {18: "weighs", 25: "notice", 32: "weighs"}
     w = world(scenes=SCENES, days=_played(17, 24, 26))
-    assert _beats(w, state, 24) == ["pat_visit", "weighs", "warn"], "the news first, then tomorrow's warning"
-    assert _beats(w, state, 26) == ["pat_visit", "notice"], "Thursday 18's weighing is not told again"
-    gap = world(scenes=SCENES, days=_played(17, 26))
-    assert _beats(gap, state, 26) == ["pat_visit", "notice"], "two visits unplayed: the higher stage alone is told"
-    again = on(27, (*STUCK_FOUR[:3], 22))
-    assert {d: s for d, s in stages(again, world()).items() if s} == {18: "weighs", 25: "notice", 32: "seal"}
-    late = world(scenes=SCENES, days=_played(17, 33))
-    assert _beats(late, again, 33) == ["pat_visit", "notice", "seal"], "the weighing drops; the notice took the book"
+    assert _beats(w, state, 18, Slot.AFTERNOON) == ["weighs"] and _beats(w, state, 25, Slot.AFTERNOON) == ["notice"]
+    assert _beats(w, state, 24) == ["pat_visit", "warn"], "tomorrow's warning, and no news of Thursday 18"
+    assert _beats(w, state, 26) == ["pat_visit"], "Thursday 25 was played on the day"
+    played = world(scenes=SCENES, days=_played(17, 18, 25))
+    assert _beats(played, state, 18) == ["pat_visit"] and _beats(played, state, 18, Slot.AFTERNOON) == ["weighs"]
 
 
-def test_a_lower_stage_is_not_told_on_the_morning_a_higher_one_is() -> None:
+def test_the_call_opens_a_visit_played_on_a_day_nobody_played_and_no_other() -> None:
+    law = replace(LAW, call="call")
+    w = world(scenes=(*SCENES, Scene("call", (), (), "draft")), days=_played(17, 18, 40), assessor=law)
     state = on(17, STUCK_FOUR[:3])
-    gap = world(scenes=SCENES, days=_played(17, 26))
-    assert _beats(gap, state, 26) == ["pat_visit", "notice"], "weighs (18) and notice (25) both unplayed: only notice"
+    assert _beats(w, state, 18, Slot.AFTERNOON) == ["weighs"], "day 18 is played: its own beats open it"
+    assert _beats(w, state, 25, Slot.AFTERNOON) == ["call", "notice"]
 
 
-def test_the_highest_stage_alone_is_told_whichever_order_the_visits_came_in() -> None:
-    state = on(33, STUCK_FOUR[:3])
-    w = world(scenes=SCENES, days=_played(17, 33))
-    assert {d: s for d, s in stages(state, w).items() if s} == {18: "weighs", 25: "notice", 32: "weighs"}
-    assert _beats(w, state, 33) == ["pat_visit", "notice"], "weighs, notice, then weighs again: only notice"
-
-
-def test_a_quiet_day_carries_no_rider_and_his_news_waits_for_the_next_day_that_is_not_quiet() -> None:
+def test_a_quiet_day_carries_no_rider_and_his_visit_on_it_is_played_that_afternoon() -> None:
     empty = {s: () for s in Slot}
     days = Days(tuple(PlayedDay(d, {**empty, Slot.MORNING: ("pat_visit",)}, False, "draft", quiet=d == 18) for d in (17, 18, 19)),
                 (), (Riding("ride"),))
     w, state = world(scenes=(*SCENES, Scene("ride", (), (), "draft")), days=days), on(17, STUCK_FOUR[:2])
     assert _beats(w, state, 17) == ["pat_visit", "warn", "ride"]
-    assert _beats(w, state, 18) == ["pat_visit"], "no news, no warning and no riding scene"
-    assert _beats(w, state, 19) == ["pat_visit", "weighs", "ride"], "his visit on 18 is told on the next day that is not quiet"
-
-
-def test_every_stage_field_but_the_telling_ones_counts_as_an_effect() -> None:
-    plain = Stage("s", "n", "l", 1, "sc", "draft")
-    assert not plain.has_effect
-    for f in fields(Stage):
-        if f.name not in TELLING:
-            assert replace(plain, **{f.name: 1}).has_effect, f"{f.name} is not counted as an effect"
-    assert TELLING <= {f.name for f in fields(Stage)}
-
-
-def test_a_stage_that_takes_something_is_told_beside_a_higher_one() -> None:
-    state = on(33, (*STUCK_FOUR[:3], 22))
-    w = world(scenes=SCENES, days=_played(17, 19, 33))
-    assert _beats(w, state, 19) == ["pat_visit", "weighs"]
-    assert _beats(w, state, 33) == ["pat_visit", "notice", "seal"], "the book is taken (notice) and the room sealed"
+    assert _beats(w, state, 18) == ["pat_visit"], "no warning and no riding scene"
+    assert _beats(w, state, 18, Slot.AFTERNOON) == ["weighs"]
+    assert _beats(w, state, 19) == ["pat_visit", "ride"], "and it is not told again"
 
 
 def test_wat_warns_only_of_a_visit_at_his_stage_or_higher() -> None:
     state = on(17, STUCK_FOUR[:3])
     w = world(scenes=SCENES, days=_played(17, 24), assessor=replace(LAW, warning_from=3))
     assert _beats(w, state, 17) == ["pat_visit"], "Thursday 18 only weighs"
-    assert _beats(w, state, 24) == ["pat_visit", "weighs", "warn"], "Thursday 25 serves the notice"
+    assert _beats(w, state, 24) == ["pat_visit", "warn"], "Thursday 25 serves the notice"
 
 
 def test_the_content_checks_name_what_the_assessor_points_at_that_is_not_there() -> None:
