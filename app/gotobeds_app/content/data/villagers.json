@@ -14,7 +14,6 @@
   {"id": "josiah", "name": "Josiah Thurlow", "role": "regular", "portrait": "josiah", "arrival": ["josiah_arrives", "josiah_greets"], "source": "bible",
    "news": [{"line": "josiah_news_sedge_broth", "when": [{"season": "today", "is": ["thaw"]}, {"beat": "josiah_fog_cough", "is": ["unmet"]}], "tag": "thread"},
             {"line": "josiah_news_sedge_basin", "when": [{"season": "today", "is": ["thaw"]}, {"beat": "josiah_fog_cough", "is": ["declined", "josiah_honey", "josiah_syrup", "josiah_tea", "none"]}], "tag": "thread"},
-            {"line": "josiah_news_ivy_friday", "when": {"season": "today", "is": ["harvest"]}, "tag": "thread"},
             {"line": "josiah_news_letter", "when": {"season": "today", "is": ["winter"]}, "tag": "ordinary"},
             {"line": "josiah_news_river_up", "when": {"season": "today", "is": ["thaw"]}, "tag": "ordinary"},
             {"line": "josiah_news_horse_shoe", "when": {"season": "today", "is": ["thaw"]}, "tag": "ordinary"},
