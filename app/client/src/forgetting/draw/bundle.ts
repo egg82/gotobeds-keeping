@@ -88,17 +88,55 @@ function tool(doc: Document, ui: Ui, action: { kind: 'light' | 'wet'; herb: stri
   return button;
 }
 
-function herb(doc: Document, ui: Ui, h: ForgettingView['herbs'][number]): HTMLElement {
+/** A short black thread end hanging from the herb the household will light, drawn in code: the keeper only leaves the end. */
+function looseEnd(doc: Document): SVGSVGElement {
+  const svg = doc.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', 'fg-loose');
+  svg.setAttribute('viewBox', '0 0 10 16');
+  svg.setAttribute('aria-hidden', 'true');
+  const end = doc.createElementNS(SVG, 'path');
+  end.setAttribute('d', 'M5 0 C5 5 9 6 7 11 C6 13 4 14 5 16');
+  svg.append(end);
+  return svg;
+}
+
+/** A pale curl of smoke over a herb that would burn when the household lights the bundle, drawn in code. */
+function smokeCurl(doc: Document): SVGSVGElement {
+  const svg = doc.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', 'fg-smoke');
+  svg.setAttribute('viewBox', '0 0 12 18');
+  svg.setAttribute('aria-hidden', 'true');
+  const curl = doc.createElementNS(SVG, 'path');
+  curl.setAttribute('d', 'M6 18 C1 14 11 10 6 6 C4 4 6 2 8 0');
+  svg.append(curl);
+  return svg;
+}
+
+function pad(doc: Document, ui: Ui, h: ForgettingView['herbs'][number]): HTMLElement {
   const { plan, reading } = ui.hand;
   const lit = plan.light === h.id && reading.burnt.includes(h.id);
   const burns = reading.burnt.includes(h.id);
-  const frame = lit ? 'lit' : burns ? 'char' : plan.wet === h.id ? 'wet' : '';
-  const pad = el(doc, 'span', `fg-pad ${frame}`, sprite(doc, 'icons', h.icon ?? ICON[h.kind] ?? 'reed_herb', 'fg-icon', 'var(--iu)'));
-  if (lit) pad.append(el(doc, 'span', 'sprite fg-fire'));
+  const wet = plan.wet === h.id ? 'wet' : '';
+  const icon = sprite(doc, 'icons', h.icon ?? ICON[h.kind] ?? 'reed_herb', 'fg-icon', 'var(--iu)');
+  if (ui.table.everyday) {
+    const day = el(doc, 'span', `fg-pad ${wet}`, icon);
+    if (plan.light === h.id) day.append(looseEnd(doc));
+    if (burns) day.append(smokeCurl(doc));
+    return day;
+  }
+  const night = el(doc, 'span', `fg-pad ${lit ? 'lit' : burns ? 'char' : wet}`, icon);
+  if (lit) night.append(el(doc, 'span', 'sprite fg-fire'));
+  return night;
+}
+
+function herb(doc: Document, ui: Ui, h: ForgettingView['herbs'][number]): HTMLElement {
+  const { plan, reading } = ui.hand;
+  const burns = reading.burnt.includes(h.id);
   const caption = captionOf(ui.table, plan, reading, h.id);
-  const tools = [tool(doc, ui, { kind: 'light', herb: h.id }, plan.light === h.id, 'Light', h.short)];
+  const light = ui.table.everyday ? 'Loose end' : 'Light';
+  const tools = [tool(doc, ui, { kind: 'light', herb: h.id }, plan.light === h.id, light, h.short)];
   if (h.kind !== 'moss') tools.push(tool(doc, ui, { kind: 'wet', herb: h.id }, plan.wet === h.id, 'Wet', h.short));
-  const card = el(doc, 'div', `fg-herb${burns ? ' burns' : ''}`, pad,
+  const card = el(doc, 'div', `fg-herb${burns ? ' burns' : ''}`, pad(doc, ui, h),
     el(doc, 'span', 'cap', el(doc, 'b', '', h.short), caption), el(doc, 'span', 'fg-tools', ...tools));
   card.style.left = `${h.x}%`;
   card.style.top = `${h.y}em`;

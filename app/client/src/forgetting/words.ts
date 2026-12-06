@@ -26,7 +26,7 @@ export function captionOf(table: ForgettingView, plan: Plan, reading: Reading, i
   const lit = plan.light === id;
   if (reading.status === 'unlit') return table.herbs.find((h) => h.id === id)?.kind === 'moss' ? 'never burns' : wet ? 'wet' : '';
   if (reading.status === 'smoulders') return lit ? "won't catch" : wet ? 'wet' : '';
-  if (reading.burnt.includes(id)) return lit ? 'lit · burns' : 'burns';
+  if (reading.burnt.includes(id)) return lit ? (table.everyday ? 'loose end · burns' : 'lit · burns') : 'burns';
   return wet ? 'wet · kept' : 'kept';
 }
 
@@ -59,7 +59,7 @@ export function statusOf(table: ForgettingView, reading: Reading): string | null
     case 'forgotten': {
       const wish = table.wish === null ? '' : reading.verdict === 'wish_kept'
         ? ` ${capital(memoryOf(table, table.wish))} is kept.` : ` ${capital(memoryOf(table, table.wish))} goes too.`;
-      return table.everyday ? `Lit, this burns ${listed(table.burn.map((b) => memoryOf(table, b)))} and not ${listed(table.spare.map((s) => memoryOf(table, s)))}.`
+      return table.everyday ? `When she lights it, this burns ${listed(table.burn.map((b) => memoryOf(table, b)))} and not ${listed(table.spare.map((s) => memoryOf(table, s)))}.`
         : `Lighting this forgets ${listed(table.burn.map((b) => memoryOf(table, b)))}.${wish}`;
     }
   }

@@ -11,6 +11,7 @@ import { StateStack } from '../../src/shell/stack';
 import { FakeDocument, FakeElement, asDom, closingOf, serve, settle, stubObserver, tap } from '../dom';
 import bellsJson from './fixtures/bells_sickroom.json';
 import wilfJson from './fixtures/wilf_sickroom.json';
+import firstJson from './fixtures/first.json';
 
 stubObserver();
 const wilf = wilfJson as ForgettingView;
@@ -34,12 +35,12 @@ function openOn(table: ForgettingView, visit: string, ...replies: { status: numb
     memories: 0, step: null });
   assert.equal(statusOf(bells, readingOf(bells, { ...NONE, light: 'sage' })), null, 'an unguided smoke reads no verdict');
   assert.equal(statusOf(wilf, readingOf(wilf, { ...NONE, light: 'sage' })), 'Green rue would burn.');
-  assert.equal(statusOf(wilf, readingOf(wilf, { light: 'sage', wet: 'rue', cut: null })), 'Lit, this burns sage and rosemary and not green rue.');
+  assert.equal(statusOf(wilf, readingOf(wilf, { light: 'sage', wet: 'rue', cut: null })), 'When she lights it, this burns sage and rosemary and not green rue.');
   // Bound once something is lit, whatever the fire would do; nothing lit, nothing to bind.
   assert.ok(allows(bells, hand(bells, { ...NONE, light: 'sage' }), { kind: 'commit' }), 'a bundle that burns the rue is still offered');
   assert.ok(!allows(bells, hand(bells, NONE), { kind: 'commit' }));
   const first = hand(wilf, NONE);
-  assert.equal(currentStep(wilf.guide, first.plan)?.do, 'Light the sage.');
+  assert.equal(currentStep(wilf.guide, first.plan)?.do, 'Leave the loose end at the sage.');
 }
 
 // The guided First: over the counter, nothing but the lit step acts, then it binds with `daylight` and walks through.
@@ -89,4 +90,38 @@ function openOn(table: ForgettingView, visit: string, ...replies: { status: numb
     { after: 3, kind: 'daylight', payload: { visit: 'lettice_smoke', plan: ['myrtle', 'rue', ''] } }]);
   assert.equal(stack.depth, 0, 'an unguided smoke hands straight back to the counter');
   server.restore();
+}
+
+// The keeper never lights anything in the sickroom: the day surface shows no fire or char, a loose thread end at the herb
+// the household will light and a curl of smoke on each herb that would burn; the night hearth keeps its fire and char.
+// The check counts what is drawn, and a planted flame must turn it red.
+function look(layer: FakeElement) {
+  const count = (sel: string): number => layer.querySelectorAll(sel).length;
+  const svgs = (name: string): number => layer.all().filter((e) => e.tag === 'svg' && e.attrs['class'] === name).length; // drawn with a class attribute
+  return { fire: count('.fg-fire'), char: count('.fg-pad.char'), lit: count('.fg-pad.lit'), loose: svgs('fg-loose'), smoke: svgs('fg-smoke') };
+}
+
+function fireOrChar(shown: ReturnType<typeof look>): boolean {
+  return shown.fire + shown.char + shown.lit > 0;
+}
+
+{
+  const day = openOn(wilf, 'v');
+  tap(day.layer, '[data-key="light-sage"]');
+  tap(day.layer, '[data-key="wet-rue"]');
+  const shown = look(day.layer);
+  assert.deepEqual(shown, { fire: 0, char: 0, lit: 0, loose: 1, smoke: 2 }, 'a loose end on the sage, smoke on the sage and the rosemary');
+  assert.ok(!fireOrChar(shown));
+  assert.equal(day.layer.querySelector<FakeElement>('[data-key="light-sage"]')?.text, 'Loose end');
+  assert.equal(day.layer.querySelector<FakeElement>('[data-key="wet-rue"]')?.text, 'Wet');
+  const planted = { ...shown, fire: shown.fire + 1 };
+  assert.ok(fireOrChar(planted), 'a flame planted on the day surface goes red');
+  day.server.restore();
+
+  const night = openOn(firstJson as ForgettingView, 'v');
+  tap(night.layer, '[data-key="light-door"]');
+  const dark = look(night.layer);
+  assert.deepEqual(dark, { fire: 1, char: 1, lit: 1, loose: 0, smoke: 0 }, 'the night hearth is as it was: fire on the lit herb, char on the one it burns');
+  assert.equal(night.layer.querySelector<FakeElement>('[data-key="light-door"]')?.text, 'Light');
+  night.server.restore();
 }

@@ -135,8 +135,8 @@
         {
           "act": {"kind": "light", "herb": "sage"},
           "lights": [{"kind": "herb", "id": "sage"}],
-          "do": "Light the sage.",
-          "why": "Fire starts where you light it, and his mother wants the air sweet."
+          "do": "Leave the loose end at the sage.",
+          "why": "Fire starts where she lights it, and his mother wants the air sweet."
         },
         {
           "act": {"kind": "wet", "herb": "rue"},
