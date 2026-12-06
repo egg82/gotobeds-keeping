@@ -10,6 +10,7 @@ from gotobeds_app.engine.content.kinds.when_data import CONDITION_KEYS, when_fro
 SAMPLES: dict[str, str | list[str]] = {
     "beat": "a", "trust": "a", "hold": "a", "asked": "a", "terms": "a", "ending": "a", "door": "a", "fiction": "a",
     "way": "a", "ring": "a", "heavier": ["a", "b"], "fate": "a", "returned": "today", "slept": "today", "clue": "a", "said": "a",
+    "season": "today", "weather": "today", "calendar": "a",
 }
 """One value of each condition kind's key, as the data writes it."""
 
@@ -17,16 +18,17 @@ SAMPLES: dict[str, str | list[str]] = {
 def test_every_condition_kind_has_a_sample_and_a_field() -> None:
     assert set(SAMPLES) == set(CONDITION_KEYS), "a new kind of `when` needs a sample here"
     assert set(CONDITION_KEYS) <= {f.name for f in fields(When)}
-    assert {f.name for f in fields(When)} - set(CONDITION_KEYS) == {"states", "also"}
+    assert {f.name for f in fields(When)} - set(CONDITION_KEYS) == {"states", "also", "within"}
 
 
 @pytest.mark.parametrize("kind", sorted(SAMPLES))
 def test_a_condition_keeps_its_kind_through_a_list_and_through_conditions(kind: str) -> None:
     other = "ring" if kind != "ring" else "way"
-    parsed = when_from_data([{kind: SAMPLES[kind], "is": ["x"]}, {other: "b", "is": ["y"]}], "when")
+    window = {"within": [-1, 5]} if kind == "calendar" else {}
+    parsed = when_from_data([{kind: SAMPLES[kind], "is": ["x"], **window}, {other: "b", "is": ["y"]}], "when")
     first, second = parsed.conditions
     sample = SAMPLES[kind]
     assert getattr(first, kind) == (tuple(sample) if isinstance(sample, list) else sample)
-    assert first.states == ("x",) and first.also == ()
+    assert first.states == ("x",) and first.also == () and first.within == ((-1, 5) if window else None)
     assert getattr(second, other) == "b" and second.states == ("y",)
     assert all(getattr(first, k) is None for k in CONDITION_KEYS if k not in (kind,))

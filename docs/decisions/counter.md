@@ -122,7 +122,11 @@ played morning brings ordinary customers after its story beats, each with a smal
   record. A `when` on `said` (`{"said": "<line id>"}`, or `is: ["unsaid"]`) holds once that line was written; a content
   check refuses one naming a line that does not exist or that nothing can write. The record is stored state, so
   adding it moved the stored form to format 2 (`engine/stored/upgrades.py`).
-  A new condition on the news, such as a season, adds a `when` kind, not another field.
+  A news candidate may also wait on the calendar, by three `when` kinds that read the day's facts and never a date in the
+  data: `{"season": "today", "is": [<season id>]}`, `{"weather": "today", "is": [<weather id> or "none"]}`, and
+  `{"calendar": <feast or event id>, "within": [from, to]}` (days from the start of that feast or event, negative before it;
+  `is` is `in` or `out`, default `in`). The facts move with the day, so a visit's own `when` may not wait on them; a content
+  check (`content/news/calendar_when.py`) refuses an id the calendar lacks.
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as
