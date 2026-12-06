@@ -327,6 +327,11 @@ checked once (`app/gotobeds_app/content/daylight/checks.py`):
   grows, and the playtest found a crowded counter rote. The design session accepted this form of the rule (customers
   plus forms in a slot no more than the busiest slot any played day has).
 
+A miss at the counter is refused `uncalled`, free and unrecorded, and the reply's `daylight.miss` line is said by the
+asker (`docs/decisions/principles.md`, "A refused seal at the counter is the asker's to answer"); the engine's signal is
+`MISS` in the `Daylit` protocol (`app/gotobeds_app/engine/world.py`), so a new kind raises it and the same field and
+check serve it.
+
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the
 back room's planks. A household's own water is the item `own_water`, drawn as a stoppered clay jar, so it never shares
