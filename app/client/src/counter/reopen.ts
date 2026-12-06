@@ -1,6 +1,6 @@
 // What lies over the counter, built from the screen a place names: the counter opens each sheet and the back room from
 // its edge shelf through here, and a reload opens what the place kept, as it was drawn, with the diagnosis or an everyday
-// bottle or knot while its visit is at the counter and the opening's lines while they are served.
+// bottle, knot or smoke while its visit is at the counter and the opening's lines while they are served.
 import type { CounterView, PlaceView, Screen, WalkView } from '../api';
 import { BackRoomState, type Links } from '../backroom/state';
 import type { Pencilled } from './talk/surface';
@@ -57,6 +57,12 @@ export function screenOf(screen: Screen, above: Screen | null, over: Over, walk:
       const visit = screen.walked ? (walk === null ? null : counterFrom(walk.state).visit) : counter.visit;
       const cord = { ring: screen.ring ?? [], picked: screen.picked ?? null };
       if (visit?.beat === screen.visit) over.openCase({ cord }, screen.walked ? visit : undefined);
+      return null;
+    }
+    case 'forgetting': {
+      const visit = screen.walked ? (walk === null ? null : counterFrom(walk.state).visit) : counter.visit;
+      const burn = { light: screen.light ?? null, wet: screen.wet ?? null, cut: screen.cut ?? null };
+      if (visit?.beat === screen.visit) over.openCase({ burn }, screen.walked ? visit : undefined);
       return null;
     }
     case 'window': return new WindowSheet(stack, counter);

@@ -1,5 +1,5 @@
 """The daylight checks on the shipped content (`content/daylight/checks.py`): no problem as it stands, a goal that reaches
-an animal or a villager or a thing is `not_harm` (bottles and knots alike), and a day that gives a front slot more customers and forms than the
+an animal or a villager or a thing is `not_harm` (bottles, knots and smokes alike), and a day that gives a front slot more customers and forms than the
 busiest slot of any day goes red, its customers counted as the day writes them; the shipped bottle days are
 measured to sit well inside it."""
 from collections.abc import Mapping
@@ -14,7 +14,7 @@ from gotobeds_app.services import shipped
 
 
 def _forms() -> dict[str, Mapping[str, Daylit]]:
-    return {"bottle": dict(shipped().callings), "knot": shipped().world().knots}
+    return {"bottle": dict(shipped().callings), "knot": shipped().world().knots, "smoke": shipped().world().smokes}
 
 
 def _form_days(kind: str) -> list[tuple[int, int, str]]:
@@ -28,7 +28,7 @@ def test_the_shipped_content_passes() -> None:
     assert check_daylight(shipped().content, _forms()) == ()
 
 
-@pytest.mark.parametrize(("kind", "days"), [("bottle", [10, 30, 46, 89, 176, 215]), ("knot", [22, 120, 150, 185])])
+@pytest.mark.parametrize(("kind", "days"), [("bottle", [10, 30, 46, 89, 176, 215]), ("knot", [22, 120, 150, 185]), ("smoke", [54, 246])])
 def test_the_shipped_form_days_sit_on_afternoons_with_no_customers_in_them(kind: str, days: list[int]) -> None:
     played = shipped().content.days.played
     placed = _form_days(kind)

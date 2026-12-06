@@ -34,7 +34,7 @@ def test_the_lady_day_scene_shows_on_every_route_and_shares_its_slot_with_no_sce
     assert scene.when is None and scene.cast == ("tom",)
     slots = WORLD.content.played_by_day[54].beats
     here = next(bs for bs in slots.values() if "tom_lady_day" in bs)
-    assert [b for b in here if b != "tom_lady_day"] == [], "alone in its slot, so never beside a scene about Tom and Bryony"
+    assert [b for b in here if b != "tom_lady_day"] == ["wilf_smoke"], "beside Wilf's smoke, never a scene about Tom and Bryony"
 
 
 def test_foxglove_is_one_shelf_remedy_for_amos_in_harvest_and_never_an_answer_for_maud() -> None:

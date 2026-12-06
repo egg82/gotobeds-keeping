@@ -22,7 +22,7 @@ const forgotten = forgottenJson as CommandResult;
 const NONE: Plan = { light: null, wet: null, cut: null };
 
 function hand(plan: Plan, guided: boolean): Hand {
-  return { plan, reading: readingOf(table, plan), guided, locked: false, memories: 1,
+  return { plan, reading: readingOf(table, plan), guided, locked: false, miss: null, memories: 1,
     step: guided ? currentStep(table.guide, plan) : null };
 }
 
@@ -63,6 +63,7 @@ const uncut = readingOf(table, { ...NONE, light: 'door' });
 assert.deepEqual(table.herbs.map((h) => captionOf(table, { ...NONE, light: 'door' }, uncut, h.id)), ['kept', 'lit · burns', 'burns']);
 assert.deepEqual(table.herbs.map((h) => captionOf(table, NONE, readingOf(table, NONE), h.id)), ['never burns', '', '']);
 assert.equal(goalOf(table), 'Forget the door. Keep the son.');
+assert.equal(goalOf({ ...table, everyday: true }), null, 'a smoke states no goal: the asker says what the room needs');
 assert.equal(statusOf(table, uncut), 'The son would burn.');
 assert.equal(statusOf(table, readingOf(table, ready.plan)), 'Lighting this forgets the door.');
 assert.equal(statusOf(table, readingOf(table, { ...NONE, light: 'wed' })), "It won't catch: moss and a wetted herb never burn.");
@@ -87,7 +88,7 @@ assert.equal(oneWay(table, { id: 'x', herbs: ['door', 'wed'] }), null);
   const burnt = { ...hand({ light: 'door', wet: null, cut: 'door_son' }, true), locked: true, step: null };
   const left: string[] = [];
   const page = asFake(drawSurface(asDoc(new FakeDocument()), { table, hand: burnt, act: () => undefined }, job, true,
-    { back: () => left.push('back'), done: () => left.push('done'), firstRuns: true }));
+    { back: () => left.push('back'), done: () => left.push('done'), firstRuns: true }, 'back room'));
   assert.deepEqual(closingOf(page), { line: table.done, shape: ['p', 'button'], live: ['Back to the back room'] });
   page.querySelector<FakeElement>('[data-key="leave"]')!.click();
   assert.deepEqual(left, ['done']);

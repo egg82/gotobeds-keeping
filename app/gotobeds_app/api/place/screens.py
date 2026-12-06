@@ -93,6 +93,8 @@ class PlanScreen(Worked):
 
 
 class ForgettingScreen(Worked):
+    """A bundle burnt over the back room, or a smoke bound straight over the counter."""
+
     screen: Literal["forgetting"]
     light: Id | None = None
     wet: Id | None = None
@@ -110,7 +112,7 @@ Screen = Annotated[PlainScreen | CalendarScreen | ShelvesScreen | GrimoireScreen
                    Field(discriminator="screen")]
 
 OVER_COUNTER = {"calendar", "window", "shelves", "grimoire", "make", "source", "wait", "end_slot", "diagnosis", "opening",
-                "back_room", "bottle", "threading"}
+                "back_room", "bottle", "threading", "forgetting"}
 OVER_BACK_ROOM = {"calendar", "window", "grimoire", "jars", "end_slot", "threading", "unthreading", "bottle", "forgetting"}
 
 

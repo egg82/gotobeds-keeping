@@ -1,5 +1,5 @@
 // The page's forgetting reading against the Python rules: readings.json is generated from the rules over every plan of
-// the prototype's First and seven-herb bundle and the shipped First (tests/minigames/forget/test_client_readings.py
+// the prototype's First and seven-herb bundle, the shipped First and the two shipped smokes (tests/minigames/forget/test_client_readings.py
 // keeps it true), never written by hand.
 import assert from 'node:assert/strict';
 import type { ForgettingView } from '../../src/api';
@@ -16,7 +16,7 @@ for (const { table, readings } of cases) {
     checked++;
   }
 }
-assert.equal(checked, (1 + 27) + (1 + 490) + (1 + 27), 'every plan of the three bundles was compared');
+assert.equal(checked, (1 + 27) + (1 + 490) + (1 + 27) + (1 + 48) + (1 + 100), 'every plan of the five bundles was compared');
 
 // The controls: a myrtle that burned both ways, or a cut tie that still carried fire, would not match.
 const bundle = cases.find(({ table }) => table.id === 'bundle');

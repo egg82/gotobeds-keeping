@@ -1,11 +1,11 @@
 """An ask visit's picks as the commands that take them: a `Choose`, or for a pick that performs a daylight form, a
-`Daylight` with the form's first winning plan: an everyday bottle's layers or a knot's charms (`engine/counter/daylight.py`)."""
+`Daylight` with the form's first winning plan: an everyday bottle's layers, a knot's charms or a smoke's herb to light, wet and tie to cut (`engine/counter/daylight.py`)."""
 
 from collections.abc import Callable
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Choose, Daylight, Refused, State, Visit, World, apply, counter
-from gotobeds_app.minigames import bottle, ring
+from gotobeds_app.minigames import bottle, forget, ring
 
 
 def _bottle(library: Library, case: str) -> tuple[str, ...]:
@@ -16,7 +16,12 @@ def _knot(library: Library, case: str) -> tuple[str, ...]:
     return ring.winners(library.threadings[case])[0].charms
 
 
-WINNING: dict[str, Callable[[Library, str], tuple[str, ...]]] = {"bottle": _bottle, "knot": _knot}
+def _smoke(library: Library, case: str) -> tuple[str, ...]:
+    win = forget.winners(library.forgettings[case])[0]
+    return (win.light or "", win.wet or "", win.cut or "")
+
+
+WINNING: dict[str, Callable[[Library, str], tuple[str, ...]]] = {"bottle": _bottle, "knot": _knot, "smoke": _smoke}
 """Each daylight form kind's first winning plan for a case."""
 
 

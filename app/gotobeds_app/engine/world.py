@@ -174,6 +174,9 @@ class World:
     knots: Mapping[str, Daylit] = field(default_factory=dict[str, Daylit])
     """Daylight knot case id to case: an everyday ring threading, tied at the counter (`counter/daylight.py`); every
     `knot` daylight form in `content` names a key (the content checks guarantee it)."""
+    smokes: Mapping[str, Daylit] = field(default_factory=dict[str, Daylit])
+    """Smoke case id to case: a bundle of herbs bound at the counter for the household to light (`counter/daylight.py`);
+    every `smoke` daylight form in `content` names a key (the content checks guarantee it)."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "cases", MappingProxyType(dict(self.cases)))
@@ -182,3 +185,4 @@ class World:
         object.__setattr__(self, "callings", MappingProxyType(dict(self.callings)))
         object.__setattr__(self, "forgettings", MappingProxyType(dict(self.forgettings)))
         object.__setattr__(self, "knots", MappingProxyType(dict(self.knots)))
+        object.__setattr__(self, "smokes", MappingProxyType(dict(self.smokes)))

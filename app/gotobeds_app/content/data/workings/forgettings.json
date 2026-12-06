@@ -114,5 +114,62 @@
     "spare": ["dairy"],
     "wish": "pup",
     "outcomes": {"wish_kept": "hob_pup_kept", "wish_lost": "hob_pup_lost"}
+  },
+  {
+    "id": "wilf_sickroom",
+    "herbs": [
+      {"id": "sage", "short": "Sage", "kind": "reed", "at": {"x": 50, "y": 4}, "effect": "sweetens the air", "icon": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it. Folk say its smoke sweetens the air."},
+      {"id": "rosemary", "short": "Rosemary", "kind": "reed", "at": {"x": 16, "y": 16}, "effect": "clears a thick head", "icon": "rosemary", "rule": "Dry rosemary. It burns, and passes fire to every herb tied to it. Folk say its smoke clears a thick head."},
+      {"id": "rue", "short": "Green rue", "kind": "reed", "at": {"x": 84, "y": 16}, "effect": "sets off a cough", "icon": "rue", "rule": "Green rue, cut this morning. It catches and smoulders, and passes fire to every herb tied to it. Its thick smoke sets off a cough."}
+    ],
+    "ties": [
+      {"id": "sage_rosemary", "herbs": ["sage", "rosemary"]},
+      {"id": "sage_rue", "herbs": ["sage", "rue"]},
+      {"id": "rosemary_rue", "herbs": ["rosemary", "rue"]}
+    ],
+    "burn": ["sage", "rosemary"],
+    "spare": ["rue"],
+    "outcomes": {"done": "wilf_sickroom_bound"},
+    "guide": {
+      "steps": [
+        {
+          "act": {"kind": "light", "herb": "sage"},
+          "lights": [{"kind": "herb", "id": "sage"}],
+          "do": "Leave the loose end at the sage.",
+          "why": "Fire starts where she lights it, and his mother wants the air sweet."
+        },
+        {
+          "act": {"kind": "wet", "herb": "rue"},
+          "lights": [{"kind": "herb", "id": "rue"}],
+          "do": "Wet the rue.",
+          "why": "The rue is tied to the sage and to the rosemary, so cutting one thread still lets fire reach it. A wet herb won't catch."
+        },
+        {
+          "act": {"kind": "commit"},
+          "lights": [],
+          "do": "Bind the bundle.",
+          "why": "When his mother lights it, the sage and the rosemary will burn, and the wet rue won't catch."
+        }
+      ],
+      "done": "The bundle is bound. Your first smoking is ready to go home."
+    }
+  },
+  {
+    "id": "bells_sickroom",
+    "herbs": [
+      {"id": "sage", "short": "Sage", "kind": "reed", "at": {"x": 16, "y": 4}, "effect": "sweetens the air", "icon": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it. Folk say its smoke sweetens the air."},
+      {"id": "myrtle", "short": "Myrtle", "kind": "myrtle", "at": {"x": 50, "y": 4}, "effect": "drives off the flies", "icon": "myrtle", "catches_from": "rosemary", "passes_to": "sage", "rule": "Bog myrtle. It burns one way: it catches only from the rosemary, and passes fire only to the sage. Folk say its smoke drives off the flies."},
+      {"id": "rosemary", "short": "Rosemary", "kind": "reed", "at": {"x": 84, "y": 4}, "effect": "clears a thick head", "icon": "rosemary", "rule": "Dry rosemary. It burns, and passes fire to every herb tied to it. Folk say its smoke clears a thick head."},
+      {"id": "rue", "short": "Green rue", "kind": "reed", "at": {"x": 50, "y": 16}, "effect": "sets off a cough", "icon": "rue", "rule": "Green rue, cut this morning. It catches and smoulders, and passes fire to every herb tied to it. Its thick smoke sets off a cough."}
+    ],
+    "ties": [
+      {"id": "sage_myrtle", "herbs": ["sage", "myrtle"]},
+      {"id": "myrtle_rosemary", "herbs": ["myrtle", "rosemary"]},
+      {"id": "rosemary_rue", "herbs": ["rosemary", "rue"]},
+      {"id": "sage_rue", "herbs": ["sage", "rue"]}
+    ],
+    "burn": ["sage", "myrtle"],
+    "spare": ["rue"],
+    "outcomes": {"done": "bells_sickroom_bound"}
   }
 ]

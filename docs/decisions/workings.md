@@ -384,6 +384,22 @@ only by a reply's `bottle` daylight form, never owed by a reply's `calls`, and r
 First on day 150 still brings in the fen as its new idea: its guide now calls it the first bottle for the water and
 names the two things that differ, the waterline and the price.
 
+The smoke is Forgetting's daylight form (#658): a forgetting case whose herbs hold an `effect` ("sweetens the air") where a
+night forgetting's hold a `memory`, one reading to a case, played through the same rules and solver and bound at the
+counter by a reply's `smoke` daylight form. The household lights it at home, so the keeper only binds it (the commit is
+"Bind the bundle"); it fires on a harm, never a person, so nobody forgets anything and it costs no memory. A smoke spares
+exactly one herb and has no wish (the unwanted effect: the rue that must not catch), it is never owed at night (a reply's
+`forgets` naming one is `everyday_forgotten`) and records its reply's key
+(`app/gotobeds_app/content/forgettings/cases.py`, `HearthSmoke`). Two ship, each an afternoon ask first in its slot on a
+day that writes no afternoon customers: Wilf's sickroom for Susan (the guided First, day 54: sage, rosemary and green rue
+in a triangle, the rue wetted so it will not catch) and Lettice's back room for Josiah (unguided, day 246: four herbs, a
+bog myrtle that catches only from the rosemary and passes only to the sage). The rue is green, a damp herb that catches and
+smoulders, never moss, so "damp moss never burns" and the Wet action hold for every case. "Never after a death" is the
+custom's own condition (someone alive and ill) and needs no `when`: neither sick person dies on any route. Like the folk
+bottle and the knot, an unguided smoke shows no live verdict and no goal line (the asker says what the room needs and each
+herb's rule says what its smoke does), its Bind is never greyed, and a miss is the asker's to answer. The surface's state line says "When she lights it": the "she" is fixed text because both shipped smokes are lit by a woman,
+and a smoke lit by a man adds a field for who lights it.
+
 Six bottles ship, in teaching order, each a regular in their own voice: Wilf's for his mother's step (the guided First,
 day 10), Hob's dairy step (the bent pins, taught in two guided steps, day 30), Tom's new door (the shaving that narrows
 it, taught the same way, day 46), Josiah's stable step (a chestnut that catches the horse is the trap, day 89), Mrs
@@ -426,7 +442,7 @@ The listing says the fewest memories the case can be done for, which the solver 
 every label the pencilled plan blanks, in order, from the function the command pays by. A burn needing more memories
 than the recipes the shopkeeper has made is refused, and when even the fewest is too many the slip is greyed with the
 reason before the bundle is opened (design rulings on #100, 2026-12-01). Since the price is one per herb burnt, every
-herb that can burn must be one of the asker's memories: the case format refuses one that is not. The solver holds a
+herb that can burn must be one of the asker's memories (or, in a smoke, hold an effect): the case format refuses one that is neither, and one that is both. The solver holds a
 guided First to the fewest memories the case allows.
 
 A forgetting is not letting go, so it never writes a name on Ebba's list ("A name on Ebba's list is written once, and

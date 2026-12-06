@@ -5,7 +5,7 @@ import { doneBox } from '../../backroom/done';
 import type { Leave } from '../../backroom/working';
 import { el } from '../../counter/dom';
 import { partsEl, priceEl } from '../../counter/figure';
-import { commitControl, leaveButton, workingRegion } from '../../actions/working';
+import { commitControl, leaveButton, workingRegion, type Room } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
 import { goalOf, priceOf, statusOf } from '../words';
@@ -28,39 +28,47 @@ function rulesBox(doc: Document, ui: Ui): HTMLElement {
   return revealOnOpen(traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules))));
 }
 
-function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () => void): HTMLElement {
-  if (walking) return doneBox(doc, ui.table.done, done);
+function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () => void, room: Room): HTMLElement {
+  if (walking) return doneBox(doc, ui.table.done, done, room);
   const step = ui.hand.step;
   if (!ui.hand.guided || step === null) return rulesBox(doc, ui);
   const steps = ui.table.guide;
-  const price = step.act === 'commit' ? [el(doc, 'p', 'reason price', ...partsEl(doc, priceOf(ui.hand.reading.burnt.length, work.blanks)))] : [];
+  const price = step.act === 'commit' && !ui.table.everyday ? [el(doc, 'p', 'reason price', ...partsEl(doc, priceOf(ui.hand.reading.burnt.length, work.blanks)))] : [];
   const box = el(doc, 'div', 'th-guide', el(doc, 'p', 'now', step.do), el(doc, 'p', 'reason', step.why), ...price,
     pips(doc, steps.length, steps.indexOf(step)));
   box.setAttribute('role', 'status');
   return box;
 }
 
+/** The verdict as the fire reads (none for an unguided smoke), then what the asker said to a smoke that missed. */
 function verdict(doc: Document, ui: Ui): HTMLElement {
-  const line = el(doc, 'p', 'th-reading', statusOf(ui.table, ui.hand.reading));
-  line.setAttribute('aria-live', 'polite');
-  return line;
+  const now = statusOf(ui.table, ui.hand.reading);
+  const status = now === null ? [] : [el(doc, 'p', 'th-reading', now)];
+  status.forEach((p) => p.setAttribute('aria-live', 'polite'));
+  const miss = ui.hand.miss;
+  const said = miss === null ? [] : [el(doc, 'p', 'th-reading th-miss', el(doc, 'b', '', `${miss.speaker.name ?? ''}:`), ` ${miss.spans.map((s) => s.text).join('')}`)];
+  said.forEach((p) => p.setAttribute('role', 'status'));
+  return el(doc, 'div', 'th-read', ...status, ...said);
 }
 
-function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
+function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, room: Room): HTMLElement {
   if (walking) return el(doc, 'div', 'th-foot');
   const leaving = !ui.hand.locked;
-  const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
+  const back = leaveButton(doc, room, leaving ? () => leave.back() : null);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Start again');
-  const light = commitControl('light_bundle', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
-  const price = el(doc, 'span', 'price', priceEl(doc, work.price, ''),
+  const light = commitControl(ui.table.everyday ? 'bind_bundle' : 'light_bundle',
+    (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
+  const price = ui.table.everyday ? priceEl(doc, work.price) : el(doc, 'span', 'price', priceEl(doc, work.price, ''),
     priceEl(doc, priceOf(ui.hand.reading.burnt.length, work.blanks), 'memories'));
   return workingRegion(el(doc, 'div', 'th-foot', back, ...(leave.firstRuns ? [] : [again]), price, light));
 }
 
-export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
+export function drawSurface(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, room: Room): HTMLElement {
   const sub = [work.who, work.due].filter((s) => s !== '').join(' · ');
   const head = el(doc, 'div', 'th-head', el(doc, 'b', 'title', work.title), el(doc, 'span', 'sub', sub));
-  const left = el(doc, 'div', 'th-left', el(doc, 'p', 'th-goal', goalOf(ui.table)), drawBundle(doc, ui));
-  const side = el(doc, 'div', 'th-side', guideBox(doc, ui, work, walking, () => leave.done()), verdict(doc, ui));
-  return decision(el(doc, 'div', 'th fg hearth', head, el(doc, 'div', 'th-main', left, side), foot(doc, ui, work, walking, leave)));
+  const goal = goalOf(ui.table);
+  const left = el(doc, 'div', 'th-left', ...(goal === null ? [] : [el(doc, 'p', 'th-goal', goal)]), drawBundle(doc, ui));
+  const side = el(doc, 'div', 'th-side', guideBox(doc, ui, work, walking, () => leave.done(), room), verdict(doc, ui));
+  const ground = ui.table.everyday ? 'counter-day' : 'hearth';
+  return decision(el(doc, 'div', `th fg ${ground}`, head, el(doc, 'div', 'th-main', left, side), foot(doc, ui, work, walking, leave, room)));
 }

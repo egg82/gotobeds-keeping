@@ -22,9 +22,11 @@ def main(database: str, out: str) -> None:
     from gotobeds_app.content.forgettings import forget_tables_of
     from tests.back_room_contract.test_forgetting import world
     from tests.minigames.forget.sample import bundle, first
+    from tests.sim_contract.lib import library
 
     app = create_app()
-    tables = forget_tables_of({"first": first(), "bundle": bundle()})
+    smokes = {i: library().forgettings[i] for i in ("wilf_sickroom", "bells_sickroom")}
+    tables = forget_tables_of({"first": first(), "bundle": bundle(), **smokes})
     app.state.services = replace(app.state.services, world=world(), forgettings=tables)
     with TestClient(app, base_url="https://testserver") as client:
         save = client.post("/api/saves", headers=W).json()["save_id"]
@@ -48,6 +50,8 @@ def main(database: str, out: str) -> None:
             send("end_slot")
         write("forget_night", client.get(f"/api/saves/{save}/state").json())
         write("first", client.get("/api/forgettings/first").json())
+        write("wilf_sickroom", client.get("/api/forgettings/wilf_sickroom").json())
+        write("bells_sickroom", client.get("/api/forgettings/bells_sickroom").json())
         write("forgotten", send("burn", visit="v_pat", light="door", wet=None, cut="door_son"))
 
 

@@ -6,9 +6,10 @@ import type { ForgettingView } from '../api';
 import { figure, plural, type Part } from '../counter/figure';
 import type { Plan, Reading } from './reading';
 
+/** What a herb is called in a sentence: the memory it holds, or for a smoke's herb its label. */
 function memoryOf(table: ForgettingView, id: string): string {
   const herb = table.herbs.find((h) => h.id === id);
-  return herb?.memory ?? herb?.short ?? id;
+  return (table.everyday ? herb?.short.toLowerCase() : herb?.memory) ?? herb?.short ?? id;
 }
 
 function capital(words: string): string {
@@ -25,20 +26,25 @@ export function captionOf(table: ForgettingView, plan: Plan, reading: Reading, i
   const lit = plan.light === id;
   if (reading.status === 'unlit') return table.herbs.find((h) => h.id === id)?.kind === 'moss' ? 'never burns' : wet ? 'wet' : '';
   if (reading.status === 'smoulders') return lit ? "won't catch" : wet ? 'wet' : '';
-  if (reading.burnt.includes(id)) return lit ? 'lit · burns' : 'burns';
+  if (reading.burnt.includes(id)) return lit ? (table.everyday ? 'loose end · burns' : 'lit · burns') : 'burns';
   return wet ? 'wet · kept' : 'kept';
 }
 
-/** The goal over the bundle: "Forget barring the door against him. Keep her boy's name." */
-export function goalOf(table: ForgettingView): string {
+/** The goal over the bundle: "Forget barring the door against him. Keep her boy's name." None for a smoke: the asker says what
+ * the room needs, and the herbs' rules say what each does. */
+export function goalOf(table: ForgettingView): string | null {
+  if (table.everyday) return null;
   const forget = `Forget ${listed(table.burn.map((id) => memoryOf(table, id)))}.`;
   const keep = table.spare.length > 0 ? ` Keep ${listed(table.spare.map((id) => memoryOf(table, id)))}.` : '';
   const wish = table.wish !== null ? ` Keep ${memoryOf(table, table.wish)} if you can.` : '';
   return forget + keep + wish;
 }
 
-/** The reading's verdict in a line: what lighting the plan would do. */
-export function statusOf(table: ForgettingView, reading: Reading): string {
+/** The reading's verdict in a line: what lighting the plan would do. None for a smoke without a guided First: it is not told
+ * whether it is right, only the asker's miss line answers a bundle that is not (docs/decisions/principles.md, "A refused
+ * seal at the counter is the asker's to answer"). */
+export function statusOf(table: ForgettingView, reading: Reading): string | null {
+  if (table.everyday && table.guide.length === 0) return null;
   switch (reading.status) {
     case 'unlit': return 'Nothing is lit yet.';
     case 'smoulders': return "It won't catch: moss and a wetted herb never burn.";
@@ -53,7 +59,8 @@ export function statusOf(table: ForgettingView, reading: Reading): string {
     case 'forgotten': {
       const wish = table.wish === null ? '' : reading.verdict === 'wish_kept'
         ? ` ${capital(memoryOf(table, table.wish))} is kept.` : ` ${capital(memoryOf(table, table.wish))} goes too.`;
-      return `Lighting this forgets ${listed(table.burn.map((b) => memoryOf(table, b)))}.${wish}`;
+      return table.everyday ? `When she lights it, this burns ${listed(table.burn.map((b) => memoryOf(table, b)))} and not ${listed(table.spare.map((s) => memoryOf(table, s)))}.`
+        : `Lighting this forgets ${listed(table.burn.map((b) => memoryOf(table, b)))}.${wish}`;
     }
   }
 }
