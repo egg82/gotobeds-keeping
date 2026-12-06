@@ -473,7 +473,7 @@
   {"id": "wat_did_mare", "speaker": "wat", "mood": "sheepish", "source": "draft", "text": "I've done it once on my own, for the mare. She came back exactly as she went in, and she hasn't shed her coat in six years."},
   {"id": "wat_wants_browband", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "We'll start small. The water took her browband along with her, and I'd like it back, because it was hers."},
   {"id": "you_let_wat_show", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tell Wat you'll seal the bottle yourself."},
-  {"id": "wat_water_honey", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Water at the bottom and honey over it. It costs you years, the same as a keeping, so never do it for anything you don't mean."},
+  {"id": "wat_water_honey", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "Water at the bottom and honey over it. It costs you years, the way a keeping does, so never do it for anything you don't mean."},
   {"id": "wat_comes_back_bottle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat comes in with an empty bottle in one hand and a jug of water in the other, a pot of honey tucked under his arm."},
   {"id": "wat_coldhythe_lad", "speaker": "wat", "mood": "neutral", "source": "draft", "text": "The lad I've been teaching at Coldhythe can't keep his mind on the sealing, and I won't trust the water to him. You've been straight with me since I first came in about Kit, so I want it to be you."},
   {"id": "browband_called", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The wax sets, and the mare's browband lies beside the bottle, dry, as if the water never had it."},
