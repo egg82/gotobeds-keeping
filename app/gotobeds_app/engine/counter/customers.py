@@ -10,12 +10,17 @@ villager who cannot come (already in the slot, brought by the day's own beats, o
 slot. So no villager comes twice while another with visits left who could have come that slot has not come once. Then
 `customers.<season>.<villager>` orders that villager's problems from their visits in the season's pool, and the draw takes
 the first left, on a wrong day passing over (and spending) any they ask right (`asks_wrong`). Nobody comes twice in a
-slot, and no villager-and-problem pair comes again in a season: a villager whose bag is spent stays out of the draw until
-the season turns, and a slot with nobody who can come has fewer than its written count. The count of every stream at any
-slot is fixed by the calendar and the content, so no draw is kept on the state: the same seed brings the same customers
-to the same slot, and replay never sees a draw."""
+slot, and no villager-and-problem pair comes again in a season.
 
-from collections.abc import Callable
+A visit that came in any earlier slot of the game is seen. While the season's bag holds a visit not yet seen, a seen one
+counts as no visit left: it is skipped, never spent, and no villager holding only seen visits is drawn. Once every visit
+left in the bag is seen, the seen ones come back. A slot with nobody who can come has fewer than its written count. The
+count of every stream at any slot is fixed by the calendar and the content, and so is what was seen, so no draw is kept
+on the state: the same seed brings the same customers to the same slot, and replay never sees a draw. Before any season
+has turned nothing is seen but what the season itself drew, so the first season's draws are those of the rule without
+seen."""
+
+from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 
 from ..chance import nth
@@ -89,14 +94,19 @@ class _Bag:
     problems: dict[str, tuple[str, ...]]
     spent: set[str] = field(default_factory=set[str])
 
-    def left(self, who: str) -> bool:
-        return any(x not in self.spent for x in self.problems[who])
+    def skips(self, seen: Collection[str]) -> Collection[str]:
+        """What the draw passes over now: `seen` while a visit left in the bag is not in it, else nothing."""
+        fresh = any(x not in self.spent and x not in seen for xs in self.problems.values() for x in xs)
+        return seen if fresh else ()
 
-    def pick(self, who: str, wrong: bool) -> str | None:
-        """`who`'s next problem left, or None once there is none. On a day whose customers ask wrong it passes over (and
-        spends) any they ask right."""
+    def left(self, who: str, skip: Collection[str]) -> bool:
+        return any(x not in self.spent and x not in skip for x in self.problems[who])
+
+    def pick(self, who: str, skip: Collection[str], wrong: bool) -> str | None:
+        """`who`'s next problem left and not in `skip`, or None once there is none. On a day whose customers ask wrong it
+        passes over (and spends) any they ask right."""
         for visit in self.problems[who]:
-            if visit in self.spent:
+            if visit in self.spent or visit in skip:
                 continue
             self.spent.add(visit)
             if not wrong or asks_wrong(self.content.visit_by_id[visit]):
@@ -116,6 +126,7 @@ def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
 def _draws(world: World, pool: Customers, seed: int) -> dict[tuple[int, Slot], tuple[str, ...]]:
     content = world.content
     bags = dict[str, _Bag]()
+    seen = set[str]()
     out = dict[tuple[int, Slot], tuple[str, ...]]()
     for played in content.days.played:
         season = world.calendar.facts(played.day).season
@@ -127,13 +138,15 @@ def _draws(world: World, pool: Customers, seed: int) -> dict[tuple[int, Slot], t
         for slot in FRONT:
             came: list[str] = []
             while len(came) < played.customers.get(slot, 0):
+                skip = bag.skips(seen)
                 here = {content.visit_by_id[c].villager for c in came}
-                who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v))
+                who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v, skip))
                 if who is None:
                     break
-                visit = bag.pick(who, wrong)
+                visit = bag.pick(who, skip, wrong)
                 if visit is not None:
                     came.append(visit)
+                    seen.add(visit)
             if came:
                 out[played.day, slot] = tuple(came)
     return out

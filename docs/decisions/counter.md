@@ -14,6 +14,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   the villager, the second that villager's problem (`app/gotobeds_app/engine/counter/customers.py`). Since chance picks who, every
   customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
   echoes, and none ever trades.
+  **What has been seen is kept for the whole game** (design session ruling on #582). Most visits carry two seasons, and
+  a bag that started afresh each season let a visit seen in winter come back word for word in thaw. A visit that came in
+  any earlier slot is seen, and while the season's bag still holds a visit nobody has seen, the draw skips every seen
+  one (it is not spent) and passes over a villager whose visits left are all seen. Once every visit left in the bag has
+  been seen, the seen ones come back. What was seen follows from the seed and the calendar as the draw does, so it is
+  worked out, never kept on the state; before the first season turns nothing is seen but what that season drew, so the
+  first winter's customers, days 1 and 2 among them, are unchanged. Every thaw visit is also a winter one, so the
+  winter's customers leave the thaw about 28 unseen visits for 35 customers: over seeds 1 to 300 to day 150 each run
+  still has 7 repeats, all late in the thaw, the nearest 44 days after the first showing (5 before this rule). Green
+  and harvest share no visit with an earlier season. The simulator refuses a run in which a visit comes again while
+  its season held one unseen (`customer_repeat`, `app/gotobeds_app/sim/story/rounds.py`).
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation made up there and then, so every
   serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
