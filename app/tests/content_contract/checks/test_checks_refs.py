@@ -17,7 +17,7 @@ UNKNOWN: list[Fault] = [
     (("visits", 1, "wants", 0), "no_remedy", [("visits[1].wants[0]", "unknown_id")]),
     (("scenes", 0, "cast", 1), "nobody", [("scenes[0].cast[1]", "unknown_id")]),
     (("scenes", 0, "lines", 1), "no_line", [("scenes[0].lines[1]", "unknown_id")]),
-    (("villagers", 0, "news"), [{"line": "no_line", "when": {"years": "spent", "is": ["plain"]}}],
+    (("villagers", 0, "news"), [{"line": "no_line", "when": {"years": "spent", "is": ["plain"]}, "tag": "ordinary"}],
      [("villagers[0].news[0].line", "unknown_id")]),
 ]
 

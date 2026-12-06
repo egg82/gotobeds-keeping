@@ -111,8 +111,14 @@ def test_a_villagers_own_news_comes_before_a_visits_and_is_said_once_a_save() ->
 
 def test_a_villagers_news_is_refused_without_a_when_and_read_from_data() -> None:
     row = {"id": "p", "name": "P", "role": "regular", "source": "draft"}
-    got = villager_from_data({**row, "news": [{"line": "l", "when": {"years": "spent", "is": ["plain"]}}]})
-    assert got.news == (News("l", PLAIN),)
+    got = villager_from_data({**row, "news": [{"line": "l", "when": {"years": "spent", "is": ["plain"]}, "tag": "ordinary"}]})
+    assert got.news == (News("l", PLAIN, "ordinary"),)
     with pytest.raises(ContentFormatError) as raised:
-        villager_from_data({**row, "news": [{"line": "l"}]})
+        villager_from_data({**row, "news": [{"line": "l", "tag": "ordinary"}]})
     assert (raised.value.where, raised.value.reason) == ("news[0].when", "missing_field")
+    with pytest.raises(ContentFormatError) as raised:
+        villager_from_data({**row, "news": [{"line": "l", "when": {"years": "spent", "is": ["plain"]}}]})
+    assert (raised.value.where, raised.value.reason) == ("news[0].tag", "missing_field")
+    with pytest.raises(ContentFormatError) as raised:
+        villager_from_data({**row, "news": [{"line": "l", "when": {"years": "spent", "is": ["plain"]}, "tag": "idle"}]})
+    assert (raised.value.where, raised.value.reason) == ("news[0].tag", "bad_value")
