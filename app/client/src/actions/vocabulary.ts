@@ -74,7 +74,6 @@ export const ACTIONS = {
 
   open_grimoire: { label: fixed('Grimoire'), outcome: 'opens_sheet', region: 'bar' },
   open_calendar: { label: fixed('Calendar'), outcome: 'opens_sheet', region: 'bar' },
-  open_cords: { label: fixed('Cords'), outcome: 'opens_sheet', region: 'bar' },
   open_window: { label: fixed('Window'), outcome: 'opens_sheet', region: 'bar' },
   open_jars: { label: fixed('Jar shelf'), outcome: 'opens_sheet', region: 'bar' },
   end_slot: { label: endLabel, outcome: 'spends_time', region: 'bar', passes: true },

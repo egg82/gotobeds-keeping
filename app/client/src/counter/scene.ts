@@ -212,7 +212,6 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
   bar.append(
     via(['icons', 'book'], 'open_grimoire', shown(() => actions.openGrimoire())),
     via(['icons', 'calendar'], 'open_calendar', shown(() => actions.openCalendar())),
-    shelfButton(doc, 'props', 'cord_icon', 'open_cords', null),
     via(['props', 'window_frame'], 'open_window', shown(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
     counter?.slotDone === true && !guided ? endDone(doc, counter, (b) => actions.endSlot(b), actions.introduce)
