@@ -85,6 +85,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         if r.unchanged is not None and r.unchanged not in lines:
             yield Problem(f"{w}.unchanged", "unknown_id")
     yield from (Problem(f"rings[{i}].villager", "unknown_id") for i, r in enumerate(content.rings) if r.villager not in villagers)
+    yield from (Problem(f"rings[{i}].kept", "unknown_id") for i, r in enumerate(content.rings)
+                if r.kept is not None and r.kept not in villagers)
     yield from (Problem(f"rings[{i}].holders[{j}]", "unknown_id") for i, r in enumerate(content.rings)
                 for j, x in enumerate(r.holders) if x not in villagers)
     yield from (Problem(f"days.played[{i}].skip_line", "unknown_id") for i, d in enumerate(content.days.played)

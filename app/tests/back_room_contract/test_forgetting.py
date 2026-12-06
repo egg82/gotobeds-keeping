@@ -139,7 +139,7 @@ def test_burning_needs_an_owed_forgetting_and_the_night() -> None:
 
 def test_a_forgetting_whose_reply_lets_go_ends_the_keeping_its_asker_alone_holds() -> None:
     data = _content()
-    data["rings"] = [{"id": "r", "name": "R", "villager": "pat", "calling_back": True, "holders": ["pat"], "source": "draft"}]
+    data["rings"] = [{"id": "r", "name": "R", "villager": "pat", "kept": None, "calling_back": True, "holders": ["pat"], "source": "draft"}]
     data["visits"][0]["on_outcome"]["o_renew"]["lets_go"] = "r"
     w = World(calendar(), content_from_data(data), {"case": Case()},
               forgettings={"first": HearthForgetting(first()), "bundle": HearthForgetting(bundle())})

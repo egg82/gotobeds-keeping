@@ -207,7 +207,7 @@
       "cue": null
      },
      {
-      "text": ", mind.",
+      "text": ".",
       "points_at": [],
       "cue": null
      }
@@ -370,6 +370,7 @@
     "month": 2,
     "day_of_month": 5,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"

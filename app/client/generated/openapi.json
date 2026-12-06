@@ -3092,6 +3092,10 @@
             "type": "string",
             "title": "Weekday"
           },
+          "years_ahead": {
+            "type": "integer",
+            "title": "Years Ahead"
+          },
           "feast": {
             "anyOf": [
               {
@@ -3163,6 +3167,7 @@
           "month",
           "day_of_month",
           "weekday",
+          "years_ahead",
           "feast",
           "village_names",
           "moon",
@@ -5928,6 +5933,16 @@
           "asked_by": {
             "$ref": "#/components/schemas/PersonView"
           },
+          "kept": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "due": {
             "anyOf": [
               {
@@ -5968,6 +5983,7 @@
           "ring",
           "name",
           "asked_by",
+          "kept",
           "due",
           "is_due",
           "holds_through",

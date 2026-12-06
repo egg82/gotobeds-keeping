@@ -2,8 +2,8 @@
 when a command sees them out of the shop, by how their visit ended, and what fills its spans."""
 
 from ... import engine
-from ...engine.content.book import MONTHS
 from ...engine.content.model import OWN_ONLY_KINDS
+from ...engine.content.date_text import day_text
 
 
 def ended(state: engine.State, visit: engine.Visit) -> str:
@@ -29,15 +29,14 @@ def exit_line(world: engine.World, visit: engine.Visit, kind: str) -> str | None
     return shared[next(i for i, v in enumerate(world.content.visits) if v.id == visit.id) % len(shared)]
 
 
-def _fills(state: engine.State, world: engine.World, visit: engine.Visit) -> dict[str, str]:
+def fills(state: engine.State, world: engine.World, visit: engine.Visit) -> dict[str, str]:
     """What an exit's spans are filled with: the visitor's first name and the day their commission falls due, as the
     ledger names it ("Saturday 14 February")."""
     name = next(v.name for v in world.content.villagers if v.id == visit.villager)
     out = {"visitor": name.split(" ")[0]}
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     if opened is not None:
-        due = engine.day_facts(state, world, opened.due)
-        out["due"] = f"{due.weekday.capitalize()} {due.day_of_month} {MONTHS[due.month - 1]}"
+        out["due"] = day_text(engine.day_facts(state, world, opened.due), engine.years_ahead(state, world, opened.due))
     return out
 
 
@@ -58,7 +57,7 @@ def exit_of(before: engine.State, after: engine.State, command: engine.Command,
     if given is not None:
         visit = next(v for v in world.content.visits if v.id == given)
         line = exit_line(world, visit, "served")
-        return None if line is None else (line, _fills(after, world, visit))
+        return None if line is None else (line, fills(after, world, visit))
     here = engine.counter(before, world)
     moved = (after.day, after.slot) != (before.day, before.slot)
     if here is None or (engine.counter(after, world) == here and not moved):
@@ -69,4 +68,4 @@ def exit_of(before: engine.State, after: engine.State, command: engine.Command,
     visit = next(v for v in world.content.visits if v.id == here)
     kind = ended(after, visit)
     line = visit.leaves.get(kind) if kind in OWN_ONLY_KINDS else exit_line(world, visit, kind)
-    return None if line is None else (line, _fills(after, world, visit))
+    return None if line is None else (line, fills(after, world, visit))

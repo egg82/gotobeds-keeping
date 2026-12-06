@@ -79,6 +79,8 @@ real problem, and dropping any ring of the pair leaves the others finishable. Ho
 How often a slept-through morning falls on a day nobody plays is a readout too, never a threshold: the simulator prints it
 per run (`docs/engineering/simulator.md`, "Simulator"), and the design session takes the numbers to the owner.
 
+A ring shows the face of the person it keeps, which is its `kept` field in `rings.json`, never the patron whose keeping it is (`villager`), a holder or anything read from its name (owner, 2026-12-05, #574). Gran's ring keeps Nan, Bryony's keeps Bryony; a ring that keeps someone with no portrait (Kit, Maud, Mother Sedge's three) or a thing (the cottage, a calling back's browband, bell, shawl, ring or dog) has `kept: null` and shows no face. Every ring must say, so a ring without the field fails to load.
+
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
 the cottage in a scene the day after the funeral). On a reply that owes a remedy, the letting go comes with the hand-over

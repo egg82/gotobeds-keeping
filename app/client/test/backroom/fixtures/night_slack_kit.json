@@ -56,11 +56,13 @@
     "name": "Wat Fenner",
     "portrait": "wat"
    },
+   "kept": null,
    "due": {
     "day": 240,
     "month": 9,
     "day_of_month": 29,
     "weekday": "tuesday",
+    "years_ahead": 0,
     "feast": {
      "id": "michaelmas",
      "name": "Michaelmas",
@@ -87,6 +89,7 @@
     "month": 10,
     "day_of_month": 2,
     "weekday": "friday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -118,6 +121,7 @@
     "name": "Abner Thew",
     "portrait": "abner"
    },
+   "kept": null,
    "due": null,
    "is_due": false,
    "holds_through": null,
@@ -135,6 +139,7 @@
    "month": 9,
    "day_of_month": 30,
    "weekday": "wednesday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_gibbous",
@@ -251,6 +256,7 @@
     "month": 9,
     "day_of_month": 24,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
@@ -277,6 +283,7 @@
     "month": 10,
     "day_of_month": 1,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
@@ -308,6 +315,7 @@
     "month": 4,
     "day_of_month": 23,
     "weekday": "thursday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Cobb"
