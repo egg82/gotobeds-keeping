@@ -43,8 +43,9 @@ def test_sleep_tea_for_the_boy_is_owed_and_a_lapse_leaves_an_even_lettice_wary()
 
 
 def test_a_wary_lettice_tells_cobbs_news_only_a_visit_later() -> None:
-    assert beats_at_counter(morning(41, trust=(("lettice", 0),))) == ["lettice_forget", "lettice_cobb_gossip"]
-    assert beats_at_counter(morning(41, trust=(("lettice", -1),))) == ["lettice_forget"]
+    hooked = (("lettice_hook", "seen"),)
+    assert beats_at_counter(morning(41, trust=(("lettice", 0),), results=hooked)) == ["lettice_forget", "lettice_cobb_gossip"]
+    assert beats_at_counter(morning(41, trust=(("lettice", -1),), results=hooked)) == ["lettice_forget"]
     told = (("lettice_cobb_gossip", "seen"),)
     assert "lettice_cobb_late" in beats_at_counter(morning(54, trust=(("lettice", -1),)))
     assert "lettice_cobb_late" not in beats_at_counter(morning(54, trust=(("lettice", -1),), results=told))

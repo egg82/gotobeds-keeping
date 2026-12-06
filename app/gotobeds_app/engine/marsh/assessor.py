@@ -168,7 +168,7 @@ def riders(state: State, world: World, day: int) -> tuple[str, ...]:
         return ()
     acting = {c.day: c.stage for c in calls(state, world) if c.stage is not None}
     warn = (law.warning,) if law.warning is not None and warns_of(world, acting.get(day + 1)) else ()
-    since = max((d.day for d in world.content.days.played if d.day < day), default=0)
+    since = max((d.day for d in world.content.days.played if d.day < day and not d.quiet), default=0)
     news = {s.id: s for d, s in sorted(acting.items()) if since < d <= day}.values()
     top = max((s.level for s in news), default=0)
     told = sorted((s for s in news if s.level == top or s.has_effect), key=lambda s: s.level)

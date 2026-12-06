@@ -10,7 +10,7 @@ from collections.abc import Iterator, Mapping
 from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, RING_STATES, WAY_STATES, Calendar, Content, Visit, When, worth
 from ..minigames import forget, ring
 from .problem import Problem
-from .returns.when_returned import returned_when
+from .returns.state_when import state_when
 from .endings.checks import ending_when
 from .callings import BottleCalling
 from .unthreadings import Unthreading
@@ -225,7 +225,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from way_when(content, at, c, is_visit)
             if c.ring is not None:
                 yield from ring_when(content, at, c, is_visit)
-            yield from returned_when(at, c, is_visit)
+            yield from state_when(at, c, is_visit, {s.id for s in content.shelves})
             if c.beat is None or c.beat not in beats:
                 continue
             can = beat_states(content, threadings, unthreadings, c.beat, callings, forgettings)
