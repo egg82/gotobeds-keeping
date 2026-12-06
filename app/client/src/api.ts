@@ -130,6 +130,12 @@ export function getUnthreading(saveId: number, caseId: string, fetcher: typeof f
   return call(fetcher, `/api/saves/${saveId}/unthreadings/${encodeURIComponent(caseId)}`);
 }
 
+/** A ring on the wall as it hangs, for a screen that shows what a working is paid for: the same table a releasing is
+ * played from, with no guide. A ring with no cord written answers not found. */
+export function getRingCord(saveId: number, ring: string, fetcher: typeof fetch = fetch): Promise<Answer<UnthreadingView>> {
+  return call(fetcher, `/api/saves/${saveId}/rings/${encodeURIComponent(ring)}/cord`);
+}
+
 /** One calling case as the page plays it: its items, subjects, goal and guide, never which bottles call. */
 export function getCalling(caseId: string, fetcher: typeof fetch = fetch): Promise<Answer<BottleView>> {
   return call(fetcher, `/api/callings/${encodeURIComponent(caseId)}`);

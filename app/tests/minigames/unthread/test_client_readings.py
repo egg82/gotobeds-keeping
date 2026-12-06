@@ -23,7 +23,7 @@ def table_of(case: Case) -> dict[str, Any]:
     """The case as `GET /api/saves/{save_id}/unthreadings/{id}` gives it, without the guide (the reading never reads it)."""
     t = unthread_table_of(case)
     return {
-        "id": t.id, "frees": list(t.frees), "settled": list(t.settled), "hours": t.hours, "guide": [], "done": "",
+        "id": t.id, "frees": list(t.frees), "settled": list(t.settled), "hours": t.hours, "guide": [], "done": "", "takes_off": [],
         "gone": list(t.gone), "inert": list(t.inert),
         "charms": [{"id": c.id, "name": c.name, "kind": c.kind, "names": c.names, "asks": c.asks, "rule": c.rule} for c in t.charms],
         "subjects": [{"id": i, "name": n} for i, n in t.subjects],

@@ -117,7 +117,7 @@ whose heading is not in that file.
 - [The street sees the years spent](decisions/workings.md): two bands of the years spent, first grey and plainly grey, key
   a few lines of the street, each once a save and at most one a played day.
 - [A keeping slackens, then gives way](decisions/workings.md): a keeping is paid a year at a time, hangs slack for a few
-  days when due, and is renewed in one tap.
+  days when due, and is renewed from its own screen.
 - [A releasing is paid in the morning it sleeps through](decisions/workings.md): a releasing takes the night and the
   next morning's counter, foreseen in its preview.
 - [A calling back is a sealed bottle](decisions/workings.md): the calling-back minigame: layers in a witch bottle, each
