@@ -2,8 +2,12 @@
 references, that each of its visits is a plain diagnosis Chance can bring without changing progress, and that every
 played day's count can be met.
 
-- `unknown_id` at `customers.pool[i].seasons[j]` for no calendar season (a pool visit that is no visit is the placement
-  check's `unknown_id`).
+- `unknown_id` at `customers.pool[i].seasons[j]` for no calendar season, at `customers.pool[i].events[j]` for no calendar
+  event, and at `customers.pool[i].when` for a beat that is no visit or scene (a pool visit that is no visit is the
+  placement check's `unknown_id`);
+  `not_a_beat_condition` at `customers.pool[i].when` for a condition that is not on a beat, and `not_placed` for a beat no
+  played day places: the draw works out each entry's first day from where its beats are placed (`engine/counter/customers.py`,
+  `after_day`).
 - `not_plain` at `customers.pool[i].visit` for a visit that is not a diagnosis, or carries anything that would put it on
   the ledger, come back, or make its draw matter: a due day, a `when`, `guided`, `hangs`, `returns`, an offer, or a reply
   that owes work, pays, asks terms, credits a patron, sets its own trust or lets go of a keeping.
@@ -21,7 +25,7 @@ A pool visit counts as placed (`content/placement/checks.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ...engine import Calendar, Content, Customers, Visit
+from ...engine import Calendar, Content, Customer, Customers, Visit, placed_day
 from ...engine.counter.customers import asks_wrong, theirs
 from ...minigames.diagnosis import Case, winners
 from ..problem import Problem
@@ -39,8 +43,19 @@ def _verdict(v: Visit, case: Case) -> bool:
     return won == {o for o, r in v.on_outcome.items() if r.meets == "real_problem"}
 
 
+def _when(content: Content, c: Customer, w: str) -> Iterator[Problem]:
+    for k in c.when.conditions if c.when else ():
+        if k.beat is None:
+            yield Problem(f"{w}.when", "not_a_beat_condition")
+        elif k.beat not in content.visit_by_id and k.beat not in content.scene_by_id:
+            yield Problem(f"{w}.when", "unknown_id")
+        elif placed_day(content, k.beat) is None:
+            yield Problem(f"{w}.when", "not_placed")
+
+
 def _pool(content: Content, calendar: Calendar, pool: Customers, cases: Mapping[str, Case]) -> Iterator[Problem]:
     seasons = {s.id for s in calendar.seasons}
+    events = {e.id for e in calendar.events}
     for i, c in enumerate(pool.pool):
         w = f"customers.pool[{i}]"
         visit = content.visit_by_id.get(c.visit)
@@ -51,6 +66,8 @@ def _pool(content: Content, calendar: Calendar, pool: Customers, cases: Mapping[
         if visit is not None and visit.case is not None and visit.case in cases and not _verdict(visit, cases[visit.case]):
             yield Problem(f"{w}.visit", "meets_not_winner")
         yield from (Problem(f"{w}.seasons[{j}]", "unknown_id") for j, s in enumerate(c.seasons or ()) if s not in seasons)
+        yield from (Problem(f"{w}.events[{j}]", "unknown_id") for j, e in enumerate(c.events or ()) if e not in events)
+        yield from _when(content, c, w)
 
 
 def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
@@ -61,7 +78,9 @@ def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Ca
         if not d.customers:
             continue
         season = calendar.facts(d.day).season
-        here = () if pool is None else [c for c in pool.of(season) if c.visit in content.visit_by_id]
+        marks = {m.id for m in calendar.facts(d.day).events}
+        here = () if pool is None else [c for c in pool.of(season) if c.visit in content.visit_by_id and c.when is None
+                                        and (c.events is None or marks & set(c.events))]
         if not here:
             yield Problem(f"days.played[{i}].customers", "no_customers")
             continue

@@ -30,6 +30,9 @@ Part of the village bible; the index is `docs/story.md`.
 | Sprained ankle, the ice night | his father's skates on the mere edge in the snow week | thaw (days 17-24) | swollen ankle; feature *His stockings are wet to the knee*. "It was the stage. Don't look at my stockings." The features expose the lie. Susan ties a woollen thread with nine knots on it: "Mum tied the thread on. She says I'm to have the comfrey as well." (proposed; waits on the everyday bottle slice) **[show]** |
 | Dry feverish cough | the spring fever | thaw | no rattle; the wet rag came off his head warm **[show]** |
 | Stomach chill | the fever | thaw | same eaten or not; "like a bread oven", per Josiah **[show]** |
+| Chilblained toes | the wet trap rounds | thaw | red, hot and itching, the skin unbroken, worse by the stove; he asks for goose fat and wants the chilblain rub (camphor) **[show]** |
+| A willow thorn gone bad | a thorn from the willow traps, in his thumb | thaw | split where it went in, yellow at the top, hot and throbbing, a red line starting up the wrist; he asks for the camphor and wants the yarrow poultice, and wants you to look at the yellow **[show]** |
+| Cough after the dyke ice | going through the ice on the dyke to the knees | thaw | rattles in the chest, a fever; he asks for horehound "for the sweet" and wants the elderberry syrup **[show]** |
 | Chickenpox | skimming stones with Agnes, a week after she has it | green | spots in crops, itchy, not very ill; delighted to count them. Cool oatmeal wash and short nails **[show]** |
 | Festered hand | reed and sedge cuts, then the lode water | green, harvest | split across the palm, shiny "like a beetroot", hot; later yellow gloop **[show]** |
 | Bad stomach | eating anything left on the staithe | green | the pie, hot and shivery, came up in the reeds **[show]** |

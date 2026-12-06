@@ -18,15 +18,18 @@ left in the bag is seen, the seen ones come back. A slot with nobody who can com
 count of every stream at any slot is fixed by the calendar and the content, and so is what was seen, so no draw is kept
 on the state: the same seed brings the same customers to the same slot, and replay never sees a draw. Before any season
 has turned nothing is seen but what the season itself drew, so the first season's draws are those of the rule without
-seen."""
+seen. An entry that waits (`events`, or a `when` on beats) is passed over on a day it cannot come (`off_on`), never spent, and the
+season's shuffles hold it all the same, so it changes no draw before the day it opens (the draws are kept per seed and per `holding`)."""
 
 from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 
 from ..chance import block
-from ..content import Content, Customers, Visit
+from ..content import Content, Customer, Customers, Visit
 from ..day import Slot
+from ..passing.beat_state import holds
 from ..passing.kept import Kept
+from ..state import State
 from ..world import World
 
 FRONT = (Slot.MORNING, Slot.AFTERNOON)
@@ -35,7 +38,39 @@ SERVE_HOURS = 1
 """Hours serving an ordinary customer takes, flat: the remedy is made up on the spot (design ruling on #428). Story visits
 cost nothing to serve."""
 
-_kept = Kept[int, dict[tuple[int, Slot], tuple[str, ...]]]()
+_kept = Kept[tuple[int, frozenset[int] | None], dict[tuple[int, Slot], tuple[str, ...]]]()
+
+
+def placed_day(content: Content, beat: str) -> int | None:
+    """The played day `beat` is placed on, in any slot; None if no played day places it."""
+    return next((d.day for d in content.days.played if any(beat in bs for bs in d.beats.values())), None)
+
+
+def after_day(content: Content, entry: Customer) -> int:
+    """The last day an entry's `when` still waits on: the latest day a beat it names is placed (0 with no `when`). The
+    entry comes only on later days, so a beat's result is settled before it counts."""
+    days = (placed_day(content, c.beat) for c in entry.when.conditions if c.beat is not None) if entry.when else ()
+    return max((d or 0 for d in days), default=0)
+
+
+def holding(state: State, world: World) -> frozenset[int]:
+    """The pool entries whose `when` holds in `state` (positions in `Customers.pool`); entries with no `when` are not listed."""
+    pool = world.content.customers
+    return frozenset() if pool is None else frozenset(
+        i for i, c in enumerate(pool.pool) if c.when is not None and holds(state, world, c.when))
+
+
+def off_on(world: World, day: int, held: frozenset[int] | None) -> frozenset[str]:
+    """The pool's visits that cannot come on `day`: an entry whose `events` skip the day, or whose `when` has not held yet
+    (`held` None: every `when` holds)."""
+    pool = world.content.customers
+    if pool is None:
+        return frozenset()
+    events = {m.id for m in world.calendar.facts(day).events}
+    return frozenset(
+        c.visit for i, c in enumerate(pool.pool)
+        if (c.events is not None and not events & set(c.events))
+        or (c.when is not None and (day <= after_day(world.content, c) or (held is not None and i not in held))))
 
 
 def theirs(content: Content, day: int) -> frozenset[str]:
@@ -96,10 +131,11 @@ class _Bag:
     problems: dict[str, tuple[str, ...]]
     spent: set[str] = field(default_factory=set[str])
 
-    def skips(self, seen: Collection[str]) -> Collection[str]:
-        """What the draw passes over now: `seen` while a visit left in the bag is not in it, else nothing."""
-        fresh = any(x not in self.spent and x not in seen for xs in self.problems.values() for x in xs)
-        return seen if fresh else ()
+    def skips(self, seen: Collection[str], off: Collection[str]) -> Collection[str]:
+        """What the draw passes over now: `off` (it cannot come today), and `seen` while a visit left in the bag that can
+        come today is not in it."""
+        fresh = any(x not in self.spent and x not in seen and x not in off for xs in self.problems.values() for x in xs)
+        return {*off, *seen} if fresh else off
 
     def left(self, who: str, skip: Collection[str]) -> bool:
         return any(x not in self.spent and x not in skip for x in self.problems[who])
@@ -125,7 +161,7 @@ def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
     return _Bag(content, _Round(seed, season, villagers), problems)
 
 
-def _draws(world: World, pool: Customers, seed: int) -> dict[tuple[int, Slot], tuple[str, ...]]:
+def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None) -> dict[tuple[int, Slot], tuple[str, ...]]:
     content = world.content
     bags = dict[str, _Bag]()
     seen = set[str]()
@@ -137,10 +173,11 @@ def _draws(world: World, pool: Customers, seed: int) -> dict[tuple[int, Slot], t
         bag = bags[season] if season in bags else bags.setdefault(season, _bag(content, pool, seed, season))
         wrong = played.customers_ask == "wrong"
         away = away_on(content, played.day, bag.round.villagers, bag.problems, wrong)
+        off = off_on(world, played.day, held)
         for slot in FRONT:
             came: list[str] = []
             while len(came) < played.customers.get(slot, 0):
-                skip = bag.skips(seen)
+                skip = bag.skips(seen, off)
                 here = {content.visit_by_id[c].villager for c in came}
                 who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v, skip))
                 if who is None:
@@ -154,16 +191,17 @@ def _draws(world: World, pool: Customers, seed: int) -> dict[tuple[int, Slot], t
     return out
 
 
-def coming(world: World, seed: int, day: int, slot: Slot) -> tuple[str, ...]:
+def coming(world: World, seed: int, day: int, slot: Slot, held: frozenset[int] | None = None) -> tuple[str, ...]:
     """The visit ids of the ordinary customers who come in `slot` on `day`, in the order they come; none on a day that is
-    not played, at night, or with no pool. The game's draws are worked out once per seed and content."""
+    not played, at night, or with no pool. `held` is `holding` of the save asking (None: every `when` holds). The game's
+    draws are worked out once per seed, content and `held`."""
     pool = world.content.customers
     if pool is None or world.calendar.facts(day).season is None or slot not in FRONT:
         return ()
     kept = _kept.of(world.content, world)
-    if seed not in kept:
-        kept[seed] = _draws(world, pool, seed)
-    return kept[seed].get((day, slot), ())
+    if (seed, held) not in kept:
+        kept[seed, held] = _draws(world, pool, seed, held)
+    return kept[seed, held].get((day, slot), ())
 
 
 def serve_hours(world: World, visit: str) -> int:
