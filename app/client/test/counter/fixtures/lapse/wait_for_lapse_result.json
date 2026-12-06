@@ -1,130 +1,58 @@
 {
  "state": {
-  "save_id": 34,
-  "commands": 135,
-  "day": 37,
+  "save_id": 35,
+  "commands": 105,
+  "day": 30,
   "month": 3,
-  "day_of_month": 10,
+  "day_of_month": 3,
   "weekday": "tuesday",
   "feast": null,
   "village_names": [
    "Carter"
   ],
-  "moon": "waning_gibbous",
+  "moon": "full",
   "season": "thaw",
-  "weather": "fog",
+  "weather": "rain",
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "bryony_friend_awake",
+   "beat": "lettice_son_walks",
    "kind": "diagnosis",
    "who": [
     {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
     }
    ],
    "lines": [
     {
-     "id": "bryony_back_for_a_friend",
-     "speaker": {
-      "kind": "shop",
-      "id": null,
-      "name": null
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "Bryony comes in with the basket on her arm and doesn't set it down, as if she might leave again.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null
-    },
-    {
-     "id": "bryony_friend_asks",
+     "id": "lettice_boy_asks",
      "speaker": {
       "kind": "villager",
-      "id": "bryony",
-      "name": "Bryony Teale"
-     },
-     "mood": "sheepish",
-     "spans": [
-      {
-       "text": "I want something for a friend who can't sleep. ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "Never mind who she is.",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "friend_unnamed"
-        }
-       ],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null
-    },
-    {
-     "id": "bryony_friend_eyes",
-     "speaker": {
-      "kind": "shop",
-      "id": null,
-      "name": null
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "When she looks up at you, ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "the skin under her eyes is as dark as a bruise.",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "dark_eyes"
-        }
-       ],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null
-    },
-    {
-     "id": "bryony_friend_since",
-     "speaker": {
-      "kind": "villager",
-      "id": "bryony",
-      "name": "Bryony Teale"
+      "id": "lettice",
+      "name": "Lettice Crane"
      },
      "mood": "worried",
      "spans": [
       {
-       "text": "She's heard the kitchen clock strike every hour of the night since Candlemas",
+       "text": "I want something to ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "stop my boy walking in his sleep",
        "points_at": [
         {
-         "kind": "feature",
-         "id": "friend_lies_awake"
+         "kind": "condition",
+         "id": "sleepwalking"
         }
        ],
        "cue": null
       },
       {
-       "text": ", at the start of February, counting on her fingers the days to Lady Day, when she's to be married.",
+       "text": ". Three nights this week I've found his bed empty and him out on the causeway in his nightshirt.",
        "points_at": [],
        "cue": null
       }
@@ -134,16 +62,99 @@
      "light": null
     },
     {
-     "id": "bryony_friend_gran",
+     "id": "lettice_boy_answers",
      "speaker": {
       "kind": "villager",
-      "id": "bryony",
-      "name": "Bryony Teale"
+      "id": "lettice",
+      "name": "Lettice Crane"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "Gran says a girl outgrows that sort of thing. Gran was in bed by eight on the night she said it.",
+       "text": "When I call him, ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "he turns round and says he's coming, Mam",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "answers"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ", as polite as you like.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "lettice_boy_boots",
+     "speaker": {
+      "kind": "villager",
+      "id": "lettice",
+      "name": "Lettice Crane"
+     },
+     "mood": "cross",
+     "spans": [
+      {
+       "text": "And ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "he'd put his boots on and tied a double knot in each",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "boots"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ". I can't get him to do that for school.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    },
+    {
+     "id": "lettice_boy_post",
+     "speaker": {
+      "kind": "villager",
+      "id": "lettice",
+      "name": "Lettice Crane"
+     },
+     "mood": "worried",
+     "spans": [
+      {
+       "text": "He goes as far as ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "the second post and stops there",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "second_post"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ". The duck-shooters say a man stands in the reeds by that post at dawn, and none of them know him.",
        "points_at": [],
        "cue": null
       }
@@ -153,7 +164,7 @@
      "light": null
     }
    ],
-   "case": "bryony_friend_awake",
+   "case": "lettice_son_walks",
    "guided": false,
    "trade": null,
    "picks": null,
@@ -166,7 +177,43 @@
    "owing": null,
    "serve_hours": 0,
    "serve_refused": null,
-   "remedy_from": []
+   "remedy_from": [
+    {
+     "remedy": "bedtime_tea",
+     "kind": "made",
+     "needs": [
+      {
+       "ingredient": {
+        "id": "valerian",
+        "name": "Valerian",
+        "icon": "valerian"
+       },
+       "count": 1,
+       "short": 0,
+       "sources": [
+        {
+         "kind": "herb_bed",
+         "name": null,
+         "who": null,
+         "slot": "afternoon",
+         "weekdays": []
+        },
+        {
+         "kind": "trade",
+         "name": null,
+         "who": {
+          "id": "bryony",
+          "name": "Bryony Teale",
+          "portrait": "bryony"
+         },
+         "slot": null,
+         "weekdays": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "ledger": [],
   "wants": [],
@@ -419,66 +466,7 @@
     "preselected": null
    }
   ],
-  "sourcing": [
-   {
-    "id": "bryony_sundew",
-    "name": "Ask Bryony for sundew",
-    "comes_with": null,
-    "brought_by": "Bryony Teale",
-    "arrives": {
-     "day": 39,
-     "month": 3,
-     "day_of_month": 12,
-     "weekday": "thursday",
-     "years_ahead": 0,
-     "feast": null,
-     "village_names": [
-      "Cobb"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "cobb",
-       "name": "Cobb",
-       "hour": 10
-      }
-     ],
-     "closed": [],
-     "season": "thaw",
-     "weather": "fog"
-    },
-    "hours": 1,
-    "brings": [
-     {
-      "ingredient": {
-       "id": "sundew",
-       "name": "Sundew",
-       "icon": "sundew"
-      },
-      "count": 1
-     }
-    ],
-    "wants": [
-     {
-      "id": "sleep_tea",
-      "name": "Sleep tea"
-     }
-    ],
-    "takeable": false,
-    "holdings": [
-     {
-      "id": "sleep_tea",
-      "name": "Sleep tea",
-      "kind": "remedy",
-      "held_now": 0,
-      "held_after": 0,
-      "used_in": [],
-      "label": "For anyone who can't sleep.",
-      "owed": []
-     }
-    ]
-   }
-  ],
+  "sourcing": [],
   "wall": [
    {
     "ring": "kit",
@@ -539,20 +527,6 @@
      "weather": "rain"
     },
     "renewal": null
-   },
-   {
-    "ring": "maud",
-    "name": "Maud's keeping",
-    "asked_by": {
-     "id": "abner",
-     "name": "Abner Thew",
-     "portrait": "abner"
-    },
-    "kept": null,
-    "due": null,
-    "is_due": false,
-    "holds_through": null,
-    "renewal": null
    }
   ],
   "night_work": [],
@@ -611,6 +585,10 @@
   "chalk": {
    "readings": [
     {
+     "inches": 59,
+     "stuck": false
+    },
+    {
      "inches": 60,
      "stuck": false
     },
@@ -620,10 +598,6 @@
     },
     {
      "inches": 62,
-     "stuck": false
-    },
-    {
-     "inches": 61,
      "stuck": false
     }
    ],
@@ -668,6 +642,33 @@
    ],
    "last_visit": {
     "on": {
+     "day": 25,
+     "month": 2,
+     "day_of_month": 26,
+     "weekday": "thursday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Cobb"
+     ],
+     "moon": "waxing_gibbous",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Cobb",
+       "hour": 10
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "stage": null,
+    "lines": [],
+    "news": false
+   },
+   "next_visit": {
+    "on": {
      "day": 32,
      "month": 3,
      "day_of_month": 5,
@@ -688,33 +689,6 @@
      "closed": [],
      "season": "thaw",
      "weather": "rain"
-    },
-    "stage": null,
-    "lines": [],
-    "news": true
-   },
-   "next_visit": {
-    "on": {
-     "day": 39,
-     "month": 3,
-     "day_of_month": 12,
-     "weekday": "thursday",
-     "years_ahead": 0,
-     "feast": null,
-     "village_names": [
-      "Cobb"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "cobb",
-       "name": "Cobb",
-       "hour": 10
-      }
-     ],
-     "closed": [],
-     "season": "thaw",
-     "weather": "fog"
     },
     "known": true,
     "stage": null,
@@ -840,6 +814,25 @@
       "backdrop": null,
       "figures": [],
       "light": null
+     },
+     {
+      "id": "shelf_ebba_copy",
+      "speaker": {
+       "kind": "shop",
+       "id": null,
+       "name": null
+      },
+      "mood": "neutral",
+      "spans": [
+       {
+        "text": "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank.",
+        "points_at": [],
+        "cue": null
+       }
+      ],
+      "backdrop": null,
+      "figures": [],
+      "light": null
      }
     ],
     "found": false
@@ -853,32 +846,32 @@
  },
  "passed": [
   {
-   "day": 35,
+   "day": 28,
    "month": 3,
-   "day_of_month": 8,
+   "day_of_month": 1,
    "weekday": "sunday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],
-   "moon": "waning_gibbous",
+   "moon": "waxing_gibbous",
    "events": [],
    "closed": [],
    "season": "thaw",
    "weather": "fog"
   },
   {
-   "day": 36,
+   "day": 29,
    "month": 3,
-   "day_of_month": 9,
+   "day_of_month": 2,
    "weekday": "monday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],
-   "moon": "waning_gibbous",
+   "moon": "waxing_gibbous",
    "events": [],
    "closed": [],
    "season": "thaw",
-   "weather": null
+   "weather": "fog"
   }
  ],
  "said": [
@@ -904,7 +897,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 135,
+  "after": 105,
   "said": [
    {
     "line": {
@@ -931,32 +924,32 @@
   ],
   "passed": [
    {
-    "day": 35,
+    "day": 28,
     "month": 3,
-    "day_of_month": 8,
+    "day_of_month": 1,
     "weekday": "sunday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [],
-    "moon": "waning_gibbous",
+    "moon": "waxing_gibbous",
     "events": [],
     "closed": [],
     "season": "thaw",
     "weather": "fog"
    },
    {
-    "day": 36,
+    "day": 29,
     "month": 3,
-    "day_of_month": 9,
+    "day_of_month": 2,
     "weekday": "monday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [],
-    "moon": "waning_gibbous",
+    "moon": "waxing_gibbous",
     "events": [],
     "closed": [],
     "season": "thaw",
-    "weather": null
+    "weather": "fog"
    }
   ],
   "index": 0,

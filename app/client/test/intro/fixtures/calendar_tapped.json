@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 49,
+  "save_id": 50,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -549,6 +549,25 @@
       "spans": [
        {
         "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went.",
+        "points_at": [],
+        "cue": null
+       }
+      ],
+      "backdrop": null,
+      "figures": [],
+      "light": null
+     },
+     {
+      "id": "shelf_ebba_copy",
+      "speaker": {
+       "kind": "shop",
+       "id": null,
+       "name": null
+      },
+      "mood": "neutral",
+      "spans": [
+       {
+        "text": "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank.",
         "points_at": [],
         "cue": null
        }

@@ -67,7 +67,7 @@ FOR_HER = ('make', {'recipe': 'sleep_tea', 'aside': 'bryony_gran_tired'})  # mad
 FOR_SHELF = ('make', {'recipe': 'sleep_tea'})  # made for the shelf: the wall note can set it aside
 WILF = ('trade', {'visit': 'wilf_eels'})
 TO_WILF = (NEXT, END, END)  # Bryony let go, Ebba's label and day one's afternoon ended: Wilf is at the counter that night
-EMPTY = (NEXT, NEXT, NEXT)  # Bryony let go, Ebba's label read, the morning's ordinary customer let go: the counter is empty, her case still open
+EMPTY = (NEXT, NEXT, NEXT, NEXT)  # Bryony let go, Ebba's label read, the morning's ordinary customer let go, Ebba's chair read: the counter is empty, her case still open
 TONIC = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_tired', 'remedy': 'tonic'})
 
 
@@ -93,7 +93,7 @@ save('diagnosis/fixtures/serve_promised', play(SLEEP_TEA).last)
 save('opening/fixtures/named_result', play(('name', {'name': 'Ysolde', 'gender': 'she'})).last)
 save('counter/fixtures/wilf_after_next', play(*TO_WILF).last)
 save('counter/fixtures/empty_counter', play(*EMPTY).last)
-save('counter/fixtures/settled/slot_done', play(TONIC, NEXT, NEXT).last)  # Bryony served, the customer let go, nothing owed: the morning closes on its vignette
+save('counter/fixtures/settled/slot_done', play(TONIC, NEXT, NEXT, NEXT).last)  # Bryony served, the customer let go, Ebba's chair read, nothing owed: the morning closes on its vignette
 customer = (SLEEP_TEA, FOR_HER, NEXT)  # her tea made for her and the label read: the day's ordinary customer is at the counter, 2 h left
 save('counter/fixtures/customer/at_counter', play(*customer).get('state'))
 save('counter/fixtures/customer/no_hours', play(*customer, ('wait', {'hours': 2})).get('state'))  # the hours gone: serving them is refused
@@ -145,10 +145,13 @@ save('counter/fixtures/walk_scene', ended_until(play(), at_walk).get('state'))
 at_35 = lambda st: (st['day'], st['slot']) == (35, 'morning')  # Abner's commission, let go on day 31, is due today
 s = ended_until(play(), at_35)
 save('counter/fixtures/state_commission_due_today', s.get('state'))
-save('counter/fixtures/waitable_day_thirty_five', s.get('waitable'))
 save('counter/fixtures/schedule/day_thirty_five', s.get('schedule'))
-save('counter/fixtures/wait_preview_lapse', s.get('wait-preview?target=carter'))
-save('counter/fixtures/wait_for_lapse_result', ended_until(play(), at_35).do('wait_for', target='carter')[1])
+at_28 = lambda st: (st['day'], st['slot']) == (28, 'morning')  # Lettice's held coat, let go on day 25, falls due tomorrow; no played day lies between here and the cart
+s = ended_until(play(), at_28)
+save('counter/fixtures/lapse/state_commission_lapsing', s.get('state'))
+save('counter/fixtures/lapse/waitable_day_twenty_eight', s.get('waitable'))
+save('counter/fixtures/lapse/wait_preview_lapse', s.get('wait-preview?target=carter'))
+save('counter/fixtures/lapse/wait_for_lapse_result', ended_until(play(), at_28).do('wait_for', target='carter')[1])
 s = ended_until(play(), at_35)
 s.do('end_slot')
 s.do('end_slot')
@@ -271,8 +274,8 @@ s = play(NAMED)
 save('intro/fixtures/opening', s.get('state'))  # Bryony at the counter, the bar greyed
 save('intro/fixtures/calendar_tapped', s.do('introduce', intro='calendar')[1])  # the greyed calendar tapped early
 save('counter/fixtures/owing/wall_note_customer', play(NAMED, SLEEP_TEA, NEXT).get('state'))  # day 1, a customer at the counter, the tea promised and not made: the wall's note shows it owed
-save('intro/fixtures/first_quiet', play(NAMED, SLEEP_TEA, FOR_HER, NEXT, NEXT).get('state'))  # the label read and the customer let go: the first quiet moment, the wall's notes lit
-to_night = (NAMED, SLEEP_TEA, FOR_HER, NEXT, NEXT, intro('wall_notes'), intro('grimoire'), intro('slot_passes'), END, NEXT, intro('calendar'),
+save('intro/fixtures/first_quiet', play(NAMED, SLEEP_TEA, FOR_HER, NEXT, NEXT, NEXT).get('state'))  # the label read, the customer let go and Ebba's chair read: the first quiet moment, the wall's notes lit
+to_night = (NAMED, SLEEP_TEA, FOR_HER, NEXT, NEXT, NEXT, intro('wall_notes'), intro('grimoire'), intro('slot_passes'), END, NEXT, intro('calendar'),
             END, WILF, NEXT)
 save('intro/fixtures/waits', play(*to_night).get('state'))  # Wilf gone: the wait for the cart is offered, and pointed at
 save('intro/fixtures/customers_gone', play(*to_night, END, ('trade', {'visit': 'josiah_cart'}), NEXT).last)  # after Josiah, the customer's exit on the slip, a step waiting

@@ -25,9 +25,12 @@ def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_village
     assert POOL is not None and LIB.content.endings is not None
     written = {d.day: dict(d.customers) for d in LIB.content.days.played}
     assert written[1] == written[2] == {Slot.MORNING: 1}
+    quiet = {d.day for d in LIB.content.days.played if d.quiet}
     for day, counts in written.items():
         if day == 7:
             assert counts == {}, "the walk to the third post comes home before the counter opens (#456)"
+        elif day in quiet:
+            assert counts == {Slot.MORNING: 2}, "a quiet day keeps to its own scene and two customers (#632)"
         elif 4 <= day < LIB.content.endings.day:
             season = WORLD.calendar.facts(day).season
             marks = {m.id for m in WORLD.calendar.facts(day).events}

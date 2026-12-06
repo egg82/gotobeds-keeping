@@ -56,6 +56,14 @@
    ],
    "due": null,
    "takes": []
+  },
+  {
+   "beat": "ebba_chair",
+   "kind": "scene",
+   "effect": "unseen",
+   "who": [],
+   "due": null,
+   "takes": []
   }
  ],
  "hours_unspent": 4,
