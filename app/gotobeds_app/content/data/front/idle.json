@@ -542,6 +542,19 @@
       "line": "idle_off_cough",
       "off": true,
       "source": "draft"
+    },
+    {
+      "id": "grey_ivy_tea",
+      "line": "ivy_tea_back",
+      "after": "ivy",
+      "when": {"years": "spent", "is": ["plain"]},
+      "source": "draft"
+    },
+    {
+      "id": "grey_small_girl",
+      "line": "idle_small_girl",
+      "when": {"years": "spent", "is": ["plain"]},
+      "source": "draft"
     }
   ],
   "warm": [

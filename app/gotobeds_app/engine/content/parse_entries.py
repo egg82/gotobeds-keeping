@@ -8,6 +8,7 @@ from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping,
 from ..marsh.posts import BACK_STEP, FAR_POST
 from .error import ContentFormatError, source
 from .model import Line, Piece, Rumour, Span, Villager
+from .parse_visits import speaker_news
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 
 ROLES = ("patron", "regular", "keeper")
@@ -32,11 +33,12 @@ YOU = ("address", "subject", "object", "possessive")
 
 @faults_as(ContentFormatError)
 def villager_from_data(data: Any, where: str = "") -> Villager:
-    o = obj(data, where, ("id", "name", "role", "source"), ("portrait", "arrival"))
+    o = obj(data, where, ("id", "name", "role", "source"), ("portrait", "arrival", "news"))
     portrait = text(o["portrait"], at(where, "portrait")) if "portrait" in o else None
     arrival = texts(o["arrival"], at(where, "arrival"), 1) if "arrival" in o else ()
     return Villager(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")),
-                    choice(o["role"], at(where, "role"), ROLES), portrait, source(o, where), arrival)
+                    choice(o["role"], at(where, "role"), ROLES), portrait, source(o, where), arrival,
+                    speaker_news(o["news"], at(where, "news")) if "news" in o else ())
 
 
 def _supply(data: Any, where: str) -> Supply:

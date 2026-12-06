@@ -119,6 +119,16 @@ def _news(data: Any, where: str) -> tuple[News, ...]:
     return tuple(out)
 
 
+def speaker_news(data: Any, where: str) -> tuple[News, ...]:
+    """A villager's news candidates, in order: each carries a `when`, since a visit's own list supplies the one with none."""
+    out: list[News] = []
+    for i, value in enumerate(listed(data, where, 1)):
+        w = f"{where}[{i}]"
+        n = obj(value, w, ("line", "when"))
+        out.append(News(text(n["line"], at(w, "line")), when_from_data(n["when"], at(w, "when"))))
+    return tuple(out)
+
+
 def _when(o: Any, where: str) -> When | None:
     """The entry's optional `when`."""
     return when_from_data(o["when"], at(where, "when")) if "when" in o else None

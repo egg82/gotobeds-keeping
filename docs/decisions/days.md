@@ -283,7 +283,7 @@ results against `State.warm` (what was settled, the days it may be paid on, whet
 only by `engine/counter/warm.py` and added at stored format 3. A vignette may also be said once (`once` in the same file: the first closing from its `from_day`, in its `slot`
 if it names one, written to `State.said`; `calm` keeps it from following a heavy beat straight on), and
 a bag vignette with a `from_day` is out of the pool until that day, the days that hold one back drawing from streams of
-their own so the bag still comes round whole. Priority at a closing: aftermath, warm, once, bag.
+their own so the bag still comes round whole. Priority at a closing: aftermath, warm, a years closing (`docs/decisions/workings.md`, "The street sees the years spent"), once, bag.
 
 A skipped draw lowers the vignette streams' counts in `State.draws` from that slot on. Under the rules a log was played
 under, nothing changes; across this change a save carries its counts in its checkpoint, so only a whole-log replay of
