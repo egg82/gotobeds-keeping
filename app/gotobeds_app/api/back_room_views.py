@@ -7,6 +7,10 @@ from .counter_views import PersonView, person
 from .day_views import DayView, day_at
 
 
+ONE_TAP_RELEASE_LINE = "There's only the one way to take this cord down."
+RENEWAL_LINE = "You'll tie the same knots again, in the same places."
+
+
 class RenewalView(BaseModel):
     """Renewing a slack ring from the wall, done at night by the `renew` command."""
 
@@ -18,6 +22,8 @@ class RenewalView(BaseModel):
     """`renew` would be accepted now: it is night and the night has the hours. One tap renews it; there is no threading."""
     refused: str | None
     """Why `renew` would be refused now, the engine's code (`not_night`, `not_enough_hours`, `slot_closed`); None when workable."""
+    line: str
+    """The shop's narration under the ring on the renewal's screen: why there is nothing to decide."""
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
@@ -91,6 +97,9 @@ class ReleaseWorkView(BaseModel):
     one_tap: bool
     """It plays in one tap, with no releasing surface: it has one winning charm set and no guided First. `unthread`
     with `charms` empty does it."""
+    line: str | None
+    """The shop's narration under the ring on a one-tap releasing's screen, saying why there is nothing to decide; None
+    when the releasing has a choice in it."""
 
 
 class StayUpView(BaseModel):
@@ -152,7 +161,8 @@ class CostsView(BaseModel):
 
 
 def _renewal(r: engine.Renewal, sticks: bool | None) -> RenewalView:
-    return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, refused=r.refused, sticks_mark=sticks)
+    return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, refused=r.refused, sticks_mark=sticks,
+                       line=RENEWAL_LINE)
 
 
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewable: bool = True) -> RingView:
@@ -187,7 +197,8 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
     return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_at(state, world, w.due),
                             hours=w.hours, sleeps=day_at(state, world, w.sleeps),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
-                            sticks_mark=engine.sticks_next(state, world, -1), one_tap=w.one_tap)
+                            sticks_mark=engine.sticks_next(state, world, -1), one_tap=w.one_tap,
+                            line=ONE_TAP_RELEASE_LINE if w.one_tap else None)
             for w in engine.release_work(state, world)]
 
 
