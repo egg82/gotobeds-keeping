@@ -28,6 +28,8 @@ class RingView(BaseModel):
     """The ring id: what a ledger entry's `works` names."""
     name: str
     asked_by: PersonView
+    kept: PersonView | None
+    """Who the ring keeps, whose face it shows; None for someone with no portrait, or a thing, which shows no face."""
     """The patron whose keeping it is (the wall says it is "for" them). Who asked for it outright is not shown."""
     due: DayView | None
     """The day it falls due: tight before it, needing renewal from it. None for a calling back, which hangs with no due
@@ -157,6 +159,7 @@ def ring_view(state: engine.State, world: engine.World, h: engine.Hung) -> RingV
     renewal = next((_renewal(r, sticks) for r in engine.renewals(state, world) if r.ring == h.ring), None)
     through, due = (None, None) if engine.frozen(state) else (engine.holds_through(world, h), h.due)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
+                    kept=None if ring.kept is None else person(world.content, ring.kept),
                     due=None if due is None else day_at(state, world, due), is_due=due is not None and engine.is_due(state, h),
                     holds_through=None if through is None else day_at(state, world, through), renewal=renewal)
 

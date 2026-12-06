@@ -14,7 +14,7 @@ const before = night as StateView;
 const after = (tied as CommandResult).state;
 
 const room = backRoomFrom(before);
-assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false, state: 'tight till Michaelmas', face: 'wat', who: 'Wat Fenner',
+assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false, state: 'tight till Michaelmas', face: null, who: 'Wat Fenner',
   renew: null }]);
 assert.deepEqual(room.work.map((w) => ({ ...w, price: shown(w.price), said: said(w.price) })), [{
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping',
@@ -61,12 +61,12 @@ assert.equal(said(done.years), '3 years spent');
 assert.deepEqual(done.rings, room.rings);
 assert.equal(said(backRoomFrom({ ...after, costs: { ...after.costs, years_spent: 1 } }).years), '1 year spent');
 
-// From its due day a ring sags, says how long it holds, and its frame offers renewing at the API's price; a face is drawn
-// only for someone with a portrait.
+// From its due day a ring sags, says how long it holds, and its frame offers renewing at the API's price; the face is the kept person's,
+// drawn only for someone with a portrait.
 const slackState = slackNight as StateView;
 const [slack] = backRoomFrom(slackState).rings;
 assert.deepEqual({ ...slack, renew: slack?.renew && { ...slack.renew, price: shown(slack.renew.price) } }, {
-  ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: 'wat', who: 'Wat Fenner',
+  ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null, who: 'Wat Fenner',
   renew: {
     ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner',
     due: 'Gives way after Friday 2 October',
@@ -76,7 +76,9 @@ assert.deepEqual({ ...slack, renew: slack?.renew && { ...slack.renew, price: sho
 const [slackRing] = slackState.wall;
 assert.ok(slackRing !== undefined && slackRing.renewal !== null);
 assert.equal(slackRing.renewal.years, slackState.costs.next_keeping_years, 'the price is the next keeping, from the API');
-assert.equal(ringFacts({ ...slackRing, asked_by: { ...slackRing.asked_by, portrait: 'kit' } }, slackState.costs).face, 'kit');
+assert.equal(slackRing.asked_by.portrait, 'wat');
+assert.equal(ringFacts(slackRing, slackState.costs).face, null, "the patron's face is never the ring's");
+assert.equal(ringFacts({ ...slackRing, kept: { id: 'nan', name: 'Nan Teale', portrait: 'nan' } }, slackState.costs).face, 'nan');
 assert.equal(ringFacts({ ...slackRing, renewal: { ...slackRing.renewal, workable: false } }, slackState.costs).renew?.workable, false);
 
 // Renewed: the ring hangs tight again a year on (its date says so), the years are paid, and nothing is offered to renew.

@@ -31,8 +31,8 @@ def call_content() -> dict[str, Any]:
         "remedies": [], "recipes": [], "scenes": [], "visits": [visit],
         "lines": [{"id": "l", "speaker": "shop", "mood": "neutral", "text": "l", "source": "draft"}],
         "days": {"played": [{"day": 1, "morning": ["v_pat"], "afternoon": [], "night": [], "source": "draft"}], "unplaced": []},
-        "rings": [{"id": "band", "name": "Band", "villager": "pat", "calling_back": True, "holders": ["pat"], "source": "draft"},
-                  {"id": "jory", "name": "Jory", "villager": "pat", "calling_back": True, "holders": ["pat"], "source": "draft"}],
+        "rings": [{"id": "band", "name": "Band", "villager": "pat", "kept": None, "calling_back": True, "holders": ["pat"], "source": "draft"},
+                  {"id": "jory", "name": "Jory", "villager": "pat", "kept": None, "calling_back": True, "holders": ["pat"], "source": "draft"}],
     }
 
 

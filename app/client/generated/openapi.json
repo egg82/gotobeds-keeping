@@ -5933,6 +5933,16 @@
           "asked_by": {
             "$ref": "#/components/schemas/PersonView"
           },
+          "kept": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "due": {
             "anyOf": [
               {
@@ -5973,6 +5983,7 @@
           "ring",
           "name",
           "asked_by",
+          "kept",
           "due",
           "is_due",
           "holds_through",

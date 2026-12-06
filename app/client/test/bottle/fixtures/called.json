@@ -29,6 +29,7 @@
      "name": "Pat",
      "portrait": null
     },
+    "kept": null,
     "due": null,
     "is_due": false,
     "holds_through": null,
