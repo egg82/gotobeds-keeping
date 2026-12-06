@@ -16,6 +16,8 @@
 .bt-tray .pick.used { opacity: .45; }
 .bt-read { display: grid; gap: .3em; }
 .bt-status { margin: 0; color: var(--g6); font-size: .9em; }
+.bt-miss { color: var(--g8); }
+.bt-miss b { color: var(--amb); }
 .bt .th-guide .price { color: var(--amb); opacity: 1; }
 /* An everyday bottle: the cut crock above an earthenware column, on the front counter by day (the counter's wall and
    counter front under the day's grade) rather than the back room's planks. */

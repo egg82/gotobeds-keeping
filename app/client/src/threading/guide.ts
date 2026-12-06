@@ -21,6 +21,8 @@ export interface Hand {
   /** The guided step now current, or null (unguided, or the walk-through). */
   step: Step | null;
   guided: boolean;
+  /** The ring as threaded reads a verdict the case ties off on (`holds`); a tie-off on any other is refused at no cost. */
+  holds: boolean;
   /** The ring is tied: nothing acts but the way back. */
   locked: boolean;
 }
@@ -48,7 +50,7 @@ export function allows(hand: Hand, action: Action): boolean {
     : action.kind === 'place' ? hand.picked !== null && ring[action.at] === null
     : action.kind === 'lift' ? ring[action.at] !== null && ring[action.at] !== undefined
     : action.kind === 'clear' ? ring.some((c) => c !== null)
-    : ring.every((c) => c !== null);
+    : ring.every((c) => c !== null) && (hand.guided || hand.holds);
   return sound && (hand.guided ? stepAllows(hand.step, hand, action) : true);
 }
 

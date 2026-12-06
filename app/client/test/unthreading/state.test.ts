@@ -92,13 +92,13 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
 {
   const { layer, stack, done, server } = open({ ...job, guided: false }, { status: 422, body: { error: 'x' } },
     { status: 500 }, { status: 409 });
-  tap(layer, '[data-key="place-0"]');
+  tap(layer, '[data-key="place-3"]');
   tap(layer, '[data-key="commit"]');
   await settle();
-  assert.deepEqual(server.posted[0]?.body, { after: 3, kind: 'unthread', payload: { visit: 'v_pat', charms: ['thread'] } });
+  assert.deepEqual(server.posted[0]?.body, { after: 3, kind: 'unthread', payload: { visit: 'v_pat', charms: ['lead'] } });
   assert.match(cls(layer, 'commit'), /refused/);
   assert.equal(stack.depth, 1, 'a refused release leaves the page up');
-  assert.match(layer.querySelector<FakeElement>('[data-key="place-0"]')?.attrs['aria-label'] ?? '', /pencilled off 1/);
+  assert.match(layer.querySelector<FakeElement>('[data-key="place-3"]')?.attrs['aria-label'] ?? '', /pencilled off 1/);
   tap(layer, '[data-key="commit"]');
   await settle();
   assert.equal(server.posted.length, 2);
