@@ -15,7 +15,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   see it: places, charms, subjects, goal and its guided First's steps and closing line; never which verdicts hold or their
   `outcome` ids.
 - `tables_of(cases) -> Mapping[str, CaseTable]` (`tables.py`): each case's public table: features, conditions with the
-  grimoire's `has` marks, remedies with the conditions they treat. The case's truth and each remedy's `outcome` id are
+  grimoire's `has` marks, remedies with the conditions they treat, a feature's evidence `ring` when it has one
+  (`unknown_id` at `cases.<case id>.features[i].ring` for a ring content does not have). The case's truth and each remedy's `outcome` id are
   never in it.
 - `cases_from_data(data) -> dict[str, Case]`: the list of cases by id. Errors are `ContentFormatError`: `bad_type` at
   `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with
@@ -140,11 +141,12 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      scene's `cast[j]`, `lines[j]`, `when.beat` (no visit or scene), `guides_make` (no recipe), `wants.recipe` (no recipe), `wants.event` (no calendar event), `wants.line`, `wants.come`, `wants.now`, `wants.later`, `wants.short` or `wants.let_go` (no line) or `lets_go` (no ring, or `not_a_holder` there when no one in its cast holds it)
      (`scenes[i].<field>`); a recipe's input (`recipes[i].inputs.<ingredient id>`),
      `makes` (no counter remedy) or `unchanged` (no line) (`recipes[i].<field>`); a played day's `skip_line` naming no
-     line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`) or `kept` (`rings[i].kept`) or `holders[j]` (`rings[i].holders[j]`); a rumour's `line` (`rumours[i].line`).
+     line (`days.played[i].skip_line`); a ring's `villager` (`rings[i].villager`) or `kept` (`rings[i].kept`) or `holders[j]` (`rings[i].holders[j]`); a rumour's `line` (`rumours[i].line`); a scene's or visit's `aftermath` (`scenes[i].aftermath`,
+     `visits[i].aftermath`).
   2. Speech. `wrong_speaker` at `visits[i]:<line id>`, `scenes[i]:<line id>`, `recipes[i]:<line id>` or
      `days.played[i]:<line id>` when a line the visit, scene, recipe (its `unchanged`), played day (its `skip_line`) or the figure (its `passing`, spoken by the shop only)
      says is spoken by neither `"shop"` nor its villager (a visit) or one of its cast (a scene; a recipe or played day
-     has none, so only the shop; a rumour, `rumours[i]:<line id>`, may be told by any villager or the shop); a visit
+     has none, so only the shop, as for an `aftermath`, `<scene or visit>.aftermath:<line id>`; a rumour, `rumours[i]:<line id>`, may be told by any villager or the shop); a visit
      naming an unknown villager so reports every line it says. Then, per line in
      data order: `unused_line` at `lines[i]` when none of those says it; otherwise `links_outside_request` at
      `lines[i]` when it has any `points_at` and is not in the `request` of some diagnosis visit.

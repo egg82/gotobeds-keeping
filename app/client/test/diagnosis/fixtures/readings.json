@@ -4,10 +4,12 @@
    "id": "bryony_gran_tired",
    "features": [
     {
+     "ring": null,
      "id": "gran_opinions",
      "name": "Gran still has opinions"
     },
     {
+     "ring": null,
      "id": "bryony_yawning",
      "name": "Bryony is yawning"
     }
@@ -199,18 +201,22 @@
    "id": "base",
    "features": [
     {
+     "ring": null,
      "id": "a",
      "name": "Feature a"
     },
     {
+     "ring": null,
      "id": "b",
      "name": "Feature b"
     },
     {
+     "ring": null,
      "id": "c",
      "name": "Feature c"
     },
     {
+     "ring": null,
      "id": "d",
      "name": "Feature d"
     }

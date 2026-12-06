@@ -20,6 +20,7 @@ from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import measure
 from .branches.pool import Forked
+from gotobeds_app.engine import World
 
 
 def target_day(library: Library) -> int:
@@ -43,6 +44,14 @@ def seeded(library: Library, job: tuple[int, int]) -> tuple[tuple[Run, ...], tup
     """Seed `job[0]` played to day `job[1]` by each player, then by the player who never opens the back room."""
     seed, target = job
     return tuple(play(library, seed, player, target) for player in PLAYERS), check_shop(library, seed, target)
+
+
+def named_pace_failures(world: World, paced: tuple[Run, ...], pace: Sequence[Failure]) -> list[Failure]:
+    """The pace failures and the step failures of the paced runs, each logged as it is counted."""
+    counted_failures = [*pace, *step_failures(world, paced)]
+    for failure in counted_failures:
+        print_failure(failure)
+    return counted_failures
 
 
 def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
@@ -81,7 +90,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         print_pace(run)
         print_nights(run)
         print_slept(run)
-    failures += [*pace, *step_failures(world, paced)]
+    failures += named_pace_failures(world, paced, pace)
     for named in check_names(library, jobs=jobs):
         print_named(named)
         failures += named.failures

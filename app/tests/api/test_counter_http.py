@@ -58,8 +58,8 @@ def test_a_commission_left_open_is_on_the_ledger_with_its_due_day(make_client: M
 
 
 def test_the_case_table_shows_the_grimoire_and_not_the_truth(make_client: Maker):
-    client, _ = start(make_client)
-    answer = client.get("/api/cases/bryony_gran_tired")
+    client, save_id = start(make_client)
+    answer = client.get(f"/api/saves/{save_id}/cases/bryony_gran_tired")
     assert answer.status_code == 200
     case = answer.json()
     assert set(case) == {"id", "features", "conditions", "remedies"}
@@ -76,6 +76,6 @@ def test_the_case_table_shows_the_grimoire_and_not_the_truth(make_client: Maker)
 
 
 def test_the_case_route_answers_404_for_an_unknown_case_and_a_stranger(make_client: Maker):
-    client, _ = start(make_client)
-    assert client.get("/api/cases/nobody").status_code == 404
-    assert make_client(1).get("/api/cases/bryony_gran_tired").status_code == 404
+    client, save_id = start(make_client)
+    assert client.get(f"/api/saves/{save_id}/cases/nobody").status_code == 404
+    assert make_client(1).get(f"/api/saves/{save_id}/cases/bryony_gran_tired").status_code == 404
