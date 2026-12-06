@@ -41,8 +41,9 @@ class Span:
     text; `text` is what it says until the player has a name and gender to say instead (`standing/you.py`)."""
     fills: str | None = None
     """What fills this span where the line is said, one of `FILLS`: the visitor's first name (`"visitor"`) or the day
-    their commission falls due (`"due"`), from the same calendar function the ledger shows it by; `text` stands in
-    where there is nothing to fill it from."""
+    their commission falls due (`"due"`), from the same calendar function the ledger shows it by; or, in a days-passed
+    fragment (`kinds/days_passed.py`), the count in words (`"count"`), a weekday (`"weekday"`, `"first"`,
+    `"last"`) or a feast's name (`"feast"`); `text` stands in where there is nothing to fill it from."""
 
 
 @dataclass(frozen=True)
@@ -197,6 +198,8 @@ class Visit:
     settles: bool = False
     """A standing arrangement: the trade is made as the visit goes (`Next()`), with no decision, at no hours. Trade
     visits only."""
+    aftermath: str | None = None
+    """As `Scene.aftermath`: the line a slot which played the visit closes on, in place of a vignette."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
