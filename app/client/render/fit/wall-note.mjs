@@ -2,9 +2,9 @@
 // and a customer at the counter, the note's box meets no box of the slip or its choices, at the widths between a phone and a
 // tablet (the note once overlapped the "Let <name> go" button there; the band's rows were squeezed to the viewport).
 // The page is the built bundle with its API stubbed from a captured fixture, so it needs no server and no bought art.
-// Usage: npm run build && node render/wall-note.mjs
+// Usage: npm run build && node render/fit/wall-note.mjs
 import { chromium } from 'playwright-core';
-import { reach, stub } from './stage.mjs';
+import { reach, stub } from '../stage.mjs';
 
 const SCREEN = { name: 'a customer at the counter, Bryony\'s tea owed', state: 'counter/fixtures/owing/wall_note_customer', steps: [{ do: 'read' }] };
 const SIZES = [[390, 844], [450, 844], [500, 844], [600, 844], [768, 1024]];

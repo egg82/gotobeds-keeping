@@ -9,8 +9,8 @@ import yaml
 
 CLIENT = Path(__file__).resolve().parents[2] / "client"
 CI = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "ci.yml"
-SCRIPT = re.compile(r"node render/([\w-]+\.mjs)")
-IMPORT = re.compile(r"from '\./([\w-]+\.mjs)'")
+SCRIPT = re.compile(r"node render/([\w/-]+\.mjs)")
+IMPORT = re.compile(r"from '(\.\.?/[\w/.-]+\.mjs)'")
 
 
 def legs() -> dict[str, list[str]]:
@@ -20,8 +20,10 @@ def legs() -> dict[str, list[str]]:
 
 
 def checks() -> set[str]:
-    files = {p.name: p.read_text() for p in (CLIENT / "render").glob("*.mjs")}
-    return set(files) - {i for text in files.values() for i in IMPORT.findall(text)}
+    render = CLIENT / "render"
+    files = {p: p.read_text() for p in render.rglob("*.mjs")}
+    imported = {(p.parent / i).resolve() for p, text in files.items() for i in IMPORT.findall(text)}
+    return {p.relative_to(render).as_posix() for p in files if p.resolve() not in imported}
 
 
 def problems(by_leg: dict[str, list[str]], found: set[str]) -> list[str]:
