@@ -12,7 +12,7 @@ from ..minigames import forget, ring
 from .problem import Problem
 from .returns.state_when import state_when
 from .endings.checks import ending_when
-from .news.checks import said_when
+from .news.checks import news_candidates, said_when
 from .callings import BottleCalling
 from .unthreadings import Unthreading
 
@@ -210,7 +210,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
     gated = [(f"visits[{i}]", v.id, v.when, not v.unannounced) for i, v in enumerate(content.visits)]
     gated += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
-    gated += [(f"visits[{i}].news[{j}]", v.id, n.when, False) for i, v in enumerate(content.visits) for j, n in enumerate(v.news)]
+    gated += [(where, beat, n.when, False) for where, beat, n in news_candidates(content)]
     for w, beat, when, is_visit in gated:
         for at, c in conditions(when, f"{w}.when"):
             if c.trust is not None:

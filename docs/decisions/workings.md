@@ -45,6 +45,23 @@ them through the game's own rules once the patron arcs exist.
 - **Rejected:** the village's signs of suspicion as the years cost's stages. Those belong to the Assessor and the
   water mark; years show on the body.
 
+## The street sees the years spent
+
+Years show on the body, and the street notices without remarking (design ruling on #637; the bible's "How the street
+treats the shopkeeper"). The years spent stand in a band, `YEARS_BANDS`: "first" from 3 years (the first working that
+costs years) and "plain" from 18 (the fourth keeping's running total, 40% of the way to the walk); below 3 there is no
+band, and nothing plays. Measured over 40 seeds of each player, the diligent and obliging players reach first grey
+by day 22 and plain by day 89 at the latest; the random player, who barely pays, reaches them in 37 and 2 of 40 runs.
+A `when` on `years` (`{"years": "spent", "is": [...]}`) reads the band, and reads "none" once a line keyed on it has
+come today.
+
+Each such line plays once a save, and at most one comes on a played day, whichever way it comes: a news candidate
+(Hob's and Amos's, declared once on the villager and read before the news of every ordinary visit of theirs) or a
+closing, a vignette with a `when` that a done slot takes in place of a draw (the child in the doorway, and Ivy's tea
+after one of her visits). Both limits read `State.said`, which holds each line shown with the day it was shown: a line
+already there is not said again, and a `when` on `years` reads "none" while a line keyed on `years` was shown today.
+The rate is code; no content says "now and then".
+
 ## A keeping slackens, then gives way
 
 A keeping in place is paid a year at a time (story bible, Magic rules, "The worker pays"). Its ring hangs tight until
