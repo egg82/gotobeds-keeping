@@ -23,7 +23,7 @@ function hand(plan: Plan, guided: boolean): Hand {
 // The slip names the morning slept through in the ruling's words, and who comes back later.
 const [slip] = backRoomFrom(night).releases;
 assert.deepEqual(slip, {
-  kind: 'release', visit: 'v_pat', release: 'first', guided: true, title: 'R', who: 'Pat', due: 'By Wednesday 4 February',
+  kind: 'release', ring: 'r', visit: 'v_pat', release: 'first', guided: true, title: 'R', who: 'Pat', due: 'By Wednesday 4 February',
   price: ['Takes the night', "You'll sleep through tomorrow morning"], later: 'Reg comes back in the afternoon.', workable: true,
   oneTap: false,
 });

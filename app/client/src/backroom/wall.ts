@@ -1,6 +1,6 @@
 // The back-room wall: every keeping in place hangs on its peg as a ring (docs/decisions/presentation.md, "Real art
 // only"), tight until its due day and slack from it, so upkeep reads off the wall; a slack ring's frame offers its
-// renewal with the price, one tap with no threading. The ring sprites are the cut set's `rings` kind; a face is drawn
+// renewal with the price, opened on the ring's own screen, with no threading. The ring sprites are the cut set's `rings` kind; a face is drawn
 // inside only when the person has a portrait, and the page never draws one itself.
 import { sprite } from '../counter/art';
 import { el } from '../counter/dom';
@@ -8,7 +8,7 @@ import { partsSay, priceEl } from '../counter/figure';
 import { actionButton, decision, region } from '../actions/vocabulary';
 import type { RenewFacts, RingFacts } from './facts';
 
-/** Renews a slack ring: sends `renew`, and the room redraws from the state it returns. */
+/** Opens a slack ring's screen, where it is renewed. */
 export type OnRenew = (renew: RenewFacts, control: HTMLElement) => void;
 
 function face(doc: Document, ring: RingFacts): HTMLElement[] {
@@ -17,7 +17,7 @@ function face(doc: Document, ring: RingFacts): HTMLElement[] {
   return [el(doc, 'span', 'med', sprite(doc, 'rings', 'disc', '', 'var(--iu)'), portrait)];
 }
 
-/** The frame's "Renew" with what it costs; it renews the ring while the rules allow, and pulses refused otherwise. */
+/** The frame's "Renew" with what it costs; it opens the ring's screen while the rules allow, and pulses refused otherwise. */
 function renewButton(doc: Document, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
   const button = actionButton(doc, 'renew', { ring: renew.ring }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, priceEl(doc, renew.price));
   button.setAttribute('aria-label', `Renew ${renew.title}: ${partsSay(renew.price)}. ${renew.due}.`);

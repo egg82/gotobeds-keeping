@@ -10,7 +10,8 @@ import type { Job as ForgetJob } from '../forgetting/state';
 import type { Job as ReleaseJob } from '../unthreading/state';
 import { laterText } from '../unthreading/words';
 
-/** Renewing a slack ring, as its frame offers it: one tap sends `renew`, with no threading to play. */
+/** Renewing a slack ring, as its frame offers it: the tap opens the ring's screen, whose "Tie it again" sends `renew`, with no
+ * threading to play. */
 export interface RenewFacts {
   ring: string;
   title: string;
@@ -143,6 +144,8 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
 /** A commission's owed releasing, as its slip offers it and the releasing surface names it. */
 export interface ReleaseFacts extends ReleaseJob {
   kind: 'release';
+  /** The wall ring it releases from, whose screen a one-tap releasing opens. */
+  ring: string;
   workable: boolean;
   /** It has one winning charm set and no guided First, so its slip unthreads it in one tap, with no surface. */
   oneTap: boolean;
@@ -153,6 +156,7 @@ export interface ReleaseFacts extends ReleaseJob {
 export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView): ReleaseFacts {
   return {
     kind: 'release',
+    ring: work.ring,
     visit: work.visit,
     release: work.release,
     guided: costs.mornings_slept === 0,

@@ -1,6 +1,6 @@
 // The back room as a page state pushed over the counter at night: it takes the screen alone, drawn from the API's
-// state, and sends the night's workings of its own (`renew` from the wall, `thread` from the threading surface laid over
-// it, `unthread`, `call_back` and `burn` from theirs). Anything that ends the
+// state, and sends the night's workings of its own (`renew` and a one-tap `unthread` from a ring's screen, `thread` from
+// the threading surface laid over it, `unthread`, `call_back` and `burn` from theirs). Anything that ends the
 // night (ending the slot, a wait from the calendar) goes through the counter, which settles it and closes this room.
 // It keeps what its table reads, and a reload opens it again with the sheet or working that lay over it (`reopen.ts`).
 import './backroom.css';
@@ -24,6 +24,7 @@ import { openBottle } from '../bottle/open';
 import { openForgetting } from '../forgetting/open';
 import { backRoomFrom, type CallFacts, type ForgetFacts, type ReleaseFacts, type WorkFacts } from './facts';
 import { drawBackRoom, type RoomActions } from './scene';
+import { releaseScreen, renewScreen, RingSheet, type RingScreen } from './ring-sheet';
 import { reopenOver, shopLine, tableOf, type Table } from './reopen';
 import { WorkingState, type Plans } from './working';
 
@@ -114,8 +115,10 @@ export class BackRoomState implements PageState {
     const counter = counterFrom(view);
     return {
       openWork: (work, control) => this.openWork(view, work, control),
-      renew: (renew, control) => void this.send(view, control, 'renew', { ring: renew.ring }),
-      unthreadNow: (work, control) => void this.send(view, control, 'unthread', { visit: work.visit, charms: [] }),
+      renew: (renew) => this.openRing(view, renewScreen(backRoomFrom(view), renew),
+        (control) => this.send(view, control, 'renew', { ring: renew.ring })),
+      unthreadNow: (work) => this.openRing(view, releaseScreen(backRoomFrom(view), work),
+        (control) => this.send(view, control, 'unthread', { visit: work.visit, charms: [] })),
       stayUp: (control) => void this.send(view, control, 'stay_up', {}),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
       openWindow: () => this.stack.push(new WindowSheet(this.stack, counter)),
@@ -179,16 +182,30 @@ export class BackRoomState implements PageState {
       });
   }
 
-  /** Staying up, renewing a ring and a releasing with one winning charm set are one tap each: the command is sent here,
-   * and the room redraws from the state it returns. */
-  private async send(view: StateView, control: HTMLElement, kind: 'stay_up' | 'renew' | 'unthread',
-    payload: Record<string, string | readonly string[]>): Promise<void> {
+  /** Lays a ring's screen over the room; `send` does its working from the sheet's button, and the sheet closes once the
+   * command was heard. */
+  private openRing(view: StateView, screen: RingScreen, send: (control: HTMLElement) => Promise<boolean>): void {
     if (this.sending) return;
+    const sheet: RingSheet = new RingSheet(this.stack, screen, (control) => {
+      void send(control).then((done) => { if (done && this.stack.top() === sheet) this.stack.pop(); });
+    });
+    this.stack.push(sheet);
+  }
+
+  /** Staying up, and the one-tap workings a ring's screen offers (renewing a ring, a releasing with one winning charm
+   * set): the command is sent here, and the room redraws from the state it returns. True when the server heard it. */
+  private async send(view: StateView, control: HTMLElement, kind: 'stay_up' | 'renew' | 'unthread',
+    payload: Record<string, string | readonly string[]>): Promise<boolean> {
+    if (this.sending) return false;
     this.sending = true;
     const outcome = await postCommand(view.save_id, view.commands, kind, payload);
     this.sending = false;
-    if (outcome.kind === 'refused' || outcome.kind === 'down') refuse(control);
-    else this.settle(outcome);
+    if (outcome.kind === 'refused' || outcome.kind === 'down') {
+      refuse(control);
+      return false;
+    }
+    this.settle(outcome);
+    return true;
   }
 
   /** What the threading came to: a tied ring redraws the room from the state it returned; a stale log reloads. */
