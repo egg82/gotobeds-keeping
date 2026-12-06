@@ -42,8 +42,15 @@ cheated of time:
   deadline. While anything is open the game never skips a day.
   The skip is part of ending a night: any night whose dawn finds the ledger empty lands on the next played day's
   morning, and the end-slot preview shows it first. With no later played day in content there is no skip. After an arc's
-  last day the pages end on that day's `skip_line`, in the shop's voice; any other pass ends on the page's own pass
-  line. The engine never skips with anything open, and the simulator checks that as an invariant.
+  last day the pages end on that day's `skip_line`, in the shop's voice. Any other pass, a wait's too, ends on one line
+  of at most two sentences the server composes from what passed, so the player can tell empty days from missed story:
+  how long, the feasts among the days, the carter's days, Saturday's chalk and whether it moved, and a Thursday Mr Cobb
+  read the door and did not come in. When Cobb is said his is the second sentence and the carter is left out. Over 14
+  days only the feasts are said, and the chalk if it stood still at least once; over 30 days the count is in months
+  (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
+  more past it). No day carrying a calendar event is called quiet. Each fact is an authored fragment picked by event id and count
+  (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them.
+  The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
   nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless

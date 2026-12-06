@@ -12,6 +12,7 @@ from .when_checks import conditions
 from .placement.checks import check_placement
 from .customers.checks import check_customers
 from .exits.checks import check_exits
+from .days_passed.checks import check_days_passed, fragments
 from .returns.checks import check_returns
 from .source_checks import check_sourcing
 from .supply_checks import check_supply
@@ -112,6 +113,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
     speakers += [(f"exits.{k}", xs, set[str]()) for k, xs in (content.exits or {}).items()]
     speakers += [(f"villagers[{i}].arrival", v.arrival, {v.id}) for i, v in enumerate(content.villagers)]
+    speakers += [(where, (x,), set[str]()) for where, x in fragments(content)]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -269,9 +271,9 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals); empty
+    Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals, the days-passed fragments); empty
     means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(cases), *check_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
-            *check_exits(content), *check_returns(content), *check_arrivals(content))
+            *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar))

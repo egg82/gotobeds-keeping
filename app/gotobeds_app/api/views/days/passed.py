@@ -1,0 +1,137 @@
+"""The shop's one line for days that pass unplayed (docs/decisions/days.md, "Every played day is worth playing"): how
+long, a feast among them, and what the calendar's events did on them, each said by an authored fragment
+(`counter/days_passed.json`, `engine/content/kinds/days_passed.py`) picked by event id and count, filled and joined into
+at most two sentences. The facts are read off the state after the command, so the chalk and the Assessor's visits on
+the passed days are what replay gives; nothing here is stored in the save."""
+
+from collections.abc import Callable
+
+from .... import engine
+from ....engine.content.kinds.days_passed import (
+    ASSESSOR_CASES, CHALK_CASES, LONG_PASS, MONTHS_PAST, DaysPassed, EventLines, cases_of,
+)
+from ...line_views import LineView, SpanView, line_view, speaker_view
+
+LINE_ID = "days_passed"
+"""The id the composed line is sent under: it is made of fragments, so it is no line of the content's own."""
+
+Said = tuple[str, dict[str, str]]
+"""A fragment's case or line id, and what fills its spans."""
+
+
+def _day(facts: engine.DayFacts) -> str:
+    return facts.weekday.capitalize()
+
+
+def _feast(facts: engine.DayFacts) -> str:
+    return "" if facts.feast is None else facts.feast.name
+
+
+def _counted(days: list[engine.DayFacts], name: Callable[[engine.DayFacts], str]) -> Said:
+    """Once, twice or more, each told by `name` (the weekday, or a feast's name) where the fragment says it."""
+    if len(days) == 1:
+        return "one", {"weekday": _day(days[0]), "feast": _feast(days[0])}
+    return "two" if len(days) == 2 else "many", {"first": name(days[0]), "last": name(days[-1])}
+
+
+def _chalk(days: list[engine.DayFacts], state: engine.State, world: engine.World) -> Said:
+    on = {d.day for d in days}
+    stuck = [r.stuck for r in engine.readings(state, world) or () if r.day in on]
+    fill = {"weekday": _day(days[0])}
+    if not any(stuck):
+        return "moved" if len(stuck) == 1 else "moved_every", fill
+    if all(stuck):
+        return "still" if len(stuck) == 1 else "still_every", fill
+    return "still_then_moved" if stuck[0] and not any(stuck[1:]) else "mixed", fill
+
+
+def _assessor(days: list[engine.DayFacts], state: engine.State, world: engine.World) -> Said | None:
+    on = {d.day for d in days}
+    visits = [c for c in engine.calls(state, world) if c.day in on]
+    idle = [c for c in visits if c.stage is None]
+    if not idle:
+        return None
+    return "idle_every" if len(visits) > 1 and len(idle) == len(visits) else "idle", {"weekday": _day(next(d for d in days if d.day == idle[0].day))}
+
+
+def _event(e: EventLines, passed_days: list[engine.DayFacts], state: engine.State, world: engine.World) -> Said | None:
+    """The event's fragment for the days: its line id and fills; None when it held on none of them, names someone not
+    yet met, or is not among its `long` cases over a long pass."""
+    days = [d for d in passed_days if any(m.id == e.event for m in d.events)]
+    if not days or (e.met is not None and e.met not in engine.met(state)):
+        return None
+    water, law = world.calendar.water, world.content.assessor
+    kind = cases_of(e.event, None if water is None else water.read_on, None if law is None else law.visits_on)
+    said = (_chalk(days, state, world) if kind == CHALK_CASES else _assessor(days, state, world)
+            if kind == ASSESSOR_CASES else _counted(days, _day))
+    if said is None or (len(passed_days) > LONG_PASS and said[0] not in e.long):
+        return None
+    return e.lines[said[0]], said[1]
+
+
+def _opener(passed: DaysPassed, days: list[engine.DayFacts]) -> Said:
+    """How long went by: the feast when it was the one day, days, or months past `MONTHS_PAST` days. "Quiet" only
+    when no day carried a calendar event."""
+    quiet = "" if any(d.events for d in days) else "_quiet"
+    if len(days) == 1:
+        one = days[0]
+        return (passed.counts[f"day{quiet}"], {}) if one.feast is None else (passed.feasts[f"only{quiet}"], {"feast": _feast(one)})
+    if len(days) <= MONTHS_PAST:
+        return passed.counts[f"days{quiet}"], {"count": passed.number(len(days))}
+    whole, by = passed.months(len(days))
+    unit = "month" if whole == 1 else "months"
+    case = "nearly_months" if by == "nearly" else f"{unit}_over" if by == "over" else unit
+    return passed.counts[case], {"count": passed.number(whole)}
+
+
+def _feasts(passed: DaysPassed, days: list[engine.DayFacts]) -> list[Said]:
+    feasts = [d for d in days if d.feast is not None]
+    if not feasts or len(days) == 1:
+        return []
+    case, fills = _counted(feasts, _feast)
+    return [(passed.feasts[case], fills)]
+
+
+def _said(world: engine.World, state: engine.State, line: str, fills: dict[str, str]) -> str:
+    return "".join(s.text for s in line_view(world.content, line, state, fills).spans)
+
+
+def _sentence(text: str) -> str:
+    return f"{text[:1].upper()}{text[1:]}."
+
+
+def _sentences(passed: DaysPassed, opener: str, joined: list[tuple[str, str]],
+               alone: list[tuple[EventLines, str]]) -> list[str]:
+    """At most two. With an `alone` event said: the count and every other fragment but those it outranks, then the
+    event's own sentence. Else the count, then the fragments, the count taking one of them when three are said."""
+    if alone:
+        event, said = alone[0]
+        return [passed.listed([opener, *(text for of, text in joined if of not in event.outranks)]), said]
+    return _plain(passed, opener, [text for _, text in joined])
+
+
+def _plain(passed: DaysPassed, opener: str, joined: list[str]) -> list[str]:
+    if len(joined) == 3:
+        return [passed.joiner.join([opener, joined[0]]), passed.joiner.join(joined[1:])]
+    return [opener, passed.joiner.join(joined)] if joined else [opener]
+
+
+def days_passed_line(state: engine.State, world: engine.World, days: list[engine.DayFacts]) -> LineView | None:
+    """The line for `days` passed, as `state` (after the command) reads them; None when no day passed or the content
+    has no fragments."""
+    passed = world.content.days_passed
+    if passed is None or not days:
+        return None
+    joined = [("", _said(world, state, *f)) for f in _feasts(passed, days)]
+    alone: list[tuple[EventLines, str]] = []
+    for e in passed.events:
+        said = _event(e, days, state, world)
+        if said is None:
+            continue
+        if e.alone:
+            alone.append((e, _said(world, state, *said)))
+        else:
+            joined.append((e.event, _said(world, state, *said)))
+    text = " ".join(_sentence(s) for s in _sentences(passed, _said(world, state, *_opener(passed, days)), joined, alone))
+    return LineView(id=LINE_ID, speaker=speaker_view(world.content, "shop"), mood="neutral",
+                    spans=[SpanView(text=text, points_at=[], cue=None)])
