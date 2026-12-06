@@ -234,6 +234,26 @@ line read that often leans on no tic: no twist ending on every line, no appended
 - **Rejected:** a vignette keyed on the save's state (a `when`). A pool that changes with the state breaks the bag's
   guarantee, so a hint that keys on the player's work rides on a played day as a regular's sign instead.
 
+The picker cannot see what the slot held, so a heavy beat could be followed by a loose shutter banging (the cold
+playtest, right after Ebba among the taken). A scene or visit may name an `aftermath` line instead: one short line in
+the shop's narration, specific to its beat, showing a trace of it and naming no feeling. A done slot that played such
+a beat closes on that line (the latest such beat's, if it played two), and nothing is drawn for it; the next slot draws
+as normal, since time has passed. The content check fails an aftermath naming no line or a line not in the shop's voice
+(`app/gotobeds_app/content/checks.py`). It is set only on beats that close their slot on a vignette in the simulator's
+runs: the walk to the third post, Ebba arriving at the back step, the coat burnt, Gran's death and the cottage let go,
+Nan Teale's death seen at Agnes, and Lettice asking to forget her brother. A beat that never comes before a closing
+gets none (the ninth morning and the figure past the third post: no closing in 900 runs). The walk's aftermath is not
+the cold going out of your hand: that line ends the days skipped after the walk, said by the same End, and the ruling
+on #595 keeps a line from being said twice in one slot.
+
+A skipped draw lowers the vignette streams' counts in `State.draws` from that slot on. Under the rules a log was played
+under, nothing changes; across this change a save carries its counts in its checkpoint, so only a whole-log replay of
+a log that had already played one of these beats would say different vignettes after it, and a vignette changes
+nothing else.
+
+- **Rejected:** drawing as usual and showing the aftermath in the vignette's place. It keeps the counts, but a skipped
+  off vignette breaks the bag's one-in-`off_one_in` spacing over what is actually said.
+
 ## A deadline falls where the player can act
 
 A deadline must leave at least one open slot, on or before it, in which the action it requires can be done. Threading
