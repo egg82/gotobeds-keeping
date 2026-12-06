@@ -60,6 +60,8 @@ class Reading:
     """The game day it was chalked; 0 or below for the readings before the save began."""
     inches: int
     stuck: bool
+    named: bool = False
+    """The week's workings alone would have stuck it, but a name was written on Ebba's list that week, so it moved."""
 
 
 @dataclass(frozen=True)
@@ -88,8 +90,15 @@ def _week(state: State, names: frozenset[int], since: int, day: int, extra: int 
     """The reading on `day` is stuck: no name was written on the days from `since` up to the day before (`names`), and
     the workings of those nights outnumber the releasings. `extra` is one more working (1) or releasing (-1) tonight,
     for a preview."""
-    if any(since <= d < day for d in names):
-        return False
+    return not _named(names, since, day) and _worked(state, since, day, extra)
+
+
+def _named(names: frozenset[int], since: int, day: int) -> bool:
+    return any(since <= d < day for d in names)
+
+
+def _worked(state: State, since: int, day: int, extra: int = 0) -> bool:
+    """The workings of the days from `since` up to the day before outnumber the releasings, names aside."""
     week = [kind for d, kind in state.workings if since <= d < day]
     released = week.count("releasing")
     worked = len(week) - released
@@ -111,7 +120,7 @@ def readings(state: State, world: World) -> tuple[Reading, ...] | None:
         stuck = day > 0 and _week(state, names, since, day)
         if not stuck:
             inches += water.step(calendar.date_of(day).month)
-        out.append(Reading(day, inches, stuck))
+        out.append(Reading(day, inches, stuck, day > 0 and _named(names, since, day) and _worked(state, since, day)))
         since = max(day, 0)
     return tuple(out)
 
