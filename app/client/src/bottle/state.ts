@@ -1,8 +1,11 @@
-// The witch bottle surface over the back room (`backroom/working.ts` lays it). Layers go in for free and read live; only
-// sealing goes to the server, as the `call_back` command, and what it costs (the night, the years) is shown beside the
-// control before it is tapped.
+// The witch bottle surface over the back room (`backroom/working.ts` lays it), or for an everyday bottle (the table's
+// `everyday`) straight over the counter, in a crock. Layers go in for free and read live; only sealing goes to the server,
+// as the `call_back` command (`bottle` for an everyday one), and what it costs (the night and the years, or the hour) is
+// shown beside the control before it is tapped.
 import './bottle.css';
 import type { BottleView, Screen } from '../api';
+import type { Room } from '../actions/working';
+import type { Hearing } from '../shell/stack';
 import type { Figure, Part } from '../counter/figure';
 import { keptList, WorkingState, type Done, type Leave } from '../backroom/working';
 import type { StateStack } from '../shell/stack';
@@ -14,16 +17,17 @@ import { traceStep } from '../telemetry';
 
 export type { Done } from '../backroom/working';
 
-/** A commission's owed calling back as the surface names it. */
+/** A commission's owed calling back, or a counter visitor's everyday bottle, as the surface names it. */
 export interface Job {
   visit: string;
   calling: string;
   title: string;
   who: string;
   due: string;
-  /** "Takes 6 h · −3 years", from the API's call work: exactly what it costs. */
+  /** "Takes 6 h · −3 years", from the API's call work, or "Takes 1 h" for an everyday bottle: exactly what it costs. */
   price: Part[];
-  /** "−3 years": shown again on the guide's seal step, so the price is named before it is paid. */
+  /** "−3 years" ("Takes 1 h" for an everyday bottle): shown again on the guide's seal step, so the price is named before
+   * it is paid. */
   years: Figure;
   /** What the shop holds of each stock item a layer can use up (the sundew), by id. */
   held: Record<string, number>;
@@ -39,6 +43,9 @@ export interface Work {
 
 export class BottleState extends WorkingState {
   trace() { return { screen: 'bottle', case: this.work.table.id }; }
+  hearing(): Partial<Hearing> {
+    return { place: this.work.table.everyday ? 'shop' : 'back' };
+  }
   private pencil: Plan;
 
   /** `pencilled`: the layers put in as a reload found them, kept while each is still one of this case's items. */
@@ -55,7 +62,7 @@ export class BottleState extends WorkingState {
     return this.work.table.guide.length > 0;
   }
 
-  /** A guided First (a guide ending in a seal) runs: there is no leaving it half done. */
+  /** A guided First (a guide ending in a seal) runs: Undo and Start again are not offered. */
   protected get firstRuns(): boolean {
     return this.work.table.guide.some((s) => s.act === 'seal');
   }
@@ -72,15 +79,20 @@ export class BottleState extends WorkingState {
     return { table, hand, held: job.held, act: (action, control) => this.act(action, control) };
   }
 
+  private get room(): Room {
+    return this.work.table.everyday ? 'counter' : 'back room';
+  }
+
   protected surface(doc: Document, walking: boolean, leave: Leave): HTMLElement {
-    return drawSurface(doc, this.ui(), this.work.job, walking, leave);
+    return drawSurface(doc, this.ui(), this.work.job, walking, leave, this.room);
   }
 
   private act(action: Action, control: HTMLElement): void {
     if (this.sending) return;
     switch (action.kind) {
       case 'seal':
-        void this.commit(control, this.work, 'call_back', { visit: this.work.job.visit, layers: this.pencil });
+        void this.commit(control, this.work, this.work.table.everyday ? 'bottle' : 'call_back',
+          { visit: this.work.job.visit, layers: this.pencil });
         return;
       case 'add':
         this.pencil = [...this.pencil, action.item];

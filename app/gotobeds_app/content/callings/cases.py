@@ -2,14 +2,17 @@
 and the engine meet.
 
 ```
-[{"ring": ring id, "source": source, ...the witch bottle case format (`minigames.bottle.case_from_data`)}, ...]
+[{"ring": ring id, "everyday": true, "source": source, ...the witch bottle case format (`minigames.bottle.case_from_data`)}, ...]
 ```
 
 `ring` is the `calling_back` content ring a calling back hangs on the wall (design ruling on #99: what is called back is
-still kept, so it is a ring, held by the water, with no due date). `source` is every content entry's (`"draft"` for
-lines still to review). `ContentFormatError` at `callings`, or at `callings[i]` plus the case format's own path:
-`missing_field` or `bad_type` at `.ring`, `missing_field` or `bad_value` at `.source`, `duplicate_id` at
-`callings[i].id`. The checks across kinds are `checks.py`."""
+still kept, so it is a ring, held by the water, with no due date). `everyday` (optional, default false) marks an
+everyday bottle, made up at the counter for a customer and hanging nothing (docs/decisions/workings.md, "Every working
+has an everyday form at the counter"): it has no `ring`, and every other case must have one. `source` is every content
+entry's (`"draft"` for lines still to review). `ContentFormatError` at `callings`, or at `callings[i]` plus the case
+format's own path: `missing_field` or `bad_type` at `.ring` (`unknown_field` there beside `everyday`), `bad_type` at
+`.everyday`, `missing_field` or `bad_value` at `.source`, `duplicate_id` at `callings[i].id`. The checks across kinds
+are `checks.py`."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -21,10 +24,11 @@ from ...minigames import bottle
 
 @dataclass(frozen=True)
 class BottleCalling:
-    """Calling case `case`, hanging content ring `ring` when it calls."""
-    ring: str
+    """Calling case `case`, hanging content ring `ring` when it calls; an `everyday` bottle hangs none (`ring` None)."""
+    ring: str | None
     case: bottle.Case
     source: str = "draft"
+    everyday: bool = False
 
     def seal(self, layers: tuple[str, ...]) -> Called:
         """The bottle of `layers`, bottom first, sealed: its `outcome` id and the stock ingredients it uses up. The
@@ -53,17 +57,22 @@ def _is_map(x: object) -> TypeGuard[Mapping[str, Any]]:
 def _calling(entry: Any, w: str) -> BottleCalling:
     if not _is_map(entry):
         raise ContentFormatError(w, "bad_type")
+    everyday = entry.get("everyday", False)
+    if not isinstance(everyday, bool):
+        raise ContentFormatError(f"{w}.everyday", "bad_type")
     ring = entry.get("ring")
-    if not isinstance(ring, str) or not ring:
+    if everyday and "ring" in entry:
+        raise ContentFormatError(f"{w}.ring", "unknown_field")
+    if not everyday and (not isinstance(ring, str) or not ring):
         raise ContentFormatError(f"{w}.ring", "missing_field" if ring is None else "bad_type")
     origin = entry.get("source")
     if origin not in SOURCES:
         raise ContentFormatError(f"{w}.source", "missing_field" if origin is None else "bad_value")
     try:
-        case = bottle.case_from_data({k: v for k, v in entry.items() if k not in ("ring", "source")})
+        case = bottle.case_from_data({k: v for k, v in entry.items() if k not in ("ring", "everyday", "source")})
     except bottle.CaseFormatError as e:
         raise ContentFormatError(f"{w}.{e.where}" if e.where else w, e.reason) from None
-    return BottleCalling(ring, case, origin)
+    return BottleCalling(ring if isinstance(ring, str) else None, case, origin, everyday)
 
 
 def callings_from_data(data: Any) -> dict[str, BottleCalling]:

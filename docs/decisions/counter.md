@@ -39,7 +39,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   `remedy_from` (per case remedy: `shelf` for a pool visit, `made` with its recipe's `needs` and each input's `short`),
   never on a remedy's name, and a remedy with neither says nothing. The options themselves stay unmarked: marking one
   "must be made" would name the answer in four of the six visits that have one
-  (`docs/decisions/principles.md, "Choices are open sets"`). So comfrey ointment goes out with no comfrey in stock,
+  (`docs/decisions/principles.md, "Choices are open sets"`). So a cold comfrey compress goes out with no comfrey in stock,
   Fog syrup waits on comfrey, and the counter says why once the player has chosen. A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
   mortar recipe and a want's note share one style rule. Letting a
   customer go is free. **No discount for mastery** (design ruling closing #430): hours are whole, so the only cheaper
@@ -78,8 +78,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   stomach (does it come after eating, is there a fever) and an ache (is it swollen, is it worse in damp weather). Each
   family's three conditions are met in readings whose truth differs, so the same table asks a different answer of a
   different visitor, and the remedies are shelf preparations made up on the spot (a goose-fat rub, horehound syrup,
-  coltsfoot tea, elderberry syrup, a yarrow poultice, comfrey ointment, barley water, warmed ginger, peppermint water,
-  willow-bark tea, a mustard plaster, a witch-hazel compress): no line has a jar taken down. **About a third of them
+  coltsfoot tea, elderberry syrup, a yarrow poultice, camphor ointment, barley water, warmed ginger, peppermint water,
+  willow-bark tea, a mustard plaster, a cold comfrey compress): no line has a jar taken down. **About a third of them
   ask for the right remedy** (design session ruling on #437), spread so every family and every regular has one: if the
   ask were always wrong, "never give what's asked" would be a rule the player could learn instead of reading the
   features, and the design doc's "a serve that looks wrong can be right" would never happen. Such a visit has one
@@ -283,7 +283,9 @@ something the player does while one beat is at the counter can make an earlier o
 patron's trust, say, can bring a visit of theirs that waits on it.
 The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
 slot (`State.next_up`, `app/gotobeds_app/engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
-came round again once it went (#352). When the same command also lets the beat at the counter go, the beats it brought
+came round again once it went (#352). A visit whose price is still being asked stays too, though picking it made its own
+`when` stop holding (a second chance reads the standing its own pick writes): the beat waiting behind it comes once the
+price is answered, never in its place (#615). When the same command also lets the beat at the counter go, the beats it brought
 come next. So a beat that a command brings
 is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
 when a later beat goes stays behind for the rest of the slot.
@@ -300,7 +302,9 @@ it writes comes in the same `Next()` (#471).
 ## Declining is a verb on every offer
 
 More work is asked for than there are nights (the design doc, "Commissions": "New requests are offers you can turn
-down, never forced jobs"). An offer is a visit that asks for work: a diagnosis visit with a due day, or an ask visit.
+down, never forced jobs"). An offer is a visit that asks for work: a diagnosis visit with a due day, or an ask visit whose picks owe work (an ask
+that only makes up an everyday bottle is a customer's errand, let go with `next`: `docs/decisions/workings.md`, "Every
+working has an everyday form at the counter").
 Turning one down (`Decline`) is always allowed, at the counter or from its note on the ledger, until work for it is
 promised. It costs no hours and moves no trust, and it records `"declined"` as the visit's result. Letting a visitor go
 is not declining: a commission let go stays on the ledger until its due day, and it holds the chapter skip while it

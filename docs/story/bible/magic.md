@@ -29,7 +29,7 @@ Each figure is one clear morning. You never see her move, only that she is stand
 
 ### Why it's banned, and why anyone still uses it
 
-Forty years ago the hamlet of Saltcote asked the Neighbour to keep its children from dying of a plague. Forty-one children have stood in the Saltcote shallows ever since, and the magic has been against the law from then on.
+Forty years ago the hamlet of Saltcote asked the Neighbour to keep its children from dying of the sickness. Forty-one children have stood in the Saltcote shallows ever since, and the magic has been against the law from then on.
 
 The village knows the signs perfectly well. Nobody says so out loud: it goes round as rumour about who must have used the magic, and the lucky ones keep quiet. Most of Mardle goes a lifetime without asking. The few who do are the people you meet, because the back room is where they end up. They ask because someone else pays the price, the harm is slow and out in the fog, and each of them believes theirs is the one small exception. Ebba knew all of it and asked anyway, which is why her choice reads as love, not ignorance.
 

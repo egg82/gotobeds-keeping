@@ -19,7 +19,7 @@ function head(doc: Document, work: Job): HTMLElement {
 
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave): HTMLElement {
   if (walking) return el(doc, 'div', 'th-foot');
-  const leaving = !ui.hand.guided && !ui.hand.locked;
+  const leaving = !ui.hand.locked;
   const back = leaveButton(doc, 'back room', leaving ? () => leave.back() : null);
   const again = control(doc, ui, { kind: 'clear' }, 'clear', 'again', 'Again');
   const tie = commitControl('tie_off', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));

@@ -23,13 +23,13 @@ A portrait always shows the whole face, scaled to its frame and never cut off, a
 a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
 real browser at 360 and 390 wide.
 On a phone-layout counter the wall band grows to hold the talk, its choices and the owed notes, and the counter grows with
-it; nothing is squeezed to the viewport, so a note never sits under a choice. `app/client/render/wall-note.mjs` checks it
+it; nothing is squeezed to the viewport, so a note never sits under a choice. `app/client/render/fit/wall-note.mjs` checks it
 from 390 to 768 wide.
 Every screen fits a desk screen at every text size, in both fonts (owner, on #548): from a 1080p laptop to 4K at 100,
 150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole and the page never scrolls. Text wraps
 or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
 screen at a large text size may a box scroll, and only when it holds a long run (the calendar's week), with its
-scrollbar shown and the rest of the screen still in view. `app/client/render/fit.mjs` checks it in a real browser.
+scrollbar shown and the rest of the screen still in view. `app/client/render/fit/fit.mjs` checks it in a real browser.
 The bought art never enters git or a public image (`docs/engineering/shipping.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 
@@ -235,3 +235,10 @@ sheets) casts the same shadow, `--lift`: two art pixels down, 30% black. Nothing
 one: dark frames, plates and boards sit flat, and an inset line or a halo stays a highlight, never a shadow.
 
 - **Rejected:** a heavier shadow for sheets. A sheet is the same paper, laid over the room; its size already says it is on top.
+
+## A greyed Settle on it says what is missing
+
+Settling a diagnosis takes two picks, the condition (on its column head) and the remedy (owner, 2026-12-06, #625). While
+"Settle on it" is greyed on an unguided case, a line under the foot names the pick that is absent, keyed on the plan:
+neither, the condition only, the remedy only. It is the counter's shop line, and is gone once both are picked. The
+guided First has its guide's own words instead.

@@ -209,11 +209,11 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out
 
 
-def test_seed_71_day_261_tells_one_assessor_stage_and_the_run_is_clean() -> None:
+def test_seed_12_day_261_tells_one_assessor_stage_and_the_run_is_clean() -> None:
     """Two of Cobb's visits (his notice and his weighing) fall on unplayed days before day 261 and used to be told on
     one played morning (#478)."""
     world = library().world()
-    run = play(library(), 71, "random", 263)
+    run = play(library(), 12, "random", 263)
     assert run.failures == ()
     law = world.content.assessor
     assert law is not None

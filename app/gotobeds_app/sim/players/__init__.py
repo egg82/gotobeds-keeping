@@ -24,6 +24,7 @@ from gotobeds_app.engine.passing.empty import wanted_now
 from gotobeds_app.minigames.diagnosis import winners
 
 from ..deadlines import calling_needs
+from .picks import picks
 from .price import heeding_price
 from .workings import threads
 
@@ -52,14 +53,6 @@ def serve_targets(state: State, library: Library, world: World) -> list[Visit]:
     return [v for v in found if v.case in library.cases]
 
 
-def picks(state: State, world: World) -> list[Choose]:
-    """A `Choose` per pick of the ask visit at the counter; empty when none is there."""
-    visit = _visit(world, counter(state, world))
-    if visit is None or visit.kind != "ask" or any(o.visit == visit.id for o in state.ledger):
-        return []
-    return [Choose(visit.id, p.outcome) for p in visit.picks]
-
-
 def term_picks(state: State, world: World) -> list[Terms]:
     """A `Terms` per term offered now, for each commission asking terms."""
     return [Terms(o.visit, t.id) for o in state.ledger for t in terms_offered(state, world, o)]
@@ -76,7 +69,7 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     if beat is not None:
         yield Next()
         yield Trade(beat)
-    yield from picks(state, world)
+    yield from picks(state, library, world)
     yield from term_picks(state, world)
     for visit in serve_targets(state, library, world):
         yield from _answers(library, visit)
@@ -98,7 +91,7 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
         kinds |= {"next": 4, "trade": 2, "decline": 1}
     if targets:
         kinds["serve"] = 5
-    if picks(state, world):
+    if picks(state, library, world):
         kinds["choose"] = 5
     if term_picks(state, world):
         kinds["terms"] = 5
@@ -118,7 +111,7 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
         case "serve":
             return rng.choice(list(_answers(library, rng.choice(targets))))
         case "choose":
-            return rng.choice(picks(state, world))
+            return rng.choice(picks(state, library, world))
         case "terms":
             return rng.choice(term_picks(state, world))
         case "make":
@@ -207,7 +200,9 @@ def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -
     return Serve(visit.id, answer.condition, answer.remedy)
 
 
-def _payable(state: State, world: World, choose: Choose) -> bool:
+def _payable(state: State, world: World, choose: Command) -> bool:
+    if not isinstance(choose, Choose):
+        return True
     reply = (v.on_outcome.get(choose.pick) if (v := _visit(world, choose.visit)) else None)
     n = world.forgettings[reply.forgets].fewest if reply is not None and reply.forgets is not None else 0
     return len(memories_at_stake(state, n)) >= n
@@ -253,7 +248,7 @@ def _planned(state: State, library: Library, world: World, avoid: frozenset[str]
     targets = [v for v in serve_targets(state, library, world) if v.id not in avoid]
     if targets:
         return _Plan(serve=targets[0])
-    choices = term_picks(state, world) or [c for c in picks(state, world) if _payable(state, world, c)]
+    choices = term_picks(state, world) or [c for c in picks(state, library, world) if _payable(state, world, c)]
     if choices:
         return _Plan(choices=tuple(choices))
     beat = counter(state, world)

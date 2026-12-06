@@ -194,7 +194,7 @@ picks none of them.
 
 ## Cobb counts the Saltcote children
 
-Forty years ago the hamlet of Saltcote had its children kept from a plague, and forty-one have stood in its shallows
+Forty years ago the hamlet of Saltcote had its children kept from the sickness, and forty-one have stood in its shallows
 since. Every April Cobb counts them (story bible, Story tab, "The law" and "Saltcote, in every game"). Nan Teale is
 the last person holding on to her child, Agnes. Unless Nan was kept, she dies in April, and the day after the funeral
 Agnes, nine, walks up the causeway. So the count reads forty-one when Gran was kept (Bryony 3's result is `gran_kept`)

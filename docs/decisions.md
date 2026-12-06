@@ -4,9 +4,9 @@
 web game (PWA first) about keeping a missing partner's fen-village charm shop open by day and brewing forbidden things
 for desperate patrons by night. Played in sittings, not left running: game days pass only when the player spends them.
 
-The game design lives in the design doc and the story in the story bible, both under `docs/story/`, indexed by
-`docs/story.md` (the bible's `docs/story/magic-rules.md` is for designers and writers). Where the bible and the design
-doc differ, the bible wins. The files under
+The game design lives in the design doc and the story in the story bible and the village bible, all under
+`docs/story/`, indexed by `docs/story.md` (the bible's `docs/story/magic-rules.md` is for designers and writers). Where
+the bible and the design doc differ, the bible wins. The files under
 `docs/decisions/` hold the rules the code has to keep: each section states one, says why, and names what was rejected.
 When a design-doc rule is carried into code, its section lands there in the same change, and from then on it wins where
 the two differ.
@@ -118,6 +118,8 @@ whose heading is not in that file.
   next morning's counter, foreseen in its preview.
 - [A calling back is a sealed bottle](decisions/workings.md): the calling-back minigame: layers in a witch bottle, each
   acting on the one beneath.
+- [Every working has an everyday form at the counter](decisions/workings.md): an everyday bottle is a case marked
+  `everyday`, made up at the counter for the serve hour in a brown crock, with no ring, years, night or fen.
 - [A forgetting is a bundle burnt, paid a memory per herb](decisions/workings.md): the forgetting minigame: fire through
   a bound bundle, each burnt herb a memory gone.
 
@@ -166,6 +168,8 @@ whose heading is not in that file.
   lines are still said outright.
 - [A diagnosis clue shows its fact, and one per case names it](decisions/presentation.md): past the plain start, each
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
+- [A greyed Settle on it says what is missing](decisions/presentation.md): a line under it names the pick, condition
+  or remedy, the plan still lacks.
 - [Lines carry the scene in full sentences, and every name is introduced](decisions/presentation.md): lines are full
   sentences that read in one pass, and every name is introduced.
 - [A regional turn of phrase belongs to one speaker](decisions/presentation.md): a marker shared by two speakers is

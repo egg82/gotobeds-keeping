@@ -1,8 +1,8 @@
-// The screens render/fit.mjs adds to render/screens.mjs: the talk slip holding the content's longest lines, the lane and
+// The screens render/fit/fit.mjs adds to render/screens.mjs: the talk slip holding the content's longest lines, the lane and
 // the sheets laid over it (Settings, its credits, the saves, another device), and the opening's naming page and its last
 // line. Each names the taps that reach it.
 import { readFileSync } from 'node:fs';
-import { SCREENS } from './screens.mjs';
+import { SCREENS } from '../screens.mjs';
 
 const load = (path) => JSON.parse(readFileSync(`test/${path}.json`, 'utf8'));
 const opening = load('counter/fixtures/bryony_state');

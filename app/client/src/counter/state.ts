@@ -20,8 +20,7 @@ import { applyScale, scaleFor } from './scale';
 import { counterFrom, needsName, type Counter } from './facts';
 import { OpeningState } from './opening/opening';
 import { play, settle, type Step } from './talk/play';
-import { openCase } from '../diagnosis/open';
-import type { Plan } from '../diagnosis/reading';
+import { openSurface, type Pencilled } from './talk/surface';
 import { atEnd, talkFor, type Talk } from './talk/talk';
 import { keepPlace, placeAt, repliesOf, startPlace } from './talk/place';
 import { fitBackdrop, takeOver } from './backdrop';
@@ -123,7 +122,7 @@ export class CounterState implements PageState {
   private open(screen: Screen, above: Screen | null = null, walk: WalkView | null = null): void {
     const state = screenOf(screen, above, {
       stack: this.stack, counter: this.counter, place: this.place, send: (k, p, c) => this.send(k, p, c), findClue: (s) => this.findClue(s),
-      guide: () => this.guide(), links: () => this.links(), named: (c) => this.named(c), openCase: (plan, walked) => this.openCase(null, plan, walked),
+      guide: () => this.guide(), links: () => this.links(), named: (c) => this.named(c), openCase: (pencilled, walked) => this.openCase(null, pencilled, walked),
     }, walk);
     if (state !== null) this.stack.push(state);
   }
@@ -229,9 +228,10 @@ export class CounterState implements PageState {
     void play(this.counter, kind, payload).then((step) => this.apply(step, control));
   }
 
-  /** Lays the diagnosis work surface over the counter, with what a reload found `pencilled` on it (and the visit of a
-   * walk-through it found open, `walked`); what the commit came to is settled here when it comes back. */
-  private openCase(control: HTMLElement | null, pencilled?: Plan, walked?: CounterView): void {
+  /** Lays the visitor's work surface over the counter (a diagnosis, or an everyday bottle), with what a reload found
+   * `pencilled` on it (and the visit of a walk-through it found open, `walked`); what the commit came to is settled here
+   * when it comes back. */
+  private openCase(control: HTMLElement | null, pencilled?: Pencilled, walked?: CounterView): void {
     const { counter } = this;
     const visit = walked ?? counter?.visit ?? null;
     if (counter === null || visit === null || this.sending) return;
@@ -247,7 +247,7 @@ export class CounterState implements PageState {
         if (this.room !== undefined) refocus(this.room);
       });
     };
-    void openCase(this.stack, counter.saveId, counter.commands, visit, back, fetch, pencilled, walked !== undefined).then((opened) => {
+    void openSurface(this.stack, counter, visit, back, pencilled, walked !== undefined).then((opened) => {
       this.sending = false;
       if (!opened && control !== null) refuse(control);
     });

@@ -1,6 +1,6 @@
 // Everything fits at a larger text size on a big screen (#548): every screen, at the desk screens and browser zooms players
 // use, in both fonts and at every text size, shows every line and every control whole, and the page never scrolls
-// (render/fit-check.mjs says what that means). Viewports are a maximized browser's page area: the screen in CSS pixels
+// (render/fit/fit-check.mjs says what that means). Viewports are a maximized browser's page area: the screen in CSS pixels
 // less a taskbar and the browser's bar, divided by the zoom. The layout keys only on that size, so a 4K screen at 200%
 // scaling is drawn once, as 1920 wide. Each screen is reached once per viewport, then every text size and font is chosen
 // on it the way Settings chooses them (shell/prefs.ts's `choose`). A 4K screen has the room to show every screen whole,
@@ -8,14 +8,14 @@
 // CI walks one screen of each kind at the tightest sizes and the largest text, and planted breakages prove it can fail.
 // ALL=1 walks every screen at every viewport, size and font (the survey: minutes, not CI). ONLY=<regex> narrows either.
 // INNER=1 lists inner scrolls at every viewport, not only 4K.
-// SHOTS=<dir> saves a picture of each failing screen. Usage: npm run build && node render/fit.mjs
+// SHOTS=<dir> saves a picture of each failing screen. Usage: npm run build && node render/fit/fit.mjs
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { cutOff, innerScrolls } from './fit-check.mjs';
 import { FRONT, OPENING, SLIPS, frontStub } from './fit-front.mjs';
-import { SCREENS } from './screens.mjs';
-import { reach, stub } from './stage.mjs';
+import { SCREENS } from '../screens.mjs';
+import { reach, stub } from '../stage.mjs';
 
 /** [name, CSS width, CSS height, device pixel ratio]: 4K at 100/150/200% and a 1080p laptop, at browser zoom 100/125/150%. */
 const VIEWPORTS = [

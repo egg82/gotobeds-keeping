@@ -7,7 +7,8 @@ The visit leaves the counter (its beat goes behind the player, its `hangs` rings
 its `on_outcome[pick]` reply promises, due `due_in_days` from today, exactly as a serve that owes it (`visits.py`):
 a keeping's `asker` is recorded as having asked for it and the ring is threaded at night (`back_room/night.py`); a
 releasing is done at night (`back_room/release.py`). Refused: `not_here` (`visit` is not the ask visit at the counter), then
-`unknown_pick`, then `back_room_sealed` (`visits.owe`).
+`unknown_pick`, then `bottle_pick` (its reply makes up an everyday bottle, which `Bottle` seals: `bottle.py`), then
+`back_room_sealed` (`visits.owe`).
 Letting an ask visit go (`Next`, or ending the slot) records `"left"` and promises nothing. Refused `already_owed` once
 the pick has been taken. A pick whose reply has `terms` keeps the visit at the counter while they are asked.
 
@@ -35,6 +36,8 @@ def choose(state: State, world: World, command: Choose) -> State:
     reply = visit.on_outcome.get(command.pick)
     if reply is None or all(p.outcome != command.pick for p in visit.picks):
         raise Refused("unknown_pick")
+    if reply.bottles is not None:
+        raise Refused("bottle_pick")
     after = owe(hang(meet(state, world, visit.id), world, visit), world, visit, reply, command.pick)
     return after if reply.terms else behind(after, state, world)
 

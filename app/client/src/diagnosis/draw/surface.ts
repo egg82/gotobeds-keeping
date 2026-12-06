@@ -9,6 +9,7 @@ import { takesFigure } from '../../counter/facts';
 import { figureEl } from '../../counter/figure';
 import { usesNeedsText } from '../../counter/needs';
 import type { Script } from '../guide/engine';
+import { complete, type Plan } from '../reading';
 import { control, type Ui } from './control';
 import { drawDone, drawStep } from './guidebox';
 import { drawRemedies } from './remedies';
@@ -36,6 +37,14 @@ export function sourceLine(visit: CounterView, remedy: string | null): string | 
   return from.kind === 'shelf' ? "From Ebba's shelf" : `Must be made · ${usesNeedsText(from.needs)}`;
 }
 
+/** What a greyed "Settle on it" still wants, from which of the two picks is absent: the condition is picked on its column
+ * head, the remedy on its card. Null once both are picked, and on a guided puzzle, whose own words say what to do. */
+export function missingLine(plan: Plan, guided: boolean): string | null {
+  if (guided || complete(plan)) return null;
+  if (plan.condition === null) return plan.remedy === null ? 'Choose which it is, and what to give.' : 'Choose which it is.';
+  return 'Choose what to give.';
+}
+
 /** The way back and the commit; before an ordinary customer's commit, what serving takes ("Takes 1 h"), and once a remedy
  * is picked, where it comes from ahead of it. */
 function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave: Leave): HTMLElement {
@@ -47,7 +56,10 @@ function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave
   const source = sourceLine(visit, ui.plan.remedy);
   const where = source === null ? [] : [el(doc, 'span', 'source', source), ...(cost.length > 0 ? [' · '] : [])];
   const middle = where.length + cost.length === 0 ? [] : [el(doc, 'span', 'dx-cost', ...where, ...cost)];
-  return workingRegion(el(doc, 'div', 'dx-foot', back, ...middle, commit));
+  const missing = missingLine(ui.plan, ui.guided);
+  const why = missing === null ? [] : [el(doc, 'p', 'shop-line missing', missing)];
+  why.forEach((p) => p.setAttribute('role', 'status'));
+  return workingRegion(el(doc, 'div', 'dx-foot', back, ...middle, commit, ...why));
 }
 
 export function drawSurface(doc: Document, ui: Ui, visit: CounterView, script: Script | null, walking: boolean, leave: Leave): HTMLElement {

@@ -12,12 +12,13 @@ from .counter.hand_over import hand_over
 from .counter.idle import close, wait
 from .counter.decline import decline
 from .back_room.call import call_back
+from .counter.bottle import make_up
 from .back_room.forgetting import burn
 from .back_room.night import thread
 from .back_room.release import unthread
 from .back_room.renewal import renew_ring
 from .back_room.stay_up import stay_up
-from .commands import (Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Thread, Trade,
+from .commands import (Bottle, Burn, CallBack, Choose, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Thread, Trade,
                        Terms, Unthread, Wait, WaitFor)
 from .day import Slot
 from .end_slot import run_end_slot, settle
@@ -93,6 +94,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = stay_up(state, world)
         case CallBack():
             after = call_back(state, world, command)
+        case Bottle():
+            after = make_up(state, world, command)
         case Terms():
             after = ask_terms(state, world, command)
         case Burn():

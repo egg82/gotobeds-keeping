@@ -25,7 +25,7 @@ You can't help everyone, because there are more jobs than nights. Whoever you he
 
 | Word | Meaning |
 | --- | --- |
-| The Neighbour | what the village calls the thing in the marsh |
+| The Neighbour | what the old and parents to children call the thing in the marsh, at home. Everyone else says "the marsh". |
 | Keeping | magic that stops something changing; costs years |
 | Calling back | magic that returns what the marsh took, still kept; costs years |
 | Releasing | magic that undoes a keeping; costs sleep |
@@ -37,5 +37,5 @@ You can't help everyone, because there are more jobs than nights. Whoever you he
 | Coldhythe | the next town upriver, where the carter comes from |
 | Saltcote | the hamlet whose forty-one children have stood in the water for forty years |
 
-The writers' draft (not kept in the repo) used older words for some of these: a "hold" is a keeping, an "asking" is a calling back, an "unkeeping" is a releasing, "the stood" are the kept, and a patron's "count" is their trust.
+The writers' draft (not kept in the repo) used older words for some of these: a "hold" is a keeping, an "unkeeping" is a releasing, "the stood" are the kept, and a patron's "count" is their trust.
 

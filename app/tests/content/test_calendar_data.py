@@ -23,7 +23,7 @@ def test_day_one_is_candlemas_on_a_monday() -> None:
 
 
 @pytest.mark.parametrize("feast,month,day", [("lady_day", 3, 25), ("may_day", 5, 1), ("lammas", 8, 1),
-                                             ("michaelmas", 9, 29), ("martinmas", 11, 11)])
+                                             ("michaelmas", 9, 29), ("martinmas", 11, 11), ("christmas", 12, 25)])
 def test_the_feasts_fall_on_their_dates_each_year(feast: str, month: int, day: int) -> None:
     for year in (2026, 2027):
         found = CAL.facts(day_of(month, day, year)).feast

@@ -235,6 +235,11 @@
      "id": "wat",
      "name": "Wat Fenner",
      "portrait": "wat"
+    },
+    {
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
     }
    ]
   }
