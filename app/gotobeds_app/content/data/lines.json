@@ -2762,7 +2762,7 @@
   {"id": "rumour_market_calves", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Coldhythe market is on Monday. I'm taking two calves up, and I mean to be back before the cows notice I've gone."},
   {"id": "rumour_chalk_saturday", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Saturday I chalk the water on the church door, as every week. I've a new stick of chalk for it."},
   {"id": "rumour_mothering_simnel", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "Sunday is Mothering Sunday, and Tom Reeder is walking home to his mother with a simnel cake. She'll say it's dry, and she'll eat every crumb."},
-  {"id": "rumour_cottage_door", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "On Tuesday I'm bringing an oak door up from Coldhythe for the cottage by the staithe. It weighs more than the horse."},
+  {"id": "rumour_cottage_door", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "On Tuesday I'm bringing an oak door up from Coldhythe for Tom's cottage by the staithe. The horse has been told."},
   {"id": "rumour_seed_beans", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Friday's cart is carrying seed beans up from Coldhythe, more sacks than there's room for. If you want any, say so before Josiah loads."},
   {"id": "rumour_lady_day_carts", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Lady Day is Wednesday, and every cart on the Coldhythe road will be somebody's bed and chairs. I'm going round by the drove."},
   {"id": "rumour_bun_spice", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Tuesday's cart brings the flour and spice for Friday's hot cross buns. I've been told twice not to touch the spice before it's weighed."},
@@ -2808,5 +2808,5 @@
   {"id": "josiah_news_frost_road", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Frost on the Coldhythe road, friend. The horse went the whole way on tiptoe."},
   {"id": "tom_news_reed_off", "speaker": "tom", "mood": "neutral", "source": "draft", "text": "Reed's off the beds. Best of it to Abner. The rest is stacked by the staithe."},
   {"id": "wilf_news_maud_pie", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Maud Thew gave me pie over the fence. She said it wants more pepper. She always says that."},
-  {"id": "ivy_news_grey_year", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "A year yesterday. I've put the grey on. People keep looking at my sleeves."}
+  {"id": "ivy_news_grey_year", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "It was a year at Martinmas. I've put the grey on, and people keep looking at my sleeves."}
 ]
