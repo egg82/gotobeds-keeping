@@ -76,11 +76,18 @@ def holds_through(world: World, ring: Hung) -> int | None:
     return None if ring.due is None else ring.due + slack_days(world, ring.ring) - 1
 
 
+def hanging(state: State, world: World, ring_id: str) -> Hung:
+    """Ring `ring_id` as it hangs on the wall, or as a visit's `hangs` would hang it today when it is not there yet."""
+    on_wall = hung(state, ring_id)
+    if on_wall is not None:
+        return on_wall
+    ring = ring_of(world, ring_id)
+    return Hung(ring_id, None if ring.due is None else world.calendar.next_on(state.day, *ring.due), ring.holders)
+
+
 def hang(state: State, world: World, visit: Visit) -> State:
     """`state` with each of `visit`'s rings not already on the wall hung on it."""
-    added = tuple(Hung(r, None if (due := ring_of(world, r).due) is None else world.calendar.next_on(state.day, *due),
-                       ring_of(world, r).holders)
-                  for r in visit.hangs if hung(state, r) is None)
+    added = tuple(hanging(state, world, r) for r in visit.hangs if hung(state, r) is None)
     return replace(state, wall=(*state.wall, *added)) if added else state
 
 

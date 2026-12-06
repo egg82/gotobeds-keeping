@@ -136,3 +136,37 @@ def test_no_villager_comes_twice_while_another_with_visits_left_who_could_have_c
                         assert all(came[u] >= came[who] for u in can), f"seed {seed} {season} day {d}: {who} again before {can}"
                         came[who] += 1
                         here.add(who)
+
+
+SEEN_POOL = {"ann": ("a1", "a2", "a3"), "bo": ("b1", "b2")}
+WARM_ONLY = ("a3", "b2")
+COLD_DAYS, WARM_DAYS = (1, 2), (200, 201, 202, 203, 204, 205)
+
+
+def seen_world() -> World:
+    """Two cold customers from a1, a2, b1; then one a day in the warm, whose pool adds a3 and b2."""
+    calendar = calendar_from_data({"first_day": "2026-01-01", "feasts": [], "events": [], "seasons": SEASONS,
+                                   "moon": {"source": "none", "phases": []}})
+    content = content_from_data({
+        "villagers": [{"id": v, "name": v, "role": "regular", "source": "draft"} for v in SEEN_POOL],
+        "ingredients": [], "remedies": [], "recipes": [],
+        "lines": [{"id": "l", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Words."}],
+        "visits": [_visit(v, x) for v, xs in SEEN_POOL.items() for x in xs], "scenes": [],
+        "days": {"played": [{"day": d, "morning": [], "afternoon": [], "night": [], "source": "draft",
+                             "customers": {"morning": 1}} for d in (*COLD_DAYS, *WARM_DAYS)], "unplaced": []},
+        "customers": {"pool": [{"visit": x, "source": "draft", **({"seasons": ["warm"]} if x in WARM_ONLY else {})}
+                               for xs in SEEN_POOL.values() for x in xs], "source": "draft"},
+    })
+    return World(calendar, content)
+
+
+@pytest.mark.parametrize("seed", range(24))
+def test_a_visit_seen_in_an_earlier_season_waits_until_the_seasons_unseen_ones_have_come(seed: int) -> None:
+    w = seen_world()
+    cold = [v for d in COLD_DAYS for v in coming(w, seed, d, Slot.MORNING)]
+    warm = [coming(w, seed, d, Slot.MORNING) for d in WARM_DAYS]
+    assert len(cold) == 2 and len(set(cold)) == 2
+    fresh, again, after = [v for vs in warm[:3] for v in vs], [v for vs in warm[3:5] for v in vs], warm[5]
+    assert len(fresh) == 3 and not set(fresh) & set(cold), "the warm's three unseen visits come before any seen one"
+    assert sorted(again) == sorted(cold), "once the unseen ones have come, the seen ones come back"
+    assert after == (), "and then the warm's bag is spent"
