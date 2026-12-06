@@ -45,9 +45,9 @@ or more (feasts: the first's and last's names as `first`, `last`)."""
 FEAST_CASES = ("only", "only_quiet", *COUNTED_CASES)
 """The feasts among the days: `only` when the one day passed is a feast (`feast`), said in place of the count, and
 `only_quiet` when that day carries no calendar event; else as counted."""
-CHALK_CASES = ("moved", "moved_every", "still", "still_every", "still_then_moved", "mixed")
-"""One reading that moved or stood still (`weekday`), every reading so (`weekday`), the first stuck and the rest moved,
-anything else."""
+CHALK_CASES = ("moved", "moved_every", "named", "still", "still_every", "still_then_moved", "mixed")
+"""One reading that moved or stood still (`weekday`), every reading so (`weekday`), every reading moved but one or more
+only because a name was written that week (`named`, `weekday`), the first stuck and the rest moved, anything else."""
 ASSESSOR_CASES = ("idle", "idle_every")
 """His visits that did nothing because the mark was moving: every one of two or more (`weekday`), else one
 (`weekday`)."""

@@ -184,7 +184,7 @@ shopkeeper's last; `yours_written(state, world)` the day that last line was writ
 # The marsh's hold
 
 Derived from the save, never stored (`marsh/hold.py`). `chalk(state, world) -> Chalk | None` is the water mark: the
-last `SHOWN` readings (`readings(state, world)` is every one up to the day) chalked on the church door (`Reading(day, inches, stuck)`) and `weeks_stuck`; a reading is stuck
+last `SHOWN` readings (`readings(state, world)` is every one up to the day) chalked on the church door (`Reading(day, inches, stuck, named)`, `named` when the workings alone would have stuck it but a name written that week moved it) and `weeks_stuck`; a reading is stuck
 when the week before it held more workings than releasings and no name was written on Ebba's list, and the calendar's `water` (`Water`, `water.py`) says on
 which event's days the post is read and how far a moving mark moves. `sticks_next(state, world, working)` previews
 whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `spread(state)` is the rings on

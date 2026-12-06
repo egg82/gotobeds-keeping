@@ -6,8 +6,6 @@ Day 1 is Monday 2 February: Tuesdays and Fridays are the carter's, Thursdays Cob
 Sundays and Mondays carry no event outside the nine nights and the May fair."""
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app import engine
 from gotobeds_app.api.line_views import line_view
 from gotobeds_app.api.views.days.passed import days_passed_line
@@ -135,7 +133,6 @@ NAMED = replace(WORKED, learned=(("list_lettice", 11),))
 """The same week as `WORKED`, with a name written on Ebba's list on day 11 (Thursday)."""
 
 
-@pytest.mark.xfail(strict=True, reason="#716: a name written in a week the workings would have stuck has no case of its own")
 def test_a_name_that_moved_the_mark_has_its_own_chalk_case() -> None:
     named = said(range(12, 15), NAMED)
     assert named == sentence(count("days", 3)) + " " + sentence(frag(CHALK["named"], weekday="Saturday"))
