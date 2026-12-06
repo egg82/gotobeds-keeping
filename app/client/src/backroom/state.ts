@@ -6,7 +6,7 @@
 import './backroom.css';
 import '../counter/counter.css';
 import '../counter/talk/talk.css';
-import { getJars, getRingCord, getState, postCommand, type LineView, type Outcome, type PlaceView, type Screen, type StateView, type UnthreadingView, type WalkView } from '../api';
+import { getJars, getRingCord, getState, getUnthreading, postCommand, type Answer, type LineView, type Outcome, type PlaceView, type Screen, type StateView, type UnthreadingView, type WalkView } from '../api';
 import { el, refuse } from '../counter/dom';
 import { counterFrom } from '../counter/facts';
 import { applyScale, scaleFor } from '../counter/scale';
@@ -115,9 +115,9 @@ export class BackRoomState implements PageState {
     const counter = counterFrom(view);
     return {
       openWork: (work, control) => this.openWork(view, work, control),
-      renew: (renew) => void this.openRing(view, renew.ring, (cord) => renewScreen(backRoomFrom(view), renew, cord),
+      renew: (renew) => void this.openRing(view, () => getRingCord(view.save_id, renew.ring), (cord) => renewScreen(backRoomFrom(view), renew, cord),
         (control) => this.send(view, control, 'renew', { ring: renew.ring })),
-      unthreadNow: (work) => void this.openRing(view, work.ring, (cord) => releaseScreen(backRoomFrom(view), work, cord),
+      unthreadNow: (work) => void this.openRing(view, () => getUnthreading(view.save_id, work.release), (cord) => releaseScreen(backRoomFrom(view), work, cord),
         (control) => this.send(view, control, 'unthread', { visit: work.visit, charms: [] })),
       stayUp: (control) => void this.send(view, control, 'stay_up', {}),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
@@ -182,13 +182,13 @@ export class BackRoomState implements PageState {
       });
   }
 
-  /** Lays a ring's screen over the room, its cord fetched first (a ring with none written is drawn as the wall hangs it);
+  /** Lays a ring's screen over the room, its cord fetched first by `cordOf`: the ring's, or for a one-tap releasing its case's, which also says what comes off (a ring with none written is drawn as the wall hangs it);
    * `send` does its working from the sheet's button, and the sheet closes once the command was heard. */
-  private async openRing(view: StateView, ring: string, screenOf: (cord: UnthreadingView | null) => RingScreen,
+  private async openRing(view: StateView, cordOf: () => Promise<Answer<UnthreadingView>>, screenOf: (cord: UnthreadingView | null) => RingScreen,
     send: (control: HTMLElement) => Promise<boolean>): Promise<void> {
     if (this.sending) return;
     this.sending = true;
-    const cord = await getRingCord(view.save_id, ring);
+    const cord = await cordOf();
     this.sending = false;
     const sheet: RingSheet = new RingSheet(this.stack, screenOf(cord.ok ? cord.value : null), (control) => {
       void send(control).then((done) => { if (done && this.stack.top() === sheet) this.stack.pop(); });

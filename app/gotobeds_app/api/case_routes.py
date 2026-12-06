@@ -168,6 +168,9 @@ class UnthreadingView(BaseModel):
     """The guided First, in order (`act` "take" or "commit"); empty when the case is not guided."""
     done: str
     """The line the guided First ends on; empty when not guided."""
+    takes_off: list[str]
+    """The charms a releasing that plays in one tap takes off, exactly those `unthread` with no charms removes, so the
+    page can show them coming off; empty for any other case, whose answer stays on the server."""
 
 
 def unthreading_view(svc: Services, case_id: str, state: engine.State) -> UnthreadingView | None:
@@ -178,7 +181,9 @@ def unthreading_view(svc: Services, case_id: str, state: engine.State) -> Unthre
     table = svc.unthread_table(case_id, state.wall)
     if table is None:
         return None
-    return UnthreadingView(
+    hung = next((h for h in state.wall if h.ring == svc.unthreads[case_id].ring), None)
+    takes_off = svc.world.releases[case_id].takes_off(*((hung.off, hung.settled) if hung else ((), ())))
+    return UnthreadingView(takes_off=list(takes_off),
         id=table.id, frees=list(table.frees), settled=list(table.settled), hours=table.hours, done=table.done,
         gone=list(table.gone), inert=list(table.inert),
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],

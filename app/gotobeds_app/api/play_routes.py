@@ -118,7 +118,7 @@ def get_ring_cord(save_id: SaveId, ring_id: str, account: Account, svc: Svc) -> 
     view = unthreading_view(svc, case_id, state)
     if view is None:
         raise NotFound()
-    return view.model_copy(update={"guide": [], "done": ""})
+    return view.model_copy(update={"guide": [], "done": "", "takes_off": []})
 
 
 @router.post("/saves/{save_id}/commands", response_model=CommandResult,

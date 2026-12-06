@@ -68,6 +68,9 @@ class Rel:
     def one_tap(self, off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> bool:
         return False
 
+    def takes_off(self, off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> tuple[str, ...]:
+        return ()
+
     def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
         return Released(self.outcome, False)
 

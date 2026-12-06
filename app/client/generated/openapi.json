@@ -7870,6 +7870,13 @@
           "done": {
             "type": "string",
             "title": "Done"
+          },
+          "takes_off": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Takes Off"
           }
         },
         "type": "object",
@@ -7883,7 +7890,8 @@
           "settled",
           "hours",
           "guide",
-          "done"
+          "done",
+          "takes_off"
         ],
         "title": "UnthreadingView",
         "description": "A keeping to release from, as it hangs in the save now: `charms` the whole cord in order, clockwise from the top.\nTake charms in play off one at a time (the cord closes up behind each) until every subject in `frees` is freed and\nevery other is still held, at most `hours` of them. The `unthread` command sends the charm ids in the order taken.\nIt carries no answer: which plans release stays on the server."

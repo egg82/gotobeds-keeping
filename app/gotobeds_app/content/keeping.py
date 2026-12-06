@@ -42,6 +42,11 @@ class RingRelease:
         """The releasing plays in one tap from the ring as it hangs (`unthread.one_tap`)."""
         return _one_tap(self.case, off, settled) is not None
 
+    def takes_off(self, off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> tuple[str, ...]:
+        """The charms a one-tap releasing takes off, which `unthread` with no charms takes; empty when it does not play in
+        one tap."""
+        return _one_tap(self.case, off, settled) or ()
+
     def unthread(self, charms: tuple[str, ...], off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> Released:
         """The releasing done on the ring as it hangs (`unthreadings.hanging`): its `outcome` id, whether it is partial
         and the subjects it leaves freed. No charms, on a releasing that plays in one tap, take off its one winning

@@ -42,9 +42,10 @@ export function releaseScreen(room: BackRoom, work: ReleaseFacts, cord: Unthread
 }
 
 /** The cord as the releasing surface draws it, every charm at its place, with the kept face inside as the wall's ring shows
- * it; nothing on it acts. */
+ * it; nothing on it acts. The charms a one-tap releasing takes off are drawn crossed and numbered, as a plan pencils them. */
 function cordOf(doc: Document, cord: UnthreadingView, ring: RingFacts | null): HTMLElement {
-  const hand = { plan: [], reading: readingOf(cord, []), hours: cord.hours, live: liveOf(cord), step: null, guided: false, locked: true };
+  const plan = cord.takes_off;
+  const hand = { plan, reading: readingOf(cord, plan), hours: cord.hours, live: liveOf(cord), step: null, guided: false, locked: true };
   const drawn = drawCord(doc, { table: cord, hand, act: () => undefined });
   if (ring !== null) drawn.append(el(doc, 'div', 'ring-face', ...face(doc, ring)));
   return el(doc, 'div', 'un ring-cord', drawn);

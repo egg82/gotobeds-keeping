@@ -2449,6 +2449,8 @@ export interface components {
             guide: components["schemas"]["StepView"][];
             /** Done */
             done: string;
+            /** Takes Off */
+            takes_off: string[];
         };
         /** VisitView */
         VisitView: {

@@ -1,5 +1,7 @@
-// A ring's own screen: a renewal and a one-tap releasing open it, it shows the ring and the price card with one action,
-// and "Not yet" holds the focus so nothing is paid by a stray Enter. The action is the sheet's only commit.
+// A ring's own screen, from answers captured over the shipped content (counter/fixtures/capture.py): a renewal and a
+// one-tap releasing open it, it shows the ring with every charm in its place, the kept face and a card of the price, and
+// one action. A one-tap releasing's charms that come off are crossed and numbered. "Not yet" holds the focus, so nothing
+// is paid by a stray Enter, and the action is the sheet's only commit.
 import assert from 'node:assert/strict';
 import type { StateView, UnthreadingView } from '../../src/api';
 import { backRoomFrom } from '../../src/backroom/facts';
@@ -7,10 +9,9 @@ import { releaseScreen, renewScreen, RingSheet, type RingScreen } from '../../sr
 import { StateStack } from '../../src/shell/stack';
 import { FakeDocument, FakeElement, asDom, stubObserver, tap } from '../dom';
 import kitJson from './fixtures/night_slack_kit.json';
-import releaseJson from '../unthreading/fixtures/one_tap_night.json';
-import cordJson from '../unthreading/fixtures/first.json';
-
-const cord = cordJson as UnthreadingView;
+import kitCordJson from './fixtures/kit_cord.json';
+import almsJson from './fixtures/night_alms_release.json';
+import almsTableJson from './fixtures/alms_release_table.json';
 
 stubObserver();
 
@@ -22,33 +23,42 @@ function open(screen: RingScreen): { sent: HTMLElement[]; stack: StateStack; lay
   return { sent, stack, layer: root.kids[0] as FakeElement };
 }
 
+const spots = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => e.classList.contains('spot'));
+const places = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => e.classList.contains('place'));
+
 {
   const room = backRoomFrom(kitJson as StateView);
   const renew = room.rings.find((r) => r.ring === 'kit')?.renew;
   assert.ok(renew !== null && renew !== undefined);
-  const screen = renewScreen(room, { ...renew }, cord);
-  assert.equal(screen.ring?.ring, 'kit', 'the ring that is renewed is the one drawn');
+  const cord = kitCordJson as UnthreadingView;
+  const screen = renewScreen(room, renew, cord);
+  assert.equal(screen.title, "Kit's keeping");
   const { sent, layer } = open({ ...screen, ring: { ...screen.ring!, face: 'nan' } });
-  assert.equal(layer.all().filter((e) => e.classList.contains('spot')).length, cord.charms.length, 'every charm is in its place');
-  assert.equal(layer.all().filter((e) => e.classList.contains('place') && e.attrs['aria-disabled'] !== 'true').length, 0, 'and none of them acts');
+  assert.equal(spots(layer).length, cord.charms.length, 'every charm is in its place');
+  assert.equal(places(layer).filter((e) => /pencilled off/.test(e.attrs['aria-label'] ?? '')).length, 0, 'a renewal takes nothing off');
+  assert.equal(places(layer).filter((e) => e.attrs['aria-disabled'] !== 'true').length, 0, 'and none of the charms acts');
   assert.ok(layer.all().some((e) => e.classList.contains('face')), 'the kept face is inside the ring');
   assert.match(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /−3 years/, 'the price card is in view');
-  assert.equal(layer.querySelector<FakeElement>('.ring-sheet .keepings')?.querySelector('.renew') ?? null, null, 'the drawn ring offers no second renewal');
-  assert.deepEqual(layer.all().filter((e) => e.attrs['data-action'] !== undefined || e.dataset['action'] !== undefined)
-    .map((e) => e.dataset['action']).filter((a) => a !== undefined), ['not_yet', 'tie_again']);
+  assert.deepEqual(layer.all().map((e) => e.dataset['action']).filter((a) => a !== undefined), ['not_yet', 'tie_again']);
   assert.equal(sent.length, 0, 'opening the screen pays nothing');
   tap(layer, '[data-action="tie_again"]');
   assert.equal(sent.length, 1, 'Tie it again sends the working');
 }
 
 {
-  const view = releaseJson as StateView;
-  const room = backRoomFrom(view);
+  const room = backRoomFrom(almsJson as StateView);
   const work = room.releases[0]!;
-  const screen = releaseScreen(room, work, cord);
+  const table = almsTableJson as UnthreadingView;
+  assert.ok(work.oneTap && table.takes_off.length > 0);
+  const screen = releaseScreen(room, work, table);
+  assert.equal(screen.title, "The almswoman's keeping", "the title is the ring's name");
+  assert.equal(screen.notes[0], `Wat Fenner · ${work.due}`, 'the note names the real patron');
   assert.equal(screen.action, 'unthread_sheet');
-  assert.equal(screen.ring?.ring, work.ring);
   const { sent, stack, layer } = open(screen);
+  assert.equal(spots(layer).length, table.charms.length);
+  const marked = places(layer).filter((e) => /pencilled off/.test(e.attrs['aria-label'] ?? ''));
+  const named = table.takes_off.map((id, i) => `${table.charms.find((c) => c.id === id)?.name}, pencilled off ${i + 1}`);
+  assert.deepEqual(marked.map((e) => e.attrs['aria-label']), named, 'exactly the charms the command takes off are marked, in order');
   assert.match(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /You'll sleep through tomorrow morning/);
   tap(layer, '[data-action="not_yet"]');
   assert.equal(sent.length, 0, 'Not yet pays nothing');

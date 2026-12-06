@@ -42,11 +42,12 @@ def test_the_listing_says_the_morning_it_sleeps_through_and_who_comes_later(make
 def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
     save = release_save(make_client)
     table = save.client.get(f"/api/saves/{save.id}/unthreadings/first").json()
-    assert set(table) == {"id", "charms", "gone", "inert", "subjects", "frees", "settled", "hours", "guide", "done"}
+    assert set(table) == {"id", "charms", "gone", "inert", "subjects", "frees", "settled", "hours", "guide", "done", "takes_off"}
     assert [c["id"] for c in table["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
     assert (table["gone"], table["inert"]) == ([], [])
     assert (table["frees"], table["settled"], table["hours"]) == (["supper"], [], 1)
     assert [s["act"] for s in table["guide"]] == ["take", "commit"] and table["guide"][0]["charm"] == "lead"
+    assert table["takes_off"] == [], "a guided First is played, so no set is given away"
     assert "supper_freed" not in str(table)
     assert save.client.get(f"/api/saves/{save.id}/unthreadings/nope").status_code == 404
 
@@ -84,3 +85,16 @@ def test_a_ring_on_the_wall_is_drawn_from_its_cord_without_a_guide(make_client: 
     assert [c["id"] for c in cord["charms"]] == ["thread", "brass", "grass", "lead", "feather"]
     assert (cord["guide"], cord["done"]) == ([], "")
     assert save.client.get(f"/api/saves/{save.id}/rings/nope/cord").status_code == 404
+
+
+def test_a_one_tap_case_lists_the_charms_the_command_takes_off(make_client: Maker) -> None:
+    save = release_save(make_client)
+    owed_at_night(save)
+    app = save.client.app
+    assert isinstance(app, FastAPI)
+    release = app.state.services.world.releases["maud"]
+    assert release.one_tap()
+    table = save.client.get(f"/api/saves/{save.id}/unthreadings/maud").json()
+    assert table["takes_off"] and tuple(table["takes_off"]) == release.unthread(()).taken
+    cord = save.client.get(f"/api/saves/{save.id}/rings/r/cord").json()
+    assert cord["takes_off"] == [], "a ring's cord gives no set away"
