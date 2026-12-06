@@ -134,6 +134,7 @@ function jarButton(doc: Document, actions: RoomActions, glint: boolean): HTMLEle
 export function drawBackRoom(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions,
   glint = false): HTMLElement {
   const scene = el(doc, 'div', 'counter back');
+  scene.dataset['slot'] = counter.slot.id;
   scene.append(topBand(doc, counter, room, actions), surface(doc, counter, room, lines, actions), shelf(doc, counter, actions, glint));
   return scene;
 }

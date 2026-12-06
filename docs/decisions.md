@@ -173,6 +173,8 @@ whose heading is not in that file.
   lines are still said outright.
 - [A diagnosis clue shows its fact, and one per case names it](decisions/presentation.md): past the plain start, each
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
+- [The room is darker at night](decisions/presentation.md): the counter and the back room get a darker grade and the
+  candle's amber light on the planks during the night slot, keyed on the slot id.
 - [A greyed Settle on it says what is missing](decisions/presentation.md): a line under it names the pick, condition
   or remedy, the plan still lacks.
 - [A night action the server would refuse at no cost is greyed](decisions/presentation.md): Tie off and Unthread it are
