@@ -86,7 +86,7 @@ def test_every_band_ends_the_walk_indoors(band: str) -> None:
 
 
 def test_a_band_whose_walk_ends_on_the_window_is_caught() -> None:
-    lines = tuple(replace(ln, backdrop="window") if ln.id == "bryony_walks_you_home" else ln for ln in LIB.content.lines)
+    lines = tuple(replace(ln, backdrop="window") if ln.id == "walk_coat_hook" else ln for ln in LIB.content.lines)
     assert last_line_backdrop(LIB.content.scenes, lines, "even") == "window"
     assert last_line_backdrop(LIB.content.scenes, lines, "close") == "counter"
 

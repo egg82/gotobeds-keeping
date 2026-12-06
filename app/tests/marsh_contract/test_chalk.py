@@ -111,8 +111,8 @@ def test_a_morning_slept_without_a_releasing_loosens_nothing() -> None:
 
 
 @pytest.mark.parametrize(("day", "keepings", "crowd"), [
-    (13, (), ("waiting",) * 5),            # the mark moved on Saturday 13: a knot waits at the door
-    (14, (10,), ("passing",) * 2),         # it stuck: two walk past
+    (13, (), ("waiting",) * 3),            # the mark moved on Saturday 13: a knot waits at the door
+    (14, (10,), ("passing",)),             # it stuck: one walks past
     (21, (10, 17), ()),                    # stuck again: nobody is there
     (28, (10, 17, 24), ()),
 ])

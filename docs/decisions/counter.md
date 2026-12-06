@@ -106,9 +106,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   one deterministic choice with no chance in it, and every ordinary customer's shipped news line is the last entry.
   A candidate with a `when` is said at most once a save: the first one that holds and has not been said wins, and the
   last, with no `when`, repeats freely. A visit keeps the line it said while it is at the counter.
-- **`State.said` records once-limited lines that were shown.** `(where, line)` is written when a once-limited line is
+- **`State.said` records once-limited lines that were shown.** `(where, line, day)` is written when a once-limited line is
   rendered (a news candidate with a `when`, at the visit's coming to the counter; a customer let go unseen writes
-  nothing), by `engine/counter/said.py` (`note_said`, `was_said`) so any closer with once-limited lines of its own uses the one
+  nothing), by `engine/counter/said.py` (`note_said`, `was_said`, `said_on` for what a day showed) so any closer with once-limited lines of its own uses the one
   record. A `when` on `said` (`{"said": "<line id>"}`, or `is: ["unsaid"]`) holds once that line was written; a content
   check refuses one naming a line that does not exist or that nothing can write. The record is stored state, so
   adding it moved the stored form to format 2 (`engine/stored/upgrades.py`).

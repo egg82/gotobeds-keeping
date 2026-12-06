@@ -8,10 +8,9 @@ for a subject in the fen (an everyday bottle never uses the fen: docs/decisions/
 everyday form at the counter"); `unknown_id` at `callings[i].items[j].ingredient` for an ingredient content does not
 have; `case_fails` at `callings.<case id>`, detail the solver's failure codes. Then per visit reply naming `calls`:
 `unknown_id` at `visits[i].on_outcome.<k>.calls` for a case not here, `everyday_at_night` there for an everyday bottle,
-and `owes_without_due` there when the visit has no `due_in_days`. Then per reply naming `bottles`: `unknown_id` at
-`visits[i].on_outcome.<k>.bottles` for a case not here, `not_everyday` there for a calling back, `not_ask` there on a
-visit that is not an ask, and `outcome_mismatch` there when the case's `outcome` is not `<k>` (the result the bottle
-records is the reply's key). Whether an ingredient a case needs can reach stock before its calling falls due is the
+and `owes_without_due` there when the visit has no `due_in_days`. Then per reply whose `daylight` form is a `bottle` of a case here: `not_everyday` at
+`visits[i].on_outcome.<k>.daylight.case` for a calling back, and `outcome_mismatch` there when the case's `outcome` is not `<k>` (the result the bottle records is the reply's key). What
+holds for every daylight form is `daylight/checks.py`. Whether an ingredient a case needs can reach stock before its calling falls due is the
 simulator's (`sim/callings.py`), since a foraged one comes only when asked for."""
 
 from collections.abc import Iterator, Mapping
@@ -62,18 +61,15 @@ def _replies(content: Content, callings: Mapping[str, BottleCalling]) -> Iterato
                     yield Problem(w, "everyday_at_night")
                 if v.due_in_days is None:
                     yield Problem(w, "owes_without_due")
-            if r.bottles is not None:
-                yield from _bottles(f"visits[{i}].on_outcome.{k}.bottles", v.kind, k, callings.get(r.bottles))
+            if r.daylight is not None and r.daylight.kind == "bottle":
+                yield from _bottle(f"visits[{i}].on_outcome.{k}.daylight.case", k, callings.get(r.daylight.case))
 
 
-def _bottles(w: str, kind: str, key: str, calling: BottleCalling | None) -> Iterator[Problem]:
+def _bottle(w: str, key: str, calling: BottleCalling | None) -> Iterator[Problem]:
     if calling is None:
-        yield Problem(w, "unknown_id")
         return
     if not calling.everyday:
         yield Problem(w, "not_everyday")
-    if kind != "ask":
-        yield Problem(w, "not_ask")
     if calling.case.outcome != key:
         yield Problem(w, "outcome_mismatch")
 

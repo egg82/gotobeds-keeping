@@ -16,7 +16,7 @@ def days_said(seed: int, player: str) -> dict[str, int]:
     state, found = engine.new_game(seed, WORLD), dict[str, int]()
     for command in run.log:
         state = engine.apply(state, command, WORLD)
-        for _, line in state.said:
+        for _, line, _ in state.said:
             found.setdefault(line, state.day)
     return found
 

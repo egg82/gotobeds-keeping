@@ -17,7 +17,7 @@ def test_said_parses_with_or_without_is_and_holds_once_the_line_is_written() -> 
     assert when_from_data({"said": "l"}, "w") == when_from_data({"said": "l", "is": ["said"]}, "w") == When(None, ("said",), said="l")
     w, when = World(calendar()), When(None, ("said",), said="l")
     assert not holds(on(3), w, when)
-    assert holds(replace(on(3), said=(("v", "l"),)), w, when)
+    assert holds(replace(on(3), said=(("v", "l", 3),)), w, when)
     assert holds(on(3), w, When(None, ("unsaid",), said="l"))
 
 
@@ -42,3 +42,13 @@ def test_a_said_that_names_a_line_that_cannot_be_written_is_a_problem_and_a_real
     assert _with_said("no_such_line", plain) == [("scenes[0].when.said", "unknown_id", ())]
     assert _with_said("ann_cordial", plain) == [("scenes[0].when.said", "never_said", ())], "the fallback is never written"
     assert _with_said("ann_plain", plain) == [("scenes[0].when.said", "never_said", ())], "a line no candidate carries"
+
+
+def test_the_record_names_the_day_each_line_was_shown_and_what_a_day_showed() -> None:
+    from gotobeds_app.engine.counter.said import note_said, said_on
+
+    state = note_said(note_said(replace(on(3)), "a", "line_a"), "b", "line_b")
+    later = note_said(replace(state, day=4), "c", "line_c")
+    assert state.said == (("a", "line_a", 3), ("b", "line_b", 3))
+    assert said_on(later, 3) == ("line_a", "line_b") and said_on(later, 4) == ("line_c",) and said_on(later, 5) == ()
+    assert note_said(later, "a", "other") == later, "a place that has one written writes no second"
