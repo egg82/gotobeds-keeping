@@ -144,8 +144,7 @@ export class CounterState implements PageState {
     });
   }
 
-  /** A shelf's clue was shown: tell the server, which writes the grimoire entry. The room is not redrawn, so the shelves
-   * stay open; the counter only takes the newer state, so its next command is not stale. */
+  /** A shelf's clue was shown: the server writes the grimoire entry; the counter takes the newer state without redrawing, so the shelves stay open. */
   private findClue(shelf: string): void {
     const { counter } = this;
     if (counter === null || this.sending) return;
