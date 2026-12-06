@@ -50,6 +50,15 @@
   width: calc(var(--iu) * 4px); height: calc(var(--iu) * 4px); background: var(--art-pin_head) 0 0 / 100% 100%; image-rendering: pixelated; }
 .note .who { font-weight: 400; overflow-wrap: anywhere; }
 .note .due { font-size: .85em; color: var(--g3); }
+/* A price asked from the wall: the counter's card, then its choices, stacked under the note's lines. */
+.note .terms-ask { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--iu) * 2px) calc(var(--iu) * 4px); margin-top: .3em; }
+.note .terms-ask .terms-card { flex: 1 1 14em; }
+/* On a phone the band is short: the talk keeps its own row, and a price that outgrows it lies over the counter top
+   until it is answered. */
+[data-layout="tall"] .talk { min-height: auto; }
+.band-top:has(.terms-ask) { position: relative; z-index: 4; }
+.note .terms-asks { flex: 1 1 14em; display: grid; gap: calc(var(--iu) * 2px); }
+.note .terms-asks .obj { min-height: 0; justify-content: flex-start; text-align: left; font-size: .9em; }
 
 /* The choices under the slip, two to a row on a wide screen; the card they act on sits on the counter top. */
 .talk .say { display: grid; }
@@ -71,8 +80,8 @@
 .diagnosis-slot:focus-visible { outline: calc(var(--u) * 2px) solid var(--amb); outline-offset: 2px; }
 .trade-card .pair { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: .4em; align-items: center; }
 .trade-card .v { display: flex; flex-wrap: wrap; gap: .2em .8em; }
-.case-slot .k { color: var(--g4); font-size: .85em; }
-.case-slot .item { display: inline-flex; align-items: center; gap: .3em; }
+.case-slot .k, .terms-card .k { color: var(--g4); font-size: .85em; }
+.case-slot .item, .terms-card .item { display: inline-flex; align-items: center; gap: .3em; }
 .trade-card .item { display: grid; gap: .05em; align-items: start; }
 .trade-card .what { display: inline-flex; align-items: center; gap: .3em; }
 .trade-card .hold, .trade-card .used { color: var(--g4); font-size: .85em; }

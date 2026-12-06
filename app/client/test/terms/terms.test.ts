@@ -2,14 +2,16 @@
 // promise is not read twice, his terms are the choices with what each brings in, and taking one sends a `terms` command
 // whose answer he says and the wall remembers.
 import assert from 'node:assert/strict';
-import type { CommandResult, LineView } from '../../src/api';
+import type { CommandResult, LineView, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { choiceSpecs } from '../../src/counter/talk/choices';
-import { noteOf } from '../../src/counter/talk/ledger';
+import { choiceSpecs, drawWork } from '../../src/counter/talk/choices';
+import { drawLedger, noteOf } from '../../src/counter/talk/ledger';
 import { talkFor } from '../../src/counter/talk/talk';
 import { letGoLines } from '../../src/counter/time/letgo';
 import askedJson from './fixtures/wat_terms_asked.json';
 import takenJson from './fixtures/wat_terms_taken.json';
+import wallJson from './fixtures/wat_terms_wall.json';
+import { asDoc, asFake, FakeDocument, type FakeElement } from '../dom';
 
 const asked = askedJson as CommandResult;
 const taken = takenJson as CommandResult;
@@ -46,3 +48,18 @@ assert.equal(noteOf(taken.state.ledger.find((e) => e.visit === 'wat_kit_renewal'
 const preview = { ahead: [{ beat: 'wat_kit_renewal', kind: 'diagnosis', effect: 'asks_nothing', who: visit.who, due: null, takes: [] }],
   wants: [], hours_unspent: 0, next_slot: 'afternoon', lapses: [], gives_way: [], skipped: [], line: null } as never;
 assert.deepEqual(letGoLines(preview), ['Wat Fenner leaves, and you have asked nothing for the work.']);
+
+// A price is one card wherever it is asked: with nobody at the counter, the wall note carries the card the counter top
+// draws for the same terms, and the choices under it.
+const wall = wallJson as StateView;
+const asking = wall.ledger.find((e) => e.terms.length > 0)!;
+assert.equal(wall.counter, null, 'nobody is at the counter');
+const rows = (card: FakeElement | null): string[] => (card?.all() ?? []).filter((e) => e.classList.contains('pair')).map((e) => e.text);
+const onWall = asFake(drawLedger(asDoc(new FakeDocument()), wall.ledger, () => {}));
+const atCounter = asFake(drawWork(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true));
+assert.equal(onWall.all().filter((e) => e.classList.contains('terms-card')).length, 1, 'one card, on the note asking');
+assert.deepEqual(rows(onWall.querySelector<FakeElement>('.terms-card')), rows(atCounter), 'the card is the counter\'s, fed by the same fields');
+assert.ok(rows(atCounter).length === asking.terms.length, 'a row for each term');
+assert.deepEqual(onWall.all().flatMap((e) => (e.dataset['action'] === 'note_term' ? [e.text] : [])), asking.terms.map((t) => t.name),
+  'and a choice for each term');
+assert.ok(!onWall.all().some((e) => e.classList.contains('case-slot')), 'the wall card is not a case slot: the room swaps the counter\'s');

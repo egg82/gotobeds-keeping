@@ -162,8 +162,10 @@ function listCard(doc: Document, list: BlankListView): HTMLElement {
   return el(doc, 'div', 'case-slot list-card', sheet(doc, listOf(list)));
 }
 
-function termsCard(doc: Document, terms: TermView[]): HTMLElement {
-  const card = el(doc, 'div', 'case-slot trade-card terms-card');
+/** The one card every price choice is read from. On the counter top it is the case slot; on the wall (`slot` false) it
+ * sits in the note, which the room's case-slot swap must not mistake for the counter's. */
+export function termsCard(doc: Document, terms: TermView[], slot = true): HTMLElement {
+  const card = el(doc, 'div', `${slot ? 'case-slot ' : ''}trade-card terms-card`);
   const kinds = { rarity: 'Rarity', secret: 'Secret', nothing: 'Nothing' } as const;
   card.append(...terms.map((t) => pair(doc, kinds[t.kind], ...bringsBlock(doc, t))), el(doc, 'b', 'cost', 'Paid when the work is done'));
   return card;
