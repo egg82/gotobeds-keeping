@@ -1409,6 +1409,13 @@
      "finishes": false
     },
     {
+     "id": "bryony_way_nine_nights",
+     "hand": "ebba",
+     "text": null,
+     "written": null,
+     "finishes": false
+    },
+    {
      "id": "bryony_way_untied",
      "hand": "mine",
      "text": "When it came to keeping Gran, Bryony never said the words herself. She has still asked the marsh for nothing.",
@@ -1437,7 +1444,7 @@
     }
    ],
    "written": 2,
-   "total": 5,
+   "total": 6,
    "reach": {
     "status": "last_chance",
     "who": {

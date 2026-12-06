@@ -42,7 +42,7 @@ def test_a_page_per_patron_with_ebbas_own_counted_in_neither() -> None:
     w = _world()
     assert way_patrons(w) == ("bryony", "wat", "abner", "lettice")
     start = new_game(1, w)
-    assert progress(start, w, "bryony") == (0, 5)
+    assert progress(start, w, "bryony") == (0, 6)
     assert [e.hand for e in pieces(w, "abner")] == ["ebba", "mine", "mine"] and progress(start, w, "abner") == (0, 2)
     assert [e.id for e in pieces(w, "bryony") if e.finishes] == ["bryony_way_offer"]
 
@@ -50,8 +50,8 @@ def test_a_page_per_patron_with_ebbas_own_counted_in_neither() -> None:
 def test_the_page_fills_as_she_is_served() -> None:
     w = _world()
     s = _until(apply(new_game(1, w), TONIC, w), w, "walk_to_third_post")
-    assert progress(s, w, "bryony") == (0, 5)
-    assert progress(apply(s, Next(), w), w, "bryony") == (1, 5)
+    assert progress(s, w, "bryony") == (0, 6)
+    assert progress(apply(s, Next(), w), w, "bryony") == (1, 6)
 
 
 def test_at_the_start_the_way_is_open_and_no_one_visit_decides_it() -> None:
@@ -101,7 +101,7 @@ def test_the_diligent_player_finishes_her_way_and_the_page_says_so() -> None:
     assert run.failures == ()
     r = reach(run.state, w, "bryony")
     assert r is not None and (r.finished, r.open) == (True, True)
-    assert progress(run.state, w, "bryony") == (5, 5)
+    assert progress(run.state, w, "bryony") == (6, 6)
 
 
 def test_a_way_with_no_finishing_piece_says_nothing() -> None:

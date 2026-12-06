@@ -75,7 +75,7 @@ assert.equal(last.label, "Ebba's notes");
 assert.equal(notes({ ...(lastChance as GrimoireView), forgot_ebba: true })!.label, 'Notes in another hand',
   'once the shopkeeper has forgotten her, the notes are nobody they remember');
 const bryonyWay = page(last.pages.find((p) => p.id === 'bryony'));
-assert.deepEqual(bryonyWay.lines.map((l) => l.state), ['margin', 'held', 'blank', 'blank', 'held', 'blank']);
+assert.deepEqual(bryonyWay.lines.map((l) => l.state), ['margin', 'held', 'blank', 'blank', 'blank', 'held', 'blank']);
 assert.ok(bryonyWay.lines.filter((l) => l.state === 'blank').every((l) => l.text === ''), 'a blank piece shows no words');
 assert.deepEqual(bryonyWay.reach, { state: 'last', text: 'Last chance: Bryony, by Monday 23 March' });
 // The captured last chance with the API's slot set, as for a chance that ends with that day's morning.
