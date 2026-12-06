@@ -44,13 +44,18 @@ def _draw(state: State, world: World) -> Drawn | None:
 
 
 def aftermath(state: State, world: World) -> str | None:
-    """The `aftermath` line of the latest beat concluded in this slot that names one; None when none did. Every beat
-    concluded in the slot is among its beats behind the player (`order.py`), and a lapse (`"none"`) is no beat played."""
+    """The `aftermath` line of the latest beat concluded in this slot that names one; None when none did. A visit's
+    outranks a riding scene's (`days.riding`), whichever came later. Every beat concluded in the slot is among its beats
+    behind the player (`order.py`), and a lapse (`"none"`) is no beat played."""
     lines = world.content.aftermath_by_beat
     if not lines:
         return None
     behind = set(slot_beats(state, world, state.day, state.slot)[:state.beat])
-    return next((lines[b] for b, r in reversed(state.results) if b in behind and b in lines and r != "none"), None)
+    named = [b for b, r in reversed(state.results) if b in behind and b in lines and r != "none"]
+    if any(b in world.content.visit_by_id for b in named):
+        ridden = {r.scene for r in world.content.days.riding}
+        named = [b for b in named if b not in ridden]
+    return lines[named[0]] if named else None
 
 
 def slot_done(state: State, world: World) -> bool:
