@@ -144,12 +144,17 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
                "skip_line"?: line id (the shop's line the days skipped after this day end on),
                "customers"?: {"morning"?: int >= 1, "afternoon"?: int >= 1} (how many ordinary customers come in
                that slot, drawn from the `customers` pool), "customers_ask"?: "wrong" (the
-               day's customers come only from pool visits with a reply that meets only the request), "source"}
+               day's customers come only from pool visits with a reply that meets only the request), "quiet"?: bool
+               (default false; true: no riding scene of any kind comes on the day, and the Assessor's news waits for
+               the next played day that is not quiet), "source"}
                after: the day falls `days` after the day of the earlier played day (in data order) that places
                `beat`, so a patron's next visit moves with the last; resolved at parse, `PlayedDay.day` is the result
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}
   riding:     {"scene": scene id (rides along on a played day's morning, its own `when` saying when it comes),
                "villager"?: villager id (only on a played day that places a visit or scene of theirs)}
+  `when` also reads the save as the day goes: {"returned": "today", "is": ["shown" | "none"]} (a return scene was shown),
+               {"slept": "today", "is": ["slept" | "awake"]} (this day's morning is slept through) and {"clue": shelf id,
+               "is": ["seen" | "unseen"]} (that shelf's clue has been seen); a scene's only, never a visit's
 ```
 
 A field only other visit kinds use is refused as `unknown_field`. A plain `text` line parses to one span pointing at

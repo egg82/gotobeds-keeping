@@ -1,7 +1,6 @@
-"""A `when` on `said` (`counter/news.py`): it parses with or without `is`, holds once the line is in `State.said`, names a
-line that exists and that a candidate with a `when` can write, and every `When` field survives `conditions` and
-`when_from_data`."""
-from dataclasses import fields, replace
+"""A `when` on `said` (`counter/said.py`): it parses with or without `is`, holds once the line is in `State.said`, and names a
+line that exists and that a candidate with a `when` can write (its place among the kinds is pinned in `test_when_fields.py`)."""
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -12,27 +11,6 @@ from gotobeds_app.engine.content.kinds.when_data import when_from_data
 from tests.content_contract.build import content, data, entry, put
 from tests.marsh_contract.build import calendar, on
 
-ONE_OF_EACH: dict[str, Any] = {
-    "beat": {"beat": "b", "is": ["seen"]}, "trust": {"trust": "pat", "is": ["even"]}, "hold": {"hold": "stuck", "is": ["one"]},
-    "asked": {"asked": "pat", "is": ["never"]}, "terms": {"terms": "pat", "is": ["gave"]}, "ending": {"ending": "e", "is": ["light"]},
-    "door": {"door": "e", "is": ["pat"]}, "fiction": {"fiction": "f", "is": ["light"]}, "way": {"way": "pat", "is": ["begun"]},
-    "ring": {"ring": "r", "is": ["hung"]}, "heavier": {"heavier": ["years", "sleep"], "is": ["years"]},
-    "fate": {"fate": "pat", "is": ["kept"]}, "returned": {"returned": "today", "is": ["shown"]}, "said": {"said": "l", "is": ["said"]},
-}
-
-
-@pytest.mark.parametrize("kind", ONE_OF_EACH)
-def test_every_kind_of_condition_survives_the_list_form_and_conditions(kind: str) -> None:
-    alone = when_from_data(ONE_OF_EACH[kind], "w")
-    listed = when_from_data([{"beat": "x", "is": ["seen"]}, ONE_OF_EACH[kind]], "w")
-    assert listed.also == (alone,) and listed.conditions[1] == alone
-    again = when_from_data([ONE_OF_EACH[kind], {"beat": "x", "is": ["seen"]}], "w")
-    assert again.conditions[0] == alone, "the first condition keeps its own field through the list form"
-
-
-def test_a_when_field_has_a_kind_that_fills_it() -> None:
-    kinds = {f.name for f in fields(When)} - {"states", "also"}
-    assert kinds == set(ONE_OF_EACH), "a field added to When needs its kind in ONE_OF_EACH and in the parser's _ON"
 
 
 def test_said_parses_with_or_without_is_and_holds_once_the_line_is_written() -> None:

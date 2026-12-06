@@ -6,16 +6,16 @@ from typing import Any
 from ...fields import Fault, at, listed, obj, text, texts
 from ..model import When
 
-_ON = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate", "returned", "said")
+CONDITION_KEYS = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate", "returned", "slept", "clue", "said")
 """The kinds of condition: each names the `When` field it fills, bar `beat`, whose value is the first positional field.
 A new kind is a name here and a field on `When` after the last."""
 
 
 def _condition(data: Any, here: str) -> When:
-    w = obj(data, here, (), ("is", *_ON))
+    w = obj(data, here, (), ("is", *CONDITION_KEYS))
     if "is" not in w and "said" not in w:
         raise Fault(at(here, "is"), "missing_field")
-    named = [k for k in _ON if k in w]
+    named = [k for k in CONDITION_KEYS if k in w]
     if len(named) != 1:
         raise Fault(here, "conflicting_fields")
     kind = named[0]

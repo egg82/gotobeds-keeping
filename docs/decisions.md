@@ -23,6 +23,8 @@ whose heading is not in that file.
   player commits, and nothing is timed.
 - [Every played day is worth playing](decisions/days.md): a day is played only when something important or fun fills it;
   any other day passes as one line.
+- [A quiet day is one whose own scene wants the morning to itself](decisions/days.md): a played day marked `quiet` has no
+  riding scene and no Assessor's news; his waits for the next day that is not quiet.
 - [The game is deterministic; chance decides flavour only](decisions/days.md): a save is its seed plus its commands, and
   chance picks who comes and what they say, never whether something can be done.
 - [A slot with nothing more in it closes on a vignette, and the odd one is off](decisions/days.md): when a slot is done

@@ -44,14 +44,15 @@ def _own(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
 
 
 def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
-    """The slot's own beats; on any morning, Ebba at the back step ahead of them; on a played day's morning, the
+    """The slot's own beats; on any morning, Ebba at the back step ahead of them; on a played day's morning that is not quiet, the
     Assessor's scenes and then the riding scenes, Ebba's reports among them, riding along after them
     (`marsh/assessor.py`, `counter/riding.py`)."""
     here = _own(state, world, day, slot)
     if slot is not Slot.MORNING:
         return here
     dawn = at_dawn(state, world, day)
-    if day not in world.content.played_by_day:
+    played = world.content.played_by_day.get(day)
+    if played is None or played.quiet:
         return dawn + here
     rides = tuple(s for s, theirs in riding(world, day) if theirs is None or any(comes(state, world, b) for b in theirs))
     return dawn + here + riders(state, world, day) + rides
