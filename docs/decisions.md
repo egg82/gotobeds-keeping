@@ -38,6 +38,10 @@ whose heading is not in that file.
   doesn't is a defect.
 - [Every option works as worded, and none is offered twice](decisions/principles.md): an option the rules can't honour
   is never shown.
+- [A night action the server would refuse at no cost is greyed](decisions/principles.md): with the reason under it,
+  never left live to fail.
+- [A refused seal at the counter is the asker's to answer](decisions/principles.md): a folk bottle's miss is refused free
+  and the asker says it is wrong, so Seal stays live and the unguided surface gives no verdict.
 - [Choices are open sets](decisions/principles.md): being right never unlocks a special line or option; the answer lives
   in the ordinary verbs.
 - [Behaviour keys on fields, never on words](decisions/principles.md): anything the code acts on is an explicit field
@@ -173,6 +177,8 @@ whose heading is not in that file.
   lines are still said outright.
 - [A diagnosis clue shows its fact, and one per case names it](decisions/presentation.md): past the plain start, each
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
+- [The room is darker at night](decisions/presentation.md): the counter and the back room get a darker grade and the
+  candle's amber light on the planks during the night slot, keyed on the slot id.
 - [A greyed Settle on it says what is missing](decisions/presentation.md): a line under it names the pick, condition
   or remedy, the plan still lacks.
 - [A night action the server would refuse at no cost is greyed](decisions/presentation.md): Tie off and Unthread it are

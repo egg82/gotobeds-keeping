@@ -101,7 +101,7 @@ def test_the_diligent_player_finishes_her_way_and_the_page_says_so() -> None:
     assert run.failures == ()
     r = reach(run.state, w, "bryony")
     assert r is not None and (r.finished, r.open) == (True, True)
-    assert progress(run.state, w, "bryony") == (5, 5)
+    assert progress(run.state, w, "bryony") == (6, 6)
 
 
 def test_a_way_with_no_finishing_piece_says_nothing() -> None:

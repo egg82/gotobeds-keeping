@@ -236,6 +236,13 @@ one: dark frames, plates and boards sit flat, and an inset line or a halo stays 
 
 - **Rejected:** a heavier shadow for sheets. A sheet is the same paper, laid over the room; its size already says it is on top.
 
+## The room is darker at night
+
+During the night slot the counter and the back room get a night grade, keyed on the slot id the server sends: the wall,
+planks and counter edge drop a step below the day's grade, and the candle's lamp lights the planks in the palette's amber.
+Text, controls and sprites keep their day look, so nothing gets harder to read, and no sprite is drawn or redrawn.
+Day 1's first night gets it like any other. It is checked in a browser by `app/client/render/night-room.mjs`.
+
 ## A greyed Settle on it says what is missing
 
 Settling a diagnosis takes two picks, the condition (on its column head) and the remedy (owner, 2026-12-06, #625). While

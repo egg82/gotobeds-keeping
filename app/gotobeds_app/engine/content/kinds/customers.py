@@ -1,10 +1,12 @@
 """The front room's ordinary customers, as content (docs/decisions/counter.md, "The front room's ordinary customers"):
 the pool Chance draws who comes from, each entry a diagnosis visit, one villager with one problem. How many come on a
-played day is that day's `customers` (`model_days.py`), never this file. Format, in `counter/customers.json` (an
+played day is that day's `customers` (`model_days.py`), less on a story day (`story_days`). Format, in `counter/customers.json` (an
 optional content kind; without it nobody comes but the story's beats):
 
 ```
-customers: {"pool": [customer, ...] (at least 1), "source"}
+customers: {"pool": [customer, ...] (at least 1), "story_days"?: story_days, "source"}
+story_days: {"from_day": int >= 1, "customers": {"morning"?: int >= 1, "afternoon"?: int >= 1}} (from that day on, a played
+            day that places a story visit brings at most this many ordinary customers in each slot listed)
 customer:  {"visit": visit id (a diagnosis visit that nothing else places), "seasons"?: [calendar season id, ...]
             (at least 1; default: every season), "events"?: [calendar event id, ...] (at least 1; default: every day: the
             entry comes only on days one of them falls), "when"?: a `when` of beat conditions only (the entry comes
@@ -15,11 +17,13 @@ customer:  {"visit": visit id (a diagnosis visit that nothing else places), "sea
 A visit listed twice is `duplicate_id` at the repeat's `visit`. What the ids name, and that each visit is plain enough to
 come by chance, is checked across kinds (`content/customers/checks.py`)."""
 
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import cached_property
 from typing import Any
 
-from ...fields import Fault, at, faults_as, listed, obj, text, texts
+from ...day import Slot
+from ...fields import Fault, at, count, faults_as, listed, mapping, obj, text, texts
 from ..error import ContentFormatError, source
 from ..model_when import When
 from ..parse_visits import when_from_data
@@ -38,9 +42,17 @@ class Customer:
 
 
 @dataclass(frozen=True)
+class StoryDays:
+    from_day: int
+    customers: Mapping[Slot, int]
+    """The most ordinary customers a story day brings in each slot listed."""
+
+
+@dataclass(frozen=True)
 class Customers:
     pool: tuple[Customer, ...]
     source: str
+    story_days: StoryDays | None = None
 
     def of(self, season: str | None) -> tuple[Customer, ...]:
         """The entries that may come in `season` (None: a day no season covers), in content order."""
@@ -50,6 +62,18 @@ class Customers:
     def visits(self) -> frozenset[str]:
         """Every visit the pool holds."""
         return frozenset(c.visit for c in self.pool)
+
+
+def _story_days(data: Any, where: str) -> StoryDays:
+    o = obj(data, where, ("from_day", "customers"))
+    cw = at(where, "customers")
+    per = mapping(o["customers"], cw)
+    if not per:
+        raise Fault(cw, "empty")
+    slots = {Slot(s): count(n, at(cw, s)) for s, n in per.items() if s in ("morning", "afternoon")}
+    if len(slots) != len(per):
+        raise Fault(cw, "unknown_slot")
+    return StoryDays(count(o["from_day"], at(where, "from_day")), slots)
 
 
 def _customer(data: Any, where: str) -> Customer:
@@ -62,7 +86,7 @@ def _customer(data: Any, where: str) -> Customer:
 
 @faults_as(ContentFormatError)
 def customers_from_data(data: Any, where: str = "") -> Customers:
-    o = obj(data, where, ("pool", "source"))
+    o = obj(data, where, ("pool", "source"), ("story_days",))
     pw = at(where, "pool")
     pool = tuple(_customer(c, f"{pw}[{i}]") for i, c in enumerate(listed(o["pool"], pw, 1)))
     seen: set[str] = set()
@@ -70,4 +94,5 @@ def customers_from_data(data: Any, where: str = "") -> Customers:
         if c.visit in seen:
             raise Fault(f"{pw}[{i}].visit", "duplicate_id")
         seen.add(c.visit)
-    return Customers(pool, source(o, where))
+    story = _story_days(o["story_days"], at(where, "story_days")) if "story_days" in o else None
+    return Customers(pool, source(o, where), story)
