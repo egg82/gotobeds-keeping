@@ -892,6 +892,8 @@ export interface components {
             serve_hours: number;
             /** Serve Refused */
             serve_refused: ("not_enough_hours" | "slot_closed") | null;
+            /** Remedy From */
+            remedy_from: components["schemas"]["RemedyFromView"][];
         };
         /** CustomerPageView */
         CustomerPageView: {
@@ -1373,6 +1375,8 @@ export interface components {
             forgets: string | null;
             /** Set Aside */
             set_aside: boolean;
+            /** Needs */
+            needs: components["schemas"]["NeedView"][];
             /** Asidable */
             asidable: boolean;
             calls_back: components["schemas"]["CallBackView"] | null;
@@ -1481,6 +1485,19 @@ export interface components {
             minigame: string;
             /** Case */
             case: string;
+        };
+        /**
+         * NeedView
+         * @description An ingredient a remedy's recipe takes, how many, how many more the shop needs, and every way it reaches the shop.
+         */
+        NeedView: {
+            ingredient: components["schemas"]["IngredientView"];
+            /** Count */
+            count: number;
+            /** Short */
+            short: number;
+            /** Sources */
+            sources: components["schemas"]["SourceView"][];
         };
         /** NextVisitView */
         NextVisitView: {
@@ -1718,7 +1735,7 @@ export interface components {
         };
         /**
          * RecipeView
-         * @description A recipe the `make` command accepts now, or would but for the hours (`refused`).
+         * @description A recipe the `make` command accepts now, or would but for the hours or the stock (`refused`).
          */
         RecipeView: {
             /** Id */
@@ -1736,7 +1753,9 @@ export interface components {
             /** Hours */
             hours: number;
             /** Refused */
-            refused: ("not_enough_hours" | "slot_closed") | null;
+            refused: ("not_enough_hours" | "slot_closed" | "not_in_stock") | null;
+            /** Missing */
+            missing: components["schemas"]["NeedView"][];
             /** Owed To */
             owed_to: components["schemas"]["ForView"][];
             /** Preselected */
@@ -1780,6 +1799,21 @@ export interface components {
             sticks_mark: boolean | null;
             /** One Tap */
             one_tap: boolean;
+        };
+        /**
+         * RemedyFromView
+         * @description Where one remedy of a diagnosis visit's case comes from.
+         */
+        RemedyFromView: {
+            /** Remedy */
+            remedy: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "shelf" | "made";
+            /** Needs */
+            needs: components["schemas"]["NeedView"][];
         };
         /** RemedyView */
         RemedyView: {
@@ -1969,6 +2003,24 @@ export interface components {
             /** Label */
             label: string;
             line: components["schemas"]["LineView"];
+        };
+        /**
+         * SourceView
+         * @description One way an ingredient reaches the shop, as its content says.
+         */
+        SourceView: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "herb_bed" | "event" | "trade" | "forage";
+            /** Name */
+            name: string | null;
+            who: components["schemas"]["PersonView"] | null;
+            /** Slot */
+            slot: "afternoon" | null;
+            /** Weekdays */
+            weekdays: ("monday" | "tuesday" | "wednesday" | "thursday" | "friday" | "saturday" | "sunday")[];
         };
         /**
          * SourcingView

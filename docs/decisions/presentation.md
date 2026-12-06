@@ -203,6 +203,16 @@ arrival (`app/gotobeds_app/sim/showings.py`) and an entry no policy's run writes
 - **Rejected:** a picture behind the arrival (the shop's front with its door open). It showed an empty doorway, needed
   an exception for an arrival at the back step, and covered the room's controls while it was read.
 
+## A regional turn of phrase belongs to one speaker
+
+A regional or folksy marker ("I'll not", "I'd sooner", "folk", "I've a", a tag question) is kept only where it is one
+speaker's own and fits their bible entry. Used by two or more speakers it is the writer's habit, not a voice: the
+speaker it suits best keeps it and the rest say the same thing plainly (design ruling on #586). A voice comes from what
+a person talks about and how their sentences run. A new marker is counted across the whole cast, with the lines
+rendered, before it ships.
+
+- **Rejected:** a shared stock of rural phrases across the cast. Readers took it for one writer's tic.
+
 ## A quantity, or a change in one, is a figure, never a sentence
 
 The full-sentence rule above is for story lines and narration. A quantity (stock, hours, years, memories) or a change in

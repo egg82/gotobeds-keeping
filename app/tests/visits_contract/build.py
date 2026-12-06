@@ -127,6 +127,9 @@ class FakeCase:
             raise Refused("fizzled")
         return self.table[(condition, remedy)]
 
+    def outcomes(self) -> dict[str, str]:
+        return {r: o for (_, r), o in reversed(self.table.items())}
+
 
 def calls(w: World, case: str) -> list[tuple[str, str]]:
     """The (condition, remedy) steps asked of the fake case `case` so far."""

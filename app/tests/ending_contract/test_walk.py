@@ -7,7 +7,8 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.api.back_room_views import wall_view
-from gotobeds_app.api.counter_views import counter_view, ledger_view
+from gotobeds_app.api.counter_views import counter_view
+from gotobeds_app.api.views.wall.ledger import ledger_view
 from gotobeds_app.api.views.blank_list import blank_list_view
 from gotobeds_app.api.views.front import shelves_view
 from gotobeds_app.engine import (EndSlot, Hung, Next, Open, Refused, Renew, Slot, State, When, apply, counter, new_game,

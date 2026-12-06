@@ -207,7 +207,7 @@
       "cue": null
      },
      {
-      "text": ", mind.",
+      "text": ".",
       "points_at": [],
       "cue": null
      }
@@ -229,7 +229,44 @@
   "blank_list": null,
   "owing": null,
   "serve_hours": 0,
-  "serve_refused": null
+  "serve_refused": null,
+  "remedy_from": [
+   {
+    "remedy": "sleep_tea",
+    "kind": "made",
+    "needs": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1,
+      "short": 0,
+      "sources": [
+       {
+        "kind": "herb_bed",
+        "name": null,
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": []
+       },
+       {
+        "kind": "trade",
+        "name": null,
+        "who": {
+         "id": "bryony",
+         "name": "Bryony Teale",
+         "portrait": "bryony"
+        },
+        "slot": null,
+        "weekdays": []
+       }
+      ]
+     }
+    ]
+   }
+  ]
  },
  "ledger": [],
  "wants": [],
@@ -430,7 +467,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "You came upriver to Mardle one summer to keep Ebba Gotobed's books, and you have stayed nine years.",
+      "text": "You came downriver to Mardle one summer to keep Ebba Gotobed's books, and you have stayed nine years.",
       "points_at": [],
       "cue": null
      }
@@ -506,7 +543,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "It is Candlemas morning, the second of February, and the first you will spend behind the counter without Ebba. Before you have lit the candle, the bell over the door rings.",
+      "text": "It is Candlemas morning, the second of February, your third behind the counter without Ebba. Before you have lit the candle, the bell over the door rings.",
       "points_at": [],
       "cue": null
      }

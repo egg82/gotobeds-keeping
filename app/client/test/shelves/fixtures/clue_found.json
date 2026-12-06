@@ -208,7 +208,7 @@
        "cue": null
       },
       {
-       "text": ", mind.",
+       "text": ".",
        "points_at": [],
        "cue": null
       }
@@ -230,7 +230,44 @@
    "blank_list": null,
    "owing": null,
    "serve_hours": 0,
-   "serve_refused": null
+   "serve_refused": null,
+   "remedy_from": [
+    {
+     "remedy": "sleep_tea",
+     "kind": "made",
+     "needs": [
+      {
+       "ingredient": {
+        "id": "valerian",
+        "name": "Valerian",
+        "icon": "valerian"
+       },
+       "count": 1,
+       "short": 0,
+       "sources": [
+        {
+         "kind": "herb_bed",
+         "name": null,
+         "who": null,
+         "slot": "afternoon",
+         "weekdays": []
+        },
+        {
+         "kind": "trade",
+         "name": null,
+         "who": {
+          "id": "bryony",
+          "name": "Bryony Teale",
+          "portrait": "bryony"
+         },
+         "slot": null,
+         "weekdays": []
+        }
+       ]
+      }
+     ]
+    }
+   ]
   },
   "ledger": [],
   "wants": [],
