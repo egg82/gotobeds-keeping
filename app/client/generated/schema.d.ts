@@ -293,6 +293,28 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/saves/{save_id}/rings/{ring_id}/cord": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Ring Cord
+         * @description A ring on the wall drawn as it hangs, for a screen that shows what a working is paid for: the cord of any releasing
+         *     case written for it, with the charms already off marked gone and no guided First. 404 for a ring that is not on the
+         *     wall or has no cord written.
+         */
+        get: operations["get_ring_cord_api_saves__save_id__rings__ring_id__cord_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/saves/{save_id}/commands": {
         parameters: {
             query?: never;
@@ -1869,6 +1891,8 @@ export interface components {
             years: number;
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
             /** Sticks Mark */
             sticks_mark: boolean | null;
         };
@@ -2342,8 +2366,8 @@ export interface components {
         /**
          * ThreadingView
          * @description A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds
-         *     `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which readings hold, and
-         *     what each would lead to, stay on the server.
+         *     `goal`. The `thread` command sends the charm ids in place order. It carries no answer: which verdicts hold are
+         *     here (so the page can grey a tie-off that would be refused), but what each would lead to stays on the server.
          */
         ThreadingView: {
             /** Id */
@@ -2356,6 +2380,8 @@ export interface components {
             subjects: components["schemas"]["SubjectView"][];
             /** Goal */
             goal: string;
+            /** Holds */
+            holds: string[];
             /** Guide */
             guide: components["schemas"]["StepView"][];
             /** Done */
@@ -2427,6 +2453,8 @@ export interface components {
             guide: components["schemas"]["StepView"][];
             /** Done */
             done: string;
+            /** Takes Off */
+            takes_off: string[];
         };
         /** VisitView */
         VisitView: {
@@ -3394,6 +3422,56 @@ export interface operations {
             header?: never;
             path: {
                 case_id: string;
+                save_id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnthreadingView"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Unprocessable Entity */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+            /** @description Service Unavailable */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorBody"];
+                };
+            };
+        };
+    };
+    get_ring_cord_api_saves__save_id__rings__ring_id__cord_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                ring_id: string;
                 save_id: number;
             };
             cookie?: never;

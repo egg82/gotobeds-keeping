@@ -203,15 +203,20 @@ def terms_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
 
 
+def gated(content: Content) -> list[tuple[str, str, When | None, bool]]:
+    """Every `when` content carries: its `where` path, the beat it gates, the `when` and whether it is a visit's own,
+    which the calendar shows coming (an `unannounced` visit's, a scene's and a news candidate's are not)."""
+    out = [(f"visits[{i}]", v.id, v.when, not v.unannounced) for i, v in enumerate(content.visits)]
+    out += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
+    return out + [(where, beat, n.when, False) for where, beat, n in news_candidates(content)]
+
+
 def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
            callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case]) -> Iterator[Problem]:
     yield from (Problem(f"visits[{i}].unannounced", "unannounced_without_when")
                 for i, v in enumerate(content.visits) if v.unannounced and v.when is None)
     beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
-    gated = [(f"visits[{i}]", v.id, v.when, not v.unannounced) for i, v in enumerate(content.visits)]
-    gated += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
-    gated += [(where, beat, n.when, False) for where, beat, n in news_candidates(content)]
-    for w, beat, when, is_visit in gated:
+    for w, beat, when, is_visit in gated(content):
         for at, c in conditions(when, f"{w}.when"):
             if c.trust is not None:
                 yield from trust_when(content, at, c, beat if is_visit else None)

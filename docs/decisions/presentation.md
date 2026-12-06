@@ -8,7 +8,7 @@ Every sprite, prop and portrait comes from the owned packs (Time Fantasy first);
 In-game text uses the pixel font Pixelify Keeping, frames are pixel-square, and keepings are drawn as charm rings on pegs.
 Pixelify Keeping is Pixelify Sans 1.000 with one glyph redrawn: upstream's B has one counter and reads as G, and no
 upstream release fixes it, so the bundled derivative draws B with two (#220; the change is noted at the top of its OFL
-text). Ebba's hand is the same face slanted. Neither font ships an italic, and a slant is synthesized only where it
+text). Ebba's hand is the same face slanted, except in the grimoire, where it is set in Atkinson Hyperlegible (already bundled for the Plain font) so her lines and the player's read as two hands at a glance, checked in a browser by `app/client/render/fit/hands.mjs`; under the Plain font the slant and the violet carry it. Neither font ships an italic, and a slant is synthesized only where it
 means something: Ebba's hand, and the calendar's rumours. Narration (the shop's own lines, which carry no name) reads apart from speech by its dim ink and a thin rule
 in that ink at its left with the text indented off it, in both fonts, in the talk slip and the diagnosis request alike
 (design session, on #548); the opening's page is all narration, with no speech to set it apart from, and keeps its own
@@ -249,3 +249,20 @@ Settling a diagnosis takes two picks, the condition (on its column head) and the
 "Settle on it" is greyed on an unguided case, a line under the foot names the pick that is absent, keyed on the plan:
 neither, the condition only, the remedy only. It is the counter's shop line, and is gone once both are picked. The
 guided First has its guide's own words instead.
+
+## A night action the server would refuse at no cost is greyed
+
+Owner, 2026-12-06, #647. A ring that misses the ask is refused at no cost (`slack`; `unreleased` for a releasing), so
+the control is greyed rather than left live to shake. Unguided cases only: the guided First is unchanged. The threading
+view sends the verdicts a tie-off holds on (`holds`, never what each leads to), and the page greys Tie off from those and
+its own live reading.
+
+- **Tie off** shows a line under the foot while the ring is full and does not hold: "As it's threaded, this ring frees
+  {name}. Tie off once it holds fast." or "As it's threaded, nothing holds {name}. Tie off once it holds fast."
+- **Unthread it** is greyed while the plan's status is not "released"; the status line beside the plan already says
+  why, so it has no line of its own yet.
+- **Renew** was already greyed from the listing's refusal; its frame now says why, keyed on the server's `refused` code:
+  `not_night` "Rings are tied again at night." and `not_enough_hours` "Not enough of the night is left to tie it again."
+  and `slot_closed` "Nothing more can be done tonight."
+- **Light the bundle** was already greyed unless the plan forgets; the status line beside the plan says what burns that
+  shouldn't or what the fire can't reach, so it has no line of its own.

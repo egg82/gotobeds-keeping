@@ -24,9 +24,11 @@ class When:
     is (`endings/fixed.py`, `fate_holds`): which way they let go. With `returned` set, `states` name whether a return scene
     was shown this day (`RETURNED_STATES`). With `slept` set, `states` name whether this day's morning is slept through
     (`SLEPT_STATES`); with `clue` set, whether that shelf's clue has been seen (`CLUE_STATES`); with `said` set, whether that once-limited line was shown (`SAID_STATES`, `State.said`).
+    With `season` or `weather` set, `states` name today's calendar season or weather (`"none"` for ordinary weather), and with `calendar` set,
+    whether today falls in `within` days of that feast or event's start (`CALENDAR_STATES`; the calendar's facts, never a date in the data).
     With `years` set, `states` name bands of the years spent (`YEARS_BANDS`; `standing/years_line.py`).
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said` and `years` is set; `also` holds further conditions, all of which must hold too."""
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather` and `calendar` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -61,6 +63,14 @@ class When:
     """The shelf whose clue `states` name as seen or not (`State.clues`; `CLUE_STATES`), or None."""
     said: str | None = None
     """The once-limited line whose having been shown `states` names (`State.said`; `SAID_STATES`), or None."""
+    season: str | None = None
+    """`"today"` when `states` name today's calendar season, or None."""
+    weather: str | None = None
+    """`"today"` when `states` name today's calendar weather, or None."""
+    calendar: str | None = None
+    """The feast or event whose start `states` place today against, by `within`, or None."""
+    within: tuple[int, int] | None = None
+    """With `calendar`: the first and last day, counted from the start of the feast or event (negative: before it)."""
     years: str | None = None
     """`"spent"` when `states` name bands of the years spent (`YEARS_BANDS`), or None."""
 
