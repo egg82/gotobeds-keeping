@@ -158,6 +158,10 @@ def test_the_only_policy_run_for_light_is_the_careful_one():
 
 PACE_DAY = 217
 """The day after the yes-to-every-patron run's walk into the marsh is at its latest; the full run to the ending is the sweep's."""
+STEP_SCENES_DAY = 262
+"""The morning after day 261, the first played day after the step is reached (day 216 for the yes run at seed 1) on which
+Amos has a beat to ride his scene on: a run stopped at `PACE_DAY` is before the day those scenes ride, so the test that
+asks whether each came runs to here."""
 YES = POLICIES["yes_to_everything"]
 
 
@@ -201,7 +205,7 @@ def test_a_policy_that_should_stay_partway_turns_the_pace_check_red_when_it_reac
 
 
 def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_held_one_that_plays_fails():
-    runs, _ = pace_failures(shipped(), (YES,), PACE_DAY, seeds=2)
+    runs, _ = pace_failures(shipped(), (YES,), STEP_SCENES_DAY, seeds=1)
     scenes = step_scenes(WORLD)
     assert {"ebba_at_step", "ebba_post_0", "bryony_comes_by_front", "amos_comes_by_front"} <= set(scenes)
     held = {"bryony_comes_by_front": 405, "hob_comes_by_front": 405}
