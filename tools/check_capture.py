@@ -131,6 +131,12 @@ def stale(cset: CaptureSet, fresh: dict[str, str]) -> list[str]:
     return missing + sorted(k for k, text in committed.items() if text != fresh[k])
 
 
+def uncaptured(cset: CaptureSet, fresh: dict[str, str]) -> list[str]:
+    """The fixtures committed under the set's directory that its capture does not write and the set does not list as hand-built."""
+    committed = {str(p.relative_to(TEST)) for p in (TEST / cset.name / "fixtures").rglob("*.json")}
+    return sorted(committed - fresh.keys() - {path for path, _ in cset.by_hand})
+
+
 def check(cset: CaptureSet, admin: str) -> tuple[bool, str]:
     with ThreadPoolExecutor(3) as pool:
         runs = [pool.submit(capture, cset, cset.script, admin), pool.submit(capture, cset, cset.script, admin),
@@ -143,6 +149,10 @@ def check(cset: CaptureSet, admin: str) -> tuple[bool, str]:
     if behind:
         return False, (f"{cset.name}: the committed fixtures differ from a fresh capture in {len(behind)} of {len(first)} files: "
                        f"{behind[:5]}; recapture them")
+    orphans = uncaptured(cset, first)
+    if orphans:
+        return False, (f"{cset.name}: {len(orphans)} committed fixtures that no capture writes (they go stale unseen): {orphans}; "
+                       "capture them in the set's capture.py, list them in by_hand in tools/capture_sets.py, or remove them")
     shifted = moved(first, other)
     if cset.seeded and not shifted:
         return False, f"{cset.name}: the control (another SEED) moved no fixture, so the capture does not use its seed"
