@@ -74,7 +74,7 @@ function drawNote(doc: Document, note: Note, offered: TermView[], send: Send): H
   const visit = note.visit;
   if (note.terms.length > 0) {
     const asks = note.terms.map((term) => actionButton(doc, 'note_term', { name: term.label, visit }, 'obj', (b) => send('terms', term.payload, b)));
-    li.append(el(doc, 'div', 'terms-ask', termsCard(doc, offered, false), el(doc, 'div', 'terms-asks', ...asks)));
+    li.append(el(doc, 'div', 'terms-ask', el(doc, 'div', 'terms-asks', ...asks), termsCard(doc, offered)));
   }
   if (note.aside !== null) {
     const aside = note.aside;

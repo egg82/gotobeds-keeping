@@ -4,7 +4,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, LineView, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { choiceSpecs, drawWork } from '../../src/counter/talk/choices';
+import { choiceSpecs, drawChoices, drawWork } from '../../src/counter/talk/choices';
 import { drawLedger, noteOf } from '../../src/counter/talk/ledger';
 import { talkFor } from '../../src/counter/talk/talk';
 import { letGoLines } from '../../src/counter/time/letgo';
@@ -50,16 +50,20 @@ const preview = { ahead: [{ beat: 'wat_kit_renewal', kind: 'diagnosis', effect: 
 assert.deepEqual(letGoLines(preview), ['Wat Fenner leaves, and you have asked nothing for the work.']);
 
 // A price is one card wherever it is asked: with nobody at the counter, the wall note carries the card the counter top
-// draws for the same terms, and the choices under it.
+// draws for the same terms, and the choices above it.
 const wall = wallJson as StateView;
 const asking = wall.ledger.find((e) => e.terms.length > 0)!;
 assert.equal(wall.counter, null, 'nobody is at the counter');
 const rows = (card: FakeElement | null): string[] => (card?.all() ?? []).filter((e) => e.classList.contains('pair')).map((e) => e.text);
 const onWall = asFake(drawLedger(asDoc(new FakeDocument()), wall.ledger, () => {}));
-const atCounter = asFake(drawWork(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true));
+const choices = asFake(drawChoices(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true, null, () => {}));
+const atCounter = choices.querySelector<FakeElement>('.terms-card');
+assert.ok(atCounter !== null && choices.kids.at(-1) === atCounter, 'at the counter the card is the last thing in the choices, under every one');
+assert.ok(drawWork(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true).classList.contains('none'), 'the counter top draws no card for a price');
 assert.equal(onWall.all().filter((e) => e.classList.contains('terms-card')).length, 1, 'one card, on the note asking');
 assert.deepEqual(rows(onWall.querySelector<FakeElement>('.terms-card')), rows(atCounter), 'the card is the counter\'s, fed by the same fields');
 assert.ok(rows(atCounter).length === asking.terms.length, 'a row for each term');
 assert.deepEqual(onWall.all().flatMap((e) => (e.dataset['action'] === 'note_term' ? [e.text] : [])), asking.terms.map((t) => t.name),
   'and a choice for each term');
+assert.equal(onWall.querySelector<FakeElement>('.terms-card')?.parent?.kids.at(-1), onWall.querySelector<FakeElement>('.terms-card'), 'and on the wall it is the last thing in the note\'s asking, under the choices');
 assert.ok(!onWall.all().some((e) => e.classList.contains('case-slot')), 'the wall card is not a case slot: the room swaps the counter\'s');

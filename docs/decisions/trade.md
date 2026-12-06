@@ -74,9 +74,9 @@ without it being used up. It is offered only while its entry is unwritten ("Ever
 offered twice"). Terms are authored on the reply that promises the work. Unlike `pays`, they show before the work,
 because the diagnosis is already committed and they cannot give the answer away.
 
-A price is one card of figures, a row for each kind offered, wherever it is asked: on the counter top while the patron is at the
-counter, and in the note of the commission asking when nobody is (work promised from a wait or at night). Both are drawn from
-the same fields (`docs/decisions/principles.md`, "One action, one word, one place").
+A price is one card of figures, a row for each kind offered, wherever it is asked, and it sits directly under the choices it is
+read for: under the patron's picks at the counter, and under the note's picks when nobody is at the counter (work promised from
+a wait or at night). Both are drawn by one component from the same fields (`docs/decisions/principles.md`, "One action, one word, one place").
 
 Terms move no trust. Each job's term is recorded on the save (`State.terms`) for the endings, and a scene may key on
 the kind a patron was last paid in, through a `when` on `terms`. Only scenes wait on terms, as on trust.
