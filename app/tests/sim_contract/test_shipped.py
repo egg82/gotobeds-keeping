@@ -72,11 +72,12 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
-    run = play(library(), 1, "diligent", per_pr_day(library()), checked=False)
+    run = play(library(), 1, "diligent", per_pr_day(library()), checked=False, using=pinned(PLAYERS["diligent"], (ALMSWOMAN_FREED,)))
     assert run.readout.diagnoses - run.readout.customers == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
     assert run.readout.customers > 0  # and the ordinary customers who came
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
-    assert (run.readout.makes, run.readout.hand_overs) == (5, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted
+    eels_salted = dict(run.state.results)["wilf_eels"] == "traded"  # whether the hours at his visit allow the trade is the run's own
+    assert (run.readout.makes, run.readout.hand_overs) == (4 + eels_salted, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted when taken
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
@@ -211,7 +212,7 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "policy=aims_one aim=nine_nights ending=the_shop target=- measured=0.0" in out  # the shop's target stays null
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
     assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 customers=5.0 band=10-14 runs=1 hours_model=12.5 hours_measured=0.0 unpriced_kinds=0" in out
-    assert "event=sim.done seeds=1 floor=false reach=true endings=false violations=0" in out
+    assert "event=sim.done seeds=1 shard=1/1 floor=false reach=true endings=false violations=0" in out
 
 
 def test_the_weighing_on_an_unplayed_thursday_stops_a_skip_and_is_played_that_afternoon() -> None:

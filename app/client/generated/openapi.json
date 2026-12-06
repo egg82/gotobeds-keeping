@@ -6217,6 +6217,17 @@
           "one_tap": {
             "type": "boolean",
             "title": "One Tap"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Line"
           }
         },
         "type": "object",
@@ -6230,7 +6241,8 @@
           "later",
           "workable",
           "sticks_mark",
-          "one_tap"
+          "one_tap",
+          "line"
         ],
         "title": "ReleaseWorkView",
         "description": "A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit\npreview."
@@ -6317,6 +6329,10 @@
             ],
             "title": "Refused"
           },
+          "line": {
+            "type": "string",
+            "title": "Line"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -6335,6 +6351,7 @@
           "years",
           "workable",
           "refused",
+          "line",
           "sticks_mark"
         ],
         "title": "RenewalView",

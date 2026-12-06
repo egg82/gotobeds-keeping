@@ -1,0 +1,156 @@
+{
+ "id": "maud_nights",
+ "charms": [
+  {
+   "id": "feather",
+   "name": "Wren's feather",
+   "kind": "free",
+   "names": null,
+   "asks": false,
+   "rule": "Frees what the charms beside it name, even if something holds it."
+  },
+  {
+   "id": "stone",
+   "name": "Doorstep stone",
+   "kind": "hold",
+   "names": null,
+   "asks": false,
+   "rule": "Holds what the charms beside it name."
+  },
+  {
+   "id": "taper",
+   "name": "Bedside taper",
+   "kind": "name",
+   "names": "nights",
+   "asks": false,
+   "rule": "Names her nights to the charms beside it."
+  },
+  {
+   "id": "ring_gold",
+   "name": "Wedding ring",
+   "kind": "hold",
+   "names": null,
+   "asks": false,
+   "rule": "Holds what the charms beside it name."
+  },
+  {
+   "id": "nail",
+   "name": "Gate nail",
+   "kind": "name",
+   "names": "twelfth",
+   "asks": false,
+   "rule": "Names the twelfth of October to the charms beside it."
+  },
+  {
+   "id": "ring_silver",
+   "name": "Silver ring",
+   "kind": "hold",
+   "names": null,
+   "asks": false,
+   "rule": "Holds what the charms beside it name."
+  },
+  {
+   "id": "mirror",
+   "name": "Hand mirror",
+   "kind": "name",
+   "names": "years",
+   "asks": false,
+   "rule": "Names her years to the charms beside it."
+  },
+  {
+   "id": "lantern",
+   "name": "Porch lantern",
+   "kind": "hold",
+   "names": null,
+   "asks": false,
+   "rule": "Holds what the charms beside it name."
+  },
+  {
+   "id": "ribbon",
+   "name": "Wedding ribbon",
+   "kind": "name",
+   "names": "maud",
+   "asks": false,
+   "rule": "Names Maud to the charms beside it."
+  },
+  {
+   "id": "grass",
+   "name": "Fen grass",
+   "kind": "root",
+   "names": null,
+   "asks": false,
+   "rule": "Roots what the charms beside it name. A feather can't free it."
+  }
+ ],
+ "gone": [],
+ "inert": [
+  "ring_gold",
+  "nail",
+  "ring_silver",
+  "mirror",
+  "lantern",
+  "ribbon",
+  "grass"
+ ],
+ "subjects": [
+  {
+   "id": "nights",
+   "name": "her nights"
+  },
+  {
+   "id": "twelfth",
+   "name": "the twelfth"
+  },
+  {
+   "id": "years",
+   "name": "her years"
+  },
+  {
+   "id": "maud",
+   "name": "Maud"
+  }
+ ],
+ "frees": [
+  "nights"
+ ],
+ "settled": [],
+ "hours": 1,
+ "guide": [
+  {
+   "act": "take",
+   "charm": "stone",
+   "at": null,
+   "lights": [
+    {
+     "kind": "charm",
+     "id": "stone"
+    },
+    {
+     "kind": "charm",
+     "id": "feather"
+    }
+   ],
+   "do": "Pencil the doorstep stone off.",
+   "why": "The wren's feather would free her nights, but the doorstep stone sits between it and the taper."
+  },
+  {
+   "act": "commit",
+   "charm": null,
+   "at": null,
+   "lights": [
+    {
+     "kind": "subject",
+     "id": "nights"
+    },
+    {
+     "kind": "subject",
+     "id": "maud"
+    }
+   ],
+   "do": "Unthread it.",
+   "why": "The cord closed up, so the feather sits beside the taper now. Unthreading does it for real, and you sleep through tomorrow morning."
+  }
+ ],
+ "done": "Maud's nights are her own again. That was your first unthreading.",
+ "takes_off": []
+}

@@ -2,16 +2,20 @@
 // answer for its walk-through, and the unguided plan that leaves on Escape, shakes when the shop refuses and hands the
 // room the answer. Pins what the page does so moving its shared parts (backroom/working.ts) changes none of it.
 import assert from 'node:assert/strict';
-import type { Outcome, UnthreadingView } from '../../src/api';
+import type { Outcome, StateView, UnthreadingView } from '../../src/api';
+import { backRoomFrom } from '../../src/backroom/facts';
 import { StateStack } from '../../src/shell/stack';
 import { UnthreadingState, type Job } from '../../src/unthreading/state';
 import { FakeDocument, FakeElement, asDom, closingOf, serve, settle, stubObserver, tap } from '../dom';
 import firstJson from './fixtures/first.json';
+import oneTapJson from './fixtures/one_tap_night.json';
 
 stubObserver();
 const table = firstJson as UnthreadingView;
-const job: Job = { visit: 'v_pat', release: 'first', guided: true, title: 'R', who: 'Pat', due: 'Wednesday',
-  price: ['Takes the night', "You'll sleep through tomorrow morning"], later: 'Reg comes back in the afternoon.' };
+const [slip] = backRoomFrom(oneTapJson as StateView).releases;
+assert.ok(slip !== undefined && slip.later !== '', 'a shipped night that names who comes back');
+const job: Job = { visit: slip.visit, release: 'first', guided: true, title: slip.title, who: slip.who, due: slip.due, price: slip.price,
+  later: slip.later };
 
 function open(at: Job, ...replies: { status: number; body?: unknown }[]) {
   const doc = new FakeDocument();
@@ -38,7 +42,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   tap(layer, '[data-key="commit"]');
   assert.match(cls(layer, 'commit'), /refused/);
   assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.attrs['aria-disabled'], undefined, 'Back stays live before the commit');
-  assert.equal(layer.querySelector<FakeElement>('.later')?.text, 'Reg comes back in the afternoon.');
+  assert.equal(layer.querySelector<FakeElement>('.later')?.text, slip.later);
   stack.pop();
   assert.equal((doc.listeners['keydown'] ?? []).length, 0, 'leaving the page takes its key listener off');
 }
@@ -53,7 +57,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   tap(layer, '[data-key="commit"]');
   await settle();
   assert.deepEqual(server.posted, [{ url: '/api/saves/7/commands', body: { after: 3, kind: 'unthread',
-    payload: { visit: 'v_pat', charms: ['lead'] } } }], 'one command, however often it was tapped');
+    payload: { visit: slip.visit, charms: ['lead'] } } }], 'one command, however often it was tapped');
   assert.equal(stack.depth, 1, 'the page stays up for the walk-through');
   assert.deepEqual(done, []);
   assert.deepEqual(closingOf(layer), { line: table.done, shape: ['p', 'button'], live: ['Back to the back room'] }, 'one line, one way back');
@@ -95,7 +99,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   tap(layer, '[data-key="place-3"]');
   tap(layer, '[data-key="commit"]');
   await settle();
-  assert.deepEqual(server.posted[0]?.body, { after: 3, kind: 'unthread', payload: { visit: 'v_pat', charms: ['lead'] } });
+  assert.deepEqual(server.posted[0]?.body, { after: 3, kind: 'unthread', payload: { visit: slip.visit, charms: ['lead'] } });
   assert.match(cls(layer, 'commit'), /refused/);
   assert.equal(stack.depth, 1, 'a refused release leaves the page up');
   assert.match(layer.querySelector<FakeElement>('[data-key="place-3"]')?.attrs['aria-label'] ?? '', /pencilled off 1/);

@@ -4,7 +4,7 @@ and fails on a planted case."""
 from dataclasses import replace
 
 from gotobeds_app.engine import World, new_game
-from gotobeds_app.sim import play
+from gotobeds_app.sim import Readout, Run, play
 from gotobeds_app.sim.showings import Showings
 from gotobeds_app.sim.story.history import check_history, shown_entries
 from gotobeds_app.sim.violation import ARRIVAL
@@ -40,10 +40,10 @@ def test_a_seeded_run_meets_everyone_with_an_arrival() -> None:
 
 def test_an_entry_no_run_writes_is_caught_and_a_written_one_is_not() -> None:
     world = library().world()
-    run = play(library(), 1, "diligent", 3, checked=False)
-    written = {x for x, _ in run.state.learned}
     entries = shown_entries(world)
-    assert "tom_bryony_no" not in written and "wilf_bets" in written  # Tom's visit is in the autumn; Wilf is met on day 1
+    assert "tom_bryony_no" in entries and "wilf_bets" in entries  # the two this case writes and leaves out
+    state = replace(new_game(1, world), learned=(("wilf_bets", 1),))
+    run = Run(1, "p", 3, state, (), (), Readout(), 0)
     missed = [f.violation.detail for f in check_history(world, [run])]
     assert "tom_bryony_no was written in no run" in missed and "wilf_bets was written in no run" not in missed
-    assert len(missed) == len([e for e in entries if e not in written])
+    assert len(missed) == len(entries) - 1

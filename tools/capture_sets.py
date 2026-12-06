@@ -39,10 +39,11 @@ SETS = (
     CaptureSet("counter", "edge", 50, True, ("save_id",)),
     # The front shows saves' times and a transfer code, which the server takes from its clock and a random source.
     CaptureSet("front", "edge", 17, False, ("stamps", "codes")),
-    # The back-room sets play one save each over the database they are given, which a recapture by hand has written to.
-    CaptureSet("bottle", "process", 4, False, ("save_id",)),
-    CaptureSet("forgetting", "process", 3, False, ("save_id",)),
-    CaptureSet("unthreading", "process", 3, False, ("save_id",)),
+    # The back-room sets play the shipped content over the database they are given, which a recapture by hand has written to;
+    # the player's choices and what the shipped content deals both read the save's seed.
+    CaptureSet("bottle", "process", 4, True, ("save_id",)),
+    CaptureSet("forgetting", "process", 3, True, ("save_id",)),
+    CaptureSet("unthreading", "process", 3, True, ("save_id",)),
     CaptureSet("assessor", "engine", 4, False),
     CaptureSet("terms", "edge", 1, False, ("save_id",), fixed_route=True),
     CaptureSet("give_way", "edge", 1, False, ("save_id",), fixed_route=True),
@@ -54,6 +55,8 @@ BY_HAND: dict[str, str] = {
     "diagnosis/fixtures/readings.json": "generated from the rules; tests/minigames/diagnosis/test_client_readings.py holds it to them",
     "forgetting/fixtures/readings.json": "generated from the rules; tests/minigames/forget/test_client_readings.py holds it to them",
     "threading/fixtures/readings.json": "generated from the rules; tests/minigames/ring/test_client_readings.py holds it to them",
+    "unthreading/fixtures/first.json": "a hand-made releasing table (tests/minigames/unthread/sample.py), which the surface tests "
+    "drive the rules with; the API serves a table only for a case its world holds, and no shipped case is this one",
     "unthreading/fixtures/readings.json": "generated from the rules; tests/minigames/unthread/test_client_readings.py holds it to them",
     "sound/fixtures/sizes.json": "read from a cut asset set's manifest, which only the sites' assets volumes hold (its capture.py takes that set)",
     "counter/fixtures/walked_day150_full_stock.json": "a captured day-150 walk with its stock raised to every ingredient "
