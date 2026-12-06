@@ -1,14 +1,18 @@
 """The reach check (`sim/branches/reached.py`) goes red on a visit or case no steered run reaches, and stays quiet once a
 run reaches it, and on a pool visit the draw over its named seeds never brings (a `when` that never holds, no bag, or a
 bag too big to draw); its customer check goes red on a day-one customer who asks for the right remedy, which only a draw with
-day one's `customers_ask` filter off can bring."""
+day one's `customers_ask` filter off can bring. A gated daylight ask its branch run aims at its pick still goes red when
+its beat cannot come."""
 
 from dataclasses import replace
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Customer, Days, Slot, When
 from gotobeds_app.sim import Run, play
-from gotobeds_app.sim.branches.reached import CONTENT_REACHED, CUSTOMERS_ASK, DRAW_SEEDS, check_asked, check_feast_lines, check_reached
+from gotobeds_app.sim.branches.check import check_branches
+from gotobeds_app.sim.branches.reached import (
+    CONTENT_REACHED, CUSTOMERS_ASK, DRAW_SEEDS, check_asked, check_feast_lines, check_reached,
+)
 from gotobeds_app.sim.branches.steer import steered
 from tests.sim_contract.lib import library
 
@@ -57,6 +61,21 @@ def test_a_feast_line_no_run_says_goes_red_and_one_that_is_said_stays_quiet():
     assert unsaid(tuple(("somewhere", line, 10) for _, line in feasts)) == []
     assert unsaid((("somewhere", "wilf_news_shrove_pancakes", 10),)) == [
         f"{line}, {who}'s feast line, was said in no run" for who, line in feasts if line != "wilf_news_shrove_pancakes"]
+
+
+def test_a_feast_line_in_a_visit_opening_counts_as_said_and_goes_red_when_placed_nowhere():
+    lib = library()
+    run = play(lib, 1, "diligent", 23, checked=False)
+    pancakes = "wilf_news_shrove_pancakes"
+    assert ("wilf_knot", pancakes, 22) in run.state.said
+    assert not [f for f in check_feast_lines(lib.world(), (run,)) if pancakes in f.violation.detail]
+    content = lib.content
+    bare = tuple(replace(v, opening=tuple(x for x in v.opening if x != pancakes)) for v in content.visits)
+    gone = replace(lib, content=replace(content, visits=bare))
+    run = play(gone, 1, "diligent", 23, checked=False)
+    assert pancakes not in {line for _, line, _ in run.state.said}
+    assert [f.violation.detail for f in check_feast_lines(gone.world(), (run,)) if pancakes in f.violation.detail] == [
+        f"{pancakes}, wilf's feast line, was said in no run"]
 
 
 def _day_one(lib: Library) -> list[Run]:
@@ -112,3 +131,15 @@ def test_a_pool_visit_in_no_bag_goes_red():
 def test_a_pool_visit_the_draw_starves_over_the_named_seeds_goes_red():
     starved = _unreached_pool(_pooled(copies=200, seasons=("harvest",)))
     assert starved and all(d.endswith("came in no steered run and no draw over seeds 1-50") for d in starved)
+
+
+def test_a_gated_daylight_ask_aimed_at_its_pick_still_goes_red_when_its_beat_cannot_come():
+    lib = library()
+    content = lib.content
+    days = tuple(replace(d, beats={s: tuple(b for b in bs if b != "agnes_wart") + (("agnes_wart",) if d.day == 37 and s == Slot.AFTERNOON else ())
+                                   for s, bs in d.beats.items()}) for d in content.days.played)
+    planted = replace(lib, content=replace(content, days=Days(days, content.days.unplaced)))
+    runs = tuple(b.run for b in check_branches(planted, only=frozenset({"agnes_wart"}), checked=False))
+    assert len(runs) == 1, "a steered run is played, aimed at her pick"
+    found = [f.violation.detail for f in check_reached(planted.world(), runs) if "agnes_wart" in f.violation.detail]
+    assert found == ["agnes_wart came in no steered run"], "Agnes cannot have come home by day 37, so no aim at her pick helps"

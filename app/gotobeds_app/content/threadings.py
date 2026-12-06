@@ -1,5 +1,7 @@
-"""The content's ring threading cases: a list of entries in the case format (`minigames.ring.case_from_data`), and the
-check that every one passes the solver."""
+"""The content's ring threading cases: a list of entries in the case format (`minigames.ring.case_from_data`), each
+with an optional `everyday` (default false) marking a daylight knot, tied at the counter for a customer and hanging no
+ring (docs/decisions/workings.md, "Every working has an everyday form at the counter"); and the checks that every one
+passes the solver, that rings name only the threadings that hang, and that a knot records its reply's key."""
 
 from collections.abc import Iterator, Mapping
 from typing import Any, TypeGuard
@@ -13,13 +15,34 @@ def _is_list(x: object) -> TypeGuard[list[Any]]:
     return isinstance(x, list)
 
 
+def _is_map(x: object) -> TypeGuard[Mapping[str, Any]]:
+    return isinstance(x, Mapping)
+
+
+def _everyday(entry: Any, w: str) -> bool:
+    everyday = entry.get("everyday", False) if _is_map(entry) else False
+    if not isinstance(everyday, bool):
+        raise ContentFormatError(f"{w}.everyday", "bad_type")
+    return everyday
+
+
+def knots_of(data: Any) -> frozenset[str]:
+    """The ids of the entries `threadings_from_data` reads from `data` that are marked `everyday`: the daylight knots."""
+    return frozenset(e["id"] for i, e in enumerate(data) if _everyday(e, f"threadings[{i}]"))
+
+
 def threadings_from_data(data: Any) -> dict[str, ring.Case]:
-    """Each case in the list `data` by id. `ContentFormatError` at `threadings`, or at `threadings[i]` plus the case
-    format's own path, with its reason; `duplicate_id` at `threadings[i].id`."""
+    """Each case in the list `data` by id, knots included. `ContentFormatError` at `threadings`, or at `threadings[i]`
+    plus the case format's own path, with its reason; `bad_type` at `threadings[i].everyday`; `duplicate_id` at
+    `threadings[i].id`."""
     if not _is_list(data):
         raise ContentFormatError("threadings", "bad_type")
     out: dict[str, ring.Case] = {}
     for i, entry in enumerate(data):
+        w = f"threadings[{i}]"
+        _everyday(entry, w)
+        if _is_map(entry):
+            entry = {k: v for k, v in entry.items() if k != "everyday"}
         try:
             case = ring.case_from_data(entry)
         except ring.CaseFormatError as e:
@@ -75,3 +98,18 @@ def check_threadings(threadings: Mapping[str, ring.Case]) -> tuple[Problem, ...]
     """`case_fails` at `threadings.<case id>` for each case `ring.check_case` does not pass, detail its failure codes."""
     return tuple(Problem(f"threadings.{case_id}", "case_fails", verdict.failures)
                  for case_id, case in threadings.items() if not (verdict := ring.check_case(case)).ok)
+
+
+def check_knots(content: Content, threadings: Mapping[str, ring.Case], knots: frozenset[str]) -> tuple[Problem, ...]:
+    """A daylight knot hangs nothing and ties nobody: `everyday_threaded` at `rings[i].threading` for a ring whose
+    threading is a knot. Per reply whose `daylight` form is a `knot` of a case here: `outcome_mismatch` at
+    `visits[i].on_outcome.<k>.daylight.case` when an outcome the case holds with is not `<k>` (the result the knot
+    records is the reply's key). A knot naming a threading that is not a knot is `daylight/checks.py`'s `unknown_id`."""
+    found = [Problem(f"rings[{i}].threading", "everyday_threaded") for i, r in enumerate(content.rings) if r.threading in knots]
+    for i, v in enumerate(content.visits):
+        for k, reply in v.on_outcome.items():
+            form = reply.daylight
+            case = threadings.get(form.case) if form is not None and form.kind == "knot" and form.case in knots else None
+            if case is not None and any(o != k for o in case.holds.values()):
+                found.append(Problem(f"visits[{i}].on_outcome.{k}.daylight.case", "outcome_mismatch"))
+    return tuple(found)

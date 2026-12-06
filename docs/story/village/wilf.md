@@ -27,7 +27,7 @@ Part of the village bible; the index is `docs/story.md`.
 
 | Complaint (pool visit) | Brought on by | Season | What he says or shows |
 | --- | --- | --- | --- |
-| Sprained ankle, the ice night | his father's skates on the mere edge in the snow week | thaw (days 17-24) | swollen ankle; feature *His stockings are wet to the knee*. "It was the stage. Don't look at my stockings." The features expose the lie. Susan ties a woollen thread with nine knots on it: "Mum tied the thread on. She says I'm to have the comfrey as well." (proposed; waits on the everyday bottle slice) **[show]** |
+| Sprained ankle, the ice night | his father's skates on the mere edge in the snow week | thaw (days 17-24) | swollen ankle; feature *His stockings are wet to the knee*. "It was the stage. Don't look at my stockings." The features expose the lie. Susan ties a woollen thread with nine knots on it: "Mum tied the thread on. She says I'm to have the comfrey as well." (proposed; waits on the everyday bottle slice) **[show]** Shipped as the knot at the counter on day 22 (`wilf_knot`). Its miss line, "That's not how Ebba did them. Mum will know. Can you do it again?", is unplaced: the guided First knot can only be tied right, the same as Wilf's guided bottle. |
 | Dry feverish cough | the spring fever | thaw | no rattle; the wet rag came off his head warm **[show]** |
 | Stomach chill | the fever | thaw | same eaten or not; "like a bread oven", per Josiah **[show]** |
 | Chilblained toes | the wet trap rounds | thaw | red, hot and itching, the skin unbroken, worse by the stove; he asks for goose fat and wants the chilblain rub (camphor) **[show]** |

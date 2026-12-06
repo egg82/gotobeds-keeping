@@ -149,7 +149,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   days near its feast. A villager's candidates are in data order marsh and thread, then feast, then ordinary, so a feast
   line beats the seasonal ordinary ones and never a thread's (`content/news/order.py`). A feast line no run of the sweep
   says fails it (`docs/decisions/principles.md`, "Every visit and case is reached"); a feast with no reach is reported,
-  never given a wider window, and a regular is not owed one.
+  never given a wider window, and a regular is not owed one. An opening can carry the feast line instead, right
+  after the line that brings the villager in and before the ask (Wilf's knot visit on day 22 and Hob's on day 150, the played days that hold their windows' only customers): the
+  engine writes it to `State.said` when the visit comes to the counter, so the villager says it no more as news and the
+  sweep counts it said (`gotobeds_app/engine/counter/news.py`, `with_news_said`).
 - **Cobb's Thursdays are placed scenes, not customers** (#643). He accepts nothing from a shop he inspects, so he never
   comes through the pool. Days 25, 46, 81 and 284 each place one scene of his, gated on his introduction having been
   seen: the cup offered and declined, then one news line. The first three come in the afternoon, and day 284's at the end

@@ -62,7 +62,9 @@ def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client:
     body = client.get("/api/threadings/kit_keeping").json()
     assert (body["places"], body["goal"], [c["id"] for c in body["charms"]]) == (4, "kit", ["tooth", "bit", "grass", "feather"])
     assert [s["act"] for s in body["guide"]] == ["place", "place", "place", "place", "commit"] and body["done"]
-    assert "kit_kept" not in str(body) and body["holds"] == ["fast"]
+    assert "kit_kept" not in str(body) and body["holds"] == ["fast"] and body["everyday"] is False
+    knot = client.get("/api/threadings/wilf_sprain").json()
+    assert knot["everyday"] is True and "wilf_sprain_tied" not in str(knot), "a knot is served the same way, marked everyday"
     assert client.get("/api/threadings/nothing").status_code == 404
     assert client.post("/api/threadings/kit_keeping", headers=W).status_code == 405
 

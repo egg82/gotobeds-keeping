@@ -119,5 +119,6 @@
    "why": "Everything so far could still be undone. Tying off the cord renews Kit's keeping, and that is when you pay."
   }
  ],
- "done": "Kit's cord is tied off. Your first keeping holds."
+ "done": "Kit's cord is tied off. Your first keeping holds.",
+ "everyday": false
 }
