@@ -11,7 +11,7 @@ from gotobeds_app.engine import (
 from gotobeds_app.sim import play
 from gotobeds_app.sim.sourcing import attempt_source
 from gotobeds_app.sim.supply import check_supply, check_supply_dates
-from tests.sim_contract.lib import library
+from tests.sim_contract.lib import bryony_at_the_counter, library
 from tests.source_contract import build as sb
 from tests.supply_contract.test_schedule import world as supply_world
 
@@ -78,9 +78,7 @@ def test_a_lying_listing_fails_a_seeded_run(monkeypatch: pytest.MonkeyPatch) -> 
 
 def _bryony_here() -> tuple[State, World]:
     """Day 4, Bryony's first unguided visit at the counter (her day-one visit is the guided First, which offers nothing)."""
-    world = library().world()
-    here = apply(play(library(), 1, "diligent", 4).state, Next(), world)
-    return replace(here, stock=tuple(sorted((*here.stock, ("sleep_tea", 1))))), world
+    return bryony_at_the_counter(4)
 
 
 def test_a_forager_bringing_later_as_shown_is_quiet() -> None:
