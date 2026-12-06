@@ -28,6 +28,7 @@
       "source": "bible"
     }
   ],
+  "call": "cobb_calls",
   "warning": "wat_warns_cobb",
   "warning_from": "notice",
   "signs": [
@@ -35,6 +36,7 @@
       "id": "no_tea",
       "from": "weighs",
       "line": "sign_no_tea",
+      "instead_of": "cobb_call_cup",
       "label": "Cobb refuses the cup unasked",
       "source": "design"
     },

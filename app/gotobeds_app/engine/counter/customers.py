@@ -12,7 +12,9 @@ villager who cannot come (already in the slot, brought by the day's own beats, o
 slot. So no villager comes twice while another with visits left who could have come that slot has not come once. Then
 `customers.<season>.<villager>` orders that villager's problems from their visits in the season's pool, and the draw takes
 the first left, on a wrong day passing over (and spending) any they ask right (`asks_wrong`). Nobody comes twice in a
-slot, and no villager-and-problem pair comes again in a season.
+slot, and no villager-and-problem pair comes again in a season. A case family (`family`: a villager's visits that open
+on one request line) that came fewer than the pool's `recur_gap` days ago is passed over like an entry that cannot come
+(never spent). Whether a visit of a family says its `again` line is the save's, not the draw's: `has_come`.
 
 A visit that came in any earlier slot of the game is seen. While the season's bag holds a visit not yet seen, a seen one
 counts as no visit left: it is skipped, never spent, and no villager holding only seen visits is drawn. Once every visit
@@ -41,6 +43,19 @@ SERVE_HOURS = 1
 cost nothing to serve."""
 
 _kept = Kept[tuple[int, frozenset[int] | None], dict[tuple[int, Slot], tuple[str, ...]]]()
+
+
+def family(content: Content, visit: str) -> tuple[str, str]:
+    """The case family `visit` belongs to: its villager and the line its request opens on, which every size of one case
+    shares."""
+    v = content.visit_by_id[visit]
+    return v.villager, v.request[0]
+
+
+def family_key(content: Content, visit: str) -> str:
+    """Where `State.said` keeps that `visit`'s case family came to the counter: the family's request line, so no villager's
+    own once-limited lines are mistaken for it."""
+    return f"family:{content.visit_by_id[visit].request[0]}"
 
 
 def places_form(content: Content, beat: str) -> bool:
@@ -190,6 +205,7 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
     bags = dict[str, _Bag]()
     seen = set[str]()
     out = dict[tuple[int, Slot], tuple[str, ...]]()
+    last = dict[tuple[str, str], int]()
     for played in content.days.played:
         season = world.calendar.facts(played.day).season
         if season is None:
@@ -201,8 +217,9 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
         for slot in FRONT:
             came: list[str] = []
             count = wanted(content, played, slot)
+            waiting = _waiting(content, pool, last, played.day)
             while len(came) < count:
-                skip = bag.skips(seen, off)
+                skip = bag.skips(seen, off | waiting)
                 here = {content.visit_by_id[c].villager for c in came}
                 who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v, skip))
                 if who is None:
@@ -211,9 +228,18 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
                 if visit is not None:
                     came.append(visit)
                     seen.add(visit)
+            for visit in came:
+                last[family(content, visit)] = played.day
             if came:
                 out[played.day, slot] = tuple(came)
     return out
+
+
+def _waiting(content: Content, pool: Customers, last: dict[tuple[str, str], int], day: int) -> frozenset[str]:
+    """The pool's visits whose family came fewer than `recur_gap` days before `day`: the draw passes over them."""
+    gap = pool.recur_gap
+    return frozenset() if gap is None else frozenset(
+        c.visit for c in pool.pool if (at := last.get(family(content, c.visit))) is not None and day - at < gap)
 
 
 def coming(world: World, seed: int, day: int, slot: Slot, held: frozenset[int] | None = None) -> tuple[str, ...]:
@@ -227,6 +253,13 @@ def coming(world: World, seed: int, day: int, slot: Slot, held: frozenset[int] |
     if (seed, held) not in kept:
         kept[seed, held] = _draws(world, pool, seed, held)
     return kept[seed, held].get((day, slot), ())
+
+
+def has_come(state: State, world: World, visit: str) -> bool:
+    """A visit of `visit`'s case family came to the counter earlier on this save: it wrote the family's request line into
+    `State.said` as it arrived (`news.py`, `with_news_said`), which a customer who went by on a day the player skipped never
+    did. The draw's gap reads the draw; what a return says reads the save."""
+    return any(at == family_key(world.content, visit) and not (said == visit and day == state.day) for at, said, day in state.said)
 
 
 def serve_hours(world: World, visit: str) -> int:
