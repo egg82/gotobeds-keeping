@@ -10,6 +10,7 @@ import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
 import { captionOf } from '../words';
 import { control, type Ui } from './control';
+import { looseEnd } from './loose';
 
 const ICON: Record<string, string> = { reed: 'reed_herb', myrtle: 'myrtle', moss: 'moss' };
 const SVG = 'http://www.w3.org/2000/svg';
@@ -88,18 +89,6 @@ function tool(doc: Document, ui: Ui, action: { kind: 'light' | 'wet'; herb: stri
   return button;
 }
 
-/** A short black thread end hanging from the lower edge of the herb the household will light, drawn in code: the keeper only leaves the end. */
-function looseEnd(doc: Document): SVGSVGElement {
-  const svg = doc.createElementNS(SVG, 'svg');
-  svg.setAttribute('class', 'fg-loose');
-  svg.setAttribute('viewBox', '0 0 8 12');
-  svg.setAttribute('aria-hidden', 'true');
-  const end = doc.createElementNS(SVG, 'path');
-  end.setAttribute('d', 'M6 0 C6 3 2 5 3 8 C3.5 9.5 1 10.5 0.5 12');
-  svg.append(end);
-  return svg;
-}
-
 /** A pale curl of smoke over a herb that would burn when the household lights the bundle, drawn in code. */
 function smokeCurl(doc: Document): SVGSVGElement {
   const svg = doc.createElementNS(SVG, 'svg');
@@ -120,7 +109,7 @@ function pad(doc: Document, ui: Ui, h: ForgettingView['herbs'][number]): HTMLEle
   const icon = sprite(doc, 'icons', h.icon ?? ICON[h.kind] ?? 'reed_herb', 'fg-icon', 'var(--iu)');
   if (ui.table.everyday) {
     const day = el(doc, 'span', `fg-pad ${wet}`, icon);
-    if (plan.light === h.id) day.append(looseEnd(doc));
+    if (plan.light === h.id) day.append(looseEnd(doc, ui.table, h.id));
     if (burns) day.append(smokeCurl(doc));
     return day;
   }
