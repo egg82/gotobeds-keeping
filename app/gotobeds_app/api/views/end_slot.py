@@ -7,7 +7,8 @@ from pydantic import BaseModel
 
 from ... import engine
 from ..back_room_views import RingView, ring_view
-from ..counter_views import CounterRemedyView, LedgerView, PersonView, ledger_entry, person
+from ..counter_views import CounterRemedyView, PersonView, person
+from .wall.ledger import LedgerView, ledger_entry
 from ..day_views import DayView, day_at, day_shown
 from ..line_views import LineView, line_view, passing_lines
 
@@ -49,8 +50,8 @@ class EndSlotPreviewView(BaseModel):
     """The days passed without play, the day after today through the day before `arrives`; empty when play lands today
     or tomorrow. The game passes days only with nothing left open."""
     skip_line: LineView | None
-    """The line in the shop's voice the days end on when they follow an arc's end; None otherwise (the page then ends
-    them on its own line)."""
+    """The line in the shop's voice the days end on when they follow an arc's end; None otherwise (the
+    command's result then composes one from what passed, `views/days/passed.py`)."""
     passing: list[LineView]
     """The short lines for what rides along on played days and goes unseen as `skipped` passes (Ebba at the back step)."""
     wants: list[LineView]
