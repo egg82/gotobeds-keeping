@@ -19,9 +19,11 @@ def freeze[K, V](m: Mapping[K, V]) -> Mapping[K, V]:
 
 @dataclass(frozen=True)
 class Feature:
-    """One row of the reading: a yes/no fact about the customer's dreams."""
+    """One row of the reading: a yes/no fact about the customer's dreams. `ring` names the keeping that is its evidence,
+    shown beside it; the content load checks it is a ring, and the rules never read it."""
     id: str
     name: str
+    ring: str | None = None
 
 
 @dataclass(frozen=True)

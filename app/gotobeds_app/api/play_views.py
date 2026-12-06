@@ -156,8 +156,8 @@ class StateView(BaseModel):
     (making ahead never holds a slot), and no introduction step pending but the one about the slot passing. The page
     shows `closing` as the slot's last line, and its next "Go on" sends `end_slot`."""
     closing: LineView | None
-    """The vignette a done front-room slot closes on, which its `end_slot` draws; None when the slot is not done, at
-    night, or with no vignettes in content."""
+    """The line a done front-room slot closes on: the `aftermath` line of a beat it played, or else the vignette its
+    `end_slot` draws; None when the slot is not done, at night, or with neither in content."""
     offered_wait: OfferedWaitView | None
     """The wait the settled counter offers (`wait_for` with this `id`): work is open but blocked on an arrival
     (`engine/supply/blocked.py`); None with someone at the counter, nothing open or nothing blocked."""
@@ -223,8 +223,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
 
 
 def closing_line(state: engine.State, world: engine.World) -> LineView | None:
-    vignette = engine.closing(state, world)
-    return None if vignette is None else line_view(world.content, vignette.line, state)
+    line = engine.closing_line(state, world)
+    return None if line is None else line_view(world.content, line, state)
 
 
 def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | None:

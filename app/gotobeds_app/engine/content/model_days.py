@@ -64,6 +64,9 @@ class Scene:
     """The scene may come to the counter more than once in a day; any other plays its lines once a day."""
     wants: Want | None = None
     """What seeing the scene puts on the ledger as a want (`counter/wants.py`); None for nothing."""
+    aftermath: str | None = None
+    """A line in the shop's voice that a slot which played the scene closes on, in place of a vignette
+    (`counter/idle.py`, `aftermath`); None for the vignette."""
 
 
 @dataclass(frozen=True)
