@@ -66,6 +66,8 @@
 /* A slack ring's renewal on its frame: the counter's .obj button, with the price under the word (new for #76). */
 .keep .renew { flex-direction: column; gap: .1em; margin-top: .25em; padding: .15em .5em; font-size: .85em; }
 .keep .renew .price { font-size: .85em; color: var(--g7); }
+/* What a greyed Renew still wants, under its button on the frame. */
+.keep .why { font-size: .85em; color: var(--g7); text-align: center; }
 
 /* Staying up and a one-tap releasing: the back room's choices, each priced in the morning it costs. */
 .choices .stay-up, .choices .unthread-now { flex-direction: column; align-items: flex-start; gap: .15em; }
