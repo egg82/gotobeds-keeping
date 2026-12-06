@@ -21,7 +21,7 @@ const night = nightJson as StateView;
 const called = calledJson as CommandResult;
 
 function hand(table: BottleView, plan: Plan, guided: boolean): Hand {
-  return { plan, reading: readingOf(table, plan), layers: table.layers, guided, locked: false,
+  return { plan, reading: readingOf(table, plan), layers: table.layers, guided, locked: false, miss: null,
     step: guided ? currentStep(table.guide, plan) : null };
 }
 
@@ -83,6 +83,23 @@ assert.equal(statusOf(lettice, r), 'Not what the calling asks for yet.');
   assert.equal(goalOf(crock), 'Catch band and nothing else, gentle.');
   assert.equal(statusOf(crock, readingOf(crock, ['water', 'honey'])), 'Seal it now and it is made up the way folk make it.');
   assert.equal(statusOf(crock, caught), 'That is not how folk make it yet.');
+}
+
+// A folk bottle with no guided First gives no verdict; a seal that misses is answered by the asker's line alone.
+{
+  const folk = { ...first, everyday: true, guide: [] };
+  const wrong = hand(folk, ['water'], false);
+  assert.equal(statusOf(folk, wrong.reading), null);
+  const job = { visit: 'v_pat', calling: 'first', title: 'Band', who: 'Pat', due: '', price: [], years: figure('1 h', 'Takes 1 hour', 'Takes'), held: {} };
+  const leave = { back: () => undefined, done: () => undefined, firstRuns: false };
+  const drawn = (miss: Hand['miss']) => asFake(drawSurface(asDoc(new FakeDocument()),
+    { table: folk, hand: { ...wrong, miss }, held: {}, act: () => undefined }, job, false, leave, 'counter'));
+  assert.equal(drawn(null).querySelector<FakeElement>('.bt-status'), null);
+  assert.equal(drawn(null).querySelector<FakeElement>('.bt-miss'), null);
+  const line = { id: 'x_miss', speaker: { kind: 'villager' as const, id: 'hob', name: 'Hob' }, mood: 'neutral', figures: [], spans: [{ text: 'Not so.', points_at: [], cue: null }] };
+  const said = drawn(line);
+  assert.equal(said.querySelector<FakeElement>('.bt-status'), null);
+  assert.equal(said.querySelector<FakeElement>('.bt-miss')?.text, 'Hob: Not so.');
 }
 
 // Sealed, the First ends on its one line and the one control back to the room.

@@ -18,7 +18,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, TypeGuard
 
-from ...engine import SOURCES, Called, ContentFormatError, Refused
+from ...engine import MISS, SOURCES, Called, ContentFormatError, Refused
 from ...minigames import bottle
 
 
@@ -29,6 +29,10 @@ class BottleCalling:
     case: bottle.Case
     source: str = "draft"
     everyday: bool = False
+
+    @property
+    def guided(self) -> bool:
+        return self.case.guide is not None and not bottle.is_teach(self.case.guide)
 
     @property
     def reaches(self) -> tuple[str, ...]:
@@ -47,7 +51,7 @@ class BottleCalling:
         except bottle.Refused as refused:
             raise Refused(refused.reason) from None
         if result.outcome is None:
-            raise Refused("uncalled")
+            raise Refused(MISS)
         return Called(result.outcome, result.uses)
 
 

@@ -1178,11 +1178,11 @@
             }
           },
           "422": {
-            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation.",
+            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorBody"
+                  "$ref": "#/components/schemas/RefusedBody"
                 }
               }
             }
@@ -5978,6 +5978,29 @@
         ],
         "title": "RecipeView",
         "description": "A recipe the `make` command accepts now, or would but for the hours or the stock (`refused`)."
+      },
+      "RefusedBody": {
+        "properties": {
+          "error": {
+            "type": "string",
+            "title": "Error"
+          },
+          "line": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "error"
+        ],
+        "title": "RefusedBody"
       },
       "RefusedEvent": {
         "properties": {

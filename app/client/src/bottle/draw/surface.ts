@@ -42,7 +42,11 @@ function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () =
 function readingBox(doc: Document, ui: Ui): HTMLElement {
   const now = el(doc, 'p', 'th-reading', ui.hand.plan.length === 0 ? (ui.table.everyday ? 'The crock is empty.' : 'The bottle is empty.') : `Now: ${comesOf(ui.table, ui.hand.reading)}`);
   now.setAttribute('aria-live', 'polite');
-  return el(doc, 'div', 'bt-read', now, el(doc, 'p', 'bt-status', statusOf(ui.table, ui.hand.reading)));
+  const status = statusOf(ui.table, ui.hand.reading);
+  const miss = ui.hand.miss;
+  const said = miss === null ? [] : [el(doc, 'p', 'th-reading bt-miss', el(doc, 'b', '', `${miss.speaker.name ?? ''}:`), ` ${miss.spans.map((s) => s.text).join('')}`)];
+  said.forEach((p) => p.setAttribute('role', 'status'));
+  return el(doc, 'div', 'bt-read', now, ...(status === null ? [] : [el(doc, 'p', 'bt-status', status)]), ...said);
 }
 
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, room: Room): HTMLElement {
