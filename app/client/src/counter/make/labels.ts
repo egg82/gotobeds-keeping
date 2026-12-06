@@ -41,7 +41,10 @@ export interface Blanks {
 export function blankRow(doc: Document, b: Blanks): HTMLElement[] {
   if (b.spent < 1 && b.kept === null) return [];
   const kept = b.kept === null ? [] : [keptLabel(doc, b.kept)];
-  const row = el(doc, 'div', 'blanks', ...Array.from({ length: b.spent }, () => blankJar(doc)), ...kept);
+  const jars = el(doc, 'div', 'jars', ...Array.from({ length: b.spent }, () => blankJar(doc)));
+  jars.style.setProperty('--n', String(b.spent));
+  jars.style.setProperty('--pairs', String(Math.ceil(b.spent / 2)));
+  const row = el(doc, 'div', 'blanks', ...(b.spent > 0 ? [jars] : []), ...kept);
   row.setAttribute('aria-label', b.forgotEbba ? 'The jars' : "Ebba's jars");
   return [row];
 }

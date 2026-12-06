@@ -1,12 +1,13 @@
-// A real-browser check that Ebba's jars (one per memory spent) sit in the counter's row and cover no button, on a phone
-// and a wide screen. Measures the jar row against every visible button's box; a planted overlap must go red. The page is
+// A real-browser check that Ebba's jars (one per memory spent, up to the five recipes) sit in the counter's row, cover no
+// button, leave the counter's buttons in their one row and push nothing above the room line, on a phone and a wide screen.
+// Measures the jar row against every visible button's box; a planted overlap, wrap or rise must go red. The page is
 // the built bundle with its API stubbed from a captured fixture and no art (a missing sprite keeps its box).
 // Usage: npm run build && node render/jars/blank-jars.mjs. Browser: playwright-core's own, or the binary named by CHROME.
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
 const SIZES = [[390, 844], [1280, 800]];
-const SPENT = 3;
+const SPENT = 5;
 const state = JSON.parse(readFileSync('test/counter/fixtures/bryony_state.json', 'utf8'));
 state.you = { ...state.you, name: 'Ysolde', gender: 'she' }; // a named save skips the opening and goes straight to the counter
 state.opening = null;
@@ -28,15 +29,23 @@ async function stub(page) {
 function measure() {
   const box = (e) => { const r = e.getBoundingClientRect(); return { left: r.left, top: r.top, right: r.right, bottom: r.bottom }; };
   const shown = (e) => e.offsetParent !== null && e.getClientRects().length > 0;
-  return { jars: [...document.querySelectorAll('.blanks .ebba-jar')].map(box), surface: box(document.querySelector('.surface')),
+  return { tools: [...document.querySelectorAll('.surface > .obj')].map((b) => ({ name: b.textContent.trim(), ...box(b) })),
+    risen: [...document.querySelectorAll('.surface > *')].filter((e) => e.getClientRects().length > 0).map((e) => ({ name: e.className.split(' ')[0], ...box(e) })),
+    jars: [...document.querySelectorAll('.blanks .ebba-jar')].map(box), surface: box(document.querySelector('.surface')),
     buttons: [...document.querySelectorAll('button')].filter(shown).map((b) => ({ name: b.textContent.trim() || b.dataset.action || 'button', ...box(b) })) };
 }
 
-/** The reasons the drawn jars break the ruling, empty when they keep it. */
-function violations(m) {
+/** The reasons the drawn jars break the ruling, empty when they keep it. `bare` is the same page with the jar row hidden:
+ * the jars may not move anything else on the counter top. */
+function violations(m, bare) {
   const out = [];
   if (m.jars.length !== SPENT) out.push(`drew ${m.jars.length} jars for ${SPENT} memories spent`);
   if (m.buttons.length === 0) out.push('measured no buttons');
+  const tops = new Set(m.tools.map((t) => Math.round(t.top)));
+  if (m.tools.length < 3 || tops.size > 1) out.push(`the counter's buttons are on ${tops.size} rows (${m.tools.length} measured)`);
+  const others = (list) => list.filter((e) => e.name !== 'blanks');
+  others(m.risen).forEach((e, i) => { if (Math.abs(e.top - others(bare.risen)[i].top) > 0.5) out.push(`the jars move ${e.name}`); });
+  for (const e of m.risen) if (e.top < m.surface.top - 0.5) out.push(`${e.name} rides above the room line`);
   m.jars.forEach((j, i) => {
     if (j.left < m.surface.left || j.right > m.surface.right || j.top < m.surface.top || j.bottom > m.surface.bottom) out.push(`jar ${i + 1} leaves the counter top`);
     for (const b of m.buttons) {
@@ -54,20 +63,28 @@ async function counterAt(browser, [width, height], plant) {
   await page.waitForSelector('.blanks .ebba-jar');
   if (plant) { await page.addStyleTag({ content: plant }); await page.waitForTimeout(50); }
   const got = await page.evaluate(measure);
+  await page.addStyleTag({ content: '.blanks { display: none !important; }' });
+  const bare = await page.evaluate(measure);
   await page.close();
-  return got;
+  return [got, bare];
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROME });
 let failed = false;
 for (const size of SIZES) {
-  const real = violations(await counterAt(browser, size));
+  const real = violations(...(await counterAt(browser, size)));
   console.log(`${size[0]} wide, jars clear of every button: ${real.length === 0 ? 'ok' : real.join('; ')}`);
-  // The old row, put back: absolutely placed over the room line, and a jar dropped onto the bottom bar's first button.
-  const plant = '.blanks { position: fixed !important; left: 0 !important; bottom: 0 !important; top: auto !important; }';
-  const caught = violations(await counterAt(browser, size, plant));
-  console.log(`${size[0]} wide, plant "jars over a button": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
-  if (real.length > 0 || caught.length === 0) failed = true;
+  const plants = {
+    'jars over a button': '.blanks { position: fixed !important; left: 0 !important; bottom: 0 !important; top: auto !important; }',
+    'Mortar wrapped onto a second row': '.surface { flex-wrap: wrap !important; } .surface > .obj + .obj + .obj { flex: 0 0 100% !important; }',
+    'counter riding above the room line': '.stock { height: 800px !important; }',
+  };
+  if (real.length > 0) failed = true;
+  for (const [name, css] of Object.entries(plants)) {
+    const caught = violations(...(await counterAt(browser, size, css)));
+    console.log(`${size[0]} wide, plant "${name}": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
+    if (caught.length === 0) failed = true;
+  }
 }
 await browser.close();
 process.exit(failed ? 1 : 0);
