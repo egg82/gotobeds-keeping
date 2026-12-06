@@ -72,7 +72,7 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
-    run = play(library(), 1, "diligent", per_pr_day(library()), checked=False)
+    run = play(library(), 1, "diligent", per_pr_day(library()), checked=False, using=pinned(PLAYERS["diligent"], (ALMSWOMAN_FREED,)))
     assert run.readout.diagnoses - run.readout.customers == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
     assert run.readout.customers > 0  # and the ordinary customers who came
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
