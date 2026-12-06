@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 82,
+ "commands": 87,
  "day": 31,
  "month": 3,
  "day_of_month": 4,
@@ -47,11 +47,22 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "abner_salt",
-    "kind": "secret",
-    "name": "Ask him to teach you something he knows",
-    "brings": [],
-    "page": "Salt"
+    "term": "abner_sundew",
+    "kind": "rarity",
+    "name": "Ask him for a sundew",
+    "brings": [
+     {
+      "id": "sundew",
+      "name": "Sundew",
+      "kind": "ingredient",
+      "held_now": 1,
+      "held_after": 2,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     }
+    ],
+    "page": null
    },
    "declinable": false
   }

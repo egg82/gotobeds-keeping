@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 110,
+  "commands": 115,
   "day": 41,
   "month": 3,
   "day_of_month": 14,
@@ -25,6 +25,13 @@
     "kind": "ingredient",
     "name": "Eel",
     "icon": "fish",
+    "count": 1
+   },
+   {
+    "id": "sundew",
+    "kind": "ingredient",
+    "name": "Sundew",
+    "icon": "sundew",
     "count": 1
    }
   ],
@@ -716,7 +723,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 110,
+  "after": 115,
   "said": [
    {
     "line": {

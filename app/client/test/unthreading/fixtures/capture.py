@@ -10,7 +10,7 @@ from pathlib import Path
 
 from fastapi.testclient import TestClient
 
-SEED = 7  # the save is dealt from this seed, so a recapture of unchanged code writes the same bytes
+SEED = 8  # the save is dealt from this seed, so a recapture of unchanged code writes the same bytes
 W = {"Origin": "https://testserver"}
 GUIDED = ("diligent", "abner_maud_sleep")
 ONE_TAP = ("obliging", "nan_undo_gran")
