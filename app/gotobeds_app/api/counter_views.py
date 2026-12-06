@@ -5,7 +5,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
-from .day_views import DayView, day_view
+from .day_views import DayView, day_at
 from .views.blank_list import BlankListView, blank_list_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
@@ -241,7 +241,7 @@ def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit)
     if not any(_night(r) for r in visit.on_outcome.values()) or engine.night_open(state, world, engine.due_of(state, visit)):
         return None
     until = engine.sealed_until(state, world, state.day) or state.day
-    return day_view(engine.day_facts(state, world, until))
+    return day_at(state, world, until)
 
 
 def _promising(visit: engine.Visit, outcome: str) -> tuple[str, ...]:

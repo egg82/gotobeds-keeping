@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from .. import engine
 from .counter_views import CounterRemedyView, IngredientView
-from .day_views import DayView, day_view
+from .day_views import DayView, day_at
 from .views.items import PersonView, person
 from .views.sources import NeedView, need_views
 
@@ -89,7 +89,7 @@ def _for(state: engine.State, world: engine.World, recipe: engine.Recipe) -> lis
         return []
     visits = world.content.visit_by_id
     return [ForView(visit=o.visit, villager=person(world.content, visits[o.visit].villager),
-                    due=day_view(engine.day_facts(state, world, o.due)))
+                    due=day_at(state, world, o.due))
             for o in state.ledger if o.owes == recipe.makes and not o.set_aside]
 
 

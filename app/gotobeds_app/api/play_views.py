@@ -13,7 +13,7 @@ from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingVie
                               night_work_view, release_work_view, stay_up_view, trust_view, wall_view)
 from .counter_views import CounterView, counter_view
 from .views.wall.ledger import LedgerView, ledger_view
-from .day_views import DayView, MarkView, day_view
+from .day_views import DayView, MarkView, day_at, day_shown
 from .line_views import LineView, line_view, passing_lines
 from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
@@ -200,7 +200,7 @@ def opening_view(state: engine.State, content: engine.Content, later_save: bool)
 
 def state_view(save_id: int, state: engine.State, world: engine.World, later_save: bool = False) -> StateView:
     """`later_save`: the account made a save before this one (its number is above 1)."""
-    today = day_view(engine.day_facts(state, world, state.day))
+    today = day_at(state, world, state.day)
     return StateView(save_id=save_id, commands=state.turn, day=state.day, month=today.month,
                      day_of_month=today.day_of_month, weekday=today.weekday, feast=today.feast,
                      village_names=today.village_names, moon=today.moon, season=today.season, weather=today.weather,
@@ -235,7 +235,7 @@ def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | 
 
 
 def preview_view(preview: engine.WaitPreview, state: engine.State, world: engine.World) -> WaitPreviewView:
-    return WaitPreviewView(target=preview.target, days=[day_view(d) for d in preview.days],
-                           arrives=day_view(preview.arrives),
+    return WaitPreviewView(target=preview.target, days=[day_shown(state, world, d) for d in preview.days],
+                           arrives=day_shown(state, world, preview.arrives),
                            due=[DueView(day=d.day, kind=d.kind, ref=d.ref) for d in preview.due],
                            passing=passing_lines(world.content, preview.passing, state))

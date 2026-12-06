@@ -7,7 +7,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from ... import engine
-from ..day_views import DayView, day_view
+from ..day_views import DayView, day_at
 from .items import PersonView, person
 
 
@@ -58,7 +58,7 @@ def _reach(state: engine.State, world: engine.World, r: engine.Reach | None) -> 
         status: Literal["finished", "open", "closed"] = "finished" if r.finished else "open" if r.open else "closed"
         return ReachView(status=status, who=None, by=None, slot=None)
     visit = next(v for v in world.content.visits if v.id == r.risk)
-    return ReachView(status="last_chance", who=person(world.content, visit.villager), by=day_view(engine.day_facts(state, world, r.by)),
+    return ReachView(status="last_chance", who=person(world.content, visit.villager), by=day_at(state, world, r.by),
                      slot=None if r.slot is None else r.slot.value)
 
 
@@ -66,7 +66,7 @@ def _page(state: engine.State, world: engine.World, patron: str) -> WayPageView:
     days = dict(state.learned)
     pieces = [PieceView(id=e.id, hand="ebba" if e.hand == "ebba" else "mine",
                         text=e.text if e.learned is None or e.id in days else None,
-                        written=day_view(engine.day_facts(state, world, days[e.id])) if e.id in days else None, finishes=e.finishes)
+                        written=day_at(state, world, days[e.id]) if e.id in days else None, finishes=e.finishes)
               for e in engine.pieces(world, patron)]
     written, total = engine.progress(state, world, patron)
     return WayPageView(patron=person(world.content, patron), pieces=pieces, written=written, total=total,

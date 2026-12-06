@@ -430,6 +430,7 @@
      "month": 3,
      "day_of_month": 12,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
@@ -493,6 +494,7 @@
      "month": 9,
      "day_of_month": 29,
      "weekday": "tuesday",
+     "years_ahead": 0,
      "feast": {
       "id": "michaelmas",
       "name": "Michaelmas",
@@ -519,6 +521,7 @@
      "month": 10,
      "day_of_month": 2,
      "weekday": "friday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Carter"
@@ -662,6 +665,7 @@
      "month": 3,
      "day_of_month": 5,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
@@ -688,6 +692,7 @@
      "month": 3,
      "day_of_month": 12,
      "weekday": "thursday",
+     "years_ahead": 0,
      "feast": null,
      "village_names": [
       "Cobb"
@@ -845,6 +850,7 @@
    "month": 3,
    "day_of_month": 8,
    "weekday": "sunday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_gibbous",
@@ -858,6 +864,7 @@
    "month": 3,
    "day_of_month": 9,
    "weekday": "monday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_gibbous",
@@ -878,6 +885,7 @@
     "month": 3,
     "day_of_month": 8,
     "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",
@@ -891,6 +899,7 @@
     "month": 3,
     "day_of_month": 9,
     "weekday": "monday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
     "moon": "waning_gibbous",

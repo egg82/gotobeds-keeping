@@ -7,7 +7,7 @@ from pydantic import BaseModel
 
 from .... import engine
 from ...counter_views import accepted
-from ...day_views import DayView, day_view
+from ...day_views import DayView, day_at
 from ..items import CounterRemedyView, PersonView, person
 from ..sources import NeedView, inputs_for
 from ..terms import TermView, offered_terms, taken_term
@@ -73,11 +73,11 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     aside = entry is not None and entry.set_aside
     back = engine.calls_back(state, world, visit_id) if aside else None
     short = owes is not None and not aside and state.held(owes.id) == 0
-    return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(engine.day_facts(state, world, due)),
+    return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_at(state, world, due),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
                       set_aside=aside, needs=inputs_for(state, world, owes.id) if owes is not None and short else [],
                       asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),
-                      calls_back=None if back is None else CallBackView(day=day_view(engine.day_facts(state, world, back[0])),
+                      calls_back=None if back is None else CallBackView(day=day_at(state, world, back[0]),
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
                       taken=taken_term(state, world, visit_id),
