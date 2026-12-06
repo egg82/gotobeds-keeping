@@ -2586,5 +2586,9 @@
   {"id": "you_make_ivy_charm", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You seal the crock and put it into her hands."},
   {"id": "ivy_charm_made", "speaker": "ivy", "mood": "sheepish", "source": "draft", "text": "Thank you. If they lay again, I won't mind whether it was this or the weather. I'm sorry, that sounds ungrateful."},
   {"id": "ivy_bottle_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Ivy thanks you twice more on her way to the door, and "}, {"text": "slips out", "cue": "door"}, {"text": "."}]},
-  {"id": "ivy_bottle_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"I'll come back when you're less busy,\" Ivy says, and "}, {"text": "slips out", "cue": "door"}, {"text": "."}]}
+  {"id": "ivy_bottle_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"I'll come back when you're less busy,\" Ivy says, and "}, {"text": "slips out", "cue": "door"}, {"text": "."}]},
+  {"id": "hob_early_night", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "You want an early night. I'd send you to bed myself if you were one of mine."},
+  {"id": "amos_sit_down", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Sit down a minute. I'm in no hurry, and the clock's wound."},
+  {"id": "ivy_tea_back", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ivy pushes the sleep tea back across the counter. \"You have that one,\" she says, and goes."},
+  {"id": "idle_small_girl", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A small girl in the doorway stares at you until her mother turns her round by the shoulder."}
 ]

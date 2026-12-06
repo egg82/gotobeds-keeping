@@ -7,6 +7,7 @@ from ..engine import BANDS, Calendar, Content, Paid, Term, Visit
 from ..minigames.diagnosis import Case, check_case
 from .arrivals.checks import check_arrivals
 from .problem import Problem
+from .returns.years_when import years_when
 from .riding.checks import check_riding
 from .when_checks import conditions
 from .placement.checks import check_placement
@@ -239,6 +240,12 @@ def _idle(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield Problem(f"idle.vignettes[{i}].line", "unknown_id")
         if v.season is not None and v.season not in seasons:
             yield Problem(f"idle.vignettes[{i}].season", "unknown_id")
+        for at, c in conditions(v.when, f"idle.vignettes[{i}].when"):
+            yield from years_when(at, c, False)
+            if c.years is None:
+                yield Problem(at, "not_years")
+        if v.after is not None and all(x.id != v.after for x in content.villagers):
+            yield Problem(f"idle.vignettes[{i}].after", "unknown_id")
     for season in sorted(seasons) if seasons else [None]:
         yield from (Problem(f"idle.{'off' if off else 'plain'}.{season}", "empty_pool") for off in (False, True)
                     if not idle.pool(off, season))

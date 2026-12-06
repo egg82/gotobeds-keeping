@@ -114,6 +114,8 @@ whose heading is not in that file.
 
 - [What the workings cost, and why each cost bites](decisions/workings.md): what each working costs in years, sleep and
   memories, and the limit at 45 years.
+- [The street sees the years spent](decisions/workings.md): two bands of the years spent, first grey and plainly grey, key
+  a few lines of the street, each once a save and at most one a played day.
 - [A keeping slackens, then gives way](decisions/workings.md): a keeping is paid a year at a time, hangs slack for a few
   days when due, and is renewed in one tap.
 - [A releasing is paid in the morning it sleeps through](decisions/workings.md): a releasing takes the night and the

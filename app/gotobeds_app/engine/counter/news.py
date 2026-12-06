@@ -7,6 +7,7 @@ No chance is involved."""
 
 from ..content import Visit
 from ..passing.beat_state import holds
+from ..standing.years_line import keyed, note_shown
 from ..state import State
 from ..world import World
 from .order import counter
@@ -33,4 +34,7 @@ def with_news_said(state: State, world: World) -> State:
     if visit is None or not visit.news:
         return state
     chosen = next((n for n in visit.news if n.line == news_line(state, world, visit)), None)
-    return state if chosen is None or chosen.when is None else note_said(state, visit.id, chosen.line)
+    if chosen is None or chosen.when is None:
+        return state
+    kept = note_said(state, visit.id, chosen.line)
+    return note_shown(kept, chosen.line) if keyed(chosen.when) and kept is not state else kept
