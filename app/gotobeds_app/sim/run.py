@@ -10,6 +10,7 @@ from gotobeds_app.engine import Command, State, World, new_game
 from .players import PLAYERS, Player, every_command
 from .readout import Readout
 from .replay import check_replay
+from .sweep.shard import owned
 from .collected import Collected
 from .showings import Showings
 from .step import attempt, plain
@@ -64,6 +65,8 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     on the days of a range, with no replay (`check_replay` of the run's log is the caller's). The same run is played
     whichever they are, since the choices never depend on the checks, so a caller can leave the checks to the sweep
     and the route floor, which play it checked, or split them across tests."""
+    if checked is True and not owned(seed, player):
+        checked = False
     chooser = using if using is not None else PLAYERS[player]
     world = library.world()
     rng = random.Random(f"{seed}:{player}")

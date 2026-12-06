@@ -1897,6 +1897,8 @@ export interface components {
             sticks_mark: boolean | null;
             /** One Tap */
             one_tap: boolean;
+            /** Line */
+            line: string | null;
         };
         /**
          * RemedyFromView
@@ -1935,6 +1937,8 @@ export interface components {
             workable: boolean;
             /** Refused */
             refused: string | null;
+            /** Line */
+            line: string;
             /** Sticks Mark */
             sticks_mark: boolean | null;
         };

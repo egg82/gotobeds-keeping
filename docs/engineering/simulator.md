@@ -14,11 +14,11 @@ before the ending day (the obliging player at seed 3 does, on day 241) and plays
 Since that depends on tuning, the walk is also played under the same checks from a direct state per pull request
 (`app/tests/sim_contract/test_walk.py`).
 
-`python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach | --endings]` runs it; `--seeds 0` runs only the cases, every steered branch and
+`python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--shard I/N] [--floor | --reach | --endings]` runs it; `--seeds 0` runs only the cases, every steered branch and
 every name, Cobb's stage scenes and Wat's warning on the work-hard schedule (`app/gotobeds_app/sim/scenes/assessor.py`), then checks that every visit in content comes, and every case it carries is taken on, in one of those steered
 runs (`app/gotobeds_app/sim/branches/reached.py`): the check to run before pushing content with a new `when` or a new
 visit. `--jobs` plays the seeded, branch, Assessor, pace, name, floor and reach runs across that many processes
-(`app/gotobeds_app/sim/branches/pool.py`), with the same output; `sim-sweep`, `sim-floor` and the nightly's `simulate`, `floor` and `reach`
+(`app/gotobeds_app/sim/branches/pool.py`), with the same output. `--shard I/N` plays every run all the same, since the checks across runs read them all, but checks the invariants and the replay of only the runs whose seed and name hash to shard I (`app/gotobeds_app/sim/sweep/shard.py`); `sim-sweep` is two legs, `1/2` and `2/2`, which together check every run once, and `sim-sweep`, `sim-floor` and the nightly's `simulate`, `floor` and `reach`
 pass the runner's cores, since played one by one they ran past their timeouts. A search that stops at its first hit
 (the Assessor's visits; the floor's let-go routes, one more per unsaved visit a round) tries candidates in rounds, so it finds the same run. What runs where:
 

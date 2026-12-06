@@ -1,13 +1,13 @@
 // A real-browser check that a phone's counter holds the most stock the game can (10 kinds of ingredient and 6 remedies, on a
 // day-150 walked save's state) with nothing above the room line, the stock clear of the customer's talk box, and the bottom
-// bar inside the screen at the top of the page and at its foot, and (at 375 wide) the candle on the buttons' row. The page is
+// bar inside the screen at the top of the page and at its foot, and (at 375 and 360 wide) the candle on the buttons' row. The page is
 // the built bundle with its API stubbed; a planted overflow, a planted unpinned bar and a planted wrapped candle must each go
 // red, each at its first catch.
 // Usage: npm run build && node render/jars/tall-stock.mjs. Browser: playwright-core's own, or the binary named by CHROME.
 import { readFileSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 
-const SIZES = [{ width: 390, height: 667 }, { width: 375, height: 667 }];
+const SIZES = [{ width: 390, height: 667 }, { width: 375, height: 667 }, { width: 360, height: 667 }];
 const state = JSON.parse(readFileSync('test/counter/fixtures/walked_day150_full_stock.json', 'utf8'));
 const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
 const JSON_BODIES = { '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/saves/1/state': state, '/api/me': { account: true } };
@@ -74,6 +74,7 @@ const plants = [
   [SIZES[0], 'the counter top fixed at its old height, the stock overflowing upward', '.counter { height: 100% !important; grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px) !important; }'],
   [SIZES[0], 'the bottom bar left in the page', '.counter > .shelf { position: static !important; }'],
   [SIZES[1], 'the candle wrapped under the buttons', '.surface { --gap: 2.4% !important; }'],
+  [SIZES[2], 'the candle wrapped under the buttons', '.surface > .obj { padding-inline: .7em !important; }'],
 ];
 for (const [size, name, css] of plants) {
   const caught = await firstBreak(browser, size, css);

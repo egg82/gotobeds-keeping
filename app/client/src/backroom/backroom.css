@@ -90,6 +90,7 @@
 /* The plate is opaque here: the sheet's light ground would let the cord show through the counter's translucent one. */
 .ring-sheet .th-ring .cap { background: var(--g0); }
 .ring-sheet .ring-card { display: grid; gap: .3em; justify-items: center; text-align: center; }
+.ring-sheet .ring-line { margin: 0; text-align: center; color: var(--g4); line-height: 1.35; text-wrap: pretty; }
 .ring-sheet .ring-card .price { font-size: .95em; color: #7a4d0b; }
 /* What a one-tap releasing takes off: the plate's amber on the caption, the price line's on one thin stroke across the tile. */
 .ring-sheet .cap .taken { color: var(--amb); }
