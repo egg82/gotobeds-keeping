@@ -486,7 +486,7 @@
  "opening": null,
  "slot_done": true,
  "closing": {
-  "id": "idle_winter_candle",
+  "id": "idle_winter_horse",
   "speaker": {
    "kind": "shop",
    "id": null,
@@ -495,7 +495,7 @@
   "mood": "neutral",
   "spans": [
    {
-    "text": "You light a second candle against the gloom. Nobody comes in to see by it.",
+    "text": "A horse stands tied in the road with a blanket over its back, steaming, while its owner talks in a doorway.",
     "points_at": [],
     "cue": null
    }
