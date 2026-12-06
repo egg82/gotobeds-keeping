@@ -4,7 +4,7 @@ Part of the story bible; the index is `docs/story.md`.
 
 You run a village shop in the fens. Your partner Ebba ran it before you, until she walked into the marsh three winters ago, paying for the magic that saved your life. Four of your neighbours each know a different way to get her back, and each way costs you something different.
 
-This tab tells the story plainly. The writers' original draft, with its comment threads, is in the second tab.
+This tab tells the story plainly. The writers' original draft, with its comment threads, is not kept in the repo.
 
 ## The story in brief
 
@@ -37,5 +37,5 @@ You can't help everyone, because there are more jobs than nights. Whoever you he
 | Coldhythe | the next town upriver, where the carter comes from |
 | Saltcote | the hamlet whose forty-one children have stood in the water for forty years |
 
-The writers' draft (second tab) used older words for some of these: a "hold" is a keeping, an "asking" is a calling back, an "unkeeping" is a releasing, "the stood" are the kept, and a patron's "count" is their trust.
+The writers' draft (not kept in the repo) used older words for some of these: a "hold" is a keeping, an "asking" is a calling back, an "unkeeping" is a releasing, "the stood" are the kept, and a patron's "count" is their trust.
 

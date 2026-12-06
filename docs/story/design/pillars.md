@@ -32,7 +32,5 @@ The shop is a fixed viewpoint that is never taken away; everything else reaches 
 
 ## At a glance
 
-&#91;embedded content: a commission's path · front room, back room, and back\]
-
 Only accepting a job crosses into the back room; whatever you brew, or fail to brew, walks back through the front door.
 
