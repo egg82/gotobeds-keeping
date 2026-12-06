@@ -8,14 +8,14 @@ kind does not have; `not_harm` there, detail the kinds that are not, when a subj
 and the reply names no line for the asker to say when the form is refused as a miss (a guided case's own steps say what is wrong), and
 `unknown_id` there for a line content does not have (the visit's speech checks hold the asker to the villager). Then per played day: `over_busiest`
 at `days.played[i].<slot>`, detail `<customers + forms>><busiest>`, when a front slot's ordinary customers (its written
-count less one per form, `engine.customers_in`) plus the daylight forms it places come to more than the busiest count
+count after the forms displace them, `engine.wanted`) plus the daylight forms it places come to more than the busiest count
 any played day writes for a slot (none when no day writes one), so the counter does not grow (each takes the serve
 hour). Each case's own rules are its kind's checks (the
 bottle's: `callings/checks.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ...engine import FORMS, Content, Daylit, Slot, customers_in, places_form
+from ...engine import FORMS, Content, Daylit, Slot, wanted, places_form
 from ..problem import Problem
 
 FRONT = (Slot.MORNING, Slot.AFTERNOON)
@@ -52,7 +52,7 @@ def _slots(content: Content) -> Iterator[Problem]:
     for i, d in enumerate(days):
         for slot in FRONT:
             forms = sum(1 for b in d.beats.get(slot, ()) if places_form(content, b))
-            total = customers_in(content, d, slot) + forms
+            total = wanted(content, d, slot) + forms
             if forms and busiest and total > busiest:
                 yield Problem(f"days.played[{i}].{slot.value}", "over_busiest", (f"{total}>{busiest}",))
 

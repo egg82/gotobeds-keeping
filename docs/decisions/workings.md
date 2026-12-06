@@ -327,7 +327,7 @@ checked once (`app/gotobeds_app/content/daylight/checks.py`):
   dairy cat an animal).
 - A form displaces an ordinary customer (design rulings on #660 and #657). It still spends its serve hour, and the slot
   that places it draws one customer fewer than its `customers` count writes, never fewer than none
-  (`app/gotobeds_app/engine/counter/customers.py`, `customers_in`), so no day's data has to remember to lower it. A
+  (`app/gotobeds_app/engine/counter/customers.py`, `wanted`, the one home of a slot's count), so no day's data has to remember to lower it. A
   slot then carries no more customers and forms together than the busiest slot of any played day writes (3 in
   `days.json`). The six bottle days place theirs on afternoons where no customers are written, 1 against 3, so the
   rule holds for them as they stand and no draw changed. The reason: the counter never
