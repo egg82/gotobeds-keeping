@@ -5,17 +5,16 @@ from collections.abc import Callable
 from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
-from gotobeds_app.services import shipped
-from tests.api.seeded import seed
+from tests.api.seeded import seed, world_of
 from tests.api.test_make_http import Save
 
-WORLD = shipped().world()
 Maker = Callable[[int], TestClient]
 
 
 def test_a_miss_carries_the_askers_line_and_writes_nothing_then_the_winning_seal_concludes(make_client: Maker) -> None:
     save = Save(make_client)
-    seed(save, lambda s: None if engine.counter(s, WORLD) == "hob_bottle" else engine.EndSlot())
+    world = world_of(save)
+    seed(save, lambda s: None if engine.counter(s, world) == "hob_bottle" else engine.EndSlot())
     before = save.state()
     miss = save.send("daylight", {"visit": "hob_bottle", "plan": ["own_water", "honey", "pins"][:1]})
     body = miss.json()

@@ -10,20 +10,19 @@ from fastapi.testclient import TestClient
 from gotobeds_app import engine
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.main import target_day
-from tests.api.seeded import seed
+from tests.api.seeded import seed, world_of
 from tests.api.test_make_http import Save
 from tests.tools.fixtures.minutes_runs import play_run
 
 Maker = Callable[[int], TestClient]
-WORLD = shipped().world()
 
 
-def _first_next(seed_: int, player: str, beat: str) -> tuple[list[engine.Command], engine.Command, engine.State, engine.State]:
+def _first_next(world: engine.World, seed_: int, player: str, beat: str) -> tuple[list[engine.Command], engine.Command, engine.State, engine.State]:
     """The run's commands before its first Next of `beat`, that Next, and the states either side of it."""
     log = play_run(shipped(), seed_, player, target_day(shipped())).log
-    state = engine.new_game(seed_, WORLD)
+    state = engine.new_game(seed_, world)
     for i, command in enumerate(log):
-        after = engine.apply(state, command, WORLD)
+        after = engine.apply(state, command, world)
         if isinstance(command, engine.Next) and engine.beat_kind(command, state, after) == beat:
             return list(log[:i]), command, state, after
         state = after
@@ -34,8 +33,8 @@ def _first_next(seed_: int, player: str, beat: str) -> tuple[list[engine.Command
                                                        (2, "random", "closes_terms")])
 def test_a_next_logs_the_beat_it_advanced_and_the_readout_prices_the_same_one(
         make_client: Maker, db_url: str, caplog: pytest.LogCaptureFixture, seed_: int, player: str, beat: str):
-    before, command, state, after = _first_next(seed_, player, beat)
     save = Save(make_client)
+    before, command, state, after = _first_next(world_of(save), seed_, player, beat)
     with psycopg.connect(db_url, autocommit=True) as conn:  # the run's seed, so its commands apply to this save
         conn.execute("UPDATE saves SET seed = %s WHERE id = %s", (seed_, save.id))
     queue = iter(before)
