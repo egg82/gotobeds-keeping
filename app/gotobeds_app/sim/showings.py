@@ -7,7 +7,7 @@ lines: never on the beat's ask alone."""
 
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import Slot, State, World, arriving, counter, met, request_lines
+from gotobeds_app.engine import Slot, State, World, arriving, counter, met, request_lines, scene_lines
 
 from .violation import ARRIVAL, LINE_TWICE, Violation
 
@@ -25,7 +25,7 @@ def lines_of(world: World, beat: str, state: State) -> tuple[tuple[str, ...], bo
     arrival = arriving(state, content, cast_of(world, beat))
     scene = content.scene_by_id.get(beat)
     if scene is not None:
-        return (*arrival, *scene.lines), scene.repeatable
+        return (*arrival, *scene_lines(state, world, scene.lines)), scene.repeatable
     visit = content.visit_by_id[beat]
     return (*arrival, *visit.opening, *request_lines(state, world, visit)), False
 
