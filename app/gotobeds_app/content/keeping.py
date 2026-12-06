@@ -1,10 +1,10 @@
-"""The ring minigames' cases as the engine's `Keeping` (a threading) and `Release` (an unthreading): the only place the
-two meet."""
+"""The ring minigames' cases as the engine's `Keeping` (a threading), `Daylit` (a daylight knot: an everyday threading
+tied at the counter) and `Release` (an unthreading): the only place the two meet."""
 
 from dataclasses import dataclass
 from functools import cache
 
-from ..engine import Refused, Released
+from ..engine import Called, Refused, Released
 from ..minigames import ring
 from ..minigames.ring import unthread
 from .unthreadings import hanging
@@ -27,6 +27,20 @@ class RingKeeping:
         if result.outcome is None:
             raise Refused("slack")
         return result.outcome
+
+
+@dataclass(frozen=True)
+class RingKnot(RingKeeping):
+    """An everyday threading as a daylight form: the same rules, tied at the counter, using up no stock."""
+
+    @property
+    def reaches(self) -> tuple[str, ...]:
+        """The kind of the case's goal: what the knot holds."""
+        return tuple(s.kind for s in self.case.subjects if s.id == self.case.goal)
+
+    def seal(self, plan: tuple[str, ...], /) -> Called:
+        """The knot of `plan` (charm ids by place) tied off: its `outcome` id, or `tie`'s refusals."""
+        return Called(self.tie(plan))
 
 
 @dataclass(frozen=True)

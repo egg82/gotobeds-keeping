@@ -14,6 +14,9 @@ ACTORS: tuple[str, ...] = ("hold", "free", "root")
 Verdict = Literal["fast", "asked", "unheld", "freed"]
 HOLDING: tuple[str, ...] = ("fast", "asked")
 """The verdicts in which the goal is held; only these can be a case's `holds`."""
+SUBJECT_KINDS: tuple[str, ...] = ("harm", "villager", "animal", "thing")
+"""What a subject is. A daylight knot's goal is only ever a harm (docs/decisions/workings.md, "Every working has an
+everyday form at the counter")."""
 
 
 def freeze[K, V](m: Mapping[K, V]) -> Mapping[K, V]:
@@ -25,6 +28,8 @@ class Subject:
     """Someone or something a charm can name."""
     id: str
     name: str
+    kind: str = "thing"
+    """One of `SUBJECT_KINDS`; "thing" when the case does not say."""
 
 
 @dataclass(frozen=True)

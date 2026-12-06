@@ -1,5 +1,7 @@
 """Who of the front room's ordinary customers comes (docs/decisions/counter.md, "The front room's ordinary customers").
-How many come in a slot is written data: the played day's `customers`. Who comes, and with what, is Chance's, so every
+How many come in a slot is written data, the played day's `customers`, less one for each daylight form the slot places
+(`customers_in`: a form displaces a customer, docs/decisions/workings.md, "Every working has an everyday form at the
+counter"). Who comes, and with what, is Chance's, so every
 one of them pays the same and moves no trust.
 
 The draws run through the played days in order, slot by slot, each season name keeping its own bag. A season deals its
@@ -25,7 +27,7 @@ from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 
 from ..chance import block
-from ..content import Content, Customer, Customers, Visit
+from ..content import Content, Customer, Customers, PlayedDay, Visit
 from ..day import Slot
 from ..passing.beat_state import holds
 from ..passing.kept import Kept
@@ -39,6 +41,19 @@ SERVE_HOURS = 1
 cost nothing to serve."""
 
 _kept = Kept[tuple[int, frozenset[int] | None], dict[tuple[int, Slot], tuple[str, ...]]]()
+
+
+def places_form(content: Content, beat: str) -> bool:
+    """`beat` is an ask visit with a pick whose reply performs a daylight form."""
+    visit = content.visit_by_id.get(beat)
+    return visit is not None and any(r.daylight is not None for r in visit.on_outcome.values())
+
+
+def customers_in(content: Content, played: PlayedDay, slot: Slot) -> int:
+    """How many ordinary customers `played` brings in `slot`: its written count less one per beat placed there that
+    performs a daylight form, never below none. The form takes the customer's place and still spends its hour."""
+    forms = sum(1 for b in played.beats.get(slot, ()) if places_form(content, b))
+    return max(0, played.customers.get(slot, 0) - forms)
 
 
 def placed_day(content: Content, beat: str) -> int | None:
@@ -176,7 +191,8 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
         off = off_on(world, played.day, held)
         for slot in FRONT:
             came: list[str] = []
-            while len(came) < played.customers.get(slot, 0):
+            count = customers_in(content, played, slot)
+            while len(came) < count:
                 skip = bag.skips(seen, off)
                 here = {content.visit_by_id[c].villager for c in came}
                 who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v, skip))

@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind, holding,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
-                                 daylight_pick, slot_beats)
+                                 customers_in, daylight_pick, slot_beats)
 
 from .story.measured import MEASURED
 from .story.nights import Nights
@@ -154,7 +154,7 @@ class Readout:
             here = [b for b in slot_beats(state, world, state.day, state.slot) if is_customer(world, b)]
             season = world.calendar.facts(state.day).season or "-"
             played = world.content.played_by_day.get(state.day)
-            want = 0 if played is None else played.customers.get(state.slot, 0)
+            want = 0 if played is None else customers_in(world.content, played, state.slot)
             if want:
                 self.written[season] = self.written.get(season, 0) + want
                 self.short[season] = self.short.get(season, 0) + (len(here) < want)

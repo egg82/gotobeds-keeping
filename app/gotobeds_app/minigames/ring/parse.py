@@ -6,7 +6,8 @@
  "charms":   [{"id": str, "name": str, "kind": "name" | "hold" | "free" | "root" | "lead", "rule": str,
                "names": subject id,                 # required for kind "name", refused otherwise
                "asks": bool}, ...],                 # optional, kind "name" only; false when absent
- "subjects": [{"id": str, "name": str}, ...],
+ "subjects": [{"id": str, "name": str,
+               "kind": "harm" | "villager" | "animal" | "thing"}, ...],   # kind optional, "thing" when absent
  "goal":     subject id,
  "holds":    {"fast" | "asked": outcome id},        # at least one
  "guide":    {...}}                                 # optional: the guided First (`guide.py`)
@@ -17,7 +18,7 @@ from typing import Any
 
 from .fields import CaseFormatError, choice, count, mapping, obj, rows, text, unique
 from .guide import guide_from_data
-from .model import HOLDING, KINDS, Case, Charm, Kind, Subject
+from .model import HOLDING, KINDS, SUBJECT_KINDS, Case, Charm, Kind, Subject
 
 MAX_PLACES = 7
 MAX_CHARMS = 8
@@ -68,8 +69,9 @@ def subjects_from(data: Any) -> tuple[Subject, ...]:
     out: list[Subject] = []
     for i, row in enumerate(given):
         w = f"subjects[{i}]"
-        r = obj(row, w, ("id", "name"))
-        out.append(Subject(text(r["id"], w + ".id"), text(r["name"], w + ".name")))
+        r = obj(row, w, ("id", "name"), ("kind",))
+        out.append(Subject(text(r["id"], w + ".id"), text(r["name"], w + ".name"),
+                           choice(r["kind"], w + ".kind", SUBJECT_KINDS) if "kind" in r else "thing"))
     unique([s.id for s in out], "subjects")
     return tuple(out)
 
