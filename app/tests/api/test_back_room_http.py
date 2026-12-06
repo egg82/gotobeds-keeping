@@ -5,11 +5,8 @@ from collections.abc import Callable
 from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
-from gotobeds_app.services import shipped
-from tests.api.seeded import seed
+from tests.api.seeded import seed, world_of
 from tests.api.test_make_http import W, Save
-
-WORLD = shipped().world()
 
 Maker = Callable[[int], TestClient]
 VISIT = "wat_kit_renewal"
@@ -17,7 +14,8 @@ VISIT = "wat_kit_renewal"
 
 def at_wat(make_client: Maker) -> Save:
     save = Save(make_client)
-    seed(save, lambda s: None if engine.counter(s, WORLD) == VISIT else engine.EndSlot())
+    world = world_of(save)
+    seed(save, lambda s: None if engine.counter(s, world) == VISIT else engine.EndSlot())
     return save
 
 
@@ -73,7 +71,8 @@ def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client:
 
 def test_bryony_asking_offers_the_cut_in_and_either_pick_owes_grans_keeping(make_client: Maker) -> None:
     save = Save(make_client)
-    seed(save, lambda s: None if engine.counter(s, WORLD) == "bryony_keep_gran" else engine.EndSlot())
+    world = world_of(save)
+    seed(save, lambda s: None if engine.counter(s, world) == "bryony_keep_gran" else engine.EndSlot())
     counter = save.state()["counter"]
     assert counter["kind"] == "ask" and counter["case"] is None and counter["trade"] is None
     assert counter["picks"] == [{"pick": "bryony_asked", "name": "Let her finish", "daylight": None},
