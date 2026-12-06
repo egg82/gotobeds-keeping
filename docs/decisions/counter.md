@@ -283,7 +283,9 @@ something the player does while one beat is at the counter can make an earlier o
 patron's trust, say, can bring a visit of theirs that waits on it.
 The beat at the counter stays there, and the beats the command brought come right after it, ahead of the rest of the
 slot (`State.next_up`, `app/gotobeds_app/engine/counter/order.py`). Before this the earlier beat took the counter's place and the report
-came round again once it went (#352). When the same command also lets the beat at the counter go, the beats it brought
+came round again once it went (#352). A visit whose price is still being asked stays too, though picking it made its own
+`when` stop holding (a second chance reads the standing its own pick writes): the beat waiting behind it comes once the
+price is answered, never in its place (#615). When the same command also lets the beat at the counter go, the beats it brought
 come next. So a beat that a command brings
 is never lost: it comes next, after the beat at the counter if that stays. A beat passed over that is still not ready
 when a later beat goes stays behind for the rest of the slot.
