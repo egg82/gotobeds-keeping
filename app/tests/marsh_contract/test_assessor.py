@@ -97,7 +97,7 @@ def test_work_owed_at_night_is_refused_while_the_seal_leaves_no_night_before_it_
     assert owe(sealed, w, counter_job, counter_job.on_outcome["cured"], "cured").ledger
 
 
-def _played(*days: int) -> Days:
+def played(*days: int) -> Days:
     empty = {s: () for s in Slot}
     return Days(tuple(PlayedDay(d, {**empty, Slot.MORNING: ("pat_visit",)}, False, "draft") for d in days), ())
 
@@ -114,7 +114,7 @@ def _beats(w: World, state: State, day: int, slot: Slot = Slot.MORNING) -> list[
 
 
 def test_wat_warns_on_a_played_morning_the_day_before_a_visit() -> None:
-    w, state = world(scenes=SCENES, days=_played(17, 18, 25)), on(17, STUCK_FOUR[:2])
+    w, state = world(scenes=SCENES, days=played(17, 18, 25)), on(17, STUCK_FOUR[:2])
     assert _beats(w, state, 17) == ["pat_visit", "warn"] and _beats(w, state, 18) == ["pat_visit"]
     assert _beats(w, state, 25) == ["pat_visit"], "two weeks stuck then a moving one: he stands below the first stage"
 
@@ -122,17 +122,17 @@ def test_wat_warns_on_a_played_morning_the_day_before_a_visit() -> None:
 def test_a_visit_at_a_stage_is_played_on_its_own_afternoon_whether_or_not_the_day_is_played() -> None:
     state = on(17, STUCK_FOUR[:3])
     assert {d: s for d, s in stages(replace(state, day=27), world()).items() if s} == {18: "weighs", 25: "notice", 32: "weighs"}
-    w = world(scenes=SCENES, days=_played(17, 24, 26))
+    w = world(scenes=SCENES, days=played(17, 24, 26))
     assert _beats(w, state, 18, Slot.AFTERNOON) == ["weighs"] and _beats(w, state, 25, Slot.AFTERNOON) == ["notice"]
     assert _beats(w, state, 24) == ["pat_visit", "warn"], "tomorrow's warning, and no news of Thursday 18"
     assert _beats(w, state, 26) == ["pat_visit"], "Thursday 25 was played on the day"
-    played = world(scenes=SCENES, days=_played(17, 18, 25))
-    assert _beats(played, state, 18) == ["pat_visit"] and _beats(played, state, 18, Slot.AFTERNOON) == ["weighs"]
+    on_a_played_day = world(scenes=SCENES, days=played(17, 18, 25))
+    assert _beats(on_a_played_day, state, 18) == ["pat_visit"] and _beats(on_a_played_day, state, 18, Slot.AFTERNOON) == ["weighs"]
 
 
 def test_the_call_opens_a_visit_played_on_a_day_nobody_played_and_no_other() -> None:
     law = replace(LAW, call="call")
-    w = world(scenes=(*SCENES, Scene("call", (), (), "draft")), days=_played(17, 18, 40), assessor=law)
+    w = world(scenes=(*SCENES, Scene("call", (), (), "draft")), days=played(17, 18, 40), assessor=law)
     state = on(17, STUCK_FOUR[:3])
     assert _beats(w, state, 18, Slot.AFTERNOON) == ["weighs"], "day 18 is played: its own beats open it"
     assert _beats(w, state, 25, Slot.AFTERNOON) == ["call", "notice"]
@@ -151,7 +151,7 @@ def test_a_quiet_day_carries_no_rider_and_his_visit_on_it_is_played_that_afterno
 
 def test_wat_warns_only_of_a_visit_at_his_stage_or_higher() -> None:
     state = on(17, STUCK_FOUR[:3])
-    w = world(scenes=SCENES, days=_played(17, 24), assessor=replace(LAW, warning_from=3))
+    w = world(scenes=SCENES, days=played(17, 24), assessor=replace(LAW, warning_from=3))
     assert _beats(w, state, 17) == ["pat_visit"], "Thursday 18 only weighs"
     assert _beats(w, state, 24) == ["pat_visit", "warn"], "Thursday 25 serves the notice"
 

@@ -125,25 +125,6 @@ the window beside the day block already shows the readings chalked on the church
 again; a phone's window is too small to read the door, so the day strip says the mark in words. Both are drawn from the
 state's `chalk`, never from text, and `app/client/render/phone-counter.mjs` checks each width tells it.
 
-**A stage's day is played** (design ruling on #715, superseding #380 and #478). A day on which his visit reaches a stage is never folded into a run
-of passed days: the skip and a wait stop at it, as at the dawn Ebba reaches the back step, and its preview names it. The
-stage's scene plays on that day's afternoon, after the day's placed beats, so the player is there for the weighing, the
-notice and the seal. The scene's lines name no number or stage the data owns (how long the book is away and which nights
-are sealed show on the mortar sheet and the counter's sealed line, and what his next visit brings shows on the chalk line),
-so a retuned ladder leaves no line stale. On a day nobody played, `assessor.json`'s `call` scene comes first, his offered
-and declined cup, as on his placed Thursdays; a day already played opens on its own beats, which carry that. The weighing
-reads as the shop sees it: the cup refused, the brass scales out of his coat and every jar on the top shelf weighed and
-written down, and the county form left under the ledger, which stays the trace, ending on the line the form carries about
-what the law will ask if the mark stands still again. Nothing is stored for it: whether a day holds a stage follows from his
-ladder, and the ladder from the workings, which a skip or wait does not add to, so the stop is as certain as the visit. A visit
-that reaches no stage is still folded, and the passed-days line says Cobb read the door and did not come in. `cobb_inspector`
-is learned on meeting him, not on the weighing. Wat's warning still rides a played morning the day before.
-
-- **Rejected:** the earlier ruling that his scene rides the next played morning with the highest stage read since the played
-  day before (`Stage.has_effect`). It left the weighing, the one stage with no effect, unseen, and the player found the
-  county's form without having met the man who left it.
-- **Rejected:** a played day made for every Thursday he comes. A visit that reaches no stage earns no played day.
-
 **Cobb is introduced on day 4** (design ruling on #643). His note first shows on the plaque on day 4 on every route, his own first Thursday, long before any stage scene can ride (the first is day 18), so `cobb_introduced` is a scene placed on day 4's afternoon, once by being a placed beat. It carries only the moving reading, since no chalk has been read by day 4; there is no not-moving variant and no field for it to take a stage scene's place.
 
 - **Rejected:** introducing him on the first day a stage note or scene shows. That is a Monday, Friday or Saturday on most routes, never his Thursday.
@@ -208,6 +189,27 @@ picks none of them.
   every save would see Hob's churn whatever the player did.
 - **Not built yet:** Amos's church clock, right though unwound after three weeks stuck. Only one route sticks the mark
   three weeks running, the readings of days 76, 83 and 90 on the way to Cobb's seal ("The Assessor reads the chalk").
+
+## A stage's day is played
+
+Design ruling on #715, superseding #380 and #478. A day on which his visit reaches a stage is never folded into a run
+of passed days: the skip and a wait stop at it, as at the dawn Ebba reaches the back step, and its preview names it. The
+stage's scene plays on that day's afternoon, after the day's placed beats, so the player is there for the weighing, the
+notice and the seal. The scene's lines name no number or stage the data owns (how long the book is away and which nights
+are sealed show on the mortar sheet and the counter's sealed line, and what his next visit brings shows on the chalk line),
+so a retuned ladder leaves no line stale. On a day nobody played, `assessor.json`'s `call` scene comes first, his offered
+and declined cup, as on his placed Thursdays; a day already played opens on its own beats, which carry that. The weighing
+reads as the shop sees it: the cup refused, the brass scales out of his coat and every jar on the top shelf weighed and
+written down, and the county form left under the ledger, which stays the trace, ending on the line the form carries about
+what the law will ask if the mark stands still again. Nothing is stored for it: whether a day holds a stage follows from his
+ladder, and the ladder from the workings, which a skip or wait does not add to, so the stop is as certain as the visit. A visit
+that reaches no stage is still folded, and the passed-days line says Cobb read the door and did not come in. `cobb_inspector`
+is learned on meeting him, not on the weighing. Wat's warning still rides a played morning the day before.
+
+- **Rejected:** the earlier ruling that his scene rides the next played morning with the highest stage read since the played
+  day before (`Stage.has_effect`). It left the weighing, the one stage with no effect, unseen, and the player found the
+  county's form without having met the man who left it.
+- **Rejected:** a played day made for every Thursday he comes. A visit that reaches no stage earns no played day.
 
 ## Cobb counts the Saltcote children
 
