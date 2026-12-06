@@ -3,7 +3,7 @@
 // there is a save to draw from: the same room, with no facts.
 import { sprite, type Kind } from './art';
 import { el } from './dom';
-import { FIRST_SLOT_LABEL, hoursFigure, type Counter } from './facts';
+import { FIRST_SLOT_LABEL, hoursFigure, landingFill, type Counter } from './facts';
 import { figureEl } from './figure';
 import { makeGuide, type MakeGuide } from './make/guide';
 import { blankRow } from './make/labels';
@@ -173,16 +173,11 @@ export function introducedButton(doc: Document, counter: Counter | null, art: [K
   return mark(shelfButton(doc, art[0], art[1], id, viaIntro(intros, id, act, introduce), fill), intros, id);
 }
 
-/** The End label's `lands` fill, present only when End passes more than the next slot. */
-function landing(counter: Counter | null): { lands?: string } {
-  return counter?.endLands == null ? {} : { lands: counter.endLands };
-}
-
 /** Ends the slot: always there once there is a counter, asking first when ending lets something go; inert with `endSlot`
  * null. */
 export function endButton(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null,
   introduce: Actions['introduce']): HTMLElement {
-  const slot = { slot: counter?.slot.label ?? FIRST_SLOT_LABEL, ...landing(counter) };
+  const slot = { slot: counter?.slot.label ?? FIRST_SLOT_LABEL, ...landingFill(counter) };
   const button = introducedButton(doc, counter, ['icons', 'taper'], 'end_slot', counter === null ? null : endSlot, introduce, slot);
   button.classList.add('end');
   return button;
@@ -193,7 +188,7 @@ export function endButton(doc: Document, counter: Counter | null, endSlot: ((con
 function endDone(doc: Document, counter: Counter, endSlot: Tap, introduce: Actions['introduce']): HTMLElement {
   const step = stepAt(counter.introductions, END_DONE);
   if (step === null) return endButton(doc, counter, endSlot, introduce);
-  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', (b) => introduce(step.id, null, () => endSlot(b)), { slot: counter.slot.label, ...landing(counter) });
+  const button = shelfButton(doc, 'icons', 'taper', 'end_slot', (b) => introduce(step.id, null, () => endSlot(b)), { slot: counter.slot.label, ...landingFill(counter) });
   button.classList.add('end', 'target');
   return button;
 }

@@ -188,6 +188,11 @@ function endLandsText(state: StateView): string | null {
   return slot === 'morning' ? shortDayText(day) : `${shortDayText(day)}, ${slot}`;
 }
 
+/** The End label's `lands` fill, present only when End passes more than the next slot. */
+export function landingFill(counter: Counter | null): { lands?: string } {
+  return counter?.endLands == null ? {} : { lands: counter.endLands };
+}
+
 /** "Takes 2 h": what a commitment costs, shown on its card before the button that spends it. */
 export function takesFigure(hours: number): Figure {
   return figure(`${hours} h`, `Takes ${plural(hours, 'hour')}`, 'Takes');

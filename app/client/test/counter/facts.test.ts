@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
+import { labelOf } from '../../src/actions/vocabulary';
 import { counterFrom, dayFactsOf, dayText, hoursFigure, shortDayText, takesFigure } from '../../src/counter/facts';
 
 const base: StateView = {
@@ -57,3 +58,5 @@ assert.equal(lands('afternoon', false, {}), null, 'the next slot is not named');
 assert.equal(lands('night', true, {}), 'night', 'a later slot today names the slot');
 assert.equal(lands('morning', true, { day: 5, weekday: 'friday', day_of_month: 27, month: 3 }), 'Fri 27 Mar', 'a later day names the day');
 assert.equal(lands('afternoon', true, { day: 5, weekday: 'friday', day_of_month: 27, month: 3 }), 'Fri 27 Mar, afternoon');
+assert.deepEqual(['end_slot', 'end_slot_go'].map((id) => labelOf(id as 'end_slot', { slot: 'Night', lands: 'Thu 5 Feb' })), ['End night · to Thu 5 Feb', 'End night · to Thu 5 Feb']);
+assert.equal(labelOf('end_slot_go', { slot: 'Night' }), 'End night', 'no landing named, no words added');
