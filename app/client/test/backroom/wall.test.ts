@@ -7,7 +7,7 @@ import { figure } from '../../src/counter/figure';
 import { FakeDocument, FakeElement, asDoc, asFake, tap } from '../dom';
 
 const renew: RenewFacts = { ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner', due: 'Gives way after Friday 2 October',
-  price: [figure('6 h', 'Takes 6 hours', 'Takes'), figure('−3 years', 'Costs 3 years')], workable: true };
+  price: [figure('6 h', 'Takes 6 hours', 'Takes'), figure('−3 years', 'Costs 3 years')], workable: true, refused: null };
 const slack: RingFacts = { ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null,
   who: 'Wat Fenner', renew };
 
@@ -30,6 +30,14 @@ function wall(rings: RingFacts[]): { layer: FakeElement; taps: RenewFacts[] } {
   assert.deepEqual(taps, [], 'refused by the rules, the control is inert');
   assert.match(button.text, /−3 years/, 'and still says what it would cost');
 }
+
+// A greyed Renew says why, keyed on the server's refusal code; a code with no line shows none, and a live one never does.
+for (const [refused, line] of [['not_night', 'Rings are tied again at night.'],
+  ['not_enough_hours', 'Not enough of the night is left to tie it again.'], ['slot_closed', null]] as const) {
+  const { layer } = wall([{ ...slack, renew: { ...renew, workable: false, refused } }]);
+  assert.equal(layer.querySelector<FakeElement>('.why')?.text ?? null, line, refused);
+}
+assert.equal(wall([slack]).layer.querySelector('.why'), null, 'a live Renew has no line');
 
 {
   const { layer } = wall([{ ...slack, slack: false, state: 'tight till Michaelmas', renew: null }]);

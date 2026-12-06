@@ -1869,6 +1869,8 @@ export interface components {
             years: number;
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
             /** Sticks Mark */
             sticks_mark: boolean | null;
         };

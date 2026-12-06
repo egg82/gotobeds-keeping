@@ -6,7 +6,7 @@ import { sprite } from '../counter/art';
 import { el } from '../counter/dom';
 import { partsSay, priceEl } from '../counter/figure';
 import { actionButton, decision, region } from '../actions/vocabulary';
-import type { RenewFacts, RingFacts } from './facts';
+import { renewWhy, type RenewFacts, type RingFacts } from './facts';
 
 /** Renews a slack ring: sends `renew`, and the room redraws from the state it returns. */
 export type OnRenew = (renew: RenewFacts, control: HTMLElement) => void;
@@ -21,7 +21,8 @@ function face(doc: Document, ring: RingFacts): HTMLElement[] {
 function renewButton(doc: Document, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
   const button = actionButton(doc, 'renew', { ring: renew.ring }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, priceEl(doc, renew.price));
   button.setAttribute('aria-label', `Renew ${renew.title}: ${partsSay(renew.price)}. ${renew.due}.`);
-  return [button];
+  const why = renew.workable ? null : renewWhy(renew.refused);
+  return why === null ? [button] : [button, el(doc, 'span', 'why', why)];
 }
 
 function hung(doc: Document, ring: RingFacts, onRenew: OnRenew): HTMLElement {

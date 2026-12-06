@@ -254,4 +254,8 @@ its own live reading.
   {name}. Tie off once it holds fast." or "As it's threaded, nothing holds {name}. Tie off once it holds fast."
 - **Unthread it** is greyed while the plan's status is not "released"; the status line beside the plan already says
   why, so it has no line of its own yet.
-- **Renew** was already greyed from the listing's `refused`.
+- **Renew** was already greyed from the listing's refusal; its frame now says why, keyed on the server's `refused` code:
+  `not_night` "Rings are tied again at night." and `not_enough_hours` "Not enough of the night is left to tie it again."
+  (`slot_closed` has no line yet).
+- **Light the bundle** was already greyed unless the plan forgets; the status line beside the plan says what burns that
+  shouldn't or what the fire can't reach, so it has no line of its own.

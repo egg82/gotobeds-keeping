@@ -6091,6 +6091,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -6108,6 +6119,7 @@
           "hours",
           "years",
           "workable",
+          "refused",
           "sticks_mark"
         ],
         "title": "RenewalView",
