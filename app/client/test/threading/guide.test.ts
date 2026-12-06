@@ -9,9 +9,9 @@ import served from './fixtures/kit_keeping.json';
 
 const kit = served as ThreadingView;
 const guided = (ring: Ring, picked: string | null = null): Hand =>
-  ({ ring, picked, guided: true, holds: false, locked: false, step: currentStep(kit.guide, ring) });
+  ({ ring, picked, guided: true, holds: false, locked: false, miss: null, step: currentStep(kit.guide, ring) });
 const free = (ring: Ring, picked: string | null = null): Hand =>
-  ({ ring, picked, guided: false, holds: kit.holds.includes(readingOf(kit, ring).verdict), locked: false, step: null });
+  ({ ring, picked, guided: false, holds: kit.holds.includes(readingOf(kit, ring).verdict), locked: false, miss: null, step: null });
 const pick = (charm: string): Action => ({ kind: 'pick', charm });
 const place = (at: number): Action => ({ kind: 'place', at });
 

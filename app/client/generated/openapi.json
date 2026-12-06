@@ -7774,7 +7774,8 @@
           "visit",
           "screen"
         ],
-        "title": "ThreadingScreen"
+        "title": "ThreadingScreen",
+        "description": "A threading over the back room, or a daylight knot straight over the counter."
       },
       "ThreadingView": {
         "properties": {
@@ -7821,6 +7822,10 @@
           "done": {
             "type": "string",
             "title": "Done"
+          },
+          "everyday": {
+            "type": "boolean",
+            "title": "Everyday"
           }
         },
         "type": "object",
@@ -7832,7 +7837,8 @@
           "goal",
           "holds",
           "guide",
-          "done"
+          "done",
+          "everyday"
         ],
         "title": "ThreadingView",
         "description": "A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds\n`goal`. The `thread` command sends the charm ids in place order. It carries no answer: which verdicts hold are\nhere (so the page can grey a tie-off that would be refused), but what each would lead to stays on the server."

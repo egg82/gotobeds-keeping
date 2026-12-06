@@ -1,9 +1,23 @@
-"""An ask visit's picks as the commands that take them: a `Choose`, or for a pick that makes up an everyday bottle, a
-`Daylight` sealing its first winning bottle (`engine/counter/daylight.py`)."""
+"""An ask visit's picks as the commands that take them: a `Choose`, or for a pick that performs a daylight form, a
+`Daylight` with the form's first winning plan: an everyday bottle's layers or a knot's charms (`engine/counter/daylight.py`)."""
+
+from collections.abc import Callable
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Choose, Daylight, Refused, State, Visit, World, apply, counter
-from gotobeds_app.minigames import bottle
+from gotobeds_app.minigames import bottle, ring
+
+
+def _bottle(library: Library, case: str) -> tuple[str, ...]:
+    return tuple(bottle.winners(library.callings[case].case)[0])
+
+
+def _knot(library: Library, case: str) -> tuple[str, ...]:
+    return ring.winners(library.threadings[case])[0].charms
+
+
+WINNING: dict[str, Callable[[Library, str], tuple[str, ...]]] = {"bottle": _bottle, "knot": _knot}
+"""Each daylight form kind's first winning plan for a case."""
 
 
 def take(library: Library, visit: Visit, outcome: str) -> Choose | Daylight:
@@ -11,7 +25,7 @@ def take(library: Library, visit: Visit, outcome: str) -> Choose | Daylight:
     reply = visit.on_outcome.get(outcome)
     if reply is None or reply.daylight is None:
         return Choose(visit.id, outcome)
-    return Daylight(visit.id, bottle.winners(library.callings[reply.daylight.case].case)[0])
+    return Daylight(visit.id, WINNING[reply.daylight.kind](library, reply.daylight.case))
 
 
 def picks(state: State, library: Library, world: World) -> list[Choose | Daylight]:

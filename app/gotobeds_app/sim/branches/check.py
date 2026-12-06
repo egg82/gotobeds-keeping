@@ -23,7 +23,7 @@ from ..violation import BRANCH_REACHABLE, CHECKED_NIGHTLY, NOT_CHECKED, Violatio
 from .memories import memory_aims
 from .pool import Steer, play_judged
 from .steer import Aim
-from .asked import asked_aims
+from .asked import asked_aims, performed
 from .trust import short_aims, trust_aims
 from .terms import terms_aims
 
@@ -197,7 +197,8 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
                 held = {b for b, _ in extra[0]}
                 body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
-                steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1, (*extra[0], *body, *rest, *extra[1])))
+                steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
+                               (*extra[0], *body, *performed(world, beat), *rest, *extra[1])))
                 judges.append(_judge(world, beat, c, state))
     return tuple(play_judged(library, steers, judges, jobs, checked))
 

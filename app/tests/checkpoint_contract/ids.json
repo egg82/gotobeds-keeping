@@ -29,6 +29,7 @@
   "agnes_ache_stiff_green",
   "agnes_ache_stiff_harvest",
   "agnes_walks_home",
+  "agnes_wart",
   "allright_afternoon",
   "allright_apron",
   "allright_bryony",
@@ -225,6 +226,7 @@
   "hob_hands_festered",
   "hob_hands_festered_green",
   "hob_hands_festered_harvest",
+  "hob_knot",
   "hob_milk_sours",
   "hob_moss",
   "hob_sleep_wrong_hours",
@@ -493,6 +495,7 @@
   "wilf_hands_festered_green",
   "wilf_hands_festered_harvest",
   "wilf_hands_festered_thumb",
+  "wilf_knot",
   "wilf_stomach_bad",
   "wilf_stomach_bad_green",
   "wilf_stomach_bad_harvest",
@@ -501,7 +504,8 @@
   "wilf_stomach_chill_harvest",
   "wilf_stomach_indigestion",
   "wilf_stomach_indigestion_green",
-  "wilf_stomach_indigestion_harvest"
+  "wilf_stomach_indigestion_harvest",
+  "wilf_warts"
  ],
  "calling": [
   "amos_bell",
@@ -826,6 +830,7 @@
   "abner_tonic",
   "abner_tonic_again",
   "abner_years_again",
+  "agnes_wart_tied",
   "alms_lapse",
   "alms_release",
   "amos_bell_owed",
@@ -884,6 +889,7 @@
   "hob_dairy_made",
   "hob_forget_owed",
   "hob_moss_owed",
+  "hob_sprain_tied",
   "ivy_forget_owed",
   "ivy_hens_made",
   "ivy_ring_owed",
@@ -922,7 +928,9 @@
   "wat_told_again",
   "wat_tonic",
   "wilf_forget_owed",
+  "wilf_sprain_tied",
   "wilf_step_made",
+  "wilf_warts_tied",
   "you_asked"
  ],
  "recipe": [

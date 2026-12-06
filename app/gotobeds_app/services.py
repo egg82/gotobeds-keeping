@@ -34,7 +34,7 @@ class Services:
     """What every save is played against: calendar, content and cases, read once when the services are built."""
     tables: Mapping[str, CaseTable] = field(default_factory=lambda: tables_of(shipped().cases))
     """Each case's public table by case id: what the page may know of a case before it commits."""
-    rings: Mapping[str, RingTable] = field(default_factory=lambda: ring_tables_of(shipped().threadings))
+    rings: Mapping[str, RingTable] = field(default_factory=lambda: ring_tables_of(shipped().threadings, shipped().knots))
     """Each ring threading case's public table by case id: what the page may know of it before it ties off."""
     unthreads: Mapping[str, Unthreading] = field(default_factory=lambda: shipped().unthreadings)
     """Each releasing case by case id, as its ring first hangs."""

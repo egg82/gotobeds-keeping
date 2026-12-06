@@ -146,3 +146,40 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   assert.equal(done.length, 1);
   server.restore();
 }
+
+// A daylight knot (the table's `everyday`): over the counter by day, its way back is to the counter, no live verdict and
+// a Tie off never greyed; tying off sends `daylight` with the charms in place order as its plan, and a miss shows the
+// asker's line until the ring changes.
+{
+  const knot: Job = { tie: { kind: 'daylight', visit: 'wilf_knot' }, threading: 'kit_keeping', title: 'A knotted thread',
+    who: 'Wilf Saberton', due: '', price: ['Takes 1 hour'] };
+  const line = { id: 'wilf_knot_miss', speaker: { kind: 'villager', id: 'wilf', name: 'Wilf Saberton' }, mood: 'neutral',
+    spans: [{ text: "That's not how Ebba did them.", points_at: [], cue: null }] };
+  const { layer, stack, server } = openOn({ ...unguided, everyday: true }, knot,
+    { status: 422, body: { error: 'uncalled', line } }, { status: 200, body: { state: 'after' } });
+  assert.ok(layer.querySelector('.th.counter-day') !== null && layer.querySelector('.th.planks') === null);
+  assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.text, 'Back to the counter');
+  assert.equal(layer.querySelector('.th-read .th-reading'), null, 'an unguided knot reads no verdict');
+  for (const [charm, at] of [['tooth', 0], ['feather', 1], ['bit', 2], ['grass', 3]] as const) {
+    tap(layer, `[data-key="charm-${charm}"]`);
+    tap(layer, `[data-key="place-${at}"]`);
+  }
+  assert.equal(layer.querySelector<FakeElement>('[data-key="commit"]')?.attrs['aria-disabled'], undefined, 'a ring that frees still offers Tie off');
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  assert.equal(layer.querySelector<FakeElement>('.th-miss')?.text, "Wilf Saberton: That's not how Ebba did them.");
+  assert.equal(stack.depth, 1, 'a miss leaves the knot up for another try');
+  tap(layer, '[data-key="clear"]');
+  assert.equal(layer.querySelector('.th-miss'), null, 'the line goes once the ring changes');
+  for (const [charm, at] of [['tooth', 0], ['bit', 1], ['feather', 2], ['grass', 3]] as const) {
+    tap(layer, `[data-key="charm-${charm}"]`);
+    tap(layer, `[data-key="place-${at}"]`);
+  }
+  tap(layer, '[data-key="commit"]');
+  await settle();
+  assert.deepEqual(server.posted.map((p) => p.body), [
+    { after: 3, kind: 'daylight', payload: { visit: 'wilf_knot', plan: ['tooth', 'feather', 'bit', 'grass'] } },
+    { after: 3, kind: 'daylight', payload: { visit: 'wilf_knot', plan: ['tooth', 'bit', 'feather', 'grass'] } }]);
+  assert.equal(stack.depth, 0);
+  server.restore();
+}
