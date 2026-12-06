@@ -24,6 +24,7 @@ from gotobeds_app.engine.passing.empty import wanted_now
 from gotobeds_app.minigames.diagnosis import winners
 
 from ..deadlines import calling_needs
+from .picks import picks
 from .price import heeding_price
 from .workings import threads
 
@@ -50,14 +51,6 @@ def serve_targets(state: State, library: Library, world: World) -> list[Visit]:
     ids = [b for b in (counter(state, world), *(o.visit for o in state.ledger if not o.promised)) if b not in (None, *owed)]
     found = [v for i in dict.fromkeys(ids) if (v := _visit(world, i)) is not None and v.kind == "diagnosis"]
     return [v for v in found if v.case in library.cases]
-
-
-def picks(state: State, world: World) -> list[Choose]:
-    """A `Choose` per pick of the ask visit at the counter; empty when none is there."""
-    visit = _visit(world, counter(state, world))
-    if visit is None or visit.kind != "ask" or any(o.visit == visit.id for o in state.ledger):
-        return []
-    return [Choose(visit.id, p.outcome) for p in visit.picks]
 
 
 def term_picks(state: State, world: World) -> list[Terms]:
