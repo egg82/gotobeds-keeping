@@ -14,7 +14,7 @@ import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
 import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
-import { drawWindow } from './window';
+import { drawWindow } from './window/window';
 import { waterText } from './room/chalk';
 import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
 import { decision, iconButton, region, type ActionId, type Fill } from '../actions/vocabulary';

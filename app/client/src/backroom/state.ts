@@ -11,7 +11,7 @@ import { el, refuse } from '../counter/dom';
 import { counterFrom } from '../counter/facts';
 import { applyScale, scaleFor } from '../counter/scale';
 import { CalendarSheet } from '../counter/sheet';
-import { WindowSheet } from '../counter/window-sheet';
+import { WindowSheet } from '../counter/window/window-sheet';
 import { GrimoireSheet } from '../grimoire/sheet';
 import { JarSheet } from '../jars/sheet';
 import type { Send } from '../counter/talk/choices';
