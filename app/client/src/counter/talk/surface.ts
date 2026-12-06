@@ -1,12 +1,12 @@
 // The work surface the visitor at the counter offers, laid over the counter: a diagnosis's case, or an ask's everyday
 // bottle (`bottle/counter.ts`). Each fetches its table first; false when it could not be opened.
-import type { CounterView, Outcome } from '../api';
-import { openBottle } from '../bottle/open';
-import { counterJob } from '../bottle/counter';
-import { openCase } from '../diagnosis/open';
-import type { Plan } from '../diagnosis/reading';
-import type { StateStack } from '../shell/stack';
-import type { Counter } from './facts';
+import type { CounterView, Outcome } from '../../api';
+import { openBottle } from '../../bottle/open';
+import { counterJob } from '../../bottle/counter';
+import { openCase } from '../../diagnosis/open';
+import type { Plan } from '../../diagnosis/reading';
+import type { StateStack } from '../../shell/stack';
+import type { Counter } from '../facts';
 
 /** What a reload found pencilled on the surface: a diagnosis's marks, or a bottle's layers. */
 export interface Pencilled { plan?: Plan; list?: readonly string[] }

@@ -3,7 +3,7 @@
 // bottle while its visit is at the counter and the opening's lines while they are served.
 import type { CounterView, PlaceView, Screen, WalkView } from '../api';
 import { BackRoomState, type Links } from '../backroom/state';
-import type { Pencilled } from './surface';
+import type { Pencilled } from './talk/surface';
 import { GrimoireSheet } from '../grimoire/sheet';
 import type { PageState, StateStack } from '../shell/stack';
 import { counterFrom, type Counter } from './facts';
