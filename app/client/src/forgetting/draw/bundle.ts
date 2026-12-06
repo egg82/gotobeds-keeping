@@ -88,14 +88,14 @@ function tool(doc: Document, ui: Ui, action: { kind: 'light' | 'wet'; herb: stri
   return button;
 }
 
-/** A short black thread end hanging from the herb the household will light, drawn in code: the keeper only leaves the end. */
+/** A short black thread end hanging from the lower edge of the herb the household will light, drawn in code: the keeper only leaves the end. */
 function looseEnd(doc: Document): SVGSVGElement {
   const svg = doc.createElementNS(SVG, 'svg');
   svg.setAttribute('class', 'fg-loose');
-  svg.setAttribute('viewBox', '0 0 10 16');
+  svg.setAttribute('viewBox', '0 0 8 12');
   svg.setAttribute('aria-hidden', 'true');
   const end = doc.createElementNS(SVG, 'path');
-  end.setAttribute('d', 'M5 0 C5 5 9 6 7 11 C6 13 4 14 5 16');
+  end.setAttribute('d', 'M6 0 C6 3 2 5 3 8 C3.5 9.5 1 10.5 0.5 12');
   svg.append(end);
   return svg;
 }

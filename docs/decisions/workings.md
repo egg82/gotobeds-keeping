@@ -387,7 +387,8 @@ bog myrtle that catches only from the rosemary and passes only to the sage). The
 smoulders, never moss, so "damp moss never burns" and the Wet action hold for every case. "Never after a death" is the
 custom's own condition (someone alive and ill) and needs no `when`: neither sick person dies on any route. Like the folk
 bottle and the knot, an unguided smoke shows no live verdict and no goal line (the asker says what the room needs and each
-herb's rule says what its smoke does), its Bind is never greyed, and a miss is the asker's to answer.
+herb's rule says what its smoke does), its Bind is never greyed, and a miss is the asker's to answer. The surface's state line says "When she lights it": the "she" is fixed text because both shipped smokes are lit by a woman,
+and a smoke lit by a man adds a field for who lights it.
 
 Six bottles ship, in teaching order, each a regular in their own voice: Wilf's for his mother's step (the guided First,
 day 10), Hob's dairy step (the bent pins, taught in two guided steps, day 30), Tom's new door (the shaving that narrows
