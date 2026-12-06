@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from .. import engine
 from .day_views import DayView, day_view
 from .line_views import LineView, line_view
+from .views.days.passed import days_passed_line
 from .views.end_slot import EndSlotPreviewView, end_slot_view
 
 __all__ = ["EndSlotPreviewView", "WaitableView", "WaitablesView", "end_slot_view", "passing", "waitables_view"]
@@ -31,19 +32,21 @@ class WaitablesView(BaseModel):
     """Every feast, then every event, in the calendar's order."""
 
 
-def passing(before: engine.State, command: engine.Command, world: engine.World) -> tuple[list[DayView], list[LineView]]:
-    """The days a command passes and the shop's line on them, from the preview it takes its result from: a `wait_for`'s
-    days, or the days an `end_slot` skips and an arc's line; nothing for any other command or an end of slot with no skip."""
+def passing(before: engine.State, after: engine.State, command: engine.Command,
+            world: engine.World) -> tuple[list[DayView], list[LineView]]:
+    """The days a command passes and the shop's one line on them, from the preview it takes its result from: a
+    `wait_for`'s days, or the days an `end_slot` skips; the line is an arc's own after its last day, else the one
+    composed from what passed (`views/days/passed.py`, read off `after`). Nothing for any other command or an end of
+    slot with no skip."""
     if isinstance(command, engine.WaitFor):
-        return [day_view(d) for d in engine.preview_wait(before, world, command.target).days], []
-    if isinstance(command, engine.EndSlot):
+        days, own = list(engine.preview_wait(before, world, command.target).days), None
+    elif isinstance(command, engine.EndSlot):
         preview = engine.preview_end_slot(before, world)
+        days, own = list(preview.skipped), preview.skip_line
     else:
-        preview = None
-    if preview is None:
         return [], []
-    line = [] if preview.skip_line is None else [line_view(world.content, preview.skip_line, before)]
-    return [day_view(d) for d in preview.skipped], line
+    line = days_passed_line(after, world, days) if own is None else line_view(world.content, own, before)
+    return [day_view(d) for d in days], [] if line is None else [line]
 
 
 def waitables_view(state: engine.State, world: engine.World) -> WaitablesView:

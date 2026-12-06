@@ -1,0 +1,21 @@
+{
+  "one": "days_passed_one",
+  "many": "days_passed_many",
+  "feasts": {"only": "days_passed_feast_only", "one": "days_passed_feast_one", "two": "days_passed_feast_two", "many": "days_passed_feast_many"},
+  "events": [
+    {"event": "carter", "met": "josiah", "source": "design", "lines": {
+      "one": "days_passed_carter_one", "two": "days_passed_carter_two", "many": "days_passed_carter_many"}},
+    {"event": "chalk", "source": "design", "lines": {
+      "moved": "days_passed_chalk_moved", "moved_every": "days_passed_chalk_moved_every",
+      "still": "days_passed_chalk_still", "still_every": "days_passed_chalk_still_every",
+      "still_then_moved": "days_passed_chalk_still_then_moved", "mixed": "days_passed_chalk_mixed"}},
+    {"event": "cobb", "met": "cobb", "source": "design", "lines": {
+      "idle": "days_passed_cobb_idle", "idle_every": "days_passed_cobb_idle_every", "idle_some": "days_passed_cobb_idle_some"}}
+  ],
+  "and": ", and ",
+  "numbers": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+              "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"],
+  "tens": ["twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"],
+  "hundred": "hundred",
+  "source": "design"
+}

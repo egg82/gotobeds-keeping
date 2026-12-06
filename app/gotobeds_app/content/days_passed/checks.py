@@ -1,0 +1,49 @@
+"""The fragments the shop's line for days passed is made of (`engine/content/kinds/days_passed.py`; composed by
+`api/views/days/passed.py`):
+
+- `unknown_id` at `days_passed.<one|many>`, `days_passed.feasts.<case>`, `days_passed.events[i].lines.<case>` (no
+  such line), `days_passed.events[i].event` (no such calendar event) or `days_passed.events[i].met` (no such villager).
+- `not_shop` at a fragment's path: every fragment is said in the shop's voice.
+- `wrong_cases` at `days_passed.feasts` or `days_passed.events[i].lines`: the cases named are not exactly the ones
+  needed (`FEAST_CASES`, or the event's kind by `cases_of`), so no fact can go unsaid and no fragment go unused."""
+
+from collections.abc import Iterator
+
+from ...engine import Calendar, Content
+from ...engine.content.kinds.days_passed import FEAST_CASES, cases_of
+from ..problem import Problem
+
+
+def fragments(content: Content) -> list[tuple[str, str]]:
+    """Every fragment as (where, line id)."""
+    passed = content.days_passed
+    if passed is None:
+        return []
+    out = [("days_passed.one", passed.one), ("days_passed.many", passed.many)]
+    out += [(f"days_passed.feasts.{k}", x) for k, x in passed.feasts.items()]
+    return out + [(f"days_passed.events[{i}].lines.{k}", x) for i, e in enumerate(passed.events) for k, x in e.lines.items()]
+
+
+def check_days_passed(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    passed = content.days_passed
+    if passed is None:
+        return
+    speakers = {x.id: x.speaker for x in content.lines}
+    for where, line in fragments(content):
+        if line not in speakers:
+            yield Problem(where, "unknown_id")
+        elif speakers[line] != "shop":
+            yield Problem(where, "not_shop")
+    events = {e.id for e in calendar.events}
+    villagers = {v.id for v in content.villagers}
+    chalked_on = None if calendar.water is None else calendar.water.read_on
+    assessed_on = None if content.assessor is None else content.assessor.visits_on
+    if set(passed.feasts) != set(FEAST_CASES):
+        yield Problem("days_passed.feasts", "wrong_cases")
+    for i, e in enumerate(passed.events):
+        if e.event not in events:
+            yield Problem(f"days_passed.events[{i}].event", "unknown_id")
+        if e.met is not None and e.met not in villagers:
+            yield Problem(f"days_passed.events[{i}].met", "unknown_id")
+        if set(e.lines) != set(cases_of(e.event, chalked_on, assessed_on)):
+            yield Problem(f"days_passed.events[{i}].lines", "wrong_cases")
