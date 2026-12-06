@@ -108,7 +108,7 @@ def _aftermaths(content: Content) -> list[tuple[str, str]]:
 def _speech(content: Content) -> Iterator[Problem]:
     by_id = {x.id: x for x in content.lines}
     heard: set[str] = set()
-    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *(n.line for n in v.news))} | {n.line for v in content.villagers for n in v.news}
+    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *((v.again,) if v.again else ()), *(n.line for n in v.news))} | {n.line for v in content.villagers for n in v.news}
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]

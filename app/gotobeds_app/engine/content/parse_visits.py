@@ -102,7 +102,7 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"),
                   ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath", "heavy",
-                   "news")),
+                   "news", "again")),
     "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath", "heavy")),
     "ask": ((*_COMMON, "opening", "picks", "on_outcome"), ("due_in_days", "hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
                                                             "aftermath", "heavy")),
@@ -155,7 +155,7 @@ def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, 
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
                                       "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
-                                      "returns", "settles", "aftermath", "heavy", "news"))
+                                      "returns", "settles", "aftermath", "heavy", "news", "again"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -181,6 +181,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
         heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
         news=_news(o["news"], at(where, "news")) if "news" in o else (),
+        again=text(o["again"], at(where, "again")) if "again" in o else None,
     )
 
 
