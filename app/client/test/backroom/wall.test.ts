@@ -7,7 +7,8 @@ import { figure } from '../../src/counter/figure';
 import { FakeDocument, FakeElement, asDoc, asFake, tap } from '../dom';
 
 const renew: RenewFacts = { ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner', due: 'Gives way after Friday 2 October',
-  price: [figure('6 h', 'Takes 6 hours', 'Takes'), figure('−3 years', 'Costs 3 years')], workable: true, refused: null };
+  price: [figure('6 h', 'Takes 6 hours', 'Takes'), figure('−3 years', 'Costs 3 years')], workable: true, refused: null,
+  line: "You'll tie the same knots again, in the same places." };
 const slack: RingFacts = { ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null,
   who: 'Wat Fenner', renew };
 

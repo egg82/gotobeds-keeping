@@ -1,7 +1,7 @@
 """Cobb's ladder is reachable (docs/decisions/marsh.md, "The Assessor reads the chalk"): each stage's scene comes in a
 run of the work-hard-write-nothing schedule (`workings.py`), with the choices of a policy that names the stage taken
-ahead of it, paced to bring Cobb to that stage on one of his visits, played to past the morning that tells it (the
-visit's own when it is played, else the next played day's); and Wat's warning comes in such a run, steered into its own
+ahead of it, paced to bring Cobb to that stage on one of his visits, played to past the day that tells it (the
+visit's own: its morning when that is played, else its afternoon); and Wat's warning comes in such a run, steered into its own
 `when` too, paced to bring the stage he warns of to a visit whose day before is played, the morning it rides on. Each
 target tries those visits earliest first, plays unchecked until one brings its scene, then plays that one again with every invariant
 checked. A scene no visit brings fails, unless `assessor_held.json` holds it (`held.py`)."""
@@ -34,7 +34,7 @@ class Target:
     level: int
     """The step of the ladder Cobb must stand on at the visit."""
     visits: tuple[tuple[int, int], ...]
-    """Cobb's visits to pace toward, earliest first, each with the day a run toward it plays to: past the morning that
+    """Cobb's visits to pace toward, earliest first, each with the day a run toward it plays to: past the day that
     tells it, or past the day before for the warning."""
     ahead: tuple[Aim, ...] = ()
     """Aims taken ahead of the schedule's: the warning's own `when`, or the choices of the policy in `policies.json`
@@ -59,13 +59,13 @@ def cobb_visits(world: World) -> tuple[int, ...]:
 
 
 def targets(world: World) -> tuple[Target, ...]:
-    """A target per stage on each of Cobb's visits that a played morning tells, then Wat's warning at the stage he
+    """A target per stage on each of Cobb's visits, then Wat's warning at the stage he
     warns of on his visits whose day before is played."""
     law = world.content.assessor
     if law is None:
         return ()
     played = sorted(d.day for d in world.content.days.played)
-    told = tuple((v, t + 1) for v in cobb_visits(world) if (t := next((d for d in played if d >= v), None)) is not None)
+    told = tuple((v, v + 1) for v in cobb_visits(world))
     chosen = {p.stage: p.chooses for p in load_policies() if p.stage is not None}
     out = [Target(s.scene, s.id, s.level, told, chosen.get(s.id, ())) for s in law.stages]
     if law.warning is not None:

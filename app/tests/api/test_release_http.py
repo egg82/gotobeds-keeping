@@ -34,6 +34,7 @@ def test_the_listing_says_the_morning_it_sleeps_through_and_who_comes_later(make
     state = save.state()
     [work] = state["release_work"]
     assert (work["visit"], work["release"], work["ring"], work["hours"], work["workable"]) == ("v_pat", "first", "r", 6, True)
+    assert (work["one_tap"], work["line"]) == (False, None), "a releasing with a choice in it says nothing under the ring"
     assert work["sleeps"]["day"] == state["day"] + 1
     assert [p["id"] for p in work["later"]] == ["reg"]
     assert [e["releases"] for e in state["ledger"]] == ["first"]

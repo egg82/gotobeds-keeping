@@ -40,8 +40,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and
   `not_went_day` at `endings.endings[i].figures[j].day` for an Everyone else ending whose figure does not move on that date.
   The Assessor, in `check_content` after placement: `unknown_id` at `assessor.visits_on` for no calendar event,
-  at `assessor.stages[i].scene` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
-  `assessor.signs[i].line` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
+  at `assessor.stages[i].scene`, `assessor.call` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
+  `assessor.signs[i].line` or `assessor.signs[i].instead_of` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).
   Ebba's figure, after the Assessor: its `at_step` counts as placed (`unknown_id` there for no scene); `unknown_id` at
   `figure.passing` for no line.

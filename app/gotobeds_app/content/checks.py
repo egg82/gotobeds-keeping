@@ -214,14 +214,12 @@ def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
     if not any(e.id == law.visits_on for e in calendar.events):
         yield Problem("assessor.visits_on", "unknown_id")
     scenes, stages, lines = {s.id for s in content.scenes}, {s.id for s in law.stages}, {x.id for x in content.lines}
-    yield from (Problem(f"assessor.stages[{i}].scene", "unknown_id") for i, s in enumerate(law.stages) if s.scene not in scenes)
-    if law.warning is not None and law.warning not in scenes:
-        yield Problem("assessor.warning", "unknown_id")
+    named = [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(law.stages)]
+    yield from (Problem(where, "unknown_id") for where, scene in [*named, ("assessor.warning", law.warning), ("assessor.call", law.call)]
+                if scene is not None and scene not in scenes)
     for i, sign in enumerate(law.signs):
-        if sign.start not in stages:
-            yield Problem(f"assessor.signs[{i}].from", "unknown_id")
-        if sign.line not in lines:
-            yield Problem(f"assessor.signs[{i}].line", "unknown_id")
+        refs = (("from", sign.start, stages), ("line", sign.line, lines), ("instead_of", sign.instead_of, lines))
+        yield from (Problem(f"assessor.signs[{i}].{k}", "unknown_id") for k, v, known in refs if v is not None and v not in known)
 
 
 def _figure(content: Content) -> Iterator[Problem]:

@@ -39,6 +39,7 @@ const places = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => 
   assert.equal(places(layer).filter((e) => e.attrs['aria-disabled'] !== 'true').length, 0, 'and none of the charms acts');
   assert.ok(layer.all().some((e) => e.classList.contains('face')), 'the kept face is inside the ring');
   assert.match(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /−3 years/, 'the price card is in view');
+  assert.equal(layer.querySelector<FakeElement>('.ring-line')?.text, "You'll tie the same knots again, in the same places.", 'the shop says why nothing is asked');
   assert.deepEqual(layer.all().map((e) => e.dataset['action']).filter((a) => a !== undefined), ['not_yet', 'tie_again']);
   assert.equal(sent.length, 0, 'opening the screen pays nothing');
   tap(layer, '[data-action="tie_again"]');
@@ -62,6 +63,8 @@ const places = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => 
   assert.deepEqual(layer.all().filter((e) => e.classList.contains('taken')).map((e) => e.text), table.takes_off.map((_, i) => `off ${i + 1}`),
     'each marked charm\'s caption is the taken one, which the sheet colours');
   assert.match(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /You'll sleep through tomorrow morning/);
+  assert.equal(layer.querySelector<FakeElement>('.ring-line')?.text, "There's only the one way to take this cord down.");
+  assert.equal(open({ ...screen, line: null }).layer.querySelector('.ring-line'), null, 'a screen with no line draws none');
   tap(layer, '[data-action="not_yet"]');
   assert.equal(sent.length, 0, 'Not yet pays nothing');
   assert.equal(stack.depth, 0, 'and closes the screen');

@@ -207,7 +207,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         scene = next(s for s in content.scenes if s.id == beat)
         fills = _returned_fills(state, world)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
-                           lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast), *scene.lines)],
+                           lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast), *engine.scene_lines(state, world, scene.lines))],
                            case=None, guided=None, trade=None,
                            picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
                            give_way=None, remedy_from=[],
