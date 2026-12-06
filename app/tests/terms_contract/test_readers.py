@@ -57,5 +57,5 @@ def test_a_later_jobs_reader_must_name_the_job() -> None:
 
 def test_a_patrons_last_job_is_left_to_the_endings() -> None:
     d = data()
-    unplace(d, *LETTICE, "jory_knocks")
+    unplace(d, *LETTICE, "jory_knocks", "lettice_smoke")
     assert problems(d) == []

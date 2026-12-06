@@ -1,0 +1,95 @@
+{
+ "id": "bells_sickroom",
+ "everyday": true,
+ "herbs": [
+  {
+   "id": "sage",
+   "short": "Sage",
+   "memory": null,
+   "effect": "sweetens the air",
+   "kind": "reed",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "Dry sage. It burns, and passes fire to every herb tied to it. Folk say its smoke sweetens the air.",
+   "x": 16.0,
+   "y": 4.0
+  },
+  {
+   "id": "myrtle",
+   "short": "Myrtle",
+   "memory": null,
+   "effect": "drives off the flies",
+   "kind": "myrtle",
+   "catches_from": "rosemary",
+   "passes_to": "sage",
+   "rule": "Bog myrtle. It burns one way: it catches only from the rosemary, and passes fire only to the sage. Folk say its smoke drives off the flies.",
+   "x": 50.0,
+   "y": 4.0
+  },
+  {
+   "id": "rosemary",
+   "short": "Rosemary",
+   "memory": null,
+   "effect": "clears a thick head",
+   "kind": "reed",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "Dry rosemary. It burns, and passes fire to every herb tied to it. Folk say its smoke clears a thick head.",
+   "x": 84.0,
+   "y": 4.0
+  },
+  {
+   "id": "rue",
+   "short": "Green rue",
+   "memory": null,
+   "effect": "sets off a cough",
+   "kind": "reed",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "Green rue, cut this morning. It catches and smoulders, and passes fire to every herb tied to it. Its thick smoke sets off a cough.",
+   "x": 50.0,
+   "y": 16.0
+  }
+ ],
+ "height": 20.0,
+ "ties": [
+  {
+   "id": "sage_myrtle",
+   "herbs": [
+    "sage",
+    "myrtle"
+   ]
+  },
+  {
+   "id": "myrtle_rosemary",
+   "herbs": [
+    "myrtle",
+    "rosemary"
+   ]
+  },
+  {
+   "id": "rosemary_rue",
+   "herbs": [
+    "rosemary",
+    "rue"
+   ]
+  },
+  {
+   "id": "sage_rue",
+   "herbs": [
+    "sage",
+    "rue"
+   ]
+  }
+ ],
+ "burn": [
+  "sage",
+  "myrtle"
+ ],
+ "spare": [
+  "rue"
+ ],
+ "wish": null,
+ "guide": [],
+ "done": ""
+}

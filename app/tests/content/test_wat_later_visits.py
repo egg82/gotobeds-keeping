@@ -22,7 +22,7 @@ from gotobeds_app.minigames.ring import unthread
 from tests.content.customers.story_world import story_world
 
 LIB = shipped()
-WORLD = story_world(LIB)
+WORLD = story_world(LIB, apart=("lettice_smoke",))  # first in day 246's afternoon, ahead of Wat's second offer
 DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
 VISITS = {v.id: v for v in LIB.content.visits}
 

@@ -1,0 +1,111 @@
+{
+ "id": "wilf_sickroom",
+ "everyday": true,
+ "herbs": [
+  {
+   "id": "sage",
+   "short": "Sage",
+   "memory": null,
+   "effect": "sweetens the air",
+   "kind": "reed",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "Dry sage. It burns, and passes fire to every herb tied to it. Folk say its smoke sweetens the air.",
+   "x": 50.0,
+   "y": 4.0
+  },
+  {
+   "id": "rosemary",
+   "short": "Rosemary",
+   "memory": null,
+   "effect": "clears a thick head",
+   "kind": "reed",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "Dry rosemary. It burns, and passes fire to every herb tied to it. Folk say its smoke clears a thick head.",
+   "x": 16.0,
+   "y": 16.0
+  },
+  {
+   "id": "rue",
+   "short": "Green rue",
+   "memory": null,
+   "effect": "sets off a cough",
+   "kind": "reed",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "Green rue, cut this morning. It catches and smoulders, and passes fire to every herb tied to it. Its thick smoke sets off a cough.",
+   "x": 84.0,
+   "y": 16.0
+  }
+ ],
+ "height": 20.0,
+ "ties": [
+  {
+   "id": "sage_rosemary",
+   "herbs": [
+    "sage",
+    "rosemary"
+   ]
+  },
+  {
+   "id": "sage_rue",
+   "herbs": [
+    "sage",
+    "rue"
+   ]
+  },
+  {
+   "id": "rosemary_rue",
+   "herbs": [
+    "rosemary",
+    "rue"
+   ]
+  }
+ ],
+ "burn": [
+  "sage",
+  "rosemary"
+ ],
+ "spare": [
+  "rue"
+ ],
+ "wish": null,
+ "guide": [
+  {
+   "act": "light",
+   "herb": "sage",
+   "tie": null,
+   "lights": [
+    {
+     "kind": "herb",
+     "id": "sage"
+    }
+   ],
+   "do": "Light the sage.",
+   "why": "Fire starts where you light it, and his mother wants the air sweet."
+  },
+  {
+   "act": "wet",
+   "herb": "rue",
+   "tie": null,
+   "lights": [
+    {
+     "kind": "herb",
+     "id": "rue"
+    }
+   ],
+   "do": "Wet the rue.",
+   "why": "The rue is tied to the sage and to the rosemary, so cutting one thread still lets fire reach it. A wet herb won't catch."
+  },
+  {
+   "act": "commit",
+   "herb": null,
+   "tie": null,
+   "lights": [],
+   "do": "Bind the bundle.",
+   "why": "When his mother lights it, the sage and the rosemary will burn, and the wet rue won't catch."
+  }
+ ],
+ "done": "The bundle is bound. Your first smoking is ready to go home."
+}
