@@ -23,6 +23,8 @@ export interface RenewFacts {
   workable: boolean;
   /** Why `renew` would be refused now, the server's code; null while workable. */
   refused: string | null;
+  /** The shop's line under the ring on its screen, from the API. */
+  line: string;
 }
 
 export interface RingFacts {
@@ -94,6 +96,7 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
       yearsAfterParts(costs), lastYearsText(costs)]),
     workable: renewal.workable,
     refused: renewal.refused,
+    line: renewal.line,
   };
 }
 
@@ -160,6 +163,8 @@ export interface ReleaseFacts extends ReleaseJob {
   workable: boolean;
   /** It has one winning charm set and no guided First, so its slip unthreads it in one tap, with no surface. */
   oneTap: boolean;
+  /** The shop's line under the ring on a one-tap releasing's screen, from the API; null when the releasing has a choice. */
+  line: string | null;
 }
 
 /** The night's slip for a releasing: its price is the morning it sleeps through, said in those words (the owner's
@@ -178,6 +183,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     later: laterText(work.later.map((p) => p.name)),
     workable: work.workable,
     oneTap: work.one_tap,
+    line: work.line,
   };
 }
 

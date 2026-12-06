@@ -218,12 +218,18 @@ jobs:
 
   # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering/simulator.md,
   # "Simulator"): every steered branch and name, and the route floor. Two jobs, since the two together would not fit the
-  # pull-request budget; the branch runs are independent, so sim-sweep plays them across the runner's cores.
+  # pull-request budget; the branch runs are independent, so sim-sweep plays them across the runner's cores. Its two
+  # legs play every run, and each checks the invariants of its own half of them (`--shard`); the job fails, or is
+  # cancelled, unless both legs pass, so ci-ok still waits on the one name.
   sim-sweep:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/2", "2/2"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -235,7 +241,7 @@ jobs:
       - working-directory: app
         run: |
           echo "nproc=$(nproc)"
-          time python -m gotobeds_app.sim --seeds 0 --jobs "$(nproc)"
+          time python -m gotobeds_app.sim --seeds 0 --jobs "$(nproc)" --shard ${{ matrix.shard }}
 
   sim-floor:
     needs: changes

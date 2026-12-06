@@ -16,9 +16,9 @@ export const ROUTES = {
   '/api/achievements': { jars: [] },
   '/api/saves/1/cases/': load('diagnosis/fixtures/case_bryony'),
   '/api/threadings/': load('threading/fixtures/kit_keeping'),
-  '/api/callings/': load('bottle/fixtures/first'),
-  '/api/forgettings/': load('forgetting/fixtures/first'),
-  '/api/saves/1/unthreadings/': load('unthreading/fixtures/first'),
+  '/api/callings/': load('bottle/fixtures/wat_browband'),
+  '/api/forgettings/': load('forgetting/fixtures/lettice_brother'),
+  '/api/saves/1/unthreadings/': load('unthreading/fixtures/maud_nights'),
 };
 
 const read = { do: 'read' };

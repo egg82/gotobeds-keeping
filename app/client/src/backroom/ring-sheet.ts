@@ -21,6 +21,8 @@ export interface RingScreen {
    * wall hangs it. */
   cord: UnthreadingView | null;
   title: string;
+  /** The shop's line under the ring, saying why there is nothing to decide. */
+  line: string | null;
   /** What the card says besides the price: whose it is, when it falls due, who comes back. */
   notes: string[];
   price: Part[];
@@ -30,13 +32,13 @@ export interface RingScreen {
 
 /** A slack ring's renewal: the ring, its last day and what renewing it costs. */
 export function renewScreen(room: BackRoom, renew: RenewFacts, cord: UnthreadingView | null): RingScreen {
-  return { cord, ring: room.rings.find((r) => r.ring === renew.ring) ?? null, title: renew.title,
+  return { cord, ring: room.rings.find((r) => r.ring === renew.ring) ?? null, title: renew.title, line: renew.line,
     notes: [`Asked by ${renew.who}`, renew.due], price: renew.price, action: 'tie_again' };
 }
 
 /** A one-tap releasing: the ring it releases from, who it is for, and the morning it costs. */
 export function releaseScreen(room: BackRoom, work: ReleaseFacts, cord: UnthreadingView | null): RingScreen {
-  return { cord, ring: room.rings.find((r) => r.ring === work.ring) ?? null, title: work.title,
+  return { cord, ring: room.rings.find((r) => r.ring === work.ring) ?? null, title: work.title, line: work.line,
     notes: [[work.who, work.due].filter((s) => s !== '').join(' · '), work.later].filter((s) => s !== ''), price: work.price,
     action: 'unthread_sheet' };
 }
@@ -64,7 +66,7 @@ export class RingSheet implements PageState {
   enter(layer: HTMLElement): void {
     const doc = layer.ownerDocument;
     this.doc = doc;
-    const { ring, title, notes, price, action } = this.screen;
+    const { ring, title, line, notes, price, action } = this.screen;
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const keep = actionButton(doc, 'not_yet', {}, 'obj', () => this.stack.pop());
@@ -72,7 +74,8 @@ export class RingSheet implements PageState {
     const card = el(doc, 'div', 'ring-card', ...notes.map((n) => el(doc, 'span', 'k', n)), priceEl(doc, price));
     card.setAttribute('aria-label', 'What it costs');
     layer.append(sheetOf(el(doc, 'div', 'sheet ring-sheet', el(doc, 'b', 'sheet-title', title),
-      ...(this.screen.cord !== null ? [cordOf(doc, this.screen.cord, ring)] : ring === null ? [] : [drawRing(doc, { ...ring, renew: null })]), card, el(doc, 'div', 'wait-foot', keep, go))));
+      ...(this.screen.cord !== null ? [cordOf(doc, this.screen.cord, ring)] : ring === null ? [] : [drawRing(doc, { ...ring, renew: null })]),
+      ...(line === null ? [] : [el(doc, 'p', 'ring-line', line)]), card, el(doc, 'div', 'wait-foot', keep, go))));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     keep.focus();

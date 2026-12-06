@@ -148,9 +148,8 @@ print beside the other policies'. The pull request's sweep plays it steered up C
 an owed working waits for a later week while its due day allows, so the readings stick as late as they can and still
 bring Cobb to a stage on one of his visits. Each stage is aimed at each of his visits in turn, played past the morning
 that tells it, and Wat's warning at his visits whose day before is played, with the warning's own `when` steered too.
-Every stage scene and the warning must come in one of those runs. The weighing comes (Thursday 18, told on day 22) and
-the notice comes (Thursday 32, told on day 37). The warning comes in the run paced toward Thursday 67: Cobb serves the
-notice on Thursday 60, Wat warns on day 59, and the notice is told on day 66. The player who says yes to everything
+Every stage scene and the warning must come in one of those runs. Each stage is told on its own Thursday afternoon: the
+weighing on Thursday 18, the notice on Thursday 32. The warning comes in the run paced toward Thursday 67. The player who says yes to everything
 meets the weighing on every one of 100 seeds and the notice on none.
 
 The seal needs three readings stuck running, and one route in the year makes them: the cottage keeping (day 71),

@@ -1,0 +1,115 @@
+{
+ "id": "lettice_brother",
+ "everyday": false,
+ "herbs": [
+  {
+   "id": "wed",
+   "short": "Wedding",
+   "memory": "her wedding day",
+   "effect": null,
+   "icon": null,
+   "kind": "moss",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "Damp moss. It never burns, so fire stops at it.",
+   "x": 16.0,
+   "y": 16.0
+  },
+  {
+   "id": "door",
+   "short": "Door",
+   "memory": "barring the door against him",
+   "effect": null,
+   "icon": null,
+   "kind": "reed",
+   "catches_from": null,
+   "passes_to": null,
+   "rule": "Dry reed. It burns, and passes fire to every herb tied to it.",
+   "x": 50.0,
+   "y": 4.0
+  },
+  {
+   "id": "son",
+   "short": "Her boy",
+   "memory": "her boy's name",
+   "effect": null,
+   "icon": null,
+   "kind": "myrtle",
+   "catches_from": "door",
+   "passes_to": null,
+   "rule": "Bog myrtle. It burns one way: it catches only from the door, and passes fire to nothing.",
+   "x": 84.0,
+   "y": 16.0
+  }
+ ],
+ "height": 20.0,
+ "ties": [
+  {
+   "id": "door_son",
+   "herbs": [
+    "door",
+    "son"
+   ]
+  },
+  {
+   "id": "door_wed",
+   "herbs": [
+    "door",
+    "wed"
+   ]
+  }
+ ],
+ "burn": [
+  "door"
+ ],
+ "spare": [
+  "son"
+ ],
+ "wish": null,
+ "guide": [
+  {
+   "act": "light",
+   "herb": "door",
+   "tie": null,
+   "lights": [
+    {
+     "kind": "herb",
+     "id": "door"
+    }
+   ],
+   "do": "Light the door.",
+   "why": "She asked to lose the night she barred the door, and the fire starts where you light it."
+  },
+  {
+   "act": "cut",
+   "herb": null,
+   "tie": "door_son",
+   "lights": [
+    {
+     "kind": "tie",
+     "id": "door_son"
+    },
+    {
+     "kind": "herb",
+     "id": "son"
+    }
+   ],
+   "do": "Cut the tie between the door and her boy.",
+   "why": "Dry reed passes fire to every herb tied to it, and her boy is tied to the door."
+  },
+  {
+   "act": "commit",
+   "herb": null,
+   "tie": null,
+   "lights": [
+    {
+     "kind": "herb",
+     "id": "wed"
+    }
+   ],
+   "do": "Light the bundle.",
+   "why": "The wedding is damp moss and never burns, so only the door will go. Lighting it is when you pay."
+  }
+ ],
+ "done": "The bundle has burned to ash. Your first forgetting is done."
+}

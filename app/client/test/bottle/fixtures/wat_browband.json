@@ -1,0 +1,92 @@
+{
+ "id": "wat_browband",
+ "items": [
+  {
+   "id": "water",
+   "name": "Landing-stage water",
+   "kind": "call",
+   "calls": [
+    "browband"
+   ],
+   "ingredient": null,
+   "rule": "Calls up what the water at the landing stage took. Whatever it calls comes angry."
+  },
+  {
+   "id": "honey",
+   "name": "Honey",
+   "kind": "gentle",
+   "calls": [],
+   "ingredient": null,
+   "rule": "Makes the call beneath it come gentle."
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "kind": "block",
+   "calls": [],
+   "ingredient": null,
+   "rule": "Blocks the layer directly beneath it."
+  }
+ ],
+ "subjects": [
+  {
+   "id": "browband",
+   "name": "the mare's browband",
+   "living": false,
+   "fen": false
+  }
+ ],
+ "comes": [
+  "browband"
+ ],
+ "gentle": true,
+ "layers": 2,
+ "guide": [
+  {
+   "act": "add",
+   "item": "water",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "water"
+    },
+    {
+     "kind": "subject",
+     "id": "browband"
+    }
+   ],
+   "do": "Put in the landing-stage water.",
+   "why": "A step bottle takes the household's own water and catches ill luck. This bottle is for the water: landing-stage water calls up what the landing stage took. A calling back works only on something the asker loves, and the browband was his mare's. The call goes in first, at the bottom."
+  },
+  {
+   "act": "add",
+   "item": "honey",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "honey"
+    },
+    {
+     "kind": "item",
+     "id": "water"
+    }
+   ],
+   "do": "Put the honey in on top.",
+   "why": "Honey makes the call beneath it gentle, so it has to sit above the water."
+  },
+  {
+   "act": "seal",
+   "item": null,
+   "lights": [
+    {
+     "kind": "subject",
+     "id": "browband"
+    }
+   ],
+   "do": "Seal the bottle.",
+   "why": "A step bottle costs an hour and goes under a doorstep. This one is sealed for the water, and nothing is spent until now: sealing it is the calling back, and it costs the night and years off your life, as a keeping does."
+  }
+ ],
+ "done": "Sealed. The water has what it was asked for, and Wat's browband is called back. That was your first bottle for the water.",
+ "everyday": false
+}
