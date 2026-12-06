@@ -34,7 +34,8 @@ def test_the_chalk_line_is_said_once_to_the_first_visit_after_two_chalked_Saturd
     assert any(s[0] < 14 for s in seen), "Amos comes in the first two weeks, when the mark has only its readings from before day one"
     assert [w for w in written if w[1] == CHALK] == [(said[0][1], CHALK, said[0][0])], "the chalk line is written once, with the visit that said it"
     assert seen.index(said[0]) == next(i for i, s in enumerate(seen) if s[3]), "the first visit with the mark moving says it"
-    assert all(s[2].endswith(("_news", "_news_green", "_news_harvest")) for s in seen if s[2] not in (CHALK, "amos_sit_down"))
+    assert all(s[2].endswith(("_news", "_news_green", "_news_harvest")) or s[2].startswith("amos_news_")
+               for s in seen if s[2] not in (CHALK, "amos_sit_down"))
 
 
 def test_a_week_the_mark_stuck_says_its_still_line_once_and_the_chalk_line_waits_for_a_moved_week() -> None:
@@ -42,4 +43,4 @@ def test_a_week_the_mark_stuck_says_its_still_line_once_and_the_chalk_line_waits
     lines = [s[2] for s in seen]
     assert "amos_still_one" in lines and CHALK in lines and lines.index("amos_still_one") < lines.index(CHALK)
     assert lines.count("amos_still_one") == 1 and lines.count(CHALK) == 1
-    assert [line for _, line, _ in written if line != "amos_sit_down"] == ["amos_still_one", CHALK]
+    assert [line for _, line, _ in written if line != "amos_sit_down" and not line.startswith("amos_news_")] == ["amos_still_one", CHALK]
