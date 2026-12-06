@@ -13,6 +13,8 @@ hold over the vignettes actually said:
 - each `heavy` beat is owed one line from the `warm` set (stream `idle.warm`) at the first closing that is not an
   `aftermath` line: its own slot's, else the next that day, else the first closing of the next played day, else it is
   dropped (`warm.py`); two warm lines never close in a row, and an `aftermath` is filled, never replaced;
+- a closing, a vignette with a `when` on `years` (`standing/years_line.py`), outside the bags: the first whose `when` holds,
+  unsaid, after the visit of its `after` villager when it names one (written to `State.said`, `said.py`);
 - a `once` vignette is said at the first closing from its `from_day` (in its `slot`, if it names one), then never again
   (written to `State.said`, `said.py`);
 - a bag vignette with a `from_day` is out of the pool before that day, and a day that holds one back draws from streams
@@ -24,6 +26,7 @@ from ..chance import draw
 from ..content.kinds.idle import Idle, Vignette
 from ..day import Slot
 from ..endings.after import frozen
+from ..passing.beat_state import holds
 from ..passing.empty import is_empty
 from .introduce import holds_slot
 from . import warm
@@ -51,6 +54,22 @@ def _concluded(state: State, world: World, slot: Slot) -> list[str]:
     beats = slot_beats(state, world, state.day, slot)
     behind = set(beats[:state.beat] if slot is state.slot else beats)
     return [b for b, r in reversed(state.results) if b in behind and r != "none"]
+
+
+def _played(state: State, world: World) -> set[str]:
+    """The villagers whose visits were concluded in this slot."""
+    visits = world.content.visit_by_id
+    behind = slot_beats(state, world, state.day, state.slot)[:state.beat]
+    return {visits[b].villager for b in behind if b in visits}
+
+
+def _years(state: State, world: World, idle: Idle) -> Vignette | None:
+    """The first closing whose `when` holds, that has not been said, and whose villager was played in this slot."""
+    if not idle.closings:
+        return None
+    played = _played(state, world)
+    return next((v for v in idle.closings if not was_said(state, v.line) and (v.after is None or v.after in played)
+                 and holds(state, world, v.when)), None)
 
 
 def aftermath(state: State, world: World) -> str | None:
@@ -81,7 +100,7 @@ def _once(state: State, world: World, idle: Idle) -> Vignette | None:
 
 def _closing(state: State, world: World) -> Closing | None:
     """What a front-room slot that is done closes on, in this order: its beat's `aftermath` line; the warm line a heavy
-    beat is owed (`warm.py`); a `once` vignette; the season's bags. None at night,
+    beat is owed (`warm.py`); a closing on the years spent; a `once` vignette; the season's bags. None at night,
     with no idle content (an `aftermath` line still counts), or once an ending is fixed (`endings/after.py`)."""
     idle = world.content.idle
     if state.slot not in FRONT_SLOTS or frozen(state):
@@ -95,6 +114,9 @@ def _closing(state: State, world: World) -> Closing | None:
     if due:
         vignette, after = draw(state, "idle.warm", idle.warm)
         return Closing(vignette.line, vignette, warm.paid(after, world))
+    grey = _years(state, world, idle)
+    if grey is not None:
+        return Closing(grey.line, grey, note_said(state, grey.id, grey.line))
     once = _once(state, world, idle)
     if once is not None:
         return Closing(once.line, once, note_said(state, once.id, once.line))

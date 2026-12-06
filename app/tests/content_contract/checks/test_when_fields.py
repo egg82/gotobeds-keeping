@@ -9,7 +9,7 @@ from gotobeds_app.engine.content.kinds.when_data import CONDITION_KEYS, when_fro
 
 SAMPLES: dict[str, str | list[str]] = {
     "beat": "a", "trust": "a", "hold": "a", "asked": "a", "terms": "a", "ending": "a", "door": "a", "fiction": "a",
-    "way": "a", "ring": "a", "heavier": ["a", "b"], "fate": "a", "returned": "today", "slept": "today", "clue": "a", "said": "a",
+    "way": "a", "ring": "a", "heavier": ["a", "b"], "fate": "a", "returned": "today", "slept": "today", "clue": "a", "said": "a", "years": "spent",
 }
 """One value of each condition kind's key, as the data writes it."""
 

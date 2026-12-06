@@ -84,6 +84,13 @@ class Content:
         return out
 
     @cached_property
+    def years_lines(self) -> frozenset[str]:
+        """The lines a `when` on `years` gates: a villager's or a visit's news candidates and the idle closings."""
+        news = (n for v in (*self.villagers, *self.visits) for n in v.news)
+        closings = self.idle.closings if self.idle is not None else ()
+        return frozenset(x.line for x in (*news, *closings) if x.when is not None and x.when.on_years)
+
+    @cached_property
     def aftermath_by_beat(self) -> dict[str, str]:
         """Each beat's `aftermath` line, for the scenes and visits that name one (`counter/idle.py`)."""
         beats = (*self.scenes, *self.visits)

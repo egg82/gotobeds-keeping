@@ -1,11 +1,12 @@
 """The checks on a `when` that reads the save as the day goes: whether a return scene was shown today
 (`State.returned`), whether this day's morning is slept through (`State.slept`) and whether a shelf's clue has been seen
-(`State.clues`). A visit may wait on none of them, since the calendar could not show it coming."""
+(`State.clues`), and, in `years_when.py`, whether the years spent have reached a band. A visit may wait on none of them, since the calendar could not show it coming."""
 
 from collections.abc import Collection, Iterator
 
 from ...engine import CLUE_STATES, RETURNED_STATES, SLEPT_STATES, When
 from ..problem import Problem
+from .years_when import years_when
 
 
 def _states(where: str, when: When, known: tuple[str, ...], is_visit: bool) -> Iterator[Problem]:
@@ -27,6 +28,7 @@ def _returned(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
 def state_when(where: str, when: When, is_visit: bool, shelves: Collection[str]) -> Iterator[Problem]:
     """The problems of `when`'s condition on `returned`, `slept` or `clue`; nothing for any other."""
     yield from _returned(where, when, is_visit)
+    yield from years_when(where, when, is_visit)
     if when.slept is not None:
         if when.slept != "today":
             yield Problem(f"{where}.slept", "bad_value")
