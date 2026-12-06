@@ -140,6 +140,7 @@ def left_alone(world: World, beats: Iterable[str], but: str | None = None) -> tu
                  if v.second_chance_of in set(beats))
 
 
+# Reason: otherwise the diligent player can spend the slot's hours on owed work and let the ask go, so a reachable form reads as unreached.
 def _performed(world: World, beat: str) -> tuple[Aim, ...]:
     """A gated ask whose pick performs a daylight form, aimed at that pick, as `left_alone` aims a second chance: the run
     steered to bring it also takes the form when it comes, ahead of owed work that would spend the slot's hours."""
