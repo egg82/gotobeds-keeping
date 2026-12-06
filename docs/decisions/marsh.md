@@ -81,6 +81,7 @@ two walk past on the first still Saturday, and from the second nobody is there (
 "Customs"). The figures are standing frames of the kit's villager sheets, cut by `tools/assets/specs/scenery.py`.
 Amos's chalk line (a news candidate on `hold: stuck` moving) also waits on `hold: chalked` two or more, the Saturdays
 chalked since day one, because the readings before day one are not a week the player has lived through.
+His four still-week lines are news candidates on `hold: stuck` one, two, three and four, each said once a save.
 
 The spread is the keepings in place: the rings on the wall, inherited ones included. It grows with each ring hung and
 shrinks when one ends, whatever ended it. Content keys on bands, never the numbers, through a `when` on `hold`: the

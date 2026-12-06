@@ -33,7 +33,7 @@ export function doorMarks(chalk: ChalkView): string[] {
 export function drawCrowd(doc: Document, chalk: ChalkView): HTMLElement[] {
   return chalk.crowd.map((who, i) => {
     const face = who === 'waiting' ? 'up' : 'left';
-    const figure = sprite(doc, 'scenery', `crowd${i % CROWD_FIGURES}_${face}`, `crowd ${who}`, 'calc(var(--wu) * .1)');
+    const figure = sprite(doc, 'scenery', `crowd${i % CROWD_FIGURES}_${face}`, `crowd ${who}`, 'calc(var(--wu) * .05)');
     figure.style.setProperty('--i', String(i));
     return figure;
   });

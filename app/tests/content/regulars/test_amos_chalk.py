@@ -10,10 +10,10 @@ WORLD = LIB.world()
 CHALK = "amos_chalk_moved"
 
 
-def amos_news(seed: int) -> tuple[list[tuple[int, str, str, bool]], tuple[tuple[str, str], ...]]:
+def amos_news(seed: int, player: str = "diligent") -> tuple[list[tuple[int, str, str, bool]], tuple[tuple[str, str], ...]]:
     """(day, visit, news line, mark moving after two Saturdays chalked) for each Amos customer visit that comes to the counter in a diligent run, and
     what the run left in `State.said`."""
-    run = play(LIB, seed, "diligent", 40, checked=False)
+    run = play(LIB, seed, player, 40, checked=False)
     state, seen = engine.new_game(seed, WORLD), list[tuple[int, str, str, bool]]()
     for command in run.log:
         at = engine.counter(state, WORLD)
@@ -35,3 +35,11 @@ def test_the_chalk_line_is_said_once_to_the_first_visit_after_two_chalked_Saturd
     assert written == ((said[0][1], CHALK),), "only the chalk line is written, and with the visit that said it"
     assert seen.index(said[0]) == next(i for i, s in enumerate(seen) if s[3]), "the first visit with the mark moving says it"
     assert all(s[2].endswith(("_news", "_news_green", "_news_harvest")) for s in seen if s[2] != CHALK)
+
+
+def test_a_week_the_mark_stuck_says_its_still_line_once_and_the_chalk_line_waits_for_a_moved_week() -> None:
+    seen, written = amos_news(3, "obliging")
+    lines = [s[2] for s in seen]
+    assert "amos_still_one" in lines and CHALK in lines and lines.index("amos_still_one") < lines.index(CHALK)
+    assert lines.count("amos_still_one") == 1 and lines.count(CHALK) == 1
+    assert [line for _, line in written] == ["amos_still_one", CHALK]
