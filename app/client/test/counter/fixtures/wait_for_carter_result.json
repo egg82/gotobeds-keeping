@@ -642,7 +642,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "A quiet day goes by. It is Candlemas.",
+     "text": "Candlemas goes by quietly.",
      "points_at": [],
      "cue": null
     }
@@ -667,7 +667,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "A quiet day goes by. It is Candlemas.",
+       "text": "Candlemas goes by quietly.",
        "points_at": [],
        "cue": null
       }

@@ -72,7 +72,7 @@
   {"id": "week_one_quiet", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nobody knocks for a while. The fog comes back over the posts. The cold goes out of your hand a finger at a time."},
   {"id": "days_passed_one", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "a quiet day goes by"}]},
   {"id": "days_passed_many", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Several", "fills": "count"}, {"text": " quiet days go by"}]},
-  {"id": "days_passed_feast_only", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "it is "}, {"text": "Candlemas", "fills": "feast"}]},
+  {"id": "days_passed_feast_only", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Candlemas", "fills": "feast"}, {"text": " goes by quietly"}]},
   {"id": "days_passed_feast_one", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Lady Day", "fills": "feast"}, {"text": " is one of them"}]},
   {"id": "days_passed_feast_two", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Lady Day", "fills": "first"}, {"text": " and "}, {"text": "May Day", "fills": "last"}, {"text": " are among them"}]},
   {"id": "days_passed_feast_many", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "every feast from "}, {"text": "Plough Monday", "fills": "first"}, {"text": " to "}, {"text": "Lady Day", "fills": "last"}, {"text": " is among them"}]},

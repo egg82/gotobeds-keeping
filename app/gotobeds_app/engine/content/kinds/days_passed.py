@@ -26,7 +26,8 @@ COUNTED_CASES = ("one", "two", "many")
 """Once (`weekday`; a feast's `feast` too), twice (`first`, `last`: weekdays, or the two feasts' names), three times
 or more (feasts: the first's and last's names as `first`, `last`)."""
 FEAST_CASES = ("only", *COUNTED_CASES)
-"""The feasts among the days: `only` when the one day passed is a feast (`feast`), else as counted."""
+"""The feasts among the days: `only` when the one day passed is a feast (`feast`), said in place of `one`; else as
+counted."""
 CHALK_CASES = ("moved", "moved_every", "still", "still_every", "still_then_moved", "mixed")
 """One reading that moved or stood still (`weekday`), every reading so (`weekday`), the first stuck and the rest moved,
 anything else."""

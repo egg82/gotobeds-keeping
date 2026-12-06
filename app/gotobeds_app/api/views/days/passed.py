@@ -70,13 +70,16 @@ def _event(e: EventLines, passed_days: list[engine.DayFacts], state: engine.Stat
     return _counted(e.lines, days, _day)
 
 
+def _opener(passed: DaysPassed, days: list[engine.DayFacts]) -> tuple[str, dict[str, str]]:
+    """How many days went by, or the feast when it was the one day."""
+    if len(days) > 1:
+        return passed.many, {"count": passed.number(len(days))}
+    return (passed.one, {}) if days[0].feast is None else (passed.feasts["only"], {"feast": _feast(days[0])})
+
+
 def _feasts(passed: DaysPassed, days: list[engine.DayFacts]) -> list[tuple[str, dict[str, str]]]:
     feasts = [d for d in days if d.feast is not None]
-    if not feasts:
-        return []
-    if len(days) == 1:
-        return [(passed.feasts["only"], {"feast": _feast(days[0])})]
-    return [_counted(passed.feasts, feasts, _feast)]
+    return [_counted(passed.feasts, feasts, _feast)] if feasts and len(days) > 1 else []
 
 
 def _said(world: engine.World, state: engine.State, line: str, fills: dict[str, str]) -> str:
@@ -93,7 +96,7 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     passed = world.content.days_passed
     if passed is None or not days:
         return None
-    opener: tuple[str, dict[str, str]] = (passed.one, {}) if len(days) == 1 else (passed.many, {"count": passed.number(len(days))})
+    opener = _opener(passed, days)
     clauses = _feasts(passed, days)
     clauses += [c for e in passed.events if (c := _event(e, days, state, world)) is not None]
     said = [_said(world, state, line, fills) for line, fills in clauses]

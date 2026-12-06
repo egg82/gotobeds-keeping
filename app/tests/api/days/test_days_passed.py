@@ -103,7 +103,7 @@ def test_cobb_passes_by_a_moving_mark_once_met() -> None:
 
 
 def test_a_feast_among_the_days() -> None:
-    assert said(range(LADY_DAY, LADY_DAY + 1)) == opener(1) + " " + sentence(frag(PASSED.feasts["only"], feast="Lady Day"))
+    assert said(range(LADY_DAY, LADY_DAY + 1)) == sentence(frag(PASSED.feasts["only"], feast="Lady Day"))
     one = sentence(frag(PASSED.feasts["one"], feast="Lady Day"))
     assert said(range(LADY_DAY - 1, LADY_DAY + 1)) == opener(2) + " " + one  # Tuesday and Wednesday, the carter unmet
     assert has(said(range(1, LADY_DAY + 1)), frag(PASSED.feasts["two"], first="Candlemas", last="Lady Day"))
