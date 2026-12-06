@@ -23,7 +23,7 @@ seen."""
 from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 
-from ..chance import nth
+from ..chance import block
 from ..content import Content, Customers, Visit
 from ..day import Slot
 from ..passing.kept import Kept
@@ -69,16 +69,18 @@ class _Round:
     season: str
     villagers: tuple[str, ...]
     turns: dict[str, int] = field(default_factory=dict[str, int])
+    shuffles: dict[int, list[str]] = field(default_factory=dict[int, list[str]])
 
     def take(self, can: Callable[[str], bool]) -> str | None:
         """The villager who `can` come and has had the fewest turns, the earliest in that round's shuffle among them
         (round `k` is block `k` of the stream, `chance.py`, `nth`); None when no one can. A villager who could not come
         keeps their turns, so comes first once they can, and never holds the slot."""
-        n = len(self.villagers)
 
         def key(v: str) -> tuple[int, int]:
             k = self.turns.get(v, 0)
-            return k, [nth(self.seed, f"customers.{self.season}", k * n + i, self.villagers) for i in range(n)].index(v)
+            if k not in self.shuffles:
+                self.shuffles[k] = block(self.seed, f"customers.{self.season}", k, self.villagers)
+            return k, self.shuffles[k].index(v)
 
         who = min(filter(can, self.villagers), key=key, default=None)
         if who is not None:
@@ -119,7 +121,7 @@ def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
     problems = dict[str, tuple[str, ...]]()
     for v in villagers:
         own = tuple(c.visit for c in pool.of(season) if content.visit_by_id[c.visit].villager == v)
-        problems[v] = tuple(nth(seed, f"customers.{season}.{v}", k, own) for k in range(len(own)))
+        problems[v] = tuple(block(seed, f"customers.{season}.{v}", 0, own))
     return _Bag(content, _Round(seed, season, villagers), problems)
 
 
