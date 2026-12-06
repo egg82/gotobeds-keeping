@@ -1,6 +1,7 @@
 """Parsers for visits, scenes and the played days: one JSON-shaped value in, one frozen entry out."""
 
 from collections.abc import Mapping
+from dataclasses import replace
 from types import MappingProxyType
 from typing import Any
 
@@ -110,12 +111,12 @@ def _when(o: Any, where: str) -> When | None:
     return when_from_data(o["when"], at(where, "when")) if "when" in o else None
 
 
-_ON = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate", "returned")
+CONDITION_KEYS = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate", "returned", "slept", "clue")
 
 
 def _condition(data: Any, here: str) -> When:
-    w = obj(data, here, ("is",), _ON)
-    named = [k for k in _ON if k in w]
+    w = obj(data, here, ("is",), CONDITION_KEYS)
+    named = [k for k in CONDITION_KEYS if k in w]
     if len(named) != 1:
         raise Fault(here, "conflicting_fields")
     states = texts(w["is"], at(here, "is"), 1)
@@ -142,6 +143,10 @@ def _condition(data: Any, here: str) -> When:
         return When(None, states, fate=on)
     if named[0] == "returned":
         return When(None, states, returned=on)
+    if named[0] == "slept":
+        return When(None, states, slept=on)
+    if named[0] == "clue":
+        return When(None, states, clue=on)
     return When(None, states, hold=on) if named[0] == "hold" else When(None, states, asked=on)
 
 
@@ -153,8 +158,7 @@ def when_from_data(data: Any, here: str) -> When:
     if not isinstance(data, list):
         return _condition(data, here)
     first, *rest = (_condition(c, f"{here}[{i}]") for i, c in enumerate(listed(data, here, 1)))
-    return When(first.beat, first.states, first.trust, first.hold, first.asked, first.terms, tuple(rest), first.ending,
-                first.door, first.fiction, first.way, first.ring, first.heavier, first.fate, first.returned)
+    return replace(first, also=tuple(rest))
 
 
 def _leaves(data: Any, where: str) -> Mapping[str, str]:
@@ -248,13 +252,14 @@ def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:
 
 def _played(data: Any, where: str, earlier: tuple[PlayedDay, ...]) -> PlayedDay:
     o = obj(data, where, (*(s.value for s in ORDER), "source"),
-            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask"))
+            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask", "quiet"))
     day = _day(o, where, earlier)
     beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
     ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
     skip_line = text(o["skip_line"], at(where, "skip_line")) if "skip_line" in o else None
     return PlayedDay(day, beats, ends_arc, source(o, where), skip_line, _customers(o.get("customers"), at(where, "customers")),
-                     choice(o["customers_ask"], at(where, "customers_ask"), ASKS) if "customers_ask" in o else None)
+                     choice(o["customers_ask"], at(where, "customers_ask"), ASKS) if "customers_ask" in o else None,
+                     flag(o["quiet"], at(where, "quiet")) if "quiet" in o else False)
 
 
 ASKS = ("wrong",)

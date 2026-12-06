@@ -1,6 +1,6 @@
 """A beat's `when`, as a frozen value: what a visit or scene waits on, and what writes a grimoire entry."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from functools import cached_property
 
 
@@ -22,8 +22,9 @@ class When:
     more often (`endings/colour.py`, `heavier`). With `fate` set, `states` name list entries that meet that patron's
     fate in Everyone else is all right, or `"unmet"`: it holds once one named is written, or, for `"unmet"`, while none
     is (`endings/fixed.py`, `fate_holds`): which way they let go. With `returned` set, `states` name whether a return scene
-    was shown this day (`RETURNED_STATES`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate` and `returned` is set; `also` holds further conditions, all of which must hold too."""
+    was shown this day (`RETURNED_STATES`). With `slept` set, `states` name whether this day's morning is slept through
+    (`SLEPT_STATES`); with `clue` set, whether that shelf's clue has been seen (`CLUE_STATES`). Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept` and `clue` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -52,6 +53,10 @@ class When:
     """The patron whose fate `states` reads by the entries that meet it, or None."""
     returned: str | None = None
     """`"today"` when `states` name whether a return scene was shown this day (`RETURNED_STATES`), or None."""
+    slept: str | None = None
+    """`"today"` when `states` name whether this day's morning is slept through (`State.slept`; `SLEPT_STATES`), or None."""
+    clue: str | None = None
+    """The shelf whose clue `states` name as seen or not (`State.clues`; `CLUE_STATES`), or None."""
 
     @property
     def on_ending(self) -> bool:
@@ -61,6 +66,4 @@ class When:
     @cached_property
     def conditions(self) -> tuple["When", ...]:
         """This condition without `also`, then each of `also`; worked out once, since a `when` never changes."""
-        return (When(self.beat, self.states, self.trust, self.hold, self.asked, self.terms, ending=self.ending,
-                     door=self.door, fiction=self.fiction, way=self.way,
-                     ring=self.ring, heavier=self.heavier, fate=self.fate, returned=self.returned), *self.also)
+        return (replace(self, also=()), *self.also)
