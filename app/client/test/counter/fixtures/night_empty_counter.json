@@ -1,5 +1,5 @@
 {
- "save_id": 72,
+ "save_id": 12,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -274,6 +274,32 @@
  "slot_done": false,
  "closing": null,
  "offered_wait": null,
+ "end_lands": {
+  "slot": "morning",
+  "day": {
+   "day": 2,
+   "month": 2,
+   "day_of_month": 3,
+   "weekday": "tuesday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waning_gibbous",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "winter",
+   "weather": "fog"
+  },
+  "past_next": false
+ },
  "shelves": [
   {
    "id": "front",

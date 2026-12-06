@@ -454,6 +454,28 @@
   "slot_done": false,
   "closing": null,
   "offered_wait": null,
+  "end_lands": {
+   "slot": "night",
+   "day": {
+    "day": 1,
+    "month": 2,
+    "day_of_month": 2,
+    "weekday": "monday",
+    "years_ahead": 0,
+    "feast": {
+     "id": "candlemas",
+     "name": "Candlemas",
+     "hour": null
+    },
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "past_next": false
+  },
   "shelves": [
    {
     "id": "front",

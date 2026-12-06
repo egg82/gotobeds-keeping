@@ -180,6 +180,10 @@ to do. No guided step is passed this way: each is held by its beat at the counte
 
 The end-of-slot sheet comes up only when ending the slot lets something go: a visitor or scene still ahead, a want
 holding the slot, a lapse, or a ring giving way (the end-slot preview's `lets_go`). With nothing to lose "End morning" ends the slot as asked.
+When ending passes more than the next slot (the slots between are empty, or days are skipped), the bar's End names where
+it lands: "End morning · to night", "End night · to Thu 5 Feb", the day in the page's short date and the slot after it
+unless it is the morning. The server says it (the state's `end_lands`, from the same run `end_slot` commits, with
+`past_next`); the page does no date arithmetic. When it lands on the next slot the label is "End morning" as ever.
 "End morning" is the only control that passes time, whether the slot is done or ended early. "Go on" is talk only: on
 a done slot's closing line it closes the slip, passes no time and moves the focus to End, and while the step about the
 slot passing is up, End is the control it lights (design ruling on #562, superseding the stood-down End of #413: the

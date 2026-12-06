@@ -68,7 +68,7 @@ export const ACTIONS = {
   open_cords: { label: fixed('Cords'), outcome: 'opens_sheet', region: 'bar' },
   open_window: { label: fixed('Window'), outcome: 'opens_sheet', region: 'bar' },
   open_jars: { label: fixed('Jar shelf'), outcome: 'opens_sheet', region: 'bar' },
-  end_slot: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'bar', passes: true },
+  end_slot: { label: (f) => `End ${lower(f, 'slot')}${f['lands'] === undefined ? '' : ` · to ${String(f['lands'])}`}`, outcome: 'spends_time', region: 'bar', passes: true },
   menu: { label: fixed('Menu'), outcome: 'goes', region: 'bar' },
   // In the bar a door's destination is its outcome, so the bare place name says what it does, and fits a phone's bar on
   // one line. Leaving something (a working, a walk-through's end) says "Back to the …" (`back_to_room`).

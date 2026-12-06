@@ -13,6 +13,7 @@ const base: StateView = {
   introductions: { on: false, step: null, greyed: [] },
   offered_wait: null,
   slot_done: false, closing: null, shelves: [], wants: [],
+  end_lands: { slot: 'afternoon', past_next: false, day: { day: 0, month: 2, day_of_month: 2, weekday: 'monday', years_ahead: 0, village_names: ['Carter'], feast: null, moon: null, season: 'winter', weather: null, events: [], closed: [] } },
 };
 
 const counter = counterFrom(base);
@@ -49,3 +50,10 @@ assert.equal(dayText({ ...feb23, years_ahead: -1 }), 'Tuesday 23 February');
 assert.equal(shortDayText({ ...feb23, years_ahead: 1 }), 'Tue 23 Feb next year');
 assert.equal(dayFactsOf({ ...base, years_ahead: 1 }).date, '2 February next year');
 assert.equal(counterFrom(base).day.date, '2 February');
+
+const lands = (slot: 'morning' | 'afternoon' | 'night', past_next: boolean, day: Partial<StateView['end_lands']['day']>) =>
+  counterFrom({ ...base, end_lands: { slot, past_next, day: { ...base.end_lands.day, ...day } } }).endLands;
+assert.equal(lands('afternoon', false, {}), null, 'the next slot is not named');
+assert.equal(lands('night', true, {}), 'night', 'a later slot today names the slot');
+assert.equal(lands('morning', true, { day: 5, weekday: 'friday', day_of_month: 27, month: 3 }), 'Fri 27 Mar', 'a later day names the day');
+assert.equal(lands('afternoon', true, { day: 5, weekday: 'friday', day_of_month: 27, month: 3 }), 'Fri 27 Mar, afternoon');

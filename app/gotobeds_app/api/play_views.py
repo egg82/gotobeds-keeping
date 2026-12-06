@@ -17,6 +17,7 @@ from .day_views import DayView, MarkView, day_at, day_shown
 from .line_views import LineView, line_view, passing_lines
 from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
+from .views.end_slot import EndLandsView, end_lands_view
 from .views.front import ShelfView, shelves_view
 from .views.introductions import IntroductionsView, introductions_view
 from .views.wall.wants import WantView, wants_view
@@ -161,6 +162,8 @@ class StateView(BaseModel):
     offered_wait: OfferedWaitView | None
     """The wait the settled counter offers (`wait_for` with this `id`): work is open but blocked on an arrival
     (`engine/supply/blocked.py`); None with someone at the counter, nothing open or nothing blocked."""
+    end_lands: EndLandsView
+    """Where `end_slot` would land from here, whatever the slot holds."""
     shelves: list[ShelfView]
     """The front room's arranging shelves, in content order; none once an ending is fixed."""
     introductions: IntroductionsView
@@ -218,7 +221,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
                      slot_done=engine.slot_done(state, world), closing=closing_line(state, world),
-                     offered_wait=offered_wait(state, world), shelves=shelves_view(state, world.content),
+                     offered_wait=offered_wait(state, world), end_lands=end_lands_view(state, world), shelves=shelves_view(state, world.content),
                      introductions=introductions_view(state, world))
 
 
