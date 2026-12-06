@@ -3,10 +3,14 @@
   "feasts": [
     {"id": "candlemas", "name": "Candlemas", "when": {"each_year": [{"from": "02-02"}]}},
     {"id": "plough_monday", "name": "Plough Monday", "when": {"dates": ["2027-01-11", "2028-01-10"]}},
+    {"id": "shrove_tuesday", "name": "Shrove Tuesday", "when": {"dates": ["2026-02-17", "2027-02-09", "2028-02-29"]}},
     {"id": "lady_day", "name": "Lady Day", "when": {"each_year": [{"from": "03-25"}]}},
+    {"id": "easter", "name": "Easter Sunday", "when": {"dates": ["2026-04-05", "2027-03-28", "2028-04-16"]}},
     {"id": "may_day", "name": "May Day", "when": {"each_year": [{"from": "05-01"}]}},
+    {"id": "midsummer_eve", "name": "Midsummer Eve", "when": {"each_year": [{"from": "06-23"}]}},
     {"id": "lammas", "name": "Lammas", "when": {"each_year": [{"from": "08-01"}]}},
     {"id": "michaelmas", "name": "Michaelmas", "when": {"each_year": [{"from": "09-29"}]}},
+    {"id": "bonfire_night", "name": "Bonfire night", "when": {"each_year": [{"from": "11-05"}]}},
     {"id": "martinmas", "name": "Martinmas", "when": {"each_year": [{"from": "11-11"}]}},
     {"id": "christmas", "name": "Christmas", "when": {"each_year": [{"from": "12-25"}]}}
   ],
