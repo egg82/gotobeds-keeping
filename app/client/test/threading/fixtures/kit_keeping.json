@@ -42,6 +42,9 @@
   }
  ],
  "goal": "kit",
+ "holds": [
+  "fast"
+ ],
  "guide": [
   {
    "act": "place",
