@@ -106,3 +106,14 @@ def test_a_list_learned_checks_each_condition_and_holds_at_start_only_as_a_whole
 
 def test_learned_on_an_ending_names_an_ending_the_content_has() -> None:
     assert problems(gb.entry("a", [{"ending": "nowhere", "is": ["light"]}])) == [("grimoire.entries[0].learned.ending", "unknown_id")]
+
+
+def _counting(learned: dict[str, Any] | None, about: dict[str, str]) -> dict[str, Any]:
+    return {**gb.entry("a", learned), "about": about, "counts_when_learned": True}
+
+
+def test_an_entry_that_counts_when_learned_is_learned_and_on_a_way() -> None:
+    assert problems(_counting({"trust": "wilf", "is": ["close"]}, {"way": "wilf"})) == []
+    assert problems(_counting(None, {"way": "wilf"})) == [("grimoire.entries[0].counts_when_learned", "counts_without_learning")]
+    assert problems(_counting({"used": "salt"}, {"ingredient": "salt"})) == [
+        ("grimoire.entries[0].counts_when_learned", "counts_off_a_way")]

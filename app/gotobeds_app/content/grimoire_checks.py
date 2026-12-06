@@ -49,6 +49,8 @@ def _entry(content: Content, cases: _Cases, where: str, i: int, e: Entry) -> Ite
         yield Problem(f"{where}.learned", "missing_field")
     if kind == "list" and isinstance(e.learned, When):
         yield from _not_forgotten(content, cases[3], f"{where}.learned", e.learned)
+    if e.counts_when_learned and (e.learned is None or kind != "way"):
+        yield Problem(f"{where}.counts_when_learned", "counts_without_learning" if e.learned is None else "counts_off_a_way")
     if e.finishes:
         yield from _finishes(content, f"{where}.finishes", i, e)
     if isinstance(e.learned, Used):

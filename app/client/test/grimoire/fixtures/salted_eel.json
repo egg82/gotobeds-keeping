@@ -700,13 +700,6 @@
      "finishes": false
     },
     {
-     "id": "bryony_way_nine_nights",
-     "hand": "ebba",
-     "text": null,
-     "written": null,
-     "finishes": false
-    },
-    {
      "id": "bryony_way_untied",
      "hand": "mine",
      "text": null,
@@ -722,7 +715,7 @@
     }
    ],
    "written": 0,
-   "total": 6,
+   "total": 5,
    "reach": {
     "status": "open",
     "who": null,

@@ -42,7 +42,7 @@ def test_a_page_per_patron_with_ebbas_own_counted_in_neither() -> None:
     w = _world()
     assert way_patrons(w) == ("bryony", "wat", "abner", "lettice")
     start = new_game(1, w)
-    assert progress(start, w, "bryony") == (0, 6)
+    assert progress(start, w, "bryony") == (0, 5)
     assert [e.hand for e in pieces(w, "abner")] == ["ebba", "mine", "mine"] and progress(start, w, "abner") == (0, 2)
     assert [e.id for e in pieces(w, "bryony") if e.finishes] == ["bryony_way_offer"]
 
@@ -50,8 +50,8 @@ def test_a_page_per_patron_with_ebbas_own_counted_in_neither() -> None:
 def test_the_page_fills_as_she_is_served() -> None:
     w = _world()
     s = _until(apply(new_game(1, w), TONIC, w), w, "walk_to_third_post")
-    assert progress(s, w, "bryony") == (0, 6)
-    assert progress(apply(s, Next(), w), w, "bryony") == (1, 6)
+    assert progress(s, w, "bryony") == (0, 5)
+    assert progress(apply(s, Next(), w), w, "bryony") == (1, 5)
 
 
 def test_at_the_start_the_way_is_open_and_no_one_visit_decides_it() -> None:

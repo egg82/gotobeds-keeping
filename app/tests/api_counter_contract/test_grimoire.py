@@ -54,7 +54,7 @@ def test_ebbas_notes_show_a_page_per_met_patron_with_blanks_and_whether_it_can_b
     assert play.send("serve", {"visit": CASE, "condition": "gran_tired", "remedy": "tonic"}).status_code == 200
     book = play.client.get(f"/api/saves/{play.save_id}/grimoire").json()
     [way] = book["ways"]
-    assert way["patron"]["id"] == "bryony" and (way["written"], way["total"]) == (0, 6)
+    assert way["patron"]["id"] == "bryony" and (way["written"], way["total"]) == (0, 5)
     assert way["pieces"][0]["hand"] == "ebba" and way["pieces"][0]["text"]
     assert all(p["text"] is None and p["written"] is None for p in way["pieces"][1:])  # blanks: words never sent ahead
     assert way["pieces"][-1]["finishes"]
