@@ -6,7 +6,10 @@ optional content kind; without it nobody comes but the story's beats):
 ```
 customers: {"pool": [customer, ...] (at least 1), "source"}
 customer:  {"visit": visit id (a diagnosis visit that nothing else places), "seasons"?: [calendar season id, ...]
-            (at least 1; default: every season), "source"}
+            (at least 1; default: every season), "events"?: [calendar event id, ...] (at least 1; default: every day: the
+            entry comes only on days one of them falls), "when"?: a `when` of beat conditions only (the entry comes
+            only on days after the latest day those beats are placed, and while they stand so: `engine/counter/customers.py`),
+            "source"}
 ```
 
 A visit listed twice is `duplicate_id` at the repeat's `visit`. What the ids name, and that each visit is plain enough to
@@ -18,6 +21,8 @@ from typing import Any
 
 from ...fields import Fault, at, faults_as, listed, obj, text, texts
 from ..error import ContentFormatError, source
+from ..model_when import When
+from ..parse_visits import when_from_data
 
 
 @dataclass(frozen=True)
@@ -26,6 +31,10 @@ class Customer:
     seasons: tuple[str, ...] | None
     """None: they may come in every season."""
     source: str
+    events: tuple[str, ...] | None = None
+    """None: they may come on any day; else only on days one of these calendar events falls."""
+    when: When | None = None
+    """None: nothing waits on the save; else beat conditions only, each beat placed on a played day."""
 
 
 @dataclass(frozen=True)
@@ -44,9 +53,11 @@ class Customers:
 
 
 def _customer(data: Any, where: str) -> Customer:
-    o = obj(data, where, ("visit", "source"), ("seasons",))
+    o = obj(data, where, ("visit", "source"), ("seasons", "events", "when"))
     seasons = texts(o["seasons"], at(where, "seasons"), 1) if "seasons" in o else None
-    return Customer(text(o["visit"], at(where, "visit")), seasons, source(o, where))
+    events = texts(o["events"], at(where, "events"), 1) if "events" in o else None
+    when = when_from_data(o["when"], at(where, "when")) if "when" in o else None
+    return Customer(text(o["visit"], at(where, "visit")), seasons, source(o, where), events, when)
 
 
 @faults_as(ContentFormatError)
