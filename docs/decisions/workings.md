@@ -353,7 +353,10 @@ day 22), Wilf's wart thread from the lode (a second charm that frees, day 120), 
 shot, day 150: no played day falls in late June, and the almanac's July still has the hay on the washes) and Agnes's
 first wart, only once `agnes_walks_home` was seen (all of them combined, day 185). Wilf and Hob are counter regulars, so
 the day that brings one draws its morning from a pool without him; days 120 and 150 write two morning customers, not
-three. The surface is the threading's, over the counter by day for the hour, committing `daylight`.
+three. The surface is the threading's, over the counter by day for the hour, committing `daylight`. A ring
+that does not hold is the knot's miss: refused `uncalled`, and the asker says the reply's `daylight.miss` line. The
+three unguided knots carry one each; Susan's guided First can only be tied right, so, like Wilf's guided bottle, it has
+none. Like the folk bottle, an unguided knot shows no live verdict and its Tie off is never greyed.
 
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the

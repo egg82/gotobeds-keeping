@@ -4,7 +4,7 @@ tied at the counter) and `Release` (an unthreading): the only place the two meet
 from dataclasses import dataclass
 from functools import cache
 
-from ..engine import Called, Refused, Released
+from ..engine import MISS, Called, Refused, Released
 from ..minigames import ring
 from ..minigames.ring import unthread
 from .unthreadings import hanging
@@ -38,9 +38,20 @@ class RingKnot(RingKeeping):
         """The kind of the case's goal: what the knot holds."""
         return tuple(s.kind for s in self.case.subjects if s.id == self.case.goal)
 
+    @property
+    def guided(self) -> bool:
+        """A ring guide always walks to the tie-off, so any guide is a guided First."""
+        return self.case.guide is not None
+
     def seal(self, plan: tuple[str, ...], /) -> Called:
-        """The knot of `plan` (charm ids by place) tied off: its `outcome` id, or `tie`'s refusals."""
-        return Called(self.tie(plan))
+        """The knot of `plan` (charm ids by place) tied off: its `outcome` id, or `tie`'s refusals, a ring that does not
+        hold being `MISS`."""
+        try:
+            return Called(self.tie(plan))
+        except Refused as refused:
+            if refused.reason != "slack":
+                raise
+            raise Refused(MISS) from None
 
 
 @dataclass(frozen=True)

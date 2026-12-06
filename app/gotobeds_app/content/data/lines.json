@@ -2885,5 +2885,8 @@
   {"id": "you_tie_agnes_wart", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tie one knot in a length of thread and touch it to the wart on her knuckle. She watches your hands the whole time."},
   {"id": "agnes_wart_tied_line", "speaker": "agnes", "mood": "neutral", "source": "draft", "text": "I'll put it under the drip at Abel's. I'll tell Mam I did it right."},
   {"id": "agnes_wart_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Agnes carries the thread out in both hands, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]},
-  {"id": "agnes_wart_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Agnes looks at her wart again on the way out, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]}
+  {"id": "agnes_wart_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Agnes looks at her wart again on the way out, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]},
+  {"id": "wilf_warts_miss", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "That's not right. I counted. Do it again and I'll count again."},
+  {"id": "hob_knot_miss", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "That's not how my mother did it. Do it again."},
+  {"id": "agnes_wart_miss", "speaker": "agnes", "mood": "neutral", "source": "draft", "text": "That's not how Mam does it."}
 ]

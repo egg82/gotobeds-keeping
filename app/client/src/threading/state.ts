@@ -2,7 +2,7 @@
 // straight over the counter: it takes the screen alone (docs/decisions/teaching.md, "Minigames teach by trying, not by
 // text"). Charms are threaded in pencil for free and read live; only tying off goes to the server, as the `thread`
 // command (`daylight` for a knot), and what it costs is shown beside the control before it is tapped.
-import type { Screen, ThreadingView } from '../api';
+import type { LineView, Outcome, Screen, ThreadingView } from '../api';
 import type { Room } from '../actions/working';
 import type { Part } from '../counter/figure';
 import type { Hearing } from '../shell/stack';
@@ -12,6 +12,7 @@ import { uiOf, type Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
 import { currentStep, type Action, type Hand } from './guide';
 import { emptyRing, readingOf, type Ring } from './reading';
+import { refuse } from '../counter/dom';
 import { traceStep } from '../telemetry';
 
 /** What tying off sends: a commission's owed threading, or the counter visitor's knot. */
@@ -45,6 +46,8 @@ export class ThreadingState extends WorkingState {
   }
   private ring: Ring;
   private picked: string | null = null;
+  /** What the asker said to the knot that last missed: gone once the ring changes. */
+  private miss: LineView | null = null;
 
   /** `pencilled`: the cord and the charm in hand as a reload found them, each kept while it still fits this case. */
   constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: { ring: readonly (string | null)[]; picked: string | null }, walked = false) {
@@ -73,8 +76,8 @@ export class ThreadingState extends WorkingState {
     const { table } = this.work;
     const { locked } = this;
     const reading = readingOf(table, this.ring);
-    const hand: Hand = { ring: this.ring, picked: this.picked, guided: this.guided, locked,
-      holds: table.holds.includes(reading.verdict), step: this.guided && !locked ? currentStep(table.guide, this.ring) : null };
+    const hand: Hand = { ring: this.ring, picked: this.picked, guided: this.guided, locked, miss: this.miss,
+      holds: table.everyday || table.holds.includes(reading.verdict), step: this.guided && !locked ? currentStep(table.guide, this.ring) : null };
     return uiOf(table, hand, reading, (action, control) => this.act(action, control));
   }
 
@@ -107,8 +110,18 @@ export class ThreadingState extends WorkingState {
         this.picked = null;
         break;
     }
+    this.miss = null;
     traceStep(control, action.kind === 'lift' || action.kind === 'clear');
     this.draw(control.dataset['key'] ?? '');
+  }
+
+  /** A knot that misses is refused with the asker's line, shown until the ring changes; any other refusal shakes. */
+  protected refused(control: HTMLElement, outcome: Extract<Outcome, { kind: 'refused' }>): void {
+    if (outcome.line === null) return super.refused(control, outcome);
+    this.miss = outcome.line;
+    this.draw('commit');
+    const tie = this.layer?.querySelector<HTMLElement>('[data-key="commit"]');
+    if (tie) refuse(tie);
   }
 
   /** Ties off a full ring: a ring that does not hold, or a shop that cannot be reached, shakes the control and stays. */

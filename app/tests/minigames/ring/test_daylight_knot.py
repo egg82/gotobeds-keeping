@@ -1,6 +1,6 @@
 """A daylight knot is an everyday ring threading tied at the counter (`content/keeping.py`, `RingKnot`; `FORMS["knot"]`):
 the `Daylight` command ties it for the serve hour with the threading's rules, a ring that does not hold is refused for
-nothing, its goal must be a harm, it hangs no ring and records its reply's key (`content/threadings.py`, `check_knots`)."""
+nothing as the daylight forms' `MISS`, its goal must be a harm, it hangs no ring and records its reply's key (`content/threadings.py`, `check_knots`)."""
 from typing import Any
 
 import pytest
@@ -9,7 +9,7 @@ from gotobeds_app.content import Problem, threadings_from_data
 from gotobeds_app.content.daylight import check_daylight
 from gotobeds_app.content.keeping import RingKnot
 from gotobeds_app.content.threadings import check_knots, knots_of
-from gotobeds_app.engine import SERVE_HOURS, Choose, ContentFormatError, Daylight, World, apply, content_from_data, counter
+from gotobeds_app.engine import MISS, SERVE_HOURS, Choose, ContentFormatError, Daylight, Refused, World, apply, content_from_data, counter
 from gotobeds_app.minigames import ring
 from tests.back_room_contract.build import Case
 from tests.minigames.bottle.test_counter_bottle import bottle_content, here
@@ -34,7 +34,7 @@ def knot(goal_kind: str = "harm", outcome: str = "tied") -> RingKnot:
 def content() -> dict[str, Any]:
     data = bottle_content()
     reply = data["visits"][0]["on_outcome"].pop("band_called")
-    data["visits"][0]["on_outcome"]["tied"] = {**reply, "daylight": {"kind": "knot", "case": "k1"}}
+    data["visits"][0]["on_outcome"]["tied"] = {**reply, "daylight": {"kind": "knot", "case": "k1", "miss": "l"}}
     data["visits"][0]["picks"][0]["outcome"] = "tied"
     return data
 
@@ -52,9 +52,13 @@ def test_it_is_tied_at_the_counter_for_the_serve_hour_and_nothing_else() -> None
     assert after.ledger == () and after.wall == before.wall and after.workings == before.workings
 
 
-def test_a_knot_that_does_not_hold_is_refused_for_nothing() -> None:
+def test_a_knot_that_does_not_hold_is_refused_for_nothing_as_a_miss() -> None:
     w = world()
-    assert refusal(here(w), Daylight("v_wil", ("wool", "knot", "feather")), w) == "slack"
+    assert refusal(here(w), Daylight("v_wil", ("wool", "knot", "feather")), w) == MISS
+    assert not knot().guided, "with no guide, its miss needs the asker's line"
+    with pytest.raises(Refused) as missed:
+        apply(here(w), Daylight("v_wil", ("wool", "knot", "feather")), w)
+    assert missed.value.line == "l", "the refusal carries the reply's miss line for the asker to say"
     assert refusal(here(w), Daylight("v_wil", ("wool", "knot")), w) == "incomplete_plan"
     assert refusal(here(w), Choose("v_wil", "tied"), w) == "daylight_pick"
 
