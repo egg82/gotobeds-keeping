@@ -18,6 +18,7 @@ from ..endings.fixed import fate_holds
 from ..endings.pick import door_state, ending_state, fiction_state
 from ..marsh.hold import hold_band
 from ..standing.pages import way_state
+from ..standing.years_line import reading as years_reading
 from ..standing.patrons import asking, band
 from ..state import State
 from ..world import World
@@ -57,6 +58,8 @@ def _at(state: State, world: World, c: When) -> str:
         return "in" if world.calendar.within(state.day, c.calendar, *c.within) else "out"
     if c.said is not None:
         return "said" if was_said(state, c.said) else "unsaid"
+    if c.years is not None:
+        return years_reading(state, world)
     if c.slept is not None:
         return "slept" if state.day in state.slept else "awake"
     if c.clue is not None:

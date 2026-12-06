@@ -12,7 +12,7 @@ from ..minigames import forget, ring
 from .problem import Problem
 from .returns.state_when import state_when
 from .endings.checks import ending_when
-from .news.checks import said_when
+from .news.checks import news_candidates, said_when
 from .callings import BottleCalling
 from .unthreadings import Unthreading
 
@@ -208,7 +208,7 @@ def gated(content: Content) -> list[tuple[str, str, When | None, bool]]:
     which the calendar shows coming (an `unannounced` visit's, a scene's and a news candidate's are not)."""
     out = [(f"visits[{i}]", v.id, v.when, not v.unannounced) for i, v in enumerate(content.visits)]
     out += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
-    return out + [(f"visits[{i}].news[{j}]", v.id, n.when, False) for i, v in enumerate(content.visits) for j, n in enumerate(v.news)]
+    return out + [(where, beat, n.when, False) for where, beat, n in news_candidates(content)]
 
 
 def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],

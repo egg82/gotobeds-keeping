@@ -26,8 +26,9 @@ class When:
     (`SLEPT_STATES`); with `clue` set, whether that shelf's clue has been seen (`CLUE_STATES`); with `said` set, whether that once-limited line was shown (`SAID_STATES`, `State.said`).
     With `season` or `weather` set, `states` name today's calendar season or weather (`"none"` for ordinary weather), and with `calendar` set,
     whether today falls in `within` days of that feast or event's start (`CALENDAR_STATES`; the calendar's facts, never a date in the data).
+    With `years` set, `states` name bands of the years spent (`YEARS_BANDS`; `standing/years_line.py`).
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `season`, `weather` and `calendar` is set; `also` holds further conditions, all of which must hold too."""
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather` and `calendar` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -70,6 +71,13 @@ class When:
     """The feast or event whose start `states` place today against, by `within`, or None."""
     within: tuple[int, int] | None = None
     """With `calendar`: the first and last day, counted from the start of the feast or event (negative: before it)."""
+    years: str | None = None
+    """`"spent"` when `states` name bands of the years spent (`YEARS_BANDS`), or None."""
+
+    @property
+    def on_years(self) -> bool:
+        """This condition or one of its `also` reads the years spent: the line it gates is one the street says of them."""
+        return any(c.years is not None for c in self.conditions)
 
     @property
     def on_ending(self) -> bool:

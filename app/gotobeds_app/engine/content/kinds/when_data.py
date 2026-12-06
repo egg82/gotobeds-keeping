@@ -6,7 +6,7 @@ from typing import Any
 from ...fields import Fault, at, count, listed, obj, text, texts
 from ..model import When
 
-CONDITION_KEYS = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate", "returned", "slept", "clue", "said", "season", "weather", "calendar")
+CONDITION_KEYS = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate", "returned", "slept", "clue", "said", "years", "season", "weather", "calendar")
 """The kinds of condition: each names the `When` field it fills, bar `beat`, whose value is the first positional field.
 A new kind is a name here and a field on `When` after the last."""
 DEFAULT_STATES = {"said": ("said",), "calendar": ("in",)}

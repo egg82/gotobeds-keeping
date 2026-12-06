@@ -2680,5 +2680,9 @@
   {"id": "agnes_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Agnes holds it in both hands as if it might spill, and "}, {"text": "goes out into the lane", "cue": "door"}, {"text": "."}]},
   {"id": "agnes_customer_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Agnes shrugs, a nine-year-old's shrug, and "}, {"text": "goes out into the lane", "cue": "door"}, {"text": "."}]},
   {"id": "agnes_customer_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Agnes "}, {"text": "goes out", "cue": "door"}, {"text": " rubbing her shin. You read her wrong, and it will ache tonight all the same."}]},
-  {"id": "tom_lady_day_passing", "speaker": "tom", "mood": "neutral", "source": "draft", "text": "Sorry. I'm only passing. I've the key to Lettice's cottage now. The door sticks."}
+  {"id": "tom_lady_day_passing", "speaker": "tom", "mood": "neutral", "source": "draft", "text": "Sorry. I'm only passing. I've the key to Lettice's cottage now. The door sticks."},
+  {"id": "hob_early_night", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "You want an early night. I'd send you to bed myself if you were one of mine."},
+  {"id": "amos_sit_down", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Sit down a minute. I'm in no hurry, and the clock's wound."},
+  {"id": "ivy_tea_back", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ivy pushes the sleep tea back across the counter. \"You have that one,\" she says, and goes."},
+  {"id": "idle_small_girl", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A small girl in the doorway stares at you until her mother turns her round by the shoulder."}
 ]

@@ -8,7 +8,9 @@ kind. Each stream is always drawn with the same items in the same order, so ever
 exactly one off vignette and no vignette repeats before its pool has come round.
 
 A slot that played a beat naming an `aftermath` line closes on that line instead, and nothing is drawn for it: the bags
-carry on at the next closing, so the guarantees above hold over the vignettes actually said."""
+carry on at the next closing, so the guarantees above hold over the vignettes actually said. So does a closing, a
+vignette with a `when` on `years` (`standing/years_line.py`): it is outside the bags, and the slot takes the first whose
+`when` holds, unsaid, after the visit of its `after` villager when it names one."""
 
 from dataclasses import dataclass
 
@@ -16,7 +18,9 @@ from ..chance import draw
 from ..content.kinds.idle import Vignette
 from ..day import Slot
 from ..endings.after import frozen
+from ..passing.beat_state import holds
 from ..passing.empty import is_empty
+from .said import note_said, was_said
 from .introduce import holds_slot
 from .order import slot_beats
 from ..slots import spend
@@ -33,10 +37,31 @@ class Drawn:
     """The state with both draws counted."""
 
 
+def _played(state: State, world: World) -> set[str]:
+    """The villagers whose visits were concluded in this slot."""
+    visits = world.content.visit_by_id
+    behind = slot_beats(state, world, state.day, state.slot)[:state.beat]
+    return {visits[b].villager for b in behind if b in visits}
+
+
+def _closing(state: State, world: World) -> Vignette | None:
+    """The first closing of the content whose `when` holds, that has not been said, and whose villager was played in this
+    slot; the slot closes on it and nothing is drawn."""
+    idle = world.content.idle
+    if idle is None or not idle.closings:
+        return None
+    played = _played(state, world)
+    return next((v for v in idle.closings if not was_said(state, v.line) and (v.after is None or v.after in played)
+                 and holds(state, world, v.when)), None)
+
+
 def _draw(state: State, world: World) -> Drawn | None:
     idle = world.content.idle
     if idle is None or state.slot not in FRONT_SLOTS:
         return None
+    grey = _closing(state, world)
+    if grey is not None:
+        return Drawn(grey, state)
     season = world.calendar.facts(state.day).season
     off, after = draw(state, "idle.off", (True,) + (False,) * (idle.off_one_in - 1))
     vignette, after = draw(after, f"idle.{'off' if off else 'plain'}.{season}", idle.pool(off, season))
@@ -93,7 +118,9 @@ def close(state: State, world: World) -> State:
     `EndSlot` draws differently for one."""
     drawn = (_draw(state, world) if not frozen(state) and is_empty(state, world) and aftermath(state, world) is None
              else None)
-    return state if drawn is None else drawn.state
+    if drawn is None:
+        return state
+    return drawn.state if drawn.vignette.when is None else note_said(drawn.state, f"closing:{drawn.vignette.id}", drawn.vignette.line)
 
 
 def wait(state: State, world: World, hours: int) -> State:

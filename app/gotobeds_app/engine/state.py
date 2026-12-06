@@ -184,9 +184,9 @@ class State:
     screen, which uses up that slot's quiet moment. Kept while the switch is off, so turning it back on brings back only
     the steps not done."""
 
-    said: tuple[tuple[str, str], ...] = ()
-    """(where, line id) for each once-limited line that was shown, in order: `where` is what showed it (a visit id for a
-    news candidate with a `when`), and the record is what a later once-limited line and a `when` on `said` read
+    said: tuple[tuple[str, str, int], ...] = ()
+    """(where, line id, day) for each once-limited line that was shown, in order: `where` is what showed it (a visit id for a
+    news candidate with a `when`), `day` the day it was shown, and the record is what a later once-limited line and a `when` on `said` read
     (`counter/said.py`). A line that may repeat is never written. Added at format 2."""
 
     def drawn(self, stream: str) -> int:
