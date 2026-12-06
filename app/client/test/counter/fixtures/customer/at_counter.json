@@ -155,7 +155,7 @@
     "light": null
    },
    {
-    "id": "amos_cough_chesty_news",
+    "id": "amos_news_clock",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -164,7 +164,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "I swept the church on Saturday and found three hymn books nobody has opened in years.",
+      "text": "I've wound the clock and it's lost four minutes since Saturday. I've told it.",
       "points_at": [],
       "cue": null
      }
