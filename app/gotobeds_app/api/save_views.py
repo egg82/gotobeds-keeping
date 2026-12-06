@@ -11,7 +11,7 @@ from pydantic import BaseModel
 from .. import engine, logs
 from ..saves.interface import Info, NotFound, Snapshot, Stored, Unavailable
 from ..services import Services
-from .day_views import MarkView, day_view
+from .day_views import MarkView, day_at
 
 log = logging.getLogger("gotobeds.api")
 
@@ -142,7 +142,7 @@ def save_info(info: Info, summary: SaveSummary | None) -> SaveInfo:
 
 
 def summary_of(state: engine.State, world: engine.World) -> SaveSummary:
-    today = day_view(engine.day_facts(state, world, state.day))
+    today = day_at(state, world, state.day)
     return SaveSummary(day=today.day, weekday=today.weekday, day_of_month=today.day_of_month, month=today.month,
                        feast=today.feast, village_names=today.village_names)
 

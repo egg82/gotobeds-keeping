@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from ... import engine
 from ...saves.interface import NotFound
-from ..day_views import DayView, day_view
+from ..day_views import DayView, day_at
 from ..errors import ErrorBody
 from ..routing.replay import ReplayRoute
 from ..session import Account, Svc
@@ -129,7 +129,7 @@ def _remedy_name(world: engine.World, recipe: str) -> str:
 
 
 def forget_work_view(state: engine.State, world: engine.World) -> list[ForgetWorkView]:
-    return [ForgetWorkView(visit=w.visit, forgetting=w.forgetting, due=day_view(engine.day_facts(state, world, w.due)), hours=w.hours,
+    return [ForgetWorkView(visit=w.visit, forgetting=w.forgetting, due=day_at(state, world, w.due), hours=w.hours,
                            fewest=w.fewest, blanks=[_remedy_name(world, r) for r in w.blanks], workable=w.refused is None,
                            short_of_memories=w.refused == "too_few_memories", sticks_mark=engine.sticks_next(state, world, 1))
             for w in engine.forget_work(state, world)]

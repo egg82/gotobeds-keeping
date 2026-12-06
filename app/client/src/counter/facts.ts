@@ -106,12 +106,19 @@ function capitalise(word: string): string {
   return word.charAt(0).toUpperCase() + word.slice(1);
 }
 
+/** What follows a date in a later game year: " next year", else nothing. Every shown date takes its words from here, so
+ * `years_ahead` is required wherever a date is written (today's own date passes 0). */
+export function laterYear(day: Pick<DayView, 'years_ahead'>): string {
+  const n = day.years_ahead;
+  return n === 1 ? ' next year' : n > 1 ? ` in ${n} years` : '';
+}
+
 /** A day's facts from the API's fields for it, which a state and a calendar day name alike. */
-export function dayFactsOf(day: Pick<DayView, 'day' | 'weekday' | 'day_of_month' | 'month' | 'village_names' | 'feast' | 'moon' | 'season' | 'weather'>): DayFacts {
+export function dayFactsOf(day: Pick<DayView, 'day' | 'weekday' | 'day_of_month' | 'month' | 'years_ahead' | 'village_names' | 'feast' | 'moon' | 'season' | 'weather'>): DayFacts {
   return {
     number: day.day,
     weekday: capitalise(day.weekday),
-    date: `${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}`.trim(),
+    date: `${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}${laterYear(day)}`.trim(),
     villageNames: day.village_names,
     feast: day.feast?.name ?? null,
     moon: day.moon === null ? null : (MOONS[day.moon] ?? null),
@@ -124,7 +131,7 @@ export function counterFrom(state: StateView): Counter {
   return {
     saveId: state.save_id,
     commands: state.commands,
-    day: dayFactsOf(state),
+    day: dayFactsOf({ ...state, years_ahead: 0 }),
     slot: {
       id: state.slot,
       label: SLOTS[state.slot] ?? capitalise(state.slot),
@@ -153,9 +160,9 @@ export function counterFrom(state: StateView): Counter {
   };
 }
 
-/** "Saturday 14 February": a day's weekday, date and month, never a year or a count of days. */
-export function dayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month'>): string {
-  return `${capitalise(day.weekday)} ${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}`.trim();
+/** "Saturday 14 February": a day's weekday, date and month, then "next year" when it falls in a later game year. */
+export function dayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month' | 'years_ahead'>): string {
+  return `${capitalise(day.weekday)} ${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}${laterYear(day)}`.trim();
 }
 
 /** "Until Friday night": the last night a lapsed working can be done, by the calendar's own weekday. */
@@ -164,8 +171,8 @@ export function untilNightText(day: Pick<DayView, 'weekday'>): string {
 }
 
 /** "Tue 10 Mar": `dayText` short, for a line that must fit the plaque. */
-export function shortDayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month'>): string {
-  return `${capitalise(day.weekday).slice(0, 3)} ${day.day_of_month} ${(MONTHS[day.month - 1] ?? '').slice(0, 3)}`.trim();
+export function shortDayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month' | 'years_ahead'>): string {
+  return `${capitalise(day.weekday).slice(0, 3)} ${day.day_of_month} ${(MONTHS[day.month - 1] ?? '').slice(0, 3)}${laterYear(day)}`.trim();
 }
 
 /** "Takes 2 h": what a commitment costs, shown on its card before the button that spends it. */

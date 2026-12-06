@@ -7,6 +7,7 @@
   "month": 10,
   "day_of_month": 5,
   "weekday": "monday",
+  "years_ahead": 0,
   "feast": null,
   "village_names": [],
   "moon": "waning_crescent",
@@ -25,11 +26,13 @@
     "name": "Wat Fenner",
     "portrait": "wat"
    },
+   "kept": null,
    "due": {
     "day": 240,
     "month": 9,
     "day_of_month": 29,
     "weekday": "tuesday",
+    "years_ahead": 0,
     "feast": {
      "id": "michaelmas",
      "name": "Michaelmas",
@@ -56,6 +59,7 @@
     "month": 10,
     "day_of_month": 2,
     "weekday": "friday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
@@ -86,6 +90,7 @@
    "month": 10,
    "day_of_month": 3,
    "weekday": "saturday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [
     "Chalk"
@@ -107,6 +112,7 @@
    "month": 10,
    "day_of_month": 4,
    "weekday": "sunday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_crescent",

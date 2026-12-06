@@ -6,6 +6,7 @@
    "month": 3,
    "day_of_month": 8,
    "weekday": "sunday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_gibbous",
@@ -19,6 +20,7 @@
    "month": 3,
    "day_of_month": 9,
    "weekday": "monday",
+   "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_gibbous",
@@ -33,6 +35,7 @@
   "month": 3,
   "day_of_month": 10,
   "weekday": "tuesday",
+  "years_ahead": 0,
   "feast": null,
   "village_names": [
    "Carter"

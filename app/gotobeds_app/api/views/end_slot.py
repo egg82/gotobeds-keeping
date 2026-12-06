@@ -8,7 +8,7 @@ from pydantic import BaseModel
 from ... import engine
 from ..back_room_views import RingView, ring_view
 from ..counter_views import CounterRemedyView, LedgerView, PersonView, ledger_entry, person
-from ..day_views import DayView, day_view
+from ..day_views import DayView, day_at, day_shown
 from ..line_views import LineView, line_view, passing_lines
 
 
@@ -69,7 +69,7 @@ def _who(world: engine.World, beat: str) -> list[PersonView]:
 
 
 def _ahead(one: engine.Ahead, state: engine.State, world: engine.World) -> AheadView:
-    due = None if one.due is None else day_view(engine.day_facts(state, world, one.due))
+    due = None if one.due is None else day_at(state, world, one.due)
     owes = {o.visit: o.owes or "" for o in state.ledger}
     names = {r.id: r.name for r in world.content.remedies}
     return AheadView(beat=one.beat, kind=one.kind, effect=one.effect, who=_who(world, one.beat), due=due,
@@ -94,10 +94,10 @@ def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewVie
     preview = engine.preview_end_slot(state, world)
     line = None if preview.skip_line is None else line_view(world.content, preview.skip_line, state)
     return EndSlotPreviewView(ahead=[_ahead(a, state, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
-                              next_slot=preview.next_slot.value, arrives=day_view(preview.arrives),
+                              next_slot=preview.next_slot.value, arrives=day_shown(state, world, preview.arrives),
                               lapses=[_lapse(d, state, world) for d in preview.lapses if d.kind == "commission"],
                               gives_way=[_giving(d, state, world) for d in preview.lapses if d.kind == "ring"],
-                              skipped=[day_view(d) for d in preview.skipped], skip_line=line,
+                              skipped=[day_shown(state, world, d) for d in preview.skipped], skip_line=line,
                               passing=passing_lines(world.content, preview.passing, state),
                               wants=_wants(state, world, preview.wants),
                               lets_go=bool(preview.ahead or preview.wants or preview.lapses))

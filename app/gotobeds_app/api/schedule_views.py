@@ -8,7 +8,7 @@ from pydantic import BaseModel
 
 from .. import engine
 from .counter_views import IngredientView, PersonView, person
-from .day_views import DayView, day_view
+from .day_views import DayView, day_shown
 from .line_views import LineView, line_view
 
 
@@ -93,8 +93,11 @@ def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
     def facts(day: int) -> engine.DayFacts:
         shown = engine.day_facts(state, world, day)
         return shown if walk is None or day < walk else replace(shown, events=(), feast=None)
-    certain = [SupplyDayView(day=day_view(facts(d.day)), arrivals=[_arrival(world, state, a) for a in d.arrivals],
+
+    def shown(day: int) -> DayView:
+        return day_shown(state, world, facts(day))
+    certain = [SupplyDayView(day=shown(d.day), arrivals=[_arrival(world, state, a) for a in d.arrivals],
                              expected=[person(content, v) for v in d.expected], walk=d.walk) for d in plan.certain]
-    rumoured = [RumourDayView(day=day_view(facts(d.day)), rumours=[_rumour(content, state, r) for r in d.rumours],
+    rumoured = [RumourDayView(day=shown(d.day), rumours=[_rumour(content, state, r) for r in d.rumours],
                               expected=[person(content, v) for v in d.expected]) for d in plan.rumoured]
     return ScheduleView(certain=certain, rumoured=rumoured)

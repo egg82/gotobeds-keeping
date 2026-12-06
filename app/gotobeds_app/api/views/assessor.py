@@ -4,7 +4,7 @@ the next will do, and what that means for the recipe book and the back room, so 
 from pydantic import BaseModel
 
 from ... import engine
-from ..day_views import DayView, day_view
+from ..day_views import DayView, day_at
 from ..line_views import LineView, line_view
 
 
@@ -97,7 +97,7 @@ class AssessorView(BaseModel):
 
 
 def _day(state: engine.State, world: engine.World, day: int) -> DayView:
-    return day_view(engine.day_facts(state, world, day))
+    return day_at(state, world, day)
 
 
 def _scene_lines(state: engine.State, world: engine.World, scene_id: str) -> list[LineView]:
