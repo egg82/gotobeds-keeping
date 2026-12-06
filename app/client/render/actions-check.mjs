@@ -17,7 +17,7 @@ export function collect() {
     control: b.dataset.control ?? null,
     region: b.closest('[data-region]')?.dataset.region ?? null,
     decision: decisions.indexOf(b.closest('[data-decision]')),
-    text: b.textContent.trim().replace(/\s+/g, ' '),
+    text: b.textContent.trim().replace(/[ \t\r\n]+/g, ' '), // a non-breaking space stays one
     greyed: b.dataset.greyed !== undefined,
     name: b.getAttribute('aria-label'),
     live: b.getAttribute('aria-disabled') !== 'true' && !b.disabled,
@@ -47,7 +47,9 @@ export function violations(drawn, actions, labelOf) {
     if (def === undefined) { out.push(`${c.action}: not in the vocabulary`); continue; }
     if (c.region !== def.region) out.push(`${c.action}: drawn in ${c.region}, belongs in ${def.region}`);
     const label = labelOf(c.action, c.fill);
-    if (!c.text.startsWith(label)) out.push(`${c.action}: says "${c.text}", the vocabulary says "${label}"`);
+    const plain = (t) => t.replaceAll('\u00a0', ' ');
+    if (!plain(c.text).startsWith(plain(label))) out.push(`${c.action}: says "${c.text}", the vocabulary says "${label}"`);
+    if (/\d [A-Za-z]/.test(plain(String(c.fill.lands ?? ''))) && !/\d\u00a0[A-Za-z]/.test(c.text)) out.push(`${c.action}: "${c.text}" splits the landing's day number from its month`);
   }
   const ids = drawn.filter((c) => c.action !== null && actions[c.action] !== undefined);
   for (const c of ids.filter((x) => x.greyed)) {
