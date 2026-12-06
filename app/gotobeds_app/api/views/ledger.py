@@ -1,0 +1,83 @@
+"""The ledger on the wall as the play routes show it: each open commission, built from the engine's values and the
+world's content."""
+
+from typing import Literal
+
+from pydantic import BaseModel
+
+from ... import engine
+from ..counter_views import accepted
+from ..day_views import DayView, day_view
+from .items import CounterRemedyView, PersonView, person
+from .terms import TermView, offered_terms, taken_term
+
+
+class CallBackView(BaseModel):
+    """The front-room slot a villager calls back in."""
+
+    day: DayView
+    slot: Literal["morning", "afternoon"]
+
+
+class LedgerView(BaseModel):
+    """An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None
+    is listed once an ending is fixed."""
+
+    visit: str
+    villager: PersonView
+    due: DayView
+    """The last day it may be served or handed over, with that day's date fields."""
+    owes: CounterRemedyView | None
+    """The remedy promised at its diagnosis, still to be handed over; None otherwise."""
+    works: str | None
+    """The ring promised a threading at its diagnosis (a `wall` ring id), done by `thread` at night; None otherwise."""
+    releases: str | None
+    """The releasing promised at its diagnosis (an unthreading case id), done by `unthread` at night; None otherwise."""
+    calls: str | None
+    """The calling back promised at its diagnosis (a calling case id), done by `call_back` at night; None otherwise."""
+    forgets: str | None
+    """The forgetting promised at its diagnosis (a forgetting case id), done by `burn` at night; None otherwise. With
+    `owes`, `works`, `releases` and `calls` also None, the commission is undiagnosed (servable)."""
+    set_aside: bool
+    """One of `owes` is set aside for it: its villager calls back for it at `calls_back`, and it no longer lapses."""
+    asidable: bool
+    """A `set_aside` command naming `visit` would be accepted now: it is owed, none is set aside, and the shelf holds one."""
+    calls_back: CallBackView | None
+    """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
+    return in); None unless `set_aside`."""
+    terms: list[TermView]
+    """What may still be asked for its night work, each taken by a `terms` command, when it was promised from the wall:
+    empty unless its terms are being asked (until the slot ends), and while its visit is at the counter, which offers
+    them (`CounterView.terms`)."""
+    taken: TermView | None
+    """The term asked for its night work, paid when the work is done; None when none was asked."""
+    declinable: bool
+    """A `decline` command naming `visit` would be accepted now: it is not yet diagnosed or promised."""
+
+
+
+def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
+    """The commission for `visit_id` due on `due`, with what `state` owes it, if anything."""
+    visit = next(v for v in world.content.visits if v.id == visit_id)
+    owed = engine.owed(state, visit_id)
+    owes = None
+    if owed is not None and owed.owes is not None:
+        owes = CounterRemedyView(id=owed.owes, name=next(r.name for r in world.content.remedies if r.id == owed.owes))
+    entry = next((o for o in state.ledger if o.visit == visit_id), None)
+    works, releases, calls, forgets = ((None, None, None, None) if entry is None
+                                       else (entry.works, entry.releases, entry.calls, entry.forgets))
+    aside = entry is not None and entry.set_aside
+    back = engine.calls_back(state, world, visit_id) if aside else None
+    return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_view(engine.day_facts(state, world, due)),
+                      owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
+                      set_aside=aside, asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),
+                      calls_back=None if back is None else CallBackView(day=day_view(engine.day_facts(state, world, back[0])),
+                                                                        slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
+                      terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
+                      taken=taken_term(state, world, visit_id),
+                      declinable=accepted(state, engine.Decline(visit_id), world))
+
+
+def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:
+    """The open commissions; none once an ending is fixed, when the ledger is frozen and nothing on it falls due."""
+    return [] if engine.frozen(state) else [ledger_entry(state, world, o.visit, o.due) for o in state.ledger]
