@@ -33,7 +33,8 @@ from .when_checks import check_echoes, check_saltcote, check_whens
 DATA = Path(__file__).with_name("data")
 IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelves.json"), "endings": Path("story", "endings.json"),
              "achievements": Path("account", "achievements.json"), "exits": Path("counter", "exits.json"),
-             "introductions": Path("front", "introductions.json"), "customers": Path("counter", "customers.json")}
+             "introductions": Path("front", "introductions.json"), "customers": Path("counter", "customers.json"),
+             "days_passed": Path("counter", "days_passed.json")}
 """Content kinds whose file is not `<kind>.json` at the top of the data directory."""
 NO_THREADINGS: Mapping[str, ring.Case] = MappingProxyType({})
 NO_UNTHREADINGS: Mapping[str, Unthreading] = MappingProxyType({})

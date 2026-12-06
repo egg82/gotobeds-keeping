@@ -100,7 +100,8 @@ function ringState(ring: RingView): string {
   return ring.is_due ? `slack till ${dayName(ring.holds_through)}` : `tight till ${dayName(ring.due)}`;
 }
 
-export function ringFacts(ring: RingView, costs: CostsView): RingFacts {
+/** A ring as the wall draws it; with no `costs` it offers no renewal, for a ring shown read-only. */
+export function ringFacts(ring: RingView, costs: CostsView | null): RingFacts {
   return {
     ring: ring.ring,
     name: ring.name,
@@ -108,7 +109,7 @@ export function ringFacts(ring: RingView, costs: CostsView): RingFacts {
     state: ringState(ring),
     face: ring.kept?.portrait ?? null,
     who: ring.asked_by.name,
-    renew: renewFacts(ring, costs),
+    renew: costs === null ? null : renewFacts(ring, costs),
   };
 }
 

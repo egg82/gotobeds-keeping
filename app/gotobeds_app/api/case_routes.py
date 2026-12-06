@@ -8,10 +8,12 @@ from pydantic import BaseModel
 from .. import engine
 from ..saves.interface import NotFound
 from ..services import Services
+from .back_room_views import RingView, ring_view
 from .errors import ErrorBody
 from .routing.replay import ReplayRoute
 from .views.bottle import BottleView, bottle_view
-from .session import Account, Svc
+from .save_views import current
+from .session import Account, SaveId, Svc
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
 
@@ -19,6 +21,9 @@ router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
 class FeatureView(BaseModel):
     id: str
     name: str
+    ring: RingView | None
+    """The keeping that is this feature's evidence, as the back-room wall draws it (hung now, or as the visit would hang
+    it), without its renewal: read-only. None when the feature has no ring."""
 
 
 class ConditionView(BaseModel):
@@ -48,12 +53,17 @@ class CaseView(BaseModel):
     remedies: list[RemedyView]
 
 
-@router.get("/cases/{case_id}", response_model=CaseView, responses={404: {"model": ErrorBody}})
-def get_case(case_id: str, account: Account, svc: Svc) -> CaseView:
+@router.get("/saves/{save_id}/cases/{case_id}", response_model=CaseView, responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
+def get_case(save_id: SaveId, case_id: str, account: Account, svc: Svc) -> CaseView:
+    """The case's table, with each feature's evidence ring as the save's state shows it."""
     table = svc.tables.get(case_id)
     if account is None or table is None:
         raise NotFound()
-    return CaseView(id=table.id, features=[FeatureView(id=f.id, name=f.name) for f in table.features],
+    state = current(svc, account, save_id)[1]
+    rings = {f.ring: ring_view(state, svc.world, engine.hanging(state, svc.world, f.ring), renewable=False)
+             for f in table.features if f.ring is not None}
+    return CaseView(id=table.id, features=[FeatureView(id=f.id, name=f.name, ring=None if f.ring is None else rings[f.ring])
+                                           for f in table.features],
                     conditions=[ConditionView(id=c.id, name=c.name, ends=c.ends, has=dict(c.has)) for c in table.conditions],
                     remedies=[RemedyView(id=r.id, name=r.name, treats=list(r.treats)) for r in table.remedies])
 

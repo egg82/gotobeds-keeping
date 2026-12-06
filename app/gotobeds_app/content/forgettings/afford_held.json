@@ -1,6 +1,4 @@
 {
-  "note": "Each forgetting's cheapest burn must be payable on its day by a player who made every recipe offered by then, whatever patron's route they took (afford.py). A held case is short of recipes today, listed with the issue that adds them; the list may only shrink, and a held case now in reach fails until its line goes.",
-  "held": [
-    {"case": "tom_bryony", "issue": 303}
-  ]
+  "note": "Each forgetting's cheapest burn must be payable before it lapses by a player on no patron's route (afford.py). A held case is short of recipes or open slots today, listed with the issue that fixes it; the list may only shrink, and a held case now in reach fails until its line goes.",
+  "held": []
 }

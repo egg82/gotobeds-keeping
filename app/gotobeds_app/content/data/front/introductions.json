@@ -20,10 +20,10 @@
     {"id": "window", "points_at": "open_window", "when": "quiet", "greys": true, "source": "draft",
      "line": "The window looks out on the causeway, and on the church door, where the height of the water is chalked."},
     {"id": "end", "points_at": "end_slot", "when": "quiet", "greys": true, "source": "draft",
-     "line": "End moves on to the next part of the day and leaves any hours unspent. It asks first if anything would be missed."},
+     "line": "End moves on to the next part of the day and leaves any hours unspent. If promised work would be missed, it asks first."},
     {"id": "make_by_day", "points_at": "open_mortar", "when": "want_at_night", "source": "draft",
      "line": "The mortar is for the daytime, at the counter. What the note on the wall asks for can be made by day."},
     {"id": "shelves", "points_at": "open_shelves", "when": "quiet", "source": "draft",
-     "line": "The jars on the shelves are out of place. Putting them back in order takes no time."}
+     "line": "The jars on the shelves are out of place. Ebba ran a pencil line along the labels when she put them up. Tidying still takes no time."}
   ]
 }

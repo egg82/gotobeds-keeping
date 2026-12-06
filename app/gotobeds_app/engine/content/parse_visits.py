@@ -92,9 +92,10 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"),
-                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns")),
-    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles")),
-    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves")),
+                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath")),
+    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath")),
+    "ask": ((*_COMMON, "opening", "picks", "on_outcome", "due_in_days"), ("hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
+                                                            "aftermath")),
 }
 
 
@@ -169,7 +170,7 @@ def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, 
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
                                       "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
-                                      "returns", "settles"))
+                                      "returns", "settles", "aftermath"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -192,13 +193,15 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         leaves=_leaves(o["leaves"], at(where, "leaves")) if "leaves" in o else MappingProxyType({}),
         returns=text(o["returns"], at(where, "returns")) if "returns" in o else None,
         settles=flag(o["settles"], at(where, "settles")) if "settles" in o else False,
+        aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
     )
 
 
 @faults_as(ContentFormatError)
 def scene_from_data(data: Any, where: str = "") -> Scene:
     o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "lets_go", "shows_list", "step",
-                                                                     "leaves", "repeatable", "wants", "label"))
+                                                                     "leaves", "repeatable", "wants", "label",
+                                                                     "aftermath"))
     if ("label" in o) != (o.get("step") == "keep_label"):
         raise Fault(at(where, "label"), "bad_value")
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
@@ -210,7 +213,8 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
                  text(o["label"], at(where, "label")) if "label" in o else None,
                  text(o["leaves"], at(where, "leaves")) if "leaves" in o else None,
                  flag(o["repeatable"], at(where, "repeatable")) if "repeatable" in o else False,
-                 wants=_want(o["wants"], at(where, "wants")) if "wants" in o else None)
+                 wants=_want(o["wants"], at(where, "wants")) if "wants" in o else None,
+                 aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None)
 
 
 def _want(data: Any, where: str) -> Want:

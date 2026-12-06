@@ -1,7 +1,7 @@
 """Every citation of a doc section names a heading that exists: `docs/<path>.md, "<heading>"` anywhere in the tracked
 tree resolves to a `##` or `###` heading with exactly that text in that file (in docs/systems.md, a row of its
-inventory tables counts), and every entry in a router (docs/decisions.md, docs/engineering.md) links a heading to the
-file that holds it. Only paths and quoted headings are checked, never the prose around them.
+inventory tables counts), and every entry in a router (docs/decisions.md, docs/engineering.md, docs/story.md) links a
+heading to the file that holds it. Only paths and quoted headings are checked, never the prose around them.
 
 A quoted heading may wrap across lines, through comment markers; `and "<heading>"` after the first names another
 section of the same file. A bare `decisions.md` (and the other top-level docs' names) means the file under docs/."""
@@ -20,7 +20,7 @@ WRAP = re.compile(r"(?:\\n|\s)+(?:(?:#|//|\*|--|>)\s+)?")
 LONGEST = 140
 HEADING = re.compile(r"^#{2,3} (.+?)\s*$", re.M)
 ROW = re.compile(r"^\| ([^|]+?) \|", re.M)
-ROUTERS = ["docs/decisions.md", "docs/engineering.md"]
+ROUTERS = ["docs/decisions.md", "docs/engineering.md", "docs/story.md"]
 ENTRY = re.compile(r"^- \[([^\]]+)\]\(([\w./-]+\.md)\)", re.M)
 FLOOR = 150
 SKIP = {".png", ".jpg", ".webp", ".ogg", ".mp3", ".woff2", ".ttf", ".ico"}
