@@ -186,7 +186,8 @@
    "blank_list": null,
    "owing": null,
    "serve_hours": 0,
-   "serve_refused": null
+   "serve_refused": null,
+   "remedy_from": []
   },
   "ledger": [
    {
@@ -224,6 +225,7 @@
     "calls": null,
     "forgets": null,
     "set_aside": false,
+    "needs": [],
     "asidable": false,
     "calls_back": null,
     "terms": [],

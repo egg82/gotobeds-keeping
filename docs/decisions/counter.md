@@ -14,14 +14,22 @@ played morning brings ordinary customers after its story beats, each with a smal
   the villager, the second that villager's problem (`app/gotobeds_app/engine/counter/customers.py`). Since chance picks who, every
   customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
   echoes, and none ever trades.
-- **What serving one spends: an hour, never stock.** The remedy is a shelf preparation made up there and then, so every
-  serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
+- **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
+  up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
   the counter view's `serve_hours`. With fewer hours left the server refuses the serve (`not_enough_hours`, or
   `slot_closed`) and says so in `serve_refused`; the page stands "Look into it" down as End stands down (#413), greyed,
   its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. The card
   says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
-  accessible name (#433). A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
+  accessible name (#433). **Where a remedy comes from shows once it is picked** (design ruling on #580): in the case,
+  after a remedy is picked and before the commit, the foot says "From Ebba's shelf · Takes 1 h" for a customer's
+  remedy, or, for a remedy whose reply hands over a counter remedy, "Must be made · uses valerian, needs comfrey", from
+  the recipe's inputs: "uses" for what the stock holds, "needs" for what it lacks. It keys on the counter view's
+  `remedy_from` (per case remedy: `shelf` for a pool visit, `made` with its recipe's `needs` and each input's `short`),
+  never on a remedy's name, and a remedy with neither says nothing. The options themselves stay unmarked: marking one
+  "must be made" would name the answer in four of the six visits that have one
+  (`docs/decisions/principles.md, "Choices are open sets"`). So comfrey ointment goes out with no comfrey in stock,
+  Fog syrup waits on comfrey, and the counter says why once the player has chosen. A cost is one kind of figure with one look wherever it is drawn: the customer's card, a
   mortar recipe and a want's note share one style rule. Letting a
   customer go is free. **No discount for mastery** (design ruling closing #430): hours are whole, so the only cheaper
   serve is a free one, which is the click-through this price stops (every recipe's falling hours likewise end at 1, never
@@ -133,7 +141,10 @@ played morning brings ordinary customers after its story beats, each with a smal
 
 The front room's arranging shelves are free time with an order to discover and no way to fail. Each jar's label
 carries a piece of Ebba's pencil line, drawn across the shelf so the jars go back in her order; the pieces meet only
-between jars whose places follow on, so the line itself is the live reading, and nothing is said in text. Moving a jar
+between jars whose places follow on, so the line itself is the live reading, and nothing is said in text. The stroke is
+heavy graphite, the same on every label; each pair that meets gets a small pencil tick at the join, so a right match
+confirms itself, and a row whose line runs unbroken draws it darker still. The shelf's teaching line points at the line
+("Ebba ran a pencil line along the labels when she put them up"). Moving a jar
 spends no time and changes nothing, so it is page state and sends no command. The order is authored on the shelf
 (`app/gotobeds_app/content/data/front/shelves.json`), never drawn by chance.
 
@@ -166,6 +177,16 @@ A known recipe is made at the front counter (morning or afternoon) as one commit
 player commits, its inputs come out of the shop's stock and one counter remedy goes in. A trade is paid from stock and
 brings in what it offers. A recipe is known from the day and slot the content places it.
 
+A known recipe the hours or the stock refuse stays on the mortar's sheet, its Make stood down (the recipe's `refused`:
+`not_enough_hours`, `slot_closed` or `not_in_stock`, the code `make` gives, the hours' first). When the stock falls short
+the card says what it lacks and where each comes from, "Needs comfrey · Ebba's herb bed, afternoons" (the recipe's
+`missing`: each input held too few times, with how many more and the sources its ingredient's `from` lists, the first
+of them named), and a commission owed that remedy, with none on the shelf or set aside, says the same on its wall note
+(the ledger's `needs`, every input with what the stock lacks, `short`; design ruling on #576). A needs line lists only
+what is missing; a note whose make lacks nothing says what it uses, "Uses valerian". The sources are the ingredients' content, never a second copy: the herb
+bed and an event come in the afternoon (their sourcing is the afternoon's), an event on the weekdays the calendar gives
+it, a trade or a forager with their villager.
+
 Mastery is felt as free time: a recipe's hours fall with the times it has been made (a list in its data, the last entry
 holding after that, never rising), and the sheet states the hours the next make costs. A make that a kept input stops
 does not count.
@@ -183,6 +204,7 @@ that is said. This keys on the ingredient's `kept` field, never on words.
 - **Rejected:** explaining why a kept thing didn't change. The first sign is meant to be noticed, not told.
 - **Rejected:** refusing a diagnosis until the remedy is in stock. It broke the guided first puzzle in the morning and
   every saved log that had already served it.
+- **Rejected:** hiding a make the stock refuses. The Mortar went dead with Fog syrup owed and nothing said why (#576).
 
 ## A promised remedy is set aside, and collected
 

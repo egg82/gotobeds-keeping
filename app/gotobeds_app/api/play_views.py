@@ -11,14 +11,15 @@ from .views.bottle import CallWorkView, call_work_view
 from .views.forgetting import ForgetWorkView, forget_work_view
 from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingView, StayUpView, TrustView, costs_view,
                               night_work_view, release_work_view, stay_up_view, trust_view, wall_view)
-from .counter_views import CounterView, LedgerView, counter_view, ledger_view
+from .counter_views import CounterView, counter_view
+from .views.wall.ledger import LedgerView, ledger_view
 from .day_views import DayView, MarkView, day_at, day_shown
 from .line_views import LineView, line_view, passing_lines
 from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
 from .views.front import ShelfView, shelves_view
 from .views.introductions import IntroductionsView, introductions_view
-from .views.wants import WantView, wants_view
+from .views.wall.wants import WantView, wants_view
 from .views.marsh import ChalkView, chalk_view
 from .stock_views import RecipeView, StockView, recipes_view, stock_view
 
@@ -155,8 +156,8 @@ class StateView(BaseModel):
     (making ahead never holds a slot), and no introduction step pending but the one about the slot passing. The page
     shows `closing` as the slot's last line, and its next "Go on" sends `end_slot`."""
     closing: LineView | None
-    """The vignette a done front-room slot closes on, which its `end_slot` draws; None when the slot is not done, at
-    night, or with no vignettes in content."""
+    """The line a done front-room slot closes on: the `aftermath` line of a beat it played, or else the vignette its
+    `end_slot` draws; None when the slot is not done, at night, or with neither in content."""
     offered_wait: OfferedWaitView | None
     """The wait the settled counter offers (`wait_for` with this `id`): work is open but blocked on an arrival
     (`engine/supply/blocked.py`); None with someone at the counter, nothing open or nothing blocked."""
@@ -222,8 +223,8 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
 
 
 def closing_line(state: engine.State, world: engine.World) -> LineView | None:
-    vignette = engine.closing(state, world)
-    return None if vignette is None else line_view(world.content, vignette.line, state)
+    line = engine.closing_line(state, world)
+    return None if line is None else line_view(world.content, line, state)
 
 
 def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | None:

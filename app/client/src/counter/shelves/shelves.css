@@ -23,11 +23,17 @@
 .jar:focus-visible { outline: calc(var(--iu) * 2px) solid var(--amb); outline-offset: 2px; }
 .jar-tag {
   position: relative; width: 100%; min-height: 3.2em; display: grid; justify-items: center; align-content: start; padding: .25em .15em;
-  background: #f4f1e6; border: calc(var(--iu) * 1px) solid var(--g4); overflow: hidden;
+  background: #f4f1e6; border: calc(var(--iu) * 1px) solid var(--g4);
 }
 .jar-tag .name { position: relative; z-index: 1; font-size: .85em; text-align: center; overflow-wrap: anywhere; }
 .jar-tag .pencil { position: absolute; inset: 0; width: 100%; height: 100%; }
-.jar-tag .pencil line { stroke: #59605c; stroke-width: 2.4; stroke-linecap: square; vector-effect: non-scaling-stroke; }
+.jar-tag .pencil { overflow: hidden; }
+.jar-tag .pencil line { stroke: #3a403d; stroke-width: 4.8; stroke-linecap: square; vector-effect: non-scaling-stroke; }
+.in-order .jar-tag .pencil line { stroke: #0f1211; }
+.jar-tag .join {
+  position: absolute; left: 0; z-index: 2; width: calc(var(--iu) * 3px); height: 1.7em; background: #0f1211;
+  translate: -50% -50%; rotate: 14deg; pointer-events: none;
+}
 .shelf-clue { padding: .5em .8em; color: var(--g1); }
 .shelf-clue .line { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .jar { transition: none; } }

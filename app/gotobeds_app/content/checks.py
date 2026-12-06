@@ -12,6 +12,7 @@ from .when_checks import conditions
 from .placement.checks import check_placement
 from .customers.checks import check_customers
 from .exits.checks import check_exits
+from .days_passed.checks import check_days_passed, fragments
 from .returns.checks import check_returns
 from .source_checks import check_sourcing
 from .supply_checks import check_supply
@@ -92,6 +93,14 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
     yield from (Problem(f"days.played[{i}].skip_line", "unknown_id") for i, d in enumerate(content.days.played)
                 if d.skip_line is not None and d.skip_line not in lines)
     yield from (Problem(f"rumours[{i}].line", "unknown_id") for i, r in enumerate(content.rumours) if r.line not in lines)
+    yield from (Problem(f"{w}.aftermath", "unknown_id") for w, line in _aftermaths(content) if line not in lines)
+
+
+def _aftermaths(content: Content) -> list[tuple[str, str]]:
+    """(where, line id) for each scene's and visit's `aftermath`."""
+    beats = [(f"scenes[{i}]", s.aftermath) for i, s in enumerate(content.scenes)]
+    beats += [(f"visits[{i}]", v.aftermath) for i, v in enumerate(content.visits)]
+    return [(w, line) for w, line in beats if line is not None]
 
 
 def _speech(content: Content) -> Iterator[Problem]:
@@ -103,6 +112,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
     speakers += [(f"scenes[{i}].wants", (s.wants.line, s.wants.come, s.wants.now, s.wants.later, s.wants.short, s.wants.let_go), set[str]()) for i, s in enumerate(content.scenes) if s.wants]
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
+    speakers += [(f"{w}.aftermath", (line,), set[str]()) for w, line in _aftermaths(content)]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     signs = content.assessor.signs if content.assessor is not None else ()
     speakers += [("figure", (content.figure.passing,), set[str]())] if content.figure is not None else []
@@ -112,6 +122,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
     speakers += [(f"exits.{k}", xs, set[str]()) for k, xs in (content.exits or {}).items()]
     speakers += [(f"villagers[{i}].arrival", v.arrival, {v.id}) for i, v in enumerate(content.villagers)]
+    speakers += [(where, (x,), set[str]()) for where, x in fragments(content)]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -272,9 +283,9 @@ def check_terms(content: Content) -> Iterator[Problem]:
 
 def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> tuple[Problem, ...]:
     """Every problem across kinds, in check order (references, speech, visits, recipes, cases, placement, the
-    Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals); empty
+    Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals, the days-passed fragments); empty
     means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(content, cases), *check_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
-            *check_exits(content), *check_returns(content), *check_arrivals(content))
+            *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar))

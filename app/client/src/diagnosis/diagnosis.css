@@ -98,3 +98,9 @@
 @keyframes dx-glow { 50% { outline-color: var(--amb-glow); } }
 .dx .obj.target.refused { animation: refuse .3s steps(4); }
 :root[data-motion="off"] .dx .obj.target { animation: none; }
+/* Where the picked remedy comes from, ahead of what serving takes (#580). */
+.dx-foot .dx-cost { display: inline-flex; align-items: center; gap: .3em; white-space: nowrap; }
+.dx-foot .source { color: var(--g7); font-size: .9em; }
+/* On a narrow screen the line takes its own row above the two controls, so it never breaks between them. */
+[data-layout="tall"] .dx-foot { flex-wrap: wrap; }
+[data-layout="tall"] .dx-foot .dx-cost { order: -1; flex-basis: 100%; justify-content: center; }

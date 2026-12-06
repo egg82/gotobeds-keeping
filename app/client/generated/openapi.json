@@ -3038,6 +3038,13 @@
               }
             ],
             "title": "Serve Refused"
+          },
+          "remedy_from": {
+            "items": {
+              "$ref": "#/components/schemas/RemedyFromView"
+            },
+            "type": "array",
+            "title": "Remedy From"
           }
         },
         "type": "object",
@@ -3058,7 +3065,8 @@
           "blank_list",
           "owing",
           "serve_hours",
-          "serve_refused"
+          "serve_refused",
+          "remedy_from"
         ],
         "title": "CounterView",
         "description": "The beat at the counter: a visit or a scene, and what to show of it now."
@@ -4611,6 +4619,13 @@
             "type": "boolean",
             "title": "Set Aside"
           },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedView"
+            },
+            "type": "array",
+            "title": "Needs"
+          },
           "asidable": {
             "type": "boolean",
             "title": "Asidable"
@@ -4658,6 +4673,7 @@
           "calls",
           "forgets",
           "set_aside",
+          "needs",
           "asidable",
           "calls_back",
           "terms",
@@ -4991,6 +5007,37 @@
           "case"
         ],
         "title": "MinigameOpenEvent"
+      },
+      "NeedView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "short": {
+            "type": "integer",
+            "title": "Short"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceView"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "count",
+          "short",
+          "sources"
+        ],
+        "title": "NeedView",
+        "description": "An ingredient a remedy's recipe takes, how many, how many more the shop needs, and every way it reaches the shop."
       },
       "NextVisitView": {
         "properties": {
@@ -5733,7 +5780,8 @@
                 "type": "string",
                 "enum": [
                   "not_enough_hours",
-                  "slot_closed"
+                  "slot_closed",
+                  "not_in_stock"
                 ]
               },
               {
@@ -5741,6 +5789,13 @@
               }
             ],
             "title": "Refused"
+          },
+          "missing": {
+            "items": {
+              "$ref": "#/components/schemas/NeedView"
+            },
+            "type": "array",
+            "title": "Missing"
           },
           "owed_to": {
             "items": {
@@ -5770,11 +5825,12 @@
           "forgotten",
           "hours",
           "refused",
+          "missing",
           "owed_to",
           "preselected"
         ],
         "title": "RecipeView",
-        "description": "A recipe the `make` command accepts now, or would but for the hours (`refused`)."
+        "description": "A recipe the `make` command accepts now, or would but for the hours or the stock (`refused`)."
       },
       "RefusedEvent": {
         "properties": {
@@ -5888,6 +5944,37 @@
         ],
         "title": "ReleaseWorkView",
         "description": "A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit\npreview."
+      },
+      "RemedyFromView": {
+        "properties": {
+          "remedy": {
+            "type": "string",
+            "title": "Remedy"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "shelf",
+              "made"
+            ],
+            "title": "Kind"
+          },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedView"
+            },
+            "type": "array",
+            "title": "Needs"
+          }
+        },
+        "type": "object",
+        "required": [
+          "remedy",
+          "kind",
+          "needs"
+        ],
+        "title": "RemedyFromView",
+        "description": "Where one remedy of a diagnosis visit's case comes from."
       },
       "RemedyView": {
         "properties": {
@@ -6428,6 +6515,79 @@
         ],
         "title": "SignView",
         "description": "A sign that the village is turning, shown beside the church door's chalk."
+      },
+      "SourceView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "herb_bed",
+              "event",
+              "trade",
+              "forage"
+            ],
+            "title": "Kind"
+          },
+          "name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          },
+          "who": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "slot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "afternoon"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot"
+          },
+          "weekdays": {
+            "items": {
+              "type": "string",
+              "enum": [
+                "monday",
+                "tuesday",
+                "wednesday",
+                "thursday",
+                "friday",
+                "saturday",
+                "sunday"
+              ]
+            },
+            "type": "array",
+            "title": "Weekdays"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "name",
+          "who",
+          "slot",
+          "weekdays"
+        ],
+        "title": "SourceView",
+        "description": "One way an ingredient reaches the shop, as its content says."
       },
       "SourcingView": {
         "properties": {
