@@ -224,6 +224,18 @@ def next_call(state: State, world: World) -> Upcoming | None:
     return Upcoming(day, False, None, _stage(world, min(level + 1, top)), _stage(world, max(level - 1, 0)))
 
 
+def scene_lines(state: State, world: World, lines: tuple[str, ...]) -> tuple[str, ...]:
+    """The line ids a scene says: each line a shown sign stands in for (`Sign.instead_of`) is the sign's line while the sign
+    shows, as the plaque reads it (the stage the door stands at, `level_now`)."""
+    law = world.content.assessor
+    if law is None or not any(g.instead_of for g in law.signs):
+        return lines
+    level = level_now(state, world)
+    shown = {g.start for g in law.signs if g.instead_of} & {s.id for s in law.stages if level >= s.level}
+    swaps = {g.instead_of: g.line for g in law.signs if g.instead_of and g.start in shown}
+    return tuple(swaps.get(x, x) for x in lines)
+
+
 def stage_now(state: State, world: World) -> Stage | None:
     """The stage the door stands at today, for the signs."""
     return _stage(world, level_now(state, world))
