@@ -93,6 +93,10 @@ class PlayedDay:
     """`"wrong"`: the day's customers are drawn only from pool visits whose ask is wrong, ones with a reply that meets
     only the request (`counter/customers.py`, `asks_wrong`); None: from the whole pool."""
 
+    quiet: bool = False
+    """The day's own scene wants the morning to itself: no riding scene of any kind comes on it, and the Assessor's news waits
+    for the next played day that is not quiet (docs/decisions/days.md, "A quiet day is one whose own scene wants the morning to itself")."""
+
     def __post_init__(self) -> None:
         object.__setattr__(self, "beats", MappingProxyType(dict(self.beats)))
         object.__setattr__(self, "customers", MappingProxyType(dict(self.customers)))

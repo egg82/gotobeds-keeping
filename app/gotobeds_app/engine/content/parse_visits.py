@@ -7,7 +7,8 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import LEAVE_KINDS, OWN_ONLY_KINDS, Pick, Reply, Term, Visit, When
+from .model import LEAVE_KINDS, OWN_ONLY_KINDS, News, Pick, Reply, Term, Visit, When
+from .kinds.when_data import when_from_data
 from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced, Want
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
@@ -93,63 +94,29 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"),
-                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath", "heavy")),
+                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath", "heavy",
+                   "news")),
     "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath", "heavy")),
     "ask": ((*_COMMON, "opening", "picks", "on_outcome"), ("due_in_days", "hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
                                                             "aftermath", "heavy")),
 }
 
 
+def _news(data: Any, where: str) -> tuple[News, ...]:
+    """A visit's news candidates, in order; the last carries no `when`, so the first that holds always exists."""
+    out: list[News] = []
+    for i, value in enumerate(listed(data, where, 1)):
+        w = f"{where}[{i}]"
+        n = obj(value, w, ("line",), ("when",))
+        out.append(News(text(n["line"], at(w, "line")), _when(n, w)))
+    if out[-1].when is not None:
+        raise Fault(at(f"{where}[{len(out) - 1}]", "when"), "bad_value")
+    return tuple(out)
+
+
 def _when(o: Any, where: str) -> When | None:
     """The entry's optional `when`."""
     return when_from_data(o["when"], at(where, "when")) if "when" in o else None
-
-
-_ON = ("beat", "trust", "hold", "asked", "terms", "ending", "door", "fiction", "way", "ring", "heavier", "fate", "returned")
-
-
-def _condition(data: Any, here: str) -> When:
-    w = obj(data, here, ("is",), _ON)
-    named = [k for k in _ON if k in w]
-    if len(named) != 1:
-        raise Fault(here, "conflicting_fields")
-    states = texts(w["is"], at(here, "is"), 1)
-    if named[0] == "heavier":
-        return When(None, states, heavier=texts(w["heavier"], at(here, "heavier")))
-    on = text(w[named[0]], at(here, named[0]))
-    if named[0] == "beat":
-        return When(on, states)
-    if named[0] == "trust":
-        return When(None, states, trust=on)
-    if named[0] == "terms":
-        return When(None, states, terms=on)
-    if named[0] == "ending":
-        return When(None, states, ending=on)
-    if named[0] == "door":
-        return When(None, states, door=on)
-    if named[0] == "fiction":
-        return When(None, states, fiction=on)
-    if named[0] == "way":
-        return When(None, states, way=on)
-    if named[0] == "ring":
-        return When(None, states, ring=on)
-    if named[0] == "fate":
-        return When(None, states, fate=on)
-    if named[0] == "returned":
-        return When(None, states, returned=on)
-    return When(None, states, hold=on) if named[0] == "hold" else When(None, states, asked=on)
-
-
-def when_from_data(data: Any, here: str) -> When:
-    """A `when`: one condition (a beat's state, a patron's trust band, a band of the marsh's hold, a villager's asking,
-    a patron's last terms, the ending's colouring, the patron at its door, the colouring of whichever ending carries a
-    fiction, how far a patron's way has come, where a ring stands, which of a pair of costs was paid more often, or
-    which list entry met a patron's fate), or a list of them that must all hold."""
-    if not isinstance(data, list):
-        return _condition(data, here)
-    first, *rest = (_condition(c, f"{here}[{i}]") for i, c in enumerate(listed(data, here, 1)))
-    return When(first.beat, first.states, first.trust, first.hold, first.asked, first.terms, tuple(rest), first.ending,
-                first.door, first.fiction, first.way, first.ring, first.heavier, first.fate, first.returned)
 
 
 def _leaves(data: Any, where: str) -> Mapping[str, str]:
@@ -171,7 +138,7 @@ def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, 
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
                                       "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
-                                      "returns", "settles", "aftermath", "heavy"))
+                                      "returns", "settles", "aftermath", "heavy", "news"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -196,6 +163,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         settles=flag(o["settles"], at(where, "settles")) if "settles" in o else False,
         aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
         heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
+        news=_news(o["news"], at(where, "news")) if "news" in o else (),
     )
 
 
@@ -245,13 +213,14 @@ def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:
 
 def _played(data: Any, where: str, earlier: tuple[PlayedDay, ...]) -> PlayedDay:
     o = obj(data, where, (*(s.value for s in ORDER), "source"),
-            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask"))
+            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask", "quiet"))
     day = _day(o, where, earlier)
     beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
     ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
     skip_line = text(o["skip_line"], at(where, "skip_line")) if "skip_line" in o else None
     return PlayedDay(day, beats, ends_arc, source(o, where), skip_line, _customers(o.get("customers"), at(where, "customers")),
-                     choice(o["customers_ask"], at(where, "customers_ask"), ASKS) if "customers_ask" in o else None)
+                     choice(o["customers_ask"], at(where, "customers_ask"), ASKS) if "customers_ask" in o else None,
+                     flag(o["quiet"], at(where, "quiet")) if "quiet" in o else False)
 
 
 ASKS = ("wrong",)

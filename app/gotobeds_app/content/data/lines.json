@@ -2047,6 +2047,7 @@
     {"text": "I looked them over under the vestry lamp, and there isn't a crack or a scab on them anywhere", "points_at": [{"kind": "feature", "id": "split"}]},
     {"text": "."}
   ]},
+  {"id": "amos_chalk_moved", "speaker": "amos", "mood": "neutral", "source": "bible", "text": "Up an inch on Saturday, and five of us at the door to see it. When it stops, you'll see nobody stood there at all."},
   {"id": "amos_hands_chilblains_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "I've been asked to dig a new drain along the churchyard wall, at my age."},
   {"id": "amos_hands_chilblains_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Good, the poultice. Thank you."},
   {"id": "amos_hands_chilblains_real", "speaker": "amos", "mood": "glad", "source": "draft", "text": "I'm to rub it in by the fire, then. I've a fire, at least."},

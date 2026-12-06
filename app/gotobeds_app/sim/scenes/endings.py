@@ -65,7 +65,7 @@ def _endings(world: World, when: When) -> set[str]:
 
 
 def _steerable(c: When) -> bool:
-    return not c.on_ending and c.hold is None and c.way is None and c.ring is None and c.heavier is None and c.returned is None
+    return not c.on_ending and c.hold is None and c.way is None and c.ring is None and c.heavier is None and c.returned is None and c.slept is None and c.clue is None
 
 
 def _prefixes(world: World, when: When, day: int) -> Iterator[tuple[Aim, ...]]:

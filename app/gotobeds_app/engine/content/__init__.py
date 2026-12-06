@@ -65,6 +65,8 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
 visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" | "left" | "declined" | "traded" | "missed": line id}
             (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: and "heavy"?: as a scene's, ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
+                      "news"?: [{"line": line id, "when"?: when}, ...] (at least 1; said after the request: the first whose
+                      "when" holds, so the last carries none; `counter/news.py`),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
                                                          "line": line id, "hands_over"?: counter remedy id,
                                                          "promised"?: [line id, ...] (at least 1), "works"?: ring id,
@@ -144,12 +146,17 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
                "skip_line"?: line id (the shop's line the days skipped after this day end on),
                "customers"?: {"morning"?: int >= 1, "afternoon"?: int >= 1} (how many ordinary customers come in
                that slot, drawn from the `customers` pool), "customers_ask"?: "wrong" (the
-               day's customers come only from pool visits with a reply that meets only the request), "source"}
+               day's customers come only from pool visits with a reply that meets only the request), "quiet"?: bool
+               (default false; true: no riding scene of any kind comes on the day, and the Assessor's news waits for
+               the next played day that is not quiet), "source"}
                after: the day falls `days` after the day of the earlier played day (in data order) that places
                `beat`, so a patron's next visit moves with the last; resolved at parse, `PlayedDay.day` is the result
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}
   riding:     {"scene": scene id (rides along on a played day's morning, its own `when` saying when it comes),
                "villager"?: villager id (only on a played day that places a visit or scene of theirs)}
+  `when` also reads the save as the day goes: {"returned": "today", "is": ["shown" | "none"]} (a return scene was shown),
+               {"slept": "today", "is": ["slept" | "awake"]} (this day's morning is slept through) and {"clue": shelf id,
+               "is": ["seen" | "unseen"]} (that shelf's clue has been seen); a scene's only, never a visit's
 ```
 
 A field only other visit kinds use is refused as `unknown_field`. A plain `text` line parses to one span pointing at
@@ -166,7 +173,7 @@ from .error import SOURCES, ContentFormatError
 from .model_grimoire import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model_content import Content
-from .model import Line, Pick, Piece, Reply, Ring, Rumour, Span, Term, Villager, Visit, When
+from .model import Line, News, Pick, Piece, Reply, Ring, Rumour, Span, Term, Villager, Visit, When
 from .model_days import Days, PlayedDay, Riding, Scene, Unplaced, Want
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
@@ -189,7 +196,7 @@ from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
     "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Customer", "Customers", "customers_from_data", "Figure", "figure_from_data", "Idle", "Vignette", "idle_from_data", "AT_NEED", "INTRODUCED_WHEN", "Introduction", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Paid", "Shown", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
-    "PlayedDay", "Recipe", "Reply", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Want", "Villager", "Visit", "content_from_data", "days_from_data",
+    "PlayedDay", "Recipe", "Reply", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Want", "Villager", "Visit", "News", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",
 ]
