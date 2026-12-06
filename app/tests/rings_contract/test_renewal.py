@@ -53,6 +53,18 @@ def test_the_wall_lists_slack_rings_only_with_the_price_and_refusal_renew_gives(
     assert refusal(replace(night, slot=Slot.MORNING), Renew("r"), w) == morning.refused
 
 
+def test_not_night_is_given_outside_the_night_slot_and_never_in_it() -> None:
+    """The page's "Rings are tied again at night." line shows only on `not_night`, so it can show only by day."""
+    w = world()
+    night = night_of(hung_and_clear(w), RING_DUE_DAY)
+    assert night.slot is Slot.NIGHT
+    for slot in Slot:
+        for hours in range(night.hours_left + 1):
+            [listed] = renewals(replace(night, slot=slot, hours_left=hours), w)
+            assert (listed.refused == "not_night") == (slot is not Slot.NIGHT), (slot, hours, listed.refused)
+    assert {renewals(replace(night, hours_left=h), w)[0].refused for h in range(night.hours_left + 1)} <= {None, "slot_closed", "not_enough_hours"}
+
+
 def test_a_slack_ring_keeps_the_night_from_passing_on_its_own() -> None:
     w = world()
     lands = end_night(night_of(hung_and_clear(w), RING_DUE_DAY - 1), w)
