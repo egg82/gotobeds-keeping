@@ -449,3 +449,20 @@ customer's) stays a line the visitor says, pointed at by a span.
 - **Rejected:** showing the renewal on the case. Renewing is night work in the back room; offering it at the counter
   would be a second place for one action.
 - **Rejected:** the page choosing which ring a feature means from its words. The field is authored where the case is.
+
+## A choice shows what each way costs
+
+Letting a ring give way and releasing it are two ways to the same end, and only the second spends anything: a night, the
+next morning's customers and a promise to keep. Mother Sedge's case is the one that offers both (`wat_sedge_rings`), and its
+buttons said nothing of that (#645). A diagnosis reply that concludes at once and leaves a ring to give way by its own date
+carries `lapses`, the ring (`content/data/visits.json`; it must be a ring the visit hangs that has a date, `lapses_not_hung`
+at `visits[i].on_outcome.<k>.lapses`). The counter view's `give_way` then says, for each remedy, whether it lapses or releases
+and on what day: a lapse is the day the ring gives way as the day begins, a release the last day the releasing may be done
+(the commission's). The page words the day under the remedy and does no date arithmetic. `give_way.first` is true until a
+visit with such a choice has been served in the save, and the page then says in a line under the remedies what the two cost.
+
+The line says nothing of the endings: that a lapse is what Spread thin reads stays unspoken.
+
+- **Rejected:** a counter of "first time" in the page. The save is the only record that survives a reload, and it is the
+  server's to read.
+- **Rejected:** the cost on the case view. It would have to find the visit from the case, and the days are the visit's.

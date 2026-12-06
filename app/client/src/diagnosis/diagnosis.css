@@ -86,8 +86,9 @@
 .dx-remedies .remedy { flex: 1 1 9em; flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; gap: .15em; padding: .4em .7em; }
 .dx-remedies .remedy b { font-weight: 400; }
 .dx-remedies .remedy .treats { color: var(--g6); font-size: .85em; overflow-wrap: anywhere; }
+.dx-remedies .remedy .way-cost { color: var(--g6); font-size: .85em; overflow-wrap: anywhere; }
 .dx-remedies .remedy.set { background: var(--amb); color: var(--g0); }
-.dx-remedies .remedy.set .treats { color: var(--g1); }
+.dx-remedies .remedy.set .treats, .dx-remedies .remedy.set .way-cost { color: var(--g1); }
 
 .dx-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: calc(var(--u) * 3px); }
 .dx-foot .spacer { flex: 1; }
