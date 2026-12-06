@@ -56,10 +56,11 @@
 .make-guide .now { margin: 0; font-size: 1.05em; }
 .make-guide .reason { margin: 0; opacity: .8; line-height: 1.35; }
 
-/* Ebba's jars: a blank paper label (book.css's .jar-label) for each memory spent, in a row along the back of the counter. */
-.surface { position: relative; }
-.blanks { position: absolute; top: calc(var(--u) * 2px); left: 3%; display: flex; flex-wrap: wrap; gap: .3em; z-index: 1; }
-.jar-label.blank { display: inline-block; min-width: 4.5em; min-height: 1.3em; margin: 0; }
+/* Ebba's jars: a jar for each memory spent, a blank paper label (book.css's .jar-label) on its face, in the counter's row. */
+.blanks { display: flex; flex: none; max-width: 100%; flex-wrap: wrap; align-items: flex-end; gap: calc(var(--iu) * 2px); }
+.ebba-jar { position: relative; display: inline-block; line-height: 0; }
+.ebba-jar .jar-label { --fw: calc(var(--iu) * 1px); position: absolute; left: 22%; top: 55%; width: 56%; height: 26%; min-width: 0; min-height: 0;
+  margin: 0; padding: 0; box-sizing: border-box; box-shadow: none; }
 .recipe.forgotten .jar-label.blank { justify-self: start; }
 /* The label kept back, beside the blanks: the same paper, and in the shopkeeper's upright hand when it has a name. */
 .jar-label.kept { display: inline-block; min-width: 4.5em; margin: 0; color: var(--g1); }

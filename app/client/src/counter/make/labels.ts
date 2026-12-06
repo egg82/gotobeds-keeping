@@ -1,6 +1,7 @@
-// Ebba's jars: a blank paper label for each memory spent, until the recipe is made again. Nothing is written on them.
+// Ebba's jars: a jar with a blank paper label for each memory spent, until the recipe is made again. Nothing is written on them.
 // Beside them, the label the shopkeeper kept back once an ending's scene keeps one: blank, or in their own hand.
 import type { KeptLabelView } from '../../api';
+import { sprite } from '../art';
 import '../book.css';
 import { el } from '../dom';
 
@@ -9,6 +10,14 @@ export function blankLabel(doc: Document): HTMLElement {
   label.setAttribute('role', 'img');
   label.setAttribute('aria-label', 'A blank label: a memory spent');
   return label;
+}
+
+/** One of Ebba's jars on the counter: the jar's glass with a blank paper label on its face. */
+export function blankJar(doc: Document): HTMLElement {
+  const jar = el(doc, 'span', 'ebba-jar', sprite(doc, 'icons', 'jar_wide_blue', 'icon grade', 'var(--iu)'), el(doc, 'span', 'jar-label ebba blank'));
+  jar.setAttribute('role', 'img');
+  jar.setAttribute('aria-label', 'A blank label: a memory spent');
+  return jar;
 }
 
 /** The label kept back: in the shopkeeper's upright hand with the name on it, or one they can't place. */
@@ -32,7 +41,7 @@ export interface Blanks {
 export function blankRow(doc: Document, b: Blanks): HTMLElement[] {
   if (b.spent < 1 && b.kept === null) return [];
   const kept = b.kept === null ? [] : [keptLabel(doc, b.kept)];
-  const row = el(doc, 'div', 'blanks', ...Array.from({ length: b.spent }, () => blankLabel(doc)), ...kept);
+  const row = el(doc, 'div', 'blanks', ...Array.from({ length: b.spent }, () => blankJar(doc)), ...kept);
   row.setAttribute('aria-label', b.forgotEbba ? 'The jars' : "Ebba's jars");
   return [row];
 }

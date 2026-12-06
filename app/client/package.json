@@ -15,7 +15,7 @@
     "test:render:actions": "node render/actions.mjs && node render/settle-line.mjs && node render/tie-off-line.mjs && node render/greyed-actions.mjs && node render/scene-moves.mjs && node render/back-room-choices.mjs && node render/night-room.mjs",
     "test:render:resume": "node render/resume.mjs",
     "test:render:reload": "node render/reload.mjs",
-    "test:render:reload-walk": "node render/reload-walk.mjs",
+    "test:render:reload-walk": "node render/reload-walk.mjs && node render/jars/blank-jars.mjs",
     "test:render:fit": "node render/fit/fit.mjs && node render/fit/wall-note.mjs && node render/fit/rules-reveal.mjs && node render/fit/hands.mjs",
     "typecheck": "tsc --noEmit",
     "types": "openapi-typescript generated/openapi.json -o generated/schema.d.ts"
