@@ -32,10 +32,13 @@
   aspect-ratio: 16 / 10;
   grid-template-rows: 54% 34% 12%;
 }
-[data-layout="tall"] .counter {
-  min-height: 100%;
-  grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px);
+/* The counter top is as tall as its stock needs and the page scrolls (clip, not hidden, so the bottom bar can stick to the
+   page's scrollport); the bar stays in view at every scroll position. */
+[data-layout="tall"] .counter:not(.back) {
+  min-height: 100%; height: max-content; overflow: clip;
+  grid-template-rows: minmax(min-content, auto) minmax(max(14em, 42dvh), max-content) calc(var(--u) * 23px);
 }
+[data-layout="tall"] .counter:not(.back) > .shelf { position: sticky; bottom: 0; z-index: 6; }
 
 .region { position: relative; min-width: 0; min-height: 0; }
 .sprite { display: block; flex: none; position: relative; }
@@ -99,7 +102,7 @@
 .slip { color: var(--g1); }
 
 /* Counter top: the case card's slot, the mortar, the candle. */
-.surface { display: flex; align-items: center; gap: 2.4%; padding: 1.4% 3%; }
+.surface { --gap: 2.4%; display: flex; align-items: center; gap: var(--gap); padding: 1.4% 3%; }
 .surface .spacer, .shelf .spacer { flex: 1; }
 .case-slot { width: 17em; }
 .case-slot.none { display: none; }
@@ -198,7 +201,11 @@
   gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); align-items: start; align-content: start;
 }
 [data-layout="tall"] .portrait { width: calc(32px * var(--u)); height: calc(32px * var(--u)); justify-self: start; }
+/* The gap between the buttons' line and the stock is a length, not a percent of the band, so the band can be as tall as its content. */
 [data-layout="tall"] .surface { flex-wrap: wrap; padding: calc(var(--u) * 3px); align-content: flex-end; }
+/* At 375 and under the jars, buttons and candle need a smaller gap to share one row. */
+@media (max-width: 380px) { [data-layout="tall"] .surface { --gap: 1.2%; } }
+[data-layout="tall"] .counter:not(.back) .surface { row-gap: calc(.024 * (max(14em, 42dvh) - var(--u) * 6px)); }
 [data-layout="tall"] .shelf { padding: 0 calc(var(--u) * 2px); gap: calc(var(--u) * 1px); }
 [data-layout="tall"] .shelf .spacer { display: none; }
 [data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 0 1px; font-size: calc(.66em / var(--ts, 1)); line-height: 1.05; min-width: 0; height: calc(100% - 8px); }

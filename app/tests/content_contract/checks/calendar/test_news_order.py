@@ -10,6 +10,10 @@ def dated(tag: str, name: str) -> dict[str, Any]:
     return {"line": name, "when": {"season": "today", "is": ["cold"]}, "tag": tag}
 
 
+def in_season(season: str, tag: str, name: str) -> dict[str, Any]:
+    return {"line": name, "when": {"season": "today", "is": [season]}, "tag": tag}
+
+
 def undated(tag: str, name: str) -> dict[str, Any]:
     return {"line": name, "when": {"years": "spent", "is": ["plain"]}, "tag": tag}
 
@@ -29,6 +33,19 @@ def test_a_feast_before_a_thread_or_an_ordinary_before_a_feast_is_named() -> Non
     feast = {"line": "f", "when": {"calendar": "fest", "within": [-3, 0]}, "tag": "feast"}
     assert problems(feast, dated("thread", "b")) == [("villagers[1].news[1]", "news_out_of_order")]
     assert problems(dated("ordinary", "c"), feast) == [("villagers[1].news[1]", "news_out_of_order")]
+
+
+def test_candidates_of_seasons_that_never_meet_are_not_compared() -> None:
+    assert problems(in_season("winter", "ordinary", "a"), in_season("green", "thread", "b")) == []
+
+
+def test_candidates_that_can_meet_are_still_compared() -> None:
+    assert problems(in_season("winter", "ordinary", "a"), in_season("winter", "thread", "b")) == [
+        ("villagers[1].news[1]", "news_out_of_order")]
+    feast = {"line": "f", "when": {"calendar": "fest", "within": [-3, 0]}, "tag": "feast"}
+    assert problems(in_season("winter", "ordinary", "a"), feast) == [("villagers[1].news[1]", "news_out_of_order")]
+    assert problems(feast, in_season("winter", "thread", "b")) == [
+        ("villagers[1].news[1]", "news_out_of_order")]
 
 
 def test_an_undated_candidate_is_not_compared() -> None:

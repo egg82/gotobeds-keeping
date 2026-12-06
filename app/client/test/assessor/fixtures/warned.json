@@ -232,7 +232,7 @@
  "signs": [
   {
    "id": "no_tea",
-   "label": "Cobb takes no tea",
+   "label": "Cobb refuses the cup unasked",
    "line": {
     "id": "sign_no_tea",
     "speaker": {
@@ -243,7 +243,7 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "Mr Cobb no longer takes a cup of tea when you offer one.",
+      "text": "Mr Cobb says no to the cup before you've lifted the pot.",
       "points_at": [],
       "cue": null
      }

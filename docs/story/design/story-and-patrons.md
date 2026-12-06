@@ -9,7 +9,7 @@ The shopkeeper wants their partner back: not dead, but taken by the thing the fo
 - **It was their shop.** The front room is their legacy: their regulars, their recipes, their handwriting on the jars. Keeping it going is how you live with the absence; the back room is where you refuse to accept it.
 - **Taken, not dead,** keeps the most sympathetic motive, drops the necromancy taboo, gives the horror a face, and lets "getting them back" be possible without cheapening death.
 - **Costs fall on the shopkeeper.** Forbidden work spends your memories, years or sleep, shown at the moment you choose (as Crusader Kings shows stress before you act against your nature). Someone who spends themselves reads as tragic; someone who spends other people reads as a villain.
-- **The ending is what you spent,** not a coin flip. Becoming the antagonist is one path the player can walk, never the script. You would see it only in who comes through the door: villagers thin out, a child is dared to touch your step, the inspector stops accepting tea.
+- **The ending is what you spent,** not a coin flip. Becoming the antagonist is one path the player can walk, never the script. You would see it only in who comes through the door: villagers thin out, a child is dared to touch your step, the inspector starts refusing the cup before it is poured.
 - **Play the "before".** The opening is honestly cozy. The first forbidden brew helps someone and harms nobody; the slope stays gentle, so the player owns every step of it.
 
 ### The patrons

@@ -60,7 +60,8 @@ ROUTE = [
     ('serve', {'visit': 'hob_cough_dry', 'condition': 'dry_cough', 'remedy': 'coltsfoot'}),
     ('serve', {'visit': 'wilf_hands_chilblains', 'condition': 'chilblains', 'remedy': 'comfrey'}),
     ('serve', {'visit': 'amos_stomach_indigestion', 'condition': 'indigestion', 'remedy': 'peppermint'}), ('next', {}),
-    ('next', {}), ('end_slot', {}), ('serve', {'visit': 'lettice_son_walks', 'condition': 'visiting', 'remedy': 'tell_awake'}),
+    ('next', {}), ('end_slot', {}), ('next', {}), ('end_slot', {}),  # the second pair passes Cobb's scene on day 25's afternoon
+    ('serve', {'visit': 'lettice_son_walks', 'condition': 'visiting', 'remedy': 'tell_awake'}),
     ('serve', {'visit': 'josiah_fog_cough', 'condition': 'fog_chest', 'remedy': 'warming_syrup'}),
     ('serve', {'visit': 'ivy_stomach_chill', 'condition': 'stomach_chill', 'remedy': 'ginger'}),
     ('serve', {'visit': 'wilf_stomach_bad', 'condition': 'bad_food', 'remedy': 'barley_water'}),
