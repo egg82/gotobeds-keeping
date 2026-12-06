@@ -83,6 +83,9 @@ class DaylightForm:
     `case` is the case of that kind it plays."""
     kind: str
     case: str
+    miss: str | None = None
+    """The id of the line the asker says when the form is refused `MISS` (nothing performed, nothing recorded); required
+    by the content checks for every case without a guide (`content/daylight/checks.py`)."""
 
 
 @dataclass(frozen=True)
@@ -104,6 +107,9 @@ class Reply:
     """The calling case this outcome owes a calling back of, sealed at night (`back_room/call.py`), or None."""
     forgets: str | None = None
     """The forgetting case this outcome owes, burnt at the hearth at night (`back_room/forgetting.py`), or None."""
+    lapses: str | None = None
+    """The ring this outcome leaves to give way by its own date, which the visit hangs (`hangs`): the serve concludes at
+    once and owes nothing, so this only says which ring the page dates beside the choice (`api/views/ways.py`)."""
     daylight: DaylightForm | None = None
     """The daylight form this ask pick performs at the counter there and then (`counter/daylight.py`), or None. For a
     bottle, the case is a calling case marked `everyday`. It owes nothing and is no night's work: the pick is performed,
@@ -243,31 +249,10 @@ class Visit:
     @property
     def lines(self) -> tuple[str, ...]:
         """Every line id the visit can say: opening, request, each news candidate, each pick's lines, then each reply's
-        line, promised line and terms' lines in data order."""
-        replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms)))
+        line, promised line, terms' lines and daylight miss line in data order."""
+        replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms),
+                                                                 *((r.daylight.miss,) if r.daylight and r.daylight.miss else ())))
         return (*self.opening, *self.request, *(n.line for n in self.news), *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
-
-
-@dataclass(frozen=True)
-class Ring:
-    """A keeping in place, drawn as a ring of charms on a back-room peg. `threading` is the ring threading case that
-    ties or renews it; it falls due each year on `due`, a (month, day). `name` is display text. A `calling_back` ring
-    is held by the water (story bible, Magic rules, "The worker pays"): it has no `due` and no `threading`, and never
-    slackens, lapses or offers a renewal. Every other ring has both (`content.check_rings`)."""
-    id: str
-    name: str
-    villager: str
-    """The patron whose keeping it is. Who asked for it outright, once that happens in play, is `State.asked`."""
-    kept: str | None
-    """The villager the ring keeps, whose face it shows; None for a ring that keeps someone with no portrait, or a thing."""
-    threading: str | None
-    due: tuple[int, int] | None
-    holders: tuple[str, ...]
-    """Villager ids of everyone who can't let go of the kept thing when the ring is hung; never empty."""
-    source: str
-    calling_back: bool = False
-    slack: int | None = None
-    """Days it hangs slack from its due day before it gives way; None for the shared `back_room/wall.py` `SLACK_DAYS`."""
 
 
 @dataclass(frozen=True)

@@ -9,7 +9,12 @@ customer who is slightly off only stands out against a run of ordinary ones (des
 played morning brings ordinary customers after its story beats, each with a small reading and a line of village news.
 
 - **What decides what.** How many come is written data: each played day's `customers` (`days.json`), per front-room
-  slot, never a loose "around N". Who comes, and with what, is Chance's: the pool is `app/gotobeds_app/content/data/counter/customers.json`, each entry
+  slot, never a loose "around N", less on a story day: from the pool's `story_days.from_day` (day 32, past the premise
+  weeks, so their landing table cannot move) a played day that places a story visit in the morning or afternoon takes at
+  most the pool's `story_days.customers` in a slot (2 in the morning); a day with none keeps what it writes, or weeks 9 to
+  11 would go thin (design session ruling on #656). Only a visit that waits on nothing counts: one with a `when` may not
+  come, and whether it does cannot be read while the draw is worked out ahead of the save's state (a draw that followed it
+  broke the repeat rule on replay). A night-only beat does not count. A daylight form's displacement (`docs/decisions/workings.md`) applies on top. Who comes, and with what, is Chance's: the pool is `app/gotobeds_app/content/data/counter/customers.json`, each entry
   a plain diagnosis visit (one villager with one problem), and the draw is two shuffle bags a season, the first picking
   the villager, the second that villager's problem (`app/gotobeds_app/engine/counter/customers.py`). Since chance picks who, every
   customer is the same to progress: none pays, none moves trust (none is a patron), nothing goes on the ledger, nothing
@@ -33,7 +38,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
   inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
   entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
-  that cannot come that day. Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
+  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
   a counter remedy with a recipe; no case of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
   up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
@@ -455,3 +460,20 @@ customer's) stays a line the visitor says, pointed at by a span.
 - **Rejected:** showing the renewal on the case. Renewing is night work in the back room; offering it at the counter
   would be a second place for one action.
 - **Rejected:** the page choosing which ring a feature means from its words. The field is authored where the case is.
+
+## A choice shows what each way costs
+
+Letting a ring give way and releasing it are two ways to the same end, and only the second spends anything: a night, the
+next morning's customers and a promise to keep. Mother Sedge's case is the one that offers both (`wat_sedge_rings`), and its
+buttons said nothing of that (#645). A diagnosis reply that concludes at once and leaves a ring to give way by its own date
+carries `lapses`, the ring (`content/data/visits.json`; it must be a ring the visit hangs that has a date, `lapses_not_hung`
+at `visits[i].on_outcome.<k>.lapses`). The counter view's `give_way` then says, for each remedy, whether it lapses or releases
+and on what day: a lapse is the day the ring gives way as the day begins, a release the last day the releasing may be done
+(the commission's). The page words the day under the remedy and does no date arithmetic. `give_way.first` is true until a
+visit with such a choice has been served in the save, and the page then says in a line under the remedies what the two cost.
+
+The line says nothing of the endings: that a lapse is what Spread thin reads stays unspoken.
+
+- **Rejected:** a counter of "first time" in the page. The save is the only record that survives a reload, and it is the
+  server's to read.
+- **Rejected:** the cost on the case view. It would have to find the visit from the case, and the days are the visit's.

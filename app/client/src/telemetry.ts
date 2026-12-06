@@ -8,7 +8,7 @@ type Schemas = components['schemas'];
 /** One report as the contract allows it, without the save and timing every report carries. */
 export type Report = DistributiveOmit<Schemas['MinigameOpenEvent'] | Schemas['MinigameCloseEvent'] | Schemas['StepAddEvent']
   | Schemas['StepUndoEvent'] | Schemas['RefusedEvent'] | Schemas['RulesOpenEvent'] | Schemas['PanelOpenEvent']
-  | Schemas['DwellEvent'] | Schemas['LeaveEvent'] | Schemas['ErrorEvent'], 'save' | 'since'>;
+  | Schemas['DwellEvent'] | Schemas['LeaveEvent'] | Schemas['LongTaskEvent'] | Schemas['ErrorEvent'], 'save' | 'since'>;
 type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 /** Where a page state stands, for the trace: a screen or sheet, and a minigame's case when it is one. */
@@ -24,6 +24,8 @@ export const URL_PATH = '/api/page-events';
 const MAX_REPORTS = 3000; // per page load: a loop that reports cannot flood the logs
 const MAX_ERRORS = 20;
 const MAX_LEAVES = 20;
+const MAX_STALLS = 20;
+const STALL_MS = 1000; // a main-thread task blocked this long is reported
 const CLASS_NAME = /^[A-Za-z_$][\w$]{0,39}$/;
 const ID = /^[A-Za-z0-9_.:-]{1,64}$/;
 
@@ -36,6 +38,7 @@ export class Tracer {
   private reports = 0;
   private errors = 0;
   private leaves = 0;
+  private stalls = 0;
   /** This leave has been reported; the page coming back to the front re-arms it. */
   private leftSent = false;
 
@@ -127,6 +130,14 @@ export class Tracer {
     }, true);
   }
 
+  /** The main thread was blocked for `ms` (a `longtask` entry): reported on the screen it happened on when over a second. */
+  stalled(ms: number): void {
+    if (!(ms > STALL_MS) || this.stalls >= MAX_STALLS) return;
+    this.stalls += 1;
+    const top = this.spots().at(-1);
+    this.report({ kind: 'long_task', screen: top !== undefined && ID.test(top.screen) ? top.screen : 'none', seconds: seconds(ms) });
+  }
+
   shown(): void {
     this.leftSent = false;
   }
@@ -153,10 +164,24 @@ export function startTelemetry(win: Window, spots: () => readonly Spot[]): void 
     t.error(reason instanceof Error ? reason.name : 'rejected', topFrame(reason));
   });
   win.addEventListener('pagehide', () => t.leave());
+  observeStalls(win, (ms) => t.stalled(ms));
   win.document.addEventListener('visibilitychange', () => {
     if (win.document.visibilityState === 'hidden') t.leave();
     else t.shown();
   });
+}
+
+/** Feeds each `longtask` entry's duration to `onStall`; does nothing where the browser lacks the entry type. */
+function observeStalls(win: Window, onStall: (ms: number) => void): void {
+  const Observer = (win as Window & { PerformanceObserver?: typeof PerformanceObserver }).PerformanceObserver;
+  if (Observer === undefined) return;
+  try {
+    new Observer((list) => {
+      for (const entry of list.getEntries()) onStall(entry.duration);
+    }).observe({ type: 'longtask' });
+  } catch {
+    // no PerformanceObserver, or no longtask entry type: stalls go unreported
+  }
 }
 
 function beaconOrFetch(win: Window): Send {

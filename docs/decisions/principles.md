@@ -29,6 +29,23 @@ as a visitor's exit. A gate fails any other source that words a date inline.
 Duplicate and impossible options were a recurring bug in Ostmere. An option the rules can't honour is never shown; a
 refused action pulses visually and never explains itself in text.
 
+## A night action the server would refuse at no cost is greyed
+
+A night action the server would refuse at no cost is greyed, with the reason under it, never left live to fail.
+
+## A refused seal at the counter is the asker's to answer
+
+The exception to "A night action the server would refuse at no cost is greyed", for a folk bottle (a daylight form). The
+parent rule has such an action greyed and its reason given; for a folk bottle, greying Seal until the bottle is right would itself be the coach, and a
+live verdict line ("That is not how folk make it yet.") the same. So Seal stays live and a miss is refused free and
+unrecorded (`uncalled`: no hour spent, nothing written), and the refusal carries the asker's own line, the reply's
+`daylight.miss`, which the counter shows them saying: the player hears that it is wrong and not how. The surface still
+reads what the bottle catches, which is the bottle's own terms. A guided First (a guide that walks to the seal) keeps
+its verdict, since its steps already say what is right, and needs no miss line; a teach that guides only the first
+layers is not guided. The content check holds every case without a guided First to a miss line spoken by the visit's
+villager (`app/gotobeds_app/content/daylight/checks.py`). The knot and the smoke take the same refusal and field.
+Design session ruling on #653.
+
 ## Choices are open sets
 
 The answer to a story puzzle lives in the ordinary verbs: what is brewed, which job is taken or dropped, who is told

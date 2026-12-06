@@ -93,3 +93,32 @@ def test_nan_s_scarf_and_bryony_s_terms_go_out_with_her_at_dusk():
 
 def test_another_ending_passes_the_nine_nights_with_nothing_shown():
     assert _play(walk(), NINTH)[1] == []
+
+
+def _written(state: State) -> set[str]:
+    return {x for x, _ in state.learned}
+
+
+def test_ebba_s_line_about_the_low_fen_is_written_once_this_ending_is_fixed_and_in_no_other():
+    w = shipped_world()
+    nine, shop = _in(), walk()
+    after = apply(nine, EndSlot() if counter(nine, w) is None else Next(), w)
+    assert "bryony_way_nine_nights" in _written(after) and "bryony_way_nine_nights" not in _written(nine)
+    assert "bryony_way_nine_nights" not in _written(_play(shop, NINTH)[0]), "another ending never writes it"
+
+
+def test_her_line_is_no_piece_of_bryony_s_page_until_it_is_written():
+    from gotobeds_app.api.views.ways import ways_view
+    from gotobeds_app.engine import progress
+
+    w = shipped_world()
+    nine, shop = _in(), walk()
+    after = apply(nine, EndSlot() if counter(nine, w) is None else Next(), w)
+
+    def page(state: State):
+        return next(p for p in ways_view(state, w) if p.patron.id == "bryony")
+
+    before, grown = page(shop), page(after)
+    assert "bryony_way_nine_nights" not in [p.id for p in before.pieces] and before.total == progress(shop, w, "bryony")[1]
+    assert "bryony_way_nine_nights" in [p.id for p in grown.pieces]
+    assert (grown.total, len(grown.pieces)) == (before.total + 1, len(before.pieces) + 1)

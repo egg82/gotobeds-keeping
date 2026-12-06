@@ -59,9 +59,10 @@ function place(doc: Document, ui: Ui, at: number): HTMLElement {
   const button = control(doc, ui, { kind: 'take', charm: charm.id }, `place-${at}`, `place${other ? ' other' : ''}${gone ? ' gone' : ''}`, socket);
   button.setAttribute('aria-label', gone ? `${charm.name}, gone` : other ? `${charm.name}, not tonight`
     : off >= 0 ? `${charm.name}, pencilled off ${off + 1}` : `Pencil off ${charm.name}`);
+  const words = captionOf(table, hand.plan, hand.reading, at);
   const a = (-90 + (at * 360) / table.charms.length) * (Math.PI / 180);
   const spot = el(doc, 'div', `spot${other ? ' other' : ''}${gone ? ' gone' : ''}`, button,
-    el(doc, 'span', 'cap', el(doc, 'b', '', charm.name), captionOf(table, hand.plan, hand.reading, at)));
+    el(doc, 'span', 'cap', el(doc, 'b', '', charm.name), off >= 0 && !gone && !other ? el(doc, 'span', 'taken', words) : words));
   spot.style.left = `${(50 + RADIUS_SHARE * 100 * Math.cos(a)).toFixed(2)}%`;
   spot.style.top = `${(50 + RADIUS_SHARE * 100 * Math.sin(a)).toFixed(2)}%`;
   return spot;
