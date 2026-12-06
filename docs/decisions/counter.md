@@ -137,8 +137,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   `marsh`. From the first season a villager's lines name to the last, each season keeps at least two `ordinary` lines
   and no more `marsh` lines than `ordinary` (`content/news/by_season.py`); a line that names no season counts toward
   none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
-  Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event). Feast
-  lines are not on a season (a Shrove line in April would be false) and wait for their own issue.
+  Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event).
+- **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
+  never a season (a Shrove line in April would be false), and every villager with news has one (`content/news/feast_lines.py`).
+  The window is before the feast for a line that looks forward to it and after for one that remembers it. Ordinary customers
+  come only on played days, so a window is sized to the played days near its feast; a candidate is read before the villager's
+  seasonal ones, so the visit that reaches a feast's window says the feast line and the visit keeps it.
 - **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
   every played day from day 10 to Martinmas has a rumour in that window (`app/tests/supply_contract/test_rumour_spread.py`
   walks them). Each is about a day the calendar holds (a feast, a church day, a market, the chalk or a carter's run),
