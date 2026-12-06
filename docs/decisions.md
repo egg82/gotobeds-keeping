@@ -107,6 +107,8 @@ whose heading is not in that file.
   name written sticks Saturday's chalk reading.
 - [The Assessor reads the chalk](decisions/marsh.md): Cobb's stage rises with each stuck reading and falls with each
   moving one.
+- [The no-tea sign and Cobb's cup](decisions/marsh.md): on a day the no-tea sign shows, his scenes open on the sign's line,
+  not the cup offered and declined.
 - [A stage's day is played](decisions/marsh.md): a day on which Cobb's visit reaches a stage is never folded into passed days; a skip or
   wait stops there and his scene plays that afternoon, with the cup first on a day nobody played.
 - [A regular's sign points at one patron's work, and only once the shop has done it](decisions/marsh.md): a regular's
@@ -197,3 +199,5 @@ whose heading is not in that file.
   memories are shown as numbers with at most a short label.
 - [Paper has one elevation](decisions/presentation.md): every raised paper surface casts the same shadow, and nothing
   else casts one.
+- [Captions draw above the cord](decisions/presentation.md): on a ring's own screen each caption plate is opaque, above the
+  cord and its stretches.

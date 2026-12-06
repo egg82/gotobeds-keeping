@@ -184,7 +184,7 @@ shopkeeper's last; `yours_written(state, world)` the day that last line was writ
 # The marsh's hold
 
 Derived from the save, never stored (`marsh/hold.py`). `chalk(state, world) -> Chalk | None` is the water mark: the
-last `SHOWN` readings (`readings(state, world)` is every one up to the day) chalked on the church door (`Reading(day, inches, stuck)`) and `weeks_stuck`; a reading is stuck
+last `SHOWN` readings (`readings(state, world)` is every one up to the day) chalked on the church door (`Reading(day, inches, stuck, named)`, `named` when the workings alone would have stuck it but a name written that week moved it) and `weeks_stuck`; a reading is stuck
 when the week before it held more workings than releasings and no name was written on Ebba's list, and the calendar's `water` (`Water`, `water.py`) says on
 which event's days the post is read and how far a moving mark moves. `sticks_next(state, world, working)` previews
 whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `spread(state)` is the rings on
@@ -238,7 +238,7 @@ from .standing.ways import Reach, on_calendar, reach
 from .standing.blank_list import ListName, list_lines, list_names, yours_written
 from .standing.achievements import earned
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, readings, spread, sticks_next
-from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, sealed_nights,
+from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, scene_lines, sealed_nights,
                               sealed_until, stage_now, warns_of)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
 from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fiction_state, fix
@@ -292,7 +292,7 @@ __all__ = [
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "readings", "spread", "sticks_next",
-    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "stage_now", "warns_of",
+    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work",

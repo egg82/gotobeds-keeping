@@ -36,9 +36,12 @@ def _counted(days: list[engine.DayFacts], name: Callable[[engine.DayFacts], str]
 
 def _chalk(days: list[engine.DayFacts], state: engine.State, world: engine.World) -> Said:
     on = {d.day for d in days}
-    stuck = [r.stuck for r in engine.readings(state, world) or () if r.day in on]
+    seen = [r for r in engine.readings(state, world) or () if r.day in on]
+    stuck = [r.stuck for r in seen]
     fill = {"weekday": _day(days[0])}
     if not any(stuck):
+        if any(r.named for r in seen):
+            return "named", fill
         return "moved" if len(stuck) == 1 else "moved_every", fill
     if all(stuck):
         return "still" if len(stuck) == 1 else "still_every", fill

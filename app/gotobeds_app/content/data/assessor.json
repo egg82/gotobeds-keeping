@@ -36,6 +36,7 @@
       "id": "no_tea",
       "from": "weighs",
       "line": "sign_no_tea",
+      "instead_of": "cobb_call_cup",
       "label": "Cobb refuses the cup unasked",
       "source": "design"
     },

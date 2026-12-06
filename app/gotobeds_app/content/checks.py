@@ -108,7 +108,7 @@ def _aftermaths(content: Content) -> list[tuple[str, str]]:
 def _speech(content: Content) -> Iterator[Problem]:
     by_id = {x.id: x for x in content.lines}
     heard: set[str] = set()
-    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *(n.line for n in v.news))} | {n.line for v in content.villagers for n in v.news}
+    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *((v.again,) if v.again else ()), *(n.line for n in v.news))} | {n.line for v in content.villagers for n in v.news}
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
@@ -218,10 +218,8 @@ def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
     yield from (Problem(where, "unknown_id") for where, scene in [*named, ("assessor.warning", law.warning), ("assessor.call", law.call)]
                 if scene is not None and scene not in scenes)
     for i, sign in enumerate(law.signs):
-        if sign.start not in stages:
-            yield Problem(f"assessor.signs[{i}].from", "unknown_id")
-        if sign.line not in lines:
-            yield Problem(f"assessor.signs[{i}].line", "unknown_id")
+        refs = (("from", sign.start, stages), ("line", sign.line, lines), ("instead_of", sign.instead_of, lines))
+        yield from (Problem(f"assessor.signs[{i}].{k}", "unknown_id") for k, v, known in refs if v is not None and v not in known)
 
 
 def _figure(content: Content) -> Iterator[Problem]:

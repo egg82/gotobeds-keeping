@@ -71,6 +71,10 @@ next. Rings a visit hangs were worked before the save began and stick nothing. E
 will stick the next chalk, counting this week's workings and releasings so far, so the Assessor's ladder is seen coming
 (design ruling on #89, 2026-12-01).
 
+A reading the workings alone would have stuck but a written name moved is `named` on the reading (`Reading.named`), and
+the passed-days line gives it its own case, "the water mark on the church door moves on Saturday, for all your work at
+night" (#716): the player's first clue to the list rule, so it explains no further.
+
 **The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a word,
 moved or still, and the day strip and the door's label say the newest: "Water mark: moved", or "Water mark: still 2
 Saturdays" counting the run up (never "still 0"). A working's preview says what the door will read on Saturday in four
@@ -209,6 +213,15 @@ is learned on meeting him, not on the weighing. Wat's warning still rides a play
   day before (`Stage.has_effect`). It left the weighing, the one stage with no effect, unseen, and the player found the
   county's form without having met the man who left it.
 - **Rejected:** a played day made for every Thursday he comes. A visit that reaches no stage earns no played day.
+
+## The no-tea sign and Cobb's cup
+
+Design ruling on #725. On a day the `no_tea` sign shows, the plaque says Cobb refuses the cup unasked, so his scenes do not
+offer it: wherever a scene would say `cobb_call_cup` (the call a stage's own day opens on, and the placed Thursday
+calls) it says the sign's own line, `sign_no_tea`, and the cup line stays on days the sign does not show. The swap is
+data: a sign names the line it stands in for (`instead_of` in `assessor.json`), and it applies while the sign shows,
+read from the stage the door stands at, the state the plaque reads, never from the lines' text (`scene_lines`). The
+sign's line is said by the scene alone, once, and the simulator's repeated-line check watches that.
 
 ## Cobb counts the Saltcote children
 
