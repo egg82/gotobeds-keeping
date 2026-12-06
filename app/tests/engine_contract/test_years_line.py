@@ -32,7 +32,7 @@ def test_nothing_holds_on_a_save_that_has_spent_no_years() -> None:
 
 
 def test_once_a_line_keyed_on_the_years_was_shown_today_none_holds_until_tomorrow() -> None:
-    state = replace(on(10, (1, 2, 3, 4)), said=(("closing:g", "l_g", 10),))
+    state = replace(on(10, (1, 2, 3, 4)), said=(("g", "l_g", 10),))
     assert not holds(state, IDLE_WORLD, FIRST) and not holds(state, IDLE_WORLD, PLAIN)
     assert holds(replace(state, day=11), IDLE_WORLD, PLAIN)
     other = replace(state, said=(("v", "unrelated", 10),))
@@ -57,7 +57,7 @@ def test_a_news_candidate_keyed_on_the_years_is_said_once_a_save() -> None:
 
 
 IDLE = Idle(2, (Vignette("p", "l_p", False, None, "draft"), Vignette("o", "l_o", True, None, "draft"),
-                Vignette("g", "l_g", False, None, "draft", When(None, ("plain",), years="spent"), "ivy")), "draft")
+                Vignette("g", "l_g", False, None, "draft", when=When(None, ("plain",), years="spent"), after="ivy")), "draft")
 IDLE_WORLD = World(calendar(), replace(NO_CONTENT, idle=IDLE))
 
 
@@ -80,7 +80,7 @@ def test_a_closing_takes_the_slot_instead_of_a_draw_once_a_save_and_once_a_day()
     state = replace(on(10, (1, 2, 3, 4)), slot=Slot.MORNING, hours_left=4)
     assert line_of(state, world) == "l_g"
     closed = close(state, world)
-    assert closed.said == (("closing:g", "l_g", 10),) and closed.draws == state.draws, "written, and nothing drawn"
+    assert closed.said == (("g", "l_g", 10),) and closed.draws == state.draws, "written, and nothing drawn"
     assert line_of(closed, world) == "l_p", "said, so the bags carry on"
     assert line_of(replace(on(10, (1,)), slot=Slot.MORNING, hours_left=4), world) == "l_p", "first grey is not plain"
 

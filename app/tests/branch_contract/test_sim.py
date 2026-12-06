@@ -9,7 +9,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, RIDING_UNSTEERED, condition_kind, unsteered
+from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, condition_kind, unsteered
 from gotobeds_app.sim.branches.memories import memory_aims
 from gotobeds_app.sim.violation import CHECKED_NIGHTLY, NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
@@ -31,6 +31,12 @@ def _on_ending() -> set[str]:
     return {s.id for s in library().content.scenes if s.when is not None and any(c.on_ending for c in s.when.conditions)}
 
 
+def _on_save() -> set[str]:
+    """Beats waiting on a morning slept through or a shelf's clue seen, which no steered run aims at."""
+    return {s.id for s in library().content.scenes if s.when is not None and s.id not in _riders()
+            and any(c.slept or c.clue for c in s.when.conditions)}
+
+
 def _named() -> set[tuple[str, str]]:
     beats = (*library().content.scenes, *library().content.visits)
     return {(b.id, x) for b in beats if b.when is not None and b.id not in _riders() | _on_ending()
@@ -44,13 +50,19 @@ def test_every_shipped_when_is_on_a_placed_beat():
     endings = library().content.endings
     at_the_walk: set[str] = set() if endings is None else {s for e in endings.endings for s in e.scenes}
     assert at_the_walk, "the walk's scenes come at its dawn, placed by the ending, not a played day"
-    assert GATED and set(GATED) == ({beat for beat, _ in _named()} | _on_ending()) - at_the_walk
+    assert GATED and set(GATED) == ({beat for beat, _ in _named()} | _on_ending() | _on_save()) - at_the_walk
 
 
 def test_the_beats_on_an_ending_are_left_to_the_nightly():
     assert _on_ending()
     assert check_branches(library(), frozenset(_on_ending())) == ()
     assert CHECKED_NIGHTLY[ENDING_UNSTEERED] == "per-scene: nightly (--endings)" and ENDING_UNSTEERED not in NOT_CHECKED
+
+
+def test_a_beat_on_the_save_s_slept_morning_or_clue_is_named_not_checked():
+    assert "amos_street_knew_58s" in _on_save()
+    check_branches(library(), frozenset({"amos_street_knew_58s"}))
+    assert SAVE_STATE_UNSTEERED in NOT_CHECKED
 
 
 def test_the_riding_scenes_are_named_not_checked():

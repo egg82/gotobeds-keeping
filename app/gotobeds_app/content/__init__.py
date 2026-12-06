@@ -46,7 +46,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   Idle, after the figure: `unknown_id` at `idle.vignettes[i].line` for no line and at `idle.vignettes[i].season` for no
   calendar season; `empty_pool` at `idle.<plain|off>.<season>` for a season with no vignette of that kind (a calendar
   with no seasons is checked as season `None`). A vignette's line counts as heard, said in the shop's voice or any villager's.
-  The ordinary customers, after idle: as `customers/checks.py` says (`unknown_id`, `not_plain`, `no_customers`,
+  The ordinary customers, after idle: as `customers/checks.py` says (`unknown_id`, `not_plain`, `not_a_beat_condition`, `not_placed`, `no_customers`,
   `too_many_customers`); a pool visit counts as placed.
   `check_achievements(content)` (`grimoire_checks.py`): `unknown_id` at `achievements[i].earned_by.<kind>` for a `way`
   patron whose page has no finishing piece, a `named` patron with no line on Ebba's list (other than `"any"`), a

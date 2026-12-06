@@ -63,7 +63,7 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
              gender to say a pronoun for (`standing/you.py`)
   piece:    {"kind": "feature" | "condition" | "remedy", "id"}     an id in the visit's diagnosis case
 visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" | "left" | "declined" | "traded" | "missed": line id}
-            (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: as a scene's, ...}
+            (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: and "heavy"?: as a scene's, ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "news"?: [{"line": line id, "when"?: when}, ...] (at least 1; said after the request: the first whose
                       "when" holds, so the last carries none; `counter/news.py`),
@@ -131,7 +131,9 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       "decline": the label of the note's turn-down button} (a want put on the ledger as the scene is
                       seen: its note while the event's goods are to come, once they have, under that while the recipe
                       can be made now, while a slot refuses making, or while only the hours refuse it, and the end-of-slot sheet's line),
-             "aftermath"?: line id in the shop's voice (a done slot that played the scene closes on it, no vignette drawn)}
+             "aftermath"?: line id in the shop's voice (a done slot that played the scene closes on it, no vignette drawn),
+             "heavy"?: bool (default false; a heavy beat's slot closes on its `aftermath`, else a warm line, and the next
+                      slot of the day on a warm line)}
 ring:       {"id", "name", "villager": id (the patron whose keeping it is), "kept": villager id | null (who the ring keeps, whose face it shows; null for someone with no portrait or a thing), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}
@@ -171,7 +173,7 @@ from .error import SOURCES, ContentFormatError
 from .model_grimoire import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model_content import Content
-from .model import Line, News, Pick, Piece, Reply, Ring, Rumour, Span, Term, Villager, Visit, When
+from .model import DaylightForm, Line, News, Pick, Piece, Reply, Ring, Rumour, Span, Term, Villager, Visit, When
 from .model_days import Days, PlayedDay, Riding, Scene, Unplaced, Want
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
@@ -194,7 +196,7 @@ from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
     "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Customer", "Customers", "customers_from_data", "Figure", "figure_from_data", "Idle", "Vignette", "idle_from_data", "AT_NEED", "INTRODUCED_WHEN", "Introduction", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Paid", "Shown", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
-    "PlayedDay", "Recipe", "Reply", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Want", "Villager", "Visit", "News", "content_from_data", "days_from_data",
+    "PlayedDay", "Recipe", "Reply", "DaylightForm", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Want", "Villager", "Visit", "News", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",
 ]

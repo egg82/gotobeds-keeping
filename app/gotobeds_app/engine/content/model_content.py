@@ -97,6 +97,11 @@ class Content:
         return {b.id: b.aftermath for b in beats if b.aftermath is not None}
 
     @cached_property
+    def heavy_beats(self) -> frozenset[str]:
+        """The scenes and visits marked `heavy` (`counter/idle.py`)."""
+        return frozenset(b.id for b in (*self.scenes, *self.visits) if b.heavy)
+
+    @cached_property
     def scene_by_id(self) -> dict[str, Scene]:
         return {s.id: s for s in self.scenes}
 

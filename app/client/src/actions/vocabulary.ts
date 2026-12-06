@@ -36,6 +36,15 @@ const fixed = (text: string) => (): string => text;
 const named = (f: Fill): string => String(f['name']);
 const lower = (f: Fill, key: string): string => String(f[key]).toLowerCase();
 
+/** "End morning", or "End morning · to night" when `lands` names where ending passes to. */
+const endLabel = (f: Fill): string => `End ${lower(f, 'slot')}${f['lands'] === undefined ? '' : ` · to ${boundDate(String(f['lands']))}`}`;
+
+/** The landing's day number held to its month ("15 Mar") with a non-breaking space, the weekday left free: a wrapped label
+ * never splits the date's number from its month. */
+function boundDate(lands: string): string {
+  return lands.replace(/(\d+) (?=[A-Za-z])/, '$1\u00a0');
+}
+
 export const ACTIONS = {
   go_on: { label: fixed('Go on'), outcome: 'next_line', region: 'foot' },
 
@@ -68,7 +77,7 @@ export const ACTIONS = {
   open_cords: { label: fixed('Cords'), outcome: 'opens_sheet', region: 'bar' },
   open_window: { label: fixed('Window'), outcome: 'opens_sheet', region: 'bar' },
   open_jars: { label: fixed('Jar shelf'), outcome: 'opens_sheet', region: 'bar' },
-  end_slot: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'bar', passes: true },
+  end_slot: { label: endLabel, outcome: 'spends_time', region: 'bar', passes: true },
   menu: { label: fixed('Menu'), outcome: 'goes', region: 'bar' },
   // In the bar a door's destination is its outcome, so the bare place name says what it does, and fits a phone's bar on
   // one line. Leaving something (a working, a walk-through's end) says "Back to the …" (`back_to_room`).
@@ -81,7 +90,7 @@ export const ACTIONS = {
   wait_for: { label: named, outcome: 'spends_time', region: 'sheet', content: true },
   wait_go: { label: fixed('Wait'), outcome: 'spends_time', region: 'sheet' },
   not_yet: { label: fixed('Not yet'), outcome: 'goes', region: 'sheet' },
-  end_slot_go: { label: (f) => `End ${lower(f, 'slot')}`, outcome: 'spends_time', region: 'sheet', passes: true },
+  end_slot_go: { label: endLabel, outcome: 'spends_time', region: 'sheet', passes: true },
 
   back_to_room: { label: (f) => `Back to the ${String(f['room'])}`, outcome: 'goes', region: 'working' },
   settle_on_it: { label: fixed('Settle on it'), outcome: 'commits', region: 'working' },

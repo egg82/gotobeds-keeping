@@ -100,6 +100,22 @@
     {"visit": "wilf_stomach_indigestion_harvest", "seasons": ["harvest"], "source": "draft"},
     {"visit": "wilf_stomach_chill_harvest", "seasons": ["harvest"], "source": "draft"},
     {"visit": "wilf_ache_stiff_harvest", "seasons": ["harvest"], "source": "draft"},
-    {"visit": "wilf_ache_sprain_harvest", "seasons": ["harvest"], "source": "draft"}
+    {"visit": "wilf_ache_sprain_harvest", "seasons": ["harvest"], "source": "draft"},
+  {"visit": "hob_sleep_wrong_hours", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "ivy_sleep_grief", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "amos_sleep_day_coming", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "hob_ague_relapse", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "ivy_ague_relapse", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "hob_tooth_hollow", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "amos_tooth_abscess", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "josiah_tooth_wind", "seasons": ["thaw"], "source": "draft", "events": ["carter"]},
+  {"visit": "tom_ache_stiff", "seasons": ["thaw"], "source": "draft", "when": {"beat": "tom_lady_day", "is": ["seen"]}},
+  {"visit": "tom_hands_chapped", "seasons": ["thaw"], "source": "draft", "when": {"beat": "tom_lady_day", "is": ["seen"]}},
+  {"visit": "agnes_ache_stiff_green", "seasons": ["green"], "source": "draft", "when": {"beat": "agnes_walks_home", "is": ["seen"]}},
+  {"visit": "agnes_ache_stiff_harvest", "seasons": ["harvest"], "source": "draft", "when": {"beat": "agnes_walks_home", "is": ["seen"]}},
+  {"visit": "amos_ankles_swollen_harvest", "seasons": ["harvest"], "source": "draft"},
+  {"visit": "wilf_hands_chilblains", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "wilf_hands_festered_thumb", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "wilf_cough_feverish", "seasons": ["thaw"], "source": "draft"}
   ]
 }

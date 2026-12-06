@@ -8,6 +8,7 @@ from typing import Any, TypeGuard, Union, get_args, get_origin, get_type_hints
 
 from .day import Slot
 from .endings.reached import Reached
+from .counter.warm import Warm
 
 
 @dataclass(frozen=True)
@@ -188,6 +189,9 @@ class State:
     """(where, line id, day) for each once-limited line that was shown, in order: `where` is what showed it (a visit id for a
     news candidate with a `when`), `day` the day it was shown, and the record is what a later once-limited line and a `when` on `said` read
     (`counter/said.py`). A line that may repeat is never written. Added at format 2."""
+
+    warm: Warm = Warm()
+    """The warm lines heavy beats are still owed (`counter/warm.py`). Added at format 3."""
 
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)

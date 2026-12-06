@@ -7,7 +7,7 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import LEAVE_KINDS, OWN_ONLY_KINDS, News, Pick, Reply, Term, Visit, When
+from .model import LEAVE_KINDS, OWN_ONLY_KINDS, DaylightForm, News, Pick, Reply, Term, Visit, When
 from .kinds.when_data import when_from_data
 from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced, Want
 
@@ -25,7 +25,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "asker", "lets_go", "pays",
-                 "credits", "terms", "stays_until", "trust", "bottles"))
+                 "credits", "terms", "stays_until", "trust", "daylight"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = texts(r["promised"], at(w, "promised"), 1) if "promised" in r else ()
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -34,9 +34,9 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         releases = text(r["releases"], at(w, "releases")) if "releases" in r else None
         calls = text(r["calls"], at(w, "calls")) if "calls" in r else None
         forgets = text(r["forgets"], at(w, "forgets")) if "forgets" in r else None
-        bottles = text(r["bottles"], at(w, "bottles")) if "bottles" in r else None
+        daylight = _daylight(r["daylight"], at(w, "daylight")) if "daylight" in r else None
         night = (works, releases, calls, forgets)
-        if sum(x is not None for x in (hands_over, bottles, *night)) > 1 or (lets_go is not None and any((works, releases, calls))):
+        if sum(x is not None for x in (hands_over, daylight, *night)) > 1 or (lets_go is not None and any((works, releases, calls))):
             raise Fault(w, "conflicting_fields")
         stays_until = count(r["stays_until"], at(w, "stays_until")) if "stays_until" in r else None
         if stays_until is not None and calls is None:
@@ -46,11 +46,16 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
             raise Fault(at(w, "trust"), "unknown_field")
         out[text(key, w)] = Reply(meets, text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, asker=asker, lets_go=lets_go,
-                                  calls=calls, forgets=forgets, bottles=bottles, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
+                                  calls=calls, forgets=forgets, daylight=daylight, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
                                   terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else ())
     return out
+
+
+def _daylight(data: Any, where: str) -> DaylightForm:
+    o = obj(data, where, ("kind", "case"))
+    return DaylightForm(text(o["kind"], at(where, "kind")), text(o["case"], at(where, "case")))
 
 
 def _pays(data: Any, where: str) -> tuple[tuple[str, int], ...]:
@@ -94,10 +99,11 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
 
 _FIELDS = {
     "diagnosis": ((*_COMMON, "case", "request", "on_outcome"),
-                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath", "news")),
-    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath")),
+                  ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath", "heavy",
+                   "news")),
+    "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath", "heavy")),
     "ask": ((*_COMMON, "opening", "picks", "on_outcome"), ("due_in_days", "hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
-                                                            "aftermath")),
+                                                            "aftermath", "heavy")),
 }
 
 
@@ -147,7 +153,7 @@ def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, 
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
                                       "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
-                                      "returns", "settles", "aftermath", "news"))
+                                      "returns", "settles", "aftermath", "heavy", "news"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -171,6 +177,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         returns=text(o["returns"], at(where, "returns")) if "returns" in o else None,
         settles=flag(o["settles"], at(where, "settles")) if "settles" in o else False,
         aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
+        heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
         news=_news(o["news"], at(where, "news")) if "news" in o else (),
     )
 
@@ -179,7 +186,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
 def scene_from_data(data: Any, where: str = "") -> Scene:
     o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "lets_go", "shows_list", "step",
                                                                      "leaves", "repeatable", "wants", "label",
-                                                                     "aftermath"))
+                                                                     "aftermath", "heavy"))
     if ("label" in o) != (o.get("step") == "keep_label"):
         raise Fault(at(where, "label"), "bad_value")
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
@@ -192,7 +199,8 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
                  text(o["leaves"], at(where, "leaves")) if "leaves" in o else None,
                  flag(o["repeatable"], at(where, "repeatable")) if "repeatable" in o else False,
                  wants=_want(o["wants"], at(where, "wants")) if "wants" in o else None,
-                 aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None)
+                 aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
+                 heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False)
 
 
 def _want(data: Any, where: str) -> Want:

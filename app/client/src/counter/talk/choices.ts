@@ -45,7 +45,7 @@ export function choiceSpecs(visit: CounterView): Spec[] {
   }
   const decline: Spec[] = visit.declinable ? [{ ...spec('turn_down', { visit: visit.beat }, 'decline', { visit: visit.beat }), quiet: true }] : [];
   if (visit.kind === 'ask') {
-    const picks = (visit.picks ?? []).filter((p) => p.bottle === null)
+    const picks = (visit.picks ?? []).filter((p) => p.daylight === null)
       .map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
     const quiet = bottlePick(visit) !== null ? { quiet: true as const } : {};
     return [...(picks.length > 0 ? picks : [{ ...letGo, ...quiet }]), ...decline];

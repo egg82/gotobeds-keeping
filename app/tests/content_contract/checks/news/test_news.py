@@ -42,12 +42,12 @@ def test_a_visit_with_no_news_says_its_request_alone() -> None:
 
 def test_a_candidate_with_a_when_is_said_once_a_save_and_the_fallback_repeats() -> None:
     assert said(14, (10,)) == ("ask", "signs", "still")
-    assert said(14, (10,), (("other", "still", 1),)) == ("ask", "signs", "plain"), "a line another visit said is skipped"
-    assert said(14, (10,), (("other", "plain", 1),)) == ("ask", "signs", "still"), "the fallback is never counted as said"
-    assert said(14, (), (("other", "still", 1),)) == said(14, (), (("again", "still", 1),)) == ("ask", "signs", "plain")
+    assert said(14, (10,), (("other", "still", 14),)) == ("ask", "signs", "plain"), "a line another visit said is skipped"
+    assert said(14, (10,), (("other", "plain", 14),)) == ("ask", "signs", "still"), "the fallback is never counted as said"
+    assert said(14, (), (("other", "still", 14),)) == said(14, (), (("again", "still", 14),)) == ("ask", "signs", "plain")
 
 
 def test_a_visit_keeps_the_line_it_said_while_it_is_at_the_counter() -> None:
-    assert said(14, (10,), (("v", "still", 1),)) == ("ask", "signs", "still")
-    assert said(14, (), (("v", "still", 1),)) == ("ask", "signs", "still"), "the visit keeps it though the week moved"
-    assert said(14, (10,), (("v", "gone", 1),)) == ("ask", "signs", "still"), "a line no candidate offers is not kept"
+    assert said(14, (10,), (("v", "still", 14),)) == ("ask", "signs", "still")
+    assert said(14, (), (("v", "still", 14),)) == ("ask", "signs", "still"), "the visit keeps it though the week moved"
+    assert said(14, (10,), (("v", "gone", 14),)) == ("ask", "signs", "still"), "a line no candidate offers is not kept"

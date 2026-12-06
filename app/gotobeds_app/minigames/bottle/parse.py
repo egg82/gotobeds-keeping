@@ -7,7 +7,8 @@ level, with the ring cases' field checks (`..ring.fields`).
                "kind": "call" | "narrow" | "turn_back" | "gentle" | "reach" | "block",
                "calls": [subject id, ...],          # required for call and narrow (at least one), refused otherwise
                "ingredient": str}, ...],            # optional: the stock item a sealed bottle uses up for it
- "subjects": [{"id": str, "name": str, "living": bool, "fen": bool}, ...],
+ "subjects": [{"id": str, "name": str, "living": bool, "fen": bool,
+               "kind": "harm" | "villager" | "animal" | "thing"}, ...],   # kind optional, "thing" when absent
  "goal":     {"comes": [subject id, ...], "gentle": bool},   # at least one subject, each once
  "layers":   int,                                   # 1 to the number of items
  "outcome":  str,
@@ -19,7 +20,7 @@ from typing import Any
 
 from ..ring.fields import CaseFormatError, choice, count, obj, rows, text, unique
 from .guide import guide_from_data
-from .model import KINDS, NAMING, Case, Goal, Item, Kind, Subject
+from .model import KINDS, NAMING, SUBJECT_KINDS, Case, Goal, Item, Kind, Subject
 
 MAX_ITEMS = 7
 """Every bottle of every size is read by the solver: 7 items is 13,699 bottles."""
@@ -69,9 +70,10 @@ def _subjects(data: Any) -> tuple[Subject, ...]:
     out: list[Subject] = []
     for i, row in enumerate(given):
         w = f"subjects[{i}]"
-        r = obj(row, w, ("id", "name", "living", "fen"))
+        r = obj(row, w, ("id", "name", "living", "fen"), ("kind",))
         out.append(Subject(text(r["id"], w + ".id"), text(r["name"], w + ".name"), _flag(r["living"], w + ".living"),
-                           _flag(r["fen"], w + ".fen")))
+                           _flag(r["fen"], w + ".fen"),
+                           choice(r["kind"], w + ".kind", SUBJECT_KINDS) if "kind" in r else "thing"))
     unique([s.id for s in out], "subjects")
     return tuple(out)
 
