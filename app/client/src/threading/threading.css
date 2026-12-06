@@ -72,6 +72,8 @@
 .th-foot .back { margin-right: auto; }
 .th-foot .price { color: var(--g7); font-size: .9em; }
 .th-foot .commit { min-width: 9em; }
+/* What a greyed Tie off still wants: a line under the foot's controls, as the diagnosis foot's reads. */
+.th-foot .missing { flex: 1 0 100%; box-sizing: border-box; order: 2; }
 
 /* The one control the guide allows glows; the rest sit dimmed and shake when tapped. */
 .th .obj.target { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: 0; animation: th-glow 1.8s ease-in-out infinite; }
