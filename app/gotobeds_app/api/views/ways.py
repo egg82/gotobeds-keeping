@@ -67,7 +67,7 @@ def _page(state: engine.State, world: engine.World, patron: str) -> WayPageView:
     pieces = [PieceView(id=e.id, hand="ebba" if e.hand == "ebba" else "mine",
                         text=e.text if e.learned is None or e.id in days else None,
                         written=day_at(state, world, days[e.id]) if e.id in days else None, finishes=e.finishes)
-              for e in engine.pieces(world, patron)]
+              for e in engine.pieces(world, patron) if not e.counts_when_learned or e.id in days]
     written, total = engine.progress(state, world, patron)
     return WayPageView(patron=person(world.content, patron), pieces=pieces, written=written, total=total,
                        reach=_reach(state, world, engine.reach(state, world, patron)))

@@ -20,7 +20,7 @@ def pieces(world: World, patron: str) -> tuple[Entry, ...]:
 def progress(state: State, world: World, patron: str) -> tuple[int, int]:
     """(pieces written, pieces to write in all) on `patron`'s page; Ebba's own count in neither."""
     written = {x for x, _ in state.learned}
-    todo = [e for e in pieces(world, patron) if e.learned is not None]
+    todo = [e for e in pieces(world, patron) if e.learned is not None and (not e.counts_when_learned or e.id in written)]
     return sum(1 for e in todo if e.id in written), len(todo)
 
 

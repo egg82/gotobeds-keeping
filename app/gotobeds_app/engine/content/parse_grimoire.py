@@ -7,7 +7,7 @@ grimoire: {"tags": [tag, ...], "entries": [entry, ...], "record"?: {"found", "re
 tag:      {"id", "name"}   an ingredient's `tags` name these ids; `name` is display text
 entry:    {"id", "about": {"ingredient": id} | {"villager": id} | {"way": patron id} | {"list": patron id or "you"} (exactly one key),
            "hand": "mine" | "ebba" (whose writing it is), "kind": "fact" | "guess" | "gap", "text",
-           "learned"?: learned, "closes"?: entry id, "finishes"?: bool, "went"?: {outcome id: text, ...}, "source"}
+           "learned"?: learned, "closes"?: entry id, "finishes"?: bool, "counts_when_learned"?: bool, "went"?: {outcome id: text, ...}, "source"}
 learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [band, ...]} | {"hold": reading, "is": [band, ...]}
         | {"asked": villager id, "is": [...]} | [condition, ...]   (as a scene's `when`: a list must all hold)
         | {"used": ingredient id}   (the first time making something uses it up: a fact about the ingredient)
@@ -21,7 +21,8 @@ learned:  {"beat": id, "is": [beat state, ...]} | {"trust": patron id, "is": [ba
 
 An entry with no `learned` is on the page from the start; one with `learned` is written the first time it holds, and
 never unwritten. `closes`: writing this entry crosses out an earlier guess or answers an earlier gap. `finishes`: on a
-way's page, writing this entry finishes the way. An entry about `list` writes that patron's name on Ebba's list; its
+way's page, writing this entry finishes the way. `counts_when_learned`: on a way's page, the entry is no piece of the page
+(no blank line, nothing in its count) until it is written. An entry about `list` writes that patron's name on Ebba's list; its
 `text` is the name as written, and a patron with several (one per way of letting go) is named by the first written. One
 about `{"list": "you"}` is the shopkeeper's own line, written in the save's own name, so its `text` is only what the
 content calls it. An
@@ -74,7 +75,7 @@ def _learned(data: Any, where: str) -> Learned:
 
 
 def _entry(data: Any, where: str) -> Entry:
-    o = obj(data, where, ("id", "about", "hand", "kind", "text", "source"), ("learned", "closes", "finishes", "went"))
+    o = obj(data, where, ("id", "about", "hand", "kind", "text", "source"), ("learned", "closes", "finishes", "counts_when_learned", "went"))
     return Entry(
         id=text(o["id"], at(where, "id")), about=_about(o["about"], at(where, "about")),
         hand=choice(o["hand"], at(where, "hand"), HANDS), kind=choice(o["kind"], at(where, "kind"), ENTRY_KINDS),
@@ -82,6 +83,7 @@ def _entry(data: Any, where: str) -> Entry:
         learned=_learned(o["learned"], at(where, "learned")) if "learned" in o else None,
         closes=text(o["closes"], at(where, "closes")) if "closes" in o else None, source=source(o, where),
         finishes=flag(o["finishes"], at(where, "finishes")) if "finishes" in o else False,
+        counts_when_learned=flag(o["counts_when_learned"], at(where, "counts_when_learned")) if "counts_when_learned" in o else False,
         went=_went(o["went"], at(where, "went")) if "went" in o else (),
     )
 
