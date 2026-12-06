@@ -306,7 +306,9 @@ checked once (`app/gotobeds_app/content/daylight/checks.py`):
 - A form displaces an ordinary customer (design ruling on #660). It still spends its serve hour, so a slot that places
   one carries no more customers and forms together than the busiest slot of any played day writes (`customers`, 3 in
   `days.json`), and the day lowers its `customers` count to make room. The six bottle days place theirs on afternoons
-  where no customers are written, 1 against 3, so the rule holds for them as they stand.
+  where no customers are written, 1 against 3, so the rule holds for them as they stand. The reason: the counter never
+  grows, and the playtest found a crowded counter rote. The design session accepted this form of the rule (customers
+  plus forms in a slot no more than the busiest slot any played day has).
 
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the
