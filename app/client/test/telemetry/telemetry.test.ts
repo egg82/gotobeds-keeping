@@ -132,7 +132,7 @@ function tracer(spots: Spot[] = []): { t: Tracer; sent: Record<string, unknown>[
       ?? (schema.properties['kind'] as { enum: string[] }).enum[0]!;
     byKind.set(kind, new Set(Object.keys(schema.properties)));
   }
-  assert.equal(byKind.size, 10, 'the contract names every kind');
+  assert.equal(byKind.size, 11, 'the contract names every kind');
   const { t, sent, clock } = tracer([{ screen: 'diagnosis', case: 'gran_tired' }]);
   t.setSave(2);
   t.opened({ screen: 'diagnosis', case: 'gran_tired' });
@@ -147,8 +147,9 @@ function tracer(spots: Spot[] = []): { t: Tracer; sent: Record<string, unknown>[
   t.lineShown('l2');
   t.error('TypeError', 'https://site/assets/main-ab12.js?v=1:40');
   t.leave();
+  t.stalled(1500);
   t.closed({ screen: 'diagnosis', case: 'gran_tired' });
-  assert.equal(new Set(sent.map((r) => r['kind'])).size, 10, 'every kind was made');
+  assert.equal(new Set(sent.map((r) => r['kind'])).size, 11, 'every kind was made');
   for (const report of sent) {
     const allowed = byKind.get(String(report['kind']));
     assert.ok(allowed !== undefined, `a kind the contract names: ${String(report['kind'])}`);
@@ -157,6 +158,36 @@ function tracer(spots: Spot[] = []): { t: Tracer; sent: Record<string, unknown>[
       if (typeof value === 'string') assert.match(value, /^[A-Za-z0-9_.:/-]{0,64}$/, `${key} is an id`);
     }
   }
+}
+
+// A stall over a second reports its duration and the top screen; one at or under does not; the cap stops a page that blocks often.
+{
+  const { t, sent } = tracer([{ screen: 'counter' }, { screen: 'grimoire' }]);
+  t.stalled(1000);
+  t.stalled(120);
+  t.stalled(1400);
+  assert.deepEqual(sent, [{ kind: 'long_task', screen: 'grimoire', seconds: 1.4 }]);
+  for (let i = 0; i < 50; i++) t.stalled(2000);
+  assert.equal(sent.length, 20, 'one report plus nineteen more, the per-load cap of twenty');
+}
+
+// Started where the browser has no PerformanceObserver or no longtask type: nothing is observed and nothing throws; where it
+// has one, an entry's duration reaches the tracer.
+{
+  const base = { addEventListener: () => undefined, document: { visibilityState: 'visible', addEventListener: () => undefined },
+    performance: { now: () => 0 }, navigator: {}, fetch: () => Promise.resolve(new Response()) };
+  assert.doesNotThrow(() => startTelemetry(base as unknown as Window, () => [])); // a stand-in window -- node has no DOM
+  const observed: unknown[] = [];
+  class Refusing { constructor(_cb: unknown) { /* stand-in */ } observe(opts: unknown): void { observed.push(opts); throw new TypeError('unsupported'); } }
+  assert.doesNotThrow(() => startTelemetry({ ...base, PerformanceObserver: Refusing } as unknown as Window, () => [])); // a stand-in window -- node has no DOM
+  assert.deepEqual(observed, [{ type: 'longtask' }]);
+  const bodies: string[] = [];
+  let callback: ((list: { getEntries: () => { duration: number }[] }) => void) | undefined;
+  class Watching { constructor(cb: typeof callback) { callback = cb; } observe(): void { /* stand-in */ } }
+  const win = { ...base, PerformanceObserver: Watching, fetch: (_u: string, init: { body: string }) => { bodies.push(init.body); return Promise.resolve(new Response()); } };
+  startTelemetry(win as unknown as Window, () => [{ screen: 'counter' }]); // a stand-in window -- node has no DOM
+  callback?.({ getEntries: () => [{ duration: 600 }, { duration: 2300 }] });
+  assert.deepEqual(bodies.map((b) => JSON.parse(b) as unknown), [{ kind: 'long_task', screen: 'counter', seconds: 2.3 }]);
 }
 
 // An error reports its class name or a fixed word, never a message; a name that is not an identifier is not sent.

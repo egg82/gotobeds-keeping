@@ -76,15 +76,16 @@ between commands, and a reader lays those reports beside the save's commands (ow
 (`app/client/src/telemetry.ts`) reports a minigame opened and closed, with how long it was open; each pencilled step
 added or undone, by the key of its control; each refused tap, by the key of what shook; the rules opened; every
 screen, sheet and grimoire section opened; how long each line stayed on screen before the next replaced it; where the
-player was when the page was hidden or closed, one beacon per leave, armed again when the page comes back; and the
-page's own errors, each by its class name (`TypeError`, or `rejected` for a rejection that is not an Error) and the file and line of the top frame, never its message, which can quote what the player typed. Each report carries the
+player was when the page was hidden or closed, one beacon per leave, armed again when the page comes back; each main-thread task
+the page was blocked on for over a second, by its length and the screen it happened on (so a gap in the trace with no
+stall points at the host or the network); and the page's own errors, each by its class name (`TypeError`, or `rejected` for a rejection that is not an Error) and the file and line of the top frame, never its message, which can quote what the player typed. Each report carries the
 save and the seconds since that save's previous report in the same page load.
 
 Ids, counts and durations only: never a line's words or anything the player typed. The api (`POST /api/page-events`)
 holds each report to a fixed schema per kind: a field it does not name is dropped, and an unknown kind, an id with room
 for a sentence (anything with a space), a field past its limit or a body over 2 KiB is refused and not logged. Each
 report it accepts is one `page.event` log line, and nothing is stored, so retention is Loki's. It is always on, so it
-asks no consent. A page load sends at most 3000 reports, 20 errors and 20 leaves, so a loop cannot flood the logs, and
+asks no consent. A page load sends at most 3000 reports, 20 errors, 20 leaves and 20 stalls, so a loop cannot flood the logs, and
 the page's side is a silent no-op until the page starts it and whenever a send fails.
 
 - **Rejected:** checking that the save belongs to the session's account before logging. It costs a database read per

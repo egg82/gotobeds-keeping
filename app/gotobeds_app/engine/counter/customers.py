@@ -25,7 +25,7 @@ from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 
 from ..chance import block
-from ..content import Content, Customer, Customers, Visit
+from ..content import Content, Customer, Customers, PlayedDay, Visit
 from ..day import Slot
 from ..passing.beat_state import holds
 from ..passing.kept import Kept
@@ -161,6 +161,19 @@ def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
     return _Bag(content, _Round(seed, season, villagers), problems)
 
 
+def wanted(content: Content, played: PlayedDay, slot: Slot) -> int:
+    """How many ordinary customers `played` brings in `slot`, the one home of that number: what the day writes, capped on a story day (a slot's own displacements come off the capped count), from the pool's
+    `story_days` day on: a day that places, in a front-room slot, a visit that waits on nothing. A visit with a `when` may
+    not come, and whether it does cannot be read here, since the draw is worked out ahead of the save's state."""
+    written = played.customers.get(slot, 0)
+    story = None if content.customers is None else content.customers.story_days
+    if story is None or played.day < story.from_day or slot not in story.customers:
+        return written
+    visits = (content.visit_by_id[b] for s in FRONT for b in played.beats[s] if b in content.visit_by_id)
+    capped = min(written, story.customers[slot]) if any(v.when is None for v in visits) else written
+    return capped
+
+
 def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None) -> dict[tuple[int, Slot], tuple[str, ...]]:
     content = world.content
     bags = dict[str, _Bag]()
@@ -176,7 +189,7 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
         off = off_on(world, played.day, held)
         for slot in FRONT:
             came: list[str] = []
-            while len(came) < played.customers.get(slot, 0):
+            while len(came) < wanted(content, played, slot):
                 skip = bag.skips(seen, off)
                 here = {content.visit_by_id[c].villager for c in came}
                 who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v, skip))

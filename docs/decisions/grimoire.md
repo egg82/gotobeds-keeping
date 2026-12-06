@@ -14,6 +14,12 @@ up, a fact about a recipe when that recipe is first made, a stopped make include
 misspells lightly, in a few ordinary words alike across her labels and margins, never in a name, a number or
 anything a diagnosis or puzzle reads.
 
+An entry may wait for an ending: `learned` a `when` on `ending`, as a scene's is, written once that ending is reached and
+never in another. Day four's fact about Bryony's wedding keeps to the wedding; Ebba's line that the fen is lowest the nine
+nights before Lady Day is the Nine nights ending's own entry, so it is never on the page for a player who will not walk it
+(design session, #655). Such an entry carries `counts_when_learned`: until it is written it is no piece of its way's page,
+neither a blank line nor in the count, so the page reads five of five on every route and a sixth appears only on that one.
+
 ## A case is recorded on its villager's page
 
 When a diagnosis visit has a result, its villager's grimoire page gets one entry in the shopkeeper's hand: the day,

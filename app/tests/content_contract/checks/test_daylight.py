@@ -6,7 +6,7 @@ from dataclasses import replace
 from gotobeds_app.content import Problem
 from gotobeds_app.content.callings import BottleCalling
 from gotobeds_app.content.daylight import check_daylight
-from gotobeds_app.engine import Slot
+from gotobeds_app.engine import Content, Slot
 from gotobeds_app.services import shipped
 
 
@@ -52,3 +52,26 @@ def test_a_form_that_keeps_a_full_morning_goes_red() -> None:
     assert check_daylight(content, _forms()) == (Problem(f"days.played[{i}].afternoon", "over_busiest", ("4>3",)),)
     days[i] = replace(days[i], customers={Slot.MORNING: 3, Slot.AFTERNOON: 2})
     assert check_daylight(replace(content, days=replace(content.days, played=tuple(days))), _forms()) == ()
+
+
+def _without_miss(content: Content, visit: str) -> tuple[Content, str]:
+    """`content` with the miss line of `visit`'s one reply taken away, and where the check reports it."""
+    i = next(i for i, v in enumerate(content.visits) if v.id == visit)
+    [(key, reply)] = content.visits[i].on_outcome.items()
+    assert reply.daylight is not None and reply.daylight.miss is not None  # control: there is one to take away
+    visits = list(content.visits)
+    visits[i] = replace(visits[i], on_outcome={key: replace(reply, daylight=replace(reply.daylight, miss=None))})
+    return replace(content, visits=tuple(visits)), f"visits[{i}].on_outcome.{key}.daylight.miss"
+
+
+def test_every_unguided_case_has_a_miss_line_and_a_missing_one_goes_red() -> None:
+    content, where = _without_miss(shipped().content, "hob_bottle")
+    assert check_daylight(content, _forms()) == (Problem(where, "missing_field"),)
+
+
+def test_a_guided_first_needs_no_miss_line_and_is_exempt_by_its_guide_not_its_name() -> None:
+    lib = shipped()
+    assert lib.callings["wilf_step"].guided and not lib.callings["hob_dairy"].guided  # a teach is not a guided First
+    wilf = next(v for v in lib.content.visits if v.id == "wilf_bottle")
+    assert all(r.daylight is not None and r.daylight.miss is None for r in wilf.on_outcome.values())
+    assert check_daylight(lib.content, _forms()) == ()
