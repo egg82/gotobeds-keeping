@@ -71,6 +71,10 @@ next. Rings a visit hangs were worked before the save began and stick nothing. E
 will stick the next chalk, counting this week's workings and releasings so far, so the Assessor's ladder is seen coming
 (design ruling on #89, 2026-12-01).
 
+A reading the workings alone would have stuck but a written name moved is `named` on the reading (`Reading.named`), and
+the passed-days line gives it its own case, "the water mark on the church door moves on Saturday, for all your work at
+night" (#716): the player's first clue to the list rule, so it explains no further.
+
 **The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a word,
 moved or still, and the day strip and the door's label say the newest: "Water mark: moved", or "Water mark: still 2
 Saturdays" counting the run up (never "still 0"). A working's preview says what the door will read on Saturday in four

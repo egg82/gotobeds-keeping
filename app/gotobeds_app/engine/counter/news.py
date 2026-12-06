@@ -9,6 +9,7 @@ from ..content import News, Visit
 from ..passing.beat_state import holds
 from ..state import State
 from ..world import World
+from .customers import family_key, has_come
 from .order import counter
 from .said import note_said, said_at, was_said
 
@@ -32,13 +33,24 @@ def news_line(state: State, world: World, visit: Visit) -> str | None:
 
 
 def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
-    """The lines a diagnosis visit says after its opening."""
+    """The lines a diagnosis visit says after its opening. A customer whose case family has come before says its `again`
+    line in place of the first two request lines, so the ask and the signs are never said twice."""
     line = news_line(state, world, visit)
-    return visit.request if line is None else (*visit.request, line)
+    back = visit.again is not None and has_come(state, world, visit.id)
+    request = (visit.again, *visit.request[2:]) if back and visit.again is not None else visit.request
+    return request if line is None else (*request, line)
 
 
 def with_news_said(state: State, world: World) -> State:
-    """`state` with the news of the visit now at the counter written down, when it is a candidate with a `when`."""
+    """`state` with the news of the visit now at the counter written down, when it is a candidate with a `when`, and the
+    visit's case family written down when it has an `again` line (`family_key` and the visit's id, the first to arrive
+    keeping it) (`customers.has_come`)."""
+    visit = world.content.visit_by_id.get(counter(state, world) or "")
+    state = _news_said(state, world)
+    return state if visit is None or visit.again is None else note_said(state, family_key(world.content, visit.id), visit.id)
+
+
+def _news_said(state: State, world: World) -> State:
     visit = world.content.visit_by_id.get(counter(state, world) or "")
     if visit is None:
         return state

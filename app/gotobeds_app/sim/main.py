@@ -15,7 +15,7 @@ from .report import (LOG, print_asked, print_branch, print_customers, print_fail
                      print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .story.history import check_history, shown_entries
-from .story.pace import pace_failures, step_failures
+from .story.pace import pace_failures, step_failures, years_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import measure
@@ -48,8 +48,8 @@ def seeded(library: Library, job: tuple[int, int]) -> tuple[tuple[Run, ...], tup
 
 
 def named_pace_failures(world: World, paced: tuple[Run, ...], pace: Sequence[Failure]) -> list[Failure]:
-    """The pace failures and the step failures of the paced runs, each logged as it is counted."""
-    counted_failures = [*pace, *step_failures(world, paced)]
+    """The pace, step and years failures of the paced runs, each logged as it is counted."""
+    counted_failures = [*pace, *step_failures(world, paced), *years_failures(world, paced)]
     for failure in counted_failures:
         print_failure(failure)
     return counted_failures

@@ -8,8 +8,9 @@
   "events": [
     {"event": "carter", "met": "josiah", "source": "design", "lines": {
       "one": "days_passed_carter_one", "two": "days_passed_carter_two", "many": "days_passed_carter_many"}},
-    {"event": "chalk", "source": "design", "long": ["still", "still_every", "still_then_moved", "mixed"], "lines": {
+    {"event": "chalk", "source": "design", "long": ["named", "still", "still_every", "still_then_moved", "mixed"], "lines": {
       "moved": "days_passed_chalk_moved", "moved_every": "days_passed_chalk_moved_every",
+      "named": "days_passed_chalk_named",
       "still": "days_passed_chalk_still", "still_every": "days_passed_chalk_still_every",
       "still_then_moved": "days_passed_chalk_still_then_moved", "mixed": "days_passed_chalk_mixed"}},
     {"event": "cobb", "met": "cobb", "alone": true, "outranks": ["carter"], "source": "design", "lines": {

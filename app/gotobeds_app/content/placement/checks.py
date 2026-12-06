@@ -5,7 +5,7 @@ daylight knot falls on a day a keeping is being taught (`_knots_apart`)."""
 from collections import Counter
 from collections.abc import Iterator
 
-from ...engine import Content
+from ...engine import Calendar, Content
 from ..problem import Problem
 
 
@@ -58,3 +58,11 @@ def _knots_apart(content: Content) -> Iterator[Problem]:
         if v.id in day and any(r.daylight is not None and r.daylight.kind == "knot" for r in v.on_outcome.values()) \
                 and any(lo <= day[v.id] <= hi for lo, hi in windows):
             yield Problem(f"visits[{i}]", "knot_in_keeping_window")
+
+
+def check_quiet_thursday(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    """No quiet day is a Thursday, the day the Assessor's stage is told (docs/decisions/days.md, "A quiet day is one
+    whose own scene wants the morning to itself")."""
+    for i, d in enumerate(content.days.played):
+        if d.quiet and calendar.facts(d.day).weekday == "thursday":
+            yield Problem(f"days.played[{i}].quiet", "quiet_on_thursday")

@@ -17,10 +17,10 @@ PLAIN = When(None, ("plain",), years="spent")
 W = World(calendar())
 
 
-@pytest.mark.parametrize(("keepings", "band"), [((), "none"), ((1,), "first"), ((1, 2), "first"), ((1, 2, 3), "first"),
+@pytest.mark.parametrize(("keepings", "band"), [((), "none"), ((1,), "first"), ((1, 2), "second"), ((1, 2, 3), "third"),
                                                  ((1, 2, 3, 4), "plain")])
 def test_the_years_spent_stand_in_a_band(keepings: tuple[int, ...], band: str) -> None:
-    """Keepings cost 3, 4, 5 and 6 years: 3 reaches first grey, 18 plainly grey."""
+    """Keepings cost 3, 4, 5 and 6 years: each keeping's running total (3, 7, 12, 18) opens the next band."""
     assert years_band(on(10, keepings)) == band
 
 
