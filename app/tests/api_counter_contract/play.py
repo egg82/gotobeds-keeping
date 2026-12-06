@@ -30,6 +30,9 @@ class Play:
     def state(self) -> Response:
         return self.client.get(f"/api/saves/{self.save_id}/state")
 
+    def case(self, case_id: str) -> Response:
+        return self.client.get(f"/api/saves/{self.save_id}/cases/{case_id}")
+
     def let_customers_go(self) -> Response:
         """Lets each ordinary customer at the counter go (`next`), however many the seed brought, and answers the state
         after."""

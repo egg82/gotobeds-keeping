@@ -1,4 +1,4 @@
-"""`GET /api/cases/{case_id}`: the grimoire's table, and no truth in it."""
+"""`GET /api/saves/{save_id}/cases/{case_id}`: the grimoire's table, and no truth in it."""
 import json
 
 import pytest
@@ -10,14 +10,14 @@ TRUTH_WORDS = {"truth", "real", "true", "answer", "correct", "cause", "outcome",
 
 
 def table(make_client: Maker):
-    return start(make_client).client.get(f"/api/cases/{CASE}").json()
+    return start(make_client).case(CASE).json()
 
 
 def test_the_table_has_the_features_conditions_and_remedies_of_the_case(make_client: Maker):
     got = table(make_client)
     assert set(got) == {"id", "features", "conditions", "remedies"} and got["id"] == CASE
-    assert got["features"] == [{"id": "gran_opinions", "name": "Gran still has opinions"},
-                               {"id": "bryony_yawning", "name": "Bryony is yawning"}]
+    assert got["features"] == [{"id": "gran_opinions", "name": "Gran still has opinions", "ring": None},
+                               {"id": "bryony_yawning", "name": "Bryony is yawning", "ring": None}]
     assert [c["id"] for c in got["conditions"]] == ["gran_tired", "gran_low", "bryony_sleepless"]
     assert [(r["id"], r["name"], r["treats"]) for r in got["remedies"]] == [
         ("tonic", "Tonic", ["gran_tired"]), ("cordial", "Cordial", ["gran_low"]), ("sleep_tea", "Sleep tea", ["bryony_sleepless"])]
@@ -39,35 +39,34 @@ def test_a_condition_reads_as_a_name_an_ending_and_what_it_shows_of_each_feature
 
 def test_each_part_of_the_table_has_exactly_the_fields_the_grimoire_shows(make_client: Maker):
     got = table(make_client)
-    assert {frozenset(f) for f in got["features"]} == {frozenset({"id", "name"})}
+    assert {frozenset(f) for f in got["features"]} == {frozenset({"id", "name", "ring"})}
     assert {frozenset(c) for c in got["conditions"]} == {frozenset({"id", "name", "ends", "has"})}
     assert {frozenset(r) for r in got["remedies"]} == {frozenset({"id", "name", "treats"})}
 
 
 def test_the_table_carries_no_field_naming_what_is_true_of_the_customer(make_client: Maker):
-    got = start(make_client).client.get(f"/api/cases/{CASE}").json()
+    got = start(make_client).case(CASE).json()
     named = keys_anywhere(got) - {"gran_opinions", "bryony_yawning"}
-    assert named == {"id", "features", "conditions", "remedies", "name", "ends", "has", "treats"}
+    assert named == {"id", "features", "conditions", "remedies", "name", "ring", "ends", "has", "treats"}
     assert not named & TRUTH_WORDS
 
 
 def test_no_remedy_outcome_id_appears_anywhere_in_the_raw_body(make_client: Maker):
     ids = outcome_ids()
     assert ids >= {"bryony_sleep_tea", "gran_tonic", "gran_cordial"}, "the shipped visits name the outcomes asserted below"
-    raw = start(make_client).client.get(f"/api/cases/{CASE}").text
+    raw = start(make_client).case(CASE).text
     assert [i for i in ids if i in raw] == []
     assert not {"real_problem", "request", "neither"} & {part for part in raw.replace('"', " ").split()}
 
 
 def test_the_table_is_the_same_whoever_asks_and_whatever_has_been_served(make_client: Maker):
     play = start(make_client)
-    path = f"/api/cases/{CASE}"
-    first = play.client.get(path).content
-    assert start(make_client).client.get(path).content == first
+    first = play.case(CASE).content
+    assert start(make_client).case(CASE).content == first
     other = another_save(play)
     play.send("serve", SERVE)
     other.send("next")
-    assert play.client.get(path).content == first == other.client.get(path).content
+    assert play.case(CASE).content == first == other.case(CASE).content
 
 
 def test_the_pages_state_and_command_bodies_carry_no_outcome_id(make_client: Maker):
@@ -80,14 +79,15 @@ def test_the_pages_state_and_command_bodies_carry_no_outcome_id(make_client: Mak
 
 @pytest.mark.parametrize("case_id", ["nobody", "wilf_eels", "BRYONY_GRAN_TIRED", "bryony_gran_tired_", "1", "gran_tired"])
 def test_a_case_that_does_not_exist_is_404(make_client: Maker, case_id: str):
-    answer = start(make_client).client.get(f"/api/cases/{case_id}")
+    answer = start(make_client).case(case_id)
     assert answer.status_code == 404
     assert set(answer.json()) == {"error"}
     assert outcome_ids().isdisjoint(answer.text)
 
 
 def test_the_case_route_takes_no_other_verb_and_no_bare_path(make_client: Maker):
-    client = start(make_client).client
-    assert client.get("/api/cases/").status_code == 404
-    assert client.post(f"/api/cases/{CASE}", headers={"Origin": "https://testserver"}).status_code in (404, 405)
-    assert json.loads(client.get(f"/api/cases/{CASE}").text)["id"] == CASE
+    play = start(make_client)
+    base = f"/api/saves/{play.save_id}/cases"
+    assert play.client.get(f"{base}/").status_code == 404
+    assert play.client.post(f"{base}/{CASE}", headers={"Origin": "https://testserver"}).status_code in (404, 405)
+    assert json.loads(play.case(CASE).text)["id"] == CASE

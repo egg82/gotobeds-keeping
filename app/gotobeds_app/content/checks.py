@@ -193,8 +193,11 @@ def _recipes(content: Content) -> Iterator[Problem]:
             yield Problem(f"recipes[{i}].unchanged", "missing_unchanged")
 
 
-def _cases(cases: Mapping[str, Case]) -> Iterator[Problem]:
+def _cases(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
+    rings = {r.id for r in content.rings}
     for case_id, case in cases.items():
+        yield from (Problem(f"cases.{case_id}.features[{i}].ring", "unknown_id")
+                    for i, f in enumerate(case.features) if f.ring is not None and f.ring not in rings)
         verdict = check_case(case)
         if not verdict.ok:
             yield Problem(f"cases.{case_id}", "case_fails", verdict.failures)
@@ -283,6 +286,6 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
     Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals, the days-passed fragments); empty
     means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(cases), *check_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
+            *_recipes(content), *_cases(content, cases), *check_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
             *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar))

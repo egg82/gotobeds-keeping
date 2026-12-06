@@ -69,7 +69,7 @@ Wat and Lettice open their arcs, Gran is kept or not, and everything builds towa
 
 | Day | Date | Beat | Due | Night work | Placement | Fills it |
 |---|---|---|---|---|---|---|
-| 10 | Wed 11 Feb | Wat 1: `wat_kit_renewal`. Bryony's gossip, `bryony_jory_gossip`: Jory went into the marsh on Lettice's wedding night. Nan in for her linctus and her opinions, `nan_in_for_linctus` | 3 | keeping | day | built |
+| 10 | Wed 11 Feb | Wat 1: `wat_kit_renewal`, whose grid shows Kit's ring beside "The knot's tight" (tight till Michaelmas; the ring hangs only as he leaves). Bryony's gossip, `bryony_jory_gossip`: Jory went into the marsh on Lettice's wedding night. Nan in for her linctus and her opinions, `nan_in_for_linctus` | 3 | keeping | day | built |
 | 15 | Mon 16 Feb | Lettice 1, `lettice_dream`: stop the dream before the anniversary; really guilt, the door. Ebba's label on her sleep tea. Hob's sweet churn, `hob_sweet_churn`, when Kit's ring was renewed. If Bryony is wary, her basket is left on the step and she doesn't come in (`bryony_basket_on_step`) | 6 | counter | day | built |
 | 22 | Mon 23 Feb | Bryony 3: `bryony_keep_gran` | 7 | keeping | after the walk, 15 | built |
 | 25 | Thu 26 Feb | Lettice 2: Jory's coat, which burns only if she said what she did (`lettice_coat` if she confessed on day 15, else `lettice_coat_held`) | 4 | counter | after Lettice 1, 10 | built |

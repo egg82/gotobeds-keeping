@@ -372,3 +372,22 @@ coming back for it once it is made. Then she goes. A reply's `promised` is a lis
 - **Rejected:** a single shared exit per ending. Said for every visit without its own, it came round a dozen times a
   year; two or three per ending, picked by the visit, keep any one to a handful.
 - **Rejected:** the page drawing the visitor leave on its own. The page decides nothing; what is said is the server's.
+
+## A case shows the evidence it asks about
+
+A case is worked at the counter, where the back room is shut in the morning, so a feature whose only evidence hangs on
+the back-room wall would be a yes or no with nothing to read it from. Wat's "The knot's tight" asked about Kit's ring
+and showed nothing of it (#581). A feature whose evidence is a ring carries a `ring` field naming it
+(`content/data/cases.json`, a feature's `ring`); a name that is not a ring in content fails the load
+(`unknown_id` at `cases.<case id>.features[i].ring`). The case view (`GET /api/saves/{save_id}/cases/{case_id}`) sends
+that ring as the wall's own `RingView`, and the page draws it inline under the feature with the wall's drawing, with
+no renewal: it is read-only. A ring not yet on the wall (a visit's `hangs` hangs it as the visit leaves) is shown as that
+visit would hang it today, tight until its due day; one already hanging is shown as it hangs, slack when it is.
+
+Only a ring is shown. A feature whose evidence is told at the counter (every other story case's, and every ordinary
+customer's) stays a line the visitor says, pointed at by a span.
+
+- **Rejected:** a second ring drawing for the case view. The wall's drawing already says tight or slack and the due day.
+- **Rejected:** showing the renewal on the case. Renewing is night work in the back room; offering it at the counter
+  would be a second place for one action.
+- **Rejected:** the page choosing which ring a feature means from its words. The field is authored where the case is.
