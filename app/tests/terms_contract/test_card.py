@@ -3,7 +3,8 @@ it, becomes a `TermView` whose kind says which row of the card it fills and whos
 import pytest
 
 from gotobeds_app import engine
-from gotobeds_app.api.counter_views import counter_view, ledger_view
+from gotobeds_app.api.counter_views import counter_view
+from gotobeds_app.api.views.wall.ledger import ledger_view
 from gotobeds_app.api.views.terms import term_view
 from gotobeds_app.services import shipped
 
