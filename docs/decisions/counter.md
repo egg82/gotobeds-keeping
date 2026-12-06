@@ -34,9 +34,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   on #712). A case family is a villager's visits that open on the same request line: the winter, green and harvest
   sizes of one complaint. The pool's `recur_gap` (28) makes the draw pass over a family that came fewer days ago, never
   spending it and never leaving a slot short; over 20 seeds and the three players the gap cost no customer and changed
-  about one customer-day in six, the first on day 75. A visit of a family that has come on an earlier day of the draw
-  (`returning`, worked out from the seed and the calendar like what was seen) says its `again` line in place of its ask
-  and signs, then the rows the larger size adds; the ask and signs of a case are never said twice in a save
+  about one customer-day in six, the first on day 75. The gap reads the draw; what a return says reads the save: a visit of
+  a family one of whose visits has reached the counter and gone (a result on the state, `has_come`) says its `again` line
+  in place of its ask and signs, then the rows the larger size adds, so a family drawn only on a day the player skipped
+  still gets its plain ask. The ask and signs of a case are never said twice in a save
   (`app/gotobeds_app/sim/showings.py`). Each `again` line carries the ask's own span with the same `points_at`: the
   customer's guess is a clue, so a return keeps it and the `asked` reply stays true (`again_span`, and `again_missing`
   for a size with no return line, `app/gotobeds_app/content/customers/checks.py`). A return's lines say nothing a grid row

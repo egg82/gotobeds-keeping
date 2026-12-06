@@ -5,8 +5,8 @@ from importlib import import_module
 
 import pytest
 
-from gotobeds_app.engine import Customers, World, new_game, request_lines
-from gotobeds_app.engine.counter.customers import FRONT, coming, family, returning
+from gotobeds_app.engine import Customers, State, World, new_game, request_lines
+from gotobeds_app.engine.counter.customers import FRONT, coming, family
 from gotobeds_app.sim.showings import Showings
 from gotobeds_app.sim.violation import LINE_TWICE
 from tests.sim_contract.lib import library
@@ -50,53 +50,65 @@ def test_the_gap_costs_no_customer() -> None:
     assert all(len(_came(W, s)) == len(_came(loose, s)) for s in SEEDS)
 
 
-def _back(seed: int) -> tuple[int, str]:
-    return next((d, v) for d, v in _came(W, seed) if returning(W, seed, d, v))
-
-
-def test_a_return_is_a_family_that_came_on_an_earlier_day_and_a_first_visit_is_not() -> None:
-    came = _came(W, 1)
-    first: dict[tuple[str, str], int] = {}
-    for day, visit in came:
+def _pair(seed: int) -> tuple[int, str, str]:
+    """(day, visit, earlier) for a visit drawn on a later day than another of its case family."""
+    first: dict[tuple[str, str], str] = {}
+    for day, visit in _came(W, seed):
         key = family(W.content, visit)
-        assert returning(W, 1, day, visit) == (key in first and first[key] < day)
-        first.setdefault(key, day)
-    assert any(returning(W, 1, d, v) for d, v in came) and not returning(W, 1, *came[0])
+        if key in first and first[key] != visit:
+            return day, visit, first[key]
+        first.setdefault(key, visit)
+    raise AssertionError("no family came back")
 
 
-def test_a_return_says_its_again_line_then_only_the_rows_the_ask_and_signs_did_not_carry() -> None:
-    day, visit = _back(1)
+def _at(seed: int, day: int, visit: str, **fields: object) -> State:
+    return replace(new_game(seed, W), day=day, next_up=(visit,), **fields)
+
+
+def _says(state: State, visit: str) -> tuple[str, ...]:
+    return request_lines(state, W, W.content.visit_by_id[visit])
+
+
+def _skipped_day_gets_the_plain_ask() -> None:
+    day, visit, earlier = _pair(1)
     v = W.content.visit_by_id[visit]
-    state = replace(new_game(1, W), day=day, next_up=(visit,))
     assert v.again is not None and len(v.request) > 2
-    assert request_lines(state, W, v)[:len(v.request) - 1] == (v.again, *v.request[2:])
-    first = next(x for d, x in _came(W, 1) if not returning(W, 1, d, x))
-    assert request_lines(replace(state, day=_day_of(1, first), next_up=(first,)), W, W.content.visit_by_id[first])[:2] == \
-        W.content.visit_by_id[first].request[:2]
+    came = _at(1, day, visit, results=((earlier, "left"),))
+    assert _says(came, visit)[:len(v.request) - 1] == (v.again, *v.request[2:])
+    assert _says(_at(1, day, visit), visit)[:2] == v.request[:2]
+    skipped = _at(1, day, visit, passed=(earlier,))
+    assert _says(skipped, visit)[:2] == v.request[:2]
+
+
+def test_a_return_says_its_again_line_once_the_family_has_been_at_the_counter_and_a_skipped_day_does_not_count() -> None:
+    _skipped_day_gets_the_plain_ask()
+
+
+def test_keying_the_return_on_the_draw_instead_of_the_save_fails_the_skipped_day_case(monkeypatch: pytest.MonkeyPatch) -> None:
+    def drawn(state: State, world: World, visit: str) -> bool:
+        return any(family(world.content, v) == family(world.content, visit) and d < state.day for d, v in _came(world, state.seed))
+
+    monkeypatch.setattr(import_module("gotobeds_app.engine.counter.news"), "has_come", drawn)
+    with pytest.raises(AssertionError):
+        _skipped_day_gets_the_plain_ask()
 
 
 def _day_of(seed: int, visit: str) -> int:
     return next(d for d, v in _came(W, seed) if v == visit)
 
 
-def _never(*_args: object, **_kw: object) -> bool:
-    return False
-
-
-def _shown(shows: Showings, seed: int, day: int, visit: str) -> list[str]:
-    after = replace(new_game(seed, W), day=day, next_up=(visit,))
-    return [x.detail for x in shows.record(after, W) if x.invariant == LINE_TWICE and " arrival " not in x.detail]
+def _shown(shows: Showings, state: State) -> list[str]:
+    return [x.detail for x in shows.record(state, W) if x.invariant == LINE_TWICE and " arrival " not in x.detail]
 
 
 def test_the_simulator_passes_a_return_on_its_again_line_and_catches_one_that_repeats_the_ask(monkeypatch: pytest.MonkeyPatch) -> None:
-    day, visit = _back(1)
-    earlier = next(x for d, x in _came(W, 1) if d < day and family(W.content, x) == family(W.content, visit))
+    day, visit, earlier = _pair(1)
     shows = Showings()
-    assert _shown(shows, 1, _day_of(1, earlier), earlier) == []
-    assert _shown(shows, 1, day, visit) == []
-    monkeypatch.setattr(import_module("gotobeds_app.engine.counter.news"), "returning", _never)
+    assert _shown(shows, _at(1, _day_of(1, earlier), earlier)) == []
+    assert _shown(shows, _at(1, day, visit, results=((earlier, "left"),))) == []
+    monkeypatch.setattr(import_module("gotobeds_app.engine.counter.news"), "has_come", lambda *_a: False)
     shows = Showings()
-    _shown(shows, 1, _day_of(1, earlier), earlier)
-    bad = _shown(shows, 1, day, visit)
+    _shown(shows, _at(1, _day_of(1, earlier), earlier))
+    bad = _shown(shows, _at(1, day, visit, results=((earlier, "left"),)))
     ask = W.content.visit_by_id[visit].request[0]
     assert any(ask in d and "again, after" in d for d in bad) and any("without its return line" in d for d in bad)

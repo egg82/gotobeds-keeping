@@ -2209,7 +2209,7 @@
   {"id": "hob_cough_dry_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I've got "},
     {"text": "a tickle in my throat", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
-    {"text": " again. I'd like the coltsfoot tea. I was up with a heifer half the night."}
+    {"text": " again. I'd like the coltsfoot tea. I've taken on a new girl at the dairy, and she sings at the churn."}
   ]},
   {"id": "hob_cough_dry_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I've got "},
@@ -2429,7 +2429,7 @@
   {"id": "hob_ache_rheumatism_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've "},
     {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
-    {"text": " again, and I'd like the cold compress. The red heifer got through the drove gate again, and I had to fetch her back."}
+    {"text": " again, and I'd like the cold compress. One of the heifers got through the drove gate, and I had to fetch her back."}
   ]},
   {"id": "hob_ache_rheumatism_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've "},
