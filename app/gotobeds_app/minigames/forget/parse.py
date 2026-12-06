@@ -5,7 +5,8 @@ level.
 {"id": str,
  "herbs":    [{"id": str, "short": str, "kind": "reed" | "myrtle" | "moss", "rule": str,
                "at": {"x": number, "y": number},    # where its card sits (`layout.py`)
-               "memory": str,                       # required unless moss: what the herb holds
+               "memory": str,                       # a forgetting's herb: what the herb holds
+               "effect": str,                       # a smoke's herb: what its smoke does
                "catches_from": herb id,             # required for myrtle, refused otherwise
                "passes_to": herb id}, ...],         # optional, myrtle only
  "ties":     [{"id": str, "herbs": [herb id, herb id]}, ...],
@@ -16,8 +17,11 @@ level.
  "guide":    {...}}                                 # optional: the guided First (`guide.py`)
 ```
 Ids are non-empty strings, unique within their list; a bundle holds 2 to `MAX_HERBS` herbs. Besides the shared codes
-(`..ring.fields.CaseFormatError`): `not_a_memory` for a herb that can burn with no `memory` (each herb burnt costs the
-worker one memory of their own, so every herb that can burn must be one of the asker's), `too_long` for a `short` over
+(`..ring.fields.CaseFormatError`): `not_a_memory` for a herb that can burn with neither `memory` nor `effect` (each herb
+burnt in a forgetting costs the worker one memory of their own, so every herb that can burn there must be one of the
+asker's; in a smoke it must have an effect), `bad_value` at `.effect` for a herb with both, `mixed_readings` at `herbs` for
+a case whose herbs read some as memories and some as effects (a case is a forgetting or a smoke, never both), `bad_value` at
+`spare` for a smoke without exactly one herb to spare, and at `wish` for a smoke with a wish, `too_long` for a `short` over
 `layout.SHORT_MOST` letters, `out_of_range` for a herb whose card does not sit wholly inside the bundle, `overlap` for
 two cards sharing ground at the narrowest width, `never_burns` for moss in `burn` or as the `wish`, `not_tied` for a
 myrtle's `catches_from` or `passes_to` with no tie to it, `self_tie` for a tie binding a herb to itself, and `bad_value`
@@ -56,10 +60,12 @@ def _spot(data: Any, w: str) -> tuple[float, float]:
 
 
 def _herb(row: Any, w: str, ids: list[str]) -> Herb:
-    r = obj(row, w, ("id", "short", "kind", "rule", "at"), ("memory", "catches_from", "passes_to"))
+    r = obj(row, w, ("id", "short", "kind", "rule", "at"), ("memory", "effect", "catches_from", "passes_to"))
     kind = _kind(choice(r["kind"], w + ".kind", KINDS))
-    if kind != "moss" and "memory" not in r:
+    if kind != "moss" and "memory" not in r and "effect" not in r:
         raise CaseFormatError(w + ".memory", "not_a_memory")
+    if "memory" in r and "effect" in r:
+        raise CaseFormatError(w + ".effect", "bad_value")
     ends: dict[str, str | None] = {"catches_from": None, "passes_to": None}
     for end in ends:
         if end in r and kind != "myrtle":
@@ -71,11 +77,23 @@ def _herb(row: Any, w: str, ids: list[str]) -> Herb:
     if kind == "myrtle" and ends["catches_from"] is None:
         raise CaseFormatError(w + ".catches_from", "missing_field")
     memory = text(r["memory"], w + ".memory") if "memory" in r else None
+    effect = text(r["effect"], w + ".effect") if "effect" in r else None
     short = text(r["short"], w + ".short")
     if len(short) > layout.SHORT_MOST:
         raise CaseFormatError(w + ".short", "too_long")
-    return Herb(text(r["id"], w + ".id"), short, memory, kind, ends["catches_from"],
+    return Herb(text(r["id"], w + ".id"), short, memory, effect, kind, ends["catches_from"],
                 ends["passes_to"], text(r["rule"], w + ".rule"), _spot(r["at"], w + ".at"))
+
+
+def _check_readings(herbs: tuple[Herb, ...], spare: tuple[str, ...], wish: str | None) -> None:
+    """A case is a forgetting (memories) or a smoke (effects); a smoke spares exactly one herb and has no wish."""
+    smoke = any(h.effect is not None for h in herbs)
+    if smoke and any(h.memory is not None for h in herbs):
+        raise CaseFormatError("herbs", "mixed_readings")
+    if smoke and len(spare) != 1:
+        raise CaseFormatError("spare", "bad_value")
+    if smoke and wish is not None:
+        raise CaseFormatError("wish", "bad_value")
 
 
 def _check_apart(herbs: tuple[Herb, ...]) -> None:
@@ -162,5 +180,6 @@ def case_from_data(data: Any) -> Case:
     if any(s in burn for s in spare):
         raise CaseFormatError("spare", "bad_value")
     wish = _wish(top, herbs, burn, spare)
+    _check_readings(herbs, spare, wish)
     guide = guide_from_data(top["guide"], ids, [t.id for t in ties]) if "guide" in top else None
     return Case(text(top["id"], "id"), herbs, ties, burn, spare, wish, _outcomes(top["outcomes"], wish), guide)

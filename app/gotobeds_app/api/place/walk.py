@@ -15,9 +15,9 @@ from .screens import Worked
 from .views import PlaceView
 
 COMMITS = {"diagnosis": ("serve",), "threading": ("thread", "daylight"), "unthreading": ("unthread",), "bottle": ("call_back", "daylight"),
-           "forgetting": ("burn",)}
-"""The commands each surface commits with: a bottle's or a knot's is `daylight` over the counter, `call_back` or
-`thread` over the back room."""
+           "forgetting": ("burn", "daylight")}
+"""The commands each surface commits with: a bottle's, a knot's or a smoke's is `daylight` over the counter, `call_back`,
+`thread` or `burn` over the back room."""
 
 
 class WalkView(BaseModel):

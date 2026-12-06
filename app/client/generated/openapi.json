@@ -3933,13 +3933,18 @@
           "visit",
           "screen"
         ],
-        "title": "ForgettingScreen"
+        "title": "ForgettingScreen",
+        "description": "A bundle burnt over the back room, or a smoke bound straight over the counter."
       },
       "ForgettingView": {
         "properties": {
           "id": {
             "type": "string",
             "title": "Id"
+          },
+          "everyday": {
+            "type": "boolean",
+            "title": "Everyday"
           },
           "herbs": {
             "items": {
@@ -3999,6 +4004,7 @@
         "type": "object",
         "required": [
           "id",
+          "everyday",
           "herbs",
           "height",
           "ties",
@@ -4148,6 +4154,17 @@
             ],
             "title": "Memory"
           },
+          "effect": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Effect"
+          },
           "kind": {
             "type": "string",
             "title": "Kind"
@@ -4192,6 +4209,7 @@
           "id",
           "short",
           "memory",
+          "effect",
           "kind",
           "catches_from",
           "passes_to",

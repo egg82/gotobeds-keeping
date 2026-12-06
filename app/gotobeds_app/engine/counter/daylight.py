@@ -32,7 +32,8 @@ from .order import behind, counter
 from .visits import concluded, meet, visit_of
 
 FORMS: dict[str, Callable[[World], Mapping[str, Daylit]]] = {"bottle": lambda world: world.callings,
-                                                              "knot": lambda world: world.knots}
+                                                              "knot": lambda world: world.knots,
+                                                              "smoke": lambda world: world.smokes}
 """Each form kind's cases in the world, by case id."""
 
 

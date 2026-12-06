@@ -19,7 +19,9 @@ class HerbView(BaseModel):
     short: str
     """Its label on the bundle."""
     memory: str | None
-    """What it holds, as it reads inside a sentence; None only for moss that holds nothing."""
+    """What it holds, as it reads inside a sentence; None for moss that holds nothing and for every herb of a smoke."""
+    effect: str | None
+    """For a smoke's herb, what its smoke does, as it reads after "smoke"; None otherwise."""
     kind: str
     """"reed" (burns, and passes fire along every tie), "myrtle" (burns one way) or "moss" (never burns)."""
     catches_from: str | None
@@ -65,6 +67,9 @@ class ForgettingView(BaseModel):
     no answer: which plans forget, and what each would lead to, stay on the server."""
 
     id: str
+    everyday: bool
+    """A smoke: bound at the counter for the visitor there by the `daylight` command (plan: the herb to light, the herb to
+    wet and the tie to cut, each "" for none), costing the hour and no memory; false for a forgetting burnt at night."""
     herbs: list[HerbView]
     height: float
     """The bundle's height in em, down to the lowest card's bottom."""
@@ -87,9 +92,9 @@ def get_forgetting(case_id: str, account: Account, svc: Svc) -> ForgettingView:
     if account is None or table is None:
         raise NotFound()
     return ForgettingView(
-        id=table.id, burn=list(table.burn), spare=list(table.spare), wish=table.wish, done=table.done,
+        id=table.id, everyday=table.smoke, burn=list(table.burn), spare=list(table.spare), wish=table.wish, done=table.done,
         height=table.height,
-        herbs=[HerbView(id=h.id, short=h.short, memory=h.memory, kind=h.kind, catches_from=h.catches_from,
+        herbs=[HerbView(id=h.id, short=h.short, memory=h.memory, effect=h.effect, kind=h.kind, catches_from=h.catches_from,
                         passes_to=h.passes_to, rule=h.rule, x=h.x, y=h.y) for h in table.herbs],
         ties=[TieView(id=i, herbs=[a, b]) for i, a, b in table.ties],
         guide=[BurnStepView(act=s.act, herb=s.herb, tie=s.tie, lights=[PieceView(kind=k, id=i) for k, i in s.lights],

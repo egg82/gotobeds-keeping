@@ -118,7 +118,7 @@ its bottle at night through the world's `Calling`, at `keeping_price` years, han
 (`Hung.called`; `back_room/call.py`, `call_work(state, world)`). Wire form: `("call_back", {"visit": str, "layers": [...]})`.
 An ask pick whose reply names a `daylight` form (`DaylightForm(kind, case)`) performs it at the counter instead:
 `Daylight(visit, plan)` does it there for the serve hour, with no ring, years or night (`counter/daylight.py`,
-`daylight_pick`; `FORMS` holds each kind's rules: a bottle's `Calling.seal`, a knot's `World.knots`). Its slot draws a
+`daylight_pick`; `FORMS` holds each kind's rules: a bottle's `Calling.seal`, a knot's `World.knots`, a smoke's `World.smokes`: a bundle bound for the household to light, plan = herb to light, herb to wet and tie to cut, each "" for none). Its slot draws a
 customer fewer (`wanted`). Wire form: `("daylight", {"visit": str, "plan": [...]})`; a log from before holds `("bottle", {"visit": str, "layers": [...]})`, which
 `from_wire` reads as the same command.
 

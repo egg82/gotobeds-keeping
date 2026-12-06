@@ -1,10 +1,12 @@
 {
  "id": "first",
+ "everyday": false,
  "herbs": [
   {
    "id": "wed",
    "short": "Wed",
    "memory": null,
+   "effect": null,
    "kind": "moss",
    "catches_from": null,
    "passes_to": null,
@@ -16,6 +18,7 @@
    "id": "door",
    "short": "Door",
    "memory": "the door",
+   "effect": null,
    "kind": "reed",
    "catches_from": null,
    "passes_to": null,
@@ -27,6 +30,7 @@
    "id": "son",
    "short": "Son",
    "memory": "the son",
+   "effect": null,
    "kind": "myrtle",
    "catches_from": "door",
    "passes_to": null,

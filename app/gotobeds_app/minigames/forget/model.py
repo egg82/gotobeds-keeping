@@ -19,15 +19,17 @@ VERDICTS: tuple[str, ...] = ("done", "wish_kept", "wish_lost")
 
 @dataclass(frozen=True)
 class Herb:
-    """One herb in the bundle, holding one memory. `kind`: `reed` burns and passes fire along every tie; `myrtle` burns
+    """One herb in the bundle, holding one memory or, in a smoke, one effect. `kind`: `reed` burns and passes fire along every tie; `myrtle` burns
     one way, catching only from `catches_from` and passing only to `passes_to` (None: to nothing); `moss` never burns.
     `short` is its label on the bundle ("Door"); `memory` what it holds, as it reads inside a sentence ("barring the
-    door"), set on every herb that can burn, since each one burnt costs the worker a memory of their own; `rule` is
-    its one shown line; `at` where its card sits on the hearth (`layout.py`: `x` a percentage of the bundle's width, `y`
+    door"), set on every herb that can burn in a forgetting, since each one burnt costs the worker a memory of their own;
+    `effect` what its smoke does, as it reads after "smoke" ("sweetens the air"), set instead of `memory` on every herb that
+    can burn in a smoke (`Case.smoke`); `rule` is its one shown line; `at` where its card sits on the hearth (`layout.py`: `x` a percentage of the bundle's width, `y`
     in em from its top)."""
     id: str
     short: str
     memory: str | None
+    effect: str | None
     kind: Kind
     catches_from: str | None
     passes_to: str | None
@@ -109,6 +111,11 @@ class Case:
 
     def herb(self, herb_id: str) -> Herb:
         return next(h for h in self.herbs if h.id == herb_id)
+
+    @property
+    def smoke(self) -> bool:
+        """The bundle is a smoke: its herbs hold effects, no memories (`parse.py`), so burning costs the worker nothing."""
+        return any(h.effect is not None for h in self.herbs)
 
     @property
     def height(self) -> float:

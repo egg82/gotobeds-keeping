@@ -2,7 +2,7 @@
 // tapping the same again takes it back; Start again clears the plan. While a guided First runs (the case's `guide`,
 // from the API), only its current step's action acts (docs/decisions/teaching.md, "Minigames teach by trying, not by
 // text"); the step a plan is on follows the server's `current_step` (gotobeds_app/minigames/forget/guide.py).
-import type { ForgettingView } from '../api';
+import type { ForgettingView, LineView } from '../api';
 import type { Plan, Reading } from './reading';
 
 export type Step = ForgettingView['guide'][number];
@@ -24,6 +24,8 @@ export interface Hand {
   locked: boolean;
   /** The memories the shopkeeper has to give (the listing's `blanks`): a plan burning more is never offered. */
   memories: number;
+  /** What the asker said to the smoke that last missed, until the plan changes; null otherwise. */
+  miss: LineView | null;
 }
 
 function shown(step: Step, plan: Plan): boolean {
@@ -58,14 +60,16 @@ export function after(plan: Plan, action: Action): Plan {
 
 /** What the rules of the surface let through now: any sound tap unguided, only the step's own action guided. Moss is
  * damp already, so it is never wetted; lighting the bundle needs a plan that forgets, for no more memories than there
- * are to give (anything else the server refuses, so it is not offered). */
+ * are to give (anything else the server refuses, so it is not offered). A smoke's bundle is bound once something is lit and is never greyed
+ * for what it would do: a miss is the asker's to answer (docs/decisions/principles.md, "A refused seal at the counter is
+ * the asker's to answer"). */
 export function allows(table: ForgettingView, hand: Hand, action: Action): boolean {
   if (hand.locked) return false;
   const { plan } = hand;
   let sound = true;
   if (action.kind === 'wet') sound = table.herbs.find((h) => h.id === action.herb)?.kind !== 'moss';
   else if (action.kind === 'clear') sound = plan.light !== null || plan.wet !== null || plan.cut !== null;
-  else if (action.kind === 'commit') sound = hand.reading.status === 'forgotten' && hand.reading.burnt.length <= hand.memories;
+  else if (action.kind === 'commit') sound = table.everyday ? plan.light !== null : hand.reading.status === 'forgotten' && hand.reading.burnt.length <= hand.memories;
   return sound && (hand.guided ? stepAllows(hand.step, action) : true);
 }
 

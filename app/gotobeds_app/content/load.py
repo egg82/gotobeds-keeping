@@ -20,7 +20,7 @@ from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingKnot, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
-from .forgettings import HearthForgetting, check_affordable, check_forgettings, forgettings_from_data
+from .forgettings import HearthForgetting, HearthSmoke, check_affordable, check_forgettings, forgettings_from_data
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
 from .threadings import check_knots, check_rings, check_threadings, knots_of, threadings_from_data
@@ -72,12 +72,13 @@ class Library:
     def world(self) -> World:
         """What a save is played against: the calendar, the content, each diagnosis case as the engine's `Diagnosis`,
         each threading case as its `Keeping`, each releasing case as its `Release`, each calling case as its `Calling`,
-        each forgetting case as its `Forgetting` and each knot as its `Daylit`."""
+        each forgetting case as its `Forgetting` (a smoke as its `Daylit`) and each knot as its `Daylit`."""
         return World(self.calendar, self.content, {id: CaseDiagnosis(case) for id, case in self.cases.items()},
                      {id: RingKeeping(case) for id, case in self.threadings.items()},
                      {id: RingRelease(u.ring, u.case) for id, u in self.unthreadings.items()}, self.callings,
-                     {id: HearthForgetting(case) for id, case in self.forgettings.items()},
-                     {id: RingKnot(self.threadings[id]) for id in self.knots})
+                     {id: HearthForgetting(case) for id, case in self.forgettings.items() if not case.smoke},
+                     {id: RingKnot(self.threadings[id]) for id in self.knots},
+                     {id: HearthSmoke(case) for id, case in self.forgettings.items() if case.smoke})
 
 
 def _read(path: Path) -> Any:
@@ -118,7 +119,8 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_tied_released(content, threadings, unthreadings)
                 + check_book(content, cal)
-                + check_callings(content, callings) + check_daylight(content, {"bottle": callings, "knot": {k: RingKnot(threadings[k]) for k in knots}})
+                + check_callings(content, callings) + check_daylight(content, {"bottle": callings, "knot": {k: RingKnot(threadings[k]) for k in knots},
+                                                                  "smoke": {k: HearthSmoke(c) for k, c in forgettings.items() if c.smoke}})
                 + check_knots(content, threadings, knots) + check_forgettings(content, forgettings)
                 + check_affordable(content, cal, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_calendar_whens(content, cal) + tuple(check_news_seasons(content, cal))

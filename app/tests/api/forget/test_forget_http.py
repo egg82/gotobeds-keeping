@@ -47,10 +47,11 @@ def test_a_shopkeeper_with_too_few_memories_sees_the_bundle_greyed_before_openin
 def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
     save = _fixture(make_client)
     table = save.client.get("/api/forgettings/first").json()
-    assert set(table) == {"id", "herbs", "height", "ties", "burn", "spare", "wish", "guide", "done"}
+    assert set(table) == {"id", "everyday", "herbs", "height", "ties", "burn", "spare", "wish", "guide", "done"}
     assert [h["id"] for h in table["herbs"]] == ["wed", "door", "son"]
     assert table["herbs"][2]["catches_from"] == "door"
     assert (table["burn"], table["spare"], table["wish"]) == (["door"], ["son"], None)
+    assert table["everyday"] is False
     assert [s["act"] for s in table["guide"]] == ["light", "cut", "commit"]
     assert "door_forgotten" not in str(table)
     assert save.client.get("/api/forgettings/nope").status_code == 404
