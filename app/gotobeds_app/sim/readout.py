@@ -4,7 +4,7 @@ worth playing")."""
 from collections import Counter
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import (Bottle, Burn, Choose, Command, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind,
+from gotobeds_app.engine import (Bottle, Burn, Choose, Command, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind, holding,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  bottle_pick, slot_beats)
 
@@ -161,7 +161,7 @@ class Readout:
             if here:
                 self.came.setdefault(season, []).extend(here)
                 self.came_on.setdefault(state.day, []).extend(here)
-                self.rounds.slot(world, season, state.day, here)
+                self.rounds.slot(world, season, state.day, here, holding(state, world))
         self.nights.reach(state, world)
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:

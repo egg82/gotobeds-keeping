@@ -111,3 +111,31 @@ def test_a_day_asking_for_customers_who_ask_wrong_needs_one_in_its_season_s_pool
     with pytest.raises(ContentFormatError) as raised:
         content(d)
     assert (raised.value.where, raised.value.reason) == ("days.played[1].customers_ask", "bad_value")
+
+
+def test_an_entry_parses_its_events_and_its_when_which_is_one_condition_or_a_list_of_them() -> None:
+    d = pooled()
+    d["customers"]["pool"][0].update({"events": ["chalk"], "when": [{"beat": "dusk", "is": ["seen"]}, {"beat": "bo_cough", "is": ["seen"]}]})
+    pool = content(d).customers
+    assert pool is not None
+    entry = pool.pool[0]
+    assert entry.events == ("chalk",) and entry.when is not None
+    assert [c.beat for c in entry.when.conditions] == ["dusk", "bo_cough"]
+
+
+@pytest.mark.parametrize(("field", "value", "where", "reason"), [
+    ("events", ["nobody_comes"], "customers.pool[0].events[0]", "unknown_id"),
+    ("when", {"beat": "ghost", "is": ["seen"]}, "customers.pool[0].when", "unknown_id"),
+    ("when", {"trust": "bo", "is": ["close"]}, "customers.pool[0].when", "not_a_beat_condition"),
+    ("when", [{"beat": "bo_cough", "is": ["seen"]}, {"trust": "bo", "is": ["close"]}], "customers.pool[0].when", "not_a_beat_condition"),
+])
+def test_an_entry_waiting_on_no_event_or_no_beat_condition_is_refused_at_its_path(field: str, value: Any, where: str, reason: str) -> None:
+    d = pooled()
+    d["customers"]["pool"][0][field] = value
+    assert (where, reason, ()) in listing(d)
+
+
+def test_an_entry_waiting_on_a_beat_no_day_places_is_not_placed() -> None:
+    d = pooled()
+    d["customers"]["pool"][0]["when"] = {"beat": "bo_cough", "is": ["seen"]}
+    assert ("customers.pool[0].when", "not_placed", ()) in listing(d)
