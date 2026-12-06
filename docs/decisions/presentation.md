@@ -25,6 +25,9 @@ real browser at 360 and 390 wide.
 On a phone-layout counter the wall band grows to hold the talk, its choices and the owed notes, and the counter grows with
 it; nothing is squeezed to the viewport, so a note never sits under a choice. `app/client/render/fit/wall-note.mjs` checks it
 from 390 to 768 wide.
+On a phone the counter top is as tall as its stock and the page scrolls; the stock never rides above the room line, and the
+bottom bar stays pinned inside the screen at every scroll position (design session, on #693). With little stock the counter
+is the same as before. `app/client/render/jars/tall-stock.mjs` measures the fullest stock at 390 by 667.
 Every screen fits a desk screen at every text size, in both fonts (owner, on #548): from a 1080p laptop to 4K at 100,
 150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole and the page never scrolls. Text wraps
 or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
