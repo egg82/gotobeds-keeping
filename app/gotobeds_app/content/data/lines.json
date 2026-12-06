@@ -2734,5 +2734,11 @@
   {"id": "amos_knew_leaf", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "That's mine. A mark for every Saturday it stuck. That winter it stuck 17 Saturdays running. I've not had a run like it since the Saltcote winter."},
   {"id": "amos_knew_chair", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "When he has gone across to the church, you turn Ebba's chair to face the wall."},
   {"id": "nine_ebba_apron", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba hangs her wet apron on the hook beside the blue one."},
-  {"id": "allright_apron", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You fill the jars in her blue apron, and before the day is out it has linctus down the front."}
+  {"id": "allright_apron", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You fill the jars in her blue apron, and before the day is out it has linctus down the front."},
+  {"id": "cobb_intro_trap", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A trap pulls up across the street. A man in a black coat stands in front of the church door with a notebook, then crosses to yours."},
+  {"id": "cobb_intro_name", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "Pellam Cobb, inspector of remedies, for the county. I come on Thursdays."},
+  {"id": "cobb_intro_door", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "The door says the water is moving. I am obliged to it."},
+  {"id": "cobb_intro_law", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "When it stands still of a Saturday, the law asks me to weigh your rare stock against your ledger. Whatever the ledger can't account for, I write down."},
+  {"id": "cobb_intro_tea", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "No, thank you. I may not accept anything from a shop I inspect. Not even tea."},
+  {"id": "cobb_intro_bells", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "He drives on down to the Bells."}
 ]
