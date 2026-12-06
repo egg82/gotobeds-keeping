@@ -17,6 +17,16 @@ Step = Callable[[engine.State], engine.Command | None]
 """The next command to play from a state, or None to stop there."""
 
 
+def world_of(save: Save) -> engine.World:
+    """The world the save's app plays against. A step reading the engine through this one shares the engine's own kept
+    readings; a second `World` built from the same content makes each side evict the other's, and the walk works
+    every reading out again at each command."""
+    app = save.client.app
+    assert isinstance(app, FastAPI)
+    services: Services = app.state.services
+    return services.world
+
+
 def seed(save: Save, step: Step) -> engine.State:
     """Play `step`'s commands from the save's current state and append them to its log together; the state they reach.
     A command the rules refuse raises `engine.Refused` before anything is written."""
