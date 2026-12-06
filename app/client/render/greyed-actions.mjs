@@ -19,7 +19,7 @@ const shot = async (page, name) => {
 
 const renew = SCREENS.find((s) => s.name === 'back room, a slack ring');
 for (const [refused, want, greyed] of [['not_night', 'Rings are tied again at night.', true],
-  ['not_enough_hours', 'Not enough of the night is left to tie it again.', true], ['slot_closed', null, true], [null, null, false]]) {
+  ['not_enough_hours', 'Not enough of the night is left to tie it again.', true], ['slot_closed', 'Nothing more can be done tonight.', true], [null, null, false]]) {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await stub(page, renew);
   const state = startState(renew);

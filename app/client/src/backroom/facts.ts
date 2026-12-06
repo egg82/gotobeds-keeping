@@ -100,6 +100,7 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
 export function renewWhy(refused: string | null): string | null {
   if (refused === 'not_night') return 'Rings are tied again at night.';
   if (refused === 'not_enough_hours') return 'Not enough of the night is left to tie it again.';
+  if (refused === 'slot_closed') return 'Nothing more can be done tonight.';
   return null;
 }
 

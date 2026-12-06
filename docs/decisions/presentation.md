@@ -256,6 +256,6 @@ its own live reading.
   why, so it has no line of its own yet.
 - **Renew** was already greyed from the listing's refusal; its frame now says why, keyed on the server's `refused` code:
   `not_night` "Rings are tied again at night." and `not_enough_hours` "Not enough of the night is left to tie it again."
-  (`slot_closed` has no line yet).
+  and `slot_closed` "Nothing more can be done tonight."
 - **Light the bundle** was already greyed unless the plan forgets; the status line beside the plan says what burns that
   shouldn't or what the fire can't reach, so it has no line of its own.

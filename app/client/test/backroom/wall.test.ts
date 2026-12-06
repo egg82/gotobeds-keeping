@@ -33,7 +33,8 @@ function wall(rings: RingFacts[]): { layer: FakeElement; taps: RenewFacts[] } {
 
 // A greyed Renew says why, keyed on the server's refusal code; a code with no line shows none, and a live one never does.
 for (const [refused, line] of [['not_night', 'Rings are tied again at night.'],
-  ['not_enough_hours', 'Not enough of the night is left to tie it again.'], ['slot_closed', null]] as const) {
+  ['not_enough_hours', 'Not enough of the night is left to tie it again.'], ['slot_closed', 'Nothing more can be done tonight.'],
+  ['no_renewal', null]] as const) {
   const { layer } = wall([{ ...slack, renew: { ...renew, workable: false, refused } }]);
   assert.equal(layer.querySelector<FakeElement>('.why')?.text ?? null, line, refused);
 }
