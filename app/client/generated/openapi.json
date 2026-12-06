@@ -3212,6 +3212,25 @@
         "title": "DayView",
         "description": "One day of the calendar, as a wait shows the days it passes."
       },
+      "DaylightView": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "title": "Kind"
+          },
+          "case": {
+            "type": "string",
+            "title": "Case"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "case"
+        ],
+        "title": "DaylightView",
+        "description": "A daylight form a pick performs."
+      },
       "DiagnosisScreen": {
         "properties": {
           "visit": {
@@ -5410,23 +5429,22 @@
             "type": "string",
             "title": "Name"
           },
-          "bottle": {
+          "daylight": {
             "anyOf": [
               {
-                "type": "string"
+                "$ref": "#/components/schemas/DaylightView"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Bottle"
+            ]
           }
         },
         "type": "object",
         "required": [
           "pick",
           "name",
-          "bottle"
+          "daylight"
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."

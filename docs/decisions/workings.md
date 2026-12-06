@@ -286,8 +286,8 @@ slice; the knot, the untying and the herb-burning forms follow once it has been 
 session ruling on #594, approved by the owner on the condition that it is done well).
 
 An everyday bottle is a witch bottle case marked `everyday` in `app/gotobeds_app/content/data/callings.json`, played through the same rules and
-solver, with no new system. It is a pick of an ask visit whose reply `bottles` the case; that pick is sealed at the
-counter by the `bottle` command, never chosen (`app/gotobeds_app/engine/counter/bottle.py`). It is served as an ordinary
+solver, with no new system. It is a pick of an ask visit whose reply's `daylight` form is a `bottle` of the case; that pick is sealed at the
+counter by the `daylight` command, never chosen (`app/gotobeds_app/engine/counter/daylight.py`). It is served as an ordinary
 customer's remedy is, on the spot, in the morning or afternoon, for the flat serve hour (`SERVE_HOURS`). It costs no
 years and no night, hangs no ring, opens no commission, records no asker and so ties nobody. The visit concludes on the
 reply as a serve does. Letting the visitor go is a plain `next`: an ask that only makes up a bottle is a customer's
@@ -302,7 +302,7 @@ Each result line leaves the effect open, and no customer line uses "call", "the 
 calling-back sense: that is checked in review, by a word list a writer reads, never by a gate on prose.
 
 The content check holds the data: an everyday case has no `reach` item and no subject in the fen, no `ring`, is made up
-only by a reply's `bottles` on an ask visit, never owed by a reply's `calls`, and records its reply's key
+only by a reply's `bottle` daylight form on an ask visit, never owed by a reply's `calls`, and records its reply's key
 (`app/gotobeds_app/content/callings/checks.py`). The sundew and the fen's waters stay with the calling back, so Wat's
 First on day 150 still brings in the fen as its new idea: its guide now calls it the first bottle for the water and
 names the two things that differ, the waterline and the price.
@@ -315,7 +315,7 @@ beats on days already played, placed where the customer draw keeps its count. No
 costs nothing, and each later case teaches its own new idea.
 
 - **Rejected:** reusing `call_back` at the counter. Every reader of it (the night listing, the price rules, the
-  simulator's harmful and back-room work) treats it as night work, so an everyday bottle is its own command.
+  simulator's harmful and back-room work) treats it as night work, so an everyday form is its own command, `daylight`.
 - **Rejected:** owing the bottle on the ledger and handing it over through set-aside. Nothing is promised and nobody is
   tied, so nothing waits: the customer stands at the counter while it is made, as an ordinary customer does.
 - **Rejected:** keying later bottles on the First made, as Moss keys on Wat's. A calling back's First pays years and

@@ -936,6 +936,16 @@ export interface components {
             /** Weather */
             weather: string | null;
         };
+        /**
+         * DaylightView
+         * @description A daylight form a pick performs.
+         */
+        DaylightView: {
+            /** Kind */
+            kind: string;
+            /** Case */
+            case: string;
+        };
         /** DiagnosisScreen */
         DiagnosisScreen: {
             /** Visit */
@@ -1650,8 +1660,7 @@ export interface components {
             pick: string;
             /** Name */
             name: string;
-            /** Bottle */
-            bottle: string | null;
+            daylight: components["schemas"]["DaylightView"] | null;
         };
         /** PlaceBody */
         PlaceBody: {

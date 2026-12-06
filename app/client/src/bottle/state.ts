@@ -91,8 +91,8 @@ export class BottleState extends WorkingState {
     if (this.sending) return;
     switch (action.kind) {
       case 'seal':
-        void this.commit(control, this.work, this.work.table.everyday ? 'bottle' : 'call_back',
-          { visit: this.work.job.visit, layers: this.pencil });
+        if (this.work.table.everyday) void this.commit(control, this.work, 'daylight', { visit: this.work.job.visit, plan: this.pencil });
+        else void this.commit(control, this.work, 'call_back', { visit: this.work.job.visit, layers: this.pencil });
         return;
       case 'add':
         this.pencil = [...this.pencil, action.item];
