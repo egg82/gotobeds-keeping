@@ -1,0 +1,40 @@
+// The give-way choice, from real API output (Wat's three rings on day 40): each remedy says what it costs in the server's
+// days, the teaching line shows while the server says it is the first time and not after, and a remedy of another case
+// says nothing.
+import assert from 'node:assert/strict';
+import type { CaseView, StateView } from '../../src/api';
+import { counterFrom } from '../../src/counter/facts';
+import type { Ui } from '../../src/diagnosis/draw/control';
+import { GIVE_WAY_TEACHING, wayCostText } from '../../src/diagnosis/draw/remedies';
+import { drawSurface } from '../../src/diagnosis/draw/surface';
+import { EMPTY_PLAN, readingOf } from '../../src/diagnosis/reading';
+import { FakeDocument, asDoc, asFake, type FakeElement } from '../dom';
+import chosen from './fixtures/wat_sedge_choice.json';
+import bryonyState from '../counter/fixtures/bryony_state.json';
+
+const visit = counterFrom(chosen as StateView).visit!;
+const way = visit.give_way!;
+const remedies = way.costs.map((c) => ({ id: c.remedy, name: c.remedy, treats: [] }));
+const table: CaseView = { id: visit.case!, features: [], conditions: [], remedies };
+
+const texts = (v: typeof visit): { teaching: string[]; costs: string[] } => {
+  const ui: Ui = { table, plan: EMPTY_PLAN, reading: readingOf(table, EMPTY_PLAN.marks), step: null, guided: false, locked: false, act: () => undefined };
+  const surface = asFake(drawSurface(asDoc(new FakeDocument()), ui, v, null, false, { back: () => undefined, done: () => undefined }));
+  const of = (cls: string) => surface.all().filter((e: FakeElement) => e.className.split(' ').includes(cls)).map((e) => e.text);
+  return { teaching: of('dx-teach'), costs: of('way-cost') };
+};
+
+assert.deepEqual(way.costs.map((c) => [c.remedy, c.kind]), [
+  ['ferry_lapse', 'lapse'], ['ferry_release', 'release'], ['alms_lapse', 'lapse'], ['alms_release', 'release'],
+  ['girl_lapse', 'lapse'], ['girl_release', 'release']]);
+assert.deepEqual(way.costs.map(wayCostText), [
+  'Costs nothing · lapses Mon 16 Mar', 'Takes a night and the next morning · by Mon 16 Mar',
+  'Costs nothing · lapses Fri 20 Mar', 'Takes a night and the next morning · by Mon 16 Mar',
+  'Costs nothing · lapses Fri 20 Mar', 'Takes a night and the next morning · by Mon 16 Mar']);
+
+const first = texts(visit);
+assert.deepEqual(first.teaching, [GIVE_WAY_TEACHING]);
+assert.deepEqual(first.costs, way.costs.map(wayCostText), 'one cost under each button, in the case order');
+assert.deepEqual(texts({ ...visit, give_way: { ...way, first: false } }).teaching, [], 'the teaching comes once');
+assert.deepEqual(texts({ ...visit, give_way: null }), { teaching: [], costs: [] }, 'a case with no such choice says nothing');
+assert.equal(counterFrom(bryonyState as StateView).visit!.give_way, null);

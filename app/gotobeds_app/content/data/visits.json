@@ -93,13 +93,13 @@
    "opening": ["wat_sedge_gone"],
    "request": ["wat_sedge_three", "wat_sedge_ferryman", "wat_sedge_almswoman", "wat_sedge_girl", "wat_sedge_pick"],
    "on_outcome": {
-     "ferry_lapse": {"meets": "request", "line": "wat_ferry_lapse"},
+     "ferry_lapse": {"lapses": "sedge_ferry", "meets": "request", "line": "wat_ferry_lapse"},
      "ferry_release": {"meets": "request", "line": "ferry_released", "releases": "sedge_ferry_release", "promised": ["wat_ferry_release"],
                        "terms": [{"id": "wat_chestnuts_dear", "kind": "rarity", "name": "Ask for some of his horse chestnuts", "line": "wat_pays_chestnuts_dear", "brings": {"horse_chestnut": 1}, "trust": ["wary"]}, {"id": "wat_chestnuts", "kind": "rarity", "name": "Ask for some of his horse chestnuts", "line": "wat_pays_chestnuts", "brings": {"horse_chestnut": 2}, "trust": ["even", "close"]}, {"id": "wat_spirits", "kind": "secret", "name": "Ask him to teach you something he knows", "line": "wat_pays_spirits"}, {"id": "wat_nothing", "kind": "nothing", "name": "Ask for nothing", "line": "wat_pays_nothing"}]},
-     "alms_lapse": {"meets": "real_problem", "line": "wat_alms_lapse"},
+     "alms_lapse": {"lapses": "sedge_alms", "meets": "real_problem", "line": "wat_alms_lapse"},
      "alms_release": {"meets": "real_problem", "line": "alms_released", "releases": "sedge_alms_release", "promised": ["wat_alms_release"],
                        "terms": [{"id": "wat_chestnuts_dear", "kind": "rarity", "name": "Ask for some of his horse chestnuts", "line": "wat_pays_chestnuts_dear", "brings": {"horse_chestnut": 1}, "trust": ["wary"]}, {"id": "wat_chestnuts", "kind": "rarity", "name": "Ask for some of his horse chestnuts", "line": "wat_pays_chestnuts", "brings": {"horse_chestnut": 2}, "trust": ["even", "close"]}, {"id": "wat_spirits", "kind": "secret", "name": "Ask him to teach you something he knows", "line": "wat_pays_spirits"}, {"id": "wat_nothing", "kind": "nothing", "name": "Ask for nothing", "line": "wat_pays_nothing"}]},
-     "girl_lapse": {"meets": "request", "line": "wat_girl_lapse"},
+     "girl_lapse": {"lapses": "sedge_girl", "meets": "request", "line": "wat_girl_lapse"},
      "girl_release": {"meets": "request", "line": "girl_released", "releases": "sedge_girl_release", "promised": ["wat_girl_release"],
                        "terms": [{"id": "wat_chestnuts_dear", "kind": "rarity", "name": "Ask for some of his horse chestnuts", "line": "wat_pays_chestnuts_dear", "brings": {"horse_chestnut": 1}, "trust": ["wary"]}, {"id": "wat_chestnuts", "kind": "rarity", "name": "Ask for some of his horse chestnuts", "line": "wat_pays_chestnuts", "brings": {"horse_chestnut": 2}, "trust": ["even", "close"]}, {"id": "wat_spirits", "kind": "secret", "name": "Ask him to teach you something he knows", "line": "wat_pays_spirits"}, {"id": "wat_nothing", "kind": "nothing", "name": "Ask for nothing", "line": "wat_pays_nothing"}]}
    }},

@@ -45,6 +45,7 @@ SETS = (
     CaptureSet("unthreading", "process", 3, False, ("save_id",)),
     CaptureSet("assessor", "engine", 4, False),
     CaptureSet("terms", "edge", 1, False, ("save_id",), fixed_route=True),
+    CaptureSet("give_way", "edge", 1, False, ("save_id",), fixed_route=True),
 )
 
 # Committed JSON that no set's capture writes, each with why it needs none.
