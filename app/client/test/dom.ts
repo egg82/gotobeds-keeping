@@ -35,6 +35,7 @@ export class FakeElement {
     add: (...cs: string[]) => { for (const c of cs) if (!this.classes().includes(c)) this.className = `${this.className} ${c}`.trim(); },
     remove: (c: string) => { this.className = this.classes().filter((x) => x !== c).join(' '); },
     contains: (c: string) => this.classes().includes(c),
+    toggle: (c: string, on: boolean) => { if (on) this.classList.add(c); else this.classList.remove(c); },
   };
 
   constructor(readonly tag: string, readonly ownerDocument: FakeDocument) {}

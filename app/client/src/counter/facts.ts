@@ -6,6 +6,7 @@ import type {
 } from '../api';
 import type { Blanks } from './make/labels';
 import { figure, plural, type Figure } from './figure';
+import { lineText } from './room/assessor';
 
 /** The slot a save opens on, for a page drawn before there is a counter (the opening). */
 export const FIRST_SLOT_LABEL = 'Morning';
@@ -149,7 +150,8 @@ export function counterFrom(state: StateView): Counter {
     stock: state.stock,
     recipes: state.recipes,
     sourcing: state.sourcing,
-    blanks: { spent: state.costs.memories_spent, kept: state.costs.kept_label, forgotEbba: state.costs.forgot_ebba },
+    blanks: { spent: state.costs.memories_spent, kept: state.costs.kept_label, forgotEbba: state.costs.forgot_ebba,
+      line: state.costs.blank_line === null ? null : lineText(state.costs.blank_line) },
     you: state.you,
     opening: state.opening,
     offeredWait: state.offered_wait,

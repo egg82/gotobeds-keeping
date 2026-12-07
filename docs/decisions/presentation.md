@@ -246,6 +246,13 @@ planks and counter edge drop a step below the day's grade, and the candle's lamp
 Text, controls and sprites keep their day look, so nothing gets harder to read, and no sprite is drawn or redrawn.
 Day 1's first night gets it like any other. It is checked in a browser by `app/client/render/night-room.mjs`.
 
+## Captions draw above the cord
+
+On a ring's own screen (a renewal, a one-tap releasing) each caption plate is opaque and draws above the cord and its
+stretches; the cord stays where it is (design session, #722). The counter's translucent plate lets the cord show through
+on the sheet's light ground, so the sheet's plates are solid and keep the counter's light text. It is checked in a browser
+by `app/client/render/ring/captions.mjs`.
+
 ## A greyed Settle on it says what is missing
 
 Settling a diagnosis takes two picks, the condition (on its column head) and the remedy (owner, 2026-12-06, #625). While

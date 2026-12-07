@@ -10,7 +10,7 @@ from .news.checks import check_speaker_news
 from .problem import Problem
 from .riding.checks import check_riding
 from .when_checks import conditions
-from .placement.checks import check_placement
+from .placement.checks import check_placement, check_quiet_thursday
 from .customers.checks import check_customers
 from .exits.checks import check_exits
 from .days_passed.checks import check_days_passed, fragments
@@ -118,7 +118,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"{w}.aftermath", (line,), set[str]()) for w, line in _aftermaths(content)]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     signs = content.assessor.signs if content.assessor is not None else ()
-    speakers += [("figure", (content.figure.passing,), set[str]())] if content.figure is not None else []
+    speakers += [("figure", (content.figure.passing, content.figure.jar), set[str]())] if content.figure is not None else []
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(signs)]
     vignettes = (*content.idle.vignettes, *content.idle.warm, *content.idle.once) if content.idle is not None else ()
     speakers += [(f"idle.vignettes[{i}]", (g.line,), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
@@ -225,8 +225,8 @@ def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
 def _figure(content: Content) -> Iterator[Problem]:
     figure = content.figure
     if figure is not None:
-        if figure.passing not in {x.id for x in content.lines}:
-            yield Problem("figure.passing", "unknown_id")
+        lines = {x.id for x in content.lines}
+        yield from (Problem(f"figure.{field}", "unknown_id") for field in ("passing", "jar") if getattr(figure, field) not in lines)
 
 
 def _idle(content: Content, calendar: Calendar) -> Iterator[Problem]:
@@ -293,6 +293,6 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
     Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals, the days-passed fragments); empty
     means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(content, cases), *check_placement(content), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
+            *_recipes(content), *_cases(content, cases), *check_placement(content), *check_quiet_thursday(content, calendar), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
             *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content))

@@ -5,6 +5,7 @@ from pydantic import BaseModel
 from .. import engine
 from .counter_views import PersonView, person
 from .day_views import DayView, day_at
+from .line_views import LineView, line_view
 
 
 ONE_TAP_RELEASE_LINE = "There's only the one way to take this cord down."
@@ -158,6 +159,8 @@ class CostsView(BaseModel):
     """The shopkeeper has forgotten Ebba (an ending's scene wrote it): from then on the page names nothing as hers."""
     kept_label: KeptLabelView | None
     """The label the shopkeeper kept back, beside the blank labels; None before an ending's scene keeps one."""
+    blank_line: LineView | None
+    """What a tap on a blank jar says (`figure.jar`); None only when the content has no figure."""
 
 
 def _renewal(r: engine.Renewal, sticks: bool | None) -> RenewalView:
@@ -225,7 +228,8 @@ def costs_view(state: engine.State, world: engine.World) -> CostsView:
                      years_after_next=engine.years_after_next(state), room_after_next=engine.room_shown(state),
                      mornings_slept=engine.mornings_slept(state),
                      sleep_band=engine.sleep_band(state), memories_spent=engine.memories_spent(state),
-                     next_memory=next_memory, forgot_ebba=state.forgot_ebba, kept_label=_kept(state, world))
+                     next_memory=next_memory, forgot_ebba=state.forgot_ebba, kept_label=_kept(state, world),
+                     blank_line=None if world.content.figure is None else line_view(world.content, world.content.figure.jar, state))
 
 
 def _kept(state: engine.State, world: engine.World) -> KeptLabelView | None:
