@@ -25,7 +25,6 @@ slot). A save named before introductions counts every step with `greys` as done 
 A thing the save has already used counts as introduced, in every save: as a command applies, `used` records each step
 whose `points_at` that command used (`_uses`), not shown, until an ending is fixed. It changes nothing a command does."""
 
-
 from ..back_room.call import call_work
 from ..back_room.forgetting import forget_work
 from ..back_room.night import night_work

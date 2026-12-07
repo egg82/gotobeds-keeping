@@ -59,7 +59,6 @@ whose `due` falls on the days the wait passes, in day then ledger order.
 record content keys consequences on later; nothing here reads a beat's text.
 """
 
-
 from ..commands import Serve, Trade
 from ..day import SLOT_HOURS, Slot
 from ..errors import Refused

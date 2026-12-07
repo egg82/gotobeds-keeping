@@ -1,7 +1,6 @@
 """Entering and spending a slot: the two moves every command that touches hours or slots shares, and the calendar as the
 save plays it."""
 
-
 from .calendar import DayFacts
 from .day import SLOT_HOURS, Slot
 from .errors import Refused

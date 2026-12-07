@@ -16,8 +16,6 @@ come: `State.next_up` holds them, in that order, and comes first. A beat goes be
 it in that order, so the ones passed over that still do not come stay behind; the ones the command that let it go
 brought (a hand-over that ends the scene waiting for it, `hand_over.py`, can do both) come next, through `next_up`."""
 
-
-
 from ..day import Slot
 from ..endings.after import beats_on
 from ..marsh.assessor import own_scene, riders

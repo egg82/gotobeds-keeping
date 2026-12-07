@@ -12,7 +12,6 @@ comes first on entering the next front-room slot the shopkeeper is awake for (`s
 hands the remedy over (`visits.py`, `taken`), as any other visit or scene of theirs going does first. `calls_back` is
 when that is, the one answer the wall note shows and a wait is held to (`wait.py`)."""
 
-
 from ..commands import SetAside
 from ..day import ORDER, Slot
 from ..errors import Refused

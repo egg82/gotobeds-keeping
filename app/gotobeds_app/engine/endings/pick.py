@@ -19,7 +19,6 @@ Content keys a scene on the ending through a `when` on `ending` (`ending_state`)
 on the patron at its door through a `when` on `door` (`door_state`), and on what is true in its world, whichever ending
 it is, through a `when` on `fiction` (`fiction_state`)."""
 
-
 from ..content import Content, EndingType, Endings, When
 from ..passing.stood import standing
 from ..standing.costs import walk_day

@@ -12,7 +12,6 @@ cost is the echo, a later line in content keyed on the result (a `when` naming t
 Refused: `not_here` (`visit` is neither an offer at the counter nor open on the ledger), then `already_owed` (work for
 it was promised). Naming a scene whose want stands turns the want down instead (`wants.py`)."""
 
-
 from ..back_room.wall import hang
 from ..commands import Decline
 from ..errors import Refused

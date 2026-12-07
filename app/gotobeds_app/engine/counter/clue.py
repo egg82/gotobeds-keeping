@@ -3,7 +3,6 @@ The page sends `FindClue` when a shelf it has put in order shows its clue; the s
 server takes the page's word. It takes no time. The shelf goes on `State.clues` with the day, once, and a grimoire entry
 keyed `{"clue": shelf id}` is written after it (`standing/known.py`)."""
 
-
 from ..commands import FindClue
 from ..errors import Refused
 from ..state import State, replace

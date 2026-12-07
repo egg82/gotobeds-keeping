@@ -15,7 +15,6 @@ recorded by id, so what it showed is what is paid, wherever trust goes before th
 `when` on `terms` reads: the kind of the last terms a patron paid on, so a line keyed on it can say what was handed
 over."""
 
-
 from ..content import Paid, Term
 from ..content.parse_visits import TERM_KINDS
 from ..standing.patrons import band
