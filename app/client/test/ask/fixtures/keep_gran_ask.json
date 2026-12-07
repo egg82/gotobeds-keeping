@@ -89,12 +89,14 @@
    {
     "pick": "bryony_asked",
     "name": "Let her finish",
-    "daylight": null
+    "daylight": null,
+    "blanks": null
    },
    {
     "pick": "you_asked",
     "name": "Ask for it yourself",
-    "daylight": null
+    "daylight": null,
+    "blanks": null
    }
   ],
   "guides_make": null,

@@ -39,7 +39,7 @@ for (const r of [herAsking, yours]) {
 // primary offer, never a `choose`, and letting the visitor go stays, quiet; its job is priced at the serve hour.
 {
   const errand = { ...visit, beat: 'wilf_bottle', declinable: false, serve_hours: 1,
-    picks: [{ pick: 'wilf_step_made', name: 'Make up the charm', daylight: { kind: 'bottle', case: 'wilf_step' } }] };
+    picks: [{ pick: 'wilf_step_made', name: 'Make up the charm', daylight: { kind: 'bottle', case: 'wilf_step' }, blanks: null }] };
   const opened: string[] = [];
   assert.deepEqual(lookOffer(errand, () => opened.push('bottle'))?.label, 'Make up the charm');
   assert.deepEqual(choiceSpecs(errand).map((s) => [s.command.kind, s.quiet]), [['next', true]]);
@@ -53,7 +53,7 @@ for (const r of [herAsking, yours]) {
 // `daylight` for the serve hour; a bottle's job is not made for it, nor a knot's for a bottle.
 {
   const errand = { ...visit, beat: 'wilf_knot', declinable: false, serve_hours: 1,
-    picks: [{ pick: 'wilf_sprain_tied', name: 'Tie the thread round his ankle', daylight: { kind: 'knot', case: 'wilf_sprain' } }] };
+    picks: [{ pick: 'wilf_sprain_tied', name: 'Tie the thread round his ankle', daylight: { kind: 'knot', case: 'wilf_sprain' }, blanks: null }] };
   assert.deepEqual(lookOffer(errand, () => undefined)?.label, 'Tie the thread round his ankle');
   assert.deepEqual(choiceSpecs(errand).map((s) => [s.command.kind, s.quiet]), [['next', true]]);
   const job = knotJob(errand);
