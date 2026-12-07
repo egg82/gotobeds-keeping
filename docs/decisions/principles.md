@@ -7,7 +7,13 @@ Part of the game's decisions. The index, and how to cite a section, is `docs/dec
 A supply date on the wall calendar, the hours on a commission, the cost of a working shown before committing: each one
 holds, and one that doesn't is a defect. The calendar shows the next two days of supply for certain; beyond that is
 rumour, and rumour is never presented as a promise. Ingredients are guaranteed for work accepted at the counter,
-within its window; a diagnosis the player starts later from the wall has the shorter window they chose. One working
+within its window, in a slot the player can reach, provided the player takes the trade or sourcing when it is offered:
+turning one down is the player's own price (owner, #777). A diagnosis the player starts later from the wall has the
+shorter window they chose. The simulator holds this at every acceptance: it forks the state, drops the player's other
+promises, and fails the run when that work alone can't be finished by its due day with every tool the game offers
+(`docs/engineering/simulator.md`, "Simulator"). Night work is held the same way: the shop never takes it on its last
+open night with fewer than a working's hours left that a stay-up can't make up (`night_too_short`), as it never takes
+work the Assessor's seal leaves no night for (`docs/decisions/marsh.md`, "The Assessor reads the chalk"). One working
 changes the days already shown: the one that pays the last years, whose price says the walk comes at dawn. From then
 the calendar writes "You walk into the marsh." on the walk's day and shows nothing on it or after it, since nothing
 else comes; the days it takes are not held to what they showed before (design ruling on #394). The server keeps that
