@@ -145,6 +145,8 @@ class Readout:
     """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
     pacing: Pacing = field(default_factory=Pacing)
     """The minutes by season and kind of command, model and measured (`story/pacing.py`)."""
+    first_came: dict[str, int] = field(default_factory=dict[str, int])
+    """Each visit or scene that reached the counter, with the day it first did (`story/marks.py` counts the marks)."""
 
     def reach(self, state: State, world: World) -> None:
         if any(d.day == state.day for d in world.content.days.played):
@@ -163,6 +165,9 @@ class Readout:
                 self.came_on.setdefault(state.day, []).extend(here)
                 self.rounds.slot(world, season, state.day, here, holding(state, world))
         self.nights.reach(state, world)
+        at = counter(state, world)
+        if at is not None:
+            self.first_came.setdefault(at, state.day)
         martinmas = world.calendar.next_start(0, MARTINMAS)
         if self.martinmas_post is None and martinmas is not None and state.day >= martinmas:
             self.martinmas_post = post_on(state, martinmas)

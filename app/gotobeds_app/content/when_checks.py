@@ -22,7 +22,7 @@ UNSETTLED = frozenset({"unmet", "open", "owed"})
 """States a beat leaves again: a visit's `when` may not name them, or the calendar could show it coming and be wrong."""
 
 
-def _results(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
+def outcomes_of(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
              visit: Visit, callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case]) -> set[str]:
     """The outcomes `visit` can record: a reply's own outcome; for a reply owing a keeping, each outcome its ring's
     threading case holds with (`engine/back_room/night.py` records that); for one owing a releasing, its case's
@@ -53,7 +53,7 @@ def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadi
         return {"unmet", "seen"}
     if visit.kind == "trade":
         return {"unmet", "traded", "left"}
-    results = _results(content, threadings, unthreadings, visit, callings or {}, forgettings)
+    results = outcomes_of(content, threadings, unthreadings, visit, callings or {}, forgettings)
     again = {s for v in content.visits if v.second_chance_of == beat
              for s in beat_states(content, threadings, unthreadings, v.id, callings, forgettings)}
     if visit.kind == "ask":

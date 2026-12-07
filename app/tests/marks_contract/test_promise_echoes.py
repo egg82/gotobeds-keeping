@@ -1,0 +1,43 @@
+"""The kept and lapsed promises' echoes (#760): each comes on a played day after the visit it answers and before the
+ending day, and the three whose lines lean on another beat come after it at the counter: Wilf's cut hands before he
+asks for the step charm, Kit's cart ride after Josiah's shawl, and the boy's double knots after Lettice first says them."""
+from gotobeds_app.content.when_checks import placed_days
+from gotobeds_app.services import shipped
+
+ECHOES = ("echo_abner_dropsy_kept", "echo_abner_dropsy_lapsed", "echo_jory_kept", "echo_bryony_cottage_unkept",
+          "echo_wat_browband_left", "echo_bryony_reeds_left", "echo_ivy_ring_kept", "echo_amos_bell_kept",
+          "echo_bryony_fen_left", "echo_lettice_smoke_left", "echo_wilf_eels_left",
+          "echo_abner_whole_promised", "echo_abner_let_go", "echo_kit_easy_end", "echo_kit_linctus", "echo_kit_saltcote",
+          "echo_boy_tea", "echo_boy_myrtle", "echo_boy_awake", "echo_tom_cough", "echo_tom_cough_late",
+          "echo_lettice_remembers", "echo_abner_changing_no_early", "echo_abner_water_no_early",
+          "echo_abner_more_angelica", "echo_abner_tonic_again", "echo_abner_tea_again")
+
+
+def _slot(day: int, slot: str) -> tuple[str, ...]:
+    played = shipped().content.played_by_day[day]
+    return next(beats for s, beats in played.beats.items() if s.value == slot)
+
+
+def test_each_echo_comes_after_its_visit_and_before_the_ending_day() -> None:
+    content = shipped().content
+    days, end = placed_days(content), content.endings.day if content.endings is not None else 0
+    for echo in ECHOES:
+        when = content.scene_by_id[echo].when
+        assert when is not None and when.beat is not None
+        assert days[when.beat] <= days[echo] < end, echo
+
+
+def test_wilf_shows_his_hands_before_he_asks_for_the_charm() -> None:
+    beats = _slot(10, "afternoon")
+    assert beats.index("echo_wilf_eels_left") < beats.index("wilf_bottle")
+
+
+def test_josiah_tells_of_the_cart_after_his_shawl() -> None:
+    beats = _slot(261, "morning")
+    assert beats.index("josiah_shawl") < beats.index("echo_kit_saltcote")
+
+
+def test_the_double_knots_are_said_first_at_lettices_visit() -> None:
+    content, days = shipped().content, placed_days(shipped().content)
+    assert "lettice_boy_boots" in content.visit_by_id["lettice_son_walks"].request
+    assert days["lettice_son_walks"] < days["echo_boy_myrtle"]
