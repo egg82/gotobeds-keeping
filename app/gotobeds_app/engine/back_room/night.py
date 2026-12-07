@@ -17,14 +17,14 @@ recording the ring's `outcome` id as the visit's result, and the visit concludes
 cost and why `Thread` would be refused before the ring is read (None when it would be accepted given a ring that
 holds). It is the listing the page offers, and what it shows is what `Thread` does."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from ..commands import Thread
 from ..day import SLOT_HOURS, Slot
 from ..errors import Refused
 from ..slots import spend
 from ..standing.costs import SIDE_YEARS, keeping_price, pay_keeping
-from ..state import Open, State
+from ..state import Open, State, replace
 from ..counter import terms
 from ..counter.visits import concluded, visit_of
 from ..world import World

@@ -17,10 +17,8 @@ on `State.asked` with the ring. A villager who never asked for one is untied, wh
 `never_asked`, and a `when` on `asked` through `asking`; the shopkeeper asking in their place (`"shop"`) leaves
 them so."""
 
-from dataclasses import replace
-
 from ..content import Reply, Visit
-from ..state import State
+from ..state import State, replace
 from ..world import World
 
 TRUST_FOR: dict[str, int] = {"real_problem": 2, "request": 1, "neither": 0}

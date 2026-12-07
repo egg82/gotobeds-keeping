@@ -17,12 +17,11 @@ any later day unrenewed it gives way (`give_way`): it leaves the wall and `State
 keeping also ends when its last holder lets go (`let_go`), recorded `"let_go"`; one holder of two letting go changes
 nothing on the wall (docs/decisions/workings.md, "A keeping slackens, then gives way")."""
 
-from dataclasses import replace
 from datetime import date
 
 from ..content import Ring, Visit
 from ..errors import Refused
-from ..state import Hung, State
+from ..state import Hung, State, replace
 from ..world import World
 
 SLACK_DAYS = 4

@@ -76,8 +76,19 @@ def after_day(content: Content, entry: Customer) -> int:
     return max((d or 0 for d in days), default=0)
 
 
+_holding = Kept[None, frozenset[int]]()
+
+
 def holding(state: State, world: World) -> frozenset[int]:
-    """The pool entries whose `when` holds in `state` (positions in `Customers.pool`); entries with no `when` are not listed."""
+    """The pool entries whose `when` holds in `state` (positions in `Customers.pool`); entries with no `when` are not
+    listed. Kept per state: every slot of every day read from one state asks it."""
+    kept = _holding.of(state, world)
+    if None not in kept:
+        kept[None] = _holding_now(state, world)
+    return kept[None]
+
+
+def _holding_now(state: State, world: World) -> frozenset[int]:
     pool = world.content.customers
     return frozenset() if pool is None else frozenset(
         i for i, c in enumerate(pool.pool) if c.when is not None and holds(state, world, c.when))

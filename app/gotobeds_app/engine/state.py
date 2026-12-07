@@ -1,12 +1,11 @@
 """A save's state: an immutable value, so a refused command cannot have changed anything."""
 
-from dataclasses import dataclass, fields, is_dataclass
-from enum import Enum
-from functools import cache
-from types import NoneType, UnionType
-from typing import Any, TypeGuard, Union, get_args, get_origin, get_type_hints
+import dataclasses
+from dataclasses import dataclass, fields
+from typing import Any
 
 from .day import Slot
+from .stored.codec import Wire, decode, encode_fields
 from .endings.reached import Reached
 from .counter.warm import Warm
 
@@ -204,90 +203,35 @@ class State:
         return slot is Slot.MORNING and day in self.slept
 
 
-type Wire = dict[str, object]
+_FIELDS = frozenset(f.name for f in fields(State))
+
+
+def replace[T](value: T, /, **changes: Any) -> T:
+    """`dataclasses.replace`, with a `State` copied field by field instead of rebuilt through `__init__`: the engine
+    makes a new state at nearly every step, and its generated `__init__` sets each of its fields one call at a time. A
+    `State` holds nothing but its fields (no `__post_init__`, nothing cached on it:
+    `tests/engine_contract/state/test_replace.py`), so the copy is the state `__init__` would build. Anything else, or
+    an unknown field, goes to `dataclasses.replace`."""
+    return _replaced(value, changes)
+
+
+def _replaced(value: Any, changes: dict[str, Any]) -> Any:
+    if type(value) is not State or not changes.keys() <= _FIELDS:
+        return dataclasses.replace(value, **changes)
+    made = object.__new__(State)
+    made.__dict__.update(value.__dict__)
+    made.__dict__.update(changes)
+    return made
 
 
 def state_to_wire(state: State) -> Wire:
     """The state as JSON-shaped data: a dataclass is an object of its fields, a tuple a list, an enum its value."""
-    return _fields(state)
+    return encode_fields(state)
 
 
 def state_from_wire(data: Wire) -> State:
     """The state `state_to_wire` gave; ValueError for data of any other shape."""
-    found = _decode(State, data)
+    found = decode(State, data)
     if not isinstance(found, State):
         raise ValueError("not a state")
     return found
-
-
-def _fields(value: Any) -> Wire:
-    return {f.name: _encode(getattr(value, f.name)) for f in fields(value)}
-
-
-def _encode(value: object) -> object:
-    if is_dataclass(value) and not isinstance(value, type):
-        return _fields(value)
-    if isinstance(value, Enum):
-        return value.value
-    if _is_tuple(value):
-        return [_encode(v) for v in value]
-    if value is None or isinstance(value, (bool, int, str)):
-        return value
-    raise ValueError(f"no stored form for {type(value).__name__}")
-
-
-@cache
-def _hints(kind: type) -> dict[str, Any]:
-    return get_type_hints(kind)
-
-
-def _decode(hint: Any, data: object) -> object:
-    origin, args = get_origin(hint), get_args(hint)
-    if origin in (Union, UnionType):
-        kinds = [a for a in args if a is not NoneType]
-        if data is None and NoneType in args:
-            return None
-        if len(kinds) != 1:
-            raise ValueError(f"no stored form for {hint}")
-        return _decode(kinds[0], data)
-    if origin is tuple:
-        items = _list(data)
-        if len(args) == 2 and args[1] is Ellipsis:
-            return tuple(_decode(args[0], d) for d in items)
-        if len(items) != len(args):
-            raise ValueError(f"{len(items)} items for {hint}")
-        return tuple(_decode(a, d) for a, d in zip(args, items))
-    if isinstance(hint, type) and is_dataclass(hint):
-        found, hints = _object(data), _hints(hint)
-        if set(found) != {f.name for f in fields(hint)}:
-            raise ValueError(f"fields {sorted(found)} for {hint.__name__}")
-        return hint(**{name: _decode(hints[name], value) for name, value in found.items()})
-    if isinstance(hint, type) and issubclass(hint, Enum):
-        return hint(data)
-    if hint in (bool, int, str) and isinstance(data, hint) and not (hint is int and isinstance(data, bool)):
-        return data
-    raise ValueError(f"{type(data).__name__} for {hint}")
-
-
-def _is_tuple(value: object) -> TypeGuard[tuple[object, ...]]:
-    return isinstance(value, tuple)
-
-
-def _is_list(data: object) -> TypeGuard[list[object]]:
-    return isinstance(data, list)
-
-
-def _is_object(data: object) -> TypeGuard[dict[str, object]]:
-    return isinstance(data, dict)
-
-
-def _list(data: object) -> list[object]:
-    if not _is_list(data):
-        raise ValueError(f"{type(data).__name__} for a list")
-    return data
-
-
-def _object(data: object) -> dict[str, object]:
-    if not _is_object(data):
-        raise ValueError(f"{type(data).__name__} for an object")
-    return data

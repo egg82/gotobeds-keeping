@@ -19,13 +19,10 @@ the pick has been taken. A pick whose reply has `terms` keeps the visit at the c
 in any slot. If the visit is at the counter its beat goes behind the player. Refused: `not_asking` (no commission for
 `visit` is asking terms), then `unknown_term` (`term` is not among those `offered` now)."""
 
-
-from dataclasses import replace
-
 from ..back_room.wall import hang
 from ..commands import Choose, Terms
 from ..errors import Refused
-from ..state import State
+from ..state import State, replace
 from . import terms
 from .order import behind, counter
 from .visits import concluded, meet, owe, visit_of

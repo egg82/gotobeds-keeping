@@ -19,6 +19,7 @@ from dataclasses import dataclass
 
 from .marsh.assessor import own_day
 from .marsh.figure import arrival_day
+from .passing.kept import Kept
 from .standing.costs import walk_day
 from .state import Hung, Open, State
 from .world import World
@@ -51,8 +52,18 @@ def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...], wall:
     return ChapterSkip(tuple(range(night + 1, lands)), lands, None if arc is None else arc.skip_line)
 
 
+_stops = Kept[None, int | None]()
+
+
 def stop_day(state: State, world: World) -> int | None:
     """The first day after today that is a beat with nothing placed on it: Ebba's arrival, the walk's dawn or a stage's
-    own day; None."""
+    own day; None. Kept per state: each feast's and event's wait preview asks it of the same one."""
+    kept = _stops.of(state, world)
+    if None not in kept:
+        kept[None] = _stop_day(state, world)
+    return kept[None]
+
+
+def _stop_day(state: State, world: World) -> int | None:
     days = (arrival_day(state), walk_day(state, world), own_day(state, world))
     return min((d for d in days if d is not None and d > state.day), default=None)

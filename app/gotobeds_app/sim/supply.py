@@ -4,12 +4,11 @@ itself ordered for it, and work accepted at the counter has its ingredients offe
 that pays the last years takes the days from the walk on, as its price says, so a day shown before the walk was set is
 not held to what it showed once the walk takes it; once a shown day carries the walk, every day is held again."""
 
-from dataclasses import replace
-
 from gotobeds_app.engine import (
     Coming, Command, Serve, Source, State, SupplyDay, World, arrivals_for, coming_on, counter, expected_on, schedule,
     short_between, walk_day,
 )
+from gotobeds_app.engine.state import replace
 
 from .violation import INGREDIENT_WINDOW, SUPPLY_DATES, Violation
 

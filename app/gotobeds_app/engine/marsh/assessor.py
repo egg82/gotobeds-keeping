@@ -10,11 +10,11 @@ from the visit's own. A visit is known once every reading before it is chalked, 
 sealed nights are certain from the Saturday before, and a deadline check meets them as it meets any closure."""
 
 from collections import OrderedDict
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from ..content import Assessor, Recipe, Stage
 from ..endings.after import frozen
-from ..state import State
+from ..state import State, replace
 from ..world import World
 from ..standing.blank_list import written_on
 from .hold import Reading, readings

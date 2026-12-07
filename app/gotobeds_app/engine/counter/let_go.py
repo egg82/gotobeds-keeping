@@ -3,14 +3,13 @@ at the counter, so it goes as by `Next()`; the rest go before they reach it and 
 (`standing/met.py`)."""
 
 from collections.abc import Iterator
-from dataclasses import replace
 
 from ..day import ORDER
 from ..endings.pick import fix
 from ..passing.beat_state import comes
 from ..passing.kept import Kept
 from ..standing.known import write
-from ..state import State
+from ..state import State, replace
 from ..world import World
 from . import terms
 from .news import with_news_said
@@ -44,6 +43,18 @@ def _let_go_next(state: State, world: World, at_counter: bool) -> tuple[str, Sta
 
 
 def going(state: State, world: World) -> Iterator[tuple[str, State]]:
+    """`_going`'s walk, kept per state: a step asks it of the same state from the end-of-slot preview, the slot's
+    letting go and each wait's preview."""
+    kept = _walked.of(state, world)
+    if None not in kept:
+        kept[None] = tuple(_going(state, world))
+    return iter(kept[None])
+
+
+_walked = Kept[None, tuple[tuple[str, State], ...]]()
+
+
+def _going(state: State, world: World) -> Iterator[tuple[str, State]]:
     """Each beat still to come in the slot and the state once it has gone: the first at the counter, the rest unreached.
     The one walk `let_go_slot`, `reaches_counter` and the end-of-slot preview all take. Which beat comes next is the one a
     run of `Next()` brings: that run writes the once-limited line of each beat reaching the counter (`news.py`,
@@ -80,8 +91,19 @@ def let_go_slot(state: State, world: World) -> State:
     return terms.close(state, world)
 
 
+_day_gone = Kept[None, State]()
+
+
 def let_go_day(state: State, world: World) -> State:
-    """Every beat still to come today, this slot and the later ones, goes: the slot's as `let_go_slot` says, the later slots' before they reach the counter."""
+    """Every beat still to come today, this slot and the later ones, goes: the slot's as `let_go_slot` says, the later
+    slots' before they reach the counter. Kept per state: each feast's and event's wait preview asks it of the same one."""
+    kept = _day_gone.of(state, world)
+    if None not in kept:
+        kept[None] = _let_go_day(state, world)
+    return kept[None]
+
+
+def _let_go_day(state: State, world: World) -> State:
     state = let_go_slot(state, world)
     for slot in ORDER[ORDER.index(state.slot) + 1:]:
         for beat in slot_beats(state, world, state.day, slot):

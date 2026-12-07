@@ -1,7 +1,6 @@
 """Applying commands: the only way a state changes."""
 
 from collections.abc import Iterable
-from dataclasses import replace
 
 from .counter import let_go, visits
 from .counter.news import with_news_said
@@ -31,7 +30,7 @@ from .standing.known import write
 from .endings.after import refusal
 from .endings.pick import fix
 from .standing.you import name_player
-from .state import State
+from .state import State, replace
 from .supply.source import source
 from .stock import opening
 from .wait import preview_wait

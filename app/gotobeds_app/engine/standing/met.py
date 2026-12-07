@@ -12,16 +12,14 @@ UNMET = frozenset({"left", "seen", "none"})
 """The results a beat records without anyone having been at the counter for it."""
 
 
-def _reached(state: State, beat: str) -> bool:
-    return (beat not in state.passed or any(v == beat for v, _, _ in state.diagnosed)
-            or any(b == beat and r not in UNMET for b, r in state.results))
-
-
 def shown(state: State) -> frozenset[str]:
     """The beats that have reached the counter and gone behind the player: what a grimoire entry learned by `Shown`
-    keys on."""
+    keys on. A beat let go before the counter (`passed`) still counts once it was diagnosed or recorded a result
+    someone was at the counter for."""
     gone = {beat for beat, _ in state.results} | {o.visit for o in state.ledger}
-    return frozenset(beat for beat in gone if _reached(state, beat))
+    passed = set(state.passed)
+    reached = {v for v, _, _ in state.diagnosed} | {b for b, r in state.results if r not in UNMET}
+    return frozenset(beat for beat in gone if beat not in passed or beat in reached)
 
 
 def met(state: State) -> frozenset[str]:
