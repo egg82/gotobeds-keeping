@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core';
 
 const SIZES = [[390, 844], [1280, 800]];
 let spent = 5; // memories spent on the page being measured
-const NEAR = 48; // CSS px: a little over the counter top's own gap between things (30 at 1280)
+const NEAR = 48; // CSS px: the counter top's own gap between things is 9 at 1280 beside the ledger (30 across the old full width)
 const state = JSON.parse(readFileSync('test/counter/fixtures/bryony_state.json', 'utf8'));
 state.you = { ...state.you, name: 'Ysolde', gender: 'she' }; // a named save skips the opening and goes straight to the counter
 state.opening = null;

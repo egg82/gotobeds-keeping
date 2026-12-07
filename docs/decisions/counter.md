@@ -58,8 +58,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
   inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
   entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
-  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
-  a counter remedy with a recipe; no case of Maud's lists it, so her dropsy stays an angelica draught.
+  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy of the ankles family in harvest (Amos's `ankles_swollen_harvest`, and Ivy's
+  `ankles_standing_harvest`, where it is a wrong answer; design ruling on #768), not a counter remedy with a recipe; no case
+  of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
   up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
@@ -144,6 +145,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   A copy replaces any reused line that says what its season cannot hold (Hob's heifers, the cold, water, damp). Ivy's green
   sleep visit waits on `ivy_forget`: it comes only while her forgetting is undone, and so only after day 125, where the forgetting is
   placed (`after_day`), so the grief does not outlive the months and the last night she asked to lose.
+  **The break days' readings** (design ruling on #768). The break days that keep any pass to a week
+  (`docs/decisions/days.md`, "Every played day is worth playing") added 17 mornings of three customers, so the green and
+  harvest bags gained readings of their own, each with no earlier size: in green one in every family (Wilf's horsefly
+  bite, his nights after eels and his cracked tooth, Ivy's custard kept too long and her cough from the Bells' rugs,
+  Amos's back after the scythe), in harvest one in each of the four families drawn least (Ivy's ankles from the copper,
+  Wilf's fen ague and his cough from nights at the traps, Amos's wasp sting). Each copies its family's table with a
+  truth that season had not shipped; Ivy's ankles table names its features for her. Each is its family's only visit,
+  so it has no return lines. Who got each was measured: a pair goes to a regular whose bag would run out first, never
+  to Hob, whose own beats keep him from the last customer day of both seasons. Over the `--reach` runs one slot still
+  comes short on day 176 and on day 276 in some runs, accepted by the ruling; a short slot on any other day is a
+  regression to bring to the design session.
 - **A visit's news is an ordered list of candidates** (#634). A diagnosis visit's `news` is a list of `{line, when?}` said
   after its `request`: the first whose `when` holds is said, so the last has none and the loader refuses a list whose
   last entry has one. It reads the same conditions as any content `when` (`hold`, `beat`, `trust` and the rest), is
@@ -581,3 +593,31 @@ standing pair, so it stays true when marks set against what was said leave the w
   the check could no longer catch it.
 - **Rejected:** sending the two true conditions so the page can match them. That names the answer on the table.
 - **Rejected:** a line saying the two standing are both true. Over a wrong pair it is false.
+
+## A person-reading offers two humane responses
+
+In a person-reading (a patron's diagnosis visit, whose answer is about the asker) the grid still narrows to one
+condition, and that condition takes two responses that differ in values, not in correctness: telling or sparing,
+going with someone or leaving them their privacy, drawing a thing out or naming it. In the owner's words: "I like the
+idea of splitting it." The condition's `treats` lists both remedies and its `ends` names both. Both replies are
+`real_problem` with the same `trust`, so neither costs trust and neither reads as wrong, and neither opens a second
+chance (`engine/passing/stood.py`, `missed`). Each has its own outcome and its own mark in play
+(`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear").
+
+The second response never strands what reads the first: every name on Ebba's list, every way's piece and every later
+visit that the first response leads to reads the second as well, and where a line would be untrue for the second it
+has a sibling keyed on it (`app/tests/content/readings/test_two_responses.py`). A second response that releases needs
+its own releasing case on the ring, with the first's `frees` and an outcome of its own (`maud_years_warned`, outcome
+`maud_grey_warned`), because the result a done release records is its case's outcome, not the reply's
+(`engine/back_room/release.py`); the two are alternatives to the content check (`content/unthread_checks.py`,
+`alternatives`). The steered simulator serves a reading's first response when it wants the most trust, so a second
+response never moves a route (`sim/branches/trust.py`, `_best`).
+
+Not every reading has one. Day 1's guided First keeps its single response, since its only lesson is that the ask isn't
+the need. Kit's supper, the stranger at the Bells, Maud's nights and her one day, her dropsy and Josiah's fog cough
+keep one each: in each, any other answer withholds the need, repeats the first in other words, or is worse medicine.
+
+- **Rejected:** asking Kit yourself on the step at his growing visit. It takes the one question Wat has to ask his own
+  son away from him, so a player would read it as the wrong answer.
+- **Rejected:** sharing the plain releasing between the two Maud's-years replies. After the night no `when` could tell
+  them apart, so the warned reply could have no mark of its own.

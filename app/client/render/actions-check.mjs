@@ -80,17 +80,27 @@ export function violations(drawn, actions, labelOf) {
   return out;
 }
 
-/** Where a price's card sits against the choices it is read from (runs in the page): the pixels from the lowest of the
- * price choices to the card's top, or null when the screen draws no card. */
+/** Where a price's card sits against the choices it is read from (runs in the page): under the choices (on the wall, and
+ * at the counter on a phone), the pixels from the lowest of them to the card's top; on the counter top (at the counter on
+ * a wide screen), the pixels from the card's right edge to the ledger's. A string names a card whose rows do not follow
+ * the choices' order and words, or that covers the stock, a tool or the candle; null when the screen draws no card. */
 export function termsGap() {
-  const card = document.querySelector('.terms-card');
-  if (card === null) return null;
-  const asks = [...card.parentElement.querySelectorAll('[data-action="ask_term"], [data-action="note_term"]')];
+  const card = [...document.querySelectorAll('.terms-card')].find((c) => c.checkVisibility());
+  if (card === undefined) return null;
+  const asks = [...document.querySelectorAll('[data-action="ask_term"], [data-action="note_term"]')].filter((b) => b.checkVisibility());
   if (asks.length === 0) return 'no price choices beside the card';
-  return Math.round(card.getBoundingClientRect().top - Math.max(...asks.map((b) => b.getBoundingClientRect().bottom)));
+  const heads = [...card.querySelectorAll('.term > .k')].map((k) => k.textContent.trim());
+  if (heads.join('|') !== asks.map((b) => b.textContent.trim()).join('|')) return `the card's rows read ${heads.join(', ')}, not its choices in order`;
+  const r = card.getBoundingClientRect();
+  if (!card.parentElement.classList.contains('surface')) return Math.round(r.top - Math.max(...asks.map((b) => b.getBoundingClientRect().bottom)));
+  const meets = (e) => { const b = e.getBoundingClientRect(); return b.width > 0 && r.left < b.right && b.left < r.right && r.top < b.bottom && b.top < r.bottom; };
+  const covered = [...card.parentElement.querySelectorAll(':scope > .stock, :scope > .trays, :scope > .obj, :scope > .candle-slot')].filter(meets);
+  if (covered.length > 0) return `the card covers ${covered.map((e) => e.className.split(' ')[0]).join(', ')}`;
+  return Math.round(document.querySelector('.counter > .ledger-col').getBoundingClientRect().left - r.right);
 }
 
-/** The card sits directly under its choices, a few pixels below the last: never above, never a screen away. */
+/** The card sits directly under its choices, a few pixels below the last, or on the counter top a few pixels from the
+ * ledger's edge: never above, never a screen away. */
 export const NEAR = 24;
 export function placed(gap) {
   if (gap === null) return 'no terms card drawn';

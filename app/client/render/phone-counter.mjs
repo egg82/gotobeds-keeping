@@ -1,6 +1,7 @@
 // A real-browser check of the counter's phone layout: the portrait's whole face sits inside its frame, and the window
 // is big enough to read a causeway post and a figure on, two figures at one post are two shapes in the window, and the
-// stove stands inside the room, a stove's width in from the edge, clear of every control, the window, the portrait and the talk. The page is the built bundle with its API and art stubbed in
+// stove stands on the room's wall (the band beside the ledger, or the phone's strip), a stove's width in from its edge,
+// clear of every control, the window, the portrait and the talk. The page is the built bundle with its API and art stubbed in
 // the browser, so it needs no server and no bought art. Usage: npm run build && node render/phone-counter.mjs
 // Browser: playwright-core's own (`npx playwright-core install chromium`), or the binary named by CHROME.
 import { readFileSync } from 'node:fs';
@@ -111,7 +112,7 @@ async function twoFigures(browser, size, plant) {
   return out;
 }
 
-/** The reasons the stove overlaps something the player reads or presses, or leaves the room. */
+/** The reasons the stove overlaps something the player reads or presses, or leaves the room's wall. */
 async function stoveClear(browser, size, plant) {
   const page = await browser.newPage({ viewport: { width: size[0], height: size[1] } });
   await stub(page);
@@ -123,14 +124,14 @@ async function stoveClear(browser, size, plant) {
   const got = await page.evaluate(() => {
     const box = (e) => e.getBoundingClientRect();
     const s = box(document.querySelector('.stove'));
-    const room = box(document.querySelector('.counter'));
+    const room = box(document.querySelector('.counter .band-top'));
     const hit = (a) => { const b = box(a); return a.offsetParent !== null && a.getClientRects().length > 0 && s.left < b.right && b.left < s.right && s.top < b.bottom && b.top < s.bottom; };
     const over = [...document.querySelectorAll('.counter button, .portrait, .win, .plaque, .slip, .candle-slot, .stock .item')].filter(hit).map((e) => e.className.split(' ')[0] || e.tagName);
     return { over, inside: s.left >= room.left && s.right <= room.right && s.top >= room.top && s.bottom <= room.bottom, size: [s.width, s.height], gap: room.right - s.right, shown: getComputedStyle(document.querySelector('.stove')).display !== 'none' };
   });
   await page.close();
   const out = got.over.map((c) => `the stove overlaps ${c}`);
-  if (!got.inside) out.push('the stove leaves the room');
+  if (!got.inside) out.push('the stove leaves the room\'s wall');
   if (got.size[0] === 0 || !got.shown) out.push('the stove is not drawn');
   if (got.gap < got.size[0]) out.push('the stove sits against the room\'s edge, under its own width in');
   return out;
