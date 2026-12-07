@@ -129,6 +129,16 @@ def test_the_chalk_by_its_readings() -> None:
     assert said(range(5, 15), WORKED).endswith(" " + sentence(frag(CHALK["mixed"], weekday="Saturday")))
 
 
+NAMED = replace(WORKED, learned=(("list_lettice", 11),))
+"""The same week as `WORKED`, with a name written on Ebba's list on day 11 (Thursday)."""
+
+
+def test_a_name_that_moved_the_mark_has_its_own_chalk_case() -> None:
+    named = said(range(12, 15), NAMED)
+    assert named == sentence(count("days", 3)) + " " + sentence(frag(CHALK["named"], weekday="Saturday"))
+    assert said(range(12, 15), WORKED) == sentence(count("days", 3)) + " " + sentence(frag(CHALK["still"], weekday="Saturday"))
+
+
 def test_a_long_pass_keeps_the_feasts_and_a_chalk_that_stood_still() -> None:
     shrove = frag(PASSED.feasts["one"], feast="Shrove Tuesday")
     assert said(range(8, 24), met=MET) == sentence(count("days", 16)) + " " + sentence(shrove)  # carter and Cobb dropped, the mark always moved

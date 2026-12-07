@@ -33,7 +33,7 @@ Nights are the scarce thing; each working's price lands where the player can't i
   (the grimoire keeps every fact). It stays on the mortar sheet under its blank label.
 - **Where each cost shows** (owner, 2026-12-01): memories as a row of Ebba's jars along the counter top, each a jar from the
   bought icon sheet with a blank paper label on its face and no visible text (design ruling on #691: not a bare box, not over
-  the room line, over no button at any width), always in view; sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
+  the room line, over no button at any width), always in view, a tap on one saying the line `figure.jar` in the choices row ("The label on this jar is blank. You can't think what it held."); sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
   later at every hour: candle lit earlier and burnt lower, the window darker. The scene clock never shifts and visits
   keep their slots; "four in the morning" is the ending's last scene.
 
@@ -50,8 +50,8 @@ them through the game's own rules once the patron arcs exist.
 
 Years show on the body, and the street notices without remarking (design ruling on #637; the bible's "How the street
 treats the shopkeeper"). The years spent stand in a band, `YEARS_BANDS`: "first" from 3 years (the first working that
-costs years) and "plain" from 18 (the fourth keeping's running total, 40% of the way to the walk); below 3 there is no
-band, and nothing plays. Measured over 40 seeds of each player, the diligent and obliging players reach first grey
+costs years), "second" from 7, "third" from 12 and "plain" from 18 (each the running total after that keeping; 18 is
+40% of the way to the walk); below 3 there is no band, and nothing plays. Measured over 40 seeds of each player, the diligent and obliging players reach first grey
 by day 22 and plain by day 89 at the latest; the random player, who barely pays, reaches them in 37 and 2 of 40 runs.
 A `when` on `years` (`{"years": "spent", "is": [...]}`) reads the band, and reads "none" once a line keyed on it has
 come today.
@@ -62,6 +62,14 @@ closing, a vignette with a `when` that a done slot takes in place of a draw (the
 after one of her visits). Both limits read `State.said`, which holds each line shown with the day it was shown: a line
 already there is not said again, and a `when` on `years` reads "none" while a line keyed on `years` was shown today.
 The rate is code; no content says "now and then".
+
+A regular may also remark on the shopkeeper's looks once (design ruling on #717): a riding scene (`days.riding`, on the
+villager) whose `when` reads `years` and is its own once, as Hob's milk souring is. Bryony's grey hair (`bryony_grey_hair`,
+two lines in order) comes from "first", Hob's (`hob_looks_old`) from "second" and Wilf's (`wilf_gone_old`) from "third",
+each on that regular's first visit after the years reach the band, and each lists every band from its own up. These are
+beats, not news or closings, so they do not write `State.said`; they wait while a years line was said that day, and
+the pace check (`app/gotobeds_app/sim/story/pace.py`, `years_failures`) fails any scene on the years that comes in no
+yes-to-everything run.
 
 ## A keeping slackens, then gives way
 

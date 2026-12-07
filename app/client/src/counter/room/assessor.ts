@@ -15,7 +15,7 @@ function stageName(a: AssessorView, id: string | null): string | null {
   return a.stages.find((s) => s.id === id)?.name ?? null;
 }
 
-function lineText(line: LineView): string {
+export function lineText(line: LineView): string {
   return line.spans.map((s) => s.text).join('');
 }
 

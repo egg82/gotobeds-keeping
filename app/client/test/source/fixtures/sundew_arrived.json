@@ -1,5 +1,5 @@
 {
- "save_id": 44,
+ "save_id": 45,
  "commands": 26,
  "day": 6,
  "month": 2,
@@ -344,7 +344,26 @@
   "memories_spent": 0,
   "next_memory": "Sleep tea",
   "forgot_ebba": false,
-  "kept_label": null
+  "kept_label": null,
+  "blank_line": {
+   "id": "blank_jar_tap",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "The label on this jar is blank. You can't think what it held.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
+  }
  },
  "chalk": {
   "readings": [

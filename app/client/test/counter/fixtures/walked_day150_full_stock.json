@@ -587,7 +587,8 @@
   "memories_spent": 3,
   "next_memory": null,
   "forgot_ebba": false,
-  "kept_label": null
+  "kept_label": null,
+  "blank_line": null
  },
  "chalk": {
   "readings": [
