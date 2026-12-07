@@ -29,6 +29,22 @@ class CounterRemedyView(BaseModel):
     name: str
 
 
+class PriceView(BaseModel):
+    """Something a trade or a sourcing takes in return."""
+
+    id: str
+    name: str
+    kind: Literal["ingredient", "remedy"]
+
+
+def price_view(world: engine.World, item: str) -> PriceView:
+    """`item`, a counter remedy or an ingredient, as a `PriceView`."""
+    remedy = next((r for r in world.content.remedies if r.id == item), None)
+    if remedy is not None:
+        return PriceView(id=item, name=remedy.name, kind="remedy")
+    return PriceView(id=item, name=next(i.name for i in world.content.ingredients if i.id == item), kind="ingredient")
+
+
 class OwedView(BaseModel):
     """A commission on the ledger that handing a remedy over would leave short."""
 

@@ -1812,6 +1812,21 @@ export interface components {
             plan: string[];
         };
         /**
+         * PriceView
+         * @description Something a trade or a sourcing takes in return.
+         */
+        PriceView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "ingredient" | "remedy";
+        };
+        /**
          * ReachView
          * @description Whether the way can still be finished. Every value comes true: "closed" is never shown while it could be.
          */
@@ -2146,7 +2161,7 @@ export interface components {
             /** Brings */
             brings: components["schemas"]["BringView"][];
             /** Wants */
-            wants: components["schemas"]["CounterRemedyView"][];
+            wants: components["schemas"]["PriceView"][];
             /** Takeable */
             takeable: boolean;
             /** Holdings */

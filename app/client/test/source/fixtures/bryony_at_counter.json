@@ -467,7 +467,13 @@
    "wants": [
     {
      "id": "sleep_tea",
-     "name": "Sleep tea"
+     "name": "Sleep tea",
+     "kind": "remedy"
+    },
+    {
+     "id": "valerian",
+     "name": "Valerian",
+     "kind": "ingredient"
     }
    ],
    "takeable": true,
@@ -480,6 +486,21 @@
      "held_after": 0,
      "used_in": [],
      "label": "For anyone who can't sleep.",
+     "owed": []
+    },
+    {
+     "id": "valerian",
+     "name": "Valerian",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [
+      {
+       "id": "sleep_tea",
+       "name": "Sleep tea"
+      }
+     ],
+     "label": null,
      "owed": []
     }
    ]

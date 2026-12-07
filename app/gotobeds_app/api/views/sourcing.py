@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from ... import engine
 from ..day_views import DayView, day_at
-from .items import CounterRemedyView, HoldingView, IngredientView, holding_view
+from .items import HoldingView, IngredientView, PriceView, holding_view, price_view
 
 
 class BringView(BaseModel):
@@ -32,19 +32,18 @@ class SourcingView(BaseModel):
     """Hours of the slot a `source` spends: stated before the player commits, and exactly what it costs."""
     brings: list[BringView]
     """In content order."""
-    wants: list[CounterRemedyView]
-    """The counter remedies it takes one of, the first the shop holds; empty when it takes nothing."""
+    wants: list[PriceView]
+    """What it takes one of, counter remedies or ingredients, the first the shop holds; empty when it takes nothing."""
     takeable: bool
     """A `source` command would be accepted now: the hours are left and, when it wants something, the shop holds one."""
     holdings: list[HoldingView]
-    """Each brought ingredient (unless it `arrives` later), then each wanted remedy, with what the shop holds now and
+    """Each brought ingredient (unless it `arrives` later), then each thing wanted, with what the shop holds now and
     after a `source`."""
 
 
 def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer) -> SourcingView:
     s = offer.sourcing
     ingredients = {i.id: i for i in world.content.ingredients}
-    remedies = {r.id: r for r in world.content.remedies}
     after = engine.apply(state, engine.Source(s.id), world) if offer.refused is None else state
     event = next((e.name for e in world.calendar.events if e.id == s.supply.ref), None) if s.supply.kind == "event" else None
     forager = next((v.name for v in world.content.villagers if v.id == s.supply.ref), None) if s.supply.kind == "forage" else None
@@ -54,9 +53,9 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
         takeable=offer.refused is None,
         brings=[BringView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n)
                 for x, n in s.brings],
-        wants=[CounterRemedyView(id=r, name=remedies[r].name) for r in s.wants],
+        wants=(wants := [price_view(world, r) for r in s.wants]),
         holdings=[*(holding_view(state, after, world, x, "ingredient") for x, _ in s.brings if arrives is None),
-                  *(holding_view(state, after, world, r, "remedy") for r in s.wants)])
+                  *(holding_view(state, after, world, r.id, r.kind) for r in wants)])
 
 
 def sourcing_view(state: engine.State, world: engine.World) -> list[SourcingView]:
