@@ -74,7 +74,7 @@ will stick the next chalk, counting this week's workings and releasings so far, 
 A reading the workings alone would have stuck but a written name moved is `named` on the reading (`Reading.named`), and
 the passed-days line gives it its own case (#716): the player's first clue to the list rule. Cold playtest 4 (#752) read
 "for all your work at night" as timing, so since then it says the mark moves "for the new name on Ebba's list". It ties
-the move to the list and goes no further: the rule's full statement still waits for Amos at his pear on day 215.
+the move to the list and goes no further: the list rule's full statement still waits for day 215 (Abner's offer, Amos's pear).
 
 **The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a chalk stroke
 drawn in code, long for a reading that moved and short for one that stuck, keyed on the reading's `stuck` field, so a run

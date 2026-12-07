@@ -149,7 +149,7 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
 export function promiseCard(doc: Document, visit: CounterView): HTMLElement | null {
   const n = (visit.picks ?? []).find((p) => p.blanks !== null)?.blanks;
   if (n === undefined || n === null) return null;
-  const cost = figure(amount(n, 'memories', '−'), `Costs ${plural(n, 'memory', 'memories')}, every jar label`);
+  const cost = figure(amount(n, 'memories', '−'), `Costs ${plural(n, 'memory', 'memories')}: you'd forget Ebba, and every jar label goes blank`);
   return el(doc, 'div', 'trade-card terms-card promise-card', pair(doc, 'The drink', figureEl(doc, cost)),
     el(doc, 'b', 'cost', 'Paid at the ending'));
 }
