@@ -911,6 +911,7 @@ export interface components {
             guides_make: string | null;
             /** Terms */
             terms: components["schemas"]["TermView"][] | null;
+            night_short: components["schemas"]["NightShortView"] | null;
             sealed_until: components["schemas"]["DayView"] | null;
             /** Declinable */
             declinable: boolean;
@@ -1601,6 +1602,17 @@ export interface components {
             if_stuck: string | null;
             /** If Moving */
             if_moving: string | null;
+        };
+        /**
+         * NightShortView
+         * @description Tonight is the last open night before the visit's work falls due, and it has fewer hours left than a working
+         *     takes, with no stay-up to add them.
+         */
+        NightShortView: {
+            /** Need */
+            need: number;
+            /** Left */
+            left: number;
         };
         /**
          * NightWorkView

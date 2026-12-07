@@ -7,6 +7,7 @@ from pydantic import BaseModel
 from .. import engine
 from .day_views import DayView, day_at
 from .views.blank_list import BlankListView, blank_list_view
+from .views.night_short import NightShortView, fits, night_short
 from .views.wall.give_way import GiveWayView, give_way_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
@@ -113,6 +114,10 @@ class CounterView(BaseModel):
     terms: list[TermView] | None
     """While the visit here has promised night work and its terms are being asked: what may be asked for it, each taken
     by a `terms` command (the visit stays until one is, or it is let go, which asks nothing); None otherwise."""
+    night_short: NightShortView | None
+    """Set when this visit's work can be a night's, tonight is the last open night before it falls due, and tonight's hours
+    can't fit it: a `serve` whose outcome owes it is refused `night_too_short`, and `picks` leaves out every pick that
+    owes it. None otherwise, and whenever `sealed_until` is set."""
     sealed_until: DayView | None
     """Set when this visit's work can be a night's and the Assessor's seal leaves no open night before it falls due:
     the first open night. A `serve` whose outcome owes night work is then refused `back_room_sealed`, and `picks` leaves
@@ -209,7 +214,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast), *engine.scene_lines(state, world, scene.lines))],
                            case=None, guided=None, trade=None,
-                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
+                           picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, night_short=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
                            give_way=None, remedy_from=[],
                            owing=_owing(state, world, beat, scene.cast),
                            blank_list=blank_list_view(state, world, True) if scene.shows_list else None)
@@ -221,13 +226,15 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     if asking is not None:
         ids = _promising(visit, asking.outcome or "")
     picks = [PickView(pick=p.outcome, name=p.name, daylight=_daylight(visit, p.outcome)) for p in visit.picks
-             if shut is None or not _night(visit.on_outcome.get(p.outcome))] if visit.kind == "ask" and asking is None else None
+             if (shut is None or not _night(visit.on_outcome.get(p.outcome))) and fits(state, world, visit, visit.on_outcome.get(p.outcome))
+             ] if visit.kind == "ask" and asking is None else None
     trade = trade_view(state, world, visit) if visit.kind == "trade" else None
     kind: Literal["diagnosis", "trade", "ask"] = "diagnosis" if diagnosis else "ask" if visit.kind == "ask" else "trade"
     return CounterView(beat=beat, kind=kind, who=[person(content, visit.villager)],
                        lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
+                       night_short=night_short(state, world, visit),
                        declinable=not guided and accepted(state, engine.Decline(visit.id), world), deferrable=diagnosis and not guided and visit.due_in_days is not None,
                        serve_hours=(hours := engine.serve_hours(world, visit.id) if diagnosis
                                     else engine.SERVE_HOURS if visit.kind == "ask" and engine.daylight_pick(visit) else 0),

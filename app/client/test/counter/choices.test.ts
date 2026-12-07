@@ -174,6 +174,6 @@ assert.ok(askHere !== null && askHere.kind === 'ask');
 const tooShort = { ...askHere, picks: [], night_short: { need: 6, left: 2 } };
 assert.equal(nightShortText(tooShort.night_short), "This needs 6 hours. Tonight has 2 before it's due.");
 const said = asFake(drawChoices(asDoc(new FakeDocument()), tooShort, true, null, () => undefined)).all()
-  .filter((e: FakeElement) => e.classes().includes('shop-line')).map((e) => e.text);
+  .filter((e: FakeElement) => e.classList.contains('shop-line')).map((e) => e.text);
 assert.deepEqual(said, ["This needs 6 hours. Tonight has 2 before it's due."]);
 assert.deepEqual(choiceSpecs(tooShort).map((s) => s.command.kind), ['next', 'decline'], 'it can still be let go or turned down');

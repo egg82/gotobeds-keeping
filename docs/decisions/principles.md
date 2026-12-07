@@ -13,7 +13,8 @@ shorter window they chose. The simulator holds this at every acceptance: it fork
 promises, and fails the run when that work alone can't be finished by its due day with every tool the game offers
 (`docs/engineering/simulator.md`, "Simulator"). Night work is held the same way: the shop never takes it on its last
 open night with fewer than a working's hours left that a stay-up can't make up (`night_too_short`), as it never takes
-work the Assessor's seal leaves no night for (`docs/decisions/marsh.md`, "The Assessor reads the chalk"). One working
+work the Assessor's seal leaves no night for (`docs/decisions/marsh.md`, "The Assessor reads the chalk"), and the counter
+says why where the picks would be: "This needs 6 hours. Tonight has 2 before it's due." (design ruling on #777). One working
 changes the days already shown: the one that pays the last years, whose price says the walk comes at dawn. From then
 the calendar writes "You walk into the marsh." on the walk's day and shows nothing on it or after it, since nothing
 else comes; the days it takes are not held to what they showed before (design ruling on #394). The server keeps that

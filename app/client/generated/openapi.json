@@ -3086,6 +3086,16 @@
             ],
             "title": "Terms"
           },
+          "night_short": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NightShortView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "sealed_until": {
             "anyOf": [
               {
@@ -3173,6 +3183,7 @@
           "picks",
           "guides_make",
           "terms",
+          "night_short",
           "sealed_until",
           "declinable",
           "deferrable",
@@ -5358,6 +5369,25 @@
           "if_moving"
         ],
         "title": "NextVisitView"
+      },
+      "NightShortView": {
+        "properties": {
+          "need": {
+            "type": "integer",
+            "title": "Need"
+          },
+          "left": {
+            "type": "integer",
+            "title": "Left"
+          }
+        },
+        "type": "object",
+        "required": [
+          "need",
+          "left"
+        ],
+        "title": "NightShortView",
+        "description": "Tonight is the last open night before the visit's work falls due, and it has fewer hours left than a working\ntakes, with no stay-up to add them."
       },
       "NightWorkView": {
         "properties": {
