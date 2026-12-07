@@ -2629,6 +2629,10 @@
             },
             "type": "array",
             "title": "Remedies"
+          },
+          "dilemma": {
+            "type": "boolean",
+            "title": "Dilemma"
           }
         },
         "type": "object",
@@ -2636,7 +2640,8 @@
           "id",
           "features",
           "conditions",
-          "remedies"
+          "remedies",
+          "dilemma"
         ],
         "title": "CaseView",
         "description": "One customer's table as the grimoire gives it. It carries nothing of the customer's truth (their real marks, so\nwhich condition is real) and no remedy's story `outcome` id: the player works the answer out from the reading."

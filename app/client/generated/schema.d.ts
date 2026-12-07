@@ -763,6 +763,8 @@ export interface components {
             conditions: components["schemas"]["ConditionView"][];
             /** Remedies */
             remedies: components["schemas"]["RemedyView"][];
+            /** Dilemma */
+            dilemma: boolean;
         };
         /** ChalkReadingView */
         ChalkReadingView: {
