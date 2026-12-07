@@ -1,5 +1,6 @@
 """The imperfect players' runs (`players/imperfect.py`), seeds 1..N each, played to the day after the last played day
-with the acceptance fork on: the policies' runs fork in `policies/runs.py`, the seeded players' in the sweep."""
+with the acceptance fork on (`python -m gotobeds_app.sim --imperfect`): the policies' runs fork in `policies/runs.py`, the
+seeded players' in the sweep."""
 
 from gotobeds_app.content import Library
 

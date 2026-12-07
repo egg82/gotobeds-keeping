@@ -1,4 +1,5 @@
-"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach | --endings]`."""
+"""The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach | --endings |
+--imperfect]`."""
 
 import argparse
 import logging
@@ -123,7 +124,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
 def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     """Each working's size plan against what is built (`content/ceilings/`), then how often each player policy's runs
     reach each ending (`policies/`), printed, never a failure; the failures are the invariants its runs broke, each
-    acceptance's fork among them, and the imperfect players' runs, played for their forks (`guarantee/`)."""
+    acceptance's fork among them (`guarantee/`)."""
     world, failures = library.world(), list[Failure]()
     print_sizes(spread(shipped(), built(library.content, library.cases, library.callings, library.threadings,
                                         library.unthreadings, library.forgettings)))
@@ -131,6 +132,13 @@ def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     for measured in measure(library, seeds, jobs=jobs):
         print_reach(measured, world)
         failures += measured.failures
+    return failures
+
+
+def imperfect(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
+    """The imperfect players' runs, seeds 1..N each, played for their acceptances' forks (`guarantee/`), printing each
+    run and its failures."""
+    failures = list[Failure]()
     for run in imperfect_runs(library, seeds, target_day(library), jobs):
         print_guaranteed(run)
         failures += run.failures
@@ -164,6 +172,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="run only the player policies' reach readout, seeds 1..N each (the nightly runs it on its own)")
     parser.add_argument("--endings", action="store_true",
                         help="run only the scenes that wait on an ending, each steered to it (the nightly runs it on its own)")
+    parser.add_argument("--imperfect", action="store_true",
+                        help="run only the imperfect players, seeds 1..N each, for their acceptances' forks (the nightly runs it on its own)")
     parser.add_argument("--shard", default="1/1", metavar="I/N",
                         help="check the invariants of shard I of N of the runs (every run is still played): the N jobs together check each once")
     parser.add_argument("--jobs", type=int, default=1,
@@ -173,7 +183,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     logs.setup()
     library = load_content()
     failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs) if args.reach else \
-        endings(library, args.jobs) if args.endings else simulate(library, args.seeds, args.days, args.jobs)
+        endings(library, args.jobs) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
+        simulate(library, args.seeds, args.days, args.jobs)
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
-              shard=args.shard, floor=args.floor, reach=args.reach, endings=args.endings, violations=len(failures))
+              shard=args.shard, floor=args.floor, reach=args.reach, endings=args.endings, imperfect=args.imperfect,
+              violations=len(failures))
     return 1 if failures else 0

@@ -132,3 +132,14 @@ def test_a_sundew_calling_taken_with_nothing_on_the_shelf_can_be_finished(day: i
     before = to_counter(start, w, ask)
     after = apply(before, Choose(ask, f"{ask}_owed"), w)
     assert check_accepted(before, after, library(), w) == []
+
+
+def test_the_imperfect_players_run_on_their_own_flag(monkeypatch: pytest.MonkeyPatch) -> None:
+    asked: list[tuple[int, int]] = []
+
+    def runs(lib: Library, seeds: int, target: int, jobs: int = 1) -> list[Any]:
+        asked.append((seeds, jobs))
+        return []
+    monkeypatch.setattr(sim_main, "imperfect_runs", runs)
+    assert sim_main.main(["--imperfect", "--seeds", "2", "--jobs", "3"]) == 0
+    assert asked == [(2, 3)]
