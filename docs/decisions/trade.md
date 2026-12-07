@@ -13,8 +13,9 @@ what sourcing can put in stock. The squeeze is the price and the hours: the shop
 Josiah's counter trade or the cart, and a sleep tea the cart takes may be the one Bryony is owed.
 
 While work is open, a sourcing the player could do keeps an afternoon from passing on its own on a played day, or when
-it comes with the carter, so a wait for the cart lands where the cart can be used. The herb bed alone never stops a
-day the story does not fill, and with nothing open nothing stops (`docs/decisions/days.md, "Every played day is worth playing"`).
+it comes with the carter, so a wait for the cart lands where the cart can be used. On a day the story does not
+fill the herb bed stops the afternoon only while what it brings would let something owed be made, and with nothing open
+nothing stops (`docs/decisions/days.md, "Every played day is worth playing"`).
 
 The forager is Bryony (owner, 2026-12-01). While one of her visits is at the counter, in whatever slot, the player can
 ask her for a named plant from Ebba's routes: a sourcing of its own, stating its hours and its price in kind (a remedy

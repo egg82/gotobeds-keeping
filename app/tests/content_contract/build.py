@@ -85,7 +85,7 @@ def data() -> Data:
         "lines": [
             line("ann_ask", "ann", spans=[
                 span("Something "), span("for her", ("condition", "c_tired"), ("condition", "c_low")),
-                span(" and a ", cue=None), span("yawn", ("feature", "f_pale"), cue="yawn"),
+                span(" and a ", ("feature", "f_cough"), ("feature", "f_pale")), span("yawn", ("feature", "f_pale"), cue="yawn"),
                 span(" for ", ("remedy", "r_tea")),
             ]),
             line("ann_plain", "ann", "She coughs."),
