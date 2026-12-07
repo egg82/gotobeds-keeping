@@ -8,6 +8,8 @@ The reading, the same for every keeping (the same charm always does the same thi
 - A live `hold`, `free` or `root` acts on the subject each live `name` beside it names.
 - A subject is freed when a free reaches it and no root does; otherwise held when a hold reaches it; otherwise unheld.
   It is held asked when every hold on it runs through a namer that asks.
+- A ring that holds the goal and also holds the case's side subject (`Case.side`) wins with the side effect: its
+  outcome is the side's (`with_side`).
 """
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
@@ -60,10 +62,12 @@ class Reading:
 class Outcome:
     """What tying the ring off did. `held`: the goal's verdict is one of the case's `holds`; `outcome` is its authored
     id (the field a commission reads). `slack`: the ring does not hold, nothing is tied (`outcome` None) and the
-    player retries free. `verdict` is the goal's reading either way."""
+    player retries free. `verdict` is the goal's reading either way; `side` that a held ring holds the case's side
+    subject too, so `outcome` is the side's."""
     kind: Kind
     verdict: Verdict
     outcome: str | None
+    side: bool = False
 
 
 def start(case: Case) -> Plan:
@@ -140,6 +144,11 @@ def reading(case: Case, plan: Plan) -> Reading:
     return Reading(quiet, acts, subjects, _verdict(subjects[case.goal]))
 
 
+def with_side(case: Case, read: Reading) -> bool:
+    """The ring as read holds the case's side subject: tied off holding its goal, it wins with the side effect."""
+    return case.side is not None and read.subjects[case.side.subject].state == "held"
+
+
 def place(case: Case, plan: Plan, charm: str, at: int) -> Plan:
     """`plan` with `charm` threaded at place `at`. Refused: `unknown_charm`, `bad_place`, `place_taken` (lift it
     first), `charm_used` (it is already threaded elsewhere)."""
@@ -165,10 +174,14 @@ def lift(case: Case, plan: Plan, at: int) -> Plan:
 
 def commit(case: Case, plan: Plan) -> Outcome:
     """Tie the ring off. Refused: `incomplete_plan` while any place is empty. `held` when the goal's verdict is in
-    `case.holds`, else `slack` (nothing paid)."""
+    `case.holds`, with the side's outcome when the ring holds the side subject too (`with_side`), else `slack`
+    (nothing paid)."""
     if None in plan.ring:
         raise Refused("incomplete_plan")
-    verdict = reading(case, plan).verdict
-    if verdict in case.holds:
-        return Outcome("held", verdict, case.holds[verdict])
-    return Outcome("slack", verdict, None)
+    read = reading(case, plan)
+    verdict = read.verdict
+    if verdict not in case.holds:
+        return Outcome("slack", verdict, None)
+    if case.side is not None and with_side(case, read):
+        return Outcome("held", verdict, case.side.holds[verdict], True)
+    return Outcome("held", verdict, case.holds[verdict])

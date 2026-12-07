@@ -54,5 +54,5 @@ def chapter_skip(world: World, night: int, open_at_dawn: tuple[Open, ...], wall:
 def stop_day(state: State, world: World) -> int | None:
     """The first day after today that is a beat with nothing placed on it: Ebba's arrival, the walk's dawn or a stage's
     own day; None."""
-    days = (arrival_day(state), walk_day(state), own_day(state, world))
+    days = (arrival_day(state), walk_day(state, world), own_day(state, world))
     return min((d for d in days if d is not None and d > state.day), default=None)

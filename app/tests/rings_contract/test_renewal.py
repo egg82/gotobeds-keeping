@@ -20,7 +20,7 @@ def test_renewing_a_slack_ring_pays_a_keeping_spends_the_night_and_moves_it_a_ye
         night = night_of(hung_and_clear(w), day)
         after = apply(night, Renew("r"), w)
         assert after.wall == (Hung("r", NEXT_YEAR, HOLDERS),) and after.workings == (*night.workings, (night.day, "keeping"))
-        assert years_spent(after) - years_spent(night) == keeping_price(night)
+        assert years_spent(after, w) - years_spent(night, w) == keeping_price(night)
         assert after.hours_left == night.hours_left - NIGHT_WORK_HOURS and after.ledger == night.ledger
 
 

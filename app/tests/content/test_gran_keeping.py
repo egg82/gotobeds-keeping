@@ -78,17 +78,17 @@ def test_who_asked_is_recorded_and_gran_is_kept_for_the_usual_years(pick: str, a
     [work] = night_work(night, world)
     assert (work.ring, work.years, work.refused) == ("gran", 3, None)
     tied = apply(night, Thread(VISIT, winning_ring()), world)
-    assert dict(tied.results)[VISIT] == "gran_kept" and years_spent(tied) == 3
+    assert dict(tied.results)[VISIT] == "gran_kept" and years_spent(tied, world) == 3
     assert [h.ring for h in tied.wall] == ["kit", "gran"] and never_asked(tied, "bryony") is untied
 
 
 def test_after_kits_renewal_grans_keeping_is_the_second_and_costs_four() -> None:
     world = LIB.world()
     state = at_counter(world, renew_kit=True)
-    assert state.asked == (("kit", "wat"),) and years_spent(state) == 3
+    assert state.asked == (("kit", "wat"),) and years_spent(state, world) == 3
     night = to_night(apply(apply(state, Choose(VISIT, "you_asked"), world), Terms(VISIT, "bryony_nothing"), world), world)
     assert night_work(night, world)[0].years == 4
-    assert years_spent(apply(night, Thread(VISIT, winning_ring()), world)) == 7
+    assert years_spent(apply(night, Thread(VISIT, winning_ring()), world), world) == 7
 
 
 def test_letting_her_go_promises_nothing_and_records_no_asking() -> None:

@@ -64,30 +64,35 @@ def test_a_listing_that_shows_the_work_refused_when_it_is_open_goes_red(monkeypa
     assert after is not None and [v.invariant for v in found] == ["night_work_shown"]
 
 
+W = world()
+
+
 def paid(k: int) -> State:
-    return replace(new_game(1, world()), workings=((1, "keeping"), (1, "forgetting")) * k)
+    return replace(new_game(1, W), workings=((1, "keeping"), (1, "forgetting")) * k)
 
 
 def test_the_years_after_check_is_quiet_while_every_shown_figure_comes_true() -> None:
-    assert all(check_years_after(paid(k), paid(k + 1)) == [] for k in range(9))
-    assert check_years_after(paid(3), paid(3)) == []
+    assert all(check_years_after(paid(k), paid(k + 1), W) == [] for k in range(9))
+    assert check_years_after(paid(3), paid(3), W) == []
 
 
-def _room(shift: int) -> Callable[[State], int | None]:
-    return lambda s: None if (r := room_after_next(s)) is None else max(r + shift, 0)
+def _room(shift: int) -> Callable[..., int | None]:
+    def planted(s: State, w: World, more: int = 0) -> int | None:
+        return None if (r := room_after_next(s, w, more)) is None else max(r + shift, 0)
+    return planted
 
 
-def _years_after_plus_one(s: State) -> int:
-    return years_after_next(s) + 1
+def _years_after_plus_one(s: State, w: World, more: int = 0) -> int:
+    return years_after_next(s, w, more) + 1
 
 
 @pytest.mark.parametrize(("name", "planted"), [
     ("years_after_next", _years_after_plus_one), ("room_after_next", _room(1)), ("room_after_next", _room(-1)),
 ])
 def test_a_price_that_says_the_wrong_years_after_or_room_goes_red(monkeypatch: pytest.MonkeyPatch, name: str,
-                                                                    planted: Callable[[State], int | None]) -> None:
+                                                                    planted: Callable[..., int | None]) -> None:
     monkeypatch.setattr(f"gotobeds_app.sim.night.{name}", planted)
-    found = [v for k in range(9) for v in check_years_after(paid(k), paid(k + 1))]
+    found = [v for k in range(9) for v in check_years_after(paid(k), paid(k + 1), W)]
     assert found and {v.invariant for v in found} == {"years_after_shown"}
 
 
