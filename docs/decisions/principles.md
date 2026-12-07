@@ -119,3 +119,25 @@ reason, strictly: once it passes, the mark has to go.
 
 - **Rejected:** checking labels by matching words on screen. The gate reads the id the code put there; the words are
   checked only against the vocabulary's own label for that id.
+
+## Every choice leaves a mark the player can see or hear
+
+Every choice leaves a mark the player can see or hear: in the room, in a later line, or in the ending. In the owner's
+words: "it's just nice to see things change depending on your choices. Either visually or through storytelling." A
+choice that changes nothing the player meets afterwards reads as no choice at all; cold playtest 4's finale, which none
+of the player's choices touched, was called "tender but hollow".
+
+What counts as a mark, and how it is checked:
+
+- **Coverage.** Every weighted choice has at least one mark in play before the ending day. Weighted means a working done
+  or refused, a keeping, a forgetting, a person-reading, or the pay asked.
+- **Density.** At least one mark is rendered in every week of played days. This is counted in steered simulator runs
+  across play styles, the cautious one included.
+- **The room.** A choice that the story says changes a physical thing in the shop shows in the room, wherever the kit
+  has the art for it.
+
+A mark is content keyed on the choice's field through a `when`, the way endings read earlier beats; it is never
+a match on words (`docs/decisions/principles.md`, "Behaviour keys on fields, never on words").
+
+- **Rejected:** marks only in the ending. They come too late to steer play, and a week with no echo of what the player
+  chose reads as a game running on rails.
