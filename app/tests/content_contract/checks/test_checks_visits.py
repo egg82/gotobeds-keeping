@@ -6,6 +6,9 @@ import pytest
 
 from tests.content_contract.build import Data, data, line, listing, put, span
 
+OPEN = ("visits[0].request", "grid_open", ("c_tired", "c_low", "c_sleepless"))
+"""A request with no linked line leaves the grid unreadable (`content/customers/grids.py`)."""
+
 
 def outcomes(d: Data) -> dict[str, Any]:
     return d["visits"][0]["on_outcome"]
@@ -94,7 +97,7 @@ def test_a_request_line_pointing_at_a_piece_of_another_case_is_unknown() -> None
 def test_a_guided_visit_whose_request_has_no_linked_line_is_guided_without_links_at_the_request() -> None:
     d = data()
     put(d, ("lines", 0), line("ann_ask", "ann", "Something for her."))
-    assert listing(d) == [("visits[0].request", "guided_without_links", ())]
+    assert listing(d) == [("visits[0].request", "guided_without_links", ()), OPEN]
 
 
 def test_one_linked_request_line_is_enough_for_a_guided_visit() -> None:
@@ -107,7 +110,7 @@ def test_an_unguided_visit_needs_no_links() -> None:
     d = data()
     put(d, ("lines", 0), line("ann_ask", "ann", "Something for her."))
     put(d, ("visits", 0, "guided"), False)
-    assert listing(d) == []
+    assert listing(d) == [OPEN]
 
 
 def test_links_in_an_opening_do_not_make_a_guided_visit_guided() -> None:

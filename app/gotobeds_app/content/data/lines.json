@@ -1993,6 +1993,7 @@
     {"text": "a cold going to my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
     {"text": " again. Ebba's elderberry syrup, if you've any. The cheeses are coming on well this month."}
   ]},
+  {"id": "hob_cough_chesty_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "When I cough, I can hear the phlegm shifting low down in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "There's been no fever. I've stayed as cool as the dairy floor", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "hob_cough_chesty_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've got "},
     {"text": "a cold going to my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
@@ -2013,6 +2014,7 @@
     {"text": "a chill on the stomach", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
     {"text": " again. Could you make me up the ginger? The bull calf went to Coldhythe market, and it fetched less than I'd said."}
   ]},
+  {"id": "hob_stomach_indigestion_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "The pain comes on after I eat, every time. I'm hardly up from the table before it starts", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "I've had no fever and no shivers", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "hob_stomach_indigestion_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've taken "},
     {"text": "a chill on the stomach", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
@@ -2033,6 +2035,7 @@
     {"text": "a bit of goose fat", "points_at": [{"kind": "condition", "id": "chapped"}]},
     {"text": " on it. It's the same nail. I keep meaning to knock it back."}
   ]},
+  {"id": "hob_hands_festered_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "The nail tore the skin, and the cut's come open", "points_at": [{"kind": "feature", "id": "split"}]}, {"text": ". "}, {"text": "It's red all round, and it's hot when I lay my other hand on it", "points_at": [{"kind": "feature", "id": "hot"}]}, {"text": "."}]},
   {"id": "hob_hands_festered_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I caught my hand on a nail in the dairy door. I only want "},
     {"text": "a bit of goose fat", "points_at": [{"kind": "condition", "id": "chapped"}]},
@@ -2053,6 +2056,7 @@
     {"text": "some coltsfoot would ease the tickle", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
     {"text": ". I did try to leave it a few days first."}
   ]},
+  {"id": "ivy_cough_feverish_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "When I cough, it's thick and wet in my chest, like porridge on the boil", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "I've been feverish for three days. I've had to change my nightgown twice", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "ivy_cough_feverish_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "I've had a cough all week. I thought "},
     {"text": "some coltsfoot would ease the tickle", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
@@ -2073,6 +2077,7 @@
     {"text": "a chill", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
     {"text": " again, and I'm sorry to be a bother. Could you make me up some warm ginger? I've told the landlady I'll be late with the linen."}
   ]},
+  {"id": "ivy_stomach_chill_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "Eating makes no difference to the pain. It hurt just as much before breakfast as after supper", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "And I'm feverish. I've been resting my forehead on the cold window glass", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "ivy_stomach_chill_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "My stomach has been bad. I think it's "},
     {"text": "a chill", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
@@ -2108,6 +2113,7 @@
     {"text": "horehound", "points_at": [{"kind": "condition", "id": "chesty_cough"}]},
     {"text": "? The brown hen has taken to sulking whenever I cough."}
   ]},
+  {"id": "ivy_cough_dry_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "It's a dry cough. Nothing comes up, and I can't hear anything moving in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "I have a fever with it. My face burns, and I can't get cool", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "ivy_cough_dry_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "Could you make me up some "},
     {"text": "horehound", "points_at": [{"kind": "condition", "id": "chesty_cough"}]},
@@ -2148,6 +2154,7 @@
     {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
     {"text": " again. The tower stair hasn't got any shorter."}
   ]},
+  {"id": "amos_cough_chesty_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I bring up a spoonful of phlegm with every fit of coughing, and I can hear it loose in my chest", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "I have felt my brow each evening this week, and there is no fever", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "amos_cough_chesty_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "I'd like some "},
     {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
@@ -2168,6 +2175,7 @@
     {"text": "indigestion", "points_at": [{"kind": "condition", "id": "indigestion"}]},
     {"text": " again, I believe, and I'd like the peppermint water. I have eaten alone since the burying this week."}
   ]},
+  {"id": "amos_stomach_indigestion_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I have eaten eleven meals since the burying, and it has come on after every one", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "My brow has stayed cool the whole time. There is no fever", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "amos_stomach_indigestion_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "It's "},
     {"text": "indigestion", "points_at": [{"kind": "condition", "id": "indigestion"}]},
@@ -2188,6 +2196,7 @@
     {"text": "it's gone bad", "points_at": [{"kind": "condition", "id": "festered"}]},
     {"text": ". Mum says I'm to have a yarrow poultice, and I'm to come to you straight away."}
   ]},
+  {"id": "wilf_hands_festered_again_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "The cut's gaping open. If I pull the sides apart, you can look right down into it", "points_at": [{"kind": "feature", "id": "split"}]}, {"text": ". I'll show you if you like. "}, {"text": "It's bright red round the cut, and it's hot. I bet you a penny it's the hottest hand you've ever felt", "points_at": [{"kind": "feature", "id": "hot"}]}, {"text": "."}]},
   {"id": "wilf_hands_festered_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "I cut my hand on the reeds and "},
     {"text": "it's gone bad", "points_at": [{"kind": "condition", "id": "festered"}]},
@@ -2208,6 +2217,7 @@
     {"text": "eaten something bad", "points_at": [{"kind": "condition", "id": "bad_food"}]},
     {"text": " again and I'm to ask for barley water. Somebody left another pie on the landing stage."}
   ]},
+  {"id": "wilf_stomach_bad_again_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "I ate it, and the pain started on the way home. I was fine before", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "I've got a fever. Mum put her hand on my head and said I was as hot as the kettle", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "wilf_stomach_bad_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "Mum says I've "},
     {"text": "eaten something bad", "points_at": [{"kind": "condition", "id": "bad_food"}]},
@@ -2228,6 +2238,7 @@
     {"text": "a cold on my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
     {"text": " again and I'm to have elderberry syrup. I bet you a penny it's from the dyke."}
   ]},
+  {"id": "wilf_cough_dry_again_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "It's a dry cough. Nothing comes up, and my chest doesn't bubble or anything", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". I wanted to cough up something to show you. "}, {"text": "But I've got a fever. Mum says I'm as hot as a brick by the fire", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "wilf_cough_dry_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "Mum says I've got "},
     {"text": "a cold on my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
@@ -2263,6 +2274,7 @@
     {"text": "a tickle in my throat", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
     {"text": " again. I'd like the coltsfoot tea. I've taken on a new girl at the dairy, and she sings at the churn."}
   ]},
+  {"id": "hob_cough_dry_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "The cough's dry. I never bring anything up, and my chest is clear", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "I've got a fever. I'm sweating like I've been at the hay all day", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "hob_cough_dry_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I've got "},
     {"text": "a tickle in my throat", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
@@ -2283,6 +2295,7 @@
     {"text": "some peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
     {"text": ". Wat came by with the pony again while I was in the middle of the milking."}
   ]},
+  {"id": "hob_stomach_chill_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "My stomach hurts the same whether it's empty or full", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "I'm running a fever. I keep putting my head under the pump to cool off", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "hob_stomach_chill_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "My stomach has been churning all week. Could you make me up "},
     {"text": "some peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
@@ -2303,6 +2316,7 @@
     {"text": "it's gone bad", "points_at": [{"kind": "condition", "id": "festered"}]},
     {"text": ". Could you make me up a yarrow poultice? I only had the one loaf to cut."}
   ]},
+  {"id": "ivy_hands_festered_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "The cut on my thumb won't stay closed. The edges have pulled apart", "points_at": [{"kind": "feature", "id": "split"}]}, {"text": ", and "}, {"text": "it's red all round and hot, as if I'd held it too near the oven", "points_at": [{"kind": "feature", "id": "hot"}]}, {"text": "."}]},
   {"id": "ivy_hands_festered_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "I cut my thumb on the bread knife, and I think "},
     {"text": "it's gone bad", "points_at": [{"kind": "condition", "id": "festered"}]},
@@ -2323,6 +2337,7 @@
     {"text": "barley water", "points_at": [{"kind": "condition", "id": "bad_food"}]},
     {"text": "?"}
   ]},
+  {"id": "ivy_stomach_indigestion_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "The pain comes on after I've eaten, every time, even if it's only a slice of bread", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "I haven't had a fever. I've been quite cool, day and night", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "ivy_stomach_indigestion_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've eaten something that had turned. Could you make me up some "},
     {"text": "barley water", "points_at": [{"kind": "condition", "id": "bad_food"}]},
@@ -2343,6 +2358,7 @@
     {"text": "a cold gone to my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
     {"text": " again, and I'd like the elderberry syrup. I have told the church to keep its door shut, and it has not listened."}
   ]},
+  {"id": "amos_cough_feverish_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "Every cough comes up thick, and there is a rattle in my chest you could hear across the vestry", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". "}, {"text": "I have had a fever for three days now, and my face burns", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "amos_cough_feverish_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "I believe I've "},
     {"text": "a cold gone to my chest", "points_at": [{"kind": "condition", "id": "chest_fever"}]},
@@ -2363,6 +2379,7 @@
     {"text": "camphor ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
     {"text": " would do. The churchwardens have lent me a new spade, which is no kinder than the old one."}
   ]},
+  {"id": "amos_hands_chapped_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "There are nine cracks across my palms now, two more than before, and the skin has split right through in every one", "points_at": [{"kind": "feature", "id": "split"}]}, {"text": ". "}, {"text": "They are not hot, and they are not red. I held them up to the vestry lamp to make sure", "points_at": [{"kind": "feature", "id": "hot"}]}, {"text": "."}]},
   {"id": "amos_hands_chapped_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "The spade has been hard on my hands. I thought "},
     {"text": "camphor ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
@@ -2383,6 +2400,7 @@
     {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
     {"text": " for my cough again. I've lost my best hook, and Mum says that's what comes of boasting."}
   ]},
+  {"id": "wilf_cough_chesty_again_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "My chest crackles when I cough, and slime comes up. This morning I got a lump out as big as a penny", "points_at": [{"kind": "feature", "id": "rattles"}]}, {"text": ". I kept it on a dock leaf, but Mum threw it away. "}, {"text": "I'm not hot at all, so it isn't a fever", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "wilf_cough_chesty_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "Mum says I'm to have "},
     {"text": "coltsfoot", "points_at": [{"kind": "condition", "id": "dry_cough"}]},
@@ -2403,6 +2421,7 @@
     {"text": "got a chill in it", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
     {"text": " and I'm to ask for ginger. I bet you a penny it's not."}
   ]},
+  {"id": "wilf_stomach_indigestion_again_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "My belly only hurts after I eat. I had two helpings of eel pie yesterday, and it hurt twice as much", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "There's no fever. I'm as cool as the water in my eel trap", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "wilf_stomach_indigestion_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "My belly hurts. Mum says I've "},
     {"text": "got a chill in it", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
@@ -2423,6 +2442,7 @@
     {"text": "some warm ginger", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
     {"text": "? I'm ashamed to come back so soon, with the hens still to see to."}
   ]},
+  {"id": "ivy_stomach_bad_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I was well all day, and then it started straight after supper. I'd eaten the last of a stew I'd kept too long", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "A fever came on with it, and my face is still burning", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "ivy_stomach_bad_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "My stomach kept me up half the night. I expect I caught a chill, sleeping cold. Could you make me up "},
     {"text": "some warm ginger", "points_at": [{"kind": "condition", "id": "stomach_chill"}]},
@@ -2443,6 +2463,7 @@
     {"text": "some camphor ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
     {"text": " for it. I was mending the other post of the lych-gate, and I should have worn gloves."}
   ]},
+  {"id": "amos_hands_festered_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "The lych-gate gave me a splinter, and the skin has torn open along its length", "points_at": [{"kind": "feature", "id": "split"}]}, {"text": ". "}, {"text": "The thumb is red, and hot to the touch", "points_at": [{"kind": "feature", "id": "hot"}]}, {"text": "."}]},
   {"id": "amos_hands_festered_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "My thumb has been burning since I mended the lych-gate. I'd like "},
     {"text": "some camphor ointment", "points_at": [{"kind": "condition", "id": "chilblains"}]},
@@ -2463,6 +2484,7 @@
     {"text": "peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
     {"text": ". Josiah gave me a lift on his cart again, and he says I'm not to sit by the sacks."}
   ]},
+  {"id": "wilf_stomach_chill_again_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "My belly hurt when I woke up, before I'd had a thing, and it hurt just as much after dinner", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "I'm feverish, and so sweaty that my shirt sticks to me", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "wilf_stomach_chill_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "My belly's bad. Mum says it's from eating too fast and I'm to have "},
     {"text": "peppermint water", "points_at": [{"kind": "condition", "id": "indigestion"}]},
@@ -2483,6 +2505,7 @@
     {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
     {"text": " again, and I'd like the cold compress. One of the heifers got through the drove gate, and I had to fetch her back."}
   ]},
+  {"id": "hob_ache_rheumatism_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "The knee's swollen up, round as a small cheese", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "When it rains, it's twice as bad. On a dry day I hardly notice it", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "hob_ache_rheumatism_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think I've "},
     {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
@@ -2505,6 +2528,7 @@
     {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
     {"text": " is in my back again. I'd like the willow-bark tea. I've had pails to lift all week."}
   ]},
+  {"id": "hob_ache_stiff_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "There's no swelling. My shirt sits on my back the same as it always has", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "Wet weather makes it worse. The day it rained, I could hardly get my boots on", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "hob_ache_stiff_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I think "},
     {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2525,6 +2549,7 @@
     {"text": "a sprain", "points_at": [{"kind": "condition", "id": "sprain"}]},
     {"text": " again, and I'd like the cold compress. Another full churn, and I took it the wrong way."}
   ]},
+  {"id": "hob_ache_sprain_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "The wrist's gone thick. I can't get my shirt cuff buttoned over it", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "It's no worse for the rain", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "hob_ache_sprain_ask", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [
     {"text": "I've done my wrist in lifting a churn. I think it's "},
     {"text": "a sprain", "points_at": [{"kind": "condition", "id": "sprain"}]},
@@ -2545,6 +2570,7 @@
     {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
     {"text": " again, and could you make me up the willow-bark tea? I've been putting off the Bells' mending."}
   ]},
+  {"id": "ivy_ache_rheumatism_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "My knuckles have come up big and puffy, like dough rising", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "They're always worse on a wet day. The last time it rained, I couldn't hold a needle", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "ivy_ache_rheumatism_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "My knuckles have been aching something terrible. I think it's "},
     {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2565,6 +2591,7 @@
     {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
     {"text": ", and could you make me up the willow-bark tea? The landlady says I'm slow with the linen this week."}
   ]},
+  {"id": "ivy_ache_sprain_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "My ankle's puffed up so much that I can't get my shoe on that foot", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "It's as bad on a dry day as a wet one", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "ivy_ache_sprain_ask", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [
     {"text": "My ankle has been aching. I thought it might be "},
     {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2586,6 +2613,7 @@
     {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
     {"text": " again, and I'd like the cold compress. I have been carrying the new candles up to the vestry all week."}
   ]},
+  {"id": "amos_ache_rheumatism_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "The knee is a good inch wider than the other. I measured both with a length of string", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "It is worst in the wet. We had four days of rain this week, and I limped on all four", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "amos_ache_rheumatism_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "I believe I've "},
     {"text": "sprained my knee", "points_at": [{"kind": "condition", "id": "sprain"}]},
@@ -2606,6 +2634,7 @@
     {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
     {"text": " has got into my shoulders, and the churchwardens are a quarter behind with my wages."}
   ]},
+  {"id": "amos_ache_stiff_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I have felt along both shoulders, and there is no swelling anywhere", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "They are always worse in wet weather. My shoulders tell me rain is coming before it starts", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "amos_ache_stiff_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "I'd like some willow-bark tea, if you'd be so good. I think "},
     {"text": "the rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2626,6 +2655,7 @@
     {"text": "the stiffness", "points_at": [{"kind": "condition", "id": "stiffness"}]},
     {"text": ". The clock lost four minutes this week, and I am inclined to blame my hand."}
   ]},
+  {"id": "amos_ache_sprain_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "The wrist is swollen. I laid it beside the other on the vestry table, and there is no mistaking which is which", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "The weather has nothing to do with it. I have noted the ache each day this week, wet or dry, and it has not changed", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "amos_ache_sprain_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "My wrist has gone stiff since I wound the church clock on Saturday. I'd like a mustard plaster for "},
     {"text": "the stiffness", "points_at": [{"kind": "condition", "id": "stiffness"}]},
@@ -2646,6 +2676,7 @@
     {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
     {"text": " again and I'm to ask for willow-bark tea. I've caught eleven eels this week, and Mum says that's why."}
   ]},
+  {"id": "wilf_ache_stiff_again_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "Mum looked all over my back, and there isn't a lump or a swelling anywhere", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". I was hoping for one. "}, {"text": "It's worse when it rains. Yesterday it poured, and I could hardly bend down to my traps", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "wilf_ache_stiff_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "Mum says it's "},
     {"text": "rheumatism", "points_at": [{"kind": "condition", "id": "rheumatism"}]},
@@ -2666,6 +2697,7 @@
     {"text": "gone stiff", "points_at": [{"kind": "condition", "id": "stiffness"}]},
     {"text": ". Can I have a mustard plaster for it? I bet you a penny Mum finds out before it's on."}
   ]},
+  {"id": "wilf_ache_sprain_again_signs", "speaker": "wilf", "mood": "neutral", "source": "draft", "spans": [{"text": "My ankle's blown up twice as big as the other one, and my boot won't go on", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "The rain doesn't change it. It hurt just as much when it was sunny", "points_at": [{"kind": "feature", "id": "damp"}]}, {"text": "."}]},
   {"id": "wilf_ache_sprain_ask", "speaker": "wilf", "mood": "worried", "source": "draft", "spans": [
     {"text": "I jumped off the landing stage and now my ankle's "},
     {"text": "gone stiff", "points_at": [{"kind": "condition", "id": "stiffness"}]},
@@ -2826,6 +2858,7 @@
   {"id": "hob_sleep_wrong_hours_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I've been up with the heifers all week, and when I lie down it won't come", "points_at": [{"kind": "feature", "id": "off"}]}, {"text": ". Then "}, {"text": "I go out like a lamp on the settle in the middle of the day, pail in my hand", "points_at": [{"kind": "feature", "id": "day"}]}, {"text": "."}]},
   {"id": "hob_sleep_wrong_hours_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "Nobody close to me has died", "points_at": [{"kind": "feature", "id": "lost"}]}, {"text": ", if that's what you're getting at."}]},
   {"id": "hob_sleep_wrong_hours_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [{"text": "Sleep tea", "points_at": [{"kind": "condition", "id": "day_coming"}]}, {"text": " again, if you've any. I'd sooner have it in the cupboard this time."}]},
+  {"id": "hob_sleep_wrong_hours_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I lie in bed and stare at the ceiling till the cock crows", "points_at": [{"kind": "feature", "id": "off"}]}, {"text": ". "}, {"text": "Then I nod off in the daytime, wherever I sit down. I fell asleep on the milking stool yesterday", "points_at": [{"kind": "feature", "id": "day"}]}, {"text": "."}]},
   {"id": "hob_sleep_wrong_hours_signs_green", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I've been up with a poorly cow all week, and when I lie down it won't come", "points_at": [{"kind": "feature", "id": "off"}]}, {"text": ". Then "}, {"text": "I go out like a lamp on the settle in the middle of the day, pail in my hand", "points_at": [{"kind": "feature", "id": "day"}]}, {"text": "."}]},
   {"id": "hob_sleep_wrong_hours_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The pump handle's come loose again. Nobody will own to it."},
   {"id": "hob_sleep_wrong_hours_asked", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Sleep tea, then. I'll have it on the settle, the bench by my stove."},
@@ -2837,6 +2870,7 @@
   {"id": "ivy_sleep_grief_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I get off quite quickly, I'm ashamed to say", "points_at": [{"kind": "feature", "id": "off"}]}, {"text": ", and "}, {"text": "I never doze in the day, with the hens to see to", "points_at": [{"kind": "feature", "id": "day"}]}, {"text": ". It's Thursday nights I lie awake. I couldn't tell you why Thursdays."}]},
   {"id": "ivy_sleep_grief_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "My husband died less than a year ago", "points_at": [{"kind": "feature", "id": "lost"}]}, {"text": "."}]},
   {"id": "ivy_sleep_grief_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [{"text": "Could I have some "}, {"text": "sleep tea", "points_at": [{"kind": "condition", "id": "day_coming"}]}, {"text": " again? I'm sorry to be back."}]},
+  {"id": "ivy_sleep_grief_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I fall asleep as soon as I've blown out the candle", "points_at": [{"kind": "feature", "id": "off"}]}, {"text": ", and "}, {"text": "I don't nap in the day, not for a minute", "points_at": [{"kind": "feature", "id": "day"}]}, {"text": ". It's still Thursday nights I lie awake."}]},
   {"id": "ivy_sleep_grief_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "They've moved the barrels at the inn again. I'm told it's for the damp."},
   {"id": "ivy_sleep_grief_news_green", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "They've moved the barrels at the inn again. I'm told it's to make room for the new cask."},
   {"id": "ivy_sleep_grief_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. I'll take the sleep tea, and hope it helps."},
@@ -2846,6 +2880,7 @@
   {"id": "amos_sleep_day_coming_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I have lain awake counting the rafters. Forty-two, every night", "points_at": [{"kind": "feature", "id": "off"}]}, {"text": ". Once I'm off I sleep until the bell, and "}, {"text": "I have never dozed in the day in my life", "points_at": [{"kind": "feature", "id": "day"}]}, {"text": "."}]},
   {"id": "amos_sleep_day_coming_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "Nobody of mine has died lately", "points_at": [{"kind": "feature", "id": "lost"}]}, {"text": "."}]},
   {"id": "amos_sleep_day_coming_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [{"text": "Some "}, {"text": "sleep tea", "points_at": [{"kind": "condition", "id": "day_coming"}]}, {"text": " again, if you'd be so good. There is another burying tomorrow."}]},
+  {"id": "amos_sleep_day_coming_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I lie awake for an hour or more before I can get to sleep. Last night I heard the rain start and stop twice", "points_at": [{"kind": "feature", "id": "off"}]}, {"text": ". "}, {"text": "I do not sleep in the day. I have far too much to do", "points_at": [{"kind": "feature", "id": "day"}]}, {"text": "."}]},
   {"id": "amos_sleep_day_coming_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Somebody has put the hymn-books back upside down. Thirty-one. I have turned them all."},
   {"id": "amos_sleep_day_coming_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Heartsease is for the grieving. I only dig their graves, but I dig them very well."},
   {"id": "amos_sleep_day_coming_misses", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Nothing to take, and a burying tomorrow on four hours' sleep. Very well."},
@@ -2855,6 +2890,7 @@
   {"id": "hob_ague_relapse_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick with it once", "points_at": [{"kind": "feature", "id": "sick"}]}, {"text": "."}]},
   {"id": "hob_ague_relapse_grown_more", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "There's no yellow in the whites of my eyes", "points_at": [{"kind": "feature", "id": "yellow"}]}, {"text": "."}]},
   {"id": "hob_ague_relapse_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [{"text": "Willow bark again. It's the "}, {"text": "ague", "points_at": [{"kind": "condition", "id": "ague"}]}, {"text": " back on me, and twice in three years is plenty."}]},
+  {"id": "hob_ague_relapse_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It always starts with a shaking fit. I can't hold a cup still", "points_at": [{"kind": "feature", "id": "shakes"}]}, {"text": ". Then the heat comes. "}, {"text": "Every other day I'm well, and I do the milking as if nothing's wrong", "points_at": [{"kind": "feature", "id": "between"}]}, {"text": "."}]},
   {"id": "hob_ague_relapse_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The cream's been slow to rise all week. It's the cold."},
   {"id": "hob_ague_relapse_news_harvest", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "The cheese on the top shelf has cracked. I turned it every day, and it cracked anyway."},
   {"id": "hob_ague_relapse_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "It's not the fever going round. But I'll sweat it out if you say."},
@@ -2865,6 +2901,7 @@
   {"id": "ivy_ague_relapse_grown", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I haven't been sick with it, at least", "points_at": [{"kind": "feature", "id": "sick"}]}, {"text": "."}]},
   {"id": "ivy_ague_relapse_grown_more", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "I looked in the glass, and my eyes aren't yellow", "points_at": [{"kind": "feature", "id": "yellow"}]}, {"text": "."}]},
   {"id": "ivy_ague_relapse_again", "speaker": "ivy", "mood": "worried", "source": "draft", "spans": [{"text": "I'm sorry, I'm poorly again. Could I have some "}, {"text": "elderflower tea", "points_at": [{"kind": "condition", "id": "spring_fever"}]}, {"text": "? The landlady's given me the afternoon off for it."}]},
+  {"id": "ivy_ague_relapse_again_signs", "speaker": "ivy", "mood": "neutral", "source": "draft", "spans": [{"text": "First the shaking comes, so badly that I spilled my tea down my apron", "points_at": [{"kind": "feature", "id": "shakes"}]}, {"text": ". "}, {"text": "But every other day I'm quite myself, and I get the hens fed and the mending done", "points_at": [{"kind": "feature", "id": "between"}]}, {"text": "."}]},
   {"id": "ivy_ague_relapse_news", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The cellar at the inn has water in it again. The landlady blames the lane."},
   {"id": "ivy_ague_relapse_news_harvest", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "The landlady has moved the benches round at the inn again. Nobody can sit where they used to."},
   {"id": "ivy_ague_relapse_asked", "speaker": "ivy", "mood": "neutral", "source": "draft", "text": "Thank you. I'll take the elderflower tea, and hope it does."},
@@ -2874,6 +2911,7 @@
   {"id": "hob_tooth_hollow_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "It hurts when I drink at the pump, cold as a milk-churn", "points_at": [{"kind": "feature", "id": "cold"}]}, {"text": ". "}, {"text": "No swelling in the cheek, look", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": "."}]},
   {"id": "hob_tooth_hollow_grown", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "There's no bad taste with it", "points_at": [{"kind": "feature", "id": "taste"}]}, {"text": ". It only aches."}]},
   {"id": "hob_tooth_hollow_again", "speaker": "hob", "mood": "worried", "source": "draft", "spans": [{"text": "Oil of cloves", "points_at": [{"kind": "condition", "id": "hollow"}]}, {"text": " again, same as before. The cows don't care whether I've a toothache."}]},
+  {"id": "hob_tooth_hollow_again_signs", "speaker": "hob", "mood": "neutral", "source": "draft", "spans": [{"text": "Anything cold sets it going. One mouthful of cold milk, and I have to put the cup down", "points_at": [{"kind": "feature", "id": "cold"}]}, {"text": ". "}, {"text": "The cheek's not swollen. I looked in the water trough", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": "."}]},
   {"id": "hob_tooth_hollow_news", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Amos has put his honey up a penny. Not that I'm saying."},
   {"id": "hob_tooth_hollow_other", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "Nothing's swollen. I'll take the poultice, though."},
   {"id": "hob_tooth_hollow_misses", "speaker": "hob", "mood": "neutral", "source": "draft", "text": "It's not the wind in my face. A hot bag, then, if you say."},
@@ -2882,6 +2920,7 @@
   {"id": "amos_tooth_abscess_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "The cheek is swollen, and I have counted eleven days of it throbbing", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "Cold water makes no difference to it", "points_at": [{"kind": "feature", "id": "cold"}]}, {"text": "."}]},
   {"id": "amos_tooth_abscess_grown", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "There is a foul taste at the back of my mouth as well, from morning to night", "points_at": [{"kind": "feature", "id": "taste"}]}, {"text": "."}]},
   {"id": "amos_tooth_abscess_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [{"text": "Oil of cloves", "points_at": [{"kind": "condition", "id": "hollow"}]}, {"text": " again, please. The back tooth is no better for my leaving it be."}]},
+  {"id": "amos_tooth_abscess_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "My cheek is swollen. I can feel the lump under my fingers", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". "}, {"text": "I tried a mouthful of cold water, and it hurt no more and no less", "points_at": [{"kind": "feature", "id": "cold"}]}, {"text": "."}]},
   {"id": "amos_tooth_abscess_news", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Two of the bell ropes have frayed. I have written to the churchwardens, who will not read it."},
   {"id": "amos_tooth_abscess_asked", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "Oil of cloves, as I asked. It will do for the night."},
   {"id": "amos_tooth_abscess_other", "speaker": "amos", "mood": "neutral", "source": "draft", "text": "A hot salt bag is for a face-ache from the wind, I believe. I'll hold it to the cheek all the same."},
@@ -2890,6 +2929,7 @@
   {"id": "josiah_tooth_wind_signs", "speaker": "josiah", "mood": "neutral", "source": "draft", "spans": [{"text": "It's the whole side of my face. "}, {"text": "Cold water does nothing to it", "points_at": [{"kind": "feature", "id": "cold"}]}, {"text": ", and "}, {"text": "you can see for yourself there's no swelling", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": ". It came on with the east wind on the cart."}]},
   {"id": "josiah_tooth_wind_grown", "speaker": "josiah", "mood": "neutral", "source": "draft", "spans": [{"text": "No foul taste", "points_at": [{"kind": "feature", "id": "taste"}]}, {"text": ". Just the ache, all the way up the hill and back."}]},
   {"id": "josiah_tooth_wind_again", "speaker": "josiah", "mood": "worried", "source": "draft", "spans": [{"text": "A "}, {"text": "hot salt bag", "points_at": [{"kind": "condition", "id": "wind"}]}, {"text": " for my face again. The road's still long, and salt's still dear."}]},
+  {"id": "josiah_tooth_wind_again_signs", "speaker": "josiah", "mood": "neutral", "source": "draft", "spans": [{"text": "Cold water doesn't make it worse. I've tried it at every pump between here and Coldhythe", "points_at": [{"kind": "feature", "id": "cold"}]}, {"text": ". "}, {"text": "And there's no swelling, though it feels as if there ought to be", "points_at": [{"kind": "feature", "id": "swollen"}]}, {"text": "."}]},
   {"id": "josiah_tooth_wind_news", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "The road's cut up worse than last year. That's the carts, not the weather, and I should know."},
   {"id": "josiah_tooth_wind_other", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "Cloves are for teeth. My teeth are fine, friend, even with all the buns I eat."},
   {"id": "josiah_tooth_wind_misses", "speaker": "josiah", "mood": "neutral", "source": "draft", "text": "A poultice? There's nothing in there to draw out. I'll take it, but I'll complain."},

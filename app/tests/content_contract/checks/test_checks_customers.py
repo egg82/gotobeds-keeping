@@ -11,7 +11,8 @@ from tests.content_contract.build import Data, content, data, line, listing, put
 def pooled() -> Data:
     """`data()` with Bo's cough in the pool and one customer on day 2's morning, a day none of Bo's beats is on."""
     d = data()
-    d["lines"] += [line("bo_ask", "bo", "This cough."), line("bo_ta", "bo", "Ta.")]
+    d["lines"] += [line("bo_ask", "bo", None, spans=[span("This cough", ("feature", "f_cough")), span(", and I'm "),
+                                                      span("pale", ("feature", "f_pale"))]), line("bo_ta", "bo", "Ta.")]
     d["visits"].append({"id": "bo_cough", "villager": "bo", "kind": "diagnosis", "source": "draft", "case": "case_a",
                         "leaves": {"missed": "bo_ta"}, "request": ["bo_ask"], "on_outcome": {o: {"meets": m, "line": "bo_ta"} for o, m in
                                                              (("o_tea", "real_problem"), ("o_tonic", "request"), ("o_cordial", "neither"))}})
@@ -153,14 +154,18 @@ def test_an_entry_waiting_on_a_beat_no_day_places_is_not_placed() -> None:
 
 
 def sized() -> Data:
-    """`pooled()` with a second, larger size of Bo's cough that opens on the same ask, and a return line for each."""
+    """`pooled()` with a second, larger size of Bo's cough that opens on the same ask and signs, and a return line and
+    return signs for each (visits[2] and visits[3])."""
     d = pooled()
     first = d["visits"][-1]
     d["lines"] += [line("bo_asked", "bo", None, spans=[span("This cough, and "), span("tea", ("condition", "c_tired"))]),
+                   signs("bo_signs", ("feature", "f_cough"), ("feature", "f_pale")),
+                   signs("bo_back_signs", ("feature", "f_cough"), ("feature", "f_pale")),
                    line("bo_back", "bo", None, spans=[span("It's back, and I'd like "), span("tea", ("condition", "c_tired"))])]
     d["lines"] = [x for x in d["lines"] if x["id"] != "bo_ask"]
-    first["request"] = ["bo_asked"]
+    first["request"] = ["bo_asked", "bo_signs"]
     first["again"] = "bo_back"
+    first["again_signs"] = "bo_back_signs"
     second = {**first, "id": "bo_cough_big", "again": "bo_back"}
     d["visits"].append(second)
     d["customers"]["pool"].append({"visit": "bo_cough_big", "source": "draft"})
@@ -168,10 +173,41 @@ def sized() -> Data:
     return d
 
 
+def signs(ident: str, *points: tuple[str, str]) -> Data:
+    return line(ident, "bo", None, spans=[span("Signs", *points), span(".")])
+
+
+def swap(d: Data, new: Data) -> None:
+    d["lines"] = [new if x["id"] == new["id"] else x for x in d["lines"]]
+
+
 def test_a_family_of_two_sizes_each_with_a_return_that_points_where_the_ask_does_is_sound() -> None:
     d = sized()
     assert listing(d) == []
-    assert content(d).visit_by_id["bo_cough"].again == "bo_back"
+    v = content(d).visit_by_id["bo_cough"]
+    assert (v.again, v.again_signs) == ("bo_back", "bo_back_signs")
+
+
+def test_a_return_with_no_signs_line_is_again_signs_missing_and_its_grid_is_open() -> None:
+    d = sized()
+    del d["visits"][2]["again_signs"]
+    assert listing(d) == [("visits[2].again", "again_signs_missing", ()),
+                          ("visits[2].again", "grid_open", ("c_tired", "c_low", "c_sleepless"))]
+
+
+def test_return_signs_that_drop_a_feature_are_again_signs_span_and_leave_two_standing() -> None:
+    d = sized()
+    swap(d, signs("bo_back_signs", ("feature", "f_pale")))
+    assert listing(d) == [("visits[2].again_signs", "again_signs_span", ()), ("visits[2].again", "grid_open", ("c_low", "c_sleepless")),
+                          ("visits[3].again_signs", "again_signs_span", ()), ("visits[3].again", "grid_open", ("c_low", "c_sleepless"))]
+
+
+def test_a_first_visit_whose_signs_leave_two_standing_is_grid_open_at_the_request() -> None:
+    d = sized()
+    swap(d, signs("bo_signs", ("feature", "f_cough")))
+    got = listing(d)
+    assert ("visits[2].request", "grid_open", ("c_tired", "c_sleepless")) in got
+    assert ("visits[3].request", "grid_open", ("c_tired", "c_sleepless")) in got
 
 
 def test_a_size_of_a_family_with_no_return_line_is_again_missing() -> None:
