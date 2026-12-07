@@ -3091,6 +3091,16 @@
             ],
             "title": "Terms"
           },
+          "night_short": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NightShortView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "sealed_until": {
             "anyOf": [
               {
@@ -3178,6 +3188,7 @@
           "picks",
           "guides_make",
           "terms",
+          "night_short",
           "sealed_until",
           "declinable",
           "deferrable",
@@ -5364,6 +5375,25 @@
         ],
         "title": "NextVisitView"
       },
+      "NightShortView": {
+        "properties": {
+          "need": {
+            "type": "integer",
+            "title": "Need"
+          },
+          "left": {
+            "type": "integer",
+            "title": "Left"
+          }
+        },
+        "type": "object",
+        "required": [
+          "need",
+          "left"
+        ],
+        "title": "NightShortView",
+        "description": "Tonight is the last open night before the visit's work falls due, and it has fewer hours left than a working\ntakes, with no stay-up to add them."
+      },
       "NightWorkView": {
         "properties": {
           "visit": {
@@ -5965,6 +5995,34 @@
         ],
         "title": "PlanScreen",
         "description": "A releasing's charms taken off, or a bottle's layers put in, in order. A bottle opens over the back room for a\ncalling back, or straight over the counter for an everyday bottle."
+      },
+      "PriceView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ingredient",
+              "remedy"
+            ],
+            "title": "Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "title": "PriceView",
+        "description": "Something a trade or a sourcing takes in return."
       },
       "ReachView": {
         "properties": {
@@ -6979,7 +7037,7 @@
           },
           "wants": {
             "items": {
-              "$ref": "#/components/schemas/CounterRemedyView"
+              "$ref": "#/components/schemas/PriceView"
             },
             "type": "array",
             "title": "Wants"

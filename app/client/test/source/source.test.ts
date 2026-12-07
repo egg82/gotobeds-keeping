@@ -55,7 +55,8 @@ assert.equal(hasSourcing(dayOne), false);
 const ask = counterFrom(bryonyAtCounter as StateView).sourcing.find((s) => s.id === 'bryony_sundew')!;
 assert.deepEqual([sourceRowOf(ask).when, sourceRowOf(ask).cost, ask.takeable],
   ['In Bryony\'s basket on Saturday 7 February', { label: 'Takes', text: '1 h', say: 'Takes 1 hour' }, true]);
-assert.deepEqual(ask.holdings.map((h) => h.id), ['sleep_tea'], 'nothing brought later is shown moving now');
+assert.deepEqual(ask.holdings.map((h) => h.id), ['sleep_tea', 'valerian'], 'nothing brought later is shown moving now');
+assert.deepEqual(ask.holdings.map((h) => h.held_now - h.held_after), [1, 0], 'the tea is taken, the valerian kept');
 const asked = (askedBryony as CommandResult).state;
 const heldIn = (st: StateView, id: string): number => st.stock.find((s) => s.id === id)?.count ?? 0;
 for (const h of ask.holdings) assert.equal(heldIn(asked, h.id), h.held_after, h.id);

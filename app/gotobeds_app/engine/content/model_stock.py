@@ -70,7 +70,8 @@ class Recipe:
 class Sourcing:
     """A way of bringing stock in without leaving the shop: while its `supply` comes (the herb bed any afternoon, a
     calendar event in the afternoon of the days it holds, a forager while a visit of theirs is at the counter) it takes
-    `hours`, one of the first `wants` counter remedy the shop holds (nothing when `wants` is empty), and puts each
+    `hours`, one of the first of `wants` (a counter remedy or an ingredient) the shop holds (nothing when `wants` is
+    empty), and puts each
     `brings` (ingredient id, count) in stock `arrives_in_days` later (at once when 0). `name` is display text."""
     id: str
     name: str

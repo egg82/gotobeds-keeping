@@ -14,7 +14,7 @@ never become a softlock). When a commission is newly owed a calling back, every 
 bottle of its case uses up must be held, coming by its due day, or able to be brought in by then: a sourcing that brings
 it comes on some day from today on (a forager's while a visit by them is placed that day, an event's on a day its event
 holds, the herb bed's any afternoon), early enough to arrive by the due day (`CALLING_STOCK`). It is a bound: what a
-forager wants in return is taken as met (`CALLING_WANTS` in `NOT_CHECKED`), and a placed visit's `when` is not
+forager wants in return is taken as met here (the acceptance fork pays it: `CALLING_WANTS` in `CHECKED_NIGHTLY`, `guarantee/`), and a placed visit's `when` is not
 followed, so a gated forager counts as coming."""
 
 from functools import cache
@@ -24,7 +24,7 @@ from gotobeds_app.content.deadline_checks import acting_slots, can_act, ring_win
 from gotobeds_app.engine import Open, Slot, Sourcing, State, World, counter, due_of, is_offer, is_shut
 from gotobeds_app.minigames import bottle
 
-from .violation import CALLING_STOCK, DEADLINE_CLOSED, NOT_CHECKED, OFFER_IMPOSSIBLE, SEALED_WORK_TAKEN, Violation
+from .violation import CALLING_STOCK, CHECKED_NIGHTLY, DEADLINE_CLOSED, OFFER_IMPOSSIBLE, SEALED_WORK_TAKEN, Violation
 
 
 def _night_work(o: Open) -> bool:
@@ -77,7 +77,7 @@ def check_offer(state: State, after: State, world: World) -> list[Violation]:
 
 
 CALLING_WANTS = "calling_stock_wants"
-NOT_CHECKED[CALLING_WANTS] = "a forager's sourcing for a calling back's ingredient is taken as paid for"
+CHECKED_NIGHTLY[CALLING_WANTS] = "a forager's price for a calling back's ingredient: the acceptance fork (--reach, the seeded sweep)"
 
 
 @cache

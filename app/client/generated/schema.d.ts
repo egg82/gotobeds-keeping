@@ -913,6 +913,7 @@ export interface components {
             guides_make: string | null;
             /** Terms */
             terms: components["schemas"]["TermView"][] | null;
+            night_short: components["schemas"]["NightShortView"] | null;
             sealed_until: components["schemas"]["DayView"] | null;
             /** Declinable */
             declinable: boolean;
@@ -1605,6 +1606,17 @@ export interface components {
             if_moving: string | null;
         };
         /**
+         * NightShortView
+         * @description Tonight is the last open night before the visit's work falls due, and it has fewer hours left than a working
+         *     takes, with no stay-up to add them.
+         */
+        NightShortView: {
+            /** Need */
+            need: number;
+            /** Left */
+            left: number;
+        };
+        /**
          * NightWorkView
          * @description A commission owed a threading, done in the back room at night by the `thread` command.
          */
@@ -1812,6 +1824,21 @@ export interface components {
              * @default []
              */
             plan: string[];
+        };
+        /**
+         * PriceView
+         * @description Something a trade or a sourcing takes in return.
+         */
+        PriceView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "ingredient" | "remedy";
         };
         /**
          * ReachView
@@ -2148,7 +2175,7 @@ export interface components {
             /** Brings */
             brings: components["schemas"]["BringView"][];
             /** Wants */
-            wants: components["schemas"]["CounterRemedyView"][];
+            wants: components["schemas"]["PriceView"][];
             /** Takeable */
             takeable: boolean;
             /** Holdings */
