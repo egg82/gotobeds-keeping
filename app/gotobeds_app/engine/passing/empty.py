@@ -5,7 +5,8 @@ would accept whose remedy is owed (`owed_make`: making ahead never holds a slot,
 no owed remedy held on the shelf that could be set aside for its commission (`counter/aside.py`; one already set aside
 holds nothing, since its villager's return hands it over), no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
 releasing `Unthread` would, no calling back `CallBack` would, no forgetting `Burn` would, and no sourcing that `stops` the slot (`supply/source.py`: while work is open, on a played
-day or for one that comes with a calendar event).
+day, for one that comes with a calendar event, or for the herb bed while what it brings would let something owed be
+made).
 
 `passes(state, world)`: a morning the shopkeeper sleeps through always passes (`State.asleep`: nothing is done in it,
 and its beats come in the afternoon). Otherwise the slot `state` has just entered is empty and is passed without play,
