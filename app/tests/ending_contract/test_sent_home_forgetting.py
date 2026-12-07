@@ -32,7 +32,7 @@ def test_the_second_cup_blanks_every_label_and_forgets_ebba_with_no_working_done
     drunk = _after(state, "sent_drink")
     assert (drunk.day, drunk.forgot_ebba, drunk.kept_label) == (ENDING_DAY, True, None)
     assert sorted(drunk.forgotten) == sorted(r.id for r in w.content.recipes), "each label once, the old blank kept"
-    assert drunk.workings == state.workings and not _after(state, "sent_cups").forgot_ebba
+    assert drunk.workings == state.workings and not _after(state, "sent_cups_remembers").forgot_ebba
 
 
 @pytest.mark.parametrize(("colouring", "kept"), [("memories", "blank"), ("years", "blank"), ("sleep", "blank"),
