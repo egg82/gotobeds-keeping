@@ -29,12 +29,12 @@ def _play(monkeypatch: pytest.MonkeyPatch, state: State, walks: bool) -> Command
 
 def test_a_working_that_takes_the_last_years_is_left_to_a_branch_run_and_taken_by_one_that_walks(monkeypatch: pytest.MonkeyPatch) -> None:
     last = _state(7)
-    assert takes_last_years(last)
+    assert takes_last_years(last, library().world())
     assert _play(monkeypatch, last, walks=False) == EndSlot()
     assert _play(monkeypatch, last, walks=True) == RENEW
 
 
 def test_a_branch_run_still_takes_a_working_that_leaves_years_to_spare(monkeypatch: pytest.MonkeyPatch) -> None:
     spare = _state(2)
-    assert not takes_last_years(spare)
+    assert not takes_last_years(spare, library().world())
     assert _play(monkeypatch, spare, walks=False) == RENEW

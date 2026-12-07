@@ -89,7 +89,7 @@ def _rumour(content: engine.Content, state: engine.State, rumour_id: str) -> Rum
 def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
     plan = engine.schedule(state, world)
     content = world.content
-    walk = engine.walk_day(state)
+    walk = engine.walk_day(state, world)
     def facts(day: int) -> engine.DayFacts:
         shown = engine.day_facts(state, world, day)
         return shown if walk is None or day < walk else replace(shown, events=(), feast=None)

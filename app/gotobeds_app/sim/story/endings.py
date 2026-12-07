@@ -33,7 +33,7 @@ def _finished(state: State, world: World, patron: str) -> bool:
 
 def broken_rule(state: State, world: World, reached: Reached) -> str | None:
     kinds = {kind for _, kind in state.workings}
-    walked = walk_day(state)
+    walked = walk_day(state, world)
     if (reached.kind == "marsh") != (walked is not None and state.day >= walked):
         return f"{reached.id} reached with the walk's dawn at {walked}, on day {state.day}"
     if (reached.kind == "shop") != (not kinds):
@@ -69,7 +69,7 @@ def fixed_day(state: State, world: World) -> int | None:
     endings = world.content.endings
     if state.ending is None or endings is None:
         return None
-    return walk_day(state) if state.ending.kind == "marsh" else endings.day
+    return walk_day(state, world) if state.ending.kind == "marsh" else endings.day
 
 
 def changed_after(state: State, after: State, world: World) -> list[str]:

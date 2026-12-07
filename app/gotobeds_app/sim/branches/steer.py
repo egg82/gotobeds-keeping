@@ -9,9 +9,9 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     DECLINED, TRADE_HOURS, Burn, CallBack, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, SetAside,
     Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable,
-    memories_at_stake, offers, standing, stopped, takes_last_years,
+    memories_at_stake, night_work, offers, standing, stopped, takes_last_years,
 )
-from gotobeds_app.minigames import forget
+from gotobeds_app.minigames import forget, ring
 
 from ..players import Player, source_for, working_player
 from ..players.picks import take
@@ -31,7 +31,7 @@ def results_left(library: Library, outcome: str, reply: Reply | None) -> set[str
         (r for r in library.content.rings if r.id == reply.works), None)
     keeping = None if ring is None or ring.threading is None else library.threadings.get(ring.threading)
     release = None if reply is None or reply.releases is None else library.unthreadings.get(reply.releases)
-    return {outcome, *(keeping.holds.values() if keeping is not None else ()),
+    return {outcome, *(keeping.outcomes if keeping is not None else ()),
             *((release.case.outcome,) if release is not None else ())}
 
 
@@ -79,6 +79,17 @@ def _burn_toward(state: State, library: Library, world: World, visit: Visit, aim
     return None if work is None else Burn(visit.id, plan.light or "", plan.wet, plan.cut)
 
 
+def _thread_toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
+    """The `Thread` that ties `visit`'s owed keeping with its side effect when `aim` is one of the side's outcomes (the
+    diligent player ties the first winner, a clean one), once the night allows it; None otherwise."""
+    work = next((w for w in night_work(state, world) if w.visit == visit.id and w.refused is None), None)
+    case = None if work is None else library.threadings[work.threading]
+    if work is None or case is None or case.side is None or aim not in case.side.holds.values():
+        return None
+    won = next((r for r in ring.winners(case) if ring.commit(case, ring.Plan(r.charms)).outcome == aim), None)
+    return None if won is None else Thread(visit.id, won.charms)
+
+
 def _toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
     """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player."""
     if aim.startswith(PREFIX):
@@ -92,6 +103,8 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
     if visit.kind == "ask":
         if any(o.visit == visit.id and o.forgets is not None for o in state.ledger):
             return _burn_toward(state, library, world, visit, aim)
+        if any(o.visit == visit.id and o.works is not None for o in state.ledger):
+            return _thread_toward(state, library, world, visit, aim)
         if not at_counter or any(o.visit == visit.id for o in state.ledger):
             return None
         pick = aim if aim in visit.on_outcome else visit.picks[0].outcome
@@ -133,7 +146,7 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> P
             return command
         command = working_player(state, library, world, rng, obliging=False, avoid=avoid)
         if isinstance(command, WaitFor) and not waits or (
-                not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state)):
+                not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state, world)):
             return EndSlot()
         return command
 
