@@ -119,7 +119,7 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
 def _first_aimed(state: State, library: Library, world: World, aims: tuple[Aim, ...]) -> Command | None:
     """The move toward the first aim that has one now, or None to leave the choice to the diligent player."""
     for beat, aim in aims:
-        visit = next((v for v in world.content.visits if v.id == beat), None)
+        visit = world.content.visit_by_id.get(beat)
         command = _toward(state, library, world, visit, aim) if visit is not None else None
         if command is not None:
             return command

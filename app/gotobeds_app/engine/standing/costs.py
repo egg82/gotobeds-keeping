@@ -24,6 +24,7 @@ one again relearns it at its first-make hours (`make.py`). `memories_spent` coun
 
 from dataclasses import replace
 
+from ..passing.kept import Kept
 from ..state import State
 from ..world import World
 
@@ -60,9 +61,27 @@ def keeping_price(state: State) -> int:
 
 def years_more(state: State, world: World) -> int:
     """The years paid over the keepings' prices: one for each threading tied with its side effect. A renewal or a
-    letting go writes no result, so each is counted once, from the night it was tied."""
-    more = frozenset[str]().union(*(k.costs_more for k in world.keepings.values()))
-    return SIDE_YEARS * sum(result in more for _, result in state.results)
+    letting go writes no result, so each is counted once, from the night it was tied. Kept per state: the years are read
+    many times over from each."""
+    kept = _years_kept.of(state, world)
+    if None not in kept:
+        more = _costing_more(world)
+        kept[None] = SIDE_YEARS * sum(result in more for _, result in state.results)
+    return kept[None]
+
+
+_years_kept = Kept[None, int]()
+
+
+_more_kept = Kept[None, frozenset[str]]()
+
+
+def _costing_more(world: World) -> frozenset[str]:
+    """Every keeping's side `outcome` ids, kept per world."""
+    kept = _more_kept.of(world)
+    if None not in kept:
+        kept[None] = frozenset[str]().union(*(k.costs_more for k in world.keepings.values()))
+    return kept[None]
 
 
 def years_spent(state: State, world: World) -> int:

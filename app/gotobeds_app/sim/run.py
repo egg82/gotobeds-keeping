@@ -3,10 +3,11 @@ end card, `engine/endings/close.py`), every invariant checked as it goes."""
 
 import random
 from dataclasses import dataclass
+from collections.abc import Iterator
 from itertools import chain
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, State, World, last_slot, new_game, over
+from gotobeds_app.engine import Command, Refused, State, World, apply, last_slot, new_game, over
 
 from .players import PLAYERS, Player, every_command
 from .readout import Readout
@@ -45,6 +46,28 @@ class Run:
     readout: Readout
     refused: int
     """Commands the engine refused along the way (not an invariant: the player is allowed to try)."""
+
+
+_trail: list[tuple[Run, tuple[State | None, ...]]] = []
+"""The last run `play` finished in this process, with the states it passed through."""
+
+
+def passed_through(run: Run, world: World) -> Iterator[State | None]:
+    """The states `run` passed through: its new game, then the state after each command of its log (None after one the
+    engine refuses, which ends it). Kept from the playing when `run` is the last run played in this process, so a judge
+    reading a run where it was played does not replay it; replayed otherwise."""
+    if _trail and _trail[0][0] is run:
+        yield from _trail[0][1]
+        return
+    state = new_game(run.seed, world)
+    yield state
+    for command in run.log:
+        try:
+            state = apply(state, command, world)
+        except Refused:
+            yield None
+            return
+        yield state
 
 
 def _advance(state: State, library: Library, world: World, player: Player, rng: random.Random,
@@ -87,6 +110,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     rng = random.Random(f"{seed}:{player}")
     state = new_game(seed, world)
     log: list[Command] = []
+    states: list[State | None] = [state]
     found: list[Violation] = []
     readout, refused = Readout(), 0
     readout.reach(state, world)
@@ -99,6 +123,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
         refused += spent
         if command is not None and (after is not None or found):
             log.append(command)
+            states.append(after)
         if after is not None and command is not None:
             readout.record(state, after, world, command)
             seen = showings.record(after, world) + collected.record(state, after, world)
@@ -119,4 +144,6 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     if not found and checked is True:
         found = check_replay(seed, log, world, state)
     failures = tuple(Failure(seed, player, v, tuple(log)) for v in found)
-    return Run(seed, player, target_day, state, tuple(log), failures, readout, refused)
+    run = Run(seed, player, target_day, state, tuple(log), failures, readout, refused)
+    _trail[:] = [(run, tuple(states))]
+    return run
