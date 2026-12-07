@@ -16,6 +16,23 @@ The shopkeeper wants their partner back: not dead, but taken by the thing the fo
 
 Each patron is your own choice at a different point on the slope, so you watch the outcomes before you get there. Who they are, what each one asks and the way back each offers are in the [story bible's Story tab](../bible/patrons.md), under The four patrons.
 
+### What makes a person-reading land
+
+The owner on Lettice's door and Kit's boots: "the biggest 'oh, oof, ouch, owie' feeling, alongside the 'okay I can
+understand what happened and where they're coming from'". Those two stories share four things, and new person-readings
+(the cases whose answer is about the asker) are written to them:
+
+- **The trouble is in the asker, not the patient.** The reading turns from the person brought in to the one doing the
+  asking: Lettice bolted the door, and Wat can't let Kit grow.
+- **The harm comes from something understandable.** The player understands before they judge: a drunk brother on her
+  wedding night; a second loss to the same cough.
+- **One concrete, impossible object carries it:** the coat the moth won't touch and the fire won't take; boots that have
+  fit for two years.
+- **The payoff shows:** the collar catching first; boots a size too big.
+
+A reading that has the object but not the understanding reads as a puzzle. One that has the understanding but no
+object reads as a speech.
+
 ### Consequences
 
 - **Delayed, and traceable.** When the widow comes back changed, the scene points at your brew: the smell, the jar, a line about what you gave her. A consequence the player cannot trace to its choice is wasted work (the Bloody Baron warning).
