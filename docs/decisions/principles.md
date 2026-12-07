@@ -94,8 +94,8 @@ room", "Counter"), since there the destination is the whole outcome and a longer
 the player in the room the sheet lies over, which is already in view. An action that asks first has the outcome of what
 it asks about: an offered wait opens the sheet that says what passes, and "End morning" does when ending lets
 something go. The regions are the slip's foot,
-the choices row, the edge shelf (the bar), the work surface (the counter top, the back room's table), the wall, a
-sheet, and a working.
+the choices row, the edge shelf (the bar), the work surface (the counter top; the back room's night slips, which lie in
+its ledger), the wall, a sheet, and a working.
 
 - **The outcome decides the place.** The next line is in the slip's foot and nowhere else. Decisions sit in the
   choices row, or inside the wall note, sheet or working they belong to. Spending time sits in the choices row or the
