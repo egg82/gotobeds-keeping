@@ -62,7 +62,7 @@ def test_the_case_table_shows_the_grimoire_and_not_the_truth(make_client: Maker)
     answer = client.get(f"/api/saves/{save_id}/cases/bryony_gran_tired")
     assert answer.status_code == 200
     case = answer.json()
-    assert set(case) == {"id", "features", "conditions", "remedies"}
+    assert set(case) == {"id", "features", "conditions", "remedies", "dilemma"}
     assert [f["id"] for f in case["features"]] == ["gran_opinions", "bryony_yawning"]
     sleepless = next(c for c in case["conditions"] if c["id"] == "bryony_sleepless")
     assert sleepless["has"] == {"gran_opinions": "either", "bryony_yawning": "yes"}

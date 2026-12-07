@@ -6,10 +6,12 @@
  "conditions": [{"id": str, "name": str, "ends": str, "has": {feature id: "yes" | "no" | "either"}}, ...],
  "remedies":   [{"id": str, "name": str, "outcome": str, "did"?: str}, ...],
  "treats":     {condition id: [remedy id, ...]},
- "truth":      {feature id: "yes" | "no"}}
+ "truth":      {feature id: "yes" | "no"},
+ "dilemma"?:   true}
 ```
 Ids and `outcome` are non-empty strings; ids are unique within their list (an `outcome` may repeat). `has` and `truth` name every feature, `treats` every condition,
-and nothing else; a case has 1 to `MAX_FEATURES` features and at least 2 conditions."""
+and nothing else; a case has 1 to `MAX_FEATURES` features and at least 2 conditions. `dilemma`, when present, is `true`
+(`bad_value` otherwise): the case's truth leaves two conditions standing, both true."""
 from collections.abc import Mapping
 from typing import Any, TypeGuard
 
@@ -145,7 +147,10 @@ def _treats(data: Any, condition_ids: list[str], remedy_ids: list[str]) -> dict[
 
 def case_from_data(data: Any) -> Case:
     """The `Case` that `data` describes, or `CaseFormatError`."""
-    top = _obj(data, "", ("id", "features", "conditions", "remedies", "treats", "truth"))
+    top = _obj(data, "", ("id", "features", "conditions", "remedies", "treats", "truth",
+                          *(("dilemma",) if _is_map(data) and "dilemma" in data else ())))
+    if "dilemma" in top and top["dilemma"] is not True:
+        raise CaseFormatError("dilemma", "bad_value")
     features = _features(top["features"])
     fids = [f.id for f in features]
     conditions = _conditions(top["conditions"], fids)
@@ -153,4 +158,4 @@ def case_from_data(data: Any) -> Case:
     treats = _treats(top["treats"], [c.id for c in conditions], [r.id for r in remedies])
     truth_in = _keyed(top["truth"], "truth", fids)
     truth: dict[str, Mark] = {f: mark_of(_choice(truth_in[f], f"truth.{f}", MARKS)) for f in fids}
-    return Case(_text(top["id"], "id"), features, conditions, remedies, treats, truth)
+    return Case(_text(top["id"], "id"), features, conditions, remedies, treats, truth, "dilemma" in top)
