@@ -269,7 +269,27 @@
         {
           "prop": null,
           "when": {
+            "beat": "sent_cups_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
             "beat": "sent_cups_again",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "sent_cups_again_remembers",
             "is": [
               "seen"
             ]
@@ -289,7 +309,27 @@
         {
           "prop": null,
           "when": {
+            "beat": "led_cups_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
             "beat": "led_cups_again",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "led_cups_again_remembers",
             "is": [
               "seen"
             ]
@@ -355,7 +395,27 @@
         {
           "prop": "two_cups",
           "when": {
+            "beat": "sent_cups_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
             "beat": "sent_cups_again",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "sent_cups_again_remembers",
             "is": [
               "seen"
             ]
@@ -375,7 +435,27 @@
         {
           "prop": "two_cups",
           "when": {
+            "beat": "led_cups_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
             "beat": "led_cups_again",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "led_cups_again_remembers",
             "is": [
               "seen"
             ]
