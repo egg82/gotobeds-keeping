@@ -202,6 +202,12 @@ def _returned_fills(state: engine.State, world: engine.World) -> dict[str, str] 
     return {"visitor": name.split(" ")[0]}
 
 
+def _given(state: engine.State, world: engine.World, villager: str) -> dict[str, str] | None:
+    """What a `given` span says at `villager`'s visit: what they were given at their first case of the season."""
+    name = engine.first_case_given(state, world, villager)
+    return None if name is None else {"given": name}
+
+
 def counter_view(state: engine.State, world: engine.World) -> CounterView | None:
     beat = engine.counter(state, world)
     if beat is None:
@@ -231,7 +237,8 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     trade = trade_view(state, world, visit) if visit.kind == "trade" else None
     kind: Literal["diagnosis", "trade", "ask"] = "diagnosis" if diagnosis else "ask" if visit.kind == "ask" else "trade"
     return CounterView(beat=beat, kind=kind, who=[person(content, visit.villager)],
-                       lines=[line_view(content, ln, state) for ln in ids], case=visit.case if diagnosis else None,
+                       lines=[line_view(content, ln, state, _given(state, world, visit.villager)) for ln in ids],
+                       case=visit.case if diagnosis else None,
                        guided=visit.guided if diagnosis else None, trade=trade, picks=picks,
                        guides_make=None, terms=offered_terms(state, world, visit.id), sealed_until=shut,
                        night_short=night_short(state, world, visit),

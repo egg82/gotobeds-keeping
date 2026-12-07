@@ -70,6 +70,7 @@ from ..content import Reply, Visit
 from ..endings.after import scene_step
 from .wants import put_up
 from .customers import is_customer, serve_hours
+from .first_case import note_first_case
 from .order import behind, counter, gone, showing
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
@@ -262,6 +263,7 @@ def serve(state: State, world: World, command: Serve) -> State:
             after = give(take(after, ((reply.hands_over, 1),)), world, next(o for o in after.ledger if o.visit == visit.id))
     else:
         after = replace(_record(after, visit.id, outcome), ledger=tuple(o for o in state.ledger if o.visit != visit.id))
+        after = note_first_case(after, world, visit, outcome)
         after = concluded(after, world, visit, reply) if reply is not None else after
     stays = terms.asking(after, visit.id) is not None
     return behind(after, state, world) if at_counter and not stays else after

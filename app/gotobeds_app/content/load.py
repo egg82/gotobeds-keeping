@@ -33,6 +33,7 @@ from .saltcote.checks import check_saltcote
 from .when_checks import check_echoes, check_whens
 from .news.by_season import check_news_seasons
 from .news.order import check_news_order
+from .news.first_case import check_first_cases
 from .news.calendar_when import check_calendar_whens
 
 DATA = Path(__file__).with_name("data")
@@ -124,7 +125,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_knots(content, threadings, knots) + check_forgettings(content, forgettings)
                 + check_affordable(content, cal, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_calendar_whens(content, cal) + tuple(check_news_seasons(content, cal))
-                + tuple(check_news_order(content))
+                + tuple(check_news_order(content)) + tuple(check_first_cases(content, cases, cal))
                 + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)

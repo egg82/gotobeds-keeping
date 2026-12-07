@@ -63,6 +63,12 @@ class Case:
     def outcomes(self) -> dict[str, str]:
         return dict(self.TABLE)
 
+    def name(self, remedy: str) -> str | None:
+        return remedy.capitalize() if remedy in self.TABLE else None
+
+    def treats_one(self, outcome: str) -> bool:
+        return True
+
 
 class Keeping:
     def tie(self, charms: tuple[str, ...]) -> str:

@@ -26,9 +26,10 @@ class When:
     (`SLEPT_STATES`); with `clue` set, whether that shelf's clue has been seen (`CLUE_STATES`); with `said` set, whether that once-limited line was shown (`SAID_STATES`, `State.said`).
     With `season` or `weather` set, `states` name today's calendar season or weather (`"none"` for ordinary weather), and with `calendar` set,
     whether today falls in `within` days of that feast or event's start (`CALENDAR_STATES`; the calendar's facts, never a date in the data).
-    With `years` set, `states` name bands of the years spent (`YEARS_BANDS`; `standing/years_line.py`).
+    With `years` set, `states` name bands of the years spent (`YEARS_BANDS`; `standing/years_line.py`). With `first_case`
+    set, `states` name how that villager's first pool case of this season went (`FIRST_CASE_STATES`; `counter/first_case.py`).
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather` and `calendar` is set; `also` holds further conditions, all of which must hold too."""
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar` and `first_case` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -73,6 +74,8 @@ class When:
     """With `calendar`: the first and last day, counted from the start of the feast or event (negative: before it)."""
     years: str | None = None
     """`"spent"` when `states` name bands of the years spent (`YEARS_BANDS`), or None."""
+    first_case: str | None = None
+    """The villager whose first pool case of this season `states` names as right, wrong or none, or None."""
 
     @property
     def on_years(self) -> bool:

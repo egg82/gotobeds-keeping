@@ -130,6 +130,12 @@ class FakeCase:
     def outcomes(self) -> dict[str, str]:
         return {r: o for (_, r), o in reversed(self.table.items())}
 
+    def name(self, remedy: str) -> str | None:
+        return remedy.upper() if remedy in self.REMEDIES else None
+
+    def treats_one(self, outcome: str) -> bool:
+        return sum(o == outcome for o in self.table.values()) == 1
+
 
 def calls(w: World, case: str) -> list[tuple[str, str]]:
     """The (condition, remedy) steps asked of the fake case `case` so far."""

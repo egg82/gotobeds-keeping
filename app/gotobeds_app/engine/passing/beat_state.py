@@ -5,12 +5,14 @@ terms that patron was paid on (`counter/terms.py`); for one on `ending`, on the 
 (`endings/pick.py`), for one on `fiction`, on the colouring of the ending reached when it carries that fiction, and
 for one on `way`, on how far that patron's way has come (`standing/pages.py`), for one on `ring`, on where that ring
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
-(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning is slept through, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`). A
+(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning is slept through, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`), and for one on
+`first_case`, on how that villager's first pool case of this season went (`counter/first_case.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
 from ..content import When
 from ..counter.said import was_said
+from ..counter.first_case import first_case
 from ..counter.clue import seen as clue_seen
 from ..counter.terms import last_kind
 from ..endings.colour import heavier
@@ -56,6 +58,8 @@ def _at(state: State, world: World, c: When) -> str:
         return world.calendar.facts(state.day).weather or "none"
     if c.calendar is not None and c.within is not None:
         return "in" if world.calendar.within(state.day, c.calendar, *c.within) else "out"
+    if c.first_case is not None:
+        return first_case(state, world, c.first_case)
     if c.said is not None:
         return "said" if was_said(state, c.said) else "unsaid"
     if c.years is not None:
