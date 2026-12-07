@@ -95,13 +95,12 @@ function wallNotes(doc: Document, counter: Counter | null, actions: Actions): HT
 
 function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   const wall = el(doc, 'div', 'band-top region wall');
+  // Once play is over the end card is the wall's only word: no day plaque forecasting a visit, no notes, no talk.
+  const ended = counter?.endCard != null;
   wall.append(
     stove(doc),
     winSlot(doc, counter),
-    plaque(doc, counter),
-    wallNotes(doc, counter, actions),
-    parts.portrait,
-    talk(doc, parts.slip, parts.choices),
+    ...(ended ? [] : [plaque(doc, counter), wallNotes(doc, counter, actions), parts.portrait, talk(doc, parts.slip, parts.choices)]),
   );
   return wall;
 }
@@ -217,8 +216,9 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     via(['icons', 'calendar'], 'open_calendar', shown(() => actions.openCalendar())),
     via(['props', 'window_frame'], 'open_window', shown(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
-    counter?.slotDone === true && !guided ? endDone(doc, counter, (b) => actions.endSlot(b), actions.introduce)
-      : endButton(doc, counter, guided || counter?.endCard != null ? null : (b) => actions.endSlot(b), actions.introduce),
+    // Every command is refused once play is over, so End is not drawn: no slot passing, no date after the last day.
+    ...(counter?.endCard != null ? [] : [counter?.slotDone === true && !guided ? endDone(doc, counter, (b) => actions.endSlot(b), actions.introduce)
+      : endButton(doc, counter, guided ? null : (b) => actions.endSlot(b), actions.introduce)]),
     shelfButton(doc, 'icons', 'lantern', 'menu', () => actions.toTitle()),
     via(['props', 'door'], 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );
