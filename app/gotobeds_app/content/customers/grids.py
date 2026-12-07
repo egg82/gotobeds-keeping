@@ -1,10 +1,10 @@
 """Every diagnosis visit's grid can be read from what it says (docs/decisions/teaching.md, "Minigames teach by trying, not
 by text"): the features its said lines point at, marked as the case's truth, with the ringed features, leave exactly one
-condition standing, on a first visit and on a return.
+condition standing, or two for a case marked `dilemma`, on a first visit and on a return.
 
 - `grid_open` at `visits[i].request` for a first visit (the request lines) and at `visits[i].again` for a return (`again`,
   `again_signs`, then the request lines after the first two, as `engine/counter/news.py`'s `request_lines` says them),
-  detail the conditions left standing, when that is not exactly one. News is left out: which candidate is said depends
+  detail the conditions left standing, when that is not the case's `standing_wanted`. News is left out: which candidate is said depends
   on the save.
 - `again_signs_missing` at `visits[i].again` for a visit with an `again` line and two or more request lines but no
   `again_signs`, and `again_signs_span` at `visits[i].again_signs` for one whose pieces are not its second request
@@ -58,5 +58,5 @@ def check_grids(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem
         yield from _signs(lines, f"visits[{i}]", visit)
         for field, said in paths(visit).items():
             left = standing(lines, case, said)
-            if len(left) != 1:
+            if len(left) != case.standing_wanted:
                 yield Problem(f"visits[{i}].{field}", "grid_open", left)

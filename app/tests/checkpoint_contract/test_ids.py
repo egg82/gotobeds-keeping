@@ -72,5 +72,6 @@ def test_write_ids_keeps_a_removed_id_so_the_gate_stays_red_until_a_step_retires
     assert gone.id in manifest(record)["beat"]
     found = stranded(manifest(record), ids_now(trimmed), upgrades.retired())
     assert gone.id in found["beat"]
-    monkeypatch.setattr(upgrades, "UPGRADES", {upgrades.FORMAT: Step(dict, {k: frozenset(v) for k, v in found.items()})})
+    planted = Step(dict, {k: frozenset(v) for k, v in found.items()})
+    monkeypatch.setattr(upgrades, "UPGRADES", {**upgrades.UPGRADES, upgrades.FORMAT: planted})
     assert stranded(manifest(record), ids_now(trimmed), upgrades.retired()) == {}

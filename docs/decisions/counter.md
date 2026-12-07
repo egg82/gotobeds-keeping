@@ -47,8 +47,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   `again` line left two or three conditions standing on every return. One line serves every size of a family, so it
   names nothing seasonal and no weekday, and it points at the same features as the family's signs line, never a row the
   larger sizes add (`again_signs_missing`, `again_signs_span`). Every diagnosis visit's grid, first and on a return, must
-  leave exactly one condition standing from the features its said lines point at and its ringed features
-  (`grid_open`, `app/gotobeds_app/content/customers/grids.py`).
+  leave exactly one condition standing from the features its said lines point at and its ringed features, or two for a
+  dilemma ("A dilemma leaves two standing, and the page says so") (`grid_open`,
+  `app/gotobeds_app/content/customers/grids.py`).
   **A pool entry may wait** (design ruling on #633): `events` keeps it to the days a calendar event falls on (Josiah, on
   the carter's Tuesdays and Fridays), and `when`, beat conditions only, keeps it to the days after the latest day those
   beats are placed, while they stand so (Tom after Lady Day's scene, Agnes after her walk home). The entry is skipped on
@@ -520,3 +521,25 @@ The line says nothing of the endings: that a lapse is what Spread thin reads sta
 - **Rejected:** a counter of "first time" in the page. The save is the only record that survives a reload, and it is the
   server's to read.
 - **Rejected:** the cost on the case view. It would have to find the visit from the case, and the days are the visit's.
+
+## A dilemma leaves two standing, and the page says so
+
+A case is a puzzle with one true condition (`docs/decisions/teaching.md`, "Minigames teach by trying, not by text"), with
+one exception the content marks: a dilemma, where two conditions are both true and the reading can only narrow it to a
+choice between two right answers. Abner's last visit is one (#762): Maud wants to go on changing, and Abner can't bear to
+lose her. A case carries `dilemma: true` (`content/data/cases.json`); the case check then wants exactly two conditions
+left standing by the truth, and every other case exactly one (`lone_condition` and `many_conditions`,
+`app/gotobeds_app/minigames/diagnosis/solver.py`), and the grid gate holds the visit's said lines to the same count
+(`grid_open`). Both standing conditions cure, each with its own remedy and outcome, and neither reply costs trust: on
+Abner's case both meet his real problem, so the ending's trust rule cannot punish either honest answer. What differs is
+Maud's fate.
+
+The case view carries `dilemma`, and the page says "In this case two answers can both be true. No mark you make will
+choose between them." under the reading once the marks leave two standing on a dilemma case. The field decides, never the
+count: an ordinary case read halfway also leaves two. The view never says which two, and the line names none of the
+standing pair, so it stays true when marks set against what was said leave the wrong two (design ruling on #779).
+
+- **Rejected:** inferring a dilemma from the truth leaving two standing. A case authored wrong would pass as a dilemma, and
+  the check could no longer catch it.
+- **Rejected:** sending the two true conditions so the page can match them. That names the answer on the table.
+- **Rejected:** a line saying the two standing are both true. Over a wrong pair it is false.
