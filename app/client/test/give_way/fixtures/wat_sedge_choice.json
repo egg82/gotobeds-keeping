@@ -1,5 +1,5 @@
 {
- "save_id": 116,
+ "save_id": 56,
  "commands": 97,
  "day": 40,
  "month": 3,
@@ -147,7 +147,7 @@
       "cue": null
      },
      {
-      "text": "The miller says her cheeks are as hot and her wrists as thin as the night Mother Sedge tied her ring",
+      "text": "The miller says her cheeks are as hot and her wrists as thin as they were the night Mother Sedge tied her ring",
       "points_at": [
        {
         "kind": "feature",
