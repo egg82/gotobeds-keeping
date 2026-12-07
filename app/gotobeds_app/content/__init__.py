@@ -89,7 +89,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_deadlines(content, calendar)` (`deadline_checks.py`): `visit_due_closed` at `visits[i].due_in_days` for a
   placed visit with too few open slots its work needs from its beat's slot through its due day (its played day plus
   `due_in_days`; a night for each night working a reply can owe, its `nights`, when any reply's work is a night's,
-  else one slot of any kind), and `ring_no_open_night` at `rings[i].due` for a
+  else an afternoon when a reply hands over a remedy a recipe makes from the herb bed's goods, else one slot of any
+  kind), and `ring_no_open_night` at `rings[i].due` for a
   ring with a due date and no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
   `detail` is the due day.
   `check_echoes(content)` (`when_checks.py`): `decline_without_echo` at `visits[i]` for a placed offer (`Visit.is_offer`)
