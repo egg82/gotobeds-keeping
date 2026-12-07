@@ -363,7 +363,8 @@
    ],
    "backdrop": null,
    "figures": [],
-   "light": null
+   "light": null,
+   "hand": null
   }
  },
  "chalk": {
@@ -613,7 +614,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -632,7 +634,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     }
    ],
    "found": false
@@ -642,5 +645,6 @@
   "on": false,
   "step": null,
   "greyed": []
- }
+ },
+ "end_card": null
 }

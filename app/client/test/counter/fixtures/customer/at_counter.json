@@ -55,7 +55,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    },
    {
     "id": "amos_greets",
@@ -74,7 +75,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    },
    {
     "id": "amos_cough_chesty_ask",
@@ -108,7 +110,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    },
    {
     "id": "amos_cough_chesty_signs",
@@ -152,7 +155,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    },
    {
     "id": "amos_news_clock",
@@ -171,7 +175,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   ],
   "case": "cough_chesty",
@@ -417,7 +422,8 @@
    ],
    "backdrop": null,
    "figures": [],
-   "light": null
+   "light": null,
+   "hand": null
   }
  },
  "chalk": {
@@ -645,7 +651,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -664,7 +671,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     }
    ],
    "found": false
@@ -674,5 +682,6 @@
   "on": false,
   "step": null,
   "greyed": []
- }
+ },
+ "end_card": null
 }

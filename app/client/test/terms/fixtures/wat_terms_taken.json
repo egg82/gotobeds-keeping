@@ -52,7 +52,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "amos_greets",
@@ -71,7 +72,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "amos_ache_rheumatism_ask",
@@ -105,7 +107,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "amos_ache_rheumatism_signs",
@@ -149,7 +152,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "amos_news_clock",
@@ -168,7 +172,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     }
    ],
    "case": "ache_rheumatism",
@@ -656,7 +661,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   },
   "chalk": {
@@ -906,7 +912,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -925,7 +932,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      }
     ],
     "found": false
@@ -935,7 +943,8 @@
    "on": false,
    "step": null,
    "greyed": []
-  }
+  },
+  "end_card": null
  },
  "passed": [],
  "said": [
@@ -956,7 +965,8 @@
    ],
    "backdrop": null,
    "figures": [],
-   "light": null
+   "light": null,
+   "hand": null
   },
   {
    "id": "wat_kit_renewal_goes_promised",
@@ -995,7 +1005,8 @@
    ],
    "backdrop": null,
    "figures": [],
-   "light": null
+   "light": null,
+   "hand": null
   }
  ],
  "place": {
@@ -1020,7 +1031,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     "people": [
      {
@@ -1078,7 +1090,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     "people": [
      {

@@ -69,7 +69,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    },
    {
     "id": "cobb_seal_order",
@@ -88,7 +89,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   ],
   "news": false
@@ -211,7 +213,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   },
   {
@@ -234,7 +237,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   }
  ],

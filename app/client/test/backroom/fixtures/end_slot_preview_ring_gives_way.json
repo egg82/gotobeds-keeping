@@ -141,7 +141,8 @@
   ],
   "backdrop": null,
   "figures": [],
-  "light": null
+  "light": null,
+  "hand": null
  },
  "passing": [],
  "wants": [],

@@ -38,6 +38,7 @@ def close_of(state: State, world: World) -> Closed | None:
     if state.ending is None:
         return None
     finale, pool = _groups(world)
+    ending = state.ending.id
     seen: list[str] = []
     for _ in range(STEPS):
         if over(state, world):
@@ -47,7 +48,7 @@ def close_of(state: State, world: World) -> Closed | None:
             seen.append(beat)
         state = apply(state, EndSlot() if beat is None else Next(), world)
     card = over(state, world) and card_line(state, world) is not None
-    return Closed(state.ending.id, sum(b in finale for b in seen), sum(b in pool for b in seen), card)
+    return Closed(ending, sum(b in finale for b in seen), sum(b in pool for b in seen), card)
 
 
 def missed_card(closed: Closed) -> Violation | None:

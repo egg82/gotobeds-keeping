@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import (ContentFormatError, EndSlot, Next, Reached, Refused, State, World, apply,
+from gotobeds_app.engine import (ContentFormatError, EndingType, EndSlot, Next, Reached, Refused, State, World, apply,
                                  card_line, close_chosen, counter, endings_from_data, over, years_spent)
 from gotobeds_app.engine.passing.beat_state import holds
 from gotobeds_app.engine.content.model_endings import MOST_EPILOGUE
@@ -57,7 +57,7 @@ def test_every_ending_plays_at_most_most_lines_and_more_would_show():
 
 
 def test_a_close_that_allows_more_than_five_lines_is_refused():
-    data = {"day": 1, "endings": [], "source": "draft", "close": {"finale": [{"scenes": ["a"]}], "most": MOST_EPILOGUE + 1,
+    data: dict[str, object] = {"day": 1, "endings": [], "source": "draft", "close": {"finale": [{"scenes": ["a"]}], "most": MOST_EPILOGUE + 1,
                                                                   "pool": [{"scenes": ["b"]}]}}
     with pytest.raises(ContentFormatError) as e:
         endings_from_data(data)
@@ -100,13 +100,20 @@ def _to_card(state: State, w: World) -> tuple[State, list[str]]:
     return state, seen
 
 
-@pytest.mark.parametrize("ending", [e.id for e in shipped_world().content.endings.endings])  # type: ignore[union-attr]
+def _rows() -> tuple[EndingType, ...]:
+    endings = shipped_world().content.endings
+    assert endings is not None
+    return endings.endings
+
+
+@pytest.mark.parametrize("ending", [e.id for e in _rows()])
 def test_every_ending_reaches_its_end_card_after_its_closing_and_then_refuses_everything(ending: str):
     w = shipped_world()
-    row = next(e for e in w.content.endings.endings if e.id == ending)  # type: ignore[union-attr]
+    row = next(e for e in _rows() if e.id == ending)
     start = apply(crossing(), EndSlot(), w) if row.kind == "marsh" else _fixed(row.id, row.kind)
     end, seen = _to_card(start, w)
-    assert over(end, w) and card_line(end, w) is not None and card_line(end, w)[0] == row.name  # type: ignore[index]
+    card = card_line(end, w)
+    assert over(end, w) and card is not None and card[0] == row.name
     assert row.kind == "marsh" or set(row.closing) & set(seen), "the closing image comes before the card"
     for command in (Next(), EndSlot()):
         with pytest.raises(Refused) as refused:
