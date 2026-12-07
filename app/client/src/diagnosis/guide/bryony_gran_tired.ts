@@ -8,7 +8,7 @@ export const BRYONY_GRAN_TIRED: Script = {
       act: { kind: 'mark', feature: 'bryony_yawning', mark: 'yes' },
       lights: [{ kind: 'feature', id: 'bryony_yawning' }],
       do: 'Mark her yawn Yes.',
-      why: 'She yawned in the middle of asking. "Gran\'s worn out" says No to a yawn, so Yes crosses it out.',
+      why: 'She yawned in the middle of asking. "Gran\'s worn out" needs a No here, so Yes crosses it out.',
     },
     {
       act: { kind: 'mark', feature: 'gran_opinions', mark: 'yes' },

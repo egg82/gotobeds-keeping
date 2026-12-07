@@ -19,7 +19,7 @@ Part of the village bible; the index is `docs/story.md`.
 - He states what he saw and stops before what it means: "Wat's place is right next door. Not that I'm saying." **[show]**
 - Never says: a question about the marsh or the back room; how he feels, except about Moss, and only by what he does (the drove gate, the whistle); "the Neighbour" (he says "out past the third post"). Never tells the story of the rake, except in the memories-spent variant (below); otherwise he only threatens you with it.
 - Sample lines:
-  - (May) "Two pats, same as always. Bit yellow. They've been at the buttercups."
+  - (May) "Two pats of butter, same as always. Bit yellow. They've been at the buttercups."
   - "Wat had that pony up my lane three times this week. I've told him. I've cows."
   - "I won't ask what you do through there. I'll have the syrup."
 
@@ -59,9 +59,9 @@ Day 30, the afternoon, in the thaw frosts. It teaches the bent pins. Proposed: t
 
 - **Why:** the butter won't come. The real cause is cream too cold in the frost, and Ebba's label says so (`hob_charm_label`): "Warm the cream, not the bottle."
 - **The lines:**
-  - `hob_bottle_butter`: "Butter won't come. I've churned till my arm's dead, and it sits there thin as whey."
+  - `hob_bottle_butter`: "Butter won't come. I've churned till my arm's dead, and the cream sits there thin as whey."
   - `hob_bottle_mother`: "My mother had a bottle under the dairy step. It's rusted through. I'd like another, against whatever's got into the churn."
-  - `hob_bottle_cat`: "That's my own water in the jug. And put pins in. The cat sleeps on that step, and I won't have her drawn into it."
+  - `hob_bottle_cat`: "That's my own water in the jug. And put pins in it. The cat sleeps on that step, and I won't have the bottle drawing her in."
   - `hob_charm_made`: "If the butter comes, I won't say it was the bottle. I won't say it wasn't, either."
 - **What goes in:** his own water, which draws the ill luck and the dairy cat with it; bent pins turn the cat back; honey.
 - **Later payoff** (proposed, not in #618): "Butter came Tuesday. The bottle or the thaw, I won't say." If the sweet churn has played: "I had a bottle off you for butter that wouldn't come. There's no bottle for milk that won't turn."
@@ -105,16 +105,16 @@ Day 30, the afternoon, in the thaw frosts. It teaches the bent pins. Proposed: t
 8. *ordinary.* "Two calves this week, both in the night. I've slept in my boots." **[show]**
 
 **Green** (days 73-180)
-9. *ordinary.* May: "Two pats, same as always. Bit yellow. They've been at the buttercups." Then: "Your mint's in my churn trough. It came under the fence. The cows won't touch it." Pays off Bryony's "It'll be in Hob's yard by May". **[show]**
+9. *ordinary.* May: "Two pats of butter, same as always. Bit yellow. They've been at the buttercups." Then: "Your mint's in my churn trough. It came under the fence. The cows won't touch it." Pays off Bryony's "It'll be in Hob's yard by May". **[show]**
 10. *thread.* "The red heifer's calved. Heifer calf, red as her mother." **[show]**
-11. *marsh.* "Same pie on the Thews' sill again. Four years I've been walking past that pie." Shows the kept from outside, before Abner explains. **[show]**
+11. *marsh.* "The same pie's on the Thews' windowsill again. I've been walking past that pie for four years." Shows the kept from outside, before Abner explains. **[show]**
 12. *thread.* Early June, before he signs: "Commissioners' men out on the drove with their chains again. Amos says it'll go the way it always goes." Sets up his mark. **[show]**
 13. *feast.* Midsummer: "They had the bonfire on the staithe green. Wilf Saberton jumped it three times and lost an eyebrow. I'd have done the same at his age." **[show]**
 
 **Harvest** (days 181-302)
-14. *thread.* After Moss: "I keep the drove gate shut now. Nothing to get out." **[show]**
-15. *thread.* After the vestry: "That was my mark on the list Amos read. Half the year my cows stand in water to the hock. I won't say sorry for it." Pays off the secret. **[show]**
-16. *ordinary.* "I left a jug of milk on Nan Teale's step. The jug came back with a drop left in the bottom. It always does." Leave-the-last in an old woman's kitchen; only on a route where Nan is alive, kept or not. **[show]**
+14. *thread.* After Moss: "I keep the drove gate shut now. There's nothing left to get out." **[show]**
+15. *thread.* After the vestry: "That was my mark on the list Amos read out, for draining the fen. Half the year my cows stand in water to the hock, the big joint halfway up the back leg. I won't say sorry for signing it." Pays off the secret. **[show]**
+16. *ordinary.* "I left a jug of milk on Nan Teale's step. The jug came back with a drop left in the bottom. It always comes back with a drop left." Leave-the-last in an old woman's kitchen; only on a route where Nan is alive, kept or not. **[show]**
 17. *feast.* Martinmas, on the day-284 entry: "Pig's killed. There's fry on your step under a cloth. Send the plate back as it is. You don't wash it." **[show]** (The unwashed plate is a believed custom of the region; treat it as plausible, not sourced.)
 
 ### Idle lines with Moss (thaw and green, before day 162) **[show]**
@@ -126,4 +126,4 @@ Day 30, the afternoon, in the thaw frosts. It teaches the bent pins. Proposed: t
 
 Where memories have been spent, the rake tease becomes the face of that cost, with no new mechanic: he tells the old story and the shopkeeper can't place it. It is the one time he tells it. **[show]**
 
-- "Ice is bearing on the washes. You won't be wanting my rake this year. … You've no notion what I mean, have you. You went in. I had a rake."
+- "The ice on the washes will bear a man now. You won't be wanting my rake this year. … You've no notion what I mean, have you. You went in. I had a rake."

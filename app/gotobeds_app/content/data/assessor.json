@@ -37,14 +37,14 @@
       "from": "weighs",
       "line": "sign_no_tea",
       "instead_of": "cobb_call_cup",
-      "label": "Cobb refuses the cup unasked",
+      "label": "Cobb turns down the cup before it's offered",
       "source": "design"
     },
     {
       "id": "child_dare",
       "from": "notice",
       "line": "sign_child_step",
-      "label": "A child dared your step",
+      "label": "A child touched your step on a dare",
       "source": "design"
     }
   ],

@@ -10,7 +10,7 @@
     {"id": "stay_up", "points_at": "stay_up", "when": "night_short", "source": "draft",
      "line": "The work left needs more hours than the night has. Staying up gives you another night's hours, and you sleep through tomorrow morning."},
     {"id": "waits", "points_at": "wait_offer", "when": "wait_offered", "source": "draft",
-     "line": "A note on the wall is waiting for a delivery. You can wait for it here, and the days in between go by. You see what falls due before you decide."},
+     "line": "A note on the wall needs something that hasn't come yet. You can wait for it here, and the days until then go by. You see what falls due on the way before you decide."},
     {"id": "slot_passes", "points_at": "end_done_slot", "when": "slot_passes", "source": "draft",
      "line": "Nothing more will happen in this part of the day. End it when you are ready, and the day moves along."},
     {"id": "grimoire", "points_at": "open_grimoire", "when": "quiet", "greys": true, "source": "draft",
@@ -24,6 +24,6 @@
     {"id": "make_by_day", "points_at": "open_mortar", "when": "want_at_night", "source": "draft",
      "line": "The mortar is for the daytime, at the counter. What the note on the wall asks for can be made by day."},
     {"id": "shelves", "points_at": "open_shelves", "when": "quiet", "source": "draft",
-     "line": "The jars on the shelves are out of place. Ebba ran a pencil line along the labels when she put them up. Tidying still takes no time."}
+     "line": "The jars on the shelves are out of place. Ebba ran a pencil line along the labels when she put them up, so it runs unbroken only when every jar is in its place. Tidying takes no time."}
   ]
 }

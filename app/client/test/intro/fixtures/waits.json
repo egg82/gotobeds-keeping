@@ -512,7 +512,7 @@
   "step": {
    "id": "waits",
    "points_at": "wait_offer",
-   "line": "A note on the wall is waiting for a delivery. You can wait for it here, and the days in between go by. You see what falls due before you decide."
+   "line": "A note on the wall needs something that hasn't come yet. You can wait for it here, and the days until then go by. You see what falls due on the way before you decide."
   },
   "greyed": [
    {

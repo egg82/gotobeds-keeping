@@ -59,7 +59,7 @@ export function statusOf(table: ForgettingView, reading: Reading): string | null
     case 'forgotten': {
       const wish = table.wish === null ? '' : reading.verdict === 'wish_kept'
         ? ` ${capital(memoryOf(table, table.wish))} is kept.` : ` ${capital(memoryOf(table, table.wish))} goes too.`;
-      return table.everyday ? `When she lights it, this burns ${listed(table.burn.map((b) => memoryOf(table, b)))} and not ${listed(table.spare.map((s) => memoryOf(table, s)))}.`
+      return table.everyday ? `When it's lit at home, this burns ${listed(table.burn.map((b) => memoryOf(table, b)))} and not ${listed(table.spare.map((s) => memoryOf(table, s)))}.`
         : `Lighting this forgets ${listed(table.burn.map((b) => memoryOf(table, b)))}.${wish}`;
     }
   }
