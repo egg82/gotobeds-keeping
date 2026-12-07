@@ -9,8 +9,7 @@ idle:      {"off_one_in": int >= 2 (one closing in every this many, in each run 
             heavy beat with no `aftermath`), "once"?: [vignette, ...] (each said once, at the first closing it can)}
 vignette:  {"id", "line": line id (what the slot closes on), "off"?: bool (default false: an ordinary one),
             "season"?: calendar season id (default: any season),
-            "from_day"?: int >= 2 (the bag holds it back before this game day), "to_day"?: int >= `from_day` (only a `once` one: the last
-            day it may be said, never later), "slot"?: "morning" | "afternoon" (only a
+            "from_day"?: int >= 2 (the bag holds it back before this game day), "slot"?: "morning" | "afternoon" (only a
             `once` one: the slot it is said in; `from_day` there is the first day it may be said), "calm"?: bool (only a `once`
             one: never straight after a heavy beat), "when"?: a `when` (a closing: outside the bags, said once a save while it
             holds; on a `once` one it gates when it may be said), "after"?: villager id (a closing: only after that villager's
@@ -50,8 +49,6 @@ class Vignette:
     """Set: the vignette is a closing a slot takes, after the warm line and before a `once` one, while this holds."""
     after: str | None = None
     """A closing: the villager whose visit the slot must have played, or None."""
-    to_day: int | None = None
-    """A `once` vignette: the last game day it may be said; None for no last day."""
 
 
 @dataclass(frozen=True)
@@ -80,17 +77,15 @@ class Idle:
 
 
 def _vignette(data: Any, where: str) -> Vignette:
-    o = obj(data, where, ("id", "line", "source"), ("off", "season", "from_day", "slot", "calm", "when", "after", "to_day"))
-    first = count(o["from_day"], at(where, "from_day"), 2) if "from_day" in o else None
+    o = obj(data, where, ("id", "line", "source"), ("off", "season", "from_day", "slot", "calm", "when", "after"))
     off = flag(o["off"], at(where, "off")) if "off" in o else False
     season = text(o["season"], at(where, "season")) if "season" in o else None
     return Vignette(text(o["id"], at(where, "id")), text(o["line"], at(where, "line")), off, season, source(o, where),
-                    first,
+                    count(o["from_day"], at(where, "from_day"), 2) if "from_day" in o else None,
                     choice(o["slot"], at(where, "slot"), ("morning", "afternoon")) if "slot" in o else None,
                     flag(o["calm"], at(where, "calm")) if "calm" in o else False,
                     when_from_data(o["when"], at(where, "when")) if "when" in o else None,
-                    text(o["after"], at(where, "after")) if "after" in o else None,
-                    count(o["to_day"], at(where, "to_day"), first or 2) if "to_day" in o else None)
+                    text(o["after"], at(where, "after")) if "after" in o else None)
 
 
 @faults_as(ContentFormatError)

@@ -15,8 +15,8 @@ hold over the vignettes actually said:
   dropped (`warm.py`); two warm lines never close in a row, and an `aftermath` is filled, never replaced;
 - a closing, a vignette with a `when` on `years` (`standing/years_line.py`), outside the bags: the first whose `when` holds,
   unsaid, after the visit of its `after` villager when it names one (written to `State.said`, `said.py`);
-- a `once` vignette is said at the first closing from its `from_day` (in its `slot`, if it names one, while its
-  `when` holds, if it has one, and no later than its `to_day`), then never again (written to `State.said`, `said.py`);
+- a `once` vignette is said at the first closing from its `from_day` (in its `slot`, if it names one, and while its
+  `when` holds, if it has one), then never again (written to `State.said`, `said.py`);
 - a bag vignette with a `from_day` is out of the pool before that day, and a day that holds one back draws from streams
   of its own (`.before<day>`), so a pool that changes by day never breaks a bag."""
 
@@ -94,7 +94,7 @@ def _heavy(state: State, world: World) -> bool:
 def _once(state: State, world: World, idle: Idle) -> Vignette | None:
     """The first `once` vignette that may be said now and has not been."""
     calm = not _heavy(state, world)
-    return next((v for v in idle.once if not was_said(state, v.line) and (v.from_day or 0) <= state.day <= (v.to_day or state.day)
+    return next((v for v in idle.once if not was_said(state, v.line) and state.day >= (v.from_day or 0)
                  and v.slot in (None, state.slot.value) and (calm or not v.calm) and holds(state, world, v.when)), None)
 
 
