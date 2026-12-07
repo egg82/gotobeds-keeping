@@ -12,7 +12,6 @@ from .back_room.wall import holds_through
 from .marsh.figure import passed
 from .passing.dawn import dawn
 from .passing.empty import passes
-from .passing.kept import Kept
 from .skip import stop_day
 from .slots import day_facts, enter
 from .standing.costs import walk_day
@@ -57,9 +56,6 @@ def due_on(state: State, world: World, first: int, last: int) -> tuple[Due, ...]
     return tuple(d for d in sorted(owed + rings, key=lambda d: (d.day, d.kind != "commission")) if first <= d.day <= last)
 
 
-_previews = Kept[str, WaitPreview | tuple[str, str | None]]()
-
-
 def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     """What `WaitFor(target)` would do from `state`. Refused("unknown_target") when no feast or event has that id;
     Refused("no_such_day") when it does not begin a run within the next `SEARCH_DAYS` days; Refused("past_the_walk") when
@@ -69,21 +65,7 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     lies before the arrival; Refused("owed_between") when work promised and not set aside falls due today or on a day the
     wait would pass, so a wait never carries a promise past its day (a ring's slack, whose giving way is a choice, and
     a commission not yet diagnosed do not count); Refused("lands_empty") when the arrival morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says.
-    Changes nothing. Kept per state and target, a refusal too: the listing of every wait and the command after it ask
-    the same one."""
-    kept = _previews.of(state, world)
-    if target not in kept:
-        try:
-            kept[target] = _preview_wait(state, world, target)
-        except Refused as refused:
-            kept[target] = (refused.reason, refused.line)
-    found = kept[target]
-    if isinstance(found, tuple):
-        raise Refused(*found)
-    return found
-
-
-def _preview_wait(state: State, world: World, target: str) -> WaitPreview:
+    Changes nothing."""
     calendar = world.calendar
     if not calendar.knows(target):
         raise Refused("unknown_target")

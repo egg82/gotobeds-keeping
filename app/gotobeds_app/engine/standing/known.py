@@ -11,8 +11,6 @@ scene's is (`passing/beat_state.py`); `Used(ingredient)`, true once making somet
 An ingredient's tags are known from the start when it grows in the herb bed (the story bible: the shopkeeper starts
 knowing only the herb bed), and otherwise once it has been used or a patron's paid secret about it is written."""
 
-from functools import cached_property
-
 from ..content import Concluded, Found, Ingredient, Learned, Made, Met, Paid, Shown, Used
 from ..counter.clue import seen
 from ..counter.terms import paid
@@ -22,49 +20,21 @@ from ..state import State, replace
 from ..world import World
 
 
-class _Logged:
-    """What `state` has logged, each read the first time an entry asks for it: `learned` is the only field `write`
-    changes, so the readings hold for every pass."""
-
-    def __init__(self, state: State) -> None:
-        self._state = state
-
-    @cached_property
-    def results(self) -> set[str]:
-        return {b for b, _ in self._state.results}
-
-    @cached_property
-    def used(self) -> set[str]:
-        return {x for x, _ in self._state.used}
-
-    @cached_property
-    def tried(self) -> set[str]:
-        return {x for x, _ in self._state.tried}
-
-    @cached_property
-    def met(self) -> frozenset[str]:
-        return met(self._state)
-
-    @cached_property
-    def shown(self) -> frozenset[str]:
-        return shown(self._state)
-
-
-def _holds(state: State, world: World, learned: Learned, logged: _Logged) -> bool:
+def _holds(state: State, world: World, learned: Learned, logged: dict[str, set[str]]) -> bool:
     if isinstance(learned, Concluded):
-        return learned.visit in logged.results
+        return learned.visit in logged["results"]
     if isinstance(learned, Used):
-        return learned.ingredient in logged.used
+        return learned.ingredient in logged["used"]
     if isinstance(learned, Made):
-        return learned.recipe in logged.tried
+        return learned.recipe in logged["tried"]
     if isinstance(learned, Paid):
         return paid(state, learned.term)
     if isinstance(learned, Found):
         return seen(state, learned.shelf)
     if isinstance(learned, Met):
-        return learned.villager in logged.met
+        return learned.villager in logged["met"]
     if isinstance(learned, Shown):
-        return learned.beat in logged.shown
+        return learned.beat in logged["shown"]
     return holds(state, world, learned)
 
 
@@ -72,7 +42,8 @@ def write(state: State, world: World) -> State:
     """`state` with every entry whose `learned` holds and that is not yet written appended to `learned`, dated today, in
     data order; repeated until none is new, so an entry keyed on another's writing (a name on Ebba's list read through
     the hold's `names`) is written the same day."""
-    logged = _Logged(state)
+    logged = {"results": {b for b, _ in state.results}, "used": {x for x, _ in state.used},
+              "tried": {x for x, _ in state.tried}, "met": set(met(state)), "shown": set(shown(state))}
     while True:
         done = {x for x, _ in state.learned}
         new = tuple((e.id, state.day) for e in world.content.grimoire.entries
