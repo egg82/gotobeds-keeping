@@ -212,7 +212,7 @@ Details a line could carry:
 - An oak sprig in a man's hat on the 29th, and a boy with a fistful of nettles for those without one. [show]
 - Swifts screaming round the church tower (shipped). [show]
 
-In the game this month [under]: the May fair (day 89), Nan's undoing before the fair, Kit at the fair, Bryony's offer, Wilf's forgetting. Then a long chapter break to June.
+In the game this month [under]: the May fair (day 89), Nan's undoing before the fair, Kit at the fair, Bryony's offer, Wilf's forgetting. Then break days, one every eighth day, to June.
 
 ### June (days 120 to 149)
 

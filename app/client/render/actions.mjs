@@ -59,9 +59,14 @@ const PLANTS = {
     document.querySelector('[data-greyed]').removeAttribute('aria-label');
   }],
   'Menu greyed': ['introduce: the bar greyed at the opening', () => { document.querySelector('[data-action="menu"]').dataset.greyed = 'menu'; }],
-  'the terms card above its choices': ['terms decision', () => {
-    const card = document.querySelector('.terms-card');
-    card.parentElement.prepend(card);
+  'the terms card above its choices, or on the counter top over the stock': ['terms decision', () => {
+    const card = [...document.querySelectorAll('.terms-card')].find((c) => c.checkVisibility());
+    if (card.parentElement.classList.contains('surface')) Object.assign(card.style, { right: 'auto', left: '0' });
+    else card.parentElement.prepend(card);
+  }],
+  'the terms card\'s rows out of its choices\' order': ['terms decision', () => {
+    const card = [...document.querySelectorAll('.terms-card')].find((c) => c.checkVisibility());
+    card.prepend(card.querySelector('.term:last-of-type'));
   }],
   'the terms card a screen below its choices on the wall': ['terms asked from the wall', () => { document.querySelector('.terms-card').style.marginTop = '300px'; }],
   'the foot fade left on at the end of the scroll': ['terms asked from the wall', () => { document.head.append(Object.assign(document.createElement('style'), { textContent: '.counter-layer::after { opacity: 1 !important; }' })); }, true],

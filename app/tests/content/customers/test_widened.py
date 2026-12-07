@@ -1,5 +1,5 @@
 """The widened pool (#633): thirteen thaw-only readings, Tom after Lady Day, Josiah on carter days, Agnes once she has walked
-home, and foxglove for Amos's ankles in harvest, never for Maud's dropsy."""
+home, and foxglove an ankles remedy in harvest, never for Maud's dropsy."""
 from gotobeds_app.engine import after_day
 from gotobeds_app.minigames.diagnosis import winners
 from gotobeds_app.services import shipped
@@ -37,12 +37,14 @@ def test_the_lady_day_scene_shows_on_every_route_and_shares_its_slot_with_no_sce
     assert [b for b in here if b != "tom_lady_day"] == ["wilf_smoke"], "beside Wilf's smoke, never a scene about Tom and Bryony"
 
 
-def test_foxglove_is_one_shelf_remedy_for_amos_in_harvest_and_never_an_answer_for_maud() -> None:
+def test_foxglove_is_an_ankles_shelf_remedy_in_harvest_and_never_an_answer_for_maud() -> None:
     maud = LIB.cases["abner_maud_dropsy"]
     assert not any("foxglove" in r.id or "foxglove" in r.outcome for r in maud.remedies)
     assert [a.remedy for a in winners(maud)] == ["angelica_maud"]
-    holders = [c.id for c in LIB.cases.values() if any(r.outcome == "gave_foxglove" for r in c.remedies)]
-    assert holders == ["ankles_swollen_harvest"]
-    [entry] = [c for c in ENTRIES if BY_ID[c.visit].case == "ankles_swollen_harvest"]
-    assert BY_ID[entry.visit].villager == "amos" and entry.seasons == ("harvest",)
+    holders = {c.id for c in LIB.cases.values() if any(r.outcome == "gave_foxglove" for r in c.remedies)}
+    assert holders == {"ankles_swollen_harvest", "ankles_standing_harvest"}
+    assert all([f.id for f in LIB.cases[c].features[:2]] == ["ankles", "breath"] for c in holders), "the ankles family only"
+    entries = [c for c in ENTRIES if BY_ID[c.visit].case in holders]
+    assert len(entries) == len(holders) and all(c.seasons == ("harvest",) for c in entries)
+    assert {BY_ID[c.visit].villager for c in entries} >= {"amos"}
     assert not any(r.id == "foxglove" for r in LIB.content.remedies), "no counter remedy: nothing to make"
