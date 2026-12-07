@@ -17,14 +17,13 @@ new kind is a data row (a case and a reply naming it) plus an entry here. `dayli
 it (`ask.py`)."""
 
 from collections.abc import Callable, Mapping
-from dataclasses import replace
 
 from ..back_room.wall import hang
 from ..commands import Daylight
 from ..content import Pick, Visit
 from ..errors import Refused
 from ..slots import spend
-from ..state import State
+from ..state import State, replace
 from ..stock import take
 from ..world import MISS, Daylit, World
 from .customers import FRONT, SERVE_HOURS

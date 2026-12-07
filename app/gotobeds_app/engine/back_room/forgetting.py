@@ -19,14 +19,14 @@ memories it can cost, the labels memories spent now would blank in the order spe
 first k: `memories_at_stake`, the function `Burn` pays with), and why `Burn` would be refused before the bundle is lit.
 It is the listing the page offers and the burn's commit preview: what it shows is what `Burn` does."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from ..commands import Burn
 from ..counter import terms
 from ..counter.visits import concluded, visit_of
 from ..errors import Refused
 from ..standing.costs import forget, memories_at_stake, too_few_memories
-from ..state import Open, State
+from ..state import Open, State, replace
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night
 from ..endings.after import frozen

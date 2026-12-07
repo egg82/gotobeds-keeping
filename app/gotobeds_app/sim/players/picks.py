@@ -5,6 +5,7 @@ from collections.abc import Callable
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Choose, Daylight, Refused, State, Visit, World, apply, counter
+from gotobeds_app.engine.passing.kept import Kept
 from gotobeds_app.minigames import bottle, forget, ring
 
 
@@ -24,13 +25,23 @@ def _smoke(library: Library, case: str) -> tuple[str, ...]:
 WINNING: dict[str, Callable[[Library, str], tuple[str, ...]]] = {"bottle": _bottle, "knot": _knot, "smoke": _smoke}
 """Each daylight form kind's first winning plan for a case."""
 
+_won = Kept[tuple[str, str], tuple[str, ...]]()
+"""The plans `WINNING` gave, per library: a pure reading of the case, asked again at every step an ask visit stands."""
+
+
+def _plan(library: Library, kind: str, case: str) -> tuple[str, ...]:
+    kept = _won.of(library)
+    if (kind, case) not in kept:
+        kept[kind, case] = WINNING[kind](library, case)
+    return kept[kind, case]
+
 
 def take(library: Library, visit: Visit, outcome: str) -> Choose | Daylight:
     """The command that takes `visit`'s pick `outcome`."""
     reply = visit.on_outcome.get(outcome)
     if reply is None or reply.daylight is None:
         return Choose(visit.id, outcome)
-    return Daylight(visit.id, WINNING[reply.daylight.kind](library, reply.daylight.case))
+    return Daylight(visit.id, _plan(library, reply.daylight.kind, reply.daylight.case))
 
 
 def picks(state: State, library: Library, world: World) -> list[Choose | Daylight]:

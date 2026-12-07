@@ -108,6 +108,10 @@ class Content:
         return {s.id: s for s in self.scenes}
 
     @cached_property
+    def line_by_id(self) -> dict[str, Line]:
+        return {x.id: x for x in self.lines}
+
+    @cached_property
     def returning(self) -> dict[str, str]:
         """Each return scene's visit: the visit whose `returns` names it (`counter/aside.py`)."""
         return {v.returns: v.id for v in self.visits if v.returns is not None}
