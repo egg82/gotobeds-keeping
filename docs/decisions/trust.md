@@ -90,9 +90,10 @@ they will drink from the second of her two cups, and so be the one who forgets. 
 conclude it as chosen, owing no work (`cups_kept`, `cups_returned`): saying yes writes the piece and is paid at the
 ending, the drink in Sent home and Led home (design ruling on #101 and #757); giving the cups back leaves it unwritten,
 so her way reads closed at once. Otherwise the choice would change nothing: her way would bring the drink anyway. Letting
-her go unanswered, or not being close on day 120, is a missed visit, so it has a second chance as Wat's teaching does:
-she asks once more on day 150 if she is close by then (`lettice_cups_again`), and a second silence is final (design
-ruling on #757, r2, which keeps the floor's two routes). A page shows once its patron is met or a piece is written; pieces not yet written
+her go unanswered is a missed visit, so it has a second chance as Wat's teaching does: she asks once more on day 150,
+while she is still close (`lettice_cups_again`), and a second silence is final (design ruling on #757, r2, which keeps
+the floor's two routes). A Lettice who was not close on day 120 cannot be close by day 150, since nothing of hers moves
+her trust between them (the next is her bundle on day 246), so that asking waits on the unanswered offer alone. A page shows once its patron is met or a piece is written; pieces not yet written
 show as blank lines whose words the page never receives. Progress is the pieces written, derived from the save.
 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the
