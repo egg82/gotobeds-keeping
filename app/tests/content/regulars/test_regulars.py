@@ -31,13 +31,13 @@ def test_hob_ivy_and_amos_are_regulars_with_a_face_and_a_page():
 
 def test_hob_s_churn_comes_on_day_fifteen_only_after_kit_s_ring_was_renewed():
     days = {d.day: d.beats for d in LIB.content.days.played}
-    assert days[15][engine.Slot.MORNING] == ("lettice_dream", "hob_sweet_churn")
+    assert days[15][engine.Slot.MORNING] == ("lettice_dream", "hob_sweet_churn", "echo_hob_kit_talking")
     renewed = replace(morning(15, 1), results=(("wat_kit_renewal", "kit_kept"),), wall=(KIT,),
                       workings=((11, "keeping"),))
     assert engine.counter(renewed, WORLD) == "hob_sweet_churn"
-    for untouched in ("wat_not_due", "wat_told", "none"):
+    for untouched, first in (("wat_not_due", "lettice_hook"), ("wat_told", "echo_hob_kit_talking"), ("none", "lettice_hook")):
         never_opened = replace(morning(15, 1), results=(("wat_kit_renewal", untouched),), wall=(KIT,))
-        assert engine.counter(never_opened, WORLD) == "lettice_hook", untouched
+        assert engine.counter(never_opened, WORLD) == first, untouched
 
 
 def test_on_day_215_hob_speaks_in_abner_s_offer_s_place_and_amos_brings_his_pear():

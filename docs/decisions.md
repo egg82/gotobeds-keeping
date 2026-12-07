@@ -76,6 +76,8 @@ whose heading is not in that file.
   case view shows that ring read-only beside the feature.
 - [A choice shows what each way costs](decisions/counter.md): a remedy that lets a ring give way or releases it says which,
   and on what day, from the server; the first time, a line says what the two cost.
+- [A person-reading offers two humane responses](decisions/counter.md): a person-reading's one condition takes two
+  responses that differ in values, both meeting it at the same trust, each with its own mark.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 

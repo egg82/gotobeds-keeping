@@ -40,8 +40,9 @@ def test_the_chart_reads_to_telling_him_and_renewing_is_the_request() -> None:
     visit = next(v for v in LIB.content.visits if v.id == VISIT)
     case = LIB.cases[visit.case or ""]
     assert check_case(case).ok
-    [won] = winners(case)
-    told = visit.on_outcome[case.remedy(won.remedy).outcome]
+    assert {w.remedy for w in winners(case)} == {"tell_kit", "kit_asks_first"}
+    told = visit.on_outcome["wat_told"]
+    assert visit.on_outcome["wat_kit_to_ask"].meets == "real_problem" and visit.on_outcome["wat_kit_to_ask"].works is None
     renew = visit.on_outcome["wat_renew"]
     assert told.meets == "real_problem" and told.works is None
     assert (renew.meets, renew.works) == ("request", "kit")
@@ -50,7 +51,7 @@ def test_the_chart_reads_to_telling_him_and_renewing_is_the_request() -> None:
 def test_telling_him_spends_no_years_and_earns_the_most_trust() -> None:
     world = LIB.world()
     state = wat_at_counter(world)
-    [won] = winners(LIB.cases["wat_kit_keeping"])
+    won = next(w for w in winners(LIB.cases["wat_kit_keeping"]) if w.remedy == "tell_kit")
     after = apply(state, Serve(VISIT, won.condition, won.remedy), world)
     assert (dict(after.results)[VISIT], years_spent(after), trust(after, "wat")) == ("wat_told", 0, 2)
     [hung] = after.wall
