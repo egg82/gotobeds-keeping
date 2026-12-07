@@ -3114,5 +3114,9 @@
   {"id": "lettice_smoke_made", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "Good. If he's still in my sheets on Friday, I'm charging him for them."},
   {"id": "lettice_smoke_miss", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "No. Do it again. I haven't time to bring it back."},
   {"id": "lettice_smoke_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Lettice goes out with the bundle under her arm, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]},
-  {"id": "lettice_smoke_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"I'll smoke him out myself,\" Lettice says, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]}
+  {"id": "lettice_smoke_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"I'll smoke him out myself,\" Lettice says, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]},
+  {"id": "years_mark_first", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tie off the last knot. Your hands ache to the wrist, the way Ebba's did on cold mornings."},
+  {"id": "years_mark_second", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You kneel to bank the stove, and getting up again takes both hands."},
+  {"id": "years_mark_third", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "On your way back through the shop, someone older is carrying your candle in the dark window."},
+  {"id": "years_mark_plain", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Halfway up the stairs to bed you stop, and stand there until your breath comes back."}
 ]
