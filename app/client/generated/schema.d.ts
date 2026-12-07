@@ -1127,6 +1127,16 @@ export interface components {
             /** Source */
             source: string;
         };
+        /**
+         * FamilyRecordView
+         * @description A case family's last record in the grimoire, drawn under the feature it is the evidence for.
+         */
+        FamilyRecordView: {
+            /** Asked */
+            asked: string | null;
+            written: components["schemas"]["DayView"] | null;
+            record: components["schemas"]["CaseRecordView"] | null;
+        };
         /** FeatureView */
         FeatureView: {
             /** Id */
@@ -1134,6 +1144,7 @@ export interface components {
             /** Name */
             name: string;
             ring: components["schemas"]["RingView"] | null;
+            record: components["schemas"]["FamilyRecordView"] | null;
         };
         /**
          * ForView

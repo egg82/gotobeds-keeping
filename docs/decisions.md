@@ -74,10 +74,14 @@ whose heading is not in that file.
   line keyed on how it ended.
 - [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
   case view shows that ring read-only beside the feature.
+- [A row can be answered from the book](decisions/counter.md): a feature naming a case family shows that family's last
+  grimoire record under the grid as evidence only, never marked; Amos's green aches teach it.
 - [A choice shows what each way costs](decisions/counter.md): a remedy that lets a ring give way or releases it says which,
   and on what day, from the server; the first time, a line says what the two cost.
 - [A dilemma leaves two standing, and the page says so](decisions/counter.md): a case marked `dilemma` has two true
   conditions, both cure, and the page says no mark chooses between them.
+- [A person-reading offers two humane responses](decisions/counter.md): a person-reading's one condition takes two
+  responses that differ in values, both meeting it at the same trust, each with its own mark.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 

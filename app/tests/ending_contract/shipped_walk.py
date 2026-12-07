@@ -120,4 +120,5 @@ def kit_fate(results: dict[str, str]) -> str:
     `"saltcote"`, `"easy_end"`, or `"kept"` (still nine)."""
     if results.get("wat_kit_grow") == "kit_grows":
         return "grows"
-    return {"kit_to_saltcote": "saltcote", "wat_easy_end": "easy_end"}.get(results.get("wat_kit_cough", ""), "kept")
+    return {"kit_to_saltcote": "saltcote", "wat_easy_end": "easy_end", "wat_awake_end": "easy_end"}.get(
+        results.get("wat_kit_cough", ""), "kept")

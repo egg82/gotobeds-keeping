@@ -4,12 +4,14 @@
   {
    "id": "gran_opinions",
    "name": "Gran still has opinions",
-   "ring": null
+   "ring": null,
+   "record": null
   },
   {
    "id": "bryony_yawning",
    "name": "Bryony is yawning",
-   "ring": null
+   "ring": null,
+   "record": null
   }
  ],
  "conditions": [

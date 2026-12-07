@@ -3797,6 +3797,49 @@
         ],
         "title": "ErrorEvent"
       },
+      "FamilyRecordView": {
+        "properties": {
+          "asked": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asked"
+          },
+          "written": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CaseRecordView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "asked",
+          "written",
+          "record"
+        ],
+        "title": "FamilyRecordView",
+        "description": "A case family's last record in the grimoire, drawn under the feature it is the evidence for."
+      },
       "FeatureView": {
         "properties": {
           "id": {
@@ -3816,13 +3859,24 @@
                 "type": "null"
               }
             ]
+          },
+          "record": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FamilyRecordView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "id",
           "name",
-          "ring"
+          "ring",
+          "record"
         ],
         "title": "FeatureView"
       },

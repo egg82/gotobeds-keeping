@@ -68,7 +68,8 @@ export interface At {
   page: number;
 }
 
-const SHORT_DAY = (weekday: string): string => weekday.slice(0, 1).toUpperCase() + weekday.slice(1, 3);
+/** A weekday as the grimoire writes it under an entry: "Thu". */
+export const SHORT_DAY = (weekday: string): string => weekday.slice(0, 1).toUpperCase() + weekday.slice(1, 3);
 
 function lineOf(entry: EntryView): Line {
   const base = { id: entry.id, text: entry.text, ...(entry.record === null ? {} : { record: entry.record.lines }) };

@@ -177,7 +177,7 @@ def test_the_freeze_lets_this_ending_s_scene_write_the_line_and_nothing_else():
 def test_a_confession_through_the_held_coat_burns_the_coat_before_the_ending_day():
     w = shipped_world()
     scene = next(s for s in w.content.scenes if s.id == "lettice_coat_burns_late")
-    assert scene.when is not None and (scene.when.beat, scene.when.states) == ("lettice_coat_held", ("coat_held",))
+    assert scene.when is not None and (scene.when.beat, scene.when.states) == ("lettice_coat_held", ("coat_held", "coat_ribbon"))
     assert When("lettice_coat_burns_late", ("seen",)) in fate_routes(w, "lettice"), "the burning writes the name"
     days = {b: d.day for d in w.content.days.played for beats in d.beats.values() for b in beats}
     visit = next(v for v in w.content.visits if v.id == "lettice_coat_held")

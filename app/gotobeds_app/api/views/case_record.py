@@ -7,6 +7,7 @@ from collections.abc import Callable
 from pydantic import BaseModel
 
 from ... import engine
+from ..day_views import DayView, day_at
 
 Named = Callable[[str, str, str], tuple[str | None, str | None]]
 """(case id, condition id, remedy id) to the condition's name and the remedy's `did` phrase (`Services.named`)."""
@@ -38,3 +39,28 @@ def case_record(state: engine.State, world: engine.World, named: Named, entry: e
     lines = [None if found is None else f"{words.found} {found}", did, dict(entry.went).get(result),
              words.real_trouble if reply is not None and reply.meets == "real_problem" else None]
     return CaseRecordView(lines=[x for x in lines if x is not None])
+
+
+class FamilyRecordView(BaseModel):
+    """A case family's last record in the grimoire, drawn under the feature it is the evidence for."""
+
+    asked: str | None
+    """What was asked, as the record's entry says it; None while nothing of the family has been written down."""
+    written: DayView | None
+    """The day the record was written; None with `asked`."""
+    record: CaseRecordView | None
+    """What it came to, as the villager's page shows it; None with `asked`."""
+
+
+def family_record(state: engine.State, world: engine.World, named: Named, family: str) -> FamilyRecordView:
+    """The record of the visit of `family` (the line its requests open on) written last on this save, or an empty view
+    while there is none."""
+    visits = {v.id for v in world.content.visits if v.kind == "diagnosis" and v.request[0] == family}
+    entries = {e.id: e for e in world.content.grimoire.entries
+               if isinstance(e.learned, engine.Concluded) and e.learned.visit in visits}
+    last = next(((e, day) for e, day in reversed(state.learned) if e in entries), None)
+    if last is None:
+        return FamilyRecordView(asked=None, written=None, record=None)
+    entry = entries[last[0]]
+    return FamilyRecordView(asked=entry.text, written=day_at(state, world, last[1]),
+                            record=case_record(state, world, named, entry))

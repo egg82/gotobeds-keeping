@@ -76,9 +76,10 @@ def _fate(results: dict[str, str]) -> str:
     """The fate scene the fiction gives `results`, worked out apart from the scenes' own `when`s."""
     if results["abner_maud_changing"] == "maud_changing":
         return "new_maud_changing"
-    if results["abner_maud_water"] == "abner_let_go":
+    if results["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "new_maud_water"
-    return "new_maud_grey" if standing_in(results, "abner_maud_years") == "maud_grey_hair" else "new_maud_same"
+    grey = standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned")
+    return "new_maud_grey" if grey else "new_maud_same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():

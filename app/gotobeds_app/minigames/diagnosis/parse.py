@@ -2,15 +2,16 @@
 
 ```
 {"id": str,
- "features":   [{"id": str, "name": str, "ring"?: str}, ...],
+ "features":   [{"id": str, "name": str, "ring"?: str, "family"?: str}, ...],
  "conditions": [{"id": str, "name": str, "ends": str, "has": {feature id: "yes" | "no" | "either"}}, ...],
  "remedies":   [{"id": str, "name": str, "outcome": str, "did"?: str}, ...],
  "treats":     {condition id: [remedy id, ...]},
  "truth":      {feature id: "yes" | "no"},
  "dilemma"?:   true}
 ```
-Ids and `outcome` are non-empty strings; ids are unique within their list (an `outcome` may repeat). `has` and `truth` name every feature, `treats` every condition,
-and nothing else; a case has 1 to `MAX_FEATURES` features and at least 2 conditions. `dilemma`, when present, is `true`
+Ids and `outcome` are non-empty strings; ids are unique within their list (an `outcome` may repeat). `has` and `truth` name every
+markable feature (every one without a `family`: a row naming a family is evidence only, never marked, so naming it there
+is `unknown_id`), `treats` every condition, and nothing else; a case has 1 to `MAX_FEATURES` features and at least 2 conditions. `dilemma`, when present, is `true`
 (`bad_value` otherwise): the case's truth leaves two conditions standing, both true."""
 from collections.abc import Mapping
 from typing import Any, TypeGuard
@@ -100,9 +101,10 @@ def _features(data: Any) -> tuple[Feature, ...]:
     out: list[Any] = []
     for i, row in enumerate(rows):
         w = f"features[{i}]"
-        r = _obj(row, w, ("id", "name", *(("ring",) if _is_map(row) and "ring" in row else ())))
+        r = _obj(row, w, ("id", "name", *(k for k in ("ring", "family") if _is_map(row) and k in row)))
         out.append(Feature(_text(r["id"], w + ".id"), _text(r["name"], w + ".name"),
-                           _text(r["ring"], w + ".ring") if "ring" in r else None))
+                           _text(r["ring"], w + ".ring") if "ring" in r else None,
+                           _text(r["family"], w + ".family") if "family" in r else None))
     _unique([f.id for f in out], "features")
     return tuple(out)
 
@@ -152,7 +154,7 @@ def case_from_data(data: Any) -> Case:
     if "dilemma" in top and top["dilemma"] is not True:
         raise CaseFormatError("dilemma", "bad_value")
     features = _features(top["features"])
-    fids = [f.id for f in features]
+    fids = [f.id for f in features if f.markable]
     conditions = _conditions(top["conditions"], fids)
     remedies = _remedies(top["remedies"])
     treats = _treats(top["treats"], [c.id for c in conditions], [r.id for r in remedies])
