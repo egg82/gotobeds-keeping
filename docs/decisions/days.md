@@ -58,6 +58,18 @@ cheated of time:
   months go by. Every feast from Christmas to Shrove Tuesday is among them, and the rings on your back-room rail hold
   without being tied again."
   The engine never skips with anything open, and the simulator checks that as an invariant.
+  **No pass runs past a week before Martinmas** (owner's point on #768, after a playtest's month vanished: "A few days
+  or a week is somewhat believable, given the cadence displayed"). A skip or a wait that lands on or before the ending
+  day passes at most 7 days; the simulator fails any that passes more (`pass_over_week`,
+  `app/gotobeds_app/sim/story/week_cap.py`). Where the story's days leave a longer stretch, `year.md` places a break day
+  every 8th day: a played day with no beats and the three ordinary customers every morning has, each a case to read,
+  so the day holds the core play and is no padding. The pool grew for them (`docs/decisions/counter.md`, "The front room's
+  ordinary customers"). The winter after Martinmas stays one pass, since the ending is fixed, and carries two
+  vignettes at fixed days in the fragments' data (`vignettes`): the cattle off the washes and the pigs salted on day
+  293, inside the shortest winter skip, and the first skaters on day 316. Each is said beside the feasts only when its
+  day is among the days passed, and when one is said the chalk's fragment is not. With three facts or more the count
+  takes the first and the rest are listed in the second sentence: "Seventeen days go by. The cattle come up off the
+  washes as the pigs go into the salting tubs."
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
   nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless
@@ -109,7 +121,9 @@ aims_one for nine_nights and sent_home ran 0.32-0.39 h under the others, all of 
 and call-backs, with customers identical). The simulator prices every command by its kind, and each price is set from real play, from the time each command
 was committed, never guessed once play has measured it (owner, on #308).
 
-- **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate.
+- **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate. A break
+  day is not padding: its customers are commissions, the game's core play.
+- **Rejected:** winter vignettes placed at fractions of the skip. A shown day must come true, so each has a fixed day.
 
 ## A quiet day is one whose own scene wants the morning to itself
 

@@ -40,6 +40,7 @@ SQUEEZE_UNRULED = "squeeze_unruled"
 INTRO_LATE = "intro_late"
 INTRO_GREYED = "intro_greyed"
 MARK_DENSITY = "mark_density"
+PASS_OVER_WEEK = "pass_over_week"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""

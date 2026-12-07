@@ -57,8 +57,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
   inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
   entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
-  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
-  a counter remedy with a recipe; no case of Maud's lists it, so her dropsy stays an angelica draught.
+  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy of the ankles family in harvest (Amos's `ankles_swollen_harvest`, and Ivy's
+  `ankles_standing_harvest`, where it is a wrong answer; design ruling on #768), not a counter remedy with a recipe; no case
+  of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
   up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
@@ -143,6 +144,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   A copy replaces any reused line that says what its season cannot hold (Hob's heifers, the cold, water, damp). Ivy's green
   sleep visit waits on `ivy_forget`: it comes only while her forgetting is undone, and so only after day 125, where the forgetting is
   placed (`after_day`), so the grief does not outlive the months and the last night she asked to lose.
+  **The break days' readings** (design ruling on #768). The break days that keep any pass to a week
+  (`docs/decisions/days.md`, "Every played day is worth playing") added 17 mornings of three customers, so the green and
+  harvest bags gained readings of their own, each with no earlier size: in green one in every family (Wilf's horsefly
+  bite, his nights after eels and his cracked tooth, Ivy's custard kept too long and her cough from the Bells' rugs,
+  Amos's back after the scythe), in harvest one in each of the four families drawn least (Ivy's ankles from the copper,
+  Wilf's fen ague and his cough from nights at the traps, Amos's wasp sting). Each copies its family's table with a
+  truth that season had not shipped; Ivy's ankles table names its features for her. Each is its family's only visit,
+  so it has no return lines. Who got each was measured: a pair goes to a regular whose bag would run out first, never
+  to Hob, whose own beats keep him from the last customer day of both seasons. Over the `--reach` runs one slot still
+  comes short on day 176 and on day 276 in some runs, accepted by the ruling; a short slot on any other day is a
+  regression to bring to the design session.
 - **A visit's news is an ordered list of candidates** (#634). A diagnosis visit's `news` is a list of `{line, when?}` said
   after its `request`: the first whose `when` holds is said, so the last has none and the loader refuses a list whose
   last entry has one. It reads the same conditions as any content `when` (`hold`, `beat`, `trust` and the rest), is
