@@ -136,6 +136,12 @@ class Reply:
     terms: tuple["Term", ...] = ()
     """What the shopkeeper may ask in return for the night work this reply promises, offered as it is promised
     (`counter/terms.py`); empty: no terms. Checked content gives a non-empty one exactly one `"nothing"` term."""
+    concludes: bool = False
+    """An ask pick with this reply concludes the visit as it is chosen, owing no work and performing no form."""
+    goes: bool = False
+    """`line` shows the visitor go, so no exit follows it. Only beside `concludes`."""
+    promises: str | None = None
+    """The ending's scene step (`SCENE_STEPS`) a concluding pick promises, paid only if that ending comes; None: nothing."""
 
     @property
     def at_night(self) -> bool:

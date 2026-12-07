@@ -1736,6 +1736,8 @@ export interface components {
             /** Name */
             name: string;
             daylight: components["schemas"]["DaylightView"] | null;
+            /** Blanks */
+            blanks: number | null;
         };
         /** PlaceBody */
         PlaceBody: {

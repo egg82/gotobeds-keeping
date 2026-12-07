@@ -5681,13 +5681,25 @@
                 "type": "null"
               }
             ]
+          },
+          "blanks": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blanks"
           }
         },
         "type": "object",
         "required": [
           "pick",
           "name",
-          "daylight"
+          "daylight",
+          "blanks"
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."

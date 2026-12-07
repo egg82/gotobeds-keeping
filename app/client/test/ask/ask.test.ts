@@ -3,7 +3,8 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { choiceSpecs, lookOffer } from '../../src/counter/talk/choices';
+import { choiceSpecs, lookOffer, promiseCard } from '../../src/counter/talk/choices';
+import { asDoc, asFake, FakeDocument } from '../dom';
 import { counterJob } from '../../src/bottle/counter';
 import { counterJob as knotJob } from '../../src/threading/counter';
 import askState from './fixtures/keep_gran_ask.json';
@@ -60,4 +61,18 @@ for (const r of [herAsking, yours]) {
     'wilf_sprain', { kind: 'daylight', visit: 'wilf_knot' }, ['Takes 1 hour']]);
   assert.equal(counterJob(errand, counter.stock), null, 'a knot is not a bottle');
   assert.equal(knotJob(visit), null, 'a pick that owes night work makes no knot job');
+}
+
+// Lettice's two cups: an ask whose two picks each conclude it as chosen, so nothing is owed and nothing is turned down.
+// The two picks are the only choices, and saying you will drink shows its cost in memories, every jar label, paid at the
+// ending; a pick with no `blanks` draws no such card.
+{
+  const cups = { ...visit, beat: 'lettice_offers_cups', declinable: false, serve_hours: 0,
+    picks: [{ pick: 'cups_kept', name: "Say you'll drink from the second cup", daylight: null, blanks: 5 },
+      { pick: 'cups_returned', name: 'Give her the cups back', daylight: null, blanks: null }] };
+  assert.deepEqual(choiceSpecs(cups).map((s) => [s.label, s.command.kind, s.quiet]), [
+    ["Say you'll drink from the second cup", 'choose', undefined], ['Give her the cups back', 'choose', undefined]]);
+  const card = asFake(promiseCard(asDoc(new FakeDocument()), cups)!);
+  assert.equal(card.text, 'The drink−5 memoriesPaid at the ending');
+  assert.equal(promiseCard(asDoc(new FakeDocument()), visit), null, 'Bryony\'s picks promise no drink');
 }

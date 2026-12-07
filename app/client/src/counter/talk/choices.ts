@@ -11,7 +11,7 @@ import { sprite } from '../art';
 import { el } from '../dom';
 import { costFigures, refusedName, takesFigure, type SlotFacts } from '../facts';
 import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
-import { costEls, figureEl } from '../figure';
+import { amount, costEls, figure, figureEl, plural } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
 
@@ -136,7 +136,19 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   if (look !== null) box.append(visit.serve_refused !== null ? stoodDownLook(doc, look, visit) : offerButton(doc, look, 'obj choice primary'));
   box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   if (visit.terms != null) box.append(termsCard(doc, visit.terms));
+  const promise = promiseCard(doc, visit);
+  if (promise !== null) box.append(promise);
   return box;
+}
+
+/** A pick that promises the drink from Lettice's second cup (its `blanks`): the memories it costs, every jar label, and
+ * that they are paid at the ending, not now. Drawn under the picks, as the terms card is. */
+export function promiseCard(doc: Document, visit: CounterView): HTMLElement | null {
+  const n = (visit.picks ?? []).find((p) => p.blanks !== null)?.blanks;
+  if (n === undefined || n === null) return null;
+  const cost = figure(amount(n, 'memories', '−'), `Costs ${plural(n, 'memory', 'memories')}, every jar label`);
+  return el(doc, 'div', 'trade-card terms-card promise-card', pair(doc, 'The drink', figureEl(doc, cost)),
+    el(doc, 'b', 'cost', 'Paid at the ending'));
 }
 
 export function pair(doc: Document, key: string, ...value: Node[]): HTMLElement {

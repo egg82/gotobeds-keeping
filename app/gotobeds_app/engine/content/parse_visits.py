@@ -25,7 +25,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "asker", "lets_go", "pays",
-                 "credits", "terms", "stays_until", "trust", "daylight", "lapses"))
+                 "credits", "terms", "stays_until", "trust", "daylight", "lapses", "concludes", "goes", "promises"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = texts(r["promised"], at(w, "promised"), 1) if "promised" in r else ()
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -45,12 +45,20 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         meets = choice(r["meets"], at(w, "meets"), MEETS)
         if "trust" in r and meets != "real_problem":
             raise Fault(at(w, "trust"), "unknown_field")
+        concludes = flag(r["concludes"], at(w, "concludes")) if "concludes" in r else False
+        if concludes and any(x is not None for x in (hands_over, daylight, lapses, *night)):
+            raise Fault(w, "conflicting_fields")
+        if ("goes" in r or "promises" in r) and not concludes:
+            raise Fault(w, "unknown_field")
+        goes = flag(r["goes"], at(w, "goes")) if "goes" in r else False
+        promises = choice(r["promises"], at(w, "promises"), SCENE_STEPS) if "promises" in r else None
         out[text(key, w)] = Reply(meets, text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, asker=asker, lets_go=lets_go,
                                   calls=calls, forgets=forgets, lapses=lapses, daylight=daylight, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
-                                  terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else ())
+                                  terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes, goes=goes,
+                                  promises=promises)
     return out
 
 
@@ -93,7 +101,7 @@ def _picks(data: Any, where: str) -> tuple[Pick, ...]:
         w = f"{where}[{i}]"
         p = obj(value, w, ("outcome", "name", "lines"))
         out.append(Pick(text(p["outcome"], at(w, "outcome")), text(p["name"], at(w, "name")),
-                        texts(p["lines"], at(w, "lines"), 1)))
+                        texts(p["lines"], at(w, "lines"))))
     if len({p.outcome for p in out}) < len(out):
         raise Fault(where, "bad_value")
     return tuple(out)
@@ -159,18 +167,23 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
+    on_outcome = _replies(o["on_outcome"], at(where, "on_outcome")) if "on_outcome" in o else {}
+    picks = _picks(o["picks"], at(where, "picks")) if "picks" in o else ()
+    for i, p in enumerate(picks):
+        if not p.lines and not (p.outcome in on_outcome and on_outcome[p.outcome].concludes):
+            raise Fault(at(f"{at(where, 'picks')}[{i}]", "lines"), "bad_value")
     return Visit(
         id=text(o["id"], at(where, "id")), villager=text(o["villager"], at(where, "villager")), kind=kind, opening=opening,
         case=text(o["case"], at(where, "case")) if "case" in o else None,
         request=texts(o["request"], at(where, "request"), 1) if "request" in o else (),
-        on_outcome=_replies(o["on_outcome"], at(where, "on_outcome")) if "on_outcome" in o else {},
+        on_outcome=on_outcome,
         guided=flag(o["guided"], at(where, "guided")) if "guided" in o else False,
         due_in_days=count(o["due_in_days"], at(where, "due_in_days")) if "due_in_days" in o else None,
         offers=texts(o["offers"], at(where, "offers"), 1) if "offers" in o else (),
         wants=texts(o["wants"], at(where, "wants"), 1) if "wants" in o else (),
         source=source(o, where),
         hangs=texts(o["hangs"], at(where, "hangs"), 1) if "hangs" in o else (),
-        picks=_picks(o["picks"], at(where, "picks")) if "picks" in o else (),
+        picks=picks,
         when=_when(o, where),
         unannounced=flag(o["unannounced"], at(where, "unannounced")) if "unannounced" in o else False,
         second_chance_of=text(o["second_chance_of"], at(where, "second_chance_of")) if "second_chance_of" in o else None,
