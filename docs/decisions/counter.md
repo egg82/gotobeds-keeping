@@ -421,7 +421,9 @@ could still be turned down, so it always comes once it has been. A line in it re
 loader refuses an offer with a played day after its due day and no such echo. An offer with no played day after it
 leaves its decline to the endings, as terms do when no visit follows. Wherever a `when` names the not-done branch of an
 offer (`"none"`, or `"left"` on an ask), it names `"declined"` beside it: turning Lettice's dream down sends her back
-with the coat she never confessed about.
+with the coat she never confessed about. An echo of a lapse is the exception: it names `"left"` and `"none"` only, so
+a turn-down brings its own echo and not that one as well (`docs/decisions/principles.md`, "Every choice leaves a mark
+the player can see or hear").
 
 - **Rejected:** a trust cost for declining. The design doc asks for an echo, and a decline that hurt trust would push
   the player to take every job, which is the opposite of "the real decision is which to accept".
