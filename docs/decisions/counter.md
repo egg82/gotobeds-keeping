@@ -58,8 +58,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
   inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
   entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
-  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy in a case of Amos's own (`ankles_swollen_harvest`, harvest), not
-  a counter remedy with a recipe; no case of Maud's lists it, so her dropsy stays an angelica draught.
+  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy of the ankles family in harvest (Amos's `ankles_swollen_harvest`, and Ivy's
+  `ankles_standing_harvest`, where it is a wrong answer; design ruling on #768), not a counter remedy with a recipe; no case
+  of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
   up by her before she went, not made up there and then (design ruling on #580), so every serve of a customer takes `SERVE_HOURS` (1 h, flat) of the slot through the same hours path as a wait or a trade, and
   takes nothing from stock (design ruling on #428). The case shows it before the commit as a figure, "Takes 1 h", from
@@ -144,6 +145,17 @@ played morning brings ordinary customers after its story beats, each with a smal
   A copy replaces any reused line that says what its season cannot hold (Hob's heifers, the cold, water, damp). Ivy's green
   sleep visit waits on `ivy_forget`: it comes only while her forgetting is undone, and so only after day 125, where the forgetting is
   placed (`after_day`), so the grief does not outlive the months and the last night she asked to lose.
+  **The break days' readings** (design ruling on #768). The break days that keep any pass to a week
+  (`docs/decisions/days.md`, "Every played day is worth playing") added 17 mornings of three customers, so the green and
+  harvest bags gained readings of their own, each with no earlier size: in green one in every family (Wilf's horsefly
+  bite, his nights after eels and his cracked tooth, Ivy's custard kept too long and her cough from the Bells' rugs,
+  Amos's back after the scythe), in harvest one in each of the four families drawn least (Ivy's ankles from the copper,
+  Wilf's fen ague and his cough from nights at the traps, Amos's wasp sting). Each copies its family's table with a
+  truth that season had not shipped; Ivy's ankles table names its features for her. Each is its family's only visit,
+  so it has no return lines. Who got each was measured: a pair goes to a regular whose bag would run out first, never
+  to Hob, whose own beats keep him from the last customer day of both seasons. Over the `--reach` runs one slot still
+  comes short on day 176 and on day 276 in some runs, accepted by the ruling; a short slot on any other day is a
+  regression to bring to the design session.
 - **A visit's news is an ordered list of candidates** (#634). A diagnosis visit's `news` is a list of `{line, when?}` said
   after its `request`: the first whose `when` holds is said, so the last has none and the loader refuses a list whose
   last entry has one. It reads the same conditions as any content `when` (`hold`, `beat`, `trust` and the rest), is
@@ -518,6 +530,44 @@ customer's) stays a line the visitor says, pointed at by a span.
   would be a second place for one action.
 - **Rejected:** the page choosing which ring a feature means from its words. The field is authored where the case is.
 
+## A row can be answered from the book
+
+Reading a counter case is the same shape all year, and by green the regulars' cases are almost all returns (playtest
+4: "quick, pleasant logic snacks at first and like chores by April"). Green adds one new kind of row: one whose evidence
+is what the shopkeeper wrote the last time this trouble came in (design ruling on #770). A feature naming a case family
+carries a `family` field beside `ring` (`content/data/cases.json`), the line that family's visits open on, and the case
+view (`GET /api/saves/{save_id}/cases/{case_id}`) sends that family's grimoire record written last on the save with
+it, as the villager's page shows it: what was asked, the day, and what it came to.
+
+Such a row is evidence only, a pointer and not a column (design ruling on #787): it has no marks and no cells. No
+condition's `has` and no truth names it (the case format refuses either, `unknown_id`), marking it is refused
+(`not_markable`), and the solver and the grid gate read the case from the markable rows alone
+(`app/gotobeds_app/minigames/diagnosis/`, `Case.marked`; `app/gotobeds_app/content/customers/grids.py`). The page
+draws it as a panel under the grid, its name and then the record; while nothing of the family is written yet it says
+so. The player uses the record to mark the real rows. That record can read "Not seen to", can name only what the
+player named last time, or can be missing (a customer let go by ending the slot writes none), so a case must be
+readable without it, which having no truth guarantees.
+Cases are shared between villagers, so a case carrying the row is asked only by the family it names
+(`wrong_family`, and `unknown_id` for a line no request opens on: `app/gotobeds_app/content/customers/family_rows.py`):
+the record under it is always the asker's own.
+
+Amos teaches it: he keeps his aches in a ledger, with the dates (`docs/story/village/amos.md`). His three green aches
+(the knee, the shoulders, the wrist) each have a case of his own, `amos_ache_<ache>_green`, whose third row, "They've
+brought it to you before", names his family in place of the shared tables' "They've had it before", and his third line
+says his ledger has the dates and that he won't guess whether he brought it before: the shopkeeper's book will say.
+Only Amos's cases carry it, so the first time a
+player meets the row it is always his. Harvest keeps the shared tables, where "They've had it before" tells stiffness
+from lumbago and so cannot become a record row.
+
+- **Rejected:** a placed teaching visit. Its family would be new, so it would have no record to show; his three green
+  aches each have a thaw visit before them (all 170 runs measured on #770's fit pass).
+- **Rejected:** a markable row whose cells are all Either (the first build). It narrows nothing, and teaches that marks
+  can be noise.
+- **Rejected:** a row whose cells depend on the patron's history. The cells are the grimoire's general knowledge, the
+  same on every villager's table; history is shown, never encoded in `has`.
+- **Rejected:** the row on every regular's green aches. Each would need a case of its own per villager; the playtest
+  that re-measures the chore feeling decides whether it spreads.
+
 ## A choice shows what each way costs
 
 Letting a ring give way and releasing it are two ways to the same end, and only the second spends anything: a night, the
@@ -556,3 +606,31 @@ standing pair, so it stays true when marks set against what was said leave the w
   the check could no longer catch it.
 - **Rejected:** sending the two true conditions so the page can match them. That names the answer on the table.
 - **Rejected:** a line saying the two standing are both true. Over a wrong pair it is false.
+
+## A person-reading offers two humane responses
+
+In a person-reading (a patron's diagnosis visit, whose answer is about the asker) the grid still narrows to one
+condition, and that condition takes two responses that differ in values, not in correctness: telling or sparing,
+going with someone or leaving them their privacy, drawing a thing out or naming it. In the owner's words: "I like the
+idea of splitting it." The condition's `treats` lists both remedies and its `ends` names both. Both replies are
+`real_problem` with the same `trust`, so neither costs trust and neither reads as wrong, and neither opens a second
+chance (`engine/passing/stood.py`, `missed`). Each has its own outcome and its own mark in play
+(`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear").
+
+The second response never strands what reads the first: every name on Ebba's list, every way's piece and every later
+visit that the first response leads to reads the second as well, and where a line would be untrue for the second it
+has a sibling keyed on it (`app/tests/content/readings/test_two_responses.py`). A second response that releases needs
+its own releasing case on the ring, with the first's `frees` and an outcome of its own (`maud_years_warned`, outcome
+`maud_grey_warned`), because the result a done release records is its case's outcome, not the reply's
+(`engine/back_room/release.py`); the two are alternatives to the content check (`content/unthread_checks.py`,
+`alternatives`). The steered simulator serves a reading's first response when it wants the most trust, so a second
+response never moves a route (`sim/branches/trust.py`, `_best`).
+
+Not every reading has one. Day 1's guided First keeps its single response, since its only lesson is that the ask isn't
+the need. Kit's supper, the stranger at the Bells, Maud's nights and her one day, her dropsy and Josiah's fog cough
+keep one each: in each, any other answer withholds the need, repeats the first in other words, or is worse medicine.
+
+- **Rejected:** asking Kit yourself on the step at his growing visit. It takes the one question Wat has to ask his own
+  son away from him, so a player would read it as the wrong answer.
+- **Rejected:** sharing the plain releasing between the two Maud's-years replies. After the night no `when` could tell
+  them apart, so the warned reply could have no mark of its own.

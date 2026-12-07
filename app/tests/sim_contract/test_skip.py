@@ -80,7 +80,8 @@ def test_an_engine_that_skips_with_work_open_fails_a_run(monkeypatch: pytest.Mon
     monkeypatch.setattr("gotobeds_app.engine.end_slot.chapter_skip", careless)
     found = [f for seed in range(1, 8) for f in play(library(), seed, "random", LATER + 1).failures]
     kinds = {f.violation.invariant for f in found}
-    assert found and "chapter_skip" in kinds and kinds <= {"chapter_skip", "not_collected"}  # a skip past a remedy set aside leaves it uncollected too
+    # a skip past a remedy set aside leaves it uncollected too, and one from day 1 to day 10 passes eight days
+    assert found and "chapter_skip" in kinds and kinds <= {"chapter_skip", "not_collected", "pass_over_week"}
 
 
 def test_an_engine_that_offers_an_empty_slot_fails_a_run(monkeypatch: pytest.MonkeyPatch) -> None:

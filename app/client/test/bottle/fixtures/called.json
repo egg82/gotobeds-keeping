@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 117,
-  "commands": 228,
+  "save_id": 1,
+  "commands": 255,
   "day": 150,
   "month": 7,
   "day_of_month": 1,
@@ -447,7 +447,7 @@
     },
     "stage": null,
     "lines": [],
-    "news": true
+    "news": false
    },
    "next_visit": {
     "on": {
@@ -524,7 +524,7 @@
   "closing": null,
   "offered_wait": null,
   "end_lands": {
-   "slot": "afternoon",
+   "slot": "morning",
    "day": {
     "day": 158,
     "month": 7,
@@ -702,7 +702,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 228,
+  "after": 255,
   "said": [
    {
     "line": {

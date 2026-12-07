@@ -17,6 +17,7 @@
       "idle": "days_passed_cobb_idle", "idle_every": "days_passed_cobb_idle_every"}}
   ],
   "rings": {"one": "days_passed_ring_holds", "many": "days_passed_rings_hold"},
+  "vignettes": [{"day": 293, "line": "days_passed_winter_pigs"}, {"day": 316, "line": "days_passed_winter_skaters"}],
   "and": ", and ",
   "then": ", ",
   "numbers": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",

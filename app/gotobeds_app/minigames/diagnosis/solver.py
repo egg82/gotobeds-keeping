@@ -18,7 +18,7 @@ true conditions, so the reading narrows it to a choice between two right answers
    condition. Failures: `no_winner`, `too_many_winners`.
 3. No shortcut, two measures:
    - Reading is needed. `min_reading` is the fewest of the customer's true marks (a subset of `case.truth`) whose
-     survivors equal those of the full truth. It must be at least `ceil(MIN_READING_SHARE * number of features)`, so a
+     survivors equal those of the full truth. It must be at least `ceil(MIN_READING_SHARE * number of markable features)`, so a
      bigger table cannot be cracked from one lucky mark. Failure: `shortcut_reading`.
    - Guessing does not pay. `blind_share` is winners divided by coherent answers (every (condition, remedy) the
      grimoire accepts, which is what a player guessing past the table can commit without a fizzle). It must be at
@@ -26,6 +26,9 @@ true conditions, so the reading narrows it to a choice between two right answers
 4. The winners differ in something the player cares about: the story consequence. With two or more winners, the
    `outcome` ids of their remedies must all differ; every winner whose outcome id another winner shares is listed in
    `Verdict.same_outcome` (in winner order) and the failure is `same_outcome`. A lone winner passes.
+
+Only markable features count (`Case.marked`): an evidence-only row has no truth, so it is never part of a reading and
+never the evidence a case needs.
 """
 
 from collections import Counter
@@ -89,7 +92,7 @@ def coherent_count(case: Case) -> int:
 def min_reading(case: Case) -> int:
     """The fewest true marks that leave the same conditions standing as all of them (0 when no mark is needed)."""
     target = survivors(case, case.truth)
-    ids = [f.id for f in case.features]
+    ids = case.marked
     for k in range(len(ids) + 1):
         for pick in combinations(ids, k):
             if survivors(case, {f: case.truth[f] for f in pick}) == target:
@@ -107,7 +110,7 @@ def check_case(case: Case) -> Verdict:
     """Run the four checks (module docstring) on `case`."""
     standing = survivors(case, case.truth)
     won = winners(case)
-    needed = ceil(MIN_READING_SHARE * len(case.features))
+    needed = ceil(MIN_READING_SHARE * len(case.marked))
     read = min_reading(case)
     coherent = coherent_count(case)
     share = len(won) / coherent if coherent else 0.0

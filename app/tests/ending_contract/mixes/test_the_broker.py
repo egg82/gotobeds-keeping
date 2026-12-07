@@ -70,9 +70,9 @@ def _maud(results: dict[str, str]) -> str:
     """Maud's fate from her last three visits, worked out apart from the scenes' `when`s, as Something new reads it."""
     if results["abner_maud_changing"] == "maud_changing":
         return "changing"
-    if results["abner_maud_water"] == "abner_let_go":
+    if results["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "water"
-    return "grey" if standing_in(results, "abner_maud_years") == "maud_grey_hair" else "same"
+    return "grey" if standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned") else "same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
