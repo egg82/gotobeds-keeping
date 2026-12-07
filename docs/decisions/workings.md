@@ -54,7 +54,9 @@ costs years), "second" from 7, "third" from 12 and "plain" from 18 (each the run
 40% of the way to the walk); below 3 there is no band, and nothing plays. Measured over 40 seeds of each player, the diligent and obliging players reach first grey
 by day 22 and plain by day 89 at the latest; the random player, who barely pays, reaches them in 37 and 2 of 40 runs.
 A `when` on `years` (`{"years": "spent", "is": [...]}`) reads the band, and reads "none" once a line keyed on it has
-come today.
+come today. One on the years left (`{"years": "left", "is": ["edge"]}`, or `"room"`) reads whether the next working's
+price would say the walk or how many more fit (`app/gotobeds_app/engine/standing/costs.py`, `at_edge`, the same reading as that figure); the
+ending's close reads it for the years a player kept back ("The ending acknowledges what the player did, then ends").
 
 Each such line plays once a save, and at most one comes on a played day, whichever way it comes: a news candidate
 (Hob's and Amos's, declared once on the villager and read before the news of every ordinary visit of theirs) or a

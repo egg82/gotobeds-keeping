@@ -3,6 +3,7 @@ from dataclasses import replace
 from functools import cache
 
 from gotobeds_app.content.forgettings.cases import HearthForgetting
+from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import Decline, EndSlot, Name, Next, Reached, Slot, State, World, apply, counter, new_game
 from gotobeds_app.services import shipped
 
@@ -70,7 +71,8 @@ def beats(state: State, limit: int = 20) -> list[str]:
     """The beats that come to the counter from `state`, in order, until none is there."""
     w, out = shipped_world(), list[str]()
     while (beat := counter(state, w)) is not None and len(out) < limit:
-        out.append(beat)
+        if beat not in close_scenes(w.content):
+            out.append(beat)
         state = apply(state, Next(), w)
     return out
 
@@ -105,9 +107,9 @@ def cobb_unmet(state: State) -> State:
 def seen(state: State, until: int) -> tuple[list[tuple[int, Slot, str]], State]:
     """Every beat seen from `state` to the end of day `until`, with its day and slot, and the state reached."""
     w, out = shipped_world(), list[tuple[int, Slot, str]]()
-    while state.day <= until:
+    while state.day <= until and not over(state, w):
         beat = counter(state, w)
-        if beat is not None:
+        if beat is not None and beat not in close_scenes(w.content):
             out.append((state.day, state.slot, beat))
         state = apply(state, EndSlot() if beat is None else Next(), w)
     return out, state

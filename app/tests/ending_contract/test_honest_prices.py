@@ -7,6 +7,7 @@ from dataclasses import replace
 
 import pytest
 
+from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.counter.order import slot_beats
 from gotobeds_app.sim.story.endings import changed_after, check_ending
@@ -30,9 +31,9 @@ def _in(colouring: str = "light", door: str = "abner", results: tuple[tuple[str,
 def _seen(state: State, until: int = CHRISTMAS) -> list[tuple[int, Slot, str]]:
     """Every beat seen from `state` to the end of day `until`, with its day and slot."""
     w, seen = shipped_world(), list[tuple[int, Slot, str]]()
-    while state.day <= until:
+    while state.day <= until and not over(state, w):
         beat = counter(state, w)
-        if beat is not None:
+        if beat is not None and beat not in close_scenes(w.content):
             seen.append((state.day, state.slot, beat))
         state = apply(state, EndSlot() if beat is None else Next(), w)
     return seen
@@ -55,7 +56,7 @@ def test_ebba_comes_back_to_the_step_at_dusk_on_the_ending_day_and_the_skip_pass
                                                   ("years", "honest_years")])
 def test_christmas_dusk_is_coloured_by_what_was_spent_and_ends_on_the_step(colouring: str, scene: str):
     assert _christmas(_in(colouring)) == ["honest_dusk", "honest_parishes", "cobb_back_door", scene, KEPT,
-                                          "honest_door_abner", "honest_step"]
+                                          "honest_door_abner", "honest_step", "honest_close"]
 
 
 def test_the_light_version_is_warm_whatever_became_of_kit():
@@ -102,7 +103,7 @@ def test_what_you_asked_of_wat_is_how_the_two_of_you_price_the_work(term: str, s
 
 @pytest.mark.parametrize("door", ["bryony", "abner", "lettice"])
 def test_the_second_patron_comes_by_before_the_last_scene(door: str):
-    assert _christmas(_in("sleep", door))[-2:] == [f"honest_door_{door}", "honest_step"]
+    assert _christmas(_in("sleep", door))[-3:] == [f"honest_door_{door}", "honest_step", "honest_close"]
 
 
 def test_another_ending_shows_none_of_it():

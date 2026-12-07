@@ -93,7 +93,9 @@ so her way reads closed at once. Otherwise the choice would change nothing: her 
 her go unanswered is a missed visit, so it has a second chance as Wat's teaching does: she asks once more on day 150,
 while she is still close (`lettice_cups_again`), and a second silence is final (design ruling on #757, r2, which keeps
 the floor's two routes). A Lettice who was not close on day 120 cannot be close by day 150, since nothing of hers moves
-her trust between them (the next is her bundle on day 246), so that asking waits on the unanswered offer alone. A page shows once its patron is met or a piece is written; pieces not yet written
+her trust between them (the next is her bundle on day 246), so that asking waits on the unanswered offer alone. Abner's offer to carry your work out is an ask too, whose one pick gives him a jar of chest linctus to
+carry (`abner_carried`, which the endings read); letting him go finishes his way just the same, since the offer is the
+piece. A page shows once its patron is met or a piece is written; pieces not yet written
 show as blank lines whose words the page never receives. Progress is the pieces written, derived from the save.
 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the

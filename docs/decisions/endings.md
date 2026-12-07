@@ -284,7 +284,7 @@ at the patron's next visit, so only a patron's last job, with no visit of theirs
 that is Abner's day-276 releasing alone, which The broker reads. A test fails when a mix leaves such a job's terms
 unread (`app/tests/ending_contract/mixes/test_mix_terms.py`).
 
-Not built yet: what follows the last scene.
+What follows the last scene is the close and the end card: "The ending acknowledges what the player did, then ends".
 
 **An ending's fiction is a field, so a beat can belong to every ending that shares it.** What is true in an ending's
 world and more than one ending could share is listed on the ending's content as `fiction`, from a closed list in code
@@ -300,9 +300,59 @@ back door (ruling on #179).
 - **Rejected:** a field on the ending for each thing it reacts to (terms, Kit, Nan, declines). Each is already a
   condition a `when` can name. A fiction is different: it is something the ending decides, not something it reads.
 
+## The ending acknowledges what the player did, then ends
+
+Cold playtest 4 found the finale touched none of the player's choices, and play then ran on into empty days with no end
+card (owner, #758). So every ending closes the same way: its own scenes, then the close, then its closing image, then
+its end card, and play stops.
+
+**The close** is the endings content's `close`, played before the first of the ending's `closing` scenes in that slot
+(`app/gotobeds_app/engine/endings/close.py`, `with_close`). It is ending scenes keyed by `when`, as `spread_bryony_wed`
+reads `tom_cough`, so it adds no system; it is listed on the endings rather than placed on played days only because one
+scene can be placed once and the close belongs in every ending's last slot. Each group plays the first of its scenes
+whose `when` holds (the "first that applies" of a visit's news), unless the ending is in its `skip`:
+
+- the finale, one beat for each major thing the player did: the years spent (keyed on a band, and silent when years
+  colour the ending, whose colouring already shows them), the years kept back at the edge (`{"years": "left", "is":
+  ["edge"]}`, the same function as the workings-to-spare figure on a working's price, `standing/costs.py`, `at_edge`),
+  Lettice's cups, Abner's offer to carry something out (`abner_carried`, a pick at his offer), and the empty fifth line on
+  Ebba's list;
+- the epilogue pool: one line per other choice, at most `most` of them (four; never more than five, which the parser
+  holds), the first groups that hold in data order, so every replay plays the same ones. The order is the design
+  session's: a person kept or called back first, then what was refused to someone's face, then releases, then counter
+  fixes, then the browband every calling run has. A group skips the endings whose own scenes already say it (Kit in
+  Honest prices, The broker, Spread thin, Boots that fit and Everyone else; Maud in Something new, The broker, Spread thin
+  and Everyone else; Lettice's forgetting in Sent home, Led home and Spread thin; Bryony's wedding in Spread thin and
+  Everyone else). The almswoman's release plays in Spread thin too: Wat's lines there about Mother Sedge's rings say who
+  renews them, never that she was released, so nothing would be said twice.
+
+Who is in the last scene picks a variant, through fictions on the ending rows: `ebba_home` (Ebba back and knowing you:
+Nine nights, Honest prices, Something new, The broker), `ebba_stranger` (back, and a stranger to you: Sent home, Led
+home), `ebba_away` (not back: The shop, Spread thin, Boots that fit, Everyone else) and `you_stayed` (every ending but
+the marsh, whose variants key on its own `ending`). Lettice speaks her cups line only when she is not already the patron
+at the door; otherwise the narration says it.
+
+**The closing** is each ending's last image, kept where it had one (The shop's label, Sent home's kettle, Led home's
+jars, Everyone else's carter on the Friday, the marsh's list) and written where it had none. Ebba speaks one line, in
+her hand, at the close of each ending she is present in, and nowhere else (owner, #758): the line's `hand: "ebba"`
+draws it in her notes' slanted violet face with no portrait, never keyed on who speaks. In The broker where she goes,
+the line is a note left on the counter.
+
+**The end card** follows the closing slot: the ending's `name` and its `end_card` line, the first that holds, a plain
+record in the past tense. Once that slot is done, or passed, play is over (`over`): the engine refuses every command
+`game_over` and the page shows the card, with Menu as the way out. Nothing new is stored: `State.ending` and the slot
+holding the ending's closing scenes say it. The simulator stops a run there, fails a run that plays past its closing
+with no card, and reads out how many epilogue lines each ending plays across the policies (`sim/story/close.py`).
+
+- **Rejected:** a stored "finished" flag. The ending fixed and where its closing is placed already decide it.
+- **Rejected:** the calendar's closures (`closes_in_ending`). They shut slots and say nothing about the end of play.
+- **Rejected:** a copy of each epilogue line per ending. The pool keys each line on one choice and lets the endings share
+  it.
+
 ## Once an ending is fixed, play is its own scenes
 
-The year after Martinmas exists only to reach the nine nights' dates (design ruling on #105 and #217, 2026-12-01). Once
+The year after Martinmas exists only to reach the nine nights' dates (design ruling on #105 and #217, 2026-12-01), and
+play stops at the ending's end card ("The ending acknowledges what the player did, then ends"). Once
 `State.ending` is set, `apply` accepts only `Next`, `EndSlot` and `WaitFor` (anything else is refused
 `ending_reached`), and every listing of work, making, sourcing, staying up or sitting offers nothing, so no preview
 offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The years cannot move, so the walk into
