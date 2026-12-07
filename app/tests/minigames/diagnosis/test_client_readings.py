@@ -24,6 +24,7 @@ def table_of(data: dict[str, Any]) -> dict[str, Any]:
         "conditions": [{k: c[k] for k in ("id", "name", "ends", "has")} for c in data["conditions"]],
         "remedies": [{"id": r["id"], "name": r["name"], "treats": [c for c, ids in treats.items() if r["id"] in ids]}
                      for r in data["remedies"]],
+        "dilemma": data.get("dilemma", False),
     }
 
 

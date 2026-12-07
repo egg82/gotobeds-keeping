@@ -1,18 +1,19 @@
 """The solver, and the check every authored case runs through in CI (`check_case`).
 
-A case has ONE true condition: the one the customer's truth marks leave standing (`survivors(case, case.truth)`). Its
-*winning answers* are the (condition, remedy) pairs where the condition is that one and the grimoire says the remedy
-treats it. Those are exactly the plans `commit` reports as `cured`; `winners` lists them in the order `treats` gives
-remedies (a case that passes `check_case` has a single standing condition, so that is the whole order).
+A case has ONE true condition, or TWO when it is a `dilemma`: the ones the customer's truth marks leave standing
+(`survivors(case, case.truth)`). Its *winning answers* are the (condition, remedy) pairs where the condition is a true
+one and the grimoire says the remedy treats it. Those are exactly the plans `commit` reports as `cured`; `winners` lists
+them by standing condition in case order, then in the order `treats` gives remedies.
 
 `check_case` measures four things, each against a named constant (tuning numbers, set here and nowhere else), and
 returns every failure, not just the first, in the order listed. The reason is docs/decisions/teaching.md, "Minigames
 teach by trying, not by text": a case is a puzzle with one true condition and a few good remedies, which reading the
-table finds and guessing does not, and which are a real choice.
+table finds and guessing does not, and which are a real choice. A dilemma is the one exception the content marks: two
+true conditions, so the reading narrows it to a choice between two right answers.
 
-1. One true condition: the truth leaves exactly one condition standing. Failures: `no_condition` (none stands; a
-   case with no winner also fails `no_winner`) and `many_conditions` (more than one stands; `Verdict.standing` lists
-   them).
+1. The true conditions: the truth leaves exactly `Case.standing_wanted` conditions standing (one, or two for a
+   dilemma). Failures: `no_condition` (none stands; a case with no winner also fails `no_winner`), `many_conditions`
+   (more stand than that; `Verdict.standing` lists them) and `lone_condition` (a dilemma with only one standing).
 2. Few winning answers: `len(winners)` is at least 1 and at most `MAX_WINNERS`, the remedies that cure the one true
    condition. Failures: `no_winner`, `too_many_winners`.
 3. No shortcut, two measures:
@@ -41,6 +42,7 @@ MAX_BLIND_SHARE = 0.5
 
 NO_CONDITION = "no_condition"
 MANY_CONDITIONS = "many_conditions"
+LONE_CONDITION = "lone_condition"
 NO_WINNER = "no_winner"
 TOO_MANY_WINNERS = "too_many_winners"
 SHORTCUT_READING = "shortcut_reading"
@@ -112,7 +114,8 @@ def check_case(case: Case) -> Verdict:
     same = same_outcome_winners(case, won)
     failures = tuple(code for code, bad in (
         (NO_CONDITION, not standing),
-        (MANY_CONDITIONS, len(standing) > 1),
+        (MANY_CONDITIONS, len(standing) > case.standing_wanted),
+        (LONE_CONDITION, 0 < len(standing) < case.standing_wanted),
         (NO_WINNER, not won),
         (TOO_MANY_WINNERS, len(won) > MAX_WINNERS),
         (SHORTCUT_READING, read < needed),

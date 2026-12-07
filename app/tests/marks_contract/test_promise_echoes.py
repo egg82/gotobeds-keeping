@@ -10,7 +10,7 @@ ECHOES = ("echo_abner_dropsy_kept", "echo_abner_dropsy_lapsed", "echo_jory_kept"
           "echo_abner_whole_promised", "echo_abner_let_go", "echo_kit_easy_end", "echo_kit_linctus", "echo_kit_saltcote",
           "echo_boy_tea", "echo_boy_myrtle", "echo_boy_awake", "echo_tom_cough", "echo_tom_cough_late",
           "echo_lettice_remembers", "echo_abner_changing_no_early", "echo_abner_water_no_early",
-          "echo_abner_more_angelica", "echo_abner_tonic_again", "echo_abner_tea_again")
+          "echo_abner_more_angelica", "echo_abner_leave_ring", "echo_abner_tonic_again", "echo_abner_tea_again")
 
 
 def _slot(day: int, slot: str) -> tuple[str, ...]:

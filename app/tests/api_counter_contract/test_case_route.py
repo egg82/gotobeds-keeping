@@ -15,7 +15,7 @@ def table(make_client: Maker):
 
 def test_the_table_has_the_features_conditions_and_remedies_of_the_case(make_client: Maker):
     got = table(make_client)
-    assert set(got) == {"id", "features", "conditions", "remedies"} and got["id"] == CASE
+    assert set(got) == {"id", "features", "conditions", "remedies", "dilemma"} and got["id"] == CASE and got["dilemma"] is False
     assert got["features"] == [{"id": "gran_opinions", "name": "Gran still has opinions", "ring": None},
                                {"id": "bryony_yawning", "name": "Bryony is yawning", "ring": None}]
     assert [c["id"] for c in got["conditions"]] == ["gran_tired", "gran_low", "bryony_sleepless"]
@@ -47,7 +47,7 @@ def test_each_part_of_the_table_has_exactly_the_fields_the_grimoire_shows(make_c
 def test_the_table_carries_no_field_naming_what_is_true_of_the_customer(make_client: Maker):
     got = start(make_client).case(CASE).json()
     named = keys_anywhere(got) - {"gran_opinions", "bryony_yawning"}
-    assert named == {"id", "features", "conditions", "remedies", "name", "ring", "ends", "has", "treats"}
+    assert named == {"id", "features", "conditions", "remedies", "dilemma", "name", "ring", "ends", "has", "treats"}
     assert not named & TRUTH_WORDS
 
 
