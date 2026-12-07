@@ -1,0 +1,624 @@
+{
+  "source": "design",
+  "places": [
+    {
+      "id": "corner.chair",
+      "options": [
+        {
+          "prop": "chair_side",
+          "when": {
+            "beat": "new_walks_in",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Something new: Ebba walks in and sits, the chair turned back to the room."
+        },
+        {
+          "prop": "chair_back",
+          "when": {
+            "beat": "amos_street_knew_chair",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "You turn Ebba's chair to face the wall."
+        },
+        {
+          "prop": "chair_side"
+        }
+      ]
+    },
+    {
+      "id": "door.hook",
+      "options": [
+        {
+          "prop": null,
+          "when": {
+            "beat": "allright_apron",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Everyone else is all right: you wear the blue apron."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "led_stays",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Led home: in the morning she ties on an apron and helps you open the shop."
+        },
+        {
+          "prop": "apron_blue"
+        }
+      ]
+    },
+    {
+      "id": "corner.peg",
+      "options": [
+        {
+          "prop": "apron_wet",
+          "when": {
+            "beat": "nine_ebba_in",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Nine nights: Ebba hangs her wet apron beside the blue one."
+        },
+        {
+          "prop": "coat_ebba",
+          "when": {
+            "beat": "broker_stays",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The broker: she takes off her coat and hangs it on the peg. She stays."
+        },
+        {
+          "prop": "coat_ebba",
+          "when": {
+            "beat": "broker_light",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The broker: she hangs her coat on the peg as if she had never taken it down."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "honest_step",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Honest prices: you fetch your coat and step out over the sill yourself."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "marsh_dawn",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Into the marsh: you went out into the fog in your coat."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "marsh_dawn_returned",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Into the marsh: you went out into the fog in your coat."
+        },
+        {
+          "prop": "coat_yours",
+          "when": {
+            "beat": "walk_to_third_post",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Day 7: you hang your wet coat on the hook beside Ebba's blue apron."
+        },
+        {
+          "prop": null
+        }
+      ]
+    },
+    {
+      "id": "door.notice",
+      "options": [
+        {
+          "prop": "report_paper",
+          "when": {
+            "beat": "shop_last_morning",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The shop: Mr Cobb's report for the year is pinned inside the door."
+        },
+        {
+          "prop": "notice_board",
+          "when": {
+            "beat": "cobb_notice",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Cobb's notice goes up on the door."
+        },
+        {
+          "prop": null
+        }
+      ]
+    },
+    {
+      "id": "window.sill",
+      "options": [
+        {
+          "prop": "lantern",
+          "when": [
+            {
+              "beat": "nine_dusk",
+              "is": [
+                "seen"
+              ]
+            },
+            {
+              "beat": "nine_ebba_in",
+              "is": [
+                "unmet"
+              ]
+            }
+          ],
+          "reason": "Nine nights: the lamp in the window until she comes in."
+        },
+        {
+          "prop": "lantern",
+          "when": [
+            {
+              "beat": "led_dusk",
+              "is": [
+                "seen"
+              ]
+            },
+            {
+              "beat": "led_back",
+              "is": [
+                "unmet"
+              ]
+            }
+          ],
+          "reason": "Led home: you fill the lamp and set it in the window anyway."
+        },
+        {
+          "prop": "sill_thaw",
+          "when": {
+            "season": "today",
+            "is": [
+              "thaw"
+            ]
+          }
+        },
+        {
+          "prop": "sill_green",
+          "when": {
+            "season": "today",
+            "is": [
+              "green"
+            ]
+          }
+        },
+        {
+          "prop": "sill_harvest",
+          "when": {
+            "season": "today",
+            "is": [
+              "harvest"
+            ]
+          }
+        },
+        {
+          "prop": null,
+          "reason": "Winter sets none: its only piece was a snowman's head, and a face at the window is the horror's to withhold."
+        }
+      ]
+    },
+    {
+      "id": "wall.shelf",
+      "options": [
+        {
+          "prop": "wallshelf_b",
+          "when": {
+            "beat": "cobb_notice",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Cobb's notice: the shelf where Ebba's recipe book stood is empty."
+        },
+        {
+          "prop": "wallshelf_c"
+        }
+      ]
+    },
+    {
+      "id": "wall.cups",
+      "options": [
+        {
+          "prop": null,
+          "when": {
+            "beat": "sent_cups",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "sent_cups_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "sent_cups_again",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "sent_cups_again_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "led_cups",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "led_cups_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "led_cups_again",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "led_cups_again_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The cups are taken down to the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "lettice_offers_cups",
+            "is": [
+              "cups_kept"
+            ]
+          },
+          "reason": "You keep Lettice's two cups on the shelf."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "lettice_cups_again",
+            "is": [
+              "cups_kept"
+            ]
+          },
+          "reason": "You keep Lettice's two cups on the shelf."
+        },
+        {
+          "prop": null
+        }
+      ]
+    },
+    {
+      "id": "wall.jar",
+      "options": [
+        {
+          "prop": null,
+          "when": {
+            "beat": "abner_offer",
+            "is": [
+              "abner_carried"
+            ]
+          },
+          "reason": "Abner wraps Ebba's linctus jar and puts it inside his coat."
+        },
+        {
+          "prop": "linctus_jar"
+        }
+      ]
+    },
+    {
+      "id": "counter.cups",
+      "options": [
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "sent_cups",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "sent_cups_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "sent_cups_again",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "sent_cups_again_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "led_cups",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "led_cups_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "led_cups_again",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": "two_cups",
+          "when": {
+            "beat": "led_cups_again_remembers",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Lettice leaves both cups on the counter."
+        },
+        {
+          "prop": null
+        }
+      ]
+    },
+    {
+      "id": "counter.mid_a",
+      "options": [
+        {
+          "prop": "calling_jug",
+          "when": {
+            "beat": "wat_teaches_calling",
+            "is": [
+              "owed"
+            ]
+          },
+          "reason": "Wat leaves the bottle, the jug and the honey on your counter until the day it falls due."
+        },
+        {
+          "prop": "chestnut_sack",
+          "when": {
+            "beat": "spread_wat_settles",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Spread thin: he leaves a sack of horse chestnuts for the last of what he owes."
+        },
+        {
+          "prop": null
+        }
+      ]
+    },
+    {
+      "id": "counter.mid_b",
+      "options": [
+        {
+          "prop": "pie_dish",
+          "when": [
+            {
+              "beat": "abner_maud_dropsy",
+              "is": [
+                "abner_angelica"
+              ]
+            },
+            {
+              "beat": "abner_maud_changing",
+              "is": [
+                "unmet"
+              ]
+            }
+          ],
+          "reason": "Maud's thanks, a pie dish under a cloth, until she comes back changing."
+        },
+        {
+          "prop": "basket",
+          "when": {
+            "beat": "bryony_offers_sundew",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Bryony's basket, her own object, left on the counter."
+        },
+        {
+          "prop": null
+        }
+      ]
+    },
+    {
+      "id": "counter.books",
+      "options": [
+        {
+          "prop": "open_book",
+          "when": {
+            "beat": "spread_notes",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Spread thin: you go through Ebba's notes, every page partway filled."
+        },
+        {
+          "prop": "book_stack"
+        }
+      ]
+    },
+    {
+      "id": "back.table",
+      "options": [
+        {
+          "prop": "cord_coil",
+          "when": {
+            "beat": "new_carried",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Something new: the cords laid out on the table."
+        },
+        {
+          "prop": null
+        }
+      ]
+    },
+    {
+      "id": "back.crates",
+      "options": [
+        {
+          "prop": "crates_stack",
+          "when": {
+            "beat": "boots_dusk",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Boots that fit: Wat Fenner's work filled every night you had this winter."
+        },
+        {
+          "prop": "crates_pair",
+          "when": {
+            "beat": "wat_sedge_rings",
+            "is": [
+              "ferry_lapse",
+              "alms_lapse",
+              "girl_lapse",
+              "ferryman_freed",
+              "almswoman_freed",
+              "girl_freed"
+            ]
+          },
+          "reason": "Wat brought the three sedge rings down on Josiah's cart; once his case is served, they stand in the back room."
+        },
+        {
+          "prop": "crates_pair",
+          "when": {
+            "beat": "honest_parishes",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Honest prices: keepings for three parishes."
+        },
+        {
+          "prop": "crates_pair",
+          "when": {
+            "beat": "broker_queue",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Inference: the broker's queue at the back door, busy every night."
+        },
+        {
+          "prop": "crates"
+        }
+      ]
+    }
+  ]
+}

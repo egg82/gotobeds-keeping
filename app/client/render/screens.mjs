@@ -44,6 +44,8 @@ export const SCREENS = [
   { name: 'salt jar, after Wilf goes', state: 'make/fixtures/salt_jar', result: 'counter/fixtures/settled/after_wilf', steps: [read, tap('go_on')] },
   { name: 'resting, with a commission on the wall', state: 'counter/fixtures/empty_counter', steps: [] },
   { name: 'resting, the fullest stock', state: 'counter/fixtures/walked_day150_full_stock', steps: [] },
+  { name: 'resting, the fullest stock, every place dressed', state: 'counter/fixtures/walked_day150_full_stock', dressed: true, steps: [] },
+  { name: 'back room, every place dressed', state: 'backroom/fixtures/night_slack_kit', dressed: true, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
   { name: 'resting, a wait offered', state: 'counter/fixtures/settled/after_wilf', steps: [] },
   { name: 'resting, the slot done', state: 'counter/fixtures/settled/slot_done', steps: [] },
   { name: 'resting, a commission due today', state: 'counter/fixtures/state_commission_due_today', steps: [] },
@@ -82,12 +84,18 @@ export const SCREENS = [
     steps: [tap('to_back_room'), tap('open_work'), walk] },
 ];
 
+/** Every place of the room's dressing holding its first piece: the room as full as the content can dress it. */
+const DRESSED = Object.fromEntries(JSON.parse(readFileSync('../gotobeds_app/content/data/room/dressing.json', 'utf8')).places
+  .map((p) => [p.id, p.options.find((o) => o.prop !== null)?.prop ?? null]));
+
 /** The state a screen opens on: named, so the page goes straight to the counter rather than the opening. A screen with
- * `rings` hangs that many copies of its captured state's first ring, each under its own id: the most the wall holds. */
+ * `rings` hangs that many copies of its captured state's first ring, each under its own id: the most the wall holds. One
+ * marked `dressed` has every place of the room dressed (DRESSED). */
 export function startState(screen) {
   const state = stateOf(screen.state);
   const wall = screen.rings === undefined ? state.wall : Array.from({ length: screen.rings }, (_, i) => ({ ...state.wall[0], ring: `${state.wall[0].ring}_${i}` }));
-  return { ...state, wall, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };
+  const dressing = screen.dressed === true ? DRESSED : state.dressing;
+  return { ...state, wall, dressing, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };
 }
 
 export const resultOf = (screen) => (screen.result === undefined ? null : load(screen.result));

@@ -42,7 +42,7 @@ const ON_BACK = ['stay_up', 'open_grimoire', 'open_calendar', 'open_window', 'en
 
 /** The room's wall: the window, and the rings on the beam with nothing over them. */
 function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions): HTMLElement {
-  return el(doc, 'div', 'band-top region wall', drawBackFurniture(doc), winSlot(doc, counter),
+  return el(doc, 'div', 'band-top region wall', drawBackFurniture(doc, counter.dressing), winSlot(doc, counter),
     drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)));
 }
 
@@ -114,7 +114,7 @@ function slips(doc: Document, room: BackRoom, lines: LineView[], actions: RoomAc
 
 /** The table under the rings, its candle lit. */
 function surface(doc: Document, counter: Counter): HTMLElement {
-  return region(el(doc, 'div', 'surface region planks', drawTableThings(doc), el(doc, 'span', 'spacer'), candle(doc, hourOf(counter.slot))), 'surface');
+  return region(el(doc, 'div', 'surface region planks', drawTableThings(doc, counter.dressing), el(doc, 'span', 'spacer'), candle(doc, hourOf(counter.slot))), 'surface');
 }
 
 function shelf(doc: Document, counter: Counter, actions: RoomActions, glint: boolean): HTMLElement {

@@ -247,6 +247,22 @@
    "waiting"
   ]
  },
+ "dressing": {
+  "corner.chair": "chair_side",
+  "door.hook": "apron_blue",
+  "corner.peg": "coat_yours",
+  "door.notice": null,
+  "window.sill": "sill_harvest",
+  "wall.shelf": "wallshelf_c",
+  "wall.cups": null,
+  "wall.jar": "linctus_jar",
+  "counter.cups": null,
+  "counter.mid_a": null,
+  "counter.mid_b": null,
+  "counter.books": "book_stack",
+  "back.table": null,
+  "back.crates": "crates"
+ },
  "figures": [],
  "assessor": {
   "level": 0,

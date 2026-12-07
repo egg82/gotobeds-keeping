@@ -10,7 +10,7 @@ const base: StateView = {
   wall: [], night_work: [], release_work: [], call_work: [], forget_work: [], stay_up: null, trust: [],
   costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, takes_last_years: false, years_after_next: 3, room_after_next: null, mornings_slept: 0, sleep_band: 0, memories_spent: 0, next_memory: null, forgot_ebba: false, kept_label: null,
     blank_line: { id: 'blank_jar_tap', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', backdrop: null, light: null, figures: [], spans: [{ text: 'The label is blank.', cue: null, points_at: [] }] } },
-  chalk: null, figures: [], assessor: null,
+  chalk: null, dressing: {}, figures: [], assessor: null,
   you: { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 }, opening: null,
   introductions: { on: false, step: null, greyed: [] }, end_card: null,
   offered_wait: null,

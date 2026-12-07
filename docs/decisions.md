@@ -200,6 +200,8 @@ whose heading is not in that file.
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
 - [The room is darker at night](decisions/presentation.md): the counter and the back room get a darker grade and the
   candle's amber light on the planks during the night slot, keyed on the slot id.
+- [The room changes with the story](decisions/presentation.md): each place in the room shows the first of its options
+  whose `when` holds, worked out by the server; every ending changes the room at least once.
 - [A greyed Settle on it says what is missing](decisions/presentation.md): a line under it names the pick, condition
   or remedy, the plan still lacks.
 - [A night action the server would refuse at no cost is greyed](decisions/presentation.md): Tie off and Unthread it are

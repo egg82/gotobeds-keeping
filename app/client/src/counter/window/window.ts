@@ -1,6 +1,7 @@
 // The window onto the causeway: the layered view (room/view.ts) under the window frame sprite. The light, the fog and the
-// day or dusk backdrop follow the hour (room/hour.ts), never the wall clock; the props' colours, the weather and the
-// sill's piece follow the calendar's season and weather (room/season.ts). The church door at its edge carries the water mark
+// day or dusk backdrop follow the hour (room/hour.ts), never the wall clock; the props' colours and the weather follow
+// the calendar's season and weather (room/season.ts), and the sill's piece is the room's dressing (room/dressing.ts): a
+// season's piece, or the lamp set in the window, which shines. The church door at its edge carries the water mark
 // (room/chalk.ts). On a clear morning a still figure stands at each post the server names, drawn at that post's depth so
 // the nearer fog bands drift across it; the window never says who it is. Figures at one post stand a sprite's width apart.
 // A scene's view from the back door (counter/backdrop.ts) adds the step across the foreground, any figure at post 0 on it.
@@ -8,7 +9,8 @@ import type { ChalkView } from '../../api';
 import { el } from '../dom';
 import { sprite } from '../art';
 import type { Hour } from '../room/hour';
-import { propId, sillOf, weathered, type Sky } from '../room/season';
+import { propId, weathered, type Sky } from '../room/season';
+import { artOf } from '../room/dressing';
 import { depths, type Depth } from '../room/view';
 import { lookOf } from '../room/falling';
 import { fall } from '../room/weatherdraw';
@@ -74,10 +76,17 @@ export function drawView(doc: Document, hour: Hour, sky: Sky, outlook: Outlook):
   return view;
 }
 
-export function drawWindow(doc: Document, hour: Hour, sky: Sky, outlook: Outlook = { chalk: null, figures: [] }): HTMLElement {
+/** The piece on the sill: a lamp stands as a scene's does, shining (counter/backdrop.css); any other at the view's scale. */
+function onSill(doc: Document, piece: string): HTMLElement {
+  const [kind, id] = artOf(piece);
+  if (kind === 'icons') return el(doc, 'span', 'scene-lamp sill-lamp', sprite(doc, kind, id, '', 'var(--lk)'));
+  return sprite(doc, kind, id, 'sill grade', 'var(--vk)');
+}
+
+export function drawWindow(doc: Document, hour: Hour, sky: Sky, outlook: Outlook = { chalk: null, figures: [] },
+  sill: string | null = null): HTMLElement {
   const win = el(doc, 'div', 'win', drawView(doc, hour, sky, outlook), sprite(doc, 'props', 'window_frame', 'frame grade', 'var(--wu)'));
-  const sill = sillOf(sky);
-  if (sill !== null) win.append(sprite(doc, 'scenery', sill, 'sill grade', 'var(--vk)'));
+  if (sill !== null) win.append(onSill(doc, sill));
   win.dataset['stage'] = String(hour.stage);
   win.dataset['season'] = sky.season ?? '';
   win.dataset['weather'] = sky.weather ?? '';

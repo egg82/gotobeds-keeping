@@ -8,6 +8,7 @@ from functools import cached_property
 from .assessor import Assessor
 from .kinds.customers import Customers
 from .kinds.days_passed import DaysPassed
+from .kinds.dressing import Dressing
 from .kinds.figure import Figure
 from .kinds.idle import Idle
 from .kinds.introductions import Introduction
@@ -62,6 +63,8 @@ class Content:
     """The fragments the shop's line for days passed unplayed is made of (`kinds/days_passed.py`); None: no line."""
     years_marks: Mapping[str, str] | None = None
     """The line the tie-off says for each band of the years spent that a payment crosses (`kinds/years_marks.py`); None: none."""
+    dressing: Dressing | None = None
+    """What stands in each of the room's places as the story goes (`kinds/dressing.py`); None: the room is never dressed."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:

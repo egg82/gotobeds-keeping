@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
+from ..engine.room.dressing import dressing
 from .views.sourcing import SourcingView, sourcing_view
 from .views.bottle import CallWorkView, call_work_view
 from .views.forgetting import ForgetWorkView, forget_work_view
@@ -151,6 +152,9 @@ class StateView(BaseModel):
     costs: CostsView
     chalk: ChalkView | None
     """The water mark on the church door; None when the calendar has no water."""
+    dressing: dict[str, str | None]
+    """The piece standing in each of the room's places now, by place id (`"corner.chair"`: `"chair_back"`), None where the
+    story has left it empty; every place the content dresses is here. Which art an id draws is the page's."""
     figures: list[int]
     """The causeway posts the window shows a still figure at now, counted from the shop outward (1 is just across the
     yard); empty when it shows none: in fog, at night, or while one stands at the back step, out of the window's sight."""
@@ -231,7 +235,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      forget_work=forget_work_view(state, world), stay_up=stay_up_view(state, world),
                      trust=trust_view(state, world),
                      costs=costs_view(state, world), chalk=chalk_view(state, world),
-                     figures=list(engine.seen_posts(state, world)), assessor=assessor_view(state, world),
+                     dressing=dressing(state, world), figures=list(engine.seen_posts(state, world)), assessor=assessor_view(state, world),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
                      slot_done=engine.slot_done(state, world) and card is None, closing=None if card else closing_line(state, world),

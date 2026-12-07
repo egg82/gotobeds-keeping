@@ -2319,6 +2319,10 @@ export interface components {
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
             chalk: components["schemas"]["ChalkView"] | null;
+            /** Dressing */
+            dressing: {
+                [key: string]: string | null;
+            };
             /** Figures */
             figures: number[];
             assessor: components["schemas"]["AssessorView"] | null;
