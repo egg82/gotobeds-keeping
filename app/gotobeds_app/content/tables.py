@@ -43,6 +43,8 @@ class CaseTable:
     features: tuple[TableFeature, ...]
     conditions: tuple[TableCondition, ...]
     remedies: tuple[TableRemedy, ...]
+    dilemma: bool = False
+    """Two conditions stand, both true: the page says no mark chooses between them."""
 
 
 def table_of(case: Case) -> CaseTable:
@@ -52,7 +54,8 @@ def table_of(case: Case) -> CaseTable:
         features=tuple(TableFeature(f.id, f.name, f.ring) for f in case.features),
         conditions=tuple(TableCondition(c.id, c.name, c.ends, MappingProxyType(dict(c.has))) for c in case.conditions),
         remedies=tuple(TableRemedy(r.id, r.name, tuple(c for c in case.treats if r.id in case.treats[c]), r.did)
-                       for r in case.remedies))
+                       for r in case.remedies),
+        dilemma=case.dilemma)
 
 
 def tables_of(cases: Mapping[str, Case]) -> Mapping[str, CaseTable]:

@@ -55,10 +55,20 @@ export function drawTable(doc: Document, ui: Ui): HTMLElement {
   return el(doc, 'div', 'dx-table-wrap', grid);
 }
 
-/** The live reading: which conditions the marks leave standing. Said after every step. */
+export const DILEMMA_LINE = 'Two of these stand, and both are true. No mark you make will choose between them.';
+
+/** Whether the reading says the dilemma line: only on a case the server marks `dilemma`, once the marks leave two
+ * standing. The count alone never says it, since an ordinary case read halfway also leaves two. */
+export function saysDilemma(ui: Pick<Ui, 'table' | 'reading'>): boolean {
+  return ui.table.dilemma && ui.reading.surviving.length === 2;
+}
+
+/** The live reading: which conditions the marks leave standing, and on a dilemma the line that says both are true.
+ * Said after every step. */
 export function drawReading(doc: Document, ui: Ui): HTMLElement {
   const names = ui.reading.surviving.map((id) => ui.table.conditions.find((c) => c.id === id)?.name ?? id);
-  const line = el(doc, 'p', 'dx-reading', el(doc, 'span', 'k', 'Standing'), el(doc, 'b', '', names.length === 0 ? 'Nothing' : names.join(' · ')));
+  const dilemma = saysDilemma(ui) ? [el(doc, 'span', 'dilemma', DILEMMA_LINE)] : [];
+  const line = el(doc, 'p', 'dx-reading', el(doc, 'span', 'k', 'Standing'), el(doc, 'b', '', names.length === 0 ? 'Nothing' : names.join(' · ')), ...dilemma);
   line.setAttribute('role', 'status');
   return line;
 }

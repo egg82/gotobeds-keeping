@@ -56,14 +56,21 @@ class Remedy:
 class Case:
     """One customer's table. `treats[condition id]` is the remedy ids the grimoire says treat that condition (every
     condition has an entry, possibly empty). `truth[feature id]` is the customer's real mark for every feature; the
-    one true condition is the one the truth marks leave standing, never a stored answer (`check_case` requires
-    exactly one). Build with `case_from_data`."""
+    true conditions are the ones the truth marks leave standing, never a stored answer (`check_case` requires exactly
+    `standing_wanted`). `dilemma` marks a case whose truth leaves two conditions standing, both true, so no reading
+    chooses between them. Build with `case_from_data`."""
     id: str
     features: tuple[Feature, ...]
     conditions: tuple[Condition, ...]
     remedies: tuple[Remedy, ...]
     treats: Mapping[str, tuple[str, ...]]
     truth: Mapping[str, Mark]
+    dilemma: bool = False
+
+    @property
+    def standing_wanted(self) -> int:
+        """How many conditions the truth must leave standing: two for a dilemma, else one."""
+        return 2 if self.dilemma else 1
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "treats", freeze(self.treats))
