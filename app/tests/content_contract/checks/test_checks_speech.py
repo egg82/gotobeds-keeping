@@ -104,7 +104,7 @@ def test_a_linked_line_outside_every_request_is_links_outside_request_at_the_lin
 def test_a_linked_line_is_fine_in_the_request_of_any_diagnosis_visit() -> None:
     d = data()
     second = {**d["visits"][0], "id": "ann_again", "request": ["ann_plain"], "opening": []}
-    d["lines"].append(line("alt", "ann", spans=[span("x", ("feature", "f_pale"))]))
+    d["lines"].append(line("alt", "ann", spans=[span("x", ("feature", "f_pale"), ("feature", "f_cough"))]))
     second["request"] = ["alt"]
     d["visits"].append(second)
     d["days"]["unplaced"].append({"beat": "ann_again", "week": 2, "source": "draft"})

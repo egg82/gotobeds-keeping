@@ -34,10 +34,12 @@ def news_line(state: State, world: World, visit: Visit) -> str | None:
 
 def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
     """The lines a diagnosis visit says after its opening. A customer whose case family has come before says its `again`
-    line in place of the first two request lines, so the ask and the signs are never said twice."""
+    line and then its `again_signs` line in place of the first two request lines, so the ask and the signs are never said
+    twice and the grid can still be read."""
     line = news_line(state, world, visit)
     back = visit.again is not None and has_come(state, world, visit.id)
-    request = (visit.again, *visit.request[2:]) if back and visit.again is not None else visit.request
+    signs = (visit.again_signs,) if visit.again_signs is not None else ()
+    request = (visit.again, *signs, *visit.request[2:]) if back and visit.again is not None else visit.request
     return request if line is None else (*request, line)
 
 
