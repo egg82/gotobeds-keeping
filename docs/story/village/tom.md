@@ -17,7 +17,7 @@ Part of the village bible; the index is `docs/story.md`.
 - Never says: a bad word about Bryony.
 - Sample lines:
   - "Sorry. I'll wait. I've nothing quick to ask."
-  - "Wind's gone round to the east. That's the beds frozen for the week."
+  - "Wind's gone round to the east. The beds will be frozen all week."
   - "She does the talking. Did."
 - A proposed note for him in Ebba's book (`book.json` has none yet), from when he was a boy carrying his father's bundles: "Tom Reeder, sedge cuts. He will say it is nothing and stand there till you look." **[show]**
 
@@ -41,7 +41,7 @@ Part of the village bible; the index is `docs/story.md`.
 Day 46, the afternoon, before Lady Day, for the new door of the staithe cottage. It teaches the shaving that narrows it. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
 - **The lines:**
-  - `tom_bottle_mother`: "My mother says a new door wants a bottle under its step before Lady Day."
+  - `tom_bottle_mother`: "My mother says a new door needs a bottle under its step before Lady Day."
   - `tom_bottle_cottage`: "It's the staithe cottage. It'll be mine and Bryony's from Lady Day. I've brought my own water, and a shaving off the new door."
   - `tom_bottle_hair`: "Bryony wouldn't give me a hair for it. She'll have nothing of hers in a bottle. So it's only my water in it."
   - `tom_charm_made`: "I'll bury it under the step tonight. I don't know if it does anything."
@@ -70,7 +70,7 @@ On the married routes, he and Bryony live in the staithe cottage from Lady Day, 
 ### News he'd carry
 
 **Thaw**
-1. *ordinary.* "I've taken Lettice's cottage by the staithe from Lady Day. Paid the quarter. It wants a new door." Sets up the wedding, and the loss. **[show]**
+1. *ordinary.* "I've taken Lettice's cottage by the staithe from Lady Day. Paid the quarter's rent. It needs a new door." Sets up the wedding, and the loss. **[show]**
 2. *marsh.* "You leave a stand of reed at the water's edge when you cut. My father says it's for the birds." **[show]**
 3. *ordinary.* "Hung the door myself. It sticks. Bryony says it'll stick less when it's ours." (before Lady Day only) **[show]**
 
@@ -80,8 +80,8 @@ On the married routes, he and Bryony live in the staithe cottage from Lady Day, 
 6. *ordinary.* "Turf's drying well. My father walked out to look at it and said I'd cut it too thin. He always says that." **[show]**
 
 **Harvest**
-7. *feast.* "I was at the horkey. They made me sing. Nobody threw anything." **[show]**
-8. *thread.* Michaelmas, on the called-off routes: "I've given Lettice the key back. I'd paid her to Michaelmas anyway." **[show]**
+7. *feast.* "I was at the horkey, the harvest supper. They made me sing. Nobody threw anything." **[show]**
+8. *thread.* Michaelmas, on the called-off routes: "I've given Lettice the key back. I'd paid her rent to Michaelmas anyway." **[show]**
 
 **Winter (second)**
 9. *ordinary.* "First reed of the year to Abner. He says it's the best I've cut." **[show]**
