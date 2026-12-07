@@ -6,7 +6,7 @@ lines, visits, scenes and the played days as data, parsed by pure functions into
 `"rings": [...]`, `"rumours": [...]`, `"sourcing": [...]`, `"book": {...}` and `"grimoire": {...}`, each empty when
 absent; the book's format is in `book.py`, the grimoire's in `parse_grimoire.py`), and `"assessor": {...}` and
 `"saltcote": {...}`, `"figure": {...}`, `"idle": {...}`, `"customers": {...}` and `"endings": {...}`, each None when absent
-(formats in `assessor.py`, `model_saltcote.py`, `figure.py`, `idle.py`, `customers.py` and `model_endings.py`), `"shelves": {...}` and `"introductions": {...}`, empty when absent (formats in `shelves.py` and `introductions.py`), `"achievements": [...]`, empty when absent (`achievements.py`), and `"exits": {kind: [line id, ...]}`, the shared exits by
+(formats in `assessor.py`, `model_saltcote.py`, `figure.py`, `idle.py`, `customers.py` and `model_endings.py`), `"years_marks": {...}`, None when absent (`years_marks.py`), `"shelves": {...}` and `"introductions": {...}`, empty when absent (formats in `shelves.py` and `introductions.py`), `"achievements": [...]`, empty when absent (`achievements.py`), and `"exits": {kind: [line id, ...]}`, the shared exits by
 how a visit ended, None when absent (`parse_visits.py`). Each entry kind also has its own
 parser, `<kind>_from_data(data, where="")`, which prefixes `where` to every error path. Every parser raises
 `ContentFormatError(where, reason)` for the first fault, where `where` is the path to it (`visits[1].on_outcome.x.line`)

@@ -224,6 +224,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      lines count as heard, said in the shop's voice or the villager's own.
   15. Days passed (`days_passed/checks.py`): `unknown_id`, `not_shop` and `wrong_cases`, as it says; every fragment
      counts as heard.
+  16. Years marks (`years_marks/checks.py`): `unknown_state` at a key that is not a band the years can enter,
+     `missing_band` for a band left without a line, `unknown_id` and `not_shop`, as it says; every line counts as heard.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's
