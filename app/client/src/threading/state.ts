@@ -27,6 +27,8 @@ export interface Job {
   due: string;
   /** What tying off costs, from the API's night work: shown before the commit, and exactly what it takes. */
   price: Part[];
+  /** What tying off costs when the ring holds the side effect too, given the side subject's name; null with none. */
+  sidePrice: ((name: string) => Part[]) | null;
 }
 
 export interface Work {

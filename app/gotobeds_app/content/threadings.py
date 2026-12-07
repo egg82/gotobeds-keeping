@@ -36,7 +36,8 @@ def knots_of(data: Any) -> frozenset[str]:
 def threadings_from_data(data: Any) -> dict[str, ring.Case]:
     """Each case in the list `data` by id, knots included. `ContentFormatError` at `threadings`, or at `threadings[i]`
     plus the case format's own path, with its reason; `bad_type` at `threadings[i].everyday`; `duplicate_id` at
-    `threadings[i].id`."""
+    `threadings[i].id`; `bad_value` at `threadings[i].side` for a knot with a side effect (a knot is paid in hours, and
+    a side effect's price is a year)."""
     if not _is_list(data):
         raise ContentFormatError("threadings", "bad_type")
     out: dict[str, ring.Case] = {}
@@ -51,6 +52,8 @@ def threadings_from_data(data: Any) -> dict[str, ring.Case]:
             raise ContentFormatError(f"threadings[{i}].{e.where}" if e.where else f"threadings[{i}]", e.reason) from None
         if case.id in out:
             raise ContentFormatError(f"threadings[{i}].id", "duplicate_id")
+        if everyday and case.side is not None:
+            raise ContentFormatError(f"threadings[{i}].side", "bad_value")
         out[case.id] = replace(case, open=everyday)
     return out
 

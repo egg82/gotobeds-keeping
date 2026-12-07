@@ -19,6 +19,8 @@ def test_the_loader_reads_threadings_by_id(tmp_path: Path) -> None:
     ([{**threading(), "places": 1}], "threadings[0].places", "too_few"),
     ([threading(), threading()], "threadings[1].id", "duplicate_id"),
     (["not a case"], "threadings[0]", "bad_type"),
+    ([{**threading(), "everyday": True, "subjects": [{"id": "s", "name": "S"}, {"id": "t", "name": "T"}],
+       "side": {"subject": "t", "holds": {"fast": "o_kept_t"}}}], "threadings[0].side", "bad_value"),
 ])
 def test_malformed_threadings_are_refused_at_their_path(given: object, where: str, reason: str) -> None:
     with pytest.raises(ContentFormatError) as e:
