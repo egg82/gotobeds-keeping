@@ -517,6 +517,44 @@ customer's) stays a line the visitor says, pointed at by a span.
   would be a second place for one action.
 - **Rejected:** the page choosing which ring a feature means from its words. The field is authored where the case is.
 
+## A row can be answered from the book
+
+Reading a counter case is the same shape all year, and by green the regulars' cases are almost all returns (playtest
+4: "quick, pleasant logic snacks at first and like chores by April"). Green adds one new kind of row: one whose evidence
+is what the shopkeeper wrote the last time this trouble came in (design ruling on #770). A feature naming a case family
+carries a `family` field beside `ring` (`content/data/cases.json`), the line that family's visits open on, and the case
+view (`GET /api/saves/{save_id}/cases/{case_id}`) sends that family's grimoire record written last on the save with
+it, as the villager's page shows it: what was asked, the day, and what it came to.
+
+Such a row is evidence only, a pointer and not a column (design ruling on #787): it has no marks and no cells. No
+condition's `has` and no truth names it (the case format refuses either, `unknown_id`), marking it is refused
+(`not_markable`), and the solver and the grid gate read the case from the markable rows alone
+(`app/gotobeds_app/minigames/diagnosis/`, `Case.marked`; `app/gotobeds_app/content/customers/grids.py`). The page
+draws it as a panel under the grid, its name and then the record; while nothing of the family is written yet it says
+so. The player uses the record to mark the real rows. That record can read "Not seen to", can name only what the
+player named last time, or can be missing (a customer let go by ending the slot writes none), so a case must be
+readable without it, which having no truth guarantees.
+Cases are shared between villagers, so a case carrying the row is asked only by the family it names
+(`wrong_family`, and `unknown_id` for a line no request opens on: `app/gotobeds_app/content/customers/family_rows.py`):
+the record under it is always the asker's own.
+
+Amos teaches it: he keeps his aches in a ledger, with the dates (`docs/story/village/amos.md`). His three green aches
+(the knee, the shoulders, the wrist) each have a case of his own, `amos_ache_<ache>_green`, whose third row, "They've
+brought it to you before", names his family in place of the shared tables' "They've had it before", and his third line
+says his ledger has the dates and that he won't guess whether he brought it before: the shopkeeper's book will say.
+Only Amos's cases carry it, so the first time a
+player meets the row it is always his. Harvest keeps the shared tables, where "They've had it before" tells stiffness
+from lumbago and so cannot become a record row.
+
+- **Rejected:** a placed teaching visit. Its family would be new, so it would have no record to show; his three green
+  aches each have a thaw visit before them (all 170 runs measured on #770's fit pass).
+- **Rejected:** a markable row whose cells are all Either (the first build). It narrows nothing, and teaches that marks
+  can be noise.
+- **Rejected:** a row whose cells depend on the patron's history. The cells are the grimoire's general knowledge, the
+  same on every villager's table; history is shown, never encoded in `has`.
+- **Rejected:** the row on every regular's green aches. Each would need a case of its own per villager; the playtest
+  that re-measures the chore feeling decides whether it spreads.
+
 ## A choice shows what each way costs
 
 Letting a ring give way and releasing it are two ways to the same end, and only the second spends anything: a night, the

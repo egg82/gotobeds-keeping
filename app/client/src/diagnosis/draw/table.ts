@@ -3,6 +3,7 @@
 import { ringFacts } from '../../backroom/facts';
 import { drawRing } from '../../backroom/wall';
 import { el } from '../../counter/dom';
+import { SHORT_DAY } from '../../grimoire/model';
 import type { FeatureView } from '../../api';
 import type { Piece } from '../guide/engine';
 import { control, type Ui } from './control';
@@ -46,13 +47,25 @@ function cell(doc: Document, ui: Ui, conditionId: string, featureId: string, say
   return td;
 }
 
+export const NO_RECORD_LINE = 'Nothing is written about it yet.';
+
+/** An evidence-only row under the grid: its name, then the case family's last record in the grimoire's hand. It has no
+ * marks and no cells (the server sends `record` only for such a row, and no condition's `has` names it). */
+function recordPanel(doc: Document, name: string, record: NonNullable<FeatureView['record']>): HTMLElement {
+  const lead = el(doc, 'span', 'k', record.written === null ? 'Grimoire' : `Grimoire, ${SHORT_DAY(record.written.weekday)}`);
+  const body = record.asked === null ? [el(doc, 'span', 'none', NO_RECORD_LINE)]
+    : [el(doc, 'span', 'words', record.asked), el(doc, 'span', 'record', ...(record.record?.lines ?? []).map((r) => el(doc, 'span', '', r)))];
+  return el(doc, 'section', 'dx-record', el(doc, 'span', 'name', name), lead, ...body);
+}
+
 export function drawTable(doc: Document, ui: Ui): HTMLElement {
   const { table } = ui;
   const head = el(doc, 'tr', '', el(doc, 'td', 'corner'), ...table.conditions.map((c) => conditionHead(doc, ui, c.id, c.name)));
-  const rows = table.features.map((f) =>
+  const rows = table.features.filter((f) => f.record === null).map((f) =>
     el(doc, 'tr', '', featureHead(doc, ui, f.id, f.name, f.ring), ...table.conditions.map((c) => cell(doc, ui, c.id, f.id, c.has[f.id] ?? 'either'))));
+  const panels = table.features.flatMap((f) => (f.record === null ? [] : [recordPanel(doc, f.name, f.record)]));
   const grid = el(doc, 'table', 'dx-table', el(doc, 'thead', '', head), el(doc, 'tbody', '', ...rows));
-  return el(doc, 'div', 'dx-table-wrap', grid);
+  return el(doc, 'div', 'dx-table-wrap', grid, ...panels);
 }
 
 export const DILEMMA_LINE = 'In this case two answers can both be true. No mark you make will choose between them.';

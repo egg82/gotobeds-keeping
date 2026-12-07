@@ -15,6 +15,8 @@ class TableFeature:
     name: str
     ring: str | None = None
     """The ring that is the feature's evidence, which the case view shows beside it."""
+    family: str | None = None
+    """The case family whose last grimoire record is the feature's evidence, which the case view shows under it."""
 
 
 @dataclass(frozen=True)
@@ -51,7 +53,7 @@ def table_of(case: Case) -> CaseTable:
     """The public table of `case`."""
     return CaseTable(
         id=case.id,
-        features=tuple(TableFeature(f.id, f.name, f.ring) for f in case.features),
+        features=tuple(TableFeature(f.id, f.name, f.ring, f.family) for f in case.features),
         conditions=tuple(TableCondition(c.id, c.name, c.ends, MappingProxyType(dict(c.has))) for c in case.conditions),
         remedies=tuple(TableRemedy(r.id, r.name, tuple(c for c in case.treats if r.id in case.treats[c]), r.did)
                        for r in case.remedies),
