@@ -8,6 +8,7 @@ from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game,
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
+from gotobeds_app.sim.violation import CHECKED_NIGHTLY
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch, Named, check_names
@@ -139,11 +140,11 @@ def test_every_shipped_case_solves_with_no_shortcut():
 
 def test_what_cannot_be_checked_yet_is_named():
     """The riding scenes, Ebba's reports and the regulars' signs, go unchecked, named once a branch check that meets them
-    runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the
-    forager's price as paid (`sim/deadlines.py`), named on import. The Assessor's scenes are checked in the sweep and the
+    runs in this worker (`branch_contract/test_sim.py`, in any order). A forager's price for a calling back's sundew is
+    left to the acceptance fork, nightly (`sim/deadlines.py`, `sim/guarantee/`), named on import. The Assessor's scenes are checked in the sweep and the
     beats waiting on an ending nightly (`sim/scenes/`)."""
-    assert set(NOT_CHECKED) <= {RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, CALLING_WANTS}
-    assert CALLING_WANTS in NOT_CHECKED
+    assert set(NOT_CHECKED) <= {RIDING_UNSTEERED, SAVE_STATE_UNSTEERED}
+    assert CALLING_WANTS in CHECKED_NIGHTLY
 
 
 def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str],

@@ -12,8 +12,9 @@ from .branches import check_asked, check_branches, check_floor, check_feast_line
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_nights, print_slept, print_not_checked,
-                     print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze)
+                     print_guaranteed, print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze)
 from .run import Failure, Run, play
+from .guarantee.runs import imperfect_runs
 from .story.history import check_history, shown_entries
 from .story.marks import density_failures, load_floor, measure_density
 from .story.pace import pace_failures, step_failures, years_failures
@@ -43,9 +44,10 @@ def customer_pools(library: Library) -> dict[str, int]:
 
 
 def seeded(library: Library, job: tuple[int, int]) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:
-    """Seed `job[0]` played to day `job[1]` by each player, then by the player who never opens the back room."""
+    """Seed `job[0]` played to day `job[1]` by each player, each acceptance forked (`guarantee/`), then by the player who
+    never opens the back room."""
     seed, target = job
-    return tuple(play(library, seed, player, target) for player in PLAYERS), check_shop(library, seed, target)
+    return tuple(play(library, seed, player, target, forks=True) for player in PLAYERS), check_shop(library, seed, target)
 
 
 def named_pace_failures(world: World, paced: tuple[Run, ...], pace: Sequence[Failure]) -> list[Failure]:
@@ -120,7 +122,8 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
 
 def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     """Each working's size plan against what is built (`content/ceilings/`), then how often each player policy's runs
-    reach each ending (`policies/`), printed, never a failure; the failures are the invariants its runs broke."""
+    reach each ending (`policies/`), printed, never a failure; the failures are the invariants its runs broke, each
+    acceptance's fork among them, and the imperfect players' runs, played for their forks (`guarantee/`)."""
     world, failures = library.world(), list[Failure]()
     print_sizes(spread(shipped(), built(library.content, library.cases, library.callings, library.threadings,
                                         library.unthreadings, library.forgettings)))
@@ -128,6 +131,11 @@ def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     for measured in measure(library, seeds, jobs=jobs):
         print_reach(measured, world)
         failures += measured.failures
+    for run in imperfect_runs(library, seeds, target_day(library), jobs):
+        print_guaranteed(run)
+        failures += run.failures
+    for failure in failures:
+        print_failure(failure)
     return failures
 
 

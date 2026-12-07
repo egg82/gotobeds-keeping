@@ -38,6 +38,12 @@ def print_failure(failure: Failure) -> None:
         logs.error(LOG, "sim.log", seed=failure.seed, player=failure.player, step=i, command=command_text(command))
 
 
+def print_guaranteed(run: Run) -> None:
+    """One imperfect player's run, played for its acceptances' forks (`guarantee/`)."""
+    logs.info(LOG, "sim.guaranteed", seed=run.seed, player=run.player, final_day=run.state.day, commands=len(run.log),
+              violations=len(run.failures))
+
+
 def print_branch(branch: Branch) -> None:
     logs.info(LOG, "sim.branch", beat=branch.beat, state=branch.state, came=branch.came, final_day=branch.run.state.day,
               commands=len(branch.run.log), violations=len(branch.failures))

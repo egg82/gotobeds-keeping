@@ -1,0 +1,120 @@
+"""The fork at an acceptance, the tools it may use, and the search for a path that finishes the commission."""
+
+from dataclasses import dataclass, replace
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import (
+    Command, EndSlot, Make, Next, Open, Refused, SetAside, Slot, Source, State, StayUp, Terms, Trade, WaitFor, World,
+    apply, counter, makeable, offers, recipe_for, terms_offered, waitable,
+)
+
+from ..deadlines import calling_needs
+from ..players.workings import threads
+
+
+def fork_at(after: State, visit: str) -> State:
+    """`after` with every promise but `visit`'s off the ledger: the player's own, which the fork drops."""
+    return replace(after, ledger=tuple(o for o in after.ledger if o.visit == visit or not o.promised))
+
+
+def needed(world: World, entry: Open) -> frozenset[str]:
+    """What the work could use: the owed remedy and its recipe's inputs, a calling back's bottle stock, every recipe for
+    a forgetting's memories, and what a sourcing or trade bringing one of those wants in payment, closed over."""
+    want: set[str] = set()
+    if entry.owes is not None:
+        want.add(entry.owes)
+    if entry.calls is not None:
+        want |= set(calling_needs(world, entry.calls))
+    if entry.forgets is not None:
+        want |= {x for r in world.content.recipes for x, _ in (*r.inputs, (r.makes, 1))}
+    pays = [(set(x for x, _ in s.brings), s.wants) for s in world.content.sourcing]
+    pays += [(set(v.offers), v.wants) for v in world.content.visits if v.kind == "trade"]
+    grown = True
+    while grown:
+        size = len(want)
+        want |= {x for m in list(want) if (r := recipe_for(world, m)) is not None for x, _ in r.inputs}
+        want |= {w for brings, wants in pays if brings & want for w in wants}
+        grown = len(want) > size
+    return frozenset(want)
+
+
+def _own_work(state: State, library: Library, world: World, entry: Open, need: frozenset[str]) -> list[Command]:
+    out: list[Command] = []
+    if entry.asking:
+        out += [Terms(entry.visit, t.id) for t in terms_offered(state, world, entry)]
+    if entry.owes is not None and state.held(entry.owes) > 0:
+        out.append(SetAside(entry.visit))
+    for r in makeable(state, world):
+        if r.makes == entry.owes:
+            out.append(Make(r.id, entry.visit))
+        elif entry.forgets is not None and (r.id not in state.last_made or r.id in state.forgotten):
+            out.append(Make(r.id))
+        elif r.makes in need and state.held(r.makes) == 0:
+            out.append(Make(r.id))
+    if entry.at_night and state.slot is Slot.NIGHT:
+        out += [w for w in threads(state, library, world, holding_only=True) if getattr(w, "visit", None) == entry.visit]
+        out.append(StayUp())
+    return out
+
+
+def tools(state: State, library: Library, world: World, entry: Open, need: frozenset[str]) -> list[Command]:
+    """The commands the fork tries from `state`, its own work first."""
+    out = _own_work(state, library, world, entry, need)
+    out += [Source(o.sourcing.id) for o in offers(state, world)
+            if o.refused is None and any(x in need for x, _ in o.sourcing.brings)]
+    beat = counter(state, world)
+    if beat is not None:
+        visit = world.content.visit_by_id.get(beat)
+        if visit is not None and visit.kind == "trade" and any(x in need for x in visit.offers):
+            out.append(Trade(beat))
+        out.append(Next())
+    out.append(EndSlot())
+    out += [WaitFor(w.id) for w in waitable(state, world) if w.preview is not None and w.preview.arrives.day <= entry.due]
+    return out
+
+
+def finished(state: State, visit: str, due: int) -> bool | None:
+    """True once the commission is set aside or concluded with a result, False once it lapsed or its day passed, None
+    while it is still open."""
+    entry = next((o for o in state.ledger if o.visit == visit), None)
+    if entry is not None:
+        return True if entry.set_aside else None if state.day <= due else False
+    return any(b == visit and r != "none" for b, r in state.results)
+
+
+@dataclass(frozen=True)
+class Searched:
+    found: bool | None
+    """True: a path finishes it. False: none does. None: the budget ran out first."""
+    states: int
+    """States the search reached."""
+    froze: bool
+    """Some path reached the ending being fixed before the commission was done."""
+    seen: tuple[State, ...]
+    """Every state the search expanded, for the cause of a failure."""
+
+
+def search(fork: State, library: Library, world: World, entry: Open, budget: int) -> Searched:
+    """Depth first over `tools`, each state expanded once (its `turn` aside)."""
+    need, stack, seen, froze = needed(world, entry), [fork], {replace(fork, turn=0)}, False
+    expanded: list[State] = []
+    while stack:
+        state = stack.pop()
+        expanded.append(state)
+        for command in reversed(tools(state, library, world, entry, need)):
+            if len(seen) >= budget:
+                return Searched(None, len(seen), froze, tuple(expanded))
+            try:
+                after = apply(state, command, world)
+            except Refused:
+                continue
+            done = finished(after, entry.visit, entry.due)
+            if done:
+                return Searched(True, len(seen), froze, ())
+            froze = froze or (done is None and after.ending is not None)
+            key = replace(after, turn=0)
+            if done is False or after.ending is not None or key in seen:
+                continue
+            seen.add(key)
+            stack.append(after)
+    return Searched(False, len(seen), froze, tuple(expanded))
