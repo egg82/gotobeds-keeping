@@ -39,7 +39,7 @@ All one autumn, Abner carries your releasing work out past the third post every 
 
 ### Sent home (Lettice)
 
-Lettice's last job is two cups, and you drink the second. You forget Ebba, and because nobody is holding on any more, the marsh lets her go. One foggy morning a woman comes in the front door who knows every jar, calls you by name, and asks why the sign is in your handwriting. The village saying, "stop waiting and it'll send them home", was true; you just aren't the one it helped. Memories are always heavy here: she rewrites the blank labels, and you keep one you can't place. **Light:** the label you can't place is in your own hand, and it says her name.
+Lettice's last job is two cups, and you drink the second. You forget Ebba, and because nobody is holding on any more, the marsh lets her go. One foggy morning a woman comes in the front door who knows every jar, calls you by name, and asks why the sign is in your handwriting. The village saying, "if you stop waiting for someone, the marsh sends them home", was true; you just aren't the one it helped. Memories are always heavy here: she rewrites the blank labels, and you keep one you can't place. **Light:** the label you can't place is in your own hand, and it says her name.
 
 ### The shop (no patrons)
 

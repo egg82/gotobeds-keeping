@@ -429,9 +429,9 @@ Each is something a villager would say in passing, and none needs explaining on 
 
 Weather, work and feasts [show]:
 
-- "Half your turf and half your hay on Candlemas Day." The farmers' saying has corn for turf; a fen house counts its turf stack (Mardle's version is proposed).
+- "Half your turf and half your hay left on Candlemas Day." The farmers' saying has corn for turf; a fen house counts its turf stack (Mardle's version is proposed).
 - "Marry in Lent, live to repent." Said of Bryony's Lady Day wedding, by the old.
-- "Gotobed women don't marry. They keep shop. Her mother never did, nor Ebba, and look at you." Nan's, said to the shopkeeper's face once. Hester and Mary stay [under]; this line is all of them that reaches the screen.
+- "Gotobed women don't marry. They keep shop. Ebba's mother never did, nor Ebba, and neither have you." Nan's, said to the shopkeeper's face once. Hester and Mary stay [under]; this line is all of them that reaches the screen.
 - "St Swithin's day, if thou dost rain, for forty days it will remain." 15 July; this year it doesn't rain.
 - "The Devil goes nutting on Holy Rood day." 14 September, so nobody goes nutting.
 - "After Michaelmas the Devil spits on the blackberries." Nobody picks after Michaelmas, and the strict stop at Old Michaelmas, 10 October.
@@ -441,7 +441,7 @@ Weather, work and feasts [show]:
 
 The marsh, and luck [show unless marked]:
 
-- "Stop waiting and it'll send them home." (shipped, said at the Bells)
+- "If you stop waiting for someone, the marsh sends them home." (shipped, said at the Bells)
 - "A debt doesn't wait on a burying." (Nan, shipped)
 - "Sweet as Sunday." Of milk that hasn't turned: it used to be praise, and now it comes with a sideways look.
 - "Is it turning?" A greeting between women in the morning, meaning the milk, and meaning "all well with you?" The answer they want is "turning nicely."
@@ -462,11 +462,11 @@ Days 1 to 5 are Candlemas Monday 2 February to Friday 6 February, all fog. Playe
 | --- | --- | --- | --- |
 | 1, Mon 2 Feb, Candlemas | Morning counter slot | Any pool visit. | None. |
 | 1 | Night, `wilf_eels` at the step | The pail of eels on the step, cold and alive (shipped `wilf_eels_on_step`, `wilf_eels_cold`). | Wilf: "I left the little one in the trap. Mum says the last one's the Neighbour's." Susan, from the lane, not seen: "Wilf." He goes red to the ears and runs. |
-| 2, Tue 3 Feb | Morning counter slot: Nan | Nan: "My linctus. And don't count it out drop by drop." | Nan: "I clipped a girl's ear at your yard gate this morning. Stood there with her face to the fen and said she wished the fog would lift. You don't. Not for weather. Not for anything." |
+| 2, Tue 3 Feb | Morning counter slot: Nan | Nan: "My linctus. And don't count it out drop by drop." | Nan: "I clipped a girl's ear at your yard gate this morning. She stood there facing the fen, saying she wished the fog would lift. You don't wish that. Not for the weather, not for anything." |
 | 2 | Morning, `josiah_cart` | Salt; Coldhythe wants anything bottled; Mother Sedge's door (shipped `josiah_wants_bottles`, `josiah_sedge_door`). | Josiah: "Asking, Coldhythe calls it. You'd go to the old woman up at Coldhythe and say it to her face, whatever it was you wanted. I've carried plenty to her door. What they said on the step was never my business." |
 | 2 | Idle vignette | | Shop: "A woman goes all the way down the lane to fetch her boy rather than shout his name across the fen. She brings him back by the collar." |
-| 4, Thu 5 Feb | Counter: Amos | Candles for the vestry, and the clock (shipped `amos_greets`, amended to clock-winding). | Amos: "I write them at the back of my own book, them that go out. Nobody has asked me what it's for." |
-| 4 | Counter: Hob | Shipped `hob_greets` (the cows in a mood), then: "That red heifer I had off Coldhythe market. She's had two hurdles down since Tuesday, and this morning she was stood in the water trough, drinking out of it. I paid too much for her." | None. |
+| 4, Thu 5 Feb | Counter: Amos | Candles for the vestry, and the clock (shipped `amos_greets`, amended to clock-winding). | Amos: "I write down the ones who go out into the marsh, at the back of my own book. Nobody has asked me what it's for." |
+| 4 | Counter: Hob | Shipped `hob_greets` (the cows in a mood), then: "That red heifer I bought at Coldhythe market. She's knocked two fence hurdles down since Tuesday, and this morning she stood in the water trough, drinking out of it. I paid too much for her." | None. |
 | 4 | Counter: third slot | Any pool visit. If it draws Ivy, she opens with eggs, not grief. | None. |
 
 The order of day 2's two scenes doesn't matter: neither lore line needs the other first.
@@ -475,15 +475,15 @@ The order of day 2's two scenes doesn't matter: neither lore line needs the othe
 
 The rest of the premise comes after the walk, at most one lore line a visit, each closing an ordinary visit. On most routes the played days in these weeks are 10, 15, 22 and 25; the rest of the days get played when work is open. So these lines are fixed by their order, not their dates, and anything not reached by day 28 moves into days 30 and 31.
 
-- Hob's tease, week 2, a winter visit, no lore. [show] Hob: "Ice is bearing on the washes. You won't be wanting my rake this year."
+- Hob's tease, week 2, a winter visit, no lore. [show] Hob: "The ice on the washes will bear a man now. You won't be wanting my rake this year."
 - Nan's bun. Day 10, her visit (shipped `nan_in_for_linctus`), before her winter visits end. [show] Nan: "I've brought you a bun. Count the raisins, you always do. There's eleven."
 - Two knocks. The shipped `idle_knock`, once, in week 2. Its reason stays unsaid. [show]
-- Sour milk. Hob, customer news line, on day 10, the played day before day 15's sweet churn. [show] Hob: "Churn's turned overnight, sour right through. That's a dairy doing what it should."
+- Sour milk. Hob, customer news line, on day 10, the played day before day 15's sweet churn. [show] Hob: "The churn's gone sour overnight, right through. That's a dairy doing what it should."
 - Count the posts. Nan, customer news line, on a played day before her winter visits end on 14 February other than day 10; if none is played, Bryony carries it as Gran's word ("Gran says next time the fog lifts, you're to count the posts."). It comes before the clear morning of 9 March. [show] Nan: "You were out on that causeway Sunday. Next time count the posts and look at nothing else."
-- Must have asked, first plant: trivial luck, laughed at. Bryony, gossip, week 2 or 3. [show] Bryony: "Wilf had a pike out from under the ice as long as his arm. Lettice told him he must have asked, and he's been carrying it round the whole street."
-- Must have asked, second plant: Ivy's hen, late February (week 4), when the brown hen lays her first egg since Martinmas. She says nothing after it, and the tease falls flat on her. This is the first time it shows an edge. It is not a confession: Ivy never confesses. [show] Ivy: "The brown hen's laid. First since Martinmas. Lettice said she must have asked, and they all laughed at the Bells."
-- The chalk. Amos, customer news line, weeks 3 or 4, only in a week the mark moved. [show] Amos: "Up an inch on Saturday, and five of us at the door to see it. When it stops, you'll see nobody stood there at all."
+- Must have asked, first plant: trivial luck, laughed at. Bryony, gossip, week 2 or 3. [show] Bryony: "Wilf pulled a pike out from under the ice as long as his arm. Lettice told him he must have asked the marsh for it, and he's been carrying it round the whole street."
+- Must have asked, second plant: Ivy's hen, late February (week 4), when the brown hen lays her first egg since Martinmas. She says nothing after it, and the tease falls flat on her. This is the first time it shows an edge. It is not a confession: Ivy never confesses. [show] Ivy: "The brown hen's laid, her first egg since Martinmas, when the pigs were killed. Lettice said the hen must have asked the marsh for it, and they all laughed at the Bells."
+- The chalk. Amos, customer news line, weeks 3 or 4, only in a week the mark moved. [show] Amos: "Up an inch on Saturday, and five of us at the door to see it. The week it stops moving, you'll see nobody standing there at all."
 - The staithe throw. Idle vignette, weeks 2 to 4. [show] Shop: "Down at the landing a man throws a clay pipe off the end of the boards and stands looking at the water where it went in. Nobody calls out to him."
 - The shutter. Idle vignette, an evening slot, never straight after a heavy scene. [show] Shop: "Down the lane, someone closes the fen-side shutter before they light the lamp."
-- Must have asked, as rumour of a real sign: Hob, customer news line, after Wat's first visit (day 10) and after both plants. [show] Hob: "When Wat Fenner's mare walked home out of the water, they said at the Bells he must have asked. They still say it when he's not in. Not that I'm saying."
-- Ivy makes no confession. If she touches it at all, it is late (after her forgetting in June), and only this: [show] Ivy: "Folk say I asked. I'll say nothing to that."
+- Must have asked, as rumour of a real sign: Hob, customer news line, after Wat's first visit (day 10) and after both plants. [show] Hob: "When Wat Fenner's mare walked home out of the water, they said at the Bells he must have asked the marsh for her. They still say it when he's not in. Not that I'm saying."
+- Ivy makes no confession. If she touches it at all, it is late (after her forgetting in June), and only this: [show] Ivy: "Folk say I asked the marsh. I'll say nothing to that."

@@ -36,12 +36,19 @@ played morning brings ordinary customers after its story beats, each with a smal
   spending it and never leaving a slot short; over 20 seeds and the three players the gap cost no customer and changed
   about one customer-day in six, the first on day 75. The gap reads the draw; what a return says reads the save: a visit of
   a family one of whose visits has come to the counter on this save (written into `State.said` as it arrives, `has_come`) says its `again` line
-  in place of its ask and signs, then the rows the larger size adds, so a family drawn only on a day the player skipped
+  and then its `again_signs` line in place of its ask and signs, then the rows the larger size adds, so a family drawn only on a day the player skipped
   still gets its plain ask. The ask and signs of a case are never said twice in a save
   (`app/gotobeds_app/sim/showings.py`). Each `again` line carries the ask's own span with the same `points_at`: the
   customer's guess is a clue, so a return keeps it and the `asked` reply stays true (`again_span`, and `again_missing`
-  for a size with no return line, `app/gotobeds_app/content/customers/checks.py`). A return's lines say nothing a grid row
-  turns on: no fever, sweat, phlegm, wet, rain, damp, water or fog, and no weekday name.
+  for a size with no return line, `app/gotobeds_app/content/customers/checks.py`). The `again` line says nothing a grid row
+  turns on: no fever, sweat, phlegm, wet, rain, damp, water or fog, and no weekday name. **The `again_signs` line says the
+  signs again in new words** (design ruling on #745, reading #712's rule as the `again` line's alone): a clue is always in
+  the text (`docs/decisions/teaching.md`, "Minigames teach by trying, not by text"), and a return that said only its
+  `again` line left two or three conditions standing on every return. One line serves every size of a family, so it
+  names nothing seasonal and no weekday, and it points at the same features as the family's signs line, never a row the
+  larger sizes add (`again_signs_missing`, `again_signs_span`). Every diagnosis visit's grid, first and on a return, must
+  leave exactly one condition standing from the features its said lines point at and its ringed features
+  (`grid_open`, `app/gotobeds_app/content/customers/grids.py`).
   **A pool entry may wait** (design ruling on #633): `events` keeps it to the days a calendar event falls on (Josiah, on
   the carter's Tuesdays and Fridays), and `when`, beat conditions only, keeps it to the days after the latest day those
   beats are placed, while they stand so (Tom after Lady Day's scene, Agnes after her walk home). The entry is skipped on

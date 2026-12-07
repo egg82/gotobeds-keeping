@@ -193,7 +193,7 @@
  "signs": [
   {
    "id": "no_tea",
-   "label": "Cobb refuses the cup unasked",
+   "label": "Cobb turns down the cup before it's offered",
    "line": {
     "id": "sign_no_tea",
     "speaker": {
@@ -216,7 +216,7 @@
   },
   {
    "id": "child_dare",
-   "label": "A child dared your step",
+   "label": "A child touched your step on a dare",
    "line": {
     "id": "sign_child_step",
     "speaker": {
