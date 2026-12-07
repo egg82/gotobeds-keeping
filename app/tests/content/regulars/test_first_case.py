@@ -4,8 +4,8 @@ visit says the line for how it went, naming what was given. A visit whose winnin
 condition writes nothing. The content check holds every eligible season to a right and a wrong line."""
 from dataclasses import replace
 
-from gotobeds_app.engine import FIRST_CASE_STATES, Serve, State, Visit, World, apply, first_case_given, new_game
-from gotobeds_app.engine.counter.first_case import first_case
+from gotobeds_app.engine import Serve, State, Visit, World, apply, new_game
+from gotobeds_app.engine.counter.first_case import FIRST_CASE_STATES, first_case, given as given_name
 from gotobeds_app.content.news.first_case import check_first_cases
 from gotobeds_app.minigames.diagnosis import Answer, winners
 from gotobeds_app.services import shipped
@@ -45,7 +45,7 @@ def test_a_right_first_case_is_remembered_by_the_next_visit_naming_what_was_give
     after = served(at(THAW), "hob_cough_chesty", True)
     assert first_case(after, W, "hob") == "right"
     given = answer(visit("hob_cough_chesty"), True).remedy
-    assert first_case_given(after, W, "hob") == LIB.cases["cough_chesty"].remedy(given).name
+    assert given_name(after, W, "hob") == LIB.cases["cough_chesty"].remedy(given).name
     assert said_by(after, "hob_first_case_thaw_right") == "hob"
 
 

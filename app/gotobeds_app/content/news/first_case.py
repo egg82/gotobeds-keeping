@@ -12,7 +12,8 @@ front room's ordinary customers"):
 
 from collections.abc import Iterator, Mapping
 
-from ...engine import FIRST_CASE_STATES, Calendar, Content, News, When, tells
+from ...engine import Calendar, Content, News, When
+from ...engine.counter.first_case import FIRST_CASE_STATES, tells
 from ...minigames.diagnosis import Case
 from ..diagnosis import CaseDiagnosis
 from ..problem import Problem

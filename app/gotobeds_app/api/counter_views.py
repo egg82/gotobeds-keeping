@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
+from ..engine.counter.first_case import given
 from .day_views import DayView, day_at
 from .views.blank_list import BlankListView, blank_list_view
 from .views.wall.night_short import NightShortView, fits, night_short
@@ -204,7 +205,7 @@ def _returned_fills(state: engine.State, world: engine.World) -> dict[str, str] 
 
 def _given(state: engine.State, world: engine.World, villager: str) -> dict[str, str] | None:
     """What a `given` span says at `villager`'s visit: what they were given at their first case of the season."""
-    name = engine.first_case_given(state, world, villager)
+    name = given(state, world, villager)
     return None if name is None else {"given": name}
 
 
