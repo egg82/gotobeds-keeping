@@ -62,6 +62,7 @@
   {"id": "hob_follows_abner", "cast": ["hob"], "lines": ["hob_after_milking", "hob_sees_abner", "hob_never_asked"], "when": {"trust": "abner", "is": ["wary", "even"]}, "source": "bible"},
   {"id": "bryony_basket_on_step", "cast": [], "lines": ["bryony_basket_on_step"], "when": {"trust": "bryony", "is": ["wary"]}, "source": "bible"},
   {"id": "bryony_basket_left", "cast": [], "lines": ["bryony_basket_left"], "when": {"trust": "bryony", "is": ["wary"]}, "source": "bible"},
+  {"id": "bells_supper", "cast": [], "lines": ["bells_supper"], "when": {"beat": "lettice_passes_gossip", "is": ["seen"]}, "source": "draft"},
   {"id": "lettice_passes_gossip", "cast": ["lettice"], "lines": ["lettice_looks_in", "lettice_abner_snug", "abner_recalled", "lettice_abner_coming", "lettice_supper_free"], "when": {"trust": "lettice", "is": ["close"]}, "source": "bible"},
   {"id": "abner_knocks_first", "cast": ["abner"], "lines": ["abner_knocks_first"], "when": {"trust": "abner", "is": ["wary"]}, "source": "draft"},
   {"id": "abner_lingers_outside", "cast": ["abner"], "lines": ["abner_lingers_outside"], "when": {"trust": "abner", "is": ["wary"]}, "source": "draft"},
