@@ -51,6 +51,9 @@ class CaseView(BaseModel):
     features: list[FeatureView]
     conditions: list[ConditionView]
     remedies: list[RemedyView]
+    dilemma: bool
+    """The case leaves two conditions standing, both true, so no mark chooses between them; the page says so once the
+    marks leave two standing. Which two is never said."""
 
 
 @router.get("/saves/{save_id}/cases/{case_id}", response_model=CaseView, responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
@@ -65,7 +68,8 @@ def get_case(save_id: SaveId, case_id: str, account: Account, svc: Svc) -> CaseV
     return CaseView(id=table.id, features=[FeatureView(id=f.id, name=f.name, ring=None if f.ring is None else rings[f.ring])
                                            for f in table.features],
                     conditions=[ConditionView(id=c.id, name=c.name, ends=c.ends, has=dict(c.has)) for c in table.conditions],
-                    remedies=[RemedyView(id=r.id, name=r.name, treats=list(r.treats)) for r in table.remedies])
+                    remedies=[RemedyView(id=r.id, name=r.name, treats=list(r.treats)) for r in table.remedies],
+                    dilemma=table.dilemma)
 
 
 class CharmView(BaseModel):
