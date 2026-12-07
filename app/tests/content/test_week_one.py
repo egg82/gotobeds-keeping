@@ -56,8 +56,8 @@ def test_her_second_case_steps_past_the_guided_one_with_a_mark_that_is_no() -> N
     assert verdict.ok and not visit.guided and visit.due_in_days == 3
     assert len(case.features) >= len(first.features) and "no" in case.truth.values()
     assert "no" not in first.truth.values()
-    [win] = verdict.winners
-    assert visit.on_outcome[case.remedy(win.remedy).outcome].meets == "real_problem"
+    assert {w.remedy for w in verdict.winners} == {"tonic_told", "tonic_gran"}
+    assert all(visit.on_outcome[case.remedy(w.remedy).outcome].meets == "real_problem" for w in verdict.winners)
     assert {r.meets for r in visit.on_outcome.values()} == {"real_problem", "request", "neither"}
 
 

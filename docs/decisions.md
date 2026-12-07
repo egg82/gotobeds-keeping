@@ -78,6 +78,8 @@ whose heading is not in that file.
   and on what day, from the server; the first time, a line says what the two cost.
 - [A dilemma leaves two standing, and the page says so](decisions/counter.md): a case marked `dilemma` has two true
   conditions, both cure, and the page says no mark chooses between them.
+- [A person-reading offers two humane responses](decisions/counter.md): a person-reading's one condition takes two
+  responses that differ in values, both meeting it at the same trust, each with its own mark.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 

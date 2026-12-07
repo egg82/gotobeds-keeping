@@ -9,10 +9,12 @@ from .steer import Aim
 
 def _best(visit: Visit) -> str:
     """The outcome that earns `visit`'s patron the most trust, or the let-go aim when no reply concludes on its own
-    reply alone (a keeping's result is its threading's, which the steered player does not choose)."""
+    reply alone (a keeping's result is its threading's, which the steered player does not choose). Of equals, the first
+    in the data, so a second humane response never displaces the one listed first."""
     order = ("real_problem", "request")
-    found = [(order.index(r.meets), o) for o, r in visit.on_outcome.items() if r.meets in order and r.works is None]
-    return min(found)[1] if found else LET_GO[visit.kind]
+    found = [(order.index(r.meets), i, o) for i, (o, r) in enumerate(visit.on_outcome.items())
+             if r.meets in order and r.works is None]
+    return min(found)[2] if found else LET_GO[visit.kind]
 
 
 def trust_aims(world: World, patron: str, band: str, day: int) -> tuple[Aim, ...]:

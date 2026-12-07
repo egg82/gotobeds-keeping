@@ -119,6 +119,8 @@
       {"case": "maud_yesterday", "pieces": 3},
       {"case": "maud_years", "pieces": 3},
       {"case": "maud_years", "settled": [], "pieces": 7, "reason": "Her years after both earlier visits were missed: the releasing rolls forward and frees all three subjects at once, so it opens with their three names, three holds and the feather, and no ten-place cord does it with fewer. Rolling forward is the kinder rule: the extra charms come from the player's own misses, in this one start, and freezing a missed subject for good would close Maud's later releases for one slip."},
+      {"case": "maud_years_warned", "pieces": 3},
+      {"case": "maud_years_warned", "settled": [], "pieces": 7, "reason": "The warned twin of maud_years, for the same reason. Her years after both earlier visits were missed: the releasing rolls forward and frees all three subjects at once, so it opens with their three names, three holds and the feather, and no ten-place cord does it with fewer. Rolling forward is the kinder rule: the extra charms come from the player's own misses, in this one start, and freezing a missed subject for good would close Maud's later releases for one slip."},
       {"case": "maud_whole", "pieces": 4}
     ],
     "forgetting": [

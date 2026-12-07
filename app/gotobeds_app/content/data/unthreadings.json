@@ -71,6 +71,7 @@
     },
     {"id": "maud_yesterday", "ring": "maud", "frees": ["nights", "twelfth"], "outcome": "maud_yesterday"},
     {"id": "maud_years", "ring": "maud", "frees": ["nights", "twelfth", "years"], "outcome": "maud_grey_hair"},
+    {"id": "maud_years_warned", "ring": "maud", "frees": ["nights", "twelfth", "years"], "outcome": "maud_grey_warned"},
     {"id": "maud_whole", "ring": "maud", "frees": ["nights", "twelfth", "years", "maud"], "outcome": "maud_changing"},
     {"id": "kit_whole", "ring": "kit", "frees": ["kit"], "outcome": "kit_grows"}
   ]

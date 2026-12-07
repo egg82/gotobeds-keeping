@@ -3,7 +3,9 @@ case from every way its ring can hang when it comes.
 
 A ring's cases come in the order of the played days whose visits owe them. Before each, every earlier case on the ring
 was either missed (the ring hangs as it was) or released by one of its winning plans (those charms off, its subjects
-settled); every one of those start states is checked, so a case still solves when an earlier visit went unserved.
+settled); every one of those start states is checked, so a case still solves when an earlier visit went unserved. Cases
+one visit owes through different replies are alternatives (`alternatives`): the visit ends one way, so each is checked
+from the starts before any of them, never from another's.
 Of the `when`s on the visits that owe a case, only those waiting on an earlier releasing on the same ring having been
 done are followed (`needs`): that case is checked only from starts with that releasing's subjects settled. Every other
 `when` is not followed, so a gated case is checked from more starts than it can meet, never fewer.
@@ -44,6 +46,16 @@ def owing_order(content: Content, unthreadings: Mapping[str, Unthreading]) -> li
     return out + [c for c in unthreadings if c not in out]
 
 
+def alternatives(content: Content, unthreadings: Mapping[str, Unthreading]) -> dict[str, frozenset[str]]:
+    """Each case one visit owes beside another, with every case it is owed beside (itself included)."""
+    out: dict[str, frozenset[str]] = {}
+    for v in content.visits:
+        owed = frozenset(r.releases for r in v.on_outcome.values() if r.releases is not None and r.releases in unthreadings)
+        for c in owed if len(owed) > 1 else ():
+            out[c] = out.get(c, frozenset()) | owed
+    return out
+
+
 def _canonical(case: unthread.Case, off: set[str], settled: set[str]) -> Start:
     return (tuple(c.id for c in case.charms if c.id in off), tuple(s.id for s in case.subjects if s.id in settled))
 
@@ -81,25 +93,27 @@ def meets(owed: list[frozenset[str]], start: Start) -> bool:
     return not owed or any(n <= set(start[1]) for n in owed)
 
 
-def walk_starts(order: list[str], unthreadings: Mapping[str, Unthreading], owed: Mapping[str, list[frozenset[str]]]
-                ) -> Iterator[tuple[str, Start, tuple[str, ...]]]:
+def walk_starts(order: list[str], unthreadings: Mapping[str, Unthreading], owed: Mapping[str, list[frozenset[str]]],
+                together: Mapping[str, frozenset[str]]) -> Iterator[tuple[str, Start, tuple[str, ...]]]:
     """Each case in `order` (one ring's) from each start the ring's earlier cases can leave and some visit owing it can
-    come at (`owed`, from `needs`), with the solver's failures from there."""
+    come at (`owed`, from `needs`), with the solver's failures from there. Alternatives (`together`, from `alternatives`)
+    each start from the starts before the first of them."""
     starts: set[Start] = {((), ())}
+    base, group = set(starts), frozenset[str]()
     for case_id in order:
+        if case_id not in group:
+            base, group = set(starts), together.get(case_id, frozenset({case_id}))
         case = unthreadings[case_id].case
-        reached = set(starts)
-        for start in sorted(s for s in starts if meets(owed[case_id], s)):
+        for start in sorted(s for s in base if meets(owed[case_id], s)):
             failures, winners = _checked(case, start)
             yield case_id, start, failures
             for plan in () if failures else winners:
-                reached.add(_canonical(case, {*start[0], *plan}, {*start[1], *case.frees}))
-        starts = reached
+                starts.add(_canonical(case, {*start[0], *plan}, {*start[1], *case.frees}))
 
 
 def _ring_cases(content: Content, order: list[str], unthreadings: Mapping[str, Unthreading]) -> Iterator[Problem]:
     owed = needs(content, {c: unthreadings[c] for c in order})
-    for case_id, start, failures in walk_starts(order, unthreadings, owed):
+    for case_id, start, failures in walk_starts(order, unthreadings, owed, alternatives(content, unthreadings)):
         if failures:
             where = () if start == ((), ()) else (f"off={','.join(start[0])}", f"settled={','.join(start[1])}")
             yield Problem(f"unthreadings.{case_id}", "case_fails", (*failures, *where))

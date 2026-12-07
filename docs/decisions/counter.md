@@ -555,3 +555,31 @@ standing pair, so it stays true when marks set against what was said leave the w
   the check could no longer catch it.
 - **Rejected:** sending the two true conditions so the page can match them. That names the answer on the table.
 - **Rejected:** a line saying the two standing are both true. Over a wrong pair it is false.
+
+## A person-reading offers two humane responses
+
+In a person-reading (a patron's diagnosis visit, whose answer is about the asker) the grid still narrows to one
+condition, and that condition takes two responses that differ in values, not in correctness: telling or sparing,
+going with someone or leaving them their privacy, drawing a thing out or naming it. In the owner's words: "I like the
+idea of splitting it." The condition's `treats` lists both remedies and its `ends` names both. Both replies are
+`real_problem` with the same `trust`, so neither costs trust and neither reads as wrong, and neither opens a second
+chance (`engine/passing/stood.py`, `missed`). Each has its own outcome and its own mark in play
+(`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear").
+
+The second response never strands what reads the first: every name on Ebba's list, every way's piece and every later
+visit that the first response leads to reads the second as well, and where a line would be untrue for the second it
+has a sibling keyed on it (`app/tests/content/readings/test_two_responses.py`). A second response that releases needs
+its own releasing case on the ring, with the first's `frees` and an outcome of its own (`maud_years_warned`, outcome
+`maud_grey_warned`), because the result a done release records is its case's outcome, not the reply's
+(`engine/back_room/release.py`); the two are alternatives to the content check (`content/unthread_checks.py`,
+`alternatives`). The steered simulator serves a reading's first response when it wants the most trust, so a second
+response never moves a route (`sim/branches/trust.py`, `_best`).
+
+Not every reading has one. Day 1's guided First keeps its single response, since its only lesson is that the ask isn't
+the need. Kit's supper, the stranger at the Bells, Maud's nights and her one day, her dropsy and Josiah's fog cough
+keep one each: in each, any other answer withholds the need, repeats the first in other words, or is worse medicine.
+
+- **Rejected:** asking Kit yourself on the step at his growing visit. It takes the one question Wat has to ask his own
+  son away from him, so a player would read it as the wrong answer.
+- **Rejected:** sharing the plain releasing between the two Maud's-years replies. After the night no `when` could tell
+  them apart, so the warned reply could have no mark of its own.

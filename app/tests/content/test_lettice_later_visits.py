@@ -26,7 +26,7 @@ def test_the_visits_fall_on_the_year_plans_days_with_the_bibles_deadlines() -> N
 
 
 def test_her_boy_is_awake_and_saying_so_meets_the_real_problem() -> None:
-    [win] = check_case(LIB.cases["lettice_son_walks"]).winners
+    win = next(w for w in check_case(LIB.cases["lettice_son_walks"]).winners if w.remedy == "tell_awake")
     state = serve(morning(30), "lettice_son_walks", win.remedy)
     assert dict(state.results)["lettice_son_walks"] == "boy_awake" and trust(state, "lettice") == 2
     assert "lettice_boy_reeds" in dict(state.learned)
