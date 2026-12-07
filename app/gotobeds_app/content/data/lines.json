@@ -877,6 +877,8 @@
   {"id": "sent_cups_held", "speaker": "lettice", "mood": "neutral", "source": "design", "text": "You told me in June you'd drink it. I've kept that on your slate with the rest."},
   {"id": "sent_cups_filled_again", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At closing time Lettice Crane comes up from the Bells with a jug. She takes down the two cups from your shelf, where they have stood since she brought them back in the tea towel, and fills only the second."},
   {"id": "sent_cups_held_again", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "You told me the second time I asked that you'd drink it. I've kept that on your slate with the rest."},
+  {"id": "echo_cups_kept", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice's two cups still stand side by side on the shelf behind the counter. You dust round them, and leave them where they are."},
+  {"id": "echo_cups_returned", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "There is a gap on the shelf behind the counter where Lettice's two cups would have stood. You put the jar of string back in it."},
   {"id": "sent_lettice_forgot", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "I had you make me forget something once. I couldn't tell you what it was, and I've never once missed it."},
   {"id": "sent_lettice_remembers", "speaker": "lettice", "mood": "sheepish", "source": "draft", "text": "I asked you once to make me forget my brother. I'm glad now you never did. Somebody on this street ought to remember Jory."},
   {"id": "sent_drink", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You drink to Ebba from the second cup. Lettice's stands empty beside it."},
