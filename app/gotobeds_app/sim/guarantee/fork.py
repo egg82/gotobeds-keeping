@@ -4,8 +4,8 @@ from dataclasses import dataclass, replace
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    Command, EndSlot, Make, Next, Open, Refused, SetAside, Slot, Source, State, StayUp, Terms, Trade, WaitFor, World,
-    apply, counter, makeable, offers, recipe_for, terms_offered, waitable,
+    SLOT_HOURS, Command, EndSlot, Make, Next, Open, Refused, SetAside, Slot, Source, State, StayUp, Terms, Trade, WaitFor, World,
+    apply, counter, makeable, offers, recipe_for, slot_beats, terms_offered, waitable,
 )
 
 from ..deadlines import calling_needs
@@ -38,37 +38,57 @@ def needed(world: World, entry: Open) -> frozenset[str]:
     return frozenset(want)
 
 
-def _own_work(state: State, library: Library, world: World, entry: Open, need: frozenset[str]) -> list[Command]:
+def _own_work(state: State, library: Library, world: World, entry: Open) -> list[Command]:
     out: list[Command] = []
     if entry.asking:
         out += [Terms(entry.visit, t.id) for t in terms_offered(state, world, entry)]
     if entry.owes is not None and state.held(entry.owes) > 0:
         out.append(SetAside(entry.visit))
-    for r in makeable(state, world):
-        if r.makes == entry.owes:
-            out.append(Make(r.id, entry.visit))
-        elif entry.forgets is not None and (r.id not in state.last_made or r.id in state.forgotten):
-            out.append(Make(r.id))
-        elif r.makes in need and state.held(r.makes) == 0:
-            out.append(Make(r.id))
+    out += [Make(r.id, entry.visit) for r in makeable(state, world) if r.makes == entry.owes]
     if entry.at_night and state.slot is Slot.NIGHT:
         out += [w for w in threads(state, library, world, holding_only=True) if getattr(w, "visit", None) == entry.visit]
-        out.append(StayUp())
     return out
 
 
+def _makes(state: State, world: World, entry: Open, need: frozenset[str]) -> list[Command]:
+    """Makes toward the work: a recipe a forgetting would spend as a memory, or a remedy it needs (one a sourcing or
+    trade wants in payment) the shop holds none of."""
+    return [Make(r.id) for r in makeable(state, world) if r.makes != entry.owes and (
+        (entry.forgets is not None and (r.id not in state.last_made or r.id in state.forgotten))
+        or (r.makes in need and state.held(r.makes) == 0))]
+
+
+def _brings(world: World, beat: str, need: frozenset[str]) -> bool:
+    """`beat` is a trade offering, or a forager whose sourcing brings, something the work needs."""
+    visit = world.content.visit_by_id.get(beat)
+    if visit is None:
+        return False
+    return (visit.kind == "trade" and any(x in need for x in visit.offers)) or any(
+        s.supply.kind == "forage" and s.supply.ref == visit.villager and any(x in need for x, _ in s.brings)
+        for s in world.content.sourcing)
+
+
+def _worth_waiting_for(state: State, world: World, need: frozenset[str]) -> bool:
+    """A beat later in this slot brings something the work needs, so letting the one at the counter go alone, keeping
+    the slot, can matter."""
+    beats = slot_beats(state, world, state.day, state.slot)
+    return any(_brings(world, b, need) for b in (*state.next_up, *beats[state.beat + 1:]))
+
+
 def tools(state: State, library: Library, world: World, entry: Open, need: frozenset[str]) -> list[Command]:
-    """The commands the fork tries from `state`, its own work first."""
-    out = _own_work(state, library, world, entry, need)
+    """The commands the fork tries from `state`, most likely to finish first, so the search's first path is usually the
+    one that does: its own work, what brings something it needs that the shop holds none of, makes toward it, the slot ended, the counter's beat let go
+    alone when a later one brings something, a stay-up when the night's hours fall short, and the waits."""
+    out = _own_work(state, library, world, entry)
     out += [Source(o.sourcing.id) for o in offers(state, world)
-            if o.refused is None and any(x in need for x, _ in o.sourcing.brings)]
+            if o.refused is None and any(x in need and state.held(x) == 0 for x, _ in o.sourcing.brings)]
     beat = counter(state, world)
-    if beat is not None:
-        visit = world.content.visit_by_id.get(beat)
-        if visit is not None and visit.kind == "trade" and any(x in need for x in visit.offers):
-            out.append(Trade(beat))
-        out.append(Next())
+    if beat is not None and _brings(world, beat, need) and world.content.visit_by_id[beat].kind == "trade":
+        out.append(Trade(beat))
+    out += _makes(state, world, entry, need)
     out.append(EndSlot())
+    out += [Next()] if beat is not None and _worth_waiting_for(state, world, need) else []
+    out += [StayUp()] if entry.at_night and state.slot is Slot.NIGHT and state.hours_left < SLOT_HOURS[Slot.NIGHT] else []
     out += [WaitFor(w.id) for w in waitable(state, world) if w.preview is not None and w.preview.arrives.day <= entry.due]
     return out
 
