@@ -56,7 +56,8 @@ def _news_said(state: State, world: World) -> State:
         return state
     if not visit.news:
         return _opening_said(state, world, visit)
-    chosen = next((n for n in candidates(world, visit) if n.line == news_line(state, world, visit)), None)
+    line = news_line(state, world, visit)
+    chosen = next((n for n in candidates(world, visit) if n.line == line), None)
     return state if chosen is None or chosen.when is None else note_said(state, visit.id, chosen.line)
 
 
