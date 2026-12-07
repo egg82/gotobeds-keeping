@@ -22,15 +22,24 @@ fifty), Tom from the first character sheet (young, as Bryony's own age). Ebba, w
 A portrait always shows the whole face, scaled to its frame and never cut off, at any width. On a phone the window takes about
 a third of the width so a causeway post and Ebba's figure read; `app/client/render/phone-counter.mjs` measures both in a
 real browser at 360 and 390 wide.
-On a phone-layout counter the wall band grows to hold the talk, its choices and the owed notes, and the counter grows with
-it; nothing is squeezed to the viewport, so a note never sits under a choice. `app/client/render/fit/wall-note.mjs` checks it
-from 390 to 768 wide.
+The counter and the back room are the room and the ledger (the owner's layout B, #771). On a desk screen the room takes
+the left column, the wall over the counter top, with nothing laid over the wall; one ledger column at the right, 28em
+wide, holds the words: the day's label, the customer's face in a hatch beside it, the talk and its choices, the owed
+notes, and in the back room the years spent, the night's slips and the Stay up card. Text grows down the ledger, and the
+bottom bar runs under both. A price or trade card is an object the player picks from, not talk, so on a desk it sits on
+the counter top at its right, by the ledger's edge, while it is asked; its rows follow the choices' order and open with
+their words, and it covers no stock, tool or candle (design session, #771). The back room's rings hang on the beam
+beside the window, those past its width on a second row, never hidden. On a phone the two stack: a strip of the room
+with the window at a third of the width, then the ledger, with a price card straight under its choices, then the
+counter top. Nothing is squeezed to the viewport, so a note never sits under a choice
+(`app/client/render/fit/wall-note.mjs` checks it from 390 to 768 wide). Superseded (2026-12-07, #771): the three bands, with the window,
+the day's label, the face and the talk all on the wall over the counter top.
 On a phone the counter top is as tall as its stock and the page scrolls; the stock never rides above the room line, and the
 bottom bar stays pinned inside the screen at every scroll position (design session, on #693). With little stock the counter
-is the same as before. `app/client/render/jars/tall-stock.mjs` measures the fullest stock at 390 by 667.
+top fills the rest of the screen. `app/client/render/jars/tall-stock.mjs` measures the fullest stock at 390 by 667.
 Every screen fits a desk screen at every text size, in both fonts (owner, on #548): from a 1080p laptop to 4K at 100,
-150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole and the page never scrolls. Text wraps
-or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
+150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole, nothing spills out of its part of the
+screen over another, and the page never scrolls. Text wraps or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
 screen at a large text size may a box scroll, and only when it holds a long run (the calendar's week), with its
 scrollbar shown and the rest of the screen still in view. `app/client/render/fit/fit.mjs` checks it in a real browser.
 The bought art never enters git or a public image (`docs/engineering/shipping.md`, "Assets"); screenshots of the game in the
@@ -121,7 +130,7 @@ line the player needs.
   light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
   has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
   with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
-  behind the talk while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `app/client/render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
+  (the wall and the counter top, beside the ledger, and behind it on a phone) while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `app/client/render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
   what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
   its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
   in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture
@@ -130,7 +139,7 @@ line the player needs.
   walking up the causeway has no picture, and an adult never stands in for her.
 - **The room has its stove.** The shop's lines light it, open it and burn things in it, so the counter draws it: the
   Hometown pack's iron stove, picked and never drawn, standing on the wall's foot at the right, a stove's width in
-  from the edge, behind the talk, and clear of every control, the window and the portrait at phone and desktop widths
+  from the wall's edge, and clear of every control, the window and the portrait at phone and desktop widths
   (`app/client/render/phone-counter.mjs` measures both). Its four coal frames loop by background position like the candle and stop
   under the motion setting. A line about the stove names the counter as its backdrop, which draws no pane of its own:
   Jory's coat on the coals (`coat_burns`, `coat_dried_burns`, `coat_burns_late`).
