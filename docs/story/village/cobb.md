@@ -18,11 +18,11 @@ Part of the village bible; the index is `docs/story.md`.
 - Sample lines:
   - "Good day. The law asks me to weigh the sundew. It does not ask me to admire it, though I do."
   - "No, thank you. I may not accept anything from a shop I inspect. Not even tea."
-  - "The door says the water is moving. I am obliged to it."
+  - "The church door says the water is moving, and I am bound by what it says."
 
 ### Body
 
-- Gout, his alone: a hot, swollen great toe after the Bells' Thursday dinners in winter and after Michaelmas goose. He walks stiffly to the scales and buys nothing for it here. One counter line at most: "The law forbids me your colchicum. I buy it in Coldhythe, at twice the price, from a man I would not let weigh flour." **[show]**
+- Gout, his alone: a hot, swollen great toe after the Bells' Thursday dinners in winter and after Michaelmas goose. He walks stiffly to the scales and buys nothing for it here. One counter line at most: "The law forbids me your colchicum, the gout medicine. I buy it in Coldhythe, at twice the price, from a man I would not let weigh flour." **[show]**
 
 ### Want and secret
 
@@ -36,9 +36,9 @@ Day 176, the afternoon. It combines what came before. Proposed: the lines below 
 - **Why:** a bottle for Mrs Cobb's doorstep in the low town, against the damp coming in. He pays in full, in kind, and writes it in the ledger himself.
 - **The lines:**
   - `cobb_bottle_not_county`: "Before anything else, this is a private matter, not the county's. I should like that understood."
-  - `cobb_bottle_wife`: "Mrs Cobb would like a bottle for her doorstep in the low town, against the damp coming in. I carried her water down myself, in that phial. I would not trust it to the carter."
+  - `cobb_bottle_wife`: "Mrs Cobb would like a bottle for her doorstep in the low town, against the damp coming in. I carried her water down myself, in that little bottle. I would not trust it to the carter."
   - `cobb_bottle_pins`: "She has sent a thread from her shawl, and a pin from her sewing box. The law has nothing to say about pins. I looked."
-  - `cobb_charm_made`: "Thank you. Mrs Cobb will put it under her step tonight. If the damp stays out, I'm not obliged to know why."
+  - `cobb_charm_made`: "Thank you. Mrs Cobb will put it under her step tonight. If the damp stays out, the law does not oblige me to know why."
 - **What goes in:** her water; the thread from her shawl, which narrows the call to her door and her linnet; the pin from her sewing box, bent, which turns the linnet back; honey. Salt is a decoy.
 - This plants Mrs Cobb months before the back door. A player who made this bottle knows whose door it was when he comes round by the yard.
 
@@ -62,18 +62,18 @@ His Thursday call is a placed scene (cast cobb, gated on `cobb_introduced` seen)
 
 
 **Winter**
-1. *ordinary.* **Unshipped: no played winter Thursday after the introduction.** "Mrs Cobb keeps a linnet. It sings all winter, which is more than the house does." **[show]**
+1. *ordinary.* **Unshipped: no played winter Thursday after the introduction.** "Mrs Cobb keeps a linnet. It sings all winter, which is more than anyone else in the house does." **[show]**
 2. *ordinary.* **Unshipped, as is the gout line in Body.** The gout line (Body). **[show]**
 
 **Thaw**
-3. *thread.* **Ships on day 25.** "St George's day I drive out to Saltcote with the form. The road gets no better." Sets up the count. **[show]**
-4. *thread.* **Ships on day 46.** "There is a column on my Saltcote form headed Changes. I have ruled it fresh three Aprils and never written in it." Plants the column. **[show]**
+3. *thread.* **Ships on day 25.** "On St George's day I drive out to Saltcote with the form. The road gets no better." Sets up the count. **[show]**
+4. *thread.* **Ships on day 46.** "There is a column on my Saltcote form headed Changes. Three Aprils running I have drawn it up fresh and left it empty." Plants the column. **[show]**
 
 **Green**
-5. *thread.* **Ships on day 284** (the count is taken on day 81, after his call; season harvest, and Gran not kept). After a forty: "I have written in the column. I find I do not know what form follows." Pays off the count. The count lines never mention Kit. **[show]**
+5. *thread.* **Ships on day 284** (the count is taken on day 81, after his call; season harvest, and Gran not kept). After a forty: "I have written in the column. I find there is no form for what comes next." Pays off the count. The count lines never mention Kit. **[show]**
 6. *thread.* **Ships on day 81**, on every route. "The commissioners mean to measure this fen again, I'm told. That is not my department." **[show]**
-7. *marsh.* **Unshipped: the hold is unsteerable, so `branch_reachable` cannot place a scene gated on its stuck bands (`sim/branches/check.py`, `_aims`).** On any still week (the mark stuck, not moving), with no month in it: "The commissioners have read your church door too. They say a fen that won't fall wants a drain, not a vestry." **[show]**
+7. *marsh.* **Unshipped: the hold is unsteerable, so `branch_reachable` cannot place a scene gated on its stuck bands (`sim/branches/check.py`, `_aims`).** On any still week (the mark stuck, not moving), with no month in it: "The commissioners have read your church door too. They say a fen whose water won't fall needs a drain, not a parish meeting." **[show]**
 
 **Harvest**
-8. *feast.* **Unshipped: it waits for the feast lines' own issue.** "Mrs Crane gave us goose on Thursday, for Michaelmas. I am paying for it in the toe." **[show]**
-9. *ordinary.* **Ships on day 284 when Gran was kept.** "A shop in Coldhythe was fined last week for short weight in its laudanum. The law at work. The man had it coming for years." **[show]**
+8. *feast.* **Unshipped: it waits for the feast lines' own issue.** "Mrs Crane gave us goose on Thursday, for Michaelmas. I am paying for it with the gout in my toe." **[show]**
+9. *ordinary.* **Ships on day 284 when Gran was kept.** "A shop in Coldhythe was fined last week for selling short measures of laudanum. The law at work. The man had it coming for years." **[show]**
