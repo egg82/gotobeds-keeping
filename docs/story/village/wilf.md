@@ -21,13 +21,13 @@ Part of the village bible; the index is `docs/story.md`.
 - Sample lines:
   - "Bet you a penny that's the biggest eel you've had off anybody."
   - "Mum says I'm to wait for the change. There isn't any change, is there? I'll tell her."
-  - "That's Dad's glaive. It's too long for me."
+  - "That's Dad's glaive, his eel spear. It's too long for me."
 
 ### Body
 
 | Complaint (pool visit) | Brought on by | Season | What he says or shows |
 | --- | --- | --- | --- |
-| Sprained ankle, the ice night | his father's skates on the mere edge in the snow week | thaw (days 17-24) | swollen ankle; feature *His stockings are wet to the knee*. "It was the stage. Don't look at my stockings." The features expose the lie. Susan ties a woollen thread with nine knots on it: "Mum tied the thread on. She says I'm to have the comfrey as well." (proposed; waits on the everyday bottle slice) **[show]** Shipped as the knot at the counter on day 22 (`wilf_knot`). Its miss line, "That's not how Ebba did them. Mum will know. Can you do it again?", is unplaced: the guided First knot can only be tied right, the same as Wilf's guided bottle. |
+| Sprained ankle, the ice night | his father's skates on the mere edge in the snow week | thaw (days 17-24) | swollen ankle; feature *His stockings are wet to the knee*. "I turned my ankle on the landing stage, up on the dry boards. Don't look at my stockings." The features expose the lie. Susan ties a woollen thread with nine knots on it: "Mum tied the thread on. She says I'm to have the comfrey as well." (proposed; waits on the everyday bottle slice) **[show]** Shipped as the knot at the counter on day 22 (`wilf_knot`). Its miss line, "That's not how Ebba did them. Mum will know. Can you do it again?", is unplaced: the guided First knot can only be tied right, the same as Wilf's guided bottle. |
 | Dry feverish cough | the spring fever | thaw | no rattle; the wet rag came off his head warm **[show]** |
 | Stomach chill | the fever | thaw | same eaten or not; "like a bread oven", per Josiah **[show]** |
 | Chilblained toes | the wet trap rounds | thaw | red, hot and itching, the skin unbroken, worse by the stove; he asks for goose fat and wants the chilblain rub (camphor) **[show]** |
@@ -62,7 +62,7 @@ Day 10, the afternoon: Susan's, sent through Wilf. The guided first bottle. Prop
 - **The lines:**
   - `wilf_bottle_mum`: "Mum says can you make up a charm for our step, against ill luck. Ebba always did ours, and the old bottle's cracked."
   - `wilf_bottle_wee`: "That's my own wee in the jar. Mum made me. Bet you a penny nobody's ever brought you a jar of wee before."
-  - `wilf_bottle_where`: "It goes under our step at home, Mum says, and not down by the staithe. Nothing of ours goes off the staithe."
+  - `wilf_bottle_where`: "It goes under our step at home, Mum says, and not down by the staithe, the landing stage. Nothing of ours gets thrown off the staithe."
   - `wilf_charm_made`: "Mum says she doesn't know if the bottles do anything. She just sleeps better with one under the step. I'm to bury it tonight."
 - **What goes in:** Wilf's own water, then honey.
 
@@ -91,7 +91,7 @@ Day 10, the afternoon: Susan's, sent through Wilf. The guided first bottle. Prop
 
 **Winter**
 1. *marsh.* Day 1, night, on the step with the pail (`wilf_eels`): the last eel is the Neighbour's, and Susan's hush (`docs/story/village/almanac.md`, "Days 1 to 5"). The word's first use. **[show]**
-2. *ordinary.* "There's ice on the mere at the edges. If it holds there's racing on it, and a leg of mutton for whoever wins. Mum says not this year either." Sets up February. **[show]**
+2. *ordinary.* "There's ice on the mere at the edges. If it holds there's racing on it, and a leg of mutton for whoever wins. Mum says I'm not to race this year either." Sets up February. **[show]**
 
 **Thaw**
 3. *ordinary.* "Mum's hens are laying in Dad's boat again. I had to get an egg out from under the seat." **[show]**
@@ -100,10 +100,10 @@ Day 10, the afternoon: Susan's, sent through Wilf. The guided first bottle. Prop
 
 **Green**
 6. *ordinary.* After April: "Agnes can't skim a stone. She says there weren't any flat ones at Saltcote. I'm teaching her, but don't tell anybody." **[show]**
-7. *ordinary.* "I've got forty-one spots. Agnes only had thirty." **[show]**
-8. *ordinary.* "Kit Fenner and me were the same size once. Now even young Jory's bigger than him." **[show]**
+7. *ordinary.* "I've got forty-one chickenpox spots. Agnes only had thirty." **[show]**
+8. *ordinary.* "Kit Fenner and me were the same size once. Now even young Jory's bigger than Kit." **[show]**
 
 **Harvest**
 9. *ordinary.* October: "Mum let me take the boat out on my own. I had to get the hens out first." Pays off his want and the hens in the boat. **[show]**
 10. *feast.* Bonfire night: "Me and Kit and young Jory have made a guy. He's got Amos's old hat on. Amos doesn't know." **[show]**
-11. *ordinary.* "Biggest eel of the year, that. I let the last one go. I always do." **[show]**
+11. *ordinary.* "That's the biggest eel of the year. I let the last one of the run go. I always do." **[show]**

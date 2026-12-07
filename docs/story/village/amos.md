@@ -76,20 +76,20 @@ Part of the village bible; the index is `docs/story.md`.
 **Winter**
 1. *marsh.* Day 4, after candles and the clock: the page line (`docs/story/village/almanac.md`, "Days 1 to 5"). The page, not Ebba. **[show]**
 2. *ordinary.* "I've wound the clock and it's lost four minutes since Saturday. I've told it." **[show]**
-3. *ordinary, Ebba.* "She sang the Old Hundredth ahead of the rest of us every Sunday for twenty years, and told me it was us." **[show]**
+3. *ordinary, Ebba.* "Ebba sang the Old Hundredth ahead of the rest of us every Sunday for twenty years, and told me we were the ones behind." **[show]**
 
 **Thaw**
-4. *feast.* **Unplaced:** his only winter visit is day 10, where it would displace an Ebba line; Wilf's Shrove line carries the bell. Before day 16: "I'm to ring the handbell for the pancakes on Tuesday. They never wait for the end of it. I ring it to the end anyway." **[show]**
+4. *feast.* **Unplaced:** his only winter visit is day 10, where it would displace an Ebba line; Wilf's Shrove line carries the bell. Before day 16: "I'm to ring the handbell for the pancakes on Tuesday. The street never waits for me to finish. I ring it to the end anyway." **[show]**
 5. *marsh.* Weeks 3-4, a week the mark moved: the chalk line (`docs/story/village/almanac.md`, "Weeks 2 to 4"). **[show]**
 6. *ordinary.* "The low corner's under water again. I bailed two graves this morning that nobody's due to use." **[show]**
 
 **Green**
-7. *ordinary.* April: "Hob's red heifer has had eleven of my primroses. I counted the stalks." **[show]**
+7. *ordinary.* April: "Hob's red heifer has eaten eleven of my primroses. I counted the stalks." **[show]**
 8. *thread.* After Nan's funeral: "I rang for Nan Teale at the door on Thursday. Half the street didn't know till they saw the cart." **[show]**
-9. *thread.* After the count: "Forty, Mr Cobb says. I could have told him on Friday." Pays off Agnes. **[show]**
+9. *thread.* After the count: "Forty Saltcote children, Mr Cobb says. I could have told him on Friday." Pays off Agnes. **[show]**
 10. *ordinary.* "The bees have swarmed into the pear tree. I'll have honey for you by Lammas, if the weather holds." **[show]**
 
 **Harvest**
-11. *ordinary.* "Pears are hard as stones this year. They'll want till Christmas in the loft." **[show]**
-12. *ordinary, tease.* A summer morning of river mist: "Mist's down off the river. I've the church key on me, if you see any smoke." **[show]**
+11. *ordinary.* "Pears are hard as stones this year. They'll need till Christmas in the loft to soften." **[show]**
+12. *ordinary, tease.* A summer morning of river mist: "Mist's down off the river. If it looks like smoke to you, I've the church key on me." **[show]**
 13. *thread.* After the vestry: "I read the list out. Every name on it. That is what the clerk is for." He offers no more. **[show]**

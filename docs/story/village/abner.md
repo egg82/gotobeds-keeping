@@ -28,7 +28,7 @@ Thatcher, sixty-two. Wife Maud called back four years ago; for her it is always 
 Sample lines:
 
 - "I'm sorry, I've reed dust all down me. I'll stand by the door."
-- "Your back roof's gone black over the storeroom. I'm afraid it'll let in by Christmas. I'm sorry to be the one."
+- "Your back roof's gone black over the storeroom. I'm afraid it'll leak by Christmas. I'm sorry to be the one."
 - "Maud says the pie wants more pepper. She's said it every day for four years. I've never put more in."
 - "Ebba ate the first slice of it, at our table. She said it wanted more pepper." (Ebba remembered for a joke. Only after the player has heard Maud's pepper, so the loop Maud is stuck in turns out to be Ebba's joke.) [show]
 
