@@ -1,6 +1,7 @@
-// A real-browser check that the wall's owed note never sits under the counter's talk: on day 1, with Bryony's sleep tea owed
-// and a customer at the counter, the note's box meets no box of the slip or its choices, at the widths between a phone and a
-// tablet (the note once overlapped the "Let <name> go" button there; the band's rows were squeezed to the viewport).
+// A real-browser check that the ledger's owed note never sits under the counter's talk: on day 1, with Bryony's sleep tea
+// owed and a customer at the counter, the note's box meets no box of the slip or its choices and stays inside the ledger, at
+// the widths between a phone and a tablet (the note once overlapped the "Let <name> go" button there; the rows were
+// squeezed to the viewport).
 // The page is the built bundle with its API stubbed from a captured fixture, so it needs no server and no bought art.
 // Usage: npm run build && node render/fit/wall-note.mjs
 import { chromium } from 'playwright-core';
@@ -8,14 +9,15 @@ import { reach, stub } from '../stage.mjs';
 
 const SCREEN = { name: 'a customer at the counter, Bryony\'s tea owed', state: 'counter/fixtures/owing/wall_note_customer', steps: [{ do: 'read' }] };
 const SIZES = [[390, 844], [450, 844], [500, 844], [600, 844], [768, 1024]];
-// The old rows put back: the band's rows squeezed to its share of the viewport, and the talk allowed to shrink under its content.
-const SQUEEZED = '.counter-layer[data-layout="tall"] { grid-template-rows: none !important; } [data-layout="tall"] .counter { grid-template-rows: minmax(0, 1fr) minmax(14em, 42%) calc(var(--u) * 23px) !important; } [data-layout="tall"] .talk { min-height: 0 !important; }';
+// The old rows put back: the strip's and the ledger's rows squeezed to their share of the viewport, and the talk allowed to
+// shrink under its content.
+const SQUEEZED = '.counter-layer[data-layout="tall"] { grid-template-rows: none !important; } [data-layout="tall"] .counter { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr) minmax(14em, 42%) calc(var(--u) * 23px) !important; } [data-layout="tall"] .talk { min-height: 0 !important; }';
 
-/** What the note meets: the boxes of the slip and its choices that intersect it, and whether it leaves the wall's band. */
+/** What the note meets: the boxes of the slip and its choices that intersect it, and whether it leaves the ledger. */
 function measure() {
   const box = (e) => e.getBoundingClientRect();
   const note = box(document.querySelector('.ledger .note'));
-  const band = box(document.querySelector('.band-top'));
+  const band = box(document.querySelector('.ledger-col'));
   const meets = [...document.querySelectorAll('.talk .slip, .talk .choices .obj')].filter((e) => {
     const b = box(e);
     return note.left < b.right && b.left < note.right && note.top < b.bottom && b.top < note.bottom;
@@ -31,7 +33,7 @@ async function noteAt(browser, [width, height], plant) {
   const got = await page.evaluate(measure);
   await page.close();
   const out = got.meets.map((m) => `the note is under ${m}`);
-  if (got.spills) out.push('the note runs out of the wall');
+  if (got.spills) out.push('the note runs out of the ledger');
   if (got.cw !== width) out.push(`laid out at ${got.cw}, not ${width}`);
   return out;
 }

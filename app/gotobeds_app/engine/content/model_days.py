@@ -96,6 +96,9 @@ class PlayedDay:
     quiet: bool = False
     """The day's own scene wants the morning to itself: no riding scene of any kind comes on it (docs/decisions/days.md,
     "A quiet day is one whose own scene wants the morning to itself")."""
+    break_day: bool = False
+    """Placed only so no pass runs past a week before Martinmas: its customers and its week's echo, nothing else
+    (docs/decisions/days.md, "Every played day is worth playing"). The simulator holds its week to showing a mark."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "beats", MappingProxyType(dict(self.beats)))

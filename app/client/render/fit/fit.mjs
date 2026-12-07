@@ -1,5 +1,6 @@
 // Everything fits at a larger text size on a big screen (#548): every screen, at the desk screens and browser zooms players
-// use, in both fonts and at every text size, shows every line and every control whole, and the page never scrolls
+// use, in both fonts and at every text size, shows every line and every control whole, spilling over no other part of the
+// room, and the page never scrolls
 // (render/fit/fit-check.mjs says what that means). Viewports are a maximized browser's page area: the screen in CSS pixels
 // less a taskbar and the browser's bar, divided by the zoom. The layout keys only on that size, so a 4K screen at 200%
 // scaling is drawn once, as 1920 wide. Each screen is reached once per viewport, then every text size and font is chosen
@@ -12,7 +13,7 @@
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { cutOff, innerScrolls } from './fit-check.mjs';
+import { cutOff, innerScrolls, spills } from './fit-check.mjs';
 import { FRONT, OPENING, SLIPS, frontStub } from './fit-front.mjs';
 import { SCREENS } from '../screens.mjs';
 import { reach, stub } from '../stage.mjs';
@@ -50,6 +51,8 @@ const PLANTS = {
     '[data-layout="wide"] .dx { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; } [data-layout="wide"] .dx > * { grid-area: auto !important; }'],
   'the workings\' surface taller than its screen': ['threading', '1080p (4K 200%)', '.th { box-sizing: content-box !important; }'],
   'the talk slip clipping its line': ['the longest line said', '1080p (4K 200%)', '.slip { max-height: 6em; overflow: hidden; }'],
+  'the notes run out of the ledger over the bar, unclipped': ['resting, with a commission on the wall', '1080p (4K 200%)',
+    '.ledger-col { overflow: visible !important; align-content: end !important; } .ledger-col > .ledger { margin-bottom: -4em; }'],
   'the week scrolling with its scrollbar hidden': ['calendar, a wait\'s costs', '1080p zoom 150', '.calendar-sheet > .cal { scrollbar-width: none; }'],
   'the 4K calendar with tall leaves and the wait under the week': ['calendar, a wait\'s costs', '4K 100%',
     '.calendar-sheet { gap: 1em !important; padding: 1em !important; } .calendar-sheet .week .leaf { min-height: 9em !important; } [data-layout="wide"] .calendar-sheet .wait-detail { display: grid !important; }'],
@@ -78,7 +81,7 @@ async function measure(page, prefs) {
     await document.fonts.ready;
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, prefs);
-  return page.evaluate(cutOff);
+  return [...(await page.evaluate(cutOff)), ...(await page.evaluate(spills))];
 }
 
 /** What is cut off at `v`, and at 4K any box that scrolls its own contents too. */

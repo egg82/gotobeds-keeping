@@ -1,6 +1,6 @@
-// The counter as a fixed viewpoint, in the mock-up's three bands: the wall (window and the day's label, the customer,
-// the talk slot), the counter top as the work surface, and the drawer front as the edge shelf. `counter` is null before
-// there is a save to draw from: the same room, with no facts.
+// The counter as a fixed viewpoint, as the room and the ledger: the room (the wall with the window and the stove, and the
+// counter top as the work surface) beside the ledger column that holds every word, and the drawer front as the edge shelf
+// under both. `counter` is null before there is a save to draw from: the same room, with no facts.
 import { sprite, type Kind } from './art';
 import { el } from './dom';
 import { FIRST_SLOT_LABEL, hoursFigure, landingFill, type Counter } from './facts';
@@ -92,17 +92,15 @@ function wallNotes(doc: Document, counter: Counter | null, actions: Actions): HT
   return notes;
 }
 
-function topBand(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
-  const wall = el(doc, 'div', 'band-top region wall');
-  wall.append(
-    stove(doc),
-    winSlot(doc, counter),
-    plaque(doc, counter),
-    wallNotes(doc, counter, actions),
-    parts.portrait,
-    talk(doc, parts.slip, parts.choices),
-  );
-  return wall;
+/** The room's wall: the stove and the window, with nothing over them. */
+function topBand(doc: Document, counter: Counter | null): HTMLElement {
+  return el(doc, 'div', 'band-top region wall', stove(doc), winSlot(doc, counter));
+}
+
+/** The ledger column, which holds every word: the day's label, the customer's face in the hatch, the talk and the notes. */
+function ledgerColumn(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
+  return el(doc, 'div', 'ledger-col region wall', plaque(doc, counter), parts.portrait, talk(doc, parts.slip, parts.choices),
+    wallNotes(doc, counter, actions));
 }
 
 export function candle(doc: Document, hour: Hour): HTMLElement {
@@ -233,7 +231,7 @@ export function drawCounter(doc: Document, counter: Counter | null, reading: Rea
   const lit = counter === null || quiet ? counter : { ...counter, introductions: { ...counter.introductions, step: null } };
   const room = el(doc, 'div', 'counter');
   room.dataset['slot'] = counter?.slot.id ?? '';
-  room.append(parts.scene, topBand(doc, lit, parts, actions), surface(doc, lit, parts, actions, guide),
+  room.append(parts.scene, topBand(doc, lit), surface(doc, lit, parts, actions, guide), ledgerColumn(doc, lit, parts, actions),
     shelf(doc, lit, actions, guide !== null));
   return room;
 }
