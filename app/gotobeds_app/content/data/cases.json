@@ -290,7 +290,7 @@
     "features": [
       {"id": "maud_cross", "name": "She's cross with him"},
       {"id": "maud_greying", "name": "She's going grey"},
-      {"id": "maud_wants_change", "name": "Maud wants to go on changing"},
+      {"id": "maud_wants_change", "name": "Maud asks to grow old with him"},
       {"id": "maud_ankles_swell", "name": "Her ankles swell"},
       {"id": "abner_two_minds", "name": "Abner's in two minds"}
     ],
