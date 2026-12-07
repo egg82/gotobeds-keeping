@@ -140,6 +140,8 @@ whose heading is not in that file.
   (a forgetting case of effects, not memories) are its other kinds.
 - [A forgetting is a bundle burnt, paid a memory per herb](decisions/workings.md): the forgetting minigame: fire through
   a bound bundle, each burnt herb a memory gone.
+- [A working may win with a side effect](decisions/workings.md): a keeping's ring may also hold another thing the asker
+  loves, named before the tie-off and costing a year more, never forced; the cottage's keeping and Gran's latch.
 
 ## Trade and sourcing: [decisions/trade.md](decisions/trade.md)
 

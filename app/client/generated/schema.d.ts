@@ -1618,6 +1618,7 @@ export interface components {
             hours: number;
             /** Years */
             years: number;
+            side: components["schemas"]["SidePriceView"] | null;
             /** Workable */
             workable: boolean;
             /** Sticks Mark */
@@ -2099,6 +2100,22 @@ export interface components {
             lifted?: components["schemas"]["Lifted"] | null;
         };
         /**
+         * SidePriceView
+         * @description What a threading costs when its ring holds the side effect too: a year over the night work's `years`, and the
+         *     figures `CostsView` gives for the next working, as they stand at that price (docs/decisions/workings.md, "A working
+         *     may win with a side effect").
+         */
+        SidePriceView: {
+            /** Years */
+            years: number;
+            /** Takes Last Years */
+            takes_last_years: boolean;
+            /** Years After Next */
+            years_after_next: number;
+            /** Room After Next */
+            room_after_next: number | null;
+        };
+        /**
          * SignView
          * @description A sign that the village is turning, shown beside the church door's chalk.
          */
@@ -2440,6 +2457,8 @@ export interface components {
             everyday: boolean;
             /** Thread */
             thread: string | null;
+            /** Side */
+            side: string | null;
         };
         /** TieView */
         TieView: {

@@ -228,7 +228,7 @@ from .back_room.forgetting import ForgetWork, forget_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import RING_STATES, SLACK_DAYS, hanging, holds_through, is_due, ring_state
-from .standing.costs import WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, years_band, YEARS_BANDS, takes_last_years, walk_day, years_spent, years_after_next, room_after_next, room_shown, ROOM_SHOWN
+from .standing.costs import SIDE_YEARS, WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, years_band, YEARS_BANDS, takes_last_years, walk_day, years_spent, years_more, years_after_next, room_after_next, room_shown, ROOM_SHOWN
 from .standing.patrons import ASKED_STATES, BANDS, BOND, BROKEN_PROMISE, TRUST_FOR, asking, band, never_asked, trust, worth
 from .standing.you import GENDERS, NAME_MAX, said
 from .standing.met import arriving, met, shown
@@ -281,7 +281,7 @@ __all__ = [
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "stood_down", "short_of", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR", "worth",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "about_ending", "frozen", "has_scenes", "scene_step",
-    "years_spent", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
+    "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",

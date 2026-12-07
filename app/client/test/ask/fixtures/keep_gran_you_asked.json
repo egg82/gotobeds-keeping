@@ -458,6 +458,7 @@
     },
     "hours": 6,
     "years": 3,
+    "side": null,
     "workable": false,
     "sticks_mark": true
    }

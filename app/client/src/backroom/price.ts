@@ -1,6 +1,7 @@
 // What a working costs, as its price line says it before the player commits: the years in figures, what it does to the
 // church door's water mark, and the years left once it is paid. Words present the API's fields; nothing is decided.
-import type { CostsView } from '../api';
+import type { CostsView, NightWorkView } from '../api';
+import { takesFigure } from '../counter/facts';
 import { change, figure, plural, type Figure, type Part } from '../counter/figure';
 
 /** What a night's work does to the church door's next reading, from the API's `sticks_mark`, so the Assessor's ladder is
@@ -40,4 +41,16 @@ export function yearsAfterParts(costs: CostsView): Part[] {
   if (room === 0) return [spent, 'The next working takes your last years.'];
   const more = FEW[room] ?? `${room} more workings`;
   return [spent, figure(plural(room, 'working') + ' to spare', `Room for ${more} before the one that takes your last years`)];
+}
+
+/** What a threading costs when its ring holds the side effect too, from the API's `side` price: the cost a year over the
+ * clean one, the sentence saying why (naming `name`, the side subject), and the years spent and room at that price.
+ * Null for a threading with no side effect. */
+export function sidePriceOf(work: NightWorkView, costs: CostsView): ((name: string) => Part[]) | null {
+  const side = work.side;
+  if (side === null) return null;
+  const at = { ...costs, takes_last_years: side.takes_last_years, years_after_next: side.years_after_next,
+    room_after_next: side.room_after_next };
+  return (name) => priced([takesFigure(work.hours), costFigure(side.years), `Holding ${name} too costs a year more.`,
+    markText(work.sticks_mark, false), yearsAfterParts(at), lastYearsText(at)]);
 }

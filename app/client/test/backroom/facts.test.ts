@@ -21,7 +21,7 @@ assert.deepEqual(room.work.map((w) => ({ ...w, price: shown(w.price), said: said
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping',
   title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February',
   price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday · Years spent 0 → 3',
-  said: 'Takes 6 hours. Costs 3 years. The church door\'s water mark will stay still on Saturday. Years spent: 0, then 3', years: 3,
+  said: 'Takes 6 hours. Costs 3 years. The church door\'s water mark will stay still on Saturday. Years spent: 0, then 3', sidePrice: null, years: 3,
   workable: true,
 }]);
 assert.equal(shown(room.years), '0 years spent');

@@ -4,7 +4,7 @@
 import type { CallWorkView, ForgetWorkView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
 import { dayText, laterYear, takesFigure, untilNightText } from '../counter/facts';
 import { figure, plural, type Figure, type Part } from '../counter/figure';
-import { costFigure, lastYearsText, markText, priced, yearsAfterParts } from './price';
+import { costFigure, lastYearsText, markText, priced, sidePriceOf, yearsAfterParts } from './price';
 import type { Tie } from '../threading/state';
 import type { Job as CallJob } from '../bottle/state';
 import type { Job as ForgetJob } from '../forgetting/state';
@@ -98,6 +98,8 @@ export interface WorkFacts {
   due: string;
   /** What tying it off costs, said before the player commits: the night's hours and the years. */
   price: Part[];
+  /** What it costs when the ring holds the side effect too, given the side subject's name; null with no side effect. */
+  sidePrice: ((name: string) => Part[]) | null;
   years: number;
   workable: boolean;
 }
@@ -112,6 +114,7 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     due: `By ${dayText(work.due)}`,
     price: priced([takesFigure(work.hours), costFigure(work.years), markText(work.sticks_mark, false),
       yearsAfterParts(costs), lastYearsText(costs)]),
+    sidePrice: sidePriceOf(work, costs),
     years: work.years,
     workable: work.workable,
   };

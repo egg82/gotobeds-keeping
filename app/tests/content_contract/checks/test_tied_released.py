@@ -1,6 +1,6 @@
 """A ring released is the ring that was tied (`content/rings/tied_released.py`), over the shipped library: Gran's keeping,
 threaded and later undone, passes as shipped; a cord with two charms swapped is reported; a ring the wall only renews
-is not compared."""
+is not compared; a ring whose threading has a side effect may not be released at all."""
 from dataclasses import replace
 
 from gotobeds_app.content import Problem
@@ -25,6 +25,13 @@ def test_a_cord_with_two_charms_swapped_is_not_the_ring_that_was_tied() -> None:
     found = [p for p in check_tied_released(lib.content, lib.threadings, planted) if p.where == "unthreadings.gran_undone"]
     assert found == [Problem("unthreadings.gran_undone", "released_not_tied",
                              ("button feather nail grass", "button grass feather nail"))]
+
+
+def test_a_releasing_on_a_ring_whose_threading_has_a_side_effect_is_reported() -> None:
+    lib = shipped()
+    gran = lib.threadings["gran_keeping"]
+    assert check_tied_released(lib.content, {**lib.threadings, "gran_keeping": replace(gran, side=lib.threadings["cottage_keeping"].side)},
+                               lib.unthreadings) == (Problem("unthreadings.gran_undone", "side_released"),)
 
 
 def test_a_ring_only_renewed_from_the_wall_is_not_compared() -> None:

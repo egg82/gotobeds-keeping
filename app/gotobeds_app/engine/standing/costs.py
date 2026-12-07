@@ -36,6 +36,9 @@ PRICE_OVER_COUNT = 2
 """The k-th keeping costs k + this many years."""
 YEARS_LIMIT = 45
 """Years spent at which the shopkeeper walks into the marsh."""
+SIDE_YEARS = 1
+"""What a threading tied with its side effect costs over the keeping's price (docs/decisions/workings.md, "A working may
+win with a side effect")."""
 ROOM_SHOWN = 2
 """A working's price says how many more fit before the last years only when it is this many or fewer, so the cost
 never reads as a meter to spend down from the first working."""
@@ -59,7 +62,7 @@ def years_more(state: State, world: World) -> int:
     """The years paid over the keepings' prices: one for each threading tied with its side effect. A renewal or a
     letting go writes no result, so each is counted once, from the night it was tied."""
     more = frozenset[str]().union(*(k.costs_more for k in world.keepings.values()))
-    return sum(result in more for _, result in state.results)
+    return SIDE_YEARS * sum(result in more for _, result in state.results)
 
 
 def years_spent(state: State, world: World) -> int:

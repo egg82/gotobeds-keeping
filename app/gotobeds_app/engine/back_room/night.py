@@ -7,7 +7,8 @@ years.
 `not_night` (it is not the night slot), then as a `Wait` of `NIGHT_WORK_HOURS` would be (`slot_closed`,
 `not_enough_hours`), then the ring's own codes (`world.World`'s `Keeping.tie`; `slack` when the ring does not hold, so
 the player tries again for nothing). When the ring holds: the night's hours are spent, one keeping is paid for at
-`keeping_price` (`standing/costs.py`), the ring is renewed on the wall (`wall.py`), the commission leaves the ledger
+`keeping_price` (`standing/costs.py`), a year more when the ring holds its side effect too (the side's outcome is the
+result recorded, which `years_more` counts), the ring is renewed on the wall (`wall.py`), the commission leaves the ledger
 recording the ring's `outcome` id as the visit's result, and the visit concludes as a hand-over does
 (`counter/visits.py`, `concluded`: the patron's trust moves by what the promise met, and they pay what the reply
 `pays`), and the term taken for it is paid (`counter/terms.py`).
@@ -22,7 +23,7 @@ from ..commands import Thread
 from ..day import SLOT_HOURS, Slot
 from ..errors import Refused
 from ..slots import spend
-from ..standing.costs import keeping_price, pay_keeping
+from ..standing.costs import SIDE_YEARS, keeping_price, pay_keeping
 from ..state import Open, State
 from ..counter import terms
 from ..counter.visits import concluded, visit_of
@@ -44,6 +45,8 @@ class NightWork:
     hours: int
     years: int
     """What tying it off costs: the next keeping's price."""
+    years_side: int | None
+    """What tying it off with its side effect costs, a year over `years`; None when its threading has no side effect."""
     refused: str | None
     """Why `Thread` would be refused before the ring is read, or None."""
 
@@ -87,9 +90,13 @@ def _refusal(state: State, world: World, visit: str) -> str | None:
 def night_work(state: State, world: World) -> tuple[NightWork, ...]:
     if frozen(state):
         return ()
-    return tuple(NightWork(o.visit, o.works, threading_of(world, o.works), o.due, NIGHT_WORK_HOURS,
-                           keeping_price(state), _refusal(state, world, o.visit))
+    return tuple(NightWork(o.visit, o.works, threading_of(world, o.works), o.due, NIGHT_WORK_HOURS, keeping_price(state),
+                           _side_years(state, world, threading_of(world, o.works)), _refusal(state, world, o.visit))
                  for o in state.ledger if o.works is not None)
+
+
+def _side_years(state: State, world: World, threading: str) -> int | None:
+    return keeping_price(state) + SIDE_YEARS if world.keepings[threading].costs_more else None
 
 
 def thread(state: State, world: World, command: Thread) -> State:

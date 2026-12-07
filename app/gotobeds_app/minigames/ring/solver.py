@@ -3,18 +3,21 @@
 A *ring* is one way to fill every place from the case's charms. Rings that differ only by turning or flipping the cord
 are the same keeping (the reading depends only on who sits beside whom), so the solver counts each such class once,
 named by its canonical form: the least of its turnings and flippings (an open thread, `Case.open`, cannot be turned, so
-it is the lesser of the ring and its reverse). A ring *wins* when tying it off holds.
+it is the lesser of the ring and its reverse). A ring *wins* when tying it off holds; a winner is *clean*, or wins with
+the side effect when it holds the case's side subject too (`Case.side`).
 
 `check_case` returns every failure, in this order, each against a named constant (tuning numbers, set here and nowhere
 else). The reason is docs/decisions/teaching.md, "Minigames teach by trying, not by text": a case is a puzzle that
 reading the ring solves and filling it blindly does not, and whose winners differ in something the player cares about.
 
-1. Solvable: at least one ring wins. Failure: `no_winner`.
-2. No shortcut: the winning share of rings is at most `MAX_WIN_SHARE`. Failure: `shortcut_guess`.
+1. Solvable: at least one ring wins clean, so a side effect is never forced. Failure: `no_winner`.
+2. No shortcut: the share of rings that win clean is at most `MAX_WIN_SHARE` (docs/decisions/workings.md, "A working
+   may win with a side effect": the side effect costs more, so it is no shortcut). Failure: `shortcut_guess`.
 3. Every listed hold can happen: each verdict in `holds` is the reading of some ring. Failure: `unreachable_hold`.
-4. The winners differ in what the player cares about: the holds name different `outcome` ids. Failure:
-   `same_outcome`.
-5. A guided First, when the case has one, is sound (`guide.check_guide`; its failure code follows).
+4. The winners differ in what the player cares about: the holds, and the side's, name different `outcome` ids.
+   Failure: `same_outcome`.
+5. A side effect can happen: some ring wins with it. Failure: `unreachable_side`.
+6. A guided First, when the case has one, is sound (`guide.check_guide`; its failure code follows).
 """
 from collections.abc import Iterator
 from dataclasses import dataclass
@@ -22,7 +25,7 @@ from itertools import permutations
 
 from .guide import check_guide
 from .model import Case, Plan, Verdict
-from .rules import reading
+from .rules import reading, with_side
 
 MAX_WIN_SHARE = 0.4
 
@@ -30,23 +33,31 @@ NO_WINNER = "no_winner"
 SHORTCUT_GUESS = "shortcut_guess"
 UNREACHABLE_HOLD = "unreachable_hold"
 SAME_OUTCOME = "same_outcome"
+UNREACHABLE_SIDE = "unreachable_side"
 
 
 @dataclass(frozen=True)
 class Ring:
-    """One class of full rings: its canonical charm order and the goal's verdict."""
+    """One class of full rings: its canonical charm order, the goal's verdict and whether it holds the case's side
+    subject (`rules.with_side`)."""
     charms: tuple[str, ...]
     verdict: Verdict
+    side: bool = False
 
 
 @dataclass(frozen=True)
 class Check:
     """What `check_case` measured. `rings` is every class in canonical order; `winners` those that hold; `win_share`
-    winners over rings. `failures` holds the codes above, in that order; empty means the case passes."""
+    clean winners over rings. `failures` holds the codes above, in that order; empty means the case passes."""
     rings: tuple[Ring, ...]
     winners: tuple[Ring, ...]
     win_share: float
     failures: tuple[str, ...]
+
+    @property
+    def clean(self) -> tuple[Ring, ...]:
+        """The winners with no side effect."""
+        return tuple(r for r in self.winners if not r.side)
 
     @property
     def ok(self) -> bool:
@@ -67,12 +78,13 @@ def _fillings(case: Case) -> Iterator[tuple[str, ...]]:
 
 def rings(case: Case) -> tuple[Ring, ...]:
     """Every distinct full ring of `case` with its verdict, in canonical order."""
-    seen: dict[tuple[str, ...], Verdict] = {}
+    seen: dict[tuple[str, ...], Ring] = {}
     for filling in _fillings(case):
         key = canonical(filling, not case.open)
         if key not in seen:
-            seen[key] = reading(case, Plan(key)).verdict
-    return tuple(Ring(k, seen[k]) for k in sorted(seen))
+            read = reading(case, Plan(key))
+            seen[key] = Ring(key, read.verdict, with_side(case, read))
+    return tuple(seen[k] for k in sorted(seen))
 
 
 def winners(case: Case) -> tuple[Ring, ...]:
@@ -84,14 +96,16 @@ def check_case(case: Case) -> Check:
     """Run the checks (module docstring) on `case`."""
     every = rings(case)
     won = tuple(r for r in every if r.verdict in case.holds)
-    share = len(won) / len(every)
+    clean = [r for r in won if not r.side]
+    share = len(clean) / len(every)
     reached = {r.verdict for r in every}
-    outcomes = list(case.holds.values())
+    outcomes = list(case.outcomes)
     failures = tuple(code for code, bad in (
-        (NO_WINNER, not won),
+        (NO_WINNER, not clean),
         (SHORTCUT_GUESS, share > MAX_WIN_SHARE),
         (UNREACHABLE_HOLD, any(v not in reached for v in case.holds)),
         (SAME_OUTCOME, len(set(outcomes)) < len(outcomes)),
+        (UNREACHABLE_SIDE, case.side is not None and len(clean) == len(won)),
     ) if bad)
     guided = check_guide(case, case.guide) if case.guide is not None else ()
     return Check(every, won, share, failures + guided)
