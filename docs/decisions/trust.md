@@ -92,8 +92,12 @@ ending, the drink in Sent home and Led home (design ruling on #101 and #757); gi
 so her way reads closed at once. Otherwise the choice would change nothing: her way would bring the drink anyway. Letting
 her go unanswered is a missed visit, so it has a second chance as Wat's teaching does: she asks once more on day 150,
 while she is still close (`lettice_cups_again`), and a second silence is final (design ruling on #757, r2, which keeps
-the floor's two routes). A Lettice who was not close on day 120 cannot be close by day 150, since nothing of hers moves
-her trust between them (the next is her bundle on day 246), so that asking waits on the unanswered offer alone. A page shows once its patron is met or a piece is written; pieces not yet written
+the floor's two routes). Her first asking itself waits on close (`waits_until`, design ruling on #757, fb r2): it
+comes on the first played day from day 120 through day 276 on which she is close, so a Lettice who comes to trust the
+shop late (her bundle on day 246 is the next thing of hers that moves it) is still asked, and her way stays open while
+she can be; until it has come it is a beat of its slot on each played day of that window
+(`app/gotobeds_app/engine/counter/waiting.py`), and what looks ahead counts it as able to come as late as day 276. Her
+second asking keys on the first's silence alone, so it never follows a late first asking. A page shows once its patron is met or a piece is written; pieces not yet written
 show as blank lines whose words the page never receives. Progress is the pieces written, derived from the save.
 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the

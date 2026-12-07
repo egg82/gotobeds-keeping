@@ -112,7 +112,7 @@ _FIELDS = {
                   ("opening", "guided", "due_in_days", "hangs", "when", "fixed_by_date", "leaves", "returns", "aftermath", "heavy",
                    "news", "again", "again_signs")),
     "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath", "heavy")),
-    "ask": ((*_COMMON, "opening", "picks", "on_outcome"), ("due_in_days", "hangs", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
+    "ask": ((*_COMMON, "opening", "picks", "on_outcome"), ("due_in_days", "hangs", "when", "unannounced", "waits_until", "second_chance_of", "fixed_by_date", "leaves",
                                                             "aftermath", "heavy")),
 }
 
@@ -139,6 +139,13 @@ def speaker_news(data: Any, where: str) -> tuple[News, ...]:
     return tuple(out)
 
 
+def _waits(o: Any, where: str) -> int | None:
+    """The last day an unannounced visit waits to; no other waits, since the calendar would show it."""
+    if "waits_until" in o and not o.get("unannounced", False):
+        raise Fault(at(where, "waits_until"), "unknown_field")
+    return count(o["waits_until"], at(where, "waits_until")) if "waits_until" in o else None
+
+
 def _when(o: Any, where: str) -> When | None:
     """The entry's optional `when`."""
     return when_from_data(o["when"], at(where, "when")) if "when" in o else None
@@ -162,7 +169,7 @@ def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, 
 @faults_as(ContentFormatError)
 def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
-                                      "hangs", "picks", "when", "unannounced", "second_chance_of", "fixed_by_date", "leaves",
+                                      "hangs", "picks", "when", "unannounced", "waits_until", "second_chance_of", "fixed_by_date", "leaves",
                                       "returns", "settles", "aftermath", "heavy", "news", "again",
                                       "again_signs"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
@@ -187,6 +194,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         picks=picks,
         when=_when(o, where),
         unannounced=flag(o["unannounced"], at(where, "unannounced")) if "unannounced" in o else False,
+        waits_until=_waits(o, where),
         second_chance_of=text(o["second_chance_of"], at(where, "second_chance_of")) if "second_chance_of" in o else None,
         fixed_by_date=flag(o["fixed_by_date"], at(where, "fixed_by_date")) if "fixed_by_date" in o else False,
         leaves=_leaves(o["leaves"], at(where, "leaves")) if "leaves" in o else MappingProxyType({}),
