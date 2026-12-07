@@ -6,7 +6,7 @@ import { control, type Ui } from './control';
 
 type Way = NonNullable<CounterView['give_way']>;
 
-export const GIVE_WAY_TEACHING = "Giving way costs nothing: the ring lapses on its own day. Releasing is a night's work, done by its day, and Wat pays for it.";
+export const GIVE_WAY_TEACHING = "Giving way costs you nothing: the ring comes undone by itself on the day shown. Releasing it takes a night and the next morning, and it must be done by the day shown.";
 
 /** What a remedy costs, from the server's days: "Costs nothing · lapses Mon 16 Mar", "Takes a night and the next morning · by Mon 16 Mar". */
 export function wayCostText(cost: Way['costs'][number]): string {

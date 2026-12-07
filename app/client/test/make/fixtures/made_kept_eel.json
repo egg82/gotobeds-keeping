@@ -854,7 +854,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You pack a full jar of salt over the eel. It stays as wet and cold as when Wilf brought it.",
+     "text": "You pack a full jar of salt over the eel. The eel stays as wet and cold as when Wilf brought it.",
      "points_at": [],
      "cue": null
     }
@@ -879,7 +879,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "You pack a full jar of salt over the eel. It stays as wet and cold as when Wilf brought it.",
+       "text": "You pack a full jar of salt over the eel. The eel stays as wet and cold as when Wilf brought it.",
        "points_at": [],
        "cue": null
       }

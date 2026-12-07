@@ -111,7 +111,7 @@
      "id": "eel_drops",
      "hand": "mine",
      "kind": "fact",
-     "text": "Three of Ebba's sleeping drops, and the eel stayed awake while a finger of candle burned down.",
+     "text": "Three of Ebba's sleeping drops, and the eel stayed awake while an inch of candle burned down.",
      "written": {
       "day": 2,
       "month": 2,
@@ -536,7 +536,7 @@
      "id": "case_bryony_tom_again",
      "hand": "mine",
      "kind": "fact",
-     "text": "Bryony came in again the week before the wedding, with Tom as well as ever and her feet unable to find the church gate.",
+     "text": "Bryony came in again the week before the wedding. Tom was as well as ever, and she still couldn't make herself go near the church gate.",
      "written": {
       "day": 54,
       "month": 3,
@@ -801,7 +801,7 @@
      "id": "josiah_sedge",
      "hand": "mine",
      "kind": "fact",
-     "text": "Mother Sedge has shut her door on Coldhythe. Josiah says she is forty-four and looks a hundred and four.",
+     "text": "Mother Sedge won't open her door to anyone in Coldhythe. Josiah says she is forty-four and looks a hundred and four.",
      "written": {
       "day": 2,
       "month": 2,
@@ -953,7 +953,7 @@
      "id": "case_lettice_coat_held",
      "hand": "mine",
      "kind": "fact",
-     "text": "Lettice wanted Jory's coat gone. It stopped dead at my step, so it hung on the rail outside.",
+     "text": "Lettice wanted Jory's coat gone. It wouldn't cross my doorstep, so it hung on the rail outside.",
      "written": {
       "day": 30,
       "month": 3,
@@ -1546,7 +1546,7 @@
     {
      "id": "bryony_way_untied",
      "hand": "mine",
-     "text": "When it came to keeping Gran, Bryony never said the words herself. She has still asked the marsh for nothing.",
+     "text": "Bryony never asked the marsh to keep Gran. She has still asked it for nothing.",
      "written": {
       "day": 22,
       "month": 2,
