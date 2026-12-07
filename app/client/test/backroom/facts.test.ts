@@ -2,7 +2,8 @@
 // Kit's keeping owed, the state after it is tied, and Michaelmas night with Kit's ring slack and then renewed.
 import assert from 'node:assert/strict';
 import type { CallWorkView, CommandResult, StateView } from '../../src/api';
-import { backRoomFrom, callFacts, markText, ringFacts, yearsAfterParts } from '../../src/backroom/facts';
+import { backRoomFrom, callFacts, ringFacts } from '../../src/backroom/facts';
+import { markText, yearsAfterParts } from '../../src/backroom/price';
 import { said, shown } from '../figures';
 import { noteOf } from '../../src/counter/talk/ledger';
 import night from './fixtures/night_at_wat.json';

@@ -3,7 +3,8 @@
 // decided.
 import type { CallWorkView, ForgetWorkView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
 import { dayText, laterYear, takesFigure, untilNightText } from '../counter/facts';
-import { change, figure, plural, type Figure, type Part } from '../counter/figure';
+import { figure, plural, type Figure, type Part } from '../counter/figure';
+import { costFigure, lastYearsText, markText, priced, yearsAfterParts } from './price';
 import type { Tie } from '../threading/state';
 import type { Job as CallJob } from '../bottle/state';
 import type { Job as ForgetJob } from '../forgetting/state';
@@ -43,45 +44,6 @@ export interface RingFacts {
 /** A day as the wall names it: its feast when it has one ("Michaelmas"), else its date. */
 function dayName(day: NonNullable<RingView['due']>): string {
   return day.feast === null ? dayText(day) : `${day.feast.name}${laterYear(day)}`;
-}
-
-/** What a night's work does to the church door's next reading, from the API's `sticks_mark`, so the Assessor's ladder is
- * seen coming; null when no reading comes. A releasing never sticks it, so its words say whether it still does. */
-export function markText(sticks: boolean | null, releasing: boolean): string | null {
-  if (sticks === null) return null;
-  if (releasing) return sticks ? "The church door's water mark will stay still on Saturday all the same" : "The church door's water mark will move on Saturday";
-  return sticks ? "The church door's water mark will stay still on Saturday" : "The church door's water mark will move on Saturday all the same";
-}
-
-function priced(parts: (Part | Part[] | null)[]): Part[] {
-  return parts.flat().filter((p): p is Part => p !== null);
-}
-
-/** What a working costs in years: "−3 years". */
-function costFigure(years: number): Figure {
-  return figure(`−${plural(years, 'year')}`, `Costs ${plural(years, 'year')}`);
-}
-
-/** Said on the price of a keeping, renewal or calling back when the API's `takes_last_years` says it brings the years
- * to the limit: the walk into the marsh is the ending that follows at dawn. */
-export function lastYearsText(costs: CostsView): string | null {
-  return costs.takes_last_years ? 'This working takes your last years. At dawn you walk into the marsh.' : null;
-}
-
-const FEW = ['', 'one more working', 'two more workings'];
-
-/** Shown on the price of every other keeping, renewal or calling back: the years spent now and once it is paid, from the
- * API's `years_spent` and `years_after_next`, and, when the API sets `room_after_next` (only once few are left), how many
- * more fit before the one that takes the last years. */
-export function yearsAfterParts(costs: CostsView): Part[] {
-  if (costs.takes_last_years) return [];
-  const spent = figure(change(costs.years_spent, costs.years_after_next),
-    `Years spent: ${costs.years_spent}, then ${costs.years_after_next}`, 'Years spent');
-  const room = costs.room_after_next;
-  if (room === null) return [spent];
-  if (room === 0) return [spent, 'The next working takes your last years.'];
-  const more = FEW[room] ?? `${room} more workings`;
-  return [spent, figure(plural(room, 'working') + ' to spare', `Room for ${more} before the one that takes your last years`)];
 }
 
 function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
