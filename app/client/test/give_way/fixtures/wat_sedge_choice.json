@@ -1,5 +1,5 @@
 {
- "save_id": 56,
+ "save_id": 1,
  "commands": 97,
  "day": 40,
  "month": 3,
@@ -198,6 +198,7 @@
   "picks": null,
   "guides_make": null,
   "terms": null,
+  "night_short": null,
   "sealed_until": null,
   "declinable": true,
   "deferrable": true,

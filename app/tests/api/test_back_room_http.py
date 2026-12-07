@@ -69,6 +69,9 @@ def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client:
     assert knot["everyday"] is True and "wilf_sprain_tied" not in str(knot), "a knot is served the same way, marked everyday"
     assert (body["thread"], knot["thread"]) == (None, "#524d46"), "Wilf's stocking wool is the one case with a thread colour"
     assert client.get("/api/threadings/wilf_warts").json()["thread"] is None
+    cottage = client.get("/api/threadings/cottage_keeping").json()
+    assert (body["side"], cottage["side"]) == (None, "latch") and "cottage_kept_latch" not in str(cottage), \
+        "a side effect names its subject, never the outcome it leads to"
     assert client.get("/api/threadings/nothing").status_code == 404
     assert client.post("/api/threadings/kit_keeping", headers=W).status_code == 405
 

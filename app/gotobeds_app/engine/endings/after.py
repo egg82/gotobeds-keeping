@@ -73,7 +73,7 @@ def _fixed_on(state: State, world: World) -> int | None:
     if state.ending is None:
         return None
     endings = world.content.endings
-    return walk_day(state) if state.ending.kind == "marsh" else None if endings is None else endings.day
+    return walk_day(state, world) if state.ending.kind == "marsh" else None if endings is None else endings.day
 
 
 def about_ending(world: World, beat: str, ending_id: str) -> bool:
@@ -105,7 +105,7 @@ def beats_on(state: State, world: World, day: int, slot: Slot, beats: tuple[str,
     """What of `beats`, those placed in `slot` on `day` with their riders, comes there."""
     endings = world.content.endings
     marsh = None if endings is None else endings.of_kind("marsh")
-    walk = walk_day(state)
+    walk = walk_day(state, world)
     if marsh is not None and day == walk and (state.ending is None or state.ending.kind == "marsh"):
         return with_close(state, world, marsh.scenes, marsh.id) if slot is Slot.MORNING else ()
     if state.ending is None and marsh is not None and walk is not None:

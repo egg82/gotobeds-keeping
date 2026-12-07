@@ -75,7 +75,7 @@ def test_the_marsh_plays_the_marsh_lines_and_the_warm_endings_the_warm_ones():
 def test_the_years_beat_stays_quiet_when_the_years_colour_the_ending():
     w = shipped_world()
     spent = replace(_fixed("nine_nights", "patron", colouring="sleep"), workings=((10, "keeping"),))
-    assert years_spent(spent) == 3 and "close_years_home_first" in close_chosen(spent, w, "nine_nights")
+    assert years_spent(spent, w) == 3 and "close_years_home_first" in close_chosen(spent, w, "nine_nights")
     years = replace(spent, ending=Reached("nine_nights", "patron", "years", None))
     assert not any(s.startswith("close_years_home") for s in close_chosen(years, w, "nine_nights"))
 

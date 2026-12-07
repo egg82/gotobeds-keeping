@@ -21,4 +21,4 @@ def test_the_walk_and_the_days_after_it_break_no_invariant() -> None:
         state = after
     assert seen == ["marsh_dawn", "marsh_years", "marsh_figure"]
     assert state.ending is not None and state.ending.id == "into_the_marsh" and over(state, w)
-    assert state.day == walk_day(state)
+    assert state.day == walk_day(state, w)

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 3,
+  "save_id": 73,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -70,6 +70,7 @@
    "picks": null,
    "guides_make": "sleep_tea",
    "terms": null,
+   "night_short": null,
    "sealed_until": null,
    "declinable": false,
    "deferrable": false,

@@ -19,7 +19,7 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
 
 def _years_mark(before: engine.State, after: engine.State, world: engine.World) -> list[LineView]:
     """The shop's line for the band of years a command's payment crossed, if content has one: none when it crossed none."""
-    band = engine.years_crossed(before, after)
+    band = engine.years_crossed(before, after, world)
     line = (world.content.years_marks or {}).get(band) if band is not None else None
     return [] if line is None else [line_view(world.content, line, after)]
 

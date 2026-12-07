@@ -49,7 +49,7 @@ def _played(library: Library, job: tuple[int, str | None, int]) -> Run:
     i, aim, seed = job
     world, policy = library.world(), load_policies()[i]
     name = policy.name if aim is None else f"{policy.name}:{aim}"
-    return play(library, seed, name, ending_day(world), using=policy_player(world, policy, aim, seed))
+    return play(library, seed, name, ending_day(world), using=policy_player(world, policy, aim, seed), forks=True)
 
 
 def measure(library: Library, seeds: int, only: frozenset[str] | None = None, jobs: int = 1) -> list[Measured]:

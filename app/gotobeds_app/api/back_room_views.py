@@ -51,6 +51,18 @@ class RingView(BaseModel):
     """What renewing it costs, while it hangs slack; None while it is tight, when there is nothing to renew."""
 
 
+class SidePriceView(BaseModel):
+    """What a threading costs when its ring holds the side effect too: a year over the night work's `years`, and the
+    figures `CostsView` gives for the next working, as they stand at that price (docs/decisions/workings.md, "A working
+    may win with a side effect")."""
+
+    years: int
+    takes_last_years: bool
+    years_after_next: int
+    room_after_next: int | None
+    """As `CostsView.room_after_next`, at the side price."""
+
+
 class NightWorkView(BaseModel):
     """A commission owed a threading, done in the back room at night by the `thread` command."""
 
@@ -65,6 +77,9 @@ class NightWorkView(BaseModel):
     """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
     years: int
     """Years tying it off costs the shopkeeper, paid only by a ring that holds; exactly what it costs."""
+    side: SidePriceView | None
+    """What tying it off costs when the ring holds its side effect too, which the threading's `side` names; None when
+    it has none."""
     workable: bool
     """`thread` would be accepted now with a ring that holds: it is night and the night has the hours."""
     sticks_mark: bool | None
@@ -186,9 +201,17 @@ def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
 
 def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkView]:
     return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_at(state, world, w.due),
-                          hours=w.hours, years=w.years, workable=w.refused is None,
-                          sticks_mark=engine.sticks_next(state, world, 1))
+                          hours=w.hours, years=w.years, side=_side_price(state, world, w.years_side),
+                          workable=w.refused is None, sticks_mark=engine.sticks_next(state, world, 1))
             for w in engine.night_work(state, world)]
+
+
+def _side_price(state: engine.State, world: engine.World, years: int | None) -> SidePriceView | None:
+    if years is None:
+        return None
+    return SidePriceView(years=years, takes_last_years=engine.takes_last_years(state, world, engine.SIDE_YEARS),
+                         years_after_next=engine.years_after_next(state, world, engine.SIDE_YEARS),
+                         room_after_next=engine.room_shown(state, world, engine.SIDE_YEARS))
 
 
 def _who(world: engine.World, beat: str) -> PersonView | None:
@@ -223,9 +246,9 @@ def costs_view(state: engine.State, world: engine.World) -> CostsView:
     at_stake = engine.memory_at_stake(state)
     recipe = next((r for r in world.content.recipes if r.id == at_stake), None)
     next_memory = None if recipe is None else next(r.name for r in world.content.remedies if r.id == recipe.makes)
-    return CostsView(years_spent=engine.years_spent(state), next_keeping_years=engine.keeping_price(state),
-                     years_limit=engine.YEARS_LIMIT, takes_last_years=engine.takes_last_years(state),
-                     years_after_next=engine.years_after_next(state), room_after_next=engine.room_shown(state),
+    return CostsView(years_spent=engine.years_spent(state, world), next_keeping_years=engine.keeping_price(state),
+                     years_limit=engine.YEARS_LIMIT, takes_last_years=engine.takes_last_years(state, world),
+                     years_after_next=engine.years_after_next(state, world), room_after_next=engine.room_shown(state, world),
                      mornings_slept=engine.mornings_slept(state),
                      sleep_band=engine.sleep_band(state), memories_spent=engine.memories_spent(state),
                      next_memory=next_memory, forgot_ebba=state.forgot_ebba, kept_label=_kept(state, world),

@@ -545,3 +545,34 @@ a forgetting only when the memories it already holds pay its cheapest burn, so i
   the calendar could show him and be wrong; the day-54 scene reads the fate once both routes are settled.
 - **Rejected:** a separate ring state for a forgotten keeping. One state, one representation: a holder who forgets is a
   holder who lets go.
+
+## A working may win with a side effect
+
+A keeping may have a second way to win: a ring that holds its goal and also holds another thing the asker loves (owner,
+via the design session, on #776: "multiple solutions but some leave undesired effects that echo"). The burning is the
+template. A bundle can forget the memory asked for and lose a loved one too ("her son goes too"), and the price shows it
+before the fire is lit. The cottage's keeping is the one case today: the ring may hold Gran's latch as well as the
+cottage. One case proves the shape, and a playtest says whether more are wanted.
+
+- **Shown before the tie-off, always:** difficulty never comes from hidden information (docs/decisions/teaching.md,
+  "Minigames teach by trying, not by text"). The board's status line names the side effect while the ring holds it
+  ("The cottage held fast. The ring holds Gran's latch too.") and says the ring leaves it alone otherwise, and the
+  price beside the tie-off becomes the side price.
+- **It falls only on what the asker loves, or on the worker's price** (docs/story/magic-rules.md, rules 1 and 20). Never
+  on a stranger, and never as harm to someone who wished harm.
+- **It is never forced.** Every case keeps a clean winner, and the solver counts only the clean winners against
+  `MAX_WIN_SHARE`. A side winner costs more, so it is no shortcut, and the share is never loosened to fit.
+- **It costs a year more, paid once** (`SIDE_YEARS`). The side outcome is the result the visit records, and the years
+  spent count it, so the year is derived, never stored. A side effect is not a second working, which would raise every
+  later price, and a renewal costs the ordinary price. A releasing has no side effects.
+- **It echoes once,** on a later played day: Bryony finds that the bolt on Gran's door won't go across.
+
+The case names its side (`side`: the subject and its outcomes) beside its `holds`, as a forgetting names its `wish`. A
+ring whose threading has a side effect is never released by a releasing case, because a cord is written once and the
+ring may have been tied either way. Such a case would need a cord for each way it can be tied, each freeing every
+subject it holds, so that nothing hangs half released.
+
+- **Rejected:** a side effect on Gran's keeping. Her clock collides with lines that hear it strike, and a stopped clock
+  means a death. Her geraniums are loved by Bryony only through Gran.
+- **Rejected:** a side effect on undoing Gran's keeping. It would let the cottage's keeping go, and no run has both.
+- **Rejected:** a new stored field for the extra year. The side outcome already on the save says it.

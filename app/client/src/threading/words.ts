@@ -1,11 +1,11 @@
 // The live reading in words: under each charm what it does now, and the goal's state. Each phrase is picked by a field
 // (the charm's `kind`, the reading's `verdict`), never by matching text.
 import type { ThreadingView } from '../api';
-import { neighbours, type Reading, type Ring, type Verdict } from './reading';
+import { neighbours, withSide, type Reading, type Ring, type Verdict } from './reading';
 
 const VERBS: Record<string, string> = { hold: 'holds', free: 'frees', root: 'roots' };
 
-function subjectName(table: ThreadingView, id: string): string {
+export function subjectName(table: ThreadingView, id: string): string {
   return table.subjects.find((s) => s.id === id)?.name ?? id;
 }
 
@@ -29,12 +29,20 @@ const STATES: Record<Verdict, (name: string) => string> = {
   freed: (name) => `${name} freed`,
 };
 
-/** The goal as the ring reads it now. None for a knot without a guided First: it is not told whether it is right, only the
- * asker's miss line answers a tie-off that is not (docs/decisions/principles.md, "A refused seal at the counter is the
- * asker's to answer"). */
+function capital(words: string): string {
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** The goal as the ring reads it now, and once it holds, whether the ring holds the case's side subject too (the side
+ * effect, named before the tie-off as the burning names a herb that goes too). None for a knot without a guided First:
+ * it is not told whether it is right, only the asker's miss line answers a tie-off that is not
+ * (docs/decisions/principles.md, "A refused seal at the counter is the asker's to answer"). */
 export function statusOf(table: ThreadingView, reading: Reading): string | null {
   if (table.everyday && table.guide.length === 0) return null;
-  return STATES[reading.verdict](subjectName(table, table.goal));
+  const goal = capital(STATES[reading.verdict](subjectName(table, table.goal)));
+  if (table.side === null || !table.holds.includes(reading.verdict)) return goal;
+  const side = subjectName(table, table.side);
+  return withSide(table, reading) ? `${goal}. The ring holds ${side} too.` : `${goal}. The ring leaves ${side} alone.`;
 }
 
 /** What a greyed "Tie off" still wants: the ring as threaded frees or leaves unheld the one it is for. Null while the

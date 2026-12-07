@@ -60,7 +60,7 @@ def _at(state: State, world: World, c: When) -> str:
     if c.said is not None:
         return "said" if was_said(state, c.said) else "unsaid"
     if c.years == "left":
-        return "edge" if at_edge(state) else "room"
+        return "edge" if at_edge(state, world) else "room"
     if c.years is not None:
         return years_reading(state, world)
     if c.slept is not None:

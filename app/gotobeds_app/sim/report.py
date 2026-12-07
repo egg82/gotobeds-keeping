@@ -39,6 +39,14 @@ def print_failure(failure: Failure) -> None:
         logs.error(LOG, "sim.log", seed=failure.seed, player=failure.player, step=i, command=command_text(command))
 
 
+def print_guaranteed(run: Run) -> None:
+    """One imperfect player's run, played for its acceptances' forks (`guarantee/`)."""
+    logs.info(LOG, "sim.guaranteed", seed=run.seed, player=run.player, final_day=run.state.day, commands=len(run.log),
+              violations=len(run.failures))
+    for failure in run.failures:
+        print_failure(failure)
+
+
 def print_branch(branch: Branch) -> None:
     logs.info(LOG, "sim.branch", beat=branch.beat, state=branch.state, came=branch.came, final_day=branch.run.state.day,
               commands=len(branch.run.log), violations=len(branch.failures))
@@ -216,7 +224,7 @@ def print_run(run: Run, world: World) -> None:
               commands=len(run.log), refused=run.refused, played_days=len(out.played_days), diagnoses=out.diagnoses,
               customers=out.customers, makes=out.makes, set_asides=out.set_asides, contested=out.contested, hand_overs=out.hand_overs, threadings=out.threadings, releasings=out.releasings,
               forgettings=out.forgettings,
-              years=years_spent(run.state),
+              years=years_spent(run.state, world),
               lapsed=out.lapsed, missed_in_seal=out.missed_in_seal, assessor_level=out.assessor_level,
               minutes=out.minutes, customer_minutes=out.customer_minutes, ebba_post=_post(stands_at(run.state, world, run.state.day)),
               ebba_post_martinmas=_post(out.martinmas_post), ending=out.ending or "-", violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})

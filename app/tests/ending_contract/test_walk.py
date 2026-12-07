@@ -29,7 +29,7 @@ def crossing() -> State:
 
 def test_the_night_that_crosses_the_limit_ends_where_its_preview_says() -> None:
     w, state = shipped_world(), crossing()
-    assert years_spent(state) > 45
+    assert years_spent(state, w) > 45
     preview = preview_end_slot(state, w)
     after = apply(state, EndSlot(), w)
     assert (after.day, after.slot) == (preview.arrives.day, preview.next_slot) == (CROSSING_NIGHT + 1, Slot.MORNING)

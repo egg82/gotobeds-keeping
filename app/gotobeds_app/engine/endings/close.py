@@ -60,7 +60,7 @@ def last_slot(state: State, world: World, ending: EndingType) -> tuple[int, Slot
     """Where ending `ending` closes: the walk's morning for the marsh, else the played slot holding its closing scenes;
     None when neither is known."""
     if ending.kind == "marsh":
-        day = walk_day(state)
+        day = walk_day(state, world)
         return None if day is None else (day, Slot.MORNING)
     return next(((d.day, slot) for d in world.content.days.played for slot, beats in d.beats.items()
                  if any(b in ending.closing for b in beats)), None)

@@ -741,6 +741,7 @@
   {"id": "echo_nan_undo_no", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nan Teale hasn't come to the back step again since you turned her away. She sends her linctus order down with Bryony now."},
   {"id": "echo_bryony_in_black", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony comes in still dressed in black from the funeral."},
   {"id": "echo_cottage_no", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Gran's things are going into boxes now. I'd have liked her cup left on the hob where she put it, but you said no."},
+  {"id": "echo_cottage_latch_said", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I tried to bolt Gran's door last night, and the bolt wouldn't go across. She never would have it bolted, and now it can't be."},
   {"id": "bryony_june_basket", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony brings the basket in and sets it on the counter."},
   {"id": "echo_seventeen_no", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "I'm eighteen now. You told me no at the fair, and I sulked for a week, and then I stopped."},
   {"id": "bryony_eighteen_anyway", "speaker": "bryony", "mood": "neutral", "source": "draft", "text": "My birthday came and went, and nobody kept me. I'm eighteen. I thought I'd feel it, and I don't."},
