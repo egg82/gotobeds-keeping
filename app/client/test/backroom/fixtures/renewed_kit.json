@@ -511,14 +511,34 @@
   }
  },
  "passed": [],
- "said": [],
+ "said": [
+  {
+   "id": "years_mark_first",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "You tie off the last knot. Your hands ache to the wrist, the way Ebba's did on cold mornings.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
+  }
+ ],
  "place": {
   "screens": [],
   "after": 220,
   "said": [
    {
     "line": {
-     "id": "ivy_bottle_goes_left",
+     "id": "years_mark_first",
      "speaker": {
       "kind": "shop",
       "id": null,
@@ -527,17 +547,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "\"I'll come back when you're less busy,\" Ivy says, and ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "slips out",
-       "points_at": [],
-       "cue": "door"
-      },
-      {
-       "text": ".",
+       "text": "You tie off the last knot. Your hands ache to the wrist, the way Ebba's did on cold mornings.",
        "points_at": [],
        "cue": null
       }
@@ -546,487 +556,12 @@
      "figures": [],
      "light": null
     },
-    "people": [
-     {
-      "id": "ivy",
-      "name": "Ivy Pask",
-      "portrait": "ivy"
-     }
-    ]
-   },
-   {
-    "line": {
-     "id": "days_passed",
-     "speaker": {
-      "kind": "shop",
-      "id": null,
-      "name": null
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "Twenty-four days go by.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null
-    },
-    "people": [
-     {
-      "id": "ivy",
-      "name": "Ivy Pask",
-      "portrait": "ivy"
-     }
-    ]
+    "people": []
    }
   ],
-  "passed": [
-   {
-    "day": 216,
-    "month": 9,
-    "day_of_month": 5,
-    "weekday": "saturday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   {
-    "day": 217,
-    "month": 9,
-    "day_of_month": 6,
-    "weekday": "sunday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_crescent",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   {
-    "day": 218,
-    "month": 9,
-    "day_of_month": 7,
-    "weekday": "monday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_crescent",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   {
-    "day": 219,
-    "month": 9,
-    "day_of_month": 8,
-    "weekday": "tuesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   {
-    "day": 220,
-    "month": 9,
-    "day_of_month": 9,
-    "weekday": "wednesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_crescent",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 221,
-    "month": 9,
-    "day_of_month": 10,
-    "weekday": "thursday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 222,
-    "month": 9,
-    "day_of_month": 11,
-    "weekday": "friday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "new",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 223,
-    "month": 9,
-    "day_of_month": 12,
-    "weekday": "saturday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "waxing_crescent",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": null
-   },
-   {
-    "day": 224,
-    "month": 9,
-    "day_of_month": 13,
-    "weekday": "sunday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waxing_crescent",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 225,
-    "month": 9,
-    "day_of_month": 14,
-    "weekday": "monday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waxing_crescent",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 226,
-    "month": 9,
-    "day_of_month": 15,
-    "weekday": "tuesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "waxing_crescent",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 227,
-    "month": 9,
-    "day_of_month": 16,
-    "weekday": "wednesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waxing_crescent",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 228,
-    "month": 9,
-    "day_of_month": 17,
-    "weekday": "thursday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
-    "moon": "waxing_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 229,
-    "month": 9,
-    "day_of_month": 18,
-    "weekday": "friday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "first_quarter",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   {
-    "day": 230,
-    "month": 9,
-    "day_of_month": 19,
-    "weekday": "saturday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "waxing_gibbous",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   {
-    "day": 231,
-    "month": 9,
-    "day_of_month": 20,
-    "weekday": "sunday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waxing_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   {
-    "day": 232,
-    "month": 9,
-    "day_of_month": 21,
-    "weekday": "monday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waxing_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   {
-    "day": 233,
-    "month": 9,
-    "day_of_month": 22,
-    "weekday": "tuesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "waxing_gibbous",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "rain"
-   },
-   {
-    "day": 234,
-    "month": 9,
-    "day_of_month": 23,
-    "weekday": "wednesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waxing_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 235,
-    "month": 9,
-    "day_of_month": 24,
-    "weekday": "thursday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
-    "moon": "waxing_gibbous",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 236,
-    "month": 9,
-    "day_of_month": 25,
-    "weekday": "friday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "waxing_gibbous",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 237,
-    "month": 9,
-    "day_of_month": 26,
-    "weekday": "saturday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "full",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 238,
-    "month": 9,
-    "day_of_month": 27,
-    "weekday": "sunday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   {
-    "day": 239,
-    "month": 9,
-    "day_of_month": 28,
-    "weekday": "monday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   }
-  ],
+  "passed": [],
   "index": 0,
-  "pages": true,
+  "pages": false,
   "note": null
  },
  "meets": null

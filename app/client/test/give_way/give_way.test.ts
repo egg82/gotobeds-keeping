@@ -15,7 +15,7 @@ import bryonyState from '../counter/fixtures/bryony_state.json';
 const visit = counterFrom(chosen as StateView).visit!;
 const way = visit.give_way!;
 const remedies = way.costs.map((c) => ({ id: c.remedy, name: c.remedy, treats: [] }));
-const table: CaseView = { id: visit.case!, features: [], conditions: [], remedies };
+const table: CaseView = { id: visit.case!, features: [], conditions: [], remedies, dilemma: false };
 
 const texts = (v: typeof visit): { teaching: string[]; costs: string[] } => {
   const ui: Ui = { table, plan: EMPTY_PLAN, reading: readingOf(table, EMPTY_PLAN.marks), step: null, guided: false, locked: false, act: () => undefined };

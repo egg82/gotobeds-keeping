@@ -11,11 +11,13 @@ form with no step, a gap in the chain, a golden checkpoint that no longer loads,
 
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
+from typing import TypeGuard
 
 from ..state import State, Wire, state_from_wire
 
-FORMAT = 3
-"""The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began; 2 adds `said`; 3 adds `warm`."""
+FORMAT = 4
+"""The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began; 2 adds `said`; 3 adds `warm`;
+4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`)."""
 OLDEST_FORMAT = 1
 """The oldest format a checkpoint can hold: every format from here below FORMAT has a step."""
 
@@ -29,8 +31,23 @@ class Step:
     could hold that the content no longer has, each handled by `run`."""
 
 
+def _is_list(data: object) -> TypeGuard[list[object]]:
+    return isinstance(data, list)
+
+
+def _keeps_ring(data: Wire) -> Wire:
+    """Abner's last visit's leave-the-ring answer, `abner_leave_ring`, is `abner_keeps_ring` once his case is a dilemma
+    (#762): the same remedy, now a right answer, so a result already recorded reads as the new one."""
+    results = data["results"]
+    if not _is_list(results):
+        raise ValueError("results is not a list")
+    old, new = ["abner_maud_changing", "abner_leave_ring"], ["abner_maud_changing", "abner_keeps_ring"]
+    return {**data, "results": [new if r == old else r for r in results]}
+
+
 UPGRADES: dict[int, Step] = {1: Step(lambda data: {**data, "said": []}),
-                             2: Step(lambda data: {**data, "warm": {"settled": 0, "first": 0, "later": 0, "rest": False}})}
+                             2: Step(lambda data: {**data, "warm": {"settled": 0, "first": 0, "later": 0, "rest": False}}),
+                             3: Step(_keeps_ring, {"outcome": frozenset({"abner_leave_ring"})})}
 """UPGRADES[f] carries a state stored at format f to format f + 1."""
 
 
