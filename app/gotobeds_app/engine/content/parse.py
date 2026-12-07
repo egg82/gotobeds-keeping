@@ -23,11 +23,12 @@ from .parse_entries import (
 from .parse_rings import ring_from_data
 from .parse_saltcote import saltcote_from_data
 from .parse_endings import endings_from_data
+from .kinds.years_marks import years_marks_from_data
 from .parse_visits import days_from_data, exits_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
 OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle", "shelves",
-                  "endings", "achievements", "exits", "introductions", "customers", "days_passed")
+                  "endings", "achievements", "exits", "introductions", "customers", "days_passed", "years_marks")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -59,6 +60,7 @@ def content_from_data(data: Any) -> Content:
     introductions = introductions_from_data(o["introductions"], "introductions") if "introductions" in o else ()
     customers = customers_from_data(o["customers"], "customers") if "customers" in o else None
     days_passed = days_passed_from_data(o["days_passed"], "days_passed") if "days_passed" in o else None
+    years_marks = years_marks_from_data(o["years_marks"]) if "years_marks" in o else None
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):
@@ -76,4 +78,4 @@ def content_from_data(data: Any) -> Content:
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
                    grimoire, assessor, saltcote, figure, idle, shelves, endings, achievements, exits, introductions, customers,
-                   days_passed)
+                   days_passed, years_marks)
