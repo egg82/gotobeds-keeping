@@ -53,13 +53,13 @@ def test_the_case_check_plays_each_releasing_and_its_guide() -> None:
 def test_a_releasing_is_worked_at_night_for_the_deadline_check() -> None:
     w = world()
     [pat] = [v for v in w.content.visits if v.id == "v_pat"]
-    assert acting_slots(pat) == (Slot.NIGHT,)
+    assert acting_slots(pat, w.content) == (Slot.NIGHT,)
 
 
 def test_the_deadline_check_counts_a_slept_morning_as_shut(monkeypatch: pytest.MonkeyPatch) -> None:
     w = world()
     slept = apply(night(w), Unthread("v_pat", ("lead",)), w)
-    def mornings_only(visit: Visit) -> tuple[Slot, ...]:
+    def mornings_only(visit: Visit, content: object) -> tuple[Slot, ...]:
         return (Slot.MORNING,)
     monkeypatch.setattr("gotobeds_app.sim.deadlines.acting_slots", mornings_only)
     pinned = replace(slept, ledger=(Open("v_reg", 2),))

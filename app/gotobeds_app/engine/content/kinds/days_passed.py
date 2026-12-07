@@ -4,7 +4,8 @@ text. Format, in `counter/days_passed.json` (an optional content kind; without i
 
 ```
 days_passed: {"counts": {case: line id, ...} (`COUNT_CASES`: how much time went by), "feasts": {case: line id, ...}
-              (`FEAST_CASES`, for the feasts among them), "events": [event, ...], "and": str (what joins the last two
+              (`FEAST_CASES`, for the feasts among them), "events": [event, ...], "rings": {case: line id, ...}
+              (`RING_CASES`: once an ending is fixed, the rings that fell due on the days and hold), "and": str (what joins the last two
               fragments of a sentence), "then": str (what joins the others), "numbers": [str, ...] (the words for 1 to 19), "tens": [str, ...] (twenty to
               ninety), "hundred": str, "source"}
 event:       {"event": calendar event id, "met"?: villager id (said only once the player has met them),
@@ -48,6 +49,10 @@ FEAST_CASES = ("only", "only_quiet", *COUNTED_CASES)
 CHALK_CASES = ("moved", "moved_every", "named", "still", "still_every", "still_then_moved", "mixed")
 """One reading that moved or stood still (`weekday`), every reading so (`weekday`), every reading moved but one or more
 only because a name was written that week (`named`, `weekday`), the first stuck and the rest moved, anything else."""
+RING_CASES = ("one", "many")
+"""Once an ending is fixed, one ring on the wall or more whose `due` falls on the days passed: they hold, since the
+ending freezes the wall (docs/decisions/endings.md, "Once an ending is fixed, play is its own scenes"). Said in place
+of the chalk's fragment."""
 ASSESSOR_CASES = ("idle", "idle_every")
 """His visits that did nothing because the mark was moving: every one of two or more (`weekday`), else one
 (`weekday`)."""
@@ -78,6 +83,7 @@ class DaysPassed:
     counts: Mapping[str, str]
     feasts: Mapping[str, str]
     events: tuple[EventLines, ...]
+    rings: Mapping[str, str]
     joiner: str
     then: str
     numbers: tuple[str, ...]
@@ -129,11 +135,12 @@ def _event(data: Any, where: str) -> EventLines:
 
 @faults_as(ContentFormatError)
 def days_passed_from_data(data: Any, where: str = "") -> DaysPassed:
-    o = obj(data, where, ("counts", "feasts", "events", "and", "then", "numbers", "tens", "hundred", "source"))
+    o = obj(data, where, ("counts", "feasts", "events", "rings", "and", "then", "numbers", "tens", "hundred", "source"))
     ew = at(where, "events")
     events = tuple(_event(e, f"{ew}[{i}]") for i, e in enumerate(listed(o["events"], ew)))
     unique([e.event for e in events], ew)
     return DaysPassed(_lines(o["counts"], at(where, "counts")), _lines(o["feasts"], at(where, "feasts")), events,
+                      _lines(o["rings"], at(where, "rings")),
                       text(o["and"], at(where, "and")), text(o["then"], at(where, "then")),
                       texts(o["numbers"], at(where, "numbers"), 19), texts(o["tens"], at(where, "tens"), 8),
                       text(o["hundred"], at(where, "hundred")), source(o, where))

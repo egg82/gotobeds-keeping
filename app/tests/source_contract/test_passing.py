@@ -1,6 +1,6 @@
 """Sourcing and empty slots: while work is open, a sourcing the engine accepts keeps an afternoon from passing on a played
-day, or when it comes with a calendar event; the herb bed alone never stops a day the story does not fill, and with
-nothing open nothing stops."""
+day, or when it comes with a calendar event; the herb bed alone never stops a day the story does not fill unless what
+it brings would let something owed be made (`test_promise.py`), and with nothing open nothing stops."""
 from gotobeds_app.engine import EndSlot, Slot, apply
 
 from tests.source_contract import build as sb

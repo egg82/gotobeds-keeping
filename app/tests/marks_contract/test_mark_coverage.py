@@ -1,0 +1,59 @@
+"""Every way a visit can end has a mark in play before the ending day (`content/marks/`; docs/decisions/principles.md,
+"Every choice leaves a mark the player can see or hear"): the shipped content's unread tokens are exactly the held
+ones, and the check goes red on a planted unread token."""
+from dataclasses import replace
+
+from gotobeds_app.content import Library
+from gotobeds_app.content.marks import load_held, named, tokens, unread
+from gotobeds_app.engine import When
+from gotobeds_app.services import shipped
+
+
+def _without(library: Library, scene: str) -> Library:
+    return replace(library, content=replace(library.content, scenes=tuple(s for s in library.content.scenes if s.id != scene)))
+
+
+def _rewhen(library: Library, scene: str, when: When) -> Library:
+    scenes = tuple(replace(s, when=when) if s.id == scene else s for s in library.content.scenes)
+    return replace(library, content=replace(library.content, scenes=scenes))
+
+
+def test_the_check_sees_the_content() -> None:
+    library = shipped()
+    assert len(tokens(library)) > 100, "the check would pass on nothing"
+    assert ("wilf_eels", "left") in tokens(library)
+
+
+def test_every_unread_token_is_held_and_every_held_token_is_unread() -> None:
+    found, held = unread(shipped()), load_held()
+    assert sorted(found - held.keys()) == [], "a way a visit can end has no mark in play: add an echo"
+    assert sorted(held.keys() - found) == [], "a held token now has a mark (or is gone): take it off held.json"
+
+
+def test_a_planted_unread_token_is_caught() -> None:
+    assert ("wilf_eels", "left") in unread(_without(shipped(), "echo_wilf_eels_left"))
+
+
+def test_a_reader_that_waits_on_an_ending_is_not_in_play() -> None:
+    library = shipped()
+    echo = library.content.scene_by_id["echo_wilf_eels_left"].when
+    assert echo is not None
+    late = replace(echo, also=(When(beat=None, states=("memories",), ending="spread_thin"),))
+    assert ("wilf_eels", "left") in unread(_rewhen(library, "echo_wilf_eels_left", late))
+
+
+def test_a_condition_naming_every_way_is_ordering_not_a_mark() -> None:
+    library = shipped()
+    every = When(beat="wilf_eels", states=("traded", "left"))
+    assert named(library, every) == frozenset()
+    assert named(library, When(beat="wilf_eels", states=("left",))) == {("wilf_eels", "left")}
+
+
+def test_an_offer_whose_due_day_runs_into_the_ending_is_exempt_until_a_day_follows_it() -> None:
+    library = shipped()
+    assert not any(v == "abner_maud_changing" for v, _ in tokens(library))
+    content, days = library.content, library.content.days
+    extra = replace(days.played[0], day=280, beats={s: () for s in days.played[0].beats})
+    sooner = tuple(replace(v, due_in_days=2) if v.id == "abner_maud_changing" else v for v in content.visits)
+    later = replace(library, content=replace(content, visits=sooner, days=replace(days, played=(*days.played, extra))))
+    assert ("abner_maud_changing", "declined") in tokens(later)

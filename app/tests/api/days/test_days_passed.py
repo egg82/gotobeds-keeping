@@ -10,6 +10,8 @@ from gotobeds_app import engine
 from gotobeds_app.api.line_views import line_view
 from gotobeds_app.api.views.days.passed import days_passed_line
 from gotobeds_app.engine.content.kinds.days_passed import DaysPassed
+from gotobeds_app.engine.endings.reached import Reached
+from gotobeds_app.engine.state import Hung
 from gotobeds_app.services import shipped
 
 WORLD = shipped().world()
@@ -170,3 +172,15 @@ def test_never_more_than_two_sentences() -> None:
             for state in (START, WORKED):
                 text = said(range(start, start + n), state, met=MET)
                 assert text.count(". ") <= 1, (start, n, text)
+
+
+def test_once_an_ending_is_fixed_rings_due_among_the_days_hold_in_place_of_the_chalk() -> None:
+    fixed = replace(WORKED, ending=Reached("nine_nights", "single", "plain"))
+    shrove = frag(PASSED.feasts["one"], feast="Shrove Tuesday")
+    one, two = (Hung("sedge_ferry", 15),), (Hung("sedge_ferry", 15), Hung("sedge_alms", 19), Hung("moss", None))
+    held = said(range(8, 24), fixed, met=MET, wall=one)
+    assert held == sentence(count("days", 16)) + " " + sentence(shrove, frag(PASSED.rings["one"]))
+    assert said(range(8, 24), fixed, met=MET, wall=two).endswith(sentence(shrove, frag(PASSED.rings["many"]))[1:])
+    assert said(range(8, 24), WORKED, met=MET, wall=two).endswith(frag(CHALK["still_then_moved"], weekday="Saturday") + ".")
+    assert said(range(8, 24), fixed, met=MET, wall=(Hung("sedge_ferry", 40),)) == sentence(count("days", 16)) + " " + sentence(
+        shrove, frag(CHALK["still_then_moved"], weekday="Saturday"))  # due after the days: the chalk stays

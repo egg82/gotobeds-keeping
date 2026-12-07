@@ -5,7 +5,8 @@ would accept whose remedy is owed (`owed_make`: making ahead never holds a slot,
 no owed remedy held on the shelf that could be set aside for its commission (`counter/aside.py`; one already set aside
 holds nothing, since its villager's return hands it over), no undiagnosed commission to serve, no night work `Thread` would start, no slack ring `Renew` would, no
 releasing `Unthread` would, no calling back `CallBack` would, no forgetting `Burn` would, and no sourcing that `stops` the slot (`supply/source.py`: while work is open, on a played
-day or for one that comes with a calendar event).
+day, for one that comes with a calendar event, or for the herb bed while what it brings would let something owed be
+made).
 
 `passes(state, world)`: a morning the shopkeeper sleeps through always passes (`State.asleep`: nothing is done in it,
 and its beats come in the afternoon). Otherwise the slot `state` has just entered is empty and is passed without play,
@@ -24,21 +25,9 @@ from ..make import accepts, stopped
 from ..state import State
 from ..counter.order import counter
 from ..counter.wants import standing, walked_past
-from ..supply.schedule import CERTAIN_DAYS, placed_on
+from ..supply.needs import owed_remedies
 from ..supply.source import stops
 from ..world import World
-
-
-def owed_remedies(state: State, world: World) -> frozenset[str]:
-    """The remedies something open is owed: those more commissions on the ledger owe, with none set aside for them, than
-    the shop holds, and those a trade the calendar shows coming for certain (placed today or in the `CERTAIN_DAYS` after, its `when` holding, not yet
-    gone) takes while the shop holds nothing it takes."""
-    waiting = [o.owes for o in state.ledger if o.owes is not None and not o.set_aside]
-    owed = {r for r in waiting if waiting.count(r) > state.held(r)}
-    gone = {b for b, _ in state.results} | set(state.passed)
-    traded = {r for d in range(state.day, state.day + CERTAIN_DAYS + 1) for v in placed_on(state, world, d)
-              if v.kind == "trade" and v.id not in gone and not any(state.held(x) for x in v.wants) for r in v.wants}
-    return frozenset(owed | traded)
 
 
 def owed_make(state: State, world: World) -> bool:

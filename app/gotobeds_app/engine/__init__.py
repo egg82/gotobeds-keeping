@@ -165,7 +165,7 @@ from (`supply/schedule.py`).
 `Source(sourcing)` brings stock in by one of the content's `sourcing` entries: in the afternoon on a day its supply
 comes, or while its forager's visit is at the counter, for its stated hours, paid in kind with one of its `wants`
 (`supply/source.py`: its refusals, `offers(state, world)` with each one's price and refusal, `sourceable(state,
-world)`, and `stops`, which keeps a slot from passing). What a forager brings is `State.coming` until it arrives at
+world)`, `stops`, which keeps a slot from passing, and `feeds_owed`, which lets the herb bed keep one for work owed). What a forager brings is `State.coming` until it arrives at
 dawn, `arrives_in_days` later; the schedule shows it on that day (`coming_on`). Wire form: `("source", {"sourcing": str})`.
 
 # The grimoire
@@ -220,7 +220,7 @@ from .supply.schedule import (
     CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_for, arrivals_on, coming_on, expected_on, offered, recipe_for,
     schedule, short_between,
 )
-from .supply.source import SOURCING_SLOT, Offer, offers, sourceable
+from .supply.source import SOURCING_SLOT, Offer, feeds_owed, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.call import CallWork, call_work
 from .back_room.release import ReleaseWork, release_work
@@ -285,7 +285,7 @@ __all__ = [
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
-    "SOURCING_SLOT", "Offer", "Source", "Sourcing", "offers", "sourceable", "Coming", "coming_on",
+    "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS", "years_band", "years_crossed", "YEARS_BANDS",
     "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Shown", "Tag", "Used", "grimoire_from_data", "tags_known",
