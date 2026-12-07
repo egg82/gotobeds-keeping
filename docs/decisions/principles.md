@@ -130,9 +130,20 @@ of the player's choices touched, was called "tender but hollow".
 What counts as a mark, and how it is checked:
 
 - **Coverage.** Every weighted choice has at least one mark in play before the ending day. Weighted means a working done
-  or refused, a keeping, a forgetting, a person-reading, or the pay asked.
+  or refused, a keeping, a forgetting, a person-reading, or the pay asked. The check (`app/gotobeds_app/content/marks/`)
+  covers each way a visit can end, its choice tokens: each result a reply records, a turn-down, a lapse past the due
+  day, a let-go and a trade. A token is read by a scene, visit or news line in play before the ending day whose `when`
+  names it and not every other way that visit can end; a book entry is a record of the choice, not a mark. An offer
+  whose due day runs into the ending, with no played day after its last open day, is exempt: Abner's two day-276 visits
+  can be turned down from the ledger until day 283. Tokens still unread are held under an issue in the check's
+  `held.json`, a list that may only shrink. The pay asked is read by `terms` conditions and is not in the check yet.
 - **Density.** At least one mark is rendered in every week of played days. This is counted in steered simulator runs
-  across play styles, the cautious one included.
+  across play styles, the cautious one included (`app/gotobeds_app/sim/story/marks.py`): every policy and variant at
+  seed 1, to the morning after the ending day. A week counts when it holds a played day of the content (a story week);
+  a week played only because the ledger is open has nothing placed in it, so no mark could go there. Each policy's
+  story weeks with no mark may not rise above its floor in `marks_floor.json`, and one under its floor fails until the
+  floor is lowered: the floor started at what was measured after the first batch of echoes (#760) and only tightens,
+  toward none.
 - **The room.** A choice that the story says changes a physical thing in the shop shows in the room, wherever the kit
   has the art for it.
 
