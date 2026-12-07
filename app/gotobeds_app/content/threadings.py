@@ -1,9 +1,11 @@
 """The content's ring threading cases: a list of entries in the case format (`minigames.ring.case_from_data`), each
 with an optional `everyday` (default false) marking a daylight knot, tied at the counter for a customer and hanging no
-ring (docs/decisions/workings.md, "Every working has an everyday form at the counter"); and the checks that every one
+ring (docs/decisions/workings.md, "Every working has an everyday form at the counter"), and is tied on an open thread
+(`Case.open`); and the checks that every one
 passes the solver, that rings name only the threadings that hang, and that a knot records its reply's key."""
 
 from collections.abc import Iterator, Mapping
+from dataclasses import replace
 from typing import Any, TypeGuard
 
 from ..engine import Content, ContentFormatError
@@ -40,7 +42,7 @@ def threadings_from_data(data: Any) -> dict[str, ring.Case]:
     out: dict[str, ring.Case] = {}
     for i, entry in enumerate(data):
         w = f"threadings[{i}]"
-        _everyday(entry, w)
+        everyday = _everyday(entry, w)
         if _is_map(entry):
             entry = {k: v for k, v in entry.items() if k != "everyday"}
         try:
@@ -49,7 +51,7 @@ def threadings_from_data(data: Any) -> dict[str, ring.Case]:
             raise ContentFormatError(f"threadings[{i}].{e.where}" if e.where else f"threadings[{i}]", e.reason) from None
         if case.id in out:
             raise ContentFormatError(f"threadings[{i}].id", "duplicate_id")
-        out[case.id] = case
+        out[case.id] = replace(case, open=everyday)
     return out
 
 

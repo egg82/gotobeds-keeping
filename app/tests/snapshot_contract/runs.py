@@ -7,10 +7,16 @@ from functools import cache
 from gotobeds_app import engine
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import play
+from gotobeds_app.sim.branches.steer import pinned
+from gotobeds_app.sim.players import PLAYERS
 
 WALKS = ((1, "diligent", 40), (2, "obliging", 100), (3, "random", 80), (5, "obliging", 200))
 """Seed, player and the day to play to. The last walk is named first (`Name` is only accepted as a save's first command)
 and reaches an ending; every walk draws from the shuffle bags, as each done slot it ends closes on a vignette."""
+TO_THE_MARSH = (("bryony_keep_gran", "bryony_asked"),)
+"""The last walk's story pick: Bryony asked for Gran's keeping, so she asks again at seventeen and the keeping the obliging
+player takes then brings the years to the walk into the marsh. Named, not left to the seed's random stream, which moves
+with any change in the commands before."""
 
 
 @dataclass(frozen=True)
@@ -28,7 +34,8 @@ def world() -> engine.World:
 
 @cache
 def walk(seed: int, player: str, day: int) -> Walk:
-    log = play(shipped(), seed, player, day, checked=False).log
+    using = pinned(PLAYERS[player], TO_THE_MARSH) if seed == WALKS[-1][0] else None
+    log = play(shipped(), seed, player, day, using=using, checked=False).log
     if seed == WALKS[-1][0]:
         log = (engine.Name("Ada", "they"), *log)
     states = [engine.new_game(seed, world())]

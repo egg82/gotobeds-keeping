@@ -178,7 +178,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      book's opening `scene`. `unknown_id` at `days.played[i].<slot>[j]`, `days.unplaced[i].beat` or
      `book.opening.scene` for a beat id no visit or scene has;
      `placed_twice` at `visits[i]` or `scenes[i]` for a beat placed more than once; `unplaced` at `visits[i]` or
-     `scenes[i]` for one placed nowhere. Then, per played day: `missing_skip_line` at `days.played[i]` when it
+     `scenes[i]` for one placed nowhere; `knot_in_keeping_window` at `visits[i]` for a daylight knot on a played day from
+     the day a visit asks for a threaded keeping through its `due_in_days`. Then, per played day: `missing_skip_line` at `days.played[i]` when it
      `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
      A scene in `days.riding`, or named by a visit's `returns`, counts as placed. After the shelves, `riding/checks.py`: `unknown_id` at
      `days.riding[i].villager` for no villager; at `days.riding[i].scene`, `ride_without_once` for a scene whose `when`

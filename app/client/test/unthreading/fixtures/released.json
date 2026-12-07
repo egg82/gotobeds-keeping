@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 83,
+  "commands": 88,
   "day": 31,
   "month": 3,
   "day_of_month": 4,
@@ -44,7 +44,7 @@
     "kind": "ingredient",
     "name": "Sundew",
     "icon": "sundew",
-    "count": 1
+    "count": 2
    },
    {
     "id": "valerian",
@@ -592,7 +592,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 83,
+  "after": 88,
   "said": [
    {
     "line": {

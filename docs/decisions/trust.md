@@ -116,7 +116,7 @@ morning once the tea is owed, so the reading also gives the last slot of that da
 #321), and the page says "by the end of the morning on Monday 2 March" in place of "by Monday 2 March". A commission
 with a remedy set aside never lapses, so it is never a last chance: nothing is left for the player to do by a date. A visit
 placed later in the slot the player is in counts as on the calendar when it comes to the counter as the rest of the slot
-goes, each beat before it let go, by the step the end of the slot takes (`let_go_next`, walked by `reaches_counter`), never on the strength of a `when` that could hold in some play that does not happen: on Wat's fourth visit's afternoon, with Kit's sleep tea set aside, his call-back comes first
+goes, each beat before it let go, by the walk the end of the slot takes (`going`, read by `reaches_counter`), never on the strength of a `when` that could hold in some play that does not happen: on Wat's fourth visit's afternoon, with Kit's sleep tea set aside, his call-back comes first
 and settling it brings his trust to close, so his second offer of the calling is the last chance that afternoon, and the
 way no longer closes there while the page says "Still open" (#464, #468). Until the calendar shows such a visit, the page says "Still open", since the notes never know more than the calendar does
 (design ruling on #93, 2026-12-01). The simulator fails a way still open after its last chance went unserved, or still

@@ -43,6 +43,13 @@ def world() -> World:
     return World(calendar(), content_from_data(content()), {"case": Case()}, knots={"k1": knot()})
 
 
+def test_a_knot_is_tied_on_an_open_thread_and_a_keeping_is_a_closed_ring() -> None:
+    keeping = {k: v for k, v in knot_data().items() if k != "everyday"} | {"id": "k2"}
+    cases = threadings_from_data([knot_data(), keeping])
+    assert (cases["k1"].open, cases["k2"].open) == (True, False)
+    assert ring.winners(cases["k1"]) != ring.winners(cases["k2"])
+
+
 def test_it_is_tied_at_the_counter_for_the_serve_hour_and_nothing_else() -> None:
     w = world()
     before = here(w)
@@ -54,10 +61,10 @@ def test_it_is_tied_at_the_counter_for_the_serve_hour_and_nothing_else() -> None
 
 def test_a_knot_that_does_not_hold_is_refused_for_nothing_as_a_miss() -> None:
     w = world()
-    assert refusal(here(w), Daylight("v_wil", ("wool", "knot", "feather")), w) == MISS
+    assert refusal(here(w), Daylight("v_wil", ("feather", "wool", "knot")), w) == MISS
     assert not knot().guided, "with no guide, its miss needs the asker's line"
     with pytest.raises(Refused) as missed:
-        apply(here(w), Daylight("v_wil", ("wool", "knot", "feather")), w)
+        apply(here(w), Daylight("v_wil", ("feather", "wool", "knot")), w)
     assert missed.value.line == "l", "the refusal carries the reply's miss line for the asker to say"
     assert refusal(here(w), Daylight("v_wil", ("wool", "knot")), w) == "incomplete_plan"
     assert refusal(here(w), Choose("v_wil", "tied"), w) == "daylight_pick"

@@ -43,13 +43,14 @@ export function emptyRing(table: ThreadingView): Ring {
   return Array.from({ length: table.places }, () => null);
 }
 
-/** The occupied places either side of place `i` (none if `i` is empty). */
-export function neighbours(ring: Ring, i: number): number[] {
+/** The occupied places either side of place `i` (none if `i` is empty); an open thread (`closed` false) has no place
+ * beyond its ends, so a place at an end has one neighbour. */
+export function neighbours(ring: Ring, i: number, closed = true): number[] {
   const n = ring.length;
   if (ring[i] === null) return [];
   const out: number[] = [];
-  for (const j of [(i - 1 + n) % n, (i + 1) % n]) {
-    if (j !== i && ring[j] !== null && !out.includes(j)) out.push(j);
+  for (const j of closed ? [(i - 1 + n) % n, (i + 1) % n] : [i - 1, i + 1]) {
+    if (j >= 0 && j < n && j !== i && ring[j] !== null && !out.includes(j)) out.push(j);
   }
   return out;
 }
@@ -59,17 +60,17 @@ function charmAt(table: Charms, ring: Ring, i: number): Charm | null {
   return id === null || id === undefined ? null : (table.charms.find((c) => c.id === id) ?? null);
 }
 
-function quietOf(table: Charms, ring: Ring): boolean[] {
+function quietOf(table: Charms, ring: Ring, closed: boolean): boolean[] {
   const kind = (i: number): string => charmAt(table, ring, i)?.kind ?? '';
-  return ring.map((c, i) => c !== null && kind(i) !== 'lead' && neighbours(ring, i).some((j) => kind(j) === 'lead'));
+  return ring.map((c, i) => c !== null && kind(i) !== 'lead' && neighbours(ring, i, closed).some((j) => kind(j) === 'lead'));
 }
 
-function actsOf(table: Charms, ring: Ring, quiet: boolean[]): Act[] {
+function actsOf(table: Charms, ring: Ring, quiet: boolean[], closed: boolean): Act[] {
   const out: Act[] = [];
   ring.forEach((_, i) => {
     const actor = charmAt(table, ring, i);
     if (actor === null || quiet[i] === true || !ACTORS.has(actor.kind)) return;
-    for (const j of neighbours(ring, i)) {
+    for (const j of neighbours(ring, i, closed)) {
       const namer = charmAt(table, ring, j);
       if (quiet[j] !== true && namer !== null && namer.kind === 'name' && namer.names !== null) {
         out.push({ by: i, on: j, subject: namer.names, kind: actor.kind });
@@ -94,16 +95,16 @@ function verdictOf(r: SubjectReading): Verdict {
 }
 
 /** The reading of any cord: the quiet places, every act and each subject's reading, as the server's `read_cord`. */
-export function readCord(table: Charms, subjects: readonly string[], ring: Ring): Omit<Reading, 'verdict'> {
-  const quiet = quietOf(table, ring);
-  const acts = actsOf(table, ring, quiet);
+export function readCord(table: Charms, subjects: readonly string[], ring: Ring, closed = true): Omit<Reading, 'verdict'> {
+  const quiet = quietOf(table, ring, closed);
+  const acts = actsOf(table, ring, quiet, closed);
   const read: Record<string, SubjectReading> = {};
   for (const s of subjects) read[s] = subjectOf(table, ring, acts, s);
   return { quiet: quiet.flatMap((q, i) => (q ? [i] : [])), acts, subjects: read };
 }
 
 export function readingOf(table: ThreadingView, ring: Ring): Reading {
-  const cord = readCord(table, table.subjects.map((s) => s.id), ring);
+  const cord = readCord(table, table.subjects.map((s) => s.id), ring, !table.everyday);
   const goal = cord.subjects[table.goal] ?? { state: 'unheld', asked: false, rooted: false };
   return { ...cord, verdict: verdictOf(goal) };
 }
