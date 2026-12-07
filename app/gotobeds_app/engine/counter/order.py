@@ -30,6 +30,7 @@ from ..world import World
 from .customers import coming, holding
 from .terms import asking
 from .riding import riding
+from .waiting import waiting
 
 
 def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
@@ -39,10 +40,10 @@ def placed(world: World, day: int, slot: Slot) -> tuple[str, ...]:
 
 
 def _own(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
-    """The placed beats, then the ordinary customers Chance brings to the slot (`customers.py`), then in the afternoon
+    """The placed beats, then the visits still waiting from an earlier day (`waiting.py`), then the ordinary customers Chance brings to the slot (`customers.py`), then in the afternoon
     the Assessor's scene of a day no played morning carries (`marsh/assessor.py`, `own_scene`)."""
     own = own_scene(state, world, day) if slot is Slot.AFTERNOON else ()
-    return placed(world, day, slot) + coming(world, state.seed, day, slot, holding(state, world)) + own
+    return placed(world, day, slot) + waiting(state, world, day, slot) + coming(world, state.seed, day, slot, holding(state, world)) + own
 
 
 def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:

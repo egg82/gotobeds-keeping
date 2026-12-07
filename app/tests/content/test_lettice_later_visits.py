@@ -89,7 +89,8 @@ def _cups(pick: str | None) -> State:
 
 def test_a_close_lettice_offers_the_two_cups_and_saying_you_will_drink_finishes_her_way() -> None:
     before = reach(morning(41, made=MADE, trust=(("lettice", 2),)), WORLD, "lettice")
-    assert before is not None and (before.open, before.risk, before.by) == (True, "lettice_forget", 51)
+    assert before is not None and (before.open, before.risk) == (True, None), \
+        "her cups wait on close to day 276, and her bundle on day 246 can still bring it: no visit before is a last chance"
     kept = _cups("cups_kept")
     assert dict(kept.results)["lettice_offers_cups"] == "cups_kept" and "lettice_way_cups" in dict(kept.learned)
     assert trust(kept, "lettice") == 3, "the promise moves no trust, as the offer never did"
@@ -125,3 +126,15 @@ def test_the_second_asking_finishes_her_way_on_a_yes_and_a_second_silence_is_fin
     for pick in ("cups_returned", None):
         closed = reach(_again(pick), WORLD, "lettice")
         assert closed is not None and not closed.open and not closed.finished, pick
+
+
+def test_her_cups_wait_on_close_through_day_276_so_a_late_trust_is_still_asked() -> None:
+    """The first asking waits (`waits_until`): a Lettice not close on day 120 brings the cups on the first played day
+    after it where she is, here her bundle's afternoon on day 246; past day 276 she no longer does."""
+    late = noon(246, trust=(("lettice", 3),))
+    assert "lettice_offers_cups" in beats_at_counter(late)
+    assert "lettice_offers_cups" not in beats_at_counter(noon(246, trust=(("lettice", 2),)))
+    asked = noon(246, trust=(("lettice", 3),), results=(("lettice_offers_cups", "cups_returned"),))
+    assert "lettice_offers_cups" not in beats_at_counter(asked), "once answered it never comes again"
+    waiting = reach(morning(130, trust=(("lettice", 2),)), WORLD, "lettice")
+    assert waiting is not None and waiting.open, "her way stays open while the cups can still come"

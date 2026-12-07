@@ -219,6 +219,9 @@ class Visit:
     """The calendar never lists the visit's villager as expected (`supply/schedule.py`), so it comes as a scene does and
     its `when` may wait on whatever a scene's may (Bryony asking at the May fair to be kept at seventeen). Ask visits
     only."""
+    waits_until: int | None = None
+    """An unannounced visit that has not come waits: it comes in its slot on each later played day through this one
+    while its `when` holds, until it has come (`counter/waiting.py`). None: its own day only."""
     leaves: Mapping[str, str] = MappingProxyType({})
     """The line showing the visitor go, by how the visit ended (a `LEAVE_KINDS` key), said after the last word of that
     ending while they are in the shop (`api/counter_views.py`, `said_lines`). A way of ending with no key shows no exit:
