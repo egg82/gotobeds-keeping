@@ -51,11 +51,12 @@ def going(state: State, world: World) -> Iterator[tuple[str, State]]:
     walk reads with those lines written. A beat let go unreached writes nothing, so they are left out of the state each
     step gives."""
     gone, unsaid, at_counter = state, tuple[tuple[str, str, int], ...](), True
-    while (one := _let_go_next(replace(gone, said=(*gone.said, *unsaid)), world, at_counter)) is not None:
+    while (one := _let_go_next(replace(gone, said=(*gone.said, *unsaid)) if unsaid else gone, world, at_counter)) is not None:
         beat, after = one
         own = after.said[len(gone.said) + len(unsaid):]
-        unsaid += with_news_said(after, world).said[len(after.said):]
-        gone, at_counter = replace(after, said=(*gone.said, *own)), False
+        new = with_news_said(after, world).said[len(after.said):]
+        gone, at_counter = replace(after, said=(*gone.said, *own)) if unsaid else after, False
+        unsaid += new
         yield beat, gone
 
 
