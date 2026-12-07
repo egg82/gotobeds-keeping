@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 225,
+ "commands": 246,
  "day": 150,
  "month": 7,
  "day_of_month": 1,
@@ -514,7 +514,7 @@
    },
    "stage": null,
    "lines": [],
-   "news": true
+   "news": false
   },
   "next_visit": {
    "on": {
