@@ -705,7 +705,7 @@
   {"id": "idle_warm_kettle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The kettle comes to the boil. You let it sing a while before you lift it off."},
   {"id": "idle_warm_pump", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Someone at the pump laughs at something, and the handle starts up again."},
   {"id": "idle_staithe_throw", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Down at the landing a man throws a clay pipe off the end of the boards and stands looking at the water where it went in. Nobody calls out to him."},
-  {"id": "idle_bells_supper", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You go down to the Bells for your supper. Lettice sits you by the fire and won't take your money. Nobody at the bar mentions the marsh while you're in."},
+  {"id": "bells_supper", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You go down to the Bells for your supper. Lettice sits you by the fire and won't take your money. Nobody at the bar mentions the marsh while you're in."},
   {"id": "idle_fen_shutter", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Down the lane, someone closes the fen-side shutter before they light the lamp."},
   {"id": "nan_bun", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "I've brought you a bun. Count the raisins, you always do. There's eleven."},
   {"id": "nan_count_posts", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "You were out on that causeway Sunday. Next time count the posts and look at nothing else."},

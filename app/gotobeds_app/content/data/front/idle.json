@@ -599,14 +599,6 @@
       "line": "idle_staithe_throw",
       "from_day": 12,
       "source": "draft"
-    },
-    {
-      "id": "bells_supper",
-      "line": "idle_bells_supper",
-      "from_day": 31,
-      "slot": "afternoon",
-      "when": {"beat": "lettice_passes_gossip", "is": ["seen"]},
-      "source": "draft"
     }
   ]
 }
