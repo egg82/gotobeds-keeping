@@ -27,9 +27,10 @@ each `brings` (ingredient, count) in stock, at once when `arrives_in_days` is 0.
 None; `sourceable(state, world)` the ones `Source` accepts now. `stops(state, world)`: while work is open on the ledger,
 a sourcing accepted now keeps the slot from passing on its own (`passing/empty.py`), on a played day, or for one that
 comes with a calendar event (a wait for the cart lands where the cart can be used). With nothing open there is
-nothing to source for, so an empty ledger never stops (an arc's last afternoon passes on to its chapter skip), and the
-herb bed alone never stops a day the story does not fill: a small thing never earns a day (docs/decisions/days.md,
-"Every played day is worth playing"). It keys on the sourcing's `supply.kind` field."""
+nothing to source for, so an empty ledger never stops (an arc's last afternoon passes on to its chapter skip). On a day
+the story does not fill, the herb bed stops the afternoon only while what it brings would let something owed be made
+(`feeds_owed`): a small thing never earns a day, but a promise keeps its afternoon (docs/decisions/days.md, "Every
+played day is worth playing"). It keys on the sourcing's `supply.kind` field."""
 
 from dataclasses import dataclass, replace
 
@@ -44,6 +45,7 @@ from ..state import Coming, State
 from ..stock import put, take
 from ..world import World
 from ..endings.after import frozen
+from .needs import owed_remedies, unblocks
 
 SOURCING_SLOT = Slot.AFTERNOON
 
@@ -129,8 +131,17 @@ def sourceable(state: State, world: World) -> tuple[Sourcing, ...]:
     return tuple(o.sourcing for o in offers(state, world) if o.refused is None)
 
 
+def feeds_owed(state: State, world: World, sourcing: Sourcing) -> bool:
+    """What `sourcing` brings would let a recipe be made whose remedy something open is owed (`needs.py`)."""
+    owed = owed_remedies(state, world)
+    needed = [r for r in world.content.recipes if r.makes in owed]
+    brings = frozenset(x for x, _ in sourcing.brings)
+    return bool(needed) and unblocks(state, world, needed, brings, state.day)
+
+
 def stops(state: State, world: World) -> bool:
     if not state.ledger:
         return False
     played = any(d.day == state.day for d in world.content.days.played)
-    return any(played or s.supply.kind == "event" for s in sourceable(state, world))
+    return any(played or s.supply.kind == "event" or (s.supply.kind == "herb_bed" and feeds_owed(state, world, s))
+               for s in sourceable(state, world))

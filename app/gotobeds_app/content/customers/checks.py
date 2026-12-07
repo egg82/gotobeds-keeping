@@ -25,7 +25,8 @@ played day's count can be met.
   `no_asked_wrong` at `days.played[i].customers_ask` for a day asking for customers who ask wrong whose season's pool
   has none (and `too_many_customers` then counts only the villagers who have one).
 
-A pool visit counts as placed (`content/placement/checks.py`)."""
+A pool visit counts as placed (`content/placement/checks.py`). Then every diagnosis visit's grid, first and on a return
+(`grids.py`: `grid_open`, `again_signs_missing`, `again_signs_span`)."""
 
 from collections import Counter
 from collections.abc import Iterator, Mapping
@@ -34,6 +35,7 @@ from ...engine import Calendar, Content, Customer, Customers, Visit, placed_day
 from ...engine.counter.customers import asks_wrong, family, theirs
 from ...minigames.diagnosis import Case, winners
 from ..problem import Problem
+from .grids import check_grids
 
 
 def _plain(v: Visit) -> bool:
@@ -99,6 +101,7 @@ def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Ca
     if pool is not None:
         yield from _pool(content, calendar, pool, cases)
         yield from _returns(content, pool)
+    yield from check_grids(content, cases)
     for i, d in enumerate(content.days.played):
         if not d.customers:
             continue

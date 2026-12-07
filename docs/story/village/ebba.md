@@ -47,4 +47,4 @@ What she did reaches the player early: the walk on day 7 with Ebba at the far po
 - Lettice: Ebba came into the Bells after closing twice that winter, sat in the snug and drank nothing, and left when Lettice locked up. [under, late]
 - Amos: the water mark stuck at 58 for weeks (canon). He chalked it true every Saturday on a door that faces her window, told her so once, and she said, "I know, Amos." [under, late]
 - The county: the old inspector read the stuck door every Thursday that winter and said nothing. Cobb was posted to Mardle the spring after Ebba went. [under]
-- Nan: "She went grey in a winter. I've seen women go grey over a man before. Never one who looked so pleased about it." [under; a late reveal only, never at the counter. Nan dies in April on most routes, so this suits a remembered line in the nine nights or an ending]
+- Nan: "She went grey in a winter. I've seen women go grey worrying over a man. Never one who looked so pleased about it." [under; a late reveal only, never at the counter. Nan dies in April on most routes, so this suits a remembered line in the nine nights or an ending]

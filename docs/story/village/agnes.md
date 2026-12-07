@@ -64,4 +64,4 @@ Only if Nan was not kept. She walks up the causeway the morning after Nan's fune
 **Harvest**
 5. *marsh.* "Wilf says you let the last eel go. We let the last one go at Saltcote too." The habit is older than Mardle. **[show]**
 6. *ordinary.* "I've got a tooth out. Bryony's put it in a twist of paper. It ought to go on the fire with salt." Pays off her growing. **[show]**
-7. *feast.* **Unplaced:** the pool never draws her on a Bonfire night, so no run says it. Bonfire night: "Wilf let me hold the guy's hat. It's Amos's. Don't tell." **[show]**
+7. *feast.* **Unplaced:** the pool never draws her on a Bonfire night, so no run says it. Bonfire night: "Wilf let me hold the hat off the straw guy. It's Amos's. Don't tell." **[show]**

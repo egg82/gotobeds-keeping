@@ -7,7 +7,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from gotobeds_app.content import load_content
-from gotobeds_app.content.deadline_checks import check_deadlines
+from gotobeds_app.content.deadline_checks import acting_slots, check_deadlines
 from gotobeds_app.content.load import DATA
 from gotobeds_app.engine import Content, Hung, Open, SLACK_DAYS, Slot, State, calls_back, new_game
 from gotobeds_app.sim.collected import Collected
@@ -136,3 +136,15 @@ def test_the_return_not_brought_in_the_awake_slot_still_goes_red() -> None:
     assert collected.record(slept, missed, w) == []
     found = collected.record(missed, replace(missed, slot=Slot.NIGHT), w)
     assert [v.invariant for v in found] == ["not_collected"]
+
+
+def test_a_remedy_made_from_the_herb_bed_needs_an_afternoon_before_its_due_day():
+    visits = {v.id: v for v in WORLD.content.visits}
+    assert acting_slots(visits["abner_maud_dropsy"], WORLD.content) == (Slot.AFTERNOON,)
+    assert acting_slots(visits[RING_VISIT], WORLD.content) == (Slot.NIGHT,)
+    day = 100
+
+    def taken(slot: Slot):
+        return check_state(BEFORE, replace(BEFORE, day=day, slot=slot, ledger=(Open("abner_maud_dropsy", day),)), WORLD)
+    assert [v.invariant for v in taken(Slot.NIGHT)] == ["deadline_closed"]  # its last afternoon has gone by
+    assert taken(Slot.AFTERNOON) == []

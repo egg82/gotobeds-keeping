@@ -28,17 +28,17 @@ Sample lines (new, for writers' ear):
 - "Gran says it'll snow by Friday. Gran said that last Friday."
 - "Your mint's out under the fence again. It'll be in Hob's yard by May."
 - "Don't put it in the book under me. Put it under Gran, she likes to see her name."
-- "You taught me to write my name in that ledger. It's still in there, spelled the way she'd have spelled it." (Her tease, from the shopkeeper's first summer (`docs/story/village/living-with-the-marsh.md`, "The teases").)
+- "You taught me to write my name in that ledger. It's still in there, spelled the way Ebba spelled things." (Her tease, from the shopkeeper's first summer (`docs/story/village/living-with-the-marsh.md`, "The teases").)
 
 ### Gossip she carries [show]
 
 The bible makes her gossip a trust reward that stops as trust falls, so most of it has to be a pleasure to lose, not marsh business. Telling it is how she dodges talking about herself. Each piece rides a thread in a villager's own file.
 
-- "Hob's red heifer has had Amos's primroses again. He's counted the stalks. Don't ask him how many, he'll tell you."
-- "Wilf's limping and says the landing stage did it. His stockings were wet to the knee. Must be a wet stage."
-- "Tom's mam has had her best cloth up to the Bells to be pressed again. That's twice. Gran says she'll wear it through before Lady Day." (Her own wedding, talked about as if it were someone else's.)
-- "There was a man with a tilt waggon in the Bells' yard asking after Josiah's round. Josiah sat in the corner with his back to him the whole night."
-- "Lettice's new girl dropped a tray of cups in the yard. Lettice stood over her while she picked up every bit, then gave her a bun."
+- "Hob's red heifer has eaten Amos's primroses again. Amos counted the stalks. Don't ask him how many. He'll tell you, stalk by stalk."
+- "Wilf's limping and says he turned his ankle on the landing stage, up on the dry boards. His stockings are wet to the knee. Must be a wet stage."
+- "Tom's mother has taken her best dress to the Bells to be pressed for the wedding at Lady Day, and it's the second time. Gran says she'll press it thin before then." (Her own wedding, talked about as if it were someone else's.)
+- "There was a man with a covered waggon in the Bells' yard asking after Josiah's round. Josiah sat in the corner with his back to him all night and wouldn't turn round."
+- "Lettice's new girl dropped a tray of cups in the yard. Lettice stood over the girl while she picked up every bit, then gave her a bun."
 - Wilf's pike, the first plant of "must have asked", on trivial luck, in weeks 2-3 (`docs/story/village/almanac.md`, "Weeks 2 to 4").
 
 Her marsh gossip (shipped `bryony_jory_gossip`, "Gran says") stays, and stays rarer than these.
@@ -83,4 +83,4 @@ Her marsh gossip (shipped `bryony_jory_gossip`, "Gran says") stays, and stays ra
 - Never says "I wish" out of doors. [show]
 - The mint she warns about goes under the fence; in May Hob brings a sprig in from his churn trough (`docs/story/village/hob.md`, "News he'd carry"). [show]
 - Asked for a hair for Tom's step bottle, she won't give one; Tom makes it with his own. This is the village's wider caution, not the rule: a bottle against ill luck asks nothing of the marsh. [show, through Tom]
-- If Gran has died and the cottage is not kept (no `{"beat": "bryony_keep_cottage", "is": ["cottage_kept"]}`): the morning after the burying Bryony sets Gran's clock going again, as the custom says ("I set Gran's clock going this morning. You have to, the day after."), and that same day Agnes walks up. The night Agnes comes, Bryony bolts Gran's empty cottage for the first time in forty years, and can't say why. If the cottage is kept as left, the clock stays stopped until Bryony lets the keeping go that same day (shipped `bryony_lets_cottage_go`), and nobody says so. [show, Nan-dies branch]
+- If Gran has died and the cottage is not kept (no `{"beat": "bryony_keep_cottage", "is": ["cottage_kept"]}`): the morning after the burying Bryony sets Gran's clock going again, as the custom says ("I started Gran's clock again this morning. You do, the day after the burying."), and that same day Agnes walks up. The night Agnes comes, Bryony bolts Gran's empty cottage for the first time in forty years, and can't say why. If the cottage is kept as left, the clock stays stopped until Bryony lets the keeping go that same day (shipped `bryony_lets_cottage_go`), and nobody says so. [show, Nan-dies branch]
