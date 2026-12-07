@@ -1652,7 +1652,7 @@
     {"text": "."}
   ]},
   {"id": "josiah_fog_cough_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "\"It's honey and hot water at home, with my sister telling me so,\" Josiah says, and "},
+    {"text": "\"It's honey and hot water at home, with my sister standing over me,\" Josiah says, and "},
     {"text": "he heads out to the cart", "cue": "door"},
     {"text": "."}
   ]},
