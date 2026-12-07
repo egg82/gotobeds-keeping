@@ -67,7 +67,8 @@ def test_renewing_kits_ring_at_night_pays_and_hangs_it_tight_a_year_on(make_clie
     tied = save.send("renew", {"ring": "kit"}).json()
     after = kit(tied["state"]["wall"])
     assert (after["is_due"], after["renewal"], after["due"]["day"]) == (False, None, ring["due"]["day"] + 365)
-    assert tied["state"]["costs"]["years_spent"] == 3 and tied["said"] == [] and tied["meets"] is None
+    assert tied["state"]["costs"]["years_spent"] == 3 and tied["meets"] is None
+    assert [line["id"] for line in tied["said"]] == ["years_mark_first"]
 
 
 def test_ending_the_last_night_previews_the_ring_giving_way_and_it_does(make_client: Maker) -> None:
