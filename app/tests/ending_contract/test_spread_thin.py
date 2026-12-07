@@ -7,6 +7,7 @@ from dataclasses import replace
 
 import pytest
 
+from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import RING_STATES, EndSlot, Hung, Next, Reached, Slot, State, apply, counter, hold_band
 from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.engine.standing.known import write
@@ -31,9 +32,9 @@ def _in(colouring: str = "years", results: tuple[tuple[str, str], ...] = (),
 def _seen(state: State, until: int = CLEAR) -> list[tuple[int, Slot, str]]:
     """Every Spread thin beat seen from `state` to the end of day `until`, with its day and slot."""
     w, seen = shipped_world(), list[tuple[int, Slot, str]]()
-    while state.day <= until:
+    while state.day <= until and not over(state, w):
         beat = counter(state, w)
-        if beat is not None:
+        if beat is not None and beat not in close_scenes(w.content):
             seen.append((state.day, state.slot, beat))
         state = apply(state, EndSlot() if beat is None else Next(), w)
     return [x for x in seen if x[2].startswith("spread_")]
@@ -80,7 +81,8 @@ def test_the_stuck_chalk_reads_the_year_s_longest_run_long_after_the_mark_moved_
                                                            ("light", [], ["spread_light"])])
 def test_ebba_stands_at_the_first_post_on_the_clear_morning_and_the_cost_colours_it(
         colouring: str, first: list[str], after: list[str]):
-    assert _on(_in(colouring), CLEAR) == [*first, "spread_clear", *after]
+    closing = [] if colouring == "light" else ["spread_close"]
+    assert _on(_in(colouring), CLEAR) == [*first, "spread_clear", *after, *closing]
 
 
 def _one_each(clauses: list[str], combos: list[dict[str, str]], fate: Callable[[dict[str, str]], str]) -> None:

@@ -5,6 +5,7 @@ from dataclasses import replace
 
 import pytest
 
+from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import (EndSlot, Next, Reached, Slot, State, apply, counter, day_facts, is_shut,
                                  preview_end_slot)
 from tests.ending_contract.shipped_walk import beats, overriding, shipped_world, walk
@@ -26,9 +27,9 @@ def _in(colouring: str = "light", door: str = "wat", results: tuple[tuple[str, s
 def _play(state: State, until: int) -> tuple[State, list[tuple[int, str]]]:
     """`state` played on to the day after `until`, every beat seen; with each beat seen after the ending day."""
     w, seen = shipped_world(), list[tuple[int, str]]()
-    while state.day <= until:
+    while state.day <= until and not over(state, w):
         beat = counter(state, w)
-        if beat is not None and state.day > 284:
+        if beat is not None and state.day > 284 and beat not in close_scenes(w.content):
             seen.append((state.day, beat))
         state = apply(state, EndSlot() if beat is None else Next(), w)
     return state, seen
@@ -69,18 +70,19 @@ def test_bryony_sets_out_at_dusk_and_the_skip_passes_the_dark_nights_to_the_nint
 @pytest.mark.parametrize(("colouring", "scene"), [("memories", "nine_memories"), ("sleep", "nine_sleep"),
                                                   ("years", "nine_years")])
 def test_ebba_comes_in_on_the_ninth_morning_coloured_by_what_was_spent(colouring: str, scene: str):
-    assert _at(_in(colouring), NINTH) == ["nine_mornings", "nine_ebba_in", scene, "nine_door_wat"]
+    assert _at(_in(colouring), NINTH) == ["nine_mornings", "nine_ebba_in", scene, "nine_door_wat", "nine_close"]
 
 
 def test_the_light_version_asks_after_nan_and_the_answer_follows_her():
-    assert _at(_in(), NINTH) == ["nine_mornings", "nine_ebba_in", "nine_light", "nine_light_gran_gone", "nine_door_wat"]
+    assert _at(_in(), NINTH) == ["nine_mornings", "nine_ebba_in", "nine_light", "nine_light_gran_gone", "nine_door_wat",
+                                 "nine_close"]
     kept = _in(results=(("bryony_keep_gran", "gran_kept"),))
     assert _at(kept, NINTH)[2:4] == ["nine_light", "nine_light_gran_alive"]
 
 
 @pytest.mark.parametrize("door", ["wat", "abner", "lettice"])
 def test_the_second_patron_stands_at_the_door_in_the_last_scene(door: str):
-    assert _at(_in("years", door), NINTH)[-1] == f"nine_door_{door}"
+    assert _at(_in("years", door), NINTH)[-2:] == [f"nine_door_{door}", "nine_close"]
 
 
 def test_nan_s_scarf_and_bryony_s_terms_go_out_with_her_at_dusk():

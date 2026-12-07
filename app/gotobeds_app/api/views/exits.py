@@ -19,6 +19,13 @@ def ended(state: engine.State, visit: engine.Visit) -> str:
     return "missed" if reply.meets != "real_problem" and "missed" in visit.leaves else "served"
 
 
+def _went(state: engine.State, visit: engine.Visit) -> bool:
+    """The visit concluded on a reply whose own line shows the visitor go (`Reply.goes`): no exit follows it."""
+    result = next((r for b, r in reversed(state.results) if b == visit.id), None)
+    reply = None if result is None else visit.on_outcome.get(result)
+    return reply is not None and reply.goes
+
+
 def exit_line(world: engine.World, visit: engine.Visit, kind: str) -> str | None:
     """The visit's own exit for ending `kind`, else one of the shared ones for it (the content's `exits`), picked by the
     visit's place in the content so the same visit always says the same one."""
@@ -66,6 +73,8 @@ def exit_of(before: engine.State, after: engine.State, command: engine.Command,
     if scene is not None:
         return None if scene.leaves is None else (scene.leaves, {})
     visit = next(v for v in world.content.visits if v.id == here)
+    if _went(after, visit):
+        return None
     kind = ended(after, visit)
     line = visit.leaves.get(kind) if kind in OWN_ONLY_KINDS else exit_line(world, visit, kind)
     return None if line is None else (line, fills(after, world, visit))

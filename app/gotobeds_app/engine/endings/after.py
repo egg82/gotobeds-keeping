@@ -12,7 +12,8 @@ only the beats whose `when` is about that ending (`names_ending`: its `ending`, 
 carries); before then, every beat placed. Once the last years are paid the walk is certain, so the days after its dawn
 read as the marsh's from that night on, before the dawn fixes it: what looks ahead (the calendar, `passing/reach.py`)
 never counts a beat that cannot come. An ending with no scenes (`has_scenes`) has nothing to play after its day, so
-its ending day's afternoon ends on its `card`, a plain scene saying so, that no `when` can hold back.
+its ending day's afternoon ends on its `card`, a plain scene saying so, that no `when` can hold back. In the slot of an
+ending's closing scenes its close comes first (`close.py`, `with_close`), and once that slot is done play is over.
 
 What a scene writes as it is seen (`scene_step`, by its `step`; the content checks give a step only to a scene keyed
 on an ending): `forget_ebba` blanks the label of every recipe as a memory spent, with no working recorded
@@ -29,11 +30,14 @@ from ..passing.beat_state import when_of
 from ..standing.costs import blank_all, walk_day
 from ..state import State
 from ..world import World
+from .close import close_scenes, over, with_close
 from .pick import names_ending
 
 STILL = (Next, EndSlot, WaitFor)
 """The commands accepted once an ending is fixed: a scene stepped through, and the days passed to the next."""
 ENDING_REACHED = "ending_reached"
+GAME_OVER = "game_over"
+"""Every command's refusal once play is over (`close.py`, `over`): the end card is all there is."""
 
 
 def frozen(state: State) -> bool:
@@ -41,8 +45,11 @@ def frozen(state: State) -> bool:
     return state.ending is not None
 
 
-def refusal(state: State, command: Command) -> str | None:
-    """`ENDING_REACHED` for a command outside `STILL` once an ending is fixed; None otherwise."""
+def refusal(state: State, world: World, command: Command) -> str | None:
+    """`GAME_OVER` for any command once play is over; `ENDING_REACHED` for a command outside `STILL` once an ending is
+    fixed; None otherwise."""
+    if frozen(state) and over(state, world):
+        return GAME_OVER
     return ENDING_REACHED if frozen(state) and not isinstance(command, STILL) else None
 
 
@@ -77,10 +84,12 @@ def about_ending(world: World, beat: str, ending_id: str) -> bool:
 
 def has_scenes(content: Content, ending: EndingType) -> bool:
     """The ending has scenes to play: its own `scenes`, or a visit or scene whose `when` names it, by the lookup that
-    lets such a beat come after the ending is fixed (`names_ending`)."""
+    lets such a beat come after the ending is fixed (`names_ending`). The close every ending shares is none of its own."""
+    shared = close_scenes(content)
     return bool(ending.scenes) or any(
         c.on_ending and names_ending(content, c, ending.id)
-        for entry in (*content.visits, *content.scenes) if entry.when is not None for c in entry.when.conditions)
+        for entry in (*content.visits, *content.scenes) if entry.when is not None and entry.id not in shared
+        for c in entry.when.conditions)
 
 
 def _card(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
@@ -98,11 +107,12 @@ def beats_on(state: State, world: World, day: int, slot: Slot, beats: tuple[str,
     marsh = None if endings is None else endings.of_kind("marsh")
     walk = walk_day(state, world)
     if marsh is not None and day == walk and (state.ending is None or state.ending.kind == "marsh"):
-        return marsh.scenes if slot is Slot.MORNING else ()
+        return with_close(state, world, marsh.scenes, marsh.id) if slot is Slot.MORNING else ()
     if state.ending is None and marsh is not None and walk is not None:
         fixed, fixing = walk, marsh.id
     else:
         fixed, fixing = _fixed_on(state, world), None if state.ending is None else state.ending.id
     if fixing is None or fixed is None or day <= fixed:
-        return beats + _card(state, world, day, slot)
-    return tuple(b for b in beats if about_ending(world, b, fixing))
+        placed = beats + _card(state, world, day, slot)
+        return placed if state.ending is None else with_close(state, world, placed, state.ending.id)
+    return with_close(state, world, tuple(b for b in beats if about_ending(world, b, fixing)), fixing)

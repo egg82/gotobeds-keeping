@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 1,
-  "commands": 255,
+  "save_id": 117,
+  "commands": 256,
   "day": 150,
   "month": 7,
   "day_of_month": 1,
@@ -363,7 +363,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   },
   "chalk": {
@@ -647,7 +648,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -666,7 +668,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      }
     ],
     "found": false
@@ -676,7 +679,8 @@
    "on": false,
    "step": null,
    "greyed": []
-  }
+  },
+  "end_card": null
  },
  "passed": [],
  "said": [
@@ -697,12 +701,13 @@
    ],
    "backdrop": null,
    "figures": [],
-   "light": null
+   "light": null,
+   "hand": null
   }
  ],
  "place": {
   "screens": [],
-  "after": 255,
+  "after": 256,
   "said": [
    {
     "line": {
@@ -722,7 +727,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     "people": []
    }

@@ -50,7 +50,8 @@ def test_ebba_is_called_to_the_step_at_dusk_on_the_ending_day_and_the_skip_passe
 def test_years_against_sleep_decides_whether_she_stays_and_memories_only_adds_its_sign(
         colouring: str, years: int, slept: int, after: list[str]):
     seen = _ours(_in(colouring, years=years, slept=slept), CANDLEMAS)
-    assert seen == ["broker_candlemas", "broker_queue", *after]
+    closing = {"broker_goes": "broker_close_goes", "broker_light": "broker_close_stays_light"}.get(after[0], "broker_close_stays")
+    assert seen == ["broker_candlemas", "broker_queue", *after, closing]
 
 
 def test_the_ending_day_opens_on_the_calling_then_kit_then_maud():

@@ -7,7 +7,8 @@ check is on the data that choice reads:
   at least one for every ending but `traded`, so a visit with none of its own still shows its visitor go.
 - `unreachable_exit` at `visits[i].leaves.<kind>`: the visit can never end that way (`traded` on no trade visit,
   `declined` on no offer, `owed` with no reply owing a counter remedy, `promised` with none owing night work, `served`
-  on a visit that neither concludes a diagnosis nor makes up an everyday bottle).
+  on a visit that neither concludes a diagnosis, makes up an everyday bottle, nor has an ask pick that concludes it
+  without its own line showing the visitor go). A reply marked `goes` is an exit too, so its line is held to the door.
 - `no_exit` at `visits[i].leaves.traded`: a trade visit with no exit of its own for the trade and no scene that
   follows the trade (its `when` the visit `"traded"`) carrying the villager's exit.
 - `missing_own_exit` at `visits[i].leaves.<kind>`: a visit by a named villager (role `patron` or `regular`) with no
@@ -45,6 +46,8 @@ def reachable(v: Visit) -> set[str]:
         out.add("promised")
     if (v.kind == "diagnosis" and any(not r.owes_work for r in replies)) or any(r.daylight is not None for r in replies):
         out.add("served")
+    if v.kind == "ask" and any(r.concludes and not r.goes for r in replies):
+        out.add("served")
     if "missed" in v.leaves and any(r.meets != "real_problem" for r in replies):
         out.add("missed")
     return out
@@ -67,6 +70,7 @@ def check_exits(content: Content) -> Iterator[Problem]:
             elif k not in reach:
                 yield Problem(f"visits[{i}].leaves.{k}", "unreachable_exit")
             used.append(x)
+        used.extend(r.line for r in v.on_outcome.values() if r.goes)
     for i, s in enumerate(content.scenes):
         if s.leaves is not None and s.leaves not in by_id:
             yield Problem(f"scenes[{i}].leaves", "unknown_id")

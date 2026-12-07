@@ -12,7 +12,7 @@ const base: StateView = {
     blank_line: { id: 'blank_jar_tap', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', backdrop: null, light: null, figures: [], spans: [{ text: 'The label is blank.', cue: null, points_at: [] }] } },
   chalk: null, figures: [], assessor: null,
   you: { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 }, opening: null,
-  introductions: { on: false, step: null, greyed: [] },
+  introductions: { on: false, step: null, greyed: [] }, end_card: null,
   offered_wait: null,
   slot_done: false, closing: null, shelves: [], wants: [],
   end_lands: { slot: 'afternoon', past_next: false, day: { day: 0, month: 2, day_of_month: 2, weekday: 'monday', years_ahead: 0, village_names: ['Carter'], feast: null, moon: null, season: 'winter', weather: null, events: [], closed: [] } },

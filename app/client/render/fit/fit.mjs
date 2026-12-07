@@ -13,7 +13,7 @@
 import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
-import { cutOff, innerScrolls, spills } from './fit-check.mjs';
+import { coveredBy, cutOff, innerScrolls, spills } from './fit-check.mjs';
 import { FRONT, OPENING, SLIPS, frontStub } from './fit-front.mjs';
 import { SCREENS } from '../screens.mjs';
 import { reach, stub } from '../stage.mjs';
@@ -35,7 +35,7 @@ const CI = {
   views: ['1080p (4K 200%)', '1080p zoom 150'],
   prefs: [{ size: 'larger', font: 'pixel' }, { size: 'larger', font: 'plain' }],
   screens: ['the longest line said', 'the longest line narrated', 'the longest line said, with choices', 'trade decision',
-    'resting, with a commission on the wall', 'end of the slot', 'calendar, a wait\'s costs',
+    'resting, with a commission on the wall', 'end of the slot', 'the end card', 'calendar, a wait\'s costs',
     'mortar, asking who the tea is for', 'supplies', 'grimoire', 'window', 'shelves', 'back room, a slack ring', 'threading',
     'diagnosis', 'bottle', 'forgetting', 'unthreading', 'the lane', 'Settings', 'Settings, credits', 'saves',
     'another device', 'opening, naming the shop', 'opening, its last line'],
@@ -50,6 +50,8 @@ const PLANTS = {
   'the diagnosis in one column': ['diagnosis', '1080p (4K 200%)',
     '[data-layout="wide"] .dx { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; } [data-layout="wide"] .dx > * { grid-area: auto !important; }'],
   'the workings\' surface taller than its screen': ['threading', '1080p (4K 200%)', '.th { box-sizing: content-box !important; }'],
+  'the end card laid over the counter top': ['the end card', '1080p zoom 150',
+    '.ledger-col > .end-card { position: fixed !important; left: 2vw !important; top: 55vh !important; width: 60vw !important; }'],
   'the talk slip clipping its line': ['the longest line said', '1080p (4K 200%)', '.slip { max-height: 6em; overflow: hidden; }'],
   'the notes run out of the ledger over the bar, unclipped': ['resting, with a commission on the wall', '1080p (4K 200%)',
     '.ledger-col { overflow: visible !important; align-content: end !important; } .ledger-col > .ledger { margin-bottom: -4em; }'],
@@ -67,6 +69,7 @@ async function open(browser, [, width, height, dpr], target) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: dpr });
   if (target.front === undefined) { await stub(page, target); await reach(page, target); } else { await frontStub(page); await target.front(page); }
   if (target.after !== undefined) await page.evaluate(...target.after);
+  page.covers = target.covers;
   await page.addStyleTag({ content: STILL });
   await page.addScriptTag({ content: prefsModule });
   return page;
@@ -86,7 +89,7 @@ async function measure(page, prefs) {
 
 /** What is cut off at `v`, and at 4K any box that scrolls its own contents too. */
 async function read(page, v, prefs) {
-  const found = await measure(page, prefs);
+  const found = [...await measure(page, prefs), ...(page.covers === undefined ? [] : await page.evaluate(coveredBy, page.covers))];
   if (!v[0].startsWith('4K') && process.env.INNER === undefined) return found;
   return [...found, ...(await page.evaluate(innerScrolls)).map((box) => `${box} scrolls inside the screen`)];
 }

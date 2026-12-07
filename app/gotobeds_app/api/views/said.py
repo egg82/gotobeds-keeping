@@ -30,7 +30,8 @@ def _said(before: engine.State, after: engine.State, command: engine.Command,
     the visit or of a `hand_over`, or of each remedy set aside that a `next` saw taken (`handed`), or of the diagnosis whose promised work a `thread`, `unthread`, `call_back` or `burn`
     did; a `daylight` says its pick's lines then its reply's, meeting what the reply meets; a `serve` that leaves
     the visit owed says its `promised` lines, meeting nothing yet; a `make` stopped by a kept input says its
-    unchanged line (meeting nothing); a `choose` says its pick's lines, meeting nothing yet; a `terms` says the patron's
+    unchanged line (meeting nothing); a `choose` says its pick's lines, meeting nothing yet, or, for a pick that concludes
+the visit, its pick's lines then its reply's, meeting what the reply meets; a `terms` says the patron's
     answer to what was asked, meeting nothing; any other says nothing."""
     if isinstance(command, engine.Thread | engine.Unthread | engine.CallBack | engine.Burn):
         entry = next(o for o in before.ledger if o.visit == command.visit)
@@ -48,7 +49,9 @@ def _said(before: engine.State, after: engine.State, command: engine.Command,
     if isinstance(command, engine.Choose):
         visit = next(v for v in world.content.visits if v.id == command.visit)
         pick = next(p for p in visit.picks if p.outcome == command.pick)
-        return [line_view(world.content, ln, after) for ln in pick.lines], None
+        reply = visit.on_outcome[pick.outcome]
+        lines = (*pick.lines, reply.line) if reply.concludes else pick.lines
+        return [line_view(world.content, ln, after) for ln in lines], reply.meets if reply.concludes else None
     if isinstance(command, engine.Make):
         recipe = next(r for r in world.content.recipes if r.id == command.recipe)
         line = recipe.unchanged if engine.stopped(world, recipe) else None

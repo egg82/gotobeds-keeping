@@ -13,7 +13,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import BACK_STEP, FAR_POST, World, post_on, when_of
+from gotobeds_app.engine import BACK_STEP, FAR_POST, World, close_scenes, post_on, when_of
 from gotobeds_app.engine.marsh.posts import STAYS_AWAY
 
 from ..policies import Policy, load_policies, variants
@@ -51,8 +51,10 @@ def step_scenes(world: World) -> tuple[str, ...]:
 
 
 def years_scenes(world: World) -> tuple[str, ...]:
-    """The scenes whose `when` reads the years spent, riding or not, in content order."""
-    return tuple(s.id for s in world.content.scenes if s.when is not None and s.when.on_years)
+    """The scenes whose `when` reads the years spent, riding or not, in content order; not an ending's close, which reads
+    them after the ending and is counted by the close's own readout."""
+    closing = close_scenes(world.content)
+    return tuple(s.id for s in world.content.scenes if s.when is not None and s.when.on_years and s.id not in closing)
 
 
 def years_failures(world: World, runs: tuple[Run, ...]) -> tuple[Failure, ...]:

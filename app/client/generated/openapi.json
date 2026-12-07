@@ -3511,6 +3511,24 @@
         ],
         "title": "DwellEvent"
       },
+      "EndCardView": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "line"
+        ],
+        "title": "EndCardView",
+        "description": "The ending's card, once its last scene has gone: play has stopped, and every command is refused `game_over`."
+      },
       "EndLandsView": {
         "properties": {
           "slot": {
@@ -5051,6 +5069,18 @@
               }
             ],
             "title": "Light"
+          },
+          "hand": {
+            "anyOf": [
+              {
+                "type": "string",
+                "const": "ebba"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Hand"
           }
         },
         "type": "object",
@@ -5781,13 +5811,25 @@
                 "type": "null"
               }
             ]
+          },
+          "blanks": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Blanks"
           }
         },
         "type": "object",
         "required": [
           "pick",
           "name",
-          "daylight"
+          "daylight",
+          "blanks"
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."
@@ -7549,6 +7591,16 @@
           },
           "introductions": {
             "$ref": "#/components/schemas/IntroductionsView"
+          },
+          "end_card": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/EndCardView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -7591,7 +7643,8 @@
           "offered_wait",
           "end_lands",
           "shelves",
-          "introductions"
+          "introductions",
+          "end_card"
         ],
         "title": "StateView"
       },

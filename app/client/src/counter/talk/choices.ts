@@ -11,7 +11,7 @@ import { sprite } from '../art';
 import { el } from '../dom';
 import { costFigures, refusedName, takesFigure, type SlotFacts } from '../facts';
 import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
-import { costEls, figureEl } from '../figure';
+import { amount, costEls, figure, figureEl, plural } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
 
@@ -47,7 +47,9 @@ export function choiceSpecs(visit: CounterView): Spec[] {
     const picks = (visit.picks ?? []).filter((p) => p.daylight === null)
       .map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
     const quiet = (visit.picks ?? []).some((p) => p.daylight !== null) ? { quiet: true as const } : {};
-    return [...(picks.length > 0 ? picks : [{ ...letGo, ...quiet }]), ...decline];
+    // One pick on an ask that is no offer (Abner's, to carry a jar out): letting the visitor go is the other answer.
+    const lone = picks.length === 1 && !visit.declinable ? [{ ...letGo, quiet: true as const }] : [];
+    return [...(picks.length > 0 ? [...picks, ...lone] : [{ ...letGo, ...quiet }]), ...decline];
   }
   if (visit.kind === 'diagnosis') {
     const later = visit.deferrable ? [{ ...spec('keep_for_later', {}, 'next'), quiet: true as const }]
@@ -137,7 +139,19 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   if (look !== null) box.append(visit.serve_refused !== null ? stoodDownLook(doc, look, visit) : offerButton(doc, look, 'obj choice primary'));
   box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   if (visit.terms != null) box.append(termsCard(doc, visit.terms));
+  const promise = promiseCard(doc, visit);
+  if (promise !== null) box.append(promise);
   return box;
+}
+
+/** A pick that promises the drink from Lettice's second cup (its `blanks`): the memories it costs, every jar label, and
+ * that they are paid at the ending, not now. Drawn under the picks, as the terms card is. */
+export function promiseCard(doc: Document, visit: CounterView): HTMLElement | null {
+  const n = (visit.picks ?? []).find((p) => p.blanks !== null)?.blanks;
+  if (n === undefined || n === null) return null;
+  const cost = figure(amount(n, 'memories', '−'), `Costs ${plural(n, 'memory', 'memories')}, every jar label`);
+  return el(doc, 'div', 'trade-card terms-card promise-card', pair(doc, 'The drink', figureEl(doc, cost)),
+    el(doc, 'b', 'cost', 'Paid at the ending'));
 }
 
 /** What a visit at the counter says when tonight is too short for its night work, with the hours the server sent. */

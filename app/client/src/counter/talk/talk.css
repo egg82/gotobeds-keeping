@@ -95,3 +95,5 @@
 [data-layout="tall"] .choices .obj { font-size: 1em; }
 .choices:has(.quiet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 [data-layout="tall"] .choices .obj.quiet { font-size: .9em; }
+/* A line in Ebba's hand (the API's `hand`): her notes' slanted violet face (book.css, grimoire.css), with no portrait. */
+.slip .line.ebba { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-style: italic; font-synthesis: style; color: var(--ebba); }

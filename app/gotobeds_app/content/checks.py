@@ -14,6 +14,7 @@ from .placement.checks import check_placement, check_quiet_thursday
 from .customers.checks import check_customers
 from .exits.checks import check_exits
 from .years_marks.checks import check_years_marks, marks_lines
+from .endings.close_checks import end_card_lines
 from .days_passed.checks import check_days_passed, fragments
 from .returns.checks import check_returns
 from .source_checks import check_sourcing
@@ -118,15 +119,14 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"{w}.aftermath", (line,), set[str]()) for w, line in _aftermaths(content)]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
-    signs = content.assessor.signs if content.assessor is not None else ()
     speakers += [("figure", (content.figure.passing, content.figure.jar), set[str]())] if content.figure is not None else []
-    speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(signs)]
+    speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(content.assessor.signs if content.assessor else ())]
     vignettes = (*content.idle.vignettes, *content.idle.warm, *content.idle.once) if content.idle is not None else ()
     speakers += [(f"idle.vignettes[{i}]", (g.line,), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
     speakers += [(f"exits.{k}", xs, set[str]()) for k, xs in (content.exits or {}).items()]
     speakers += [(f"villagers[{i}].arrival", v.arrival, {v.id}) for i, v in enumerate(content.villagers)]
-    speakers += [(where, (x,), set[str]()) for where, x in (*fragments(content), *marks_lines(content))]
+    speakers += [(where, (x,), set[str]()) for where, x in (*fragments(content), *marks_lines(content), *end_card_lines(content))]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)
@@ -166,7 +166,7 @@ def _ask(v: Visit, w: str) -> Iterator[Problem]:
     yield from (Problem(f"{w}.on_outcome", "missing_outcome", (o,)) for o in picked if o not in v.on_outcome)
     yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in picked)
     yield from (Problem(f"{w}.on_outcome.{k}.works", "ask_without_work") for k, r in v.on_outcome.items()
-                if not r.at_night and r.daylight is None)
+                if not r.at_night and r.daylight is None and not r.concludes)
 
 
 def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:

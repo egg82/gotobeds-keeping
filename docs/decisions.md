@@ -104,6 +104,8 @@ whose heading is not in that file.
 
 - [The patron who trusts you most picks the ending](decisions/endings.md): the ending is decided on day 284, the day
   after Martinmas, by a rule over trust and finished ways; the section also says how each ending is coloured.
+- [The ending acknowledges what the player did, then ends](decisions/endings.md): a close of one beat per major choice
+  and at most four epilogue lines, then the ending's closing image, its end card, and play stops.
 - [Once an ending is fixed, play is its own scenes](decisions/endings.md): after the ending is fixed, the engine accepts
   only passing time and plays only that ending's scenes.
 

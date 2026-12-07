@@ -2,16 +2,16 @@
   "day": 284,
   "light_reach": 10,
   "endings": [
-    {"id": "nine_nights", "reach": 60, "kind": "patron", "patrons": ["bryony"], "figures": [{"who": "ebba", "day": 417, "post": null}], "source": "bible"},
-    {"id": "honest_prices", "reach": 60, "kind": "patron", "patrons": ["wat"], "fiction": ["three_parishes"], "figures": [{"who": "ebba", "day": 284, "post": 0}], "source": "bible"},
-    {"id": "something_new", "reach": 60, "kind": "patron", "patrons": ["abner"], "figures": [{"who": "ebba", "day": 284, "post": null}], "source": "bible"},
-    {"id": "sent_home", "reach": 60, "kind": "patron", "patrons": ["lettice"], "figures": [{"who": "ebba", "day": 302, "post": null}], "source": "bible"},
-    {"id": "the_broker", "reach": 30, "kind": "mix", "patrons": ["wat", "abner"], "finished": ["wat", "abner"], "figures": [{"who": "ebba", "day": 284, "post": null}], "source": "bible"},
-    {"id": "led_home", "reach": 30, "kind": "mix", "patrons": ["bryony", "lettice"], "finished": ["bryony", "lettice"], "figures": [{"who": "ebba", "day": 408, "post": null}], "source": "bible"},
-    {"id": "boots_that_fit", "reach": 30, "kind": "mix", "patrons": ["bryony", "wat"], "finished": ["wat"], "unfinished": ["bryony"], "when": [{"beat": "wat_kit_grow", "is": ["none", "declined", "left", "wat_tonic", "wat_settled"]}, {"beat": "wat_kit_cough", "is": ["none", "declined", "wat_linctus"]}], "figures": [], "source": "bible"},
-    {"id": "the_shop", "reach": null, "kind": "shop", "patrons": [], "figures": [], "source": "bible"},
-    {"id": "spread_thin", "exempt": true, "kind": "spread_thin", "patrons": [], "figures": [{"who": "ebba", "day": 429, "post": 1}], "source": "bible"},
-    {"id": "everyone_else", "reach": 10, "kind": "everyone_else", "patrons": [], "figures": [{"who": "ebba", "day": 401, "post": null}],
+    {"id": "nine_nights", "name": "Nine nights", "closing": ["nine_close"], "end_card": [{"line": "card_nine_nights"}], "fiction": ["ebba_home", "you_stayed"], "reach": 60, "kind": "patron", "patrons": ["bryony"], "figures": [{"who": "ebba", "day": 417, "post": null}], "source": "bible"},
+    {"id": "honest_prices", "name": "Honest prices", "closing": ["honest_close"], "end_card": [{"line": "card_honest_prices"}], "reach": 60, "kind": "patron", "patrons": ["wat"], "fiction": ["three_parishes", "ebba_home", "you_stayed"], "figures": [{"who": "ebba", "day": 284, "post": 0}], "source": "bible"},
+    {"id": "something_new", "name": "Something new", "closing": ["new_close"], "end_card": [{"line": "card_something_new"}], "fiction": ["ebba_home", "you_stayed"], "reach": 60, "kind": "patron", "patrons": ["abner"], "figures": [{"who": "ebba", "day": 284, "post": null}], "source": "bible"},
+    {"id": "sent_home", "name": "Sent home", "closing": ["sent_kettle"], "end_card": [{"line": "card_sent_home"}], "fiction": ["ebba_stranger", "you_stayed"], "reach": 60, "kind": "patron", "patrons": ["lettice"], "figures": [{"who": "ebba", "day": 302, "post": null}], "source": "bible"},
+    {"id": "the_broker", "name": "The broker", "closing": ["broker_close_stays", "broker_close_stays_light", "broker_close_goes"], "end_card": [{"line": "card_the_broker_0", "when": [{"ending": "the_broker", "is": ["memories", "sleep", "years"]}, {"heavier": ["years", "sleep"], "is": ["sleep"]}]}, {"line": "card_the_broker"}], "fiction": ["ebba_home", "you_stayed"], "reach": 30, "kind": "mix", "patrons": ["wat", "abner"], "finished": ["wat", "abner"], "figures": [{"who": "ebba", "day": 284, "post": null}], "source": "bible"},
+    {"id": "led_home", "name": "Led home", "closing": ["led_stays"], "end_card": [{"line": "card_led_home"}], "fiction": ["ebba_stranger", "you_stayed"], "reach": 30, "kind": "mix", "patrons": ["bryony", "lettice"], "finished": ["bryony", "lettice"], "figures": [{"who": "ebba", "day": 408, "post": null}], "source": "bible"},
+    {"id": "boots_that_fit", "name": "Boots that fit", "closing": ["boots_close", "boots_close_light"], "end_card": [{"line": "card_boots_that_fit"}], "fiction": ["ebba_away", "you_stayed"], "reach": 30, "kind": "mix", "patrons": ["bryony", "wat"], "finished": ["wat"], "unfinished": ["bryony"], "when": [{"beat": "wat_kit_grow", "is": ["none", "declined", "left", "wat_tonic", "wat_settled"]}, {"beat": "wat_kit_cough", "is": ["none", "declined", "wat_linctus"]}], "figures": [], "source": "bible"},
+    {"id": "the_shop", "name": "The shop", "closing": ["shop_new_label"], "end_card": [{"line": "card_the_shop"}], "fiction": ["ebba_away", "you_stayed"], "reach": null, "kind": "shop", "patrons": [], "figures": [], "source": "bible"},
+    {"id": "spread_thin", "name": "Spread thin", "closing": ["spread_close", "spread_light"], "end_card": [{"line": "card_spread_thin"}], "fiction": ["ebba_away", "you_stayed"], "exempt": true, "kind": "spread_thin", "patrons": [], "figures": [{"who": "ebba", "day": 429, "post": 1}], "source": "bible"},
+    {"id": "everyone_else", "name": "Everyone else is all right", "closing": ["allright_carter"], "end_card": [{"line": "card_everyone_else"}], "fiction": ["ebba_away", "you_stayed"], "reach": 10, "kind": "everyone_else", "patrons": [], "figures": [{"who": "ebba", "day": 401, "post": null}],
      "fates": [
        {"patron": "bryony"},
        {"patron": "lettice"},
@@ -19,7 +19,32 @@
        {"patron": "abner"}
      ],
      "source": "bible"},
-    {"id": "into_the_marsh", "exempt": true, "kind": "marsh", "patrons": [], "scenes": ["marsh_dawn", "marsh_dawn_returned", "marsh_years", "marsh_sleep", "marsh_memories", "marsh_figure", "marsh_list"], "figures": [{"who": "shopkeeper", "day": null, "post": 3}, {"who": "ebba", "day": null, "post": 3}], "source": "bible"}
+    {"id": "into_the_marsh", "name": "Into the marsh", "closing": ["marsh_list"], "end_card": [{"line": "card_into_the_marsh"}], "exempt": true, "kind": "marsh", "patrons": [], "scenes": ["marsh_dawn", "marsh_dawn_returned", "marsh_years", "marsh_sleep", "marsh_memories", "marsh_figure", "marsh_list"], "figures": [{"who": "shopkeeper", "day": null, "post": 3}, {"who": "ebba", "day": null, "post": 3}], "source": "bible"}
   ],
+  "close": {
+    "finale": [
+      {"scenes": ["close_years_home_first", "close_years_home_second", "close_years_home_third", "close_years_home_plain", "close_years_stranger_first", "close_years_stranger_second", "close_years_stranger_third", "close_years_stranger_plain", "close_years_away_first", "close_years_away_second", "close_years_away_third", "close_years_away_plain"]},
+      {"scenes": ["close_years_edge"], "skip": ["the_shop"]},
+      {"scenes": ["close_cups_door_nine_nights_kept", "close_cups_door_nine_nights_kept_again", "close_cups_door_nine_nights_returned", "close_cups_door_honest_prices_kept", "close_cups_door_honest_prices_kept_again", "close_cups_door_honest_prices_returned", "close_cups_door_something_new_kept", "close_cups_door_something_new_kept_again", "close_cups_door_something_new_returned", "close_cups_home_kept", "close_cups_home_returned", "close_cups_away_kept", "close_cups_away_kept_again", "close_cups_away_returned", "close_cups_marsh_kept", "close_cups_marsh_kept_again", "close_cups_marsh_returned"]},
+      {"scenes": ["close_abner_home", "close_abner_stranger", "close_abner_away", "close_abner_away_offer", "close_abner_marsh"], "skip": ["something_new"]},
+      {"scenes": ["close_list_home_some", "close_list_home_four", "close_list_home_none", "close_list_stranger", "close_list_away_told", "close_list_away_untold"], "skip": ["everyone_else"]}
+    ],
+    "most": 4,
+    "pool": [
+      {"scenes": ["epi_gran_kept_warm", "epi_gran_kept_marsh"]},
+      {"scenes": ["epi_kit_kept_warm", "epi_kit_kept_marsh"], "skip": ["honest_prices", "the_broker", "spread_thin", "boots_that_fit", "everyone_else"]},
+      {"scenes": ["epi_moss_warm", "epi_moss_marsh"]},
+      {"scenes": ["epi_lettice_forgot_warm", "epi_lettice_forgot_marsh"], "skip": ["sent_home", "led_home", "spread_thin"]},
+      {"scenes": ["epi_ivy_refused_warm", "epi_ivy_refused_marsh", "epi_amos_refused_warm", "epi_amos_refused_marsh", "epi_josiah_refused_warm", "epi_josiah_refused_marsh"]},
+      {"scenes": ["epi_gran_freed_warm", "epi_gran_freed_marsh"]},
+      {"scenes": ["epi_maud_whole_warm", "epi_maud_grey_warm", "epi_maud_yesterday_warm", "epi_maud_nights_warm", "epi_maud_whole_marsh", "epi_maud_grey_marsh", "epi_maud_yesterday_marsh", "epi_maud_nights_marsh"], "skip": ["something_new", "the_broker", "spread_thin", "everyone_else"]},
+      {"scenes": ["epi_kit_grows_warm", "epi_kit_grows_marsh"], "skip": ["honest_prices", "the_broker", "spread_thin", "boots_that_fit", "everyone_else"]},
+      {"scenes": ["epi_almswoman_warm", "epi_almswoman_marsh"]},
+      {"scenes": ["epi_nephew_warm", "epi_nephew_marsh"]},
+      {"scenes": ["epi_wedding_off_warm", "epi_wedding_off_marsh"], "skip": ["spread_thin", "everyone_else"]},
+      {"scenes": ["epi_lettice_refused_warm", "epi_lettice_refused_marsh"], "skip": ["sent_home", "led_home", "spread_thin"]},
+      {"scenes": ["epi_browband_warm", "epi_browband_marsh"]}
+    ]
+  },
   "source": "bible"
 }

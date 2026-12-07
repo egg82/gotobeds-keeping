@@ -190,6 +190,17 @@ def room_shown(state: State, world: World, more: int = 0) -> int | None:
     return room if room is not None and room <= ROOM_SHOWN else None
 
 
+YEARS_LEFT = ("edge", "room")
+"""Where a `when` on `years` `"left"` stands: `"edge"` when the next working's price would name the walk or the room left
+(`at_edge`), `"room"` otherwise."""
+
+
+def at_edge(state: State, world: World) -> bool:
+    """The years left are at the edge: the next keeping's price takes the last years, or says how many more fit
+    (`room_shown`, the workings-to-spare figure). The marsh is past it."""
+    return years_spent(state, world) < YEARS_LIMIT and (takes_last_years(state, world) or room_shown(state, world) is not None)
+
+
 def pay_calling_back(state: State) -> State:
     """`state` with one calling back paid for today, at `keeping_price(state)`."""
     return replace(state, workings=(*state.workings, (state.day, "calling_back")))

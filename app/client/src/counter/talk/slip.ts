@@ -31,7 +31,8 @@ export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: ()
   const slip = el(doc, 'div', speaker.kind === 'shop' ? 'slip narration' : 'slip');
   slip.dataset['line'] = item.line.id;
   if (speaker.name !== null) slip.append(el(doc, 'b', 'who', speaker.name));
-  slip.append(el(doc, 'p', 'line', ...item.line.spans.map((s) => spanNode(doc, s))));
+  const hand = item.line.hand === 'ebba' ? ' ebba' : '';  // a line in Ebba's hand: her notes' slanted violet face, no portrait
+  slip.append(el(doc, 'p', `line${hand}`, ...item.line.spans.map((s) => spanNode(doc, s))));
   const foot = region(el(doc, 'div', 'foot'), 'foot');
   if (talk.items.length > 1) foot.append(pips(doc, talk.items.length, index));
   if (!atEnd(talk, index)) foot.append(actionButton(doc, 'go_on', {}, 'obj go', () => onAdvance()));

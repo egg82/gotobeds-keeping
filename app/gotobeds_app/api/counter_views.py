@@ -61,6 +61,9 @@ class PickView(BaseModel):
     """For a pick that performs a daylight form, its kind and case id (a bottle's is a calling case, for
     `GET /api/callings/{case_id}`): the page opens the form over the counter and performs it with a `daylight`
     command, never a `choose` (which refuses it). None for any other pick."""
+    blanks: int | None
+    """For a pick that promises the drink from Lettice's second cup (its reply `promises` `forget_ebba`): the jar labels the
+    drink blanks, every recipe's, paid at the ending if her way's ending comes (`engine/endings/after.py`). None otherwise."""
 
 
 class OwingView(BaseModel):
@@ -225,7 +228,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     shut = _sealed_until(state, world, visit)
     if asking is not None:
         ids = _promising(visit, asking.outcome or "")
-    picks = [PickView(pick=p.outcome, name=p.name, daylight=_daylight(visit, p.outcome)) for p in visit.picks
+    picks = [PickView(pick=p.outcome, name=p.name, daylight=_daylight(visit, p.outcome), blanks=_blanks(content, visit, p.outcome)) for p in visit.picks
              if (shut is None or not _night(visit.on_outcome.get(p.outcome))) and fits(state, world, visit, visit.on_outcome.get(p.outcome))
              ] if visit.kind == "ask" and asking is None else None
     trade = trade_view(state, world, visit) if visit.kind == "trade" else None
@@ -242,6 +245,11 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
                        remedy_from=_remedy_from(state, world, visit),
                        blank_list=None,
                        owing=_owing(state, world, beat, (visit.villager,)))
+
+
+def _blanks(content: engine.Content, visit: engine.Visit, outcome: str) -> int | None:
+    reply = visit.on_outcome.get(outcome)
+    return len(content.recipes) if reply is not None and reply.promises == "forget_ebba" else None
 
 
 def _remedy_from(state: engine.State, world: engine.World, visit: engine.Visit) -> list[RemedyFromView]:
