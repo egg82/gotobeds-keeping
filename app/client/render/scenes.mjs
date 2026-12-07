@@ -1,5 +1,5 @@
-// A real-browser check of a scene line's picture at the counter: the pane fills the room behind the talk, which stays
-// on top and can be pressed; it draws what the line's fields name (the figures at their posts on the window, the step's
+// A real-browser check of a scene line's picture at the counter: the pane fills the room (the wall and the counter top,
+// beside the ledger on a wide screen and behind it on a phone), and the talk stays on top and can be pressed; it draws what the line's fields name (the figures at their posts on the window, the step's
 // figures on its sill, the shop's front, a light over the counter, the lamp on the sill), every figure whole inside it,
 // and nothing for a line with no
 // backdrop; and going on to a line with another picture redraws it. The page is the built bundle with its API stubbed in
@@ -44,7 +44,8 @@ async function stub(page, state) {
 /** What the room draws now. */
 function drawn() {
   const pane = document.querySelector('.counter > .scene-pane:not(.none)');
-  const band = document.querySelector('.counter').getBoundingClientRect();
+  const [wall, ctop] = ['.band-top', '.surface'].map((s) => document.querySelector(`.counter > ${s}`).getBoundingClientRect());
+  const room = { left: Math.min(wall.left, ctop.left), top: Math.min(wall.top, ctop.top), right: Math.max(wall.right, ctop.right), bottom: Math.max(wall.bottom, ctop.bottom) };
   const go = document.querySelector('.slip .go');
   const r = pane?.getBoundingClientRect();
   const g = go?.getBoundingClientRect();
@@ -52,7 +53,7 @@ function drawn() {
   const shown = pane !== null && getComputedStyle(pane).display !== 'none';
   return {
     pane: shown ? pane.dataset.backdrop : null,
-    covers: shown && Math.abs(r.width - band.width) < 2 && Math.abs(r.height - band.height) < 2,
+    covers: shown && ['left', 'top', 'right', 'bottom'].every((k) => Math.abs(r[k] - room[k]) < 2),
     figures: pane?.querySelectorAll('.figure').length ?? 0,
     step: [...(pane?.querySelectorAll('.figure.at-step') ?? [])].filter((e) => e.getBoundingClientRect().height > 0).length,
     sill: pane?.querySelector('.step-sill') !== null && pane !== null,
@@ -104,7 +105,7 @@ async function play(browser, [width, height], plant) {
 
 const PLANTS = {
   'picture hidden': '.counter-view { display: none !important; }',
-  'talk under the picture': '.band-top > .talk { z-index: 1 !important; }',
+  'talk under the picture, spread over the ledger': '.counter > .scene-pane { grid-column: 1 / -1 !important; } .ledger-col { z-index: 1 !important; }',
   'step figures hidden': '.view .figure.at-step { display: none !important; }',
   'near figure off the edge': '.counter > .scene-pane .view .figure:not(.at-step) { left: -40px !important; }',
 };

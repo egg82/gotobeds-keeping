@@ -71,7 +71,7 @@ for (const size of SIZES) {
   if (real !== null) failed = true;
 }
 const plants = [
-  [SIZES[0], 'the counter top fixed at its old height, the stock overflowing upward', '.counter { height: 100% !important; grid-template-rows: minmax(min-content, auto) minmax(14em, 42%) calc(var(--u) * 23px) !important; }'],
+  [SIZES[0], 'the counter top fixed at its old height, the stock overflowing upward', '.counter { height: 100% !important; grid-template-rows: auto auto minmax(14em, 42%) calc(var(--u) * 23px) !important; }'],
   [SIZES[0], 'the bottom bar left in the page', '.counter > .shelf { position: static !important; }'],
   [SIZES[1], 'the candle wrapped under the buttons', '.surface { --gap: 2.4% !important; }'],
   [SIZES[2], 'the candle wrapped under the buttons', '.surface > .obj { padding-inline: .7em !important; }'],
