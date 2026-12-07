@@ -19,7 +19,7 @@ function room(shown: Counter, index: number) {
   const none = () => undefined;
   const actions = {
     openCalendar: none, openWindow: none, openShelves: none, openGrimoire: none, openMortar: none, openSupplies: none,
-    toTitle: none, openBackRoom: none, advance: none, openCase: none, openWait: none, clearTalk: none,
+    toTitle: none, openBackRoom: none, advance: none, openCase: none, openWait: none, clearTalk: none, say: none,
     send: (kind: string) => { calls.push(`send:${kind}`); },
     endSlot: () => { calls.push('endSlot'); },
     closeSlip: () => { calls.push('closeSlip'); },

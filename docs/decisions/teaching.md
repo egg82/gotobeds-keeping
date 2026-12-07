@@ -167,8 +167,8 @@ How it is built (#353 part D):
   `find_clue`. The grimoire and the window are only read, so nothing uses them.
 - **Greyed** is dimmed in place, never hidden, with the control's name and focus kept. Only the bar's controls grey: a
   mechanic's step lights a control that has its own live and inert rules (the mortar is the make guide's on day 1).
-  The cords have no step and are never greyed, since they do nothing yet; nor is the back room's jar shelf, which no
-  step introduces.
+  The bar draws no cords button: nothing opens, so nothing is drawn; one comes back only with the field the server
+  sends when it can open. The back room's jar shelf is never greyed either, since no step introduces it.
 - **Never blocking.** Nothing gates a command: a step pending or a control greyed makes no command refuse, and
   `introduce` costs no hours. Tapping a greyed control sends its `introduce`, says its line in the choices row, then
   opens it. Each step is passed with the shop's one "Go on" (the vocabulary's `go_on`, in the step's own foot), which

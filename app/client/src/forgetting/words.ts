@@ -30,7 +30,7 @@ export function captionOf(table: ForgettingView, plan: Plan, reading: Reading, i
   return wet ? 'wet · kept' : 'kept';
 }
 
-/** The goal over the bundle: "Forget barring the door against him. Keep her boy's name." None for a smoke: the asker says what
+/** The goal over the bundle: "Forget her brother. Keep her boy's name." None for a smoke: the asker says what
  * the room needs, and the herbs' rules say what each does. */
 export function goalOf(table: ForgettingView): string | null {
   if (table.everyday) return null;

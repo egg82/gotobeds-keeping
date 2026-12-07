@@ -861,6 +861,7 @@ export interface components {
             /** Forgot Ebba */
             forgot_ebba: boolean;
             kept_label: components["schemas"]["KeptLabelView"] | null;
+            blank_line: components["schemas"]["LineView"] | null;
         };
         /**
          * CountView
