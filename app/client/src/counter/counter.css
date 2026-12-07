@@ -178,6 +178,7 @@
 /* The ending's card, the ledger column's one word once play is over (room/endcard.ts). */
 .ledger-col > .end-card { grid-column: 1 / -1; justify-self: stretch; position: relative; margin: 0; padding: 1em 1.4em;
   box-sizing: border-box; width: 100%; min-width: 0; text-align: center; color: var(--g1); white-space: normal; }
+[data-layout="wide"] .ledger-col:has(> .end-card) { align-content: center; }
 .end-card .end-title { margin: 0 0 .4em; font-size: 1.5em; font-weight: 400; letter-spacing: .04em; }
 .end-card .end-line { margin: 0; font-size: 1.1em; line-height: 1.4; text-wrap: pretty; }
 
