@@ -44,6 +44,7 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     assert state.pop("introductions") == {"on": False, "step": None, "greyed": []}  # tests/api/test_introduce_http.py
     assert state.pop("chalk") is not None  # test_hold_http.py
     assert state.pop("figures") == []  # day one is fog: tests/marsh_contract/test_figure_http.py
+    assert state.pop("dressing")["corner.chair"] == "chair_side"  # every place at its default: tests/content/dressing/
     assert state.pop("assessor") is not None  # tests/marsh_contract/test_assessor_views.py
     assert state.pop("end_card") is None  # play is over only after an ending's closing: tests/ending_contract/close/
     lands = state.pop("end_lands")  # tests/api/test_end_lands.py

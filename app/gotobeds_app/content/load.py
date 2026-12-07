@@ -36,12 +36,14 @@ from .news.by_season import check_news_seasons
 from .news.order import check_news_order
 from .news.first_case import check_first_cases
 from .news.calendar_when import check_calendar_whens
+from .dressing.checks import check_dressing
 
 DATA = Path(__file__).with_name("data")
 IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelves.json"), "endings": Path("story", "endings.json"),
              "achievements": Path("account", "achievements.json"), "exits": Path("counter", "exits.json"),
              "introductions": Path("front", "introductions.json"), "customers": Path("counter", "customers.json"),
-             "days_passed": Path("counter", "days_passed.json"), "years_marks": Path("workings", "years_marks.json")}
+             "days_passed": Path("counter", "days_passed.json"), "years_marks": Path("workings", "years_marks.json"),
+             "dressing": Path("room", "dressing.json")}
 """Content kinds whose file is not `<kind>.json` at the top of the data directory."""
 NO_THREADINGS: Mapping[str, ring.Case] = MappingProxyType({})
 NO_UNTHREADINGS: Mapping[str, Unthreading] = MappingProxyType({})
@@ -142,7 +144,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
                 + check_term_readers(content) + check_second_chances(content)
-                + check_endings(content, cal) + check_achievements(content)
+                + check_endings(content, cal) + check_achievements(content) + tuple(check_dressing(content))
                 + _sizes(data_dir, content, cases, callings, threadings, unthreadings, forgettings))
     if problems:
         raise ContentCheckError(problems)

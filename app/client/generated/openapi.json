@@ -7525,6 +7525,20 @@
               }
             ]
           },
+          "dressing": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Dressing"
+          },
           "figures": {
             "items": {
               "type": "integer"
@@ -7634,6 +7648,7 @@
           "trust",
           "costs",
           "chalk",
+          "dressing",
           "figures",
           "assessor",
           "you",
