@@ -368,7 +368,10 @@ when a later beat goes stays behind for the rest of the slot.
 Every command ends in one function (`followed`, `app/gotobeds_app/engine/counter/let_go.py`): grimoire written, ending fixed, then the beats
 the command brought held for next. Ending a slot lets each beat go by the same step as `Next()`, so it lets go exactly the
 beats a run of `Next()` would, and the sheet previews that step (#462); a beat that waits on the entry the beat before
-it writes comes in the same `Next()` (#471).
+it writes comes in the same `Next()` (#471). The beats after the first go unreached and write nothing, yet which of them
+comes is read as that run reads it, with the once-limited line each would have said on reaching the counter counted
+(`going`, `app/gotobeds_app/engine/counter/let_go.py`): when Hob's years line would have been said, Bryony's remark on
+the same morning stays away, as it does under `Next()`, and is kept for a later visit of hers.
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.

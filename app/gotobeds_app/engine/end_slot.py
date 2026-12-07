@@ -145,9 +145,9 @@ def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
     state = walk_past(state, wants)
     ahead: list[Ahead] = []
     gone = state
-    while (one := let_go.let_go_next(gone, world, not ahead)) is not None:
-        ahead.append(_ahead(gone, one[1], world, one[0]))
-        gone = one[1]
+    for beat, after in let_go.going(state, world):
+        ahead.append(_ahead(gone, after, world, beat))
+        gone = after
     entered, lapses, skip = _cross(state, world)
     line = None if skip is None else skip.line
     while passes(entered, world):
