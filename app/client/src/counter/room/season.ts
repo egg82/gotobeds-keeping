@@ -1,5 +1,5 @@
 // The season and the weather as the window and the pages carry them, from the calendar's ids on the day (explicit
-// fields, never the wall clock or a roll). A season picks the fen props' set and the sill's piece; weather thickens the
+// fields, never the wall clock or a roll). A season picks the fen props' set; weather thickens the
 // fog and dims the light. Ids the page does not know draw the plain window.
 import type { DayFacts } from '../facts';
 
@@ -25,15 +25,6 @@ export function skyOf(day: Pick<DayFacts, 'season' | 'weather'> | null): Sky {
 /** The sprite id of a fen prop in the season's set. */
 export function propId(id: string, sky: Sky): string {
   return `${id}${PROP_SET[sky.season ?? ''] ?? ''}`;
-}
-
-/** The seasons that set a piece on the window's sill. Winter sets none: its only piece was a snowman's head, and a
- * face at the window is the horror's to withhold. */
-const SILLS = new Set(['thaw', 'green', 'harvest']);
-
-/** The piece standing on the window's sill, or null when the season sets none or is unknown. */
-export function sillOf(sky: Sky): string | null {
-  return sky.season !== null && SILLS.has(sky.season) ? `sill_${sky.season}` : null;
 }
 
 /** The hour's fog and light after the weather, each kept in 0 to 1. */

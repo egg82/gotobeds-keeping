@@ -16,6 +16,7 @@ import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window/window';
 import { drawCounterThings, drawFurniture } from './room/furniture';
+import { pieceAt } from './room/dressing';
 import { waterText } from './room/chalk';
 import { endCardEl } from './room/endcard';
 import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
@@ -80,7 +81,7 @@ function talk(doc: Document, slip: HTMLElement, choices: HTMLElement): HTMLEleme
  * a narrow one). */
 export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
   const slot = el(doc, 'div', 'win-slot', drawWindow(doc, hourOf(counter?.slot ?? null), skyOf(counter?.day ?? null),
-    { chalk: counter?.chalk ?? null, figures: counter?.figures ?? [] }));
+    { chalk: counter?.chalk ?? null, figures: counter?.figures ?? [] }, pieceAt(counter?.dressing ?? null, 'window.sill', null)));
   const signs = drawSigns(doc, counter?.assessor ?? null);
   if (signs !== null) slot.append(signs);
   return slot;
@@ -96,7 +97,7 @@ function wallNotes(doc: Document, counter: Counter | null, actions: Actions): HT
 
 /** The room's wall: the stove and the window, with nothing over them. */
 function topBand(doc: Document, counter: Counter | null): HTMLElement {
-  return el(doc, 'div', 'band-top region wall', drawFurniture(doc, stove(doc)), winSlot(doc, counter));
+  return el(doc, 'div', 'band-top region wall', drawFurniture(doc, stove(doc), counter?.dressing ?? null), winSlot(doc, counter));
 }
 
 /** The ledger column, which holds every word: the day's label, the customer's face in the hatch, the talk and the notes. */
@@ -156,7 +157,7 @@ function shelves(doc: Document, counter: Counter | null, actions: Actions, guide
 
 function surface(doc: Document, counter: Counter | null, parts: Parts, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const top = region(el(doc, 'div', 'surface region planks'), 'surface');
-  top.append(drawCounterThings(doc));
+  top.append(drawCounterThings(doc, counter?.dressing ?? null));
   if (counter !== null) top.append(drawStock(doc, counter.stock));
   top.append(parts.work, el(doc, 'span', 'spacer'));
   if (counter !== null) top.append(...blankRow(doc, counter.blanks, actions.say));

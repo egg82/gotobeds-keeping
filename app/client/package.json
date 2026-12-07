@@ -10,7 +10,7 @@
     "test": "node test.mjs",
     "test:render": "npm run test:render:layout && npm run test:render:actions && npm run test:render:moves && npm run test:render:resume && npm run test:render:reload && npm run test:render:reload-walk && npm run test:render:fit",
     "test:render:layout": "npm run test:render:phone && npm run test:render:story",
-    "test:render:phone": "node render/phone-counter.mjs && node render/front-motion.mjs && node render/settings-volume.mjs",
+    "test:render:phone": "node render/phone-counter.mjs && node render/front-motion.mjs && node render/settings-volume.mjs && node render/room/dressing.mjs",
     "test:render:story": "node render/opening.mjs && node render/scenes.mjs",
     "test:render:actions": "node render/actions.mjs && node render/settle-line.mjs",
     "test:render:moves": "node render/tie-off-line.mjs && node render/knot/look.mjs && node render/greyed-actions.mjs && node render/scene-moves.mjs && node render/back-room-choices.mjs && node render/ring/captions.mjs && node render/night-room.mjs",

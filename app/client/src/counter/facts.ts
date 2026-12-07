@@ -7,6 +7,7 @@ import type {
 import type { Blanks } from './make/labels';
 import { figure, plural, type Figure } from './figure';
 import { lineText } from './room/assessor';
+import type { Dressing } from './room/dressing';
 
 /** The slot a save opens on, for a page drawn before there is a counter (the opening). */
 export const FIRST_SLOT_LABEL = 'Morning';
@@ -96,6 +97,8 @@ export interface Counter {
   shelves: ShelfView[];
   /** The water mark chalked on the church door, seen through the window; null when the calendar has no water. */
   chalk: ChalkView | null;
+  /** The piece standing in each of the room's places, by place id (null: nothing), as the server keys it on the story. */
+  dressing: Dressing;
   /** The causeway posts the window shows a still figure at, counted from the shop outward; empty when it shows none. */
   figures: number[];
   /** Cobb, who reads that door each Thursday, and what his visits do; null when nobody comes. */
@@ -164,6 +167,7 @@ export function counterFrom(state: StateView): Counter {
     endCard: state.end_card,
     shelves: state.shelves,
     chalk: state.chalk,
+    dressing: state.dressing,
     figures: state.figures,
     assessor: state.assessor,
     introductions: state.introductions,

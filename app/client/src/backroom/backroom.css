@@ -60,6 +60,10 @@
    where the rows outgrow the wall (a small screen at a large text size) does the wall scroll, its scrollbar shown. */
 [data-layout="wide"] .keepings { display: grid; grid-template-columns: repeat(var(--pegs, 6), minmax(0, max-content)); overflow-y: auto; }
 [data-layout="tall"] .keep { flex-shrink: 0; }
+/* A phone's empty wall: the caption stands just under the beam, centred in the gap between the window and the hearth,
+   touching neither (the hearth is the corner's right-most 17 art pixels). */
+[data-layout="tall"] .keepings.pegged:has(> .bare) { padding-top: calc(var(--ru) * 8px); padding-right: calc(var(--ru) * 19px); }
+[data-layout="tall"] .keepings .bare { align-self: flex-start; margin-inline: auto; text-align: center; text-wrap: balance; }
 
 /* A slack ring's renewal on its frame: the counter's .obj button, with the price under the word (new for #76). */
 .keep .renew { flex-direction: column; gap: .1em; margin-top: .25em; padding: .15em .5em; font-size: .85em; }
