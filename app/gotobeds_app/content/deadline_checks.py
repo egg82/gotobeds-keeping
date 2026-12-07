@@ -1,6 +1,6 @@
 """No deadline leaves the player no slot to act in (docs/decisions/days.md, "A deadline falls where the player can
 act"): from the slot a commission is taken through its due day, and through a ring's slack window, some slot its work
-needs is open. A closure keyed to an ending (the Nine nights') is
+needs is open, an afternoon when its remedy is made from the herb bed's goods. A closure keyed to an ending (the Nine nights') is
 left out: that ending resolves the deadlines inside it. The reasons and their `where` paths: `content/__init__.py`. The simulator checks the same rule on the dates a run reaches
 (`sim/deadlines.py`)."""
 
@@ -13,11 +13,16 @@ YEARS = 3
 """Years of a ring's recurring date checked: the calendar's closings are dates, and a ring comes round every year."""
 
 
-def acting_slots(visit: Visit) -> tuple[Slot, ...]:
-    """The slots a commission of `visit` can be concluded in: serving and handing over are free in any slot, but a ring
-    it owes is threaded, and a keeping it owes released, at night."""
-    night = any(r.at_night for r in visit.on_outcome.values())
-    return (Slot.NIGHT,) if night else tuple(Slot)
+def acting_slots(visit: Visit, content: Content) -> tuple[Slot, ...]:
+    """The slots a commission of `visit` needs one of: serving and handing over are free in any slot, but a ring it owes
+    is threaded, and a keeping it owes released, at night, and a remedy it hands over that a recipe makes from what the
+    herb bed brings needs an afternoon to tend the bed in (a remedy set aside never lapses, so the hand-over can come
+    later). A bound: stock already held is not counted."""
+    if any(r.at_night for r in visit.on_outcome.values()):
+        return (Slot.NIGHT,)
+    herb = {x for s in content.sourcing if s.supply.kind == "herb_bed" for x, _ in s.brings}
+    fed = {r.makes for r in content.recipes if any(x in herb for x, _ in r.inputs)}
+    return (Slot.AFTERNOON,) if any(r.hands_over in fed for r in visit.on_outcome.values()) else tuple(Slot)
 
 
 def can_act(calendar: Calendar, start: tuple[int, Slot], last_day: int, slots: tuple[Slot, ...],
@@ -58,7 +63,7 @@ def _problems(content: Content, calendar: Calendar) -> Iterator[Problem]:
     for i, v in enumerate(content.visits):
         if v.due_in_days is not None and v.id in placed:
             day, slot = placed[v.id]
-            if not can_act(calendar, (day, slot), day + v.due_in_days, acting_slots(v)):
+            if not can_act(calendar, (day, slot), day + v.due_in_days, acting_slots(v, content)):
                 yield Problem(f"visits[{i}].due_in_days", "visit_due_closed", (str(day + v.due_in_days),))
     for i, r in enumerate(content.rings):
         if r.due is None:

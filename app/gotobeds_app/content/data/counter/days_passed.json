@@ -16,6 +16,7 @@
     {"event": "cobb", "met": "cobb", "alone": true, "outranks": ["carter"], "source": "design", "lines": {
       "idle": "days_passed_cobb_idle", "idle_every": "days_passed_cobb_idle_every"}}
   ],
+  "rings": {"one": "days_passed_ring_holds", "many": "days_passed_rings_hold"},
   "and": ", and ",
   "then": ", ",
   "numbers": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
