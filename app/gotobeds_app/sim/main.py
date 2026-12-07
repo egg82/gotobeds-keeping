@@ -11,10 +11,11 @@ from gotobeds_app.content.ceilings import built, shipped, spread
 from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_named, print_nights, print_slept, print_not_checked,
+from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_nights, print_slept, print_not_checked,
                      print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .story.history import check_history, shown_entries
+from .story.marks import density_failures, load_floor, measure_density
 from .story.pace import pace_failures, step_failures, years_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
@@ -59,7 +60,8 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette and customer repeats,
     and with the player who never opens the back room (`branches/shop.py`), a seed to a process of `jobs`, then the shop's introductions
     (`branches/introduced.py`), then every branch and every name on Ebba's list (`branches/`), printing as
-    it goes, and where the policies that name it leave Ebba's figure (`story/pace.py`); then every visit and case reached by one of those steered runs, and every customer on a day asking for ones who ask wrong asking wrong (`branches/reached.py`), and every
+    it goes, and where the policies that name it leave Ebba's figure (`story/pace.py`), and each policy's story weeks with no
+    mark against its floor (`story/marks.py`); then every visit and case reached by one of those steered runs, and every customer on a day asking for ones who ask wrong asking wrong (`branches/reached.py`), and every
     entry a meeting or a beat shown writes, written in one of the policies' runs (`story/history.py`); last, Cobb's stage
     scenes and Wat's warning on the work-hard schedule (`scenes/assessor.py`)."""
     target = days if days is not None else target_day(library)
@@ -92,6 +94,10 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         print_nights(run)
         print_slept(run)
     failures += named_pace_failures(world, paced, pace)
+    density = measure_density(library, jobs)
+    dense = density_failures(density, load_floor())
+    print_marks(density, dense)
+    failures += dense
     for named in check_names(library, jobs=jobs):
         print_named(named)
         failures += named.failures

@@ -13,6 +13,7 @@ from .policies import Measured
 from .readout import REPEAT_TARGET, RUN_HOURS
 from .run import Failure, Run
 from .story.close import tally
+from .story.marks import Density
 from .story.pace import counted
 from .violation import CHECKED_NIGHTLY, NOT_CHECKED
 
@@ -65,6 +66,14 @@ def print_reached(world: World, runs: int, unreached: tuple[Failure, ...]) -> No
 def print_history(entries: int, runs: int, unwritten: tuple[Failure, ...]) -> None:
     logs.info(LOG, "sim.history", entries=entries, runs=runs, violations=len(unwritten))
     for failure in unwritten:
+        print_failure(failure)
+
+
+def print_marks(found: list[Density], failures: list[Failure]) -> None:
+    """Each policy's story weeks with no mark, against its floor (`story/marks.py`)."""
+    for d in found:
+        logs.info(LOG, "sim.marks", policy=d.policy, runs=d.runs, story_weeks=d.weeks, empty=d.empty, worst_run=d.worst)
+    for failure in failures:
         print_failure(failure)
 
 

@@ -17,6 +17,7 @@ from gotobeds_app.sim import Failure, Readout, Run
 from gotobeds_app.sim.main import main, target_day
 from gotobeds_app.sim.policies import Measured, load_policies
 from gotobeds_app.sim.scenes import Climbed
+from gotobeds_app.sim.story.marks import Density
 from gotobeds_app.sim.story.reach import Reach
 from tests.marsh_contract.build import on
 from tests.sim_contract.lib import library
@@ -185,10 +186,15 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return (), ()
 
     monkeypatch.setattr(sim_main, "pace_failures", no_pace)
+    def one_density(lib: Library, jobs: int) -> list[Density]:  # its own tests: marks_contract/test_mark_density.py
+        return [Density("aims_one", 1, 20, 3, 3)]
+
+    monkeypatch.setattr(sim_main, "measure_density", one_density)
+    monkeypatch.setattr(sim_main, "load_floor", lambda: {"aims_one": 3})
     monkeypatch.setattr(sim_main, "load_content", library)  # the one the module already loaded, not the files again
     assert main(["--seeds", "1", "--days", "4"]) == 0
     out = capsys.readouterr().out
-    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.reached", "sim.history", "sim.done"):
+    for event in ("sim.day", "sim.run", "sim.name", "sim.vignettes", "sim.shop", "sim.reached", "sim.history", "sim.marks", "sim.done"):
         assert f"event={event}" in out
     assert out.count("event=sim.run") == 3 and "minutes=" in out  # each player
     assert "closed=" in out and "repeat_rate=" in out and "plain_pool=" in out
