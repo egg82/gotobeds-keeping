@@ -77,6 +77,13 @@ def years_band(state: State, world: World) -> str:
     return [band for band, fewest in YEARS_BANDS if spent >= fewest][-1]
 
 
+def years_crossed(before: State, after: State, world: World) -> str | None:
+    """The band a payment of years took the shopkeeper into, from the state `before` it to the one `after`: the highest one
+    when it crossed two, None when it crossed none. The years only grow, so each band is entered once a save."""
+    entered = years_band(after, world)
+    return entered if entered != years_band(before, world) else None
+
+
 def mornings_slept(state: State) -> int:
     """Mornings slept through, paid for releasings."""
     return len(state.slept)

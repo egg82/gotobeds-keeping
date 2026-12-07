@@ -76,6 +76,8 @@ whose heading is not in that file.
   case view shows that ring read-only beside the feature.
 - [A choice shows what each way costs](decisions/counter.md): a remedy that lets a ring give way or releases it says which,
   and on what day, from the server; the first time, a line says what the two cost.
+- [A dilemma leaves two standing, and the page says so](decisions/counter.md): a case marked `dilemma` has two true
+  conditions, both cure, and the page says no mark chooses between them.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 
@@ -128,6 +130,8 @@ whose heading is not in that file.
   memories, and the limit at 45 years.
 - [The street sees the years spent](decisions/workings.md): two bands of the years spent, first grey and plainly grey, key
   a few lines of the street, each once a save and at most one a played day.
+- [Paying years shows on the body](decisions/workings.md): the tie-off of a keeping, renewal or calling back that takes
+  the years spent into a band says that band's line, once a save, the higher one when it crosses two.
 - [A keeping slackens, then gives way](decisions/workings.md): a keeping is paid a year at a time, hangs slack for a few
   days when due, and is renewed from its own screen.
 - [A releasing is paid in the morning it sleeps through](decisions/workings.md): a releasing takes the night and the

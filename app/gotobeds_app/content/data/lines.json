@@ -403,9 +403,9 @@
   {"id": "abner_she_greys", "speaker": "abner", "mood": "neutral", "source": "draft", "spans": [{"text": "And this week "}, {"text": "she pulled a white hair out of her comb and held it up beside mine", "points_at": [{"kind": "feature", "id": "maud_greying"}]}, {"text": "."}]},
   {"id": "abner_maud_spring", "speaker": "abner", "mood": "glad", "source": "draft", "spans": [{"text": "She tells me she means to see the spring, "}, {"text": "and be greyer than me by then", "points_at": [{"kind": "feature", "id": "maud_wants_change"}]}, {"text": "."}]},
   {"id": "abner_ankles_down", "speaker": "abner", "mood": "neutral", "source": "draft", "spans": [{"text": "Her legs are better too. "}, {"text": "Her ankles don't swell any more", "points_at": [{"kind": "feature", "id": "maud_ankles_swell"}]}, {"text": ", and she's up and down the stairs like a girl."}]},
-  {"id": "abner_not_two_minds", "speaker": "abner", "mood": "sheepish", "source": "draft", "spans": [{"text": "I've known what I want since the day she scolded me about the gate", "points_at": [{"kind": "feature", "id": "abner_two_minds"}]}, {"text": ". I'm sorry if that sounds hard."}]},
+  {"id": "abner_two_minds_yes", "speaker": "abner", "mood": "sheepish", "source": "design", "spans": [{"text": "I lie awake some nights hoping you'll tell me no", "points_at": [{"kind": "feature", "id": "abner_two_minds"}]}, {"text": "."}]},
   {"id": "abner_takes_more_angelica", "speaker": "abner", "mood": "neutral", "source": "draft", "text": "More of the angelica? All right. She grumbles, but she takes it."},
-  {"id": "abner_leaves_ring", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "Leave her ring where it hangs? I suppose she's well enough as she is. I'll stop asking, then."},
+  {"id": "abner_keeps_ring", "speaker": "abner", "mood": "sheepish", "source": "design", "text": "Then I'll tell her you said no, and she can be cross with you instead of me. I'm sorry. I'm glad."},
   {"id": "abner_promised_whole", "speaker": "abner", "mood": "worried", "source": "draft", "text": "All of it, then. She'll get older, and ill, and one day she'll die, the same as anyone. That's what I want for her. Do it."},
   {"id": "maud_released_whole", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The last charm comes off, the cord falls slack in your hands, and Maud's peg on the wall is bare. You sleep until noon."},
   {"id": "maud_same_on_step", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Maud waits on the step in her winter shawl, the same as every time Abner has come in this year."},
@@ -707,6 +707,7 @@
   {"id": "idle_warm_kettle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The kettle comes to the boil. You let it sing a while before you lift it off."},
   {"id": "idle_warm_pump", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Someone at the pump laughs at something, and the handle starts up again."},
   {"id": "idle_staithe_throw", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Down at the landing a man throws a clay pipe off the end of the boards and stands looking at the water where it went in. Nobody calls out to him."},
+  {"id": "bells_supper", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You go down to the Bells for your supper. Lettice sits you by the fire and won't take your money. Nobody at the bar mentions the marsh while you're in."},
   {"id": "idle_fen_shutter", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Down the lane, someone closes the fen-side shutter before they light the lamp."},
   {"id": "nan_bun", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "I've brought you a bun. Count the raisins, you always do. There's eleven."},
   {"id": "nan_count_posts", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "You were out on that causeway Sunday. Next time count the posts and look at nothing else."},
@@ -1165,6 +1166,7 @@
   {"id": "echo_abner_for_pepper", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner Thew comes in for a twist of pepper."},
   {"id": "echo_water_no_early", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "It's for Maud's pie. She'll bake the same one tonight, and this time I'm putting more pepper in. I'm sorry I ever asked you about the water."},
   {"id": "echo_more_angelica_said", "speaker": "abner", "mood": "glad", "source": "draft", "text": "Maud grumbles at every spoonful of the angelica. Still the one grey hair, and no more coming. But she's cross with me every day now, and I'll take that."},
+  {"id": "echo_keeps_ring_said", "speaker": "abner", "mood": "glad", "source": "design", "text": "I told Maud you'd said no. She's been cross with you ever since, and I think she likes it. She says to tell you she'd have been greyer than me by Christmas."},
   {"id": "echo_abner_on_way_home", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner Thew comes in on his way home."},
   {"id": "echo_tonic_again_said", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "I'm taking your tonic. I sleep like a stone, I'm afraid, the same as I always did. Maud's still on the step in her winter shawl."},
   {"id": "echo_tea_again_said", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "Maud drank the sleep tea, and then she asked me about the gate, the same as every night. I'm sorry. I knew it wouldn't take before I asked."},
@@ -3202,5 +3204,9 @@
   {"id": "lettice_smoke_made", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "Good. If he's still in my sheets on Friday, I'm charging him for them."},
   {"id": "lettice_smoke_miss", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "No. Do it again. I haven't time to bring it back."},
   {"id": "lettice_smoke_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Lettice goes out with the bundle under her arm, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]},
-  {"id": "lettice_smoke_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"I'll smoke him out myself,\" Lettice says, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]}
+  {"id": "lettice_smoke_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"I'll smoke him out myself,\" Lettice says, and "}, {"text": "the door shuts behind her", "cue": "door"}, {"text": "."}]},
+  {"id": "years_mark_first", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You tie off the last knot. Your hands ache to the wrist, the way Ebba's did on cold mornings."},
+  {"id": "years_mark_second", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You kneel to bank the stove, and getting up again takes both hands."},
+  {"id": "years_mark_third", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "On your way back through the shop, someone older is carrying your candle in the dark window."},
+  {"id": "years_mark_plain", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Halfway up the stairs to bed you stop, and stand there until your breath comes back."}
 ]
