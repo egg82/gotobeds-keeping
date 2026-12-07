@@ -12,8 +12,7 @@ vignette:  {"id", "line": line id (what the slot closes on), "off"?: bool (defau
             "from_day"?: int >= 2 (the bag holds it back before this game day), "slot"?: "morning" | "afternoon" (only a
             `once` one: the slot it is said in; `from_day` there is the first day it may be said), "calm"?: bool (only a `once`
             one: never straight after a heavy beat), "when"?: a `when` (a closing: outside the bags, said once a save while it
-            holds; on a `once` one it gates when it may be said), "after"?: villager id (a closing: only after that villager's
-            visit in the slot), "source"}
+            holds), "after"?: villager id (a closing: only after that villager's visit in the slot), "source"}
 ```
 
 A vignette with a `when` is not in the bags: a done slot closes on it, in place of a draw, while its `when` holds, it has

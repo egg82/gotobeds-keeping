@@ -21,12 +21,10 @@ def check_speaker_news(content: Content) -> Iterator[Problem]:
     known = {x.id for x in content.lines}
     yield from (Problem(f"{w}.line", "unknown_id") for w, beat, n in news_candidates(content) if not beat and n.line not in known)
     yield from check_speaker_reach(content)
-    from .closing import closing_problems, once_problems  # closing.py reads when_checks, which reads this module
+    from .closing import closing_problems  # closing.py reads when_checks, which reads this module
     idle = content.idle
     for i, v in enumerate(idle.vignettes if idle is not None else ()):
         yield from closing_problems(f"idle.vignettes[{i}]", v, content)
-    for i, v in enumerate(idle.once if idle is not None else ()):
-        yield from once_problems(f"idle.once[{i}]", v, content)
 
 
 def check_speaker_reach(content: Content) -> Iterator[Problem]:

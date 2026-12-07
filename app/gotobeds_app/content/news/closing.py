@@ -17,13 +17,6 @@ def closing_when(where: str, when: When | None) -> Iterator[Problem]:
             yield Problem(at, "not_years")
 
 
-def once_problems(where: str, vignette: Vignette, content: Content) -> Iterator[Problem]:
-    """`unknown_id` at the `beat` of a `once` vignette's `when` that names a scene or visit content does not have."""
-    beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
-    yield from (Problem(f"{at}.beat", "unknown_id") for at, c in conditions(vignette.when, f"{where}.when")
-                if c.beat is not None and c.beat not in beats)
-
-
 def closing_problems(where: str, vignette: Vignette, content: Content) -> Iterator[Problem]:
     """The problems of an idle vignette's `when` and `after`: `unknown_id` at `<where>.after` for a villager content does not have."""
     yield from closing_when(f"{where}.when", vignette.when)
