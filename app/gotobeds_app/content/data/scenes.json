@@ -200,6 +200,8 @@
   {"id": "sent_cups_held_again", "cast": ["lettice"], "lines": ["sent_cups_held_again"], "when": [{"ending": "sent_home", "is": ["memories", "sleep", "years", "light"]}, {"beat": "lettice_cups_again", "is": ["cups_kept"]}], "source": "draft"},
   {"id": "echo_cups_kept", "cast": [], "lines": ["echo_cups_kept"], "when": {"beat": "lettice_offers_cups", "is": ["cups_kept"]}, "source": "draft"},
   {"id": "echo_cups_returned", "cast": [], "lines": ["echo_cups_returned"], "when": {"beat": "lettice_offers_cups", "is": ["cups_returned"]}, "source": "draft"},
+  {"id": "echo_abner_carried", "cast": [], "lines": ["echo_abner_carried"], "when": {"beat": "abner_offer", "is": ["abner_carried"]}, "source": "draft"},
+  {"id": "echo_abner_offer_left", "cast": [], "lines": ["echo_abner_offer_left"], "when": {"beat": "abner_offer", "is": ["left"]}, "source": "draft"},
   {"id": "sent_lettice_forgot", "cast": ["lettice"], "lines": ["sent_lettice_forgot"], "when": [{"ending": "sent_home", "is": ["memories", "sleep", "years", "light"]}, {"beat": "lettice_forget", "is": ["brother_burnt"]}], "source": "draft"},
   {"id": "sent_lettice_remembers", "cast": ["lettice"], "lines": ["sent_lettice_remembers"], "when": [{"ending": "sent_home", "is": ["memories", "sleep", "years", "light"]}, {"beat": "lettice_forget", "is": ["none", "declined", "left"]}], "source": "draft"},
   {"id": "sent_drink", "cast": ["lettice"], "lines": ["sent_drink", "sent_drink_gone", "sent_drink_labels"], "when": {"ending": "sent_home", "is": ["memories", "sleep", "years", "light"]}, "step": "forget_ebba", "source": "bible"},
