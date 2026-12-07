@@ -3,11 +3,12 @@
 // "Threading Kit's keeping", laid on the brewing table.
 import type { Leave } from '../../backroom/working';
 import { el } from '../../counter/dom';
-import { priceEl } from '../../counter/figure';
+import { priceEl, type Part } from '../../counter/figure';
 import { commitControl, leaveButton, workingRegion, type Room } from '../../actions/working';
 import { decision } from '../../actions/vocabulary';
 import type { Job } from '../state';
-import { goalOf, missLine } from '../words';
+import { withSide } from '../reading';
+import { goalOf, missLine, subjectName } from '../words';
 import { control, type Ui } from './control';
 import { drawKnot } from './knot';
 import { drawRing } from './ring';
@@ -16,6 +17,12 @@ import { drawCharms, drawStatus, guideBox } from './side';
 function head(doc: Document, work: Job): HTMLElement {
   const sub = [work.who, work.due].filter((s) => s !== '').join(' · ');
   return el(doc, 'div', 'th-head', el(doc, 'b', 'title', work.title), el(doc, 'span', 'sub', sub));
+}
+
+/** The price beside the tie-off: the side price while the ring as threaded holds the side subject, else the clean one. */
+function priceOf(ui: Ui, work: Job): Part[] {
+  const side = ui.table.side;
+  return side !== null && work.sidePrice !== null && withSide(ui.table, ui.reading) ? work.sidePrice(subjectName(ui.table, side)) : work.price;
 }
 
 function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, room: Room): HTMLElement {
@@ -27,7 +34,7 @@ function foot(doc: Document, ui: Ui, work: Job, walking: boolean, leave: Leave, 
   const miss = missLine(ui.table, ui.hand.ring, ui.reading, ui.hand.guided);
   const why = miss === null ? [] : [el(doc, 'p', 'shop-line missing', miss)];
   why.forEach((p) => p.setAttribute('role', 'status'));
-  return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), priceEl(doc, work.price), tie, ...why));
+  return workingRegion(el(doc, 'div', 'th-foot', back, ...(ui.hand.guided ? [] : [again]), priceEl(doc, priceOf(ui, work)), tie, ...why));
 }
 
 /** The surface over `room`: the back room's planks for a keeping, the front counter by day for a knot. */

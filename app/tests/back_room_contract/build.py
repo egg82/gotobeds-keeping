@@ -71,6 +71,8 @@ class Case:
 
 
 class Keeping:
+    costs_more: frozenset[str] = frozenset()
+
     def tie(self, charms: tuple[str, ...]) -> str:
         if not set(charms) <= {"a", "b", "c"}:
             raise Refused("unknown_charm")

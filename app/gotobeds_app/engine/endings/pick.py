@@ -78,7 +78,7 @@ def _pick(state: State, world: World, endings: Endings) -> tuple[EndingType | No
 
 def walked(state: State, world: World) -> EndingType | None:
     """The marsh ending, once the walk's dawn has come; None before, or with no marsh ending in content."""
-    endings, day = world.content.endings, walk_day(state)
+    endings, day = world.content.endings, walk_day(state, world)
     return None if endings is None or day is None or state.day < day else endings.of_kind("marsh")
 
 

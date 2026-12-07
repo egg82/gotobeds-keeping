@@ -54,6 +54,8 @@ class RingTable:
     counter")."""
     thread: str | None = None
     """The colour a knot's thread is drawn in, `#rrggbb`, where the case has its own."""
+    side: str | None = None
+    """The subject the ring may hold too, winning with the side effect; never which outcome that leads to."""
 
 
 def _step(step: ring.Step) -> RingStep:
@@ -68,7 +70,8 @@ def ring_table_of(case: ring.Case, everyday: bool = False) -> RingTable:
     return RingTable(case.id, case.places, tuple(RingCharm(c.id, c.name, c.kind, c.names, c.asks, c.rule) for c in case.charms),
                      tuple((s.id, s.name) for s in case.subjects), case.goal,
                      tuple(case.holds),
-                     () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done, everyday, case.thread)
+                     () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done, everyday, case.thread,
+                     None if case.side is None else case.side.subject)
 
 
 def ring_tables_of(threadings: Mapping[str, ring.Case], knots: frozenset[str] = frozenset()) -> Mapping[str, RingTable]:

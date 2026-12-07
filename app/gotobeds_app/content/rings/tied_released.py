@@ -6,7 +6,11 @@ compare.
 
 `check_tied_released(content, threadings, unthreadings)`: `released_not_tied` at `unthreadings.<case id>` for the first
 case on each such ring whose cord is not one of its threading's holding rings, detail the cord and each holding ring,
-each as charm ids round the cord in canonical order (`minigames.ring.canonical`)."""
+each as charm ids round the cord in canonical order (`minigames.ring.canonical`). A threading with a side effect
+(`ring.Side`) ties its ring with or without the side subject, and a cord is written once, so no releasing may unthread
+its ring: `side_released` at `unthreadings.<case id>`. Releasing such a ring needs a cord per way it was tied, each
+freeing every subject it holds, so nothing hangs partial (docs/decisions/workings.md, "A working may win with a side
+effect")."""
 
 from collections.abc import Mapping
 
@@ -16,6 +20,7 @@ from ..problem import Problem
 from ..unthreadings import Unthreading
 
 RELEASED_NOT_TIED = "released_not_tied"
+SIDE_RELEASED = "side_released"
 
 
 def check_tied_released(content: Content, threadings: Mapping[str, ring.Case],
@@ -25,6 +30,9 @@ def check_tied_released(content: Content, threadings: Mapping[str, ring.Case],
     seen: set[str] = set()
     for case_id, u in unthreadings.items():
         threading = tied.get(u.ring)
+        if threading is not None and threadings[threading].side is not None:
+            out.append(Problem(f"unthreadings.{case_id}", SIDE_RELEASED))
+            continue
         if threading is None or u.ring in seen:
             continue
         seen.add(u.ring)

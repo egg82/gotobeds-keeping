@@ -83,6 +83,18 @@ class Guide:
 
 
 @dataclass(frozen=True)
+class Side:
+    """A side effect the keeping may win with: another subject the asker loves, held by the same ring (docs/decisions/
+    workings.md, "A working may win with a side effect"). `holds[verdict]` is the authored `outcome` id of a ring that
+    holds the goal with that verdict and holds `subject` too; its keys are the case's `holds` keys."""
+    subject: str
+    holds: Mapping[str, str]
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "holds", freeze(self.holds))
+
+
+@dataclass(frozen=True)
 class Case:
     """One keeping to thread. `places` round the cord, filled from `charms` one to a place (a case may offer more
     charms than places). `goal` is the subject the keeping is for. `holds[verdict]` is the authored `outcome` id of a
@@ -101,9 +113,16 @@ class Case:
     open: bool = False
     """The cord is an open thread with two loose ends, so the first and last places are not neighbours (a daylight
     knot, set by the content); false for the keeping's closed ring."""
+    side: Side | None = None
+    """The side effect a ring may also win with; None for a case with none."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "holds", freeze(self.holds))
+
+    @property
+    def outcomes(self) -> tuple[str, ...]:
+        """Every `outcome` id a held ring can give: `holds`', then the side's."""
+        return (*self.holds.values(), *(() if self.side is None else self.side.holds.values()))
 
     def charm(self, charm_id: str) -> Charm:
         return next(c for c in self.charms if c.id == charm_id)
