@@ -13,8 +13,8 @@ export type OnRenew = (renew: RenewFacts, control: HTMLElement) => void;
 
 export function face(doc: Document, ring: RingFacts): HTMLElement[] {
   if (ring.face === null) return [];
-  const portrait = sprite(doc, 'faces', ring.face, 'face', 'max(1, round(down, calc(var(--iu) / 2), 1))');
-  return [el(doc, 'span', 'med', sprite(doc, 'rings', 'disc', '', 'var(--iu)'), portrait)];
+  const portrait = sprite(doc, 'faces', ring.face, 'face', 'max(1, round(down, calc(var(--rk) / 2), 1))');
+  return [el(doc, 'span', 'med', sprite(doc, 'rings', 'disc', '', 'var(--rk)'), portrait)];
 }
 
 /** The frame's "Renew" with what it costs; it opens the ring's screen while the rules allow, and pulses refused otherwise. */
@@ -25,9 +25,16 @@ function renewButton(doc: Document, renew: RenewFacts, onRenew: OnRenew): HTMLEl
   return why === null ? [button] : [button, el(doc, 'span', 'why', why)];
 }
 
-function hung(doc: Document, ring: RingFacts, onRenew: OnRenew): HTMLElement {
-  const art = sprite(doc, 'rings', ring.slack ? 'slack' : 'tight', 'ring-art', 'var(--iu)');
-  const li = decision(el(doc, 'li', ring.slack ? 'keep slack' : 'keep', el(doc, 'span', 'hang', art, ...face(doc, ring)),
+/** The beam's length over one ring, with the iron hook it hangs from (the room's art, at the room's scale). */
+function peg(doc: Document): HTMLElement {
+  const beam = el(doc, 'span', 'peg', sprite(doc, 'room', 'hook', 'hook', 'var(--ru)'));
+  beam.setAttribute('aria-hidden', 'true');
+  return beam;
+}
+
+function hung(doc: Document, ring: RingFacts, onRenew: OnRenew, pegged = true): HTMLElement {
+  const art = sprite(doc, 'rings', ring.slack ? 'slack' : 'tight', 'ring-art', 'var(--rk)');
+  const li = decision(el(doc, 'li', ring.slack ? 'keep slack' : 'keep', ...(pegged ? [peg(doc)] : []), el(doc, 'span', 'hang', art, ...face(doc, ring)),
     el(doc, 'b', 'kl', ring.name), el(doc, 'span', 'ks', ring.state),
     ...(ring.renew === null ? [] : renewButton(doc, ring.renew, onRenew))));
   li.dataset['ring'] = ring.ring;
@@ -35,18 +42,17 @@ function hung(doc: Document, ring: RingFacts, onRenew: OnRenew): HTMLElement {
   return li;
 }
 
-/** One ring on its peg, read-only: the wall's own drawing with no rail and no renewal, for a screen that shows a ring as
+/** One ring, read-only: the wall's own drawing with no beam and no renewal, for a screen that shows a ring as
  * evidence. */
 export function drawRing(doc: Document, ring: RingFacts): HTMLElement {
-  const peg = el(doc, 'ul', 'keepings', hung(doc, ring, () => undefined));
-  peg.setAttribute('aria-label', ring.name);
-  return peg;
+  const one = el(doc, 'ul', 'keepings', hung(doc, ring, () => undefined, false));
+  one.setAttribute('aria-label', ring.name);
+  return one;
 }
 
 export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): HTMLElement {
-  const wall = region(el(doc, 'ul', 'keepings', el(doc, 'li', 'rail')), 'wall');
+  const wall = region(el(doc, 'ul', 'keepings pegged'), 'wall');
   wall.setAttribute('aria-label', 'Keepings');
-  wall.firstElementChild?.setAttribute('aria-hidden', 'true');
   if (rings.length === 0) wall.append(el(doc, 'li', 'bare', 'Nothing hangs here yet.'));
   for (const ring of rings) wall.append(hung(doc, ring, onRenew));
   return wall;

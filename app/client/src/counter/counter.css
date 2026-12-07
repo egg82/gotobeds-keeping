@@ -6,6 +6,10 @@
 @import './room/furniture.css';
 .counter-layer, .sheet-layer {
   --px: calc(var(--u) * 1px);
+  --rk: var(--iu);
+  /* The candle stands at the room's scale; on a phone it keeps three quarters of the icons' base scale, so the counter
+     top's one row still holds the jars, the tools and the candle (render/jars/tall-stock.mjs). */
+  --cs: var(--ru);
   --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
   --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
   --amb: #e8a84e; --amb-glow: rgba(232, 168, 78, .42);
@@ -50,6 +54,7 @@
   grid-template-rows: auto auto minmax(min-content, 1fr) calc(var(--u) * 23px);
 }
 [data-layout="tall"] .counter:not(.back) > .shelf { position: sticky; bottom: 0; z-index: 6; }
+.counter-layer[data-layout="tall"] { --cs: max(1, round(calc(var(--u) * .75), 1)); }
 
 .region { position: relative; min-width: 0; min-height: 0; }
 .sprite { display: block; flex: none; position: relative; }
@@ -136,21 +141,25 @@
 [data-layout="wide"] .surface { --gap: calc(var(--u) * 1.5px); padding-inline: calc(var(--u) * 2px); }
 /* The front room's counter top in two rows: the stock right under the wall line across the whole top, and the front edge
    under it, the tools and then the books, bottles and candle at the right. */
-[data-layout="wide"] .counter:not(.back) > .surface { flex-wrap: wrap; align-content: space-between; align-items: flex-end;
+[data-layout="wide"] .counter:not(.back) > .surface { flex-wrap: wrap; align-content: space-between; align-items: center;
   row-gap: calc(var(--u) * 1px); padding-block: calc(var(--u) * 1px) calc(var(--ru) * 2px); }
 [data-layout="wide"] .counter:not(.back) > .surface > .trays { flex: 1 0 100%; align-self: flex-start; }
+[data-layout="wide"] .counter:not(.back) > .surface > .tool { flex-direction: row; }
 [data-layout="wide"] .counter:not(.back) > .surface > .candle-slot { position: absolute; right: calc(var(--u) * 2px); bottom: calc(var(--ru) * 2px); }
+/* While a price card stands at the counter top's right, the candle and its things stand left of it. */
+[data-layout="wide"] .counter:not(.back) > .surface:has(> .trade-card) > .candle-slot { right: calc(var(--by) + var(--card) + var(--gap)); }
+[data-layout="wide"] .counter:not(.back) > .surface:has(> .trade-card) > .rm-things { right: calc(var(--by) + var(--card) + var(--gap) + var(--ru) * 19px); }
 .case-slot { width: 17em; }
 .case-slot.none { display: none; }
 .tool { flex-direction: column; }
 .candle-slot { position: relative; display: grid; justify-items: center; align-self: flex-end; }
-.candle { width: calc(16px * var(--ru)); height: calc(32px * var(--ru)); background-size: calc(48px * var(--ru)) calc(32px * var(--ru));
+.candle { width: calc(16px * var(--cs)); height: calc(32px * var(--cs)); background-size: calc(48px * var(--cs)) calc(32px * var(--cs));
   background-repeat: no-repeat; image-rendering: pixelated; animation: flame .6s steps(3) infinite; }
 .candle.candle_0 { background-image: var(--art-candle_0); }
 .candle.candle_1 { background-image: var(--art-candle_1); }
 .candle.candle_2 { background-image: var(--art-candle_2); }
 .candle.candle_3 { background-image: var(--art-candle_3); }
-@keyframes flame { to { background-position: calc(-48px * var(--ru)) 0; } }
+@keyframes flame { to { background-position: calc(-48px * var(--cs)) 0; } }
 /* The stove stands in the room's corner between the chair and the door (room/furniture.ts), at the room's scale. */
 .stove { display: block; flex: none; position: relative; width: calc(16px * var(--ru)); height: calc(23px * var(--ru)); pointer-events: none;
   background: var(--art-stove) 0 0 / calc(64px * var(--ru)) calc(32px * var(--ru)) no-repeat; image-rendering: pixelated;
@@ -158,7 +167,7 @@
 @keyframes coals { to { background-position-x: calc(-64px * var(--ru)); } }
 .glow {
   position: absolute; z-index: 2; pointer-events: none; border-radius: 50%;
-  width: calc(46px * var(--ru)); height: calc(46px * var(--ru)); left: 50%; top: 20%; translate: -50% -50%;
+  width: calc(46px * var(--cs)); height: calc(46px * var(--cs)); left: 50%; top: 20%; translate: -50% -50%;
   background: radial-gradient(circle, var(--amb-glow), rgba(232, 168, 78, .12) 45%, transparent 70%);
   animation: breathe 2.4s ease-in-out infinite;
 }

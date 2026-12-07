@@ -28,12 +28,24 @@ wide, holds the words: the day's label, the customer's face in a hatch beside it
 notes, and in the back room the years spent, the night's slips and the Stay up card. Text grows down the ledger, and the
 bottom bar runs under both. A price or trade card is an object the player picks from, not talk, so on a desk it sits on
 the counter top at its right, by the ledger's edge, while it is asked; its rows follow the choices' order and open with
-their words, and it covers no stock, tool or candle (design session, #771). The back room's rings hang on the beam
-beside the window, those past its width on a second row, never hidden. On a phone the two stack: a strip of the room
+their words, and it covers no stock, tool or candle (design session, #771). The back room's rings hang from iron hooks
+on the beam beside the window, each further row under its own length of beam, never hidden: as many to a beam and as
+large as let every ring show without the wall scrolling (`app/client/src/backroom/pegs.ts`), so six slack rings fit a
+1080p laptop at normal text. On a phone the two stack: a strip of the room
 with the window at a third of the width, then the ledger, with a price card straight under its choices, then the
 counter top. Nothing is squeezed to the viewport, so a note never sits under a choice
 (`app/client/render/fit/wall-note.mjs` checks it from 390 to 768 wide). Superseded (2026-12-07, #771): the three bands, with the window,
 the day's label, the face and the talk all on the wall over the counter top.
+The room's own art (the wall, its furniture and dressing, the counter top's things, the back room's floor and work
+table) is cut whole from the packs and drawn at one whole-number scale per view, set so the door is about half the
+wall (`app/client/src/counter/scale.ts`). On a desk the wall takes 40%
+of the room's height (design session, on #772): 50% at scale 5 was ruled first with 40% as the fallback, and at 50% day
+150's fullest stock spills the counter top at the large text sizes on a 1080p laptop at 150% zoom. The counter top
+there has two rows: the stock right under the wall line, each tile its icon beside its name and count, and the front
+edge under it, with the tools and then the books, bottles and candle at the right. A phone's strip is the corner only
+(the chair, the stove and the door beside the window), its wall 38 of the room's art pixels tall; its candle keeps a
+smaller scale, so the counter top's one row still holds the jars, the tools and the candle. Superseded (2026-12-07,
+#772): the wall at 34%, its stove and candle at a scale of their own.
 On a phone the counter top is as tall as its stock and the page scrolls; the stock never rides above the room line, and the
 bottom bar stays pinned inside the screen at every scroll position (design session, on #693). With little stock the counter
 top fills the rest of the screen. `app/client/render/jars/tall-stock.mjs` measures the fullest stock at 390 by 667.
@@ -252,7 +264,9 @@ one: dark frames, plates and boards sit flat, and an inset line or a halo stays 
 
 During the night slot the counter and the back room get a night grade, keyed on the slot id the server sends: the wall,
 planks and counter edge drop a step below the day's grade, and the candle's lamp lights the planks in the palette's amber.
-Text, controls and sprites keep their day look, so nothing gets harder to read, and no sprite is drawn or redrawn.
+The room's own art drops the same step, and only the stove, the hearth and the candle light it; by day the window and
+the stove do. Text, controls, faces and icons keep their day look, so nothing gets harder to read, and no sprite is drawn
+or redrawn.
 Day 1's first night gets it like any other. It is checked in a browser by `app/client/render/night-room.mjs`.
 
 ## Captions draw above the cord

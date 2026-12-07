@@ -26,7 +26,7 @@ export function collect() {
 }
 
 /** The fill fields that say which thing an action acts on: two controls with the same action on the same thing are one. */
-const IDENTITY = ['visit', 'name', 'recipe', 'sourcing', 'threading'];
+const IDENTITY = ['visit', 'name', 'recipe', 'sourcing', 'threading', 'ring'];
 
 /** Which action on which thing a control is: its id, or the id it is the same as, with the thing it acts on. */
 function whichOf(c, def) {

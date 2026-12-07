@@ -16,20 +16,29 @@
 .back .years { grid-area: years; margin: 0; align-self: start; justify-self: start; padding: .3em .6em;
   background: rgba(17, 23, 21, .72); border-left: calc(var(--u) * 1px) solid var(--g5); color: var(--g7); font-size: .9em; }
 
-/* The wall: a planked rail with the rings hung under it, each in its own dark frame; a slack one gets amber corners. */
-.keepings { list-style: none; margin: 0; padding: calc(var(--iu) * 9px) 0 0; display: flex; align-items: flex-start;
-  gap: calc(var(--iu) * 3px); position: relative; min-width: 0; min-height: 0; overflow: hidden; }
-.keepings .rail { position: absolute; left: 0; right: 0; top: calc(var(--iu) * 3px); height: calc(var(--iu) * 6px); z-index: 0;
-  background: var(--art-planks) 0 0 / calc(32px * var(--iu)) calc(16px * var(--iu)); image-rendering: pixelated;
-  filter: var(--grade) brightness(.8); border-bottom: calc(var(--iu) * 1px) solid var(--g0); }
+/* The wall: each ring hangs in its own dark frame from an iron hook on the beam (the room's art, at --ru), the beam's
+   lengths over a row of rings joining into one; a slack ring gets amber corners. The rings' own art is at --rk, the
+   icons' scale or smaller where the wall is full (pegs.ts). */
+.keepings { --gap: calc(var(--iu) * 3px); --peg: calc(var(--ru) * 13px); list-style: none; margin: 0; padding: 0; display: flex;
+  align-items: flex-start; gap: var(--gap); position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.keepings.pegged { padding: var(--peg) calc(var(--gap) / 2 + var(--fw)) 0; row-gap: var(--peg); }
+.keepings.pegged::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--ru) * 6px);
+  image-rendering: pixelated; background: var(--art-room-beam) 0 calc(-2px * var(--ru)) / calc(28px * var(--ru)) calc(8px * var(--ru));
+  filter: saturate(.6) brightness(.55); }
+.keep .peg { position: absolute; z-index: 0; top: calc(-1 * var(--peg) - var(--fw)); left: calc(var(--gap) / -2 - var(--fw));
+  right: calc(var(--gap) / -2 - var(--fw)); height: calc(var(--ru) * 6px); display: flex; justify-content: center; }
+.keep .peg::before { content: ""; position: absolute; inset: 0; image-rendering: pixelated;
+  background: var(--art-room-beam) 0 calc(-2px * var(--ru)) / calc(28px * var(--ru)) calc(8px * var(--ru));
+  filter: saturate(.6) brightness(.55); box-shadow: 0 calc(1px * var(--ru)) calc(2px * var(--ru)) rgb(0 0 0 / .5); }
+.keep .peg .hook { position: absolute; top: 100%; left: 50%; translate: -50% 0; }
 .keep { --fr: var(--f-dark); position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: .15em;
-  padding: 0 .5em .45em; min-width: calc(64px * var(--iu)); max-width: 14em;
+  padding: 0 .5em .45em; min-width: calc(64px * var(--rk)); max-width: 14em;
   border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated; }
 .keep.slack { --fr: var(--f-alert); }
 .keep .hang { position: relative; }
-.keep .med { position: absolute; left: calc(16px * var(--iu)); top: calc(15px * var(--iu)); width: calc(24px * var(--iu));
-  height: calc(24px * var(--iu)); display: grid; place-items: center; }
-.keep.slack .med { top: calc(24px * var(--iu)); left: calc(16px * var(--iu)); }
+.keep .med { position: absolute; left: calc(16px * var(--rk)); top: calc(15px * var(--rk)); width: calc(24px * var(--rk));
+  height: calc(24px * var(--rk)); display: grid; place-items: center; }
+.keep.slack .med { top: calc(24px * var(--rk)); left: calc(16px * var(--rk)); }
 .keep .med > .sprite { grid-area: 1 / 1; }
 .keep .med .face { clip-path: circle(46%); }
 .keep .kl { font-weight: 400; text-align: center; overflow-wrap: anywhere; }
@@ -49,7 +58,7 @@
 [data-layout="tall"] .keepings { overflow-x: auto; overflow-y: hidden; min-height: max-content; }
 /* A wide wall holds every ring: those past the beam's width hang on a second row under it, never hidden past its end; only
    where the rows outgrow the wall (a small screen at a large text size) does the wall scroll, its scrollbar shown. */
-[data-layout="wide"] .keepings { flex-wrap: wrap; row-gap: calc(var(--iu) * 3px); overflow-y: auto; }
+[data-layout="wide"] .keepings { display: grid; grid-template-columns: repeat(var(--pegs, 6), minmax(0, max-content)); overflow-y: auto; }
 [data-layout="tall"] .keep { flex-shrink: 0; }
 
 /* A slack ring's renewal on its frame: the counter's .obj button, with the price under the word (new for #76). */
