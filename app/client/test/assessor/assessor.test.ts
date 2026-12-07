@@ -17,7 +17,7 @@ assert.deepEqual(assessorTexts(sealed, 33), [
   "Cobb, Thu 12 Mar: seals the back room if Saturday's mark sticks",
 ], 'the most pressing three');
 assert.deepEqual(assessorTexts({ ...sealed, sealed: null, book_back: null, next_visit: null }, 33), [], 'the signs are not the plaque\'s');
-assert.equal(signsText(sealed), 'Cobb refuses the cup unasked · A child dared your step', 'the signs go beside the church door');
+assert.equal(signsText(sealed), "Cobb turns down the cup before it's offered · A child touched your step on a dare", 'the signs go beside the church door');
 assert.equal(sealed.signs[0]?.line.spans.map((s) => s.text).join(''), "Mr Cobb says no to the cup before you've lifted the pot.");
 assert.equal(signsText(climbingJson as AssessorView), null, 'no signs below his first stage');
 assert.equal(signsText(null), null);

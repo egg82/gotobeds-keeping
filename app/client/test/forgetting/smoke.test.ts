@@ -35,7 +35,7 @@ function openOn(table: ForgettingView, visit: string, ...replies: { status: numb
     memories: 0, step: null });
   assert.equal(statusOf(bells, readingOf(bells, { ...NONE, light: 'sage' })), null, 'an unguided smoke reads no verdict');
   assert.equal(statusOf(wilf, readingOf(wilf, { ...NONE, light: 'sage' })), 'Green rue would burn.');
-  assert.equal(statusOf(wilf, readingOf(wilf, { light: 'sage', wet: 'rue', cut: null })), 'When she lights it, this burns sage and rosemary and not green rue.');
+  assert.equal(statusOf(wilf, readingOf(wilf, { light: 'sage', wet: 'rue', cut: null })), "When it's lit at home, this burns sage and rosemary and not green rue.");
   // Bound once something is lit, whatever the fire would do; nothing lit, nothing to bind.
   assert.ok(allows(bells, hand(bells, { ...NONE, light: 'sage' }), { kind: 'commit' }), 'a bundle that burns the rue is still offered');
   assert.ok(!allows(bells, hand(bells, NONE), { kind: 'commit' }));

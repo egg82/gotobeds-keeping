@@ -12,7 +12,7 @@
      "steps": [
        {"act": {"kind": "add", "item": "water"}, "lights": [{"kind": "item", "id": "water"}, {"kind": "subject", "id": "browband"}],
         "do": "Put in the landing-stage water.",
-        "why": "A step bottle takes the household's own water and catches ill luck. This bottle is for the water: landing-stage water calls up what the landing stage took. A calling back works only on something the asker loves, and the browband was his mare's. The call goes in first, at the bottom."},
+        "why": "The call goes in first, at the bottom. Landing-stage water calls up what the landing stage took, and the browband was his mare's: a calling back works only on something the asker loves."},
        {"act": {"kind": "add", "item": "honey"}, "lights": [{"kind": "item", "id": "honey"}, {"kind": "item", "id": "water"}],
         "do": "Put the honey in on top.",
         "why": "Honey makes the call beneath it gentle, so it has to sit above the water."},

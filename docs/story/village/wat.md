@@ -28,8 +28,8 @@ Horse-dealer, thirty-four, looks fifty. Son Kit kept at nine for two years again
 
 Sample lines:
 
-- "Two pats of butter a bottle? Hob's paying you over. I'd have given you a barrow of muck and called it fair."
-- "That pony I sold you wouldn't pass the Bells for you. I had her back off you for half. I've told that at every fair since." (His tease; May-fair news.)
+- "Two pats of butter a bottle? Hob's overpaying you. I'd have given you a barrow of muck and called it fair."
+- "That pony I sold you wouldn't walk past the Bells for you. I bought her back off you for half what you paid. I've told that at every fair since." (His tease; May-fair news.)
 - "Kit wants a ride on the mare. I've told him she's not for riding. She's not for anything."
 
 ### Body

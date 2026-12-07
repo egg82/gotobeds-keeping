@@ -19,8 +19,8 @@ assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false
 assert.deepEqual(room.work.map((w) => ({ ...w, price: shown(w.price), said: said(w.price) })), [{
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping',
   title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February',
-  price: 'Takes 6 h · −3 years · The church door will read still on Saturday · Years spent 0 → 3',
-  said: 'Takes 6 hours. Costs 3 years. The church door will read still on Saturday. Years spent: 0, then 3', years: 3,
+  price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday · Years spent 0 → 3',
+  said: 'Takes 6 hours. Costs 3 years. The church door\'s water mark will stay still on Saturday. Years spent: 0, then 3', years: 3,
   workable: true,
 }]);
 assert.equal(shown(room.years), '0 years spent');
@@ -28,9 +28,9 @@ assert.equal(said(room.years), '0 years spent');
 
 // The church door's next reading, from the API's `sticks_mark`: a working sticks it, and a releasing says whether it
 // still does; with no reading coming, nothing is said.
-assert.equal(markText(false, false), 'The church door will read moved on Saturday all the same');
-assert.equal(markText(true, true), 'The church door will read still on Saturday all the same');
-assert.equal(markText(false, true), 'The church door will read moved on Saturday');
+assert.equal(markText(false, false), 'The church door\'s water mark will move on Saturday all the same');
+assert.equal(markText(true, true), 'The church door\'s water mark will stay still on Saturday all the same');
+assert.equal(markText(false, true), 'The church door\'s water mark will move on Saturday');
 assert.equal(markText(null, false), null);
 
 // The price shown is the API's own: the night's hours and the next keeping's years, never worked out on the page.
@@ -39,7 +39,7 @@ assert.ok(work !== undefined && work.years === before.costs.next_keeping_years &
 
 // The working that brings the years to the limit says so on its price, from the API's `takes_last_years`.
 const walks = backRoomFrom({ ...before, costs: { ...before.costs, takes_last_years: true, room_after_next: null } });
-assert.equal(shown(walks.work[0]!.price), 'Takes 6 h · −3 years · The church door will read still on Saturday · '
+assert.equal(shown(walks.work[0]!.price), 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday · '
   + 'This working takes your last years. At dawn you walk into the marsh.');
 
 // Every other one says the years spent once it is paid, from the API's `years_after_next`, and how many more fit
@@ -70,7 +70,7 @@ assert.deepEqual({ ...slack, renew: slack?.renew && { ...slack.renew, price: sho
   renew: {
     ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner',
     due: 'Gives way after Friday 2 October',
-    price: 'Takes 6 h · −3 years · The church door will read still on Saturday · Years spent 0 → 3', workable: true, refused: null, line: "You'll tie the same knots again, in the same places.",
+    price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday · Years spent 0 → 3', workable: true, refused: null, line: "You'll tie the same knots again, in the same places.",
   },
 });
 const [slackRing] = slackState.wall;

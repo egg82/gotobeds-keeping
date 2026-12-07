@@ -49,8 +49,8 @@ function dayName(day: NonNullable<RingView['due']>): string {
  * seen coming; null when no reading comes. A releasing never sticks it, so its words say whether it still does. */
 export function markText(sticks: boolean | null, releasing: boolean): string | null {
   if (sticks === null) return null;
-  if (releasing) return sticks ? 'The church door will read still on Saturday all the same' : 'The church door will read moved on Saturday';
-  return sticks ? 'The church door will read still on Saturday' : 'The church door will read moved on Saturday all the same';
+  if (releasing) return sticks ? "The church door's water mark will stay still on Saturday all the same" : "The church door's water mark will move on Saturday";
+  return sticks ? "The church door's water mark will stay still on Saturday" : "The church door's water mark will move on Saturday all the same";
 }
 
 function priced(parts: (Part | Part[] | null)[]): Part[] {
