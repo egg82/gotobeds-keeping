@@ -134,6 +134,12 @@
 .surface .spacer, .shelf .spacer { flex: 1; }
 /* Beside the ledger the counter top is narrower than the screen, so its gap is a length in art pixels, not a share of it. */
 [data-layout="wide"] .surface { --gap: calc(var(--u) * 1.5px); padding-inline: calc(var(--u) * 2px); }
+/* The front room's counter top in two rows: the stock right under the wall line across the whole top, and the front edge
+   under it, the tools and then the books, bottles and candle at the right. */
+[data-layout="wide"] .counter:not(.back) > .surface { flex-wrap: wrap; align-content: space-between; align-items: flex-end;
+  row-gap: calc(var(--u) * 1px); padding-block: calc(var(--u) * 1px) calc(var(--ru) * 2px); }
+[data-layout="wide"] .counter:not(.back) > .surface > .trays { flex: 1 0 100%; align-self: flex-start; }
+[data-layout="wide"] .counter:not(.back) > .surface > .candle-slot { position: absolute; right: calc(var(--u) * 2px); bottom: calc(var(--ru) * 2px); }
 .case-slot { width: 17em; }
 .case-slot.none { display: none; }
 .tool { flex-direction: column; }

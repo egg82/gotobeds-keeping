@@ -20,7 +20,7 @@ const WIDE_FROM = 700;
 /** The share of a phone's width the window takes (its frame is 14 art pixels across), so a post and the figure read. */
 const PHONE_WINDOW_SHARE = 0.32;
 /** The wall's share of the room's height on a wide screen (counter.css's first row, as --wall-share). */
-const WALL_SHARE = 0.34;
+const WALL_SHARE = 0.4;
 /** The wall's height in the room's art pixels, so the door (28 of them) is about half of it. */
 const WALL_ART = 63;
 /** A phone's strip across, in the room's art pixels. */

@@ -36,5 +36,6 @@ export function drawCounterThings(doc: Document): HTMLElement {
 
 /** The front room's art, laid over the wall's tiles and under everything else in the band. */
 export function drawFurniture(doc: Document, stove: HTMLElement): HTMLElement {
-  return el(doc, 'div', 'room-art', el(doc, 'span', 'rm-beam'), dressing(doc), corner(doc, stove));
+  return el(doc, 'div', 'room-art', el(doc, 'span', 'rm-beam'), dressing(doc), corner(doc, stove), el(doc, 'span', 'rm-light window'),
+    el(doc, 'span', 'rm-light stove-light'));
 }

@@ -43,6 +43,7 @@ export const SCREENS = [
   { name: 'salt_jar_empty', state: 'make/fixtures/salt_jar', steps: [read] },
   { name: 'salt jar, after Wilf goes', state: 'make/fixtures/salt_jar', result: 'counter/fixtures/settled/after_wilf', steps: [read, tap('go_on')] },
   { name: 'resting, with a commission on the wall', state: 'counter/fixtures/empty_counter', steps: [] },
+  { name: 'resting, the fullest stock', state: 'counter/fixtures/walked_day150_full_stock', steps: [] },
   { name: 'resting, a wait offered', state: 'counter/fixtures/settled/after_wilf', steps: [] },
   { name: 'resting, the slot done', state: 'counter/fixtures/settled/slot_done', steps: [] },
   { name: 'resting, a commission due today', state: 'counter/fixtures/state_commission_due_today', steps: [] },
