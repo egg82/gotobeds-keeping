@@ -31,7 +31,8 @@ def check_sourcing(content: Content, calendar: Calendar) -> Iterator[Problem]:
                 yield Problem(f"{w}.brings.{x}", "unknown_id")
             elif s.supply not in ing.supplies:
                 yield Problem(f"{w}.brings.{x}", "not_supplied_by")
-        yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, r in enumerate(s.wants) if r not in remedies)
+        yield from (Problem(f"{w}.wants[{j}]", "unknown_id") for j, r in enumerate(s.wants)
+                    if r not in remedies and r not in ingredients)
     if not content.sourcing:
         return
     for i, ing in enumerate(content.ingredients):

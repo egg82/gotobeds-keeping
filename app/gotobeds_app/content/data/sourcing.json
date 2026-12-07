@@ -4,5 +4,5 @@
   {"id": "carter_order", "name": "Order from Josiah's cart", "from": {"kind": "event", "event": "carter"}, "hours": 1,
    "brings": {"salt": 2, "spirits": 1}, "wants": ["bottled_stock", "sleep_tea"], "source": "design"},
   {"id": "bryony_sundew", "name": "Ask Bryony for sundew", "from": {"kind": "forage", "villager": "bryony"}, "hours": 1,
-   "arrives_in_days": 2, "brings": {"sundew": 1}, "wants": ["sleep_tea"], "source": "draft"}
+   "arrives_in_days": 2, "brings": {"sundew": 1}, "wants": ["sleep_tea", "valerian"], "source": "draft"}
 ]

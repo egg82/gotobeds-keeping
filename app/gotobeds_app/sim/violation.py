@@ -42,6 +42,7 @@ INTRO_GREYED = "intro_greyed"
 MARK_DENSITY = "mark_density"
 PASS_OVER_WEEK = "pass_over_week"
 BREAK_WEEK_UNMARKED = "break_week_unmarked"
+WORK_GUARANTEED = "work_guaranteed"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""

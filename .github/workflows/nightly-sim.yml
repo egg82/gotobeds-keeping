@@ -12,7 +12,7 @@ on:
         description: Seeds to play, each with every player
         default: "300"
       reach_seeds:
-        description: Seeds to play, each with every player policy and variant of it
+        description: Seeds to play, each with every player policy and variant of it, and with each imperfect player
         default: "100"
 
 permissions:
@@ -64,6 +64,23 @@ jobs:
         env:
           SEEDS: ${{ inputs.reach_seeds || '100' }}
         run: python -m gotobeds_app.sim --reach --seeds "$SEEDS" --jobs "$(nproc)"
+  imperfect:
+    # The imperfect players, played for each acceptance's fork (docs/decisions/principles.md, "Every shown number comes
+    # true"): work accepted at the counter can be finished alone by its due day.
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements*.txt
+      - run: pip install -r app/requirements.txt
+      - working-directory: app
+        env:
+          SEEDS: ${{ inputs.reach_seeds || '100' }}
+        run: python -m gotobeds_app.sim --imperfect --seeds "$SEEDS" --jobs "$(nproc)"
   endings:
     # Every scene that waits on an ending, steered to it (docs/decisions/endings.md, "Once an ending is fixed, play is its own
     # scenes"); the pull request's sweep checks only that each ending is reached.
@@ -161,7 +178,7 @@ jobs:
     # nightly-red, or comments on the one already open, with the run and its violation lines. It also counts each
     # test's retimes over the last nights (tools/retimes.py) and reports one retimed on three of them, passed or not.
     # A job that runs past its timeout ends cancelled, not failed, and failure() alone skips the report then.
-    needs: [simulate, floor, reach, endings, tests, capture]
+    needs: [simulate, floor, reach, imperfect, endings, tests, capture]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 3

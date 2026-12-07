@@ -12,7 +12,7 @@ import kitJson from './fixtures/kit_keeping.json';
 stubObserver();
 const table = kitJson as ThreadingView;
 const thread: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', title: 'Kit', who: 'Wat',
-  due: 'Friday', price: ['Takes the night'] };
+  due: 'Friday', price: ['Takes the night'], sidePrice: null };
 
 /** The same case with no guide: a keeping after the First plays unguided. */
 const unguided: ThreadingView = { ...table, guide: [] };
@@ -152,7 +152,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
 // asker's line until the ring changes.
 {
   const knot: Job = { tie: { kind: 'daylight', visit: 'wilf_knot' }, threading: 'kit_keeping', title: 'A knotted thread',
-    who: 'Wilf Saberton', due: '', price: ['Takes 1 hour'] };
+    who: 'Wilf Saberton', due: '', price: ['Takes 1 hour'], sidePrice: null };
   const line = { id: 'wilf_knot_miss', speaker: { kind: 'villager', id: 'wilf', name: 'Wilf Saberton' }, mood: 'neutral',
     spans: [{ text: "That's not how Ebba did them.", points_at: [], cue: null }] };
   const { layer, stack, server } = openOn({ ...unguided, everyday: true }, knot,

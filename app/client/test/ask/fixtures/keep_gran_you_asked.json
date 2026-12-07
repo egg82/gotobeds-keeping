@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 40,
+  "save_id": 110,
   "commands": 61,
   "day": 22,
   "month": 2,
@@ -96,6 +96,7 @@
      "page": null
     }
    ],
+   "night_short": null,
    "sealed_until": null,
    "declinable": false,
    "deferrable": false,
@@ -357,10 +358,16 @@
     "wants": [
      {
       "id": "sleep_tea",
-      "name": "Sleep tea"
+      "name": "Sleep tea",
+      "kind": "remedy"
+     },
+     {
+      "id": "valerian",
+      "name": "Valerian",
+      "kind": "ingredient"
      }
     ],
-    "takeable": false,
+    "takeable": true,
     "holdings": [
      {
       "id": "sleep_tea",
@@ -370,6 +377,21 @@
       "held_after": 0,
       "used_in": [],
       "label": "For anyone who can't sleep.",
+      "owed": []
+     },
+     {
+      "id": "valerian",
+      "name": "Valerian",
+      "kind": "ingredient",
+      "held_now": 1,
+      "held_after": 0,
+      "used_in": [
+       {
+        "id": "sleep_tea",
+        "name": "Sleep tea"
+       }
+      ],
+      "label": null,
       "owed": []
      }
     ]
@@ -458,6 +480,7 @@
     },
     "hours": 6,
     "years": 3,
+    "side": null,
     "workable": false,
     "sticks_mark": true
    }

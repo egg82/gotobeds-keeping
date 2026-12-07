@@ -14,6 +14,11 @@ from .unthreadings import hanging
 class RingKeeping:
     case: ring.Case
 
+    @property
+    def costs_more(self) -> frozenset[str]:
+        """The side's `outcome` ids: a ring tied with the side effect costs a year more."""
+        return frozenset() if self.case.side is None else frozenset(self.case.side.holds.values())
+
     def tie(self, charms: tuple[str, ...]) -> str:
         """The held ring's `outcome` id. The minigame's refusal codes pass through as the engine's; a ring that does
         not hold is refused `slack`, so it costs nothing."""

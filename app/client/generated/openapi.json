@@ -3091,6 +3091,16 @@
             ],
             "title": "Terms"
           },
+          "night_short": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/NightShortView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "sealed_until": {
             "anyOf": [
               {
@@ -3178,6 +3188,7 @@
           "picks",
           "guides_make",
           "terms",
+          "night_short",
           "sealed_until",
           "declinable",
           "deferrable",
@@ -5364,6 +5375,25 @@
         ],
         "title": "NextVisitView"
       },
+      "NightShortView": {
+        "properties": {
+          "need": {
+            "type": "integer",
+            "title": "Need"
+          },
+          "left": {
+            "type": "integer",
+            "title": "Left"
+          }
+        },
+        "type": "object",
+        "required": [
+          "need",
+          "left"
+        ],
+        "title": "NightShortView",
+        "description": "Tonight is the last open night before the visit's work falls due, and it has fewer hours left than a working\ntakes, with no stay-up to add them."
+      },
       "NightWorkView": {
         "properties": {
           "visit": {
@@ -5389,6 +5419,16 @@
             "type": "integer",
             "title": "Years"
           },
+          "side": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SidePriceView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "workable": {
             "type": "boolean",
             "title": "Workable"
@@ -5413,6 +5453,7 @@
           "due",
           "hours",
           "years",
+          "side",
           "workable",
           "sticks_mark"
         ],
@@ -5965,6 +6006,34 @@
         ],
         "title": "PlanScreen",
         "description": "A releasing's charms taken off, or a bottle's layers put in, in order. A bottle opens over the back room for a\ncalling back, or straight over the counter for an everyday bottle."
+      },
+      "PriceView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ingredient",
+              "remedy"
+            ],
+            "title": "Kind"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "title": "PriceView",
+        "description": "Something a trade or a sourcing takes in return."
       },
       "ReachView": {
         "properties": {
@@ -6828,6 +6897,42 @@
         ],
         "title": "ShelvesScreen"
       },
+      "SidePriceView": {
+        "properties": {
+          "years": {
+            "type": "integer",
+            "title": "Years"
+          },
+          "takes_last_years": {
+            "type": "boolean",
+            "title": "Takes Last Years"
+          },
+          "years_after_next": {
+            "type": "integer",
+            "title": "Years After Next"
+          },
+          "room_after_next": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Room After Next"
+          }
+        },
+        "type": "object",
+        "required": [
+          "years",
+          "takes_last_years",
+          "years_after_next",
+          "room_after_next"
+        ],
+        "title": "SidePriceView",
+        "description": "What a threading costs when its ring holds the side effect too: a year over the night work's `years`, and the\nfigures `CostsView` gives for the next working, as they stand at that price (docs/decisions/workings.md, \"A working\nmay win with a side effect\")."
+      },
       "SignView": {
         "properties": {
           "id": {
@@ -6979,7 +7084,7 @@
           },
           "wants": {
             "items": {
-              "$ref": "#/components/schemas/CounterRemedyView"
+              "$ref": "#/components/schemas/PriceView"
             },
             "type": "array",
             "title": "Wants"
@@ -7900,6 +8005,17 @@
               }
             ],
             "title": "Thread"
+          },
+          "side": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Side"
           }
         },
         "type": "object",
@@ -7913,7 +8029,8 @@
           "guide",
           "done",
           "everyday",
-          "thread"
+          "thread",
+          "side"
         ],
         "title": "ThreadingView",
         "description": "A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds\n`goal`. The `thread` command sends the charm ids in place order. It carries no answer: which verdicts hold are\nhere (so the page can grey a tie-off that would be refused), but what each would lead to stays on the server."

@@ -68,7 +68,7 @@ def test_the_price_shown_is_the_price_paid() -> None:
     night = replace(owed(w), workings=((0, "keeping"), (0, "calling_back")))
     [work] = call_work(night, w)
     after = apply(night, CallBack("v_pat", BAND), w)
-    assert years_spent(after) - years_spent(night) == work.years == 5
+    assert years_spent(after, w) - years_spent(night, w) == work.years == 5
 
 
 def test_a_calling_back_takes_the_night_pays_years_and_sticks_like_a_keeping() -> None:
@@ -77,7 +77,7 @@ def test_a_calling_back_takes_the_night_pays_years_and_sticks_like_a_keeping() -
     after = apply(night, CallBack("v_pat", BAND), w)
     assert after.hours_left == night.hours_left - NIGHT_WORK_HOURS
     assert after.workings == ((1, "calling_back"),)
-    assert keepings_paid(after) == 1 and years_spent(after) == 3
+    assert keepings_paid(after) == 1 and years_spent(after, w) == 3
     assert after.ledger == () and after.results[-1] == ("v_pat", "band_called")
 
 

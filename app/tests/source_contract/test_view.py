@@ -4,7 +4,7 @@ from dataclasses import replace
 
 from gotobeds_app.api.play_views import state_view
 from gotobeds_app.api.views.sourcing import SourcingView, sourcing_view
-from gotobeds_app.engine import Open, Source, apply
+from gotobeds_app.engine import Open, Source, apply, content_from_data
 
 from tests.source_contract import build as sb
 from tests.visits_contract import build as vb
@@ -68,3 +68,13 @@ def test_taking_an_owed_remedy_warns() -> None:
     tea = next(h for h in _by_id(sourcing_view(state, w))["cart"].holdings if h.id == "tea")
     assert (tea.held_now, tea.held_after) == (1, 0)
     assert [(o.villager.id, o.left_after) for o in tea.owed] == [("wilf", 0)]
+
+
+def test_an_ingredient_wanted_is_shown_as_one() -> None:
+    data = sb.content_data(sourcing=[sb.SOURCING[0], {**sb.SOURCING[1], "wants": ["tea", "root"]}])
+    w = replace(W, content=content_from_data(data))
+    state = replace(vb.place(w, 2, "afternoon"), stock=(("root", 1),))
+    cart = _by_id(sourcing_view(state, w))["cart"]
+    assert [(r.id, r.name, r.kind) for r in cart.wants] == [("tea", "Tea", "remedy"), ("root", "Root", "ingredient")]
+    assert cart.takeable and _held(cart)["root"] == (1, 0)
+    assert next(h for h in cart.holdings if h.id == "root").kind == "ingredient"

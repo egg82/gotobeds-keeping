@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 51,
+  "save_id": 121,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -224,6 +224,7 @@
    "picks": null,
    "guides_make": null,
    "terms": null,
+   "night_short": null,
    "sealed_until": null,
    "declinable": false,
    "deferrable": false,

@@ -148,7 +148,7 @@ def _wants(world: World, entry: Open) -> frozenset[str]:
 
 
 def _supply_day(state: State, world: World, day: int) -> SupplyDay:
-    walk = walk_day(state)
+    walk = walk_day(state, world)
     if walk is not None and day >= walk:
         return SupplyDay(day, (), (), walk=day == walk)
     owed = [(o, _wants(world, o)) for o in state.ledger if o.owes is not None and o.due >= day]
@@ -158,7 +158,7 @@ def _supply_day(state: State, world: World, day: int) -> SupplyDay:
 
 
 def schedule(state: State, world: World) -> Schedule:
-    today, walk = state.day, walk_day(state)
+    today, walk = state.day, walk_day(state, world)
     certain_to = today + (WEEK_DAYS if walk is not None else CERTAIN_DAYS + 1)
     certain = tuple(_supply_day(state, world, d) for d in range(today, certain_to))
     rumoured = tuple(RumourDay(d, tuple(r.id for r in world.content.rumours if r.day == d), expected_on(state, world, d))

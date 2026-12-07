@@ -132,11 +132,17 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   if (ready && visit === null && wait !== null) box.append(offerButton(doc, wait, 'obj choice quiet wait-offer'));
   if (!ready || visit === null) return box;
   if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
+  if (visit.night_short !== null) box.append(el(doc, 'p', 'shop-line sealed', nightShortText(visit.night_short)));
   const look = lookOffer(visit, openCase);
   if (look !== null) box.append(visit.serve_refused !== null ? stoodDownLook(doc, look, visit) : offerButton(doc, look, 'obj choice primary'));
   box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   if (visit.terms != null) box.append(termsCard(doc, visit.terms));
   return box;
+}
+
+/** What a visit at the counter says when tonight is too short for its night work, with the hours the server sent. */
+export function nightShortText(short: { need: number; left: number }): string {
+  return `This needs ${short.need} hours. Tonight has ${short.left} before it's due.`;
 }
 
 export function pair(doc: Document, key: string, ...value: Node[]): HTMLElement {

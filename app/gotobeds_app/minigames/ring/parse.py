@@ -11,17 +11,20 @@
  "goal":     subject id,
  "holds":    {"fast" | "asked": outcome id},        # at least one
  "guide":    {...},                                 # optional: the guided First (`guide.py`)
- "thread":   "#rrggbb"}                             # optional: the colour a daylight knot's thread is drawn in
+ "thread":   "#rrggbb",                             # optional: the colour a daylight knot's thread is drawn in
+ "side":     {"subject": subject id,                # optional: a side effect, another subject the ring may hold too
+              "holds": {"fast" | "asked": outcome id}}}   # the same keys as `holds`, every outcome id new
 ```
 Ids are non-empty strings, unique within their list; a case offers at least as many charms as places and at most
-`MAX_CHARMS`."""
+`MAX_CHARMS`. A side's subject is not the goal (`side.subject`, `bad_value`), its holds have `holds`' keys
+(`side.holds`, `bad_value`) and none of its outcome ids is one of `holds`' (`side.holds`, `same_outcome`)."""
 import re
 from collections.abc import Mapping
 from typing import Any
 
 from .fields import CaseFormatError, choice, count, mapping, obj, rows, text, unique
 from .guide import guide_from_data
-from .model import HOLDING, KINDS, SUBJECT_KINDS, Case, Charm, Kind, Subject
+from .model import HOLDING, KINDS, SUBJECT_KINDS, Case, Charm, Kind, Side, Subject
 
 MAX_PLACES = 7
 MAX_CHARMS = 8
@@ -79,13 +82,30 @@ def subjects_from(data: Any) -> tuple[Subject, ...]:
     return tuple(out)
 
 
-def _holds(data: Any) -> dict[str, str]:
-    given = mapping(data, "holds")
+def _holds(data: Any, where: str = "holds") -> dict[str, str]:
+    given = mapping(data, where)
     if not given:
-        raise CaseFormatError("holds", "too_few")
+        raise CaseFormatError(where, "too_few")
     for verdict in given:
-        choice(verdict, f"holds.{verdict}", HOLDING)
-    return {v: text(given[v], f"holds.{v}") for v in given}
+        choice(verdict, f"{where}.{verdict}", HOLDING)
+    return {v: text(given[v], f"{where}.{v}") for v in given}
+
+
+def _side(top: Mapping[str, Any], sids: list[str], goal: str, holds: dict[str, str]) -> Side | None:
+    if "side" not in top:
+        return None
+    r = obj(top["side"], "side", ("subject", "holds"))
+    subject = text(r["subject"], "side.subject")
+    if subject not in sids:
+        raise CaseFormatError("side.subject", "unknown_id")
+    if subject == goal:
+        raise CaseFormatError("side.subject", "bad_value")
+    side = _holds(r["holds"], "side.holds")
+    if set(side) != set(holds):
+        raise CaseFormatError("side.holds", "bad_value")
+    if set(side.values()) & set(holds.values()):
+        raise CaseFormatError("side.holds", "same_outcome")
+    return Side(subject, side)
 
 
 def _thread(top: Mapping[str, Any]) -> str | None:
@@ -99,7 +119,7 @@ def _thread(top: Mapping[str, Any]) -> str | None:
 
 def case_from_data(data: Any) -> Case:
     """The `Case` that `data` describes, or `CaseFormatError`."""
-    top = obj(data, "", TOP, ("guide", "thread"))
+    top = obj(data, "", TOP, ("guide", "thread", "side"))
     places = count(top["places"], "places", 2, MAX_PLACES)
     subjects = subjects_from(top["subjects"])
     sids = [s.id for s in subjects]
@@ -108,4 +128,6 @@ def case_from_data(data: Any) -> Case:
     if goal not in sids:
         raise CaseFormatError("goal", "unknown_id")
     guide = guide_from_data(top["guide"], [c.id for c in charms], sids) if "guide" in top else None
-    return Case(text(top["id"], "id"), places, charms, subjects, goal, _holds(top["holds"]), guide, _thread(top))
+    holds = _holds(top["holds"])
+    return Case(text(top["id"], "id"), places, charms, subjects, goal, holds, guide, _thread(top),
+                side=_side(top, sids, goal, holds))

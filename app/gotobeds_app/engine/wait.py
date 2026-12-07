@@ -72,7 +72,7 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     arrival = calendar.next_start(state.day, target)
     if arrival is None:
         raise Refused("no_such_day")
-    walk = walk_day(state)
+    walk = walk_day(state, world)
     if walk is not None and arrival >= walk:
         raise Refused("past_the_walk")
     stop = stop_day(state, world)

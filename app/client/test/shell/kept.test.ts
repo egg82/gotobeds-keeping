@@ -47,7 +47,7 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
 // The threading keeps its cord until the commit, takes back a cord that fits, and starts empty from one that does not.
 {
   const table = kitJson as ThreadingView;
-  const job: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', title: 'Kit', who: 'Wat', due: 'Friday', price: [] };
+  const job: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', title: 'Kit', who: 'Wat', due: 'Friday', price: [], sidePrice: null };
   const charm = table.charms[0]!.id;
   const fits = [charm, ...Array.from({ length: table.places - 1 }, () => null)];
   const open = (ring: (string | null)[], picked: string | null = null, walked = false, guide = table.guide.slice(0, 0)) => {

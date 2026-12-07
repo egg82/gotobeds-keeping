@@ -11,4 +11,4 @@ from .costs import years_band
 def reading(state: State, world: World) -> str:
     """The band a `when` on `years` reads: the years' band, or `"none"` once a line keyed on it was shown today."""
     today = said_on(state, state.day)
-    return "none" if any(x in world.content.years_lines for x in today) else years_band(state)
+    return "none" if any(x in world.content.years_lines for x in today) else years_band(state, world)
