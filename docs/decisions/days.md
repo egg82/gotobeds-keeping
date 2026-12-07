@@ -284,7 +284,8 @@ moves it to the next closing that day, and it is dropped if there is none. Two w
 heavy beat waits one closing. A warm line fills an `aftermath`, never replaces it. The debt is read from the save's
 results against `State.warm` (what was settled, the days it may be paid on, whether the last closing was warm), written
 only by `engine/counter/warm.py` and added at stored format 3. A vignette may also be said once (`once` in the same file: the first closing from its `from_day`, in its `slot`
-if it names one, written to `State.said`; `calm` keeps it from following a heavy beat straight on), and
+if it names one, written to `State.said`; `calm` keeps it from following a heavy beat straight on; a `when` on a beat keeps it
+until that beat stands so: Lettice's supper at the Bells closes the afternoon of day 31 once her passing gossip was shown, a line and no mechanic), and
 a bag vignette with a `from_day` is out of the pool until that day, the days that hold one back drawing from streams of
 their own so the bag still comes round whole. Priority at a closing: aftermath, warm, a years closing (`docs/decisions/workings.md`, "The street sees the years spent"), once, bag.
 
