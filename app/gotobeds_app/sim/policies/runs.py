@@ -1,6 +1,6 @@
 """Plays each policy's runs and tallies the endings they reach (`story/reach.py`)."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import World
@@ -10,6 +10,7 @@ from ..branches.steer import once_per_state, steered, stocking
 from ..players import PLAYERS, Player
 from ..branches.pool import Forked
 from ..run import Failure, Run, play
+from ..story.close import Closed, close_of, missed_card
 from ..story.reach import Reach
 from .aims import policy_aims
 from .load import Policy, load_policies, variants
@@ -22,6 +23,8 @@ class Measured:
     """The ending row this variant of the policy aims at, or None."""
     reach: Reach
     failures: tuple[Failure, ...]
+    closes: tuple[Closed, ...] = field(default=())
+    """How each run's ending closed, played on from its last state to the end card (`story/close.py`)."""
 
 
 def policy_player(world: World, policy: Policy, aim: str | None, seed: int) -> Player:
@@ -54,10 +57,16 @@ def measure(library: Library, seeds: int, only: frozenset[str] | None = None, jo
     processes (`branches/pool.py`); `only` limits it to those policies."""
     world, policies = library.world(), load_policies()
     kept = [(i, aim) for i, p in enumerate(policies) if only is None or p.name in only for aim in variants(world, p)]
-    found = {key: (Reach(), list[Failure]()) for key in kept}
+    found = {key: (Reach(), list[Failure](), list[Closed]()) for key in kept}
     with Forked(library, jobs) as pool:
         plays = [(i, aim, seed) for i, aim in kept for seed in range(1, seeds + 1)]
         for (i, aim, _), run in zip(plays, pool.each(_played, plays), strict=True):
             found[i, aim][0].add(run)
             found[i, aim][1].extend(run.failures)
-    return [Measured(policies[i], aim, reach, tuple(failures)) for (i, aim), (reach, failures) in found.items()]
+            closed = close_of(run.state, world)
+            if closed is not None:
+                found[i, aim][2].append(closed)
+                bad = missed_card(closed)
+                found[i, aim][1].extend([Failure(run.seed, run.player, bad, run.log)] if bad is not None else [])
+    return [Measured(policies[i], aim, reach, tuple(failures), tuple(closes))
+            for (i, aim), (reach, failures, closes) in found.items()]

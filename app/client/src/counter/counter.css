@@ -146,6 +146,12 @@
 .open-shop { cursor: pointer; min-height: 44px; }
 .open-shop:disabled { opacity: .6; cursor: default; }
 
+/* The ending's card, laid on the room once play is over (room/endcard.ts). */
+.end-card { position: absolute; left: 50%; top: 42%; translate: -50% -50%; z-index: 4; margin: 0; padding: 1em 1.4em;
+  width: min(30em, 86%); text-align: center; color: var(--g1); }
+.end-card .end-title { margin: 0 0 .4em; font-size: 1.5em; font-weight: 400; letter-spacing: .04em; }
+.end-card .end-line { margin: 0; font-size: 1.1em; line-height: 1.4; text-wrap: pretty; }
+
 /* The calendar sheet, laid over the counter. */
 .sheet-layer { place-content: center; background: rgba(9, 13, 11, .6); }
 .sheet { color: var(--g1); padding: 1em; width: min(92vw, 56em); display: grid; gap: 1em; }

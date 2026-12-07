@@ -76,3 +76,13 @@ for (const r of [herAsking, yours]) {
   assert.equal(card.text, 'The drink−5 memoriesPaid at the ending');
   assert.equal(promiseCard(asDoc(new FakeDocument()), visit), null, 'Bryony\'s picks promise no drink');
 }
+
+// Abner's offer to carry a jar out: one pick that concludes the visit, on an ask that is no offer, so letting him go
+// stays beside it, quiet; it is the other answer.
+{
+  const offer = { ...visit, beat: 'abner_offer', declinable: false, serve_hours: 0,
+    who: [{ id: 'abner', name: 'Abner Thew', portrait: 'abner' }],
+    picks: [{ pick: 'abner_carried', name: 'Give Abner a jar of linctus for her', daylight: null, blanks: null }] };
+  assert.deepEqual(choiceSpecs(offer).map((s) => [s.label, s.command.kind, s.quiet]), [
+    ['Give Abner a jar of linctus for her', 'choose', undefined], ['Let Abner go', 'next', true]]);
+}

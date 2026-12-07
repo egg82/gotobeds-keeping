@@ -129,6 +129,10 @@ def _news(data: Any, where: str) -> tuple[News, ...]:
     return tuple(out)
 
 
+news_candidates = _news
+"""A list of candidates of which the first whose `when` holds is said, the last with none (an ending's end card too)."""
+
+
 def speaker_news(data: Any, where: str) -> tuple[News, ...]:
     """A villager's news candidates, in order: each carries a `when`, since a visit's own list supplies the one with none, and a `tag`."""
     out: list[News] = []

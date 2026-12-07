@@ -4,7 +4,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine.marsh.assessor import calls, own_day, own_scene
-from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
+from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, over, walk_day, when_of
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
@@ -63,7 +63,8 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
     and the days it played are those the content has."""
     run = play(library(), seed, player, per_pr_day(library()), checked=False)
     assert run.failures == () and check_replay(seed, run.log, library().world(), run.state) == []
-    assert run.state.day >= per_pr_day(library())
+    ended = run.state.ending is not None and over(run.state, library().world())  # an ending's end card stops play
+    assert run.state.day >= per_pr_day(library()) or ended
     walked = walk_day(run.state)  # the days after the dawn the shopkeeper walks into the marsh are never played
     days = [d for d in library().content.days.played if d.day <= run.state.day and (walked is None or d.day < walked)]
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}

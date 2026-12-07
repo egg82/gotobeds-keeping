@@ -1027,6 +1027,15 @@ export interface components {
             seconds: number;
         };
         /**
+         * EndCardView
+         * @description The ending's card, once its last scene has gone: play has stopped, and every command is refused `game_over`.
+         */
+        EndCardView: {
+            /** Title */
+            title: string;
+            line: components["schemas"]["LineView"];
+        };
+        /**
          * EndLandsView
          * @description Where `end_slot` would land, for the End control's label; the engine's own preview, so it is what the command does.
          */
@@ -1489,6 +1498,8 @@ export interface components {
             figures: number[];
             /** Light */
             light?: ("dawn" | "four_am" | "dusk" | "lamp") | null;
+            /** Hand */
+            hand?: "ebba" | null;
         };
         /** ListLineView */
         ListLineView: {
@@ -2264,6 +2275,7 @@ export interface components {
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
             introductions: components["schemas"]["IntroductionsView"];
+            end_card: components["schemas"]["EndCardView"] | null;
         };
         /**
          * StayUpView

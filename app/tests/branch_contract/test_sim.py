@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When
+from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When, close_scenes
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
 from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, condition_kind, unsteered
@@ -50,7 +50,9 @@ def test_every_shipped_when_is_on_a_placed_beat():
     endings = library().content.endings
     at_the_walk: set[str] = set() if endings is None else {s for e in endings.endings for s in e.scenes}
     assert at_the_walk, "the walk's scenes come at its dawn, placed by the ending, not a played day"
-    assert GATED and set(GATED) == ({beat for beat, _ in _named()} | _on_ending() | _on_save()) - at_the_walk
+    closing = close_scenes(library().content)
+    assert closing, "the close comes before each ending's closing, placed by the endings, not a played day"
+    assert GATED and set(GATED) == ({beat for beat, _ in _named()} | _on_ending() | _on_save()) - at_the_walk - closing
 
 
 def test_the_beats_on_an_ending_are_left_to_the_nightly():

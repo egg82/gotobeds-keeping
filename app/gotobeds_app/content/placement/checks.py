@@ -1,5 +1,5 @@
-"""Every beat is placed once, by a day, a return, a riding, the book, the Assessor, Ebba's figure, an ending or the
-ordinary customers' pool (the reasons: `content/__init__.py`), a played day's skip line goes with `ends_arc`, and no
+"""Every beat is placed once, by a day, a return, a riding, the book, the Assessor, Ebba's figure, an ending (its scenes, card or
+close) or the ordinary customers' pool (the reasons: `content/__init__.py`), a played day's skip line goes with `ends_arc`, and no
 daylight knot falls on a day a keeping is being taught (`_knots_apart`)."""
 
 from collections import Counter
@@ -27,6 +27,9 @@ def check_placement(content: Content) -> Iterator[Problem]:
         placed += [(f"endings.endings[{i}].scenes[{j}]", s) for i, e in enumerate(content.endings.endings)
                    for j, s in enumerate(e.scenes)]
         placed += [(f"endings.endings[{i}].card", e.card) for i, e in enumerate(content.endings.endings) if e.card]
+        close = content.endings.close
+        for part, groups in (("finale", close.finale), ("pool", close.pool)) if close is not None else ():
+            placed += [(f"endings.close.{part}[{i}].scenes[{j}]", s) for i, g in enumerate(groups) for j, s in enumerate(g.scenes)]
     beats = [(f"visits[{i}]", v.id) for i, v in enumerate(content.visits)]
     beats += [(f"scenes[{i}]", s.id) for i, s in enumerate(content.scenes)]
     known = {b for _, b in beats}

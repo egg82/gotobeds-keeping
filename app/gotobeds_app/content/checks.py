@@ -125,6 +125,8 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
     speakers += [(f"exits.{k}", xs, set[str]()) for k, xs in (content.exits or {}).items()]
     speakers += [(f"villagers[{i}].arrival", v.arrival, {v.id}) for i, v in enumerate(content.villagers)]
+    endings = content.endings.endings if content.endings is not None else ()
+    speakers += [(f"endings.endings[{i}].end_card", tuple(c.line for c in e.end_card), set[str]()) for i, e in enumerate(endings)]
     speakers += [(where, (x,), set[str]()) for where, x in fragments(content)]
     for where, ids, cast in speakers:
         for x in ids:

@@ -16,6 +16,7 @@ import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window/window';
 import { waterText } from './room/chalk';
+import { endCardEl } from './room/endcard';
 import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
 import { decision, iconButton, region, type ActionId, type Fill } from '../actions/vocabulary';
 import { END_DONE, mark, quietNow, stepAt, viaIntro, WALL, type Tap } from '../intro/intro';
@@ -217,7 +218,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     via(['props', 'window_frame'], 'open_window', shown(() => actions.openWindow())),
     el(doc, 'span', 'spacer'),
     counter?.slotDone === true && !guided ? endDone(doc, counter, (b) => actions.endSlot(b), actions.introduce)
-      : endButton(doc, counter, guided ? null : (b) => actions.endSlot(b), actions.introduce),
+      : endButton(doc, counter, guided || counter?.endCard != null ? null : (b) => actions.endSlot(b), actions.introduce),
     shelfButton(doc, 'icons', 'lantern', 'menu', () => actions.toTitle()),
     via(['props', 'door'], 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );
@@ -235,5 +236,6 @@ export function drawCounter(doc: Document, counter: Counter | null, reading: Rea
   room.dataset['slot'] = counter?.slot.id ?? '';
   room.append(parts.scene, topBand(doc, lit, parts, actions), surface(doc, lit, parts, actions, guide),
     shelf(doc, lit, actions, guide !== null));
+  if (counter?.endCard != null) room.append(endCardEl(doc, counter.endCard));
   return room;
 }

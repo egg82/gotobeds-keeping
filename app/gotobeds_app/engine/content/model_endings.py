@@ -20,7 +20,11 @@ ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one 
           "fates": [fate, ...] (Everyone else is all right only, and required there: one per patron whose fate it
           needs met), "reach"?: int 0..100 or null (the percent of the simulator's seeded runs that should reach it, a tuning
           readout: `sim/story/reach.py`; null for no target), "exempt"?: true (nobody aims for it, it is the price of
-          what the player did: the route floor owes it no second route and it carries no `reach`), "source"}
+          what the player did: the route floor owes it no second route and it carries no `reach`), "name"?: str,
+          "closing"?: [scene id, ...] (its last image in each version), "end_card"?: [{"line": line id, "when"?: when},
+          ...] (the first that holds; the last has no `when`), "source"}
+close:   {"finale": [group, ...], "most": int 1..MOST_EPILOGUE, "pool": [group, ...]}, on `endings` as "close"?
+group:   {"scenes": [scene id, ...] (at least 1; the first whose `when` holds plays), "skip"?: [ending id, ...]}
 fate:    {"patron": villager id, "not_by"?: [grimoire entry id, ...] (entries that write this patron's name on Ebba's
           list without meeting this fate; any other of their list entries written meets it, `endings/fixed.py`)}
 figure:  {"who": one of FIGURES, "day": int >= 1 (the first day it stands there) or null (from the day the ending is
@@ -39,6 +43,7 @@ twice, and that a figure's day falls on or after the ending day and within the w
 
 from dataclasses import dataclass
 
+from .model import News
 from .model_when import When
 
 ENDING_KINDS = ("patron", "mix", "shop", "spread_thin", "everyone_else", "marsh")
@@ -46,13 +51,17 @@ ENDING_KINDS = ("patron", "mix", "shop", "spread_thin", "everyone_else", "marsh"
 `"spread_thin"`: no way finished; `"everyone_else"`: every patron's fate met with remedies and releases alone;
 `"marsh"`: the shopkeeper walked into the marsh, the years spent (`standing/costs.py`, `walk_day`)."""
 PATRONS_OF_KIND = {"patron": 1, "mix": 2, "shop": 0, "spread_thin": 0, "everyone_else": 0, "marsh": 0}
-FICTIONS = ("three_parishes",)
+FICTIONS = ("three_parishes", "ebba_home", "ebba_stranger", "ebba_away", "you_stayed")
 FIGURES = ("ebba", "shopkeeper")
 """`"ebba"`: her figure, which the workings bring nearer until a figure of hers moves it; `"shopkeeper"`: the player's,
 drawn in the window as the same still shape (docs/decisions/marsh.md, "Ebba comes up the causeway with the forbidden
 work")."""
 """`"three_parishes"`: the back room serves three parishes, so the Assessor stops reading the door and comes to the back
-door himself (story bible, Story tab, "The law")."""
+door himself (story bible, Story tab, "The law"). Who is in the last scene: `"ebba_home"`, Ebba back and knowing you;
+`"ebba_stranger"`, back and a stranger to you; `"ebba_away"`, not back; `"you_stayed"`, the shopkeeper still at the
+counter, every ending but the marsh."""
+MOST_EPILOGUE = 5
+"""The most epilogue lines an ending's close may play (`Close.most` is held to it)."""
 
 
 @dataclass(frozen=True)
@@ -101,6 +110,30 @@ class EndingType:
     """Everyone else is all right's per-patron fates, each of which must be met; empty for every other kind."""
     exempt: bool = False
     """Nobody aims for it: the route floor owes it no second route, and it carries no `reach`."""
+    name: str | None = None
+    """What its end card calls it (display text)."""
+    closing: tuple[str, ...] = ()
+    """Its closing scenes, its last image in each version: the close comes before the first of them in its slot, and the
+    end card after that slot (`engine/endings/close.py`)."""
+    end_card: tuple[News, ...] = ()
+    """The end card's line: the first candidate whose `when` holds, the last with none."""
+
+
+@dataclass(frozen=True)
+class CloseGroup:
+    """Scenes of which the first whose `when` holds comes, and the rest do not."""
+    scenes: tuple[str, ...]
+    skip: tuple[str, ...] = ()
+    """Endings it never plays in, since their own scenes already say it."""
+
+
+@dataclass(frozen=True)
+class Close:
+    """What every ending plays before its closing (docs/decisions/endings.md, "The ending acknowledges what the player
+    did, then ends"): each finale group, then the first `most` pool groups, in data order, that play."""
+    finale: tuple[CloseGroup, ...]
+    most: int
+    pool: tuple[CloseGroup, ...]
 
 
 @dataclass(frozen=True)
@@ -110,6 +143,8 @@ class Endings:
     source: str
     light_reach: int | None = None
     """The percent of seeded runs that should reach the light version of any ending; None for no target."""
+    close: Close | None = None
+    """What every ending plays before its closing; None: nothing."""
 
     def of_kind(self, kind: str, patrons: frozenset[str] = frozenset()) -> EndingType | None:
         """The ending of `kind` for exactly `patrons`, or None."""

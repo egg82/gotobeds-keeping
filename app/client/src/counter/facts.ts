@@ -89,6 +89,9 @@ export interface Counter {
   endLands: string | null;
   /** The vignette a done front-room slot closes on; null when the slot is not done, or at night. */
   closing: LineView | null;
+  /** The ending's card once play is over (the API's `end_card`): its name and a line in the past tense. Every command is
+   * refused then, so End is inert and Menu is the way out. Null before. */
+  endCard: StateView['end_card'];
   /** The front room's arranging shelves, as each is found. */
   shelves: ShelfView[];
   /** The water mark chalked on the church door, seen through the window; null when the calendar has no water. */
@@ -158,6 +161,7 @@ export function counterFrom(state: StateView): Counter {
     slotDone: state.slot_done,
     endLands: endLandsText(state),
     closing: state.closing,
+    endCard: state.end_card,
     shelves: state.shelves,
     chalk: state.chalk,
     figures: state.figures,

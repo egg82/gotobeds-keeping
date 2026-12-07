@@ -12,6 +12,7 @@ from .story.measured import MIN_N, SAMPLE_LIMIT
 from .policies import Measured
 from .readout import REPEAT_TARGET, RUN_HOURS
 from .run import Failure, Run
+from .story.close import tally
 from .story.pace import counted
 from .violation import CHECKED_NIGHTLY, NOT_CHECKED
 
@@ -102,8 +103,12 @@ def print_introduced(failures: tuple[Failure, ...]) -> None:
 
 
 def print_reach(measured: Measured, world: World) -> None:
-    """One policy's reach per ending, against the target of the one it aims at; a readout, never a failure."""
+    """One policy's reach per ending, against the target of the one it aims at; a readout, never a failure. Then how
+    each ending it reached closed: runs per count of epilogue lines, and runs that reached the end card."""
     reach, policy = measured.reach, measured.policy
+    for ending, (runs, counts, cards) in sorted(tally(measured.closes).items()):
+        logs.info(LOG, "sim.close", policy=policy.name, aim=measured.aim or "-", ending=ending, runs=runs, cards=cards,
+                  **{f"epilogue_{n}": k for n, k in sorted(counts.items())})
     for ending, target, share in reach.rows(world, measured.aim, policy.light):
         logs.info(LOG, "sim.reach", policy=policy.name, aim=measured.aim or "-", ending=ending,
                   target="-" if target is None else target, measured=share, runs=reach.runs)

@@ -58,6 +58,9 @@ class LineView(BaseModel):
     """The posts a still figure stands at in the picture, one entry per figure; 0 is the back step."""
     light: LightName | None = None
     """The light the picture is drawn in; None for the slot's own hour."""
+    hand: Literal["ebba"] | None = None
+    """Whose hand the line is written in: `"ebba"`, her notes' slanted face and violet ink, drawn with no portrait; None
+    for the speaker's own way."""
 
 
 def speaker_view(content: engine.Content, speaker: str) -> SpeakerView:
@@ -77,7 +80,7 @@ def line_view(content: engine.Content, line_id: str, state: engine.State, fills:
              for s in line.spans]
     return LineView(id=line.id, speaker=speaker_view(content, line.speaker), mood=line.mood, spans=spans,
                     backdrop=_BACKDROPS.get(line.backdrop or ""), figures=list(line.figures),
-                    light=_LIGHTS.get(line.light or ""))
+                    light=_LIGHTS.get(line.light or ""), hand="ebba" if line.hand == "ebba" else None)
 
 
 def passing_lines(content: engine.Content, lines: tuple[str, ...], state: engine.State) -> list[LineView]:

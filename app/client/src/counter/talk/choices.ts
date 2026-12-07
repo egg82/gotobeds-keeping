@@ -47,7 +47,9 @@ export function choiceSpecs(visit: CounterView): Spec[] {
     const picks = (visit.picks ?? []).filter((p) => p.daylight === null)
       .map((p) => spec('pick', { name: p.name }, 'choose', { visit: visit.beat, pick: p.pick }));
     const quiet = (visit.picks ?? []).some((p) => p.daylight !== null) ? { quiet: true as const } : {};
-    return [...(picks.length > 0 ? picks : [{ ...letGo, ...quiet }]), ...decline];
+    // One pick on an ask that is no offer (Abner's, to carry a jar out): letting the visitor go is the other answer.
+    const lone = picks.length === 1 && !visit.declinable ? [{ ...letGo, quiet: true as const }] : [];
+    return [...(picks.length > 0 ? [...picks, ...lone] : [{ ...letGo, ...quiet }]), ...decline];
   }
   if (visit.kind === 'diagnosis') {
     const later = visit.deferrable ? [{ ...spec('keep_for_later', {}, 'next'), quiet: true as const }]

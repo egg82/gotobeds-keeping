@@ -67,6 +67,8 @@ class Line:
     backdrop shows (`SHOWN_POSTS`)."""
     light: str | None = None
     """The light the picture is drawn in, one of `LIGHTS`; None draws it in the slot's own hour."""
+    hand: str | None = None
+    """Whose hand the page writes the line in, one of `HANDS` (Ebba's, with no portrait); None: as its speaker's."""
 
     @property
     def text(self) -> str:
