@@ -1,18 +1,8 @@
 /* The visitor at the counter: the talk slip, the ledger notes, the choices and the card beside them. Palette and the
    art-pixel unit (--px) are counter.css's; this file only adds to it. */
-.band-top {
-  grid-template-rows: auto auto minmax(0, 1fr);
-  grid-template-areas: "win portrait talk" "plaque portrait notes" ". portrait notes";
-}
-[data-layout="tall"] .band-top {
-  grid-template-rows: auto auto auto;
-  grid-template-areas: "portrait plaque win" "talk talk talk" "notes notes notes";
-}
-/* The slip, choices and notes are never squeezed to fit the band: the band grows to hold them (counter.css's first row). */
-[data-layout="tall"] .talk { min-height: auto; }
 
 /* Talk slip: one line at a time; the box keeps its height so going on never moves what is below. */
-.slip { display: flex; flex-direction: column; padding: .4em .7em .25em; min-height: 7.5em; }
+.slip { display: flex; flex-direction: column; padding: .4em .7em .25em; min-height: 6.5em; }
 [data-layout="tall"] .slip { min-height: 8em; }
 /* No one at the counter: the shop's line on the wall, like the day's label, and no paper slip. */
 .slip.empty { border: 0; border-image: none; border-left: calc(var(--iu) * 2px) solid var(--g5); box-shadow: none; min-height: 0;
@@ -54,20 +44,18 @@
 .note .due { font-size: .85em; color: var(--g3); }
 /* A price asked from the wall: its choices, then the counter's card directly under them, stacked under the note's lines. */
 .note .terms-ask { grid-column: 1 / -1; display: grid; gap: calc(var(--iu) * 2px); margin-top: .3em; }
-/* On a phone a price grows the band to fit its card; past what the screen holds the room scrolls, and a fade at its
+/* On a phone a price grows the ledger to fit its card; past what the screen holds the room scrolls, and a fade at its
    foot (`data-more` on the layer, `more.ts`) shows there is more under it. The controls stay clear and live. */
-[data-layout="tall"] .talk { min-height: auto; }
-[data-layout="tall"] .counter:has(.terms-card) { grid-area: 1 / 1; height: max-content;
-  grid-template-rows: minmax(min-content, 1fr) max(14em, 42dvh) calc(var(--u) * 23px); }
+[data-layout="tall"] .counter:has(.terms-card) { grid-area: 1 / 1; height: max-content; }
 .counter-layer[data-layout="tall"]:has(.terms-card)::after { content: ""; grid-area: 1 / 1; align-self: end; position: sticky; bottom: 0; z-index: 5;
   height: 3.5em; pointer-events: none; opacity: 0; background: linear-gradient(transparent, var(--g0)); }
 .counter-layer[data-layout="tall"][data-more]:has(.terms-card)::after { opacity: 1; }
 .note .terms-asks { display: grid; gap: calc(var(--iu) * 2px); }
 .note .terms-asks .obj { min-height: 0; justify-content: flex-start; text-align: left; font-size: .9em; }
 
-/* The choices under the slip, two to a row on a wide screen; the card they act on sits on the counter top. */
+/* The choices under the slip, one to a row down the ledger; the card they act on sits on the counter top. */
 .talk .say { display: grid; }
-.choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--iu) * 2px); }
+.choices { display: grid; grid-template-columns: minmax(0, 1fr); gap: calc(var(--iu) * 2px); }
 .choices { flex: none; }
 .choices:empty { display: none; }
 .choices .obj { width: 100%; height: 100%; min-height: 2.6em; justify-content: flex-start; text-align: left; font-size: 1.05em; }
@@ -84,6 +72,16 @@
 .diagnosis-slot { cursor: pointer; color: var(--g1); }
 .diagnosis-slot:focus-visible { outline: calc(var(--u) * 2px) solid var(--amb); outline-offset: 2px; }
 .trade-card .pair { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: .4em; align-items: center; }
+/* A price's row: its choice's words over what it brings. */
+.terms-card .term { grid-template-columns: minmax(0, 1fr); gap: .1em; }
+.terms-card .term > .k { color: var(--g1); font-size: 1em; }
+.terms-card .term > .v { padding-left: .7em; }
+/* The card a choice is read from sits on the counter top's right, by the ledger's edge, on a wide screen, and under its
+   choices on a phone; the same price drawn in the other place is hidden. */
+[data-layout="wide"] .choices > .terms-card, [data-layout="tall"] .surface > .terms-card { display: none; }
+[data-layout="wide"] .surface:has(> .trade-card) { --card: 17em; --by: calc(var(--u) * 2px); flex-wrap: wrap; align-content: center;
+  padding-right: calc(var(--by) + var(--card) + var(--gap)); }
+[data-layout="wide"] .surface > .trade-card { position: absolute; right: var(--by); top: 50%; translate: 0 -50%; width: var(--card); box-sizing: border-box; }
 .trade-card .v { display: flex; flex-wrap: wrap; gap: .2em .8em; }
 .case-slot .k, .terms-card .k { color: var(--g4); font-size: .85em; }
 .case-slot .item, .terms-card .item { display: inline-flex; align-items: center; gap: .3em; }
@@ -94,9 +92,8 @@
 /* A cost is one kind of figure with one look wherever it is drawn (#350): a card, a mortar recipe, a want's note. */
 .trade-card .cost, .recipe .cost, .note .cost { font-weight: 400; color: #7a4d0b; }
 
-[data-layout="tall"] .choices { grid-template-columns: minmax(0, 1fr); }
 [data-layout="tall"] .choices .obj { font-size: 1em; }
-[data-layout="tall"] .choices:has(.quiet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.choices:has(.quiet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 [data-layout="tall"] .choices .obj.quiet { font-size: .9em; }
 /* A line in Ebba's hand (the API's `hand`): her notes' slanted violet face (book.css, grimoire.css), with no portrait. */
 .slip .line.ebba { font-family: "Atkinson Hyperlegible", system-ui, sans-serif; font-style: italic; font-synthesis: style; color: var(--ebba); }

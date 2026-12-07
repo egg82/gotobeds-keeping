@@ -50,15 +50,14 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
             raise Fault(w, "conflicting_fields")
         if ("goes" in r or "promises" in r) and not concludes:
             raise Fault(w, "unknown_field")
-        goes = flag(r["goes"], at(w, "goes")) if "goes" in r else False
         promises = choice(r["promises"], at(w, "promises"), SCENE_STEPS) if "promises" in r else None
         out[text(key, w)] = Reply(meets, text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, asker=asker, lets_go=lets_go,
                                   calls=calls, forgets=forgets, lapses=lapses, daylight=daylight, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
-                                  terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes, goes=goes,
-                                  promises=promises)
+                                  terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes,
+                                  goes=flag(r["goes"], at(w, "goes")) if "goes" in r else False, promises=promises)
     return out
 
 
@@ -254,14 +253,15 @@ def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:
 
 def _played(data: Any, where: str, earlier: tuple[PlayedDay, ...]) -> PlayedDay:
     o = obj(data, where, (*(s.value for s in ORDER), "source"),
-            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask", "quiet"))
+            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask", "quiet", "break_day"))
     day = _day(o, where, earlier)
     beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
     ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
     skip_line = text(o["skip_line"], at(where, "skip_line")) if "skip_line" in o else None
     return PlayedDay(day, beats, ends_arc, source(o, where), skip_line, _customers(o.get("customers"), at(where, "customers")),
                      choice(o["customers_ask"], at(where, "customers_ask"), ASKS) if "customers_ask" in o else None,
-                     flag(o["quiet"], at(where, "quiet")) if "quiet" in o else False)
+                     flag(o["quiet"], at(where, "quiet")) if "quiet" in o else False,
+                     flag(o["break_day"], at(where, "break_day")) if "break_day" in o else False)
 
 
 ASKS = ("wrong",)

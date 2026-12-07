@@ -127,6 +127,16 @@
   {"visit": "amos_ankles_swollen_harvest", "seasons": ["harvest"], "source": "draft"},
   {"visit": "wilf_hands_chilblains", "seasons": ["thaw"], "source": "draft"},
   {"visit": "wilf_hands_festered_thumb", "seasons": ["thaw"], "source": "draft"},
-  {"visit": "wilf_cough_feverish", "seasons": ["thaw"], "source": "draft"}
+  {"visit": "wilf_cough_feverish", "seasons": ["thaw"], "source": "draft"},
+  {"visit": "wilf_hands_bite_green", "seasons": ["green"], "source": "draft"},
+  {"visit": "wilf_sleep_nights_green", "seasons": ["green"], "source": "draft"},
+  {"visit": "wilf_tooth_cracked_green", "seasons": ["green"], "source": "draft"},
+  {"visit": "ivy_stomach_kept_green", "seasons": ["green"], "source": "draft"},
+  {"visit": "ivy_cough_dust_green", "seasons": ["green"], "source": "draft"},
+  {"visit": "amos_ache_scythe_green", "seasons": ["green"], "source": "draft"},
+  {"visit": "ivy_ankles_standing_harvest", "seasons": ["harvest"], "source": "draft"},
+  {"visit": "wilf_ague_lode_harvest", "seasons": ["harvest"], "source": "draft"},
+  {"visit": "amos_hands_sting_harvest", "seasons": ["harvest"], "source": "draft"},
+  {"visit": "wilf_cough_nights_harvest", "seasons": ["harvest"], "source": "draft"}
   ]
 }

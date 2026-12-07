@@ -59,7 +59,11 @@ const onWall = asFake(drawLedger(asDoc(new FakeDocument()), wall.ledger, () => {
 const choices = asFake(drawChoices(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true, null, () => {}));
 const atCounter = choices.querySelector<FakeElement>('.terms-card');
 assert.ok(atCounter !== null && choices.kids.at(-1) === atCounter, 'at the counter the card is the last thing in the choices, under every one');
-assert.ok(drawWork(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true).classList.contains('none'), 'the counter top draws no card for a price');
+const onTop = asFake(drawWork(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true));
+assert.ok(onTop.classList.contains('terms-card') && onTop.classList.contains('case-slot'), 'the counter top draws the same card, shown on a wide screen');
+assert.deepEqual(rows(onTop), rows(atCounter), 'the counter top\'s card is the choices\' card, fed by the same fields');
+assert.deepEqual(onTop.all().filter((e) => e.classList.contains('k')).map((e) => e.text), asking.terms.map((t) => t.name),
+  'each row is headed with its choice\'s words, in the choices\' order');
 assert.equal(onWall.all().filter((e) => e.classList.contains('terms-card')).length, 1, 'one card, on the note asking');
 assert.deepEqual(rows(onWall.querySelector<FakeElement>('.terms-card')), rows(atCounter), 'the card is the counter\'s, fed by the same fields');
 assert.ok(rows(atCounter).length === asking.terms.length, 'a row for each term');

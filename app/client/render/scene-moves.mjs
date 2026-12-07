@@ -51,8 +51,8 @@ async function stub(page, states) {
   });
 }
 
-/** Runs in the page: on every frame, records the outdoor picture shown at full strength over the whole room, or "room"
- * when there is none. */
+/** Runs in the page: on every frame, records the outdoor picture shown at full strength over the whole room (the wall and
+ * the counter top, beside the ledger), or "room" when there is none. */
 function record(outdoorNames) {
   const frames = (window.__frames = []);
   const strength = (node) => {
@@ -61,8 +61,10 @@ function record(outdoorNames) {
     return o;
   };
   const covers = (pane) => {
-    const [r, room] = [pane.getBoundingClientRect(), pane.parentElement.getBoundingClientRect()];
-    return Math.abs(r.width - room.width) < 2 && Math.abs(r.height - room.height) < 2;
+    const r = pane.getBoundingClientRect();
+    const [wall, top] = ['.band-top', '.surface'].map((s) => pane.parentElement.querySelector(`:scope > ${s}`).getBoundingClientRect());
+    const room = { left: Math.min(wall.left, top.left), top: Math.min(wall.top, top.top), right: Math.max(wall.right, top.right), bottom: Math.max(wall.bottom, top.bottom) };
+    return ['left', 'top', 'right', 'bottom'].every((k) => Math.abs(r[k] - room[k]) < 2);
   };
   const frame = () => {
     const pane = document.querySelector('.counter > .scene-pane');

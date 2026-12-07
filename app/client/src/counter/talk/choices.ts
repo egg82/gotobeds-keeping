@@ -189,12 +189,14 @@ function listCard(doc: Document, list: BlankListView): HTMLElement {
   return el(doc, 'div', 'case-slot list-card', sheet(doc, listOf(list)));
 }
 
-/** The one card every price choice is read from, drawn directly under those choices at the counter and on the wall. It is
- * not a `case-slot`: the room's refresh swaps the first of those for the counter top's card. */
+/** The one card every price choice is read from: a row per term in the choices' order, each headed with its choice's own
+ * words, so a row and its choice match at a glance. Drawn directly under those choices on the wall and on a phone; on a
+ * wide screen the counter top draws it (`drawWork`). It is not a `case-slot` here: the room's refresh swaps the first of
+ * those for the counter top's card. */
 export function termsCard(doc: Document, terms: TermView[]): HTMLElement {
   const card = el(doc, 'div', 'trade-card terms-card');
-  const kinds = { rarity: 'Rarity', secret: 'Secret', nothing: 'Nothing' } as const;
-  card.append(...terms.map((t) => pair(doc, kinds[t.kind], ...bringsBlock(doc, t))), el(doc, 'b', 'cost', 'Paid when the work is done'));
+  card.append(...terms.map((t) => el(doc, 'div', 'pair term', el(doc, 'span', 'k', t.name), el(doc, 'span', 'v', ...bringsBlock(doc, t)))),
+    el(doc, 'b', 'cost', 'Paid when the work is done'));
   return card;
 }
 
@@ -223,11 +225,16 @@ function costCard(doc: Document, visit: CounterView, slot: SlotFacts | null): HT
   return card;
 }
 
-/** The card on the counter top beside the buttons: a trade's terms, Ebba's list, or what serving an ordinary customer
- * takes (a patron's price has its card under its choices, `termsCard`). Any other diagnosis has none: its case opens from the choices row's
- * "Look into it", the one control that does. */
+/** The card on the counter top beside the buttons: a patron's price (shown on a wide screen only; a phone shows it under
+ * its choices), a trade's terms, Ebba's list, or what serving an ordinary customer takes. Any other diagnosis has none:
+ * its case opens from the choices row's "Look into it", the one control that does. */
 export function drawWork(doc: Document, visit: CounterView | null, ready: boolean, slot: SlotFacts | null = null): HTMLElement {
   if (visit === null || !ready) return el(doc, 'div', 'case-slot none');
+  if (visit.terms != null) {
+    const card = termsCard(doc, visit.terms);
+    card.classList.add('case-slot');
+    return card;
+  }
   if (visit.kind === 'diagnosis' && visit.serve_hours > 0) return costCard(doc, visit, slot);
   if (visit.kind === 'trade' && visit.trade !== null) return tradeCard(doc, visit.trade);
   if (visit.blank_list !== null) return listCard(doc, visit.blank_list);

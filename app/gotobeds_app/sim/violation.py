@@ -41,6 +41,8 @@ SQUEEZE_UNRULED = "squeeze_unruled"
 INTRO_LATE = "intro_late"
 INTRO_GREYED = "intro_greyed"
 MARK_DENSITY = "mark_density"
+PASS_OVER_WEEK = "pass_over_week"
+BREAK_WEEK_UNMARKED = "break_week_unmarked"
 WORK_GUARANTEED = "work_guaranteed"
 
 NOT_CHECKED: dict[str, str] = {}

@@ -7,7 +7,8 @@ days_passed: {"counts": {case: line id, ...} (`COUNT_CASES`: how much time went 
               (`FEAST_CASES`, for the feasts among them), "events": [event, ...], "rings": {case: line id, ...}
               (`RING_CASES`: once an ending is fixed, the rings that fell due on the days and hold), "and": str (what joins the last two
               fragments of a sentence), "then": str (what joins the others), "numbers": [str, ...] (the words for 1 to 19), "tens": [str, ...] (twenty to
-              ninety), "hundred": str, "source"}
+              ninety), "hundred": str, "vignettes"?: [vignette, ...], "source"}
+vignette:    {"day": game day, "line": line id} (said beside the feasts when that day is among the days passed)
 event:       {"event": calendar event id, "met"?: villager id (said only once the player has met them),
               "alone"?: bool (always its own sentence; default false), "outranks"?: [event id, ...] (events left
               unsaid when this one is said), "long"?: [case, ...] (the cases still said
@@ -16,7 +17,8 @@ event:       {"event": calendar event id, "met"?: villager id (said only once th
 
 The line is at most two sentences. When an event that stands `alone` is said, the count takes every other fragment but
 those it `outranks`, and the event's sentence is the second; else the count, joined with one fragment when three are
-said, then the other fragments.
+said, then the other fragments, listed. A vignette is a fixed day's picture of the village (the winter after Martinmas,
+docs/decisions/days.md, "Every played day is worth playing"); when one is said, the chalk's fragment is not.
 
 The cases an event's `lines` must name follow from what the event is: the calendar water's `read_on` event the chalk
 cases (`CHALK_CASES`), the Assessor's `visits_on` event his (`ASSESSOR_CASES`), any other the counted ones
@@ -26,7 +28,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any
 
-from ...fields import at, faults_as, flag, listed, mapping, obj, text, texts, unique
+from ...fields import at, count, faults_as, flag, listed, mapping, obj, text, texts, unique
 from ..error import ContentFormatError, source
 
 LONG_PASS = 14
@@ -79,6 +81,12 @@ class EventLines:
 
 
 @dataclass(frozen=True)
+class Vignette:
+    day: int
+    line: str
+
+
+@dataclass(frozen=True)
 class DaysPassed:
     counts: Mapping[str, str]
     feasts: Mapping[str, str]
@@ -90,6 +98,7 @@ class DaysPassed:
     tens: tuple[str, ...]
     hundred: str
     source: str
+    vignettes: tuple[Vignette, ...] = ()
 
     @staticmethod
     def months(days: int) -> tuple[int, str]:
@@ -135,7 +144,8 @@ def _event(data: Any, where: str) -> EventLines:
 
 @faults_as(ContentFormatError)
 def days_passed_from_data(data: Any, where: str = "") -> DaysPassed:
-    o = obj(data, where, ("counts", "feasts", "events", "rings", "and", "then", "numbers", "tens", "hundred", "source"))
+    o = obj(data, where, ("counts", "feasts", "events", "rings", "and", "then", "numbers", "tens", "hundred", "source"),
+            ("vignettes",))
     ew = at(where, "events")
     events = tuple(_event(e, f"{ew}[{i}]") for i, e in enumerate(listed(o["events"], ew)))
     unique([e.event for e in events], ew)
@@ -143,4 +153,13 @@ def days_passed_from_data(data: Any, where: str = "") -> DaysPassed:
                       _lines(o["rings"], at(where, "rings")),
                       text(o["and"], at(where, "and")), text(o["then"], at(where, "then")),
                       texts(o["numbers"], at(where, "numbers"), 19), texts(o["tens"], at(where, "tens"), 8),
-                      text(o["hundred"], at(where, "hundred")), source(o, where))
+                      text(o["hundred"], at(where, "hundred")), source(o, where), _vignettes(o.get("vignettes", []), at(where, "vignettes")))
+
+
+def _vignettes(data: Any, where: str) -> tuple[Vignette, ...]:
+    out: list[Vignette] = []
+    for i, v in enumerate(listed(data, where)):
+        w = f"{where}[{i}]"
+        o = obj(v, w, ("day", "line"))
+        out.append(Vignette(count(o["day"], at(w, "day")), text(o["line"], at(w, "line"))))
+    return tuple(out)

@@ -1,5 +1,5 @@
-// What render/fit/fit.mjs asks of a drawn screen: the page itself never scrolls, and every line of text and every control
-// shows whole. A box that scrolls on its own (a long list) is allowed, with its scrollbar shown, and then only the box
+// What render/fit/fit.mjs asks of a drawn screen: the page itself never scrolls, every line of text and every control
+// shows whole, and none of them spills out of the room's area it belongs to (`spills`). A box that scrolls on its own (a long list) is allowed, with its scrollbar shown, and then only the box
 // itself has to show whole; a box the size of the screen that scrolls is the page scrolling, and is not. Runs inside the page: `cutOff` is passed to page.evaluate, so it closes over nothing.
 
 /** The reasons the drawn page hides something from the player, empty when everything is in reach. */
@@ -101,6 +101,51 @@ export function coveredBy(sel) {
     if (!words || b.width === 0 || b.height === 0) continue;
     if (b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top) {
       out.push(`${sel} lies over ${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')}`);
+    }
+  }
+  return out;
+}
+
+/** The reasons something the player reads or presses spills out of the room's area it belongs to (the wall, the counter
+ * top, the ledger, the bar: each child of the drawn `.counter`) into a neighbour, where it is not clipped but sits over
+ * the neighbour's things. Runs inside the page, like `cutOff`. */
+export function spills() {
+  const SLACK = 1;
+  const out = [];
+  const name = (e) => `${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')}`;
+  const PAPER = 'button, [role="button"], .slip, .note, .case-slot, .trade-card, .held, .portrait, .plaque, .keep';
+  /** What shows of `e`: the box of the outermost ancestor inside `area` that clips or scrolls it (`cutOff` reads what is
+   * hidden inside such a box), else `rect`. */
+  const seenAs = (e, rect, area) => {
+    let shown = rect;
+    for (let a = e.parentElement; a !== null && a !== area; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      if (s.overflowX !== 'visible' || s.overflowY !== 'visible') shown = a.getBoundingClientRect();
+    }
+    return shown;
+  };
+  for (const room of document.querySelectorAll('.counter')) {
+    if (!room.checkVisibility()) continue;
+    for (const area of room.children) {
+      if (area.classList.contains('scene-pane') || !area.checkVisibility()) continue;
+      const a = area.getBoundingClientRect();
+      const past = (r) => Math.max(a.left - r.left, r.right - a.right, a.top - r.top, r.bottom - a.bottom);
+      const boxes = [...area.querySelectorAll(PAPER)].filter((e) => e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))
+        .map((e) => [e, seenAs(e, e.getBoundingClientRect(), area)]);
+      const walker = document.createTreeWalker(area, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      for (let t = walker.nextNode(); t !== null; t = walker.nextNode()) {
+        if (t.textContent.trim() === '' || t.parentElement === null || !t.parentElement.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+        range.selectNodeContents(t);
+        for (const r of range.getClientRects()) boxes.push([t.parentElement, seenAs(t.parentElement, r, area)]);
+      }
+      const seen = new Set();
+      for (const [e, r] of boxes) {
+        if (r.width <= 1 || r.height <= 1) continue;
+        const by = past(r);
+        const key = `${name(e)} out of ${name(area)}`;
+        if (by > SLACK && !seen.has(key)) { seen.add(key); out.push(`${key} by ${Math.round(by)}px`); }
+      }
     }
   }
   return out;

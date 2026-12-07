@@ -1,6 +1,7 @@
-// The back room as a fixed viewpoint, in the counter's three bands (counter/scene.ts): the wall with the window, the
-// day's label, the years spent and the keepings; the brewing table with the night's work; the shelf. The mock-up's
-// "The back room": the same room as the counter, graded darker.
+// The back room as a fixed viewpoint, split as the counter is (counter/scene.ts): the room (the wall with the window and
+// the rings on the beam, and the table under it) beside the ledger column (the day's label, the years spent, the night's
+// work and the choices), and the shelf under both. The mock-up's "The back room": the same room as the counter, graded
+// darker.
 import type { LineView } from '../api';
 import { el } from '../counter/dom';
 import { figureEl, priceEl } from '../counter/figure';
@@ -37,14 +38,19 @@ export interface RoomActions {
 /** What an introduction's step can light in the back room. */
 const ON_BACK = ['stay_up', 'open_grimoire', 'open_calendar', 'open_window', 'end_slot'];
 
+/** The room's wall: the window, and the rings on the beam with nothing over them. */
 function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions): HTMLElement {
+  return el(doc, 'div', 'band-top region wall', winSlot(doc, counter),
+    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)));
+}
+
+/** The ledger column: the day's label, the years spent, the night's work as slips with what the last working said, and
+ * the choices row. */
+function ledgerColumn(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
   const years = el(doc, 'p', 'years', figureEl(doc, room.years));
   years.setAttribute('aria-label', `The workings so far: ${room.years.say}`);
-  const wall = el(doc, 'div', 'band-top region wall');
-  const column = el(doc, 'div', 'wall-col', drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)),
+  return el(doc, 'div', 'ledger-col region wall', plaque(doc, counter), years, slips(doc, room, lines, actions),
     choices(doc, counter, room, actions));
-  wall.append(winSlot(doc, counter), plaque(doc, counter), years, column);
-  return wall;
 }
 
 /** One piece of night work as a slip on the table, with what it costs; it opens its surface while the rules allow. */
@@ -95,13 +101,18 @@ function said(doc: Document, lines: LineView[]): HTMLElement[] {
   return [slip];
 }
 
-function surface(doc: Document, counter: Counter, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
-  const table = region(el(doc, 'div', 'surface region planks'), 'surface');
+/** The night's work as slips, and what the last working said. The slips stay work-surface controls in the ledger
+ * (docs/decisions/principles.md, "One action, one word, one place"). */
+function slips(doc: Document, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
   const releases = room.releases.filter((r) => !r.oneTap);
-  table.append(...[...room.work, ...releases, ...room.callings, ...room.forgettings].map((w) => workSlip(doc, w, actions)),
-    ...said(doc, lines), el(doc, 'span', 'spacer'),
-    candle(doc, hourOf(counter.slot)));
-  return table;
+  return region(el(doc, 'div', 'slips',
+    ...[...room.work, ...releases, ...room.callings, ...room.forgettings].map((w) => workSlip(doc, w, actions)),
+    ...said(doc, lines)), 'surface');
+}
+
+/** The table under the rings, its candle lit. */
+function surface(doc: Document, counter: Counter): HTMLElement {
+  return region(el(doc, 'div', 'surface region planks', el(doc, 'span', 'spacer'), candle(doc, hourOf(counter.slot))), 'surface');
 }
 
 function shelf(doc: Document, counter: Counter, actions: RoomActions, glint: boolean): HTMLElement {
@@ -135,6 +146,7 @@ export function drawBackRoom(doc: Document, counter: Counter, room: BackRoom, li
   glint = false): HTMLElement {
   const scene = el(doc, 'div', 'counter back');
   scene.dataset['slot'] = counter.slot.id;
-  scene.append(topBand(doc, counter, room, actions), surface(doc, counter, room, lines, actions), shelf(doc, counter, actions, glint));
+  scene.append(topBand(doc, counter, room, actions), surface(doc, counter), ledgerColumn(doc, counter, room, lines, actions),
+    shelf(doc, counter, actions, glint));
   return scene;
 }

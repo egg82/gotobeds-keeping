@@ -16,7 +16,7 @@
   place-content: center;
   overflow: hidden;
 }
-.counter-layer[data-layout="wide"] { grid-template-columns: min(100%, calc(100vh * 1.6)); }
+.counter-layer[data-layout="wide"] { grid-template-columns: min(100%, calc(100vh * 1.6 + 28em)); }
 .counter-layer[data-layout="tall"] { overflow-y: auto; place-content: stretch; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(100%, max-content); }
 
 .counter {
@@ -27,16 +27,26 @@
   min-height: 0;
   overflow: hidden;
 }
+/* The room and the ledger: the room (the wall, and the counter top under it) takes the left column with nothing over it,
+   one ledger column of a fixed width in em holds every word at the right, and the bar runs under both. On a phone they
+   stack: a strip of the room, the ledger, the counter top, the bar. */
+.counter > .band-top { grid-area: wall; }
+.counter > .surface { grid-area: top; }
+.counter > .ledger-col { grid-area: ledger; }
+.counter > .shelf { grid-area: bar; }
 [data-layout="wide"] .counter {
-  width: min(100%, calc(100vh * 1.6));
-  aspect-ratio: 16 / 10;
-  grid-template-rows: 54% 34% 12%;
+  width: min(100%, calc(100vh * 1.6 + 28em));
+  height: min(100vh, calc(100vw / 1.6));
+  grid-template-columns: minmax(0, 1fr) 28em;
+  grid-template-rows: 34% minmax(0, 1fr) 12%;
+  grid-template-areas: "wall ledger" "top ledger" "bar bar";
 }
+[data-layout="tall"] .counter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "wall" "ledger" "top" "bar"; }
 /* The counter top is as tall as its stock needs and the page scrolls (clip, not hidden, so the bottom bar can stick to the
    page's scrollport); the bar stays in view at every scroll position. */
 [data-layout="tall"] .counter:not(.back) {
   min-height: 100%; height: max-content; overflow: clip;
-  grid-template-rows: minmax(min-content, auto) minmax(max(14em, 42dvh), max-content) calc(var(--u) * 23px);
+  grid-template-rows: auto auto minmax(min-content, 1fr) calc(var(--u) * 23px);
 }
 [data-layout="tall"] .counter:not(.back) > .shelf { position: sticky; bottom: 0; z-index: 6; }
 
@@ -63,16 +73,30 @@
 }
 .region > * { position: relative; z-index: 1; }
 
-/* Wall band: window and the day's label at left, the customer in the middle, the talk slot at right. */
+/* The room's wall: the window at the left, the stove at the right, nothing over either. */
 .band-top {
   display: grid;
-  grid-template-columns: 21% 29% minmax(0, 1fr);
-  grid-template-rows: auto minmax(0, 1fr);
-  grid-template-areas: "win portrait talk" "plaque portrait talk";
-  gap: calc(var(--u) * 2px) 2.4%;
-  padding: 2.6% 3% 1.6%;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "win .";
+  align-items: start;
+  padding: calc(var(--u) * 4px);
 }
 .win-slot { grid-area: win; display: grid; justify-items: center; }
+/* The ledger column: a dark board at the room's right edge on a wide screen, the wall itself on a phone. Text grows down
+   it: the customer's face in its hatch beside the day's label, the talk under them, the notes under the talk. On a wide
+   screen it clips rather than spill over the bar, so render/fit/fit.mjs reads any spill as cut off. */
+.ledger-col {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: "portrait plaque" "talk talk" "notes notes";
+  align-content: start;
+  align-items: start;
+  gap: calc(var(--u) * 2px);
+  padding: calc(var(--u) * 2px);
+}
+.ledger-col > .ledger { padding-top: 0; }
+[data-layout="wide"] .ledger-col { overflow: hidden; }
+[data-layout="wide"] .ledger-col::before { background: var(--g0); border-left: calc(var(--u) * 1px) solid var(--g3); }
 .plaque { grid-area: plaque; align-self: start; display: grid; gap: .2em; padding: .35em .6em; justify-items: start; min-height: 2.4em;
   background: rgba(17, 23, 21, .72); border: 0; border-left: calc(var(--u) * 1px) solid var(--amb); box-shadow: none; }
 .plaque .when { font-weight: 400; color: var(--g8); }
@@ -94,16 +118,21 @@
 [data-layout="tall"] .plaque .sign { display: inline; }
 
 
-.portrait { grid-area: portrait; align-self: start; justify-self: center; padding: var(--fw);
-  width: calc(48px * var(--u)); height: calc(48px * var(--u)); box-sizing: content-box; overflow: hidden; }
+/* The face in the door hatch: drawn at a whole number of CSS pixels per art pixel, two thirds of the room's, and smaller
+   as the player's text grows, so the ledger keeps room for the words under it. */
+.portrait { grid-area: portrait; align-self: start; justify-self: start; padding: var(--fw);
+  --pu: max(1, round(down, calc(var(--u) * 2 / 3 / var(--ts, 1)), 1));
+  width: calc(48px * var(--pu)); height: calc(48px * var(--pu)); box-sizing: content-box; overflow: hidden; }
 .portrait.empty { visibility: hidden; }
 
-.talk { grid-area: talk; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2px); }
+.talk { grid-area: talk; min-width: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 2px); }
 .slip { color: var(--g1); }
 
 /* Counter top: the case card's slot, the mortar, the candle. */
 .surface { --gap: 2.4%; display: flex; align-items: center; gap: var(--gap); padding: 1.4% 3%; }
 .surface .spacer, .shelf .spacer { flex: 1; }
+/* Beside the ledger the counter top is narrower than the screen, so its gap is a length in art pixels, not a share of it. */
+[data-layout="wide"] .surface { --gap: calc(var(--u) * 1.5px); padding-inline: calc(var(--u) * 2px); }
 .case-slot { width: 17em; }
 .case-slot.none { display: none; }
 .tool { flex-direction: column; }
@@ -146,9 +175,9 @@
 .open-shop { cursor: pointer; min-height: 44px; }
 .open-shop:disabled { opacity: .6; cursor: default; }
 
-/* The ending's card, laid on the room once play is over (room/endcard.ts). */
-.end-card { position: absolute; left: 50%; top: 42%; translate: -50% -50%; z-index: 4; margin: 0; padding: 1em 1.4em;
-  width: min(30em, 86%); text-align: center; color: var(--g1); }
+/* The ending's card, the ledger column's one word once play is over (room/endcard.ts). */
+.ledger-col > .end-card { grid-column: 1 / -1; justify-self: stretch; position: relative; margin: 0; padding: 1em 1.4em;
+  box-sizing: border-box; width: 100%; min-width: 0; text-align: center; color: var(--g1); white-space: normal; }
 .end-card .end-title { margin: 0 0 .4em; font-size: 1.5em; font-weight: 400; letter-spacing: .04em; }
 .end-card .end-line { margin: 0; font-size: 1.1em; line-height: 1.4; text-wrap: pretty; }
 
@@ -199,14 +228,10 @@
 [data-layout="tall"] .week .leaf { min-height: 0; grid-template-columns: 5.5em minmax(0, 1fr); }
 [data-layout="tall"] .week .leaf > :not(.weekday) { grid-column: 2; }
 
-/* Phone: the mock-up's head-crop stack: customer, the day's label and the window across the top, the talk slot under. */
-[data-layout="tall"] .band-top {
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  grid-template-rows: auto auto auto;
-  grid-template-areas: "portrait plaque win" "talk talk talk" "notes notes notes";
-  gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); align-items: start; align-content: start;
-}
-[data-layout="tall"] .portrait { width: calc(32px * var(--u)); height: calc(32px * var(--u)); justify-self: start; }
+/* Phone: the room's strip on top, its window a third of the width, then the ledger. */
+[data-layout="tall"] .band-top { padding: calc(var(--u) * 3px); }
+[data-layout="tall"] .ledger-col { gap: calc(var(--u) * 3px); }
+[data-layout="tall"] .portrait { width: calc(32px * var(--u)); height: calc(32px * var(--u)); }
 /* The gap between the buttons' line and the stock is a length, not a percent of the band, so the band can be as tall as its content. */
 [data-layout="tall"] .surface { flex-wrap: wrap; padding: calc(var(--u) * 3px); align-content: flex-end; }
 /* At 375 and under the jars, buttons and candle need a smaller gap to share one row. */
@@ -220,7 +245,7 @@
 [data-layout="tall"] .shelf .obj.end { flex: 1.5; }
 /* Eight labels share a phone's width under their icons: they keep their size at every text size, or the words clip. */
 [data-layout="tall"] .portrait.empty { display: none; }
-[data-layout="tall"] .band-top:has(.portrait.empty) { grid-template-areas: "plaque plaque win" "talk talk talk" "notes notes notes"; }
+[data-layout="tall"] .ledger-col:has(.portrait.empty) { grid-template-areas: "plaque plaque" "talk talk" "notes notes"; }
 [data-layout="tall"] .notice, [data-layout="tall"] .open-shop { top: 35%; }
 
 :root[data-motion="off"] :is(.view .fog, .candle, .glow, .stove) { animation: none; }
