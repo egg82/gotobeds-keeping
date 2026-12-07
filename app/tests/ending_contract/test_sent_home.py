@@ -39,17 +39,17 @@ def _on(state: State, day: int) -> list[str]:
 
 def test_the_cups_are_drunk_at_closing_on_the_ending_day_and_the_next_scene_is_the_foggy_morning():
     seen = [(d, s, b) for d, s, b in _seen(_in()) if b.startswith("sent_")]
-    assert seen[:3] == [(ENDING_DAY, Slot.AFTERNOON, b) for b in ("sent_cups", "sent_lettice_remembers", "sent_drink")]
+    assert seen[:3] == [(ENDING_DAY, Slot.AFTERNOON, b) for b in ("sent_cups_remembers", "sent_lettice_remembers", "sent_drink")]
     assert seen[3] == (FOGGY, Slot.MORNING, "sent_stranger")
 
 
-@pytest.mark.parametrize(("result", "clause"), [((), "sent_lettice_remembers"),
-                                                ((("lettice_forget", "brother_burnt"),), "sent_lettice_forgot")])
+@pytest.mark.parametrize(("result", "scene", "clause"), [((), "sent_cups_remembers", "sent_lettice_remembers"),
+                                                         ((("lettice_forget", "brother_burnt"),), "sent_cups", "sent_lettice_forgot")])
 @pytest.mark.parametrize("colouring", ["memories", "light"])
 def test_lettice_says_what_became_of_her_own_forgetting_over_the_cups_in_every_version(
-        result: tuple[tuple[str, str], ...], clause: str, colouring: str):
+        result: tuple[tuple[str, str], ...], scene: str, clause: str, colouring: str):
     cups = [b for b in _on(_in(colouring, results=result), ENDING_DAY) if b.startswith("sent_")]
-    assert cups == ["sent_cups", clause, "sent_drink"]
+    assert cups == [scene, clause, "sent_drink"]
 
 
 def test_exactly_one_clause_for_lettice_s_forgetting_shows_for_every_result_it_can_leave():

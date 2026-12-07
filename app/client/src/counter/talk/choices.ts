@@ -149,14 +149,14 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
 export function promiseCard(doc: Document, visit: CounterView): HTMLElement | null {
   const n = (visit.picks ?? []).find((p) => p.blanks !== null)?.blanks;
   if (n === undefined || n === null) return null;
-  const cost = figure(amount(n, 'memories', '−'), `Costs ${plural(n, 'memory', 'memories')}, every jar label`);
+  const cost = figure(amount(n, 'memories', '−'), `Costs ${plural(n, 'memory', 'memories')}: you'd forget Ebba, and every jar label goes blank`);
   return el(doc, 'div', 'trade-card terms-card promise-card', pair(doc, 'The drink', figureEl(doc, cost)),
     el(doc, 'b', 'cost', 'Paid at the ending'));
 }
 
 /** What a visit at the counter says when tonight is too short for its night work, with the hours the server sent. */
 export function nightShortText(short: { need: number; left: number }): string {
-  return `This needs ${short.need} hours. Tonight has ${short.left} before it's due.`;
+  return `This working needs ${short.need} hours. Only ${short.left} are left before it falls due.`;
 }
 
 export function pair(doc: Document, key: string, ...value: Node[]): HTMLElement {

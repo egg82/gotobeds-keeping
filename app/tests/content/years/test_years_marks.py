@@ -26,7 +26,7 @@ def said(before: int, after: int) -> list[str]:
 
 def test_each_band_has_the_line_the_design_session_passed() -> None:
     assert [(b, TEXT[MARKS[b]]) for b in ("first", "second", "third", "plain")] == [
-        ("first", "You tie off the last knot. Your hands ache to the wrist, the way Ebba's did on cold mornings."),
+        ("first", "Your hands ache to the wrist, the way Ebba's did on cold mornings."),
         ("second", "You kneel to bank the stove, and getting up again takes both hands."),
         ("third", "On your way back through the shop, someone older is carrying your candle in the dark window."),
         ("plain", "Halfway up the stairs to bed you stop, and stand there until your breath comes back.")]
