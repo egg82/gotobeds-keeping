@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 41,
-  "commands": 235,
+  "commands": 220,
   "day": 240,
   "month": 9,
   "day_of_month": 29,
@@ -511,14 +511,34 @@
   }
  },
  "passed": [],
- "said": [],
+ "said": [
+  {
+   "id": "years_mark_first",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "You tie off the last knot. Your hands ache to the wrist, the way Ebba's did on cold mornings.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
+  }
+ ],
  "place": {
   "screens": [],
-  "after": 235,
+  "after": 220,
   "said": [
    {
     "line": {
-     "id": "hob_customer_goes_left",
+     "id": "years_mark_first",
      "speaker": {
       "kind": "shop",
       "id": null,
@@ -527,17 +547,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "\"I'll manage without, then,\" Hob says, and he ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "goes out to see to the cows",
-       "points_at": [],
-       "cue": "door"
-      },
-      {
-       "text": ".",
+       "text": "You tie off the last knot. Your hands ache to the wrist, the way Ebba's did on cold mornings.",
        "points_at": [],
        "cue": null
       }
@@ -546,13 +556,7 @@
      "figures": [],
      "light": null
     },
-    "people": [
-     {
-      "id": "hob",
-      "name": "Hob Dunnage",
-      "portrait": "hob"
-     }
-    ]
+    "people": []
    }
   ],
   "passed": [],

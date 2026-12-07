@@ -51,11 +51,12 @@ def test_renewing_kits_keeping_is_offered_at_night_and_threading_it_pays_and_say
     slack = save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit", "grass", "feather"]})
     assert (slack.status_code, slack.json()) == (422, {"error": "slack"})
     tied = save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit", "feather", "grass"]}).json()
-    assert [line["id"] for line in tied["said"]] == ["kit_ring_tied"] and tied["meets"] == "request"
+    assert [line["id"] for line in tied["said"]] == ["kit_ring_tied", "years_mark_first"] and tied["meets"] == "request"
     after = tied["state"]
     assert (after["costs"]["years_spent"], after["costs"]["next_keeping_years"], after["night_work"]) == (3, 4, [])
     assert dict((t["patron"]["id"], t["trust"]) for t in after["trust"])["wat"] == 1
     assert after["wall"] == state["wall"]
+    assert "years_mark_first" not in [line["id"] for line in save.send("end_slot").json()["said"]], "the band line plays once"
 
 
 def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client: Maker) -> None:
