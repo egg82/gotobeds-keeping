@@ -67,7 +67,7 @@ Day 215, the afternoon, when the hens moult and go off lay. It combines what cam
   - `ivy_bottle_thread`: "I'd like a bottle for the hen-house step, against the ill wish. I've pulled a thread from my black dress, and I'd like pins in it, so the hens themselves come to no harm."
   - `ivy_charm_made`: "Thank you. If they lay again, I won't mind whether it was this or the weather. I'm sorry, that sounds ungrateful."
 - **What goes in:** her own water; the thread from her black, which narrows the call to her hen-house; bent pins to turn back the hens themselves; honey. Salt is a decoy.
-- **Later payoff** (proposed, not in #618), at Martinmas, in grey: "They're laying again. I don't care which of us did it."
+- **Later payoff** (proposed, not in #618), at Martinmas, in grey: "They're laying again. Your bottle or the weather, I don't mind which."
 
 ### Ties
 
