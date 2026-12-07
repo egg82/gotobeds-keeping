@@ -47,7 +47,7 @@ def check_deadlines(state: State, after: State, world: World) -> list[Violation]
     start = (after.day, after.slot)
     for o in after.ledger:
         if o.visit in visits and o.visit not in known and not can_act(
-                world.calendar, start, o.due, acting_slots(visits[o.visit]), unsealed):
+                world.calendar, start, o.due, acting_slots(visits[o.visit], world.content), unsealed):
             found.append(Violation(DEADLINE_CLOSED, f"{o.visit} falls due on day {o.due} with no open slot to act in"))
         elif _night_work(o) and o.visit not in owed and not can_act(world.calendar, start, o.due, (Slot.NIGHT,), shut):
             found.append(Violation(SEALED_WORK_TAKEN, f"{o.visit} owes night work due day {o.due} with every night sealed"))
@@ -70,7 +70,7 @@ def check_offer(state: State, after: State, world: World) -> list[Violation]:
         return []
     visit = next(v for v in world.content.visits if v.id == beat)
     due = due_of(after, visit)
-    if can_act(world.calendar, (after.day, after.slot), due, acting_slots(visit),
+    if can_act(world.calendar, (after.day, after.slot), due, acting_slots(visit, world.content),
                lambda d, s: world.calendar.is_closed(d, s) or after.asleep(d, s)):
         return []
     return [Violation(OFFER_IMPOSSIBLE, f"{beat}: its work cannot be done by day {due}")]

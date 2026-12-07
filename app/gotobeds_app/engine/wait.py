@@ -62,7 +62,9 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     the last years are paid and it begins on the walk's day or after, which nothing but the walk reaches;
     Refused("played_day_between") when a played day, or a beat with nothing placed (`skip.py`, `stop_day`: Ebba's
     arrival at the back step, the walk's dawn; or a villager calling back for a remedy set aside, `counter/aside.py`),
-    lies before the arrival; Refused("lands_empty") when the arrival morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says.
+    lies before the arrival; Refused("owed_between") when work promised and not set aside falls due today or on a day the
+    wait would pass, so a wait never carries a promise past its day (a ring's slack, whose giving way is a choice, and
+    a commission not yet diagnosed do not count); Refused("lands_empty") when the arrival morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says.
     Changes nothing."""
     calendar = world.calendar
     if not calendar.knows(target):
@@ -79,6 +81,8 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     gone = let_go.let_go_day(state, world)
     if any(o.set_aside and calls_back(gone, world, o.visit)[0] < arrival for o in gone.ledger):
         raise Refused("played_day_between")
+    if any(o.promised and not o.set_aside and o.due < arrival for o in gone.ledger):
+        raise Refused("owed_between")
     if passes(dawn(enter(gone, world, arrival, Slot.MORNING), world), world):
         raise Refused("lands_empty")
     return WaitPreview(target, tuple(day_facts(state, world, d) for d in range(state.day, arrival)), day_facts(state, world, arrival),
