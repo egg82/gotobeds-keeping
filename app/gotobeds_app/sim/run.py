@@ -14,6 +14,7 @@ from .sweep.shard import owned
 from .collected import Collected
 from .showings import Showings
 from .step import attempt, plain
+from .story.break_weeks import check_break_weeks
 from .violation import CUSTOMER_REPEAT, CUSTOMER_ROUND, NO_SOFTLOCK, Violation
 
 MAX_STEPS = 4000
@@ -94,6 +95,8 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
         found = [Violation(CUSTOMER_ROUND, f"{readout.rounds.jumped} customers came again before a villager with visits left came once")]
     if not found and readout.rounds.repeated:
         found = [Violation(CUSTOMER_REPEAT, f"{readout.rounds.repeated} customers came again while an unseen visit of the season was left")]
+    if not found and checked is True:
+        found = check_break_weeks(library, readout, state)
     if not found and state.day < target_day:
         found = [Violation(NO_SOFTLOCK, f"day {target_day} not reached in {max_steps} steps, on day {state.day}")]
     if not found and checked is True:
