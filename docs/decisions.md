@@ -50,6 +50,8 @@ whose heading is not in that file.
   simulator's sweep, or the build fails.
 - [One action, one word, one place](decisions/principles.md): every control has one outcome, one label and one place on
   the screen, held in code.
+- [Every choice leaves a mark the player can see or hear](decisions/principles.md): in the room, in a later line or in the
+  ending; every weighted choice has a mark before the ending day, and every played week shows one.
 
 ## The counter and its visits: [decisions/counter.md](decisions/counter.md)
 
