@@ -30,7 +30,7 @@ def _at(scene: str, k: int, **changes: object) -> str | None:
 
 def test_the_bands_start_at_the_years_each_keeping_brings_the_total_to() -> None:
     assert [(b, n) for b, n in engine.YEARS_BANDS] == [("none", 0), ("first", 3), ("second", 7), ("third", 12), ("plain", 18)]
-    assert [engine.years_band(replace(engine.new_game(1, WORLD), workings=keepings(k))) for k in range(5)] == [
+    assert [engine.years_band(replace(engine.new_game(1, WORLD), workings=keepings(k)), WORLD) for k in range(5)] == [
         "none", "first", "second", "third", "plain"]
 
 

@@ -108,3 +108,9 @@ export function readingOf(table: ThreadingView, ring: Ring): Reading {
   const goal = cord.subjects[table.goal] ?? { state: 'unheld', asked: false, rooted: false };
   return { ...cord, verdict: verdictOf(goal) };
 }
+
+/** The ring as read holds the case's side subject: tied off holding its goal, it wins with the side effect and its side
+ * price (the server's `rules.with_side`). */
+export function withSide(table: ThreadingView, reading: Reading): boolean {
+  return table.side !== null && reading.subjects[table.side]?.state === 'held';
+}

@@ -9,7 +9,7 @@ import { FakeDocument, FakeElement, asDom, stubObserver, tap } from '../dom';
 import kitJson from './fixtures/kit_keeping.json';
 
 stubObserver();
-const job: Job = { tie: { kind: 'daylight', visit: 'wilf_knot' }, threading: 'kit_keeping', title: 'A knotted thread', who: 'Wilf', due: '', price: [] };
+const job: Job = { tie: { kind: 'daylight', visit: 'wilf_knot' }, threading: 'kit_keeping', title: 'A knotted thread', who: 'Wilf', due: '', price: [], sidePrice: null };
 const kit = { ...(kitJson as ThreadingView), guide: [] };
 
 function layerOf(table: ThreadingView): FakeElement {

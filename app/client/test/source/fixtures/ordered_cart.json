@@ -480,11 +480,13 @@
     "wants": [
      {
       "id": "bottled_stock",
-      "name": "Bottled remedies for Coldhythe"
+      "name": "Bottled remedies for Coldhythe",
+      "kind": "remedy"
      },
      {
       "id": "sleep_tea",
-      "name": "Sleep tea"
+      "name": "Sleep tea",
+      "kind": "remedy"
      }
     ],
     "takeable": false,

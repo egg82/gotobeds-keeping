@@ -81,3 +81,9 @@ def test_every_stocked_supply_is_brought_by_some_sourcing() -> None:
 
 def test_content_with_no_sourcing_is_not_held_to_it() -> None:
     assert _problems([]) == []
+
+
+def test_a_sourcing_may_want_an_ingredient_the_shop_keeps() -> None:
+    """A price may be something the shop has on hand, such as a root from the bed, beside a counter remedy (#777)."""
+    rooted = {**sb.SOURCING[1], "wants": ["tea", "root"]}
+    assert _problems([sb.SOURCING[0], rooted]) == []

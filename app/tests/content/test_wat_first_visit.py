@@ -53,7 +53,7 @@ def test_telling_him_spends_no_years_and_earns_the_most_trust() -> None:
     state = wat_at_counter(world)
     won = next(w for w in winners(LIB.cases["wat_kit_keeping"]) if w.remedy == "tell_kit")
     after = apply(state, Serve(VISIT, won.condition, won.remedy), world)
-    assert (dict(after.results)[VISIT], years_spent(after), trust(after, "wat")) == ("wat_told", 0, 2)
+    assert (dict(after.results)[VISIT], years_spent(after, world), trust(after, "wat")) == ("wat_told", 0, 2)
     [hung] = after.wall
     assert hung.ring == "kit" and not is_due(after, hung)
 
@@ -66,7 +66,7 @@ def test_renewing_anyway_is_threaded_at_night_for_three_years_and_changes_nothin
     [work] = night_work(state, world)
     assert (work.ring, work.years, work.refused) == ("kit", 3, None)
     after = apply(state, Thread(VISIT, guided_ring()), world)
-    assert (dict(after.results)[VISIT], years_spent(after), trust(after, "wat")) == ("kit_kept", 3, 1)
+    assert (dict(after.results)[VISIT], years_spent(after, world), trust(after, "wat")) == ("kit_kept", 3, 1)
     assert after.wall == state.wall
 
 
@@ -76,4 +76,4 @@ def test_renewal_promised_and_not_done_breaks_wats_trust() -> None:
     due = state.ledger[-1].due
     while state.day <= due:
         state = apply(state, EndSlot(), world)
-    assert (dict(state.results)[VISIT], trust(state, "wat"), years_spent(state)) == ("none", -1, 0)
+    assert (dict(state.results)[VISIT], trust(state, "wat"), years_spent(state, world)) == ("none", -1, 0)

@@ -8,6 +8,7 @@ from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game,
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
+from gotobeds_app.sim.violation import CHECKED_NIGHTLY
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch, Named, check_names
@@ -65,7 +66,7 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
     run = play(library(), seed, player, per_pr_day(library()), checked=False)
     assert run.failures == () and check_replay(seed, run.log, library().world(), run.state) == []
     assert run.state.day >= per_pr_day(library())
-    walked = walk_day(run.state)  # the days after the dawn the shopkeeper walks into the marsh are never played
+    walked = walk_day(run.state, library().world())  # the days after the dawn the shopkeeper walks into the marsh are never played
     days = [d for d in library().content.days.played if d.day <= run.state.day and (walked is None or d.day < walked)]
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
     assert ungated <= run.readout.played_days <= {d.day for d in days}  # a branch's days come only on its branch
@@ -139,11 +140,11 @@ def test_every_shipped_case_solves_with_no_shortcut():
 
 def test_what_cannot_be_checked_yet_is_named():
     """The riding scenes, Ebba's reports and the regulars' signs, go unchecked, named once a branch check that meets them
-    runs in this worker (`branch_contract/test_sim.py`, in any order); and a calling back's sundew check takes the
-    forager's price as paid (`sim/deadlines.py`), named on import. The Assessor's scenes are checked in the sweep and the
+    runs in this worker (`branch_contract/test_sim.py`, in any order). A forager's price for a calling back's sundew is
+    left to the acceptance fork, nightly (`sim/deadlines.py`, `sim/guarantee/`), named on import. The Assessor's scenes are checked in the sweep and the
     beats waiting on an ending nightly (`sim/scenes/`)."""
-    assert set(NOT_CHECKED) <= {RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, CALLING_WANTS}
-    assert CALLING_WANTS in NOT_CHECKED
+    assert set(NOT_CHECKED) <= {RIDING_UNSTEERED, SAVE_STATE_UNSTEERED}
+    assert CALLING_WANTS in CHECKED_NIGHTLY
 
 
 def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.CaptureFixture[str],
@@ -218,7 +219,7 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "policy=aims_one aim=nine_nights ending=the_shop target=- measured=0.0" in out  # the shop's target stays null
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
     assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 customers=5.0 band=10-14 runs=1 hours_model=12.5 hours_measured=0.0 unpriced_kinds=0" in out
-    assert "event=sim.done seeds=1 shard=1/1 floor=false reach=true endings=false violations=0" in out
+    assert "event=sim.done seeds=1 shard=1/1 floor=false reach=true endings=false imperfect=false violations=0" in out
 
 
 def test_the_weighing_on_an_unplayed_thursday_stops_a_skip_and_is_played_that_afternoon() -> None:

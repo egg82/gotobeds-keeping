@@ -2,7 +2,8 @@
 // Kit's keeping owed, the state after it is tied, and Michaelmas night with Kit's ring slack and then renewed.
 import assert from 'node:assert/strict';
 import type { CallWorkView, CommandResult, StateView } from '../../src/api';
-import { backRoomFrom, callFacts, markText, ringFacts, yearsAfterParts } from '../../src/backroom/facts';
+import { backRoomFrom, callFacts, ringFacts } from '../../src/backroom/facts';
+import { markText, yearsAfterParts } from '../../src/backroom/price';
 import { said, shown } from '../figures';
 import { noteOf } from '../../src/counter/talk/ledger';
 import night from './fixtures/night_at_wat.json';
@@ -20,7 +21,7 @@ assert.deepEqual(room.work.map((w) => ({ ...w, price: shown(w.price), said: said
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping',
   title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February',
   price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday · Years spent 0 → 3',
-  said: 'Takes 6 hours. Costs 3 years. The church door\'s water mark will stay still on Saturday. Years spent: 0, then 3', years: 3,
+  said: 'Takes 6 hours. Costs 3 years. The church door\'s water mark will stay still on Saturday. Years spent: 0, then 3', sidePrice: null, years: 3,
   workable: true,
 }]);
 assert.equal(shown(room.years), '0 years spent');
