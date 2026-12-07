@@ -273,6 +273,28 @@ the stove do. Text, controls, faces and icons keep their day look, so nothing ge
 or redrawn.
 Day 1's first night gets it like any other. It is checked in a browser by `app/client/render/night-room.mjs`.
 
+## The room changes with the story
+
+The room's pieces follow the save's story (#773): your coat on the peg after day 7, Lettice's cups on the shelf once kept,
+Wat's jug on the counter while his bottle is owed, Cobb's notice on the door. Each of the room's places (the chair, the
+peg, the door's hook and notice, the window's sill, the wall shelves, the counter's front edge, the back room's crates and
+table) has a list of options in `app/gotobeds_app/content/data/room/dressing.json`, each a piece or nothing and a `when` in the grammar visits and
+scenes use; the first option whose `when` holds is the one shown, and the last, with no `when`, is the place's default.
+The server works out each place's piece from the state the view is read at (`dressing` on the state view), so two
+scenes on one night show what the slot holds; the page draws the piece and derives nothing.
+
+- **Every ending changes the room** at least once, a silhouette or a value (a test keys each ending to an option, and
+  the sim shows it in the runs that reach it). Boots that fit does so through the second level of crates.
+- **The counter's open wood is the stock's.** Dressing stands only on the wall and the counter's front edge, beside the
+  books, the bottles and the candle; on a phone that edge is hidden, so the gap between the turn-down card and the
+  buttons stays empty.
+- **One piece per place, no OR, no window after a beat.** Alternatives repeat as options, a piece is taken away by a later
+  beat, and a place that needs two things becomes two places. A season is a `when` too: the sill's season piece is data,
+  and winter sets none.
+- **Real art only:** every piece is a cut from the packs, and a pair (the two cups) is one cut the page sets down twice.
+- **Rejected:** the hearth going out (Nine nights, Into the marsh). Both of its scenes fall in a day slot, and the back room
+  is only seen at night. Your coat as the hooded cloak icon: at 6x it read as a helmet.
+
 ## Captions draw above the cord
 
 On a ring's own screen (a renewal, a one-tap releasing) each caption plate is opaque and draws above the cord and its
