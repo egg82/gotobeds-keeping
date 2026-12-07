@@ -42,6 +42,8 @@ def print_guaranteed(run: Run) -> None:
     """One imperfect player's run, played for its acceptances' forks (`guarantee/`)."""
     logs.info(LOG, "sim.guaranteed", seed=run.seed, player=run.player, final_day=run.state.day, commands=len(run.log),
               violations=len(run.failures))
+    for failure in run.failures:
+        print_failure(failure)
 
 
 def print_branch(branch: Branch) -> None:

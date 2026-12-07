@@ -134,8 +134,6 @@ def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     for run in imperfect_runs(library, seeds, target_day(library), jobs):
         print_guaranteed(run)
         failures += run.failures
-    for failure in failures:
-        print_failure(failure)
     return failures
 
 
