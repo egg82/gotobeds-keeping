@@ -81,7 +81,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "The water mark on the church door has stopped moving, so the water is being held, and the law says I must take notice of it. Ebba Gotobed's recipe book has gone to the county with me. Until it comes back, make only what you know by heart.",
+      "text": "The water mark on the church door has stopped moving, so the water is being held, and the law requires me to act. I have taken Ebba Gotobed's recipe book to the county. Until it comes back, make only what you know by heart.",
       "points_at": [],
       "cue": null
      }
@@ -232,7 +232,7 @@
  "signs": [
   {
    "id": "no_tea",
-   "label": "Cobb refuses the cup unasked",
+   "label": "Cobb turns down the cup before it's offered",
    "line": {
     "id": "sign_no_tea",
     "speaker": {
@@ -255,7 +255,7 @@
   },
   {
    "id": "child_dare",
-   "label": "A child dared your step",
+   "label": "A child touched your step on a dare",
    "line": {
     "id": "sign_child_step",
     "speaker": {

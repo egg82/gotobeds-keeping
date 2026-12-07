@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 1,
+  "save_id": 57,
   "commands": 215,
   "day": 150,
   "month": 7,
@@ -690,7 +690,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "The wax sets, and the mare's browband lies beside the bottle, dry, as if the water never had it.",
+     "text": "The wax sets, and the mare's browband lies beside the bottle, dry, as if the water had never taken it.",
      "points_at": [],
      "cue": null
     }
@@ -715,7 +715,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "The wax sets, and the mare's browband lies beside the bottle, dry, as if the water never had it.",
+       "text": "The wax sets, and the mare's browband lies beside the bottle, dry, as if the water had never taken it.",
        "points_at": [],
        "cue": null
       }

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 1,
+  "save_id": 59,
   "commands": 83,
   "day": 31,
   "month": 3,
@@ -580,7 +580,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "The cord closes up where the doorstep stone was. Down the lane, the candle in the Thews' window goes out, and you sleep until noon.",
+     "text": "The cord closes up where you took the doorstep stone off. Down the lane, the candle in the Thews' window goes out, and you sleep until noon.",
      "points_at": [],
      "cue": null
     }
@@ -605,7 +605,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "The cord closes up where the doorstep stone was. Down the lane, the candle in the Thews' window goes out, and you sleep until noon.",
+       "text": "The cord closes up where you took the doorstep stone off. Down the lane, the candle in the Thews' window goes out, and you sleep until noon.",
        "points_at": [],
        "cue": null
       }

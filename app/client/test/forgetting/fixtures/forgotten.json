@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 1,
+  "save_id": 58,
   "commands": 116,
   "day": 41,
   "month": 3,
@@ -723,7 +723,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "The fire runs through the bundle and dies at the moss. Up the street, Lettice Crane no longer has a brother.",
+     "text": "The fire runs through the bundle and goes out at the wet moss. Up the street, Lettice Crane no longer has a brother.",
      "points_at": [],
      "cue": null
     }
@@ -748,7 +748,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "The fire runs through the bundle and dies at the moss. Up the street, Lettice Crane no longer has a brother.",
+       "text": "The fire runs through the bundle and goes out at the wet moss. Up the street, Lettice Crane no longer has a brother.",
        "points_at": [],
        "cue": null
       }
