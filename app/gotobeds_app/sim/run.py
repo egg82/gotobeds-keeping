@@ -1,11 +1,12 @@
-"""A seeded run: a player plays the content through the engine until a target day, every invariant checked as it goes."""
+"""A seeded run: a player plays the content through the engine until a target day, or until play is over (the ending's
+end card, `engine/endings/close.py`), every invariant checked as it goes."""
 
 import random
 from dataclasses import dataclass
 from itertools import chain
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, State, World, new_game
+from gotobeds_app.engine import Command, State, World, last_slot, new_game, over
 
 from .players import PLAYERS, Player, every_command
 from .readout import Readout
@@ -16,7 +17,7 @@ from .guarantee import check_accepted
 from .showings import Showings
 from .step import attempt, plain
 from .story.break_weeks import check_break_weeks
-from .violation import CUSTOMER_REPEAT, CUSTOMER_ROUND, NO_SOFTLOCK, Violation
+from .violation import CUSTOMER_REPEAT, CUSTOMER_ROUND, END_CARD, NO_SOFTLOCK, Violation
 
 MAX_STEPS = 4000
 """Accepted commands a run may take before it is called stuck."""
@@ -58,6 +59,16 @@ def _advance(state: State, library: Library, world: World, player: Player, rng: 
     return None, None, [Violation(NO_SOFTLOCK, f"no command is accepted on day {state.day} {state.slot.value}")], refused
 
 
+def _past_the_close(state: State, world: World) -> list[Violation]:
+    """A run that played on past its ending's closing slot with no end card, since play there should have stopped."""
+    ending = None if state.ending is None or world.content.endings is None else \
+        next((e for e in world.content.endings.endings if e.id == state.ending.id), None)
+    last = None if ending is None else last_slot(state, world, ending)
+    if last is None or state.day <= last[0] or over(state, world):
+        return []
+    return [Violation(END_CARD, f"{ending.id if ending else '-'} played on past its closing on day {last[0]} with no end card")]
+
+
 def play(library: Library, seed: int, player: str, target_day: int, max_steps: int = MAX_STEPS,
          using: Player | None = None, checked: bool | range = True, forks: bool = False) -> Run:
     """`player` plays from a new game with `seed` until `target_day` is reached or a check fails. Deterministic: the same
@@ -81,7 +92,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     readout.reach(state, world)
     showings, collected = Showings(), Collected()
     for _ in range(max_steps):
-        if state.day >= target_day or found:
+        if state.day >= target_day or found or (state.ending is not None and over(state, world)):
             break
         on = checked is True or (checked is not False and state.day in checked)
         command, after, found, spent = _advance(state, library, world, chooser, rng, on)
@@ -101,8 +112,10 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
         found = [Violation(CUSTOMER_REPEAT, f"{readout.rounds.repeated} customers came again while an unseen visit of the season was left")]
     if not found and checked is True:
         found = check_break_weeks(library, readout, state)
-    if not found and state.day < target_day:
+    if not found and state.day < target_day and not (state.ending is not None and over(state, world)):
         found = [Violation(NO_SOFTLOCK, f"day {target_day} not reached in {max_steps} steps, on day {state.day}")]
+    if not found:
+        found = _past_the_close(state, world)
     if not found and checked is True:
         found = check_replay(seed, log, world, state)
     failures = tuple(Failure(seed, player, v, tuple(log)) for v in found)

@@ -72,7 +72,8 @@ class When:
     within: tuple[int, int] | None = None
     """With `calendar`: the first and last day, counted from the start of the feast or event (negative: before it)."""
     years: str | None = None
-    """`"spent"` when `states` name bands of the years spent (`YEARS_BANDS`), or None."""
+    """`"spent"` when `states` name bands of the years spent (`YEARS_BANDS`); `"left"` when they name `YEARS_LEFT`, whether
+    the years left are at the edge the workings-to-spare figure shows (`standing/costs.py`, `at_edge`); or None."""
 
     @property
     def on_years(self) -> bool:

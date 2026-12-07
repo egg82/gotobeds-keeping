@@ -17,7 +17,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `outcome` ids.
 - `tables_of(cases) -> Mapping[str, CaseTable]` (`tables.py`): each case's public table: features, conditions with the
   grimoire's `has` marks, remedies with the conditions they treat, a feature's evidence `ring` when it has one
-  (`unknown_id` at `cases.<case id>.features[i].ring` for a ring content does not have). The case's truth and each remedy's `outcome` id are
+  (`unknown_id` at `cases.<case id>.features[i].ring` for a ring content does not have), and the case family a feature
+  names when its evidence is that family's record (`customers/family_rows.py`). The case's truth and each remedy's `outcome` id are
   never in it.
 - `cases_from_data(data) -> dict[str, Case]`: the list of cases by id. Errors are `ContentFormatError`: `bad_type` at
   `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with
@@ -60,7 +61,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   beat leaves again, `unknown_id` at `.beat` for no visit or scene, `unknown_state` for a state that beat can never
   stand in, and `decided_after_count` for a beat unplaced or able to stand open on or after the count day.
   `check_whens(content, threadings)` (`when_checks.py`): first `unannounced_without_when` at `visits[i].unannounced` for
-  an unannounced visit with no `when` (hiding an unconditional visit only hides a visitor the calendar should show); an
+  an unannounced visit with no `when` (hiding an unconditional visit only hides a visitor the calendar should show; only
+  an unannounced visit may carry `waits_until`, the last day it waits to come, `unknown_field` otherwise); an
   unannounced visit's `when` is then checked as a scene's. Then per visit and per scene whose `when` names a known beat:
   `unknown_state` at `visits[i].when.is[j]` or `scenes[i].when.is[j]` for a state that beat can never stand in
   (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `left`
@@ -75,7 +77,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `"patron"`; `unknown_state` at `<entry>.when.is[j]` for a band not in `engine.BANDS`; and for a visit,
   `unsettled_state` there for every band unless nothing can move that patron's trust by then (every placed visit
   before it that can has settled more than `engine.CERTAIN_DAYS` before its day; else the calendar could be wrong).
-  A `when` on `years` (`returns/years_when.py`): `bad_value` at `<entry>.when.years` for a value but `"spent"`, `unknown_state` for a
+  A `when` on `years` (`returns/years_when.py`): `bad_value` at `<entry>.when.years` for a value but `"spent"` or `"left"`, `unknown_state` for a
   band not in `engine.YEARS_BANDS`, and for a visit `unsettled_state`; an idle vignette's `when` must be on `years` (`not_years`).
   A `when` on `hold` likewise: `unknown_id` at `<entry>.when.hold` for a reading not in `engine.HOLD_BANDS`,
   `unknown_state` at `<entry>.when.is[j]` for a band that reading does not have, and for a visit `unsettled_state` there.
@@ -165,7 +167,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      but has no `trade` supply naming the visit's villager. For an ask visit: `missing_outcome` at
      `visits[i].on_outcome`, detail `(outcome id,)`, for each pick's `outcome` with no entry (in pick order);
      `unknown_outcome` at `visits[i].on_outcome.<k>` for an entry no pick names; `ask_without_work` at
-     `visits[i].on_outcome.<k>.works` for an entry that owes no night work and makes up no everyday bottle. Then, per `on_outcome` entry in data order:
+     `visits[i].on_outcome.<k>.works` for an entry that owes no night work, makes up no everyday bottle and is not marked
+     `concludes`. Then, per `on_outcome` entry in data order:
      `owes_without_due` at `visits[i].on_outcome.<k>.hands_over` or `.works` when it names that but the visit has no
      `due_in_days` (an owed visit needs a due day); `promised_without_hands_over` at `visits[i].on_outcome.<k>.promised`
      when it names `promised` but neither `hands_over` nor `works` (the line could never be said);
@@ -179,7 +182,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      book's opening `scene`. `unknown_id` at `days.played[i].<slot>[j]`, `days.unplaced[i].beat` or
      `book.opening.scene` for a beat id no visit or scene has;
      `placed_twice` at `visits[i]` or `scenes[i]` for a beat placed more than once; `unplaced` at `visits[i]` or
-     `scenes[i]` for one placed nowhere; `knot_in_keeping_window` at `visits[i]` for a daylight knot on a played day from
+     `scenes[i]` for one placed nowhere; `waits_before_own_day` at `visits[i].waits_until` for a wait that ends before the
+     day the visit is placed on; `knot_in_keeping_window` at `visits[i]` for a daylight knot on a played day from
      the day a visit asks for a threaded keeping through its `due_in_days`. Then, per played day: `missing_skip_line` at `days.played[i]` when it
      `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
      A scene in `days.riding`, or named by a visit's `returns`, counts as placed. After the shelves, `riding/checks.py`: `unknown_id` at

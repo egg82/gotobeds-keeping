@@ -5,7 +5,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter
+from gotobeds_app.engine import over, close_scenes, EndSlot, Next, Reached, Slot, State, apply, counter
 from gotobeds_app.engine.passing.beat_state import comes
 from tests.ending_contract.shipped_walk import overriding, result_sets, shipped_world, standing_in, walk
 
@@ -26,9 +26,9 @@ def _in(colouring: str = "light", door: str = "wat", results: tuple[tuple[str, s
 def _seen(state: State) -> list[tuple[Slot, str]]:
     """Every beat seen from `state` to the end of the ending day, with its slot."""
     w, seen = shipped_world(), list[tuple[Slot, str]]()
-    while state.day == ENDING_DAY:
+    while state.day == ENDING_DAY and not over(state, w):
         beat = counter(state, w)
-        if beat is not None:
+        if beat is not None and beat not in close_scenes(w.content):
             seen.append((state.slot, beat))
         state = apply(state, EndSlot() if beat is None else Next(), w)
     return seen
@@ -47,11 +47,11 @@ def test_ebba_walks_in_at_dusk_on_the_ending_day():
                                                          ("years", "new_years", "new_night"),
                                                          ("light", "new_light", "new_night")])
 def test_the_colouring_comes_before_the_door_and_she_sleeps_that_night(colouring: str, scene: str, night: str):
-    assert _ours(_in(colouring)) == [*OPENING, "new_maud_same", scene, "new_door_wat", night]
+    assert _ours(_in(colouring)) == [*OPENING, "new_maud_same", scene, "new_door_wat", night, "new_close"]
 
 
 def test_in_the_sleep_version_she_sits_up_with_you_instead():
-    assert _ours(_in("sleep"))[-2:] == ["new_door_wat", "new_sleep"]
+    assert _ours(_in("sleep"))[-3:] == ["new_door_wat", "new_sleep", "new_close"]
 
 
 @pytest.mark.parametrize(("results", "scene"), [
@@ -76,9 +76,10 @@ def _fate(results: dict[str, str]) -> str:
     """The fate scene the fiction gives `results`, worked out apart from the scenes' own `when`s."""
     if results["abner_maud_changing"] == "maud_changing":
         return "new_maud_changing"
-    if results["abner_maud_water"] == "abner_let_go":
+    if results["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "new_maud_water"
-    return "new_maud_grey" if standing_in(results, "abner_maud_years") == "maud_grey_hair" else "new_maud_same"
+    grey = standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned")
+    return "new_maud_grey" if grey else "new_maud_same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
@@ -105,7 +106,7 @@ def test_terms_from_an_earlier_job_are_not_answered_here():
 
 @pytest.mark.parametrize("door", ["bryony", "wat", "lettice"])
 def test_the_second_patron_comes_by_before_the_night(door: str):
-    assert _ours(_in("memories", door))[-2:] == [f"new_door_{door}", "new_night"]
+    assert _ours(_in("memories", door))[-3:] == [f"new_door_{door}", "new_night", "new_close"]
 
 
 def test_another_ending_shows_none_of_it():

@@ -230,6 +230,10 @@ arrival (`app/gotobeds_app/sim/showings.py`) and an entry no policy's run writes
 - **Rejected:** a picture behind the arrival (the shop's front with its door open). It showed an empty doorway, needed
   an exception for an arrival at the back step, and covered the room's controls while it was read.
 
+Ebba has no face, so her few spoken lines, one at the close of each ending she is present in, are drawn in her hand:
+the slanted violet face of her notes, with no portrait (owner, #758). It is the line's `hand` field (`"ebba"`), never a
+reading of who speaks.
+
 ## A regional turn of phrase belongs to one speaker
 
 A regional or folksy marker ("I'll not", "I'd sooner", "folk", "I've a", a tag question) is kept only where it is one

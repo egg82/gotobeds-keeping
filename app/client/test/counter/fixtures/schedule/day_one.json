@@ -188,7 +188,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      },
      "icon": "fish"
     }
@@ -244,7 +245,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      },
      "icon": null
     }
@@ -294,7 +296,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      },
      "icon": null
     }

@@ -27,7 +27,8 @@ def _ours(state: State) -> list[tuple[int, Slot, str]]:
                                                   ("years", ["boots_kit_kept", "boots_ebba", "boots_years"]),
                                                   ("light", ["boots_kit_let_go", "boots_ebba"])])
 def test_the_first_night_passes_with_no_lamp_and_bryony_has_kit_s_keeping(colouring: str, after: list[str]):
-    assert _ours(_in(colouring)) == [(FIRST_NIGHT, Slot.AFTERNOON, b) for b in ("boots_dusk", *after)]
+    closing = "boots_close_light" if colouring == "light" else "boots_close"
+    assert _ours(_in(colouring)) == [(FIRST_NIGHT, Slot.AFTERNOON, b) for b in ("boots_dusk", *after, closing)]
 
 
 def test_the_mix_plays_only_while_kit_is_still_kept_and_otherwise_wat_s_ending_has_bryony_at_the_door():

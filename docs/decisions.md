@@ -74,10 +74,14 @@ whose heading is not in that file.
   line keyed on how it ended.
 - [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
   case view shows that ring read-only beside the feature.
+- [A row can be answered from the book](decisions/counter.md): a feature naming a case family shows that family's last
+  grimoire record under the grid as evidence only, never marked; Amos's green aches teach it.
 - [A choice shows what each way costs](decisions/counter.md): a remedy that lets a ring give way or releases it says which,
   and on what day, from the server; the first time, a line says what the two cost.
 - [A dilemma leaves two standing, and the page says so](decisions/counter.md): a case marked `dilemma` has two true
   conditions, both cure, and the page says no mark chooses between them.
+- [A person-reading offers two humane responses](decisions/counter.md): a person-reading's one condition takes two
+  responses that differ in values, both meeting it at the same trust, each with its own mark.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 
@@ -100,6 +104,8 @@ whose heading is not in that file.
 
 - [The patron who trusts you most picks the ending](decisions/endings.md): the ending is decided on day 284, the day
   after Martinmas, by a rule over trust and finished ways; the section also says how each ending is coloured.
+- [The ending acknowledges what the player did, then ends](decisions/endings.md): a close of one beat per major choice
+  and at most four epilogue lines, then the ending's closing image, its end card, and play stops.
 - [Once an ending is fixed, play is its own scenes](decisions/endings.md): after the ending is fixed, the engine accepts
   only passing time and plays only that ending's scenes.
 

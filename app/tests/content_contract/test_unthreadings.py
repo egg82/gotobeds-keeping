@@ -38,6 +38,24 @@ def releasing(d: dict[str, Any], key: str = "o_tea", case: str = "first") -> dic
     return put(d, ("visits", 0, "on_outcome", key, "releases"), case)
 
 
+def later_visit(d: dict[str, Any], case: str) -> dict[str, Any]:
+    """`d` with a second visit like the first, on a later day, whose tea reply owes releasing `case`: a later case on
+    the ring. (Cases one visit owes through different replies are alternatives, never earlier and later.)"""
+    again = json.loads(json.dumps(d["visits"][0])) | {"id": "ann_again"}
+    again["on_outcome"] = {"o_tea": {**again["on_outcome"]["o_tea"], "releases": case}}
+    later = {"day": 2, "morning": ["ann_again"], "afternoon": [], "night": [], "source": "design"}
+    return {**d, "visits": [*d["visits"], again], "days": {**d["days"], "played": [*d["days"]["played"], later]}}
+
+
+def test_cases_one_visit_owes_through_two_replies_are_each_checked_from_the_same_starts() -> None:
+    """Two releasings of the supper owed by one visit's two replies: the visit ends one way, so the second is checked
+    from the ring as hung, never from the starts the first leaves (where there would be nothing left to free)."""
+    d = releasing(releasing(with_ring(data())), "o_tonic", "twin")
+    twin = entry(id="twin", outcome="twin_o")
+    del twin["guide"]
+    assert check_unthreadings(content(d), unthreadings_from_data(file(entry(), twin))) == ()
+
+
 def test_the_loader_reads_releasing_cases_only_when_the_file_is_there(tmp_path: Path) -> None:
     assert load_content(write(data(), tmp_path / "none"), calendar()).unthreadings == {}
     d = with_ring(releasing(data()))
@@ -91,7 +109,7 @@ def test_each_problem_is_reported_where_it_is() -> None:
 def test_a_later_case_on_the_ring_is_checked_from_every_start_the_earlier_ones_leave() -> None:
     """The second case comes after the first; from the ring as first hung (the first missed) it solves, but once the
     first freed the supper there is nothing left for it to free."""
-    d = releasing(releasing(with_ring(data())), "o_tonic", "again")
+    d = later_visit(releasing(with_ring(data())), "again")
     again = entry(id="again", outcome="again_o")
     del again["guide"]
     found = check_unthreadings(content(d), unthreadings_from_data(file(entry(), again)))
@@ -103,7 +121,7 @@ def test_a_later_case_that_drops_a_subject_an_earlier_one_freed_is_not_cumulativ
     charms = first_data()["charms"]
     two = [cord() | {"charms": [*charms[:2], names, *charms[2:]],
                      "subjects": [*first_data()["subjects"], {"id": "day", "name": "the day"}]}]
-    d = releasing(releasing(with_ring(data())), "o_tonic", "day_only")
+    d = later_visit(releasing(with_ring(data())), "day_only")
     first_case = {k: v for k, v in entry().items() if k != "guide"}
     later = {**first_case, "id": "day_only", "frees": ["day"], "outcome": "day_o"}
     found = check_unthreadings(content(d), unthreadings_from_data(file(first_case, later, cords=two)))

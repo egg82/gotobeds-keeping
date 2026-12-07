@@ -26,6 +26,8 @@ from dataclasses import dataclass
 from ..back_room.call import stayed
 from ..content import Visit, When
 from ..counter.order import slot_beats
+from ..counter.waiting import waits_on
+from .latest import latest
 from ..day import ORDER, Slot
 from ..standing.pages import way_state
 from ..standing.patrons import BOND, never_asked, trust, worth
@@ -88,6 +90,7 @@ def _to_come(state: State, world: World, beat: str) -> Pos | None:
     if at is None:
         return None
     day, i = at
+    day, i = later[0] if (day, i) < here(state)[:2] and (later := waits_on(state, world, beat)) else (day, i)  # waits
     if ORDER[i] is Slot.MORNING and state.asleep(day, Slot.MORNING):
         i = ORDER.index(Slot.AFTERNOON)
     if (day, i) < here(state)[:2] or frozen(state) and beat not in beats_on(state, world, day, ORDER[i], (beat,)):
@@ -200,7 +203,9 @@ def _settles(state: State, world: World, beat: str, states: frozenset[str], befo
                 and (reached is ANY or bool(states & reached)))
     at = to_come(state, world, beat)
     if at is None or at >= before or not _comes(state, world, beat, at, given, (*path, beat)):
-        return False
+        at = latest(state, world, beat)  # a visit that waits may still come on its last day
+        if at is None or at >= before or not _comes(state, world, beat, at, given, (*path, beat)):
+            return False
     if not states & {"open", "owed"} and given.first(beat, _after(at)) > before:
         return False
     return reached is ANY or bool(states & reached)

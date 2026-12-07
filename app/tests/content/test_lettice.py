@@ -2,7 +2,6 @@
 dream on day fifteen whose chart reads to asking about the door, and ten days later Jory's coat, which burns only if
 she said what she did. The coat keys on her first visit's recorded result through each coat visit's `when`."""
 from collections.abc import Callable
-from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.services import shipped
@@ -45,7 +44,7 @@ def test_lettice_is_a_patron_with_a_face_and_a_page_and_her_visits_fall_on_the_p
     days = {d.day: d.beats for d in LIB.content.days.played}
     assert days[10][engine.Slot.MORNING] == ("wat_kit_renewal",)
     assert days[10][engine.Slot.AFTERNOON][1] == "bryony_jory_gossip"
-    assert days[15][engine.Slot.MORNING][0] == "lettice_dream" and days[25][engine.Slot.MORNING][1:] == COATS
+    assert days[15][engine.Slot.MORNING][0] == "lettice_dream" and days[25][engine.Slot.MORNING][-2:] == COATS
     assert (visit("lettice_dream").due_in_days, visit("lettice_coat").due_in_days) == (6, 4)
 
 
@@ -53,24 +52,29 @@ def test_the_dream_chart_adds_a_third_mark_and_reads_to_asking_about_the_door():
     case = LIB.cases["lettice_dream"]
     verdict = check_case(case)
     assert verdict.ok and len(case.features) == 3 and verdict.min_reading >= 2
-    [win] = verdict.winners
-    reply = visit("lettice_dream").on_outcome[case.remedy(win.remedy).outcome]
-    assert reply.meets == "real_problem" and reply.hands_over is None and reply.works is None
+    assert {w.remedy for w in verdict.winners} == {"ask_door", "read_label"}
+    for win in verdict.winners:
+        reply = visit("lettice_dream").on_outcome[case.remedy(win.remedy).outcome]
+        assert reply.meets == "real_problem" and reply.hands_over is None and reply.works is None
     assert {r.meets for r in visit("lettice_dream").on_outcome.values()} == {"real_problem", "request", "neither"}
 
 
-def test_the_two_coat_charts_differ_only_in_whether_the_coat_came_in():
+def test_the_two_coat_charts_differ_only_in_whether_the_coat_came_in_and_the_second_response_to_their_own_answer():
     held, let_go = LIB.cases["lettice_coat_held"], LIB.cases["lettice_coat_let_go"]
     assert check_case(held).ok and check_case(let_go).ok
-    assert (held.features, held.conditions, held.treats) == (let_go.features, let_go.conditions, let_go.treats)
+    assert held.features == let_go.features
+    assert [(c.id, c.has) for c in held.conditions] == [(c.id, c.has) for c in let_go.conditions]
     assert {k for k in held.truth if held.truth[k] != let_go.truth[k]} == {"came_in"}
-    assert replace(held, id="", truth=let_go.truth, remedies=let_go.remedies) == replace(let_go, id="")
+    own = {"held": "ask_ribbon", "let_go": "burn_at_home"}
+    assert held.treats["held"] == ("tell_held", own["held"]) and let_go.treats["let_go"] == ("burn_with_her", own["let_go"])
+    first = {k: v[0] for k, v in held.treats.items()}
+    assert first == {k: v[0] for k, v in let_go.treats.items()}
 
 
 def test_after_she_confesses_the_coat_comes_in_and_burns():
     state = coat_after(engine.Serve("lettice_dream", "guilt", "ask_door"))
     assert (state.day, engine.counter(state, WORLD)) == (25, "lettice_coat")
-    [win] = check_case(LIB.cases["lettice_coat_let_go"]).winners
+    win = next(w for w in check_case(LIB.cases["lettice_coat_let_go"]).winners if w.remedy == "burn_with_her")
     after = engine.apply(state, engine.Serve("lettice_coat", win.condition, win.remedy), WORLD)
     assert after.results[-1] == ("lettice_coat", "coat_burns")
     assert engine.trust(after, "lettice") == 4

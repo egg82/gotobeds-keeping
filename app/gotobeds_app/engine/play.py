@@ -55,7 +55,7 @@ def apply(state: State, command: Command, world: World) -> State:
     (`standing/known.py`), the ending fixed once reached (`endings/pick.py`) and the beat at the counter still there
     unless it went (`counter/order.py`, `hold`), in that order (`counter/let_go.py`, `followed`); Refused leaves `state` as it was. Once an
     ending is fixed only its scenes and the days passing are accepted (`endings/after.py`, `refusal`)."""
-    refused = refusal(state, command)
+    refused = refusal(state, world, command)
     if refused is not None:
         raise Refused(refused)
     match command:

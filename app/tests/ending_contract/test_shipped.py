@@ -78,6 +78,8 @@ def test_the_simulator_s_ending_check_goes_red_on_a_broken_rule():
 
 def test_a_wait_after_the_ending_is_fixed_changes_nothing_but_the_time_even_on_a_calendar_never_opened():
     w, state = _world(), _martinmas()
-    state = replace(state, day=429, bar_introduced=False, introduced=tuple(i for i in state.introduced if i[0] != "calendar"))
+    # Spread thin closes on day 429's morning, so a wait from it is still a wait in play; the walked shop is over by then.
+    state = replace(state, day=429, beat=0, ending=Reached("spread_thin", "spread_thin", "light", None), bar_introduced=False,
+                    introduced=tuple(i for i in state.introduced if i[0] != "calendar"))
     after = apply(state, WaitFor("lammas"), w)
     assert check_ending(state, after, w) == []

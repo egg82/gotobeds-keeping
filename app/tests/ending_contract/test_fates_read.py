@@ -95,7 +95,7 @@ def test_no_scene_keeps_a_copy_of_itself_for_each_entry_that_can_meet_a_fate():
     scenes = shipped().content.scenes
     assert _copies(scenes) == []
     base = scenes[0]
-    one = replace(base, id="planted_one", when=When("abner_maud_water", ("abner_let_go",)))
+    one = replace(base, id="planted_one", when=When("abner_maud_water", ("abner_let_go", "abner_gate_goodbye")))
     two = replace(base, id="planted_two", when=When("abner_maud_changing", ("maud_changing",)))
     assert _copies((*scenes, one, two)) == [("planted_one", "planted_two")], "the guard sees a copy"
 

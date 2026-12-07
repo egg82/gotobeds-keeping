@@ -5,11 +5,13 @@
    "features": [
     {
      "ring": null,
+     "record": null,
      "id": "gran_opinions",
      "name": "Gran still has opinions"
     },
     {
      "ring": null,
+     "record": null,
      "id": "bryony_yawning",
      "name": "Bryony is yawning"
     }
@@ -203,21 +205,25 @@
    "features": [
     {
      "ring": null,
+     "record": null,
      "id": "a",
      "name": "Feature a"
     },
     {
      "ring": null,
+     "record": null,
      "id": "b",
      "name": "Feature b"
     },
     {
      "ring": null,
+     "record": null,
      "id": "c",
      "name": "Feature c"
     },
     {
      "ring": null,
+     "record": null,
      "id": "d",
      "name": "Feature d"
     }

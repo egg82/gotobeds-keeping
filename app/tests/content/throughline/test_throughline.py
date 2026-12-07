@@ -60,9 +60,9 @@ def test_a_morning_slept_through_is_skipped_on_the_ninth_shutters_and_waits_for_
 
 @pytest.mark.parametrize(("results", "clues", "told", "untold", "column"), [
     ((), (), False, True, False),
-    ((("abner_offer", "seen"),), (), True, False, False),
+    ((("abner_offer", "left"),), (), True, False, False),
     ((), (("ebba", 9),), False, True, True),
-    ((("abner_offer", "seen"),), (("ebba", 9),), True, False, True),
+    ((("abner_offer", "left"),), (("ebba", 9),), True, False, True),
 ])
 def test_the_street_knew_comes_in_the_variant_the_save_earned(results: tuple[tuple[str, str], ...], clues: tuple[tuple[str, int], ...],
                                                                told: bool, untold: bool, column: bool) -> None:

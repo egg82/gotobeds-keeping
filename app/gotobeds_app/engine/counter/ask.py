@@ -9,6 +9,9 @@ a keeping's `asker` is recorded as having asked for it and the ring is threaded 
 releasing is done at night (`back_room/release.py`). Refused: `not_here` (`visit` is not the ask visit at the counter), then
 `unknown_pick`, then `daylight_pick` (its reply performs a daylight form, which `Daylight` does: `daylight.py`), then
 `back_room_sealed` (`visits.owe`).
+A pick whose reply is marked `concludes` (Lettice's two cups) owes no work and performs no form, and concludes the
+visit as it is chosen, as a serve with no remedy owed concludes a diagnosis: its `outcome` is the result, the visit concludes on that
+reply (`visits.py`, `concluded`) and its beat goes behind the player.
 Letting an ask visit go (`Next`, or ending the slot) records `"left"` and promises nothing. Refused `already_owed` once
 the pick has been taken. A pick whose reply has `terms` keeps the visit at the counter while they are asked.
 
@@ -17,13 +20,15 @@ in any slot. If the visit is at the counter its beat goes behind the player. Ref
 `visit` is asking terms), then `unknown_term` (`term` is not among those `offered` now)."""
 
 
+from dataclasses import replace
+
 from ..back_room.wall import hang
 from ..commands import Choose, Terms
 from ..errors import Refused
 from ..state import State
 from . import terms
 from .order import behind, counter
-from .visits import meet, owe, visit_of
+from .visits import concluded, meet, owe, visit_of
 from ..world import World
 
 
@@ -38,6 +43,10 @@ def choose(state: State, world: World, command: Choose) -> State:
         raise Refused("unknown_pick")
     if reply.daylight is not None:
         raise Refused("daylight_pick")
+    if reply.concludes:
+        after = hang(meet(state, world, visit.id), world, visit)
+        after = concluded(replace(after, results=(*after.results, (visit.id, command.pick))), world, visit, reply)
+        return behind(after, state, world)
     after = owe(hang(meet(state, world, visit.id), world, visit), world, visit, reply, command.pick)
     return after if reply.terms else behind(after, state, world)
 

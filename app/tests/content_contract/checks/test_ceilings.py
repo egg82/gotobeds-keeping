@@ -94,15 +94,18 @@ def test_a_row_over_the_ceiling_needs_a_reason() -> None:
 
 
 def test_the_two_miss_start_is_a_planned_row_with_its_reason() -> None:
-    [row] = [r for r in rows("unthreading") if "settled" in r]
-    assert (row["case"], row["settled"], row["pieces"]) == ("maud_years", [], 7) and row["reason"]
+    found = [r for r in rows("unthreading") if "settled" in r]
+    assert [(r["case"], r["settled"], r["pieces"]) for r in found] == [("maud_years", [], 7), ("maud_years_warned", [], 7)]
+    assert all(r["reason"] for r in found)
     unreasoned = [{k: v for k, v in r.items() if k != "reason"} for r in rows("unthreading")]
-    assert check(data=plan(unthreading=unreasoned)) == [("unthreadings.maud_years", "over_ceiling", ("7>5", "settled="))]
+    assert check(data=plan(unthreading=unreasoned)) == [(f"unthreadings.{c}", "over_ceiling", ("7>5", "settled="))
+                                                         for c in ("maud_years", "maud_years_warned")]
 
 
 def test_a_releasing_start_over_the_ceiling_that_no_row_names_is_refused() -> None:
     unnamed = [r for r in rows("unthreading") if "settled" not in r]
-    assert check(data=plan(unthreading=unnamed)) == [("unthreadings.maud_years", "over_ceiling", ("7>5", "settled="))]
+    assert check(data=plan(unthreading=unnamed)) == [(f"unthreadings.{c}", "over_ceiling", ("7>5", "settled="))
+                                                     for c in ("maud_years", "maud_years_warned")]
 
 
 def test_a_named_start_the_case_cannot_meet_is_off_plan() -> None:
@@ -121,6 +124,8 @@ def test_a_releasing_whose_visits_wait_on_an_earlier_one_counts_only_starts_afte
     assert whole == {None}, "her last visit comes only once her years are released"
     years = {k[2]: n for k, n in sizes().items() if k[:2] == ("unthreading", "maud_years")}
     assert years == {None: 3, ("nights",): 5, (): 7}, "the make-up meets the same starts as Abner 3"
+    warned = {k[2]: n for k, n in sizes().items() if k[:2] == ("unthreading", "maud_years_warned")}
+    assert warned == years, "the warned twin meets the same starts as the releasing it stands beside"
 
 
 def test_the_guided_first_keeps_three_live_charms() -> None:
@@ -129,7 +134,7 @@ def test_the_guided_first_keeps_three_live_charms() -> None:
 
 def test_the_readout_counts_each_workings_spread_against_its_ceiling() -> None:
     [unthreading] = [s for s in spread(shipped(), sizes()) if s.working == "unthreading"]
-    assert unthreading.over == 1 and unthreading.unbuilt == 0
+    assert unthreading.over == 2 and unthreading.unbuilt == 0
     assert sum(k for _, k in unthreading.sizes) == len(unthreading.rows)
 
 

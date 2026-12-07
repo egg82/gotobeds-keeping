@@ -58,7 +58,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    },
    {
     "id": "tom_reeder_recalled",
@@ -77,7 +78,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    },
    {
     "id": "bryony_tom_never_ill",
@@ -106,7 +108,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    },
    {
     "id": "bryony_who_wants_it",
@@ -125,7 +128,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    },
    {
     "id": "bryony_counts_them",
@@ -159,7 +163,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   ],
   "case": "bryony_tom_cough",
@@ -577,7 +582,8 @@
    ],
    "backdrop": null,
    "figures": [],
-   "light": null
+   "light": null,
+   "hand": null
   }
  },
  "chalk": {
@@ -835,7 +841,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -854,7 +861,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     }
    ],
    "found": false
@@ -864,5 +872,6 @@
   "on": false,
   "step": null,
   "greyed": []
- }
+ },
+ "end_card": null
 }

@@ -9,6 +9,7 @@ import pytest
 
 from gotobeds_app.api.views.blank_list import blank_list_view
 from gotobeds_app.content import check_grimoire
+from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, When, apply, counter, list_names, yours_written
 from gotobeds_app.engine.endings.fixed import fate_entries, fate_routes, fates
 from gotobeds_app.engine.passing.beat_state import comes
@@ -44,9 +45,9 @@ def _in(colouring: str = "light") -> State:
 
 def _seen(state: State, until: int = FRIDAY) -> list[tuple[int, Slot, str]]:
     w, seen = shipped_world(), list[tuple[int, Slot, str]]()
-    while state.day <= until:
+    while state.day <= until and not over(state, w):
         beat = counter(state, w)
-        if beat is not None:
+        if beat is not None and beat not in close_scenes(w.content):
             seen.append((state.day, state.slot, beat))
         state = apply(state, EndSlot() if beat is None else Next(), w)
     return seen
@@ -90,7 +91,7 @@ def test_a_played_save_with_every_name_written_reaches_the_ending_and_the_shopke
     while state.ending is None:
         state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
     assert state.ending.id == "everyone_else", "the rule picked it from the names written"
-    while state.day <= CLEAR:
+    while state.day <= CLEAR and not over(state, w):
         state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
     assert yours_written(state, w) == CLEAR
 
@@ -176,7 +177,7 @@ def test_the_freeze_lets_this_ending_s_scene_write_the_line_and_nothing_else():
 def test_a_confession_through_the_held_coat_burns_the_coat_before_the_ending_day():
     w = shipped_world()
     scene = next(s for s in w.content.scenes if s.id == "lettice_coat_burns_late")
-    assert scene.when is not None and (scene.when.beat, scene.when.states) == ("lettice_coat_held", ("coat_held",))
+    assert scene.when is not None and (scene.when.beat, scene.when.states) == ("lettice_coat_held", ("coat_held", "coat_ribbon"))
     assert When("lettice_coat_burns_late", ("seen",)) in fate_routes(w, "lettice"), "the burning writes the name"
     days = {b: d.day for d in w.content.days.played for beats in d.beats.values() for b in beats}
     visit = next(v for v in w.content.visits if v.id == "lettice_coat_held")

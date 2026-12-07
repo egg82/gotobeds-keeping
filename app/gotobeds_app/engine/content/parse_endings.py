@@ -4,9 +4,10 @@ from typing import Any
 
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
-from .model_endings import ENDING_KINDS, FICTIONS, FIGURES, PATRONS_OF_KIND, EndingType, Endings, Fate, Stand
+from .model_endings import (ENDING_KINDS, FICTIONS, FIGURES, MOST_EPILOGUE, PATRONS_OF_KIND, Close, CloseGroup, EndingType,
+                            Endings, Fate, Stand)
 from .model_when import When
-from .parse_visits import when_from_data
+from .parse_visits import news_candidates, when_from_data
 
 
 def _figures(data: Any, where: str) -> tuple[Stand, ...]:
@@ -24,7 +25,7 @@ def _figures(data: Any, where: str) -> tuple[Stand, ...]:
 
 def _ending(data: Any, where: str) -> EndingType:
     o = obj(data, where, ("id", "kind", "patrons", "figures", "source"), ("finished", "unfinished", "scenes", "fiction", "card", "when",
-                                                                          "reach", "exempt", "fates"))
+                                                                          "reach", "exempt", "fates", "name", "closing", "end_card"))
     kind = choice(o["kind"], at(where, "kind"), ENDING_KINDS)
     patrons = texts(o["patrons"], at(where, "patrons"))
     if len(patrons) != PATRONS_OF_KIND[kind] or len(set(patrons)) != len(patrons):
@@ -52,7 +53,9 @@ def _ending(data: Any, where: str) -> EndingType:
                       fiction=fiction, scenes=scenes, figures=_figures(o["figures"], at(where, "figures")),
                       card=text(o["card"], at(where, "card")) if "card" in o else None,
                       when=_when(o["when"], at(where, "when"), kind) if "when" in o else None,
-                      reach=reach, exempt=exempt,
+                      reach=reach, exempt=exempt, name=text(o["name"], at(where, "name")) if "name" in o else None,
+                      closing=texts(o["closing"], at(where, "closing"), 1) if "closing" in o else (),
+                      end_card=news_candidates(o["end_card"], at(where, "end_card")) if "end_card" in o else (),
                       fates=tuple(_fate(f, f"{at(where, 'fates')}[{i}]") for i, f in enumerate(listed(o.get("fates", []), at(where, "fates")))))
 
 
@@ -79,11 +82,27 @@ def _fate(data: Any, where: str) -> Fate:
     return Fate(text(o["patron"], at(where, "patron")), not_by)
 
 
+def _groups(data: Any, where: str) -> tuple[CloseGroup, ...]:
+    out: list[CloseGroup] = []
+    for i, g in enumerate(listed(data, where, 1)):
+        here = f"{where}[{i}]"
+        o = obj(g, here, ("scenes",), ("skip",))
+        out.append(CloseGroup(texts(o["scenes"], at(here, "scenes"), 1), texts(o["skip"], at(here, "skip"), 1) if "skip" in o else ()))
+    return tuple(out)
+
+
+def _close(data: Any, where: str) -> Close:
+    o = obj(data, where, ("finale", "most", "pool"))
+    return Close(_groups(o["finale"], at(where, "finale")), count(o["most"], at(where, "most"), 1, MOST_EPILOGUE),
+                 _groups(o["pool"], at(where, "pool")))
+
+
 @faults_as(ContentFormatError)
 def endings_from_data(data: Any, where: str = "") -> Endings:
-    o = obj(data, where, ("day", "endings", "source"), ("light_reach",))
+    o = obj(data, where, ("day", "endings", "source"), ("light_reach", "close"))
     ew = at(where, "endings")
     endings = tuple(_ending(e, f"{ew}[{i}]") for i, e in enumerate(listed(o["endings"], ew)))
     unique([e.id for e in endings], ew)
     return Endings(count(o["day"], at(where, "day")), endings, source(o, where),
-                   _percent(o.get("light_reach"), at(where, "light_reach")))
+                   _percent(o.get("light_reach"), at(where, "light_reach")),
+                   _close(o["close"], at(where, "close")) if "close" in o else None)

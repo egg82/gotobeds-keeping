@@ -3,6 +3,7 @@
 from dataclasses import replace
 
 from gotobeds_app.content.endings.checks import check_endings
+from gotobeds_app.engine import over
 from gotobeds_app.engine import (Content, EndSlot, Next, Reached, Scene, Slot, When, apply, counter, endings_from_data,
                                  has_scenes, line_from_data)
 from tests.ending_contract.build import BARE, DAY, world
@@ -65,7 +66,7 @@ def _shown(ending_id: str, kind: str, until: int, content: Content | None = None
     w = w if content is None else replace(w, content=content)
     state = replace(walk(), ending=Reached(ending_id, kind, "none"))
     out: list[tuple[int, Slot, str]] = []
-    while state.day < until:
+    while state.day < until and not over(state, w):
         beat = counter(state, w)
         if beat is not None and beat.startswith("card"):
             out.append((state.day, state.slot, beat))

@@ -78,7 +78,8 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   return {
     scene: drawScene(doc, counter, item?.line ?? null),
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
-    slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null ? null : IDLE_LINE, finish),
+    // Once play is over the end card says it; an idle "No one is at the counter" under it would say play goes on.
+    slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null || counter.endCard != null ? null : IDLE_LINE, finish),
     work: drawWork(doc, shown, ready, counter?.slot ?? null),
     choices,
   };

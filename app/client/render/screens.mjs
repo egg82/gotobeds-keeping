@@ -48,6 +48,7 @@ export const SCREENS = [
   { name: 'resting, the slot done', state: 'counter/fixtures/settled/slot_done', steps: [] },
   { name: 'resting, a commission due today', state: 'counter/fixtures/state_commission_due_today', steps: [] },
   { name: 'end of the slot', state: 'counter/fixtures/empty_counter', steps: [tap('end_slot')] },
+  { name: 'the end card', state: 'endcard/fixtures/nine_nights_over', covers: '.end-card', steps: [{ do: 'wait', for: '.end-card' }] },
   { name: 'calendar', state: 'counter/fixtures/empty_counter', steps: [tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },
   { name: 'calendar, a wait\'s costs', state: 'counter/fixtures/empty_counter', steps: [tap('open_calendar'), tap('wait_for'), { do: 'wait', for: '[data-action="wait_go"]' }] },
   { name: 'the offered wait\'s costs', state: 'counter/fixtures/settled/after_wilf', steps: [tap('wait_offer')] },

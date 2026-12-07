@@ -11,7 +11,7 @@ from gotobeds_app.api.counter_views import counter_view
 from gotobeds_app.api.views.wall.ledger import ledger_view
 from gotobeds_app.api.views.blank_list import blank_list_view
 from gotobeds_app.api.views.front import shelves_view
-from gotobeds_app.engine import (EndSlot, Hung, Next, Open, Refused, Renew, Slot, State, When, apply, counter, new_game,
+from gotobeds_app.engine import (EndSlot, Hung, Next, Open, Reached, Refused, Renew, Slot, State, When, apply, counter, new_game,
                                  night_work, preview_end_slot, renewals, stay_up_offer, years_spent)
 from gotobeds_app.engine.passing.reach import possible
 from gotobeds_app.engine.standing.blank_list import entries
@@ -43,10 +43,11 @@ def test_the_walk_is_the_ending_fixed_at_the_next_dawn() -> None:
 
 
 def frozen_night() -> State:
-    """The ending day's night, with a commission due today and Kit's ring slack and due to give way."""
+    """The ending day's night, with a commission due today and Kit's ring slack and due to give way, Sent home fixed,
+    whose play runs on to the end of November (the walked save's own ending, The shop, is over by that night)."""
     fixed = walk()
     assert fixed.ending is not None
-    return replace(fixed, slot=Slot.NIGHT, hours_left=6, beat=0, ledger=(Open("bryony_gran_tired", fixed.day),),
+    return replace(fixed, ending=Reached("sent_home", "patron", "light", "bryony"), slot=Slot.NIGHT, hours_left=6, beat=0, ledger=(Open("bryony_gran_tired", fixed.day),),
                    wall=(Hung("kit", fixed.day - 3, ("bryony",)),))
 
 

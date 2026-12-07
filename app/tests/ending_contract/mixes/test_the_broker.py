@@ -50,7 +50,8 @@ def test_ebba_is_called_to_the_step_at_dusk_on_the_ending_day_and_the_skip_passe
 def test_years_against_sleep_decides_whether_she_stays_and_memories_only_adds_its_sign(
         colouring: str, years: int, slept: int, after: list[str]):
     seen = _ours(_in(colouring, years=years, slept=slept), CANDLEMAS)
-    assert seen == ["broker_candlemas", "broker_queue", *after]
+    closing = {"broker_goes": "broker_close_goes", "broker_light": "broker_close_stays_light"}.get(after[0], "broker_close_stays")
+    assert seen == ["broker_candlemas", "broker_queue", *after, closing]
 
 
 def test_the_ending_day_opens_on_the_calling_then_kit_then_maud():
@@ -70,9 +71,9 @@ def _maud(results: dict[str, str]) -> str:
     """Maud's fate from her last three visits, worked out apart from the scenes' `when`s, as Something new reads it."""
     if results["abner_maud_changing"] == "maud_changing":
         return "changing"
-    if results["abner_maud_water"] == "abner_let_go":
+    if results["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "water"
-    return "grey" if standing_in(results, "abner_maud_years") == "maud_grey_hair" else "same"
+    return "grey" if standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned") else "same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():

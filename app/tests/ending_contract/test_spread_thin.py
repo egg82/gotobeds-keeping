@@ -7,6 +7,7 @@ from dataclasses import replace
 
 import pytest
 
+from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import RING_STATES, EndSlot, Hung, Next, Reached, Slot, State, apply, counter, hold_band
 from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.engine.standing.known import write
@@ -31,9 +32,9 @@ def _in(colouring: str = "years", results: tuple[tuple[str, str], ...] = (),
 def _seen(state: State, until: int = CLEAR) -> list[tuple[int, Slot, str]]:
     """Every Spread thin beat seen from `state` to the end of day `until`, with its day and slot."""
     w, seen = shipped_world(), list[tuple[int, Slot, str]]()
-    while state.day <= until:
+    while state.day <= until and not over(state, w):
         beat = counter(state, w)
-        if beat is not None:
+        if beat is not None and beat not in close_scenes(w.content):
             seen.append((state.day, state.slot, beat))
         state = apply(state, EndSlot() if beat is None else Next(), w)
     return [x for x in seen if x[2].startswith("spread_")]
@@ -80,7 +81,8 @@ def test_the_stuck_chalk_reads_the_year_s_longest_run_long_after_the_mark_moved_
                                                            ("light", [], ["spread_light"])])
 def test_ebba_stands_at_the_first_post_on_the_clear_morning_and_the_cost_colours_it(
         colouring: str, first: list[str], after: list[str]):
-    assert _on(_in(colouring), CLEAR) == [*first, "spread_clear", *after]
+    closing = [] if colouring == "light" else ["spread_close"]
+    assert _on(_in(colouring), CLEAR) == [*first, "spread_clear", *after, *closing]
 
 
 def _one_each(clauses: list[str], combos: list[dict[str, str]], fate: Callable[[dict[str, str]], str]) -> None:
@@ -94,8 +96,8 @@ def _one_each(clauses: list[str], combos: list[dict[str, str]], fate: Callable[[
 
 
 def _wedding(r: dict[str, str]) -> str:
-    """Told Tom no herself, at either visit, else the wedding Tom's cough put off, else married."""
-    if {"bryony_told", "bryony_told_again"} & set(r.values()):
+    """Said no herself, to Tom or to Gran first, at either visit, else the wedding Tom's cough put off, else married."""
+    if {"bryony_told", "bryony_told_again", "bryony_to_gran", "bryony_to_gran_again"} & set(r.values()):
         return "spread_bryony_free"
     if r["bryony_tom_cough"] == "tom_cough":
         return "spread_bryony_wed"
@@ -103,7 +105,8 @@ def _wedding(r: dict[str, str]) -> str:
 
 
 def test_exactly_one_wedding_clause_for_every_result_bryony_s_second_visit_and_its_second_chance_can_leave():
-    said = {"bryony_told": "bryony_called_it_off", "bryony_told_again": "bryony_called_it_off_late"}
+    said = {"bryony_told": "bryony_called_it_off", "bryony_told_again": "bryony_called_it_off_late",
+            "bryony_to_gran": "bryony_called_it_off", "bryony_to_gran_again": "bryony_called_it_off_late"}
     combos = [{**r, **{said[x]: "seen" for x in r.values() if x in said}}
               for r in result_sets("bryony_tom_cough", "bryony_tom_again")]
     _one_each(["spread_bryony_wed", "spread_bryony_married", "spread_bryony_free", "spread_bryony_wed_late"], combos,
@@ -120,7 +123,7 @@ def test_bryony_says_whether_she_could_still_walk_the_route_by_whether_she_ever_
 def _kit(r: dict[str, str]) -> str:
     if r["wat_kit_grow"] == "kit_grows":
         return "spread_kit_grows"
-    return {"kit_to_saltcote": "spread_kit_saltcote", "wat_easy_end": "spread_kit_easy"}.get(r["wat_kit_cough"],
+    return {"kit_to_saltcote": "spread_kit_saltcote", "wat_easy_end": "spread_kit_easy", "wat_awake_end": "spread_kit_easy"}.get(r["wat_kit_cough"],
                                                                                          "spread_kit_kept")
 
 
@@ -161,13 +164,14 @@ def test_exactly_one_line_on_mother_sedge_s_keepings_for_every_way_her_rings_can
 def _maud(r: dict[str, str]) -> str:
     if r["abner_maud_changing"] == "maud_changing":
         return "spread_maud_changing"
-    if r["abner_maud_water"] == "abner_let_go":
-        return "spread_maud_water"
-    return "spread_maud_grey" if standing_in(r, "abner_maud_years") == "maud_grey_hair" else "spread_maud_same"
+    if r["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
+        return "spread_maud_water" if r["abner_maud_water"] == "abner_let_go" else "spread_maud_gate"
+    grey = standing_in(r, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned")
+    return "spread_maud_grey" if grey else "spread_maud_same"
 
 
 def test_exactly_one_clause_for_maud_for_every_result_her_last_three_visits_can_leave():
-    _one_each(["spread_maud_grey", "spread_maud_changing", "spread_maud_same", "spread_maud_water"],
+    _one_each(["spread_maud_grey", "spread_maud_changing", "spread_maud_same", "spread_maud_water", "spread_maud_gate"],
               result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"), _maud)
 
 
@@ -179,7 +183,7 @@ def test_exactly_one_clause_for_lettice_s_brother_and_one_for_her_boy_for_every_
     _one_each(["spread_boy_walks"], [{"lettice_son_walks": r} for r in walks], lambda r: "spread_boy_walks")
 
 
-HELPED = {"boy_sleep_tea": "spread_boy_sleeps", "boy_awake": "spread_boy_home"}
+HELPED = {"boy_sleep_tea": "spread_boy_sleeps", "boy_awake": "spread_boy_home", "boy_asked": "spread_boy_asked"}
 """Her boy's results that take her trust to close with her confession, so they come only while her way is unstarted."""
 
 

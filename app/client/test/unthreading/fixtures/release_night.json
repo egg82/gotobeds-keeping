@@ -1,6 +1,6 @@
 {
- "save_id": 1,
- "commands": 87,
+ "save_id": 72,
+ "commands": 88,
  "day": 31,
  "month": 3,
  "day_of_month": 4,
@@ -35,7 +35,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   ],
   "case": null,
@@ -427,7 +428,8 @@
    ],
    "backdrop": null,
    "figures": [],
-   "light": null
+   "light": null,
+   "hand": null
   }
  },
  "chalk": {
@@ -685,7 +687,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -704,7 +707,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     }
    ],
    "found": false
@@ -714,5 +718,6 @@
   "on": false,
   "step": null,
   "greyed": []
- }
+ },
+ "end_card": null
 }

@@ -23,11 +23,12 @@ def test_each_name_is_written_by_the_beats_where_that_patron_lets_go() -> None:
             assert isinstance(e.learned, When)
             keys.setdefault(e.about[1], set()).add((e.learned.beat, e.learned.states))
     assert keys == {
-        "lettice": {("lettice_coat", ("coat_burns", "coat_dried_burns")), ("lettice_coat_burns_late", ("seen",))},
-        "abner": {("abner_maud_water", ("abner_let_go",)), ("abner_maud_changing", ("maud_changing",))},
+        "lettice": {("lettice_coat", ("coat_burns", "coat_dried_burns", "coat_burns_home")),
+                    ("lettice_coat_burns_late", ("seen",))},
+        "abner": {("abner_maud_water", ("abner_let_go", "abner_gate_goodbye")), ("abner_maud_changing", ("maud_changing",))},
         "bryony": {("nan_undo_gran", ("gran_freed",)), ("bryony_lets_cottage_go", ("seen",)),
                    ("bryony_called_it_off", ("seen",)), ("bryony_called_it_off_late", ("seen",))},
-        "wat": {("wat_kit_grow", ("kit_grows",)), ("wat_kit_cough", ("wat_easy_end",))},
+        "wat": {("wat_kit_grow", ("kit_grows",)), ("wat_kit_cough", ("wat_easy_end", "wat_awake_end"))},
         "you": {("allright_causeway", ("seen",))},
     }
 
@@ -48,11 +49,11 @@ def _text(line_id: str) -> str:
 
 
 def test_abner_passes_on_ebba_s_last_words_in_his_offer_and_the_entry_it_writes():
-    offer = _scene("abner_offer")
-    assert offer.lines == ("abner_early", "abner_saw_ebba_go", "abner_ebba_last_words", "abner_offers_carry")
+    offer = next(v for v in LIB.content.visits if v.id == "abner_offer")
+    assert offer.opening == ("abner_early", "abner_saw_ebba_go", "abner_ebba_last_words", "abner_offers_carry")
     assert f'"{LAST_WORDS}"' in _text("abner_ebba_last_words")
     [route] = [e for e in LIB.content.grimoire.entries if e.id == "ebba_route"]
-    assert f'"{LAST_WORDS}"' in route.text and route.learned == engine.When("abner_offer", ("seen",))
+    assert f'"{LAST_WORDS}"' in route.text and route.learned == engine.When("abner_offer", ("abner_carried", "left"))
     said = [x.id for x in LIB.content.lines if LAST_WORDS in x.text]
     written = [e.id for e in LIB.content.grimoire.entries if LAST_WORDS in e.text]
     assert (said, written) == (["abner_ebba_last_words"], ["ebba_route"]), "only a trusting Abner gives them"

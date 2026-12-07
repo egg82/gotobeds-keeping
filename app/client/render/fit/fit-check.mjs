@@ -86,6 +86,26 @@ export function innerScrolls() {
   }).map((e) => `${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')} by ${Math.max(e.scrollHeight - e.clientHeight, e.scrollWidth - e.clientWidth)}px`);
 }
 
+/** The text and controls the box at `sel` lies over, so a card laid on the room hides nothing (the end card): each
+ * visible element with words of its own, or a button, whose box meets the card's and is neither inside it nor holding
+ * it. Runs inside the page: passed to page.evaluate with `sel`. */
+export function coveredBy(sel) {
+  const card = document.querySelector(sel);
+  if (card === null) return [`${sel} is not drawn`];
+  const r = card.getBoundingClientRect();
+  const out = [];
+  for (const e of document.querySelectorAll('body *')) {
+    if (card.contains(e) || e.contains(card) || !e.checkVisibility({ opacityProperty: true, visibilityProperty: true })) continue;
+    const words = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim() !== '') || e.tagName === 'BUTTON';
+    const b = e.getBoundingClientRect();
+    if (!words || b.width === 0 || b.height === 0) continue;
+    if (b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top) {
+      out.push(`${sel} lies over ${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => `.${c}`).join('')}`);
+    }
+  }
+  return out;
+}
+
 /** The reasons something the player reads or presses spills out of the room's area it belongs to (the wall, the counter
  * top, the ledger, the bar: each child of the drawn `.counter`) into a neighbour, where it is not clipped but sits over
  * the neighbour's things. Runs inside the page, like `cutOff`. */
