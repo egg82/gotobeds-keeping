@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, dayText } from '../../src/counter/facts';
-import { choiceSpecs, drawChoices, drawWork, goOnSpec, lookOffer } from '../../src/counter/talk/choices';
+import { choiceSpecs, drawChoices, drawWork, goOnSpec, lookOffer, nightShortText } from '../../src/counter/talk/choices';
 import { asDoc, asFake, FakeDocument, type FakeElement } from '../dom';
 import customerHere from './fixtures/customer/at_counter.json';
 import customerNoHours from './fixtures/customer/no_hours.json';
@@ -21,6 +21,7 @@ import nightEmpty from './fixtures/night_empty_counter.json';
 import josiah from './fixtures/josiah_day_two.json';
 import walkScene from './fixtures/walk_scene.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
+import keepGranAsk from '../ask/fixtures/keep_gran_ask.json';
 
 const labels = (specs: { label: string }[]): string[] => specs.map((s) => s.label);
 
@@ -165,3 +166,14 @@ assert.deepEqual([who === '' ? null : card.querySelector<FakeElement>('.whose')?
 assert.equal(card.querySelector<FakeElement>('.cost-row')?.text, `Serving ${who} · Takes 1 h`, 'one row: whose, then what it takes');
 const renamed = asFake(drawWork(asDoc(new FakeDocument()), { ...here.visit!, who: [{ ...here.visit!.who[0]!, name: 'Agnes Cole' }] }, true, here.slot));
 assert.equal(renamed.attrs['aria-label'], 'Serving Agnes', 'the name follows the field');
+
+// An ask whose night work tonight can't fit: its night picks are left out and the shop says why, with the hours the view
+// carries (as the seal's line does).
+const askHere = (keepGranAsk as StateView).counter;
+assert.ok(askHere !== null && askHere.kind === 'ask');
+const tooShort = { ...askHere, picks: [], night_short: { need: 6, left: 2 } };
+assert.equal(nightShortText(tooShort.night_short), "This needs 6 hours. Tonight has 2 before it's due.");
+const said = asFake(drawChoices(asDoc(new FakeDocument()), tooShort, true, null, () => undefined)).all()
+  .filter((e: FakeElement) => e.classes().includes('shop-line')).map((e) => e.text);
+assert.deepEqual(said, ["This needs 6 hours. Tonight has 2 before it's due."]);
+assert.deepEqual(choiceSpecs(tooShort).map((s) => s.command.kind), ['next', 'decline'], 'it can still be let go or turned down');
