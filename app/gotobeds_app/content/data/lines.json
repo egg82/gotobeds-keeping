@@ -1180,7 +1180,7 @@
     {"text": ", the way she does every evening now."}
   ]},
   {"id": "bryony_tom_again_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "\"Think on it. There's only the week left,\" Bryony says, "},
+    {"text": "\"Think about it. There's only the week left,\" Bryony says, "},
     {"text": "backing out of the door", "cue": "door"},
     {"text": "."}
   ]},
@@ -1195,7 +1195,7 @@
     {"text": "."}
   ]},
   {"id": "lettice_dream_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "\"I'll sleep on it, if he lets me,\" Lettice says, "},
+    {"text": "\"I'll sleep on it, if Jory lets me,\" Lettice says, "},
     {"text": "and she's out of the door", "cue": "door"},
     {"text": "."}
   ]},
@@ -1225,7 +1225,7 @@
     {"text": " without a glance at your rail."}
   ]},
   {"id": "lettice_coat_held_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "\"It'll keep on your rail a while, I dare say. It keeps everywhere else,\" Lettice says, "},
+    {"text": "\"It'll keep on your rail a while, I dare say. It never rots anywhere else,\" Lettice says, "},
     {"text": "already on her way out", "cue": "door"},
     {"text": "."}
   ]},
@@ -1281,7 +1281,7 @@
   {"id": "nan_undo_gran_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Nan Teale "},
     {"text": "stumps off across the yard at her own pace", "cue": "back_door"},
-    {"text": ". Nan wants it by "},
+    {"text": ". Nan wants the keeping undone by "},
     {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
@@ -1298,7 +1298,7 @@
   {"id": "bryony_keep_cottage_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Bryony "},
     {"text": "goes with her hands empty", "cue": "door"},
-    {"text": ", because Gran's key is in yours now. You have until "},
+    {"text": ", because she has left Gran's key with you. You have until "},
     {"text": "the day it falls due", "fills": "due"},
     {"text": " to do the keeping."}
   ]},
@@ -1399,7 +1399,7 @@
   {"id": "abner_maud_changing_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Abner "},
     {"text": "joins Maud on the step", "cue": "door"},
-    {"text": " and offers her his arm. She takes it, grumbling. You promised it for "},
+    {"text": " and offers her his arm. She takes it, grumbling. You promised the release for "},
     {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
@@ -1565,7 +1565,7 @@
   {"id": "amos_bell_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Amos "},
     {"text": "goes back across to the church with his hat in both hands", "cue": "door"},
-    {"text": ". You promised it for "},
+    {"text": ". You promised the bell back for "},
     {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
@@ -1696,7 +1696,7 @@
   {"id": "wilf_forget_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Wilf "},
     {"text": "runs off down the lane towards his trap", "cue": "door"},
-    {"text": ". Wilf wants it by "},
+    {"text": ". Wilf wants the forgetting done by "},
     {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
@@ -1713,7 +1713,7 @@
   {"id": "ivy_forget_goes_promised", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Ivy "},
     {"text": "goes without having sat down once", "cue": "door"},
-    {"text": ". You promised it for "},
+    {"text": ". You promised the forgetting for "},
     {"text": "the day it falls due", "fills": "due"},
     {"text": "."}
   ]},
