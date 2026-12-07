@@ -45,6 +45,8 @@ def test_a_once_vignette_waiting_on_an_unknown_beat_is_named() -> None:
     content = WORLD.content
     idle = content.idle
     assert idle is not None
-    once = replace(idle.once[-1], when=replace(idle.once[-1].when, beat="nobody"))
+    last = idle.once[-1]
+    assert last.when is not None
+    once = replace(last, when=replace(last.when, beat="nobody"))
     found = [(p.where, p.reason) for p in check_speaker_news(replace(content, idle=replace(idle, once=(once,))))]
     assert found == [("idle.once[0].when.beat", "unknown_id")]
