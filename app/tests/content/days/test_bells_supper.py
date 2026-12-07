@@ -3,9 +3,12 @@ odd one is off"): the afternoon of day 31 closes on it once her passing gossip w
 when it was not."""
 from dataclasses import replace
 
+import pytest
+
 from gotobeds_app import engine
 from gotobeds_app.content.news.checks import check_speaker_news
-from gotobeds_app.engine import Slot, State
+from gotobeds_app.engine import ContentFormatError, Slot, State
+from gotobeds_app.engine.content import idle_from_data
 from gotobeds_app.services import shipped
 
 WORLD = shipped().world()
@@ -17,7 +20,8 @@ OLDER = tuple((v.id, v.line, 20) for v in (WORLD.content.idle.once if WORLD.cont
 def done(day: int, slot: Slot, shown: bool) -> State:
     """A state whose slot holds nothing more, with every beat the day placed there behind it and the other `once`
     vignettes, which a played month has long said, written down."""
-    beats = WORLD.content.played_by_day[day].beats[slot]
+    played = WORLD.content.played_by_day.get(day)
+    beats = played.beats[slot] if played is not None else ()
     state = State(seed=5, day=day, slot=slot, hours_left=4, turn=1, beat=len(beats),
                   results=((SCENE, "seen"),) if shown else (), said=OLDER)
     assert engine.slot_done(state, WORLD)
@@ -50,3 +54,15 @@ def test_a_once_vignette_waiting_on_an_unknown_beat_is_named() -> None:
     once = replace(last, when=replace(last.when, beat="nobody"))
     found = [(p.where, p.reason) for p in check_speaker_news(replace(content, idle=replace(idle, once=(once,))))]
     assert found == [("idle.once[0].when.beat", "unknown_id")]
+
+
+def test_it_is_said_that_night_or_not_at_all() -> None:
+    assert engine.closing_line(done(32, Slot.AFTERNOON, True), WORLD) != SUPPER
+    assert engine.closing_line(done(40, Slot.AFTERNOON, True), WORLD) != SUPPER
+
+
+def test_a_last_day_before_the_first_is_refused() -> None:
+    once = {"id": "a", "line": "la", "from_day": 31, "to_day": 30, "source": "draft"}
+    with pytest.raises(ContentFormatError) as e:
+        idle_from_data({"off_one_in": 5, "source": "draft", "vignettes": [{"id": "b", "line": "lb", "source": "draft"}], "once": [once]})
+    assert (e.value.where, e.value.reason) == ("once[0].to_day", "bad_value")
