@@ -1,5 +1,6 @@
 """The shop's one line for days that pass unplayed (docs/decisions/days.md, "Every played day is worth playing"): how
-long, a feast among them, and what the calendar's events did on them, each said by an authored fragment
+long, a feast among them, what the calendar's events did on them, and once an ending is fixed the rings that hold in
+place of the chalk, each said by an authored fragment
 (`counter/days_passed.json`, `engine/content/kinds/days_passed.py`) picked by event id and count, filled and joined into
 at most two sentences. The facts are read off the state after the command, so the chalk and the Assessor's visits on
 the passed days are what replay gives; nothing here is stored in the save."""
@@ -72,6 +73,15 @@ def _event(e: EventLines, passed_days: list[engine.DayFacts], state: engine.Stat
     return e.lines[said[0]], said[1]
 
 
+def _rings(passed: DaysPassed, days: list[engine.DayFacts], state: engine.State) -> Said | None:
+    """Once an ending is fixed, the rings whose `due` fell on the days: they hold, since the ending freezes the wall."""
+    on = {d.day for d in days}
+    held = [h for h in state.wall if h.due is not None and h.due in on]
+    if state.ending is None or not held:
+        return None
+    return passed.rings["one" if len(held) == 1 else "many"], {}
+
+
 def _opener(passed: DaysPassed, days: list[engine.DayFacts]) -> Said:
     """How long went by: the feast when it was the one day, days, or months past `MONTHS_PAST` days. "Quiet" only
     when no day carried a calendar event."""
@@ -127,14 +137,18 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
         return None
     joined = [("", _said(world, state, *f)) for f in _feasts(passed, days)]
     alone: list[tuple[EventLines, str]] = []
+    rings = _rings(passed, days, state)
+    chalked_on = None if world.calendar.water is None else world.calendar.water.read_on
     for e in passed.events:
-        said = _event(e, days, state, world)
+        said = None if rings is not None and e.event == chalked_on else _event(e, days, state, world)
         if said is None:
             continue
         if e.alone:
             alone.append((e, _said(world, state, *said)))
         else:
             joined.append((e.event, _said(world, state, *said)))
+    if rings is not None:
+        joined.append(("", _said(world, state, *rings)))
     text = " ".join(_sentence(s) for s in _sentences(passed, _said(world, state, *_opener(passed, days)), joined, alone))
     return LineView(id=LINE_ID, speaker=speaker_view(world.content, "shop"), mood="neutral",
                     spans=[SpanView(text=text, points_at=[], cue=None)])

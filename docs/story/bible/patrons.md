@@ -28,7 +28,7 @@ Seventeen, a basket-weaver's daughter, who went plant-picking with Ebba as a gir
 3. **She asks** you to keep Gran exactly as she is until the wedding. As she starts to say the words, you can cut in and ask for it yourself, as Ebba once did for you: Gran is kept, you pay as usual, and Bryony stays untied, so her way to Ebba stays open. This is her first forbidden job, and asking for it ties Bryony to the marsh: you pay the price, but she is no longer "never asked". Due in 7 days.
 4. **If you kept Gran,** Gran comes to the back step herself (nothing kept can come in), knees no longer hurting, and wants it undone before the May fair (9 days). **If not,** Gran dies of old age in April, and Bryony wants the cottage kept as Gran left it through the funeral (3 days).
 
-If she trusts you and has never used the magic, she offers: "I've never asked it for anything. Ebba said that mattered. I know her way to the sundew." If she trusts you but has used it, she asks you to keep her at seventeen, before her birthday in ten days. As trust rises she starts saying "we" about the shop; as it falls, she still forages for you, but leaves the basket on the step and goes without coming in, so the gossip stops.
+If she trusts you and has never used the magic, she offers: "I've never asked the marsh for anything. Ebba said that mattered. I know her way to the sundew." If she trusts you but has used it, she asks you to keep her at seventeen, before her birthday in ten days. As trust rises she starts saying "we" about the shop; as it falls, she still forages for you, but leaves the basket on the step and goes without coming in, so the gossip stops.
 
 ### Wat Fenner
 

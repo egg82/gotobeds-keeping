@@ -28,7 +28,7 @@ Part of the village bible; the index is `docs/story.md`.
 | --- | --- | --- | --- |
 | Strained back (book) | salt sacks | any | Ebba's note: warm the liniment in your hands first **[show]** |
 | Face-ache | the east wind on the cart | winter, thaw | the whole side of the face, no swelling, came with the wind; a hot salt bag, and salt is dear **[show]** |
-| Hollow tooth | Coldhythe's sweet buns | any | hurts with cold water, comes and goes; oil of cloves, "off the cart, so I've only myself to thank" **[show]** |
+| Hollow tooth | Coldhythe's sweet buns | any | hurts with cold water, comes and goes; oil of cloves, "the buns come off my own cart, so I've only myself to blame" **[show]** |
 | Fog cough (shipped case) | river fog on the road | thaw | worse in fog, bubbles at night **[show]** |
 | Can't sleep: pain | his back after the cart seat | any | hurts to lie on it; treat the back, not the sleep **[show]** |
 | Ague, rarely | he lives upland and gets it less | harvest | a feverish cold most years, not the shakes; elder rob **[show]** |
@@ -51,7 +51,7 @@ Day 89, the May fair, a Friday cart. It teaches the trap: a chestnut that catche
   - `josiah_bottle_chestnut`: "My sister says to put a horse chestnut in, for the horse. You'll know better than she does, I expect."
   - `josiah_charm_made`: "Under the stable step, then. If he's still pulling at Martinmas, I won't know whether to thank you or the oats."
 - **What goes in:** his own water, which draws the road's ill luck and the gelding with it; bent pins to turn the horse back; honey. Decoys: salt, and the horse chestnut, which narrows the call to the gelding and so catches him.
-- **Later payoff** (proposed, not in #618): at Martinmas he keeps the round another year. "Man with the tilt waggon can wait. The old boy's got a winter in him. Don't ask me if it was your bottle."
+- **Later payoff** (proposed, not in #618): at Martinmas he keeps the round another year. "The man with the covered waggon can wait. My old horse has a winter in him yet. Don't ask me if it was your bottle."
 
 ### Ties
 
@@ -75,7 +75,7 @@ Day 89, the May fair, a Friday cart. It teaches the trap: a chestnut that catche
 **Winter**
 1. *marsh.* Day 2, after the salt, in `josiah_cart`: what asking is, in Coldhythe's word (`docs/story/village/almanac.md`, "Days 1 to 5"). **[show]**
 2. *ordinary.* "Read me this, friend, would you? My sister writes small, and this light's no good to anybody." The letter is about candles gone up a farthing. **[show]**
-3. *ordinary, tease.* "Friday, then, at the dock, as you'd say. A whole year you said it and nobody put you right." Another day, with no tease in it: "You came down here to settle a debt for the chandler. Nine years, and he's still waiting." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only d215 and d261, where beats cast him.
+3. *ordinary, tease.* "Friday, then, at the dock, as you used to call the staithe. A whole year you said it, and nobody put you right." Another day, with no tease in it: "You came down here to settle a debt for the chandler. Nine years, and he's still waiting." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only d215 and d261, where beats cast him.
 
 **Thaw**
 4. *thread.* Before day 30: "My sister leaves broth on Mother Sedge's step of a Sunday. The basin's back on the step Monday, washed." **[show]**
@@ -83,10 +83,10 @@ Day 89, the May fair, a Friday cart. It teaches the trap: a chestnut that catche
 6. *ordinary.* Early March: "River's up at the bridge. If it comes over the road I'll be swimming the horse down here." **[show]**
 
 **Green**
-7. *ordinary.* "Coldhythe folk are asking me what you charge. I tell them butter." **[show]**
-8. *thread.* "Man with a tilt waggon wants my round. I told him the old boy would miss the ruts." Sets up his want. **[show]**
+7. *ordinary.* "Coldhythe folk are asking me what you charge. I tell them you take butter." **[show]**
+8. *thread.* "A Coldhythe man with a covered waggon wants to buy my round. I told him my old horse would miss the ruts." Sets up his want. **[show]**
 
 **Harvest**
-9. *feast.* "Hiring fair at Coldhythe. Every lad in the county stood in a row with a bit of whipcord in his hat. I brought three of Mardle's up and two back." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only d215 and d261, where beats cast him.
-10. *thread.* Once, never early: "I ask Ivy every Friday if she's coming up. She never is. I keep asking." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only d215 and d261, where beats cast him.
-11. *marsh.* Late, never early: "In Coldhythe they've a saying for a woman gone grey too young: she's been at the old work." Coldhythe's phrase in a Coldhythe mouth; nobody in Mardle says it. **[show]** **Placed:** d261, in the `josiah_shawl` opening (`josiah_shawl_grey`, after `josiah_heard_from_wat`), as "She was forty-four and looked a hundred and four. In Coldhythe they've a saying for a woman gone grey too young: she's been at the old work."
+9. *feast.* "Hiring fair at Coldhythe. Every lad in the county stood in a row with a bit of whipcord in his hat, to show what work he wanted. I took three of Mardle's lads up and brought two back." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only d215 and d261, where beats cast him.
+10. *thread.* Once, never early: "I ask Ivy every Friday if she's coming up to Coldhythe. She never does. I keep asking." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only d215 and d261, where beats cast him.
+11. *marsh.* Late, never early: "In Coldhythe they've a saying for a woman gone grey too young: she's been at the old work, the kind Mother Sedge did." Coldhythe's phrase in a Coldhythe mouth; nobody in Mardle says it. **[show]** **Placed:** d261, in the `josiah_shawl` opening (`josiah_shawl_grey`, after `josiah_heard_from_wat`), as "She was forty-four and looked a hundred and four. In Coldhythe they've a saying for a woman gone grey too young: she's been at the old work, the kind Mother Sedge did."

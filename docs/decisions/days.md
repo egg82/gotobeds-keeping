@@ -52,17 +52,32 @@ cheated of time:
   (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
   more past it). No day carrying a calendar event is called quiet. Each fact is an authored fragment picked by event id and count
   (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them.
+  Once an ending is fixed the wall holds (`docs/decisions/endings.md, "Once an ending is fixed, play is its own
+  scenes"`), so a ring
+  whose due day falls among the days passed is said to hold, in place of the chalk, which bears on nothing then: "Four
+  months go by. Every feast from Christmas to Shrove Tuesday is among them, and the rings on your back-room rail hold
+  without being tied again."
   The engine never skips with anything open, and the simulator checks that as an invariant.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
   nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless
   a want on the wall names its recipe: Wilf's eel under salt holds the slot while it can be made, until the slot is
   first ended with it open ("A slot with nothing more in it closes on a vignette", the wants paragraph).
+  A sourcing holds an afternoon while work is open on a played day, or when it comes with a calendar event. On a day
+  the story does not fill, the herb bed holds the afternoon only while what it brings would let something owed be made
+  (Maud's angelica draught, #750): a small thing never earns a day, but a promise never loses the afternoon its remedy
+  needs. It is the refusal the skip makes at a stage's day (`docs/decisions/marsh.md`, "A stage's day is played"), a
+  slot down: a slot the player must be present for is never passed on its own. It keys on fields: what the ledger owes
+  and by when, the recipe's inputs, and the sourcing's `supply.kind` and what it brings
+  (`app/gotobeds_app/engine/supply/source.py`, `stops`).
 - **A wait**, chosen by the player when work is open but nothing can be done yet, such as waiting on the cart. Before
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
   played day: the engine refuses it, so the story's days are always played, and a wait that would land on a morning that
-  passes on its own is refused too. Ending a slot shows the same way what it
+  passes on its own is refused too. So is a wait that would carry a promise past its day (`owed_between`): work promised
+  and not set aside whose due day is today or a day the wait passes, keyed on the due day alone. A ring's slack does
+  not count (letting a ring give way is a choice the game offers), nor does a commission not yet diagnosed. End still
+  moves a day at a time, so the player is never trapped. Ending a slot shows the same way what it
   lets go and what lapses, and the calendar offers only the waits the rules allow now; both come from engine previews
   that the committed command takes its result from.
 
@@ -302,7 +317,11 @@ nothing else.
 
 A deadline must leave at least one open slot, on or before it, in which the action it requires can be done. Threading
 needs a night, so a commission that can owe a ring needs an open night between the slot it was taken in and its due day,
-and a ring needs an open night in its slack window; serving or handing over needs any open slot. Not every closed slot on
+and a ring needs an open night in its slack window; serving or handing over needs any open slot. A remedy must also be
+sourceable in time: one a recipe makes from what the herb bed brings needs an open afternoon from the slot the
+commission was taken in through its due day (a remedy set aside never lapses, so its hand-over can follow), and the herb
+bed holds such an afternoon on any day ("Every played day is worth playing", the bullet "An empty slot is never
+offered"). Not every closed slot on
 a due day counts, only the slots the action needs. A player who lets open nights pass by choice is not a placement
 fault. A closure keyed to an ending does not count: that ending is where every deadline in its nights goes by. The content loader refuses a placement with no such slot; the simulator checks each commission taken and each
 ring hung or renewed in the runs it plays, and each offer as it comes to the counter: taken alone, it must be finishable
