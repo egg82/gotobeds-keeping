@@ -36,3 +36,9 @@ def check_close(content: Content) -> Iterator[Problem]:
             yield from (Problem(f"endings.close.{part}[{i}].skip[{j}]", "unknown_id") for j, x in enumerate(g.skip) if x not in ids)
     named = close_scenes(content)
     yield from (Problem(f"scenes[{k}].step", "step_in_close") for k, s in enumerate(content.scenes) if s.id in named and s.step)
+
+
+def end_card_lines(content: Content) -> list[tuple[str, str]]:
+    """(where, line id) for each ending's end card line: heard in the shop's voice."""
+    endings = content.endings.endings if content.endings is not None else ()
+    return [(f"endings.endings[{i}].end_card[{j}]", c.line) for i, e in enumerate(endings) for j, c in enumerate(e.end_card)]
