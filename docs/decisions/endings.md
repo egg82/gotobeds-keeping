@@ -180,7 +180,10 @@ face in the glass, four in the morning), and the light version's kept label is i
 name on it. The kept label is written too (`State.kept_label`) and stays beside the counter's row of labels, in the
 light version with her name in the shopkeeper's hand. Then the patron at the door, a scene each for Bryony, Wat and Abner, and last she has two cups down before
 the kettle boils. What it reads, each through a `when`: Lettice's own forgetting, over the cups, in every version
-(`lettice_forget` standing `brother_burnt`, or not), exactly one clause for every result the shipped visit can leave.
+(`lettice_forget` standing `brother_burnt`, or not), exactly one clause for every result the shipped visit can leave;
+and the promise the shopkeeper made over the cups on day 120 (`lettice_offers_cups` standing `cups_kept`, the only
+result that finishes her way, so every save that reaches the ending), which she says she kept on their slate. Led home
+reads it the same way.
 Lettice's line over the cups, which every version shares, never names her brother, since in one version she no longer remembers him; the
 shopkeeper's narration does. Smallest calls (draft): the cups at the ending day's closing; every recipe's label blanked
 rather than only those made, so the row the line promises is there in every save; and the mastery the blanking reset

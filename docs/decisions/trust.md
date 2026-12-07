@@ -85,8 +85,12 @@ Each patron's way back to Ebba is one page of her notes, a section of the grimoi
 design doc, "Paths, scarcity and switching"). The page is grimoire entries about that way: Ebba's own lines are on it
 from the start (half a calling-back on Wat's, Maud on Abner's, a line on Bryony's), and each other piece is written in,
 once, as the patron is served. One piece finishes the way: the patron's offer of it, so Bryony's way is finished when
-she offers Ebba's way to the sundew, Wat's when he teaches the calling back, and Lettice's when she offers the two
-cups, where the shopkeeper is the one who forgets. A page shows once its patron is met or a piece is written; pieces not yet written
+she offers Ebba's way to the sundew, Wat's when he teaches the calling back, and Lettice's when the shopkeeper says
+they will drink from the second of her two cups, and so be the one who forgets. Her offer is an ask whose two picks each
+conclude it as chosen, owing no work (`cups_kept`, `cups_returned`): saying yes writes the piece and is paid at the
+ending, the drink in Sent home and Led home (design ruling on #101 and #757); giving the cups back, or letting her go
+unanswered, leaves it unwritten, so her way reads closed at once. Otherwise the choice would change nothing: her way
+would bring the drink anyway. A page shows once its patron is met or a piece is written; pieces not yet written
 show as blank lines whose words the page never receives. Progress is the pieces written, derived from the save.
 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the
