@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from .. import engine
 from .day_views import DayView, day_at
 from .views.blank_list import BlankListView, blank_list_view
-from .views.night_short import NightShortView, fits, night_short
+from .views.wall.night_short import NightShortView, fits, night_short
 from .views.wall.give_way import GiveWayView, give_way_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
