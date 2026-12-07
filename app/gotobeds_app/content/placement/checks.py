@@ -1,5 +1,6 @@
 """Every beat is placed once, by a day, a return, a riding, the book, the Assessor, Ebba's figure, an ending or the
-ordinary customers' pool (the reasons: `content/__init__.py`), and a played day's skip line goes with `ends_arc`."""
+ordinary customers' pool (the reasons: `content/__init__.py`), a played day's skip line goes with `ends_arc`, and no
+daylight knot falls on a day a keeping is being taught (`_knots_apart`)."""
 
 from collections import Counter
 from collections.abc import Iterator
@@ -38,6 +39,25 @@ def check_placement(content: Content) -> Iterator[Problem]:
             yield Problem(f"days.played[{i}]", "missing_skip_line")
         if not d.ends_arc and d.skip_line is not None:
             yield Problem(f"days.played[{i}].skip_line", "skip_line_without_ends_arc")
+    yield from _knots_apart(content)
+
+
+def _played_days(content: Content) -> dict[str, int]:
+    return {b: d.day for d in content.days.played for ids in d.beats.values() for b in ids}
+
+
+def _knots_apart(content: Content) -> Iterator[Problem]:
+    """`knot_in_keeping_window` at `visits[i]` for a visit whose reply ties a daylight knot and that stands on a played
+    day from the day a visit asks for a threaded keeping (a reply that `works` a ring with a `threading`) through its
+    `due_in_days`: the night that teaches the closed ring is never also the day of the open thread."""
+    day = _played_days(content)
+    threaded = {r.id for r in content.rings if r.threading is not None}
+    windows = [(day[v.id], day[v.id] + (v.due_in_days or 0)) for v in content.visits
+               if v.id in day and any(r.works in threaded for r in v.on_outcome.values())]
+    for i, v in enumerate(content.visits):
+        if v.id in day and any(r.daylight is not None and r.daylight.kind == "knot" for r in v.on_outcome.values()) \
+                and any(lo <= day[v.id] <= hi for lo, hi in windows):
+            yield Problem(f"visits[{i}]", "knot_in_keeping_window")
 
 
 def check_quiet_thursday(content: Content, calendar: Calendar) -> Iterator[Problem]:

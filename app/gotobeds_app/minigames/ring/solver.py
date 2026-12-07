@@ -2,7 +2,8 @@
 
 A *ring* is one way to fill every place from the case's charms. Rings that differ only by turning or flipping the cord
 are the same keeping (the reading depends only on who sits beside whom), so the solver counts each such class once,
-named by its canonical form: the least of its turnings and flippings. A ring *wins* when tying it off holds.
+named by its canonical form: the least of its turnings and flippings (an open thread, `Case.open`, cannot be turned, so
+it is the lesser of the ring and its reverse). A ring *wins* when tying it off holds.
 
 `check_case` returns every failure, in this order, each against a named constant (tuning numbers, set here and nowhere
 else). The reason is docs/decisions/teaching.md, "Minigames teach by trying, not by text": a case is a puzzle that
@@ -52,8 +53,10 @@ class Check:
         return not self.failures
 
 
-def canonical(ring: tuple[str, ...]) -> tuple[str, ...]:
-    """The least of `ring`'s turnings and flippings."""
+def canonical(ring: tuple[str, ...], closed: bool = True) -> tuple[str, ...]:
+    """The least of `ring`'s turnings and flippings; of the ring and its reverse when not `closed`."""
+    if not closed:
+        return min(ring, ring[::-1])
     n = len(ring)
     return min(r[k:] + r[:k] for r in (ring, ring[::-1]) for k in range(n))
 
@@ -66,7 +69,7 @@ def rings(case: Case) -> tuple[Ring, ...]:
     """Every distinct full ring of `case` with its verdict, in canonical order."""
     seen: dict[tuple[str, ...], Verdict] = {}
     for filling in _fillings(case):
-        key = canonical(filling)
+        key = canonical(filling, not case.open)
         if key not in seen:
             seen[key] = reading(case, Plan(key)).verdict
     return tuple(Ring(k, seen[k]) for k in sorted(seen))

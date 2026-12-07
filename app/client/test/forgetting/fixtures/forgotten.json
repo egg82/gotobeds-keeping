@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 58,
-  "commands": 116,
+  "save_id": 1,
+  "commands": 120,
   "day": 41,
   "month": 3,
   "day_of_month": 14,
@@ -25,6 +25,13 @@
     "kind": "ingredient",
     "name": "Eel",
     "icon": "fish",
+    "count": 1
+   },
+   {
+    "id": "sundew",
+    "kind": "ingredient",
+    "name": "Sundew",
+    "icon": "sundew",
     "count": 1
    }
   ],
@@ -723,7 +730,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "The fire runs through the bundle and goes out at the wet moss. Up the street, Lettice Crane no longer has a brother.",
+     "text": "The fire runs through the bundle and dies at the moss. Up the street, Lettice Crane no longer has a brother.",
      "points_at": [],
      "cue": null
     }
@@ -735,7 +742,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 116,
+  "after": 120,
   "said": [
    {
     "line": {
@@ -748,7 +755,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "The fire runs through the bundle and goes out at the wet moss. Up the street, Lettice Crane no longer has a brother.",
+       "text": "The fire runs through the bundle and dies at the moss. Up the street, Lettice Crane no longer has a brother.",
        "points_at": [],
        "cue": null
       }

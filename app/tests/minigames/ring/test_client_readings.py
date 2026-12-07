@@ -1,11 +1,12 @@
 """The page mirrors `reading` in TypeScript (client/src/threading/reading.ts). Its test reads
 client/test/threading/fixtures/readings.json, which is generated here from the Python rules over every ring, full or
 not, of the shipped Kit's keeping, and over a deterministic slice of the six-place sample's (it has the lead and the
-charm that asks). This test fails when that file is not what the rules give; regenerate it with
+charm that asks), closed and then open (a daylight knot's thread). This test fails when that file is not what the rules give; regenerate it with
 `python -m tests.minigames.ring.test_client_readings` from app/."""
 import itertools
 import json
 from pathlib import Path
+from dataclasses import replace
 from typing import Any
 
 from gotobeds_app.content.ring_tables import ring_table_of
@@ -21,7 +22,7 @@ SAMPLE_STRIDE = 7
 
 def table_of(case: Case) -> dict[str, Any]:
     """The case as `GET /api/threadings/{id}` gives it, without the guide (the reading never reads it)."""
-    t = ring_table_of(case)
+    t = ring_table_of(case, case.open)
     return {
         "id": t.id, "places": t.places, "goal": t.goal, "holds": list(t.holds), "guide": [], "done": "", "everyday": t.everyday, "thread": t.thread,
         "charms": [{"id": c.id, "name": c.name, "kind": c.kind, "names": c.names, "asks": c.asks, "rule": c.rule} for c in t.charms],
@@ -56,7 +57,8 @@ def readings_of(case: Case, stride: int) -> list[dict[str, Any]]:
 
 def generated() -> list[dict[str, Any]]:
     shipped = [case_from_data(d) for d in json.loads(SHIPPED.read_text()) if d["id"] == "kit_keeping"]
-    pairs = [(c, 1) for c in shipped] + [(case_from_data(base_data()), SAMPLE_STRIDE)]
+    sample = case_from_data(base_data())
+    pairs = [(c, 1) for c in shipped] + [(sample, SAMPLE_STRIDE), (replace(sample, open=True), SAMPLE_STRIDE)]
     return [{"table": table_of(c), "readings": readings_of(c, stride)} for c, stride in pairs]
 
 
@@ -65,11 +67,13 @@ def test_the_page_fixture_is_what_the_rules_give() -> None:
 
 
 def test_the_fixture_covers_the_shipped_case_the_lead_and_an_asked_hold() -> None:
-    [shipped, sample] = generated()
+    [shipped, sample, open_sample] = generated()
     assert shipped["table"]["id"] == "kit_keeping"
     verdicts = {r["verdict"] for r in sample["readings"]}
     assert {"fast", "asked", "unheld", "freed"} <= verdicts
     assert any(r["quiet"] for r in sample["readings"])
+    assert open_sample["table"]["everyday"] and not sample["table"]["everyday"]
+    assert [r["verdict"] for r in open_sample["readings"]] != [r["verdict"] for r in sample["readings"]], "the ends tell them apart"
 
 
 if __name__ == "__main__":

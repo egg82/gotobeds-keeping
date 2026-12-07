@@ -50,6 +50,14 @@ def test_an_empty_place_keeps_its_neighbours_apart_and_the_cord_closes_round() -
     assert verdict("tooth", None, None, None, None, "ring") == "fast"
 
 
+def test_an_open_thread_does_not_close_so_an_end_has_one_neighbour() -> None:
+    closed = reading(base(), ring("tooth", "ring", None, None, None, "feather"))
+    assert closed.verdict == "freed", "closed, the last place is beside the first"
+    opened = reading(replace(base(), open=True), ring("tooth", "ring", None, None, None, "feather"))
+    assert opened.verdict == "fast" and opened.acts == (Act(1, 0, "kit", "hold"),)
+    assert reading(replace(base(), open=True), ring("tooth", "feather", "ring", None, None, None)).verdict == "freed"
+
+
 def test_with_nothing_threaded_the_goal_is_unheld() -> None:
     r = reading(base(), start(base()))
     assert r == reading(base(), ring(None, None, None, None, None, None))

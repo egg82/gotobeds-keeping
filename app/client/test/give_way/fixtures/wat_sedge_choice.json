@@ -1,6 +1,6 @@
 {
- "save_id": 56,
- "commands": 91,
+ "save_id": 1,
+ "commands": 97,
  "day": 40,
  "month": 3,
  "day_of_month": 13,
@@ -36,7 +36,7 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "Mother Sedge has gone into the fen. Josiah found her door standing open on Tuesday, with her shawl on its hook and the fire still burning.",
+      "text": "Mother Sedge has gone into the fen. Josiah found her door standing open on Tuesday, with her shawl on its hook and the fire still in.",
       "points_at": [],
       "cue": null
      }
@@ -74,7 +74,7 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "The first is the ferryman at Coldhythe staithe, the landing stage. His is due Sunday. His heart is worn through, and ",
+      "text": "The first is the ferryman at Coldhythe staithe, the landing stage, and his is due Sunday. His heart is worn through, and ",
       "points_at": [],
       "cue": null
      },

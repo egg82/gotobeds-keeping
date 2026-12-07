@@ -62,3 +62,19 @@ def test_a_line_keyed_on_a_band_reads_every_band_from_its_own_up() -> None:
         assert s.when is not None
         [years] = [c for c in s.when.conditions if c.years is not None]
         assert years.states == tuple(b for b, _ in engine.YEARS_BANDS)[first:], scene
+
+
+def test_ending_the_slot_keeps_away_the_remark_a_years_line_said_earlier_that_morning_would() -> None:
+    """Bryony's first-grey morning with Wilf at the counter and Hob behind him: walked with `Next()`, Hob says his years
+    line on reaching the counter, so her remark stays away. Ending the slot lets Hob go unreached, writing nothing, and
+    still lets go only the beats that walk does, so the remark is kept for a later visit of hers."""
+    state = replace(engine.new_game(1, WORLD), day=22, workings=keepings(1), next_up=("wilf_hands_chilblains", "hob_stomach_chill"))
+    walked, now = list[str](), state
+    while (beat := engine.counter(now, WORLD)) is not None:
+        walked.append(beat)
+        now = engine.apply(now, engine.Next(), WORLD)
+    assert "hob_early_night" in {line for _, line, _ in now.said}, "control: Hob's years line is said on the walk"
+    assert "bryony_grey_hair" not in walked
+    assert [a.beat for a in engine.preview_end_slot(state, WORLD).ahead] == walked
+    ended = engine.apply(state, engine.EndSlot(), WORLD)
+    assert "bryony_grey_hair" not in dict(ended.results) and ended.said == state.said
