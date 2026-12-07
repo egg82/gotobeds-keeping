@@ -88,9 +88,11 @@ once, as the patron is served. One piece finishes the way: the patron's offer of
 she offers Ebba's way to the sundew, Wat's when he teaches the calling back, and Lettice's when the shopkeeper says
 they will drink from the second of her two cups, and so be the one who forgets. Her offer is an ask whose two picks each
 conclude it as chosen, owing no work (`cups_kept`, `cups_returned`): saying yes writes the piece and is paid at the
-ending, the drink in Sent home and Led home (design ruling on #101 and #757); giving the cups back, or letting her go
-unanswered, leaves it unwritten, so her way reads closed at once. Otherwise the choice would change nothing: her way
-would bring the drink anyway. A page shows once its patron is met or a piece is written; pieces not yet written
+ending, the drink in Sent home and Led home (design ruling on #101 and #757); giving the cups back leaves it unwritten,
+so her way reads closed at once. Otherwise the choice would change nothing: her way would bring the drink anyway. Letting
+her go unanswered, or not being close on day 120, is a missed visit, so it has a second chance as Wat's teaching does:
+she asks once more on day 150 if she is close by then (`lettice_cups_again`), and a second silence is final (design
+ruling on #757, r2, which keeps the floor's two routes). A page shows once its patron is met or a piece is written; pieces not yet written
 show as blank lines whose words the page never receives. Progress is the pieces written, derived from the save.
 
 Whether the way can still be finished is one engine function (`reach`), which the API serves, the page draws and the

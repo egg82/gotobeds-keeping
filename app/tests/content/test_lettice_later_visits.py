@@ -98,9 +98,30 @@ def test_a_close_lettice_offers_the_two_cups_and_saying_you_will_drink_finishes_
     assert "lettice_offers_cups" not in dict(to_night(morning(120, trust=(("lettice", 2),))).results)
 
 
-def test_giving_the_cups_back_or_leaving_them_unanswered_closes_her_way() -> None:
-    for pick, result in (("cups_returned", "cups_returned"), (None, "left")):
-        state = _cups(pick)
-        assert dict(state.results)["lettice_offers_cups"] == result and "lettice_way_cups" not in dict(state.learned)
-        closed = reach(state, WORLD, "lettice")
+def test_giving_the_cups_back_closes_her_way_and_silence_leaves_her_one_more_asking() -> None:
+    returned = _cups("cups_returned")
+    assert dict(returned.results)["lettice_offers_cups"] == "cups_returned" and "lettice_way_cups" not in dict(returned.learned)
+    closed = reach(returned, WORLD, "lettice")
+    assert closed is not None and not closed.open and not closed.finished
+    silent = _cups(None)
+    assert dict(silent.results)["lettice_offers_cups"] == "left" and "lettice_way_cups" not in dict(silent.learned)
+    still = reach(silent, WORLD, "lettice")
+    assert still is not None and still.open, "she asks once more on day 150"
+
+
+def _again(pick: str | None) -> State:
+    """Day 150's afternoon after a silent day 120, with the cups at the counter again, then `pick` (None: silence)."""
+    state = noon(150, trust=(("lettice", 3),), results=(("lettice_offers_cups", "left"),))
+    while counter(state, WORLD) != "lettice_cups_again":
+        state = apply(state, Next(), WORLD)
+    return apply(state, EndSlot() if pick is None else Choose("lettice_cups_again", pick), WORLD)
+
+
+def test_the_second_asking_finishes_her_way_on_a_yes_and_a_second_silence_is_final() -> None:
+    kept = _again("cups_kept")
+    assert "lettice_way_cups" in dict(kept.learned)
+    finished = reach(kept, WORLD, "lettice")
+    assert finished is not None and finished.finished
+    for pick in ("cups_returned", None):
+        closed = reach(_again(pick), WORLD, "lettice")
         assert closed is not None and not closed.open and not closed.finished, pick
