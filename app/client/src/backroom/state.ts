@@ -4,6 +4,7 @@
 // night (ending the slot, a wait from the calendar) goes through the counter, which settles it and closes this room.
 // It keeps what its table reads, and a reload opens it again with the sheet or working that lay over it (`reopen.ts`).
 import './backroom.css';
+import { fitPegs, watchPegs } from './pegs';
 import '../counter/counter.css';
 import '../counter/talk/talk.css';
 import { getJars, getRingCord, getState, getUnthreading, postCommand, type Answer, type LineView, type Outcome, type PlaceView, type Screen, type StateView, type UnthreadingView, type WalkView } from '../api';
@@ -45,6 +46,7 @@ export class BackRoomState implements PageState {
   }
   private layer: HTMLElement | undefined;
   private observer: ResizeObserver | undefined;
+  private unwatch: (() => void) | undefined;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
   private view: StateView | null = null;
   /** What the last threading said, read on the table until the room is redrawn from another command. */
@@ -70,6 +72,7 @@ export class BackRoomState implements PageState {
     this.observer = new ResizeObserver(() => applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight)));
     this.observer.observe(layer);
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
+    this.unwatch = watchPegs(layer);
     this.onKey = (e) => { if (e.key === 'Escape' && this.stack.top() === this) this.toCounter(); };
     layer.ownerDocument.addEventListener('keydown', this.onKey);
     void this.load();
@@ -77,6 +80,7 @@ export class BackRoomState implements PageState {
 
   exit(): void {
     this.observer?.disconnect();
+    this.unwatch?.();
     if (this.onKey !== undefined) this.layer?.ownerDocument.removeEventListener('keydown', this.onKey);
   }
 
@@ -158,6 +162,7 @@ export class BackRoomState implements PageState {
     }
     const focused = layer.querySelector<HTMLElement>(':focus')?.dataset['visit'];
     layer.replaceChildren(drawBackRoom(doc, counterFrom(view), backRoomFrom(view), this.lines, this.actions(view), this.glint));
+    fitPegs(layer);
     const again = focused === undefined ? null : layer.querySelector<HTMLElement>(`[data-visit="${focused}"]`);
     (again ?? layer.querySelector<HTMLElement>('.work-slip:not([aria-disabled])') ?? layer.querySelector<HTMLElement>('.door-back'))?.focus();
   }

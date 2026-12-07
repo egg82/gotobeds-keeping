@@ -22,6 +22,7 @@ export function drawStock(doc: Document, stock: StockView[]): HTMLElement {
     const group = el(doc, 'div', 'tray', el(doc, 'b', 'tray-h', tray.label), el(doc, 'ul', 'held-list', ...tray.held.map((h) => tile(doc, h))));
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', tray.label);
+    group.style.setProperty('--n', String(tray.held.length));
     box.append(group);
   }
   return box;

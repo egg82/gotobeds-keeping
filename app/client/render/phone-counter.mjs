@@ -1,6 +1,6 @@
 // A real-browser check of the counter's phone layout: the portrait's whole face sits inside its frame, and the window
 // is big enough to read a causeway post and a figure on, two figures at one post are two shapes in the window, and the
-// stove stands on the room's wall (the band beside the ledger, or the phone's strip), a stove's width in from its edge,
+// stove stands on the room's wall (the band beside the ledger, or the phone's strip), in its corner beside the door, a stove's width in from its edge,
 // clear of every control, the window, the portrait and the talk. The page is the built bundle with its API and art stubbed in
 // the browser, so it needs no server and no bought art. Usage: npm run build && node render/phone-counter.mjs
 // Browser: playwright-core's own (`npx playwright-core install chromium`), or the binary named by CHROME.
@@ -195,8 +195,8 @@ for (const size of [...WIDTHS, DESKTOP]) {
 for (const size of [...WIDTHS, DESKTOP]) {
   const real = await stoveClear(browser, size);
   console.log(`${size[0]} wide, stove clear of the controls: ${real.length === 0 ? 'ok' : real.join('; ')}`);
-  const caught = await stoveClear(browser, size, '.stove { right: auto !important; left: 0 !important; bottom: auto !important; top: 0 !important; }');
-  const flush = await stoveClear(browser, size, '.stove { right: 0 !important; }');
+  const caught = await stoveClear(browser, size, '.stove { position: absolute !important; left: 0 !important; top: 0 !important; } .rm-corner { left: 0 !important; right: auto !important; }');
+  const flush = await stoveClear(browser, size, '.rm-door { display: none !important; } .rm-corner { right: 0 !important; }');
   console.log(`${size[0]} wide, plant "stove flush with the edge": ${flush.length > 0 ? 'caught' : 'MISSED'}`);
   const hidden = await stoveClear(browser, size, '.stove { display: none !important; }');
   console.log(`${size[0]} wide, plant "stove not drawn": ${hidden.length > 0 ? 'caught' : 'MISSED'}`);
