@@ -13,6 +13,7 @@ from .night import attempt_thread
 from .previews import check_end_slot, check_wait
 from .story.saltcote import check_count
 from .skip import check_skip
+from .story.week_cap import check_pass
 from .sourcing import attempt_source
 from .supply import check_supply
 from .story.ways import check_ways
@@ -71,7 +72,7 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
     `release_work`, `call_work`, `forget_work` or `renewals` listed; a `Source`
     against what `offers` listed (`sourcing.py`); an `EndSlot` that skips days
     against the skip's rules too, and both land where something is offered (`landing.py`). Every accepted command is checked against the supply schedule shown before
-    it (`supply.py`), for no new commission or ring left with no open slot its work needs (`deadlines.py`), and for a
+    it (`supply.py`), for no more than a week passed before Martinmas (`story/week_cap.py`), for no new commission or ring left with no open slot its work needs (`deadlines.py`), and for a
     way's shown point of no return coming true (`story/ways.py`), for the Saltcote count coming true
     (`story/saltcote.py`), for the ending reached staying true to its rule (`story/endings.py`), for a calling back owed
     with its sundew out of reach, and for an offer at the counter that could not be finished by its due day if taken
@@ -79,7 +80,7 @@ def attempt(state: State, command: Command, world: World) -> tuple[State | None,
     after, found = _checked(state, command, world)
     if after is None:
         return after, found
-    found += check_supply(state, after, command, world) + check_deadlines(state, after, world)
+    found += check_supply(state, after, command, world) + check_deadlines(state, after, world) + check_pass(state, after, world)
     return (after, found + check_ways(state, after, world) + check_count(state, after, world)
             + check_calling_stock(state, after, world) + check_offer(state, after, world) + check_ending(state, after, world))
 

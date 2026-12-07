@@ -8,8 +8,11 @@ from gotobeds_app.engine import (ROOM_SHOWN, State, keeping_price, new_game, roo
 from tests.back_room_contract.build import world
 
 
+W = world()
+
+
 def paid(k: int) -> State:
-    return replace(new_game(1, world()), workings=((1, "keeping"),) * k)
+    return replace(new_game(1, W), workings=((1, "keeping"),) * k)
 
 
 def test_the_kth_keeping_costs_k_plus_two_years() -> None:
@@ -19,25 +22,25 @@ def test_the_kth_keeping_costs_k_plus_two_years() -> None:
 def test_years_spent_add_up_each_price_paid() -> None:
     running = 0
     for k in range(10):
-        assert years_spent(paid(k)) == running
+        assert years_spent(paid(k), W) == running
         running += keeping_price(paid(k))
 
 
 def test_the_walk_is_the_dawn_after_the_night_of_the_keeping_that_reaches_45_years() -> None:
-    assert (years_spent(paid(7)), walk_day(paid(7))) == (42, None)
-    assert (years_spent(paid(8)), walk_day(paid(8))) == (52, 2)
-    assert walk_day(replace(paid(8), workings=((3, "keeping"),) * 7 + ((9, "forgetting"), (12, "keeping")))) == 13
+    assert (years_spent(paid(7), W), walk_day(paid(7), W)) == (42, None)
+    assert (years_spent(paid(8), W), walk_day(paid(8), W)) == (52, 2)
+    assert walk_day(replace(paid(8), workings=((3, "keeping"),) * 7 + ((9, "forgetting"), (12, "keeping"))), W) == 13
 
 
 def test_only_the_working_that_reaches_45_years_says_it_takes_the_last_years() -> None:
-    assert [takes_last_years(paid(k)) for k in (0, 6, 7, 8)] == [False, False, True, False]
+    assert [takes_last_years(paid(k), W) for k in (0, 6, 7, 8)] == [False, False, True, False]
 
 
 def test_each_price_says_the_years_it_leaves_and_how_many_more_fit_before_the_one_that_takes_the_last() -> None:
-    assert [years_after_next(paid(k)) for k in (0, 5, 6, 7)] == [3, 33, 42, 52]
-    assert [room_after_next(paid(k)) for k in range(9)] == [6, 5, 4, 3, 2, 1, 0, None, None]
+    assert [years_after_next(paid(k), W) for k in (0, 5, 6, 7)] == [3, 33, 42, 52]
+    assert [room_after_next(paid(k), W) for k in range(9)] == [6, 5, 4, 3, 2, 1, 0, None, None]
 
 
 def test_the_room_is_said_only_once_few_are_left() -> None:
     assert ROOM_SHOWN == 2
-    assert [room_shown(paid(k)) for k in range(9)] == [None, None, None, None, 2, 1, 0, None, None]
+    assert [room_shown(paid(k), W) for k in range(9)] == [None, None, None, None, 2, 1, 0, None, None]

@@ -35,7 +35,7 @@ def check_supply_dates(shown_days: tuple[SupplyDay, ...], after: State, world: W
     visitors on it, after them only what `ordered` brings that day, or, for a day already passed, the arrivals the world
     gives it (nothing from the walk on) and nothing a forager brings still coming."""
     later = {d.day: d for d in schedule(after, world).certain}
-    walked = walk_day(after)
+    walked = walk_day(after, world)
     walk = None if any(d.walk for d in shown_days) else walked
     found: list[Violation] = []
     for shown in shown_days:

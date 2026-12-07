@@ -147,7 +147,11 @@ What counts as a mark, and how it is checked:
 - **Density.** At least one mark is rendered in every week of played days. This is counted in steered simulator runs
   across play styles, the cautious one included (`app/gotobeds_app/sim/story/marks.py`): every policy and variant at
   seed 1, to the morning after the ending day. A week counts when it holds a played day of the content (a story week);
-  a week played only because the ledger is open has nothing placed in it, so no mark could go there. Each policy's
+  a week played only because the ledger is open has nothing placed in it, so no mark could go there. A break day's
+  week (`break_day` in `days.json`) shows a mark whatever the floor (design ruling on #782): each places a pair of echo
+  scenes in the shop's voice with no cast, so nobody is drawn away from the counter, one for each half of how a recent visit every run finishes ended, so exactly one plays, and every checked
+  simulator run, the reach sweep's included, fails a break day played in a week with no mark (`break_week_unmarked`,
+  `app/gotobeds_app/sim/story/break_weeks.py`). Each policy's
   story weeks with no mark may not rise above its floor in `marks_floor.json`, and one under its floor fails until the
   floor is lowered: the floor started at what was measured after the first batch of echoes (#760) and only tightens,
   toward none.

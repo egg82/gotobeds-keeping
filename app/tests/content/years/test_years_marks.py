@@ -34,7 +34,7 @@ def test_each_band_has_the_line_the_design_session_passed() -> None:
 
 
 def test_crossing_a_band_plays_its_line() -> None:
-    assert [engine.years_band(paid(k)) for k in range(1, 5)] == ["first", "second", "third", "plain"]
+    assert [engine.years_band(paid(k), WORLD) for k in range(1, 5)] == ["first", "second", "third", "plain"]
     assert [said(k, k + 1) for k in range(4)] == [[TEXT[MARKS[b]]] for b in ("first", "second", "third", "plain")]
 
 

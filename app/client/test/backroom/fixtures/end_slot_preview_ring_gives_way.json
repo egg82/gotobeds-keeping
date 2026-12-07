@@ -124,25 +124,7 @@
    "weather": "rain"
   }
  ],
- "skip_line": {
-  "id": "summer_quiet",
-  "speaker": {
-   "kind": "shop",
-   "id": null,
-   "name": null
-  },
-  "mood": "neutral",
-  "spans": [
-   {
-    "text": "The swallows leave the shop eaves one morning, all of them at once. The fog comes in earlier every evening after that.",
-    "points_at": [],
-    "cue": null
-   }
-  ],
-  "backdrop": null,
-  "figures": [],
-  "light": null
- },
+ "skip_line": null,
  "passing": [],
  "wants": [],
  "lets_go": true

@@ -36,6 +36,12 @@ class Keeping(Protocol):
         `incomplete_plan` for fewer), or `slack` when the ring does not hold. Pure."""
         ...
 
+    @property
+    def costs_more(self) -> frozenset[str]:
+        """The `outcome` ids `tie` gives for a ring tied with its side effect, each costing a year over the keeping's
+        price (`standing/costs.py`, `years_more`); empty for a case with no side effect."""
+        ...
+
 
 @dataclass(frozen=True)
 class Released:

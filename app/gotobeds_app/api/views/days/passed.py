@@ -124,8 +124,8 @@ def _sentences(passed: DaysPassed, opener: str, joined: list[tuple[str, str]],
 
 
 def _plain(passed: DaysPassed, opener: str, joined: list[str]) -> list[str]:
-    if len(joined) == 3:
-        return [passed.joiner.join([opener, joined[0]]), passed.joiner.join(joined[1:])]
+    if len(joined) >= 3:
+        return [passed.joiner.join([opener, joined[0]]), passed.listed(joined[1:])]
     return [opener, passed.joiner.join(joined)] if joined else [opener]
 
 
@@ -138,9 +138,12 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     joined = [("", _said(world, state, *f)) for f in _feasts(passed, days)]
     alone: list[tuple[EventLines, str]] = []
     rings = _rings(passed, days, state)
+    on = {d.day for d in days}
+    vignettes = [v.line for v in passed.vignettes if v.day in on]
     chalked_on = None if world.calendar.water is None else world.calendar.water.read_on
     for e in passed.events:
-        said = None if rings is not None and e.event == chalked_on else _event(e, days, state, world)
+        quiet = (rings is not None or bool(vignettes)) and e.event == chalked_on
+        said = None if quiet else _event(e, days, state, world)
         if said is None:
             continue
         if e.alone:
@@ -149,6 +152,7 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
             joined.append((e.event, _said(world, state, *said)))
     if rings is not None:
         joined.append(("", _said(world, state, *rings)))
+    joined += [("", _said(world, state, line, {})) for line in vignettes]
     text = " ".join(_sentence(s) for s in _sentences(passed, _said(world, state, *_opener(passed, days)), joined, alone))
     return LineView(id=LINE_ID, speaker=speaker_view(world.content, "shop"), mood="neutral",
                     spans=[SpanView(text=text, points_at=[], cue=None)])

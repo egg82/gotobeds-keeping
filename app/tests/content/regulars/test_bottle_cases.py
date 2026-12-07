@@ -75,7 +75,7 @@ def test_each_sealing_pays_a_keepings_years_and_hangs_a_kept_things_ring() -> No
         done = apply(night, CallBack(visit, sealed), WORLD)
         [hung] = [h for h in done.wall if h.ring == ring]
         assert hung.due is None and hung.called == (visit, day) and not done.ledger, visit
-        assert years_spent(done) - years_spent(night) == keeping_price(night) == 4, visit
+        assert years_spent(done, WORLD) - years_spent(night, WORLD) == keeping_price(night) == 4, visit
     assert {r.id: r.calling_back for r in LIB.content.rings if r.id == "shawl"} == {"shawl": True}
 
 

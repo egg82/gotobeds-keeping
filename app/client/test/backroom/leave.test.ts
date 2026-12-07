@@ -21,7 +21,7 @@ stubObserver();
 const at = { saveId: 7, commands: 3 };
 const [slip] = backRoomFrom(unthreadNightJson as StateView).releases;
 assert.ok(slip !== undefined);
-const base = { visit: slip.visit, title: slip.title, who: slip.who, due: slip.due, price: [] };
+const base = { visit: slip.visit, title: slip.title, who: slip.who, due: slip.due, price: [], sidePrice: null };
 
 type Make = (stack: StateStack, guided: boolean, onDone: (o: Outcome | null) => void) => void;
 const kinds: Record<string, Make> = {

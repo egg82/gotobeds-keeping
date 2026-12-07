@@ -40,7 +40,7 @@ def outcomes_of(content: Content, threadings: Mapping[str, ring.Case], unthreadi
         elif reply.works is None:
             out.add(key)
         elif (case := threadings.get(rings.get(reply.works, ""))) is not None:
-            out |= set(case.holds.values())
+            out |= set(case.outcomes)
     return out
 
 
