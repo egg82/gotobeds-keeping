@@ -193,6 +193,11 @@ class State:
     warm: Warm = Warm()
     """The warm lines heavy beats are still owed (`counter/warm.py`). Added at format 3."""
 
+    first_cases: tuple[tuple[str, int, str], ...] = ()
+    """(villager id, the first day of the season it was served in, visit id) for each regular's first pool case of a
+    season whose outcome id alone tells right from wrong, written as it is served (`counter/first_case.py`); at most one
+    row per villager and season start, so a later serve that season never replaces it. Added at format 5."""
+
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
 

@@ -173,9 +173,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
   Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event).
 - **A regular remembers their first case of the season** (#769). The first pool visit of a regular's served in a season
-  whose outcome id alone says right or wrong is written to `State.said` as it is served (`first_case:<villager>:<season>`,
-  the visit's id), and a later serve that season never replaces it, so each regular echoes at most once a season, with
-  no chance in it (`engine/counter/first_case.py`). A let-go visit writes no result and is never it, nor is a visit whose
+  whose outcome id alone says right or wrong is written as it is served to `State.first_cases` (villager, the first day of
+  that season, visit), and a later serve that season never replaces it, so each regular echoes at most once a season,
+  with no chance in it (`engine/counter/first_case.py`). The row is keyed on the season's first day, never its name, so
+  the winter that starts in December is not read as January's. A let-go visit writes no result and is never it, nor is a visit whose
   winning remedy also treats a second condition (the ten harvest dry coughs, stomach chills and stiff backs): its outcome
   id cannot tell. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
   say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark

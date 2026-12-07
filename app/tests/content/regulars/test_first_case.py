@@ -5,7 +5,7 @@ condition writes nothing. The content check holds every eligible season to a rig
 from dataclasses import replace
 
 from gotobeds_app.engine import Serve, State, Visit, World, apply, new_game
-from gotobeds_app.engine.counter.first_case import FIRST_CASE_STATES, first_case, given as given_name
+from gotobeds_app.engine.counter.first_case import FIRST_CASE_STATES, first_case, given as given_name, season_start
 from gotobeds_app.content.news.first_case import check_first_cases
 from gotobeds_app.minigames.diagnosis import Answer, winners
 from gotobeds_app.services import shipped
@@ -60,6 +60,19 @@ def test_the_record_is_the_seasons_own_and_another_villagers_is_apart() -> None:
     after = served(at(THAW), "hob_cough_chesty", True)
     assert first_case(replace(after, day=GREEN), W, "hob") == "none"
     assert first_case(after, W, "ivy") == "none"
+
+
+def test_a_season_is_keyed_on_its_first_day_so_the_december_winter_is_not_januarys() -> None:
+    """Winter is named twice a year (January to mid-February, and December). A record keyed on the season's name would be
+    read again in December; keyed on the season's first day it is not. No pool visit comes in December today (play
+    after the ending day is the ending's own scenes), so the old key's misreading was latent, not reached."""
+    dec = next(d for d in range(14, 400) if W.calendar.facts(d).season == "winter")
+    assert W.calendar.date_of(dec).month == 12 and season_start(W, dec) == dec and season_start(W, 5) == 1
+    assert W.calendar.facts(dec + 3).season == W.calendar.facts(5).season
+    after = served(at(5), "hob_cough_chesty", True)
+    assert after.first_cases == (("hob", 1, "hob_cough_chesty"),)
+    assert first_case(replace(after, day=10), W, "hob") == "right"
+    assert first_case(replace(after, day=dec + 3), W, "hob") == "none"
 
 
 def test_a_visit_whose_outcome_cannot_tell_writes_nothing_and_the_control_does() -> None:
