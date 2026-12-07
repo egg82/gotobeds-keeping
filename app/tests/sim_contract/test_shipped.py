@@ -65,7 +65,7 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
     run = play(library(), seed, player, per_pr_day(library()), checked=False)
     assert run.failures == () and check_replay(seed, run.log, library().world(), run.state) == []
     assert run.state.day >= per_pr_day(library())
-    walked = walk_day(run.state)  # the days after the dawn the shopkeeper walks into the marsh are never played
+    walked = walk_day(run.state, library().world())  # the days after the dawn the shopkeeper walks into the marsh are never played
     days = [d for d in library().content.days.played if d.day <= run.state.day and (walked is None or d.day < walked)]
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
     assert ungated <= run.readout.played_days <= {d.day for d in days}  # a branch's days come only on its branch

@@ -30,7 +30,7 @@ def test_threading_at_night_pays_a_keeping_spends_the_night_and_concludes_the_vi
     w = world()
     night = to_slot(renewing(w), w, 1, "night")
     after = apply(night, Thread("v_pat", RING), w)
-    assert (keepings_paid(after), years_spent(after), after.hours_left) == (1, keeping_price(night), night.hours_left - NIGHT_WORK_HOURS)
+    assert (keepings_paid(after), years_spent(after, w), after.hours_left) == (1, keeping_price(night), night.hours_left - NIGHT_WORK_HOURS)
     assert [o.visit for o in after.ledger] == ["v_reg"] and after.results[-1] == ("v_pat", "o_kept")
 
 
@@ -63,7 +63,7 @@ def test_the_listing_shows_the_price_and_refusal_thread_then_meets() -> None:
     night = to_slot(s, w, 1, "night")
     [ready] = night_work(night, w)
     assert ready.refused is None
-    assert years_spent(apply(night, Thread("v_pat", RING), w)) - years_spent(night) == ready.years
+    assert years_spent(apply(night, Thread("v_pat", RING), w), w) - years_spent(night, w) == ready.years
     assert night_work(new_game(1, w), w) == ()
 
 

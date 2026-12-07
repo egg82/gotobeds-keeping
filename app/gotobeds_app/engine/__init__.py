@@ -95,9 +95,9 @@ is released; `State.released` records both. `Renew(ring)` renews a slack ring at
 `renewals(state, world)` lists them with price and refusal). A serve whose reply names `works` leaves the visit owed a
 threading of that ring (`Open.works`); `Thread(visit, charms)` does it at night, playing the ring's case as the world's
 `Keeping` (`back_room/night.py`; `night_work(state, world)` lists what is owed, with its price and refusal). Each
-keeping or calling back paid costs `keeping_price(state)` years; `years_spent(state)` and `walk_day(state)`, the dawn
-after the working that reaches `YEARS_LIMIT` (the walk into the marsh, an ending), read `State.workings`
-(`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes or
+keeping or calling back paid costs `keeping_price(state)` years, and a threading tied with its side effect one more;
+`years_spent(state, world)` and `walk_day(state, world)`, the dawn after the working that reaches `YEARS_LIMIT` (the walk
+into the marsh, an ending), read `State.workings` and the side outcomes on `State.results` (`standing/costs.py`). Each patron's trust (`State.trust`, `trust(state, villager)`) moves when their visit concludes or
 a promise to them lapses, never falling below `BOND` once it has reached it; `band(state, villager)` is the band of
 `BANDS` it stands in, which a `when` can key on (`standing/patrons.py`). Wire forms: `("thread", {"visit": str,
 "charms": [str, ...]})`, `("renew", {"ring": str})`.

@@ -223,9 +223,9 @@ def costs_view(state: engine.State, world: engine.World) -> CostsView:
     at_stake = engine.memory_at_stake(state)
     recipe = next((r for r in world.content.recipes if r.id == at_stake), None)
     next_memory = None if recipe is None else next(r.name for r in world.content.remedies if r.id == recipe.makes)
-    return CostsView(years_spent=engine.years_spent(state), next_keeping_years=engine.keeping_price(state),
-                     years_limit=engine.YEARS_LIMIT, takes_last_years=engine.takes_last_years(state),
-                     years_after_next=engine.years_after_next(state), room_after_next=engine.room_shown(state),
+    return CostsView(years_spent=engine.years_spent(state, world), next_keeping_years=engine.keeping_price(state),
+                     years_limit=engine.YEARS_LIMIT, takes_last_years=engine.takes_last_years(state, world),
+                     years_after_next=engine.years_after_next(state, world), room_after_next=engine.room_shown(state, world),
                      mornings_slept=engine.mornings_slept(state),
                      sleep_band=engine.sleep_band(state), memories_spent=engine.memories_spent(state),
                      next_memory=next_memory, forgot_ebba=state.forgot_ebba, kept_label=_kept(state, world),

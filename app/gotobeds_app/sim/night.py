@@ -68,11 +68,11 @@ def attempt_thread(state: State, command: Working, world: World) -> tuple[State 
         return None, []
     if not listed or expected is not None:
         return after, [Violation(NIGHT_WORK_SHOWN, f"{key}: listed {expected}, accepted")]
-    spent, paid = state.hours_left - after.hours_left, years_spent(after) - years_spent(state)
+    spent, paid = state.hours_left - after.hours_left, years_spent(after, world) - years_spent(state, world)
     slept = after.slept[len(state.slept):]
     if (spent, paid, slept) != (hours, years, sleeps):
         return after, [Violation(NIGHT_WORK_SHOWN, f"{key}: {hours}h {years}y {sleeps} shown, {spent}h {paid}y {slept} spent")]
-    return after, _blanked(state, after, command, world) + check_years_after(state, after)
+    return after, _blanked(state, after, command, world) + check_years_after(state, after, world)
 
 
 def _blanked(state: State, after: State, command: Working, world: World) -> list[Violation]:
@@ -92,18 +92,18 @@ def _before_each(state: State) -> list[State]:
     return [b for b, a in zip(prefixes, prefixes[1:]) if keepings_paid(a) > keepings_paid(b)]
 
 
-def check_years_after(state: State, after: State) -> list[Violation]:
+def check_years_after(state: State, after: State, world: World) -> list[Violation]:
     """When `after` paid one more working in years than `state`: it leaves the years shown, and every room shown on an
     earlier working says rightly whether this one takes the last years."""
     k = keepings_paid(after)
     if k != keepings_paid(state) + 1:
         return []
     found: list[Violation] = []
-    if years_spent(after) != (shown := years_after_next(state)):
-        found.append(Violation(YEARS_AFTER_SHOWN, f"working {k}: {shown} years shown after it, {years_spent(after)} spent"))
-    took_last = years_spent(state) < YEARS_LIMIT <= years_spent(after)
+    if years_spent(after, world) != (shown := years_after_next(state, world)):
+        found.append(Violation(YEARS_AFTER_SHOWN, f"working {k}: {shown} years shown after it, {years_spent(after, world)} spent"))
+    took_last = years_spent(state, world) < YEARS_LIMIT <= years_spent(after, world)
     for j, before in enumerate(_before_each(state), start=1):
-        room = room_after_next(before)
+        room = room_after_next(before, world)
         if room is not None and k <= j + room + 1 and took_last != (k == j + room + 1):
             found.append(Violation(YEARS_AFTER_SHOWN, f"working {j} showed room for {room} more, working {k} "
                                                       f"{'took' if took_last else 'did not take'} the last years"))

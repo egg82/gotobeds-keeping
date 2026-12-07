@@ -133,7 +133,7 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> P
             return command
         command = working_player(state, library, world, rng, obliging=False, avoid=avoid)
         if isinstance(command, WaitFor) and not waits or (
-                not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state)):
+                not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state, world)):
             return EndSlot()
         return command
 

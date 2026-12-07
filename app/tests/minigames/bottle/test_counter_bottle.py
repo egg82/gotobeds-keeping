@@ -49,7 +49,7 @@ def test_it_is_sealed_at_the_counter_for_the_serve_hour_and_nothing_else() -> No
     before = here(w)
     after = apply(before, Daylight("v_wil", BAND), w)
     assert after.hours_left == before.hours_left - SERVE_HOURS == before.hours_left - 1
-    assert years_spent(after) == years_spent(before) and after.workings == before.workings
+    assert years_spent(after, w) == years_spent(before, w) and after.workings == before.workings
     assert after.wall == before.wall and after.ledger == () and after.asked == before.asked
     assert after.results[-1] == ("v_wil", "band_called") and counter(after, w) is None
 

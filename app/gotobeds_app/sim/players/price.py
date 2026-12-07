@@ -17,6 +17,6 @@ def _pays_years(world: World, command: Command) -> bool:
 
 def heeding_price(state: State, world: World, command: Command) -> Command:
     """`command`, unless it pays the last years: then the offer turned down, or the slot ended so the working lapses."""
-    if not (takes_last_years(state) and _pays_years(world, command)):
+    if not (takes_last_years(state, world) and _pays_years(world, command)):
         return command
     return Decline(command.visit) if isinstance(command, Choose) else EndSlot()

@@ -2,7 +2,9 @@
 and why each cost bites").
 
 Years: the k-th keeping or calling back costs k + `PRICE_OVER_COUNT` years (3, 4, 5...), and a renewal counts as one.
-`keepings_paid` is k so far, counted off `State.workings`; the years spent are derived from it, never stored beside it.
+`keepings_paid` is k so far, counted off `State.workings`; a threading tied with its side effect costs one year more
+(`years_more`: each side outcome on `State.results`, from the world's `Keeping.costs_more`). The years spent are derived
+from those two, never stored beside them.
 The working that brings the years spent to `YEARS_LIMIT` is done that night, and the shopkeeper walks into the marsh at
 the next dawn (`walk_day`), the ending fixed then (`endings/pick.py`). Its preview says so first: `takes_last_years`.
 Every other one's preview says the years it leaves, `years_after_next`, and, once few are left, how many more fit
@@ -23,6 +25,7 @@ one again relearns it at its first-make hours (`make.py`). `memories_spent` coun
 from dataclasses import replace
 
 from ..state import State
+from ..world import World
 
 SLEEP_BANDS = (1, 3, 6)
 """Mornings slept at which the shop looks one step later."""
@@ -52,15 +55,22 @@ def keeping_price(state: State) -> int:
     return keepings_paid(state) + 1 + PRICE_OVER_COUNT
 
 
-def years_spent(state: State) -> int:
-    """Years paid so far: the sum of k + `PRICE_OVER_COUNT` over the keepings paid."""
+def years_more(state: State, world: World) -> int:
+    """The years paid over the keepings' prices: one for each threading tied with its side effect. A renewal or a
+    letting go writes no result, so each is counted once, from the night it was tied."""
+    more = frozenset[str]().union(*(k.costs_more for k in world.keepings.values()))
+    return sum(result in more for _, result in state.results)
+
+
+def years_spent(state: State, world: World) -> int:
+    """Years paid so far: the sum of k + `PRICE_OVER_COUNT` over the keepings paid, and `years_more`."""
     k = keepings_paid(state)
-    return k * (k + 1) // 2 + PRICE_OVER_COUNT * k
+    return k * (k + 1) // 2 + PRICE_OVER_COUNT * k + years_more(state, world)
 
 
-def years_band(state: State) -> str:
+def years_band(state: State, world: World) -> str:
     """The band the years spent have reached, `"none"` before the first working that costs years."""
-    spent = years_spent(state)
+    spent = years_spent(state, world)
     return [band for band, fewest in YEARS_BANDS if spent >= fewest][-1]
 
 
@@ -124,10 +134,12 @@ def blank_all(state: State, recipes: tuple[str, ...]) -> State:
     return state
 
 
-def walk_day(state: State) -> int | None:
+def walk_day(state: State, world: World) -> int | None:
     """The dawn the shopkeeper walks into the marsh: the day after the night of the working that brought the years spent
-    to `YEARS_LIMIT`; None before."""
-    years, k = 0, 0
+    to `YEARS_LIMIT`; None before. `years_more` is counted from the first working: results carry no day, and it is exact
+    while no running total of the prices alone falls within `years_more` below the limit (`test_costs.py` holds the
+    content to that)."""
+    years, k = years_more(state, world), 0
     for day, kind in state.workings:
         if kind in PAID_IN_YEARS:
             k += 1
@@ -137,32 +149,34 @@ def walk_day(state: State) -> int | None:
     return None
 
 
-def takes_last_years(state: State) -> bool:
-    """The next keeping, renewal or calling back brings the years spent to `YEARS_LIMIT`: at dawn the shopkeeper walks
-    into the marsh."""
-    return years_spent(state) < YEARS_LIMIT <= years_spent(state) + keeping_price(state)
+def takes_last_years(state: State, world: World, more: int = 0) -> bool:
+    """The next keeping, renewal or calling back, at `more` years over its price (1 for a side effect), brings the years
+    spent to `YEARS_LIMIT`: at dawn the shopkeeper walks into the marsh."""
+    spent = years_spent(state, world)
+    return spent < YEARS_LIMIT <= spent + keeping_price(state) + more
 
 
-def years_after_next(state: State) -> int:
-    """The years spent once the next keeping, renewal or calling back is paid."""
-    return years_spent(pay_keeping(state))
+def years_after_next(state: State, world: World, more: int = 0) -> int:
+    """The years spent once the next keeping, renewal or calling back is paid, at `more` years over its price."""
+    return years_spent(pay_keeping(state), world) + more
 
 
-def room_after_next(state: State) -> int | None:
+def room_after_next(state: State, world: World, more: int = 0) -> int | None:
     """How many more keepings, renewals or callings back, at the prices that follow, still leave the years spent under
-    `YEARS_LIMIT` once the next one is paid: the one after those takes the last years. None when the next one does."""
-    state = pay_keeping(state)
-    if years_spent(state) >= YEARS_LIMIT:
+    `YEARS_LIMIT` once the next one is paid at `more` years over its price: the one after those takes the last years.
+    None when the next one does."""
+    spent = years_after_next(state, world, more)
+    if spent >= YEARS_LIMIT:
         return None
-    room = 0
-    while not takes_last_years(state):
-        state, room = pay_keeping(state), room + 1
+    state, room = pay_keeping(state), 0
+    while spent + keeping_price(state) < YEARS_LIMIT:
+        spent, state, room = spent + keeping_price(state), pay_keeping(state), room + 1
     return room
 
 
-def room_shown(state: State) -> int | None:
+def room_shown(state: State, world: World, more: int = 0) -> int | None:
     """`room_after_next` when it is `ROOM_SHOWN` or fewer, what the next working's price says; None otherwise."""
-    room = room_after_next(state)
+    room = room_after_next(state, world, more)
     return room if room is not None and room <= ROOM_SHOWN else None
 
 
