@@ -3,6 +3,7 @@
 @import './room/frames.css';
 @import './room/window.css';
 @import './room/night.css';
+@import './room/furniture.css';
 .counter-layer, .sheet-layer {
   --px: calc(var(--u) * 1px);
   --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
@@ -38,7 +39,7 @@
   width: min(100%, calc(100vh * 1.6 + 28em));
   height: min(100vh, calc(100vw / 1.6));
   grid-template-columns: minmax(0, 1fr) 28em;
-  grid-template-rows: 34% minmax(0, 1fr) 12%;
+  grid-template-rows: calc(var(--wall-share) * 100%) minmax(0, 1fr) 12%;
   grid-template-areas: "wall ledger" "top ledger" "bar bar";
 }
 [data-layout="tall"] .counter { grid-template-columns: minmax(0, 1fr); grid-template-areas: "wall" "ledger" "top" "bar"; }
@@ -137,21 +138,21 @@
 .case-slot.none { display: none; }
 .tool { flex-direction: column; }
 .candle-slot { position: relative; display: grid; justify-items: center; align-self: flex-end; }
-.candle { width: calc(16px * var(--cu)); height: calc(32px * var(--cu)); background-size: calc(48px * var(--cu)) calc(32px * var(--cu));
+.candle { width: calc(16px * var(--ru)); height: calc(32px * var(--ru)); background-size: calc(48px * var(--ru)) calc(32px * var(--ru));
   background-repeat: no-repeat; image-rendering: pixelated; animation: flame .6s steps(3) infinite; }
 .candle.candle_0 { background-image: var(--art-candle_0); }
 .candle.candle_1 { background-image: var(--art-candle_1); }
 .candle.candle_2 { background-image: var(--art-candle_2); }
 .candle.candle_3 { background-image: var(--art-candle_3); }
-@keyframes flame { to { background-position: calc(-48px * var(--cu)) 0; } }
-/* The stove stands on the wall's foot at the right, a stove's width in from the edge, behind the talk (it is first in the band), clear of every control. */
-.stove { position: absolute; right: calc(3% + 16px * var(--cu)); bottom: 0; width: calc(16px * var(--cu)); height: calc(23px * var(--cu)); pointer-events: none;
-  background: var(--art-stove) 0 0 / calc(64px * var(--cu)) calc(32px * var(--cu)) no-repeat; image-rendering: pixelated;
-  filter: grayscale(.5) brightness(.85); animation: coals .9s steps(4) infinite; }
-@keyframes coals { to { background-position-x: calc(-64px * var(--cu)); } }
+@keyframes flame { to { background-position: calc(-48px * var(--ru)) 0; } }
+/* The stove stands in the room's corner between the chair and the door (room/furniture.ts), at the room's scale. */
+.stove { display: block; flex: none; position: relative; width: calc(16px * var(--ru)); height: calc(23px * var(--ru)); pointer-events: none;
+  background: var(--art-stove) 0 0 / calc(64px * var(--ru)) calc(32px * var(--ru)) no-repeat; image-rendering: pixelated;
+  filter: saturate(.7) brightness(.85); animation: coals .9s steps(4) infinite; }
+@keyframes coals { to { background-position-x: calc(-64px * var(--ru)); } }
 .glow {
   position: absolute; z-index: 2; pointer-events: none; border-radius: 50%;
-  width: calc(46px * var(--cu)); height: calc(46px * var(--cu)); left: 50%; top: 20%; translate: -50% -50%;
+  width: calc(46px * var(--ru)); height: calc(46px * var(--ru)); left: 50%; top: 20%; translate: -50% -50%;
   background: radial-gradient(circle, var(--amb-glow), rgba(232, 168, 78, .12) 45%, transparent 70%);
   animation: breathe 2.4s ease-in-out infinite;
 }

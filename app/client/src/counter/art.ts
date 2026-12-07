@@ -2,8 +2,9 @@
 // (docs/engineering/shipping.md, "Assets"). Without the volume every request is a 404: a sprite then becomes an empty
 // box of its own size, so the room keeps its shape and shows no broken-image icons.
 import { el } from './dom';
+import { ROOM_SIZE } from './room/sizes';
 
-export type Kind = 'anim' | 'faces' | 'frames' | 'icons' | 'paper' | 'props' | 'rings' | 'scenery' | 'tiles';
+export type Kind = 'anim' | 'faces' | 'frames' | 'icons' | 'paper' | 'props' | 'rings' | 'room' | 'scenery' | 'tiles';
 
 export function artUrl(kind: Kind, id: string): string {
   return `/assets/${kind}/${id}.png`;
@@ -28,6 +29,7 @@ export const SIZE: Record<string, readonly [number, number]> = {
     [`scenery/fen_stump_a_${s}`, [14, 14]], [`scenery/fen_stump_b_${s}`, [16, 13]],
     [`scenery/fen_rock_a_${s}`, [14, 9]], [`scenery/fen_rock_b_${s}`, [9, 7]],
   ])) as Record<string, readonly [number, number]>,
+  ...ROOM_SIZE,
 };
 
 /** A sprite at `scale` (a CSS length multiplier on its art pixels, e.g. "var(--u)"), or its empty box if absent. */
@@ -68,6 +70,10 @@ export function artVars(): Record<string, string> {
     '--art-fire': css('anim', 'fire'),
     '--art-stove': css('anim', 'stove'),
     '--art-hearth': css('tiles', 'hearth'),
+    '--art-room-wall': css('room', 'wall'),
+    '--art-room-beam': css('room', 'beam'),
+    '--art-room-top': css('room', 'counter_top'),
+    '--art-room-log': css('room', 'log_wall'),
   };
   for (const n of [0, 1, 2, 3]) vars[`--art-candle_${n}`] = css('anim', `candle_${n}`);
   for (const name of FRAMES) vars[`--f-${name}`] = css('frames', name);

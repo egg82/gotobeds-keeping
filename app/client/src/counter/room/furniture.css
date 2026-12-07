@@ -1,0 +1,54 @@
+/* The front room's art (room/furniture.ts): every piece at the room's one scale, --ru CSS pixels per art pixel, graded
+   by what it is made of. It lies over the wall's tiles and under the window, and takes no taps. */
+.counter:not(.back) > .band-top::before { background: var(--art-room-wall) 0 100% / calc(42px * var(--ru)) calc(44px * var(--ru));
+  filter: saturate(.4) brightness(.42); }
+.counter:not(.back) > .surface::before { background: var(--art-room-top) 0 0 / calc(40px * var(--ru)) calc(40px * var(--ru));
+  filter: saturate(.5) brightness(.5); }
+.counter:not(.back) > .shelf::before { filter: saturate(.6) brightness(.62); }
+
+.room-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; isolation: isolate; }
+.region > .room-art { position: absolute; z-index: 0; }
+.room-art .sprite { position: relative; }
+.rm-beam { position: absolute; left: 0; right: 0; top: 0; height: calc(6px * var(--ru)); image-rendering: pixelated;
+  background: var(--art-room-beam) 0 calc(-2px * var(--ru)) / calc(28px * var(--ru)) calc(8px * var(--ru));
+  filter: saturate(.6) brightness(.62); box-shadow: 0 calc(2px * var(--ru)) calc(4px * var(--ru)) rgb(0 0 0 / .45); }
+
+/* A standing piece casts a soft shadow on the floor at its foot. */
+.room-art .stand::after, .rm-things .stand::after { content: ""; position: absolute; z-index: -1; left: calc(-1px * var(--ru));
+  right: calc(-1px * var(--ru)); bottom: calc(-2px * var(--ru)); height: calc(4px * var(--ru));
+  background: radial-gradient(closest-side, rgb(6 6 6 / .45), transparent); }
+
+/* What each piece is made of. */
+.room-art .wood img, .rm-things .wood img { filter: saturate(.6) brightness(.8) sepia(.12); }
+.room-art .door-wood img { filter: saturate(.58) brightness(.95) sepia(.14); }
+.room-art .chair img { filter: saturate(.45) brightness(.5) sepia(.2); }
+.room-art .jars img, .rm-things .jars img { filter: saturate(.7) brightness(.85); }
+.room-art .herb img { filter: saturate(.8) brightness(.9); }
+.room-art .pot img { filter: saturate(.58) brightness(.72); }
+.room-art .cloth img { filter: saturate(.8) brightness(.85); }
+
+/* The corner, at the wall's right: cabinet, chair, stove and door side by side on the wall's foot. */
+.rm-corner { position: absolute; right: calc(1px * var(--ru)); top: 0; bottom: 0; display: flex; align-items: flex-end;
+  gap: calc(1px * var(--ru)); }
+.rm-door { position: relative; width: calc(16px * var(--ru)); height: calc(31px * var(--ru)); flex: none; }
+.rm-door > * { position: absolute; }
+.rm-lintel { left: calc(-1px * var(--ru)); top: 0; }
+.rm-leaf { left: 0; bottom: 0; }
+.rm-hook { left: calc(7px * var(--ru)); top: calc(14px * var(--ru)); }
+.rm-apron { left: calc(2px * var(--ru)); top: calc(18px * var(--ru)); }
+/* The bunches hang from the beam over the cabinet, the chair and the stove, clear of the lintel. */
+.rm-bunches { position: absolute; left: 0; right: calc(18px * var(--ru)); top: calc(5px * var(--ru)); display: flex;
+  align-items: flex-start; gap: calc(3px * var(--ru)); overflow: hidden; }
+
+/* Between the window and the corner: the chest and its pot, then the bay of shelves over two pots. */
+.rm-dress { position: absolute; top: 0; bottom: 0; left: calc(var(--u) * 4px + var(--wu) * 14px + var(--ru) * 4px);
+  right: calc(70px * var(--ru)); display: flex; align-items: flex-end; justify-content: space-evenly; }
+.rm-group, .rm-bay { display: flex; align-items: flex-end; gap: calc(2px * var(--ru)); }
+.rm-bay { position: relative; align-self: stretch; }
+.rm-shelves { position: absolute; left: 0; top: calc(9px * var(--ru)); width: calc(30px * var(--ru)); display: flex; flex-wrap: wrap;
+  column-gap: calc(2px * var(--ru)); row-gap: calc(3px * var(--ru)); }
+[data-layout="tall"] .rm-dress, [data-layout="tall"] .rm-corner > .sprite:first-of-type { display: none; }
+
+/* The counter top's books and bottles stand left of the candle, under the controls. */
+.region > .rm-things, .rm-things { position: absolute; z-index: 0; right: calc(var(--u) * 2px + var(--ru) * 19px); bottom: calc(var(--ru) * 3px);
+  display: flex; align-items: flex-end; gap: calc(2px * var(--ru)); pointer-events: none; }
