@@ -28,6 +28,15 @@ class Diagnosis(Protocol):
         committed for. It says what a pick would come to, not whether the pick is allowed."""
         ...
 
+    def name(self, remedy: str) -> str | None:
+        """`remedy`'s name in this case, as its table shows it; None for a remedy the case lacks."""
+        ...
+
+    def treats_one(self, outcome: str) -> bool:
+        """Every remedy leading to `outcome` treats exactly one condition, so the outcome id alone says which condition
+        the remedy was given for."""
+        ...
+
 
 class Keeping(Protocol):
     def tie(self, charms: tuple[str, ...]) -> str:

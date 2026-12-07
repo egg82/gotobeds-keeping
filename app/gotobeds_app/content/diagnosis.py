@@ -25,3 +25,10 @@ class CaseDiagnosis:
 
     def outcomes(self) -> Mapping[str, str]:
         return {r.id: r.outcome for r in self.case.remedies}
+
+    def name(self, remedy: str) -> str | None:
+        return next((r.name for r in self.case.remedies if r.id == remedy), None)
+
+    def treats_one(self, outcome: str) -> bool:
+        return all(sum(r.id in ids for ids in self.case.treats.values()) == 1
+                   for r in self.case.remedies if r.outcome == outcome)

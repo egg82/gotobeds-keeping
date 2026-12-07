@@ -5,7 +5,8 @@ A visit's **ways** are the results it can end in, each a choice token: each resu
 `"declined"` when it can be turned down, `"none"` when it has a due day it can lapse past, `"left"` when an ask or trade
 can be let go, or a diagnosis with no due day, and `"traded"` for a trade. A **mark** is a `beat` condition that names
 some of a visit's ways and not all of them, so which way the player chose decides whether it holds; a `when` on a first
-visit also reads its second chance (`engine/passing/stood.py`, `stands`). A **reader** of a token is a scene or visit
+visit also reads its second chance (`engine/passing/stood.py`, `stands`). A `first_case` condition naming one of
+`right` and `wrong` is a mark too (`engine/standing/first_case.py`). A **reader** of a token is a scene or visit
 placed on a played day before the ending day, a riding scene, or a news line, whose `when` holds a mark naming it and
 reads no ending (`ending`, `door`, `fiction`). Book entries are a record of the choice, not a mark.
 
@@ -57,7 +58,13 @@ def is_mark(library: Library, when: When | None) -> bool:
     """`when` holds a mark and reads no ending."""
     if when is None or any(getattr(c, k) is not None for c in when.conditions for k in ENDING_KEYS):
         return False
-    return any(named(library, c) for c in when.conditions)
+    return any(named(library, c) or _on_first_case(c) for c in when.conditions)
+
+
+def _on_first_case(c: When) -> bool:
+    """`c` reads a regular's first case of the season as right or as wrong, not both: how the player served it decides
+    whether it holds. It names no token, since the pool visits it reads are drawn, not placed."""
+    return c.first_case is not None and len({"right", "wrong"} & set(c.states)) == 1
 
 
 def _hosts(library: Library) -> Iterator[When | None]:

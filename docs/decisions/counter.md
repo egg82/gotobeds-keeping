@@ -184,6 +184,19 @@ played morning brings ordinary customers after its story beats, each with a smal
   and no more `marsh` lines than `ordinary` (`content/news/by_season.py`); a line that names no season counts toward
   none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
   Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event).
+- **A regular remembers their first case of the season** (#769). The first pool visit of a regular's served in a season
+  whose outcome id alone says right or wrong is written as it is served to `State.first_cases` (villager, the first day of
+  that season, visit), and a later serve that season never replaces it, so each regular echoes at most once a season,
+  with no chance in it (`engine/standing/first_case.py`). The row is keyed on the season's first day, never its name, so
+  the winter that starts in December is not read as January's. A let-go visit writes no result and is never it, nor is a visit whose
+  winning remedy also treats a second condition (the ten harvest dry coughs, stomach chills and stiff backs): its outcome
+  id cannot tell. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
+  say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark
+  the player can see or hear"). A `given` span names what was given from the case remedy's `name`, quoted as the
+  keeper said it, since lower-casing breaks names such as "Nothing, and sleep when they can". They come after the
+  villager's story-pinned news, so a premise or thread line keeps its visit. A season with one line of the pair has both
+  (`content/news/first_case.py`). Wilf's winter and Hob's winter and harvest have none: Wilf comes once in winter, and
+  Hob's story lines take every visit he has in those seasons, so no later visit is free to say one.
 - **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
