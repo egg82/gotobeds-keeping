@@ -56,7 +56,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "wilf_greets",
@@ -75,7 +76,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "wilf_eels_on_step",
@@ -104,7 +106,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "wilf_eels_cold",
@@ -123,7 +126,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "wilf_wants_salve",
@@ -142,7 +146,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     }
    ],
    "case": null,
@@ -373,7 +378,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   },
   "chalk": {
@@ -605,7 +611,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -624,7 +631,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      }
     ],
     "found": false
@@ -634,7 +642,8 @@
    "on": false,
    "step": null,
    "greyed": []
-  }
+  },
+  "end_card": null
  },
  "passed": [],
  "said": [],

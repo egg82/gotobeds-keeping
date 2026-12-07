@@ -6,7 +6,7 @@ A visit's **ways** are the results it can end in, each a choice token: each resu
 can be let go, or a diagnosis with no due day, and `"traded"` for a trade. A **mark** is a `beat` condition that names
 some of a visit's ways and not all of them, so which way the player chose decides whether it holds; a `when` on a first
 visit also reads its second chance (`engine/passing/stood.py`, `stands`). A `first_case` condition naming one of
-`right` and `wrong` is a mark too (`engine/counter/first_case.py`). A **reader** of a token is a scene or visit
+`right` and `wrong` is a mark too (`engine/standing/first_case.py`). A **reader** of a token is a scene or visit
 placed on a played day before the ending day, a riding scene, or a news line, whose `when` holds a mark naming it and
 reads no ending (`ending`, `door`, `fiction`). Book entries are a record of the choice, not a mark.
 

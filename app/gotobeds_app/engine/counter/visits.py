@@ -70,7 +70,7 @@ from ..content import Reply, Visit
 from ..endings.after import scene_step
 from .wants import put_up
 from .customers import is_customer, serve_hours
-from .first_case import note_first_case
+from ..standing.first_case import note_first_case
 from .order import behind, counter, gone, showing
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name

@@ -88,6 +88,15 @@ class OpeningView(BaseModel):
     lines."""
 
 
+class EndCardView(BaseModel):
+    """The ending's card, once its last scene has gone: play has stopped, and every command is refused `game_over`."""
+
+    title: str
+    """The ending's name."""
+    line: LineView
+    """What the ending was, a plain record in the past tense."""
+
+
 class StateView(BaseModel):
     save_id: int
     commands: int
@@ -167,6 +176,9 @@ class StateView(BaseModel):
     shelves: list[ShelfView]
     """The front room's arranging shelves, in content order; none once an ending is fixed."""
     introductions: IntroductionsView
+    end_card: EndCardView | None
+    """Present once play is over (the ending's closing slot is done): the page shows it in place of the room's controls,
+    and `slot_done` is false, so no "Go on" sends a command the engine refuses. None before."""
 
 
 class CommandResult(BaseModel):
@@ -204,6 +216,8 @@ def opening_view(state: engine.State, content: engine.Content, later_save: bool)
 def state_view(save_id: int, state: engine.State, world: engine.World, later_save: bool = False) -> StateView:
     """`later_save`: the account made a save before this one (its number is above 1)."""
     today = day_at(state, world, state.day)
+    ended = engine.card_line(state, world)
+    card = None if ended is None else EndCardView(title=ended[0], line=line_view(world.content, ended[1], state))
     return StateView(save_id=save_id, commands=state.turn, day=state.day, month=today.month,
                      day_of_month=today.day_of_month, weekday=today.weekday, feast=today.feast,
                      village_names=today.village_names, moon=today.moon, season=today.season, weather=today.weather,
@@ -220,9 +234,9 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      figures=list(engine.seen_posts(state, world)), assessor=assessor_view(state, world),
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
-                     slot_done=engine.slot_done(state, world), closing=closing_line(state, world),
+                     slot_done=engine.slot_done(state, world) and card is None, closing=None if card else closing_line(state, world),
                      offered_wait=offered_wait(state, world), end_lands=end_lands_view(state, world), shelves=shelves_view(state, world.content),
-                     introductions=introductions_view(state, world))
+                     introductions=introductions_view(state, world), end_card=card)
 
 
 def closing_line(state: engine.State, world: engine.World) -> LineView | None:

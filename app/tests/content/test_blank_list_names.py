@@ -49,11 +49,11 @@ def _text(line_id: str) -> str:
 
 
 def test_abner_passes_on_ebba_s_last_words_in_his_offer_and_the_entry_it_writes():
-    offer = _scene("abner_offer")
-    assert offer.lines == ("abner_early", "abner_saw_ebba_go", "abner_ebba_last_words", "abner_offers_carry")
+    offer = next(v for v in LIB.content.visits if v.id == "abner_offer")
+    assert offer.opening == ("abner_early", "abner_saw_ebba_go", "abner_ebba_last_words", "abner_offers_carry")
     assert f'"{LAST_WORDS}"' in _text("abner_ebba_last_words")
     [route] = [e for e in LIB.content.grimoire.entries if e.id == "ebba_route"]
-    assert f'"{LAST_WORDS}"' in route.text and route.learned == engine.When("abner_offer", ("seen",))
+    assert f'"{LAST_WORDS}"' in route.text and route.learned == engine.When("abner_offer", ("abner_carried", "left"))
     said = [x.id for x in LIB.content.lines if LAST_WORDS in x.text]
     written = [e.id for e in LIB.content.grimoire.entries if LAST_WORDS in e.text]
     assert (said, written) == (["abner_ebba_last_words"], ["ebba_route"]), "only a trusting Abner gives them"

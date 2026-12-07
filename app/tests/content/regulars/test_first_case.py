@@ -1,11 +1,11 @@
-"""A regular remembers their first case of the season (#769, `engine/counter/first_case.py`): serving a pool visit whose
+"""A regular remembers their first case of the season (#769, `engine/standing/first_case.py`): serving a pool visit whose
 outcome id alone says right or wrong writes it, a later serve in the season never replaces it, and the regular's next
 visit says the line for how it went, naming what was given. A visit whose winning remedy also treats a second
 condition writes nothing. The content check holds every eligible season to a right and a wrong line."""
 from dataclasses import replace
 
 from gotobeds_app.engine import Serve, State, Visit, World, apply, new_game
-from gotobeds_app.engine.counter.first_case import FIRST_CASE_STATES, first_case, given as given_name, season_start
+from gotobeds_app.engine.standing.first_case import FIRST_CASE_STATES, first_case, given as given_name, season_start
 from gotobeds_app.content.news.first_case import check_first_cases
 from gotobeds_app.minigames.diagnosis import Answer, winners
 from gotobeds_app.services import shipped

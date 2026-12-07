@@ -6,6 +6,7 @@ from dataclasses import replace
 
 import pytest
 
+from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.passing.beat_state import comes
 from tests.ending_contract.shipped_walk import overriding, results_of, shipped_world, walk
@@ -24,9 +25,9 @@ def _in(colouring: str = "light", door: str = "abner", results: tuple[tuple[str,
 def _seen(state: State, until: int = FOGGY) -> list[tuple[int, Slot, str]]:
     """Every beat seen from `state` to the end of day `until`, with its day and slot."""
     w, seen = shipped_world(), list[tuple[int, Slot, str]]()
-    while state.day <= until:
+    while state.day <= until and not over(state, w):
         beat = counter(state, w)
-        if beat is not None:
+        if beat is not None and beat not in close_scenes(w.content):
             seen.append((state.day, state.slot, beat))
         state = apply(state, EndSlot() if beat is None else Next(), w)
     return seen

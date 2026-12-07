@@ -24,6 +24,8 @@ SHOWN_POSTS: dict[str, range] = {"counter": range(0), "front": range(0), "window
                                  "step": range(BACK_STEP, FAR_POST + 1)}
 """The posts each backdrop can stand a figure at: the window never sees the back step."""
 LIGHTS = ("dawn", "four_am", "dusk", "lamp")
+HANDS = ("ebba",)
+"""Whose hand a line may be written in: Ebba's, the slanted face and violet ink of her notes (owner, on #758)."""
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn", "door", "back_door")
 FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast", "given")
@@ -155,7 +157,7 @@ def _picture(o: Any, where: str) -> tuple[str | None, tuple[int, ...], str | Non
 
 @faults_as(ContentFormatError)
 def line_from_data(data: Any, where: str = "") -> Line:
-    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop", "figures", "light"))
+    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop", "figures", "light", "hand"))
     if "text" in o and "spans" in o:
         raise Fault(where, "conflicting_fields")
     if "spans" in o:
@@ -167,7 +169,8 @@ def line_from_data(data: Any, where: str = "") -> Line:
         raise Fault(at(where, "text"), "missing_field")
     backdrop, figures, light = _picture(o, where)
     return Line(text(o["id"], at(where, "id")), text(o["speaker"], at(where, "speaker")),
-                choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where), backdrop, figures, light)
+                choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where), backdrop, figures, light,
+                choice(o["hand"], at(where, "hand"), HANDS) if "hand" in o else None)
 
 
 @faults_as(ContentFormatError)

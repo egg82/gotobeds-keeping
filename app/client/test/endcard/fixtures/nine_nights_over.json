@@ -1,0 +1,403 @@
+{
+ "save_id": 171,
+ "commands": 499,
+ "day": 417,
+ "month": 3,
+ "day_of_month": 25,
+ "weekday": "thursday",
+ "feast": {
+  "id": "lady_day",
+  "name": "Lady Day",
+  "hour": null
+ },
+ "village_names": [
+  "Cobb"
+ ],
+ "moon": "waning_gibbous",
+ "season": "thaw",
+ "weather": "fog",
+ "slot": "morning",
+ "slot_closed": false,
+ "hours_left": 4,
+ "counter": null,
+ "ledger": [],
+ "wants": [],
+ "stock": [
+  {
+   "id": "bog_myrtle",
+   "kind": "ingredient",
+   "name": "Bog myrtle",
+   "icon": "myrtle",
+   "count": 1
+  },
+  {
+   "id": "cold_eel",
+   "kind": "ingredient",
+   "name": "Eel",
+   "icon": "fish",
+   "count": 1
+  },
+  {
+   "id": "sage",
+   "kind": "ingredient",
+   "name": "Sage",
+   "icon": "sage",
+   "count": 1
+  },
+  {
+   "id": "sundew",
+   "kind": "ingredient",
+   "name": "Sundew",
+   "icon": "sundew",
+   "count": 1
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 1
+  }
+ ],
+ "recipes": [],
+ "sourcing": [],
+ "wall": [
+  {
+   "ring": "kit",
+   "name": "Kit's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "kept": null,
+   "due": null,
+   "is_due": false,
+   "holds_through": null,
+   "renewal": null
+  },
+  {
+   "ring": "maud",
+   "name": "Maud's keeping",
+   "asked_by": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "kept": null,
+   "due": null,
+   "is_due": false,
+   "holds_through": null,
+   "renewal": null
+  },
+  {
+   "ring": "sedge_ferry",
+   "name": "The ferryman's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "kept": null,
+   "due": null,
+   "is_due": false,
+   "holds_through": null,
+   "renewal": null
+  },
+  {
+   "ring": "sedge_alms",
+   "name": "The almswoman's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "kept": null,
+   "due": null,
+   "is_due": false,
+   "holds_through": null,
+   "renewal": null
+  }
+ ],
+ "night_work": [],
+ "release_work": [],
+ "call_work": [],
+ "forget_work": [],
+ "stay_up": null,
+ "trust": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "trust": 8
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "trust": 0
+  },
+  {
+   "patron": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "trust": 0
+  }
+ ],
+ "costs": {
+  "years_spent": 12,
+  "next_keeping_years": 6,
+  "years_limit": 45,
+  "takes_last_years": false,
+  "years_after_next": 18,
+  "room_after_next": null,
+  "mornings_slept": 0,
+  "sleep_band": 0,
+  "memories_spent": 0,
+  "next_memory": "Fog syrup",
+  "forgot_ebba": false,
+  "kept_label": null,
+  "blank_line": {
+   "id": "blank_jar_tap",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "The label on this jar is blank. You can't think what it held.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null,
+   "hand": null
+  }
+ },
+ "chalk": {
+  "readings": [
+   {
+    "inches": 61,
+    "stuck": false
+   },
+   {
+    "inches": 60,
+    "stuck": false
+   },
+   {
+    "inches": 59,
+    "stuck": false
+   },
+   {
+    "inches": 58,
+    "stuck": false
+   }
+  ],
+  "weeks_stuck": 0,
+  "crowd": [
+   "waiting",
+   "waiting",
+   "waiting"
+  ]
+ },
+ "figures": [],
+ "assessor": {
+  "level": 0,
+  "stage": null,
+  "stages": [
+   {
+    "id": "weighs",
+    "name": "weighs your rare stock against the ledger",
+    "label": "weighs your stock",
+    "level": 1,
+    "book_away_days": 0,
+    "seal_nights": 0
+   },
+   {
+    "id": "notice",
+    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "label": "notice; book taken",
+    "level": 2,
+    "book_away_days": 14,
+    "seal_nights": 0
+   },
+   {
+    "id": "seal",
+    "name": "seals the back room",
+    "label": "back room sealed",
+    "level": 3,
+    "book_away_days": 0,
+    "seal_nights": 5
+   }
+  ],
+  "last_visit": {
+   "on": {
+    "day": 417,
+    "month": 3,
+    "day_of_month": 25,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": {
+     "id": "lady_day",
+     "name": "Lady Day",
+     "hour": null
+    },
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "stage": null,
+   "lines": [],
+   "news": false
+  },
+  "next_visit": {
+   "on": {
+    "day": 424,
+    "month": 4,
+    "day_of_month": 1,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "known": false,
+   "stage": null,
+   "if_stuck": "weighs",
+   "if_moving": null
+  },
+  "book_back": null,
+  "sealed": null,
+  "warning": [],
+  "signs": [],
+  "count": {
+   "on": {
+    "day": 81,
+    "month": 4,
+    "day_of_month": 23,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "rain"
+   },
+   "children": 40,
+   "always": 41,
+   "news": false
+  }
+ },
+ "you": {
+  "name": null,
+  "gender": null,
+  "genders": [
+   "she",
+   "he",
+   "they"
+  ],
+  "name_max": 24
+ },
+ "opening": null,
+ "slot_done": false,
+ "closing": null,
+ "offered_wait": null,
+ "end_lands": {
+  "slot": "morning",
+  "day": {
+   "day": 430,
+   "month": 4,
+   "day_of_month": 7,
+   "weekday": "wednesday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waxing_crescent",
+   "events": [],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  "past_next": true
+ },
+ "shelves": [],
+ "introductions": {
+  "on": false,
+  "step": null,
+  "greyed": []
+ },
+ "end_card": {
+  "title": "Nine nights",
+  "line": {
+   "id": "card_nine_nights",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Bryony walked out nine nights running, and on the ninth morning Ebba came in holding her hand.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null,
+   "hand": null
+  }
+ }
+}

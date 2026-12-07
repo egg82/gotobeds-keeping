@@ -24,9 +24,11 @@ export function talkFor(visit: CounterView | null, replies: Item[], closing: Lin
   return { items: [...replies, ...own, ...last] };
 }
 
-/** The person drawn while an item is read: the speaker's own entry; a shop line keeps the beat's first person. */
+/** The person drawn while an item is read: the speaker's own entry; a shop line keeps the beat's first person; a line in
+ * a hand (Ebba's) draws nobody. */
 export function personOf(item: Item): PersonView | null {
   const speaker = item.line.speaker;
+  if (item.line.hand === 'ebba') return null;  // written in her hand: she has no face
   if (speaker.kind === 'shop') return item.people[0] ?? null;
   return item.people.find((p) => p.id === speaker.id) ?? null;
 }

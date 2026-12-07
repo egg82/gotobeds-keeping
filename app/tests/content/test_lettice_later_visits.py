@@ -1,12 +1,12 @@
 """Lettice's later visits as shipped (story bible, "Lettice Crane", visits 3 and 4, her offer and Jory's return): her boy
 is awake when he walks to the second post; the forgetting of her brother is the forgetting's guided First and spends the
 shopkeeper's first memory; only then does Jory knock at the inn, a counter job; Ivy's fading face is its sign; a close
-Lettice offers the two cups, which finish her way; and a wary one passes on her gossip a visit late. Each test starts on
+Lettice offers the two cups, and saying you will drink from the second finishes her way, while giving them back closes it; and a wary one passes on her gossip a visit late. Each test starts on
 the visit's day, since walking there costs the whole spring."""
 from gotobeds_app.services import shipped
-from gotobeds_app.engine import Burn, Choose, EndSlot, apply, band, forget_work, list_names, reach, trust
+from gotobeds_app.engine import Burn, Choose, EndSlot, Next, State, apply, band, counter, forget_work, list_names, reach, trust
 from gotobeds_app.minigames.diagnosis import check_case
-from tests.content.test_wat_later_visits import beats_at_counter, morning, serve, to_night
+from tests.content.test_wat_later_visits import beats_at_counter, morning, noon, serve, to_night
 
 from tests.content.customers.story_world import story_world
 
@@ -79,11 +79,62 @@ def test_ivys_fading_face_is_a_sign_of_the_forgetting_alone() -> None:
     assert beats_at_counter(morning(120)) == []
 
 
-def test_a_close_lettice_offers_the_two_cups_and_that_finishes_her_way() -> None:
+def _cups(pick: str | None) -> State:
+    """Day 120's afternoon with a close Lettice's cups at the counter, then `pick` taken (None: the slot ended unanswered)."""
+    state = noon(120, trust=(("lettice", 3),))
+    while counter(state, WORLD) != "lettice_offers_cups":
+        state = apply(state, Next(), WORLD)
+    return apply(state, EndSlot() if pick is None else Choose("lettice_offers_cups", pick), WORLD)
+
+
+def test_a_close_lettice_offers_the_two_cups_and_saying_you_will_drink_finishes_her_way() -> None:
     before = reach(morning(41, made=MADE, trust=(("lettice", 2),)), WORLD, "lettice")
-    assert before is not None and (before.open, before.risk, before.by) == (True, "lettice_forget", 51)
-    state = to_night(morning(120, trust=(("lettice", 3),)))
-    assert "lettice_offers_cups" in dict(state.results) and "lettice_way_cups" in dict(state.learned)
-    done = reach(state, WORLD, "lettice")
+    assert before is not None and (before.open, before.risk) == (True, None), \
+        "her cups wait on close to day 276, and her bundle on day 246 can still bring it: no visit before is a last chance"
+    kept = _cups("cups_kept")
+    assert dict(kept.results)["lettice_offers_cups"] == "cups_kept" and "lettice_way_cups" in dict(kept.learned)
+    assert trust(kept, "lettice") == 3, "the promise moves no trust, as the offer never did"
+    done = reach(kept, WORLD, "lettice")
     assert done is not None and done.finished
     assert "lettice_offers_cups" not in dict(to_night(morning(120, trust=(("lettice", 2),))).results)
+
+
+def test_giving_the_cups_back_closes_her_way_and_silence_leaves_her_one_more_asking() -> None:
+    returned = _cups("cups_returned")
+    assert dict(returned.results)["lettice_offers_cups"] == "cups_returned" and "lettice_way_cups" not in dict(returned.learned)
+    closed = reach(returned, WORLD, "lettice")
+    assert closed is not None and not closed.open and not closed.finished
+    silent = _cups(None)
+    assert dict(silent.results)["lettice_offers_cups"] == "left" and "lettice_way_cups" not in dict(silent.learned)
+    still = reach(silent, WORLD, "lettice")
+    assert still is not None and still.open, "she asks once more on day 150"
+
+
+def _again(pick: str | None) -> State:
+    """Day 150's afternoon after a silent day 120, with the cups at the counter again, then `pick` (None: silence)."""
+    state = noon(150, trust=(("lettice", 3),), results=(("lettice_offers_cups", "left"),))
+    while counter(state, WORLD) != "lettice_cups_again":
+        state = apply(state, Next(), WORLD)
+    return apply(state, EndSlot() if pick is None else Choose("lettice_cups_again", pick), WORLD)
+
+
+def test_the_second_asking_finishes_her_way_on_a_yes_and_a_second_silence_is_final() -> None:
+    kept = _again("cups_kept")
+    assert "lettice_way_cups" in dict(kept.learned)
+    finished = reach(kept, WORLD, "lettice")
+    assert finished is not None and finished.finished
+    for pick in ("cups_returned", None):
+        closed = reach(_again(pick), WORLD, "lettice")
+        assert closed is not None and not closed.open and not closed.finished, pick
+
+
+def test_her_cups_wait_on_close_through_day_276_so_a_late_trust_is_still_asked() -> None:
+    """The first asking waits (`waits_until`): a Lettice not close on day 120 brings the cups on the first played day
+    after it where she is, here her bundle's afternoon on day 246; past day 276 she no longer does."""
+    late = noon(246, trust=(("lettice", 3),))
+    assert "lettice_offers_cups" in beats_at_counter(late)
+    assert "lettice_offers_cups" not in beats_at_counter(noon(246, trust=(("lettice", 2),)))
+    asked = noon(246, trust=(("lettice", 3),), results=(("lettice_offers_cups", "cups_returned"),))
+    assert "lettice_offers_cups" not in beats_at_counter(asked), "once answered it never comes again"
+    waiting = reach(morning(130, trust=(("lettice", 2),)), WORLD, "lettice")
+    assert waiting is not None and waiting.open, "her way stays open while the cups can still come"

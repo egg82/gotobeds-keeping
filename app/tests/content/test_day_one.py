@@ -67,8 +67,9 @@ def test_the_guided_case_is_tiny_and_passes_the_solver() -> None:
 
 
 def faceless(content: engine.Content, cut: set[str]) -> list[str]:
-    """Villagers with a spoken line or a visit whose `portrait` is missing or not cut."""
-    appear = {ln.speaker for ln in content.lines} | {v.villager for v in content.visits}
+    """Villagers with a spoken line or a visit whose `portrait` is missing or not cut. A line written in a hand (Ebba's)
+    is drawn with no face."""
+    appear = {ln.speaker for ln in content.lines if ln.hand is None} | {v.villager for v in content.visits}
     return sorted(v.id for v in content.villagers if v.id in appear and v.portrait not in cut)
 
 

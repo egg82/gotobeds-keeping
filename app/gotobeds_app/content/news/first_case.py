@@ -1,4 +1,4 @@
-"""The checks on a regular's first case of the season (`engine/counter/first_case.py`, docs/decisions/counter.md, "The
+"""The checks on a regular's first case of the season (`engine/standing/first_case.py`, docs/decisions/counter.md, "The
 front room's ordinary customers"):
 
 - on a `when` on `first_case`: `unknown_id` at `<where>.first_case` for a villager content does not have,
@@ -13,7 +13,7 @@ front room's ordinary customers"):
 from collections.abc import Iterator, Mapping
 
 from ...engine import Calendar, Content, News, When
-from ...engine.counter.first_case import FIRST_CASE_STATES, tells
+from ...engine.standing.first_case import FIRST_CASE_STATES, tells
 from ...minigames.diagnosis import Case
 from ..diagnosis import CaseDiagnosis
 from ..problem import Problem

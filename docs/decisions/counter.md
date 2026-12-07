@@ -187,7 +187,7 @@ played morning brings ordinary customers after its story beats, each with a smal
 - **A regular remembers their first case of the season** (#769). The first pool visit of a regular's served in a season
   whose outcome id alone says right or wrong is written as it is served to `State.first_cases` (villager, the first day of
   that season, visit), and a later serve that season never replaces it, so each regular echoes at most once a season,
-  with no chance in it (`engine/counter/first_case.py`). The row is keyed on the season's first day, never its name, so
+  with no chance in it (`engine/standing/first_case.py`). The row is keyed on the season's first day, never its name, so
   the winter that starts in December is not read as January's. A let-go visit writes no result and is never it, nor is a visit whose
   winning remedy also treats a second condition (the ten harvest dry coughs, stomach chills and stiff backs): its outcome
   id cannot tell. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
@@ -425,7 +425,9 @@ the same morning stays away, as it does under `Next()`, and is kept for a later 
 More work is asked for than there are nights (the design doc, "Commissions": "New requests are offers you can turn
 down, never forced jobs"). An offer is a visit that asks for work: a diagnosis visit with a due day, or an ask visit whose picks owe work (an ask
 that only makes up an everyday bottle is a customer's errand, let go with `next`: `docs/decisions/workings.md`, "Every
-working has an everyday form at the counter").
+working has an everyday form at the counter"). Nor is an ask whose picks each conclude it as chosen, marked `concludes`
+and owing nothing (Lettice's two cups: giving them back is one of its picks, so a "Turn it down" beside it would offer the
+same answer twice, `docs/decisions/principles.md`, "Every option works as worded, and none is offered twice").
 Turning one down (`Decline`) is always allowed, at the counter or from its note on the ledger, until work for it is
 promised. It costs no hours and moves no trust, and it records `"declined"` as the visit's result. Letting a visitor go
 is not declining: a commission let go stays on the ledger until its due day, and it holds the chapter skip while it

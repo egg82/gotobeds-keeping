@@ -56,7 +56,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "bryony_greets",
@@ -75,7 +76,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "bryony_asks_for_gran",
@@ -113,7 +115,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "bryony_yawns",
@@ -147,7 +150,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "bryony_asks_again",
@@ -181,7 +185,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     },
     {
      "id": "bryony_gran_sharp",
@@ -215,7 +220,8 @@
      ],
      "backdrop": null,
      "figures": [],
-     "light": null
+     "light": null,
+     "hand": null
     }
    ],
    "case": "bryony_gran_tired",
@@ -368,7 +374,8 @@
     ],
     "backdrop": null,
     "figures": [],
-    "light": null
+    "light": null,
+    "hand": null
    }
   },
   "chalk": {
@@ -596,7 +603,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -615,7 +623,8 @@
       ],
       "backdrop": null,
       "figures": [],
-      "light": null
+      "light": null,
+      "hand": null
      }
     ],
     "found": false
@@ -646,7 +655,8 @@
      "line": "End moves on to the next part of the day and leaves any hours unspent. If promised work would be missed, it asks first."
     }
    ]
-  }
+  },
+  "end_card": null
  },
  "passed": [],
  "said": [],

@@ -47,7 +47,7 @@ class Span:
     their commission falls due (`"due"`), from the same calendar function the ledger shows it by; or, in a days-passed
     fragment (`kinds/days_passed.py`), the count in words (`"count"`), a weekday (`"weekday"`, `"first"`,
     `"last"`) or a feast's name (`"feast"`); or, in a news line, the name of what was given at the speaker's first case
-    of the season (`"given"`, `counter/first_case.py`); `text` stands in where there is nothing to fill it from."""
+    of the season (`"given"`, `standing/first_case.py`); `text` stands in where there is nothing to fill it from."""
 
 
 @dataclass(frozen=True)
@@ -68,6 +68,8 @@ class Line:
     backdrop shows (`SHOWN_POSTS`)."""
     light: str | None = None
     """The light the picture is drawn in, one of `LIGHTS`; None draws it in the slot's own hour."""
+    hand: str | None = None
+    """Whose hand the page writes the line in, one of `HANDS` (Ebba's, with no portrait); None: as its speaker's."""
 
     @property
     def text(self) -> str:
@@ -137,6 +139,12 @@ class Reply:
     terms: tuple["Term", ...] = ()
     """What the shopkeeper may ask in return for the night work this reply promises, offered as it is promised
     (`counter/terms.py`); empty: no terms. Checked content gives a non-empty one exactly one `"nothing"` term."""
+    concludes: bool = False
+    """An ask pick with this reply concludes the visit as it is chosen, owing no work and performing no form."""
+    goes: bool = False
+    """`line` shows the visitor go, so no exit follows it. Only beside `concludes`."""
+    promises: str | None = None
+    """The ending's scene step (`SCENE_STEPS`) a concluding pick promises, paid only if that ending comes; None: nothing."""
 
     @property
     def at_night(self) -> bool:
@@ -212,6 +220,9 @@ class Visit:
     """The calendar never lists the visit's villager as expected (`supply/schedule.py`), so it comes as a scene does and
     its `when` may wait on whatever a scene's may (Bryony asking at the May fair to be kept at seventeen). Ask visits
     only."""
+    waits_until: int | None = None
+    """An unannounced visit that has not come waits: it comes in its slot on each later played day through this one
+    while its `when` holds, until it has come (`counter/waiting.py`). None: its own day only."""
     leaves: Mapping[str, str] = MappingProxyType({})
     """The line showing the visitor go, by how the visit ended (a `LEAVE_KINDS` key), said after the last word of that
     ending while they are in the shop (`api/counter_views.py`, `said_lines`). A way of ending with no key shows no exit:

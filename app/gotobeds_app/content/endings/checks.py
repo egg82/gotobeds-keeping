@@ -26,6 +26,7 @@ from collections.abc import Iterator
 
 from ...engine import COSTS, FAR_POST, NO_DOOR, Calendar, Content, EndingType, When, colours_of, has_scenes
 from ..problem import Problem
+from .close_checks import check_close
 from .fates import check_fate_whens, check_fates
 
 
@@ -42,6 +43,7 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield Problem(f"scenes[{i}].step", "step_unended")
     yield from _heavier(content)
     yield from check_fate_whens(content)
+    yield from check_close(content)
     ids = {e.id for e in endings.endings}
     for event in calendar.events:
         if event.closes_in_ending is not None and event.closes_in_ending not in ids:

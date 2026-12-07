@@ -80,12 +80,13 @@ def reads_save(c: When) -> bool:
 
 
 def _unmet_first(world: World, beat: str, c: When, state: str) -> bool:
-    """`beat` waits on `c.beat` unmet: it is the second chance of that offer, or that beat is another scene, which stays
-    unseen while the trust it waits on is held short."""
+    """`beat` waits on `c.beat` unmet: it is the second chance of that offer, or that beat is another scene, or an
+    unannounced visit, which comes as a scene does, and stays unseen while the trust it waits on is held short."""
     if state != "unmet":
         return False
+    other = world.content.visit_by_id.get(c.beat or "")
     return any(v.id == beat and v.second_chance_of == c.beat for v in world.content.visits) or (
-        c.beat is not None and c.beat != beat and c.beat in world.content.scene_by_id)
+        c.beat is not None and c.beat != beat and (c.beat in world.content.scene_by_id or (other is not None and other.unannounced)))
 
 
 def _ahead(library: Library, world: World, beat: str, c: When, state: str, day: int) -> tuple[tuple[Aim, ...], tuple[Aim, ...]] | None:

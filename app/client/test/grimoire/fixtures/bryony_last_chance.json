@@ -1583,9 +1583,39 @@
    "written": 0,
    "total": 3,
    "reach": {
-    "status": "closed",
-    "who": null,
-    "by": null,
+    "status": "last_chance",
+    "who": {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
+    },
+    "by": {
+     "day": 51,
+     "month": 3,
+     "day_of_month": 24,
+     "weekday": "tuesday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waxing_crescent",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      },
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
     "slot": null
    }
   }

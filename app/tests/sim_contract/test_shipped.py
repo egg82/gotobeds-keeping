@@ -4,7 +4,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine.marsh.assessor import calls, own_day, own_scene
-from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, walk_day, when_of
+from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, over, walk_day, when_of
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
@@ -31,6 +31,9 @@ GRAN_ASKED_BY = {who: (("bryony_keep_gran", who),) for who in ("bryony_asked", "
 pick, because the player's own choice comes from the seed's random stream and moves with any change in the commands before."""
 ALMSWOMAN_FREED = ("wat_sedge_rings", "almswoman_freed")
 """Day 40's winning answer that frees Mother Sedge's almswoman rather than letting her ring lapse: named for the same reason."""
+MAUD_RELEASED = ("abner_maud_changing", "abner_release_whole")
+"""Day 276's winning answer that releases Maud whole rather than leaving Abner her ring (both meet her real problem):
+named, since which of the two the seed's draws land on moves with every pick added before it."""
 
 
 def _playing(seed: int, player: str, asked_by: str, *aims: tuple[str, str]):
@@ -65,7 +68,8 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
     and the days it played are those the content has."""
     run = play(library(), seed, player, per_pr_day(library()), checked=False)
     assert run.failures == () and check_replay(seed, run.log, library().world(), run.state) == []
-    assert run.state.day >= per_pr_day(library())
+    ended = run.state.ending is not None and over(run.state, library().world())  # an ending's end card stops play
+    assert run.state.day >= per_pr_day(library()) or ended
     walked = walk_day(run.state, library().world())  # the days after the dawn the shopkeeper walks into the marsh are never played
     days = [d for d in library().content.days.played if d.day <= run.state.day and (walked is None or d.day < walked)]
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
@@ -74,7 +78,7 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
-    run = play(library(), 1, "diligent", per_pr_day(library()), checked=False, using=pinned(PLAYERS["diligent"], (ALMSWOMAN_FREED,)))
+    run = play(library(), 1, "diligent", per_pr_day(library()), checked=False, using=pinned(PLAYERS["diligent"], (ALMSWOMAN_FREED, MAUD_RELEASED)))
     assert run.readout.diagnoses - run.readout.customers == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
     assert run.readout.customers > 0  # and the ordinary customers who came
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
