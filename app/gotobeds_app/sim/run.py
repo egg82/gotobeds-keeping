@@ -12,6 +12,7 @@ from .readout import Readout
 from .replay import check_replay
 from .sweep.shard import owned
 from .collected import Collected
+from .guarantee import check_accepted
 from .showings import Showings
 from .step import attempt, plain
 from .violation import CUSTOMER_REPEAT, CUSTOMER_ROUND, NO_SOFTLOCK, Violation
@@ -57,14 +58,16 @@ def _advance(state: State, library: Library, world: World, player: Player, rng: 
 
 
 def play(library: Library, seed: int, player: str, target_day: int, max_steps: int = MAX_STEPS,
-         using: Player | None = None, checked: bool | range = True) -> Run:
+         using: Player | None = None, checked: bool | range = True, forks: bool = False) -> Run:
     """`player` plays from a new game with `seed` until `target_day` is reached or a check fails. Deterministic: the same
     arguments give the same run. Reaching the target within `max_steps` is itself the progress invariant. `using`, when
     given, chooses the commands in place of `PLAYERS[player]`, and `player` only names the run. `checked` says which steps
     have their invariants checked: all of them and the log replayed at the end (True), none (False), or those taken
     on the days of a range, with no replay (`check_replay` of the run's log is the caller's). The same run is played
     whichever they are, since the choices never depend on the checks, so a caller can leave the checks to the sweep
-    and the route floor, which play it checked, or split them across tests."""
+    and the route floor, which play it checked, or split them across tests. `forks` also forks each checked step that
+    accepts a commission and fails one its fork can't finish alone (`guarantee/`): the policies' runs, the imperfect
+    players' and the seeded sweep's."""
     if checked is True and not owned(seed, player):
         checked = False
     chooser = using if using is not None else PLAYERS[player]
@@ -87,6 +90,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
         if after is not None and command is not None:
             readout.record(state, after, world, command)
             seen = showings.record(after, world) + collected.record(state, after, world)
+            seen += check_accepted(state, after, library, world) if forks and on else []
             found = [*found, *seen] if on else found
             state = after
             readout.reach(state, world)
