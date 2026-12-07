@@ -3,6 +3,7 @@
 import { ringFacts } from '../../backroom/facts';
 import { drawRing } from '../../backroom/wall';
 import { el } from '../../counter/dom';
+import { SHORT_DAY } from '../../grimoire/model';
 import type { FeatureView } from '../../api';
 import type { Piece } from '../guide/engine';
 import { control, type Ui } from './control';
@@ -46,11 +47,24 @@ function cell(doc: Document, ui: Ui, conditionId: string, featureId: string, say
   return td;
 }
 
+export const NO_RECORD_LINE = 'Nothing is written about it yet.';
+
+/** The case family's last record, in the grimoire's hand, on a row of its own under the feature it is evidence for. */
+function recordRow(doc: Document, record: NonNullable<FeatureView['record']>, span: number): HTMLElement {
+  const lead = el(doc, 'span', 'k', record.written === null ? 'Grimoire' : `Grimoire, ${SHORT_DAY(record.written.weekday)}`);
+  const body = record.asked === null ? [el(doc, 'span', 'none', NO_RECORD_LINE)]
+    : [el(doc, 'span', 'words', record.asked), el(doc, 'span', 'record', ...(record.record?.lines ?? []).map((r) => el(doc, 'span', '', r)))];
+  const td = el(doc, 'td', 'dx-record', lead, ...body);
+  td.colSpan = span;
+  return el(doc, 'tr', 'dx-record-row', td);
+}
+
 export function drawTable(doc: Document, ui: Ui): HTMLElement {
   const { table } = ui;
   const head = el(doc, 'tr', '', el(doc, 'td', 'corner'), ...table.conditions.map((c) => conditionHead(doc, ui, c.id, c.name)));
-  const rows = table.features.map((f) =>
-    el(doc, 'tr', '', featureHead(doc, ui, f.id, f.name, f.ring), ...table.conditions.map((c) => cell(doc, ui, c.id, f.id, c.has[f.id] ?? 'either'))));
+  const rows = table.features.flatMap((f) => [
+    el(doc, 'tr', '', featureHead(doc, ui, f.id, f.name, f.ring), ...table.conditions.map((c) => cell(doc, ui, c.id, f.id, c.has[f.id] ?? 'either'))),
+    ...(f.record === null ? [] : [recordRow(doc, f.record, table.conditions.length + 1)])]);
   const grid = el(doc, 'table', 'dx-table', el(doc, 'thead', '', head), el(doc, 'tbody', '', ...rows));
   return el(doc, 'div', 'dx-table-wrap', grid);
 }

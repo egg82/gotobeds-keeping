@@ -20,10 +20,13 @@ def freeze[K, V](m: Mapping[K, V]) -> Mapping[K, V]:
 @dataclass(frozen=True)
 class Feature:
     """One row of the reading: a yes/no fact about the customer's dreams. `ring` names the keeping that is its evidence,
-    shown beside it; the content load checks it is a ring, and the rules never read it."""
+    shown beside it; the content load checks it is a ring, and the rules never read it. `family` names a case family
+    (the line its visits' requests open on) whose last grimoire record is shown under the row; the solver requires the
+    other rows to leave the same conditions standing without it (`check_case`, `family_needed`)."""
     id: str
     name: str
     ring: str | None = None
+    family: str | None = None
 
 
 @dataclass(frozen=True)

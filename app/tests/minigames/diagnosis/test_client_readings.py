@@ -20,7 +20,7 @@ def table_of(data: dict[str, Any]) -> dict[str, Any]:
     treats = data["treats"]
     return {
         "id": data["id"],
-        "features": [{"ring": None, **f} for f in data["features"]],
+        "features": [{"ring": None, "record": None, **f} for f in data["features"]],
         "conditions": [{k: c[k] for k in ("id", "name", "ends", "has")} for c in data["conditions"]],
         "remedies": [{"id": r["id"], "name": r["name"], "treats": [c for c, ids in treats.items() if r["id"] in ids]}
                      for r in data["remedies"]],

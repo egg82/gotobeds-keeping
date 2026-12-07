@@ -5,7 +5,7 @@ A case has ONE true condition, or TWO when it is a `dilemma`: the ones the custo
 one and the grimoire says the remedy treats it. Those are exactly the plans `commit` reports as `cured`; `winners` lists
 them by standing condition in case order, then in the order `treats` gives remedies.
 
-`check_case` measures four things, each against a named constant (tuning numbers, set here and nowhere else), and
+`check_case` measures five things, each against a named constant (tuning numbers, set here and nowhere else), and
 returns every failure, not just the first, in the order listed. The reason is docs/decisions/teaching.md, "Minigames
 teach by trying, not by text": a case is a puzzle with one true condition and a few good remedies, which reading the
 table finds and guessing does not, and which are a real choice. A dilemma is the one exception the content marks: two
@@ -26,6 +26,9 @@ true conditions, so the reading narrows it to a choice between two right answers
 4. The winners differ in something the player cares about: the story consequence. With two or more winners, the
    `outcome` ids of their remedies must all differ; every winner whose outcome id another winner shares is listed in
    `Verdict.same_outcome` (in winner order) and the failure is `same_outcome`. A lone winner passes.
+5. A row whose evidence is a past record is never the only evidence: the truth of the features without a `family` leaves
+   the same conditions standing as the whole truth, since that record can read "Not seen to" or be missing. Failure:
+   `family_needed`.
 """
 
 from collections import Counter
@@ -33,7 +36,7 @@ from dataclasses import dataclass
 from itertools import combinations
 from math import ceil
 
-from .model import Case
+from .model import Case, Mark
 from .rules import survivors
 
 MAX_WINNERS = 3
@@ -48,6 +51,7 @@ TOO_MANY_WINNERS = "too_many_winners"
 SHORTCUT_READING = "shortcut_reading"
 SHORTCUT_GUESS = "shortcut_guess"
 SAME_OUTCOME = "same_outcome"
+FAMILY_NEEDED = "family_needed"
 
 
 @dataclass(frozen=True)
@@ -103,8 +107,14 @@ def same_outcome_winners(case: Case, won: tuple[Answer, ...]) -> tuple[Answer, .
     return tuple(a for a in won if seen[case.remedy(a.remedy).outcome] > 1)
 
 
+def family_needed(case: Case) -> bool:
+    """The rows naming a case family are needed: without their truth, other conditions stand than with it."""
+    told: dict[str, Mark] = {f.id: case.truth[f.id] for f in case.features if f.family is None}
+    return len(told) < len(case.features) and survivors(case, told) != survivors(case, case.truth)
+
+
 def check_case(case: Case) -> Verdict:
-    """Run the four checks (module docstring) on `case`."""
+    """Run the five checks (module docstring) on `case`."""
     standing = survivors(case, case.truth)
     won = winners(case)
     needed = ceil(MIN_READING_SHARE * len(case.features))
@@ -121,5 +131,6 @@ def check_case(case: Case) -> Verdict:
         (SHORTCUT_READING, read < needed),
         (SHORTCUT_GUESS, share > MAX_BLIND_SHARE),
         (SAME_OUTCOME, bool(same)),
+        (FAMILY_NEEDED, family_needed(case)),
     ) if bad)
     return Verdict(standing, won, read, needed, share, same, failures)
