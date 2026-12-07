@@ -1,5 +1,5 @@
 """A villager's case family does not come again within the pool's `recur_gap` days, and when it comes back it opens on its
-`again` line, never on its ask and signs again (`engine/counter/customers.py`, `engine/counter/news.py`, `sim/showings.py`)."""
+`again` line and then its `again_signs` line, never on its ask and signs again (`engine/counter/customers.py`, `engine/counter/news.py`, `sim/showings.py`)."""
 from dataclasses import replace
 from importlib import import_module
 
@@ -79,9 +79,9 @@ def _says(state: State, visit: str) -> tuple[str, ...]:
 def _skipped_day_gets_the_plain_ask() -> None:
     day, visit, earlier = _pair(1)
     v = W.content.visit_by_id[visit]
-    assert v.again is not None and len(v.request) > 2
+    assert v.again is not None and v.again_signs is not None and len(v.request) > 2
     came = _at(1, day, visit, _earlier(1, _day_of(1, earlier), earlier))
-    assert _says(came, visit)[:len(v.request) - 1] == (v.again, *v.request[2:])
+    assert _says(came, visit)[:len(v.request)] == (v.again, v.again_signs, *v.request[2:])
     assert _says(_at(1, day, visit), visit)[:2] == v.request[:2]
 
 
