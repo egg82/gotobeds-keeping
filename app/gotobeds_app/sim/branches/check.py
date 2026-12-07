@@ -18,7 +18,7 @@ from gotobeds_app.engine.content.kinds.when_data import CONDITION_KEYS
 from gotobeds_app.engine.endings.fixed import fate_entries, fate_holds
 from gotobeds_app.engine.passing.stood import stands
 
-from ..run import Failure, Run, passed_through
+from ..run import Failure, Run, steps
 from ..violation import BRANCH_REACHABLE, CHECKED_NIGHTLY, NOT_CHECKED, Violation
 from .memories import memory_aims
 from .pool import Steer, play_judged
@@ -154,14 +154,11 @@ def _came(state: State, beat: str) -> bool:
 def stood(world: World, run: Run, beat: str, at: Callable[[State], str]) -> tuple[str, ...]:
     """Where `at` stood just before and just after the command `beat` came in, replaying `run`; empty if it never
     came. Both, because one command (ending a slot) can let the anchor and then the beat go."""
-    states = passed_through(run, world)
-    state = next(states)
-    for after in states:
+    for before, after in steps(run, world):
         if after is None:
             return ()
         if _came(after, beat):
-            return (at(state), at(after))
-        state = after
+            return (at(before), at(after))
     return ()
 
 

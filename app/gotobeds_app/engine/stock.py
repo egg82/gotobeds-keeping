@@ -1,11 +1,10 @@
 """What the shop holds (docs/systems.md, "Supply calendar"): ingredients and counter remedies counted by id on
 `State.stock`. Day one holds each one's `on_hand`; trades, serves and making move it, only through `take` and `put`."""
 
-from dataclasses import replace
 
 from .content import Content
 from .errors import Refused
-from .state import State
+from .state import State, replace
 
 Stock = tuple[tuple[str, int], ...]
 

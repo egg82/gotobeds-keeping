@@ -19,6 +19,7 @@ from .marsh.figure import passed
 from .passing.dawn import dawn
 from .counter.wants import walk_past
 from .passing.empty import holding, passes
+from .passing.kept import Kept
 from .skip import ChapterSkip, chapter_skip, stop_day
 from .slots import day_facts, enter
 from .state import State
@@ -138,9 +139,20 @@ def settle(state: State, world: World) -> State:
     return state
 
 
+_ended = Kept[None, tuple[EndSlotPreview, State]]()
+
+
 def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
     """What `EndSlot()` does from `state`: the preview, and the state it enters before its turn is counted. The command
-    commits exactly this state, so what the preview shows is what happens."""
+    commits exactly this state, so what the preview shows is what happens. Kept per state: a preview and the command
+    after it ask the same one."""
+    kept = _ended.of(state, world)
+    if None not in kept:
+        kept[None] = _run_end_slot(state, world)
+    return kept[None]
+
+
+def _run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
     wants = holding(state, world)
     state = walk_past(state, wants)
     ahead: list[Ahead] = []

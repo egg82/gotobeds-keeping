@@ -1,13 +1,12 @@
 """Entering and spending a slot: the two moves every command that touches hours or slots shares, and the calendar as the
 save plays it."""
 
-from dataclasses import replace
 
 from .calendar import DayFacts
 from .day import SLOT_HOURS, Slot
 from .errors import Refused
 from .marsh.assessor import sealed_nights
-from .state import State
+from .state import State, replace
 from .world import World
 
 

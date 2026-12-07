@@ -22,10 +22,9 @@ is left (`memories_at_stake`, which a forgetting's preview names). `forget` puts
 labels, resets their mastery counts and records the forgetting on `State.workings` once, however many it spent; making
 one again relearns it at its first-make hours (`make.py`). `memories_spent` counts the blank labels."""
 
-from dataclasses import replace
 
 from ..passing.kept import Kept
-from ..state import State
+from ..state import State, replace
 from ..world import World
 
 SLEEP_BANDS = (1, 3, 6)

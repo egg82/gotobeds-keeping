@@ -48,26 +48,25 @@ class Run:
     """Commands the engine refused along the way (not an invariant: the player is allowed to try)."""
 
 
-_trail: list[tuple[Run, tuple[State | None, ...]]] = []
+_trail: list[tuple[Run, tuple[State, tuple[State | None, ...]]]] = []
 """The last run `play` finished in this process, with the states it passed through."""
 
 
-def passed_through(run: Run, world: World) -> Iterator[State | None]:
-    """The states `run` passed through: its new game, then the state after each command of its log (None after one the
-    engine refuses, which ends it). Kept from the playing when `run` is the last run played in this process, so a judge
-    reading a run where it was played does not replay it; replayed otherwise."""
-    if _trail and _trail[0][0] is run:
-        yield from _trail[0][1]
-        return
-    state = new_game(run.seed, world)
-    yield state
-    for command in run.log:
+def steps(run: Run, world: World) -> Iterator[tuple[State, State | None]]:
+    """Each command of `run`'s log as the state before it and the state after it (None after one the engine refuses,
+    which ends the run). Kept from the playing when `run` is the last run played in this process, so a judge reading a
+    run where it was played does not replay it; replayed otherwise."""
+    kept = _trail[0][1] if _trail and _trail[0][0] is run else None
+    state = new_game(run.seed, world) if kept is None else kept[0]
+    for i, command in enumerate(run.log):
         try:
-            state = apply(state, command, world)
+            after = apply(state, command, world) if kept is None else kept[1][i]
         except Refused:
-            yield None
+            after = None
+        yield state, after
+        if after is None:
             return
-        yield state
+        state = after
 
 
 def _advance(state: State, library: Library, world: World, player: Player, rng: random.Random,
@@ -108,9 +107,9 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     chooser = using if using is not None else PLAYERS[player]
     world = library.world()
     rng = random.Random(f"{seed}:{player}")
-    state = new_game(seed, world)
+    state = start = new_game(seed, world)
     log: list[Command] = []
-    states: list[State | None] = [state]
+    afters: list[State | None] = []
     found: list[Violation] = []
     readout, refused = Readout(), 0
     readout.reach(state, world)
@@ -123,7 +122,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
         refused += spent
         if command is not None and (after is not None or found):
             log.append(command)
-            states.append(after)
+            afters.append(after)
         if after is not None and command is not None:
             readout.record(state, after, world, command)
             seen = showings.record(after, world) + collected.record(state, after, world)
@@ -145,5 +144,5 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
         found = check_replay(seed, log, world, state)
     failures = tuple(Failure(seed, player, v, tuple(log)) for v in found)
     run = Run(seed, player, target_day, state, tuple(log), failures, readout, refused)
-    _trail[:] = [(run, tuple(states))]
+    _trail[:] = [(run, (start, tuple(afters)))]
     return run

@@ -11,7 +11,6 @@ scene's is (`passing/beat_state.py`); `Used(ingredient)`, true once making somet
 An ingredient's tags are known from the start when it grows in the herb bed (the story bible: the shopkeeper starts
 knowing only the herb bed), and otherwise once it has been used or a patron's paid secret about it is written."""
 
-from dataclasses import replace
 from functools import cached_property
 
 from ..content import Concluded, Found, Ingredient, Learned, Made, Met, Paid, Shown, Used
@@ -19,7 +18,7 @@ from ..counter.clue import seen
 from ..counter.terms import paid
 from ..passing.beat_state import holds
 from .met import met, shown
-from ..state import State
+from ..state import State, replace
 from ..world import World
 
 

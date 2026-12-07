@@ -9,10 +9,9 @@ player turns it down (`Decline` naming the scene). The counter's wait reads it (
 `standing(state, world)`: the standing wants, as (scene id, `Want`), in the order seen. `arrived(state, world, want)`:
 the shop holds enough of every input of the want's recipe that its event brings, so its goods are no longer to come."""
 
-from dataclasses import replace
 
 from ..content.model_days import Want
-from ..state import State
+from ..state import State, replace
 from ..world import World
 
 

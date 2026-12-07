@@ -3,14 +3,13 @@ at the counter, so it goes as by `Next()`; the rest go before they reach it and 
 (`standing/met.py`)."""
 
 from collections.abc import Iterator
-from dataclasses import replace
 
 from ..day import ORDER
 from ..endings.pick import fix
 from ..passing.beat_state import comes
 from ..passing.kept import Kept
 from ..standing.known import write
-from ..state import State
+from ..state import State, replace
 from ..world import World
 from . import terms
 from .news import with_news_said

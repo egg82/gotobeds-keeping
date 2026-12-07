@@ -32,6 +32,7 @@ from dataclasses import dataclass
 
 from ..content import Recipe, Visit
 from ..passing.beat_state import holds
+from ..passing.kept import Kept
 from ..standing.costs import walk_day
 from ..state import Open, State
 from ..world import World
@@ -157,7 +158,19 @@ def _supply_day(state: State, world: World, day: int) -> SupplyDay:
     return SupplyDay(day, arrivals, expected_on(state, world, day))
 
 
+_scheduled = Kept[None, Schedule]()
+
+
 def schedule(state: State, world: World) -> Schedule:
+    """The wall calendar from `state`, kept per state: a command's check reads the one after it, and the next command's
+    reads it again as the one before."""
+    kept = _scheduled.of(state, world)
+    if None not in kept:
+        kept[None] = _schedule(state, world)
+    return kept[None]
+
+
+def _schedule(state: State, world: World) -> Schedule:
     today, walk = state.day, walk_day(state, world)
     certain_to = today + (WEEK_DAYS if walk is not None else CERTAIN_DAYS + 1)
     certain = tuple(_supply_day(state, world, d) for d in range(today, certain_to))

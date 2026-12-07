@@ -26,7 +26,6 @@ the first-make hours, since forgetting reset the count. Whether it is stopped ke
 a want for the recipe leaves the ledger (`counter/wants.py`).
 """
 
-from dataclasses import replace
 from typing import Literal
 
 from .commands import Make
@@ -39,7 +38,7 @@ from .errors import Refused
 from .marsh.assessor import book_back, by_heart
 from .slots import spend
 from .standing.known import tried, use
-from .state import State
+from .state import State, replace
 from .stock import put, take
 from .world import World
 from .endings.after import frozen

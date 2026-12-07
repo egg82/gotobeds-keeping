@@ -21,14 +21,13 @@ on an ending): `forget_ebba` blanks the label of every recipe as a memory spent,
 emptying `State.forgotten` (the mastery the blanking reset stays reset); `keep_blank_label` and `keep_named_label` set
 `State.kept_label`, and `keep_label` sets it to the scene's own id, whose `label` the counter shows (The shop's)."""
 
-from dataclasses import replace
 
 from ..commands import Command, EndSlot, Next, WaitFor
 from ..content import Content, EndingType, Scene
 from ..day import Slot
 from ..passing.beat_state import when_of
 from ..standing.costs import blank_all, walk_day
-from ..state import State
+from ..state import State, replace
 from ..world import World
 from .close import close_scenes, over, with_close
 from .pick import names_ending
