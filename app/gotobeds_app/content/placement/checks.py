@@ -1,6 +1,7 @@
 """Every beat is placed once, by a day, a return, a riding, the book, the Assessor, Ebba's figure, an ending or the
 ordinary customers' pool (the reasons: `content/__init__.py`), a played day's skip line goes with `ends_arc`, and no
-daylight knot falls on a day a keeping is being taught (`_knots_apart`)."""
+daylight knot falls on a day a keeping is being taught (`_knots_apart`), and a visit's `waits_until` is not before the day
+it is placed on."""
 
 from collections import Counter
 from collections.abc import Iterator
@@ -34,6 +35,9 @@ def check_placement(content: Content) -> Iterator[Problem]:
     yield from (Problem(w, "unknown_id") for w, b in placed if b not in known)
     yield from (Problem(w, "placed_twice") for w, b in beats if times[b] > 1)
     yield from (Problem(w, "unplaced") for w, b in beats if times[b] == 0)
+    own = {b: d.day for d in content.days.played for ids in d.beats.values() for b in ids}
+    yield from (Problem(f"visits[{i}].waits_until", "waits_before_own_day") for i, v in enumerate(content.visits)
+                if v.waits_until is not None and v.id in own and v.waits_until < own[v.id])
     for i, d in enumerate(content.days.played):
         if d.ends_arc and d.skip_line is None:
             yield Problem(f"days.played[{i}]", "missing_skip_line")
