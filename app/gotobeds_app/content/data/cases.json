@@ -297,20 +297,21 @@
     "conditions": [
       {"id": "maud_ill", "name": "Her dropsy's worse", "ends": "More angelica, and her feet up.",
        "has": {"maud_cross": "no", "maud_greying": "either", "maud_wants_change": "either", "maud_ankles_swell": "yes", "abner_two_minds": "either"}},
-      {"id": "abner_wavering", "name": "Abner wants her kept as she is", "ends": "Leave the ring as it hangs.",
-       "has": {"maud_cross": "either", "maud_greying": "no", "maud_wants_change": "either", "maud_ankles_swell": "either", "abner_two_minds": "yes"}},
-      {"id": "maud_held_still", "name": "The ring still holds Maud", "ends": "Let her out of it altogether, and she'll keep changing.",
-       "has": {"maud_cross": "yes", "maud_greying": "yes", "maud_wants_change": "yes", "maud_ankles_swell": "either", "abner_two_minds": "no"}},
+      {"id": "abner_wavering", "name": "Abner can't bear to lose her", "ends": "Leave the ring as it hangs.",
+       "has": {"maud_cross": "either", "maud_greying": "either", "maud_wants_change": "either", "maud_ankles_swell": "either", "abner_two_minds": "yes"}},
+      {"id": "maud_held_still", "name": "Maud wants to go on changing", "ends": "Let her out of it altogether, and she'll keep changing.",
+       "has": {"maud_cross": "yes", "maud_greying": "yes", "maud_wants_change": "yes", "maud_ankles_swell": "either", "abner_two_minds": "either"}},
       {"id": "maud_wants_stop", "name": "Maud wants it stopped", "ends": "Leave the ring as it hangs, if she's the one asking.",
        "has": {"maud_cross": "either", "maud_greying": "either", "maud_wants_change": "no", "maud_ankles_swell": "either", "abner_two_minds": "either"}}
     ],
     "remedies": [
       {"id": "more_angelica", "name": "More angelica", "outcome": "abner_more_angelica", "did": "Gave him more angelica."},
-      {"id": "leave_ring", "name": "Leave the ring", "outcome": "abner_leave_ring", "did": "Told him to leave the ring."},
+      {"id": "leave_ring", "name": "Leave the ring", "outcome": "abner_keeps_ring", "did": "Told him to leave the ring."},
       {"id": "release_whole", "name": "Release her whole", "outcome": "abner_release_whole", "did": "Released her whole."}
     ],
     "treats": {"maud_ill": ["more_angelica"], "abner_wavering": ["leave_ring"], "maud_held_still": ["release_whole"], "maud_wants_stop": ["leave_ring"]},
-    "truth": {"maud_cross": "yes", "maud_greying": "yes", "maud_wants_change": "yes", "maud_ankles_swell": "no", "abner_two_minds": "no"}
+    "truth": {"maud_cross": "yes", "maud_greying": "yes", "maud_wants_change": "yes", "maud_ankles_swell": "no", "abner_two_minds": "yes"},
+    "dilemma": true
   },
   {
     "id": "abner_maud_water",
