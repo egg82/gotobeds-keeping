@@ -35,7 +35,7 @@ def arrivals(state: State, world: World, beat: str, ids: tuple[str, ...]) -> lis
     """A violation for each of `beat`'s people met here for the first time whose arrival `ids` do not open on, or whose
     arrival has no line in their own voice; the keeper, whose page is open from the start, has none."""
     content, found = world.content, list[Violation]()
-    known, lines = met(state), {x.id: x for x in content.lines}
+    known, lines = met(state), content.line_by_id
     at = 0
     for who in cast_of(world, beat):
         villager = next(v for v in content.villagers if v.id == who)

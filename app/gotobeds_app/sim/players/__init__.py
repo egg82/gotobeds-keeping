@@ -41,8 +41,14 @@ def waits(state: State, world: World) -> tuple[Waitable, ...]:
     return _waits_of[0][2]
 
 
+def wait_targets(world: World) -> tuple[str, ...]:
+    """The ids `waitable` lists, in its order: every feast, then every event. A draw among them, or a try of each,
+    needs no preview."""
+    return (*(f.id for f in world.calendar.feasts), *(e.id for e in world.calendar.events))
+
+
 def _visit(world: World, beat: str | None) -> Visit | None:
-    return next((v for v in world.content.visits if v.id == beat), None)
+    return None if beat is None else world.content.visit_by_id.get(beat)
 
 
 def serve_targets(state: State, library: Library, world: World) -> list[Visit]:
@@ -79,7 +85,7 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     yield from (Make(r.id, o.visit) for r in world.content.recipes for o in state.ledger if o.owes == r.makes)
     yield from (Source(s.id) for s in world.content.sourcing)
     yield Wait(1)
-    yield from (WaitFor(w.id) for w in waits(state, world))
+    yield from (WaitFor(w) for w in wait_targets(world))
     yield EndSlot()
 
 
@@ -126,7 +132,7 @@ def random_player(state: State, library: Library, world: World, rng: random.Rand
         case "wait":
             return Wait(rng.randint(1, 5))
         case "wait_for":
-            return WaitFor(rng.choice(waits(state, world)).id)
+            return WaitFor(rng.choice(wait_targets(world)))
         case _:
             return EndSlot()
 

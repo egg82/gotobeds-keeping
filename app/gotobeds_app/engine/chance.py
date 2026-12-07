@@ -10,9 +10,8 @@ drawn with the same `items` in the same order."""
 
 import random
 from collections.abc import Sequence
-from dataclasses import replace
 
-from .state import State
+from .state import State, replace
 
 
 def _order[T](seed: int, stream: str, block: int, items: Sequence[T]) -> list[T]:

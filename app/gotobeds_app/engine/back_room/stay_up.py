@@ -9,13 +9,13 @@ afternoon.
 `stay_up_offer(state, world)` is the commit preview the page shows before the player chooses: the hours it buys, the
 morning it costs, who that morning would have brought, and why `StayUp` would be refused. None outside the night."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from ..counter.order import placed
 from ..day import Slot
 from ..errors import Refused
 from ..slots import is_shut
-from ..state import State
+from ..state import State, replace
 from ..world import World
 from .night import NIGHT_WORK_HOURS
 from ..endings.after import frozen

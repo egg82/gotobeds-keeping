@@ -8,6 +8,7 @@ from types import MappingProxyType
 from typing import Any
 
 from ..engine import CONTENT_KINDS, OPTIONAL_CONTENT_KINDS, Calendar, Content, World, content_from_data
+from ..engine.passing.kept import Kept
 from ..minigames import forget, ring
 from ..minigames.diagnosis import Case
 from .calendar import load_calendar
@@ -73,13 +74,24 @@ class Library:
     def world(self) -> World:
         """What a save is played against: the calendar, the content, each diagnosis case as the engine's `Diagnosis`,
         each threading case as its `Keeping`, each releasing case as its `Release`, each calling case as its `Calling`,
-        each forgetting case as its `Forgetting` (a smoke as its `Daylit`) and each knot as its `Daylit`."""
+        each forgetting case as its `Forgetting` (a smoke as its `Daylit`) and each knot as its `Daylit`. Built once per
+        library: the engine keeps readings against the world it is asked with (`engine/passing/kept.py`), so every run
+        and check of one library shares them."""
+        kept = _worlds.of(self)
+        if None not in kept:
+            kept[None] = self._built()
+        return kept[None]
+
+    def _built(self) -> World:
         return World(self.calendar, self.content, {id: CaseDiagnosis(case) for id, case in self.cases.items()},
                      {id: RingKeeping(case) for id, case in self.threadings.items()},
                      {id: RingRelease(u.ring, u.case) for id, u in self.unthreadings.items()}, self.callings,
                      {id: HearthForgetting(case) for id, case in self.forgettings.items() if not case.smoke},
                      {id: RingKnot(self.threadings[id]) for id in self.knots},
                      {id: HearthSmoke(case) for id, case in self.forgettings.items() if case.smoke})
+
+
+_worlds = Kept[None, World]()
 
 
 def _read(path: Path) -> Any:

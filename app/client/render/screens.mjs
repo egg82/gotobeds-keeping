@@ -43,6 +43,7 @@ export const SCREENS = [
   { name: 'salt_jar_empty', state: 'make/fixtures/salt_jar', steps: [read] },
   { name: 'salt jar, after Wilf goes', state: 'make/fixtures/salt_jar', result: 'counter/fixtures/settled/after_wilf', steps: [read, tap('go_on')] },
   { name: 'resting, with a commission on the wall', state: 'counter/fixtures/empty_counter', steps: [] },
+  { name: 'resting, the fullest stock', state: 'counter/fixtures/walked_day150_full_stock', steps: [] },
   { name: 'resting, a wait offered', state: 'counter/fixtures/settled/after_wilf', steps: [] },
   { name: 'resting, the slot done', state: 'counter/fixtures/settled/slot_done', steps: [] },
   { name: 'resting, a commission due today', state: 'counter/fixtures/state_commission_due_today', steps: [] },
@@ -59,6 +60,7 @@ export const SCREENS = [
   { name: 'shelves', state: 'counter/fixtures/empty_counter', steps: [tap('open_shelves')] },
   { name: 'back room', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room')] },
   { name: 'back room, a slack ring', state: 'backroom/fixtures/night_slack_kit', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
+  { name: 'back room, six slack rings', state: 'backroom/fixtures/night_slack_kit', rings: 6, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
   { name: 'back room, a one-tap releasing', state: 'unthreading/fixtures/one_tap_night', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="unthread_now"]' }] },
   { name: 'threading', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room'), tap('open_work')] },
   { name: 'diagnosis', state: 'counter/fixtures/bryony_state', steps: [read, tap('look_into_it')] },
@@ -80,10 +82,12 @@ export const SCREENS = [
     steps: [tap('to_back_room'), tap('open_work'), walk] },
 ];
 
-/** The state a screen opens on: named, so the page goes straight to the counter rather than the opening. */
+/** The state a screen opens on: named, so the page goes straight to the counter rather than the opening. A screen with
+ * `rings` hangs that many copies of its captured state's first ring, each under its own id: the most the wall holds. */
 export function startState(screen) {
   const state = stateOf(screen.state);
-  return { ...state, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };
+  const wall = screen.rings === undefined ? state.wall : Array.from({ length: screen.rings }, (_, i) => ({ ...state.wall[0], ring: `${state.wall[0].ring}_${i}` }));
+  return { ...state, wall, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };
 }
 
 export const resultOf = (screen) => (screen.result === undefined ? null : load(screen.result));

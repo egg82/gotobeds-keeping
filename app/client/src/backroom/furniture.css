@@ -1,0 +1,34 @@
+/* The back room's art (backroom/furniture.ts) at the room's scale, behind the rings: the log wall, the floor's things and
+   the work table. Grades and the night step follow the front room's (counter/room/furniture.css). */
+.counter.back > .band-top::before { background: var(--art-room-log) 0 100% / calc(48px * var(--ru)) calc(32px * var(--ru));
+  filter: saturate(.4) brightness(.42); }
+.counter.back[data-slot="night"] > .band-top::before { filter: saturate(.4) brightness(.42) brightness(.66); }
+.counter.back > .surface::before { background: var(--art-room-top) 0 0 / calc(40px * var(--ru)) calc(40px * var(--ru));
+  filter: saturate(.45) brightness(.4); }
+.counter.back[data-slot="night"] > .surface::before {
+  background: radial-gradient(ellipse 46% 110% at var(--lamp), var(--amb-glow), transparent 70%),
+    var(--art-room-top) 0 0 / calc(40px * var(--ru)) calc(40px * var(--ru));
+  filter: saturate(.45) brightness(.4) brightness(.66); }
+
+.back-art .rm-under-win { position: absolute; bottom: 0; left: calc(var(--u) * 4px + var(--wu) * 7px); translate: -50% 0; }
+.back-art .rm-floor { position: absolute; bottom: 0; left: calc(var(--u) * 4px + var(--wu) * 14px + var(--ru) * 6px);
+  display: flex; align-items: flex-end; gap: calc(4px * var(--ru)); }
+.back-art .rm-hearth-corner { position: absolute; bottom: 0; right: calc(1px * var(--ru)); display: flex; align-items: flex-end;
+  gap: calc(1px * var(--ru)); }
+.rm-rack { position: relative; display: block; }
+.rm-rack-herbs { position: absolute; left: calc(4px * var(--ru)); top: calc(3px * var(--ru)); display: flex; align-items: flex-start;
+  gap: calc(1px * var(--ru)); }
+.rm-light.hearth-light { left: calc(100% - 9px * var(--ru)); top: calc(100% - 10px * var(--ru)); width: calc(90px * var(--ru));
+  height: calc(70px * var(--ru)); background: radial-gradient(closest-side, rgb(230 110 35 / .3), transparent); }
+.room-art .iron img { filter: saturate(.9) brightness(.9); }
+.room-art .hearth img { filter: brightness(.85); }
+.rm-table .stone img { filter: saturate(.7) brightness(.8); }
+.rm-table .wood img { filter: saturate(.6) brightness(.7); }
+.rm-table .jars img { filter: saturate(.8) brightness(.8); }
+.counter[data-slot="night"] .rm-table .sprite:not(.lit-jar) { filter: brightness(.6); }
+.counter[data-slot="night"] .room-art .hearth { filter: none; }
+
+/* The work table's things stand at its left, the candle at its right. */
+.region > .rm-table, .rm-table { position: absolute; z-index: 0; left: calc(var(--u) * 2px + var(--ru) * 6px); bottom: calc(var(--ru) * 2px);
+  display: flex; align-items: flex-end; gap: calc(3px * var(--ru)); pointer-events: none; }
+[data-layout="tall"] .back-art .rm-floor { display: none; }

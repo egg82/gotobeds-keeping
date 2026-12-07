@@ -14,6 +14,7 @@ sees a reading whole or not at all. Two threads may each work a reading out; it 
 from typing import Any
 
 _SIZE = 8
+_NOBODY = object()
 
 
 class Kept[K, V]:
@@ -21,8 +22,13 @@ class Kept[K, V]:
 
     def __init__(self) -> None:
         self._kept: dict[int, tuple[Any, Any, dict[K, V]]] = {}
+        self._last: tuple[Any, Any, dict[K, V]] = (_NOBODY, _NOBODY, {})
+        """The entry asked for last, checked first: a reader asks the same owner many times in a row."""
 
     def of(self, owner: object, world: object = None) -> dict[K, V]:
+        got = self._last
+        if got[0] is owner and got[1] is world:
+            return got[2]
         got = self._kept.get(id(owner))
         if got is None or got[0] is not owner or got[1] is not world:
             if len(self._kept) >= _SIZE:
@@ -30,4 +36,5 @@ class Kept[K, V]:
             fresh: dict[K, V] = {}
             got = (owner, world, fresh)
             self._kept[id(owner)] = got
+        self._last = got
         return got[2]

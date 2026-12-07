@@ -11,12 +11,11 @@ span's authored `text` says ("Ebba's one"); from then on a span with `you` says 
 by their gender. A span with no `you` is never touched."""
 
 import unicodedata
-from dataclasses import replace
 
 from ..commands import Name
 from ..content import Reply, Span
 from ..errors import Refused
-from ..state import State
+from ..state import State, replace
 from ..world import World
 
 NAME_MAX = 24

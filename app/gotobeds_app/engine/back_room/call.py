@@ -22,14 +22,14 @@ leaves the band with you), through that day's night, with no due day (`CallWork.
 visit's result is `"none"` until the calling is made, the patron's promise stays broken, and a call made then moves no
 trust and pays nothing; it records the case's outcome as an on-time one does, which is what later visits key on."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from ..commands import CallBack
 from ..counter import terms
 from ..counter.visits import concluded, visit_of
 from ..errors import Refused
 from ..standing.costs import keeping_price, pay_calling_back
-from ..state import Hung, Open, State
+from ..state import Hung, Open, State, replace
 from ..stock import take
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night

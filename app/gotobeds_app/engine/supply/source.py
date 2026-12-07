@@ -32,7 +32,7 @@ the story does not fill, the herb bed stops the afternoon only while what it bri
 (`feeds_owed`): a small thing never earns a day, but a promise keeps its afternoon (docs/decisions/days.md, "Every
 played day is worth playing"). It keys on the sourcing's `supply.kind` field."""
 
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 
 from ..commands import Source
 from ..content import Sourcing
@@ -41,7 +41,7 @@ from ..counter.visits import visit_of
 from ..day import Slot
 from ..errors import Refused
 from ..slots import spend
-from ..state import Coming, State
+from ..state import Coming, State, replace
 from ..stock import put, take
 from ..world import World
 from ..endings.after import frozen

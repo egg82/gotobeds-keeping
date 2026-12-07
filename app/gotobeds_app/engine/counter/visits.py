@@ -59,8 +59,6 @@ whose `due` falls on the days the wait passes, in day then ledger order.
 record content keys consequences on later; nothing here reads a beat's text.
 """
 
-from dataclasses import replace
-
 from ..commands import Serve, Trade
 from ..day import SLOT_HOURS, Slot
 from ..errors import Refused
@@ -74,7 +72,7 @@ from ..standing.first_case import note_first_case
 from .order import behind, counter, gone, showing
 from ..standing.patrons import broken, kept, record_asker
 from ..standing.you import earn_name
-from ..state import Open, State
+from ..state import Open, State, replace
 from ..stock import put, take
 from . import terms
 from ..world import World
