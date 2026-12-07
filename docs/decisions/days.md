@@ -63,9 +63,10 @@ cheated of time:
   day passes at most 7 days; the simulator fails any that passes more (`pass_over_week`,
   `app/gotobeds_app/sim/story/week_cap.py`). Where the story's days leave a longer stretch, `year.md` places a break day
   every 8th day (`break_day` in `days.json`): a played day with the three ordinary customers every morning has, each a
-  case to read, so the day holds the core play and is no padding, and one echo before them, a regular coming in with
-  how a recent visit ended, so the week shows a mark (`docs/decisions/principles.md`, "Every choice leaves a mark the
-  player can see or hear"). The pool grew for them (`docs/decisions/counter.md`, "The front room's
+  case to read, so the day holds the core play and is no padding, and one echo before them in the shop's voice, what
+  you see from the counter or overhear at the door of how a recent visit ended, so the week shows a mark (`docs/decisions/principles.md`, "Every choice leaves a mark the
+  player can see or hear"). The echo has no cast, so it brings nobody and the day's customers are drawn as on any
+  other day (design ruling on #782). The pool grew for them (`docs/decisions/counter.md`, "The front room's
   ordinary customers"). The winter after Martinmas stays one pass, since the ending is fixed, and carries two
   vignettes at fixed days in the fragments' data (`vignettes`): the cattle off the washes and the pigs salted on day
   293, inside the shortest winter skip, and the first skaters on day 316. Each is said beside the feasts only when its

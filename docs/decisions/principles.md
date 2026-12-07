@@ -142,7 +142,7 @@ What counts as a mark, and how it is checked:
   seed 1, to the morning after the ending day. A week counts when it holds a played day of the content (a story week);
   a week played only because the ledger is open has nothing placed in it, so no mark could go there. A break day's
   week (`break_day` in `days.json`) shows a mark whatever the floor (design ruling on #782): each places a pair of echo
-  scenes, one for each half of how a recent visit every run finishes ended, so exactly one plays, and every checked
+  scenes in the shop's voice with no cast, so nobody is drawn away from the counter, one for each half of how a recent visit every run finishes ended, so exactly one plays, and every checked
   simulator run, the reach sweep's included, fails a break day played in a week with no mark (`break_week_unmarked`,
   `app/gotobeds_app/sim/story/break_weeks.py`). Each policy's
   story weeks with no mark may not rise above its floor in `marks_floor.json`, and one under its floor fails until the

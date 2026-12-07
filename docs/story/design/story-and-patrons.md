@@ -33,10 +33,10 @@ understand what happened and where they're coming from'". Those two stories shar
 A reading that has the object but not the understanding reads as a puzzle. One that has the understanding but no
 object reads as a speech.
 
-The same holds when a regular carries the outcome to the counter afterwards, as the break weeks' echoes do (design
-ruling on #782): name the earlier person and the thing plainly, so the player can trace it, and say what changed in the
-object rather than what it meant. Kit's wrists out of his sleeves says the keeping came undone; "the same boots he's had
-for two years" says it didn't. Each pair is two lines, one for each half of how the visit ended, so exactly one plays.
+The same holds when the shop sees the outcome afterwards, as the break weeks' echoes do (design ruling on #782): what
+you see from the counter or overhear at the door, never told second-hand, with the earlier person and the thing named
+plainly so the player can trace it. Say what changed in the object rather than what it meant. Kit at the pump with his
+wrists out of his sleeves says the keeping came undone; "the same boots he has worn for two years" says it didn't. Each pair is two lines, one for each half of how the visit ended, so exactly one plays.
 
 ### Consequences
 
