@@ -9,8 +9,9 @@
  "truth":      {feature id: "yes" | "no"},
  "dilemma"?:   true}
 ```
-Ids and `outcome` are non-empty strings; ids are unique within their list (an `outcome` may repeat). `has` and `truth` name every feature, `treats` every condition,
-and nothing else; a case has 1 to `MAX_FEATURES` features and at least 2 conditions. `dilemma`, when present, is `true`
+Ids and `outcome` are non-empty strings; ids are unique within their list (an `outcome` may repeat). `has` and `truth` name every
+markable feature (every one without a `family`: a row naming a family is evidence only, never marked, so naming it there
+is `unknown_id`), `treats` every condition, and nothing else; a case has 1 to `MAX_FEATURES` features and at least 2 conditions. `dilemma`, when present, is `true`
 (`bad_value` otherwise): the case's truth leaves two conditions standing, both true."""
 from collections.abc import Mapping
 from typing import Any, TypeGuard
@@ -153,7 +154,7 @@ def case_from_data(data: Any) -> Case:
     if "dilemma" in top and top["dilemma"] is not True:
         raise CaseFormatError("dilemma", "bad_value")
     features = _features(top["features"])
-    fids = [f.id for f in features]
+    fids = [f.id for f in features if f.markable]
     conditions = _conditions(top["conditions"], fids)
     remedies = _remedies(top["remedies"])
     treats = _treats(top["treats"], [c.id for c in conditions], [r.id for r in remedies])

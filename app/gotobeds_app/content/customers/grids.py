@@ -1,6 +1,6 @@
 """Every diagnosis visit's grid can be read from what it says (docs/decisions/teaching.md, "Minigames teach by trying, not
-by text"): the features its said lines point at, marked as the case's truth, with the ringed features and never a row
-naming a case family, leave exactly one
+by text"): the features its said lines point at, marked as the case's truth, with the ringed features (an
+evidence-only row has no truth, so it never counts), leave exactly one
 condition standing, or two for a case marked `dilemma`, on a first visit and on a return.
 
 - `grid_open` at `visits[i].request` for a first visit (the request lines) and at `visits[i].again` for a return (`again`,
@@ -36,11 +36,10 @@ def paths(visit: Visit) -> dict[str, tuple[str, ...]]:
 
 
 def standing(lines: Lines, case: Case, said: tuple[str, ...]) -> tuple[str, ...]:
-    """The conditions left standing once the features `said` points at, and the ringed ones, are marked as the truth. A
-    row naming a case family is never counted, said or not: its record can read "Not seen to"."""
+    """The conditions left standing once the features `said` points at, and the ringed ones, are marked as the truth. An
+    evidence-only row (one naming a case family) has no truth, so it never counts, said or not."""
     seen = {i for x in said for k, i in _points(lines, x) if k == "feature"} | {f.id for f in case.features if f.ring}
-    past = {f.id for f in case.features if f.family is not None}
-    return survivors(case, {f: case.truth[f] for f in seen - past if f in case.truth})
+    return survivors(case, {f: case.truth[f] for f in seen if f in case.truth})
 
 
 def _signs(lines: Lines, w: str, visit: Visit) -> Iterator[Problem]:

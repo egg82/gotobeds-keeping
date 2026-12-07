@@ -45,7 +45,7 @@ def clashes(condition: Condition, marks: Mapping[str, Mark], feature_ids: tuple[
 
 def survivors(case: Case, marks: Mapping[str, Mark]) -> tuple[str, ...]:
     """The condition ids no mark in `marks` rules out, in case order."""
-    ids = tuple(f.id for f in case.features)
+    ids = case.marked
     return tuple(c.id for c in case.conditions if not clashes(c, marks, ids))
 
 
@@ -55,16 +55,19 @@ def reading(case: Case, plan: Plan) -> Reading:
     It does not look at the chosen condition or remedy, and a ruled-out condition may still be chosen and committed:
     `commit` then judges it by the truth alone (`worsened` unless the truth leaves it standing, `fizzled` if the
     remedy is not listed for it)."""
-    ids = tuple(f.id for f in case.features)
+    ids = case.marked
     out = {c.id: bad for c in case.conditions if (bad := clashes(c, plan.marks, ids))}
     return Reading(out, tuple(c.id for c in case.conditions if c.id not in out))
 
 
 def pencil(case: Case, plan: Plan, feature: str, mark: str | None) -> Plan:
     """`plan` with `feature` marked `"yes"` or `"no"`, or its mark cleared when `mark` is None. Refused:
-    `unknown_feature`, `bad_mark`. A mark is never checked against `case.truth`: marking against the truth is allowed."""
+    `unknown_feature`, `not_markable` (an evidence-only row), `bad_mark`. A mark is never checked against `case.truth`:
+    marking against the truth is allowed."""
     if feature not in {f.id for f in case.features}:
         raise Refused("unknown_feature")
+    if feature not in case.marked:
+        raise Refused("not_markable")
     marks = dict(plan.marks)
     if mark is None:
         marks.pop(feature, None)

@@ -21,18 +21,23 @@ def freeze[K, V](m: Mapping[K, V]) -> Mapping[K, V]:
 class Feature:
     """One row of the reading: a yes/no fact about the customer's dreams. `ring` names the keeping that is its evidence,
     shown beside it; the content load checks it is a ring, and the rules never read it. `family` names a case family
-    (the line its visits' requests open on) whose last grimoire record is shown under the row; the solver requires the
-    other rows to leave the same conditions standing without it (`check_case`, `family_needed`)."""
+    (the line its visits' requests open on) whose last grimoire record is the row's evidence: such a row is evidence
+    only, never marked, so no condition's `has` and no truth names it (`markable`)."""
     id: str
     name: str
     ring: str | None = None
     family: str | None = None
 
+    @property
+    def markable(self) -> bool:
+        """The player marks this row yes or no; an evidence-only row (one naming a family) is read, never marked."""
+        return self.family is None
+
 
 @dataclass(frozen=True)
 class Condition:
     """What a customer may be suffering. `has[feature id]` is what the condition shows for that feature: `"yes"`,
-    `"no"`, or `"either"` (agrees with any mark). `has` names every feature of the case. `ends` is the grimoire's line."""
+    `"no"`, or `"either"` (agrees with any mark). `has` names every markable feature of the case. `ends` is the grimoire's line."""
     id: str
     name: str
     ends: str
@@ -58,7 +63,8 @@ class Remedy:
 @dataclass(frozen=True)
 class Case:
     """One customer's table. `treats[condition id]` is the remedy ids the grimoire says treat that condition (every
-    condition has an entry, possibly empty). `truth[feature id]` is the customer's real mark for every feature; the
+    condition has an entry, possibly empty). `truth[feature id]` is the customer's real mark for every markable feature
+    (`marked`); the
     true conditions are the ones the truth marks leave standing, never a stored answer (`check_case` requires exactly
     `standing_wanted`). `dilemma` marks a case whose truth leaves two conditions standing, both true, so no reading
     chooses between them. Build with `case_from_data`."""
@@ -69,6 +75,11 @@ class Case:
     treats: Mapping[str, tuple[str, ...]]
     truth: Mapping[str, Mark]
     dilemma: bool = False
+
+    @property
+    def marked(self) -> tuple[str, ...]:
+        """The ids of the features the player marks, in case order: every feature but an evidence-only row."""
+        return tuple(f.id for f in self.features if f.markable)
 
     @property
     def standing_wanted(self) -> int:

@@ -3,7 +3,7 @@
    control is dashed and dimmed. Each framed element names its sprite in --fr; the sheets' three-layer frame is slice 3. */
 .layer { --fw: calc(var(--iu) * 2px); --lift: 0 calc(var(--iu, 2) * 2px) 0 rgba(0, 0, 0, .3); }
 
-.obj, .slip, .portrait, .tray, .held, .case-slot, .choices .terms-card, .note, .notice, .open-shop, .leaf, .recipe, .pin, .dx-request .said, .dx-guide, .dx-rules, .dx-table .feature, .dx-table .cell, .dx-table .dx-record {
+.obj, .slip, .portrait, .tray, .held, .case-slot, .choices .terms-card, .note, .notice, .open-shop, .leaf, .recipe, .pin, .dx-request .said, .dx-guide, .dx-rules, .dx-table .feature, .dx-table .cell, .dx-record {
   border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat;
   image-rendering: pixelated; border-radius: 0; background: none; box-shadow: none;
 }

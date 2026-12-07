@@ -27,7 +27,8 @@ class FeatureView(BaseModel):
     it), without its renewal: read-only. None when the feature has no ring."""
     record: FamilyRecordView | None
     """The case family's last record in the grimoire, which is this feature's evidence; None when the feature names no
-    family. It is never the only evidence the case needs."""
+    family. A feature with a record is evidence only: it is never marked, no condition's `has` names it, and it is never
+    the only evidence the case needs."""
 
 
 class ConditionView(BaseModel):
@@ -37,7 +38,7 @@ class ConditionView(BaseModel):
     """The grimoire's line for the condition."""
     has: dict[str, str]
     """Feature id to what the grimoire says this condition shows for it: "yes", "no" or "either" ("either" agrees with
-    any mark). Names every feature of the case."""
+    any mark). Names every markable feature of the case (every one without a `record`)."""
 
 
 class RemedyView(BaseModel):

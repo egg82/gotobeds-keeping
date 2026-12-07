@@ -1,5 +1,6 @@
-// A feature naming a case family (#770) gets the family's grimoire record on a row of its own under it: what was asked
-// and what it came to, or one line while nothing is written; a feature with no family gets no such row.
+// An evidence-only feature (#770: one the server sends a case family's record for) is no row of the grid: no marks and
+// no cells, only a panel under the grid with its name and the family's grimoire record, what was asked and what it came
+// to, or one line while nothing is written. A feature with no record stays a markable row.
 import assert from 'node:assert/strict';
 import type { CaseView } from '../../src/api';
 import type { Ui } from '../../src/diagnosis/draw/control';
@@ -15,17 +16,24 @@ const written = { day: 30, month: 3, day_of_month: 3, weekday: 'thursday', years
   events: [], closed: [], season: null, weather: null };
 const ui = (table: CaseView): Ui =>
   ({ table, plan: EMPTY_PLAN, reading: readingOf(table, {}), step: null, guided: false, locked: false, act: () => undefined });
-const rows = (table: CaseView): FakeElement[] =>
-  asFake(drawTable(asDoc(new FakeDocument()), ui(table))).all().filter((e) => e.className === 'dx-record-row');
+const drawn = (table: CaseView): FakeElement[] => asFake(drawTable(asDoc(new FakeDocument()), ui(table))).all();
+const panels = (table: CaseView): FakeElement[] => drawn(table).filter((e) => e.className === 'dx-record');
+const markRows = (table: CaseView): number => drawn(table).filter((e) => e.className.startsWith('feature')).length;
+const marksFor = (table: CaseView, id: string): number =>
+  drawn(table).filter((e) => e.dataset['control']?.startsWith(`mark:${id}:`) === true).length;
 
-assert.equal(rows(plain).length, 0, 'no family, no record row');
+assert.equal(panels(plain).length, 0, 'no record, no panel');
+assert.equal(markRows(plain), 2);
+assert.equal(marksFor(plain, second.id), 2, 'a markable row has Yes and No');
 
 const empty: CaseView = { ...plain, features: [first, { ...second, record: { asked: null, written: null, record: null } }] };
-const [none] = rows(empty);
-assert.equal(rows(empty).length, 1);
-assert.equal(none?.text, `Grimoire${NO_RECORD_LINE}`);
+const [none] = panels(empty);
+assert.equal(panels(empty).length, 1);
+assert.equal(none?.text, `${second.name}Grimoire${NO_RECORD_LINE}`);
+assert.equal(markRows(empty), 1, 'the evidence row is no row of the grid');
+assert.equal(marksFor(empty, second.id), 0, 'and has no marks');
 
 const full: CaseView = { ...plain, features: [first, { ...second, record: { asked: 'He asked for a compress.', written,
   record: { lines: ['Found: Rheumatism', 'Made up willow-bark tea.'] } } }] };
-const [kept] = rows(full);
-assert.equal(kept?.text, 'Grimoire, ThuHe asked for a compress.Found: RheumatismMade up willow-bark tea.');
+const [kept] = panels(full);
+assert.equal(kept?.text, `${second.name}Grimoire, ThuHe asked for a compress.Found: RheumatismMade up willow-bark tea.`);

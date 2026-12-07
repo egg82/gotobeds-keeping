@@ -1,5 +1,6 @@
 """A row naming a case family (`content/customers/family_rows.py`, `grids.py`): the family is one a visit's request
-opens on, only that family asks the case, and the grid gate never counts the row as read, even when a line points at it."""
+opens on, only that family asks the case, and the grid gate never counts the row as read, even when a line points at it:
+it is evidence only, with no truth to mark."""
 from gotobeds_app.content.cases import cases_from_data
 from gotobeds_app.content.customers.family_rows import check_family_rows
 from gotobeds_app.content.customers.grids import check_grids
@@ -7,8 +8,13 @@ from tests.content_contract.build import Data, content, data
 
 
 def on_pale(family: str) -> Data:
+    """`data()` with "Pale" made an evidence-only row naming `family`."""
     d = data()
-    d["cases"][0]["features"][1]["family"] = family
+    case = d["cases"][0]
+    case["features"][1]["family"] = family
+    for c in case["conditions"]:
+        del c["has"]["f_pale"]
+    del case["truth"]["f_pale"]
     return d
 
 
