@@ -156,7 +156,8 @@ the patron at the door, and the night: she sleeps on the sleep you gave up, exce
 don't sleep at all and, having slept on the sleep you gave up, she sits up with you at the counter (story bible, Story
 tab, "Something new"). What it reads, each through a `when`: Maud's fate, in every colouring, each reading differently
 (ruling on #107): released whole (`abner_maud_changing` standing `maud_changing`), Abner brings a new pie from her; let
-out only to the grey hair, she is cross with him about the gate and has still only the one grey hair; never released,
+out only to the grey hair (her last visit's ring left as it hangs, `abner_keeps_ring`, among them), she is cross with him
+about the gate and has still only the one grey hair; never released,
 it is still her twelfth of October, the same pie on his table and the same question about the gate; let go to the
 water (`abner_maud_water` standing `abner_let_go`), Abner comes alone. Exactly one fate shows for every result her
 last three visits can leave, read from the shipped visits, so a result added later fails the ending's tests. Then

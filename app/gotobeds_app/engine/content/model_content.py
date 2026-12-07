@@ -60,6 +60,8 @@ class Content:
     """The pool the front room's ordinary customers are drawn from; None: nobody comes but the story's beats."""
     days_passed: DaysPassed | None = None
     """The fragments the shop's line for days passed unplayed is made of (`kinds/days_passed.py`); None: no line."""
+    years_marks: Mapping[str, str] | None = None
+    """The line the tie-off says for each band of the years spent that a payment crosses (`kinds/years_marks.py`); None: none."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:

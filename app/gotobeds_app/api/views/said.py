@@ -1,4 +1,5 @@
-"""What a command makes someone say, and the line showing a visitor go, as the play routes return them."""
+"""What a command makes someone say, and the line showing a visitor go, as the play routes return them. A payment of years
+that crosses a band adds the shop's line for it (docs/decisions/workings.md, "Paying years shows on the body")."""
 
 from ... import engine
 from ..line_views import LineView, line_view
@@ -11,8 +12,16 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
     on its exit and the door, never on the empty counter (docs/decisions/counter.md, "Every visit ends with the visitor
     going")."""
     said, meets = _said(before, after, command, world)
+    said = [*said, *_years_mark(before, after, world)]
     leaves = exit_of(before, after, command, world)
     return (said if leaves is None else [*said, line_view(world.content, leaves[0], after, leaves[1])]), meets
+
+
+def _years_mark(before: engine.State, after: engine.State, world: engine.World) -> list[LineView]:
+    """The shop's line for the band of years a command's payment crossed, if content has one: none when it crossed none."""
+    band = engine.years_crossed(before, after)
+    line = (world.content.years_marks or {}).get(band) if band is not None else None
+    return [] if line is None else [line_view(world.content, line, after)]
 
 
 def _said(before: engine.State, after: engine.State, command: engine.Command,

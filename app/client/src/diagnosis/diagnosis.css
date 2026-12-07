@@ -81,6 +81,7 @@
   border-left: calc(var(--u) * 1px) solid var(--amb); }
 .dx-reading .k { color: var(--g6); font-size: .85em; }
 .dx-reading b { font-weight: 400; color: var(--g8); overflow-wrap: anywhere; }
+.dx-reading .dilemma { flex: 1 0 100%; color: var(--g8); }
 
 .dx-remedies { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 2px); }
 .dx-remedies .remedy { flex: 1 1 9em; flex-direction: column; align-items: flex-start; justify-content: flex-start; text-align: left; gap: .15em; padding: .4em .7em; }

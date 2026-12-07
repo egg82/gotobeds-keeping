@@ -14,7 +14,47 @@
   "slot": "night",
   "slot_closed": false,
   "hours_left": 0,
-  "counter": null,
+  "counter": {
+   "beat": "bells_supper",
+   "kind": "scene",
+   "who": [],
+   "lines": [
+    {
+     "id": "bells_supper",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You go down to the Bells for your supper. Lettice sits you by the fire and won't take your money. Nobody at the bar mentions the marsh while you're in.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
+    }
+   ],
+   "case": null,
+   "guided": null,
+   "trade": null,
+   "picks": null,
+   "guides_make": null,
+   "terms": null,
+   "sealed_until": null,
+   "declinable": false,
+   "deferrable": false,
+   "blank_list": null,
+   "owing": null,
+   "serve_hours": 0,
+   "serve_refused": null,
+   "give_way": null,
+   "remedy_from": []
+  },
   "ledger": [],
   "wants": [],
   "stock": [
@@ -419,7 +459,7 @@
    "name_max": 24
   },
   "opening": null,
-  "slot_done": true,
+  "slot_done": false,
   "closing": null,
   "offered_wait": null,
   "end_lands": {

@@ -104,3 +104,21 @@ def test_an_asker_and_a_picks_lines_must_resolve() -> None:
     assert ("visits[2].on_outcome.o_hers.asker", "unknown_id") in found
     assert ("visits[2].picks[0].lines[0]", "unknown_id") in found
     assert ("visits[2]:ann_tonic", "wrong_speaker") not in found
+
+
+def test_only_an_unannounced_ask_may_wait() -> None:
+    """`waits_until` keeps a visit coming on later days, which the calendar could never show for an announced one."""
+    d = with_ask()
+    entry(d, "visits", "ann_asks")["waits_until"] = 9
+    with pytest.raises(ContentFormatError) as e:
+        content(d)
+    assert (e.value.where, e.value.reason) == ("visits[2].waits_until", "unknown_field")
+
+
+def test_a_wait_that_ends_before_the_visits_own_day_is_refused() -> None:
+    d = with_ask()
+    ask = entry(d, "visits", "ann_asks")
+    ask.update({"unannounced": True, "when": {"trust": "ann", "is": ["close"]}, "waits_until": 1})
+    assert ("visits[2].waits_until", "waits_before_own_day") in [(w, r) for w, r, _ in listing(d)]
+    ask["waits_until"] = 2
+    assert ("visits[2].waits_until", "waits_before_own_day") not in [(w, r) for w, r, _ in listing(d)]

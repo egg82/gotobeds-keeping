@@ -73,6 +73,16 @@ beats, not news or closings, so they do not write `State.said`; they wait while 
 the pace check (`app/gotobeds_app/sim/story/pace.py`, `years_failures`) fails any scene on the years that comes in no
 yes-to-everything run.
 
+## Paying years shows on the body
+
+The street's lines come a day later at the earliest, so the cost lands on the body at the moment it is paid (design
+ruling on #749, from the fourth playtest). When the tie-off of a keeping, renewal or calling back takes the years spent
+into a band of `YEARS_BANDS`, the shop's narration says that band's line (`app/gotobeds_app/content/data/workings/years_marks.json`, a line for each
+band but "none"), after the working's own reply and with no cost or choice of its own. A payment that crosses two bands
+says only the higher one, and the lower never plays later. The years only grow, so a band is entered once a save: the
+lines are read off the state before and after the command (`years_crossed`), written nowhere, and a replay says the
+same. The lines are in the shop's voice and speak to the keeper as "you".
+
 ## A keeping slackens, then gives way
 
 A keeping in place is paid a year at a time (story bible, Magic rules, "The worker pays"). Its ring hangs tight until

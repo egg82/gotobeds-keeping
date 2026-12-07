@@ -181,7 +181,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      book's opening `scene`. `unknown_id` at `days.played[i].<slot>[j]`, `days.unplaced[i].beat` or
      `book.opening.scene` for a beat id no visit or scene has;
      `placed_twice` at `visits[i]` or `scenes[i]` for a beat placed more than once; `unplaced` at `visits[i]` or
-     `scenes[i]` for one placed nowhere; `knot_in_keeping_window` at `visits[i]` for a daylight knot on a played day from
+     `scenes[i]` for one placed nowhere; `waits_before_own_day` at `visits[i].waits_until` for a wait that ends before the
+     day the visit is placed on; `knot_in_keeping_window` at `visits[i]` for a daylight knot on a played day from
      the day a visit asks for a threaded keeping through its `due_in_days`. Then, per played day: `missing_skip_line` at `days.played[i]` when it
      `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
      A scene in `days.riding`, or named by a visit's `returns`, counts as placed. After the shelves, `riding/checks.py`: `unknown_id` at
@@ -227,6 +228,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      lines count as heard, said in the shop's voice or the villager's own.
   15. Days passed (`days_passed/checks.py`): `unknown_id`, `not_shop` and `wrong_cases`, as it says; every fragment
      counts as heard.
+  16. Years marks (`years_marks/checks.py`): `unknown_state` at a key that is not a band the years can enter,
+     `missing_band` for a band left without a line, `unknown_id` and `not_shop`, as it says; every line counts as heard.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's

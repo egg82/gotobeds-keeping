@@ -561,8 +561,26 @@
    ],
    "backdrop": null,
    "figures": [],
-   "light": null,
-   "hand": null
+   "light": null
+  },
+  {
+   "id": "years_mark_first",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "You tie off the last knot. Your hands ache to the wrist, the way Ebba's did on cold mornings.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null
   }
  ],
  "place": {
@@ -589,6 +607,28 @@
      "figures": [],
      "light": null,
      "hand": null
+    },
+    "people": []
+   },
+   {
+    "line": {
+     "id": "years_mark_first",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You tie off the last knot. Your hands ache to the wrist, the way Ebba's did on cold mornings.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null
     },
     "people": []
    }
