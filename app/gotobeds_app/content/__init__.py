@@ -44,7 +44,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `assessor.signs[i].line` or `assessor.signs[i].instead_of` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).
   Ebba's figure, after the Assessor: its `at_step` counts as placed (`unknown_id` there for no scene); `unknown_id` at
-  `figure.passing` for no line.
+  `figure.passing` or `figure.jar` for no line.
   Idle, after the figure: `unknown_id` at `idle.vignettes[i].line` for no line and at `idle.vignettes[i].season` for no
   calendar season; `empty_pool` at `idle.<plain|off>.<season>` for a season with no vignette of that kind (a calendar
   with no seasons is checked as season `None`). A vignette's line counts as heard, said in the shop's voice or any villager's.

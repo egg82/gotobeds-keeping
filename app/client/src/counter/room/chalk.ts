@@ -1,6 +1,7 @@
 // The church door across the way, seen at the window's edge: the sexton's last readings of the water, chalked one under
-// another as moved or still, the newest at the foot. The server decides whether each stuck; the page only writes it. No
-// owned sprite is a church door, so the door is the planks tile with the words set in the pixel font.
+// another as a chalk stroke, long if it moved and short if it stuck, the newest at the foot. The server decides whether each stuck; the
+// page only draws it, and the words stay in the label. No owned sprite is a church door, so the door is the planks tile
+// with code-drawn strokes, as the cords are.
 import type { ChalkView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
@@ -23,9 +24,10 @@ export function waterText(chalk: ChalkView, nextVisit: string | null = null): st
   return `${chalkLabel(chalk)}${nextVisit === null ? '' : ` · ${nextVisit}`}`;
 }
 
-/** The door's chalk, a word a week, oldest first. */
-export function doorMarks(chalk: ChalkView): string[] {
-  return chalk.readings.map((r) => (r.stuck ? 'still' : 'moved'));
+/** How long each of the door's strokes is, oldest first: a reading that moved is `long`, one that stuck is `short`, so a run
+ * of still Saturdays reads as a column of stubs. */
+export function strokeLengths(chalk: ChalkView): ('long' | 'short')[] {
+  return chalk.readings.map((r) => (r.stuck ? 'short' : 'long'));
 }
 
 /** The villagers at the door, one per entry the server names, in the order it names them: `waiting` ones face the door,
@@ -43,7 +45,7 @@ const CROWD_FIGURES = 5;
 
 export function drawDoor(doc: Document, chalk: ChalkView): HTMLElement {
   const door = el(doc, 'span', 'church-door');
-  for (const mark of doorMarks(chalk)) door.append(el(doc, 'span', 'mark', mark));
+  for (const length of strokeLengths(chalk)) door.append(el(doc, 'span', 'row', el(doc, 'span', `stroke ${length}`)));
   door.setAttribute('role', 'img');
   door.setAttribute('aria-label', chalkLabel(chalk));
   return door;

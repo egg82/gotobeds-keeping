@@ -2908,6 +2908,16 @@
                 "type": "null"
               }
             ]
+          },
+          "blank_line": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2923,7 +2933,8 @@
           "memories_spent",
           "next_memory",
           "forgot_ebba",
-          "kept_label"
+          "kept_label",
+          "blank_line"
         ],
         "title": "CostsView",
         "description": "What the workings have cost the shopkeeper."

@@ -32,7 +32,7 @@ function measure() {
   return { tools: [...document.querySelectorAll('.surface > .obj')].map((b) => ({ name: b.textContent.trim(), ...box(b) })),
     risen: [...document.querySelectorAll('.surface > *')].filter((e) => e.getClientRects().length > 0).map((e) => ({ name: e.className.split(' ')[0], ...box(e) })),
     jars: [...document.querySelectorAll('.blanks .ebba-jar')].map(box), surface: box(document.querySelector('.surface')),
-    buttons: [...document.querySelectorAll('button')].filter(shown).map((b) => ({ name: b.textContent.trim() || b.dataset.action || 'button', ...box(b) })) };
+    buttons: [...document.querySelectorAll('button:not(.ebba-jar)')].filter(shown).map((b) => ({ name: b.textContent.trim() || b.dataset.action || 'button', ...box(b) })) };
 }
 
 /** The reasons the drawn jars break the ruling, empty when they keep it. `bare` is the same page with the jar row hidden:

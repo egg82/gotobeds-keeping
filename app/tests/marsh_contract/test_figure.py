@@ -11,7 +11,7 @@ from tests.marsh_contract.build import calendar_data
 
 FOG = {"id": "fog", "when": {"each_year": [{"from": "01-01", "to": "02-09"}, {"from": "02-11", "to": "02-19"},
                                           {"from": "02-21", "to": "12-31"}]}}
-FIGURE = Figure("at_step", "passing", "draft")
+FIGURE = Figure("at_step", "passing", "jar", "draft")
 POSTS = range(FAR_POST)
 
 

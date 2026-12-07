@@ -33,7 +33,7 @@ Nights are the scarce thing; each working's price lands where the player can't i
   (the grimoire keeps every fact). It stays on the mortar sheet under its blank label.
 - **Where each cost shows** (owner, 2026-12-01): memories as a row of Ebba's jars along the counter top, each a jar from the
   bought icon sheet with a blank paper label on its face and no visible text (design ruling on #691: not a bare box, not over
-  the room line, over no button at any width), always in view; sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
+  the room line, over no button at any width), always in view, a tap on one saying the line `figure.jar` in the choices row ("The label on this jar is blank. You can't think what it held."); sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
   later at every hour: candle lit earlier and burnt lower, the window darker. The scene clock never shifts and visits
   keep their slots; "four in the morning" is the ending's last scene.
 

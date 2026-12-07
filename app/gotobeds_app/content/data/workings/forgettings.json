@@ -3,7 +3,7 @@
     "id": "lettice_brother",
     "herbs": [
       {"id": "wed", "short": "Wedding", "kind": "moss", "at": {"x": 16, "y": 16}, "memory": "her wedding day", "rule": "Damp moss. It never burns, so fire stops at it."},
-      {"id": "door", "short": "Door", "kind": "reed", "at": {"x": 50, "y": 4}, "memory": "barring the door against him", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
+      {"id": "door", "short": "Door", "kind": "reed", "at": {"x": 50, "y": 4}, "memory": "her brother", "rule": "Dry reed. It burns, and passes fire to every herb tied to it."},
       {"id": "son", "short": "Her boy", "kind": "myrtle", "at": {"x": 84, "y": 16}, "memory": "her boy's name", "catches_from": "door", "rule": "Bog myrtle. It burns one way: it catches only from the door, and passes fire to nothing."}
     ],
     "ties": [

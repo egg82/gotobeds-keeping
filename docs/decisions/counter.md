@@ -127,6 +127,15 @@ played morning brings ordinary customers after its story beats, each with a smal
   moving. A harvest case has a fourth condition (a tight chest, a weeping rash, colic, lumbago) that one of the
   family's remedies treats beside its own condition, so a harvest reading needs three marks read, where the earlier
   bags need two. The second winter's played days write no customers, so no reading is grown for it.
+  The sleep visits (Amos's, Hob's, Ivy's) and the three tooth visits (Hob, Amos, Josiah) have a green copy and no harvest copy yet
+  (#735, #737); the two ague visits (Hob, Ivy) have a harvest copy and no green one, because ague stays out of green.
+  The sleep copies add whether they have lost someone lately, the tooth copies whether the mouth tastes foul. Where one mark would
+  single out a condition, a green table lets the other condition take that cell either way: wind takes a swollen cheek in the
+  tooth tables, and grief takes dozing by day in the three sleep tables. The ague harvest case adds whether they have been sick
+  and whether the eyes are yellow, and a fourth condition, a bilious fever, that the posset treats beside the chill.
+  A copy replaces any reused line that says what its season cannot hold (Hob's heifers, the cold, water, damp). Ivy's green
+  sleep visit waits on `ivy_forget`: it comes only while her forgetting is undone, and so only after day 125, where the forgetting is
+  placed (`after_day`), so the grief does not outlive the months and the last night she asked to lose.
 - **A visit's news is an ordered list of candidates** (#634). A diagnosis visit's `news` is a list of `{line, when?}` said
   after its `request`: the first whose `when` holds is said, so the last has none and the loader refuses a list whose
   last entry has one. It reads the same conditions as any content `when` (`hold`, `beat`, `trust` and the rest), is
