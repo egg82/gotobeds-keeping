@@ -599,10 +599,11 @@ left standing by the truth, and every other case exactly one (`lone_condition` a
 Abner's case both meet his real problem, so the ending's trust rule cannot punish either honest answer. What differs is
 Maud's fate.
 
-The case view carries `dilemma`, and the page says "In this case two answers can both be true. No mark you make will
-choose between them." under the reading once the marks leave two standing on a dilemma case. The field decides, never the
+The case view carries `dilemma`, and the page says "In this case two answers can both be true." under the reading once
+the marks leave two standing on a dilemma case. The field decides, never the
 count: an ordinary case read halfway also leaves two. The view never says which two, and the line names none of the
-standing pair, so it stays true when marks set against what was said leave the wrong two (design ruling on #779).
+standing pair and claims nothing about the marks, so it stays true when marks set against what was said leave the wrong two
+(design rulings on #779 and #794).
 
 - **Rejected:** inferring a dilemma from the truth leaving two standing. A case authored wrong would pass as a dilemma, and
   the check could no longer catch it.

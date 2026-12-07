@@ -252,7 +252,7 @@
        "has": {"maud_unchanged": "no", "maud_on_step": "either", "maud_shivers": "either", "maud_feels_heat": "yes"}},
       {"id": "abner_fretting", "name": "Abner frets", "ends": "Chamomile for him, and a sit-down.",
        "has": {"maud_unchanged": "either", "maud_on_step": "no", "maud_shivers": "either", "maud_feels_heat": "either"}},
-      {"id": "maud_years_held", "name": "Her keeping holds her years", "ends": "Let her years out, and she'll grey like anyone. Warn him what comes back with them, or leave him the summer.",
+      {"id": "maud_years_held", "name": "Her keeping holds her years", "ends": "Let out some of her years, and she'll have her grey hair. Warn him what comes back with them, or leave him the summer.",
        "has": {"maud_unchanged": "yes", "maud_on_step": "yes", "maud_shivers": "no", "maud_feels_heat": "no"}},
       {"id": "maud_chilled", "name": "She's taken a chill", "ends": "A tonic, and keep her wrapped up.",
        "has": {"maud_unchanged": "either", "maud_on_step": "either", "maud_shivers": "yes", "maud_feels_heat": "either"}}

@@ -68,7 +68,7 @@ export function drawTable(doc: Document, ui: Ui): HTMLElement {
   return el(doc, 'div', 'dx-table-wrap', grid, ...panels);
 }
 
-export const DILEMMA_LINE = 'In this case two answers can both be true. No mark you make will choose between them.';
+export const DILEMMA_LINE = 'In this case two answers can both be true.';
 
 /** Whether the reading says the dilemma line: only on a case the server marks `dilemma`, once the marks leave two
  * standing. The count alone never says it, since an ordinary case read halfway also leaves two. */

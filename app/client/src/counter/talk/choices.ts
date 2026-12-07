@@ -156,7 +156,7 @@ export function promiseCard(doc: Document, visit: CounterView): HTMLElement | nu
 
 /** What a visit at the counter says when tonight is too short for its night work, with the hours the server sent. */
 export function nightShortText(short: { need: number; left: number }): string {
-  return `This needs ${short.need} hours. Tonight has ${short.left} before it's due.`;
+  return `This working needs ${short.need} hours. Only ${short.left} are left before it falls due.`;
 }
 
 export function pair(doc: Document, key: string, ...value: Node[]): HTMLElement {
