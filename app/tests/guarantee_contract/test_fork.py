@@ -15,7 +15,7 @@ from gotobeds_app.sim import run as run_module
 from gotobeds_app.sim.guarantee import check_accepted
 from gotobeds_app.sim.players import PLAYERS
 from gotobeds_app.sim.players.imperfect import IMPERFECT, SLIPS
-from gotobeds_app.sim.policies import load_policies, variants
+from gotobeds_app.sim.policies import load_policies
 from gotobeds_app.sim.policies import runs as policy_runs
 from gotobeds_app.sim.guarantee.fork import fork_at
 from tests.back_room_contract.build import Case
@@ -118,7 +118,7 @@ def test_the_seeded_sweep_and_the_policies_play_with_forks(monkeypatch: pytest.M
     with pytest.raises(Stop):
         sim_main.seeded(library(), (1, 2))
     with pytest.raises(Stop):
-        policy_runs._played(library(), (0, variants(library().world(), load_policies()[0])[0], 1))
+        policy_runs.measure(library(), 1, only=frozenset({load_policies()[0].name}))
     assert asked == [True, True]
 
 

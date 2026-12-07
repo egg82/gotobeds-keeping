@@ -15,10 +15,10 @@ COUNTER = replace(THREAD, on_outcome={"cured": Reply("real_problem", "l", hands_
 WORLD = World(calendar_from_data(calendar_data()), NO_CONTENT)
 
 
-def tonight(hours: int, due_in: int = 0, **fields: object) -> State:
+def tonight(hours: int, due_in: int = 0, slept: tuple[int, ...] = ()) -> State:
     """The night of day 10, `hours` left, with `job` on the ledger falling due `due_in` days on."""
     return State(seed=0, day=10, slot=Slot.NIGHT, hours_left=hours, turn=0, ledger=(Open("job", 10 + due_in),),
-                 **fields)  # type: ignore[arg-type]
+                 slept=slept)
 
 
 def _owe(state: State, visit: Visit) -> State:
