@@ -179,15 +179,18 @@ def test_a_floor_run_with_two_promises_owing_one_remedy_fails_on_the_set_aside_r
     assert "A promised remedy is set aside, and collected" in squeeze
 
 
-def test_a_route_that_works_late_renews_each_ring_on_the_last_night_it_holds_and_keeps_it_when_a_visit_is_let_go():
+@pytest.mark.parametrize(("works_late", "nights"), [(False, [42, 46, 240]), (True, [42, 46, 243])], ids=["on time", "late"])
+def test_a_route_that_works_late_renews_each_ring_on_the_last_night_it_holds_and_keeps_it_when_a_visit_is_let_go(
+        works_late: bool, nights: list[int]):
+    """Mother Sedge's rings hold one night; Kit's holds four. One route's run per test, to keep each under the ceiling."""
     from gotobeds_app.sim.branches.routes import route_player
     from gotobeds_app.sim.run import play
     lib = shipped()
     late = next(r for r in load_routes(lib.world()) if r.late)
-    on_time = replace(late, late=False)
-    renewals = [[d for d, kind in play(lib, 1, "late", 246, using=route_player(r), checked=False).state.workings
-                 if kind == "keeping" and d > 40] for r in (on_time, late)]
-    assert renewals == [[42, 46, 240], [42, 46, 243]], "Mother Sedge's rings hold one night; Kit's holds four"
+    route = late if works_late else replace(late, late=False)
+    renewals = [d for d, kind in play(lib, 1, "late", 246, using=route_player(route), checked=False).state.workings
+                if kind == "keeping" and d > 40]
+    assert renewals == nights
     assert missing(late, "wat_kit_renewal", "diagnosis").late
 
 
