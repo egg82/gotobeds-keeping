@@ -117,8 +117,8 @@ _FIELDS = {
 }
 
 
-def _news(data: Any, where: str) -> tuple[News, ...]:
-    """A visit's news candidates, in order; the last carries no `when`, so the first that holds always exists."""
+def news_candidates(data: Any, where: str) -> tuple[News, ...]:
+    """A visit's news candidates or an ending's end card, in order; the last has no `when`, so one always holds."""
     out: list[News] = []
     for i, value in enumerate(listed(data, where, 1)):
         w = f"{where}[{i}]"
@@ -127,10 +127,6 @@ def _news(data: Any, where: str) -> tuple[News, ...]:
     if out[-1].when is not None:
         raise Fault(at(f"{where}[{len(out) - 1}]", "when"), "bad_value")
     return tuple(out)
-
-
-news_candidates = _news
-"""A list of candidates of which the first whose `when` holds is said, the last with none (an ending's end card too)."""
 
 
 def speaker_news(data: Any, where: str) -> tuple[News, ...]:
@@ -206,7 +202,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         settles=flag(o["settles"], at(where, "settles")) if "settles" in o else False,
         aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
         heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
-        news=_news(o["news"], at(where, "news")) if "news" in o else (),
+        news=news_candidates(o["news"], at(where, "news")) if "news" in o else (),
         again=text(o["again"], at(where, "again")) if "again" in o else None,
         again_signs=text(o["again_signs"], at(where, "again_signs")) if "again_signs" in o else None,
     )
