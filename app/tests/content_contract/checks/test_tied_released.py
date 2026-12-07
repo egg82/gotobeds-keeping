@@ -34,6 +34,17 @@ def test_a_releasing_on_a_ring_whose_threading_has_a_side_effect_is_reported() -
                                lib.unthreadings) == (Problem("unthreadings.gran_undone", "side_released"),)
 
 
+def test_no_play_reaches_a_releasing_on_a_side_effect_ring() -> None:
+    """`side_released` is a load-time guard, never a refusal a player meets: a releasing is offered only for a reply that
+    names its case (`back_room/release.py`), and the shipped content has none on a ring tied with a side effect."""
+    lib = shipped()
+    side = {r.id for r in lib.content.rings if r.threading is not None and lib.threadings[r.threading].side is not None}
+    assert side == {"cottage"}, "control: the cottage's keeping has a side effect"
+    assert not [c for c, u in lib.unthreadings.items() if u.ring in side]
+    assert not [k for v in lib.content.visits for k, r in v.on_outcome.items()
+                if r.releases is not None and lib.unthreadings[r.releases].ring in side]
+
+
 def test_a_ring_only_renewed_from_the_wall_is_not_compared() -> None:
     lib = shipped()
     found = check_tied_released(lib.content, lib.threadings, lib.unthreadings)
