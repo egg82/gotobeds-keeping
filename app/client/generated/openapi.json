@@ -2567,6 +2567,16 @@
               }
             ],
             "title": "Sticks Mark"
+          },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -2581,7 +2591,8 @@
           "hours",
           "years",
           "workable",
-          "sticks_mark"
+          "sticks_mark",
+          "mark_on"
         ],
         "title": "CallWorkView",
         "description": "A commission owed a calling back, done in the back room at night by the `call_back` command: the seal's preview."
@@ -3964,6 +3975,16 @@
               }
             ],
             "title": "Sticks Mark"
+          },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -3976,7 +3997,8 @@
           "blanks",
           "workable",
           "short_of_memories",
-          "sticks_mark"
+          "sticks_mark",
+          "mark_on"
         ],
         "title": "ForgetWorkView",
         "description": "A commission owed a forgetting, burnt at the hearth at night by the `burn` command: the burn's commit preview."
@@ -5538,6 +5560,9 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "holds_till": {
+            "$ref": "#/components/schemas/DayView"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -5548,6 +5573,16 @@
               }
             ],
             "title": "Sticks Mark"
+          },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -5560,7 +5595,9 @@
           "years",
           "side",
           "workable",
-          "sticks_mark"
+          "holds_till",
+          "sticks_mark",
+          "mark_on"
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
@@ -6416,6 +6453,16 @@
             ],
             "title": "Sticks Mark"
           },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "one_tap": {
             "type": "boolean",
             "title": "One Tap"
@@ -6443,6 +6490,7 @@
           "later",
           "workable",
           "sticks_mark",
+          "mark_on",
           "one_tap",
           "line"
         ],
@@ -6545,6 +6593,16 @@
               }
             ],
             "title": "Sticks Mark"
+          },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -6554,7 +6612,8 @@
           "workable",
           "refused",
           "line",
-          "sticks_mark"
+          "sticks_mark",
+          "mark_on"
         ],
         "title": "RenewalView",
         "description": "Renewing a slack ring from the wall, done at night by the `renew` command."
@@ -8186,6 +8245,17 @@
               }
             ],
             "title": "Side"
+          },
+          "goal_line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Line"
           }
         },
         "type": "object",
@@ -8200,7 +8270,8 @@
           "done",
           "everyday",
           "thread",
-          "side"
+          "side",
+          "goal_line"
         ],
         "title": "ThreadingView",
         "description": "A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds\n`goal`. The `thread` command sends the charm ids in place order. It carries no answer: which verdicts hold are\nhere (so the page can grey a tie-off that would be refused), but what each would lead to stays on the server."

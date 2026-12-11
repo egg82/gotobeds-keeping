@@ -73,7 +73,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. The card
   says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
   accessible name (#433). **Where a remedy comes from shows once it is picked** (design ruling on #580): in the case,
-  after a remedy is picked and before the commit, the foot says "From Ebba's shelf · Takes 1 h" for a customer's
+  after a remedy is picked and before the commit, the foot says "From Ebba's shelf, not your stock · Takes 1 h" for a customer's
   remedy, or, for a remedy whose reply hands over a counter remedy, "Must be made · uses valerian, needs comfrey", from
   the recipe's inputs: "uses" for what the stock holds, "needs" for what it lacks. It keys on the counter view's
   `remedy_from` (per case remedy: `shelf` for a pool visit, `made` with its recipe's `needs` and each input's `short`),
@@ -128,8 +128,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   between a quarter and two fifths in each season's bag). Each reading has a size plan row and the solver's check, and is reached by the draw over
   the named seeds (`docs/decisions/principles.md, "Every visit and case is reached"`).
 - **The readings grow by season bag** (#520, the diagnosis ramp below): 2 features in winter and thaw, 3 in green, 4 in
-  harvest. Days 1 to 13 fall in winter, so days 1 and 2 draw from it, and winter and thaw keep the readings and bags
-  they had, in the same order, so their draws are unchanged. Every visit drawn before green comes in winter and
+  harvest. Days 1 to 13 fall in winter, so days 1 and 2 draw from it, and winter and thaw kept the readings and bags
+  they had, in the same order, so growing the later bags changed neither's draws. Every visit drawn before green comes in winter and
   thaw only (`seasons` in `customers.json`); green and harvest each draw a grown copy of every one of them
   (`<visit>_green`, `<visit>_harvest`), in the same order, so each grown bag holds as many visits per regular as the
   old all-season bag did and draws as many customers. A grown visit says its first visit's lines plus one new line
@@ -140,14 +140,25 @@ played morning brings ordinary customers after its story beats, each with a smal
   moving. A harvest case has a fourth condition (a tight chest, a weeping rash, colic, lumbago) that one of the
   family's remedies treats beside its own condition, so a harvest reading needs three marks read, where the earlier
   bags need two. The second winter's played days write no customers, so no reading is grown for it.
-  The sleep visits (Amos's, Hob's, Ivy's) and the three tooth visits (Hob, Amos, Josiah) have a green copy and no harvest copy yet
-  (#735, #737); the two ague visits (Hob, Ivy) have a harvest copy and no green one, because ague stays out of green.
+  The sleep visits (Amos's, Hob's, Ivy's) and the three tooth visits (Hob, Amos, Josiah) come in every season their
+  villager can be drawn in (#735, #806); the two ague visits (Hob, Ivy) have a harvest copy and no green one, because ague
+  stays out of green. Winter takes Amos's and Ivy's sleep and Hob's and Amos's tooth as they are (`seasons: ["winter",
+  "thaw"]`), so winter's bag is no longer the one it had before green was grown, and days 1 and 2 draw differently (design
+  ruling on #806). Hob's sleep has a winter visit of its own on the thaw table, the nap on the settle after his dinner, since
+  the thaw one is calving nights. Josiah's tooth has neither a winter nor a harvest copy: his only winter carter day with
+  customers is day 2, which his own beat takes, and harvest is the ruling above. Hob's sleep has no harvest copy: after Moss,
+  "lost someone lately" reads as yes, and his harvest bad nights are grief, a family of their own.
   The sleep copies add whether they have lost someone lately, the tooth copies whether the mouth tastes foul. Where one mark would
   single out a condition, a green table lets the other condition take that cell either way: wind takes a swollen cheek in the
   tooth tables, and grief takes dozing by day in the three sleep tables. The ague harvest case adds whether they have been sick
-  and whether the eyes are yellow, and a fourth condition, a bilious fever, that the posset treats beside the chill.
+  and whether the eyes are yellow, and a fourth condition, a bilious fever, that the posset treats beside the chill. The sleep
+  harvest cases add whether they have been working harder than usual, and a fourth condition, worn out with work, that rest
+  treats beside the wrong hours; the tooth harvest cases add whether the ear aches as well, and earache, that the hot salt bag
+  treats beside the face-ache. In those three harvest tables the fourth condition is `yes` on the new feature and `either` on
+  every other, and the older conditions `either` on the new one: fixing it on the green feature as the other families do
+  would let one reader's truth rule it out, and that reader could finish on two marks.
   A copy replaces any reused line that says what its season cannot hold (Hob's heifers, the cold, water, damp). Ivy's green
-  sleep visit waits on `ivy_forget`: it comes only while her forgetting is undone, and so only after day 125, where the forgetting is
+  and harvest sleep visits wait on `ivy_forget`: they come only while her forgetting is undone, and so only after day 125, where the forgetting is
   placed (`after_day`), so the grief does not outlive the months and the last night she asked to lose.
   **The break days' readings** (design ruling on #768). The break days that keep any pass to a week
   (`docs/decisions/days.md`, "Every played day is worth playing") added 17 mornings of three customers, so the green and

@@ -1,0 +1,26 @@
+/* What each indoor surface is made of, as the grade its art takes (no hue shift) and the night step that follows it. One
+   set for the front room, the back room and every screen opened from them, so the ground under a ring, a form or a sheet
+   is the room's own. The causeway and the view through the window are outdoors, in the fog: they take --fog-grade. */
+:root {
+  --grade-wall: saturate(.4) brightness(.42);
+  --grade-top: saturate(.5) brightness(.5);
+  --grade-top-back: saturate(.45) brightness(.4);
+  --grade-bar: saturate(.6) brightness(.62);
+  --grade-wood: saturate(.6) brightness(.8) sepia(.12);
+  --grade-prop: saturate(.7) brightness(.96);
+  --step-wall: brightness(.55);
+  --step-top: brightness(.6);
+  --step-bar: brightness(.55);
+  --step-back: brightness(.66);
+  --fog-grade: grayscale(.62) sepia(.28) hue-rotate(52deg) saturate(.8) brightness(.78);
+  --fog-grade-back: grayscale(.66) sepia(.28) hue-rotate(52deg) saturate(.75) brightness(.46);
+}
+
+/* The counter top's art wherever a surface lies on it: the room's own table, and under a working the whole screen, so
+   a ring, a form or the diagnosis sits on the table. Each sets its grade where it sits. */
+.counter > .surface::before, .threading-layer::before, .diagnosis-layer::before {
+  background: var(--art-room-top) 0 0 / calc(40px * var(--ru)) calc(40px * var(--ru));
+}
+.threading-layer::before, .diagnosis-layer::before {
+  content: ""; position: fixed; inset: 0; z-index: 0; pointer-events: none; image-rendering: pixelated;
+}

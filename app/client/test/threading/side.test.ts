@@ -21,10 +21,10 @@ const sideRing: Ring = ['grass', 'key', 'nail', 'latch_string'];
 const cleanRing: Ring = ['feather', 'latch_string', 'key', 'nail'];
 assert.equal(withSide(cottage, readingOf(cottage, sideRing)), true);
 assert.equal(withSide(cottage, readingOf(cottage, cleanRing)), false);
-assert.equal(statusOf(cottage, readingOf(cottage, sideRing)), 'The cottage held fast. The ring holds Gran\'s latch too.');
-assert.equal(statusOf(cottage, readingOf(cottage, cleanRing)), 'The cottage held fast. The ring leaves Gran\'s latch alone.');
+assert.equal(statusOf(cottage, sideRing, readingOf(cottage, sideRing)), 'The cottage held fast. The ring holds Gran\'s latch too.');
+assert.equal(statusOf(cottage, cleanRing, readingOf(cottage, cleanRing)), 'The cottage held fast. The ring leaves Gran\'s latch alone.');
 // A ring that does not hold the goal says nothing of the latch: it would not tie off.
-assert.equal(statusOf(cottage, readingOf(cottage, [null, null, null, null])), 'The cottage not held');
+assert.equal(statusOf(cottage, [null, null, null, null], readingOf(cottage, [null, null, null, null])), null, 'nothing is read from a ring with an empty place');
 
 const state = night as StateView;
 const [work] = state.night_work as [NightWorkView];
@@ -34,8 +34,8 @@ assert.equal(sidePriceOf(work, costs), null, 'a threading with no side effect ha
 const side = { years: work.years + 1, takes_last_years: false, years_after_next: costs.years_after_next + 1, room_after_next: null };
 const price = sidePriceOf({ ...work, side }, costs)?.('Gran\'s latch') ?? [];
 assert.equal(shown(price), 'Takes 6 h · −4 years · Holding Gran\'s latch too costs a year more. · '
-  + 'The church door\'s water mark will stay still on Saturday · Years spent 0 → 4');
+  + 'Holds till Tuesday 29 September · The church door\'s water mark will stay still on Saturday 14 February · Years spent 0 → 4');
 assert.equal(said(price), 'Takes 6 hours. Costs 4 years. Holding Gran\'s latch too costs a year more.. '
-  + 'The church door\'s water mark will stay still on Saturday. Years spent: 0, then 4');
+  + 'Holds till Tuesday 29 September. The church door\'s water mark will stay still on Saturday 14 February. Years spent: 0, then 4');
 const last = sidePriceOf({ ...work, side: { ...side, takes_last_years: true } }, { ...costs, takes_last_years: false })?.('Gran\'s latch') ?? [];
 assert.ok(shown(last).endsWith('This working takes your last years. At dawn you walk into the marsh.'), 'the side price says when it takes the last years');

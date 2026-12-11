@@ -40,7 +40,7 @@ const morning = endMorning as EndSlotPreviewView;
 assert.deepEqual(letGoLines(morning).map(shown), [
   'Bryony Teale leaves. The case goes to the wall as a commission, due Saturday 14 February.',
   'The scene goes unread.',
-  `${morning.ahead[2]?.who[0]?.name ?? ''} leaves.`, // the day's ordinary customer, whoever the capture's seed brought
+  `${morning.ahead[2]?.who[0]?.name ?? ''} leaves unserved.`, // the day's ordinary customer, whoever the capture's seed brought
   'The scene goes unread.', // Ebba's chair, which rides after the customer
   '4 h unspent',
 ]);
@@ -73,9 +73,10 @@ const wilf = { ...bryonyAhead, kind: 'trade' as const, effect: 'leaves' as const
 const scene = { ...morning, ahead: [{ ...wilf, kind: 'scene' as const, effect: 'unseen' as const }] };
 assert.equal(letGoLines(scene)[0], 'The scene with Wilf Saberton goes unread.');
 const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }], hours_unspent: 1 };
-assert.deepEqual(letGoLines(plainVisit).map(shown), ['Wilf Saberton leaves.', '1 h unspent']);
+assert.deepEqual(letGoLines(plainVisit).map(shown), ['Wilf Saberton leaves unserved.', '1 h unspent']);
+assert.equal(letGoLines({ ...morning, ahead: [{ ...wilf, kind: 'scene' as const }] })[0], 'Wilf Saberton leaves.', 'a scene keeps its own line');
 assert.equal(said(letGoLines(plainVisit)[1]!), '1 hour goes unspent');
-assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves without trading.'], 'no hours left, none said to go unspent');
+assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves without trading.'], 'a waiting trade keeps its own line; no hours left, none said to go unspent');
 assert.deepEqual(letGoLines({ ...morning, ahead: [{ ...wilf, effect: 'settles' as const }], hours_unspent: 0 }), ['Wilf Saberton leaves, and the trade settles as they go.'], 'a settling trade is made as it goes');
 
 // The calendar offers only the waits the rules allow now (docs/decisions/principles.md, "Every option works as worded,

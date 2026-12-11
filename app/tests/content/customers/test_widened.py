@@ -1,4 +1,4 @@
-"""The widened pool (#633): thirteen thaw-only readings, Tom after Lady Day, Josiah on carter days, Agnes once she has walked
+"""The widened pool (#633): nine thaw-only readings, Tom after Lady Day, Josiah on carter days, Agnes once she has walked
 home, and foxglove an ankles remedy in harvest, never for Maud's dropsy."""
 from gotobeds_app.engine import after_day
 from gotobeds_app.minigames.diagnosis import winners
@@ -14,9 +14,9 @@ THAW_ONLY = [c for c in ENTRIES if c.seasons == ("thaw",)]
 REGULARS = ("hob", "ivy", "amos", "wilf")
 
 
-def test_thirteen_readings_come_in_thaw_only_and_no_regular_has_more_than_three() -> None:
+def test_nine_readings_come_in_thaw_only_and_no_regular_has_more_than_three() -> None:
     who = [BY_ID[c.visit].villager for c in THAW_ONLY]
-    assert len(who) == 13
+    assert len(who) == 9
     assert all(who.count(v) <= 3 for v in REGULARS)
 
 
