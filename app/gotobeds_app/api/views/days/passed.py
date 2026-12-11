@@ -114,17 +114,16 @@ def _sentence(text: str) -> str:
 
 def _sentences(passed: DaysPassed, opener: str, joined: list[tuple[str, str]],
                alone: list[tuple[EventLines, str]]) -> list[str]:
-    """At most two, the opener leading the first. With an `alone` event said: every other fragment but those it
-    outranks, then the event's own sentence. Else the fragments in one sentence, or with three the first in the
-    first and the rest listed in the second."""
+    """The opener on its own, then the facts. With an `alone` event said: every other fragment but those it outranks in
+    one sentence, then the event's own. Else the fragments in one sentence."""
     if alone:
         event, said = alone[0]
         others = [text for of, text in joined if of not in event.outranks]
         sentences = [*([passed.listed(others)] if others else []), said]
     else:
         facts = [text for _, text in joined]
-        sentences = [facts[0], passed.listed(facts[1:])] if len(facts) >= 3 else [passed.listed(facts)] if facts else []
-    return [passed.then.join([opener, sentences[0]]), *sentences[1:]] if sentences else [opener]
+        sentences = [passed.listed(facts)] if facts else []
+    return [opener, *sentences]
 
 
 def days_passed_line(state: engine.State, world: engine.World, days: list[engine.DayFacts], later: int) -> LineView | None:

@@ -28,10 +28,10 @@ def test_a_pass_that_misses_the_days_says_neither() -> None:
     assert frag(SKATERS) not in said(range(WINTER, WINTER + 17), met=MET)
 
 
-def test_with_feasts_the_count_takes_the_feast_and_the_rest_are_listed() -> None:
+def test_with_feasts_the_feast_and_the_vignettes_are_listed() -> None:
     text = said(range(WINTER, WINTER + 81), met=MET)
     feasts = frag(PASSED.feasts["two"], first="Christmas", last="Plough Monday")
-    assert text == later(count("nearly_months", 3), feasts, [frag(PIGS), frag(SKATERS)])
+    assert text == later(count("nearly_months", 3), [feasts, frag(PIGS), frag(SKATERS)])
 
 
 def test_a_vignette_said_drops_the_chalk() -> None:

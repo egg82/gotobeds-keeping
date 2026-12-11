@@ -15,9 +15,8 @@ event:       {"event": calendar event id, "met"?: villager id (said only once th
               over a pass longer than `LONG_PASS` days; default none), "lines": {case: line id, ...}, "source"}
 ```
 
-The line is at most two sentences, led by how many days later it is. When an event that stands `alone` is said, its
-sentence is the last, and the first holds every other fragment but those it `outranks`; else the fragments are listed in
-one sentence, or with three or more the first in the first and the rest listed in the second. A vignette is a fixed day's picture of the village (the winter after Martinmas,
+The line opens with how many days later it is, as a sentence of its own. Then, when an event that stands `alone` is
+said, every other fragment but those it `outranks` in one sentence and its own last; else the fragments, listed in one. A vignette is a fixed day's picture of the village (the winter after Martinmas,
 docs/decisions/days.md, "Every played day is worth playing"); when one is said, the chalk's fragment is not.
 
 The cases an event's `lines` must name follow from what the event is: the calendar water's `read_on` event the chalk
@@ -40,7 +39,7 @@ MONTH_DAYS = 30.4
 fall short of the whole, and "over" when they run past it by `OVER_DAYS` or more."""
 OVER_DAYS = 7
 COUNT_CASES = ("day", "days", "days_quiet", "month", "month_over", "months", "months_over", "nearly_months")
-"""How long ago the next played day is, as a lead-in to the line's facts ("Five days later, ..."): the next day or
+"""How long ago the next played day is, as the line's own first sentence ("Five days later."): the next day or
 several (`count`), the several with a `_quiet` form for days that carry no calendar event; one month or over one, several, over
 several or nearly several (`count`), past `MONTHS_PAST` days."""
 COUNTED_CASES = ("one", "two", "many")

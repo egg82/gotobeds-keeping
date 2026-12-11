@@ -41,9 +41,8 @@ def sentence(*parts: str) -> str:
 
 
 def later(opener: str, *sentences: str | list[str]) -> str:
-    """The line: `opener` leading the first sentence, each given as one fragment or a list the shop lists."""
-    bodies = [s if isinstance(s, str) else PASSED.listed(s) for s in sentences]
-    return " ".join(sentence(x) for x in ([PASSED.then.join([opener, bodies[0]]), *bodies[1:]] if bodies else [opener]))
+    """The line: `opener` as a sentence of its own, then each of `sentences` given as one fragment or a list the shop lists."""
+    return " ".join(sentence(x) for x in [opener, *(s if isinstance(s, str) else PASSED.listed(s) for s in sentences)])
 
 
 def count(case: str, n: int = 0) -> str:
@@ -136,10 +135,10 @@ def test_the_chalk_by_its_readings() -> None:
     assert said(range(5, 7)) == later(count("days", 2), frag(CHALK["moved"], weekday="Saturday"))
     assert said(range(12, 15), WORKED) == later(count("days", 3), frag(CHALK["still"], weekday="Saturday"))
     shrove = frag(PASSED.feasts["one"], feast="Shrove Tuesday")
-    assert said(range(12, 22), WORKED).endswith(", " + PASSED.listed([shrove, frag(CHALK["still_then_moved"], weekday="Saturday")]) + ".")
+    assert said(range(12, 22), WORKED).endswith(sentence(PASSED.listed([shrove, frag(CHALK["still_then_moved"], weekday="Saturday")])))
     both = replace(START, workings=((2, "keeping"), (3, "keeping"), (9, "keeping"), (10, "keeping")))
-    assert said(range(5, 15), both).endswith(", " + frag(CHALK["still_every"], weekday="Saturday") + ".")
-    assert said(range(5, 15), WORKED).endswith(", " + frag(CHALK["mixed"], weekday="Saturday") + ".")
+    assert said(range(5, 15), both).endswith(sentence(frag(CHALK["still_every"], weekday="Saturday")))
+    assert said(range(5, 15), WORKED).endswith(sentence(frag(CHALK["mixed"], weekday="Saturday")))
 
 
 NAMED = replace(WORKED, learned=(("list_lettice", 11),))
@@ -167,22 +166,22 @@ def test_a_feast_among_the_days() -> None:
     tuesday = said(range(CANDLEMAS_TUESDAY, CANDLEMAS_TUESDAY + 1))
     assert tuesday == later(count("day"), frag(PASSED.feasts["one"], feast="Candlemas"))
     assert said(range(LADY_DAY - 1, LADY_DAY + 1)) == later(count("days", 2), one)  # Tue and Wed
-    assert frag(PASSED.feasts["many"], first="Candlemas", last="Lady Day") in said(range(1, LADY_DAY + 1))
+    assert sentence(frag(PASSED.feasts["many"], first="Candlemas", last="Lady Day")) in said(range(1, LADY_DAY + 1))
     assert frag(PASSED.feasts["two"], first="Lady Day", last="Easter Sunday") in said(range(LADY_DAY, 64))
 
 
-def test_three_fragments_put_the_first_with_the_count() -> None:
+def test_the_facts_follow_the_count_in_one_sentence() -> None:
     seven = said(range(LADY_DAY - 5, LADY_DAY + 2), met=("josiah",))  # Friday to Thursday, Cobb unmet
-    assert seven == later(count("days", 7), frag(PASSED.feasts["one"], feast="Lady Day"),
-                          [frag(CARTER["two"], first="Friday", last="Tuesday"), frag(CHALK["moved"], weekday="Saturday")])
+    assert seven == later(count("days", 7), [frag(PASSED.feasts["one"], feast="Lady Day"),
+                          frag(CARTER["two"], first="Friday", last="Tuesday"), frag(CHALK["moved"], weekday="Saturday")])
 
 
-def test_never_more_than_two_sentences() -> None:
+def test_never_more_than_three_sentences() -> None:
     for start in range(2, 60, 4):
         for n in (1, 2, 3, 5, 7, 10, 14, 15, 20, 31, 60):
             for state in (START, WORKED):
                 text = said(range(start, start + n), state, met=MET)
-                assert text.count(". ") <= 1, (start, n, text)
+                assert text.count(". ") <= 2, (start, n, text)
 
 
 def test_once_an_ending_is_fixed_rings_due_among_the_days_hold_in_place_of_the_chalk() -> None:
