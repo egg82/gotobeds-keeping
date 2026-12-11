@@ -10,7 +10,13 @@ ECHOES = ("echo_abner_dropsy_kept", "echo_abner_dropsy_lapsed", "echo_jory_kept"
           "echo_abner_whole_promised", "echo_abner_let_go", "echo_kit_easy_end", "echo_kit_linctus", "echo_kit_saltcote",
           "echo_boy_tea", "echo_boy_myrtle", "echo_boy_awake", "echo_tom_cough", "echo_tom_cough_late",
           "echo_lettice_remembers", "echo_abner_changing_no_early", "echo_abner_water_no_early",
-          "echo_abner_more_angelica", "echo_abner_leave_ring", "echo_abner_tonic_again", "echo_abner_tea_again")
+          "echo_abner_more_angelica", "echo_abner_leave_ring", "echo_abner_tonic_again", "echo_abner_tea_again",
+          "echo_abner_dropsy_wrong", "echo_agnes_wart_tied", "echo_agnes_wart_left", "echo_amos_bell_lapsed",
+          "echo_friend_again", "echo_friend_unslept", "echo_ivy_ring_lapsed", "echo_jory_drunk",
+          "echo_josiah_shawl_lapsed", "echo_coat_on_rail", "echo_coat_on_rail_none", "echo_boy_still_walks",
+          "echo_gran_fair_kept", "echo_tom_forget_lapsed", "echo_alms_still_waiting", "echo_kit_cough_undecided",
+          "echo_kit_not_due", "echo_kit_plate", "echo_kit_asked_again", "echo_alms_ring_down", "echo_browband_lapsed",
+          "echo_wilf_forget_lapsed")
 
 
 def _slot(day: int, slot: str) -> tuple[str, ...]:
