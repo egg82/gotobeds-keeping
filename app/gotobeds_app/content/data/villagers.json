@@ -161,7 +161,7 @@
             {"line": "hob_news_thaw_9", "when": [{"season": "today", "is": ["thaw"]}, {"beat": "hob_bottle", "is": ["left"]}], "tag": "thread"},
             {"line": "hob_news_harvest_6", "when": [{"said": "hob_news_vestry_mark", "is": ["said"]}, {"calendar": "michaelmas", "within": [15, 45]}], "tag": "thread"},
             {"line": "hob_news_harvest_7", "when": [{"said": "hob_news_vestry_mark", "is": ["said"]}, {"calendar": "michaelmas", "within": [1, 30]}], "tag": "thread"},
-            {"line": "hob_news_harvest_12", "when": [{"season": "today", "is": ["harvest"]}, {"calendar": "lammas", "within": [43, 85]}, {"beat": "hob_moss", "is": ["declined", "left", "none", "unmet"]}], "tag": "thread"},
+            {"line": "hob_news_harvest_12", "when": [{"season": "today", "is": ["harvest"]}, {"calendar": "lammas", "within": [49, 85]}, {"beat": "hob_moss", "is": ["declined", "left", "none", "unmet"]}], "tag": "thread"},
             {"line": "hob_news_harvest_13", "when": [{"season": "today", "is": ["harvest"]}, {"calendar": "lammas", "within": [21, 85]}, {"beat": "hob_moss", "is": ["declined", "left", "none", "unmet"]}], "tag": "thread"},
             {"line": "hob_news_harvest_14", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "hob_moss", "is": ["moss_called"]}, {"beat": "hob_forget", "is": ["unmet"]}], "tag": "thread"},
             {"line": "hob_news_harvest_15", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "hob_moss", "is": ["declined", "left", "none", "moss_called"]}, {"beat": "hob_forget", "is": ["declined", "left", "none", "owed", "unmet"]}], "tag": "thread"},
