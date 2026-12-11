@@ -17,9 +17,9 @@ import bryonyAtCounter from './fixtures/bryony_at_counter.json';
 import sundewArrived from './fixtures/sundew_arrived.json';
 
 // Tuesday afternoon, the bottles gone to Josiah as he went and a sleep tea made from the valerian still held: the herb bed and
-// Josiah's cart, both takeable.
+// Josiah's two lots, all takeable.
 const tuesday = counterFrom(cartAfternoon as StateView);
-assert.deepEqual(tuesday.sourcing.map((s) => s.id), ['herb_bed', 'carter_order']);
+assert.deepEqual(tuesday.sourcing.map((s) => s.id), ['herb_bed', 'carter_order', 'cart_spirits']);
 const [bed, cart] = tuesday.sourcing.map(sourceRowOf);
 assert.deepEqual([bed!.when, bed!.cost, bed!.takeable], [null, { label: 'Takes', text: '2 h', say: 'Takes 2 hours' }, true]);
 assert.deepEqual([cart!.when, cart!.cost, cart!.takeable], ['With the carter today', { label: 'Takes', text: '1 h', say: 'Takes 1 hour' }, true]);
