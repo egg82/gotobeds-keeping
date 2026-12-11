@@ -63,7 +63,7 @@ export const ACTIONS = {
   set_aside: { label: fixed('Set one aside'), outcome: 'commits', region: 'wall', content: true },
   note_turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   note_decline: { label: named, outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
-  let_it_go: { label: fixed('Let it go'), outcome: 'commits', region: 'wall', content: true },
+  let_it_go: { label: fixed('Let it go'), outcome: 'declines', region: 'wall', content: true },
   renew: { label: fixed('Renew'), outcome: 'opens_working', region: 'wall', content: true },
 
   open_shelves: { label: fixed('Shelves'), outcome: 'opens_sheet', region: 'surface' },
@@ -91,7 +91,7 @@ export const ACTIONS = {
   wait_go: { label: fixed('Wait'), outcome: 'spends_time', region: 'sheet' },
   not_yet: { label: fixed('Not yet'), outcome: 'goes', region: 'sheet' },
   keep_it: { label: fixed('Keep it'), outcome: 'goes', region: 'sheet' },
-  let_it_go_sheet: { label: fixed('Let it go'), outcome: 'commits', region: 'sheet', same: 'let_it_go' },
+  let_it_go_sheet: { label: fixed('Yes, let it go'), outcome: 'commits', region: 'sheet' },
   tie_again: { label: fixed('Tie it again'), outcome: 'commits', region: 'sheet' },
   unthread_sheet: { label: fixed('Unthread it'), outcome: 'commits', region: 'sheet', same: 'unthread' },
   end_slot_go: { label: endLabel, outcome: 'spends_time', region: 'sheet', passes: true },

@@ -18,7 +18,7 @@ assert.equal(letItGoTitle(stay), "Let the mare's browband go?");
 assert.deepEqual(letItGoLines(stay), ["Wat's commission has already lapsed, so this costs nothing more.", "The mare's browband goes back to Wat, and you can't call it back later."]);
 
 assert.equal(labelOf('let_it_go'), 'Let it go');
-assert.equal(labelOf('let_it_go_sheet'), 'Let it go');
+assert.equal(labelOf('let_it_go_sheet'), 'Yes, let it go');
 assert.equal(labelOf('keep_it'), 'Keep it');
 
 const entry = (keeping as StateView).ledger[0]!;
