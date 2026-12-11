@@ -1,8 +1,8 @@
 // What ending the slot lets go, drawn from the API's preview: each beat still ahead by what letting it go does, each want
 // let go for the rest of the day in the shop's line, the hours left unspent, and what lapses as the day turns. The page
 // states what the preview says and works nothing out.
-import type { AheadView, EndSlotPreviewView } from '../../api';
-import { dayText } from '../facts';
+import type { AheadView, EndSlotPreviewView, StayView } from '../../api';
+import { dayText, nightText } from '../facts';
 import { figure, plural, type Part } from '../figure';
 
 function names(beat: AheadView): string {
@@ -18,9 +18,14 @@ function aheadLine(beat: AheadView): string {
   return beat.kind === 'trade' ? `${names(beat)} leaves without trading.` : `${names(beat)} leaves.`;
 }
 
+function stayLine(stay: StayView): string {
+  return `${stay.villager.name}'s commission lapses. ${stay.ring} stays with you until ${nightText(stay.until)}.`;
+}
+
 export function letGoLines(preview: EndSlotPreviewView): Part[] {
   const lines: Part[] = preview.ahead.map(aheadLine);
   if (lines.length === 0) lines.push('No one is at the counter.');
+  lines.push(...preview.stays.map(stayLine));
   lines.push(...preview.wants.map((line) => line.spans.map((s) => s.text).join('')));
   const hours = preview.hours_unspent;
   if (hours > 0) lines.push(figure(`${hours} h unspent`, `${plural(hours, 'hour')} ${hours === 1 ? 'goes' : 'go'} unspent`));
@@ -28,9 +33,10 @@ export function letGoLines(preview: EndSlotPreviewView): Part[] {
   return lines;
 }
 
-/** What lapses as the day turns: the villager and the day the commission was due, then each ring that gives way and its
- * last day. */
+/** What lapses as the day turns: the villager and the day the commission was due, each object whose stay ends and the
+ * night it could last be called, then each ring that gives way and its last day. */
 export function lapseLines(preview: EndSlotPreviewView): string[] {
   return [...preview.lapses.map((entry) => `${entry.villager.name} · due ${dayText(entry.due)}`),
+    ...preview.stays_gone.map((stay) => `${stay.ring} · can't be called back after ${nightText(stay.until)}`),
     ...preview.gives_way.flatMap((ring) => (ring.holds_through === null ? [] : [`${ring.name} · gives way after ${dayText(ring.holds_through)}`]))];
 }

@@ -8,7 +8,7 @@ engine's refusal."""
 from dataclasses import dataclass
 from typing import Literal
 
-from .back_room.call import staying
+from .back_room.call import staying, stays_until
 from .back_room.wall import giving_way
 from .counter import let_go, visits
 from .calendar import DayFacts
@@ -21,7 +21,7 @@ from .counter.wants import walk_past
 from .passing.empty import holding, passes
 from .skip import ChapterSkip, chapter_skip, stop_day
 from .slots import day_facts, enter
-from .state import State
+from .state import Open, State
 from .wait import Due, WaitPreview, preview_wait
 from .world import World
 
@@ -48,6 +48,18 @@ class Ahead:
 
 
 @dataclass(frozen=True)
+class Stay:
+    """A lapsed commission's object left callable (`call_work`'s `stays_until`). With `gone` False, a commission of
+    `lapses` whose object stays: `day` is the last night it can be called. With `gone` True, that object going as the
+    day begins: `day` is the last night it could be called, and no result is recorded."""
+
+    day: int
+    ref: str
+    """The visit id."""
+    gone: bool
+
+
+@dataclass(frozen=True)
 class EndSlotPreview:
     ahead: tuple[Ahead, ...]
     """Every beat still ahead in this slot, in the order they go; empty when the counter is empty."""
@@ -62,6 +74,9 @@ class EndSlotPreview:
     """What goes as each new day is entered on the way, in order: the commissions, the ones `ahead` opens included,
     that resolve to `"none"` (their `due` is before it), then the rings that give way (their last day is before it),
     each new day's in turn. Empty when play lands on the same day."""
+    stays: tuple[Stay, ...]
+    """What `lapses` leaves callable, and what stops being: each lapsing commission whose object stays on the night
+    listing, then each such object going, as each new day is entered on the way. Empty when play lands on the same day."""
     skipped: tuple[DayFacts, ...] = ()
     """The days passed without play, from the day after this one through the day before `arrives`, in order; empty when
     play lands today or tomorrow."""
@@ -112,23 +127,31 @@ def _landing(state: State) -> tuple[Slot, int]:
     return (ORDER[i + 1], state.day) if i + 1 < len(ORDER) else (ORDER[0], state.day + 1)
 
 
-def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], ChapterSkip | None]:
+def _stays(gone: State, world: World, today: int, day: int, lapsing: tuple[Open, ...]) -> tuple[Stay, ...]:
+    """The stays as `day` begins: each lapsing commission whose object stays callable, then each stay callable `today`
+    that is not on `day`."""
+    kept = {o.visit: stays_until(world, o) or o.due for o in staying(gone, world, day)}
+    on = tuple(Stay(kept[o.visit], o.visit, False) for o in lapsing if o.visit in kept)
+    return on + tuple(Stay(today, o.visit, True) for o in staying(gone, world, today) if o.visit not in kept)
+
+
+def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], tuple[Stay, ...], ChapterSkip | None]:
     """One slot ended: every beat still to come goes, the next slot is entered (after the night, the next day, or the
-    next played day when a skip follows) and what is past due lapses. Also what lapsed and the skip, if any."""
+    next played day when a skip follows) and what is past due lapses. Also what lapsed, the stays, and the skip, if any."""
     gone = let_go.let_go_slot(state, world)
     slot, day = _landing(state)
     if day == state.day:
-        return enter(gone, world, day, slot), (), None
+        return enter(gone, world, day, slot), (), (), None
     if frozen(gone):
         skip = chapter_skip(world, state.day, (), ())
-        return dawn(enter(gone, world, day if skip is None else skip.arrives, slot), world), (), skip
+        return dawn(enter(gone, world, day if skip is None else skip.arrives, slot), world), (), (), skip
     lapsing = visits.lapsing(gone, day)
     open_at_dawn = (*(o for o in gone.ledger if o not in lapsing), *staying(gone, world, day))
     skip = chapter_skip(world, state.day, open_at_dawn, gone.wall, stop_day(gone, world))
     arrives = day if skip is None else skip.arrives
     lapses = tuple(Due(o.due, "commission", o.visit) for o in lapsing)
     lapses += tuple(Due(last, "ring", h.ring) for last, h in giving_way(gone, world, arrives))
-    return dawn(enter(gone, world, arrives, slot), world), lapses, skip
+    return dawn(enter(gone, world, arrives, slot), world), lapses, _stays(gone, world, state.day, day, lapsing), skip
 
 
 def settle(state: State, world: World) -> State:
@@ -148,14 +171,14 @@ def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
     for beat, after in let_go.going(state, world):
         ahead.append(_ahead(gone, after, world, beat))
         gone = after
-    entered, lapses, skip = _cross(state, world)
+    entered, lapses, stays, skip = _cross(state, world)
     line = None if skip is None else skip.line
     while passes(entered, world):
-        entered, more, skip = _cross(entered, world)
-        lapses, line = lapses + more, line if skip is None or skip.line is None else skip.line
+        entered, more, kept, skip = _cross(entered, world)
+        lapses, stays, line = lapses + more, stays + kept, line if skip is None or skip.line is None else skip.line
     skipped = tuple(day_facts(state, world, d) for d in range(state.day + 1, entered.day))
     return EndSlotPreview(tuple(ahead), state.hours_left, entered.slot, day_facts(state, world, entered.day), lapses,
-                          skipped, line if skipped else None, passed(state, world, range(state.day + 1, entered.day)),
+                          stays, skipped, line if skipped else None, passed(state, world, range(state.day + 1, entered.day)),
                           wants, (entered.slot, entered.day) != _landing(state)), entered
 
 

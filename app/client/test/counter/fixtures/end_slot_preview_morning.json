@@ -44,7 +44,7 @@
    "takes": []
   },
   {
-   "beat": "amos_cough_chesty",
+   "beat": "amos_ache_sprain",
    "kind": "diagnosis",
    "effect": "leaves",
    "who": [
@@ -87,6 +87,8 @@
   "weather": "fog"
  },
  "lapses": [],
+ "stays": [],
+ "stays_gone": [],
  "gives_way": [],
  "skipped": [],
  "skip_line": null,

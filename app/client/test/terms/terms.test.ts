@@ -46,7 +46,7 @@ assert.equal(noteOf(taken.state.ledger.find((e) => e.visit === 'wat_kit_renewal'
   'Owes you 2 Horse chestnuts');
 
 const preview = { ahead: [{ beat: 'wat_kit_renewal', kind: 'diagnosis', effect: 'asks_nothing', who: visit.who, due: null, takes: [] }],
-  wants: [], hours_unspent: 0, next_slot: 'afternoon', lapses: [], gives_way: [], skipped: [], line: null } as never;
+  wants: [], hours_unspent: 0, next_slot: 'afternoon', lapses: [], stays: [], stays_gone: [], gives_way: [], skipped: [], line: null } as never;
 assert.deepEqual(letGoLines(preview), ['Wat Fenner leaves, and you have asked nothing for the work.']);
 
 // A price is one card wherever it is asked: with nobody at the counter, the wall note carries the card the counter top

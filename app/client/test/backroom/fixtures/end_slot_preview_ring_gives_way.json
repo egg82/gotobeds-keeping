@@ -17,6 +17,8 @@
   "weather": "rain"
  },
  "lapses": [],
+ "stays": [],
+ "stays_gone": [],
  "gives_way": [
   {
    "ring": "kit",

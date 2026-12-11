@@ -35,7 +35,7 @@ export function codeTag(doc: Document, face: CodeFace | null, line: string | nul
   const tag = el(doc, 'div', 'tag');
   tag.setAttribute('role', 'group');
   tag.setAttribute('aria-label', DEVICE.codeHeading);
-  const cord = sprite(doc, 'props', 'cord_knots', 'cord grade', '2');
+  const cord = sprite(doc, 'props', 'cord_knots', 'cord fogged', '2');
   cord.setAttribute('aria-hidden', 'true');
   tag.append(cord, el(doc, 'h3', '', DEVICE.codeHeading));
   if (face !== null) {
