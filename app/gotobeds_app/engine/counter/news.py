@@ -1,8 +1,9 @@
 """What a visit says at the counter: its opening lines, then a diagnosis visit's request lines and one news line.
 
-The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) come before the visit's list. A candidate with a `when` is said at most once a save: it is
+The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) come before the visit's list. Every candidate is said at most once a save, the last (no `when`) included: it is
 taken while its `when` holds and no visit has said it, and the visit then keeps it (written to `State.said` when the
-visit comes to the counter, `with_news_said`, as `said.py` records). The last candidate has no `when` and repeats freely.
+visit comes to the counter, `with_news_said`, as `said.py` records). A visit with no unsaid candidate says no news.
+A return's `again` and `again_signs` lines are picked the same way, first unsaid wins, and written when it arrives.
 No chance is involved."""
 
 from ..content import News, Visit
@@ -24,12 +25,12 @@ def candidates(world: World, visit: Visit) -> tuple[News, ...]:
 
 
 def news_line(state: State, world: World, visit: Visit) -> str | None:
-    """The visit's news now, or None for a visit with no news."""
+    """The visit's news now, or None for a visit with no news or none left unsaid."""
     options = candidates(world, visit)
     kept = said_at(state, visit.id)
     if kept is not None and any(n.line == kept for n in options):
         return kept
-    return next((n.line for n in options if n.when is None or (not was_said(state, n.line) and holds(state, world, n.when))), None)
+    return next((n.line for n in options if not was_said(state, n.line) and (n.when is None or holds(state, world, n.when))), None)
 
 
 def opening_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
@@ -40,23 +41,46 @@ def opening_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
 
 
 def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
-    """The lines a diagnosis visit says after its opening. A customer whose case family has come before says its `again`
-    line and then its `again_signs` line in place of the first two request lines, so the ask and the signs are never said
+    """The lines a diagnosis visit says after its opening. A customer whose case family has come before says an `again`
+    line and then an `again_signs` line in place of the first two request lines, so the ask and the signs are never said
     twice and the grid can still be read."""
     line = news_line(state, world, visit)
-    back = visit.again is not None and has_come(state, world, visit.id)
-    signs = (visit.again_signs,) if visit.again_signs is not None else ()
-    request = (visit.again, *signs, *visit.request[2:]) if back and visit.again is not None else visit.request
+    back = bool(visit.again) and has_come(state, world, visit.id)
+    signs = (_return_line(state, visit, AGAIN_SIGNS, visit.again_signs),) if visit.again_signs else ()
+    request = (_return_line(state, visit, AGAIN, visit.again), *signs, *visit.request[2:]) if back else visit.request
     return request if line is None else (*request, line)
 
 
+AGAIN, AGAIN_SIGNS = "again", "again_signs"
+
+
+def _return_key(field: str, visit: Visit) -> str:
+    """Where `State.said` keeps the return line of that field a visit said."""
+    return f"{field}:{visit.id}"
+
+
+def _return_line(state: State, visit: Visit, field: str, options: tuple[str, ...]) -> str:
+    """The visit's return line of `field`: the one it already said, else the first of `options` not yet said in the save,
+    else the first, since a return still has to say its ask."""
+    kept = said_at(state, _return_key(field, visit))
+    if kept in options:
+        return kept
+    return next((x for x in options if not was_said(state, x)), options[0])
+
+
 def with_news_said(state: State, world: World) -> State:
-    """`state` with the news of the visit now at the counter written down, when it is a candidate with a `when`, and the
-    visit's case family written down when it has an `again` line (`family_key` and the visit's id, the first to arrive
-    keeping it) (`customers.has_come`)."""
+    """`state` with the news of the visit now at the counter written down; the visit's case family written down when it
+    has an `again` line (`family_key` and the visit's id, the first to arrive keeping it; `customers.has_come`); and, for
+    a return, the `again` and `again_signs` lines it says."""
     visit = world.content.visit_by_id.get(counter(state, world) or "")
     state = _news_said(state, world)
-    return state if visit is None or visit.again is None else note_said(state, family_key(world.content, visit.id), visit.id)
+    if visit is None or not visit.again:
+        return state
+    if has_come(state, world, visit.id):
+        state = note_said(state, _return_key(AGAIN, visit), _return_line(state, visit, AGAIN, visit.again))
+        if visit.again_signs:
+            state = note_said(state, _return_key(AGAIN_SIGNS, visit), _return_line(state, visit, AGAIN_SIGNS, visit.again_signs))
+    return note_said(state, family_key(world.content, visit.id), visit.id)
 
 
 def _news_said(state: State, world: World) -> State:
@@ -67,7 +91,7 @@ def _news_said(state: State, world: World) -> State:
         return _opening_said(state, world, visit)
     line = news_line(state, world, visit)
     chosen = next((n for n in candidates(world, visit) if n.line == line), None)
-    return state if chosen is None or chosen.when is None else note_said(state, visit.id, chosen.line)
+    return state if chosen is None else note_said(state, visit.id, chosen.line)
 
 
 def _opening_said(state: State, world: World, visit: Visit) -> State:

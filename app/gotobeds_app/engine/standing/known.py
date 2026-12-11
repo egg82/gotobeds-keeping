@@ -1,4 +1,4 @@
-"""What the shopkeeper knows (docs/systems.md, "Grimoire"): the grimoire entries a save has written, and which
+"""What the shopkeeper knows (docs/systems/engine.md, "Grimoire"): the grimoire entries a save has written, and which
 ingredients' tags it knows.
 
 An entry with no `learned` is on its page from the start. Any other is written, onto `State.learned` with the day, after

@@ -54,6 +54,50 @@ SETS = (
     CaptureSet("stay", "process", 2, False, fixed_route=True, folder="counter/fixtures/stay"),
 )
 
+# The shards the CI `capture` job splits the sets into (`check_capture.py --shard k/n`, n being the length of this): a shard
+# per leg, so each stays well inside the job's timeout. Every set is named in exactly one; partition_problems says
+# otherwise, and tests/tools/test_capture_shards.py holds it. Balanced by a local run of each set alone (seconds, with
+# three captures side by side): counter 30; front 5, bottle 4, forgetting 4, unthreading 5, assessor 3 (21); terms 4,
+# give_way 5, endcard 8, stay 6 (23).
+SHARDS: tuple[tuple[str, ...], ...] = (
+    ("counter",),
+    ("front", "bottle", "forgetting", "unthreading", "assessor"),
+    ("terms", "give_way", "endcard", "stay"),
+)
+
+
+def partition_problems(sets: tuple[CaptureSet, ...], shards: tuple[tuple[str, ...], ...]) -> list[str]:
+    """What keeps `shards` from being a partition of `sets`: a set in none, a set in two, a name that is no set."""
+    names = [c.name for c in sets]
+    placed = [name for shard in shards for name in shard]
+    problems = [f"{name}: in no shard" for name in names if name not in placed]
+    problems += [f"{name}: in {placed.count(name)} shards" for name in dict.fromkeys(placed) if placed.count(name) > 1]
+    problems += [f"{name}: named in a shard but no capture set" for name in dict.fromkeys(placed) if name not in names]
+    problems += [f"{name}: two capture sets of that name" for name in dict.fromkeys(names) if names.count(name) > 1]
+    return problems
+
+
+def shard_sets(sets: tuple[CaptureSet, ...], shards: tuple[tuple[str, ...], ...], k: int, n: int) -> tuple[CaptureSet, ...]:
+    """The sets of shard `k` of `n` (1-based), once `shards` is a partition of `sets` and has n members."""
+    problems = partition_problems(sets, shards)
+    if problems:
+        raise ValueError("the shards are not a partition of the capture sets: " + "; ".join(problems))
+    if n != len(shards) or not 1 <= k <= n:
+        raise ValueError(f"--shard {k}/{n}: SHARDS in tools/capture_sets.py has {len(shards)} shards")
+    return tuple(c for c in sets if c.name in shards[k - 1])
+
+
+def uncaptured(captured: set[str]) -> list[str]:
+    """The JSON files committed anywhere under the test directory that no set's capture writes and BY_HAND does not list."""
+    committed = {str(p.relative_to(TEST)) for p in TEST.rglob("*.json")}
+    return sorted(committed - captured - BY_HAND.keys())
+
+
+def orphan_message(orphans: list[str]) -> str:
+    return (f"{len(orphans)} committed fixtures that no capture writes (they go stale unseen): {orphans}; capture them in a set's "
+            "capture.py, list them in BY_HAND in tools/capture_sets.py with a reason, or remove them")
+
+
 # Committed JSON that no set's capture writes, each with why it needs none.
 BY_HAND: dict[str, str] = {
     "bottle/fixtures/readings.json": "generated from the rules; tests/minigames/bottle/test_client_readings.py holds it to them",

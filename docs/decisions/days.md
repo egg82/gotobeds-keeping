@@ -277,10 +277,12 @@ that morning (design rulings on #397, `app/gotobeds_app/engine/counter/wants.py`
 
 Most vignettes are ordinary village life. One in every `off_one_in` closings (content data, `app/gotobeds_app/content/data/front/idle.json`) is an
 off customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is
-a shuffle bag drawn through Chance as a done front-room slot ends, so every run of that many closings holds exactly one
-off vignette, and the seed decides which one it is. A second bag per season picks the vignette, so a winter day never
-says a harvest line, and no vignette repeats before its season's pool has come round. A night closes on nothing, and
-once an ending is fixed nothing is drawn.
+a shuffle bag drawn through Chance as a done front-room slot ends, so every run of that many closings holds one off
+draw, and the seed decides which. A second bag per season picks the vignette, so a winter day never says a harvest line,
+and no vignette repeats before its season's pool has come round. An off vignette plays once a save (#822): it is written
+to `State.said` as it closes a slot, and an off draw that lands on one already said closes on an ordinary vignette
+instead, so an uncanny one-off is never told twice and, once every off vignette is said, every closing is ordinary. A
+night closes on nothing, and once an ending is fixed nothing is drawn.
 
 The vignettes are read again and again across a year, so each season's bag is sized for the closings a run passes.
 The simulator prints, for every run, per season, the slots closed on a vignette, the repeats and the pool

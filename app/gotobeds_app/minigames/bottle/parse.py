@@ -10,11 +10,13 @@ level, with the ring cases' field checks (`..ring.fields`).
  "subjects": [{"id": str, "name": str, "living": bool, "fen": bool,
                "kind": "harm" | "villager" | "animal" | "thing"}, ...],   # kind optional, "thing" when absent
  "goal":     {"comes": [subject id, ...], "gentle": bool},   # at least one subject, each once
- "layers":   int,                                   # 1 to the number of items
+ "layers":   int,                                   # the bottle's ceiling: 1 (more than `laid`) to the number of items
  "outcome":  str,
+ "laid":     [item id, ...],                        # optional: layers already in the bottle, bottom first
  "guide":    {...}}                                 # optional: the guided First (`guide.py`)
 ```
-Ids are non-empty strings, unique within their list; a case offers from 1 to `MAX_ITEMS` items. Whether an
+`laid` names items of the case, each once; the player cannot take them out and they count toward `layers`, which must
+leave room for at least one more. Ids are non-empty strings, unique within their list; a case offers from 1 to `MAX_ITEMS` items. Whether an
 `ingredient` names a real one is the content checks' question, not the format's."""
 from typing import Any
 
@@ -80,7 +82,7 @@ def _subjects(data: Any) -> tuple[Subject, ...]:
 
 def case_from_data(data: Any) -> Case:
     """The `Case` that `data` describes, or `CaseFormatError`."""
-    top = obj(data, "", TOP, ("guide",))
+    top = obj(data, "", TOP, ("guide", "laid"))
     subjects = _subjects(top["subjects"])
     sids = [s.id for s in subjects]
     given = rows(top["items"], "items")
@@ -92,6 +94,7 @@ def case_from_data(data: Any) -> Case:
     unique([i.id for i in items], "items")
     g = obj(top["goal"], "goal", ("comes", "gentle"))
     goal = Goal(_ids(g["comes"], "goal.comes", sids), _flag(g["gentle"], "goal.gentle"))
-    layers = count(top["layers"], "layers", 1, len(items))
+    laid = _ids(top["laid"], "laid", [i.id for i in items]) if "laid" in top else ()
+    layers = count(top["layers"], "layers", len(laid) + 1, len(items))
     guide = guide_from_data(top["guide"], [i.id for i in items], sids) if "guide" in top else None
-    return Case(text(top["id"], "id"), items, subjects, goal, layers, text(top["outcome"], "outcome"), guide)
+    return Case(text(top["id"], "id"), items, subjects, goal, layers, text(top["outcome"], "outcome"), guide, laid)

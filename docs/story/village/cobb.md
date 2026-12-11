@@ -33,13 +33,13 @@ Part of the village bible; the index is `docs/story.md`.
 
 Day 176, the afternoon. It combines what came before. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
-- **Why:** a bottle for Mrs Cobb's doorstep in the low town, against the damp coming in. He pays in full, in kind, and writes it in the ledger himself.
+- **Why:** a bottle for Mrs Cobb's doorstep in the low town, against the damp coming in, and the fever air that comes with it. He pays in full, in kind, and writes it in the ledger himself.
 - **The lines:**
   - `cobb_bottle_not_county`: "Before anything else, this is a private matter, not the county's. I should like that understood."
-  - `cobb_bottle_wife`: "Mrs Cobb would like a bottle for her doorstep in the low town, against the damp coming in. I carried her water down myself, in that little bottle. I would not trust it to the carter."
+  - `cobb_bottle_wife`: "Mrs Cobb would like a bottle for her doorstep in the low town, against the damp coming in, and the fever air that comes in with it. I carried her water down myself, in that little bottle. I would not trust it to the carter."
   - `cobb_bottle_pins`: "She has sent a thread from her shawl, and a pin from her sewing box. The law has nothing to say about pins. I looked."
-  - `cobb_charm_made`: "Thank you. Mrs Cobb will put it under her step tonight. If the damp stays out, the law does not oblige me to know why."
-- **What goes in:** her water; the thread from her shawl, which narrows the call to her door and her linnet; the pin from her sewing box, bent, which turns the linnet back; honey. Salt is a decoy.
+  - `cobb_charm_made`: "Thank you. Mrs Cobb will put it under her step tonight. If the damp and the fever stay out, the law does not oblige me to know why."
+- **What goes in:** her water; the thread from her shawl, which narrows the call to the damp and the fever air at her door, and her linnet; the pin from her sewing box, bent, which turns the linnet back; honey. Salt is a decoy.
 - This plants Mrs Cobb months before the back door. A player who made this bottle knows whose door it was when he comes round by the yard.
 
 ### Ties

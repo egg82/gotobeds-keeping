@@ -1,4 +1,4 @@
-"""The content format (docs/systems.md, "Content loader and checks"): villagers, ingredients, counter remedies, recipes,
+"""The content format (docs/systems/content.md, "Content loader and checks"): villagers, ingredients, counter remedies, recipes,
 lines, visits, scenes and the played days as data, parsed by pure functions into frozen values. Callers import from `gotobeds_app.engine`.
 
 `content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "remedies": [...], "recipes": [...],
@@ -66,11 +66,12 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
             (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: and "heavy"?: as a scene's, ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "news"?: [{"line": line id, "when"?: when}, ...] (at least 1; said after the request: the first whose
-                      "when" holds, so the last carries none; `counter/news.py`),
-                      "again"?: line id (an ordinary customer's return line: said in place of the first two request lines
-                      when the villager's case family has come before; `counter/customers.py`, `returning`),
-                      "again_signs"?: line id (said after "again" on a return, pointing at the same features as the
-                      second request line; `counter/news.py`),
+                      "when" holds and that the save has not said, each once a save; `counter/news.py`),
+                      "again"?: [line id, ...] (at least 1; an ordinary customer's return lines: one is said in place of
+                      the first two request lines when the villager's case family has come before, the first not yet
+                      said in the save; `counter/news.py`),
+                      "again_signs"?: [line id, ...] (at least 1; said after "again" on a return, picked the same way,
+                      each pointing at the same features as the second request line; `counter/news.py`),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
                                                          "line": line id, "hands_over"?: counter remedy id,
                                                          "promised"?: [line id, ...] (at least 1), "works"?: ring id,

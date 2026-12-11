@@ -21,8 +21,8 @@ const night = nightJson as StateView;
 const called = calledJson as CommandResult;
 
 function hand(table: BottleView, plan: Plan, guided: boolean): Hand {
-  return { plan, reading: readingOf(table, plan), layers: table.layers, guided, locked: false, miss: null,
-    step: guided ? currentStep(table.guide, plan) : null };
+  return { plan, reading: readingOf(table, plan), layers: table.layers, laid: table.laid.length, guided, locked: false, miss: null,
+    step: guided ? currentStep(table.guide, plan, table.laid.length) : null };
 }
 
 // The slip says the night and the years, from the API's preview, and the seal step names the price again. Its words are the
@@ -89,6 +89,8 @@ assert.equal(statusOf(lettice, r, true), 'Not what the calling asks for yet.');
   assert.equal(comesOf(crock, caught), 'It catches band, angry.');
   assert.equal(comesOf(crock, readingOf(crock, ['honey'])), 'It catches nothing. The crock is only a crock.');
   assert.equal(goalOf(crock), 'Catch band and nothing else, gentle.');
+  const cobb = { ...crock, comes: ['damp', 'fever'], subjects: [{ id: 'damp', name: "the damp at Mrs Cobb's door" }, { id: 'fever', name: 'the fever air' }] } as typeof crock;
+  assert.equal(goalOf(cobb), "Catch the damp at Mrs Cobb's door and the fever air and nothing else, gentle.");
   assert.equal(statusOf(crock, readingOf(crock, ['water', 'honey']), true), 'Seal it now and it is made up the way folk make it.');
   assert.equal(statusOf(crock, caught, true), 'That is not how folk make it yet.');
 }

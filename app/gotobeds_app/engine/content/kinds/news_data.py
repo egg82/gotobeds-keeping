@@ -7,14 +7,14 @@ from .when_data import when_from_data
 from ..model import NEWS_TAGS, News
 
 
-def news_candidates(data: Any, where: str) -> tuple[News, ...]:
-    """A visit's news candidates or an ending's end card, in order; the last has no `when`, so one always holds."""
+def news_candidates(data: Any, where: str, last_holds: bool = True) -> tuple[News, ...]:
+    """A visit's news or an end card, in order; an end card's last (`last_holds`) has no `when`, so one always holds."""
     out: list[News] = []
     for i, value in enumerate(listed(data, where, 1)):
         w = f"{where}[{i}]"
         n = obj(value, w, ("line",), ("when",))
         out.append(News(text(n["line"], at(w, "line")), when_from_data(n["when"], at(w, "when")) if "when" in n else None))
-    if out[-1].when is not None:
+    if last_holds and out[-1].when is not None:
         raise Fault(at(f"{where}[{len(out) - 1}]", "when"), "bad_value")
     return tuple(out)
 

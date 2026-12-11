@@ -38,14 +38,18 @@ played morning brings ordinary customers after its story beats, each with a smal
   a family one of whose visits has come to the counter on this save (written into `State.said` as it arrives, `has_come`) says its `again` line
   and then its `again_signs` line in place of its ask and signs, then the rows the larger size adds, so a family drawn only on a day the player skipped
   still gets its plain ask. The ask and signs of a case are never said twice in a save
-  (`app/gotobeds_app/sim/showings.py`). Each `again` line carries the ask's own span with the same `points_at`: the
+  (`app/gotobeds_app/sim/showings.py`). `again` and `again_signs` are each a list of lines, and a return says the
+  first of each not yet said in the save, written to `State.said` as it arrives (`app/gotobeds_app/engine/counter/news.py`),
+  so a family's third size opens on words its second did not use; the shipped line stays first, and a family whose
+  lines are all said opens on its first again. Each `again` line carries the ask's own span with the same `points_at`: the
   customer's guess is a clue, so a return keeps it and the `asked` reply stays true (`again_span`, and `again_missing`
   for a size with no return line, `app/gotobeds_app/content/customers/checks.py`). The `again` line says nothing a grid row
   turns on: no fever, sweat, phlegm, wet, rain, damp, water or fog, and no weekday name. **The `again_signs` line says the
   signs again in new words** (design ruling on #745, reading #712's rule as the `again` line's alone): a clue is always in
   the text (`docs/decisions/teaching.md`, "Minigames teach by trying, not by text"), and a return that said only its
-  `again` line left two or three conditions standing on every return. One line serves every size of a family, so it
-  names nothing seasonal and no weekday, and it points at the same features as the family's signs line, never a row the
+  `again` line left two or three conditions standing on every return. One list serves every size of a family, so no
+  line in it names anything seasonal or a weekday, implies the trouble came before when the family's truth says it did
+  not, or hints a row a larger size adds, and each points at the same features as the family's signs line, never a row the
   larger sizes add (`again_signs_missing`, `again_signs_span`). Every diagnosis visit's grid, first and on a return, must
   leave exactly one condition standing from the features its said lines point at and its ringed features, or two for a
   dilemma ("A dilemma leaves two standing, and the page says so") (`grid_open`,
@@ -171,14 +175,18 @@ played morning brings ordinary customers after its story beats, each with a smal
   after its `request`: the first whose `when` holds is said, so the last has none and the loader refuses a list whose
   last entry has one. It reads the same conditions as any content `when` (`hold`, `beat`, `trust` and the rest), is
   one deterministic choice with no chance in it, and every ordinary customer's shipped news line is the last entry.
-  A candidate with a `when` is said at most once a save: the first one that holds and has not been said wins, and the
-  last, with no `when`, repeats freely. A visit keeps the line it said while it is at the counter. A villager may also
+  Every candidate is said at most once a save (#822, replacing #634's "the last repeats freely"): the first one that holds
+  and has not been said wins, the last, with no `when`, included, so a shipped fallback plays on the first visit that
+  reaches it and new lines carry the rest. A visit with no unsaid candidate brings no news: silence beats a verbatim
+  repeat. The simulator prints per run and season the news lines said, the customers who said none and the repeats, which
+  must be 0 (`sim.news`, `app/gotobeds_app/sim/story/said/news.py`), a readout and never a failure: silences near zero is the
+  aim, and a season that shows them is where the regulars' news lines are written next. A visit keeps the line it said while it is at the counter. A villager may also
   carry a `news` list of candidates, each with a `when`: they are checked before the visit's own list of any of their
   diagnosis visits that has one, with the same said-once rule, so a line meant for every visit of a regular is declared
   once on them (a per-season line for every regular needs exactly this). A customer pool visit of such a villager (a diagnosis visit the pool draws) must carry a `news` list of its own (its fallback), or their lines
   never reach it: content checks refuse one that has none (`unreachable_news`), so a pool entry added later cannot strand a line. Story visits are placed beats, not draws, so they cannot strand an ordered line and are not checked.
 - **`State.said` records once-limited lines that were shown.** `(where, line, day)` is written when a once-limited line is
-  rendered (a news candidate with a `when`, at the visit's coming to the counter; a customer let go unseen writes
+  rendered (a news candidate and a return's `again` and `again_signs` lines, at the visit's coming to the counter, and an odd vignette as it closes a slot; a customer let go unseen writes
   nothing), by `engine/counter/said.py` (`note_said`, `was_said`, `said_on` for what a day showed) so any closer with once-limited lines of its own uses the one
   record. A `when` on `said` (`{"said": "<line id>"}`, or `is: ["unsaid"]`) holds once that line was written; a content
   check refuses one naming a line that does not exist or that nothing can write. The record is stored state, so

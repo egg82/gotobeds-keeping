@@ -8,6 +8,7 @@ Part of the village bible; the index is `docs/story.md`.
 
 - About fifty-six. Lives in Coldhythe's upper town with his widowed sister, who was at school with Mother Sedge (shipped) and nurses his coughs. His wife died six winters ago; he wore her shawl on the cart every winter since, until the wind took it (shipped). **[show]**
 - Owns the cart and an old gelding (shipped "He's heard worse from me"). Owes the bridge toll every trip. **[under]**
+- His father had the round forty years ago, and Josiah rode beside him every trip; old Agnes Teale, losing the years, asks whether he is the carter's boy (`josiah_news_green_01`). **[show]**
 - The shop's bank: he sells its bottled stock at Coldhythe market on commission and settles the chandler (`docs/story/village/living-with-the-marsh.md`, "Money, land and relief"). His two sacks of salt a cart are a village trade. **[under]**
 - He knew the shopkeeper first: they came down nine summers ago as the Coldhythe chandler's clerk, to settle the shop's muddled account for salt and bottles, and stayed (proposed; `docs/story/village/shopkeeper.md`, "The nine years before"). **[show]**
 - A typical week: Tuesday and Friday he leaves Coldhythe before light, reaches Mardle in the morning with salt, spirits, bottles and letters, eats at the Bells, and goes back up with whatever Mardle sends. Other days he carts for Coldhythe's farms. Winter means ruts and floods on the road; summer means dust. **[under]**
@@ -42,15 +43,16 @@ Part of the village bible; the index is `docs/story.md`.
 
 ### Bottle for the step
 
-Day 89, the May fair, a Friday cart. It teaches the trap: a chestnut that catches the horse. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
+Day 89, the May fair, a Friday cart. It teaches the repair: his sister has started the bottle and put a horse chestnut in, which catches the horse, and the chestnut cannot come out. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
 - **Why:** a bottle under the Coldhythe stable step, so the road's ill luck stays off the gelding until Martinmas, when he decides about the round. The ask is against the road's luck, never to keep the horse.
 - **The lines:**
   - `josiah_bottle_road`: "That road's shaken me about like a sack of turnips all spring, friend, and the old horse feels every rut of it."
   - `josiah_bottle_step`: "I'd like a bottle under the stable step at Coldhythe, against the road's ill luck. If he holds up till Martinmas, I'll do the round another year."
-  - `josiah_bottle_chestnut`: "My sister says to put a horse chestnut in, for the horse. You'll know better than she does, I expect."
+  - `josiah_bottle_chestnut`: "My sister made a start on it. That's my water in there, and she's put a horse chestnut in on top, for the horse. You'll know better than she does, I expect."
+  - `josiah_bottle_leave`: "She'll ask if the chestnut's still in it, friend, so it stays in. Put what you like over the top of it."
   - `josiah_charm_made`: "Under the stable step, then. If he's still pulling at Martinmas, I won't know whether to thank you or the oats."
-- **What goes in:** his own water, which draws the road's ill luck and the gelding with it; bent pins to turn the horse back; honey. Decoys: salt, and the horse chestnut, which narrows the call to the gelding and so catches him.
+- **What goes in:** his sister's start is already in the crock and locked: his own water, which draws the road's ill luck and the gelding with it, and the horse chestnut, which narrows the call to the gelding and so catches him. The player adds salt over the chestnut, which stops it, then bent pins to turn the horse back and honey.
 - **Later payoff** (proposed, not in #618): at Martinmas he keeps the round another year. "The man with the covered waggon can wait. My old horse has a winter in him yet. Don't ask me if it was your bottle."
 
 ### Ties

@@ -63,8 +63,13 @@ def guide_from_data(data: Any, items: list[str], subjects: list[str]) -> Guide:
                  text(r["done"], "guide.done"))
 
 
+def added(case: Case, plan: Plan) -> Plan:
+    """The layers of `plan` the player added: a guide's steps are for these, not the laid ones."""
+    return Plan(plan.layers[len(case.laid):])
+
+
 def current_step(guide: Guide, plan: Plan) -> Step:
-    """The step `plan` is on: the first layer it does not have at that height, else the seal."""
+    """The step `plan` (its added layers, `added`) is on: the first layer it does not have at that height, else the seal."""
     return next(s for i, s in enumerate(guide.steps)
                 if not isinstance(s.act, Add) or i >= len(plan.layers) or plan.layers[i] != s.act.item)
 
