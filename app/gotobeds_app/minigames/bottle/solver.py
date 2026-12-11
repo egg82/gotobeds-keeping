@@ -1,6 +1,7 @@
 """The witch bottle solver, and the check every authored case runs through in CI (`check_case`).
 
-A *bottle* is one stack of distinct items, bottom first, as tall as the case's `layers`. A bottle *wins* when sealing it
+A *bottle* is one stack of distinct items, bottom first, as tall as the case's `layers`, beginning with the case's `laid`
+layers (so a winner includes them). `fewest_layers` and the "no layer to spare" check count the layers added on top. A bottle *wins* when sealing it
 calls (the reading is answered). A shorter stack never wins once the case passes, since `layers` is the fewest a
 calling needs.
 
@@ -15,7 +16,7 @@ reading the bottle solves and stacking blindly does not, and a wasted layer show
    Failure: `layers_to_spare`.
 4. A guided First, when the case has one, is sound (`guide.check_guide`; its failure code follows).
 """
-from dataclasses import dataclass, replace
+from dataclasses import dataclass
 from itertools import permutations
 
 from ..ring.solver import MAX_WIN_SHARE
@@ -44,8 +45,10 @@ class Check:
         return not self.failures
 
 
-def _stacks(case: Case, height: int) -> tuple[tuple[str, ...], ...]:
-    return tuple(permutations([i.id for i in case.items], height))
+def _stacks(case: Case, added: int) -> tuple[tuple[str, ...], ...]:
+    """Every stack of `added` more layers on the laid ones."""
+    rest = [i.id for i in case.items if i.id not in case.laid]
+    return tuple((*case.laid, *p) for p in permutations(rest, added))
 
 
 def _wins(case: Case, stack: tuple[str, ...]) -> bool:
@@ -54,7 +57,7 @@ def _wins(case: Case, stack: tuple[str, ...]) -> bool:
 
 def bottles(case: Case) -> tuple[tuple[str, ...], ...]:
     """Every bottle of `case`, in the order the case lists its items."""
-    return _stacks(case, case.layers)
+    return _stacks(case, case.layers - len(case.laid))
 
 
 def winners(case: Case) -> tuple[tuple[str, ...], ...]:
@@ -63,9 +66,9 @@ def winners(case: Case) -> tuple[tuple[str, ...], ...]:
 
 
 def fewest_layers(case: Case) -> int | None:
-    """The fewest layers any stack that calls uses, at any height; None when none calls."""
-    unbounded = replace(case, layers=len(case.items))
-    return next((h for h in range(1, len(case.items) + 1) if any(_wins(unbounded, s) for s in _stacks(case, h))), None)
+    """The fewest layers added on top of the laid ones that any stack which calls uses, at any height; None when none calls."""
+    rest = len(case.items) - len(case.laid)
+    return next((h for h in range(1, rest + 1) if any(_wins(case, s) for s in _stacks(case, h))), None)
 
 
 def check_case(case: Case) -> Check:
@@ -77,7 +80,7 @@ def check_case(case: Case) -> Check:
     failures = tuple(code for code, bad in (
         (NO_WINNER, not won),
         (SHORTCUT_GUESS, share > MAX_WIN_SHARE),
-        (LAYERS_TO_SPARE, fewest is not None and case.layers > fewest),
+        (LAYERS_TO_SPARE, fewest is not None and case.layers - len(case.laid) > fewest),
     ) if bad)
     guided = check_guide(case, case.guide) if case.guide is not None else ()
     return Check(every, won, share, failures + guided)
@@ -89,7 +92,7 @@ def _lights(case: Case, item: str) -> tuple[Piece, ...]:
 
 def walk(case: Case, everyday: bool = False) -> Guide | None:
     """The guided First `case` plays when it authors none: its winning bottle that lists first on the board (every winner
-    is `layers` tall, so the fewest-layers rule never decides), a step per layer and then the seal, each layer's `why` what that
+    is `layers` tall, so the fewest-layers rule never decides), a step per layer the player adds (not the laid ones) and then the seal, each layer's `why` what that
     layer makes once the bottle is done (`finished`; `everyday` reads it as what the crock catches). None when no bottle wins. It has no closing line."""
     order = {i.id: n for n, i in enumerate(case.items)}
     won = winners(case)
@@ -97,5 +100,5 @@ def walk(case: Case, everyday: bool = False) -> Guide | None:
         return None
     best = min(won, key=lambda w: (len(w), tuple(order[x] for x in w)))
     made = finished(case, best, everyday)
-    steps = tuple(Step(Add(x), _lights(case, x), PUT_IN, DONE + made[x]) for x in best)
+    steps = tuple(Step(Add(x), _lights(case, x), PUT_IN, DONE + made[x]) for x in best[len(case.laid):])
     return Guide((*steps, Step(Seal(), tuple(Piece("subject", s) for s in case.goal.comes), SEAL, LAST_WHY)), "")

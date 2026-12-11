@@ -663,6 +663,8 @@ export interface components {
             gentle: boolean;
             /** Layers */
             layers: number;
+            /** Laid */
+            laid: string[];
             /** Guide */
             guide: components["schemas"]["BottleStepView"][];
             /** Done */
