@@ -199,7 +199,7 @@ def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -
     return Serve(visit.id, answer.condition, answer.remedy)
 
 
-def _payable(state: State, world: World, choose: Command) -> bool:
+def payable(state: State, world: World, choose: Command) -> bool:
     if not isinstance(choose, Choose):
         return True
     reply = (v.on_outcome.get(choose.pick) if (v := _visit(world, choose.visit)) else None)
@@ -247,7 +247,7 @@ def _planned(state: State, library: Library, world: World, avoid: frozenset[str]
     targets = [v for v in serve_targets(state, library, world) if v.id not in avoid]
     if targets:
         return _Plan(serve=targets[0])
-    choices = term_picks(state, world) or [c for c in picks(state, library, world) if _payable(state, world, c)]
+    choices = term_picks(state, world) or [c for c in picks(state, library, world) if payable(state, world, c)]
     if choices:
         return _Plan(choices=tuple(choices))
     beat = counter(state, world)

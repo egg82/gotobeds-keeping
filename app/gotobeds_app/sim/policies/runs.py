@@ -8,6 +8,7 @@ from gotobeds_app.engine import World
 from ..branches.routes import Route, route_player
 from ..branches.steer import once_per_state, steered, stocking
 from ..players import PLAYERS, Player
+from ..players.exploring import exploring
 from ..branches.pool import Forked
 from ..run import Failure, Run, play
 from ..story.close import Closed, close_of, missed_card
@@ -33,7 +34,7 @@ class Measured:
 def policy_player(world: World, policy: Policy, aim: str | None, seed: int) -> Player:
     """The player for the run of `seed`: a seeded player of the content, or the steered player of the policy's aims."""
     if policy.player is not None:
-        return PLAYERS[policy.player]
+        return exploring(PLAYERS[policy.player], seed) if policy.explores else PLAYERS[policy.player]
     aims = policy_aims(world, policy, aim, seed)
     if policy.harmless:
         return route_player(Route(aim or "", policy.name, aims, harmless=True))

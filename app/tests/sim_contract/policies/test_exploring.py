@@ -1,0 +1,37 @@
+"""The exploring player (`sim/players/exploring.py`): across consecutive seeds every remedy of a diagnosis is the one served,
+and a clue is seen from its seed's day; played, a seed that turns to the sleep tea serves Josiah's fog cough with it."""
+from dataclasses import replace
+
+from gotobeds_app.engine import FindClue, Serve, new_game
+from gotobeds_app.sim import play
+from gotobeds_app.sim.players.exploring import CLUE_SPREAD, FIRST_CLUE_DAY, answer, clue
+from gotobeds_app.sim.policies import load_policies
+from gotobeds_app.sim.policies.runs import policy_player
+from tests.sim_contract.lib import library
+
+LIBRARY = library()
+WORLD = LIBRARY.world()
+FOG = "josiah_fog_cough"
+EXPLORER = next(p for p in load_policies() if p.name == "tries_every_answer")
+
+
+def test_consecutive_seeds_serve_each_remedy_of_a_diagnosis():
+    case = LIBRARY.cases[FOG]
+    served = {answer(LIBRARY, WORLD, seed, Serve(FOG, "x", "y")).remedy for seed in range(1, len(case.remedies) + 1)}
+    assert served == {r.id for r in case.remedies}
+    tea = next(s for s in range(1, 4) if answer(LIBRARY, WORLD, s, Serve(FOG, "x", "y")).remedy == "bed_tea")
+    assert answer(LIBRARY, WORLD, tea, Serve(FOG, "x", "y")).condition == "cold_coming"
+
+
+def test_the_clue_is_seen_from_the_seed_s_day_and_only_once():
+    state = new_game(1, WORLD)
+    day = FIRST_CLUE_DAY + 3 % CLUE_SPREAD
+    assert clue(replace(state, day=day - 1), WORLD, 3) is None
+    assert clue(replace(state, day=day), WORLD, 3) == FindClue("ebba")
+    assert clue(replace(state, day=day, clues=(("ebba", day),)), WORLD, 3) is None
+
+
+def test_a_played_seed_serves_the_tea_and_sees_the_clue():
+    run = play(LIBRARY, 2, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 2), checked=False)
+    assert Serve(FOG, "cold_coming", "bed_tea") in run.log
+    assert [s for s, _ in run.state.clues] == ["ebba"]

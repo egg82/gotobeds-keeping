@@ -30,7 +30,7 @@ def offered(library: Library, world: World, visit_id: str) -> tuple[str, ...]:
     """The outcomes `visit_id` offers: its case's remedies for a diagnosis, its picks for an ask, none for another kind."""
     visit = world.content.visit_by_id[visit_id]
     if visit.kind == "diagnosis" and visit.case in library.cases:
-        return tuple(dict.fromkeys(r.outcome for r in library.cases[visit.case].remedies))
+        return tuple(dict.fromkeys(r.outcome for r in library.cases[visit.case or ""].remedies))
     return tuple(p.outcome for p in visit.picks) if visit.kind == "ask" else ()
 
 
@@ -42,7 +42,7 @@ def taken(library: Library, world: World, run: Run) -> Taken:
         if visit is None:
             continue
         if isinstance(command, Serve) and visit.case in library.cases:
-            picked.add((visit.id, library.cases[visit.case].remedy(command.remedy).outcome))
+            picked.add((visit.id, library.cases[visit.case or ""].remedy(command.remedy).outcome))
         elif isinstance(command, Choose | Daylight):
             picked |= {(visit.id, p.outcome) for p in visit.picks if take(library, visit, p.outcome) == command}
     return Taken(frozenset(run.readout.first_came), frozenset(picked), frozenset(shelf for shelf, _ in run.state.clues))
