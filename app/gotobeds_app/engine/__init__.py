@@ -111,7 +111,7 @@ releasing costs the next morning: `State.slept` records it, `State.asleep(day, s
 `is_shut(state, world, day, slot)` is whether any slot is open to the player, calendar and sleep together
 (`slots.py`). A slept-through morning passes on its own and its beats come in the afternoon (`counter/order.py`);
 `mornings_slept(state)` counts the sleep paid (`standing/costs.py`). A releasing that leaves nothing held takes the ring
-off the wall, recorded `"released"`. Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.
+off the wall, recorded `"released"`. `board_shown(state, world)` is whether a done one opened on its board (`back_room/release.py`). Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.
 
 A serve whose reply names `calls` leaves the visit owed a calling back (`Open.calls`); `CallBack(visit, layers)` seals
 its bottle at night through the world's `Calling`, at `keeping_price` years, hanging the case's ring with no due date
