@@ -379,35 +379,40 @@
    "kind": "ingredient",
    "name": "Bog myrtle",
    "icon": "myrtle",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "cold_eel",
    "kind": "ingredient",
    "name": "Eel",
    "icon": "fish",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "sage",
    "kind": "ingredient",
    "name": "Sage",
    "icon": "sage",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "sundew",
    "kind": "ingredient",
    "name": "Sundew",
    "icon": "sundew",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "valerian",
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 1
+   "count": 1,
+   "no_more": false
   }
  ],
  "recipes": [

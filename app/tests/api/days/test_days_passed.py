@@ -200,6 +200,7 @@ def test_never_more_than_four_sentences() -> None:
         for n in (1, 2, 3, 5, 7, 10, 14, 15, 20, 31, 60):
             for state in (START, WORKED):
                 text = said(range(start, start + n), state, met=MET)
+                # four is the most: chalk and the carter stand as their own sentences (design ruling, 2026-12-11), not a loosened check
                 assert text.count(". ") <= 3, (start, n, text)
 
 

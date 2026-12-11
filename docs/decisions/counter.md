@@ -223,8 +223,11 @@ played morning brings ordinary customers after its story beats, each with a smal
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
   days near its feast. A villager's candidates are in data order marsh and thread, then feast, then ordinary, so a feast
-  line beats the seasonal ordinary ones and never a thread's (`content/news/order.py`). Two candidates that name seasons
-  with none in common are never offered together, so the order check does not compare them: a list may run by season. A feast line no run of the sweep
+  line beats the seasonal ordinary ones (`content/news/order.py`). A feast line may sit above a thread or marsh line when
+  its played days are a strict subset of that line's: the thread has the whole span and the feast only a few days of it,
+  so the thread still gets its other visits. A feast whose days only partly overlap a thread's, or equal them, stays below it.
+  Two candidates whose played days share none are never offered together, so the order check does not compare them: a
+  list may run by season. A line tagged `premise` (a villager's opening setup, such as Hob's rake tease and early night) keeps its hand-set place and is never compared. A feast line no run of the sweep
   says fails it (`docs/decisions/principles.md`, "Every visit and case is reached"); a feast with no reach is reported,
   never given a wider window, and a regular is not owed one. An opening can carry the feast line instead, right
   after the line that brings the villager in and before the ask (Wilf's knot visit on day 22 and Hob's on day 150, the played days that hold their windows' only customers): the

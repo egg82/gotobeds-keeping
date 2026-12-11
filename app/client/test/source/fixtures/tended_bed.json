@@ -105,49 +105,56 @@
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "bog_myrtle",
     "kind": "ingredient",
     "name": "Bog myrtle",
     "icon": "myrtle",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "bottled_stock",
     "kind": "remedy",
     "name": "Bottled remedies for Coldhythe",
     "icon": "water",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "comfrey",
     "kind": "ingredient",
     "name": "Comfrey",
     "icon": "comfrey",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "reed_salve",
     "kind": "remedy",
     "name": "Salve for reed cuts",
     "icon": "honey",
-    "count": 1
+    "count": 1,
+    "no_more": true
    },
    {
     "id": "sage",
     "kind": "ingredient",
     "name": "Sage",
     "icon": "sage",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "valerian",
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 2
+    "count": 2,
+    "no_more": false
    }
   ],
   "recipes": [
@@ -349,6 +356,7 @@
        }
       ],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -359,6 +367,7 @@
       "held_after": 2,
       "used_in": [],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -369,6 +378,7 @@
       "held_after": 2,
       "used_in": [],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -379,6 +389,7 @@
       "held_after": 2,
       "used_in": [],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -389,6 +400,7 @@
       "held_after": 2,
       "used_in": [],
       "label": null,
+      "no_more": false,
       "owed": []
      }
     ]

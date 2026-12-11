@@ -4451,6 +4451,10 @@
             ],
             "title": "Label"
           },
+          "no_more": {
+            "type": "boolean",
+            "title": "No More"
+          },
           "owed": {
             "items": {
               "$ref": "#/components/schemas/OwedView"
@@ -4468,6 +4472,7 @@
           "held_after",
           "used_in",
           "label",
+          "no_more",
           "owed"
         ],
         "title": "HoldingView",
@@ -8132,6 +8137,10 @@
           "count": {
             "type": "integer",
             "title": "Count"
+          },
+          "no_more": {
+            "type": "boolean",
+            "title": "No More"
           }
         },
         "type": "object",
@@ -8140,7 +8149,8 @@
           "kind",
           "name",
           "icon",
-          "count"
+          "count",
+          "no_more"
         ],
         "title": "StockView",
         "description": "Something the shop holds."

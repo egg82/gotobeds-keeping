@@ -140,7 +140,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_knots(content, threadings, knots) + check_forgettings(content, forgettings)
                 + check_affordable(content, cal, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_calendar_whens(content, cal) + tuple(check_news_seasons(content, cal))
-                + tuple(check_news_order(content)) + tuple(check_first_cases(content, cases, cal))
+                + tuple(check_news_order(content, cal)) + tuple(check_first_cases(content, cases, cal))
                 + check_deadlines(content, cal)
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)

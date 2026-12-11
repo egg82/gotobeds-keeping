@@ -103,14 +103,16 @@
     "kind": "ingredient",
     "name": "Eel",
     "icon": "fish",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "valerian",
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 1
+    "count": 1,
+    "no_more": false
    }
   ],
   "recipes": [
@@ -377,6 +379,7 @@
        }
       ],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -387,6 +390,7 @@
       "held_after": 1,
       "used_in": [],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -397,6 +401,7 @@
       "held_after": 1,
       "used_in": [],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -407,6 +412,7 @@
       "held_after": 1,
       "used_in": [],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -417,6 +423,7 @@
       "held_after": 1,
       "used_in": [],
       "label": null,
+      "no_more": false,
       "owed": []
      }
     ]
@@ -473,6 +480,7 @@
        }
       ],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -488,6 +496,7 @@
        }
       ],
       "label": null,
+      "no_more": false,
       "owed": []
      },
      {
@@ -498,6 +507,7 @@
       "held_after": 0,
       "used_in": [],
       "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+      "no_more": false,
       "owed": []
      },
      {
@@ -508,6 +518,7 @@
       "held_after": 0,
       "used_in": [],
       "label": "For anyone who can't sleep.",
+      "no_more": false,
       "owed": []
      }
     ]

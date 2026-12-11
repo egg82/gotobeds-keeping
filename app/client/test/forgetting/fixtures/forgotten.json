@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 132,
+  "commands": 133,
   "day": 44,
   "month": 3,
   "day_of_month": 17,
@@ -25,7 +25,8 @@
     "kind": "ingredient",
     "name": "Eel",
     "icon": "fish",
-    "count": 1
+    "count": 1,
+    "no_more": false
    }
   ],
   "recipes": [],
@@ -943,7 +944,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 132,
+  "after": 133,
   "said": [
    {
     "line": {

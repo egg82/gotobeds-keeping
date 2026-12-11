@@ -115,3 +115,14 @@ and Kit's ring at Michaelmas is renewed from the wall with no commission, so nei
 - **Rejected:** coin (owner on #84, "Trade is in kind; there is no coin").
 - **Rejected:** terms moving trust. The trust economy and how endings are reached stay as they are. Trust may move
   terms, though: a term can be offered only in some bands (`docs/decisions/trust.md, "Per-patron trust, no global meter"`).
+
+## A remedy that cannot be made again says so
+
+A counter remedy that no recipe makes and that no trade offer, payment, rarity or sourcing brings into stock is
+one the shop will never hold more of than it opened with. The shelf and the trade card that gives it up say so, under the
+stock line: "You can't make more of this. Once it's gone, it's gone." (design session, #891). The server decides it
+from the content (`no_more`: nothing in the content brings the remedy in), never from an id or from the remedy's
+`on_hand`, so any remedy in that state reads the same way and one that can be restocked some other way never does.
+Today only the salve for reed cuts qualifies: Wilf's day-1 trade, Bryony's reed cuts and her fen edge each want the one pot.
+
+- **Rejected:** keying the line on the salve's id. A second such remedy would read differently from the first.
