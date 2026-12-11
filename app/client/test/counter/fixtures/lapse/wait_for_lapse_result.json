@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 35,
-  "commands": 200,
+  "commands": 201,
   "day": 51,
   "month": 3,
   "day_of_month": 24,
@@ -17,107 +17,47 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "ivy_stomach_indigestion",
-   "kind": "diagnosis",
+   "beat": "echo_sedge_girl_gone",
+   "kind": "scene",
    "who": [
     {
-     "id": "ivy",
-     "name": "Ivy Pask",
-     "portrait": "ivy"
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": "wat"
     }
    ],
    "lines": [
     {
-     "id": "ivy_stomach_indigestion_ask",
+     "id": "echo_sedge_girl_in",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Wat Fenner comes in with flour dust on his sleeve.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null
+    },
+    {
+     "id": "echo_sedge_girl_said",
      "speaker": {
       "kind": "villager",
-      "id": "ivy",
-      "name": "Ivy Pask"
+      "id": "wat",
+      "name": "Wat Fenner"
      },
      "mood": "worried",
      "spans": [
       {
-       "text": "I think I've eaten something that had turned. Could you make me up some ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "barley water",
-       "points_at": [
-        {
-         "kind": "condition",
-         "id": "bad_food"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": "?",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null,
-     "hand": null
-    },
-    {
-     "id": "ivy_stomach_indigestion_signs",
-     "speaker": {
-      "kind": "villager",
-      "id": "ivy",
-      "name": "Ivy Pask"
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "It comes on every time I eat",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "after_food"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": ", but ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "I've slept cool and dry every night",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "feverish"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": ".",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null,
-     "hand": null
-    },
-    {
-     "id": "ivy_news_thaw_6",
-     "speaker": {
-      "kind": "villager",
-      "id": "ivy",
-      "name": "Ivy Pask"
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "My rent falls due at Lady Day. Lettice takes part of it in mending, and she writes every shirt on her slate beside my name. She's never got it wrong.",
+       "text": "The miller's girl died on Friday night. The mill hasn't turned since.",
        "points_at": [],
        "cue": null
       }
@@ -128,8 +68,8 @@
      "hand": null
     }
    ],
-   "case": "stomach_indigestion",
-   "guided": false,
+   "case": null,
+   "guided": null,
    "trade": null,
    "picks": null,
    "guides_make": null,
@@ -140,26 +80,10 @@
    "deferrable": false,
    "blank_list": null,
    "owing": null,
-   "serve_hours": 1,
+   "serve_hours": 0,
    "serve_refused": null,
    "give_way": null,
-   "remedy_from": [
-    {
-     "remedy": "barley_water",
-     "kind": "shelf",
-     "needs": []
-    },
-    {
-     "remedy": "ginger",
-     "kind": "shelf",
-     "needs": []
-    },
-    {
-     "remedy": "peppermint",
-     "kind": "shelf",
-     "needs": []
-    }
-   ]
+   "remedy_from": []
   },
   "ledger": [],
   "wants": [],
@@ -612,6 +536,7 @@
     }
    ],
    "weeks_stuck": 0,
+   "seen": true,
    "crowd": [
     "waiting",
     "waiting",
@@ -1015,7 +940,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Four days later. Josiah's cart comes and goes on Friday, and the water mark on the church door moves on Saturday.",
+     "text": "Four days later. Josiah's cart comes and goes on Friday, and Amos reads the water level on Saturday and chalks a new number on the church door.",
      "points_at": [],
      "cue": null
     }
@@ -1028,7 +953,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 200,
+  "after": 201,
   "said": [
    {
     "line": {
@@ -1041,7 +966,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Four days later. Josiah's cart comes and goes on Friday, and the water mark on the church door moves on Saturday.",
+       "text": "Four days later. Josiah's cart comes and goes on Friday, and Amos reads the water level on Saturday and chalks a new number on the church door.",
        "points_at": [],
        "cue": null
       }

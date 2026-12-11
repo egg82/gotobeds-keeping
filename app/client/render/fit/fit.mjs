@@ -46,7 +46,7 @@ const CI = {
 
 /** Today's breakages put back, each on a screen and view where it hides something: [screen, view, CSS]. */
 const PLANTS = {
-  'the calendar at its old width, uncapped': ['calendar, a wait\'s costs', '1080p (4K 200%)',
+  'the calendar at its old width, uncapped': ['calendar, a wait\'s costs', '1080p zoom 150',
     '.calendar-sheet { width: min(92vw, 56em) !important; max-height: none !important; } .calendar-sheet > .cal { overflow: visible !important; }'],
   'the diagnosis in one column': ['diagnosis', '1080p (4K 200%)',
     '[data-layout="wide"] .dx { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; } [data-layout="wide"] .dx > * { grid-area: auto !important; }'],

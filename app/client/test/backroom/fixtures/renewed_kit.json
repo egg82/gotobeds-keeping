@@ -120,25 +120,7 @@
   "release_work": [],
   "call_work": [],
   "forget_work": [],
-  "stay_up": {
-   "hours": 6,
-   "sleeps": {
-    "day": 241,
-    "month": 9,
-    "day_of_month": 30,
-    "weekday": "wednesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "harvest",
-    "weather": "fog"
-   },
-   "later": [],
-   "workable": true
-  },
+  "stay_up": null,
   "trust": [
    {
     "patron": {
@@ -227,6 +209,7 @@
     }
    ],
    "weeks_stuck": 0,
+   "seen": true,
    "crowd": [
     "waiting",
     "waiting",

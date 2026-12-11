@@ -25,6 +25,15 @@ def test_before_the_first_reading_the_door_shows_the_four_readings_before_day_on
     assert mark is not None and [r.day for r in mark.shown] == [-22, -15, -8, -1] and mark.weeks_stuck == 0
 
 
+def test_the_door_has_seen_a_reading_of_its_own_only_once_a_saturday_after_day_one_is_chalked() -> None:
+    def seen(day: int) -> bool:
+        mark = chalk(on(day), W)
+        assert mark is not None
+        return mark.seen
+
+    assert [(d, seen(d)) for d in (1, 5, 6, 7, 13)] == [(1, False), (5, False), (6, True), (7, True), (13, True)]
+
+
 def test_with_no_workings_each_reading_moves_by_its_months_step() -> None:
     assert _shown(on(13)) == [(49, False), (50, False), (52, False), (54, False)]
     assert _shown(on(34))[-1] == (61, False)  # four February readings, then 7 March

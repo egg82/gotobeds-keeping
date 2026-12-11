@@ -8,7 +8,7 @@ from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.api.line_views import line_view
-from gotobeds_app.api.views.days.passed import days_passed_line
+from gotobeds_app.api.views.days.passed import bagged, days_passed_line
 from gotobeds_app.engine.content.kinds.days_passed import DaysPassed
 from gotobeds_app.engine.endings.reached import Reached
 from gotobeds_app.engine.state import Hung
@@ -45,8 +45,8 @@ def later(opener: str, *sentences: str | list[str]) -> str:
     return " ".join(sentence(x) for x in [opener, *(s if isinstance(s, str) else PASSED.listed(s) for s in sentences)])
 
 
-def count(case: str, n: int = 0) -> str:
-    return frag(PASSED.counts[case], count=PASSED.number(n))
+def count(case: str, n: int = 0, weekday: str = "") -> str:
+    return frag(PASSED.counts[case], count=PASSED.number(n), weekday=weekday)
 
 
 def said(days: range, state: engine.State = START, later: int | None = None, **changes: object) -> str:
@@ -57,11 +57,13 @@ def said(days: range, state: engine.State = START, later: int | None = None, **c
     return line.spans[0].text
 
 
-def lines(event: str) -> dict[str, str]:
-    return dict(next(e.lines for e in PASSED.events if e.event == event))
+def at(event: str, case: str, days: range, **fills: str) -> str:
+    """The event's fragment for `case`: the wording its bag gives the first of `days` the event fell on."""
+    e = next(x for x in PASSED.events if x.event == event)
+    first = next(d for d in days if any(m.id == event for m in engine.day_facts(START, WORLD, d).events))
+    return frag(bagged(START, e, case, first), **fills)
 
 
-CARTER, CHALK, COBB = lines("carter"), lines("chalk"), lines("cobb")
 MET = ("josiah", "cobb")
 WORKED = replace(START, workings=((9, "keeping"), (10, "keeping")))
 """Two workings in the week before Saturday 14 February, so that reading stands still."""
@@ -78,6 +80,14 @@ def test_only_days_with_no_event_are_quiet() -> None:
     assert said(range(7, 9)) == later(count("days_quiet", 2))  # Sunday and Monday
     assert said(range(4, 5)) == later(count("day"))  # a Thursday, Cobb unmet: nothing said, but not quiet
     assert said(range(2, 4)) == later(count("days", 2))  # the carter's Tuesday, the carter unmet
+
+
+def test_the_quiet_opener_counts_the_days_that_went_unplayed() -> None:
+    assert said(range(3, 4), later=2) == later(count("day_quiet", weekday="Wednesday"))  # one unplayed Wednesday: "After a quiet Wednesday."
+    assert said(range(7, 9), later=3) == later(count("days_quiet", 2))  # two unplayed, three by the date
+    assert said(range(3, 4), later=2).startswith("After a quiet Wednesday.")
+    assert said(range(7, 9), later=3).startswith("After two quiet days.")
+    assert said(range(9, 10), later=2) == later(count("days", 2))  # not quiet: the plain form counts the date difference
 
 
 def test_a_skip_counts_the_date_difference_so_monday_to_saturday_is_five_days_later() -> None:
@@ -110,20 +120,20 @@ def test_the_ruled_long_example() -> None:
 
 
 def test_the_carter_by_how_often_his_days_fell() -> None:
-    assert said(range(2, 4), met=MET) == later(count("days", 2), frag(CARTER["one"], weekday="Tuesday"))
+    assert said(range(2, 4), met=MET) == later(count("days", 2), at("carter", "one", range(2, 4), weekday="Tuesday"))
     many = said(range(22, 34), met=("josiah",))  # 12 days, one Saturday: the carter and the chalk, Cobb unmet
-    assert many == later(count("days", 12), [frag(CARTER["many"]), frag(CHALK["moved"], weekday="Saturday")])
+    assert many == later(count("days", 12), [at("carter", "many", range(22, 34)), at("chalk", "moved", range(22, 34), weekday="Saturday")])
 
 
 def test_cobb_is_the_second_sentence_and_the_carter_drops() -> None:
-    assert said(range(4, 5), met=MET) == later(count("day"), frag(COBB["idle"], weekday="Thursday"))
+    assert said(range(4, 5), met=MET) == later(count("day"), at("cobb", "idle", range(4, 5), weekday="Thursday"))
     two = said(range(9, 13), met=MET)  # Tuesday to Friday: the carter twice, Cobb on Thursday, no chalk
-    assert two == later(count("days", 4), frag(COBB["idle"], weekday="Thursday"))
+    assert two == later(count("days", 4), at("cobb", "idle", range(9, 13), weekday="Thursday"))
     feast = said(range(LADY_DAY - 5, LADY_DAY + 2), met=MET)  # Friday to Thursday: the feast and the chalk lead Cobb's sentence
-    run = [frag(PASSED.feasts["one"], feast="Lady Day"), frag(CHALK["moved"], weekday="Saturday")]
-    assert feast == later(count("days", 7), run, frag(COBB["idle"], weekday="Thursday"))
+    run = [frag(PASSED.feasts["one"], feast="Lady Day"), at("chalk", "moved", range(LADY_DAY - 5, LADY_DAY + 2), weekday="Saturday")]
+    assert feast == later(count("days", 7), run, at("cobb", "idle", range(LADY_DAY - 5, LADY_DAY + 2), weekday="Thursday"))
     every = said(range(17, 28), met=("cobb",))  # the carter unmet: the chalk and Cobb on both Thursdays
-    assert every == later(count("days", 11), frag(CHALK["moved_every"], weekday="Saturday"), frag(COBB["idle_every"], weekday="Thursday"))
+    assert every == later(count("days", 11), at("chalk", "moved_every", range(17, 28), weekday="Saturday"), at("cobb", "idle_every", range(17, 28), weekday="Thursday"))
 
 
 def test_cobb_acting_on_a_thursday_is_left_to_his_scene() -> None:
@@ -132,13 +142,13 @@ def test_cobb_acting_on_a_thursday_is_left_to_his_scene() -> None:
 
 
 def test_the_chalk_by_its_readings() -> None:
-    assert said(range(5, 7)) == later(count("days", 2), frag(CHALK["moved"], weekday="Saturday"))
-    assert said(range(12, 15), WORKED) == later(count("days", 3), frag(CHALK["still"], weekday="Saturday"))
+    assert said(range(5, 7)) == later(count("days", 2), at("chalk", "moved", range(5, 7), weekday="Saturday"))
+    assert said(range(12, 15), WORKED) == later(count("days", 3), at("chalk", "still", range(12, 15), weekday="Saturday"))
     shrove = frag(PASSED.feasts["one"], feast="Shrove Tuesday")
-    assert said(range(12, 22), WORKED).endswith(sentence(PASSED.listed([shrove, frag(CHALK["still_then_moved"], weekday="Saturday")])))
+    assert said(range(12, 22), WORKED).endswith(sentence(PASSED.listed([shrove, at("chalk", "still_then_moved", range(12, 22), weekday="Saturday")])))
     both = replace(START, workings=((2, "keeping"), (3, "keeping"), (9, "keeping"), (10, "keeping")))
-    assert said(range(5, 15), both).endswith(sentence(frag(CHALK["still_every"], weekday="Saturday")))
-    assert said(range(5, 15), WORKED).endswith(sentence(frag(CHALK["mixed"], weekday="Saturday")))
+    assert said(range(5, 15), both).endswith(sentence(at("chalk", "still_every", range(5, 15), weekday="Saturday")))
+    assert said(range(5, 15), WORKED).endswith(sentence(at("chalk", "mixed", range(5, 15), weekday="Saturday")))
 
 
 NAMED = replace(WORKED, learned=(("list_lettice", 11),))
@@ -147,15 +157,15 @@ NAMED = replace(WORKED, learned=(("list_lettice", 11),))
 
 def test_a_name_that_moved_the_mark_has_its_own_chalk_case() -> None:
     named = said(range(12, 15), NAMED)
-    assert named == later(count("days", 3), frag(CHALK["named"], weekday="Saturday"))
-    assert said(range(12, 15), WORKED) == later(count("days", 3), frag(CHALK["still"], weekday="Saturday"))
+    assert named == later(count("days", 3), at("chalk", "named", range(12, 15), weekday="Saturday"))
+    assert said(range(12, 15), WORKED) == later(count("days", 3), at("chalk", "still", range(12, 15), weekday="Saturday"))
 
 
 def test_a_long_pass_keeps_the_feasts_and_a_chalk_that_stood_still() -> None:
     shrove = frag(PASSED.feasts["one"], feast="Shrove Tuesday")
     assert said(range(8, 24), met=MET) == later(count("days", 16), shrove)  # carter and Cobb dropped, the mark always moved
     still = said(range(8, 24), WORKED, met=MET)
-    assert still == later(count("days", 16), [shrove, frag(CHALK["still_then_moved"], weekday="Saturday")])
+    assert still == later(count("days", 16), [shrove, at("chalk", "still_then_moved", range(8, 24), weekday="Saturday")])
     assert said(range(90, 106), met=MET) == later(count("days", 16))  # no feast, nothing stood still
     assert said(range(90, 105), met=MET, later=16) == later(count("days", 16))  # a skip of 15 days is 16 days later, and long
 
@@ -173,7 +183,7 @@ def test_a_feast_among_the_days() -> None:
 def test_the_facts_follow_the_count_in_one_sentence() -> None:
     seven = said(range(LADY_DAY - 5, LADY_DAY + 2), met=("josiah",))  # Friday to Thursday, Cobb unmet
     assert seven == later(count("days", 7), [frag(PASSED.feasts["one"], feast="Lady Day"),
-                          frag(CARTER["two"], first="Friday", last="Tuesday"), frag(CHALK["moved"], weekday="Saturday")])
+                          at("carter", "two", range(LADY_DAY - 5, LADY_DAY + 2), first="Friday", last="Tuesday"), at("chalk", "moved", range(LADY_DAY - 5, LADY_DAY + 2), weekday="Saturday")])
 
 
 def test_never_more_than_three_sentences() -> None:
@@ -191,6 +201,6 @@ def test_once_an_ending_is_fixed_rings_due_among_the_days_hold_in_place_of_the_c
     held = said(range(8, 24), fixed, met=MET, wall=one)
     assert held == later(count("days", 16), [shrove, frag(PASSED.rings["one"])])
     assert said(range(8, 24), fixed, met=MET, wall=two).endswith(PASSED.listed([shrove, frag(PASSED.rings["many"])]) + ".")
-    assert said(range(8, 24), WORKED, met=MET, wall=two).endswith(frag(CHALK["still_then_moved"], weekday="Saturday") + ".")
+    assert said(range(8, 24), WORKED, met=MET, wall=two).endswith(at("chalk", "still_then_moved", range(8, 24), weekday="Saturday") + ".")
     assert said(range(8, 24), fixed, met=MET, wall=(Hung("sedge_ferry", 40),)) == later(
-        count("days", 16), [shrove, frag(CHALK["still_then_moved"], weekday="Saturday")])  # due after the days: the chalk stays
+        count("days", 16), [shrove, at("chalk", "still_then_moved", range(8, 24), weekday="Saturday")])  # due after the days: the chalk stays

@@ -18,6 +18,7 @@ state.opening = null;
 // A mixed run on the door: two moved, two still, so a still reading drawn long can be told from a moved one.
 state.chalk.readings = state.chalk.readings.map((r, i) => ({ ...r, stuck: i >= 2 }));
 state.chalk.weeks_stuck = 2;
+state.chalk.seen = true;
 
 function png(w, h, shade = 0x90) {
   const chunk = (type, data) => {
@@ -202,6 +203,26 @@ for (const size of [...WIDTHS, DESKTOP]) {
   console.log(`${size[0]} wide, plant "stove not drawn": ${hidden.length > 0 ? 'caught' : 'MISSED'}`);
   console.log(`${size[0]} wide, plant "stove over the portrait and window": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
   if (real.length > 0 || caught.length === 0 || flush.length === 0 || hidden.length === 0) failed = true;
+}
+/** The reasons the day's header has a water-mark row, or lacks one, for a shop whose first reading is (`seen`) or is not yet in. */
+async function markRow(browser, size, seen, serves) {
+  state.chalk.seen = serves;
+  const page = await browser.newPage({ viewport: { width: size[0], height: size[1] } });
+  await stub(page);
+  await page.goto('http://gb.test/');
+  await page.click('[data-plate="door"]');
+  await page.waitForSelector('.portrait .face img');
+  const rows = await page.evaluate(() => document.querySelectorAll('.plaque .water').length);
+  await page.close();
+  state.chalk.seen = true;
+  return rows > 0 === seen ? [] : [seen ? 'the header has no water-mark row once a reading is in' : 'the header has a water-mark row before any reading'];
+}
+for (const size of [WIDTHS[1], DESKTOP]) {
+  const real = await markRow(browser, size, false, false);
+  console.log(`${size[0]} wide, no water-mark row before the first reading: ${real.length === 0 ? 'ok' : real.join('; ')}`);
+  const caught = await markRow(browser, size, false, true);
+  console.log(`${size[0]} wide, plant "row drawn before the first reading": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
+  if (real.length > 0 || caught.length === 0) failed = true;
 }
 for (const size of [WIDTHS[1], DESKTOP]) {
   const real = await markTold(browser, size);

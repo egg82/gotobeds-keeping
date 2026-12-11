@@ -74,6 +74,9 @@ class Chalk:
     """The last `SHOWN` readings chalked on the door, oldest first; the last is the mark as it stands."""
     weeks_stuck: int
     """Readings in a row, up to the latest, that were stuck."""
+    seen: bool = False
+    """The shop has seen a reading of the game's own: a Saturday chalked after day one. Before that the door shows only the
+    readings from before the save, and there is no last time to say."""
 
     @property
     def crowd(self) -> tuple[Who, ...]:
@@ -132,7 +135,7 @@ def readings(state: State, world: World) -> tuple[Reading, ...] | None:
 def chalk(state: State, world: World) -> Chalk | None:
     """The water mark as it stands on `state.day`; None when the calendar has no water."""
     every = readings(state, world)
-    return None if every is None else Chalk(every[-SHOWN:], _runs(every)[0])
+    return None if every is None else Chalk(every[-SHOWN:], _runs(every)[0], any(r.day > 0 for r in every))
 
 
 def _runs(every: tuple[Reading, ...]) -> tuple[int, int]:

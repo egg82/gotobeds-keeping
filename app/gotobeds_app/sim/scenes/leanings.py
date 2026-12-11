@@ -7,8 +7,9 @@ The leanings, by the colouring a scene's `when` waits on:
 
 - sleep: stay up on every night whose morning brings nobody;
 - memories: every forgetting worked, into its case's first outcome (the wish kept), never paying years, then never
-  renewing; and, once no visit is left before the ending day, stay up on a night whose morning brings nobody while
-  that leaves sleep under memories and the payments still few enough for the light version, so memories can lead;
+  renewing; and stay up on a night the rules offer it (work owed that can be done tonight) whose morning brings
+  nobody, while that, with the releasings still owed, leaves sleep under memories and the payments still few enough
+  for the light version, so memories can lead;
 - light: never renewing a ring (a keeping asked for still pays, when the scene needs one held);
 - some or many customers in The shop: every route on file, with the back room never opened; short of the top
   colouring, the player declines any new work at the counter once the band's promises are kept there, since the
@@ -20,11 +21,10 @@ from dataclasses import dataclass
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     LIGHT_MOST, SHOP_COLOURS, CallBack, Command, Decline, EndSlot, Refused, Renew, State, StayUp, Thread, When, World,
-    apply, payments, promises_kept, stay_up_offer,
+    apply, payments, promises_kept, release_work, stay_up_offer,
 )
 from gotobeds_app.engine.endings.colour import SHOP_BANDS
 
-from ..branches.placed import placed_days
 from ..branches.routes import on_its_last_night
 from ..branches.shop import BACK_ROOM
 from ..branches.steer import Aim, once_per_state, steered
@@ -35,7 +35,8 @@ YEARS = (Thread, Renew, CallBack)
 FREE = "free"
 """Stay up on every night whose morning brings nobody."""
 TOPUP = "topup"
-"""Stay up after the last visit before the ending day while sleep stays under memories and the payments light."""
+"""Stay up on a night the rules offer it, whose morning brings nobody, while sleep (with the releasings still owed)
+stays under memories and the payments light."""
 
 
 @dataclass(frozen=True)
@@ -93,22 +94,15 @@ def unrenewed(when: When) -> frozenset[str]:
     return frozenset(c.ring for c in when.conditions if c.ring is not None and set(c.states) == {"lapsed"})
 
 
-def _last_visit(world: World) -> int:
-    endings = world.content.endings
-    end = endings.day if endings is not None else 0
-    visits = {v.id for v in world.content.visits}
-    return max((d for b, d in placed_days(world).items() if b in visits and d < end), default=0)
-
-
-def _stays(state: State, world: World, stays: str | None, last: int) -> bool:
+def _stays(state: State, world: World, stays: str | None) -> bool:
     if stays is None:
         return False
     offer = stay_up_offer(state, world)
     if offer is None or offer.refused is not None or offer.later:
         return False
     paid = payments(state)
-    return stays == FREE or (state.day > last and paid["sleep"] + 1 < paid["memories"]
-                             and sum(paid.values()) <= LIGHT_MOST)
+    owed = paid["sleep"] + len(release_work(state, world))
+    return stays == FREE or (owed + 1 < paid["memories"] and sum(paid.values()) <= LIGHT_MOST)
 
 
 def _capped(state: State, world: World, command: Command, keeps: int) -> Command:
@@ -128,10 +122,9 @@ def _capped(state: State, world: World, command: Command, keeps: int) -> Command
 def candidate_player(world: World, candidate: Candidate) -> Player:
     """The player of `candidate`."""
     player = steered(candidate.aims, walks=False)
-    last = _last_visit(world)
 
     def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
-        if _stays(state, world, candidate.stays, last):
+        if _stays(state, world, candidate.stays):
             return StayUp()
         command = player(state, library, world, rng)
         refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed

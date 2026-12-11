@@ -21,6 +21,7 @@ from gotobeds_app.engine.passing.stood import stands
 from ..run import Failure, Run, steps
 from ..violation import BRANCH_REACHABLE, CHECKED_NIGHTLY, NOT_CHECKED, Violation
 from ..sweep.shard import mine, pick
+from .late import after_aims, seed_after
 from .memories import memory_aims
 from .pool import Steer, play_judged
 from .steer import Aim
@@ -41,8 +42,8 @@ MEMORIES_UNSTEERED = "branch_reachable_memories"
 """Named in `NOT_CHECKED` when a forgetting's outcome costs more memories than a steered run can pay, even with the
 recipes a patron's rarities make (`memories.py`)."""
 SAVE_STATE_UNSTEERED = "branch_reachable_save_state"
-"""Named in `NOT_CHECKED` when a beat waits on a morning slept through or a shelf's clue seen: the player's own choice, which
-no steered run aims at (`tests/content/throughline/test_throughline.py` plays them)."""
+"""Named in `NOT_CHECKED` when a beat waits on a morning slept through, a shelf's clue seen, a ring let lapse or a news line
+said: the player's own choice or the draw's, which no steered run aims at (`tests/content/throughline/test_throughline.py` plays them)."""
 ENDING_UNSTEERED = "branch_reachable_ending"
 """Named in `CHECKED_NIGHTLY` when a beat waits on an ending: those beats are skipped here and steered per scene by the
 nightly simulator's `--endings` job (`scenes/endings.py`); here every ending is reached by the route floor's routes, and
@@ -76,8 +77,9 @@ def unsteered(world: World, beat: str, c: When, state: str) -> bool:
 
 
 def reads_save(c: When) -> bool:
-    """Condition `c` reads a morning slept through or a shelf's clue seen, which a steered run never does."""
-    return c.slept is not None or c.clue is not None
+    """Condition `c` reads a morning slept through, a shelf's clue seen, a ring let lapse or a news line said, which a
+    steered run never aims at."""
+    return c.slept is not None or c.clue is not None or c.ring is not None or c.said is not None
 
 
 def _unmet_first(world: World, beat: str, c: When, state: str) -> bool:
@@ -185,7 +187,7 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
                 if reads_save(c):
-                    NOT_CHECKED[SAVE_STATE_UNSTEERED] = "no steered run sleeps through a morning or finds a shelf's clue"
+                    NOT_CHECKED[SAVE_STATE_UNSTEERED] = "no steered run sleeps through a morning, finds a shelf's clue, lets a ring lapse or hears a news line"
                     continue
                 if condition_kind(c) == "placed":
                     continue
@@ -196,8 +198,9 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
                 held = {b for b, _ in extra[0]}
                 body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
-                steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
-                               (*extra[0], *body, *performed(world, beat), *rest, *extra[1])))
+                late = after_aims(world, [o.beat for o, s in aimed if s == "unmet" and o.beat])
+                steers.append((seed_after(world, late, SEED), f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
+                               (*late, *extra[0], *body, *performed(world, beat), *rest, *extra[1])))
                 judges.append(_judge(world, beat, c, state))
     keep = mine([(s[0], s[1]) for s in steers])
     return tuple(play_judged(library, pick(steers, keep), pick(judges, keep), jobs, checked))
