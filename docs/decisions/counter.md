@@ -240,6 +240,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   after the line that brings the villager in and before the ask (Wilf's knot visit on day 22 and Hob's on day 150, the played days that hold their windows' only customers): the
   engine writes it to `State.said` when the visit comes to the counter, so the villager says it no more as news and the
   sweep counts it said (`gotobeds_app/engine/counter/news.py`, `with_news_said`).
+- **A thread or marsh line no run says is held with an issue and a reason, or the sweep fails** (#892). The check reads the
+  same steered and paced runs as the feast check, so it adds no run (`sim/branches/news/lines.py`). Each held line sits in
+  `sim/branches/news/held.json` with its issue and a reason as a field; the list may only shrink, and a held line that a run
+  now says, or that is no thread or marsh line any more, fails as stale. A line that loses every stay to a thread payoff is
+  moved or cut, never held: the hold is for a line whose beat only the player's own play can bring (Amos's stuck-mark
+  lines), which no steered run makes.
 - **Cobb's Thursdays are placed scenes, not customers** (#643). He accepts nothing from a shop he inspects, so he never
   comes through the pool. Days 25, 46, 81 and 284 each place one scene of his, gated on his introduction having been
   seen: the cup offered and declined, then one news line. The first three come in the afternoon, and day 284's at the end

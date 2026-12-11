@@ -11,7 +11,7 @@ from .. import logs
 from gotobeds_app.content import Library, load_content
 from gotobeds_app.content.ceilings import built, shipped, spread
 
-from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_names, check_reached, check_shop, check_term_bands
+from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_held_lines, check_names, check_news_lines, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_answers, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
@@ -112,9 +112,10 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
         print_named(named)
         failures += named.failures
         steered.append(named.run)
-    unreached = check_reached(world, steered) + check_feast_lines(world, [*steered, *paced])
+    unreached = check_reached(world, steered) + check_feast_lines(world, [*steered, *paced]) + check_news_lines(world, [*steered, *paced])
     print_reached(world, len(steered), unreached)
     failures += unreached if absent is None else []
+    failures += check_held_lines(world, [*steered, *paced])
     if absent is not None:
         absent += unreached
     asked, wrong = check_asked(world, steered)
