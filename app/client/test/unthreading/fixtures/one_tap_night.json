@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 195,
+ "commands": 199,
  "day": 79,
  "month": 4,
  "day_of_month": 21,
@@ -833,6 +833,7 @@
    "due": []
   }
  ],
+ "week_cart": "Josiah's cart today: salt, spirits.",
  "shelves": [
   {
    "id": "front",

@@ -13,7 +13,8 @@ import { firstCaught, runAll } from './reload-run.mjs';
 
 const tap = (action) => ({ do: 'tap', action });
 const pencil = { do: 'pencil' };
-const COVERING = SCREENS.filter((s) => !s.name.includes('walked through')
+// The payment prompt is a step inside the supplies sheet, not a place: a reload comes back to the sheet's cards.
+const COVERING = SCREENS.filter((s) => !s.name.includes('walked through') && s.name !== 'supplies, paying'
   && s.steps.some((step) => step.do === 'tap' && step.action !== 'go_on'));
 const CHANGES = {
   grimoire: [{ do: 'click', at: '[data-control="turn"]', last: true }],

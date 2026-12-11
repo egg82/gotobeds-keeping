@@ -17,9 +17,9 @@ import bryonyAtCounter from './fixtures/bryony_at_counter.json';
 import sundewArrived from './fixtures/sundew_arrived.json';
 
 // Tuesday afternoon, the bottles gone to Josiah as he went and a sleep tea made from the valerian still held: the herb bed and
-// Josiah's cart, both takeable.
+// Josiah's two lots, all takeable.
 const tuesday = counterFrom(cartAfternoon as StateView);
-assert.deepEqual(tuesday.sourcing.map((s) => s.id), ['herb_bed', 'carter_order']);
+assert.deepEqual(tuesday.sourcing.map((s) => s.id), ['herb_bed', 'carter_order', 'cart_spirits']);
 const [bed, cart] = tuesday.sourcing.map(sourceRowOf);
 assert.deepEqual([bed!.when, bed!.cost, bed!.takeable], [null, { label: 'Takes', text: '2 h', say: 'Takes 2 hours' }, true]);
 assert.deepEqual([cart!.when, cart!.cost, cart!.takeable], ['With the carter today', { label: 'Takes', text: '1 h', say: 'Takes 1 hour' }, true]);
@@ -32,6 +32,16 @@ assert.equal(ordered.hours_left, tuesday.slot.hoursLeft - shown.hours);
 const held = (id: string): number => ordered.stock.find((s) => s.id === id)?.count ?? 0;
 for (const h of shown.holdings) assert.equal(held(h.id), h.held_after, h.id);
 assert.equal(held('sleep_tea'), 0, 'the first wanted remedy held is the one taken');
+
+// The lots are cards with what each takes and how many the shop holds; the herb bed is not a lot. Buying one marks that lot
+// bought and no other, and the week strip names the cart's goods on its days.
+assert.deepEqual(tuesday.sourcing.map((s) => s.lot), [false, true, true]);
+assert.deepEqual(tuesday.sourcing[0]!.pays, []);
+assert.deepEqual(tuesday.sourcing[1]!.pays.map((p) => [p.id, p.said, p.held]),
+  [['bottled_stock', 'bottle', 0], ['sleep_tea', 'sleep tea', 1], ['salted_eel', 'salted eel', 0], ['sage', 'sage', 0], ['bog_myrtle', 'bog myrtle', 0]]);
+assert.deepEqual(tuesday.sourcing.map((s) => s.bought), [false, false, false]);
+assert.deepEqual(counterFrom(ordered).sourcing.map((s) => s.bought), [false, true, false]);
+assert.equal(ordered.week_cart, "Josiah's cart today: salt, spirits.");
 
 // After trading the bottles to Josiah at the counter, the cart is listed but refused: nothing left to pay with.
 const traded = counterFrom(eelAfternoon as StateView);

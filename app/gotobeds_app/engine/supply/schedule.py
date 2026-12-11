@@ -3,7 +3,8 @@ comes true"): what reaches the shop on each day and who is expected, worked out 
 rolled.
 
 - `arrivals_on(world, day)`: what comes to the shop on `day`. First each calendar event that holds that day and that
-  some ingredient names as an `event` supply, with those ingredients in content order (events in calendar order); then
+  some ingredient names as an `event` supply, with those ingredients in content order (events in calendar order), only
+  the goods of that day's lots where content rotates the event's lots (`lots.py`); then
   each trade visit with no `when` placed on that day, with its `offers`, in slot then beat order. A pure function of the
   world and the day, so a date once shown holds whatever the player does.
 - `arrivals_for(state, world, day)`: `arrivals_on`, with each trade visit placed that day whose `when` holds in `state`
@@ -37,6 +38,7 @@ from ..passing.kept import Kept
 from ..standing.costs import walk_day
 from ..state import Open, State
 from ..world import World
+from .lots import on_cart
 
 CERTAIN_DAYS = 2
 """Days after today whose supply is shown for certain."""
@@ -87,6 +89,15 @@ def _placed(world: World, day: int) -> tuple[str, ...]:
     return () if played is None else tuple(b for beats in played.beats.values() for b in beats)
 
 
+def _carted(world: World, event: str, day: int) -> frozenset[str] | None:
+    """The goods the event's lots bring on `day` (`lots.py`); None when content has no rotation for the event."""
+    lots = world.content.lots
+    if lots is None or lots.event != event:
+        return None
+    by_id = {s.id: s for s in world.content.sourcing}
+    return frozenset(x for lot in on_cart(world, event, day) for x, _ in by_id[lot].brings)
+
+
 def arrivals_on(world: World, day: int) -> tuple[Arrival, ...]:
     return _arrivals(world, day, None)
 
@@ -100,8 +111,9 @@ def _arrivals(world: World, day: int, state: State | None) -> tuple[Arrival, ...
     out: list[Arrival] = []
     for event in world.calendar.events:
         if event.id in held:
+            carted = _carted(world, event.id, day)
             brings = tuple(i.id for i in world.content.ingredients
-                           if any(s.kind == "event" and s.ref == event.id for s in i.supplies))
+                           if any(s.kind == "event" and s.ref == event.id for s in i.supplies) and (carted is None or i.id in carted))
             if brings:
                 out.append(Arrival("event", event.id, brings))
     visits = {v.id: v for v in world.content.visits}

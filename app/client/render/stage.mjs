@@ -57,6 +57,6 @@ export async function reach(page, screen) {
     if (step.do === 'read') await read(page);
     else if (step.do === 'walk') await walk(page);
     else if (step.do === 'wait') await page.waitForSelector(step.for);
-    else { await page.locator(`[data-action="${step.action}"]`).first().click(); await settle(page); }
+    else { await page.locator(`[data-action="${step.action}"]${step.fill === undefined ? '' : `[data-fill*='${step.fill}']`}`).first().click(); await settle(page); }
   }
 }

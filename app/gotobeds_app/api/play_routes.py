@@ -61,7 +61,8 @@ def get_end_slot_preview(save_id: SaveId, account: Account, svc: Svc) -> EndSlot
     """What an `end_slot` command would let go and where it lands, from the save's current state. Never refused."""
     if account is None:
         raise NotFound()
-    return end_slot_view(current(svc, account, save_id)[1], svc.world)
+    state = current(svc, account, save_id)[1]
+    return end_slot_view(state, svc.world)
 
 
 @router.get("/saves/{save_id}/waitable", response_model=WaitablesView,

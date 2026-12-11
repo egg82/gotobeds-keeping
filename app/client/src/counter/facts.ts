@@ -90,6 +90,8 @@ export interface Counter {
   endLands: string | null;
   /** The week strip: the seven days from today, today first, each played or passing as the End control plays out. */
   week: WeekDayView[];
+  /** The line under the strip: the next cart and its goods, or today's cart; null when none comes in the days shown. */
+  week_cart: string | null;
   /** The vignette a done front-room slot closes on; null when the slot is not done, or at night. */
   closing: LineView | null;
   /** The ending's card once play is over (the API's `end_card`): its name and a line in the past tense. Every command is
@@ -166,6 +168,7 @@ export function counterFrom(state: StateView): Counter {
     slotDone: state.slot_done,
     endLands: endLandsText(state),
     week: state.week,
+    week_cart: state.week_cart,
     closing: state.closing,
     endCard: state.end_card,
     shelves: state.shelves,

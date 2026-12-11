@@ -81,6 +81,6 @@ export async function reach(page, steps) {
         await settle(page);
       }
     } else if (step.do === 'wait') await page.waitForSelector(step.for);
-    else { await page.locator(`#game > .layer:not([hidden]) [data-action="${step.action}"]`).last().click(); await settle(page); }
+    else { await page.locator(`#game > .layer:not([hidden]) [data-action="${step.action}"]${step.fill === undefined ? '' : `[data-fill*='${step.fill}']`}`).last().click(); await settle(page); }
   }
 }

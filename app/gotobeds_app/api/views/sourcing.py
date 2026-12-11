@@ -15,12 +15,23 @@ class BringView(BaseModel):
     """How many of it a `source` puts in stock."""
 
 
+class PayView(PriceView):
+    """One thing a lot on the cart takes in payment, as the card names it."""
+
+    said: str
+    """The words the bought line says it in ("bottle", "sleep tea")."""
+    held: int
+    """How many the shop holds now; 0 means it cannot be chosen."""
+
+
 class SourcingView(BaseModel):
     """A way of bringing stock in without leaving the shop, open now."""
 
     id: str
     """What a `source` command names as `sourcing`."""
     name: str
+    verb: str
+    """The word on its button, authored with the sourcing."""
     comes_with: str | None
     """The calendar event it comes with, by its display name (the carter); None for the herb bed, which is always there,
     and for a forager."""
@@ -34,6 +45,12 @@ class SourcingView(BaseModel):
     """In content order."""
     wants: list[PriceView]
     """What it takes one of, counter remedies or ingredients, the first the shop holds; empty when it takes nothing."""
+    lot: bool
+    """A lot on the cart today: the page draws it as a card with its payment choices, and a `source` may name one of `pays`."""
+    bought: bool
+    """A lot already bought today: the page offers it no Buy. False for anything else."""
+    pays: list[PayView]
+    """For a lot, each thing it takes, in content order, with how many the shop holds; empty for anything else."""
     takeable: bool
     """A `source` command would be accepted now: the hours are left and, when it wants something, the shop holds one."""
     holdings: list[HoldingView]
@@ -47,10 +64,13 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
     after = engine.apply(state, engine.Source(s.id), world) if offer.refused is None else state
     event = next((e.name for e in world.calendar.events if e.id == s.supply.ref), None) if s.supply.kind == "event" else None
     forager = next((v.name for v in world.content.villagers if v.id == s.supply.ref), None) if s.supply.kind == "forage" else None
+    lots = world.content.lots
+    said = lots.said if lots is not None and s.supply.kind == "event" and s.supply.ref == lots.event else None
+    pays = [] if said is None else [PayView(**price_view(world, r).model_dump(), said=said[r], held=state.held(r)) for r in s.wants]
     arrives = day_at(state, world, state.day + s.arrives_in_days) if s.arrives_in_days > 0 else None
     return SourcingView(
-        id=s.id, name=s.name, comes_with=event, brought_by=forager, arrives=arrives, hours=s.hours,
-        takeable=offer.refused is None,
+        id=s.id, name=s.name, verb=s.verb, comes_with=event, brought_by=forager, arrives=arrives, hours=s.hours,
+        takeable=offer.refused is None, lot=said is not None, bought=(s.id, state.day) in state.bought, pays=pays,
         brings=[BringView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n)
                 for x, n in s.brings],
         wants=(wants := [price_view(world, r) for r in s.wants]),

@@ -86,7 +86,8 @@ export const ACTIONS = {
 
   close: { label: fixed('Close'), outcome: 'goes', region: 'sheet' },
   make: { label: fixed('Make'), outcome: 'commits', region: 'sheet', content: true },
-  bring_in: { label: fixed('Do it'), outcome: 'commits', region: 'sheet', content: true },
+  bring_in: { label: (f) => String(f['verb']), outcome: 'commits', region: 'sheet', content: true },
+  pay_with: { label: named, outcome: 'commits', region: 'sheet', content: true },
   wait_for: { label: named, outcome: 'spends_time', region: 'sheet', content: true },
   wait_go: { label: fixed('Wait'), outcome: 'spends_time', region: 'sheet' },
   not_yet: { label: fixed('Not yet'), outcome: 'goes', region: 'sheet' },

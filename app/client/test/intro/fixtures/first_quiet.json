@@ -1,5 +1,5 @@
 {
- "save_id": 53,
+ "save_id": 54,
  "commands": 6,
  "day": 1,
  "month": 2,
@@ -545,6 +545,7 @@
    "due": []
   }
  ],
+ "week_cart": "Next cart, Tuesday: salt, spirits.",
  "shelves": [
   {
    "id": "front",

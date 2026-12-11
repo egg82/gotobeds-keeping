@@ -30,7 +30,7 @@ HANDS = ("ebba",)
 """Whose hand a line may be written in: Ebba's, the slanted face and violet ink of her notes (owner, on #758)."""
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn", "door", "back_door")
-FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast", "given", "name", "item")
+FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast", "given", "name", "item", "pays", "good")
 AUTHORS = ("ebba", "you")
 YOU = ("address", "subject", "object", "possessive")
 
@@ -114,7 +114,7 @@ def recipe_from_data(data: Any, where: str = "") -> Recipe:
 
 @faults_as(ContentFormatError)
 def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
-    o = obj(data, where, ("id", "name", "from", "hours", "brings", "source"), ("wants", "arrives_in_days"))
+    o = obj(data, where, ("id", "name", "from", "hours", "brings", "source"), ("wants", "arrives_in_days", "verb"))
     supply = _supply(o["from"], at(where, "from"))
     if supply.kind not in SOURCING_KINDS:
         raise Fault(at(at(where, "from"), "kind"), "bad_value")
@@ -124,7 +124,8 @@ def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
                     hours=count(o["hours"], at(where, "hours")), brings=_inputs(o["brings"], at(where, "brings")),
                     wants=wants, source=source(o, where),
                     arrives_in_days=count(o["arrives_in_days"], at(where, "arrives_in_days"), 0)
-                    if "arrives_in_days" in o else 0)
+                    if "arrives_in_days" in o else 0,
+                    verb=text(o["verb"], at(where, "verb")) if "verb" in o else "Do it")
 
 
 def _piece(data: Any, where: str) -> Piece:

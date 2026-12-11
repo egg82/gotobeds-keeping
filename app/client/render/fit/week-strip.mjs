@@ -1,5 +1,5 @@
 // A real-browser check of the week strip at the head of the ledger column, on a phone and on a wide screen: seven cells
-// side by side inside the column, every label inside its own cell, the strip clear of the plaque under it, and a day that
+// side by side inside the column, every label inside its own cell, the cart line whole under them, the strip clear of the plaque under it, and a day that
 // passes drawn apart from a day play lands on. The page is the built bundle with its API stubbed from a captured week
 // (a commission lapsing, Wednesday and Thursday passing), so it needs no server and no bought art.
 // Usage: npm run build && node render/fit/week-strip.mjs
@@ -11,6 +11,8 @@ const SIZES = [[390, 844], [1280, 720]];
 // The cells given a width of their own: the seven no longer share the column.
 const WIDE_CELLS = '.weekstrip { grid-template-columns: repeat(7, 12em) !important; }';
 // A passing day drawn as a played one: the same board, rule and ink.
+// The cart line squeezed into a clipped box.
+const CLIPPED_LINE = '.weekcart { width: 3em !important; height: 1em !important; overflow: hidden !important; white-space: nowrap !important; }';
 const ALIKE = '.weekstrip .passes { background: var(--g2) !important; border-top: calc(var(--u) * .7px) solid var(--g5) !important; color: var(--g8) !important; }';
 
 /** What is wrong with the strip as laid out: cells off the column, a label outside its cell, a strip over the plaque. */
@@ -36,6 +38,14 @@ function measure() {
       if (lb.right > b.right + 0.5 || l.scrollWidth > l.clientWidth + 1) problems.push(`"${l.textContent}" runs out of its cell`);
     }
   }
+  const line = document.querySelector('.weekcart');
+  if (line === null) problems.push('no cart line under the strip');
+  else {
+    const l = box(line);
+    if (l.top < s.bottom - 0.5) problems.push('the cart line is over the strip');
+    if (l.left < col.left - 0.5 || l.right > col.right + 0.5) problems.push('the cart line runs out of the column');
+    if (line.scrollWidth > line.clientWidth + 1 || line.scrollHeight > line.clientHeight + 1) problems.push('the cart line is clipped');
+  }
   const plaque = document.querySelector('.plaque');
   if (plaque !== null && box(plaque).top < s.bottom - 0.5) problems.push('the strip is over the plaque');
   return { problems, cw: document.documentElement.clientWidth };
@@ -59,7 +69,7 @@ for (const size of SIZES) {
   console.log(`${size[0]} wide: ${real.length === 0 ? 'ok' : real.join('; ')}`);
   if (real.length > 0) failed = true;
 }
-for (const [name, css] of [['cells given widths of their own', WIDE_CELLS], ['a passing day drawn as a played one', ALIKE]]) {
+for (const [name, css] of [['cells given widths of their own', WIDE_CELLS], ['a passing day drawn as a played one', ALIKE], ['the cart line clipped', CLIPPED_LINE]]) {
   const caught = await stripAt(browser, SIZES[0], css);
   console.log(`${SIZES[0][0]} wide, plant "${name}": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
   if (caught.length === 0) failed = true;

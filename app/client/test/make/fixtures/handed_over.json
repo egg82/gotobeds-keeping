@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 21,
+  "save_id": 22,
   "commands": 5,
   "day": 1,
   "month": 2,
@@ -183,6 +183,7 @@
    {
     "id": "herb_bed",
     "name": "Tend Ebba's herb bed",
+    "verb": "Do it",
     "comes_with": null,
     "brought_by": null,
     "arrives": null,
@@ -230,6 +231,9 @@
      }
     ],
     "wants": [],
+    "lot": false,
+    "bought": false,
+    "pays": [],
     "takeable": true,
     "holdings": [
      {
@@ -696,6 +700,7 @@
     "due": []
    }
   ],
+  "week_cart": "Next cart, Tuesday: salt, spirits.",
   "shelves": [
    {
     "id": "front",

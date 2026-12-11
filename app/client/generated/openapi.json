@@ -3686,6 +3686,16 @@
             "type": "array",
             "title": "Wants"
           },
+          "cart": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "lets_go": {
             "type": "boolean",
             "title": "Lets Go"
@@ -3705,6 +3715,7 @@
           "skip_line",
           "passing",
           "wants",
+          "cart",
           "lets_go"
         ],
         "title": "EndSlotPreviewView",
@@ -5954,6 +5965,44 @@
         ],
         "title": "PanelOpenEvent"
       },
+      "PayView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ingredient",
+              "remedy"
+            ],
+            "title": "Kind"
+          },
+          "said": {
+            "type": "string",
+            "title": "Said"
+          },
+          "held": {
+            "type": "integer",
+            "title": "Held"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "said",
+          "held"
+        ],
+        "title": "PayView",
+        "description": "One thing a lot on the cart takes in payment, as the card names it."
+      },
       "PersonView": {
         "properties": {
           "id": {
@@ -7363,6 +7412,10 @@
             "type": "string",
             "title": "Name"
           },
+          "verb": {
+            "type": "string",
+            "title": "Verb"
+          },
           "comes_with": {
             "anyOf": [
               {
@@ -7413,6 +7466,21 @@
             "type": "array",
             "title": "Wants"
           },
+          "lot": {
+            "type": "boolean",
+            "title": "Lot"
+          },
+          "bought": {
+            "type": "boolean",
+            "title": "Bought"
+          },
+          "pays": {
+            "items": {
+              "$ref": "#/components/schemas/PayView"
+            },
+            "type": "array",
+            "title": "Pays"
+          },
           "takeable": {
             "type": "boolean",
             "title": "Takeable"
@@ -7429,12 +7497,16 @@
         "required": [
           "id",
           "name",
+          "verb",
           "comes_with",
           "brought_by",
           "arrives",
           "hours",
           "brings",
           "wants",
+          "lot",
+          "bought",
+          "pays",
           "takeable",
           "holdings"
         ],
@@ -7831,6 +7903,17 @@
             "type": "array",
             "title": "Week"
           },
+          "week_cart": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Cart"
+          },
           "shelves": {
             "items": {
               "$ref": "#/components/schemas/ShelfView"
@@ -7893,6 +7976,7 @@
           "offered_wait",
           "end_lands",
           "week",
+          "week_cart",
           "shelves",
           "introductions",
           "end_card"

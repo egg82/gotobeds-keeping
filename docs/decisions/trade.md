@@ -6,8 +6,8 @@ Part of the game's decisions. The index, and how to cite a section, is `docs/dec
 
 The afternoon brings stock in without leaving the shop (the design doc's "Sourcing without leaving"; the story bible's
 "Where your stock comes from"). Each way of doing it is a command that states its hours, what it brings and what it
-takes before the player commits: tending Ebba's herb bed (any afternoon, common plants, nothing taken) or ordering from
-Josiah's cart (only on the carter's days, paid with a bottled remedy for Coldhythe, since anything Mardle sends away
+takes before the player commits: tending Ebba's herb bed (any afternoon, common plants, nothing taken) or buying a lot from
+Josiah's cart (only on the carter's days, paid with a bottled remedy or a plant for Coldhythe, since anything Mardle sends away
 leaves on his cart). A content check keeps the two in step: what the calendar says the herb bed or the carter brings is
 what sourcing can put in stock. The squeeze is the price and the hours: the shop's one bottle of stock pays either
 Josiah's counter trade or the cart, and a sleep tea the cart takes may be the one Bryony is owed.
@@ -18,6 +18,39 @@ no carter sourcing would be accepted on its arrival afternoon (`no_sourcing_on_a
 On a day the story does not
 fill the herb bed stops the afternoon only while what it brings would let something owed be made, and with nothing open
 only the cart stops (`docs/decisions/days.md, "Every played day is worth playing"`; "The cart holds its afternoon", below).
+
+## The cart's lots turn in a fixed order
+
+The cart's one order is two lots of one: a bag of salt (`carter_order`, the id it always had) and a bottle of spirits
+(`cart_spirits`), each paid with one remedy or one herb-bed plant, the player's pick of its `wants` (`Source.pays`). Which
+lots the cart brings on a day is a rotation in `app/gotobeds_app/content/data/counter/lots.json` (a load per cart day, the nth cart day since day 1 taking
+load n mod the season's list), worked out from the calendar, never rolled (`engine/supply/lots.py`). Today every season's
+one load holds both lots; the file is the place the imported goods of a later change join the rotation. The calendar's
+arrivals list only the day's lot goods. The lots are paid in herb-bed plants as well as remedies, so one tending (2 hours)
+pays for two lots (sage and bog myrtle), and the size of a lot is the lever, not a count shown on the slip.
+
+The guarantee is a content check that fails: every made-remedy promise, from every day it can open, has its inputs
+reachable within its `promise_days`, and every input a standing want needs is reachable within the week from its scene, by
+a player who sources once a day, from the herb bed or a lot on the cart that day (`not_sourced_in_time`;
+`engine/supply/guarantee.py`). Nothing is rolled and no lot is held back, so a miss is the player's: the simulator reads each
+commission that lapses owing a remedy as "a source was offered in the window" or "none was offered", and the second is a
+failure (`sim/guarantee/misses.py`). Which lot was bought today is saved state (`State.bought`, a lot's id and the day, added
+at checkpoint FORMAT 8 with an empty `UPGRADES` step, since no live save holds one), so a second `Source` on a bought lot is
+refused (`already_bought`), over the API as in the engine.
+
+The lots are bought in the supplies sheet, where the player finds them cold. On a cart afternoon the slip says Josiah's cart
+is in, and the Supplies button glows for as long as one lot is unbought. Each lot is a card laid out as the herb bed's ("Salt, one bag"; Brings, with its stock and what it is
+used in; Costs one, the payments with the stock held; "Takes 1 h" in the footer) with its own Buy; the herb bed's card keeps "Do it". Both are
+`bring_in`, whose label is the sourcing's authored `verb` (a lot's is "Buy"), so no second control shares its outcome.
+Buy asks "What goes up to Coldhythe for it?" and lists each payment the shop holds, one choice each, nothing committed until
+one is picked; closing the prompt loses nothing. The pick says what happened ("Josiah takes your sage and hands down the
+salt.") and the card turns to "Bought today." with no Buy. A lot is bought once a day. On ending the slot with a lot
+unbought, the End sheet asks first and says so, built by the server: with nothing bought "Josiah's cart goes on to
+Coldhythe without your order."; with some bought, "Josiah's cart goes on to Coldhythe with the spirits." naming the unbought
+good. With every lot bought there is no line. One line under the week
+strip, at the panel's normal text size, names the lots: "Next cart, Friday: salt, spirits." or "Josiah's cart today: salt,
+spirits.". The missed-chance line and the "Needs salt" line on a commission wait for the imported goods, since no commission
+needs a cart input until then.
 
 ## The cart holds its afternoon
 

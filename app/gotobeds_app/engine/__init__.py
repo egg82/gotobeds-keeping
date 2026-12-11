@@ -158,7 +158,7 @@ work concludes. Wire form: `("terms", {"visit": str, "term": str})`.
 (each `Arrival` from a calendar event or a placed trade visit, and who is expected), then the later days as `RumourDay`s
 (the content's `rumours` placed on them, and who is expected), never with arrivals. `arrivals_on`, `arrivals_for`, `offered`,
 `expected_on` and `short_between` (a remedy's recipe inputs with no offering between two days) are the rules it is built
-from (`supply/schedule.py`).
+from (`supply/schedule.py`); `unsourced_between` asks the same with one sourcing a day (`supply/guarantee.py`).
 
 # Sourcing
 
@@ -211,14 +211,14 @@ from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Me
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, News, When, content_from_data, days_from_data,
-    ingredient_from_data, line_from_data,
-    recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data,
-    visit_from_data,
+    ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data, visit_from_data,
 )
 from .supply.schedule import (
     CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_for, arrivals_on, coming_on, expected_on, offered, recipe_for,
     schedule, short_between,
 )
+from .supply.guarantee import unsourced, unsourced_between
+from .supply.lots import cart_days, lots_on, on_cart
 from .supply.source import SOURCING_SLOT, Offer, feeds_owed, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.call import CallWork, call_work, stay_ring, stayed, stays_until
@@ -282,7 +282,7 @@ __all__ = [
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR", "worth",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "YEARS_LEFT", "at_edge", "about_ending", "frozen", "GAME_OVER", "card_line", "close_chosen", "close_scenes", "last_slot", "over", "has_scenes", "scene_step",
     "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
-    "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
+    "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between", "unsourced", "unsourced_between", "cart_days", "lots_on", "on_cart",
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "releasing_wrote", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",

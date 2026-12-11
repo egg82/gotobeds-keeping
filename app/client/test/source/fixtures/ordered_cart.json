@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 28,
+  "save_id": 29,
   "commands": 9,
   "day": 2,
   "month": 2,
@@ -163,15 +163,7 @@
     "kind": "ingredient",
     "name": "Salt",
     "icon": "salt",
-    "count": 3,
-    "no_more": false
-   },
-   {
-    "id": "spirits",
-    "kind": "ingredient",
-    "name": "Spirits",
-    "icon": "spirits",
-    "count": 1,
+    "count": 2,
     "no_more": false
    }
   ],
@@ -343,6 +335,27 @@
         "weekdays": []
        }
       ]
+     },
+     {
+      "ingredient": {
+       "id": "spirits",
+       "name": "Spirits",
+       "icon": "spirits"
+      },
+      "count": 1,
+      "short": 1,
+      "sources": [
+       {
+        "kind": "event",
+        "name": "The carter",
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": [
+         "tuesday",
+         "friday"
+        ]
+       }
+      ]
      }
     ],
     "owed_to": [],
@@ -353,6 +366,7 @@
    {
     "id": "herb_bed",
     "name": "Tend Ebba's herb bed",
+    "verb": "Do it",
     "comes_with": null,
     "brought_by": null,
     "arrives": null,
@@ -400,6 +414,9 @@
      }
     ],
     "wants": [],
+    "lot": false,
+    "bought": false,
+    "pays": [],
     "takeable": true,
     "holdings": [
      {
@@ -466,7 +483,8 @@
    },
    {
     "id": "carter_order",
-    "name": "Order from Josiah's cart",
+    "name": "Salt, one bag",
+    "verb": "Buy",
     "comes_with": "The carter",
     "brought_by": null,
     "arrives": null,
@@ -478,8 +496,159 @@
        "name": "Salt",
        "icon": "salt"
       },
-      "count": 2
+      "count": 1
+     }
+    ],
+    "wants": [
+     {
+      "id": "bottled_stock",
+      "name": "Bottled remedies for Coldhythe",
+      "kind": "remedy"
      },
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy"
+     },
+     {
+      "id": "salted_eel",
+      "name": "Salted eel",
+      "kind": "remedy"
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient"
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient"
+     }
+    ],
+    "lot": true,
+    "bought": true,
+    "pays": [
+     {
+      "id": "bottled_stock",
+      "name": "Bottled remedies for Coldhythe",
+      "kind": "remedy",
+      "said": "bottle",
+      "held": 0
+     },
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "said": "sleep tea",
+      "held": 0
+     },
+     {
+      "id": "salted_eel",
+      "name": "Salted eel",
+      "kind": "remedy",
+      "said": "salted eel",
+      "held": 0
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient",
+      "said": "sage",
+      "held": 0
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient",
+      "said": "bog myrtle",
+      "held": 0
+     }
+    ],
+    "takeable": false,
+    "holdings": [
+     {
+      "id": "salt",
+      "name": "Salt",
+      "kind": "ingredient",
+      "held_now": 2,
+      "held_after": 2,
+      "used_in": [
+       {
+        "id": "salted_eel",
+        "name": "Salted eel"
+       }
+      ],
+      "label": null,
+      "no_more": false,
+      "owed": []
+     },
+     {
+      "id": "bottled_stock",
+      "name": "Bottled remedies for Coldhythe",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+      "no_more": false,
+      "owed": []
+     },
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": "For anyone who can't sleep.",
+      "no_more": false,
+      "owed": []
+     },
+     {
+      "id": "salted_eel",
+      "name": "Salted eel",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": null,
+      "no_more": false,
+      "owed": []
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": null,
+      "no_more": false,
+      "owed": []
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": null,
+      "no_more": false,
+      "owed": []
+     }
+    ]
+   },
+   {
+    "id": "cart_spirits",
+    "name": "Spirits, one bottle",
+    "verb": "Buy",
+    "comes_with": "The carter",
+    "brought_by": null,
+    "arrives": null,
+    "hours": 1,
+    "brings": [
      {
       "ingredient": {
        "id": "spirits",
@@ -499,32 +668,70 @@
       "id": "sleep_tea",
       "name": "Sleep tea",
       "kind": "remedy"
+     },
+     {
+      "id": "salted_eel",
+      "name": "Salted eel",
+      "kind": "remedy"
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient"
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient"
+     }
+    ],
+    "lot": true,
+    "bought": false,
+    "pays": [
+     {
+      "id": "bottled_stock",
+      "name": "Bottled remedies for Coldhythe",
+      "kind": "remedy",
+      "said": "bottle",
+      "held": 0
+     },
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "said": "sleep tea",
+      "held": 0
+     },
+     {
+      "id": "salted_eel",
+      "name": "Salted eel",
+      "kind": "remedy",
+      "said": "salted eel",
+      "held": 0
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient",
+      "said": "sage",
+      "held": 0
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient",
+      "said": "bog myrtle",
+      "held": 0
      }
     ],
     "takeable": false,
     "holdings": [
      {
-      "id": "salt",
-      "name": "Salt",
-      "kind": "ingredient",
-      "held_now": 3,
-      "held_after": 3,
-      "used_in": [
-       {
-        "id": "salted_eel",
-        "name": "Salted eel"
-       }
-      ],
-      "label": null,
-      "no_more": false,
-      "owed": []
-     },
-     {
       "id": "spirits",
       "name": "Spirits",
       "kind": "ingredient",
-      "held_now": 1,
-      "held_after": 1,
+      "held_now": 0,
+      "held_after": 0,
       "used_in": [
        {
         "id": "bottled_stock",
@@ -554,6 +761,39 @@
       "held_after": 0,
       "used_in": [],
       "label": "For anyone who can't sleep.",
+      "no_more": false,
+      "owed": []
+     },
+     {
+      "id": "salted_eel",
+      "name": "Salted eel",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": null,
+      "no_more": false,
+      "owed": []
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": null,
+      "no_more": false,
+      "owed": []
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": null,
       "no_more": false,
       "owed": []
      }
@@ -942,6 +1182,7 @@
     "due": []
    }
   ],
+  "week_cart": "Josiah's cart today: salt, spirits.",
   "shelves": [
    {
     "id": "front",
@@ -1076,14 +1317,55 @@
   "end_card": null
  },
  "passed": [],
- "said": [],
+ "said": [
+  {
+   "id": "cart_bought",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Josiah takes your ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "sleep tea",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": " and hands down the ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "salt",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": ".",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null,
+   "hand": null
+  }
+ ],
  "place": {
   "screens": [],
   "after": 9,
   "said": [
    {
     "line": {
-     "id": "ivy_customer_goes_left",
+     "id": "cart_bought",
      "speaker": {
       "kind": "shop",
       "id": null,
@@ -1092,14 +1374,24 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "\"Never mind, then,\" Ivy says. She ",
+       "text": "Josiah takes your ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "goes out with nothing",
+       "text": "sleep tea",
        "points_at": [],
-       "cue": "door"
+       "cue": null
+      },
+      {
+       "text": " and hands down the ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "salt",
+       "points_at": [],
+       "cue": null
       },
       {
        "text": ".",
@@ -1112,13 +1404,7 @@
      "light": null,
      "hand": null
     },
-    "people": [
-     {
-      "id": "ivy",
-      "name": "Ivy Pask",
-      "portrait": "ivy"
-     }
-    ]
+    "people": []
    }
   ],
   "passed": [],

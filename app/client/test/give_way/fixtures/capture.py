@@ -87,7 +87,7 @@ ROUTE = [
     ('serve', {'visit': 'hob_hands_chapped', 'condition': 'chapped', 'remedy': 'goose_fat'}),
     ('serve', {'visit': 'wilf_hands_festered', 'condition': 'festered', 'remedy': 'yarrow'}),
     ('serve', {'visit': 'ivy_cough_feverish', 'condition': 'chest_fever', 'remedy': 'elder_rob'}), ('end_slot', {}),
-    ('next', {}),
+    ('end_slot', {}), ('next', {}),
 ]
 
 for old in call('GET', '/api/saves')[1]['saves']:  # an account holds only a few saves

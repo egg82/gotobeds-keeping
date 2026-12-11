@@ -153,6 +153,8 @@ class State:
     tried: tuple[tuple[str, int], ...] = ()
     """(recipe id, day) for each recipe the first time a `Make` of it was committed, whether it made anything or a kept
     input stopped it, in that order (`standing/known.py`)."""
+    bought: tuple[tuple[str, int], ...] = ()
+    """(sourcing id, day) for each cart lot a `Source` took, in that order (`supply/source.py`): a lot is bought once a day."""
     clues: tuple[tuple[str, int], ...] = ()
     """(shelf id, day) for each shelf's clue the first time the player saw it, in that order (`counter/clue.py`)."""
     diagnosed: tuple[tuple[str, str, str], ...] = ()

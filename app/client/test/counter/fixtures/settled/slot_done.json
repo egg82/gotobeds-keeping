@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 7,
+  "save_id": 8,
   "commands": 4,
   "day": 1,
   "month": 2,
@@ -475,6 +475,7 @@
     "due": []
    }
   ],
+  "week_cart": "Next cart, Tuesday: salt, spirits.",
   "shelves": [
    {
     "id": "front",

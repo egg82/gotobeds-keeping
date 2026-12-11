@@ -44,7 +44,7 @@ IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelv
              "achievements": Path("account", "achievements.json"), "exits": Path("counter", "exits.json"),
              "introductions": Path("front", "introductions.json"), "customers": Path("counter", "customers.json"),
              "days_passed": Path("counter", "days_passed.json"), "years_marks": Path("workings", "years_marks.json"),
-             "dressing": Path("room", "dressing.json")}
+             "dressing": Path("room", "dressing.json"), "lots": Path("counter", "lots.json")}
 """Content kinds whose file is not `<kind>.json` at the top of the data directory."""
 NO_THREADINGS: Mapping[str, ring.Case] = MappingProxyType({})
 NO_UNTHREADINGS: Mapping[str, Unthreading] = MappingProxyType({})

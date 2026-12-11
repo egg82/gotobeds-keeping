@@ -29,8 +29,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  (`back_room/renewal.py`).
     Choose(visit, pick)  ("choose", {"visit": str, "pick": str}): take one of the picks the ask visit at the counter
                  offers, by its `outcome` id (`counter/ask.py`).
-    Source(sourcing)  ("source", {"sourcing": str}): bring stock in by the afternoon's sourcing with that id
-                 (`supply/source.py`).
+    Source(sourcing, pays)  ("source", {"sourcing": str, "pays"?: str}): bring stock in by the afternoon's sourcing
+                 with that id, paid with `pays` when given (`supply/source.py`).
     Unthread(visit, charms)  ("unthread", {"visit": str, "charms": [str, ...]}): release the keeping a commission owes
                  at night, taking `charms` off in that order, and unthread it (`back_room/release.py`); no charms, on a
                  releasing that plays in one tap (`ReleaseWork.one_tap`), take off its one winning set.
@@ -143,6 +143,8 @@ class Choose:
 @dataclass(frozen=True)
 class Source:
     sourcing: str
+    pays: str | None = None
+    """Which of the sourcing's `wants` it is paid with; None: the first the shop holds."""
 
 
 @dataclass(frozen=True)

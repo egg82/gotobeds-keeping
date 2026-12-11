@@ -1,5 +1,5 @@
 {
- "save_id": 44,
+ "save_id": 45,
  "commands": 14,
  "day": 4,
  "month": 2,
@@ -443,6 +443,7 @@
   {
    "id": "bryony_sundew",
    "name": "Ask Bryony for sundew",
+   "verb": "Do it",
    "comes_with": null,
    "brought_by": "Bryony Teale",
    "arrives": {
@@ -490,6 +491,9 @@
      "kind": "ingredient"
     }
    ],
+   "lot": false,
+   "bought": false,
+   "pays": [],
    "takeable": true,
    "holdings": [
     {
@@ -930,6 +934,7 @@
    "due": []
   }
  ],
+ "week_cart": "Next cart, Friday: salt, spirits.",
  "shelves": [
   {
    "id": "front",

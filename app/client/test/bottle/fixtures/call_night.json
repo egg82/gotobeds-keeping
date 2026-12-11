@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 274,
+ "commands": 292,
  "day": 149,
  "month": 6,
  "day_of_month": 30,
@@ -102,14 +102,6 @@
    "name": "Comfrey",
    "icon": "comfrey",
    "count": 1,
-   "no_more": false
-  },
-  {
-   "id": "horse_chestnut",
-   "kind": "ingredient",
-   "name": "Horse chestnuts",
-   "icon": "chestnut",
-   "count": 2,
    "no_more": false
   },
   {
@@ -433,7 +425,7 @@
   "door.notice": null,
   "window.sill": "sill_green",
   "wall.shelf": "wallshelf_c",
-  "wall.cups": "two_cups",
+  "wall.cups": null,
   "wall.jar": "linctus_jar",
   "counter.cups": null,
   "counter.mid_a": "calling_jug",
@@ -757,6 +749,7 @@
    "due": []
   }
  ],
+ "week_cart": "Josiah's cart today: salt, spirits.",
  "shelves": [
   {
    "id": "front",
