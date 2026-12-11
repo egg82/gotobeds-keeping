@@ -1,7 +1,7 @@
 // The church door across the way, seen at the window's edge: the sexton's last readings of the water, chalked one under
 // another as a chalk stroke, long if it moved and short if it stuck, the newest at the foot. The server decides whether each stuck; the
-// page only draws it, and the words stay in the label. No owned sprite is a church door, so the door is the planks tile
-// with code-drawn strokes, as the cords are.
+// page only draws it, and the words stay in the label. No owned sprite is a church door, so the door is an arched
+// stone-grey outline with code-drawn strokes, as the cords are.
 import type { ChalkView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
