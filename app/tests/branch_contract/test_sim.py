@@ -32,9 +32,10 @@ def _on_ending() -> set[str]:
 
 
 def _on_save() -> set[str]:
-    """Beats waiting on a morning slept through or a shelf's clue seen, which no steered run aims at."""
+    """Beats waiting on a morning slept through, a shelf's clue seen, a ring let lapse or a news line said, which no steered
+    run aims at."""
     return {s.id for s in library().content.scenes if s.when is not None and s.id not in _riders()
-            and any(c.slept or c.clue for c in s.when.conditions)}
+            and any(c.slept or c.clue or c.ring or c.said for c in s.when.conditions)}
 
 
 def _named() -> set[tuple[str, str]]:

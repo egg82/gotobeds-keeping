@@ -12,6 +12,8 @@ CI = TESTS.parents[1] / ".github" / "workflows" / "ci.yml"
 
 
 def reads_docs(source: str) -> bool:
+    if "docs" not in source and "tests.gates.tree" not in source:
+        return False
     tree = ast.parse(source)
     if any(isinstance(n, ast.ImportFrom) and n.module == "tests.gates.tree" for n in ast.walk(tree)):
         return True

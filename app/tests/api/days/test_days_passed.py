@@ -45,8 +45,8 @@ def later(opener: str, *sentences: str | list[str]) -> str:
     return " ".join(sentence(x) for x in [opener, *(s if isinstance(s, str) else PASSED.listed(s) for s in sentences)])
 
 
-def count(case: str, n: int = 0) -> str:
-    return frag(PASSED.counts[case], count=PASSED.number(n))
+def count(case: str, n: int = 0, weekday: str = "") -> str:
+    return frag(PASSED.counts[case], count=PASSED.number(n), weekday=weekday)
 
 
 def said(days: range, state: engine.State = START, later: int | None = None, **changes: object) -> str:
@@ -78,6 +78,14 @@ def test_only_days_with_no_event_are_quiet() -> None:
     assert said(range(7, 9)) == later(count("days_quiet", 2))  # Sunday and Monday
     assert said(range(4, 5)) == later(count("day"))  # a Thursday, Cobb unmet: nothing said, but not quiet
     assert said(range(2, 4)) == later(count("days", 2))  # the carter's Tuesday, the carter unmet
+
+
+def test_the_quiet_opener_counts_the_days_that_went_unplayed() -> None:
+    assert said(range(3, 4), later=2) == later(count("day_quiet", weekday="Wednesday"))  # one unplayed Wednesday: "After a quiet Wednesday."
+    assert said(range(7, 9), later=3) == later(count("days_quiet", 2))  # two unplayed, three by the date
+    assert said(range(3, 4), later=2).startswith("After a quiet Wednesday.")
+    assert said(range(7, 9), later=3).startswith("After two quiet days.")
+    assert said(range(9, 10), later=2) == later(count("days", 2))  # not quiet: the plain form counts the date difference
 
 
 def test_a_skip_counts_the_date_difference_so_monday_to_saturday_is_five_days_later() -> None:

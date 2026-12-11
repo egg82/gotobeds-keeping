@@ -28,6 +28,15 @@ class ArrivalView(BaseModel):
     """Whose owed commissions, due that day or later, this can supply: their villagers, in ledger order."""
 
 
+class RumourView(BaseModel):
+    """Something said about a later day. Never a promise: it may not happen."""
+
+    id: str
+    line: LineView
+    icon: str | None
+    """A sprite id among the cut icons, or None."""
+
+
 class SupplyDayView(BaseModel):
     """A day whose supply is certain (today and the next `CERTAIN_DAYS`, or the whole week once the walk is set):
     everything on it comes true. The walk's day and the days after it carry no event or feast."""
@@ -36,18 +45,11 @@ class SupplyDayView(BaseModel):
     arrivals: list[ArrivalView]
     expected: list[PersonView]
     """Who comes to the counter that day, as content places them."""
+    rumours: list[RumourView]
+    """What was said of the day before it turned certain, kept until the day is today; still told, never a promise."""
     walk: bool
     """The shopkeeper walks into the marsh at this day's dawn: the last years are paid, so this day and every one after
     it bring nothing and expect no one."""
-
-
-class RumourView(BaseModel):
-    """Something said about a later day. Never a promise: it may not happen."""
-
-    id: str
-    line: LineView
-    icon: str | None
-    """A sprite id among the cut icons, or None."""
 
 
 class RumourDayView(BaseModel):
@@ -97,7 +99,8 @@ def schedule_view(state: engine.State, world: engine.World) -> ScheduleView:
     def shown(day: int) -> DayView:
         return day_shown(state, world, facts(day))
     certain = [SupplyDayView(day=shown(d.day), arrivals=[_arrival(world, state, a) for a in d.arrivals],
-                             expected=[person(content, v) for v in d.expected], walk=d.walk) for d in plan.certain]
+                             expected=[person(content, v) for v in d.expected],
+                             rumours=[_rumour(content, state, r) for r in d.rumours], walk=d.walk) for d in plan.certain]
     rumoured = [RumourDayView(day=shown(d.day), rumours=[_rumour(content, state, r) for r in d.rumours],
                               expected=[person(content, v) for v in d.expected]) for d in plan.rumoured]
     return ScheduleView(certain=certain, rumoured=rumoured)
