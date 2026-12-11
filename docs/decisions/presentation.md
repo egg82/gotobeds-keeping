@@ -325,8 +325,17 @@ the control is greyed rather than left live to shake. Unguided cases only: the g
 view sends the verdicts a tie-off holds on (`holds`, never what each leads to), and the page greys Tie off from those and
 its own live reading.
 
-- **Tie off** shows a line under the foot while the ring is full and does not hold: "As it's threaded, this ring frees
-  {name}. Tie off once it holds fast." or "As it's threaded, nothing holds {name}. Tie off once it holds fast."
+- **Tie off** shows a line under the foot while it is greyed. With a place empty (every unguided threading, knots
+  included, the count taken from the ring's length, #829): "Fill all {places} places to tie off. {n} {is|are}
+  empty." It says nothing of the answer, so a knot's miss stays the asker's to answer. With a full ring
+  that does not hold: "As it's threaded, this ring frees {name}. Tie off once it holds fast." or "As it's threaded,
+  nothing holds {name}. Tie off once it holds fast." A full knot is never greyed.
+- **The ring's status** reads a result only from a whole ring: an unguided ring with an empty place shows no status, never
+  "held fast" at two of five places (#829). The partial reading is not shown in its place, because "not held" at a gap
+  promises as much as "held fast" does, and each charm's caption already says what it does now. The guided First keeps its
+  status as it was.
+- **The End sheet** says a waiting customer "leaves unserved.", since "leaves." read as harmless (#829). A waiting trade
+  keeps "leaves without trading." and a scene keeps its own line.
 - **Unthread it** is greyed while the plan's status is not "released"; the status line beside the plan already says
   why, so it has no line of its own yet.
 - **Renew** was already greyed from the listing's refusal; its frame now says why, keyed on the server's `refused` code:

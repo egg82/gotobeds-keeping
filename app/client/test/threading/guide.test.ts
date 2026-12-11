@@ -51,14 +51,14 @@ assert.equal(isTarget(free(empty), pick('tooth')), false, 'nothing glows unguide
 // The words: each charm says what it does now, and the goal reads from the verdict.
 const held = readingOf(kit, full);
 assert.deepEqual([0, 1, 3].map((i) => captionOf(kit, full, held, i)), ['names Kit', 'holds Kit', 'roots Kit']);
-assert.equal(statusOf(kit, held), 'Kit held fast');
+assert.equal(statusOf(kit, full, held), 'Kit held fast');
 const freed: Ring = ['tooth', 'bit', 'grass', 'feather'];
 assert.equal(captionOf(kit, freed, readingOf(kit, freed), 3), 'frees Kit');
-assert.equal(statusOf(kit, readingOf(kit, freed)), 'Kit freed');
+assert.equal(statusOf(kit, freed, readingOf(kit, freed)), 'Kit freed');
 const apart: Ring = ['bit', null, null, null];
 assert.equal(captionOf(kit, apart, readingOf(kit, apart), 0), 'holds nothing');
 assert.equal(captionOf(kit, apart, readingOf(kit, apart), 1), null);
-assert.equal(statusOf(kit, readingOf(kit, empty)), 'Kit not held');
+assert.equal(statusOf(kit, empty, readingOf(kit, empty)), 'Kit not held', 'the guided First shows its starting reading');
 assert.equal(goalOf(kit), 'Hold Kit.');
 
 // What a greyed Tie off says: one line for a ring that frees the subject, one for a ring that holds nothing; none while a
@@ -68,5 +68,28 @@ assert.equal(lineOf(freed), "As it's threaded, this ring frees Kit. Tie off once
 assert.equal(lineOf(['tooth', 'grass', 'bit', 'feather']), "As it's threaded, nothing holds Kit. Tie off once it holds fast.");
 assert.equal(lineOf(full), null);
 assert.equal(lineOf(freed, true), null);
-assert.equal(lineOf(['tooth', 'bit', 'grass', null]), null);
-assert.equal(lineOf(empty), null);
+// While a place is empty the line says so with the ring's own length, for a keeping and a knot alike, and hints at nothing.
+const unguided = { ...kit, guide: [] };
+const knot = { ...unguided, everyday: true };
+const linesOf = (table: ThreadingView, ring: Ring, isGuided = false): string | null => missLine(table, ring, readingOf(table, ring), isGuided);
+const wanting = 'Fill all 4 places to tie off. 1 is empty.';
+assert.equal(lineOf(['tooth', 'bit', 'grass', null]), wanting);
+assert.equal(linesOf(knot, ['tooth', 'bit', 'grass', null]), wanting, 'a knot says it too');
+assert.equal(linesOf(knot, ['tooth', 'bit', null, null]), 'Fill all 4 places to tie off. 2 are empty.');
+assert.equal(lineOf(empty), 'Fill all 4 places to tie off. 4 are empty.');
+assert.equal(linesOf(knot, ['tooth', 'bit', 'grass', null, null]), 'Fill all 5 places to tie off. 2 are empty.', 'the count is the ring length');
+assert.equal(linesOf(knot, full), null, 'a full knot is never greyed');
+assert.equal(linesOf(knot, ['tooth', 'bit', 'grass', null], true), null, 'the guided First has its own words');
+assert.equal(lineOf(full), null);
+
+// The status reads a result only from a whole ring: an unguided ring with an empty place shows nothing.
+const statusIn = (table: ThreadingView, ring: Ring): string | null => statusOf(table, ring, readingOf(table, ring));
+assert.equal(statusIn(unguided, full), 'Kit held fast');
+const gap: Ring = ['tooth', 'bit', 'feather', null];
+assert.equal(statusIn(unguided, gap), null, 'no "held fast" with a place empty');
+assert.equal(statusIn(unguided, empty), null);
+assert.equal(statusIn(kit, gap), 'Kit held fast', 'the guided First is as it was');
+
+// The goal line is the case's own where it has one; the built line keys on the field, not on what any text says.
+assert.equal(goalOf({ ...kit, goal_line: 'Tie it to the post.' }), 'Tie it to the post.');
+assert.equal(goalOf({ ...kit, goal_line: null }), 'Hold Kit.');
