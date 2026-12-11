@@ -11,8 +11,8 @@ import lapsing from '../fixtures/lapse/state_commission_lapsing.json';
 
 const doc = asDoc(new FakeDocument());
 const counter = counterFrom(lapsing as StateView);
-const strip = asFake(drawStrip(doc, counter.week));
-const cells = strip.kids.map((k) => (typeof k === 'string' ? null : k)).filter((k) => k !== null);
+const list = (week: typeof counter.week, cart: string | null) => asFake(asFake(drawStrip(doc, week, cart)).kids[0] as never);
+const cells = list(counter.week, null).kids.map((k) => (typeof k === 'string' ? null : k)).filter((k) => k !== null);
 
 assert.equal(cells.length, 7, 'seven days');
 assert.deepEqual(cells.map((c) => c.className.split(' ').filter((x) => x !== 'day')),
@@ -25,8 +25,13 @@ assert.ok(said(6).includes('what:Cobb'), 'Cobb shows on a day that passes');
 assert.ok(said(5).includes('sr:no play'), 'a passing day says so to a screen reader');
 assert.ok(said(0).includes('sr:today'), 'today says so to a screen reader');
 
+// The cart line sits under the strip as one paragraph, and is not drawn when the server sends none.
+const withCart = asFake(drawStrip(doc, counter.week, 'Next cart, Friday: salt, spirits.')).kids.map((k) => (typeof k === 'string' ? k : k.className + ':' + k.text));
+assert.deepEqual(withCart.slice(1), ['weekcart:Next cart, Friday: salt, spirits.']);
+assert.equal(asFake(drawStrip(doc, counter.week, null)).kids.length, 1, 'no cart, no line');
+
 // The control: a week with no passing day draws none.
-assert.equal(asFake(drawStrip(doc, counter.week.map((d) => ({ ...d, played: true })))).kids.filter((k) => typeof k !== 'string' && k.classList.contains('passes')).length, 0);
+assert.equal(list(counter.week.map((d) => ({ ...d, played: true })), null).kids.filter((k) => typeof k !== 'string' && k.classList.contains('passes')).length, 0);
 
 // The counter's plaque leaves the weekday to today's cell; the back room's keeps it.
 assert.equal(asFake(plaque(doc, counter, false)).kids.filter((k) => typeof k !== 'string' && k.className === 'when').length, 0);

@@ -20,14 +20,26 @@ class WeekDayView(BaseModel):
     """Play lands on the day if each slot is ended in turn; false when the days pass without play. Today is played."""
     due: list[PersonView]
     """The villagers whose commissions are last servable on this day, in ledger order; none from the walk's day on."""
-    lots: list[str]
-    """The names of the goods the cart's lots bring on this day, in the calendar's order; empty on a day the cart does
-    not come, or beyond today and the `CERTAIN_DAYS` after it, whose lots the calendar does not yet show."""
 
 
-def _lots(world: engine.World, day: int) -> list[str]:
+def lots_on(world: engine.World, day: int) -> list[str]:
     names = {i.id: i.name for i in world.content.ingredients}
     return [names[x] for a in engine.arrivals_on(world, day) if a.by == "event" for x in a.ingredients]
+
+
+def cart_line(state: engine.State, world: engine.World) -> str | None:
+    """The line under the strip: today's cart and its goods, else the next cart day in the strip's certain days and its
+    goods; None when the cart is not coming in them or the world has no lots."""
+    lots = world.content.lots
+    walk = engine.walk_day(state, world)
+    if lots is None:
+        return None
+    for one in engine.week(state, world)[: engine.CERTAIN_DAYS + 1]:
+        goods = [] if walk is not None and one.facts.day >= walk else lots_on(world, one.facts.day)
+        if goods:
+            said = ", ".join(g.lower() for g in goods)
+            return f"{lots.name} today: {said}." if one.facts.day == state.day else f"Next cart, {one.facts.weekday.capitalize()}: {said}."
+    return None
 
 
 def week_view(state: engine.State, world: engine.World) -> list[WeekDayView]:
@@ -39,6 +51,5 @@ def week_view(state: engine.State, world: engine.World) -> list[WeekDayView]:
         walked = walk is not None and one.facts.day >= walk
         facts = replace(one.facts, events=(), feast=None, village_names=()) if walked else one.facts
         due = [] if walked else [person(world.content, villagers[o.visit]) for o in owing if o.due == one.facts.day]
-        lots = [] if walked or one.facts.day > state.day + engine.CERTAIN_DAYS else _lots(world, one.facts.day)
-        out.append(WeekDayView(day=day_shown(state, world, facts), played=one.played, due=due, lots=lots))
+        out.append(WeekDayView(day=day_shown(state, world, facts), played=one.played, due=due))
     return out

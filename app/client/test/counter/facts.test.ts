@@ -13,7 +13,7 @@ const base: StateView = {
   chalk: null, dressing: {}, figures: [], assessor: null,
   you: { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 }, opening: null,
   introductions: { on: false, step: null, greyed: [], tidy: null }, end_card: null,
-  offered_wait: null, week: [],
+  offered_wait: null, week: [], week_cart: null,
   slot_done: false, closing: null, shelves: [], wants: [],
   end_lands: { slot: 'afternoon', past_next: false, day: { day: 0, month: 2, day_of_month: 2, weekday: 'monday', years_ahead: 0, village_names: ['Carter'], feast: null, moon: null, season: 'winter', weather: null, events: [], closed: [] } },
 };

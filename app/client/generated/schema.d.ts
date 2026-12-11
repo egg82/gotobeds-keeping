@@ -2416,6 +2416,8 @@ export interface components {
             end_lands: components["schemas"]["EndLandsView"];
             /** Week */
             week: components["schemas"]["WeekDayView"][];
+            /** Week Cart */
+            week_cart: string | null;
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
             introductions: components["schemas"]["IntroductionsView"];
@@ -2804,8 +2806,6 @@ export interface components {
             played: boolean;
             /** Due */
             due: components["schemas"]["PersonView"][];
-            /** Lots */
-            lots: string[];
         };
         /**
          * YouView

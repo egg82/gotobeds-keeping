@@ -6,7 +6,7 @@ from dataclasses import replace
 from gotobeds_app.api.line_views import LineView
 from gotobeds_app.api.views.lots.cart import bought_line, cart_open
 from gotobeds_app.api.views.end_slot import end_slot_view
-from gotobeds_app.api.views.days.week import week_view
+from gotobeds_app.api.views.days.week import cart_line
 from gotobeds_app.api.views.sourcing import sourcing_view
 from gotobeds_app.engine import Slot, Source, apply, new_game
 from tests.sim_contract.lib import library
@@ -59,9 +59,8 @@ def test_the_end_sheet_says_the_cart_goes_on_while_any_lot_is_unbought() -> None
     assert end_slot_view(_afternoon(3), WORLD).cart is None
 
 
-def test_the_strip_names_the_lots_goods_on_the_certain_days_only() -> None:
-    def lots(today: int) -> dict[int, list[str]]:
-        return {w.day.day: w.lots for w in week_view(replace(_afternoon(today), day=today), WORLD)}
-
-    assert lots(2) == {2: ["Salt", "Spirits"], 3: [], 4: [], 5: [], 6: [], 7: [], 8: []}, "Friday (day 5) is past Tuesday's certain days"
-    assert lots(3)[5] == ["Salt", "Spirits"]
+def test_the_line_under_the_strip_names_the_next_cart_and_its_goods() -> None:
+    assert cart_line(_afternoon(2), WORLD) == "Josiah's cart today: salt, spirits."
+    assert cart_line(_afternoon(3), WORLD) == "Next cart, Friday: salt, spirits."
+    assert cart_line(_afternoon(6), WORLD) is None, "Tuesday (day 9) is past the days the calendar shows"
+    assert cart_line(_afternoon(7), WORLD) == "Next cart, Tuesday: salt, spirits."

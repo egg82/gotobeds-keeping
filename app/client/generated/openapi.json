@@ -7898,6 +7898,17 @@
             "type": "array",
             "title": "Week"
           },
+          "week_cart": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Cart"
+          },
           "shelves": {
             "items": {
               "$ref": "#/components/schemas/ShelfView"
@@ -7960,6 +7971,7 @@
           "offered_wait",
           "end_lands",
           "week",
+          "week_cart",
           "shelves",
           "introductions",
           "end_card"
@@ -9042,21 +9054,13 @@
             },
             "type": "array",
             "title": "Due"
-          },
-          "lots": {
-            "items": {
-              "type": "string"
-            },
-            "type": "array",
-            "title": "Lots"
           }
         },
         "type": "object",
         "required": [
           "day",
           "played",
-          "due",
-          "lots"
+          "due"
         ],
         "title": "WeekDayView",
         "description": "One day of the strip."

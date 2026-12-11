@@ -41,7 +41,7 @@ assert.deepEqual(tuesday.sourcing[1]!.pays.map((p) => [p.id, p.said, p.held]),
   [['bottled_stock', 'bottle', 0], ['sleep_tea', 'sleep tea', 1], ['salted_eel', 'salted eel', 0], ['sage', 'sage', 0], ['bog_myrtle', 'bog myrtle', 0]]);
 assert.deepEqual(tuesday.sourcing.map((s) => s.bought), [false, false, false]);
 assert.deepEqual(counterFrom(ordered).sourcing.map((s) => s.bought), [false, true, false]);
-assert.deepEqual(ordered.week.slice(0, 2).map((w) => w.lots), [['Salt', 'Spirits'], []]);
+assert.equal(ordered.week_cart, "Josiah's cart today: salt, spirits.");
 
 // After trading the bottles to Josiah at the counter, the cart is listed but refused: nothing left to pay with.
 const traded = counterFrom(eelAfternoon as StateView);

@@ -110,7 +110,7 @@ function topBand(doc: Document, counter: Counter | null): HTMLElement {
 function ledgerColumn(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   // Once play is over the end card is the column's only word: no day plaque forecasting a visit, no face, no talk, no notes.
   if (counter?.endCard != null) return el(doc, 'div', 'ledger-col region wall', endCardEl(doc, counter.endCard));
-  return el(doc, 'div', 'ledger-col region wall', ...(counter === null ? [] : [drawStrip(doc, counter.week)]), plaque(doc, counter, false), parts.portrait, talk(doc, parts.slip, parts.choices),
+  return el(doc, 'div', 'ledger-col region wall', ...(counter === null ? [] : [drawStrip(doc, counter.week, counter.week_cart)]), plaque(doc, counter, false), parts.portrait, talk(doc, parts.slip, parts.choices),
     wallNotes(doc, counter, actions));
 }
 
