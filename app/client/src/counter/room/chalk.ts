@@ -6,19 +6,19 @@ import type { ChalkView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
 
-/** What the door says of the week: "moved", or "still 2 Saturdays" while the mark has stood still (never "still 0"). */
-function weekText(chalk: ChalkView): string {
-  const weeks = chalk.weeks_stuck;
-  return weeks === 0 ? 'moved' : `still ${weeks} ${weeks === 1 ? 'Saturday' : 'Saturdays'}`;
+/** What the door says of the past weeks: "moved last time", "stuck last time", or "stuck 3 Saturdays running" (never "0 Saturdays"). */
+function weekText(weeks: number): string {
+  if (weeks === 0) return 'moved last time';
+  return weeks === 1 ? 'stuck last time' : `stuck ${weeks} Saturdays running`;
 }
 
 /** What a screen reader hears for the door; the day strip's line without the next visit. */
 export function chalkLabel(chalk: ChalkView): string {
-  return `Water mark: ${weekText(chalk)}`;
+  return `Water mark: ${weekText(chalk.weeks_stuck)}`;
 }
 
 /** The day strip's line on a narrow screen, where the door is too small to read, and the room line: how the week reads, and
- * the next visit when one is known ("Thu: notice", room/assessor.ts). "Water mark: still 2 Saturdays · Thu: notice". */
+ * the next visit when one is known ("Thu: notice", room/assessor.ts). "Water mark: stuck 2 Saturdays running · Thu: notice". */
 export function waterText(chalk: ChalkView, nextVisit: string | null = null): string | null {
   if (chalk.readings.length === 0) return null;
   return `${chalkLabel(chalk)}${nextVisit === null ? '' : ` · ${nextVisit}`}`;
