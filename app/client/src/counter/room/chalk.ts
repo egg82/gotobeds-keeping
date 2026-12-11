@@ -12,8 +12,10 @@ function weekText(weeks: number): string {
   return weeks === 1 ? 'stuck last time' : `stuck ${weeks} Saturdays running`;
 }
 
-/** What a screen reader hears for the door; the day strip's line without the next visit. */
+/** What a screen reader hears for the door; the day strip's line without the next visit. Until the shop has seen a reading
+ * of its own (`seen`) the door is only named: there is no last time to report. */
 export function chalkLabel(chalk: ChalkView): string {
+  if (!chalk.seen) return 'The church door';
   return `Water mark: ${weekText(chalk.weeks_stuck)}`;
 }
 

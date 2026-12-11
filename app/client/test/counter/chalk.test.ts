@@ -17,6 +17,11 @@ assert.equal(chalkLabel(stuck), 'Water mark: stuck 2 Saturdays running');
 assert.equal(chalkLabel({ ...stuck, weeks_stuck: 1 }), 'Water mark: stuck last time');
 assert.equal(chalkLabel({ ...stuck, weeks_stuck: 0 }), 'Water mark: moved last time', 'a moving mark never says it stuck');
 
+const unseen = { ...stuck, seen: false };
+assert.equal(chalkLabel(unseen), 'The church door', 'the door names itself and says nothing of the water before a reading is seen');
+assert.ok(!/stuck|moved|Saturday/.test(chalkLabel(unseen)));
+assert.equal(asFake(drawDoor(asDoc(new FakeDocument()), unseen)).attrs['aria-label'], 'The church door');
+
 assert.equal(waterText(stuck), 'Water mark: stuck 2 Saturdays running');
 assert.equal(waterText({ readings: [], weeks_stuck: 0, seen: true, crowd: [] }), null);
 assert.equal(waterText({ ...stuck, seen: false }), null, 'no real reading yet: no row, whatever the door shows');
