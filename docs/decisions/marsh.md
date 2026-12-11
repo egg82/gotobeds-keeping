@@ -57,6 +57,32 @@ not a name is written, since the hint matters most to a player who hasn't writte
 - **Rejected:** a stored list. Every name is already a written-once grimoire entry, as a way's pieces are.
 - **Rejected:** Bryony's gauge line added to every report. Said at each of six posts, a clue turns into a refrain.
 
+## The keeper is shown writing the name
+
+A name written on Ebba's list is shown when it happens (playtest 5: "the new name on Ebba's list" pointed at something no
+screen had shown, and a forecast of a still mark went untrue with nothing on screen saying so). One shop line, "You take
+out Ebba's sheet, the one headed "If nobody minded", and write «name» on the «first» line", comes with each name:
+
+- **In the front room** it is the slot's closing (`app/gotobeds_app/content/data/front/idle.json`, a closing with `names` k and a `when` on `hold`
+  `names`), said once, in the order the names were written, at the first done slot after the beat. A beat's own
+  `aftermath` or a warm line outranks it, so it comes at the next closing. The name is the k-th entry of `list_names`
+  (the `visitor` fill), the ordinal is k, authored in line k: both come from fields.
+- **At night** the three names a releasing writes (Gran freed, Maud whole, Kit's keeping) are said by the working: its reply
+  carries the line (`app/gotobeds_app/api/views/said.py`), and no closing says them, since the next front-room closing can be days away. The
+  name is such a one when its entry is learned on an unthreading case's outcome (`releasing_wrote`).
+- **The forecast.** A closing's second sentence, "The church door's water mark will move on Saturday after all.", is read on
+  while `hold` `forecast` is `ahead`: the coming Saturday's reading moves because a name was written this week, where a
+  keeping's preview (one more working tonight) would have said it stays still (`app/gotobeds_app/engine/marsh/hold.py`, `forecast_moved`). It never
+  prints once that Saturday has been read, and never at a releasing, whose preview already said the mark moves.
+  Measured over the policies and players, seeds 1 to 12: of 359 names written, the keeping preview had said "still" for
+  326 (nothing worked yet that week) and 20 more (one working), never in the 13 weeks that already held a releasing;
+  every front-room closing (216) fell before the Saturday the name moved.
+
+- **Rejected:** the forecast sentence at a releasing. Its preview says "will move" in all 359 names, so there is nothing to
+  correct, and the next closing comes after the Saturday in most of them.
+- **Rejected:** a riding scene: it comes on a later morning and has no name to fill.
+- **Rejected:** `aftermath`: one fixed line per beat, no fills, and the coat and the wedding already own theirs.
+
 ## Workings stick the water mark, week by week
 
 Every Saturday the sexton chalks the landing post's level on the church door across from the shop window, and the door
