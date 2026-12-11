@@ -34,7 +34,8 @@ def test_a_lot_lists_what_it_takes_with_the_words_and_what_the_shop_holds() -> N
 
 
 def test_a_lot_bought_today_is_marked_so_in_the_sourcing() -> None:
-    views = {v.id: v.bought for v in sourcing_view(_afternoon(2, sage=1), WORLD, frozenset({"cart_spirits"}))}
+    state = replace(_afternoon(2, sage=1), bought=(("cart_spirits", 2), ("carter_order", 1)))
+    views = {v.id: v.bought for v in sourcing_view(state, WORLD)}
     assert views == {"herb_bed": False, "carter_order": False, "cart_spirits": True}
 
 
@@ -52,8 +53,9 @@ def test_the_end_sheet_says_the_cart_goes_on_while_any_lot_is_unbought() -> None
     assert cart_open(state, WORLD)
     assert _text(end_slot_view(state, WORLD).cart) == "Josiah's cart goes on to Coldhythe without your order."
     assert end_slot_view(state, WORLD).lets_go
-    assert _text(end_slot_view(state, WORLD, frozenset({"carter_order"})).cart) == "Josiah's cart goes on to Coldhythe without your order."
-    assert end_slot_view(state, WORLD, frozenset({"carter_order", "cart_spirits"})).cart is None
+    one = replace(state, bought=(("carter_order", 2),))
+    assert _text(end_slot_view(one, WORLD).cart) == "Josiah's cart goes on to Coldhythe without your order."
+    assert end_slot_view(replace(state, bought=(("carter_order", 2), ("cart_spirits", 2))), WORLD).cart is None
     assert end_slot_view(_afternoon(3), WORLD).cart is None
 
 

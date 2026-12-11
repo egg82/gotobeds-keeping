@@ -221,9 +221,8 @@ def opening_view(state: engine.State, content: engine.Content, later_save: bool)
                        label=opening.label, skippable=later_save)
 
 
-def state_view(save_id: int, state: engine.State, world: engine.World, later_save: bool = False,
-               bought: frozenset[str] = frozenset()) -> StateView:
-    """`later_save`: the account made a save before this one (its number is above 1). `bought`: the cart's lots bought today."""
+def state_view(save_id: int, state: engine.State, world: engine.World, later_save: bool = False) -> StateView:
+    """`later_save`: the account made a save before this one (its number is above 1)."""
     today = day_at(state, world, state.day)
     ended = engine.card_line(state, world)
     card = None if ended is None else EndCardView(title=ended[0], line=line_view(world.content, ended[1], state))
@@ -234,7 +233,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      slot_closed=state.slot.value in today.closed, hours_left=state.hours_left,
                      counter=counter_view(state, world), ledger=ledger_view(state, world), wants=wants_view(state, world),
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
-                     sourcing=sourcing_view(state, world, bought),
+                     sourcing=sourcing_view(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world),
                      release_work=release_work_view(state, world), call_work=call_work_view(state, world),
                      forget_work=forget_work_view(state, world), stay_up=stay_up_view(state, world),

@@ -1,8 +1,7 @@
 """What the cart's lots make the shop say (docs/decisions/trade.md, "The cart's lots turn in a fixed order"): the line for a
-lot bought, and the line for a cart afternoon ended with a lot unbought; which lots were bought is read off the log since no state holds it."""
+lot bought, and the line for a cart afternoon ended with a lot unbought."""
 
 from .... import engine
-from ....saves.interface import Stored
 from ...line_views import LineView, line_view
 
 
@@ -34,19 +33,8 @@ def cart_open(state: engine.State, world: engine.World) -> bool:
     return bool(lots_on_offer(state, world))
 
 
-def bought_lots(stored: Stored, state: engine.State, world: engine.World) -> frozenset[str]:
-    """The lots bought on `state`'s day: the whole log replayed, since the day's purchases are in no saved state."""
-    at = engine.new_game(stored.seed, world)
-    bought: set[str] = set()
-    for command in (engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail):
-        after = engine.apply(at, command, world)
-        if at.day == state.day and isinstance(command, engine.Source) and _lot(world, command.sourcing) is not None:
-            bought.add(command.sourcing)
-        at = after
-    return frozenset(bought)
-
-
-def unbought_line(state: engine.State, world: engine.World, bought: frozenset[str]) -> LineView | None:
+def unbought_line(state: engine.State, world: engine.World) -> LineView | None:
     """The line saying the cart goes on without the shop's order, when a lot on offer is still unbought."""
     lots = world.content.lots
-    return None if lots is None or not lots_on_offer(state, world) - bought else line_view(world.content, lots.unbought, state)
+    unbought = [x for x in lots_on_offer(state, world) if (x, state.day) not in state.bought]
+    return None if lots is None or not unbought else line_view(world.content, lots.unbought, state)

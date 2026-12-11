@@ -34,6 +34,17 @@ def test_a_payment_the_lot_does_not_want_or_the_shop_lacks_is_refused() -> None:
         apply(state, Source("carter_order", "bog_myrtle"), world)
 
 
+def test_a_lot_is_bought_once_a_day_and_the_herb_bed_as_often_as_asked() -> None:
+    state, world = _afternoon(2, sage=3)
+    after = apply(state, Source("cart_spirits", "sage"), world)
+    assert after.bought == (("cart_spirits", 2),)
+    with pytest.raises(Refused, match="already_bought"):
+        apply(after, Source("cart_spirits", "sage"), world)
+    assert apply(after, Source("carter_order", "sage"), world).bought == (("cart_spirits", 2), ("carter_order", 2))
+    assert apply(after, Source("herb_bed"), world).bought == after.bought
+    assert apply(replace(after, day=5), Source("cart_spirits", "sage"), world).bought[-1] == ("cart_spirits", 5)
+
+
 def test_only_the_days_lot_goods_are_listed_as_arrivals() -> None:
     world = library().world()
     carter = [a for a in arrivals_on(world, 2) if a.by == "event"]

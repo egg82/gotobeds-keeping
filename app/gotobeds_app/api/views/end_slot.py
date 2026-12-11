@@ -144,9 +144,9 @@ def _skip_line(preview: engine.EndSlotPreview, state: engine.State, world: engin
                             preview.arrives.day - state.day, opener=False)
 
 
-def end_slot_view(state: engine.State, world: engine.World, cart_bought: frozenset[str] = frozenset()) -> EndSlotPreviewView:
+def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
-    cart = unbought_line(state, world, cart_bought)
+    cart = unbought_line(state, world)
     staying = {s.ref for s in preview.stays if not s.gone}
     return EndSlotPreviewView(ahead=[_ahead(a, state, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_shown(state, world, preview.arrives),

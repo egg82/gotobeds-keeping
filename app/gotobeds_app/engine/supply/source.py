@@ -16,11 +16,12 @@ guided First offers nothing but its own control.
 - `not_today`: its supply does not come now: an `"event"` sourcing comes only on a day its calendar event holds and the
   day's lots name it (`lots.py`), a
   `"herb_bed"` one every day, a `"forage"` one only while its forager's unguided visit is at the counter.
+- `already_bought`: a cart lot (an event sourcing of the lots' event) that `State.bought` already holds for today.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: its `hours` refused as a `Wait` of that many would be.
 - `not_wanted`: it names a `pays` that is not among its `wants`.
 - `not_in_stock`: it `wants` a counter remedy and the shop holds none of them, or none of the `pays` it names.
 
-Otherwise it spends `hours`, takes one `pays` when it names one, else one of the first `wants` remedy the shop holds
+Otherwise it spends `hours`, records a cart lot on `State.bought`, takes one `pays` when it names one, else one of the first `wants` remedy the shop holds
 (none when `wants` is empty), and puts each `brings` (ingredient, count) in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
 `Coming(today + arrives_in_days, sourcing)` on `State.coming`, which the supply calendar shows on that day
 (`schedule.py`) and `arrive` puts in stock as that day is entered.
@@ -85,6 +86,12 @@ def price(state: State, sourcing: Sourcing, pays: str | None = None) -> str | No
     return next((r for r in sourcing.wants if state.held(r) > 0), None)
 
 
+def is_lot(world: World, sourcing: Sourcing) -> bool:
+    """`sourcing` is one of the cart's lots."""
+    lots = world.content.lots
+    return lots is not None and sourcing.supply.kind == "event" and sourcing.supply.ref == lots.event
+
+
 def source(state: State, world: World, command: Source) -> State:
     sourcing = next((s for s in world.content.sourcing if s.id == command.sourcing), None)
     if sourcing is None:
@@ -93,6 +100,8 @@ def source(state: State, world: World, command: Source) -> State:
         raise Refused("wrong_slot")
     if not _comes(state, world, sourcing):
         raise Refused("not_today")
+    if (sourcing.id, state.day) in state.bought:
+        raise Refused("already_bought")
     after = spend(state, world, sourcing.hours)
     if command.pays is not None and command.pays not in sourcing.wants:
         raise Refused("not_wanted")
@@ -101,6 +110,8 @@ def source(state: State, world: World, command: Source) -> State:
         raise Refused("not_in_stock")
     if paid is not None:
         after = take(after, ((paid, 1),))
+    if is_lot(world, sourcing):
+        after = replace(after, bought=(*after.bought, (sourcing.id, state.day)))
     if sourcing.arrives_in_days == 0:
         return put(after, sourcing.brings)
     return replace(after, coming=(*after.coming, Coming(state.day + sourcing.arrives_in_days, sourcing.id)))

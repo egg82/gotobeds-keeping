@@ -25,7 +25,6 @@ from .save_views import current, loaded
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
 from .session import Account, SaveId, Svc, client_address
 from .views.achievements import keep_earned
-from .views.lots.cart import bought_lots, cart_open
 from .views.grimoire import GrimoireView, grimoire_view
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
@@ -37,18 +36,13 @@ class CommandBody(BaseModel):
     payload: dict[str, JsonValue]
 
 
-def _bought(svc: Svc, account: int, save_id: int, state: engine.State) -> frozenset[str]:
-    """The cart's lots bought today; the log is replayed only on an afternoon the cart is open."""
-    return bought_lots(svc.saves.load(account, save_id, whole=True), state, svc.world) if cart_open(state, svc.world) else frozenset()
-
-
 @router.get("/saves/{save_id}/state", response_model=StateView,
             responses={404: {"model": ErrorBody}, 503: {"model": ErrorBody}})
 def get_state(save_id: SaveId, account: Account, svc: Svc) -> StateView:
     if account is None:
         raise NotFound()
     stored, state = current(svc, account, save_id)
-    return state_view(save_id, state, svc.world, later_save=stored.info.number > 1, bought=_bought(svc, account, save_id, state))
+    return state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
 
 
 @router.get("/saves/{save_id}/wait-preview", response_model=WaitPreviewView,
@@ -68,7 +62,7 @@ def get_end_slot_preview(save_id: SaveId, account: Account, svc: Svc) -> EndSlot
     if account is None:
         raise NotFound()
     state = current(svc, account, save_id)[1]
-    return end_slot_view(state, svc.world, _bought(svc, account, save_id, state))
+    return end_slot_view(state, svc.world)
 
 
 @router.get("/saves/{save_id}/waitable", response_model=WaitablesView,
@@ -159,6 +153,6 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
     svc.saves.append(account, save_id, body.after, [Command(kind, payload, engine.beat_kind(command, before, state))], snapshot=engine.state_to_wire(state),
                      count=svc.accounts.command_count(client_address(request)), place=place)
     keep_earned(svc, account, state)
-    view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1, bought=_bought(svc, account, save_id, state))
+    view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
     return CommandResult(state=view, passed=passed, said=said + skip_said, meets=meets,
                          place=place_view(save_id, place, state, svc.world))
