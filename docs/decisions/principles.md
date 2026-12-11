@@ -159,8 +159,9 @@ What counts as a mark, and how it is checked:
 - **News on a reading counts toward density** (design ruling on #799). A news line whose `when` reads a patron's `trust`,
   a patron's `way`, or the `years` spent or left, naming some of that reading's states and not all, is a mark in the
   density count (`is_news_mark`, `app/gotobeds_app/content/marks/`): how the player kept the shop decides which holds.
-  A scene or visit keyed so is not counted. A rumour is not counted yet: it has no `when` and is told on its day to every
-  player alike, so it answers no choice. The floor was not touched.
+  The definition is lopsided: the same `when` on a scene or visit is not counted (`is_mark` names only a beat, or a first
+  case read as right or as wrong), tracked in #888. A rumour is not counted: it is told
+  on its day to every player whatever they chose, so it marks no choice. The floor was not touched.
 - **The room.** A choice that the story says changes a physical thing in the shop shows in the room, wherever the kit
   has the art for it.
 
