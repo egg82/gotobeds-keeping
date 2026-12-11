@@ -50,8 +50,8 @@ class Outcome:
 
 
 def start(case: Case) -> Plan:
-    """An empty bottle."""
-    return Plan(())
+    """The bottle as it opens: empty, or holding the case's `laid` layers."""
+    return Plan(case.laid)
 
 
 def _layer(case: Case, item: Item, below: Call | None, under: Call | None) -> Call | None:
@@ -98,19 +98,24 @@ def add(case: Case, plan: Plan, item: str) -> Plan:
 
 
 def take_out(case: Case, plan: Plan) -> Plan:
-    """`plan` with its top layer taken out. Refused: `nothing_added`."""
+    """`plan` with its top layer taken out. Refused: `nothing_added`; `laid_layer` (only the case's laid layers are left)."""
     if not plan.layers:
         raise Refused("nothing_added")
+    if len(plan.layers) <= len(case.laid):
+        raise Refused("laid_layer")
     return Plan(plan.layers[:-1])
 
 
 def seal(case: Case, plan: Plan) -> Outcome:
     """Seal it for real: `called` when the plan's reading is answered, else `uncalled` (nothing done, nothing paid). A
-    plan the rules would not have built (an item twice, or past the layers) is refused with `add`'s code."""
+    plan the rules would not have built (an item twice, or past the layers) is refused with `add`'s code, and one that
+    does not begin with the case's laid layers with `laid_layer`. The laid layers use up no stock: they were in the bottle."""
     built = start(case)
-    for item in plan.layers:
+    if plan.layers[:len(case.laid)] != case.laid:
+        raise Refused("laid_layer")
+    for item in plan.layers[len(case.laid):]:
         built = add(case, built, item)
     if reading(case, built).status == "answered":
-        uses = tuple(i.ingredient for i in (case.item(x) for x in built.layers) if i.ingredient is not None)
+        uses = tuple(i.ingredient for i in (case.item(x) for x in built.layers[len(case.laid):]) if i.ingredient is not None)
         return Outcome("called", case.outcome, uses)
     return Outcome("uncalled", None, ())

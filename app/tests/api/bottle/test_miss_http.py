@@ -20,7 +20,7 @@ def test_a_miss_carries_the_askers_line_and_writes_nothing_then_the_winning_seal
     body = miss.json()
     assert (miss.status_code, body["error"], body["line"]["id"], body["line"]["speaker"]["id"]) == (422, "uncalled", "hob_bottle_miss", "hob")
     assert save.state() == before
-    won = save.send("daylight", {"visit": "hob_bottle", "plan": ["own_water", "pins", "honey"]})
+    won = save.send("daylight", {"visit": "hob_bottle", "plan": ["own_water", "pins"]})
     assert won.status_code == 200 and won.json()["state"]["counter"] is None
     refused = save.send("daylight", {"visit": "hob_bottle", "plan": ["own_water"]})
     assert (refused.status_code, refused.json()) == (422, {"error": "not_here"})

@@ -1,8 +1,8 @@
 """What a visit says at the counter: its opening lines, then a diagnosis visit's request lines and one news line.
 
-The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) come before the visit's list. A candidate with a `when` is said at most once a save: it is
+The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) come before the visit's list. Every candidate is said at most once a save, the last (no `when`) included: it is
 taken while its `when` holds and no visit has said it, and the visit then keeps it (written to `State.said` when the
-visit comes to the counter, `with_news_said`, as `said.py` records). The last candidate has no `when` and repeats freely.
+visit comes to the counter, `with_news_said`, as `said.py` records). A visit with no unsaid candidate says no news.
 No chance is involved."""
 
 from ..content import News, Visit
@@ -24,12 +24,12 @@ def candidates(world: World, visit: Visit) -> tuple[News, ...]:
 
 
 def news_line(state: State, world: World, visit: Visit) -> str | None:
-    """The visit's news now, or None for a visit with no news."""
+    """The visit's news now, or None for a visit with no news or none left unsaid."""
     options = candidates(world, visit)
     kept = said_at(state, visit.id)
     if kept is not None and any(n.line == kept for n in options):
         return kept
-    return next((n.line for n in options if n.when is None or (not was_said(state, n.line) and holds(state, world, n.when))), None)
+    return next((n.line for n in options if not was_said(state, n.line) and (n.when is None or holds(state, world, n.when))), None)
 
 
 def opening_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
@@ -51,7 +51,7 @@ def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
 
 
 def with_news_said(state: State, world: World) -> State:
-    """`state` with the news of the visit now at the counter written down, when it is a candidate with a `when`, and the
+    """`state` with the news of the visit now at the counter written down, and the
     visit's case family written down when it has an `again` line (`family_key` and the visit's id, the first to arrive
     keeping it) (`customers.has_come`)."""
     visit = world.content.visit_by_id.get(counter(state, world) or "")
@@ -67,7 +67,7 @@ def _news_said(state: State, world: World) -> State:
         return _opening_said(state, world, visit)
     line = news_line(state, world, visit)
     chosen = next((n for n in candidates(world, visit) if n.line == line), None)
-    return state if chosen is None or chosen.when is None else note_said(state, visit.id, chosen.line)
+    return state if chosen is None else note_said(state, visit.id, chosen.line)
 
 
 def _opening_said(state: State, world: World, visit: Visit) -> State:

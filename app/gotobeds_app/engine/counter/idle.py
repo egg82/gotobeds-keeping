@@ -4,8 +4,9 @@ counts its streams' draws in `State.draws`, nothing more, so a replay says the s
 
 Two draws per closing, each a shuffle bag (`chance.py`): stream `idle.off` from `off_one_in` tokens, one of them off,
 says whether this is the off one; then `idle.<plain|off>.<season>` picks the vignette from that season's pool of its
-kind. Each stream is always drawn with the same items in the same order, so every run of `off_one_in` closings holds
-exactly one off vignette and no vignette repeats before its pool has come round.
+kind. Each stream is always drawn with the same items in the same order, so no vignette repeats before its pool has come
+round. An off vignette is said once a save (written to `State.said`, `said.py`): an off draw that lands on one already
+said closes on a plain vignette instead, so once all are said every closing is plain.
 
 A closing is the first of these that applies, and only the last draws from the season's bags, so the guarantees above
 hold over the vignettes actually said:
@@ -129,11 +130,19 @@ def _closing(state: State, world: World) -> Closing | None:
     once = _once(state, world, idle)
     if once is not None:
         return Closing(once.line, once, note_said(state, once.id, once.line))
-    season, held = world.calendar.facts(state.day).season, idle.held(world.calendar.facts(state.day).season, state.day)
-    suffix = "" if held is None else f".before{held}"
     off, after = draw(state, "idle.off", (True,) + (False,) * (idle.off_one_in - 1))
-    vignette, after = draw(after, f"idle.{'off' if off else 'plain'}.{season}{suffix}", idle.pool(off, season, state.day))
-    return Closing(vignette.line, vignette, after)
+    vignette, after = _bagged(after, world, idle, off)
+    if off and was_said(after, vignette.line):
+        vignette, after = _bagged(after, world, idle, False)
+    return Closing(vignette.line, vignette, note_said(after, vignette.id, vignette.line) if vignette.off else after)
+
+
+def _bagged(state: State, world: World, idle: Idle, off: bool) -> tuple[Vignette, State]:
+    """The next vignette of the season's bag of that kind."""
+    season = world.calendar.facts(state.day).season
+    held = idle.held(season, state.day)
+    suffix = "" if held is None else f".before{held}"
+    return draw(state, f"idle.{'off' if off else 'plain'}.{season}{suffix}", idle.pool(off, season, state.day))
 
 
 def slot_done(state: State, world: World) -> bool:

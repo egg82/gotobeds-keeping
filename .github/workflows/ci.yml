@@ -260,13 +260,19 @@ jobs:
         run: python -m gotobeds_app.sim --floor --jobs "$(nproc)"
 
   # The committed client fixtures against a fresh capture of every capture set (tools/check_capture.py), so a content or
-  # contract change that moves an answer is recaptured in its own pull request, not found by the nightly. The sets' three
-  # captures each run side by side; about 25 s on 16 cores locally, so a few times that here with the setup.
+  # contract change that moves an answer is recaptured in its own pull request, not found by the nightly. One leg per
+  # shard of SHARDS in tools/capture_sets.py (one leg of the whole took past the 3 minutes): a set's three captures each
+  # run side by side, so a leg's script time stays under about half of its timeout. The matrix names the shards; the
+  # script refuses a count that is not len(SHARDS), and tests/tools/test_capture_shards.py holds that every set is in one.
   capture:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
     env:
       GOTOBEDS_TEST_PG: postgresql://postgres@127.0.0.1/postgres
     steps:
@@ -292,7 +298,11 @@ jobs:
           docker logs pg
           exit 1
       - working-directory: app
-        run: time python ../tools/check_capture.py
+        run: time python ../tools/check_capture.py --shard ${{ matrix.shard }}/3 --seen "$RUNNER_TEMP/seen.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: capture-seen-${{ matrix.shard }}
+          path: ${{ runner.temp }}/seen.json
 
   # The app image, built beside the tests. On main it is pushed by digest alone, a name Flux never sees; `release` names
   # it once everything is green.
@@ -351,6 +361,18 @@ jobs:
             | ($code == "true" or $code == "false")
               and all(to_entries[]; if (.key | IN($wanted[])) then .value.result == "success"
                                     else .value.result == "skipped" end)' > /dev/null
+      # The fixtures no capture writes (tools/check_capture_orphans.py): each capture leg names the files it wrote, and a
+      # committed fixture none of them wrote fails here. Here, not a job of its own, because a job after `capture` would
+      # lengthen the longest chain (tests/gates/test_ci_budget.py); it needs no database and about ten seconds.
+      - if: needs.changes.outputs.code == 'true'
+        uses: actions/checkout@v4
+      - if: needs.changes.outputs.code == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: capture-seen-*
+          path: seen
+      - if: needs.changes.outputs.code == 'true'
+        run: python3 tools/check_capture_orphans.py seen/*/seen.json
 
   # The pushed digest under its deployable name: a manifest copy, so no layer moves. always(), then the two results by
   # name, since the implicit success() would also require the skipped `docs`.
