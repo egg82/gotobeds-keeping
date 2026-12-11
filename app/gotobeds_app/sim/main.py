@@ -169,9 +169,10 @@ def imperfect(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     return failures
 
 
-def endings(library: Library, jobs: int) -> list[Failure]:
-    """Every scene that waits on an ending, steered to it (`scenes/endings.py`), printing each and every failure."""
-    scenes = check_ending_scenes(library, jobs)
+def endings(library: Library, jobs: int, absent: list[Failure] | None = None) -> list[Failure]:
+    """Every scene that waits on an ending, steered to it (`scenes/endings.py`), printing each and every failure; a sharded
+    sweep plays the scenes its shard owns."""
+    scenes = check_ending_scenes(library, jobs, absent=absent)
     print_held(scenes.branches, scenes.failures)
     return list(scenes.failures)
 
@@ -206,14 +207,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="processes the seeded, branch, floor and reach runs are played across (CI passes its runner's cores)")
     args = parser.parse_args(argv)
     shard = parse(args.shard)
-    if shard.count > 1 and (args.summary is None or args.floor or args.endings or args.imperfect):
+    if shard.count > 1 and (args.summary is None or args.floor):
         parser.error("a sharded sweep needs --summary, and only the sweep is sharded")
     use(shard)
     logs.setup()
     library = load_content()
     absent: list[Failure] | None = [] if args.summary is not None else None
     failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs, args.summary) if args.reach else \
-        endings(library, args.jobs) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
+        endings(library, args.jobs, absent) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
         simulate(library, args.seeds, args.days, args.jobs, absent)
     if args.summary is not None and not args.reach:
         write_summary(args.summary, shard, absent or [])
