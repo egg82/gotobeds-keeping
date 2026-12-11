@@ -6,7 +6,7 @@ from dataclasses import replace
 from gotobeds_app import engine
 from gotobeds_app.api.views.days.passed import days_passed_line
 from gotobeds_app.engine.content.kinds.days_passed import Vignette
-from tests.api.days.test_days_passed import CHALK, MET, PASSED, WORKED, WORLD, count, frag, said, sentence
+from tests.api.days.test_days_passed import CHALK, MET, PASSED, WORKED, WORLD, count, frag, later, said
 
 PIGS, SKATERS = (next(v.line for v in PASSED.vignettes if v.day == d) for d in (293, 316))
 WINTER = 285
@@ -18,9 +18,9 @@ def test_the_shipped_vignettes_fall_on_their_days() -> None:
 
 
 def test_the_shortest_winter_skip_carries_the_pigs_and_a_longer_one_the_skaters_too() -> None:
-    assert said(range(WINTER, WINTER + 17), met=MET) == sentence(count("days", 17)) + " " + sentence(frag(PIGS))
+    assert said(range(WINTER, WINTER + 17), met=MET) == later(count("days", 17), frag(PIGS))
     both = said(range(WINTER, WINTER + 42), met=MET)
-    assert both == sentence(count("month_over")) + " " + sentence(frag(PIGS), frag(SKATERS))
+    assert both == later(count("month_over"), [frag(PIGS), frag(SKATERS)])
 
 
 def test_a_pass_that_misses_the_days_says_neither() -> None:
@@ -31,13 +31,13 @@ def test_a_pass_that_misses_the_days_says_neither() -> None:
 def test_with_feasts_the_count_takes_the_feast_and_the_rest_are_listed() -> None:
     text = said(range(WINTER, WINTER + 81), met=MET)
     feasts = frag(PASSED.feasts["two"], first="Christmas", last="Plough Monday")
-    assert text == sentence(count("nearly_months", 3), feasts) + " " + sentence(PASSED.listed([frag(PIGS), frag(SKATERS)]))
+    assert text == later(count("nearly_months", 3), feasts, [frag(PIGS), frag(SKATERS)])
 
 
 def test_a_vignette_said_drops_the_chalk() -> None:
     planted = replace(PASSED, vignettes=(Vignette(13, PIGS),))
     world = replace(WORLD, content=replace(WORLD.content, days_passed=planted))
     after = replace(WORKED, day=15)
-    line = days_passed_line(after, world, [engine.day_facts(after, world, d) for d in range(12, 15)])
-    assert line is not None and line.spans[0].text == sentence(count("days", 3)) + " " + sentence(frag(PIGS))
-    assert said(range(12, 15), WORKED) == sentence(count("days", 3)) + " " + sentence(frag(CHALK["still"], weekday="Saturday"))
+    line = days_passed_line(after, world, [engine.day_facts(after, world, d) for d in range(12, 15)], 3)
+    assert line is not None and line.spans[0].text == later(count("days", 3), frag(PIGS))
+    assert said(range(12, 15), WORKED) == later(count("days", 3), frag(CHALK["still"], weekday="Saturday"))

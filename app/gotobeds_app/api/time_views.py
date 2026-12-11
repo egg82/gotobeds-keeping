@@ -39,13 +39,14 @@ def passing(before: engine.State, after: engine.State, command: engine.Command,
     composed from what passed (`views/days/passed.py`, read off `after`). Nothing for any other command or an end of
     slot with no skip."""
     if isinstance(command, engine.WaitFor):
-        days, own = list(engine.preview_wait(before, world, command.target).days), None
+        wait = engine.preview_wait(before, world, command.target)
+        days, own, later = list(wait.days), None, wait.arrives.day - before.day
     elif isinstance(command, engine.EndSlot):
         preview = engine.preview_end_slot(before, world)
-        days, own = list(preview.skipped), preview.skip_line
+        days, own, later = list(preview.skipped), preview.skip_line, preview.arrives.day - before.day
     else:
         return [], []
-    line = days_passed_line(after, world, days) if own is None else line_view(world.content, own, before)
+    line = days_passed_line(after, world, days, later) if own is None else line_view(world.content, own, before)
     return [day_shown(before, world, d) for d in days], [] if line is None else [line]
 
 

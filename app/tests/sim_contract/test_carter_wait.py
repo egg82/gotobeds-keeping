@@ -1,9 +1,12 @@
 """A wait for the carter lands where the cart can be used (docs/decisions/trade.md, "Sourcing is an afternoon's
 commitment, paid in hours and in kind"): committed from the day-22 morning of the sim's first seed, with nothing in stock
 that the cart takes, it landed on a Tuesday whose afternoon passed unseen."""
+from dataclasses import replace
+
 import pytest
 
-from gotobeds_app.engine import EndSlot, Refused, Slot, State, WaitFor, World, apply, preview_wait, slot_done, sourceable
+from gotobeds_app.engine import (EndSlot, Refused, Slot, State, WaitFor, World, apply, counter, new_game, preview_wait, slot_done,
+                                 sourceable)
 from gotobeds_app.engine.slots import enter
 from gotobeds_app.engine.stock import put
 from gotobeds_app.sim.landing import check_wait_usable
@@ -15,7 +18,7 @@ DAY = 22
 
 def _day_22_mornings() -> list[tuple[str, State, World]]:
     world = library().world()
-    found = []
+    found: list[tuple[str, State, World]] = []
     for player in ("diligent", "obliging"):
         run = play(library(), 1, player, DAY + 4, checked=False)
         found += [(player, before, world) for before, _ in steps(run, world)
@@ -65,3 +68,12 @@ def test_the_sim_check_goes_red_on_a_landing_with_nothing_the_cart_takes() -> No
     landed = enter(before, world, 23, Slot.MORNING)
     assert [v.invariant for v in check_wait_usable(landed, "carter", world)] == ["wait_unusable"]
     assert check_wait_usable(landed, "lady_day", world) == []
+
+
+def test_a_morning_with_a_beat_to_play_is_not_checked() -> None:
+    world = library().world()
+    start = new_game(1, world)
+    night = replace(start, slot=Slot.NIGHT)
+    landed = apply(put(night, (("bottled_stock", 1),)), WaitFor("carter"), world)
+    assert (landed.day, counter(landed, world)) == (2, "josiah_cart") and not slot_done(landed, world)
+    assert check_wait_usable(landed, "carter", world) == []

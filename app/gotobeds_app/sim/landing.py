@@ -3,10 +3,10 @@ or a wait lands, there is something in it, read from what the engine offers the 
 morning has work open before an ending is fixed (a wait stays the player's choice). A sourcing counts while work is open, on a played day or
 when it comes with a calendar event; the herb bed on a day the story does not fill counts only while what it brings
 would let something owed be made. A wait for an event that brings a sourcing (the carter) lands where one is offered:
-ending the slots from the arrival morning reaches that day's afternoon with the sourcing accepted."""
+ending the slots from an arrival morning with nothing to play reaches that day's afternoon with the sourcing accepted."""
 
 from gotobeds_app.engine import (EndSlot, Refused, Slot, State, World, apply, call_work, counter, feeds_owed, forget_work, makeable,
-                                 night_work, release_work, renewals, sourceable)
+                                 night_work, release_work, renewals, slot_done, sourceable)
 
 from .violation import EMPTY_SLOT, WAIT_UNUSABLE, Violation
 
@@ -35,10 +35,11 @@ def check_landing(state: State, world: World) -> list[Violation]:
 
 
 def check_wait_usable(after: State, target: str, world: World) -> list[Violation]:
-    """`after` is a committed `WaitFor(target)`: when `target` brings a sourcing, the first afternoon on the arrival day
-    that play reaches by ending slots accepts it."""
+    """`after` is a committed `WaitFor(target)`: when `target` brings a sourcing and the arrival morning has nothing to
+    play, the first afternoon that ending slots reaches accepts it. A morning with a beat is the player's: day 2's carter
+    scene takes the bottle the cart would."""
     brings = {s.id for s in world.content.sourcing if s.supply.kind == "event" and s.supply.ref == target}
-    if not brings:
+    if not brings or not slot_done(after, world):
         return []
     state = after
     while state.day == after.day:

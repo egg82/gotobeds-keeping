@@ -25,9 +25,8 @@ modules.
   which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
   Refusal codes, in order: `unknown_target` (no feast or event has the id), `no_such_day` (it does not begin within the
   next 400 days), then `past_the_walk` (the last years are paid and it begins on the walk's day or after), then `played_day_between` (`counter/visits.py`), then `lands_empty` (the arrival morning would pass
-  on its own: `wait.py`), then `no_sourcing_on_arrival` (the target is an event that brings a sourcing, the carter, and none would
-  be accepted on the arrival afternoon). Nothing but the day, slot, hours and turn changes, except
-  what `counter/visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
+  on its own: `wait.py`), then `no_sourcing_on_arrival` (the carter's: none of his sourcings would be accepted that afternoon).
+  Nothing but the day, slot, hours and turn changes, except what `counter/visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
 - `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes
   (`played_day_between` included) and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
   arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
