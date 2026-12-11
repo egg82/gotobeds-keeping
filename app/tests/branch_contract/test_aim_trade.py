@@ -3,7 +3,7 @@ steered to them (docs/engineering/simulator.md). The one `reed_salve` goes to th
 calling aimed."""
 import pytest
 
-from gotobeds_app.engine import Command, State, World
+from gotobeds_app.engine import Command, State, World, new_game
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import check, steer
 from gotobeds_app.sim.branches.rivals import rivals
@@ -47,3 +47,13 @@ def test_without_sparing_the_years_the_calling_takes_the_last_of_them_and_the_ru
 
     monkeypatch.setattr(steer, "_spares_years", always)
     assert not _came("echo_josiah_shawl_kept")
+
+
+def test_only_an_aim_at_a_calling_s_outcome_is_a_call_back_still_to_make():
+    """A route that takes a pick which owes a calling (`hob_moss_owed`) leaves the calling to the player, so the walk into
+    the marsh it aims at is not held back."""
+    world = library().world()
+    state = new_game(1, world)
+    assert steer.calls_owed(state, world, (("josiah_shawl", "shawl_called"),)) == 1
+    assert steer.calls_owed(state, world, (("hob_moss", "hob_moss_owed"),)) == 0
+    assert steer.calls_owed(state, world, (("josiah_shawl", "left"),)) == 0

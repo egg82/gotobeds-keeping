@@ -150,12 +150,13 @@ def _first_aimed(state: State, library: Library, world: World, aims: tuple[Aim, 
     return None
 
 
-def _calls_owed(state: State, world: World, aims: tuple[Aim, ...]) -> int:
-    """How many aimed call-backs the run has still to make: a beat whose reply owes a calling back, aimed at an outcome
-    it has not yet recorded."""
+def calls_owed(state: State, world: World, aims: tuple[Aim, ...]) -> int:
+    """How many aimed call-backs the run has still to make: a beat whose reply owes a calling back, aimed at the calling's
+    outcome (not at the pick that owes it) and not yet recorded."""
     done = set(state.results)
     return sum(1 for beat, aim in aims if aim not in LEAVE_ALONE | {"left", DECLINED} and (beat, aim) not in done
-               and (v := world.content.visit_by_id.get(beat)) is not None and any(r.calls is not None for r in v.on_outcome.values()))
+               and (v := world.content.visit_by_id.get(beat)) is not None and aim not in v.on_outcome
+               and any(r.calls is not None for r in v.on_outcome.values()))
 
 
 def _spares_years(state: State, world: World, aims: tuple[Aim, ...], command: Command) -> bool:
@@ -163,7 +164,7 @@ def _spares_years(state: State, world: World, aims: tuple[Aim, ...], command: Co
     the years it costs would otherwise leave a call-back short of them, and the walk comes first."""
     if not isinstance(command, Thread | CallBack) or any(command.visit == b for b, _ in aims):
         return True
-    owed = _calls_owed(state, world, aims)
+    owed = calls_owed(state, world, aims)
     room = room_after_next(state, world)
     return owed == 0 or room is not None and room >= owed
 
