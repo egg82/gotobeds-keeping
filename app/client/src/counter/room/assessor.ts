@@ -94,7 +94,7 @@ export function assessorLines(a: AssessorView, today: number): LawLine[] {
     sealText(a, today),
     a.book_back === null ? null : `Recipe book away until ${shortDayText(a.book_back)}`,
     lastName === null || last === null ? null : `${shortDayText(last.on)}: Cobb ${lastName}`,
-    a.warning.length > 0 && a.next_visit !== null ? `Wat warned you: Cobb comes tomorrow at ten` : null,
+    a.warning.length > 0 && a.next_visit !== null ? `Wat warned you: Cobb comes ${shortDayText(a.next_visit.on)} at ten` : null,
     countText(a, today),
   ].filter((t): t is string => t !== null).slice(0, next === null ? SHOWN : SHOWN - 1).map((text) => ({ text, next: false }))
     .concat(next === null ? [] : [{ text: next, next: true }]);

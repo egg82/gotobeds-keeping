@@ -13,7 +13,7 @@ def _world_and_night() -> tuple[engine.World, engine.State]:
     Ebba already at the back step: the night's end skips."""
     lib = shipped()
     played = [d.day for d in lib.content.days.played]
-    night = next(a + 1 for a, b in zip(played, played[1:]) if b - a >= 3)
+    night = next(a + 1 for a, b in zip(played, played[1:]) if b - a >= 4)
     workings = tuple((0, "forgetting") for _ in range(14))
     state = engine.State(seed=0, day=night, slot=engine.Slot.NIGHT, hours_left=6, turn=0, workings=workings)
     return engine.World(lib.calendar, lib.content), state

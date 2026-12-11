@@ -18,7 +18,7 @@ def visit(beat: str) -> engine.Visit:
 
 def until(state: engine.State, done: Callable[[engine.State], bool]) -> engine.State:
     """`state` with each beat let go, or the slot ended, until `done` holds."""
-    for _ in range(120):
+    for _ in range(121):
         if done(state):
             return state
         state = engine.apply(state, engine.Next() if engine.counter(state, WORLD) else engine.EndSlot(), WORLD)
@@ -30,7 +30,7 @@ def at(*beats: str) -> Callable[[engine.State], bool]:
 
 
 def coat_after(serve: engine.Serve | None) -> engine.State:
-    """The day-25 coat visit at the counter, after serving Lettice's first visit with `serve` (None lets her go)."""
+    """The day-26 coat visit at the counter, after serving Lettice's first visit with `serve` (None lets her go)."""
     state = until(engine.replay(1, (), WORLD), at("lettice_dream"))
     if serve is not None:
         state = engine.apply(state, serve, WORLD)
@@ -42,10 +42,10 @@ def test_lettice_is_a_patron_with_a_face_and_a_page_and_her_visits_fall_on_the_p
     assert (lettice.role, lettice.portrait) == ("patron", "lettice")
     assert any(p.villager == "lettice" for p in LIB.content.book.pages)
     days = {d.day: d.beats for d in LIB.content.days.played}
-    assert days[10][engine.Slot.MORNING] == ("wat_kit_renewal",)
-    assert days[10][engine.Slot.AFTERNOON][1] == "bryony_jory_gossip"
-    assert days[15][engine.Slot.MORNING][0] == "lettice_dream" and days[25][engine.Slot.MORNING][-2:] == COATS
-    assert (visit("lettice_dream").due_in_days, visit("lettice_coat").due_in_days) == (6, 4)
+    assert days[9][engine.Slot.MORNING] == ("wat_kit_renewal",)
+    assert days[9][engine.Slot.AFTERNOON][1] == "bryony_jory_gossip"
+    assert days[16][engine.Slot.MORNING][0] == "lettice_dream" and days[26][engine.Slot.MORNING][-2:] == COATS
+    assert (visit("lettice_dream").due_in_days, visit("lettice_coat").due_in_days) == (5, 4)
 
 
 def test_the_dream_chart_adds_a_third_mark_and_reads_to_asking_about_the_door():
@@ -73,20 +73,20 @@ def test_the_two_coat_charts_differ_only_in_whether_the_coat_came_in_and_the_sec
 
 def test_after_she_confesses_the_coat_comes_in_and_burns():
     state = coat_after(engine.Serve("lettice_dream", "guilt", "ask_door"))
-    assert (state.day, engine.counter(state, WORLD)) == (25, "lettice_coat")
+    assert (state.day, engine.counter(state, WORLD)) == (26, "lettice_coat")
     win = next(w for w in check_case(LIB.cases["lettice_coat_let_go"]).winners if w.remedy == "burn_with_her")
     after = engine.apply(state, engine.Serve("lettice_coat", win.condition, win.remedy), WORLD)
     assert after.results[-1] == ("lettice_coat", "coat_burns")
     assert engine.trust(after, "lettice") == 4
     [name] = engine.list_names(after, WORLD)
-    assert (name.patron, name.day) == ("lettice", 25), "the coat burning writes her name, first, on Ebba's list"
+    assert (name.patron, name.day) == ("lettice", 26), "the coat burning writes her name, first, on Ebba's list"
     assert next(e.text for e in LIB.content.grimoire.entries if e.id == name.entry) == "Lettice Crane"
 
 
 def test_without_a_confession_the_coat_stops_at_the_step_and_will_not_burn():
     for serve in (engine.Serve("lettice_dream", "poor_sleep", "strong_tea"), None):
         state = coat_after(serve)
-        assert (state.day, engine.counter(state, WORLD)) == (25, "lettice_coat_held")
+        assert (state.day, engine.counter(state, WORLD)) == (26, "lettice_coat_held")
         burned = engine.apply(state, engine.Serve("lettice_coat_held", "let_go", "burn_with_her"), WORLD)
         assert burned.results[-1] == ("lettice_coat_held", "coat_wont_burn")
         told = engine.apply(state, engine.Serve("lettice_coat_held", "held", "tell_held"), WORLD)

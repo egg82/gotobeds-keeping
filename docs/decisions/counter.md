@@ -62,7 +62,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
   inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
   entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
-  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy of the ankles family in harvest (Amos's `ankles_swollen_harvest`, and Ivy's
+  that cannot come that day. Josiah has one visit each in thaw, green and harvest: a carter day he can come on needs a free Josiah and a slot. Days 215 and 261 have his own beats (the echo and the shawl) and one customer, so a visit there would never be drawn (design ruling on #667); his harvest visit is drawn on days 184 and 201, the harvest carter days with a free slot for it (#837). Foxglove is a shelf remedy of the ankles family in harvest (Amos's `ankles_swollen_harvest`, and Ivy's
   `ankles_standing_harvest`, where it is a wrong answer; design ruling on #768), not a counter remedy with a recipe; no case
   of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
@@ -163,9 +163,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   A copy replaces any reused line that says what its season cannot hold (Hob's heifers, the cold, water, damp). Ivy's green
   and harvest sleep visits wait on `ivy_forget`: they come only while her forgetting is undone, and so only after day 125, where the forgetting is
   placed (`after_day`), so the grief does not outlive the months and the last night she asked to lose.
-  **The break days' readings** (design ruling on #768). The break days that keep any pass to a week
-  (`docs/decisions/days.md`, "Every played day is worth playing") added 17 mornings of three customers, so the green and
-  harvest bags gained readings of their own, each with no earlier size: in green one in every family (Wilf's horsefly
+  **The anchor days' readings** (design ruling on #768). The anchor days that keep any pass to a week
+  (`docs/decisions/days.md`, "Every played day is worth playing") bring a customer on every carter day the story
+  leaves empty, so the green and harvest bags gained readings of their own, each with no earlier size: in green one in every family (Wilf's horsefly
   bite, his nights after eels and his cracked tooth, Ivy's custard kept too long and her cough from the Bells' rugs,
   Amos's back after the scythe), in harvest one in each of the four families drawn least (Ivy's ankles from the copper,
   Wilf's fen ague and his cough from nights at the traps, Amos's wasp sting). Each copies its family's table with a

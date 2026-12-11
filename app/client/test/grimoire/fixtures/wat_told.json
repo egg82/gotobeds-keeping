@@ -590,15 +590,23 @@
      "kind": "fact",
      "text": "He deals in horses.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -617,15 +625,23 @@
      "kind": "fact",
      "text": "He is thirty-four, and anyone would guess fifty.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -644,15 +660,23 @@
      "kind": "fact",
      "text": "He took Kit to Mother Sedge in Coldhythe for his keeping, not to us, until she shut her door on him.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -671,15 +695,23 @@
      "kind": "fact",
      "text": "Mother Sedge told him Kit's keeping would hold till Michaelmas, at the end of September. He wanted it renewed now all the same.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -698,15 +730,23 @@
      "kind": "gap",
      "text": "Kit wants the keeping stopped. Will Wat hear him out?",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -725,15 +765,23 @@
      "kind": "fact",
      "text": "Kit wants the keeping to stop. I told Wat, and he says the boy is nine and doesn't know what he's asking for.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -752,15 +800,23 @@
      "kind": "fact",
      "text": "Wat wanted Kit's keeping renewed now, though Mother Sedge said it would hold till Michaelmas.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -957,15 +1013,23 @@
      "hand": "mine",
      "text": "Wat knew Mother Sedge's order without stopping to think: the milk tooth, then the bridle bit, then the fen grass. He has stood by and watched this work done more than once.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"

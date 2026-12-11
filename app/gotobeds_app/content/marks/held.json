@@ -16,7 +16,6 @@
   {"visit": "jory_knocks", "state": "jory_warmed", "issue": 760},
   {"visit": "jory_knocks", "state": "none", "issue": 760},
   {"visit": "josiah_cart", "state": "traded", "issue": 760},
-  {"visit": "josiah_fog_cough", "state": "none", "issue": 760},
   {"visit": "josiah_shawl", "state": "left", "issue": 760},
   {"visit": "josiah_shawl", "state": "none", "issue": 760},
   {"visit": "josiah_shawl", "state": "shawl_called", "issue": 760},
@@ -26,8 +25,6 @@
   {"visit": "lettice_son_walks", "state": "none", "issue": 760},
   {"visit": "nan_undo_gran", "state": "left", "issue": 760},
   {"visit": "nan_undo_gran", "state": "none", "issue": 760},
-  {"visit": "tom_bottle", "state": "left", "issue": 760},
-  {"visit": "tom_bottle", "state": "tom_door_made", "issue": 760},
   {"visit": "tom_forget", "state": "left", "issue": 760},
   {"visit": "tom_forget", "state": "none", "issue": 760},
   {"visit": "wat_almswoman_chest", "state": "none", "issue": 760},
@@ -43,11 +40,6 @@
   {"visit": "wat_sedge_rings", "state": "ferry_lapse", "issue": 760},
   {"visit": "wat_sedge_rings", "state": "girl_lapse", "issue": 760},
   {"visit": "wat_teaches_calling", "state": "none", "issue": 760},
-  {"visit": "wilf_bottle", "state": "left", "issue": 760},
-  {"visit": "wilf_bottle", "state": "wilf_step_made", "issue": 760},
   {"visit": "wilf_forget", "state": "left", "issue": 760},
-  {"visit": "wilf_forget", "state": "none", "issue": 760},
-  {"visit": "wilf_knot", "state": "left", "issue": 760},
-  {"visit": "wilf_smoke", "state": "left", "issue": 760},
-  {"visit": "wilf_smoke", "state": "wilf_sickroom_bound", "issue": 760}
+  {"visit": "wilf_forget", "state": "none", "issue": 760}
 ]}

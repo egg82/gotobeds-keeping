@@ -96,9 +96,12 @@ class PlayedDay:
     quiet: bool = False
     """The day's own scene wants the morning to itself: no riding scene of any kind comes on it (docs/decisions/days.md,
     "A quiet day is one whose own scene wants the morning to itself")."""
-    break_day: bool = False
-    """Placed only so no pass runs past a week before Martinmas: its customers and its week's echo, nothing else
-    (docs/decisions/days.md, "Every played day is worth playing"). The simulator holds its week to showing a mark."""
+    echo_pair: bool = False
+    """The day carries an echo pair placed for the week cap (docs/decisions/days.md, "Every played day is worth
+    playing"). The simulator holds its week to showing a mark."""
+    event_hold: bool = True
+    """A calendar event's sourcing accepted today holds the afternoon even with nothing open (`supply/source.py`,
+    `stops`); false on a day whose own trade stands in for it (docs/decisions/trade.md, "The cart holds its afternoon")."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "beats", MappingProxyType(dict(self.beats)))

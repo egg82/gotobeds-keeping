@@ -26,7 +26,7 @@ const warned = warnedJson as AssessorView;
 const said = assessorTexts(warned, 31);
 assert.deepEqual(said, ['Back room sealed Thu 5 Mar to Tue 10 Mar', 'Recipe book away until Thu 12 Mar',
   'Cobb, Thu 5 Mar: seals the back room'], 'a seal still to come says when it starts, and his next visit always shows');
-assert.ok(assessorTexts({ ...warned, sealed: null }, 31).includes('Wat warned you: Cobb comes tomorrow at ten'));
+assert.ok(assessorTexts({ ...warned, sealed: null }, 30).includes('Wat warned you: Cobb comes Thu 5 Mar at ten'));
 assert.deepEqual(phoneShown(assessorLines(sealed, 33)), [true, false, true], 'a phone drops the book (the mortar says it), never the next visit');
 assert.deepEqual(phoneShown(assessorLines({ ...sealed, next_visit: null }, 33)), [true, true]);
 assert.equal(nextChalkText(warned), 'Thu: back room sealed', 'a known visit folds into the chalk line as its weekday and stage');
