@@ -11,7 +11,7 @@ from gotobeds_app.engine import (EndSlot, Refused, Slot, State, WaitFor, World, 
 from gotobeds_app.engine.slots import enter
 from gotobeds_app.engine.stock import put
 from gotobeds_app.sim.landing import check_wait_usable
-from gotobeds_app.sim.players import _plan, working_player
+from gotobeds_app.sim.players import working_player
 from gotobeds_app.sim.run import play, steps
 from tests.sim_contract.lib import library
 
@@ -81,16 +81,20 @@ def test_a_morning_with_a_beat_to_play_is_not_checked() -> None:
     assert check_wait_usable(landed, "carter", world) == []
 
 
+def _waits_for_the_carter(state: State, world: World) -> bool:
+    return any(working_player(state, library(), world, random.Random(seed), obliging=False) == WaitFor("carter") for seed in range(40))
+
+
 def test_a_refused_carter_row_leaves_the_working_players_next_draw_unchanged() -> None:
     world = library().world()
     run = play(library(), 1, "diligent", 40, checked=False)
-    bare = next(before for before, _ in steps(run, world) if [w.id for w in _plan(before, library(), world, frozenset(), False).later] == ["carter"]
-                and before.held("bottled_stock") == 0)
+    bare = next(before for before, _ in steps(run, world) if before.held("bottled_stock") == 0 and _waits_for_the_carter(
+        put(before, (("bottled_stock", 1),)), world))
     assert next(w for w in waitable(bare, world) if w.id == "carter").refused == "no_sourcing_on_arrival"
     stocked = put(bare, (("bottled_stock", 1),))
-    after_draw = []
+    after_draw: list[list[float]] = []
     for state in (bare, stocked):
-        draws = []
+        draws: list[float] = []
         for seed in range(40):
             rng = random.Random(seed)
             working_player(state, library(), world, rng, obliging=False)
