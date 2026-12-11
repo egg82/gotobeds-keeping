@@ -2,7 +2,7 @@
    a bottle adds, after the mock-up's "A layered witch bottle": a column of layers, top first, in the counter's pixel
    frame, each layer its item's icon and what it calls now; the empty layers dashed, the next one marked; the items in a
    tray below. */
-.bt-bottle { display: grid; justify-items: center; margin: 0 auto calc(var(--u) * 2px); width: min(100%, 18em); }
+.bt-bottle { display: grid; justify-items: center; margin: 0 auto calc(var(--u) * 2px); width: min(calc(100% - 2 * (.4em + var(--fw))), 18em); }
 .bt-cork { width: 38%; height: calc(var(--iu) * 6px); background: var(--g4); border: calc(var(--iu) * 1px) solid var(--g5); border-bottom: 0; }
 .bt-body { --fr: var(--f-tray); list-style: none; margin: 0; padding: .4em; width: 100%; display: grid; gap: .3em;
   border: var(--fw) solid transparent; border-image: var(--fr) 2 fill / var(--fw) / 0 repeat; image-rendering: pixelated; }
