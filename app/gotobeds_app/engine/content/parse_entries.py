@@ -28,7 +28,7 @@ HANDS = ("ebba",)
 """Whose hand a line may be written in: Ebba's, the slanted face and violet ink of her notes (owner, on #758)."""
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn", "door", "back_door")
-FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast", "given")
+FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast", "given", "name")
 AUTHORS = ("ebba", "you")
 YOU = ("address", "subject", "object", "possessive")
 

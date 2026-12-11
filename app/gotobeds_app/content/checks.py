@@ -122,7 +122,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [("figure", (content.figure.passing, content.figure.jar), set[str]())] if content.figure is not None else []
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(content.assessor.signs if content.assessor else ())]
     vignettes = (*content.idle.vignettes, *content.idle.warm, *content.idle.once) if content.idle is not None else ()
-    speakers += [(f"idle.vignettes[{i}]", (g.line,), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
+    speakers += [(f"idle.vignettes[{i}]", (g.line, *([g.moves] if g.moves else [])), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
     speakers += [(f"exits.{k}", xs, set[str]()) for k, xs in (content.exits or {}).items()]
     speakers += [(f"villagers[{i}].arrival", v.arrival, {v.id}) for i, v in enumerate(content.villagers)]

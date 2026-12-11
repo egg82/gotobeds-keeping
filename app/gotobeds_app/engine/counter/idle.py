@@ -28,6 +28,7 @@ from ..day import Slot
 from ..endings.after import frozen
 from ..passing.beat_state import holds
 from ..passing.empty import is_empty
+from ..standing.blank_list import list_names, releasing_wrote
 from .introduce import holds_slot
 from . import warm
 from .order import slot_beats
@@ -69,7 +70,15 @@ def _years(state: State, world: World, idle: Idle) -> Vignette | None:
         return None
     played = _played(state, world)
     return next((v for v in idle.closings if not was_said(state, v.line) and (v.after is None or v.after in played)
-                 and holds(state, world, v.when)), None)
+                 and holds(state, world, v.when) and _written(state, world, v)), None)
+
+
+def _written(state: State, world: World, v: Vignette) -> bool:
+    """A list closing's name is written and was not written by a releasing, which says its own line."""
+    if v.names is None:
+        return True
+    written = list_names(state, world)
+    return len(written) >= v.names and not releasing_wrote(world, written[v.names - 1])
 
 
 def aftermath(state: State, world: World) -> str | None:

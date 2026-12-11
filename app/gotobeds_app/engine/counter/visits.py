@@ -33,7 +33,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   nothing is given and the player may try again), `back_room_sealed` (the outcome owes a night's work and the
   Assessor's seal leaves no open night before its due day: nothing is given and the player may choose again),
   `night_too_short` (tonight is the last open night before its due day, fewer than a working's hours are left, and a
-  stay-up can't make them up: none after a releasing or before one).
+  stay-up can't make them up: none after a releasing or before one), `no_counter_time` (it owes a counter remedy the
+  shop holds none of, and no counter slot is open before its due day: `slots.py`, `counter_time_left`).
 - `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock (none when one is
   set aside for it, `aside.py`), removes the commission from the ledger, records its `outcome` as the result and moves
   the patron's trust by that outcome's `meets`. A scene at the counter whose `cast` holds the visit's villager (back for
@@ -62,7 +63,7 @@ record content keys consequences on later; nothing here reads a beat's text.
 from ..commands import Serve, Trade
 from ..day import SLOT_HOURS, Slot
 from ..errors import Refused
-from ..slots import is_shut, spend
+from ..slots import counter_time_left, is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
@@ -216,13 +217,16 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
     """`visit` owed the work `reply` promises: in its commission's place on the ledger, or appended due `due_in_days`
     from today; a keeping promised records who asked for it. Refused `back_room_sealed` when the work is a night's and
     the Assessor's seal leaves no open night before it falls due, then `night_too_short` when the last open night lacks
-    a working's hours (`night_fits`): the shop never takes work it cannot do."""
+    a working's hours (`night_fits`), and `no_counter_time` for a counter remedy with none held and no counter slot
+    left (`counter_time_left`): the shop never takes work it cannot do."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     due = due_of(state, visit)
     if reply.at_night and not night_open(state, world, due):
         raise Refused("back_room_sealed")
     if reply.at_night and not night_fits(state, world, due, reply):
         raise Refused("night_too_short")
+    if reply.hands_over is not None and state.held(reply.hands_over) == 0 and not counter_time_left(state, world, due):
+        raise Refused("no_counter_time")
     owed = Open(visit.id, due, reply.hands_over, outcome, reply.works, reply.releases, reply.calls, reply.forgets,
                 asking=bool(reply.terms))
     if reply.works is not None and reply.asker is not None:

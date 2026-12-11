@@ -12,7 +12,9 @@ vignette:  {"id", "line": line id (what the slot closes on), "off"?: bool (defau
             "from_day"?: int >= 2 (the bag holds it back before this game day), "slot"?: "morning" | "afternoon" (only a
             `once` one: the slot it is said in; `from_day` there is the first day it may be said), "calm"?: bool (only a `once`
             one: never straight after a heavy beat), "when"?: a `when` (a closing: outside the bags, said once a save while it
-            holds), "after"?: villager id (a closing: only after that villager's visit in the slot), "source"}
+            holds), "after"?: villager id (a closing: only after that villager's visit in the slot),
+            "names"?: int >= 1 (a closing: says the name written on that line of Ebba's list; with `when`), "moves"?: line id
+            (with `names`: a sentence read on after the line while `hold` `forecast` is `ahead`), "source"}
 ```
 
 A vignette with a `when` is not in the bags: a done slot closes on it, in place of a draw, while its `when` holds, it has
@@ -48,6 +50,12 @@ class Vignette:
     """Set: the vignette is a closing a slot takes, after the warm line and before a `once` one, while this holds."""
     after: str | None = None
     """A closing: the villager whose visit the slot must have played, or None."""
+    names: int | None = None
+    """A closing on Ebba's list: it says the name on that line, the `names`th written (`standing/blank_list.py`), its full name
+    filling the line's `name` span. A name a releasing wrote is said by that working instead."""
+    moves: str | None = None
+    """A list closing: the line, one sentence, read on after the writing line while the coming Saturday moves only because of
+    that name (`hold` `forecast`, `ahead`)."""
 
 
 @dataclass(frozen=True)
@@ -76,7 +84,7 @@ class Idle:
 
 
 def _vignette(data: Any, where: str) -> Vignette:
-    o = obj(data, where, ("id", "line", "source"), ("off", "season", "from_day", "slot", "calm", "when", "after"))
+    o = obj(data, where, ("id", "line", "source"), ("off", "season", "from_day", "slot", "calm", "when", "after", "names", "moves"))
     off = flag(o["off"], at(where, "off")) if "off" in o else False
     season = text(o["season"], at(where, "season")) if "season" in o else None
     return Vignette(text(o["id"], at(where, "id")), text(o["line"], at(where, "line")), off, season, source(o, where),
@@ -84,7 +92,9 @@ def _vignette(data: Any, where: str) -> Vignette:
                     choice(o["slot"], at(where, "slot"), ("morning", "afternoon")) if "slot" in o else None,
                     flag(o["calm"], at(where, "calm")) if "calm" in o else False,
                     when_from_data(o["when"], at(where, "when")) if "when" in o else None,
-                    text(o["after"], at(where, "after")) if "after" in o else None)
+                    text(o["after"], at(where, "after")) if "after" in o else None,
+                    count(o["names"], at(where, "names"), 1) if "names" in o else None,
+                    text(o["moves"], at(where, "moves")) if "moves" in o else None)
 
 
 @faults_as(ContentFormatError)
