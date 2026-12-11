@@ -30,6 +30,7 @@
             {"line": "wilf_news_green_03", "when": {"calendar": "easter", "within": [49, 56]}, "tag": "feast"},
             {"line": "wilf_news_harvest_09", "when": {"calendar": "michaelmas", "within": [0, 7]}, "tag": "feast"},
             {"line": "wilf_news_green_12", "when": {"calendar": "midsummer_eve", "within": [1, 10]}, "tag": "feast"},
+            {"line": "wilf_news_harvest_17", "when": {"calendar": "bonfire_night", "within": [1, 10]}, "tag": "feast"},
             {"line": "wilf_news_green_02", "when": {"calendar": "may_day", "within": [0, 10]}, "tag": "feast"},
             {"line": "wilf_news_stone_skimming", "when": [{"season": "today", "is": ["green"]}, {"beat": "agnes_walks_home", "is": ["seen"]}], "tag": "ordinary"},
             {"line": "wilf_news_spots", "when": [{"season": "today", "is": ["green"]}, {"beat": "agnes_walks_home", "is": ["seen"]}, {"calendar": "midsummer_eve", "within": [0, 40]}], "tag": "ordinary"},
