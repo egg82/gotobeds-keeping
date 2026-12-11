@@ -273,6 +273,15 @@ the stove do. Text, controls, faces and icons keep their day look, so nothing ge
 or redrawn.
 Day 1's first night gets it like any other. It is checked in a browser by `app/client/render/night-room.mjs`.
 
+## The screens opened from the room sit on the room's art
+
+A screen or sheet opened from the room is drawn on that room's art with that room's grades, from one set of tokens
+(`app/client/src/counter/room/grades.css`): a ring under the back room's table at night, a daylight form and the
+diagnosis under the counter's top (with its night step), the shelf boards on the same top, a phone's ledger band on the
+room's wall, and the window's frame in wood. Each surface takes the grade its material has, with no hue shift. Only what
+is outdoors stays in the fog's green grade: the causeway, the lane's sheets and the view through the window.
+The interface (slips, cards, buttons, text colours) keeps its own palette.
+
 ## The room changes with the story
 
 The room's pieces follow the save's story (#773): your coat on the peg after day 7, Lettice's cups on the shelf once kept,
