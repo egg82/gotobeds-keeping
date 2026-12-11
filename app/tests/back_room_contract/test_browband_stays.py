@@ -1,6 +1,6 @@
 """The browband First stays callable after its commission lapses (design ruling on #225): Wat leaves the band with the
 shop, so the guided First is on the night listing, with no due day, until day 159's night; calling it records the same
-result an on-time First does, which is what Hob's visit on day 162 waits on. The lapse still stands. Each test walks the
+result an on-time First does, which is what Hob's visit on day 163 waits on. The lapse still stands. Each test walks the
 real lapse from Wat's offer on day 150."""
 import random
 from dataclasses import replace
@@ -22,7 +22,7 @@ BAND = ("water", "honey")
 
 
 def offered() -> State:
-    state = replace(State(seed=1, day=150, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], turn=0), trust=(("wat", 3),))
+    state = replace(State(seed=1, day=149, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], turn=0), trust=(("wat", 3),))
     return apply(state, Choose("wat_teaches_calling", "wat_teaches"), WORLD)
 
 
@@ -33,7 +33,7 @@ def walk(state: State, until: int) -> State:
 
 
 def lapsed() -> State:
-    return walk(offered(), 154)
+    return walk(offered(), 153)
 
 
 def at_night(state: State, day: int) -> State:
@@ -52,7 +52,7 @@ def test_calling_it_late_records_the_on_time_result_hangs_the_ring_and_moves_no_
     after = apply(state, CallBack("wat_teaches_calling", BAND), WORLD)
     assert dict(after.results)["wat_teaches_calling"] == "browband_called" and call_work(after, WORLD) == ()
     [band] = [h for h in after.wall if h.ring == "browband"]
-    assert band.due is None and band.called == ("wat_browband", 154) and (154, "calling_back") in after.workings
+    assert band.due is None and band.called == ("wat_browband", 153) and (153, "calling_back") in after.workings
     assert after.trust == state.trust and after.ledger == ()
 
 
@@ -60,7 +60,7 @@ def test_the_dog_comes_to_a_player_who_called_late_and_not_to_one_who_never_did(
     called = apply(lapsed(), CallBack("wat_teaches_calling", BAND), WORLD)
     hob = when_of(WORLD, "hob_moss")
     assert not holds(lapsed(), WORLD, hob) and holds(called, WORLD, hob)
-    assert counter(replace(called, day=162, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], beat=0), WORLD) == "hob_moss"
+    assert counter(replace(called, day=163, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], beat=0), WORLD) == "hob_moss"
 
 
 def test_the_working_goes_after_day_159_and_is_refused_off_the_night() -> None:
@@ -76,7 +76,7 @@ def test_a_visit_never_owed_or_let_go_has_nothing_to_call() -> None:
 
 
 def test_the_night_ends_without_a_skip_while_the_working_stays_and_skips_after_it() -> None:
-    assert lapsed().day == 154 and counter(lapsed(), WORLD) is None
+    assert lapsed().day == 153 and counter(lapsed(), WORLD) is None
     after = apply(at_night(lapsed(), 159), EndSlot(), WORLD)
     assert after.day > 160
 
@@ -97,7 +97,7 @@ def test_the_view_names_the_patron_and_no_due_day_for_the_lapsed_first() -> None
     [view] = call_work_view(lapsed(), WORLD)
     assert (view.villager.id, view.due) == ("wat", None)
     assert view.stays_until is not None and view.stays_until.day == 159
-    assert view.stays_until.weekday == "friday"  # day 150 is Wed 1 Jul (docs/year.md)
+    assert view.stays_until.weekday == "friday"  # Wat's offer is on day 149, Tue 30 Jun (docs/year.md)
     [owed] = call_work_view(offered(), WORLD)
     assert owed.villager.id == "wat" and owed.due is not None and owed.stays_until is None
 
@@ -110,7 +110,7 @@ def test_once_an_ending_is_fixed_the_lapsed_first_is_not_listed_and_holds_no_nig
 
 
 def test_the_night_the_commission_falls_due_the_sheet_shows_the_stay_not_a_lapse_of_the_band() -> None:
-    state = at_night(walk(offered(), 153), 153)
+    state = at_night(walk(offered(), 152), 152)
     assert [o.visit for o in state.ledger] == ["wat_teaches_calling"]
     preview = preview_end_slot(state, WORLD)
     assert [(d.kind, d.ref) for d in preview.lapses] == [("commission", "wat_teaches_calling")], "the commission still lapses"
@@ -126,7 +126,7 @@ def test_the_night_the_band_goes_the_sheet_lists_it_and_the_state_records_no_new
 
 
 def test_the_view_names_the_stay_and_its_last_night_and_the_loss_the_night_it_goes() -> None:
-    on = end_slot_view(at_night(walk(offered(), 153), 153), WORLD)
+    on = end_slot_view(at_night(walk(offered(), 152), 152), WORLD)
     assert [(v.villager.id, v.ring, v.until.weekday) for v in on.stays] == [("wat", "The mare's browband", "friday")]
     assert on.lapses == [] and on.stays_gone == [] and on.lets_go
     off = end_slot_view(at_night(lapsed(), 159), WORLD)

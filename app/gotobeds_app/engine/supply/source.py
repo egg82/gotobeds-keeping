@@ -26,8 +26,9 @@ each `brings` (ingredient, count) in stock, at once when `arrives_in_days` is 0.
 `offers(state, world)` is every sourcing whose supply comes now, each with what it would take and the refusal code or
 None; `sourceable(state, world)` the ones `Source` accepts now. `stops(state, world)`: while work is open on the ledger,
 a sourcing accepted now keeps the slot from passing on its own (`passing/empty.py`), on a played day, or for one that
-comes with a calendar event (a wait for the cart lands where the cart can be used). With nothing open there is
-nothing to source for, so an empty ledger never stops (an arc's last afternoon passes on to its chapter skip). On a day
+comes with a calendar event (a wait for the cart lands where the cart can be used). With nothing open, only the event
+one stops, on a played day not marked `event_hold: false` (docs/decisions/trade.md, "The cart holds its afternoon");
+otherwise an empty ledger never stops (an arc's last afternoon passes on to its chapter skip). On a day
 the story does not fill, the herb bed stops the afternoon only while what it brings would let something owed be made
 (`feeds_owed`): a small thing never earns a day, but a promise keeps its afternoon (docs/decisions/days.md, "Every
 played day is worth playing"). It keys on the sourcing's `supply.kind` field."""
@@ -140,8 +141,8 @@ def feeds_owed(state: State, world: World, sourcing: Sourcing) -> bool:
 
 
 def stops(state: State, world: World) -> bool:
+    today = next((d for d in world.content.days.played if d.day == state.day), None)
     if not state.ledger:
-        return False
-    played = any(d.day == state.day for d in world.content.days.played)
-    return any(played or s.supply.kind == "event" or (s.supply.kind == "herb_bed" and feeds_owed(state, world, s))
+        return today is not None and today.event_hold and any(s.supply.kind == "event" for s in sourceable(state, world))
+    return any(today is not None or s.supply.kind == "event" or (s.supply.kind == "herb_bed" and feeds_owed(state, world, s))
                for s in sourceable(state, world))

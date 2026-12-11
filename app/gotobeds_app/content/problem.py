@@ -8,5 +8,5 @@ class Problem:
     where: str
     reason: str
     detail: tuple[str, ...] = ()
-    """For `case_fails`, the `check_case` failure codes; for `not_offered_in_time`, the ingredient ids short; otherwise
-    empty."""
+    """For `case_fails`, the `check_case` failure codes; for `not_offered_in_time`, the ingredient ids short; for
+    `event_day_unplayed`, the day; otherwise empty."""

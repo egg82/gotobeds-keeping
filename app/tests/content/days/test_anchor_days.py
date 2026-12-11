@@ -1,11 +1,8 @@
 """Every day the carter comes before the ending day is a played day in the shipped `days.json` (docs/decisions/days.md,
 "Every played day is worth playing"; #828)."""
-import pytest
-
 from gotobeds_app.services import shipped
 
 
-@pytest.mark.xfail(strict=True, reason="#828: break days still stand in for the Tuesday and Friday anchor days")
 def test_every_carter_day_before_the_ending_is_played() -> None:
     lib = shipped()
     assert lib.content.endings is not None
