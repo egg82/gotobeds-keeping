@@ -1,15 +1,15 @@
 /* The jar shelf sheet, after the screen mock-up's section 7 (.shelfrow, .ajar). Shared: the sheet's paper and buttons
-   (room/frames.css), the palette and grade (counter.css), Ebba's hand and the paper label (book.css). New here: the
+   (room/frames.css), the palette (counter.css), the grades (counter/room/grades.css), Ebba's hand and the paper label (book.css). New here: the
    shelf board under each row, the lit glow, the dust. */
 .ach-sheet { width: min(94vw, 46em); max-height: 92vh; overflow-y: auto; }
 .ach-shelf { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr));
   row-gap: 1.6em; }
 .ach-jar { display: grid; grid-template-rows: auto 2.6em; justify-items: center; align-items: start; gap: .3em; padding: .4em .3em calc(var(--iu) * 7px); position: relative;
   text-align: center; }
-/* The board: the room's planks, graded, one strip under every jar so a row reads as one shelf. */
+/* The board: the counter top's art, graded, one strip under every jar so a row reads as one shelf. */
 .ach-jar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--iu) * 6px);
-  background: var(--art-planks) 0 0 / calc(var(--iu) * 32px) calc(var(--iu) * 16px); image-rendering: pixelated;
-  filter: var(--grade); border-bottom: calc(var(--iu) * 1px) solid var(--g2); }
+  background: var(--art-room-top) 0 0 / calc(var(--iu) * 40px) calc(var(--iu) * 40px); image-rendering: pixelated;
+  filter: var(--grade-top); border-bottom: calc(var(--iu) * 1px) solid var(--g2); }
 .ach-jar .glass { position: relative; display: grid; place-items: center; }
 .ach-jar .sprite { image-rendering: pixelated; }
 .ach-jar.earned .glass::before { content: ""; position: absolute; inset: -.6em; border-radius: 50%;

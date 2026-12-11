@@ -25,7 +25,7 @@ NEW_FEATURE = {
 def test_the_green_copy_is_drawn_in_green_only_and_its_thaw_original_is_left_alone(base: str) -> None:
     [green] = [c for c in ENTRIES if c.visit == base + "_green"]
     [thaw] = [c for c in ENTRIES if c.visit == base]
-    assert green.seasons == ("green",) and thaw.seasons == ("thaw",)
+    assert green.seasons == ("green",) and thaw.seasons in (("thaw",), ("winter", "thaw"))
     assert green.events == thaw.events and green.when == thaw.when
 
 

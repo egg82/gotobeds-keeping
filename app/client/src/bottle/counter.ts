@@ -18,6 +18,6 @@ export function counterJob(visit: CounterView | null, stock: StockView[]): Job |
   const takes = takesFigure(visit.serve_hours);
   return {
     visit: visit.beat, calling: pick.daylight.case, title: 'A bottle for the step', who: visit.who[0]?.name ?? '', due: '',
-    price: [takes], years: takes, held: Object.fromEntries(stock.map((s) => [s.id, s.count])),
+    price: [takes], years: takes, held: Object.fromEntries(stock.map((s) => [s.id, s.count])), first: pick.daylight.first,
   };
 }

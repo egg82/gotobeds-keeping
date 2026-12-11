@@ -58,6 +58,12 @@ def day_at(state: engine.State, world: engine.World, day: int) -> DayView:
     return day_view(engine.day_facts(state, world, day), engine.years_ahead(state, world, day))
 
 
+def mark_day(state: engine.State, world: engine.World) -> DayView | None:
+    """The day of the next reading of the water mark, the one `sticks_mark` is about; None when no reading comes."""
+    day = engine.next_reading(state, world)
+    return None if day is None else day_at(state, world, day)
+
+
 def day_shown(state: engine.State, world: engine.World, facts: engine.DayFacts) -> DayView:
     """Facts a preview already worked out, as the page shows them from `state`."""
     return day_view(facts, engine.years_ahead(state, world, facts.day))

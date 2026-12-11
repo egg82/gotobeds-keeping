@@ -85,9 +85,9 @@ whose heading is not in that file.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 
-- [Minigames teach by trying, not by text](decisions/teaching.md): each minigame opens with a guided puzzle in the
-  story and adds one idea per puzzle after; it also sets each case's size and how any working is pencilled, then
-  committed.
+- [Minigames teach by trying, not by text](decisions/teaching.md): each working is walked through once, on the first
+  case of it a run meets, wherever that falls in the story (unthreading's, on the first releasing whose board shows); every other case plays unguided. It also sets each case's
+  size and how any working is pencilled, then committed.
 - [Every mechanic is pointed at once, the first time it is needed](decisions/teaching.md): every mechanic's first use is
   pointed at once, in the world, and never again.
 
@@ -202,6 +202,9 @@ whose heading is not in that file.
   case names one supporting clue and shows the rest, its crux always shown, as evidence one step from the fact.
 - [The room is darker at night](decisions/presentation.md): the counter and the back room get a darker grade and the
   candle's amber light on the planks during the night slot, keyed on the slot id.
+- [The screens opened from the room sit on the room's art](decisions/presentation.md): a ring, a form, the diagnosis,
+  the shelf boards, a phone's ledger band and the window frame take the room's art and grades; only the outdoors stays
+  fog green.
 - [The room changes with the story](decisions/presentation.md): each place in the room shows the first of its options
   whose `when` holds, worked out by the server; every ending changes the room at least once.
 - [A greyed Settle on it says what is missing](decisions/presentation.md): a line under it names the pick, condition

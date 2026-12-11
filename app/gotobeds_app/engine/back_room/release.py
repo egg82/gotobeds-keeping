@@ -94,6 +94,27 @@ def release_work(state: State, world: World) -> tuple[ReleaseWork, ...]:
     return tuple(_work(state, world, o, o.releases) for o in state.ledger if o.releases is not None)
 
 
+def board_shown(state: State, world: World) -> bool:
+    """Some done releasing opened on its board, read from `State.results` alone: what the page drew was the ring as it
+    hung, and a releasing that plays in one tap takes off a set that is the same whenever it is done, so each ring's done
+    cases are replayed in order from a fresh cord until one that is not one tap, which showed its board. What the player
+    took off in a board they played is not recorded, and nothing after it is needed."""
+    cases = {r.outcome: r for r in world.releases.values()}
+    hanging: dict[str, tuple[tuple[str, ...], tuple[str, ...]]] = {}
+    for _, result in state.results:
+        release = cases.get(result)
+        if release is None:
+            continue
+        off, settled = hanging.get(release.ring, ((), ()))
+        if not release.one_tap(off, settled):
+            return True
+        done = release.unthread((), off, settled)
+        hanging[release.ring] = (*off, *done.taken), (*settled, *(f for f in done.frees if f not in settled))
+        if not done.partial:
+            del hanging[release.ring]
+    return False
+
+
 def _sleep(state: State) -> State:
     return replace(state, slept=(*state.slept, state.day + 1), workings=(*state.workings, (state.day, "releasing")))
 

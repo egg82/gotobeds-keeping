@@ -42,7 +42,7 @@ function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () =
 
 /** The verdict as the fire reads (none for an unguided smoke), then what the asker said to a smoke that missed. */
 function verdict(doc: Document, ui: Ui): HTMLElement {
-  const now = statusOf(ui.table, ui.hand.reading);
+  const now = statusOf(ui.table, ui.hand.reading, ui.hand.guided);
   const status = now === null ? [] : [el(doc, 'p', 'th-reading', now)];
   status.forEach((p) => p.setAttribute('aria-live', 'polite'));
   const miss = ui.hand.miss;
