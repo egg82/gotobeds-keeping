@@ -91,7 +91,9 @@
    from the case; the linen default otherwise) and a tied knot with the charm hanging from it, nothing of the keeping's
    white circle or amber glow. The thread lies across the surface (a 300 by 170 box at any width) with its places along it
    in order, a caption below an even place and above an odd one, wrapped to the width draw/knot.ts gives it. */
-.th-knot { --thread: #5b4636; position: relative; width: min(100%, calc(300px * var(--iu))); aspect-ratio: 300 / 170; container-type: inline-size; margin: 0 auto calc(var(--iu) * 10px); }
+.th-knot { --thread: #5b4636; position: relative; width: min(100%, calc(300px * var(--iu))); aspect-ratio: 300 / 170; container-type: inline-size; margin: 0 auto calc(var(--iu) * 10px);
+  /* A pale band under the thread: the asker's colour is a dark thread, and it must read on the counter top's dark art. */
+  background: rgb(197 206 198 / .8); box-shadow: 0 0 0 calc(var(--iu) * 3px) rgb(197 206 198 / .8); }
 .th-knot .spot { pointer-events: none; }
 .th-knot .spot .place { pointer-events: auto; }
 .th-knot .cap { position: absolute; left: 50%; transform: translateX(-50%); box-sizing: border-box; width: max-content; max-width: calc(var(--room) * 1cqw); top: calc(100% + var(--iu) * 3px); white-space: normal; }
