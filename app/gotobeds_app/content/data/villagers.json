@@ -209,7 +209,7 @@
             {"line": "ivy_news_harvest_21", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "ivy_forget", "is": ["ivy_face_kept", "ivy_face_lost"]}], "tag": "marsh"},
             {"line": "ivy_news_winter_2", "when": {"calendar": "candlemas", "within": [1, 10]}, "tag": "marsh"},
             {"line": "ivy_news_thaw_3", "when": [{"season": "today", "is": ["thaw"]}, {"calendar": "shrove_tuesday", "within": [2, 12]}], "tag": "thread"},
-            {"line": "ivy_news_thaw_14", "when": {"calendar": "lady_day", "within": [0, 10]}, "tag": "marsh"},
+            {"line": "ivy_news_thaw_14", "when": {"calendar": "lady_day", "within": [0, 6]}, "tag": "marsh"},
             {"line": "ivy_news_grey_year", "when": {"calendar": "martinmas", "within": [1, 14]}, "tag": "thread"},
             {"line": "ivy_news_harvest_11", "when": {"calendar": "michaelmas", "within": [1, 14]}, "tag": "thread"},
             {"line": "ivy_news_pipe", "when": [{"season": "today", "is": ["thaw"]}, {"calendar": "candlemas", "within": [14, 28]}], "tag": "marsh"},
