@@ -289,7 +289,7 @@ class Rumour:
     source: str
 
 
-NEWS_TAGS = ("ordinary", "feast", "thread", "marsh")
+NEWS_TAGS = ("ordinary", "feast", "thread", "marsh", "filler")
 """What a villager's news line is: an ordinary line of their work, kin or the village's year, a feast taken as a pleasure,
 a line that sets up or pays off a beat, or one that shows the marsh."""
 LEAVE_KINDS = ("served", "owed", "promised", "left", "declined", "traded", "missed")

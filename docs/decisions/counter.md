@@ -201,8 +201,8 @@ played morning brings ordinary customers after its story beats, each with a smal
   check (`content/news/calendar_when.py`) refuses an id the calendar lacks.
 - **A regular's news moves with the year** (#636). Each pool speaker's news is on the villager, one candidate per line,
   each keyed on a `season`, a calendar window or a beat and never on a date, so no visit carries a copy. Every candidate
-  carries a `tag`: `ordinary` (their work, kin or the village's year), `feast`, `thread` (sets up or pays off a beat) or
-  `marsh`. From the first season a villager's lines name to the last, each season keeps at least two `ordinary` lines
+  carries a `tag`: `ordinary` (their work, kin or the village's year), `feast`, `thread` (sets up or pays off a beat),
+  `marsh` or `filler` (said only when the visit has no unsaid news of its own). From the first season a villager's lines name to the last, each season keeps at least two `ordinary` lines
   and no more `marsh` lines than `ordinary` (`content/news/by_season.py`); a line that names no season counts toward
   none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
   Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event).
@@ -222,7 +222,7 @@ played morning brings ordinary customers after its story beats, each with a smal
 - **Each regular's feast line waits on its feast's window** (#659). A candidate tagged `feast` carries a `calendar` window,
   never a season (a Shrove line in April would be false). The window is before the feast for a line that looks forward to
   it and after for one that remembers it. Ordinary customers come only on played days, so a window is sized to the played
-  days near its feast. A villager's candidates are in data order marsh and thread, then feast, then ordinary, so a feast
+  days near its feast. A villager's candidates are in data order marsh and thread, then feast, then ordinary, then filler, so a feast
   line beats the seasonal ordinary ones and never a thread's (`content/news/order.py`). Two candidates that name seasons
   with none in common are never offered together, so the order check does not compare them: a list may run by season. A feast line no run of the sweep
   says fails it (`docs/decisions/principles.md`, "Every visit and case is reached"); a feast with no reach is reported,

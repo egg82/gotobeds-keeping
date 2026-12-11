@@ -1,6 +1,6 @@
 """The order of a villager's own news candidates (`docs/decisions/counter.md`,
 "The front room's ordinary customers"): the first whose `when` holds is said, so among the candidates that wait on a season or a calendar window a
-`marsh` or `thread` line comes before a `feast` line, and that before an `ordinary` one. A candidate that waits on neither
+`marsh` or `thread` line comes before a `feast` line, that before an `ordinary` one, and that before a `filler` one. A candidate that waits on neither
 (a premise line, a hold, a beat) keeps its hand-set place and is not compared, and neither are two that name seasons
 with none in common: they are never offered together.
 
@@ -13,7 +13,7 @@ from ...engine import Content, News
 from ..problem import Problem
 from ..when_checks import conditions
 
-RANK = {"marsh": 0, "thread": 0, "feast": 1, "ordinary": 2}
+RANK = {"marsh": 0, "thread": 0, "feast": 1, "ordinary": 2, "filler": 3}
 
 
 def _rank(n: News) -> int:
