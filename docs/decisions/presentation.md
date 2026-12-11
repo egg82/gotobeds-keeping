@@ -56,10 +56,12 @@ Every screen fits a desk screen at every text size, in both fonts (owner, on #54
 screen over another, and the page never scrolls. Text wraps or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
 screen at a large text size may a box scroll, and only when it holds a long run (the calendar's week), with its
 scrollbar shown and the rest of the screen still in view. `app/client/render/fit/fit.mjs` checks it in a real browser. It
-also walks the counter, a cart afternoon's supplies sheet with its payment prompt, and the End sheet at 260 by 563 (a
-390-wide phone at 150% browser zoom): there the column scrolls down, as on any phone, but every line and control still
-shows whole inside the screen's width. The clips that size found are held by name in `app/client/render/fit/held.mjs`,
-a list that only shrinks.
+also walks the counter, a cart afternoon's supplies sheet with its payment prompt, the End sheet, the mortar, the back
+room, the window and the diagnosis table at 260 by 563 (a 390-wide phone at 150% browser zoom): there the column scrolls
+down, as on any phone (the counter's, the back room's, whose rings wrap onto rows under the beam rather than scroll
+sideways, and the diagnosis screen's), and the mortar's recipes scroll in their own box under its head; the window sheet
+fits the screen without scrolling. Every line and control still shows whole inside the screen's width. Clips
+that size found are held by name in `app/client/render/fit/held.mjs`, a list that only shrinks (empty now).
 The bought art never enters git or a public image (`docs/engineering/shipping.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 

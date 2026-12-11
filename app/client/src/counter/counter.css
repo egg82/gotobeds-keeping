@@ -253,7 +253,7 @@
 [data-layout="tall"] .shelf { padding: 0 calc(var(--u) * 2px); gap: calc(var(--u) * 1px); }
 [data-layout="tall"] .shelf .spacer { display: none; }
 [data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 0 1px; font-size: calc(.66em / var(--ts, 1)); line-height: 1.05; min-width: 0; height: calc(100% - 8px); }
-[data-layout="tall"] .shelf .obj.end { flex: 1.5; }
+[data-layout="tall"] .shelf .obj.end { flex: 2; }
 /* Eight labels share a phone's width under their icons: they keep their size at every text size, or the words clip. */
 [data-layout="tall"] .portrait.empty { display: none; }
 [data-layout="tall"] .ledger-col:has(.portrait.empty) { grid-template-areas: "strip strip" "plaque plaque" "talk talk" "notes notes"; }
