@@ -129,7 +129,7 @@
             {"line": "hob_rake_tease", "when": [{"beat": "lettice_dream", "is": ["declined", "lettice_confessed", "lettice_heartsease", "lettice_label_read", "lettice_strong_tea", "none", "open"]}], "tag": "ordinary"},
             {"line": "hob_mare_asked", "when": [{"said": "ivy_brown_hen", "is": ["said"]}, {"beat": "wat_kit_renewal", "is": ["declined", "kit_kept", "none", "open", "owed", "wat_kit_to_ask", "wat_not_due", "wat_told"]}], "tag": "marsh"},
             {"line": "hob_early_night", "when": {"years": "spent", "is": ["first", "second", "third", "plain"]}, "tag": "ordinary"},
-            {"line": "hob_news_drove_gate", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "hob_moss", "is": ["declined", "left", "none", "unmet"]}], "tag": "thread"},
+            {"line": "hob_news_drove_gate", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "hob_moss", "is": ["declined", "left", "none"]}], "tag": "thread"},
             {"line": "hob_news_thaw_8", "when": [{"season": "today", "is": ["thaw"]}, {"beat": "hob_bottle", "is": ["hob_dairy_made"]}], "tag": "thread"},
             {"line": "hob_news_thaw_9", "when": [{"season": "today", "is": ["thaw"]}, {"beat": "hob_bottle", "is": ["left"]}], "tag": "thread"},
             {"line": "hob_news_harvest_6", "when": [{"said": "hob_news_vestry_mark", "is": ["said"]}, {"calendar": "michaelmas", "within": [15, 45]}], "tag": "thread"},
