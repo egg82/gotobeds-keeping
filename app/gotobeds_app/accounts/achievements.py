@@ -1,4 +1,4 @@
-"""Achievements (docs/systems.md): what an account has earned, across all its saves and playthroughs
+"""Achievements (docs/systems/app.md): what an account has earned, across all its saves and playthroughs
 (docs/decisions/account.md, "Achievements belong to the account, not the save"). The engine says which a save has earned
 (`engine.earned`); the API records them here after each command, and an account keeps each for good: deleting a save
 leaves them, a join gives the joined account the joining one's, and an account holding any is never pruned

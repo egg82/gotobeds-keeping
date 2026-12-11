@@ -9,7 +9,7 @@ The aim behind every rule: **make bugs hard to create and easy to find.** Nystro
 than the pattern.
 
 - **Fit pass before a new kind of thing** (a system, new data, a new roll or schedule): what is it an instance of,
-  which row of `docs/systems.md` already does that, and how do games usually solve it? Extend or combine; build new
+  which row under `docs/systems/` already does that, and how do games usually solve it? Extend or combine; build new
   only when nothing fits, and say why on the issue's "Fits into:" line. Tweaks to lines, art and numbers need none.
 - **The usual shapes here:** Command for player actions (a save is its seed plus the command log, so replay and the
   simulator come free); Type Object and data files for content (a new villager, ingredient or case is data, not a
@@ -34,7 +34,7 @@ structural checks hold. So:
   "looks optimizable but isn't, because…". History goes in the commit and `decisions.md`.
 - **Reviewers look for correctness and contract gaps only**, never "anything that could be better".
 - **Each PR updates the docs its change makes true**: the area file under `docs/decisions/` or `docs/engineering/`
-  (and its router line if a heading is added or renamed), `systems.md` and `year.md`.
+  (and its router line if a heading is added or renamed), the row's area file under `docs/systems/` (and `systems.md`'s line for it) and `year.md`.
 
 ## Structural gates
 
@@ -49,7 +49,7 @@ with a planted violation proving it can fail.
 | directory width | 20 files per directory |
 | package boundaries | package-to-package imports; a new edge fails until added to `ALLOWED`; the engine and the minigame rules import nothing but themselves and the stdlib |
 | suppressions | none allowed without a rule name and a ` -- reason` on the line |
-| doc citations | backticked paths in `systems.md`, the three routers and the `docs/engineering/` files resolve, or carry `<!--planned-->` |
+| doc citations | backticked paths in `systems.md` and its area files, the three routers and the `docs/engineering/` files resolve, or carry `<!--planned-->` |
 | doc headings | every `docs/<path>.md, "<heading>"` citation in the tracked tree names a heading in that file, and every router entry links a heading to the file that holds it (`app/tests/gates/test_doc_headings.py`) |
 | shown dates | a date is worded only in its formatter, the page's `dayText` or the server's `day_text`, so a date in a later game year says "next year": no other client source names `day_of_month` and no other server source spells a month (`app/tests/gates/test_date_words.py`) |
 | OpenAPI drift | the committed contract and generated client types match the app |

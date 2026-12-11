@@ -9,6 +9,7 @@ from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make,
                                  daylight_pick, slot_beats)
 
 from .story.measured import MEASURED
+from .story.said.news import News
 from .story.nights import Nights
 from .story.pacing import Pacing
 from .story.empty import EmptyNights
@@ -144,6 +145,8 @@ class Readout:
     releasing, calling back or forgetting a reply owes once promised (`branches/reached.py`)."""
     nights: Nights = field(default_factory=Nights)
     """Night work against open nights over each named window of days (`story/nights.py`)."""
+    news: News = field(default_factory=News)
+    """The news the ordinary customers said and the silences, per season (`story/said/news.py`)."""
     slept: SleptMornings = field(default_factory=SleptMornings)
     """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
     empty: EmptyNights = field(default_factory=EmptyNights)
@@ -170,6 +173,7 @@ class Readout:
                 self.came_on.setdefault(state.day, []).extend(here)
                 self.rounds.slot(world, season, state.day, here, holding(state, world))
         self.nights.reach(state, world)
+        self.news.reach(state, world)
         self.empty.reach(state)
         at = counter(state, world)
         if at is not None:

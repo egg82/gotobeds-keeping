@@ -1,4 +1,4 @@
-"""The grimoire as the play routes show it (docs/systems.md, "Grimoire"): a page for each ingredient the shopkeeper
+"""The grimoire as the play routes show it (docs/systems/engine.md, "Grimoire"): a page for each ingredient the shopkeeper
 knows anything about and each villager met, with the entries written on it, and Ebba's notes (`ways.py`) with her list
 (`blank_list.py`). Built from `State.learned` and
 `State.used`; the server decides what is written, the page only lays it out."""

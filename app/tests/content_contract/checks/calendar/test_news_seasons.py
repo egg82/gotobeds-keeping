@@ -67,7 +67,9 @@ def test_the_loader_refuses_shipped_news_with_a_season_short_of_ordinary_lines(t
     path = tmp_path / "data" / "villagers.json"
     villagers = json.loads(path.read_text())
     hob = next(v for v in villagers if v["id"] == "hob")
-    hob["news"] = [n for n in hob["news"] if n["line"] != "hob_news_byre"]
+    winter = [n["line"] for n in hob["news"] if n["tag"] == "ordinary" and "winter" in json.dumps(n.get("when"))]
+    assert len(winter) >= 2
+    hob["news"] = [n for n in hob["news"] if n["line"] not in winter[1:]]
     path.write_text(json.dumps(villagers))
     with pytest.raises(ContentCheckError) as raised:
         load_content(tmp_path / "data")

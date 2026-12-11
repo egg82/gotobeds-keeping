@@ -1,4 +1,4 @@
-"""What the shop holds (docs/systems.md, "Supply calendar"): ingredients and counter remedies counted by id on
+"""What the shop holds (docs/systems/engine.md, "Supply calendar"): ingredients and counter remedies counted by id on
 `State.stock`. Day one holds each one's `on_hand`; trades, serves and making move it, only through `take` and `put`."""
 
 from .content import Content

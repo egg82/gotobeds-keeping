@@ -1,4 +1,4 @@
-"""The diagnosis minigame (docs/systems.md, "Minigames"): a table of conditions by features, marks that rule
+"""The diagnosis minigame (docs/systems/minigames.md, "Minigames"): a table of conditions by features, marks that rule
 conditions out, a remedy per condition. Pure: standard library only, nothing from the rest of the app.
 
 The contract, re-exported here; callers import from `gotobeds_app.minigames.diagnosis`, never from its modules:

@@ -1,4 +1,4 @@
-"""Visits and scenes played from content (docs/systems.md, "Day and slots"): what the beat at the counter does, and
+"""Visits and scenes played from content (docs/systems/engine.md, "Day and slots"): what the beat at the counter does, and
 what the player does with it and with the ledger. The order they come in is `order.py`'s.
 
 Commands (refusals checked in the order listed; a refusal changes nothing):
