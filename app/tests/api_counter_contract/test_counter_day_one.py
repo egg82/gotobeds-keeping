@@ -63,9 +63,9 @@ def test_the_night_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_c
                                 "hours": engine.TRADE_HOURS, "takeable": True, "settles": False,
                                 "holdings": [
                                     {"id": "cold_eel", "name": "Eel", "kind": "ingredient", "held_now": 0, "held_after": 1, "used_in": [],
-                                     "label": None, "owed": []},
+                                     "label": None, "no_more": False, "owed": []},
                                     {"id": "reed_salve", "name": "Salve for reed cuts", "kind": "remedy", "held_now": 1, "held_after": 0,
-                                     "used_in": [], "label": "For reed cuts on the hands.", "owed": []}]}
+                                     "used_in": [], "label": "For reed cuts on the hands.", "no_more": True, "owed": []}]}
     assert state["offered_wait"] is None
 
 
