@@ -354,6 +354,21 @@ years and no night, hangs no ring, opens no commission, records no asker and so 
 reply as a serve does. Letting the visitor go is a plain `next`: an ask that only makes up a bottle is a customer's
 errand, not an offer, so it has no decline and needs no echo (`Visit.is_offer`).
 
+No two bottles share an answer (#838): the content check `same_answer` (`app/gotobeds_app/content/callings/checks.py`)
+compares every pair of calling cases, night and everyday alike, by their winning bottles read as item kinds bottom first
+(the laid layers included), and refuses a pair with a bottle in common. The sims met all 55 pairs of the eleven cases
+together in at least one run, so no pair is left out for never meeting. A case may say `repeats: "<case id>"` to keep one
+pair on purpose; it exempts only that pair, and a `repeats` that names an unknown case, or one it no longer shares an
+answer with, is refused (`unknown_id`, `stale_repeats`). The shipped repeats are `wat_browband` after `wilf_step` and `ivy_ring` after
+`tom_door` (a night calling that is the glass bottle's first use of an idea an everyday bottle already taught, and canon
+that cannot be rewritten truthfully), and `ivy_hens` after `cobb_doorstep` (a deliberate ruling: every
+gentle daylight shape is taken, the lines differ, and it sits beside the `ivy_ring`/`tom_door` and
+`wat_browband`/`wilf_step` repeats). The rest differ by shape. Hob's dairy is angry, an ill wish turned back on whoever
+overlooked the churn with the pins and no honey (honey sends it back gentle: the folk rule says so); Josiah's stable
+opens with his sister's water and chestnut already in the crock (`laid`), so the way to win is salt over the chestnut,
+then the pins and the honey, and the request names her start so the laid layers are someone's attempt the player repairs.
+A daylight goal that reaches only a harm may be angry: it is the ill wish sent back, never a person named.
+
 Every daylight form shares one counter command and one reply field: `Daylight(visit, plan)` and the reply's `daylight`,
 `{kind, case}` (design ruling on #660). The kind is a field, so the bottle was moved onto it first and the knot and the
 smoking follow as data: a reply naming the kind and a case, plus the kind's entry in `FORMS`
