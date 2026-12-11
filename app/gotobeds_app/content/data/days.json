@@ -23,7 +23,7 @@
     {"day": 51, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
     {"day": 54, "morning": ["bryony_called_it_off", "bryony_called_it_off_late", "bryony_married_settled", "bryony_married_declined", "bryony_married_none", "echo_tom_cough", "echo_tom_cough_late", "echo_bryony_tom_again", "lettice_terms_suppers", "lettice_terms_carters", "lettice_terms_nothing", "jory_knocks", "lettice_cobb_late", "echo_lettice_forget", "echo_lettice_remembers"], "afternoon": ["wilf_smoke", "tom_lady_day"], "night": [], "customers": {"morning": 3}, "source": "design"},
     {"day": 58, "morning": ["echo_jory_kept", "echo_gran_first", "echo_gran_first_late", "wat_almswoman_chest"], "afternoon": [], "night": [], "customers": {"morning": 3}, "source": "draft"},
-    {"day": 61, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
+    {"day": 61, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 2}, "source": "design"},
     {"day": 65, "morning": ["echo_wat_almswoman_chest", "echo_nephew_fetched", "echo_sat_with_her", "wat_kit_supper"], "afternoon": [], "night": [], "customers": {"morning": 3}, "source": "draft"},
     {"day": 68, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
     {"day": 72, "morning": ["echo_wat_kit_supper", "bryony_terms_sundew", "bryony_terms_nothing", "bryony_keep_cottage"], "afternoon": [], "night": [], "customers": {"morning": 3}, "source": "design"},

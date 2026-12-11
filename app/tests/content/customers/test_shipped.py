@@ -18,6 +18,8 @@ LIB = shipped()
 WORLD = LIB.world()
 POOL = LIB.content.customers
 COBB_ALONE = {25}
+EASTER_EVE = {61}
+"""Day 61 brings two, so that Ivy, one of the ordinary customers, can be drawn in the days her Easter line is said (design ruling on #828)."""
 """The Thursday Cobb's call comes in the afternoon with nothing else on it: its morning brings one customer, as an anchor day's."""
 DAY_ONE = (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sleep_tea", "bryony_gran_tired"), Next())
 """Bryony served, her tea made for her (making's First), Ebba's label read."""
@@ -36,6 +38,8 @@ def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_village
             assert counts == {}, "the walk to the third post comes home before the counter opens (#456)"
         elif day in quiet:
             assert counts == {Slot.MORNING: 2}, "a quiet day keeps to its own scene and two customers (#632)"
+        elif day in EASTER_EVE:
+            assert counts == {Slot.MORNING: 2}, "the one anchor day in Ivy's Easter window with room for her brings two"
         elif day in anchor:
             assert counts == {Slot.MORNING: 1}, "an anchor day with no beat of its own, or only an echo pair, brings one customer"
         elif 4 <= day < LIB.content.endings.day:
