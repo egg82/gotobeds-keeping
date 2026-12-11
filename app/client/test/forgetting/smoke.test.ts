@@ -17,15 +17,15 @@ stubObserver();
 const wilf = wilfJson as ForgettingView;
 const bells = bellsJson as ForgettingView;
 const NONE: Plan = { light: null, wet: null, cut: null };
-const job = (visit: string): Job => ({ visit, forgetting: 'x', title: 'A bundle for smoking', who: 'Wilf Saberton', due: '',
-  price: ['Takes 1 hour'], blanks: [] });
+const job = (visit: string, first: boolean): Job => ({ visit, forgetting: 'x', title: 'A bundle for smoking', who: 'Wilf Saberton', due: '',
+  price: ['Takes 1 hour'], blanks: [], first });
 
-function openOn(table: ForgettingView, visit: string, ...replies: { status: number; body?: unknown }[]) {
+function openOn(first: boolean, table: ForgettingView, visit: string, ...replies: { status: number; body?: unknown }[]) {
   const root = new FakeElement('main', new FakeDocument());
   const stack = new StateStack(asDom(root));
   const done: (Outcome | null)[] = [];
   const server = serve(...replies);
-  stack.push(new ForgettingState(stack, { saveId: 7, commands: 3, job: job(visit), table }, (o) => done.push(o)));
+  stack.push(new ForgettingState(stack, { saveId: 7, commands: 3, job: job(visit, first), table }, (o) => done.push(o)));
   return { stack, done, server, layer: root.kids[0] as FakeElement };
 }
 
@@ -33,9 +33,9 @@ function openOn(table: ForgettingView, visit: string, ...replies: { status: numb
 {
   const hand = (table: ForgettingView, plan: Plan): Hand => ({ plan, reading: readingOf(table, plan), guided: false, locked: false, miss: null,
     memories: 0, step: null });
-  assert.equal(statusOf(bells, readingOf(bells, { ...NONE, light: 'sage' })), null, 'an unguided smoke reads no verdict');
-  assert.equal(statusOf(wilf, readingOf(wilf, { ...NONE, light: 'sage' })), 'Green rue would burn.');
-  assert.equal(statusOf(wilf, readingOf(wilf, { light: 'sage', wet: 'rue', cut: null })), "When it's lit at home, this burns sage and rosemary and not green rue.");
+  assert.equal(statusOf(bells, readingOf(bells, { ...NONE, light: 'sage' }), false), null, 'an unguided smoke reads no verdict');
+  assert.equal(statusOf(wilf, readingOf(wilf, { ...NONE, light: 'sage' }), true), 'Green rue would burn.');
+  assert.equal(statusOf(wilf, readingOf(wilf, { light: 'sage', wet: 'rue', cut: null }), true), "When it's lit at home, this burns sage and rosemary and not green rue.");
   // Bound once something is lit, whatever the fire would do; nothing lit, nothing to bind.
   assert.ok(allows(bells, hand(bells, { ...NONE, light: 'sage' }), { kind: 'commit' }), 'a bundle that burns the rue is still offered');
   assert.ok(!allows(bells, hand(bells, NONE), { kind: 'commit' }));
@@ -45,7 +45,7 @@ function openOn(table: ForgettingView, visit: string, ...replies: { status: numb
 
 // The guided First: over the counter, nothing but the lit step acts, then it binds with `daylight` and walks through.
 {
-  const { layer, stack, done, server } = openOn(wilf, 'wilf_smoke', { status: 200, body: { state: 'after' } });
+  const { layer, stack, done, server } = openOn(true, wilf, 'wilf_smoke', { status: 200, body: { state: 'after' } });
   assert.ok(layer.querySelector('.th.counter-day') !== null && layer.querySelector('.th.hearth') === null);
   assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.text, 'Back to the counter');
   assert.equal(layer.querySelector('.th-goal'), null);
@@ -70,7 +70,7 @@ function openOn(table: ForgettingView, visit: string, ...replies: { status: numb
 {
   const line = { id: 'lettice_smoke_miss', speaker: { kind: 'villager', id: 'lettice', name: 'Lettice Crane' }, mood: 'neutral',
     spans: [{ text: 'No. Do it again.', points_at: [], cue: null }] };
-  const { layer, stack, server } = openOn(bells, 'lettice_smoke', { status: 422, body: { error: 'uncalled', line } },
+  const { layer, stack, server } = openOn(false, bells, 'lettice_smoke', { status: 422, body: { error: 'uncalled', line } },
     { status: 200, body: { state: 'after' } });
   assert.equal(layer.querySelector('.th-read .th-reading:not(.th-miss)'), null);
   tap(layer, '[data-key="light-sage"]');
@@ -106,7 +106,7 @@ function fireOrChar(shown: ReturnType<typeof look>): boolean {
 }
 
 {
-  const day = openOn(wilf, 'v');
+  const day = openOn(true, wilf, 'v');
   tap(day.layer, '[data-key="light-sage"]');
   tap(day.layer, '[data-key="wet-rue"]');
   const shown = look(day.layer);
@@ -118,7 +118,7 @@ function fireOrChar(shown: ReturnType<typeof look>): boolean {
   assert.ok(fireOrChar(planted), 'a flame planted on the day surface goes red');
   day.server.restore();
 
-  const night = openOn(firstJson as ForgettingView, 'v');
+  const night = openOn(true, firstJson as ForgettingView, 'v');
   tap(night.layer, '[data-key="light-door"]');
   const dark = look(night.layer);
   assert.deepEqual(dark, { fire: 1, char: 1, lit: 1, loose: 0, smoke: 0 }, 'the night hearth is as it was: fire on the lit herb, char on the one it burns');

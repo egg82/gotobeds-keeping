@@ -7,7 +7,7 @@ from gotobeds_app.engine import Slot, State, World, closing, new_game
 from gotobeds_app.engine.counter.customers import FRONT, coming
 from gotobeds_app.engine.counter.idle import close
 from gotobeds_app.engine.counter.news import candidates, news_line, with_news_said
-from gotobeds_app.sim.story.news import News
+from gotobeds_app.sim.story.said.news import News
 from tests.sim_contract.lib import library
 
 W = library().world()

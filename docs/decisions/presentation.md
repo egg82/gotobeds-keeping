@@ -306,7 +306,7 @@ scenes on one night show what the slot holds; the page draws the piece and deriv
 
 ## Captions draw above the cord
 
-On a ring's own screen (a renewal, a one-tap releasing) each caption plate is opaque and draws above the cord and its
+On a renewal's ring screen (a one-way releasing's has no captions) each caption plate is opaque and draws above the cord and its
 stretches; the cord stays where it is (design session, #722). The counter's translucent plate lets the cord show through
 on the sheet's light ground, so the sheet's plates are solid and keep the counter's light text. It is checked in a browser
 by `app/client/render/ring/captions.mjs`.

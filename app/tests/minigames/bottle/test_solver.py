@@ -32,7 +32,6 @@ def failures(data: dict[str, Any]) -> tuple[str, ...]:
 def test_a_case_no_bottle_answers_fails() -> None:
     data = lettice_data()
     data["items"][5] = item("sundew", "gentle", ingredient="sundew")
-    del data["guide"]
     assert failures(data)[0] == "no_winner"
 
 
@@ -57,12 +56,6 @@ def test_fewest_layers_is_none_when_nothing_answers() -> None:
     data["items"][1] = item("honey", "block")
     del data["guide"]
     assert fewest_layers(case_from_data(data)) is None
-
-
-def test_a_teach_off_every_answer_fails() -> None:
-    data = lettice_data()
-    data["guide"]["steps"][0]["act"] = {"kind": "add", "item": "salt"}
-    assert failures(data) == ("teach_off_path",)
 
 
 def test_a_guide_whose_seal_does_not_call_fails() -> None:

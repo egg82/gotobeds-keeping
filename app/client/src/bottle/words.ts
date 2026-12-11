@@ -63,9 +63,9 @@ export function goalOf(table: BottleView): string {
 /** The reading's verdict in a line: what sealing the bottle as it stands would do. None for a folk bottle without a guided
  * First: it is not told whether it is right, only the asker's miss line answers a seal that is not
  * (docs/decisions/principles.md, "A refused seal at the counter is the asker's to answer"). */
-export function statusOf(table: BottleView, reading: Reading): string | null {
+export function statusOf(table: BottleView, reading: Reading, guided: boolean): string | null {
   if (table.everyday) {
-    if (!table.guide.some((s) => s.act === 'seal')) return null;
+    if (!guided) return null;
     return reading.status === 'answered' ? 'Seal it now and it is made up the way folk make it.' : 'That is not how folk make it yet.';
   }
   return reading.status === 'answered' ? 'Seal it now and the call takes hold.' : 'Not what the calling asks for yet.';

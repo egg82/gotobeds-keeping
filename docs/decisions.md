@@ -70,6 +70,8 @@ whose heading is not in that file.
   at the counter, never in its place.
 - [Declining is a verb on every offer](decisions/counter.md): turning an offer down is always allowed until work is
   promised, and costs nothing.
+- [Open work can be let go now](decisions/counter.md): a commission with work promised, or a lapsed stay, can be let go
+  at once, settling as its lapse would, behind a confirm that shows the cost.
 - [Every visit ends with the visitor going](decisions/counter.md): a visit ends on the visitor's last word and an exit
   line keyed on how it ended.
 - [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
@@ -85,9 +87,9 @@ whose heading is not in that file.
 
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 
-- [Minigames teach by trying, not by text](decisions/teaching.md): each minigame opens with a guided puzzle in the
-  story and adds one idea per puzzle after; it also sets each case's size and how any working is pencilled, then
-  committed.
+- [Minigames teach by trying, not by text](decisions/teaching.md): each working is walked through once, on the first
+  case of it a run meets, wherever that falls in the story (unthreading's, on the first releasing whose board shows); every other case plays unguided. It also sets each case's
+  size and how any working is pencilled, then committed.
 - [Every mechanic is pointed at once, the first time it is needed](decisions/teaching.md): every mechanic's first use is
   pointed at once, in the world, and never again.
 

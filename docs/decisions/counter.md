@@ -179,7 +179,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   and has not been said wins, the last, with no `when`, included, so a shipped fallback plays on the first visit that
   reaches it and new lines carry the rest. A visit with no unsaid candidate brings no news: silence beats a verbatim
   repeat. The simulator prints per run and season the news lines said, the customers who said none and the repeats, which
-  must be 0 (`sim.news`, `app/gotobeds_app/sim/story/news.py`), a readout and never a failure: silences near zero is the
+  must be 0 (`sim.news`, `app/gotobeds_app/sim/story/said/news.py`), a readout and never a failure: silences near zero is the
   aim, and a season that shows them is where the regulars' news lines are written next. A visit keeps the line it said while it is at the counter. A villager may also
   carry a `news` list of candidates, each with a `when`: they are checked before the visit's own list of any of their
   diagnosis visits that has one, with the same said-once rule, so a line meant for every visit of a regular is declared
@@ -454,7 +454,7 @@ same answer twice, `docs/decisions/principles.md`, "Every option works as worded
 Turning one down (`Decline`) is always allowed, at the counter or from its note on the ledger, until work for it is
 promised. It costs no hours and moves no trust, and it records `"declined"` as the visit's result. Letting a visitor go
 is not declining: a commission let go stays on the ledger until its due day, and it holds the chapter skip while it
-does, so declining is how the player clears the wall of work they will not do.
+does, so declining is how the player clears an offer not yet promised, and "Let it go" (below) work that is.
 
 The counter offers the two ways of letting a diagnosis go in plain, different words, under the choice that takes it up.
 The first choice on a diagnosis visit is "Look into it", which opens the case; then "Keep it for later" (`next`: the
@@ -487,6 +487,18 @@ the player can see or hear").
   the player to take every job, which is the opposite of "the real decision is which to accept".
 - **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
   keys on what happened, and the sim already steers a run into each state a `when` names.
+
+## Open work can be let go now
+
+A commission with work promised on it can be let go from its wall note, and a lapsed calling that stays from its night
+slip (`LetItGo`, `app/gotobeds_app/engine/counter/lapsing/let_it_go.py`). It settles as its lapse would, only sooner: the same
+`"none"` result and the same trust cost, a promise broken for work promised and nothing for a stay, whose lapse already
+paid. A stay is ended with it, so the object goes back and the late call is not offered. The button asks first, and the
+confirm says the cost, and, for a first offer whose second offer follows only an unmet or left first, that the patron
+will not offer it again. There is no new outcome: a stay let go is recorded in `State.let_go`, which the listing reads
+(`app/gotobeds_app/engine/back_room/call.py`, `end_stay`). A commission whose remedy is set aside never
+lapses, so it is refused. A commission not yet promised is turned down instead, which keeps its echo. It exists so a player who will not do the
+work is not held to it night by night until its date.
 
 ## Every visit ends with the visitor going
 

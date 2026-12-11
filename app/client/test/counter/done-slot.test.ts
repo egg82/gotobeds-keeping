@@ -22,6 +22,7 @@ function room(shown: Counter, index: number) {
     toTitle: none, openBackRoom: none, advance: none, openCase: none, openWait: none, clearTalk: none, say: none,
     send: (kind: string) => { calls.push(`send:${kind}`); },
     endSlot: () => { calls.push('endSlot'); },
+    letItGo: none,
     closeSlip: () => { calls.push('closeSlip'); },
     introduce: (intro: string, _line: string | null, then: () => void) => { calls.push(`introduce:${intro}`); then(); },
   } satisfies Actions;

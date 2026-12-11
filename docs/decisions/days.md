@@ -41,21 +41,23 @@ Days pass without play in two ways, both cheap, first-class engine paths, and ne
 cheated of time:
 
 - **A chapter skip**, made by the game: it runs only when the ledger is empty, with no open commission, promise or
-  deadline. While anything is open the game never skips a day.
+  deadline. While anything is open the game never skips a day. A lapsed commission's object left callable (a stay) is not
+  open: it holds no days, and stays callable on any played night until its last (`docs/decisions/workings.md`).
   The skip is part of ending a night: any night whose dawn finds the ledger empty lands on the next played day's
   morning, and the end-slot preview shows it first. With no later played day in content there is no skip. After an arc's
   last day the pages end on that day's `skip_line`, in the shop's voice. Any other pass, a wait's too, ends on one line
-  of at most two sentences the server composes from what passed, so the player can tell empty days from missed story:
-  how long, the feasts among the days, the carter's days, Saturday's chalk and whether it moved (a mark that moved only because a name was written that week says so, in a line of its own), and a Thursday Mr Cobb
-  read the door and did not come in. When Cobb is said his is the second sentence and the carter is left out. Over 14
-  days only the feasts are said, and the chalk if it stood still at least once; over 30 days the count is in months
+  of a few sentences the server composes from what passed, so the player can tell empty days from missed story:
+  how long it is until play lands, counted as the date difference the way players count it (Monday to Saturday is "Five
+  days later.", and the next day "The next day."; design ruling on #826), as a sentence of its own, then the feasts among the days, the carter's days, Saturday's chalk and whether it moved (a mark that moved only because a name was written that week says so, in a line of its own), and a Thursday Mr Cobb
+  read the door and did not come in. When Cobb is said his is the last sentence and the carter is left out. Over 14
+  days later only the feasts are said, and the chalk if it stood still at least once; over 30 days later the count is in months
   (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
-  more past it). No day carrying a calendar event is called quiet. Each fact is an authored fragment picked by event id and count
+  more past it). Days none of which carried a calendar event are called quiet, except the one next day. Each fact is an authored fragment picked by event id and count
   (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them.
   Once an ending is fixed the wall holds (`docs/decisions/endings.md, "Once an ending is fixed, play is its own
   scenes"`), so a ring
   whose due day falls among the days passed is said to hold, in place of the chalk, which bears on nothing then: "Four
-  months go by. Every feast from Christmas to Shrove Tuesday is among them, and the rings on your back-room rail hold
+  months later. Every feast from Christmas to Shrove Tuesday goes by, and the rings on your back-room rail hold
   without being tied again."
   The engine never skips with anything open, and the simulator checks that as an invariant.
   **No pass runs past a week before Martinmas** (owner's point on #768, after a playtest's month vanished: "A few days
@@ -70,9 +72,9 @@ cheated of time:
   ordinary customers"). The winter after Martinmas stays one pass, since the ending is fixed, and carries two
   vignettes at fixed days in the fragments' data (`vignettes`): the cattle off the washes and the pigs salted on day
   293, inside the shortest winter skip, and the first skaters on day 316. Each is said beside the feasts only when its
-  day is among the days passed, and when one is said the chalk's fragment is not. With three facts or more the count
-  takes the first and the rest are listed in the second sentence: "Seventeen days go by. The cattle come up off the
-  washes as the pigs go into the salting tubs."
+  day is among the days passed, and when one is said the chalk's fragment is not. The facts
+  are listed in one sentence after the count: "Seventeen days later. Every feast from Christmas to Plough Monday goes
+  by, and the cattle come up off the washes as the pigs go into the salting tubs."
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
   nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless
@@ -89,7 +91,8 @@ cheated of time:
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
   played day: the engine refuses it, so the story's days are always played, and a wait that would land on a morning that
-  passes on its own is refused too. So is a wait that would carry a promise past its day (`owed_between`): work promised
+  passes on its own is refused too, and so is a wait for the carter when no carter sourcing would be accepted on its
+  arrival afternoon (`no_sourcing_on_arrival`: the shop holds nothing he takes). So is a wait that would carry a promise past its day (`owed_between`): work promised
   and not set aside whose due day is today or a day the wait passes, keyed on the due day alone. A ring's slack does
   not count (letting a ring give way is a choice the game offers), nor does a commission not yet diagnosed. End still
   moves a day at a time, so the player is never trapped. Ending a slot shows the same way what it

@@ -83,6 +83,8 @@
 /* The one control the guide allows glows; the rest sit dimmed and shake when tapped. */
 .th .obj.target { outline: calc(var(--u) * 1px) solid var(--amb); outline-offset: 0; animation: th-glow 1.8s ease-in-out infinite; }
 .th .obj.place.target { outline-offset: calc(var(--iu) * -1px); border-radius: 50%; }
+/* A knot's place is the walk's only pointer once its charm is in hand: the ring's amber, a step wider, over a pale disc. */
+.th-knot .obj.place.target { outline-width: calc(var(--u) * 3px); background: color-mix(in srgb, var(--amb) 35%, transparent); }
 @keyframes th-glow { 50% { outline-color: var(--amb-glow); } }
 .th .obj.target.refused { animation: refuse .3s steps(4); }
 :root[data-motion="off"] .th .obj.target { animation: none; }

@@ -4,7 +4,7 @@ way a stored command becomes one, so a log holds no engine types."""
 from collections.abc import Callable
 from typing import TypeGuard
 
-from . import (Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Payload,
+from . import (Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Name, Next, Payload,
                        Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor)
 from ..errors import Refused
 
@@ -21,6 +21,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "next", {}
         case Decline(visit=visit):
             return "decline", {"visit": visit}
+        case LetItGo(visit=visit):
+            return "let_it_go", {"visit": visit}
         case Serve(visit=visit, condition=condition, remedy=remedy):
             return "serve", {"visit": visit, "condition": condition, "remedy": remedy}
         case Trade(visit=visit):
@@ -106,6 +108,7 @@ _FIELDS: dict[str, tuple[frozenset[str], Callable[[Payload], Command]]] = {
     "wait_for": (frozenset({"target"}), lambda p: WaitFor(_str(p, "target"))),
     "next": (frozenset(), lambda p: Next()),
     "decline": (frozenset({"visit"}), lambda p: Decline(_str(p, "visit"))),
+    "let_it_go": (frozenset({"visit"}), lambda p: LetItGo(_str(p, "visit"))),
     "serve": (frozenset({"visit", "condition", "remedy"}),
               lambda p: Serve(_str(p, "visit"), _str(p, "condition"), _str(p, "remedy"))),
     "trade": (frozenset({"visit"}), lambda p: Trade(_str(p, "visit"))),
