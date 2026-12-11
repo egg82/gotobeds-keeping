@@ -20,6 +20,7 @@ from .days_passed.checks import check_days_passed, fragments
 from .returns.checks import check_returns
 from .source_checks import check_lots, check_sourcing, lots_lines
 from .supply_checks import check_supply
+from .weekday_lines.checks import check_weekday_lines
 
 
 def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
@@ -285,4 +286,4 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_lots(content, calendar),
             *check_terms(content),
             *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content),
-            *check_years_marks(content))
+            *check_years_marks(content), *check_weekday_lines(content, calendar))

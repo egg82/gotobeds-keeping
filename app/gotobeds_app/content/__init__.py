@@ -243,6 +243,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      counts as heard.
   16. Years marks (`years_marks/checks.py`): `unknown_state` at a key that is not a band the years can enter,
      `missing_band` for a band left without a line, `unknown_id` and `not_shop`, as it says; every line counts as heard.
+  17. Weekday lines (`weekday_lines/checks.py`): `pool_line_names_play_day` at `lines[i].names_weekday` for a line that
+     declares a weekday on which a pool visit saying it (or a villager's news) can play.
 
 The shipped data in `data/` is week one as far as the story bible places it, Wat's first visit and Bryony asking to
 keep Gran; each entry's

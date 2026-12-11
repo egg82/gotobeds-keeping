@@ -11,7 +11,7 @@ from .. import logs
 from gotobeds_app.content import Library, load_content
 from gotobeds_app.content.ceilings import built, shipped, spread
 
-from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_held_lines, check_names, check_news_lines, check_reached, check_shop, check_term_bands
+from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_held_lines, check_names, check_news_lines, check_reached, said_by, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_answers, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
@@ -78,8 +78,10 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
     for failure in failures:
         print_failure(failure)
+    rolled: list[Run] = []
     with Forked(library, jobs) as pool:
         for seed, (runs, shut) in zip(range(1, seeds + 1), pool.each(seeded, [(s, target) for s in range(1, seeds + 1)]), strict=True):
+            rolled += runs
             for run in runs:
                 print_run(run, world)
                 print_nights(run)
@@ -112,10 +114,11 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
         print_named(named)
         failures += named.failures
         steered.append(named.run)
-    unreached = check_reached(world, steered) + check_feast_lines(world, [*steered, *paced]) + check_news_lines(world, [*steered, *paced])
+    said = said_by([*steered, *paced, *rolled] if seeds > 0 else [*steered, *paced])
+    unreached = check_reached(world, steered) + check_feast_lines(world, [*steered, *paced]) + check_news_lines(world, said, sweep="seeds" if seeds > 0 else "pr")
     print_reached(world, len(steered), unreached)
     failures += unreached if absent is None else []
-    failures += check_held_lines(world, [*steered, *paced])
+    failures += check_held_lines(world, said)
     if absent is not None:
         absent += unreached
     asked, wrong = check_asked(world, steered)
@@ -147,7 +150,13 @@ def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     floor = load_reach_floor()
     held = reach_failures(found, seeds, floor)
     print_reach_floor(seeds, floor[0], held)
-    return failures + held
+    said = reduce(Taken.__or__, (m.taken for m in found), Taken()).said
+    judged = seeds == floor[0]
+    news = [*(check_news_lines(world, said, sweep="reach") if judged else ()), *check_held_lines(world, said)]
+    logs.info(LOG, "sim.reach_holds", seeds=seeds, floor_seeds=floor[0], checked=str(judged).lower(), violations=len(news))
+    for failure in news:
+        print_failure(failure)
+    return failures + held + news
 
 
 def imperfect(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:

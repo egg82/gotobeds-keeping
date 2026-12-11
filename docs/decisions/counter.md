@@ -54,6 +54,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   leave exactly one condition standing from the features its said lines point at and its ringed features, or two for a
   dilemma ("A dilemma leaves two standing, and the page says so") (`grid_open`,
   `app/gotobeds_app/content/customers/grids.py`).
+  **A pool line names no weekday it can be said on** (#828). A pool visit comes on any played day with customers in its
+  seasons, so a line that says "on Friday" reads as today on a Friday. A line that names a weekday as one particular day
+  declares it as `names_weekday` in `lines.json`, and `pool_line_names_play_day` refuses a declaration that falls on a
+  weekday of those days, in the seasons of a pool visit that says the line (a villager's news line: in any season;
+  `app/gotobeds_app/content/weekday_lines/checks.py`). A habit ("Thursday nights I lie awake", "every Sunday") is no
+  particular day and declares nothing. The check reads the field and never the prose, so a pool line that names a weekday
+  and declares none is for a reviewer to catch.
   **A pool entry may wait** (design ruling on #633): `events` keeps it to the days a calendar event falls on (Josiah, on
   the carter's Tuesdays and Fridays), and `when`, beat conditions only, keeps it to the days after the latest day those
   beats are placed, while they stand so (Tom after Lady Day's scene, Agnes after her walk home). The entry is skipped on
@@ -239,6 +246,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   now says, or that is no thread or marsh line any more, fails as stale. A line that loses every stay to a thread payoff is
   moved or cut, never held: the hold is for a line whose beat only the player's own play can bring (Amos's stuck-mark
   lines), which no steered run makes.
+  A line only the nightly says stays held with a `sweep` field (#910): `"reach"` for a line the `--reach` policies' runs say
+  (`tries_every_answer`), `"seeds"` for one only the seeded random runs of `--seeds N` say (no line is held for it today). The pull request's `--seeds 0`
+  leaves such a line alone, the nightly's sweep named on it fails if its runs miss the line, and a line held with no
+  `sweep` fails as stale on any sweep that says it. `--reach` answers only for the lines held for it.
 - **Cobb's Thursdays are placed scenes, not customers** (#643). He accepts nothing from a shop he inspects, so he never
   comes through the pool. Days 25, 46, 81 and 284 each place one scene of his, gated on his introduction having been
   seen: the cup offered and declined, then one news line. The first three come in the afternoon, and day 284's at the end
