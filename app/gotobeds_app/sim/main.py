@@ -11,11 +11,12 @@ from .. import logs
 from gotobeds_app.content import Library, load_content
 from gotobeds_app.content.ceilings import built, shipped, spread
 
+from .branches.shop import PLAYER as SHOP_PLAYER
 from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_held_lines, check_names, check_news_lines, check_reached, said_by, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_answers, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
-                     print_guaranteed, print_pace, print_reach, print_reach_floor, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze)
+                     print_guaranteed, print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .guarantee.runs import imperfect_runs
 from .story.history import check_history, shown_entries
@@ -24,8 +25,9 @@ from .story.pace import pace_failures, step_failures, years_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import Taken, measure
-from .policies.reach_floor import load_reach_floor, reach_failures
-from .sweep.shard import parse, use
+from .policies.reach_floor import aimed_counts
+from .sweep.reach_summary import judge, write as write_reach_summary
+from .sweep.shard import active, owned, parse, use
 from .sweep.summary import write as write_summary
 from .branches.pool import Forked
 from gotobeds_app.engine import World
@@ -50,9 +52,10 @@ def customer_pools(library: Library) -> dict[str, int]:
 
 def seeded(library: Library, job: tuple[int, int]) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:
     """Seed `job[0]` played to day `job[1]` by each player, each acceptance forked (`guarantee/`), then by the player who
-    never opens the back room."""
+    never opens the back room; a sharded sweep plays only the runs its shard owns (`sweep/shard.py`)."""
     seed, target = job
-    return tuple(play(library, seed, player, target, forks=True) for player in PLAYERS), check_shop(library, seed, target)
+    return (tuple(play(library, seed, player, target, forks=True) for player in PLAYERS if owned(seed, player)),
+            check_shop(library, seed, target) if owned(seed, SHOP_PLAYER) else ())
 
 
 def named_pace_failures(world: World, paced: tuple[Run, ...], pace: Sequence[Failure]) -> list[Failure]:
@@ -134,10 +137,12 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
     return failures
 
 
-def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
+def reach(library: Library, seeds: int, jobs: int = 1, summary: Path | None = None) -> list[Failure]:
     """Each working's size plan against what is built (`content/ceilings/`), then how often each player policy's runs
     reach each ending (`policies/`), printed, never a failure against a target; the failures are the invariants its runs broke, each
-    acceptance's fork among them (`guarantee/`), and each aimed row reaching less than its floor (`policies/reach_floor.py`)."""
+    acceptance's fork among them (`guarantee/`), and each aimed row reaching less than its floor (`policies/reach_floor.py`). With
+    `summary` given, the shard's own runs are only a share of the sweep, so it writes its counts for `tools/check_reach_summaries.py`
+    to judge over every shard, and fails only on its own runs' invariants."""
     world, failures = library.world(), list[Failure]()
     print_sizes(spread(shipped(), built(library.content, library.cases, library.callings, library.threadings,
                                         library.unthreadings, library.forgettings)))
@@ -147,16 +152,11 @@ def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     for measured in found:
         print_reach(measured, world)
         failures += measured.failures
-    floor = load_reach_floor()
-    held = reach_failures(found, seeds, floor)
-    print_reach_floor(seeds, floor[0], held)
     said = reduce(Taken.__or__, (m.taken for m in found), Taken()).said
-    judged = seeds == floor[0]
-    news = [*(check_news_lines(world, said, sweep="reach") if judged else ()), *check_held_lines(world, said)]
-    logs.info(LOG, "sim.reach_holds", seeds=seeds, floor_seeds=floor[0], checked=str(judged).lower(), violations=len(news))
-    for failure in news:
-        print_failure(failure)
-    return failures + held + news
+    if summary is not None:
+        write_reach_summary(summary, active(), seeds, aimed_counts(found), said)
+        return failures
+    return failures + judge(world, seeds, aimed_counts(found), said)
 
 
 def imperfect(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
@@ -206,16 +206,16 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="processes the seeded, branch, floor and reach runs are played across (CI passes its runner's cores)")
     args = parser.parse_args(argv)
     shard = parse(args.shard)
-    if shard.count > 1 and (args.summary is None or args.floor or args.reach or args.endings or args.imperfect):
+    if shard.count > 1 and (args.summary is None or args.floor or args.endings or args.imperfect):
         parser.error("a sharded sweep needs --summary, and only the sweep is sharded")
     use(shard)
     logs.setup()
     library = load_content()
     absent: list[Failure] | None = [] if args.summary is not None else None
-    failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs) if args.reach else \
+    failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs, args.summary) if args.reach else \
         endings(library, args.jobs) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
         simulate(library, args.seeds, args.days, args.jobs, absent)
-    if args.summary is not None:
+    if args.summary is not None and not args.reach:
         write_summary(args.summary, shard, absent or [])
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
               shard=args.shard, floor=args.floor, reach=args.reach, endings=args.endings, imperfect=args.imperfect,

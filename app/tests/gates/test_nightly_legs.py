@@ -1,0 +1,35 @@
+"""The nightly's `simulate` and `reach` legs are every shard of one split, each plays its own with `--shard` and writes its
+summary, and a check job reads them together (tools/check_sweep_summaries.py, tools/check_reach_summaries.py)."""
+from pathlib import Path
+
+import yaml
+
+NIGHTLY = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "nightly-sim.yml"
+JOBS = yaml.safe_load(NIGHTLY.read_text())["jobs"]
+
+
+def shards(found: list[str]) -> bool:
+    parts = [tuple(int(x) for x in s.split("/")) for s in found]
+    return bool(parts) and len({n for _, n in parts}) == 1 and sorted(i for i, _ in parts) == list(range(1, parts[0][1] + 1))
+
+
+def test_each_sweep_job_is_every_shard_of_one_split_and_runs_its_own():
+    for name, flag in (("simulate", ""), ("reach", "--reach ")):
+        job = JOBS[name]
+        assert shards(job["strategy"]["matrix"]["shard"]) and job["timeout-minutes"] == 30
+        assert any(f"gotobeds_app.sim {flag}--seeds" in step.get("run", "") and "--shard ${{ matrix.shard }} --summary" in step["run"]
+                   for step in job["steps"])
+        assert any(step.get("with", {}).get("name", "").startswith(f"{name}-summary-") for step in job["steps"])
+
+
+def test_a_check_job_reads_every_legs_summary_and_the_report_waits_on_it():
+    for name, tool in (("simulate", "check_sweep_summaries.py"), ("reach", "check_reach_summaries.py")):
+        check = JOBS[f"{name}-check"]
+        assert check["needs"] == name
+        assert any(s.get("with", {}).get("pattern") == f"{name}-summary-*" for s in check["steps"])
+        assert any(tool in s.get("run", "") and "summaries/*/summary.json" in s["run"] for s in check["steps"])
+        assert f"{name}-check" in JOBS["report"]["needs"]
+
+
+def test_a_missing_a_repeated_and_a_mixed_split_go_red():
+    assert shards(["1/2", "2/2"]) and not shards(["1/2"]) and not shards(["1/2", "1/2"]) and not shards(["1/2", "2/3"])
