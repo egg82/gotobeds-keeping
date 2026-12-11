@@ -11,6 +11,7 @@ from gotobeds_app.engine import Term, Visit, World, band as band_of
 from ..run import play
 from .check import SEED, Branch, stood
 from .placed import placed_days
+from ..sweep.shard import mine, pick
 from .pool import map_forked
 from .steer import steered
 from .terms import PREFIX
@@ -61,4 +62,5 @@ def check_term_bands(library: Library, world: World, only: frozenset[str] | None
     bands: list[Band] = [(term.id, band, tuple((v.id, days[v.id]) for v in visits if at is None or v.id in at), checked)
                          for term, visits in _offering(world, days).values() if only is None or term.id in only
                          for band in term.trust if states is None or band in states]
+    bands = pick(bands, mine([(SEED, f"term:{b[0]}:{b[1]}") for b in bands]))
     return [b for b in map_forked(library, _first_taken, bands, jobs) if b is not None]
