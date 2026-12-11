@@ -13,22 +13,21 @@ reading the bottle solves and stacking blindly does not, and a wasted layer show
    `shortcut_guess`.
 3. No layer to spare: `layers` is the fewest any winning stack uses, so a wasted layer leaves the bottle short.
    Failure: `layers_to_spare`.
-4. A guided First or teach, when the case has one, is sound (`guide.check_guide`; its failure code follows), and a
-   teach's layers are the start of some winning bottle, so the step it guides never leads away from an answer.
-   Failure: `teach_off_path`.
+4. A guided First, when the case has one, is sound (`guide.check_guide`; its failure code follows).
 """
 from dataclasses import dataclass, replace
 from itertools import permutations
 
 from ..ring.solver import MAX_WIN_SHARE
-from .guide import check_guide, is_teach
-from .model import Add, Case, Plan
+from .guide import check_guide
+from ..walk import DONE, LAST_WHY, PUT_IN, SEAL
+from .finished import finished
+from .model import Add, Case, Guide, Piece, Plan, Seal, Step
 from .rules import reading
 
 NO_WINNER = "no_winner"
 SHORTCUT_GUESS = "shortcut_guess"
 LAYERS_TO_SPARE = "layers_to_spare"
-TEACH_OFF_PATH = "teach_off_path"
 
 
 @dataclass(frozen=True)
@@ -81,7 +80,22 @@ def check_case(case: Case) -> Check:
         (LAYERS_TO_SPARE, fewest is not None and case.layers > fewest),
     ) if bad)
     guided = check_guide(case, case.guide) if case.guide is not None else ()
-    if not guided and case.guide is not None and is_teach(case.guide):
-        taught = tuple(s.act.item for s in case.guide.steps if isinstance(s.act, Add))
-        guided = () if any(w[:len(taught)] == taught for w in won) else (TEACH_OFF_PATH,)
     return Check(every, won, share, failures + guided)
+
+
+def _lights(case: Case, item: str) -> tuple[Piece, ...]:
+    return (Piece("item", item), *(Piece("subject", s) for s in case.item(item).calls))
+
+
+def walk(case: Case, everyday: bool = False) -> Guide | None:
+    """The guided First `case` plays when it authors none: its winning bottle that lists first on the board (every winner
+    is `layers` tall, so the fewest-layers rule never decides), a step per layer and then the seal, each layer's `why` what that
+    layer makes once the bottle is done (`finished`; `everyday` reads it as what the crock catches). None when no bottle wins. It has no closing line."""
+    order = {i.id: n for n, i in enumerate(case.items)}
+    won = winners(case)
+    if not won:
+        return None
+    best = min(won, key=lambda w: (len(w), tuple(order[x] for x in w)))
+    made = finished(case, best, everyday)
+    steps = tuple(Step(Add(x), _lights(case, x), PUT_IN, DONE + made[x]) for x in best)
+    return Guide((*steps, Step(Seal(), tuple(Piece("subject", s) for s in case.goal.comes), SEAL, LAST_WHY)), "")

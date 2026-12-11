@@ -8,6 +8,7 @@ from .. import engine
 from ..engine.standing.first_case import given
 from .day_views import DayView, day_at
 from .views.blank_list import BlankListView, blank_list_view
+from .views.forms.daylight import DaylightView, daylight_view
 from .views.wall.night_short import NightShortView, fits, night_short
 from .views.wall.give_way import GiveWayView, give_way_view
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
@@ -41,15 +42,6 @@ class PageView(BaseModel):
     """What they trade in kind."""
     ebba: list[str]
     """Ebba's labels for them, in her hand; may be empty."""
-
-
-class DaylightView(BaseModel):
-    """A daylight form a pick performs."""
-
-    kind: str
-    """The form's kind: which surface the page opens (`"bottle"`)."""
-    case: str
-    """The case the form plays."""
 
 
 class PickView(BaseModel):
@@ -235,7 +227,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     shut = _sealed_until(state, world, visit)
     if asking is not None:
         ids = _promising(visit, asking.outcome or "")
-    picks = [PickView(pick=p.outcome, name=p.name, daylight=_daylight(visit, p.outcome), blanks=_blanks(content, visit, p.outcome)) for p in visit.picks
+    picks = [PickView(pick=p.outcome, name=p.name, daylight=daylight_view(state, world, visit, p.outcome), blanks=_blanks(content, visit, p.outcome)) for p in visit.picks
              if (shut is None or not _night(visit.on_outcome.get(p.outcome))) and fits(state, world, visit, visit.on_outcome.get(p.outcome))
              ] if visit.kind == "ask" and asking is None else None
     trade = trade_view(state, world, visit) if visit.kind == "trade" else None
@@ -274,11 +266,6 @@ def _remedy_from(state: engine.State, world: engine.World, visit: engine.Visit) 
         elif reply is not None and reply.hands_over is not None:
             out.append(RemedyFromView(remedy=remedy, kind="made", needs=inputs_for(state, world, reply.hands_over)))
     return out
-
-
-def _daylight(visit: engine.Visit, outcome: str) -> DaylightView | None:
-    reply = visit.on_outcome.get(outcome)
-    return None if reply is None or reply.daylight is None else DaylightView(kind=reply.daylight.kind, case=reply.daylight.case)
 
 
 def _night(reply: engine.Reply | None) -> bool:

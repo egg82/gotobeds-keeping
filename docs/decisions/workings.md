@@ -227,8 +227,7 @@ Sundew lets a call reach the taken in the fen, Jory and the drowned among them (
 forager's). It works from beneath: "the taken in the fen answer only with sundew beneath", so a call laid over sundew
 reaches past the third post and one with sundew above it does not. It is stock, used up by the seal; sealing without
 it is refused before anything is paid, and the simulator fails a calling owed with no way to bring sundew in before it
-falls due. The first time a fen subject shows in a bottle, its case carries a teach: a guide of one step putting the
-sundew under the call, after which the guide steps back.
+falls due. The first time a fen subject shows in a bottle is Wat's guided First, which puts the sundew under the call.
 
 The guided First is Wat's, on day 150 when he trusts the shop (`docs/decisions/trust.md, "Per-patron trust, no global meter"`): an ask visit whose
 one pick owes the calling. Two layers, the call and honey on top, on his drowned mare's browband, which he loves
@@ -306,12 +305,12 @@ its ceiling of 6:
 
 - **Ivy Pask's wedding ring**, day 185 (`ivy_ring`), thrown off the landing stage on the night of her husband's funeral.
   It comes back as it went in and never tarnishes. Its idea is narrowing: the landing-stage water calls up everything
-  the landing stage took, and a braid of her hair narrows the call to her ring. It teaches that in two guided steps, the
-  water and then the braid, since a teach guides layers from the bottom; then the guide steps back for the honey.
+  the landing stage took, and a braid of her hair narrows the call to her ring. The bottle plays unguided: the rules
+  panel and the live reading show the braid.
 - **Amos Rook's church bell**, day 215, the afternoon of his pear (`amos_bell`): it fell from the tower into the mere in
   a flood years ago, and the church has had no voice since. Called back, it rings the same note for ever. Its idea is
   the mirror: the mere water calls up the bell and the living eels in the mud below the tower, and a mirror turns the
-  living back. It is taught as Ivy's is.
+  living back. Its bottle plays unguided too.
 - **Josiah's late wife's shawl**, day 261 (`josiah_shawl`), the cart day nearest 260, taken into the fen by the wind. Its
   bottle brings no new idea: sundew beneath, and a thread from the shawl to narrow the call, unguided. It comes back
   kept, and nothing kept leaves the fen, so he cannot take it home to Coldhythe: he leaves it at the Five Bells, and it
@@ -445,8 +444,8 @@ herb's rule says what its smoke does), its Bind is never greyed, and a miss is t
 smoke.
 
 Six bottles ship, in teaching order, each a regular in their own voice: Wilf's for his mother's step (the guided First,
-day 10), Hob's dairy step (the bent pins, taught in two guided steps, day 30), Tom's new door (the shaving that narrows
-it, taught the same way, day 46), Josiah's stable step (a chestnut that catches the horse is the trap, day 89), Mrs
+day 10), Hob's dairy step (the bent pins, day 30), Tom's new door (the shaving that narrows
+it, day 46), Josiah's stable step (a chestnut that catches the horse is the trap, day 89), Mrs
 Cobb's doorstep (day 176) and Ivy's hen-house (day 215), the last two combining what came before. All are afternoon
 beats on days already played, placed where the customer draw keeps its count. None waits on another: a missed First
 costs nothing, and each later case teaches its own new idea.

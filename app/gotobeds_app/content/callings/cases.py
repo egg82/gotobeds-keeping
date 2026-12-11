@@ -32,7 +32,7 @@ class BottleCalling:
 
     @property
     def guided(self) -> bool:
-        return self.case.guide is not None and not bottle.is_teach(self.case.guide)
+        return self.case.guide is not None
 
     @property
     def reaches(self) -> tuple[str, ...]:

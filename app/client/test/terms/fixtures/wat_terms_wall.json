@@ -301,7 +301,8 @@
     "closed": [],
     "season": "thaw",
     "weather": "snow"
-   }
+   },
+   "first": true
   }
  ],
  "release_work": [],

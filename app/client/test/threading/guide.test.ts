@@ -51,14 +51,14 @@ assert.equal(isTarget(free(empty), pick('tooth')), false, 'nothing glows unguide
 // The words: each charm says what it does now, and the goal reads from the verdict.
 const held = readingOf(kit, full);
 assert.deepEqual([0, 1, 3].map((i) => captionOf(kit, full, held, i)), ['names Kit', 'holds Kit', 'roots Kit']);
-assert.equal(statusOf(kit, full, held), 'Kit held fast');
+assert.equal(statusOf(kit, full, held, true), 'Kit held fast');
 const freed: Ring = ['tooth', 'bit', 'grass', 'feather'];
 assert.equal(captionOf(kit, freed, readingOf(kit, freed), 3), 'frees Kit');
-assert.equal(statusOf(kit, freed, readingOf(kit, freed)), 'Kit freed');
+assert.equal(statusOf(kit, freed, readingOf(kit, freed), true), 'Kit freed');
 const apart: Ring = ['bit', null, null, null];
 assert.equal(captionOf(kit, apart, readingOf(kit, apart), 0), 'holds nothing');
 assert.equal(captionOf(kit, apart, readingOf(kit, apart), 1), null);
-assert.equal(statusOf(kit, empty, readingOf(kit, empty)), 'Kit not held', 'the guided First shows its starting reading');
+assert.equal(statusOf(kit, empty, readingOf(kit, empty), true), 'Kit not held', 'the guided First shows its starting reading');
 assert.equal(goalOf(kit), 'Hold Kit.');
 
 // What a greyed Tie off says: one line for a ring that frees the subject, one for a ring that holds nothing; none while a
@@ -83,12 +83,12 @@ assert.equal(linesOf(knot, ['tooth', 'bit', 'grass', null], true), null, 'the gu
 assert.equal(lineOf(full), null);
 
 // The status reads a result only from a whole ring: an unguided ring with an empty place shows nothing.
-const statusIn = (table: ThreadingView, ring: Ring): string | null => statusOf(table, ring, readingOf(table, ring));
+const statusIn = (table: ThreadingView, ring: Ring, isGuided = false): string | null => statusOf(table, ring, readingOf(table, ring), isGuided);
 assert.equal(statusIn(unguided, full), 'Kit held fast');
 const gap: Ring = ['tooth', 'bit', 'feather', null];
 assert.equal(statusIn(unguided, gap), null, 'no "held fast" with a place empty');
 assert.equal(statusIn(unguided, empty), null);
-assert.equal(statusIn(kit, gap), 'Kit held fast', 'the guided First is as it was');
+assert.equal(statusIn(kit, gap, true), 'Kit held fast', 'the guided First is as it was');
 
 // The goal line is the case's own where it has one; the built line keys on the field, not on what any text says.
 assert.equal(goalOf({ ...kit, goal_line: 'Tie it to the post.' }), 'Tie it to the post.');
