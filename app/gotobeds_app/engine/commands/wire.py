@@ -41,8 +41,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "name", {"name": name, "gender": gender} if introduce is None else {"name": name, "gender": gender, "introduce": introduce}
         case Choose(visit=visit, pick=pick):
             return "choose", {"visit": visit, "pick": pick}
-        case Source(sourcing=sourcing):
-            return "source", {"sourcing": sourcing}
+        case Source(sourcing=sourcing, pays=pays):
+            return "source", {"sourcing": sourcing} if pays is None else {"sourcing": sourcing, "pays": pays}
         case Unthread(visit=visit, charms=charms):
             return "unthread", {"visit": visit, "charms": list(charms)}
         case CallBack(visit=visit, layers=layers):
@@ -142,6 +142,8 @@ def from_wire(kind: str, payload: Payload) -> Command:
         raise Refused("unknown_command")
     if kind == "make" and frozenset(payload) == frozenset({"recipe", "aside"}):
         return Make(_str(payload, "recipe"), _str(payload, "aside"))
+    if kind == "source" and frozenset(payload) == frozenset({"sourcing", "pays"}):
+        return Source(_str(payload, "sourcing"), _str(payload, "pays"))
     if kind == "name" and frozenset(payload) == frozenset({"name", "gender", "introduce"}):
         return Name(_str(payload, "name"), _str(payload, "gender"), _bool(payload, "introduce"))
     keys, build = _FIELDS[kind]

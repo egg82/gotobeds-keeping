@@ -13,15 +13,18 @@ guided First offers nothing but its own control.
 - `unknown_sourcing`: no sourcing has that id.
 - `wrong_slot`: a herb-bed or event sourcing outside the afternoon; the morning is the counter's and the night the
   back room's.
-- `not_today`: its supply does not come now: an `"event"` sourcing comes only on a day its calendar event holds, a
+- `not_today`: its supply does not come now: an `"event"` sourcing comes only on a day its calendar event holds and the
+  day's lots name it (`lots.py`), a
   `"herb_bed"` one every day, a `"forage"` one only while its forager's unguided visit is at the counter.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: its `hours` refused as a `Wait` of that many would be.
-- `not_in_stock`: it `wants` a counter remedy and the shop holds none of them.
+- `not_wanted`: it names a `pays` that is not among its `wants`.
+- `not_in_stock`: it `wants` a counter remedy and the shop holds none of them, or none of the `pays` it names.
 
-Otherwise it spends `hours`, takes one of the first `wants` remedy the shop holds (none when `wants` is empty) and puts
-each `brings` (ingredient, count) in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
+Otherwise it spends `hours`, takes one `pays` when it names one, else one of the first `wants` remedy the shop holds
+(none when `wants` is empty), and puts each `brings` (ingredient, count) in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
 `Coming(today + arrives_in_days, sourcing)` on `State.coming`, which the supply calendar shows on that day
 (`schedule.py`) and `arrive` puts in stock as that day is entered.
+A lot from a rotating cart (`lots.py`) also marks today on `State.bought_on`.
 
 `offers(state, world)` is every sourcing whose supply comes now, each with what it would take and the refusal code or
 None; `sourceable(state, world)` the ones `Source` accepts now. `stops(state, world)`: while work is open on the ledger,
@@ -46,6 +49,7 @@ from ..state import Coming, State, replace
 from ..stock import put, take
 from ..world import World
 from ..endings.after import frozen
+from .lots import on_cart, rotates
 from .needs import owed_remedies, unblocks
 
 SOURCING_SLOT = Slot.AFTERNOON
@@ -71,11 +75,14 @@ def _comes(state: State, world: World, sourcing: Sourcing) -> bool:
         return False
     if sourcing.supply.kind == "herb_bed":
         return True
-    return any(m.id == sourcing.supply.ref for m in world.calendar.facts(state.day).events)
+    return sourcing.id in on_cart(world, sourcing.supply.ref or "", state.day)
 
 
-def price(state: State, sourcing: Sourcing) -> str | None:
-    """The first of `sourcing.wants` the shop holds, or None."""
+def price(state: State, sourcing: Sourcing, pays: str | None = None) -> str | None:
+    """`pays` when it is one of `sourcing.wants` and the shop holds it; with no `pays`, the first of `sourcing.wants` the
+    shop holds; else None."""
+    if pays is not None:
+        return pays if pays in sourcing.wants and state.held(pays) > 0 else None
     return next((r for r in sourcing.wants if state.held(r) > 0), None)
 
 
@@ -88,11 +95,15 @@ def source(state: State, world: World, command: Source) -> State:
     if not _comes(state, world, sourcing):
         raise Refused("not_today")
     after = spend(state, world, sourcing.hours)
-    paid = price(state, sourcing)
+    if command.pays is not None and command.pays not in sourcing.wants:
+        raise Refused("not_wanted")
+    paid = price(state, sourcing, command.pays)
     if sourcing.wants and paid is None:
         raise Refused("not_in_stock")
     if paid is not None:
         after = take(after, ((paid, 1),))
+    if rotates(world, sourcing.supply.ref) and sourcing.supply.kind == "event":
+        after = replace(after, bought_on=state.day)
     if sourcing.arrives_in_days == 0:
         return put(after, sourcing.brings)
     return replace(after, coming=(*after.coming, Coming(state.day + sourcing.arrives_in_days, sourcing.id)))

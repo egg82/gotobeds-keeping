@@ -18,6 +18,7 @@ from .years_marks.checks import check_years_marks, marks_lines
 from .endings.close_checks import end_card_lines
 from .days_passed.checks import check_days_passed, fragments
 from .returns.checks import check_returns
+from .lots_checks import check_lots, lots_lines
 from .source_checks import check_sourcing
 from .supply_checks import check_supply
 
@@ -122,7 +123,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     speakers += [("figure", (content.figure.passing, content.figure.jar), set[str]())] if content.figure is not None else []
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(content.assessor.signs if content.assessor else ())]
-    speakers += item_speakers(content)
+    speakers += item_speakers(content) + lots_lines(content)
     vignettes = (*content.idle.vignettes, *content.idle.warm, *content.idle.once) if content.idle is not None else ()
     speakers += [(f"idle.vignettes[{i}]", (g.line, *([g.moves] if g.moves else [])), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
@@ -282,6 +283,7 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
     means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
             *_recipes(content), *_cases(content, cases), *check_placement(content), *check_days(content, calendar), *check_stages(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
-            *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
+            *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_lots(content, calendar),
+            *check_terms(content),
             *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content),
             *check_years_marks(content))

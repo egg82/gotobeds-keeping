@@ -14,6 +14,7 @@ from .kinds.idle import Idle
 from .kinds.introductions import Introduction
 from .kinds.shelves import Shelf
 from .kinds.achievements import Achievement
+from .kinds.lots import Lots
 from .model_saltcote import Saltcote
 from .model_endings import Endings
 from .book import EMPTY_BOOK, Book
@@ -65,6 +66,8 @@ class Content:
     """The line the tie-off says for each band of the years spent that a payment crosses (`kinds/years_marks.py`); None: none."""
     dressing: Dressing | None = None
     """What stands in each of the room's places as the story goes (`kinds/dressing.py`); None: the room is never dressed."""
+    lots: Lots | None = None
+    """Which of a calendar event's sourcings come on each of its days (`kinds/lots.py`); None: all of them, every time."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:

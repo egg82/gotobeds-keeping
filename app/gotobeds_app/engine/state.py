@@ -201,6 +201,9 @@ class State:
     """The visits the keeper let go while their stay was open (`LetItGo`, `back_room/call.py`): the stay is over, and the
     visit's `"none"` stands for a lapse alone. Added at format 6."""
 
+    bought_on: int = 0
+    """The last day a lot was bought from a rotating cart (`supply/source.py`); 0 before any. Added at format 8."""
+
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
 

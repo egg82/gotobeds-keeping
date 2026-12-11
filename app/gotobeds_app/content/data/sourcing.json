@@ -1,8 +1,14 @@
 [
   {"id": "herb_bed", "name": "Tend Ebba's herb bed", "from": {"kind": "herb_bed"}, "hours": 2,
    "brings": {"valerian": 1, "sage": 1, "comfrey": 1, "bog_myrtle": 1, "angelica": 1}, "source": "design"},
-  {"id": "carter_order", "name": "Order from Josiah's cart", "from": {"kind": "event", "event": "carter"}, "hours": 1,
-   "brings": {"salt": 2, "spirits": 1}, "wants": ["bottled_stock", "sleep_tea"], "source": "design"},
+  {"id": "cart_salt", "name": "Salt, one bag", "from": {"kind": "event", "event": "carter"}, "hours": 1,
+   "brings": {"salt": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "source": "design"},
+  {"id": "cart_spirits", "name": "Spirits, one bottle", "from": {"kind": "event", "event": "carter"}, "hours": 1,
+   "brings": {"spirits": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "source": "design"},
+  {"id": "cart_comfrey", "name": "Comfrey, one bunch", "from": {"kind": "event", "event": "carter"}, "hours": 1,
+   "brings": {"comfrey": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "source": "design"},
+  {"id": "cart_angelica", "name": "Angelica, one bunch", "from": {"kind": "event", "event": "carter"}, "hours": 1,
+   "brings": {"angelica": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "source": "design"},
   {"id": "bryony_sundew", "name": "Ask Bryony for sundew", "from": {"kind": "forage", "villager": "bryony"}, "hours": 1,
    "arrives_in_days": 2, "brings": {"sundew": 1}, "wants": ["sleep_tea", "valerian"], "source": "draft"}
 ]

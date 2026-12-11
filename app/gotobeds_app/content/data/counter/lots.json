@@ -1,0 +1,13 @@
+{"event": "carter", "name": "Josiah's cart", "bought": "cart_bought", "unbought": "cart_unbought",
+ "said": {"bottled_stock": "bottle", "sleep_tea": "sleep tea", "salted_eel": "salted eel", "sage": "sage", "bog_myrtle": "bog myrtle"},
+ "seasons": {
+  "winter": [["cart_salt", "cart_spirits", "cart_comfrey"], ["cart_angelica", "cart_salt", "cart_spirits"],
+             ["cart_comfrey", "cart_angelica", "cart_salt"], ["cart_spirits", "cart_comfrey", "cart_angelica"]],
+  "thaw": [["cart_salt", "cart_spirits", "cart_comfrey"], ["cart_angelica", "cart_salt", "cart_spirits"],
+           ["cart_comfrey", "cart_angelica", "cart_salt"], ["cart_spirits", "cart_comfrey", "cart_angelica"]],
+  "green": [["cart_salt", "cart_spirits", "cart_comfrey"], ["cart_angelica", "cart_salt", "cart_spirits"],
+            ["cart_comfrey", "cart_angelica", "cart_salt"], ["cart_spirits", "cart_comfrey", "cart_angelica"]],
+  "harvest": [["cart_salt", "cart_spirits", "cart_comfrey"], ["cart_angelica", "cart_salt", "cart_spirits"],
+              ["cart_comfrey", "cart_angelica", "cart_salt"], ["cart_spirits", "cart_comfrey", "cart_angelica"]]
+ },
+ "source": "design"}
