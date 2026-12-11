@@ -6,9 +6,10 @@ Part of the game's decisions. The index, and how to cite a section, is `docs/dec
 
 Every sprite, prop and portrait comes from the owned packs (Time Fantasy first); no agent draws or redraws a figure.
 In-game text uses the pixel font Pixelify Keeping, frames are pixel-square, and keepings are drawn as charm rings on pegs.
-Pixelify Keeping is Pixelify Sans 1.000 with one glyph redrawn: upstream's B has one counter and reads as G, and no
-upstream release fixes it, so the bundled derivative draws B with two (#220; the change is noted at the top of its OFL
-text). Ebba's hand is the same face slanted, except in the grimoire, where it is set in Atkinson Hyperlegible (already bundled for the Plain font) so her lines and the player's read as two hands at a glance, checked in a browser by `app/client/render/fit/hands.mjs`; under the Plain font the slant and the violet carry it. Neither font ships an italic, and a slant is synthesized only where it
+Pixelify Keeping is Pixelify Sans 1.000 with two glyphs redrawn: upstream's B has one counter and reads as G, and
+its 5 has a rounded top and reads as S, and no upstream release fixes either, so the bundled derivative draws B with
+two counters (#220) and 5 with a flat, square-cornered top bar (#897; both changes are noted at the top of its OFL
+text, and `app/tests/web/test_font.py` rasterises "Bryony BG" and "5S" to keep them). Ebba's hand is the same face slanted, except in the grimoire, where it is set in Atkinson Hyperlegible (already bundled for the Plain font) so her lines and the player's read as two hands at a glance, checked in a browser by `app/client/render/fit/hands.mjs`; under the Plain font the slant and the violet carry it. Neither font ships an italic, and a slant is synthesized only where it
 means something: Ebba's hand, and the calendar's rumours. Narration (the shop's own lines, which carry no name) reads apart from speech by its dim ink and a thin rule
 in that ink at its left with the text indented off it, in both fonts, in the talk slip and the diagnosis request alike
 (design session, on #548); the opening's page is all narration, with no speech to set it apart from, and keeps its own
