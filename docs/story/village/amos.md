@@ -86,7 +86,7 @@ Part of the village bible; the index is `docs/story.md`.
 
 **Green**
 7. *ordinary.* April: "Hob's red heifer has eaten eleven of my primroses. I counted the stalks." **[show]**
-8. *thread.* After Nan's funeral: "I rang for Nan Teale at the door on the day of her burying. Half the street didn't know till they saw the cart." **[show]**
+8. *thread.* After Nan's funeral: "I rang for Nan Teale at the door the day we buried her. Half the street didn't know till they saw the cart." **[show]**
 9. *thread.* After the count: "Forty Saltcote children, Mr Cobb says. I could have told him on Friday." Pays off Agnes. **[show]**
 10. *thread.* "The bees have swarmed into the pear tree. I'll have honey for you by Lammas, if the weather holds." The promise: the pot of honey on day 152 is its echo. **[show]**
 
