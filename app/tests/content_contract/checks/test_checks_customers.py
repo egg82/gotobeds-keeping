@@ -164,9 +164,9 @@ def sized() -> Data:
                    line("bo_back", "bo", None, spans=[span("It's back, and I'd like "), span("tea", ("condition", "c_tired"))])]
     d["lines"] = [x for x in d["lines"] if x["id"] != "bo_ask"]
     first["request"] = ["bo_asked", "bo_signs"]
-    first["again"] = "bo_back"
-    first["again_signs"] = "bo_back_signs"
-    second = {**first, "id": "bo_cough_big", "again": "bo_back"}
+    first["again"] = ["bo_back"]
+    first["again_signs"] = ["bo_back_signs"]
+    second = {**first, "id": "bo_cough_big", "again": ["bo_back"]}
     d["visits"].append(second)
     d["customers"]["pool"].append({"visit": "bo_cough_big", "source": "draft"})
     d["days"]["played"][1]["morning"] = []
@@ -185,7 +185,7 @@ def test_a_family_of_two_sizes_each_with_a_return_that_points_where_the_ask_does
     d = sized()
     assert listing(d) == []
     v = content(d).visit_by_id["bo_cough"]
-    assert (v.again, v.again_signs) == ("bo_back", "bo_back_signs")
+    assert (v.again, v.again_signs) == (("bo_back",), ("bo_back_signs",))
 
 
 def test_a_return_with_no_signs_line_is_again_signs_missing_and_its_grid_is_open() -> None:
@@ -198,8 +198,8 @@ def test_a_return_with_no_signs_line_is_again_signs_missing_and_its_grid_is_open
 def test_return_signs_that_drop_a_feature_are_again_signs_span_and_leave_two_standing() -> None:
     d = sized()
     swap(d, signs("bo_back_signs", ("feature", "f_pale")))
-    assert listing(d) == [("visits[2].again_signs", "again_signs_span", ()), ("visits[2].again", "grid_open", ("c_low", "c_sleepless")),
-                          ("visits[3].again_signs", "again_signs_span", ()), ("visits[3].again", "grid_open", ("c_low", "c_sleepless"))]
+    assert listing(d) == [("visits[2].again_signs[0]", "again_signs_span", ()), ("visits[2].again", "grid_open", ("c_low", "c_sleepless")),
+                          ("visits[3].again_signs[0]", "again_signs_span", ()), ("visits[3].again", "grid_open", ("c_low", "c_sleepless"))]
 
 
 def test_a_first_visit_whose_signs_leave_two_standing_is_grid_open_at_the_request() -> None:
