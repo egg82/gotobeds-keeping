@@ -1,4 +1,4 @@
-"""The order beats come to the counter in (docs/systems.md, "Day and slots"; docs/decisions/days.md, "Every played day
+"""The order beats come to the counter in (docs/systems/engine.md, "Day and slots"; docs/decisions/days.md, "Every played day
 is worth playing"): the beats a played day places in each slot come to the counter one at a time, in data order.
 
 The beats of a slot are `PlayedDay.beats[slot]` for the played day whose `day` is the state's day, followed by the

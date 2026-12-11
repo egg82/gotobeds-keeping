@@ -1,4 +1,4 @@
-"""Ebba's notes as the grimoire shows them (docs/systems.md, "Patrons"; docs/decisions/trust.md, "A way's page shows
+"""Ebba's notes as the grimoire shows them (docs/systems/engine.md, "Patrons"; docs/decisions/trust.md, "A way's page shows
 when it can no longer be finished"): a page per patron's way back to Ebba, filling as they are served, with whether it
 can still be finished. The server decides all of it (`engine.reach`); the page only lays it out."""
 

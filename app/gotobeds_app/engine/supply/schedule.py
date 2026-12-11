@@ -1,4 +1,4 @@
-"""The supply calendar's schedule (docs/systems.md, "Supply calendar"; docs/decisions/principles.md, "Every shown number
+"""The supply calendar's schedule (docs/systems/engine.md, "Supply calendar"; docs/decisions/principles.md, "Every shown number
 comes true"): what reaches the shop on each day and who is expected, worked out from the calendar and the content, never
 rolled.
 

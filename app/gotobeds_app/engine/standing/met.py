@@ -1,4 +1,4 @@
-"""Who the shopkeeper has met at the counter in this save (docs/systems.md, "Commands"): `State.met`, written wherever a
+"""Who the shopkeeper has met at the counter in this save (docs/systems/engine.md, "Commands"): `State.met`, written wherever a
 beat of a villager's reaches the counter (a visit's villager, a scene's cast) and goes or is acted on. A beat the slot or
 the day ending took before it reached the counter (`State.passed`) meets no one. A villager not yet met arrives before the
 beat that first brings them to the counter: their `arrival` lines are read first (`arriving`).

@@ -1,5 +1,5 @@
 """Every citation of a doc section names a heading that exists: `docs/<path>.md, "<heading>"` anywhere in the tracked
-tree resolves to a `##` or `###` heading with exactly that text in that file (in docs/systems.md, a row of its
+tree resolves to a `##` or `###` heading with exactly that text in that file (in docs/systems/, a row of the
 inventory tables counts), and every entry in a router (docs/decisions.md, docs/engineering.md, docs/story.md) links a
 heading to the file that holds it. Only paths and quoted headings are checked, never the prose around them.
 
@@ -20,7 +20,7 @@ WRAP = re.compile(r"(?:\\n|\s)+(?:(?:#|//|\*|--|>)\s+)?")
 LONGEST = 140
 HEADING = re.compile(r"^#{2,3} (.+?)\s*$", re.M)
 ROW = re.compile(r"^\| ([^|]+?) \|", re.M)
-ROUTERS = ["docs/decisions.md", "docs/engineering.md", "docs/story.md"]
+ROUTERS = ["docs/decisions.md", "docs/engineering.md", "docs/story.md", "docs/systems.md"]
 ENTRY = re.compile(r"^- \[([^\]]+)\]\(([\w./-]+\.md)\)", re.M)
 FLOOR = 150
 SKIP = {".png", ".jpg", ".webp", ".ogg", ".mp3", ".woff2", ".ttf", ".ico"}
@@ -47,7 +47,7 @@ def citations(text: str) -> list[tuple[str, str, int]]:
 
 def headings(path: str, text: str) -> set[str]:
     found = set(HEADING.findall(text))
-    return found | set(ROW.findall(text)) if path == "docs/systems.md" else found
+    return found | set(ROW.findall(text)) if path.startswith("docs/systems/") else found
 
 
 def check_citations(files: dict[str, str], docs: dict[str, str]) -> tuple[list[str], int]:
@@ -100,9 +100,9 @@ def test_every_router_entry_resolves():
 
 
 def test_a_planted_bad_heading_and_bad_path_are_caught():
-    docs = {"docs/a.md": "# A\n\n## Time is spent, never raced\n\nbody\n", "docs/systems.md": "| Costs | x |\n"}
+    docs = {"docs/a.md": "# A\n\n## Time is spent, never raced\n\nbody\n", "docs/systems/engine.md": "| Costs | x |\n"}
     good = ('# docs/a.md, "Time is spent,\n# never raced" and "Time is spent, never raced"\n'
-            '`docs/systems.md`, "Costs"; (docs/a.md,\n// \\"Time is\\nspent, never raced\\")')
+            '`docs/systems/engine.md`, "Costs"; (docs/a.md,\n// \\"Time is\\nspent, never raced\\")')
     assert check_citations({"f.py": good}, docs) == ([], 4)
     planted = {"f.py": 'docs/a.md, "Time is spent"\n', "g.ts": '// docs/decisions/gone.md, "Time is spent, never raced"'}
     bad, seen = check_citations(planted, docs)

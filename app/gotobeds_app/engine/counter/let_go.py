@@ -1,4 +1,4 @@
-"""Letting every beat still ahead go, as a slot or a day ends (docs/systems.md, "Commands"). The first beat of the slot is
+"""Letting every beat still ahead go, as a slot or a day ends (docs/systems/engine.md, "Commands"). The first beat of the slot is
 at the counter, so it goes as by `Next()`; the rest go before they reach it and are listed in `State.passed`
 (`standing/met.py`)."""
 

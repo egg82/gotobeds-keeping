@@ -1,4 +1,4 @@
-"""The content format (docs/systems.md, "Content loader and checks"): villagers, ingredients, counter remedies, recipes,
+"""The content format (docs/systems/content.md, "Content loader and checks"): villagers, ingredients, counter remedies, recipes,
 lines, visits, scenes and the played days as data, parsed by pure functions into frozen values. Callers import from `gotobeds_app.engine`.
 
 `content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "remedies": [...], "recipes": [...],
