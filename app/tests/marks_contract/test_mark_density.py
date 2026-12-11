@@ -3,7 +3,7 @@ that only tightens. The count goes red on a week emptied on purpose, the floor f
 day each beat first reached the counter."""
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.run import play
-from gotobeds_app.sim.story.marks import Density, density_failures, empty_weeks, load_floor, mark_days, placed_days
+from gotobeds_app.sim.story.marks import Density, density_failures, empty_weeks, load_floor, mark_days
 from gotobeds_app.sim.violation import MARK_DENSITY
 
 FORTNIGHT = list(range(1, 15))
@@ -43,9 +43,3 @@ def test_a_run_records_the_day_each_beat_first_came() -> None:
     assert run.readout.first_came["bryony_gran_tired"] == 1
     assert run.readout.first_came["josiah_cart"] == 2
     assert mark_days(run, frozenset({"josiah_cart"}), frozenset()) == [2]
-
-
-def test_an_anchor_day_with_only_its_customer_is_not_a_story_day() -> None:
-    placed = placed_days(shipped())
-    played = {d.day for d in shipped().content.days.played}
-    assert {58, 61} <= played and 58 in placed and 61 not in placed

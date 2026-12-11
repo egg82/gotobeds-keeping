@@ -1,9 +1,8 @@
 """Every played week shows a mark (docs/decisions/principles.md, "Every choice leaves a mark the player can see or
 hear"): each player policy, every variant at seed 1, is played to the morning after the ending day, and its **story
 weeks** with no mark are counted. A story week is an ISO calendar week holding a played day of the content (one with
-an entry in `days.json` that places a visit or scene) before the ending day; a week played only because the ledger is
-open, or only for an anchor day's customer (`docs/decisions/days.md`), has nothing
-placed in it, so no mark could go there. A mark is a visit or scene whose `when` is one (`content/marks/`), on the day it first
+an entry in `days.json`) before the ending day; a week played only because the ledger is open has nothing placed in it,
+so no mark could go there. A mark is a visit or scene whose `when` is one (`content/marks/`), on the day it first
 reached the counter, or such a news line on the day it was said.
 
 The empty weeks of each policy's runs, summed, may not rise above that policy's floor in `marks_floor.json`, and a
@@ -51,11 +50,6 @@ def empty_weeks(calendar: Calendar, story_days: Iterable[int], mark_days: Iterab
     return len(weeks), len(weeks - marked)
 
 
-def placed_days(library: Library) -> frozenset[int]:
-    """The played days whose entry places a visit or scene: an anchor day kept only for its customer places none."""
-    return frozenset(d.day for d in library.content.days.played if any(d.beats.values()))
-
-
 def mark_days(run: Run, beats: frozenset[str], news: frozenset[str]) -> list[int]:
     """The days `run` met a mark on."""
     return [*(d for b, d in run.readout.first_came.items() if b in beats), *(d for _, line, d in run.state.said if line in news)]
@@ -73,10 +67,9 @@ def measure_density(library: Library, jobs: int = 1) -> list[Density]:
     world = library.world()
     plays = [(p, aim) for p in load_policies() for aim in variants(world, p)]
     beats, news, end = mark_beats(library), mark_news(library), ending_day(world) - 1
-    placed = placed_days(library)
     found: dict[str, list[tuple[int, int]]] = {}
     for (policy, _), run in zip(plays, map_forked(library, _played, plays, jobs), strict=True):
-        found.setdefault(policy.name, []).append(empty_weeks(library.calendar, run.readout.played_days & placed, mark_days(run, beats, news), end))
+        found.setdefault(policy.name, []).append(empty_weeks(library.calendar, run.readout.played_days, mark_days(run, beats, news), end))
     return [Density(p, len(rs), sum(w for w, _ in rs), sum(e for _, e in rs), max(e for _, e in rs)) for p, rs in found.items()]
 
 
