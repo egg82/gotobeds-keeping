@@ -100,7 +100,7 @@ def test_the_shipped_first_is_lettices_guided_bundle_costing_one_memory() -> Non
 
 def test_two_smokes_with_one_answer_shape_are_twins() -> None:
     smokes = {k: c for k, c in library().forgettings.items() if c.smoke}
-    assert sorted(smokes) == ["bells_sickroom", "wilf_sickroom"]
+    assert sorted(smokes) == ["amos_sickroom", "bells_sickroom", "ivy_sickroom", "wilf_sickroom"]
     assert list(twins(smokes)) == []
     assert answers(smokes["wilf_sickroom"]), "the control: a smoke has winning shapes to compare"
     planted = {**smokes, "wilf_again": replace(smokes["wilf_sickroom"], id="wilf_again")}

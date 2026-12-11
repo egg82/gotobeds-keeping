@@ -115,17 +115,19 @@ def test_a_smoke_is_never_owed_at_night_and_a_forgetting_is_never_smoked() -> No
 
 def test_the_shipped_smokes_are_solved_on_the_real_content() -> None:
     cases = library().forgettings
-    for case_id, (winners, plans) in {"wilf_sickroom": (6, 48), "bells_sickroom": (9, 100)}.items():
+    spared = {"wilf_sickroom": (6, 48, "rue", "sets off a cough"), "bells_sickroom": (9, 100, "rue", "sets off a cough"),
+              "amos_sickroom": (9, 80, "myrtle", "gives Amos a headache"), "ivy_sickroom": (4, 80, "green", "sets off a cough")}
+    for case_id, (winners, plans, herb, effect) in spared.items():
         check = forget.check_case(cases[case_id])
         assert (len(check.winners), len(check.plans), check.failures) == (winners, plans, ()), case_id
-        assert cases[case_id].smoke and cases[case_id].herb("rue").effect == "sets off a cough"
-    assert cases["wilf_sickroom"].guide is not None and cases["bells_sickroom"].guide is None
-    assert set(library().world().smokes) == {"wilf_sickroom", "bells_sickroom"}
-    assert not set(library().world().forgettings) & {"wilf_sickroom", "bells_sickroom"}
+        assert cases[case_id].smoke and cases[case_id].spare == (herb,) and cases[case_id].herb(herb).effect == effect
+    assert cases["wilf_sickroom"].guide is not None and all(cases[c].guide is None for c in list(spared)[1:])
+    assert set(library().world().smokes) == set(spared)
+    assert not set(library().world().forgettings) & set(spared)
 
 
 def test_each_smoke_is_the_first_beat_of_an_afternoon_that_writes_no_customers() -> None:
     played = library().content.played_by_day
-    for day, visit in ((54, "wilf_smoke"), (247, "lettice_smoke")):
+    for day, visit in ((54, "wilf_smoke"), (247, "lettice_smoke"), (254, "amos_smoke"), (268, "ivy_smoke")):
         assert played[day].beats[Slot.AFTERNOON][0] == visit
         assert played[day].customers.get(Slot.AFTERNOON, 0) == 0

@@ -457,10 +457,20 @@ counter by a reply's `smoke` daylight form. The household lights it at home, so 
 "Bind the bundle"); it fires on a harm, never a person, so nobody forgets anything and it costs no memory. A smoke spares
 exactly one herb and has no wish (the unwanted effect: the rue that must not catch), it is never owed at night (a reply's
 `forgets` naming one is `everyday_forgotten`) and records its reply's key
-(`app/gotobeds_app/content/forgettings/cases.py`, `HearthSmoke`). Two ship, each an afternoon ask first in its slot on a
-day that writes no afternoon customers: Wilf's sickroom for Susan (the guided First, day 54: sage, rosemary and green rue
-in a triangle, the rue wetted so it will not catch) and Lettice's back room for Josiah (unguided, day 246: four herbs, a
-bog myrtle that catches only from the rosemary and passes only to the sage). The rue is green, a damp herb that catches and
+(`app/gotobeds_app/content/forgettings/cases.py`, `HearthSmoke`). Four ship, each an afternoon ask first in its slot on a
+day with no other afternoon beat: Wilf's sickroom for Susan (the guided First, day 54: sage, rosemary and green rue
+in a triangle, the rue wetted so it will not catch), Lettice's back room for Josiah (unguided, day 247: four herbs, a
+bog myrtle that catches only from the rosemary and passes only to the sage), Amos's own room for his ague (unguided, day
+254: sage, rosemary and angelica to burn and a bog myrtle that catches only from the sage and must not, since he blames
+its smoke for headaches; nine winning plans, any burning herb lit), and Ivy's room for her feverish cough (unguided,
+day 268: sage, rosemary and a dry bog myrtle to burn, and a green sprig of bog myrtle a neighbour pushed in, which
+catches only from the dry myrtle and must not; four winning plans, all lit at the dry myrtle, since nothing but the
+sprig can pass fire to it). The twin rule for smokes reads each winning plan as the kind and role (burn, spare or free)
+of the herb lit, the herb wetted and the two herbs at the ends of the thread cut (`smoke_twin`,
+`app/gotobeds_app/content/forgettings/shapes.py`); kind alone would make the shipped Wilf and Bells smokes twins, both
+lighting a reed, wetting a reed and cutting nothing. Under it a spare reed is always used up (wet it, cut nothing, and the
+plan still wins), so every new smoke spares a bog myrtle and needs its own kind of herb lit: reed that burns, myrtle that
+burns, or a reed that is free. These four hold the first two and the last is open: one shape is left after them. The rue is green, a damp herb that catches and
 smoulders, never moss, so "damp moss never burns" and the Wet action hold for every case. "Never after a death" is the
 custom's own condition (someone alive and ill) and needs no `when`: neither sick person dies on any route. Like the folk
 bottle and the knot, an unguided smoke shows no live verdict and no goal line (the asker says what the room needs and each
