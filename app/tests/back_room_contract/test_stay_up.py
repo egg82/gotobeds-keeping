@@ -8,12 +8,12 @@ from gotobeds_app.engine import (
     mornings_slept, new_game, release_work, sleep_band, stay_up_offer, to_wire,
 )
 from tests.back_room_contract.test_release import WHOLE, owed, world
-from tests.visits_contract.build import refusal, to_slot
+from tests.visits_contract.build import refusal
 
 
 def night():
     w = world()
-    return w, to_slot(new_game(1, w), w, 1, "night")
+    return w, owed(w)
 
 
 def test_the_offer_states_the_hours_and_the_morning_before_the_player_commits() -> None:

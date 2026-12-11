@@ -69,7 +69,7 @@ afternoon the grimoire, its night the wait for the cart after Wilf goes. Day 2's
 mortar once Josiah has gone, the morning the salt comes and the shop can make them, and its night the calendar; the
 window and End come at later quiet moments (the diligent run's order). The shelves' step comes on the first tap on a jar,
 on any day, and not at a quiet moment after that. The back room's door comes at the first night
-with work there (`docs/decisions/teaching.md`, "Every mechanic is pointed
+with work there to do, and its early tap says nothing waits there yet (`docs/decisions/teaching.md`, "Every mechanic is pointed
 at once, the first time it is needed").
 
 ### Lent: days 9 to 42

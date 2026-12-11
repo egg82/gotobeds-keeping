@@ -2,13 +2,15 @@
 conditions steered by their other ways, a ring it waits on lapsed left unrenewed, a leaning toward the one colouring it
 waits on, and the player that plays a candidate staying up and refusing as it says."""
 
-from gotobeds_app.engine import Renew, When, payments
-from gotobeds_app.sim import play
+import random
+
+from gotobeds_app.engine import Renew, StayUp, Thread, When, apply
 from gotobeds_app.sim.branches.shop import BACK_ROOM
 from gotobeds_app.sim.branches.terms import PREFIX
 from gotobeds_app.sim.scenes.alternatives import alternatives
 from gotobeds_app.sim.scenes.leanings import FREE, TOPUP, YEARS, Candidate, candidate_player, forgettings, leanings, \
     unrenewed
+from tests.intro_contract.test_back_room_waits import owed_night
 from tests.sim_contract.lib import library
 
 
@@ -55,10 +57,19 @@ def test_a_term_is_steered_on_each_visit_that_offers_it_latest_first():
     assert gran in found
 
 
-def test_a_candidate_stays_up_on_free_nights_and_never_works_what_it_refuses():
+def test_a_candidate_stays_up_on_free_nights_with_work_and_never_works_what_it_refuses():
+    """Staying up is offered only with work to do tonight (#746), so a candidate stays up on a night where Kit's threading
+    is owed, and then leaves it undone as its refusals say."""
     lib = library()
     world = lib.world()
-    awake = play(lib, 1, "stays", 12, using=candidate_player(world, Candidate((), BACK_ROOM)), checked=False)
-    run = play(lib, 1, "stays", 12, using=candidate_player(world, Candidate((), BACK_ROOM, stays=FREE)), checked=False)
-    assert payments(awake.state)["sleep"] == 0 < payments(run.state)["sleep"]
-    assert run.state.workings == ()
+    night = owed_night()
+    awake = candidate_player(world, Candidate((), BACK_ROOM))
+    assert not isinstance(awake(night, lib, world, random.Random(1)), StayUp)
+    player = candidate_player(world, Candidate((), BACK_ROOM, stays=FREE))
+    assert isinstance(player(night, lib, world, random.Random(1)), StayUp)
+    state = apply(night, StayUp(), world)
+    while state.slot is night.slot and state.day == night.day:
+        command = player(state, lib, world, random.Random(1))
+        assert not isinstance(command, Thread)
+        state = apply(state, command, world)
+    assert state.workings == ()
