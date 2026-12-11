@@ -91,7 +91,7 @@
     }
    ],
    "do": "Put in the glowing item.",
-   "why": "r"
+   "why": "When it's done: Sundew: the way into the fen is open."
   },
   {
    "act": "add",
@@ -107,7 +107,7 @@
     }
    ],
    "do": "Put in the glowing item.",
-   "why": "r"
+   "why": "When it's done: Water: the bottle calls drowned, angry."
   },
   {
    "act": "add",
@@ -127,7 +127,7 @@
     }
    ],
    "do": "Put in the glowing item.",
-   "why": "r"
+   "why": "When it's done: Braid: the bottle calls jory and lettice, angry."
   },
   {
    "act": "add",
@@ -139,7 +139,7 @@
     }
    ],
    "do": "Put in the glowing item.",
-   "why": "r"
+   "why": "When it's done: Mirror: the bottle calls jory, angry."
   },
   {
    "act": "add",
@@ -151,7 +151,7 @@
     }
    ],
    "do": "Put in the glowing item.",
-   "why": "r"
+   "why": "When it's done: Honey: the bottle calls jory, gentle."
   },
   {
    "act": "seal",

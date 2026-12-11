@@ -23,7 +23,8 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from itertools import permutations
 
-from ..walk import LAST_WHY, THREAD, TIE_OFF
+from ..walk import DONE, FILLER_WHY, LAST_WHY, THREAD, TIE_OFF
+from .finished import finished
 from .guide import check_guide
 from .model import Case, Charm, Commit, Guide, Piece, Place, Plan, Step, Verdict
 from .rules import reading, with_side
@@ -117,14 +118,16 @@ def _lights(charm: Charm) -> tuple[Piece, ...]:
 
 
 def walk(case: Case) -> Guide | None:
-    """The guided First `case` plays when it authors none: the holding ring, without its side effect, that lists first by
-    the charms' order on the board, each charm threaded in its place in turn and then the tie-off, each charm's `why` its
-    own rule line. None when no ring holds clean. It has no closing line."""
+    """The guided First `case` plays when it authors none: the holding ring, without its side effect, in which the most charms do something and that lists first by
+    the charms' order on the board, each charm threaded in its place in turn and then the tie-off, each charm's `why` what it
+    does once the ring is done (`finished`; a charm that acts on nothing in every winner only fills its place). None when no ring holds clean. It has no closing line."""
     order = {c.id: n for n, c in enumerate(case.charms)}
     clean = [r for r in winners(case) if not r.side]
     if not clean:
         return None
-    best = min(clean, key=lambda r: tuple(order[c] for c in r.charms))
+    best = min(clean, key=lambda r: (len(r.charms) - len(finished(case, r.charms)), tuple(order[c] for c in r.charms)))
     named = {c.id: c for c in case.charms}
-    steps = tuple(Step(Place(c, at), _lights(named[c]), THREAD, named[c].rule) for at, c in enumerate(best.charms))
+    done = finished(case, best.charms)
+    why = {c: DONE + (done[c] if c in done else FILLER_WHY.format(named[c].name)) for c in best.charms}
+    steps = tuple(Step(Place(c, at), _lights(named[c]), THREAD, why[c]) for at, c in enumerate(best.charms))
     return Guide((*steps, Step(Commit(), (Piece("subject", case.goal),), TIE_OFF, LAST_WHY)), "")

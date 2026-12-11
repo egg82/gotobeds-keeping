@@ -49,11 +49,11 @@ assert.equal(ready.step?.act, 'seal');
 assert.ok(allows(ready, { kind: 'seal' }) && !allows(ready, { kind: 'undo' }));
 
 // A walk derived on the server for a case with no authored guide (the hand-made lettice table) is walked by the same step
-// function: one layer per step in the winner's order, the seal last, each layer's why the item's own rule line.
+// function: one layer per step in the winner's order, the seal last, each layer's why the layer's reading once done.
 const walked: string[] = [];
 let built: Plan = [];
 for (let step = currentStep(lettice.guide, built); step !== null && step.act === 'add'; step = currentStep(lettice.guide, built)) {
-  assert.equal(step.why, lettice.items.find((i) => i.id === step.item)?.rule);
+  assert.match(step.why, /^When it's done: /);
   walked.push(step.item ?? '');
   built = [...built, step.item ?? ''];
 }

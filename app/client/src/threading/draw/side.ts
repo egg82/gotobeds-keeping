@@ -4,7 +4,7 @@ import type { Room } from '../../actions/working';
 import { doneBox } from '../../backroom/done';
 import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
-import { statusOf } from '../words';
+import { PLACE_LINE, statusOf } from '../words';
 import { control, type Ui } from './control';
 import { revealOnOpen } from '../../backroom/rules';
 import { traceRules } from '../../telemetry';
@@ -21,7 +21,8 @@ function stepBox(doc: Document, ui: Ui): HTMLElement {
   const steps = ui.table.guide;
   const step = ui.hand.step;
   const at = step === null ? steps.length : steps.indexOf(step);
-  const box = el(doc, 'div', 'th-guide', el(doc, 'p', 'now', step?.do ?? ''), el(doc, 'p', 'reason', step?.why ?? ''), pips(doc, steps.length, at));
+  const inHand = step?.act === 'place' && ui.hand.picked === step.charm;
+  const box = el(doc, 'div', 'th-guide', el(doc, 'p', 'now', inHand ? PLACE_LINE : step?.do ?? ''), el(doc, 'p', 'reason', step?.why ?? ''), pips(doc, steps.length, at));
   box.setAttribute('role', 'status');
   return box;
 }

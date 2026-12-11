@@ -19,6 +19,7 @@ The contract, re-exported here; callers import from `gotobeds_app.minigames.ring
   `check_case`, which also plays its guide.
 """
 from .fields import CaseFormatError
+from .finished import finished
 from .guide import allowed, check_guide, current_step
 from .model import Case, Charm, Commit, Guide, Piece, Place, Plan, Side, Step, Subject
 from .parse import case_from_data
@@ -28,6 +29,6 @@ from .solver import MAX_WIN_SHARE, Check, Ring, canonical, check_case, rings, wa
 __all__ = [
     "MAX_WIN_SHARE", "Act", "Case", "CaseFormatError", "Charm", "Check", "Commit", "Guide", "Outcome", "Piece",
     "Place", "Plan", "Reading", "Refused", "Ring", "Side", "Step", "Subject", "SubjectReading", "allowed", "canonical",
-    "case_from_data", "check_case", "check_guide", "commit", "current_step", "lift", "place", "reading", "rings",
+    "case_from_data", "check_case", "check_guide", "commit", "current_step", "finished", "lift", "place", "reading", "rings",
     "start", "walk", "winners", "with_side",
 ]

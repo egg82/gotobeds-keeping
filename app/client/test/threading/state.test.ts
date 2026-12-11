@@ -52,6 +52,15 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   assert.equal((doc.listeners['keydown'] ?? []).length, 0, 'leaving the page takes its key listener off');
 }
 
+// With the step's charm in hand the place is what glows, and the line says so; a tap on the place puts the next charm's line back.
+{
+  const { layer } = open(thread);
+  tap(layer, '[data-key="charm-tooth"]');
+  assert.equal(layer.querySelector<FakeElement>('.now')?.text, 'Put it on the glowing place.');
+  tap(layer, '[data-key="place-0"]');
+  assert.equal(layer.querySelector<FakeElement>('.now')?.text, 'Thread the bridle bit beside the tooth.', 'the next charm is told as a charm again');
+}
+
 // The guided First, step by step; the tie is held for the walk-through, then handed to the room on the way back.
 {
   const { doc, layer, stack, done, server } = open(thread, { status: 200, body: { state: 'after' } });

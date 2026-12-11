@@ -14,30 +14,62 @@ from gotobeds_app.services import shipped
 
 LIB = shipped()
 VOCABULARY = Path(__file__).resolve().parents[2] / "client" / "src" / "actions" / "vocabulary.ts"
+BUNDLE = Path(__file__).resolve().parents[2] / "client" / "src" / "forgetting" / "draw" / "bundle.ts"
+
+
+def _find(pattern: str, text: str) -> tuple[str, ...]:
+    found = re.search(pattern, text)
+    assert found, f"the client no longer matches {pattern}"
+    return found.groups()
 
 
 def _labels() -> dict[str, str]:
-    """Each working control's label in the client's vocabulary, read as data: `id: { label: fixed('Label'), ...`."""
+    """Each control a walk step points at that has a label, read from the client as data: the commit buttons from the
+    vocabulary (`id: { label: fixed('Label'), ...`), the herb tools and the cut tie's aria label from the bundle's draw."""
     found = dict(re.findall(r"^\s+(\w+): \{ label: fixed\('([^']+)'\)", VOCABULARY.read_text(), re.M))
-    assert {"seal", "tie_off", "light_bundle", "bind_bundle"} <= set(found), "the probe read no labels"
+    bundle = BUNDLE.read_text()
+    loose, light = _find(r"const light = ui\.table\.everyday \? '([^']+)' : '([^']+)'", bundle)
+    found.update({"loose": loose, "light": light})
+    found["wet"] = _find(r"kind: 'wet', herb: h\.id \}, [^,]+, '([^']+)'", bundle)[0]
+    found["cut"] = _find(r"`(Cut) the tie between", bundle)[0]
+    assert {"seal", "tie_off", "light_bundle", "bind_bundle", "loose", "light", "wet", "cut"} <= set(found), "the probe read no labels"
     return found
 
 
-def _cases() -> list[tuple[str, Any, Any, str]]:
-    """(id, case, walk, the commit control's action id) for every shipped case with a walk to derive."""
-    out: list[tuple[str, Any, Any, str]] = []
-    out += [(i, c.case, bottle.walk(c.case), "seal") for i, c in LIB.callings.items()]
-    out += [(i, c, ring.walk(c), "tie_off") for i, c in LIB.threadings.items()]
-    out += [(i, c, forget.walk(c), "bind_bundle" if c.smoke else "light_bundle") for i, c in LIB.forgettings.items()]
+def _label_of(case: Any, step: Any) -> str | None:
+    """The action id of the control `step` points at when it has a label, else None (an item or a charm is told by its name)."""
+    act = step.act
+    if isinstance(act, (bottle.Seal, ring.Commit)):
+        return "seal" if isinstance(act, bottle.Seal) else "tie_off"
+    if isinstance(act, forget.Commit):
+        return "bind_bundle" if case.smoke else "light_bundle"
+    if isinstance(act, forget.Light):
+        return "loose" if case.smoke else "light"
+    return "wet" if isinstance(act, forget.Wet) else "cut" if isinstance(act, forget.Cut) else None
+
+
+def _cases() -> list[tuple[str, Any, Any]]:
+    """(id, case, walk) for every shipped case with a walk to derive."""
+    out: list[tuple[str, Any, Any]] = []
+    out += [(i, c.case, bottle.walk(c.case, c.everyday)) for i, c in LIB.callings.items()]
+    out += [(i, c, ring.walk(c)) for i, c in LIB.threadings.items()]
+    out += [(i, c, forget.walk(c)) for i, c in LIB.forgettings.items()]
     return out
 
 
-@pytest.mark.parametrize("case_id, case, walk, button", _cases(), ids=lambda x: x if isinstance(x, str) and "_" in x else "")
-def test_a_walk_exists_and_ends_on_its_buttons_label(case_id: str, case: Any, walk: Any, button: str) -> None:
+@pytest.mark.parametrize("case_id, case, walk", _cases(), ids=lambda x: x if isinstance(x, str) and "_" in x else "")
+def test_a_walk_exists_and_every_labelled_step_says_its_controls_label(case_id: str, case: Any, walk: Any) -> None:
     assert walk is not None, case_id
-    last = walk.steps[-1]
-    assert last.do.startswith(_labels()[button]), (case_id, last.do)
-    assert walk.done == ""
+    labelled = [(step, _label_of(case, step)) for step in walk.steps]
+    assert all(label is None or _labels()[label].lower() in step.do.lower() for step, label in labelled), \
+        (case_id, [step.do for step in walk.steps])
+    assert labelled[-1][1] is not None and walk.done == ""
+
+
+def test_the_label_check_can_fail() -> None:
+    walk = bottle.walk(LIB.callings["hob_dairy"].case, True)
+    assert walk is not None and _label_of(LIB.callings["hob_dairy"].case, walk.steps[-1]) == "seal"
+    assert _labels()["seal"].lower() not in "Tie off the thread.".lower()
 
 
 def _sound(check: Any, case: Any, walk: Any) -> bool:
@@ -45,7 +77,7 @@ def _sound(check: Any, case: Any, walk: Any) -> bool:
 
 
 def test_every_derived_walk_is_sound_for_its_case() -> None:
-    assert all(_sound(bottle.check_guide, c.case, bottle.walk(c.case)) for c in LIB.callings.values())
+    assert all(_sound(bottle.check_guide, c.case, bottle.walk(c.case, c.everyday)) for c in LIB.callings.values())
     assert all(_sound(ring.check_guide, t, ring.walk(t)) for t in LIB.threadings.values())
     assert all(_sound(forget.check_guide, f, forget.walk(f)) for f in LIB.forgettings.values())
     assert not _sound(bottle.check_guide, LIB.callings["hob_dairy"].case, bottle.walk(LIB.callings["wat_browband"].case)), \
@@ -57,7 +89,7 @@ def test_the_bottle_walk_follows_the_winner_that_lists_first_on_the_board() -> N
     walk = bottle.walk(case)
     assert walk is not None and bottle.walk(case) == walk
     assert [s.act for s in walk.steps] == [bottle.Add("own_water"), bottle.Add("pins"), bottle.Add("honey"), bottle.Seal()]
-    assert [s.why for s in walk.steps[:3]] == [case.item(i).rule for i in ("own_water", "pins", "honey")]
+    assert all(s.why.startswith("When it's done: ") for s in walk.steps[:3])
     assert len(bottle.winners(case)) == 2  # the other winner has the honey under the pins
 
 

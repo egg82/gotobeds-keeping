@@ -20,7 +20,8 @@ from itertools import permutations
 
 from ..ring.solver import MAX_WIN_SHARE
 from .guide import check_guide
-from ..walk import LAST_WHY, PUT_IN, SEAL
+from ..walk import DONE, LAST_WHY, PUT_IN, SEAL
+from .finished import finished
 from .model import Add, Case, Guide, Piece, Plan, Seal, Step
 from .rules import reading
 
@@ -86,14 +87,15 @@ def _lights(case: Case, item: str) -> tuple[Piece, ...]:
     return (Piece("item", item), *(Piece("subject", s) for s in case.item(item).calls))
 
 
-def walk(case: Case) -> Guide | None:
+def walk(case: Case, everyday: bool = False) -> Guide | None:
     """The guided First `case` plays when it authors none: its winning bottle that lists first on the board (every winner
-    is `layers` tall, so the fewest-layers rule never decides), a step per layer and then the seal, each layer's `why` the
-    item's own rule line. None when no bottle wins. It has no closing line."""
+    is `layers` tall, so the fewest-layers rule never decides), a step per layer and then the seal, each layer's `why` what that
+    layer makes once the bottle is done (`finished`; `everyday` reads it as what the crock catches). None when no bottle wins. It has no closing line."""
     order = {i.id: n for n, i in enumerate(case.items)}
     won = winners(case)
     if not won:
         return None
     best = min(won, key=lambda w: (len(w), tuple(order[x] for x in w)))
-    steps = tuple(Step(Add(x), _lights(case, x), PUT_IN, case.item(x).rule) for x in best)
+    made = finished(case, best, everyday)
+    steps = tuple(Step(Add(x), _lights(case, x), PUT_IN, DONE + made[x]) for x in best)
     return Guide((*steps, Step(Seal(), tuple(Piece("subject", s) for s in case.goal.comes), SEAL, LAST_WHY)), "")

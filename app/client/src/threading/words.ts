@@ -56,6 +56,9 @@ export function missLine(table: ThreadingView, ring: Ring, reading: Reading, gui
   return null;
 }
 
+/** The guide's line once the step's charm is in hand and its place is the control that glows. */
+export const PLACE_LINE = 'Put it on the glowing place.';
+
 /** The goal line over the ring. */
 export function goalOf(table: ThreadingView): string {
   return `Hold ${subjectName(table, table.goal)}.`;
