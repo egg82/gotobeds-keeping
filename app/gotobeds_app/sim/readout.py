@@ -8,6 +8,7 @@ from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  daylight_pick, slot_beats)
 
+from .guarantee.misses import Misses
 from .story.measured import MEASURED
 from .story.said.news import News
 from .story.nights import Nights
@@ -105,6 +106,8 @@ class Readout:
     """Bundles burnt at night."""
     lapsed: int = 0
     """Commissions that ran out unserved."""
+    misses: Misses = field(default_factory=Misses)
+    """Of the lapses owing a remedy, whose miss each was (`misses.py`)."""
     missed_in_seal: int = 0
     """Of those, the ones due on a night the Assessor sealed: the player's doing, never a failure."""
     assessor_level: int = 0
