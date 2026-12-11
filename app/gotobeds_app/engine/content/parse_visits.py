@@ -116,14 +116,15 @@ _FIELDS = {
 }
 
 
-def news_candidates(data: Any, where: str) -> tuple[News, ...]:
-    """A visit's news candidates or an ending's end card, in order; the last has no `when`, so one always holds."""
+def news_candidates(data: Any, where: str, last_holds: bool = True) -> tuple[News, ...]:
+    """A visit's news candidates or an ending's end card, in order. With `last_holds` (an end card) the last has no `when`,
+    so one always holds; a visit's may all wait, since each is said once a save and a visit may say none."""
     out: list[News] = []
     for i, value in enumerate(listed(data, where, 1)):
         w = f"{where}[{i}]"
         n = obj(value, w, ("line",), ("when",))
         out.append(News(text(n["line"], at(w, "line")), _when(n, w)))
-    if out[-1].when is not None:
+    if last_holds and out[-1].when is not None:
         raise Fault(at(f"{where}[{len(out) - 1}]", "when"), "bad_value")
     return tuple(out)
 
@@ -201,7 +202,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         settles=flag(o["settles"], at(where, "settles")) if "settles" in o else False,
         aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
         heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
-        news=news_candidates(o["news"], at(where, "news")) if "news" in o else (),
+        news=news_candidates(o["news"], at(where, "news"), last_holds=False) if "news" in o else (),
         again=texts(o["again"], at(where, "again"), 1) if "again" in o else (),
         again_signs=texts(o["again_signs"], at(where, "again_signs"), 1) if "again_signs" in o else (),
     )

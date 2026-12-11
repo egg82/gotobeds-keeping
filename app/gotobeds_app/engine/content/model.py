@@ -245,8 +245,9 @@ class Visit:
     heavy: bool = False
     """As `Scene.heavy`."""
     news: tuple[News, ...] = ()
-    """The village news said after `request`, as an ordered list of candidates: the first whose `when` holds is said, so
-    the last has none and the visit always has news. Empty for a visit with none (`counter/news.py`, `request_lines`)."""
+    """The village news said after `request`, as an ordered list of candidates: the first whose `when` holds and that the
+    save has not said is said, and none when every one is said or waits. Empty for a visit with none (`counter/news.py`,
+    `request_lines`)."""
     again: tuple[str, ...] = ()
     """An ordinary customer's return lines, in order: one is said in place of the first two request lines when the
     villager's case family has come before, the first not yet said in the save (`counter/news.py`, `request_lines`); each

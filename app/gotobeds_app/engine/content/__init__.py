@@ -66,7 +66,7 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
             (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: and "heavy"?: as a scene's, ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "news"?: [{"line": line id, "when"?: when}, ...] (at least 1; said after the request: the first whose
-                      "when" holds, so the last carries none; `counter/news.py`),
+                      "when" holds and that the save has not said, each once a save; `counter/news.py`),
                       "again"?: [line id, ...] (at least 1; an ordinary customer's return lines: one is said in place of
                       the first two request lines when the villager's case family has come before, the first not yet
                       said in the save; `counter/news.py`),
