@@ -1,7 +1,7 @@
-"""Holding a customer's visit past a day (`sim/branches/late.py`): the steered run is played on a seed whose draw brings the
+"""Holding a customer's visit past a day (`sim/branches/holds/late.py`): the steered run is played on a seed whose draw brings the
 visit after the day, and the visit is served then."""
 from gotobeds_app.sim.branches.check import SEED
-from gotobeds_app.sim.branches.late import AFTER, came_on, seed_after
+from gotobeds_app.sim.branches.holds.late import AFTER, came_on, seed_after
 from gotobeds_app.sim.branches.steer import steered
 from gotobeds_app.sim.run import play, steps
 from tests.sim_contract.lib import library

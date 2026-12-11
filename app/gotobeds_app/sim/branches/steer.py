@@ -1,5 +1,5 @@
 """A steered player: the `diligent` player, except that each aimed beat is played into the state it aims at (an outcome
-id, `"none"`, `"left"`, `"declined"`, `"traded"`, `"seen"`, `"open"` or `"owed"`; `engine.standing`), and it never
+id, `"none"`, `"left"`, `"declined"`, `"traded"`, `"seen"`, `"open"`, `"owed"` or `"lapsed"`; `engine.standing`), and it never
 waits."""
 
 import random
@@ -8,20 +8,21 @@ from collections.abc import Iterator
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     DECLINED, TRADE_HOURS, Burn, CallBack, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, SetAside,
-    Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable,
+    Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, guided_open, known_recipes, makeable,
     memories_at_stake, night_work, offers, standing, stopped, takes_last_years,
 )
 from gotobeds_app.minigames import forget, ring
 
 from ..players import Player, source_for, working_player
 from ..players.picks import take
-from .late import AFTER
+from .holds.guided import LAPSED, leaves_alone
+from .holds.late import AFTER
 from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]
 """(beat id, the state to play it into)."""
 
-LEAVE_ALONE = frozenset({"none", "open", "owed"})
+LEAVE_ALONE = frozenset({"none", "open", "owed", LAPSED})
 """Aims reached by not finishing the beat: once it stands so, nothing touches it again."""
 
 
@@ -92,7 +93,15 @@ def _thread_toward(state: State, library: Library, world: World, visit: Visit, a
 
 
 def _toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
-    """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player."""
+    """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player. A guided
+    First's visit at the counter holds the day (`engine/counter/guided/__init__.py`), so only a serve moves anything then."""
+    command = _aimed_at(state, library, world, visit, aim)
+    if guided_open(state, world) is None or isinstance(command, Serve):
+        return command
+    return leaves_alone(state, library, world, visit) if isinstance(command, Next) else None
+
+
+def _aimed_at(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
     if aim.startswith(AFTER):
         return None
     if aim.startswith(PREFIX):
@@ -116,7 +125,7 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
         return None
     if aim in ("none", "open", "left"):
         return Next() if at_counter else None
-    return next(_serves(library, visit, None if aim == "owed" else aim), None)
+    return next(_serves(library, visit, None if aim in ("owed", LAPSED) else aim), None)
 
 
 def _first_aimed(state: State, library: Library, world: World, aims: tuple[Aim, ...]) -> Command | None:

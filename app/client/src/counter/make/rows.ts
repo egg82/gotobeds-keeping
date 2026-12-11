@@ -70,10 +70,11 @@ export interface Held {
   name: string;
   icon: string | null;
   count: string;
+  noMore: boolean;
 }
 
 export function heldOf(item: StockView): Held {
-  return { id: item.id, name: item.name, icon: item.icon, count: `×${item.count}` };
+  return { id: item.id, name: item.name, icon: item.icon, count: `×${item.count}`, noMore: item.no_more };
 }
 
 /** One tray on the counter top: everything the shop holds of one kind (the stock's `kind` field). */

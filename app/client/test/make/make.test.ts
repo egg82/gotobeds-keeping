@@ -42,9 +42,9 @@ assert.deepEqual([rowOf(twice).uses[0]?.text, rowOf(twice).cost], ['Eel ×2', [{
 
 // The stock readout says what the API holds, every item, with its count and icon.
 assert.deepEqual(afternoon.stock.map(heldOf), [
-  { id: 'bottled_stock', name: 'Bottled remedies for Coldhythe', icon: 'water', count: '×1' },
-  { id: 'reed_salve', name: 'Salve for reed cuts', icon: 'honey', count: '×1' },
-  { id: 'valerian', name: 'Valerian', icon: 'valerian', count: '×1' },
+  { id: 'bottled_stock', name: 'Bottled remedies for Coldhythe', icon: 'water', count: '×1', noMore: false },
+  { id: 'reed_salve', name: 'Salve for reed cuts', icon: 'honey', count: '×1', noMore: true },
+  { id: 'valerian', name: 'Valerian', icon: 'valerian', count: '×1', noMore: false },
 ]);
 assert.equal(rowOf({ ...afternoon.recipes[0]!, author: 'you' }).author, 'you', 'a recipe in the shopkeeper\'s own hand says so');
 assert.equal(heldOf({ ...afternoon.stock[0]!, icon: null }).icon, null, 'an item with no icon gets none');

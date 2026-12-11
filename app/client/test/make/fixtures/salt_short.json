@@ -154,21 +154,24 @@
    "kind": "ingredient",
    "name": "Eel",
    "icon": "fish",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "salt",
    "kind": "ingredient",
    "name": "Salt",
    "icon": "salt",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "valerian",
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 1
+   "count": 1,
+   "no_more": false
   }
  ],
  "recipes": [

@@ -24,6 +24,7 @@ from gotobeds_app.sim.scenes.workings import working_aims
 from gotobeds_app.sim.story.pace import counted, pace_failures, step_failures, step_scenes, years_failures, years_scenes
 from gotobeds_app.sim.violation import EBBA_PACE
 from tests.content.customers.story_world import story_library
+from tests.guided import unheld
 
 WORLD = shipped().world()
 POLICIES = {p.name: p for p in load_policies()}
@@ -123,7 +124,7 @@ def test_measure_plays_each_variant_to_the_morning_after_the_ending_day(monkeypa
     days: list[int] = []
 
     def idle(state: State, library: Library, world: World, rng: random.Random) -> Command:
-        return EndSlot()
+        return unheld(state, world, EndSlot())
 
     def fake(lib: object, seed: int, name: str, day: int, **_: object) -> Run:
         days.append(day)

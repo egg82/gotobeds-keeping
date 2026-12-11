@@ -84,7 +84,8 @@
    "kind": "ingredient",
    "name": "Eel",
    "icon": "fish",
-   "count": 1
+   "count": 1,
+   "no_more": false
   }
  ],
  "recipes": [],

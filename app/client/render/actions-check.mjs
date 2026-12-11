@@ -3,7 +3,7 @@
 // control; each action sits in its own region with its vocabulary label; within one decision no two different actions
 // share an outcome; no action is visible twice on one screen; at most one control advances the talk, and at most one
 // live control ends the slot; a control greyed until it is introduced keeps its name with "not yet introduced" added
-// and stays a button, and Menu is never greyed. `collect` runs in the page; `violations` runs in node.
+// and stays a button (a control a screen says is held, `held`, keeps its name with that line instead), and Menu is never greyed. `collect` runs in the page; `violations` runs in node.
 
 /** What the page drew on its top layer (a sheet or working over the room, else the room): every visible button, with
  * its action or surface-control mark, region, decision and text. */
@@ -35,7 +35,7 @@ function whichOf(c, def) {
 }
 
 /** The reasons `drawn` breaks the rule, empty when it keeps it. `actions` is the vocabulary's table. */
-export function violations(drawn, actions, labelOf) {
+export function violations(drawn, actions, labelOf, held = {}) {
   const out = [];
   if (drawn.length === 0) out.push('no controls drawn: the screen never came up');
   for (const c of drawn) {
@@ -54,7 +54,8 @@ export function violations(drawn, actions, labelOf) {
   const ids = drawn.filter((c) => c.action !== null && actions[c.action] !== undefined);
   for (const c of ids.filter((x) => x.greyed)) {
     if (c.action === 'menu') out.push('menu: greyed, and Menu is never greyed');
-    if (c.name !== `${labelOf(c.action, c.fill)}, not yet introduced`) out.push(`${c.action}: greyed, its name says "${c.name}"`);
+    const why = held[c.action] ?? 'not yet introduced';
+    if (c.name !== `${labelOf(c.action, c.fill)}, ${why}`) out.push(`${c.action}: greyed, its name says "${c.name}"`);
   }
   for (const c of ids.filter((x) => x.stoodDown && x.live)) out.push(`${c.action}: stood down but live`);
   const passing = ids.filter((c) => c.live && actions[c.action].passes === true);

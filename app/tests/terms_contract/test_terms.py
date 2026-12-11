@@ -11,6 +11,7 @@ from gotobeds_app.engine import (
     Choose, EndSlot, Next, Refused, Serve, State, Terms, Thread, World, apply, counter, from_wire, last_kind, new_game,
     tags_known, terms_offered, to_wire,
 )
+from tests.guided import unheld
 
 LIB = shipped()
 WAT = "wat_kit_renewal"
@@ -28,7 +29,7 @@ def at_wat() -> State:
     """Every earlier beat let go, until Wat is at the counter asking for the renewal."""
     state = new_game(1, world())
     while counter(state, world()) != WAT:
-        state = apply(state, EndSlot(), world())
+        state = apply(state, unheld(state, world(), EndSlot()), world())
     return state
 
 
@@ -115,7 +116,7 @@ def test_a_term_not_offered_is_refused_and_a_promise_is_not_served_twice() -> No
 def test_an_ask_pick_already_taken_is_refused() -> None:
     state = new_game(1, world())
     while counter(state, world()) != "bryony_keep_gran":
-        state = apply(state, EndSlot(), world())
+        state = apply(state, unheld(state, world(), EndSlot()), world())
     chosen = apply(state, Choose("bryony_keep_gran", "bryony_asked"), world())
     assert counter(chosen, world()) == "bryony_keep_gran"
     with pytest.raises(Refused) as e:

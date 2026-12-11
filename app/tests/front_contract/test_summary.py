@@ -1,7 +1,7 @@
 """The list's summary is the save's in-game date and nothing from the wall clock."""
 from fastapi.testclient import TestClient
 
-from tests.front_contract.browsers import Maker, code_of, end_slot, join, new_save, saves, with_saves
+from tests.front_contract.browsers import Maker, advance, code_of, join, new_save, saves, with_saves
 
 DATE_FIELDS = ("day", "weekday", "day_of_month", "month", "feast", "village_names")
 
@@ -26,14 +26,14 @@ def test_the_summary_agrees_with_the_state_after_every_command(make_client: Make
         state = state_of(browser, save_id)
         assert summary_of(browser, save_id) == {k: state[k] for k in DATE_FIELDS}
         assert browser.get(f"/api/saves/{save_id}").json()["summary"] == summary_of(browser, save_id)
-        end_slot(browser, save_id, after)
+        advance(browser, save_id, after)
     assert state_of(browser, save_id)["day"] != 1  # the loop did move the calendar
 
 
 def test_the_summary_carries_only_in_game_date_fields(make_client: Maker):
     browser = make_client(1)
     save_id = new_save(browser)["save_id"]
-    end_slot(browser, save_id, 0)
+    advance(browser, save_id, 0)
     summary = summary_of(browser, save_id)
     assert set(summary) == set(DATE_FIELDS)
     for key in summary:
@@ -52,7 +52,7 @@ def test_each_save_is_summarised_by_its_own_log(make_client: Maker):
     browser = with_saves(make_client, 2)
     first, second = (s["save_id"] for s in saves(browser))
     for after in range(4):
-        end_slot(browser, first, after)
+        advance(browser, first, after)
     assert state_of(browser, first)["day"] != state_of(browser, second)["day"]
     assert summary_of(browser, first)["day"] == state_of(browser, first)["day"]
     assert summary_of(browser, second)["day"] == state_of(browser, second)["day"] == 1
@@ -63,7 +63,7 @@ def test_a_moved_save_keeps_its_summary(make_client: Maker):
     here = make_client(1)
     save_id = new_save(here)["save_id"]
     for after in range(4):
-        end_slot(here, save_id, after)
+        advance(here, save_id, after)
     before = summary_of(here, save_id)
     assert join(here, code_of(there)).status_code == 200
     assert summary_of(there, save_id) == before == {k: state_of(there, save_id)[k] for k in DATE_FIELDS}

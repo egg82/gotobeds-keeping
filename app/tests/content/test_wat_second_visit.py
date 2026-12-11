@@ -8,6 +8,7 @@ from gotobeds_app import engine
 from gotobeds_app.services import shipped
 from gotobeds_app.minigames.diagnosis import check_case, winners
 from gotobeds_app.minigames.ring import unthread
+from tests.guided import unheld
 
 LIB = shipped()
 WORLD = LIB.world()
@@ -24,7 +25,7 @@ def until(state: engine.State, done: Callable[[engine.State], bool]) -> engine.S
     for _ in range(200):
         if done(state):
             return state
-        state = engine.apply(state, engine.Next() if engine.counter(state, WORLD) else engine.EndSlot(), WORLD)
+        state = engine.apply(state, unheld(state, WORLD, engine.Next() if engine.counter(state, WORLD) else engine.EndSlot()), WORLD)
     raise AssertionError("never reached")
 
 

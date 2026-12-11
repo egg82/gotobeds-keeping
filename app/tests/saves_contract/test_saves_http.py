@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app.api.app import create_app
 from tests.pg import StepClock
-from tests.saves_contract.world import cmd, pg_world
+from tests.saves_contract.world import FIRST_CMD, cmd, pg_world
 
 W = {"Origin": "https://testserver"}
 INFO_KEYS = {"save_id", "number", "created_at", "updated_at", "commands", "summary"}
@@ -60,7 +60,7 @@ def test_a_save_last_written_by_a_newer_build_is_a_503_for_an_older_one(db_url: 
     try:
         made = world.accounts.create()
         save = world.saves.create(made.account_id)
-        world.make_saves(5).append(made.account_id, save.save_id, 0, [cmd("end_slot")])
+        world.make_saves(5).append(made.account_id, save.save_id, 0, [FIRST_CMD])
     finally:
         for close in closers:
             close()
@@ -89,7 +89,7 @@ def test_a_save_a_newer_build_wrote_is_listed_without_a_summary_by_an_older_one(
         made = world.accounts.create()
         world.saves.create(made.account_id)
         newer = world.saves.create(made.account_id)
-        world.make_saves(5).append(made.account_id, newer.save_id, 0, [cmd("end_slot")])
+        world.make_saves(5).append(made.account_id, newer.save_id, 0, [FIRST_CMD])
     finally:
         for close in closers:
             close()

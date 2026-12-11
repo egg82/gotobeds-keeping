@@ -6,6 +6,7 @@ from gotobeds_app.content.forgettings.cases import HearthForgetting
 from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import Decline, EndSlot, Name, Next, Reached, Slot, State, World, apply, counter, new_game
 from gotobeds_app.services import shipped
+from tests.guided import past_guided
 
 
 @cache
@@ -19,7 +20,7 @@ def walk(decline: frozenset[str] = frozenset(), until: int | None = None) -> Sta
     first beat of day `until`, the ending day when None."""
     w = shipped_world()
     assert w.content.endings is not None
-    state = apply(new_game(1, w), Name("Ann", "she"), w)
+    state = past_guided(apply(new_game(1, w), Name("Ann", "she"), w), w)
     while state.day < (until or w.content.endings.day):
         beat = counter(state, w)
         state = apply(state, EndSlot() if beat is None else Decline(beat) if beat in decline else Next(), w)

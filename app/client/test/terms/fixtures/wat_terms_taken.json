@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 37,
-  "commands": 26,
+  "save_id": 38,
+  "commands": 19,
   "day": 9,
   "month": 2,
   "day_of_month": 10,
@@ -213,50 +213,6 @@
   },
   "ledger": [
    {
-    "visit": "bryony_gran_tired",
-    "villager": {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
-    },
-    "due": {
-     "day": 13,
-     "month": 2,
-     "day_of_month": 14,
-     "weekday": "saturday",
-     "years_ahead": 0,
-     "feast": null,
-     "village_names": [
-      "Chalk"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "chalk",
-       "name": "The chalk",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "winter",
-     "weather": "fog"
-    },
-    "owes": null,
-    "works": null,
-    "releases": null,
-    "calls": null,
-    "forgets": null,
-    "set_aside": false,
-    "needs": [],
-    "asidable": false,
-    "calls_back": null,
-    "terms": [],
-    "taken": null,
-    "declinable": true,
-    "let_go": null,
-    "no_counter_time": false
-   },
-   {
     "visit": "wat_kit_renewal",
     "villager": {
      "id": "wat",
@@ -313,6 +269,7 @@
         }
        ],
        "label": null,
+       "no_more": false,
        "owed": []
       }
      ],
@@ -334,21 +291,24 @@
     "kind": "remedy",
     "name": "Salve for reed cuts",
     "icon": "honey",
-    "count": 1
+    "count": 1,
+    "no_more": true
    },
    {
     "id": "salt",
     "kind": "ingredient",
     "name": "Salt",
     "icon": "salt",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "valerian",
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 1
+    "count": 1,
+    "no_more": false
    }
   ],
   "recipes": [
@@ -1098,7 +1058,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 26,
+  "after": 19,
   "said": [
    {
     "line": {
@@ -1126,11 +1086,6 @@
       "id": "wat",
       "name": "Wat Fenner",
       "portrait": "wat"
-     },
-     {
-      "id": "bryony",
-      "name": "Bryony Teale",
-      "portrait": "bryony"
      },
      {
       "id": "wat",
