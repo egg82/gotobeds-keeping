@@ -72,5 +72,5 @@ export function priceOf(burnt: number, blanks: string[]): Part[] {
   const cost = figure(`−${plural(burnt, 'memory', 'memories')}`, `Costs ${plural(burnt, 'memory', 'memories')}`);
   if (burnt > blanks.length) return [cost, figure(String(blanks.length), `You have only ${blanks.length} to give`, 'Have')];
   const names = listed(blanks.slice(0, burnt));
-  return [cost, burnt === 1 ? `The label on ${names} goes blank` : `The labels on ${names} go blank`];
+  return [cost, burnt === 1 ? `The label on ${names} goes blank until you make it again` : `The labels on ${names} go blank until you make them again`];
 }

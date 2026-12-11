@@ -335,7 +335,29 @@
    "hours": 6,
    "years": 8,
    "workable": true,
-   "sticks_mark": true
+   "sticks_mark": true,
+   "mark_on": {
+    "day": 153,
+    "month": 7,
+    "day_of_month": 4,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": null
+   }
   }
  ],
  "forget_work": [],

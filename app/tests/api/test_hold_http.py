@@ -24,11 +24,14 @@ def test_a_keeping_says_it_sticks_the_next_chalk_and_then_does(make_client: Make
     save.send("serve", {"visit": VISIT, "condition": "keeping_slack", "remedy": "renew"})
     seed(save, lambda s: None if s.slot is engine.Slot.NIGHT else engine.EndSlot())
     [work] = save.state()["night_work"]
-    assert work["sticks_mark"] is True
+    assert work["sticks_mark"] is True and work["mark_on"]["weekday"] == "saturday"
     before = save.state()["chalk"]["readings"][-1]["inches"]
     save.send("thread", {"visit": VISIT, "charms": ["tooth", "bit", "feather", "grass"]})
+    [ring] = [r for r in save.state()["wall"] if r["ring"] == work["ring"]]
+    assert ring["due"]["day"] == work["holds_till"]["day"], "the term shown before tying is the date the ring hangs for"
     while save.state()["weekday"] != "saturday":
         state = save.state()
         save.send("next" if state["counter"] is not None else "end_slot")
+    assert save.state()["day"] == work["mark_on"]["day"], "the date named is the Saturday the mark is read"
     chalk = save.state()["chalk"]
     assert chalk["readings"][-1] == {"inches": before, "stuck": True} and chalk["weeks_stuck"] == 1

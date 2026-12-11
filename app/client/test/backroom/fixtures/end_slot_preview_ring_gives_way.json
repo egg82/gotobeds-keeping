@@ -82,7 +82,29 @@
     "workable": true,
     "refused": null,
     "line": "You'll tie the same knots again, in the same places.",
-    "sticks_mark": true
+    "sticks_mark": true,
+    "mark_on": {
+     "day": 244,
+     "month": 10,
+     "day_of_month": 3,
+     "weekday": "saturday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "last_quarter",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "harvest",
+     "weather": "rain"
+    }
    }
   }
  ],
