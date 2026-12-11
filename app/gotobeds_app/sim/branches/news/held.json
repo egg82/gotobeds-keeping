@@ -2,9 +2,9 @@
   {"line": "amos_news_thaw_6", "issue": 892, "reason": "holds on Amos's stuck-mark count reaching three, which only the player's own play sets; no steered or paced run holds it"},
   {"line": "amos_still_three", "issue": 892, "reason": "holds on Amos's stuck-mark count reaching three, which only the player's own play sets; no steered or paced run holds it"},
   {"line": "amos_still_four", "issue": 892, "reason": "holds on Amos's stuck-mark count reaching four, which only the player's own play sets; no steered or paced run holds it"},
-  {"line": "amos_news_harvest_14", "issue": 892, "reason": "said only by the tries_every_answer policy (--reach, #901), which the CI sweep does not play"},
-  {"line": "josiah_news_thaw_13", "issue": 892, "reason": "said only by the tries_every_answer policy (--reach, #901), which the CI sweep does not play"},
-  {"line": "hob_news_june_clover", "issue": 892, "reason": "said only in seeded runs (--seeds N), none in the steered or paced runs the sweep plays"},
-  {"line": "ivy_first_case_harvest_wrong", "issue": 892, "reason": "said only in seeded runs (--seeds N), none in the steered or paced runs the sweep plays"},
-  {"line": "wilf_news_no_first_eel", "issue": 892, "reason": "said only in seeded runs (--seeds N), none in the steered or paced runs the sweep plays"}
+  {"line": "amos_news_harvest_14", "issue": 910, "reason": "reached only by tries_every_answer (#901), measured said in 100 of 100 of its runs on --reach --seeds 100, none in the 1,600 runs of other policies"},
+  {"line": "josiah_news_thaw_13", "issue": 910, "reason": "reached only by tries_every_answer (#901), measured said in 13 of 100 of its runs on --reach --seeds 100, every run that offered it, none in the 1,600 runs of other policies"},
+  {"line": "hob_news_june_clover", "issue": 910, "reason": "said in 4 of 572 runs on --seeds 10 (diligent 2, shop 2) and none in the 523 of --seeds 0"},
+  {"line": "ivy_first_case_harvest_wrong", "issue": 910, "reason": "said in 2 of 572 runs on --seeds 10 (obliging 1, tries_every_answer 1) and 1 of 523 on --seeds 0 (tries_every_answer)"},
+  {"line": "wilf_news_no_first_eel", "issue": 910, "reason": "said in 2 of 572 runs on --seeds 10 (both random) and none in the 523 of --seeds 0"}
 ]}
