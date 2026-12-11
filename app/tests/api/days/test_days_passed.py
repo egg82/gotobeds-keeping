@@ -204,3 +204,14 @@ def test_once_an_ending_is_fixed_rings_due_among_the_days_hold_in_place_of_the_c
     assert said(range(8, 24), WORKED, met=MET, wall=two).endswith(at("chalk", "still_then_moved", range(8, 24), weekday="Saturday") + ".")
     assert said(range(8, 24), fixed, met=MET, wall=(Hung("sedge_ferry", 40),)) == later(
         count("days", 16), [shrove, at("chalk", "still_then_moved", range(8, 24), weekday="Saturday")])  # due after the days: the chalk stays
+
+
+def test_without_its_opener_the_line_is_the_facts_alone_and_none_when_there_are_none() -> None:
+    after = replace(START, day=range(22, 34).stop, met=("josiah",))
+    days = [engine.day_facts(after, WORLD, d) for d in range(22, 34)]
+    bare = days_passed_line(after, WORLD, days, 12, opener=False)
+    assert bare is not None and bare.spans[0].text == sentence(PASSED.listed([
+        at("carter", "many", range(22, 34)), at("chalk", "moved", range(22, 34), weekday="Saturday")]))
+    assert said(range(22, 34), met=("josiah",)).startswith(sentence(count("days", 12))), "the opener stays on the wait's line"
+    quiet = replace(START, day=5)
+    assert days_passed_line(quiet, WORLD, [engine.day_facts(quiet, WORLD, 4)], 2, opener=False) is None

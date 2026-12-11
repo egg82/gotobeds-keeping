@@ -68,18 +68,28 @@ def test_each_commission_falls_due_on_its_day_of_the_strip():
     assert seen >= 3
 
 
-def test_the_end_preview_says_the_line_the_command_says():
-    own = composed = 0
+def test_the_end_preview_says_the_command_s_line_without_its_opener():
+    own = composed = bare = 0
     for state in all_states():
         view = end_slot_view(state, WORLD)
         if not view.skipped:
             assert view.skip_line is None
             continue
         after = engine.apply(state, engine.EndSlot(), WORLD)
-        assert view.skip_line is not None and [view.skip_line] == passing(state, after, engine.EndSlot(), WORLD)[1]
-        own += engine.preview_end_slot(state, WORLD).skip_line is not None
-        composed += engine.preview_end_slot(state, WORLD).skip_line is None
-    assert composed >= 3, (own, composed)
+        said = passing(state, after, engine.EndSlot(), WORLD)[1]
+        assert len(said) == 1, "the command always says a line for days it passes"
+        if engine.preview_end_slot(state, WORLD).skip_line is not None:
+            own += 1
+            assert [view.skip_line] == said
+            continue
+        text = said[0].spans[0].text
+        if view.skip_line is None:
+            bare += 1
+            assert text.count(". ") == 0, "only the opener is left out, and it was the whole line"
+        else:
+            composed += 1
+            assert text.endswith(view.skip_line.spans[0].text) and text != view.skip_line.spans[0].text
+    assert composed >= 3 and bare >= 1, (own, composed, bare)
 
 
 def test_from_the_walks_day_the_strip_shows_no_mark_and_no_deadline(monkeypatch: pytest.MonkeyPatch):

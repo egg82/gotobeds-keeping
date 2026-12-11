@@ -69,7 +69,8 @@ class EndSlotPreviewView(BaseModel):
     or tomorrow. The game passes days only with nothing left open."""
     skip_line: LineView | None
     """The line in the shop's voice for the days skipped, as the command's result says it: the arc's own when they follow an
-    arc's end, else the one composed from what passed (`views/days/passed.py`); None when no day is skipped."""
+    arc's end, else the one composed from what passed (`views/days/passed.py`) without its count of days later, which the
+    button says; None when no day is skipped or the composed line has nothing but the count."""
     passing: list[LineView]
     """The short lines for what rides along on played days and goes unseen as `skipped` passes (Ebba at the back step)."""
     wants: list[LineView]
@@ -137,7 +138,7 @@ def _skip_line(preview: engine.EndSlotPreview, state: engine.State, world: engin
     if preview.skip_line is not None:
         return line_view(world.content, preview.skip_line, state)
     return days_passed_line(engine.apply(state, engine.EndSlot(), world), world, list(preview.skipped),
-                            preview.arrives.day - state.day)
+                            preview.arrives.day - state.day, opener=False)
 
 
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:

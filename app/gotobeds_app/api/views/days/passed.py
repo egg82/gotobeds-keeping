@@ -126,9 +126,9 @@ def _sentence(text: str) -> str:
     return f"{text[:1].upper()}{text[1:]}."
 
 
-def _sentences(passed: DaysPassed, opener: str, joined: list[tuple[str, str]],
+def _sentences(passed: DaysPassed, opener: str | None, joined: list[tuple[str, str]],
                alone: list[tuple[EventLines, str]]) -> list[str]:
-    """The opener on its own, then the facts. With an `alone` event said: every other fragment but those it outranks in
+    """The opener on its own (when there is one), then the facts. With an `alone` event said: every other fragment but those it outranks in
     one sentence, then the event's own. Else the fragments in one sentence."""
     if alone:
         event, said = alone[0]
@@ -137,13 +137,15 @@ def _sentences(passed: DaysPassed, opener: str, joined: list[tuple[str, str]],
     else:
         facts = [text for _, text in joined]
         sentences = [passed.listed(facts)] if facts else []
-    return [opener, *sentences]
+    return sentences if opener is None else [opener, *sentences]
 
 
-def days_passed_line(state: engine.State, world: engine.World, days: list[engine.DayFacts], later: int) -> LineView | None:
+def days_passed_line(state: engine.State, world: engine.World, days: list[engine.DayFacts], later: int,
+                     opener: bool = True) -> LineView | None:
     """The line for `days` passed, as `state` (after the command) reads them, `later` days before the day play lands
     on (the date difference, so one more than the days between for a skip); None when no day passed or the content has
-    no fragments."""
+    no fragments. Without the `opener` ("Three days later.") it is the facts alone, None when the days carry none: the
+    End sheet's button already says where play lands."""
     passed = world.content.days_passed
     if passed is None or not days:
         return None
@@ -165,6 +167,10 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     if rings is not None:
         joined.append(("", _said(world, state, *rings)))
     joined += [("", _said(world, state, line, {})) for line in vignettes]
-    text = " ".join(_sentence(s) for s in _sentences(passed, _said(world, state, *_opener(passed, days, later)), joined, alone))
+    start = _said(world, state, *_opener(passed, days, later)) if opener else None
+    sentences = _sentences(passed, start, joined, alone)
+    if not sentences:
+        return None
+    text = " ".join(_sentence(s) for s in sentences)
     return LineView(id=LINE_ID, speaker=speaker_view(world.content, "shop"), mood="neutral",
                     spans=[SpanView(text=text, points_at=[], cue=None)])
