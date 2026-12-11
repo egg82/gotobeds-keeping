@@ -11,13 +11,9 @@ import pytest
 from gotobeds_app.content import ContentCheckError, load_content
 from gotobeds_app.content.forgettings import afford, check_affordable, recipes_offered
 from gotobeds_app.content.load import Library
-from gotobeds_app.engine import Calendar, Slot, World
+from gotobeds_app.engine import Calendar, Slot
 
-SHIPPED = load_content()
-MADE = frozenset({"barley_water", "oil_of_cloves", "camphor_ointment", "warm_ginger", "goose_fat_rub", "mustard_plaster", "hot_salt_bag"})
-"""The recipes a pool customer's promise is made up with: each one more memory a forgetting can burn, so the checks that
-count recipes read the shop as it stood without them, and only the shipped-content check reads the full shop."""
-LIB = replace(SHIPPED, content=replace(SHIPPED.content, recipes=tuple(r for r in SHIPPED.content.recipes if r.id not in MADE)))
+LIB = load_content()
 WORLD = LIB.world()
 WHERE = {r.forgets: f"visits[{i}].on_outcome.{k}.forgets"
          for i, v in enumerate(LIB.content.visits) for k, r in v.on_outcome.items() if r.forgets}
@@ -41,7 +37,7 @@ def close(monkeypatch: pytest.MonkeyPatch, shut: Callable[[int, Slot], bool]) ->
 
 def test_the_shipped_forgettings_are_affordable_and_none_is_held() -> None:
     assert len(WHERE) >= 5, "the check scans the shipped forgettings"
-    assert check(SHIPPED) == []
+    assert check() == []
 
 
 def test_every_held_line_names_a_shipped_forgetting_and_its_issue() -> None:
@@ -87,10 +83,6 @@ def test_a_held_case_now_in_reach_must_have_its_line_removed() -> None:
 
 def test_the_loader_refuses_an_unaffordable_case(monkeypatch: pytest.MonkeyPatch) -> None:
     close(monkeypatch, lambda d, s: s is Slot.NIGHT and RECIPES_REACHED <= d <= TOM_DUE)
-
-    def without_made(world: World, day: int) -> tuple[str, ...]:
-        return tuple(x for x in recipes_offered(world, day) if x not in MADE)
-    monkeypatch.setattr(afford, "recipes_offered", without_made)
     with pytest.raises(ContentCheckError) as e:
         load_content()
     assert [(p.where, p.reason) for p in e.value.problems] == [(WHERE["tom_bryony"], "unaffordable")]
