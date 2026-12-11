@@ -117,8 +117,7 @@ _FIELDS = {
 
 
 def news_candidates(data: Any, where: str, last_holds: bool = True) -> tuple[News, ...]:
-    """A visit's news candidates or an ending's end card, in order. With `last_holds` (an end card) the last has no `when`,
-    so one always holds; a visit's may all wait, since each is said once a save and a visit may say none."""
+    """A visit's news or an end card, in order; an end card's last (`last_holds`) has no `when`, so one always holds."""
     out: list[News] = []
     for i, value in enumerate(listed(data, where, 1)):
         w = f"{where}[{i}]"
@@ -130,7 +129,7 @@ def news_candidates(data: Any, where: str, last_holds: bool = True) -> tuple[New
 
 
 def speaker_news(data: Any, where: str) -> tuple[News, ...]:
-    """A villager's news candidates, in order: each carries a `when`, since a visit's own list supplies the one with none, and a `tag`."""
+    """A villager's news candidates, in order: each carries a `when` and a `tag`."""
     out: list[News] = []
     for i, value in enumerate(listed(data, where, 1)):
         w = f"{where}[{i}]"
