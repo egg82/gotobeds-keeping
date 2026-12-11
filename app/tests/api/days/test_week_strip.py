@@ -94,3 +94,20 @@ def test_from_the_walks_day_the_strip_shows_no_mark_and_no_deadline(monkeypatch:
     walked = week_view(state, WORLD)
     assert not marked_later(state)
     assert all(d.day.events == [] and d.day.feast is None and d.due == [] for d in walked[2:])
+
+
+def morning_of(day: int) -> engine.State:
+    state = new_game(4, WORLD)
+    for command in play(library(), 4, "diligent", day + 2, checked=False).log:
+        if state.day == day and state.slot.value == "morning":
+            return state
+        state = engine.apply(state, command, WORLD)
+    raise AssertionError(f"no morning on day {day}")
+
+
+def test_a_thaw_week_plays_every_day_while_two_commissions_stay_open_and_a_green_week_passes_its_wednesday_and_thursday():
+    def played(day: int) -> list[int]:
+        return [d.day.day for d in week_view(morning_of(day), WORLD) if d.played]
+
+    assert played(30) == [30, 31, 32, 33, 34, 35, 36]
+    assert played(121) == [121, 124, 125, 126, 127]
