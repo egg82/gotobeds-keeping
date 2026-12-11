@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 37,
-  "commands": 29,
+  "save_id": 38,
+  "commands": 22,
   "day": 9,
   "month": 2,
   "day_of_month": 10,
@@ -17,52 +17,7 @@
   "slot_closed": false,
   "hours_left": 0,
   "counter": null,
-  "ledger": [
-   {
-    "visit": "bryony_gran_tired",
-    "villager": {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
-    },
-    "due": {
-     "day": 13,
-     "month": 2,
-     "day_of_month": 14,
-     "weekday": "saturday",
-     "years_ahead": 0,
-     "feast": null,
-     "village_names": [
-      "Chalk"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "chalk",
-       "name": "The chalk",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "winter",
-     "weather": "fog"
-    },
-    "owes": null,
-    "works": null,
-    "releases": null,
-    "calls": null,
-    "forgets": null,
-    "set_aside": false,
-    "needs": [],
-    "asidable": false,
-    "calls_back": null,
-    "terms": [],
-    "taken": null,
-    "declinable": true,
-    "let_go": null,
-    "no_counter_time": false
-   }
-  ],
+  "ledger": [],
   "wants": [],
   "stock": [
    {
@@ -376,26 +331,34 @@
    "name_max": 24
   },
   "opening": null,
-  "slot_done": false,
+  "slot_done": true,
   "closing": null,
   "offered_wait": null,
   "end_lands": {
    "slot": "morning",
    "day": {
-    "day": 10,
+    "day": 12,
     "month": 2,
-    "day_of_month": 11,
-    "weekday": "wednesday",
+    "day_of_month": 13,
+    "weekday": "friday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Carter"
+    ],
     "moon": "waning_crescent",
-    "events": [],
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "winter",
     "weather": "fog"
    },
-   "past_next": false
+   "past_next": true
   },
   "week": [
    {
@@ -741,7 +704,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 29,
+  "after": 22,
   "said": [
    {
     "line": {

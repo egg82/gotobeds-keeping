@@ -45,14 +45,14 @@ def test_the_other_remedies_need_nothing_made() -> None:
 
 
 def test_wilf_and_josiah_are_paid_from_day_ones_stock_and_bring_the_eel_and_salt() -> None:
-    day_two = play(engine.Next(), engine.EndSlot(), engine.EndSlot(), engine.Trade("wilf_eels"), engine.EndSlot(),
+    day_two = play(SLEEP_TEA, engine.EndSlot(), engine.EndSlot(), engine.Trade("wilf_eels"), engine.EndSlot(),
                    engine.Trade("josiah_cart"))
     assert (day_two.held("cold_eel"), day_two.held("salt")) == (1, 1)
     assert (day_two.held("reed_salve"), day_two.held("bottled_stock")) == (0, 0)
 
 
 def test_salting_the_kept_eel_on_day_two_leaves_it_and_uses_the_salt() -> None:
-    afternoon = play(engine.Next(), engine.EndSlot(), engine.EndSlot(), engine.Trade("wilf_eels"), engine.EndSlot(),
+    afternoon = play(SLEEP_TEA, engine.EndSlot(), engine.EndSlot(), engine.Trade("wilf_eels"), engine.EndSlot(),
                      engine.Trade("josiah_cart"), engine.EndSlot())
     assert [r.id for r in engine.makeable(afternoon, WORLD)] == ["sleep_tea", "salt_eel"]  # the valerian is still here
     salted = engine.apply(afternoon, engine.Make("salt_eel"), WORLD)
@@ -64,5 +64,5 @@ def test_salting_the_kept_eel_on_day_two_leaves_it_and_uses_the_salt() -> None:
 
 
 def test_without_wilfs_trade_there_is_no_eel_to_salt() -> None:
-    afternoon = play(engine.EndSlot(), engine.EndSlot(), engine.EndSlot(), engine.Trade("josiah_cart"), engine.EndSlot())
+    afternoon = play(SLEEP_TEA, engine.EndSlot(), engine.EndSlot(), engine.EndSlot(), engine.Trade("josiah_cart"), engine.EndSlot())
     assert refusal(afternoon, engine.Make("salt_eel")) == "not_in_stock"

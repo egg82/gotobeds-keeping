@@ -15,6 +15,7 @@ from gotobeds_app.content import load_calendar
 from gotobeds_app.saves.interface import MAX_COMMANDS, Command, Info, Snapshot, Stored
 from gotobeds_app.saves.rules import rules_digest
 from gotobeds_app.services import Services
+from tests.guided import FIRST
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
@@ -23,6 +24,10 @@ Maker = Callable[[int], TestClient]
 def start(make_client: Maker) -> tuple[TestClient, int]:
     client = make_client(1)
     return client, client.post("/api/saves", headers=W).json()["save_id"]
+
+
+FIRST_SERVE: dict[str, object] = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
+"""The guided First's neutral answer: the engine holds the day until she is answered."""
 
 
 def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_client: Maker):
@@ -60,14 +65,15 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
 def test_commands_append_and_the_state_is_what_replay_gives(make_client: Maker):
     client, save_id = start(make_client)
     url = f"/api/saves/{save_id}/commands"
-    after = client.post(url, headers=W, json={"after": 0, "kind": "wait", "payload": {"hours": 1}}).json()["state"]
-    assert (after["commands"], after["hours_left"]) == (1, engine.SLOT_HOURS[engine.Slot.MORNING] - 1)
+    assert client.post(url, headers=W, json={"after": 0, "kind": "serve", "payload": FIRST_SERVE}).status_code == 200
+    after = client.post(url, headers=W, json={"after": 1, "kind": "wait", "payload": {"hours": 1}}).json()["state"]
+    assert (after["commands"], after["hours_left"]) == (2, engine.SLOT_HOURS[engine.Slot.MORNING] - 1)
     last = after
-    for n in range(1, 4):
+    for n in range(2, 5):
         last = client.post(url, headers=W, json={"after": n, "kind": "end_slot", "payload": {}}).json()["state"]
-    assert (last["day"], last["weekday"], last["slot"]) == (2, "tuesday", "morning")
+    assert (last["day"], last["weekday"], last["slot"]) == (2, "tuesday", "night")
     assert client.get(f"/api/saves/{save_id}/state").json() == last
-    assert client.get(f"/api/saves/{save_id}").json()["commands"] == 4
+    assert client.get(f"/api/saves/{save_id}").json()["commands"] == 5
 
 
 def test_a_stale_after_and_a_refused_command_write_nothing(make_client: Maker):
@@ -75,11 +81,14 @@ def test_a_stale_after_and_a_refused_command_write_nothing(make_client: Maker):
     url = f"/api/saves/{save_id}/commands"
     stale = client.post(url, headers=W, json={"after": 3, "kind": "wait", "payload": {"hours": 1}})
     assert (stale.status_code, stale.json()) == (409, {"error": "stale"})
-    refused = client.post(url, headers=W, json={"after": 0, "kind": "wait", "payload": {"hours": 99}})
+    held = client.post(url, headers=W, json={"after": 0, "kind": "wait", "payload": {"hours": 1}})
+    assert (held.status_code, held.json()) == (422, {"error": "guided_open"})
+    assert client.post(url, headers=W, json={"after": 0, "kind": "serve", "payload": FIRST_SERVE}).status_code == 200
+    refused = client.post(url, headers=W, json={"after": 1, "kind": "wait", "payload": {"hours": 99}})
     assert (refused.status_code, refused.json()) == (422, {"error": "not_enough_hours"})
-    unknown = client.post(url, headers=W, json={"after": 0, "kind": "fly", "payload": {}})
+    unknown = client.post(url, headers=W, json={"after": 1, "kind": "fly", "payload": {}})
     assert (unknown.status_code, unknown.json()) == (422, {"error": "unknown_command"})
-    assert client.get(f"/api/saves/{save_id}/state").json()["commands"] == 0
+    assert client.get(f"/api/saves/{save_id}/state").json()["commands"] == 1
 
 
 def test_someone_elses_save_and_no_session_are_not_found(make_client: Maker):
@@ -109,12 +118,13 @@ def test_each_command_leaves_the_state_it_reached_as_the_saves_checkpoint_and_ev
         make_client: Maker, db_url: str):
     client, save_id = start(make_client)
     url = f"/api/saves/{save_id}/commands"
-    client.post(url, headers=W, json={"after": 0, "kind": "wait", "payload": {"hours": 1}})
-    client.post(url, headers=W, json={"after": 1, "kind": "end_slot", "payload": {}})
+    client.post(url, headers=W, json={"after": 0, "kind": "serve", "payload": FIRST_SERVE})
+    client.post(url, headers=W, json={"after": 1, "kind": "wait", "payload": {"hours": 1}})
+    client.post(url, headers=W, json={"after": 2, "kind": "end_slot", "payload": {}})
     true = client.get(f"/api/saves/{save_id}/state").json()
     [(position, fmt, rules, release, state)] = _snapshot_sql(
         db_url, "SELECT position, format, rules, release, state FROM save_checkpoints")
-    assert (position, fmt, rules, release) == (2, engine.FORMAT, rules_digest(), 1)
+    assert (position, fmt, rules, release) == (3, engine.FORMAT, rules_digest(), 1)
     assert (state["day"], state["slot"], state["hours_left"]) == (true["day"], true["slot"], true["hours_left"])
     planted = json.dumps(state | {"hours_left": 1})
     _snapshot_sql(db_url, "UPDATE save_checkpoints SET state = %(s)s::jsonb", s=planted)
@@ -157,7 +167,7 @@ def test_a_save_at_its_cap_refuses_a_command_as_a_422_and_its_log_is_left_alone(
                " FROM saves s JOIN save_snapshots p ON p.save_id = s.id")
     assert _snapshot_sql(db_url, counted) == [(MAX_COMMANDS, MAX_COMMANDS, MAX_COMMANDS)]
     refused = client.post(f"/api/saves/{save_id}/commands", headers=W,
-                          json={"after": MAX_COMMANDS, "kind": "wait", "payload": {"hours": 1}})
+                          json={"after": MAX_COMMANDS, "kind": "introduce_shop", "payload": {"on": True}})
     assert (refused.status_code, refused.json()) == (422, {"error": "log_full"})
     assert _snapshot_sql(db_url, counted) == [(MAX_COMMANDS, MAX_COMMANDS, MAX_COMMANDS)]
     assert client.get(f"/api/saves/{save_id}").json()["commands"] == MAX_COMMANDS

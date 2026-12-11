@@ -63,7 +63,7 @@ def test_the_steered_player_aims_from_each_state_in_turn() -> None:
 def test_the_same_state_with_another_avoid_list_gets_its_own_choice() -> None:
     states = _states()
     asked = _asked(_working(NOBODY), states, range(len(states)))
-    i, served = next((i, c) for i, c in asked.items() if isinstance(c, Serve))
+    i, served = next((i, c) for i, c in asked.items() if isinstance(c, Serve) and not WORLD.content.visit_by_id[c.visit].guided)
     [first] = _asked(_working(NOBODY), states, [i]).values()
     [other] = _asked(_working(frozenset({served.visit})), states, [i]).values()  # the same state as the ask before
     [again] = _asked(_working(NOBODY), states, [i]).values()

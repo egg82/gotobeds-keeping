@@ -5,8 +5,8 @@ from collections.abc import Callable
 from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
-from tests.api.seeded import seed
-from tests.api.test_back_room_http import VISIT, at_wat
+from tests.api.seeded import seed, world_of
+from tests.api.test_back_room_http import VISIT
 from tests.api.test_make_http import Save
 
 Maker = Callable[[int], TestClient]
@@ -20,7 +20,9 @@ def test_a_new_save_shows_four_moving_readings(make_client: Maker) -> None:
 
 
 def test_a_keeping_says_it_sticks_the_next_chalk_and_then_does(make_client: Maker) -> None:
-    save = at_wat(make_client)
+    save = Save(make_client)
+    save.send("serve", {"visit": "bryony_gran_tired", "condition": "bryony_sleepless", "remedy": "sleep_tea"})
+    seed(save, lambda s: None if engine.counter(s, world_of(save)) == VISIT else engine.EndSlot())
     save.send("serve", {"visit": VISIT, "condition": "keeping_slack", "remedy": "renew"})
     seed(save, lambda s: None if s.slot is engine.Slot.NIGHT else engine.EndSlot())
     [work] = save.state()["night_work"]

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 5,
+  "save_id": 6,
   "commands": 3,
   "day": 1,
   "month": 2,
@@ -236,18 +236,51 @@
      "season": "winter",
      "weather": "fog"
     },
-    "owes": null,
+    "owes": {
+     "id": "sleep_tea",
+     "name": "Sleep tea"
+    },
     "works": null,
     "releases": null,
     "calls": null,
     "forgets": null,
     "set_aside": false,
-    "needs": [],
+    "needs": [
+     {
+      "ingredient": {
+       "id": "valerian",
+       "name": "Valerian",
+       "icon": "valerian"
+      },
+      "count": 1,
+      "short": 0,
+      "sources": [
+       {
+        "kind": "herb_bed",
+        "name": null,
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": []
+       },
+       {
+        "kind": "trade",
+        "name": null,
+        "who": {
+         "id": "bryony",
+         "name": "Bryony Teale",
+         "portrait": "bryony"
+        },
+        "slot": null,
+        "weekdays": []
+       }
+      ]
+     }
+    ],
     "asidable": false,
     "calls_back": null,
     "terms": [],
     "taken": null,
-    "declinable": true,
+    "declinable": false,
     "let_go": null,
     "no_counter_time": false
    }

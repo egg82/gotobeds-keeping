@@ -16,6 +16,7 @@ from gotobeds_app.sim.players import PLAYERS
 from tests.sim_contract.lib import library
 from tests.trust_contract.build import data, with_trust
 from tests.trust_contract.build import world as trust_world
+from tests.guided import unheld
 
 TONIC = Serve("bryony_gran_tired", "gran_tired", "tonic")
 CORDIAL = Serve("bryony_gran_tired", "gran_low", "cordial")
@@ -28,7 +29,7 @@ def _world() -> World:
 
 def _until(state: State, world: World, beat: str) -> State:
     while counter(state, world) != beat:
-        state = apply(state, Next() if counter(state, world) else EndSlot(), world)
+        state = apply(state, unheld(state, world, Next() if counter(state, world) else EndSlot()), world)
     return state
 
 

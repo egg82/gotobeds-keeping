@@ -14,6 +14,7 @@ import type { LetGoAsk } from './time/let-it-go';
 import { drawStrip } from './time/strip';
 import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
+import { heldText } from './talk/choices';
 import { hourOf, type Hour } from './room/hour';
 import { skyOf } from './room/season';
 import { drawWindow } from './window/window';
@@ -22,7 +23,7 @@ import { pieceAt } from './room/dressing';
 import { waterText } from './room/chalk';
 import { endCardEl } from './room/endcard';
 import { assessorLines, drawSigns, nextChalkText, phoneShown, signsText } from './room/assessor';
-import { decision, iconButton, region, type ActionId, type Fill } from '../actions/vocabulary';
+import { decision, iconButton, labelOf, region, type ActionId, type Fill } from '../actions/vocabulary';
 import { END_DONE, mark, quietNow, stepAt, viaIntro, WALL, type Tap } from '../intro/intro';
 
 export interface Actions extends Hands {
@@ -188,10 +189,11 @@ export function introducedButton(doc: Document, counter: Counter | null, art: [K
 /** Ends the slot: always there once there is a counter, asking first when ending lets something go; inert with `endSlot`
  * null. */
 export function endButton(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null,
-  introduce: Actions['introduce']): HTMLElement {
+  introduce: Actions['introduce'], why: string | null = null): HTMLElement {
   const slot = { slot: counter?.slot.label ?? FIRST_SLOT_LABEL, ...landingFill(counter) };
   const button = introducedButton(doc, counter, ['icons', 'taper'], 'end_slot', counter === null ? null : endSlot, introduce, slot);
   button.classList.add('end');
+  if (why !== null) button.setAttribute('aria-label', `${labelOf('end_slot', slot)}, ${why}`);
   return button;
 }
 
@@ -212,6 +214,14 @@ export function shelfBar(doc: Document): HTMLElement {
   return bar;
 }
 
+/** End as `endButton` draws it; held with `why`, a tap on it says why in the shop's line. */
+function heldEnd(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null, actions: Actions,
+  why: string | null): HTMLElement {
+  const button = endButton(doc, counter, endSlot, actions.introduce, why);
+  if (why !== null) button.addEventListener('click', () => actions.say(why));
+  return button;
+}
+
 /** The edge shelf. While a guided First runs, every shelf control but Menu is inert: only the lit one acts. End is the
  * only control that passes the slot, done or not (`endDone`). Menu is never greyed or inert: the server keeps the
  * place, so leaving mid-First comes back to it. */
@@ -219,6 +229,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
   const bar = shelfBar(doc);
   const live = (act: () => void) => (guided ? null : act);
   const shown = (act: () => void) => (counter === null ? null : live(act));
+  const held = counter?.visit?.guided === true ? heldText(counter.visit) : null;
   const via = (art: [Kind, string], id: ActionId, act: Tap | null) => introducedButton(doc, counter, art, id, act, actions.introduce);
   bar.append(
     via(['icons', 'book'], 'open_grimoire', shown(() => actions.openGrimoire())),
@@ -227,7 +238,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     el(doc, 'span', 'spacer'),
     // Every command is refused once play is over, so End is not drawn: no slot passing, no date after the last day.
     ...(counter?.endCard != null ? [] : [counter?.slotDone === true && !guided ? endDone(doc, counter, (b) => actions.endSlot(b), actions.introduce)
-      : endButton(doc, counter, guided ? null : (b) => actions.endSlot(b), actions.introduce)]),
+      : heldEnd(doc, counter, guided || held !== null ? null : (b) => actions.endSlot(b), actions, held)]),
     shelfButton(doc, 'icons', 'lantern', 'menu', () => actions.toTitle()),
     // By day the door opens nothing, but a greyed tap still says its line (viaIntro), as the other greyed controls do.
     via(['props', 'door'], 'to_back_room', counter === null ? null : live(counter.slot.id === 'night' ? () => actions.openBackRoom() : () => undefined)),

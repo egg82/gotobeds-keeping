@@ -6,6 +6,8 @@ from pathlib import Path
 from httpx2 import Response
 from fastapi.testclient import TestClient
 
+from tests.guided import FIRST
+
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
 DATA = Path(__file__).parents[2] / "gotobeds_app" / "content" / "data"
@@ -26,6 +28,10 @@ class Play:
         if sent.status_code == 200:
             self.log += 1
         return sent
+
+    def past_first(self) -> Response:
+        """Serves the guided First its neutral answer (`tests/guided.py`): the engine holds the day until she is answered."""
+        return self.send("serve", {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy})
 
     def state(self) -> Response:
         return self.client.get(f"/api/saves/{self.save_id}/state")

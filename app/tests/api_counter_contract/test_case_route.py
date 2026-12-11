@@ -65,15 +65,15 @@ def test_the_table_is_the_same_whoever_asks_and_whatever_has_been_served(make_cl
     assert start(make_client).case(CASE).content == first
     other = another_save(play)
     play.send("serve", SERVE)
-    other.send("next")
+    assert other.past_first().status_code == 200
     assert play.case(CASE).content == first == other.case(CASE).content
 
 
 def test_the_pages_state_and_command_bodies_carry_no_outcome_id(make_client: Maker):
     play = start(make_client)
-    bodies = [play.state().text, play.send("next").text, play.state().text, play.send("trade", {"visit": "wilf_eels"}).text,
-              play.send("wait", {"hours": 1}).text, play.state().text]
-    for body in bodies:
+    sent = [play.past_first(), play.send("next"), play.send("trade", {"visit": "wilf_eels"}), play.send("wait", {"hours": 1})]
+    assert [sent[i].status_code for i in (0, 1, 3)] == [200, 200, 200]
+    for body in [play.state().text, *(r.text for r in sent), play.state().text]:
         assert [i for i in outcome_ids() if i in body] == []
 
 

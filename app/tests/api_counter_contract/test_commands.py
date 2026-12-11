@@ -15,17 +15,8 @@ GOES = {"served": "bryony_goes_served", "owed": "bryony_goes_owed", "left": "bry
 """The visit's `leaves`: her exit, said last by how her visit ended while she is in the shop."""
 
 
-def test_next_moves_the_counter_on_for_no_hours_and_shows_her_go(make_client: Maker):
-    play = start(make_client)
-    before = play.state().json()
-    result = play.send("next")
-    assert result.status_code == 200
-    body = result.json()
-    assert ([s["id"] for s in body["said"]], body["meets"], body["passed"]) == ([GOES["left"]], None, [])
-    assert body["said"][0]["speaker"]["kind"] == "shop"
-    assert [s["cue"] for s in body["said"][0]["spans"] if s["cue"]] == ["door"]
-    assert body["state"]["commands"] == 1 and body["state"]["hours_left"] == before["hours_left"]
-    assert body["state"]["counter"]["beat"] == "sleep_tea_label"
+def test_next_is_refused_while_the_guided_first_is_at_the_counter(make_client: Maker):
+    refused(start(make_client), "next", {}, "guided_open")
 
 
 @pytest.mark.parametrize("remedy", ["cordial", "tonic"])
@@ -67,10 +58,10 @@ def test_the_sleep_tea_is_promised_at_the_counter_made_for_her_under_the_label_a
 
 
 def at_wilf(make_client: Maker) -> Play:
-    """A save with Bryony let go and day one's afternoon ended: Wilf is at the counter that night."""
+    """A save with Bryony served, so nothing calls her back: Wilf is at the counter that night."""
     play = start(make_client)
-    for kind in ("next", "end_slot", "end_slot"):
-        play.send(kind)
+    play.past_first()
+    play.send("end_slot")
     return play
 
 
@@ -82,13 +73,11 @@ def test_trade_costs_its_hours_and_shows_no_exit_while_wilf_stays_for_the_salt_j
     assert result["state"]["counter"]["beat"] == "salt_jar_empty"
 
 
-def test_the_other_commands_say_nothing_but_her_exit_when_the_slot_ends_over_her(make_client: Maker):
+def test_waiting_and_ending_the_slot_are_refused_while_she_is_at_the_counter(make_client: Maker):
     play = start(make_client)
-    waited = play.send("wait", {"hours": 1}).json()
-    assert (waited["said"], waited["meets"]) == ([], None)
-    assert waited["state"]["counter"]["beat"] == CASE
-    body = play.send("end_slot", {}).json()
-    assert ([s["id"] for s in body["said"]], body["meets"]) == ([GOES["left"]], None)
+    refused(play, "wait", {"hours": 1}, "guided_open")
+    refused(play, "end_slot", {}, "guided_open")
+    assert play.state().json()["counter"]["beat"] == CASE
 
 
 def refused(play: Play, kind: str, payload: Mapping[str, object], reason: str) -> None:
@@ -152,7 +141,7 @@ def test_a_stale_after_is_409_and_writes_nothing(make_client: Maker, kind: str, 
         result = play.send(kind, payload, after=after)
         assert (result.status_code, result.json()) == (409, {"error": "stale"})
     assert play.state().json() == before
-    play.send("next")
+    play.past_first()
     late = play.send(kind, payload, after=0)
     assert (late.status_code, late.json()) == (409, {"error": "stale"})
     assert play.state().json()["commands"] == 1
@@ -169,6 +158,6 @@ def test_a_retried_serve_that_already_landed_is_stale_not_applied_twice(make_cli
 def test_saves_do_not_share_a_counter(make_client: Maker):
     play = start(make_client)
     other = another_save(play)
-    play.send("next")
+    play.past_first()
     assert other.state().json()["counter"]["beat"] == CASE
     assert play.state().json()["counter"]["beat"] == "sleep_tea_label"

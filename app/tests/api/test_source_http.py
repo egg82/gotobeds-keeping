@@ -5,7 +5,7 @@ from tests.api.test_make_http import Maker, Save
 
 def test_day_ones_afternoon_lists_the_herb_bed_and_tending_it_brings_its_plants(make_client: Maker):
     save = Save(make_client)
-    save.send("next")
+    save.promise_first()
     afternoon = save.send("end_slot").json()["state"]
     assert afternoon["slot"] == "afternoon"
     bed = next(s for s in afternoon["sourcing"] if s["id"] == "herb_bed")
@@ -20,7 +20,7 @@ def test_day_ones_afternoon_lists_the_herb_bed_and_tending_it_brings_its_plants(
 
 def test_the_cart_is_not_offered_on_a_monday(make_client: Maker):
     save = Save(make_client)
-    save.send("next")
+    save.promise_first()
     save.send("end_slot")
     refused = save.send("source", {"sourcing": "carter_order"})
     assert refused.status_code == 422 and refused.json()["error"] == "not_today"

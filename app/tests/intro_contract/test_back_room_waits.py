@@ -7,6 +7,7 @@ import pytest
 from gotobeds_app.api.views.introductions import introductions_view
 from gotobeds_app.engine import EndSlot, Name, Refused, Serve, Slot, State, StayUp, Wait, apply, counter, new_game, night_work, stay_up_offer
 from gotobeds_app.engine.counter.introduce import holds
+from tests.guided import unheld
 from tests.sim_contract.lib import library
 
 VISIT = "wat_kit_renewal"
@@ -22,10 +23,10 @@ def _night(owed: bool) -> State:
     state = apply(new_game(1, world), Name("Tester", "she", True), world)
     if owed:
         while counter(state, world) != VISIT:
-            state = apply(state, EndSlot(), world)
+            state = apply(state, unheld(state, world, EndSlot()), world)
         state = apply(state, Serve(VISIT, "keeping_slack", "renew"), world)
     while state.slot is not Slot.NIGHT:
-        state = apply(state, EndSlot(), world)
+        state = apply(state, unheld(state, world, EndSlot()), world)
     return state
 
 

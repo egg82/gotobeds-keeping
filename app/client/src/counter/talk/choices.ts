@@ -59,6 +59,12 @@ export function choiceSpecs(visit: CounterView): Spec[] {
   return decline;
 }
 
+/** Why a guided First's visit holds the day while it is at the counter: the API refuses ending or waiting then
+ * (`guided_open`), so End is inert and a tap on it says this. */
+export function heldText(visit: CounterView): string {
+  return `${firstName(visit)} is still waiting at the counter.`;
+}
+
 /** The visitor's first name, for a label that names them ("Let Wilf go"); "them" when the beat names nobody. */
 function firstName(visit: CounterView): string {
   return visit.who[0]?.name.split(' ')[0] ?? 'them';

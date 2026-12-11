@@ -8,6 +8,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlot, Introduce, Make, Name, Next, Refused, Serve, World, counter, replay, slot_done
 from gotobeds_app.engine.commands import Command
+from tests.guided import FIRST
 from tests.sim_contract.lib import library
 
 
@@ -26,7 +27,7 @@ def _morning_done() -> list[Command]:
 MORNING_DONE = _morning_done()
 LOGS = {
     "End from a done slot, then End's own introduce": [*MORNING_DONE, Introduce("slot_passes"), EndSlot(), Introduce("end")],
-    "End early, then the slot passing's introduce": [Name("Tester", "she", True), EndSlot(), Introduce("slot_passes")],
+    "End early, then the slot passing's introduce": [Name("Tester", "she", True), FIRST, EndSlot(), Introduce("slot_passes")],
 }
 
 
