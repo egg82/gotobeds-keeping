@@ -86,6 +86,8 @@
    "declinable": true
   }
  ],
+ "stays": [],
+ "stays_gone": [],
  "gives_way": [],
  "skipped": [],
  "skip_line": null,

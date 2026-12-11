@@ -1069,6 +1069,10 @@ export interface components {
             arrives: components["schemas"]["DayView"];
             /** Lapses */
             lapses: components["schemas"]["LedgerView"][];
+            /** Stays */
+            stays: components["schemas"]["StayView"][];
+            /** Stays Gone */
+            stays_gone: components["schemas"]["StayView"][];
             /** Gives Way */
             gives_way: components["schemas"]["RingView"][];
             /** Skipped */
@@ -2350,6 +2354,18 @@ export interface components {
             later: components["schemas"]["PersonView"][];
             /** Workable */
             workable: boolean;
+        };
+        /**
+         * StayView
+         * @description A commission that lapses as the day turns while the villager leaves its object with the shop, or that object going.
+         */
+        StayView: {
+            /** Visit */
+            visit: string;
+            villager: components["schemas"]["PersonView"];
+            /** Ring */
+            ring: string;
+            until: components["schemas"]["DayView"];
         };
         /** StepAddEvent */
         StepAddEvent: {

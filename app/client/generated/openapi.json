@@ -3589,6 +3589,20 @@
             "type": "array",
             "title": "Lapses"
           },
+          "stays": {
+            "items": {
+              "$ref": "#/components/schemas/StayView"
+            },
+            "type": "array",
+            "title": "Stays"
+          },
+          "stays_gone": {
+            "items": {
+              "$ref": "#/components/schemas/StayView"
+            },
+            "type": "array",
+            "title": "Stays Gone"
+          },
           "gives_way": {
             "items": {
               "$ref": "#/components/schemas/RingView"
@@ -3639,6 +3653,8 @@
           "next_slot",
           "arrives",
           "lapses",
+          "stays",
+          "stays_gone",
           "gives_way",
           "skipped",
           "skip_line",
@@ -7693,6 +7709,33 @@
         ],
         "title": "StayUpView",
         "description": "Staying up the night, done in the back room by the `stay_up` command: its commit preview."
+      },
+      "StayView": {
+        "properties": {
+          "visit": {
+            "type": "string",
+            "title": "Visit"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "ring": {
+            "type": "string",
+            "title": "Ring"
+          },
+          "until": {
+            "$ref": "#/components/schemas/DayView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "visit",
+          "villager",
+          "ring",
+          "until"
+        ],
+        "title": "StayView",
+        "description": "A commission that lapses as the day turns while the villager leaves its object with the shop, or that object going."
       },
       "StepAddEvent": {
         "properties": {

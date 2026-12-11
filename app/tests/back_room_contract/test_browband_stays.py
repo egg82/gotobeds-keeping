@@ -5,12 +5,11 @@ real lapse from Wat's offer on day 150."""
 import random
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.api.views.bottle import call_work_view
+from gotobeds_app.api.views.end_slot import end_slot_view
 from gotobeds_app.engine import (
     SLOT_HOURS, CallBack, Choose, EndSlot, Next, Slot, State, apply, call_work, counter, holds, new_game, preview_end_slot,
-    when_of,
+    stay_ring, when_of,
 )
 from gotobeds_app.engine.passing.reach import possible
 from gotobeds_app.engine.endings.reached import Reached
@@ -110,14 +109,31 @@ def test_once_an_ending_is_fixed_the_lapsed_first_is_not_listed_and_holds_no_nig
     assert not possible(ended, WORLD, when_of(WORLD, "hob_moss")), "the dog stays out of reach once nothing can be called"
 
 
-@pytest.mark.xfail(strict=True, reason="#810: the End sheet lists the commission under Lapses the night it lapses, though the band stays")
-def test_the_night_the_commission_falls_due_the_sheet_does_not_list_it_as_lapsing() -> None:
+def test_the_night_the_commission_falls_due_the_sheet_shows_the_stay_not_a_lapse_of_the_band() -> None:
     state = at_night(walk(offered(), 153), 153)
     assert [o.visit for o in state.ledger] == ["wat_teaches_calling"]
-    assert [d.ref for d in preview_end_slot(state, WORLD).lapses] == []
+    preview = preview_end_slot(state, WORLD)
+    assert [(d.kind, d.ref) for d in preview.lapses] == [("commission", "wat_teaches_calling")], "the commission still lapses"
+    assert [(s.day, s.ref, s.gone) for s in preview.stays] == [(159, "wat_teaches_calling", False)]
+    assert stay_ring(WORLD, "wat_teaches_calling", 159) == "browband"
 
 
-@pytest.mark.xfail(strict=True, reason="#810: the night the band goes, nothing on the End sheet lists it")
-def test_the_night_the_band_goes_the_sheet_lists_it() -> None:
-    preview = preview_end_slot(at_night(lapsed(), 159), WORLD)
-    assert [d.ref for d in preview.lapses] == ["wat_teaches_calling"]
+def test_the_night_the_band_goes_the_sheet_lists_it_and_the_state_records_no_new_result() -> None:
+    state = at_night(lapsed(), 159)
+    preview = preview_end_slot(state, WORLD)
+    assert preview.lapses == () and [(s.day, s.ref, s.gone) for s in preview.stays] == [(159, "wat_teaches_calling", True)]
+    assert apply(state, EndSlot(), WORLD).results == state.results
+
+
+def test_the_view_names_the_stay_and_its_last_night_and_the_loss_the_night_it_goes() -> None:
+    on = end_slot_view(at_night(walk(offered(), 153), 153), WORLD)
+    assert [(v.villager.id, v.ring, v.until.weekday) for v in on.stays] == [("wat", "The mare's browband", "friday")]
+    assert on.lapses == [] and on.stays_gone == [] and on.lets_go
+    off = end_slot_view(at_night(lapsed(), 159), WORLD)
+    assert [(v.villager.id, v.until.weekday) for v in off.stays_gone] == [("wat", "friday")] and off.stays == [] and off.lets_go
+
+
+def test_the_nights_the_band_stays_the_sheet_lists_nothing() -> None:
+    for day in (155, 158):
+        preview = preview_end_slot(at_night(lapsed(), day), WORLD)
+        assert preview.lapses == () and preview.stays == ()
