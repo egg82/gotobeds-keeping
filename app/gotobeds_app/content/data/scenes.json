@@ -490,6 +490,7 @@
   {"id": "echo_sedge_ferry_gone", "cast": ["wat"], "lines": ["echo_sedge_ferry_in", "echo_sedge_ferry_said"], "when": {"ring": "sedge_ferry", "is": ["lapsed"]}, "source": "design"},
   {"id": "echo_amos_honey_pot", "cast": [], "lines": ["echo_amos_honey_pot"], "when": {"said": "amos_news_bees", "is": ["said"]}, "source": "design"},
   {"id": "echo_wilf_thumb_clean", "cast": [], "lines": ["echo_wilf_thumb_clean"], "when": {"beat": "wilf_hands_festered_thumb", "is": ["gave_yarrow"]}, "source": "design"},
+  {"id": "echo_wilf_thumb_clean_late", "cast": [], "lines": ["echo_wilf_thumb_clean"], "when": [{"beat": "wilf_hands_festered_thumb", "is": ["gave_yarrow"]}, {"beat": "echo_wilf_thumb_clean", "is": ["unmet"]}], "source": "design"},
   {"id": "echo_josiah_friday_cart", "cast": [], "lines": ["echo_josiah_friday_cart"], "when": {"beat": "josiah_fog_cough", "is": ["josiah_honey"]}, "source": "design"},
   {"id": "echo_wat_nephew_cart", "cast": [], "lines": ["echo_wat_nephew_cart"], "when": {"beat": "wat_almswoman_chest", "is": ["wat_fetches_nephew"]}, "source": "design"},
   {"id": "echo_sat_with_her", "cast": ["wat"], "lines": ["echo_wat_early", "echo_sat_with_her_said"], "when": {"beat": "wat_almswoman_chest", "is": ["wat_sits_with_her"]}, "source": "draft"},
