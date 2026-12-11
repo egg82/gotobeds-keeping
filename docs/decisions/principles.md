@@ -141,9 +141,11 @@ What counts as a mark, and how it is checked:
   or refused, a keeping, a forgetting, a person-reading, or the pay asked. The check (`app/gotobeds_app/content/marks/`)
   covers each way a visit can end, its choice tokens: each result a reply records, a turn-down, a lapse past the due
   day, a let-go and a trade. A token is read by a scene, visit or news line in play before the ending day whose `when`
-  names it and not every other way that visit can end; a book entry is a record of the choice, not a mark. An offer
+  names it and not every other way that visit can end; a `ring` condition on `lapsed` names the token of the reply whose
+  `lapses` field names that ring; a book entry is a record of the choice, not a mark. An offer
   whose due day runs into the ending, with no played day after its last open day, is exempt: Abner's two day-276 visits
-  can be turned down from the ledger until day 283. Tokens still unread are held under an issue in the check's
+  can be turned down from the ledger until day 283. A visit with a single way is exempt too, since it asks no choice
+  (the exemption keys on the count of ways, never the id). Tokens still unread are held under an issue in the check's
   `held.json`, a list that may only shrink. The pay asked is read by `terms` conditions and is not in the check yet.
 - **Density.** At least one mark is rendered in every week of played days. This is counted in steered simulator runs
   across play styles, the cautious one included (`app/gotobeds_app/sim/story/marks.py`): every policy and variant at

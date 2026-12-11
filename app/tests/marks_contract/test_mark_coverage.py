@@ -57,3 +57,18 @@ def test_an_offer_whose_due_day_runs_into_the_ending_is_exempt_until_a_day_follo
     sooner = tuple(replace(v, due_in_days=2) if v.id == "abner_maud_changing" else v for v in content.visits)
     later = replace(library, content=replace(content, visits=sooner, days=replace(days, played=(*days.played, extra))))
     assert ("abner_maud_changing", "declined") in tokens(later)
+
+
+def test_a_ring_lapsed_condition_reads_the_reply_that_lapses_that_ring() -> None:
+    library = shipped()
+    assert named(library, When(beat=None, ring="sedge_ferry", states=("lapsed",))) == {("wat_sedge_rings", "ferry_lapse")}
+    assert ("wat_sedge_rings", "ferry_lapse") not in unread(library)
+    assert ("wat_sedge_rings", "ferry_lapse") in unread(_without(library, "echo_sedge_ferry_gone"))
+
+
+def test_a_visit_with_a_single_way_is_exempt_and_a_second_way_ends_it() -> None:
+    library = shipped()
+    assert ("josiah_cart", "traded") not in tokens(library)
+    visits = tuple(replace(v, leaves={**v.leaves, "left": v.leaves["traded"]}) if v.id == "josiah_cart" else v
+                   for v in library.content.visits)
+    assert ("josiah_cart", "traded") in tokens(replace(library, content=replace(library.content, visits=visits)))
