@@ -37,7 +37,6 @@ def _morning(scene: str, day: int) -> tuple[str, ...]:
     return slot_beats(state, WORLD, day, engine.Slot.MORNING)
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#748: a remark rides only on a day that places a beat of the regular's")
 @pytest.mark.parametrize("scene", SCENES)
 def test_a_remark_rides_on_a_pool_visit_of_the_regular(scene: str) -> None:
     assert scene in _morning(scene, _day(SCENES[scene][0], True))
