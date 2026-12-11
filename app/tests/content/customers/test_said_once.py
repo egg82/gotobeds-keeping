@@ -3,8 +3,6 @@ docs/decisions/days.md, "A slot with nothing more in it closes on a vignette, an
 from collections import Counter
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.engine import Slot, State, World, closing, new_game
 from gotobeds_app.engine.counter.customers import FRONT, coming
 from gotobeds_app.engine.counter.idle import close
@@ -81,7 +79,6 @@ def test_a_reload_in_the_same_stay_keeps_the_line_it_said():
     assert line is not None and news_line(state, W, visit) == line
 
 
-@pytest.mark.xfail(strict=True, reason="a returning visit re-says its kept line")
 def test_a_visit_in_a_later_stay_does_not_say_the_line_of_its_earlier_stay():
     day, visit = _first_visit_with_news()
     first = news_line(replace(new_game(SEED, W), day=day, next_up=(visit.id,)), W, visit)

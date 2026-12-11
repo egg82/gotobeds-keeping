@@ -1,7 +1,7 @@
 """What a visit says at the counter: its opening lines, then a diagnosis visit's request lines and one news line.
 
 The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) come before the visit's list. Every candidate is said at most once a save, the last (no `when`) included: it is
-taken while its `when` holds and no visit has said it, and the visit then keeps it (written to `State.said` when the
+taken while its `when` holds and no visit has said it, and the visit then keeps it for the current stay (written to `State.said` when the
 visit comes to the counter, `with_news_said`, as `said.py` records). A visit with no unsaid candidate says no news.
 A return's `again` and `again_signs` lines are picked the same way, first unsaid wins, and written when it arrives.
 No chance is involved."""
@@ -12,7 +12,7 @@ from ..state import State
 from ..world import World
 from .customers import family_key, has_come
 from .order import counter
-from .said import note_said, said_at, was_said
+from .said import note_said, note_said_in_stay, said_at, said_in_stay, was_said
 
 
 def candidates(world: World, visit: Visit) -> tuple[News, ...]:
@@ -25,9 +25,10 @@ def candidates(world: World, visit: Visit) -> tuple[News, ...]:
 
 
 def news_line(state: State, world: World, visit: Visit) -> str | None:
-    """The visit's news now, or None for a visit with no news or none left unsaid."""
+    """The visit's news now: the line it said this stay, else the first unsaid candidate that holds; None for a visit with no news
+    or none left unsaid."""
     options = candidates(world, visit)
-    kept = said_at(state, visit.id)
+    kept = said_in_stay(state, visit.id)
     if kept is not None and any(n.line == kept for n in options):
         return kept
     return next((n.line for n in options if not was_said(state, n.line) and (n.when is None or holds(state, world, n.when))), None)
@@ -91,7 +92,7 @@ def _news_said(state: State, world: World) -> State:
         return _opening_said(state, world, visit)
     line = news_line(state, world, visit)
     chosen = next((n for n in candidates(world, visit) if n.line == line), None)
-    return state if chosen is None else note_said(state, visit.id, chosen.line)
+    return state if chosen is None else note_said_in_stay(state, visit.id, chosen.line)
 
 
 def _opening_said(state: State, world: World, visit: Visit) -> State:
