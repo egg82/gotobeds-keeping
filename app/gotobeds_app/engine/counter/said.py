@@ -23,3 +23,13 @@ def said_on(state: State, day: int) -> tuple[str, ...]:
 def note_said(state: State, where: str, line: str) -> State:
     """`state` with `line`, shown by `where` today, written down; unchanged when `where` already has one written."""
     return state if said_at(state, where) is not None else replace(state, said=(*state.said, (where, line, state.day)))
+
+
+def said_in_stay(state: State, where: str) -> str | None:
+    """The line `where` (a visit id) showed on today's stay, or None; an earlier stay's line is not today's."""
+    return next((line for at, line, on in state.said if at == where and on == state.day), None)
+
+
+def note_said_in_stay(state: State, where: str, line: str) -> State:
+    """`state` with `line` written for `where`'s stay today; unchanged when the stay already has one written."""
+    return state if said_in_stay(state, where) is not None else replace(state, said=(*state.said, (where, line, state.day)))

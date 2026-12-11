@@ -180,7 +180,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   reaches it and new lines carry the rest. A visit with no unsaid candidate brings no news: silence beats a verbatim
   repeat. The simulator prints per run and season the news lines said, the customers who said none and the repeats, which
   must be 0 (`sim.news`, `app/gotobeds_app/sim/story/said/news.py`), a readout and never a failure: silences near zero is the
-  aim, and a season that shows them is where the regulars' news lines are written next. A visit keeps the line it said while it is at the counter. A villager may also
+  aim, and a season that shows them is where the regulars' news lines are written next. A visit keeps the line it said for the current stay only (a reload on the same day says the same line); a visit that returns in a later stay takes its next unsaid candidate, or says nothing (design ruling, on the repeat of a returning visit's line). A villager may also
   carry a `news` list of candidates, each with a `when`: they are checked before the visit's own list of any of their
   diagnosis visits that has one, with the same said-once rule, so a line meant for every visit of a regular is declared
   once on them (a per-season line for every regular needs exactly this). A customer pool visit of such a villager (a diagnosis visit the pool draws) must carry a `news` list of its own (its fallback), or their lines
