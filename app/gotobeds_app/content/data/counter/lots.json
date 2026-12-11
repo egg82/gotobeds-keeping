@@ -1,9 +1,10 @@
 {"event": "carter", "name": "Josiah's cart", "bought": "cart_bought", "unbought": "cart_unbought", "unbought_some": "cart_unbought_some",
  "said": {"bottled_stock": "bottle", "sleep_tea": "sleep tea", "salted_eel": "salted eel", "sage": "sage", "bog_myrtle": "bog myrtle"},
  "seasons": {
-  "winter": [["carter_order", "cart_spirits", "cart_ginger"], ["cart_mustard_seed", "cart_camphor", "cart_goose_fat"], ["cart_pearl_barley", "cart_cloves", "carter_order"]],
-  "thaw": [["carter_order", "cart_spirits", "cart_ginger"], ["cart_mustard_seed", "cart_camphor", "cart_goose_fat"], ["cart_pearl_barley", "cart_cloves", "carter_order"]],
-  "green": [["carter_order", "cart_spirits", "cart_ginger"], ["cart_mustard_seed", "cart_camphor", "cart_goose_fat"], ["cart_pearl_barley", "cart_cloves", "carter_order"]],
-  "harvest": [["carter_order", "cart_spirits", "cart_ginger"], ["cart_mustard_seed", "cart_camphor", "cart_goose_fat"], ["cart_pearl_barley", "cart_cloves", "carter_order"]]
+  "winter": [["cart_ginger", "cart_mustard_seed", "cart_camphor"], ["cart_goose_fat", "cart_pearl_barley", "cart_cloves"], ["carter_order", "cart_spirits", "cart_ginger"]],
+  "thaw": [["cart_ginger", "cart_mustard_seed", "cart_camphor"], ["cart_goose_fat", "cart_pearl_barley", "cart_cloves"], ["carter_order", "cart_spirits", "cart_ginger"]],
+  "green": [["cart_ginger", "cart_mustard_seed", "cart_camphor"], ["cart_goose_fat", "cart_pearl_barley", "cart_cloves"], ["carter_order", "cart_spirits", "cart_ginger"]],
+  "harvest": [["cart_ginger", "cart_mustard_seed", "cart_camphor"], ["cart_goose_fat", "cart_pearl_barley", "cart_cloves"], ["carter_order", "cart_spirits", "cart_ginger"]]
  },
+ "unheld": ["carter_order", "cart_spirits"],
  "source": "design"}

@@ -17,15 +17,21 @@ def _holds(world: World, event: str, day: int) -> bool:
     return any(m.id == event for m in world.calendar.facts(day).events)
 
 
+def _unheld(world: World, day: int) -> bool:
+    played = world.content.played_by_day.get(day)
+    return played is not None and not played.event_hold
+
+
 def _ordinal(world: World, event: str, day: int) -> int:
-    """How many days from day 1 through `day` the event holds on, less one: the nth day it comes is n - 1."""
+    """How many days from day 1 through `day` the event holds on, not counting a day marked `event_hold: false`, less one:
+    the nth day it comes is n - 1."""
     kept = _ordinals.of(world.content, world.calendar)
     got = kept.get(event)
     if got is None or day not in got:
         got = dict(got or {})
         n, start = (max(got.values()) + 1, max(got) + 1) if got else (0, 1)
         for d in range(start, day + 1):
-            if _holds(world, event, d):
+            if _holds(world, event, d) and not _unheld(world, d):
                 got[d] = n
                 n += 1
             else:
@@ -40,6 +46,8 @@ def on_cart(world: World, event: str, day: int) -> tuple[str, ...]:
     lots = world.content.lots
     if lots is None or lots.event != event:
         return tuple(s.id for s in world.content.sourcing if s.supply.kind == "event" and s.supply.ref == event)
+    if lots.unheld and _unheld(world, day):
+        return lots.unheld
     loads = lots.seasons.get(world.calendar.facts(day).season or "", ())
     return loads[_ordinal(world, event, day) % len(loads)] if loads else ()
 

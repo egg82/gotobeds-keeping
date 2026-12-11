@@ -7,11 +7,12 @@ lots: {"event": calendar event id, "name": str (who brings them, mid-sentence: "
        shop's line for a lot bought: `pays` and `good` fill it), "unbought": line id (the End sheet's line for a held
        afternoon left with nothing bought), "unbought_some": line id (the same with some bought: `good` fills it with the
        unbought lot's good), "said": {payment id: str, ...} (each payment as `bought` says it),
-       "seasons": {season id: [[sourcing id, ...], ...], ...}, "source"}
+       "seasons": {season id: [[sourcing id, ...], ...], ...}, "unheld"?: [sourcing id, ...] (what the cart brings on
+       a day it comes that is marked `event_hold: false`, in place of the rotation, which does not count that day), "source"}
 ```
 
 A season's list is its loads in order: the event's nth day of the year (counted from day 1) brings load n mod the list's
-length. What the ids name, and that every season has a list, is checked across kinds (`content/lots_checks.py`)."""
+length, counted over the days the event comes that are not marked `event_hold: false`. What the ids name, and that every season has a list, is checked across kinds (`content/lots_checks.py`)."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -31,6 +32,7 @@ class Lots:
     said: Mapping[str, str]
     seasons: Mapping[str, tuple[tuple[str, ...], ...]]
     source: str
+    unheld: tuple[str, ...] = ()
 
 
 def _loads(data: Any, where: str) -> tuple[tuple[str, ...], ...]:
@@ -42,9 +44,10 @@ def _loads(data: Any, where: str) -> tuple[tuple[str, ...], ...]:
 
 @faults_as(ContentFormatError)
 def lots_from_data(data: Any, where: str = "lots") -> Lots:
-    o = obj(data, where, ("event", "name", "bought", "unbought", "unbought_some", "said", "seasons", "source"))
+    o = obj(data, where, ("event", "name", "bought", "unbought", "unbought_some", "said", "seasons", "source"), ("unheld",))
     said = {k: text(v, at(at(where, "said"), k)) for k, v in mapping(o["said"], at(where, "said")).items()}
     sw = at(where, "seasons")
     seasons = {k: _loads(v, at(sw, k)) for k, v in mapping(o["seasons"], sw).items()}
     return Lots(text(o["event"], at(where, "event")), text(o["name"], at(where, "name")), text(o["bought"], at(where, "bought")),
-                text(o["unbought"], at(where, "unbought")), text(o["unbought_some"], at(where, "unbought_some")), said, seasons, source(o, where))
+                text(o["unbought"], at(where, "unbought")), text(o["unbought_some"], at(where, "unbought_some")), said, seasons, source(o, where),
+                 texts(o["unheld"], at(where, "unheld")) if "unheld" in o else ())

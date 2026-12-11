@@ -127,10 +127,11 @@ def call_back_id(visit: str) -> str:
 
 def with_call_backs(pool: Customers | None, visits: tuple[Visit, ...], scenes: tuple[Scene, ...]) -> tuple[tuple[Visit, ...], tuple[Scene, ...]]:
     """The visits and scenes with each pool visit that hands a remedy over given its call-back scene as `returns`: the
-    pool's one line in a scene of its own, since a return scene belongs to one visit and its villager."""
+    pool's one line in a scene of its own, since a return scene belongs to one visit and its villager; repeatable, since two
+    villagers may call back on one day and say the one line."""
     if pool is None or pool.call_back is None:
         return visits, scenes
     owing = [v for v in visits if v.id in pool.visits and any(r.hands_over is not None for r in v.on_outcome.values())]
     made = {v.id for v in owing}
     return (tuple(replace(v, returns=call_back_id(v.id)) if v.id in made else v for v in visits),
-            (*scenes, *(Scene(call_back_id(v.id), (v.villager,), (pool.call_back,), "draft") for v in owing)))
+            (*scenes, *(Scene(call_back_id(v.id), (v.villager,), (pool.call_back,), "draft", repeatable=True) for v in owing)))

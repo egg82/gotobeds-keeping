@@ -33,14 +33,14 @@ def all_states() -> tuple[engine.State, ...]:
     return tuple(s for run in RUNS for s in states(*run))
 
 
-def every_third() -> tuple[engine.State, ...]:
-    """A third of the states (the run's days are many and the week is slow to play out), for the checks that look at each."""
-    return all_states()[::3]
+def every_second() -> tuple[engine.State, ...]:
+    """Half the states (the run's days are many and the week is slow to play out), for the checks that look at each."""
+    return all_states()[::2]
 
 
 def test_the_strip_is_seven_days_from_today_and_its_first_leg_is_the_end_previews_landing():
     passing_days = playing_days = 0
-    for state in every_third():
+    for state in every_second():
         week = week_view(state, WORLD)
         assert [d.day.day for d in week] == list(range(state.day, state.day + 7))
         assert week[0].played
@@ -57,7 +57,7 @@ def test_the_strip_is_seven_days_from_today_and_its_first_leg_is_the_end_preview
 
 def test_each_commission_falls_due_on_its_day_of_the_strip():
     seen = 0
-    for state in every_third():
+    for state in every_second():
         week = {d.day.day: d for d in week_view(state, WORLD)}
         villagers = {v.id: v.villager for v in WORLD.content.visits}
         for o in state.ledger:

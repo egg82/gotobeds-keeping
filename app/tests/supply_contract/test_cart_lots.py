@@ -42,7 +42,7 @@ def test_a_lot_is_bought_once_a_day_and_the_herb_bed_as_often_as_asked() -> None
         apply(after, Source("cart_spirits", "sage"), world)
     assert apply(after, Source("carter_order", "sage"), world).bought == (("cart_spirits", 2), ("carter_order", 2))
     assert apply(after, Source("herb_bed"), world).bought == after.bought
-    assert apply(replace(after, day=5), Source("cart_spirits", "sage"), world).bought[-1] == ("cart_spirits", 5)
+    assert apply(replace(after, day=12), Source("cart_spirits", "sage"), world).bought[-1] == ("cart_spirits", 12)
 
 
 def test_only_the_days_lot_goods_are_listed_as_arrivals() -> None:

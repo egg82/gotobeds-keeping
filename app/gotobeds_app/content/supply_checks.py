@@ -4,6 +4,7 @@ turn in a fixed order"; the reasons and their `where` paths: `content/__init__.p
 
 from collections.abc import Iterator
 
+from ..engine.counter.customers import off_on
 from ..engine import WEEK_DAYS, Calendar, Content, World, short_between, unsourced, unsourced_between
 from .problem import Problem
 
@@ -21,9 +22,9 @@ def _pool_promises(content: Content, calendar: Calendar, world: World) -> Iterat
         return
     for day in (d for d in content.days.played if d.customers):
         facts = calendar.facts(day.day)
-        marks = {m.id for m in facts.events}
+        off = off_on(world, day.day, None)
         for i, c in enumerate(pool.pool):
-            if (c.seasons is not None and facts.season not in c.seasons) or (c.events is not None and not marks & set(c.events)):
+            if (c.seasons is not None and facts.season not in c.seasons) or c.visit in off:
                 continue
             visit = content.visit_by_id.get(c.visit)
             for r in () if visit is None else visit.on_outcome.values():

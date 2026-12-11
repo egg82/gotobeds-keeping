@@ -175,7 +175,7 @@ def _ask(v: Visit, w: str) -> Iterator[Problem]:
 def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
     ingredients = {x.id: x for x in content.ingredients}
     pool = content.customers
-    promising = pool.visits if pool is not None and pool.promise_days is not None else frozenset()
+    promising: frozenset[str] = pool.visits if pool is not None and pool.promise_days is not None else frozenset()
     for i, v in enumerate(content.visits):
         w = f"visits[{i}]"
         if v.case is not None and v.case in cases:
