@@ -1,6 +1,6 @@
 """A wait for the carter lands where the cart can be used (docs/decisions/trade.md, "Sourcing is an afternoon's
-commitment, paid in hours and in kind"): committed from the day-22 morning of the sim's first seed, with nothing in stock
-that the cart takes, it landed on a Tuesday whose afternoon passed unseen."""
+commitment, paid in hours and in kind"): committed from the day-25 morning of the sim's first seed, with nothing in stock
+that the cart takes, a wait landed where the cart's afternoon passed unseen."""
 import random
 from dataclasses import replace
 
@@ -15,10 +15,10 @@ from gotobeds_app.sim.players import working_player
 from gotobeds_app.sim.run import play, steps
 from tests.sim_contract.lib import library
 
-DAY = 22
+DAY = 25
 
 
-def _day_22_mornings() -> list[tuple[str, State, World]]:
+def _day_25_mornings() -> list[tuple[str, State, World]]:
     world = library().world()
     found: list[tuple[str, State, World]] = []
     for player in ("diligent", "obliging"):
@@ -44,13 +44,13 @@ def _reaches_a_carter_afternoon(before: State, world: World) -> bool:
 
 
 def test_a_committed_carter_wait_reaches_an_afternoon_where_the_cart_can_be_used() -> None:
-    mornings = _day_22_mornings()
+    mornings = _day_25_mornings()
     assert {p for p, _, _ in mornings} == {"diligent", "obliging"}
     assert all(_reaches_a_carter_afternoon(before, world) for _, before, world in mornings)
 
 
 def test_the_wait_is_refused_when_the_shop_holds_nothing_the_cart_takes() -> None:
-    for _, before, world in _day_22_mornings():
+    for _, before, world in _day_25_mornings():
         assert not any(before.held(r) for r in ("bottled_stock", "sleep_tea"))
         with pytest.raises(Refused) as refused:
             preview_wait(before, world, "carter")
@@ -58,16 +58,17 @@ def test_the_wait_is_refused_when_the_shop_holds_nothing_the_cart_takes() -> Non
 
 
 def test_the_wait_is_offered_once_the_shop_holds_a_bottled_remedy() -> None:
-    _, before, world = _day_22_mornings()[0]
+    _, before, world = _day_25_mornings()[0]
     stocked = put(before, (("bottled_stock", 1),))
-    assert preview_wait(stocked, world, "carter").arrives.day == 23
+    assert preview_wait(stocked, world, "carter").arrives.day == DAY + 1
     assert _reaches_a_carter_afternoon(stocked, world)
     assert check_wait_usable(apply(stocked, WaitFor("carter"), world), "carter", world) == []
 
 
 def test_the_sim_check_goes_red_on_a_landing_with_nothing_the_cart_takes() -> None:
-    _, before, world = _day_22_mornings()[0]
-    landed = enter(before, world, 23, Slot.MORNING)
+    _, before, world = _day_25_mornings()[0]
+    unplayed = next(d for d in range(DAY + 1, DAY + 8) if d not in {p.day for p in library().content.days.played})
+    landed = enter(before, world, unplayed, Slot.MORNING)
     assert [v.invariant for v in check_wait_usable(landed, "carter", world)] == ["wait_unusable"]
     assert check_wait_usable(landed, "lady_day", world) == []
 
