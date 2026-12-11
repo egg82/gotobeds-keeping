@@ -8,6 +8,7 @@ import pytest
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import EndSlot, Refused, Serve, State, Terms, World, apply, counter, new_game, terms_offered
 from gotobeds_app.sim.branches.trust import trust_aims
+from tests.guided import unheld
 
 LIB = shipped()
 SEDGE = "wat_sedge_rings"
@@ -23,7 +24,7 @@ def at_sedge() -> State:
     """Every earlier beat let go, until Wat is at the counter with Mother Sedge's rings."""
     state = new_game(1, world())
     while counter(state, world()) != SEDGE:
-        state = apply(state, EndSlot(), world())
+        state = apply(state, unheld(state, world(), EndSlot()), world())
     return state
 
 

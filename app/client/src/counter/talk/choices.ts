@@ -59,6 +59,12 @@ export function choiceSpecs(visit: CounterView): Spec[] {
   return decline;
 }
 
+/** Why a guided First's visit holds the day while it is at the counter: the API refuses ending or waiting then
+ * (`guided_open`), so End is inert and this line says why. */
+export function heldText(visit: CounterView): string {
+  return `${firstName(visit)}'s case comes first. Settle it before you move on.`;
+}
+
 /** The visitor's first name, for a label that names them ("Let Wilf go"); "them" when the beat names nobody. */
 function firstName(visit: CounterView): string {
   return visit.who[0]?.name.split(' ')[0] ?? 'them';
@@ -133,6 +139,7 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   }
   if (ready && visit === null && wait !== null) box.append(offerButton(doc, wait, 'obj choice quiet wait-offer'));
   if (!ready || visit === null) return box;
+  if (visit.guided === true) box.append(el(doc, 'p', 'shop-line guided-held', heldText(visit)));
   if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
   if (visit.night_short !== null) box.append(el(doc, 'p', 'shop-line sealed', nightShortText(visit.night_short)));
   const look = lookOffer(visit, openCase);

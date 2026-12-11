@@ -4,6 +4,7 @@ from gotobeds_app import engine
 from gotobeds_app.api.views.blank_list import blank_list_view
 from gotobeds_app.services import shipped
 from gotobeds_app.minigames.diagnosis import check_case
+from tests.guided import unheld
 
 LIB = shipped()
 WORLD = LIB.world()
@@ -13,7 +14,7 @@ def _until(state: engine.State, beat: str) -> engine.State:
     for _ in range(200):
         if engine.counter(state, WORLD) == beat:
             return state
-        state = engine.apply(state, engine.Next() if engine.counter(state, WORLD) else engine.EndSlot(), WORLD)
+        state = engine.apply(state, unheld(state, WORLD, engine.Next() if engine.counter(state, WORLD) else engine.EndSlot()), WORLD)
     raise AssertionError(f"{beat} never came")
 
 

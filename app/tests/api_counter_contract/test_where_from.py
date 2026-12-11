@@ -14,6 +14,7 @@ from gotobeds_app.api.views.wall.ledger import ledger_view
 from gotobeds_app.services import shipped
 
 from .play import CASE
+from tests.guided import unheld
 
 HERB_BED: dict[str, Any] = {"kind": "herb_bed", "name": None, "who": None, "slot": "afternoon", "weekdays": []}
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
@@ -30,7 +31,7 @@ def _until(state: engine.State, done: Callable[[engine.State], bool]) -> engine.
     for _ in range(40):
         if done(state):
             return state
-        state = engine.apply(state, engine.Next() if engine.counter(state, world()) is not None else engine.EndSlot(), world())
+        state = engine.apply(state, unheld(state, world(), engine.Next() if engine.counter(state, world()) is not None else engine.EndSlot()), world())
     raise AssertionError("never reached")
 
 

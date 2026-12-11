@@ -12,6 +12,7 @@ from gotobeds_app.db.tables import saves
 from gotobeds_app.services import Services
 from gotobeds_app.saves.interface import Command
 from tests.api.test_make_http import Save
+from tests.guided import unheld
 
 Step = Callable[[engine.State], engine.Command | None]
 """The next command to play from a state, or None to stop there."""
@@ -40,6 +41,7 @@ def seed(save: Save, step: Step) -> engine.State:
     state = engine.replay(stored.seed, [engine.from_wire(c.kind, dict(c.payload)) for c in stored.tail], svc.world)
     played: list[Command] = []
     while (command := step(state)) is not None:
+        command = unheld(state, svc.world, command)
         state = engine.apply(state, command, svc.world)
         played.append(Command(*engine.to_wire(command)))
     if played:

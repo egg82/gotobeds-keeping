@@ -68,7 +68,7 @@ Villagers, ingredients, counter remedies, recipes, lines, visits, scenes and the
 `Diagnosis`, which `gotobeds_app.content` builds) where the sections above say `calendar`; `World(calendar)` has no content (`NO_CONTENT`), so no slot holds a beat and every rule
 above holds unchanged. With content, the played days' visits and scenes come to the counter one at a time, and the
 commands `Next`, `Decline` (`counter/decline.py`), `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
-deadlines are in `counter/visits.py`. `counter(state, world)` is the beat at the counter (`counter/order.py`). A visit or scene whose `when`
+deadlines are in `counter/visits.py`. A guided First's visit at the counter refuses `Decline` of it, `Next`, `EndSlot`, `Wait` and `WaitFor` with `GUIDED_OPEN` (`counter/guided.py`). `counter(state, world)` is the beat at the counter (`counter/order.py`). A visit or scene whose `when`
 does not hold does not come; `standing(state, beat)` is where a beat stands and `when_of(world, beat)` its `when`
 (`passing/beat_state.py`). `State` also carries `beat`, `ledger`
 (of `Open(visit, due)`) and `results` (`state.py`); `new_game` starts them at 0 and empty. Wire forms:
@@ -265,6 +265,7 @@ from .counter.idle import closing, closing_line, slot_done
 from .counter.introduce import greyed, step as introduction_step
 from .supply.blocked import blocked_wait
 from .counter.decline import DECLINED, is_offer
+from .counter.guided import GUIDED_OPEN, guided_open
 from .counter.daylight import FORMS, daylight_pick, first_daylight
 from .slots import day_facts, enter, is_shut, years_ahead
 from .world import MISS, NO_CONTENT, Called, Calling, Daylit, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
@@ -296,5 +297,5 @@ __all__ = [
     "earned", "WORKING_KINDS", "first_daylight", "first_working", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_ring", "stayed", "stays_until",
-    "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "LetItGo", "DECLINED", "is_offer",
+    "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "LetItGo", "GUIDED_OPEN", "guided_open", "DECLINED", "is_offer",
 ]

@@ -136,6 +136,21 @@ load check refuses a diagnosis case with more conditions than the plan's `diagno
 - **Rejected:** rule text up front. Two cold tests found it unreadable ("too much"), and an unguided lesson that
   allowed any action taught nothing about cause and effect.
 
+## The server refuses what the page never offers on a guided First
+
+A guided First's diagnosis visit (`guided` in `visits.json`, the visit's static flag) holds the day while it is at the
+counter. The page offers nothing there but the case: no let-go, no keeping it for later, and no waiting (the bar's End
+is drawn inert and a line says whose case comes first: "<Name>'s case comes first. Settle it before you move on.").
+The engine refuses what the page never offers, with `guided_open`: `Decline` of that visit, `Next`, `EndSlot`, `Wait`
+and `WaitFor` (`app/gotobeds_app/engine/counter/guided.py`). So a player who can only press what is offered, and a
+sim player that picks only from the offered choices (`sim/players`), reach the same place: the guided case is the first
+diagnosis served. The tutorial principle is that each puzzle is taught once, wherever it lands in the story. This holds
+it for the one authored case; when content puts another diagnosis ahead of hers, a gate goes red
+(`tests/sim_contract/test_first_diagnosis.py`) and the derived walk is built then (#817's fit: a smallest subset of the
+case's true marks, the standing condition, the first winner's remedy, and commit; `not state.diagnosed` as "first").
+- **Found by the sim, not the page:** the sim's random player once ended the slot with her at the counter (seed 14 met
+  another case first), and the page's End was live there too. Refusing Decline and defer alone would not have held it.
+
 ## Every mechanic is pointed at once, the first time it is needed
 
 "Players need to be directed to things the first time or they'll miss entire mechanics" (the owner, 2026-12-02, after

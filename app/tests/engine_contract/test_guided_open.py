@@ -17,7 +17,6 @@ def at_guided() -> engine.State:
     return state
 
 
-@pytest.mark.xfail(strict=True, reason="#817: the engine still accepts them")
 @pytest.mark.parametrize("command", [engine.Decline(GUIDED), engine.Next(), engine.EndSlot(), engine.Wait(1),
                                       engine.WaitFor("carter")], ids=lambda c: type(c).__name__)
 def test_the_guided_visit_at_the_counter_refuses_what_the_page_never_offers(at_guided: engine.State, command: engine.Command) -> None:
