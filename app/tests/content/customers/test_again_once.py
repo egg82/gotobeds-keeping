@@ -42,7 +42,6 @@ def test_a_second_arrival_opens_on_a_return_line():
     assert families and first == W.content.visit_by_id[families[0][0]].request[0] and second != first
 
 
-@pytest.mark.xfail(strict=True, reason="a family's third arrival says its return line again (#822 d)")
 def test_a_third_arrival_opens_on_words_not_said_before():
     families = _families(W)
     repeats = [f[0] for f in families if (o := _openings(W, f))[2] in o[:2]]
