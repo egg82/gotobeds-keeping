@@ -108,8 +108,9 @@ of still Saturdays is a column of stubs (no art, no words on the door), and the
 day strip and the door's label say how the past weeks went, in the past tense and never as a forecast: "Water mark: moved
 last time", "Water mark: stuck last time", or "Water mark: stuck 2 Saturdays running" counting the run up (never "0 Saturdays"). A working's preview says what the door will read on Saturday in four
 strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door's water mark will
-stay still on Saturday", "... move on Saturday all the same", "... stay still on Saturday all the same", "... move on
-Saturday"). The window
+stay still on Saturday 21 March", "... move on Saturday 21 March all the same", "... stay still on Saturday 21 March all the same",
+"... move on Saturday 21 March"). The date is the Saturday the engine reads next (`mark_on`, from `next_reading`), named
+because a working done on a Saturday night counts toward the following Saturday's reading, not the day it is done. The window
 shows who is at the door, from the server's `crowd` (`Chalk.crowd`): three villagers wait for the chalk while the mark moves,
 one walks past on the first still Saturday, and from the second nobody is there (`docs/story/village/living-with-the-marsh.md`,
 "Customs"). The figures are standing frames of the kit's villager sheets, cut by `tools/assets/specs/scenery.py`.

@@ -69,7 +69,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   its name giving the reason, the card beside it showing the hours left, while "Let <name> go" stays live. The card
   says whose serve it costs, "Serving Ivy · Takes 1 h", the name from the visit's `who`, and the same name is the card's
   accessible name (#433). **Where a remedy comes from shows once it is picked** (design ruling on #580): in the case,
-  after a remedy is picked and before the commit, the foot says "From Ebba's shelf · Takes 1 h" for a customer's
+  after a remedy is picked and before the commit, the foot says "From Ebba's shelf, not your stock · Takes 1 h" for a customer's
   remedy, or, for a remedy whose reply hands over a counter remedy, "Must be made · uses valerian, needs comfrey", from
   the recipe's inputs: "uses" for what the stock holds, "needs" for what it lacks. It keys on the counter view's
   `remedy_from` (per case remedy: `shelf` for a pool visit, `made` with its recipe's `needs` and each input's `short`),
