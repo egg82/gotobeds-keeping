@@ -40,14 +40,11 @@ class BottleCalling:
         return tuple(self.case.subject(s).kind for s in self.case.goal.comes)
 
     def seal(self, layers: tuple[str, ...]) -> Called:
-        """The bottle of `layers`, bottom first, sealed: its `outcome` id and the stock ingredients it uses up. The
+        """The bottle of `layers`, bottom first (the case's laid layers first), sealed: its `outcome` id and the stock ingredients it uses up. The
         minigame's refusal codes pass through as the engine's; a bottle that calls the wrong thing is refused
         `uncalled`, so it costs nothing."""
         try:
-            plan = bottle.start(self.case)
-            for item in layers:
-                plan = bottle.add(self.case, plan, item)
-            result = bottle.seal(self.case, plan)
+            result = bottle.seal(self.case, bottle.Plan(layers))
         except bottle.Refused as refused:
             raise Refused(refused.reason) from None
         if result.outcome is None:

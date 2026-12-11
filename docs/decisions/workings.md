@@ -216,6 +216,16 @@ bottle would call after every layer, so trying costs nothing; a bottle that call
 and the player tries again. Each commission authors its own items and goal (#86), and the solver holds a case's
 layers to the fewest a calling needs, as the releasing's hours are held to its fewest charms, so a wasted layer shows.
 
+A case may carry `laid` layers (#838): item ids already in the bottle when it opens, bottom first, someone's attempt
+that the player repairs and cannot take out (take-out is refused `laid_layer`; the page draws them locked and Start
+again leaves them). They count toward the case's `layers` ceiling and the case must leave room for at least one more.
+Everything the solver counts begins with them: its bottles and winners include the laid prefix (so a cross-case check
+compares whole bottles), while `fewest_layers`, the layer-to-spare check and a guide's steps (the derived walk too)
+count only the layers added on top. A laid layer uses up no stock, and the reading is unchanged. What the laid layers
+make possible is a block: salt can win only when something laid sits above a call that cannot be left out, which no case
+without `laid` can show. A sealed plan, an everyday bottle's `Daylight` plan included, carries the laid layers, so
+sealing is unchanged.
+
 It costs what a keeping costs (story bible, Magic rules, "The worker pays"): the whole night and the next keeping's
 price in years, recorded `"calling_back"` so it sticks the water mark. The years are named before the seal, by the
 same `keeping_price` the command pays by. What is called back is still kept, so it hangs a ring on the wall with no due

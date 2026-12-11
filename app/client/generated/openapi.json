@@ -2350,6 +2350,13 @@
             "type": "integer",
             "title": "Layers"
           },
+          "laid": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Laid"
+          },
           "guide": {
             "items": {
               "$ref": "#/components/schemas/BottleStepView"
@@ -2374,6 +2381,7 @@
           "comes",
           "gentle",
           "layers",
+          "laid",
           "guide",
           "done",
           "everyday"

@@ -21,8 +21,8 @@ const night = nightJson as StateView;
 const called = calledJson as CommandResult;
 
 function hand(table: BottleView, plan: Plan, guided: boolean): Hand {
-  return { plan, reading: readingOf(table, plan), layers: table.layers, guided, locked: false, miss: null,
-    step: guided ? currentStep(table.guide, plan) : null };
+  return { plan, reading: readingOf(table, plan), layers: table.layers, laid: table.laid.length, guided, locked: false, miss: null,
+    step: guided ? currentStep(table.guide, plan, table.laid.length) : null };
 }
 
 // The slip says the night and the years, from the API's preview, and the seal step names the price again. Its words are the
