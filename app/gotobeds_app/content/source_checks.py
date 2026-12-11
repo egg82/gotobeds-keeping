@@ -48,7 +48,8 @@ def check_sourcing(content: Content, calendar: Calendar) -> Iterator[Problem]:
 def lots_lines(content: Content) -> list[tuple[str, tuple[str, ...], set[str]]]:
     """The lots' lines as `checks.py` counts who says what: both in the shop's voice."""
     lots = content.lots
-    return [] if lots is None else [("lots.bought", (lots.bought,), set[str]()), ("lots.unbought", (lots.unbought,), set[str]())]
+    return [] if lots is None else [("lots.bought", (lots.bought,), set[str]()), ("lots.unbought", (lots.unbought,), set[str]()),
+                              ("lots.unbought_some", (lots.unbought_some,), set[str]())]
 
 
 def check_lots(content: Content, calendar: Calendar) -> Iterator[Problem]:
@@ -58,7 +59,7 @@ def check_lots(content: Content, calendar: Calendar) -> Iterator[Problem]:
     if lots.event not in {e.id for e in calendar.events}:
         yield Problem("lots.event", "unknown_id")
     lines = {x.id for x in content.lines}
-    yield from (Problem(f"lots.{k}", "unknown_id") for k, x in (("bought", lots.bought), ("unbought", lots.unbought)) if x not in lines)
+    yield from (Problem(f"lots.{k}", "unknown_id") for k, x in (("bought", lots.bought), ("unbought", lots.unbought), ("unbought_some", lots.unbought_some)) if x not in lines)
     carted = {s.id: s for s in content.sourcing if s.supply.kind == "event" and s.supply.ref == lots.event}
     for season, loads in lots.seasons.items():
         if season not in {s.id for s in calendar.seasons}:

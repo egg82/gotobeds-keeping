@@ -27,7 +27,7 @@ def test_over_http_the_end_sheet_and_sourcing_follow_which_lots_are_bought(make_
     assert {s["id"]: s["bought"] for s in sent.json()["state"]["sourcing"]} == {"herb_bed": False, "carter_order": False, "cart_spirits": True}
     again = save.send("source", {"sourcing": "cart_spirits", "pays": "sage"})
     assert again.status_code == 422 and again.json()["error"] == "already_bought"
-    assert bought()["cart_spirits"] and cart() == "Josiah's cart goes on to Coldhythe without your order."
+    assert bought()["cart_spirits"] and cart() == "Josiah's cart goes on to Coldhythe with the salt."
     sent = save.send("source", {"sourcing": "carter_order", "pays": "bog_myrtle"})
     assert sent.status_code == 200, sent.text
     assert bought() == {"herb_bed": False, "carter_order": True, "cart_spirits": True} and cart() is None

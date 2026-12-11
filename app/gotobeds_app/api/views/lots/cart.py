@@ -34,7 +34,14 @@ def cart_open(state: engine.State, world: engine.World) -> bool:
 
 
 def unbought_line(state: engine.State, world: engine.World) -> LineView | None:
-    """The line saying the cart goes on without the shop's order, when a lot on offer is still unbought."""
+    """The line saying the cart goes on without the shop's order, when a lot on offer is still unbought: with nothing
+    bought, without the order; with some bought, with the unbought goods named."""
     lots = world.content.lots
-    unbought = [x for x in lots_on_offer(state, world) if (x, state.day) not in state.bought]
-    return None if lots is None or not unbought else line_view(world.content, lots.unbought, state)
+    unbought = [x for x in sorted(lots_on_offer(state, world)) if (x, state.day) not in state.bought]
+    if lots is None or not unbought:
+        return None
+    if not any(day == state.day for _, day in state.bought):
+        return line_view(world.content, lots.unbought, state)
+    names = {i.id: i.name for i in world.content.ingredients}
+    goods = [names[next(s for s in world.content.sourcing if s.id == x).brings[0][0]] for x in unbought]
+    return line_view(world.content, lots.unbought_some, state, {"good": " and ".join(g[0].lower() + g[1:] for g in goods)})

@@ -39,13 +39,15 @@ at checkpoint FORMAT 8 with an empty `UPGRADES` step, since no live save holds o
 refused (`already_bought`), over the API as in the engine.
 
 The lots are bought in the supplies sheet, where the player finds them cold. On a cart afternoon the slip says Josiah's cart
-is in, and the Supplies button glows for as long as one lot is unbought. Each lot is a card ("Salt, one bag · Takes 1 h ·
-for:", what it takes with the stock held, what it brings) with its own Buy; the herb bed's card keeps "Do it". Both are
+is in, and the Supplies button glows for as long as one lot is unbought. Each lot is a card laid out as the herb bed's ("Salt, one bag"; Brings, with its stock and what it is
+used in; Costs one, the payments with the stock held; "Takes 1 h" in the footer) with its own Buy; the herb bed's card keeps "Do it". Both are
 `bring_in`, whose label is the sourcing's authored `verb` (a lot's is "Buy"), so no second control shares its outcome.
 Buy asks "What goes up to Coldhythe for it?" and lists each payment the shop holds, one choice each, nothing committed until
 one is picked; closing the prompt loses nothing. The pick says what happened ("Josiah takes your sage and hands down the
 salt.") and the card turns to "Bought today." with no Buy. A lot is bought once a day. On ending the slot with a lot
-unbought, the End sheet says "Josiah's cart goes on to Coldhythe without your order." and asks first. One line under the week
+unbought, the End sheet asks first and says so, built by the server: with nothing bought "Josiah's cart goes on to
+Coldhythe without your order."; with some bought, "Josiah's cart goes on to Coldhythe with the spirits." naming the unbought
+good. With every lot bought there is no line. One line under the week
 strip, at the panel's normal text size, names the lots: "Next cart, Friday: salt, spirits." or "Josiah's cart today: salt,
 spirits.". The missed-chance line and the "Needs salt" line on a commission wait for the imported goods, since no commission
 needs a cart input until then.

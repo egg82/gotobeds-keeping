@@ -54,7 +54,9 @@ def test_the_end_sheet_says_the_cart_goes_on_while_any_lot_is_unbought() -> None
     assert _text(end_slot_view(state, WORLD).cart) == "Josiah's cart goes on to Coldhythe without your order."
     assert end_slot_view(state, WORLD).lets_go
     one = replace(state, bought=(("carter_order", 2),))
-    assert _text(end_slot_view(one, WORLD).cart) == "Josiah's cart goes on to Coldhythe without your order."
+    assert _text(end_slot_view(one, WORLD).cart) == "Josiah's cart goes on to Coldhythe with the spirits."
+    other = replace(state, bought=(("cart_spirits", 2),))
+    assert _text(end_slot_view(other, WORLD).cart) == "Josiah's cart goes on to Coldhythe with the salt."
     assert end_slot_view(replace(state, bought=(("carter_order", 2), ("cart_spirits", 2))), WORLD).cart is None
     assert end_slot_view(_afternoon(3), WORLD).cart is None
 

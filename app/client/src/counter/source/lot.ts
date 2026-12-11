@@ -1,6 +1,6 @@
-// A lot on the cart, in the supplies sheet: its card ("Salt, one bag · Takes 1 h · for:", what it takes, what it brings, then
-// Buy) and the prompt Buy opens, which asks what goes up to Coldhythe for it and sends the one the player picks. The
-// server lists what it takes and what the shop holds of each; the page only draws it.
+// A lot on the cart, in the supplies sheet: its card, laid out as the herb bed's ("Salt, one bag", what it brings, what it costs
+// one of, "Takes 1 h", then Buy) and the prompt Buy opens, which asks what goes up to Coldhythe for it and sends the one the
+// player picks. The server lists what it takes and what the shop holds of each; the page only draws it.
 import type { HoldingView, PayView, SourcingView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
@@ -25,8 +25,9 @@ export function lotCard(doc: Document, view: SourcingView, buy: () => void): HTM
     `${b.ingredient.name}${countText(b.count)}`));
   const go = view.bought ? el(doc, 'p', 'bought', 'Bought today.') : actionButton(doc, 'bring_in', { sourcing: view.id, verb: view.verb }, 'obj make-go', view.takeable ? () => buy() : null);
   if (!view.bought) go.setAttribute('aria-label', `Buy ${view.name}`);
-  const box = el(doc, 'li', 'recipe source-card lot-card', el(doc, 'b', 'makes', view.name, ' · ', figureEl(doc, takesFigure(view.hours)), ' · for:'));
-  box.append(pair(doc, 'Takes one', ...view.pays.map((p) => payItem(doc, p))), pair(doc, 'Brings', ...brings), go);
+  const box = el(doc, 'li', 'recipe source-card lot-card', el(doc, 'b', 'makes', view.name));
+  box.append(pair(doc, 'Brings', ...brings), pair(doc, 'Costs one', ...view.pays.map((p) => payItem(doc, p))),
+    figureEl(doc, takesFigure(view.hours), 'cost'), go);
   return box;
 }
 
