@@ -56,6 +56,7 @@ def main(database: str, out: str) -> None:
 
 def write(out: str, name: str, body: object) -> None:
     folder = Path(out) / "counter" / "fixtures" / "stay"
+    folder.mkdir(parents=True, exist_ok=True)
     (folder / f"end_slot_preview_{name}.json").write_text(json.dumps(body, indent=1) + "\n")
     print(name)
 
