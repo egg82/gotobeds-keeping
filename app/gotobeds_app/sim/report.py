@@ -3,13 +3,14 @@
 import logging
 
 from .. import logs
+from ..content import Library
 from ..content.ceilings import Spread
 from gotobeds_app.engine import Command, World, post_on, stands_at, to_wire, years_spent
 
 from .branches import Branch, Floor, Named
 from .branches.reached import carried
 from .story.measured import MIN_N, SAMPLE_LIMIT
-from .policies import Measured
+from .policies import Measured, Taken, unfound, unpicked
 from .readout import REPEAT_TARGET, RUN_HOURS
 from .run import Failure, Run
 from .story.close import tally
@@ -148,6 +149,17 @@ def print_reach(measured: Measured, world: World) -> None:
         logs.info(LOG, "sim.hours_kind", policy=policy.name, aim=measured.aim or "-", **row)
     for failure in measured.failures:
         print_failure(failure)
+
+
+def print_answers(library: Library, world: World, found: Taken) -> None:
+    """Each offered answer no policy's run took, and each clue no run saw; a readout, never a failure."""
+    left, dark = unpicked(library, world, found), unfound(world, found)
+    logs.info(LOG, "sim.answers", visits=len(found.came), taken=len(found.picked), unpicked=len(left),
+              clues_unfound=len(dark))
+    for visit, answer in left:
+        logs.info(LOG, "sim.unpicked", visit=visit, answer=answer)
+    for shelf in dark:
+        logs.info(LOG, "sim.unfound_clue", shelf=shelf)
 
 
 def print_measured_sample() -> None:

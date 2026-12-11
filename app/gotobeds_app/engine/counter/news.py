@@ -1,6 +1,6 @@
 """What a visit says at the counter: its opening lines, then a diagnosis visit's request lines and one news line.
 
-The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) come before the visit's list. Every candidate is said at most once a save, the last (no `when`) included: it is
+The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) come before the visit's list, except those tagged `filler`, which come after it. Every candidate is said at most once a save, the last (no `when`) included: it is
 taken while its `when` holds and no visit has said it, and the visit then keeps it for the current stay (written to `State.said` when the
 visit comes to the counter, `with_news_said`, as `said.py` records). A visit with no unsaid candidate says no news.
 A return's `again` and `again_signs` lines are picked the same way, first unsaid wins, and written when it arrives.
@@ -14,14 +14,19 @@ from .customers import family_key, has_come
 from .order import counter
 from .said import note_said, note_said_in_stay, said_at, said_in_stay, was_said
 
+FILLER = "filler"
+
 
 def candidates(world: World, visit: Visit) -> tuple[News, ...]:
-    """The news a visit may say, in order: its villager's own candidates, then the visit's list; none for a visit with no
-    news of its own."""
+    """The news a visit may say, in order: its villager's own candidates, then the visit's list, then the villager's
+    `filler` candidates; none for a visit with no news of its own."""
     if not visit.news:
         return ()
     speaker = next((v for v in world.content.villagers if v.id == visit.villager), None)
-    return visit.news if speaker is None else (*speaker.news, *visit.news)
+    if speaker is None:
+        return visit.news
+    own = [n for n in speaker.news if n.tag != FILLER]
+    return (*own, *visit.news, *(n for n in speaker.news if n.tag == FILLER))
 
 
 def news_line(state: State, world: World, visit: Visit) -> str | None:

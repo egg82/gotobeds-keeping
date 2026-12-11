@@ -25,7 +25,9 @@ policy: {"name": text,
          diagnoses served so as to earn no trust), "seeds"?: how many seeds the pace check plays it with, "scene"?: a
          scene on the back step the pace check holds it to bringing, "about"?: how it plays, in words,
          "chooses"?: {visit: outcome} (served so, in place of what `serves` gives them), "stage"?: a stage of Cobb's
-         ladder (the Assessor check climbs to it with this policy's `chooses`, `scenes/assessor.py`)}
+         ladder (the Assessor check climbs to it with this policy's `chooses`, `scenes/assessor.py`),
+         "explores"?: true (with `player`: it answers each visit with the answer its seed turns to and finds each shelf's
+                     clue, `players/exploring.py`)}
 ```
 
 An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every
@@ -33,6 +35,7 @@ policy plays through the same engine commands the invariant runs check, so the p
 there. The invariant runs keep the `random`, `diligent` and `obliging` players."""
 
 from .load import Policy, load_policies, variants
+from .answers import Taken, unfound, unpicked
 from .runs import Measured, measure
 
-__all__ = ["Measured", "Policy", "load_policies", "measure", "variants"]
+__all__ = ["Measured", "Policy", "Taken", "load_policies", "measure", "unfound", "unpicked", "variants"]

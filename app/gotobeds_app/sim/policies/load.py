@@ -57,6 +57,9 @@ class Policy:
     """Visits it serves with its own outcome, in place of the one `serves` gives them."""
     stage: str | None = None
     """A stage of Cobb's ladder that the Assessor check (`scenes/assessor.py`) climbs to with this policy's choices."""
+    explores: bool = False
+    """It answers each visit with the answer its seed turns to and finds each shelf's clue (`players/exploring.py`), so
+    across seeds every answer is taken (`answers.py` lists any no run took)."""
 
 
 def _chance(data: dict[str, Any], key: str) -> float:
@@ -80,7 +83,7 @@ def _policy(data: dict[str, Any]) -> Policy:
                   bool(data.get("waits", False)), bool(data.get("light", False)), data.get("player"), data.get("ebba"),
                   bool(data.get("walks", True)), bool(data.get("stocks", False)), data.get("lets_down"), data.get("seeds"),
                   data.get("scene"), data.get("about"), tuple((str(v), str(o)) for v, o in data.get("chooses", {}).items()),
-                  data.get("stage"))
+                  data.get("stage"), bool(data.get("explores", False)))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

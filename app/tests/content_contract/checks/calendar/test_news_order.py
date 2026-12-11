@@ -88,3 +88,8 @@ def test_a_premise_line_is_never_compared() -> None:
 
 def test_the_shipped_news_keeps_the_order() -> None:
     assert list(check_news_order(shipped().content, shipped().calendar)) == []
+
+
+def test_a_filler_comes_last_and_an_ordinary_after_one_is_named() -> None:
+    assert problems(dated("ordinary", "a"), dated("filler", "b")) == []
+    assert problems(dated("filler", "b"), dated("ordinary", "a")) == [("villagers[1].news[1]", "news_out_of_order")]

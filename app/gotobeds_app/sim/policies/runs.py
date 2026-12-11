@@ -8,11 +8,13 @@ from gotobeds_app.engine import World
 from ..branches.routes import Route, route_player
 from ..branches.steer import once_per_state, steered, stocking
 from ..players import PLAYERS, Player
+from ..players.exploring import exploring
 from ..branches.pool import Forked
 from ..run import Failure, Run, play
 from ..story.close import Closed, close_of, missed_card
 from ..story.reach import Reach
 from .aims import policy_aims
+from .answers import Taken, taken
 from .load import Policy, load_policies, variants
 
 
@@ -25,12 +27,14 @@ class Measured:
     failures: tuple[Failure, ...]
     closes: tuple[Closed, ...] = field(default=())
     """How each run's ending closed, played on from its last state to the end card (`story/close.py`)."""
+    taken: Taken = field(default=Taken())
+    """The visits its runs reached, the answers they took and the clues they saw (`answers.py`)."""
 
 
 def policy_player(world: World, policy: Policy, aim: str | None, seed: int) -> Player:
     """The player for the run of `seed`: a seeded player of the content, or the steered player of the policy's aims."""
     if policy.player is not None:
-        return PLAYERS[policy.player]
+        return exploring(PLAYERS[policy.player], seed) if policy.explores else PLAYERS[policy.player]
     aims = policy_aims(world, policy, aim, seed)
     if policy.harmless:
         return route_player(Route(aim or "", policy.name, aims, harmless=True))
@@ -57,16 +61,17 @@ def measure(library: Library, seeds: int, only: frozenset[str] | None = None, jo
     processes (`branches/pool.py`); `only` limits it to those policies."""
     world, policies = library.world(), load_policies()
     kept = [(i, aim) for i, p in enumerate(policies) if only is None or p.name in only for aim in variants(world, p)]
-    found = {key: (Reach(), list[Failure](), list[Closed]()) for key in kept}
+    found = {key: (Reach(), list[Failure](), list[Closed](), [Taken()]) for key in kept}
     with Forked(library, jobs) as pool:
         plays = [(i, aim, seed) for i, aim in kept for seed in range(1, seeds + 1)]
         for (i, aim, _), run in zip(plays, pool.each(_played, plays), strict=True):
             found[i, aim][0].add(run)
+            found[i, aim][3][0] |= taken(library, world, run)
             found[i, aim][1].extend(run.failures)
             closed = close_of(run.state, world)
             if closed is not None:
                 found[i, aim][2].append(closed)
                 bad = missed_card(closed)
                 found[i, aim][1].extend([Failure(run.seed, run.player, bad, run.log)] if bad is not None else [])
-    return [Measured(policies[i], aim, reach, tuple(failures), tuple(closes))
-            for (i, aim), (reach, failures, closes) in found.items()]
+    return [Measured(policies[i], aim, reach, tuple(failures), tuple(closes), seen[0])
+            for (i, aim), (reach, failures, closes, seen) in found.items()]
