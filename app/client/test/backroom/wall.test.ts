@@ -45,3 +45,15 @@ assert.equal(wall([slack]).layer.querySelector('.why'), null, 'a live Renew has 
   const { layer } = wall([{ ...slack, slack: false, state: 'tight till Michaelmas', renew: null }]);
   assert.equal(layer.querySelector('.renew'), null, 'a tight ring offers no renewal');
 }
+
+// With several slack rings the wall has one Renew, for the ring last chosen (the first until another is tapped).
+{
+  const rings = ['kit', 'wat', 'sedge'].map((id) => ({ ...slack, ring: id, name: id, renew: { ...renew, ring: id } }));
+  const { layer, taps } = wall(rings);
+  assert.equal(layer.querySelectorAll('.renew').length, 1, 'the cost is drawn once, not once a ring');
+  tap(layer, '.renew');
+  layer.querySelectorAll<FakeElement>('.pick')[2]?.click();
+  tap(layer, '.renew');
+  assert.deepEqual(taps.map((r) => r.ring), ['kit', 'sedge'], 'the chosen ring is the one renewed');
+  assert.equal(layer.querySelectorAll('.renew').length, 1, 'and still drawn once');
+}
