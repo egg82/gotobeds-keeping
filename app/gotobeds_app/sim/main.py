@@ -3,6 +3,7 @@
 
 import argparse
 import logging
+from functools import reduce
 from collections.abc import Sequence
 from pathlib import Path
 
@@ -13,7 +14,7 @@ from gotobeds_app.content.ceilings import built, shipped, spread
 from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_names, check_reached, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
+from .report import (LOG, print_answers, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
                      print_guaranteed, print_pace, print_reach, print_reach_floor, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze)
 from .run import Failure, Run, play
 from .guarantee.runs import imperfect_runs
@@ -22,7 +23,7 @@ from .story.marks import density_failures, load_floor, measure_density
 from .story.pace import pace_failures, step_failures, years_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
-from .policies import measure
+from .policies import Taken, measure
 from .policies.reach_floor import load_reach_floor, reach_failures
 from .sweep.shard import parse, use
 from .sweep.summary import write as write_summary
@@ -138,6 +139,7 @@ def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
                                         library.unthreadings, library.forgettings)))
     print_measured_sample()
     found = measure(library, seeds, jobs=jobs)
+    print_answers(library, world, reduce(Taken.__or__, (m.taken for m in found), Taken()))
     for measured in found:
         print_reach(measured, world)
         failures += measured.failures

@@ -33,6 +33,7 @@ policy plays through the same engine commands the invariant runs check, so the p
 there. The invariant runs keep the `random`, `diligent` and `obliging` players."""
 
 from .load import Policy, load_policies, variants
+from .answers import Taken, unfound, unpicked
 from .runs import Measured, measure
 
-__all__ = ["Measured", "Policy", "load_policies", "measure", "variants"]
+__all__ = ["Measured", "Policy", "Taken", "load_policies", "measure", "unfound", "unpicked", "variants"]
