@@ -1,14 +1,12 @@
 {
- "save_id": 1,
- "commands": 95,
- "day": 33,
+ "save_id": 244,
+ "commands": 88,
+ "day": 31,
  "month": 3,
- "day_of_month": 6,
- "weekday": "friday",
+ "day_of_month": 4,
+ "weekday": "wednesday",
  "feast": null,
- "village_names": [
-  "Carter"
- ],
+ "village_names": [],
  "moon": "waning_gibbous",
  "season": "thaw",
  "weather": "rain",
@@ -67,23 +65,15 @@
     "portrait": "abner"
    },
    "due": {
-    "day": 37,
+    "day": 35,
     "month": 3,
-    "day_of_month": 10,
-    "weekday": "tuesday",
+    "day_of_month": 8,
+    "weekday": "sunday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Carter"
-    ],
+    "village_names": [],
     "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "thaw",
     "weather": "fog"
@@ -99,13 +89,29 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "abner_salt",
-    "kind": "secret",
-    "name": "Ask him to teach you something he knows",
-    "brings": [],
-    "page": "Salt"
+    "term": "abner_sundew",
+    "kind": "rarity",
+    "name": "Ask him for a sundew",
+    "brings": [
+     {
+      "id": "sundew",
+      "name": "Sundew",
+      "kind": "ingredient",
+      "held_now": 1,
+      "held_after": 2,
+      "used_in": [],
+      "label": null,
+      "owed": []
+     }
+    ],
+    "page": null
    },
    "declinable": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": null,
+    "no_second_chance": null
+   },
    "no_counter_time": false
   }
  ],
@@ -224,35 +230,43 @@
     "portrait": "nan"
    },
    "due": {
-    "day": 388,
+    "day": 387,
     "month": 2,
-    "day_of_month": 24,
-    "weekday": "wednesday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "snow"
-   },
-   "is_due": false,
-   "holds_through": {
-    "day": 391,
-    "month": 2,
-    "day_of_month": 27,
-    "weekday": "saturday",
+    "day_of_month": 23,
+    "weekday": "tuesday",
     "years_ahead": 1,
     "feast": null,
     "village_names": [
-     "Chalk"
+     "Carter"
     ],
     "moon": "waning_gibbous",
     "events": [
      {
-      "id": "chalk",
-      "name": "The chalk",
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "is_due": false,
+   "holds_through": {
+    "day": 390,
+    "month": 2,
+    "day_of_month": 26,
+    "weekday": "friday",
+    "years_ahead": 1,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
       "hour": null
      }
     ],
@@ -284,44 +298,36 @@
    "release": "maud_nights",
    "ring": "maud",
    "due": {
-    "day": 37,
+    "day": 35,
     "month": 3,
-    "day_of_month": 10,
-    "weekday": "tuesday",
+    "day_of_month": 8,
+    "weekday": "sunday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Carter"
-    ],
+    "village_names": [],
     "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "thaw",
     "weather": "fog"
    },
    "hours": 6,
    "sleeps": {
-    "day": 34,
+    "day": 32,
     "month": 3,
-    "day_of_month": 7,
-    "weekday": "saturday",
+    "day_of_month": 5,
+    "weekday": "thursday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [
-     "Chalk"
+     "Cobb"
     ],
     "moon": "waning_gibbous",
     "events": [
      {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
      }
     ],
     "closed": [],
@@ -363,21 +369,21 @@
  "stay_up": {
   "hours": 6,
   "sleeps": {
-   "day": 34,
+   "day": 32,
    "month": 3,
-   "day_of_month": 7,
-   "weekday": "saturday",
+   "day_of_month": 5,
+   "weekday": "thursday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [
-    "Chalk"
+    "Cobb"
    ],
    "moon": "waning_gibbous",
    "events": [
     {
-     "id": "chalk",
-     "name": "The chalk",
-     "hour": null
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
     }
    ],
    "closed": [],
@@ -529,6 +535,33 @@
   ],
   "last_visit": {
    "on": {
+    "day": 25,
+    "month": 2,
+    "day_of_month": 26,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "stage": null,
+   "lines": [],
+   "news": false
+  },
+  "next_visit": {
+   "on": {
     "day": 32,
     "month": 3,
     "day_of_month": 5,
@@ -550,36 +583,9 @@
     "season": "thaw",
     "weather": "rain"
    },
+   "known": true,
    "stage": null,
-   "lines": [],
-   "news": true
-  },
-  "next_visit": {
-   "on": {
-    "day": 39,
-    "month": 3,
-    "day_of_month": 12,
-    "weekday": "thursday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
-    "closed": [],
-    "season": "thaw",
-    "weather": "fog"
-   },
-   "known": false,
-   "stage": null,
-   "if_stuck": "weighs",
+   "if_stuck": null,
    "if_moving": null
   },
   "book_back": null,
@@ -605,21 +611,21 @@
  "end_lands": {
   "slot": "morning",
   "day": {
-   "day": 34,
+   "day": 32,
    "month": 3,
-   "day_of_month": 7,
-   "weekday": "saturday",
+   "day_of_month": 5,
+   "weekday": "thursday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [
-    "Chalk"
+    "Cobb"
    ],
    "moon": "waning_gibbous",
    "events": [
     {
-     "id": "chalk",
-     "name": "The chalk",
-     "hour": null
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
     }
    ],
    "closed": [],

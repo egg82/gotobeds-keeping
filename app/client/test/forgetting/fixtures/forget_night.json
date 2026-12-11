@@ -1,13 +1,13 @@
 {
- "save_id": 1,
- "commands": 130,
- "day": 44,
+ "save_id": 243,
+ "commands": 121,
+ "day": 41,
  "month": 3,
- "day_of_month": 17,
- "weekday": "tuesday",
+ "day_of_month": 14,
+ "weekday": "saturday",
  "feast": null,
  "village_names": [
-  "Carter"
+  "Chalk"
  ],
  "moon": "waning_crescent",
  "season": "thaw",
@@ -62,13 +62,18 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "lettice_carters",
-    "kind": "secret",
-    "name": "Ask her to tell you something she has heard",
+    "term": "lettice_nothing",
+    "kind": "nothing",
+    "name": "Ask for nothing",
     "brings": [],
-    "page": "Horse chestnuts"
+    "page": null
    },
    "declinable": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": null,
+    "no_second_chance": null
+   },
    "no_counter_time": false
   }
  ],
@@ -79,6 +84,13 @@
    "kind": "ingredient",
    "name": "Eel",
    "icon": "fish",
+   "count": 1
+  },
+  {
+   "id": "sundew",
+   "kind": "ingredient",
+   "name": "Sundew",
+   "icon": "sundew",
    "count": 1
   }
  ],
@@ -159,35 +171,43 @@
     "portrait": "nan"
    },
    "due": {
-    "day": 388,
+    "day": 387,
     "month": 2,
-    "day_of_month": 24,
-    "weekday": "wednesday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "snow"
-   },
-   "is_due": false,
-   "holds_through": {
-    "day": 391,
-    "month": 2,
-    "day_of_month": 27,
-    "weekday": "saturday",
+    "day_of_month": 23,
+    "weekday": "tuesday",
     "years_ahead": 1,
     "feast": null,
     "village_names": [
-     "Chalk"
+     "Carter"
     ],
     "moon": "waning_gibbous",
     "events": [
      {
-      "id": "chalk",
-      "name": "The chalk",
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "is_due": false,
+   "holds_through": {
+    "day": 390,
+    "month": 2,
+    "day_of_month": 26,
+    "weekday": "friday",
+    "years_ahead": 1,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
       "hour": null
      }
     ],
@@ -221,14 +241,14 @@
    },
    "kept": null,
    "due": {
-    "day": 407,
+    "day": 42,
     "month": 3,
     "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
+    "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
-    "moon": "first_quarter",
+    "moon": "waning_crescent",
     "events": [],
     "closed": [],
     "season": "thaw",
@@ -236,14 +256,14 @@
    },
    "is_due": false,
    "holds_through": {
-    "day": 407,
+    "day": 42,
     "month": 3,
     "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
+    "weekday": "sunday",
+    "years_ahead": 0,
     "feast": null,
     "village_names": [],
-    "moon": "first_quarter",
+    "moon": "waning_crescent",
     "events": [],
     "closed": [],
     "season": "thaw",
@@ -459,24 +479,18 @@
  "stay_up": {
   "hours": 6,
   "sleeps": {
-   "day": 45,
+   "day": 42,
    "month": 3,
-   "day_of_month": 18,
-   "weekday": "wednesday",
+   "day_of_month": 15,
+   "weekday": "sunday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_crescent",
-   "events": [
-    {
-     "id": "nine_nights",
-     "name": "The nine nights",
-     "hour": null
-    }
-   ],
+   "events": [],
    "closed": [],
    "season": "thaw",
-   "weather": "fog"
+   "weather": "rain"
   },
   "later": [],
   "workable": true
@@ -516,11 +530,11 @@
   }
  ],
  "costs": {
-  "years_spent": 12,
-  "next_keeping_years": 6,
+  "years_spent": 7,
+  "next_keeping_years": 5,
   "years_limit": 45,
   "takes_last_years": false,
-  "years_after_next": 18,
+  "years_after_next": 12,
   "room_after_next": null,
   "mornings_slept": 0,
   "sleep_band": 0,
@@ -704,24 +718,18 @@
  "end_lands": {
   "slot": "morning",
   "day": {
-   "day": 45,
+   "day": 42,
    "month": 3,
-   "day_of_month": 18,
-   "weekday": "wednesday",
+   "day_of_month": 15,
+   "weekday": "sunday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],
    "moon": "waning_crescent",
-   "events": [
-    {
-     "id": "nine_nights",
-     "name": "The nine nights",
-     "hour": null
-    }
-   ],
+   "events": [],
    "closed": [],
    "season": "thaw",
-   "weather": "fog"
+   "weather": "rain"
   },
   "past_next": false
  },

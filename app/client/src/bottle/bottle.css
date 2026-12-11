@@ -10,6 +10,8 @@
   background: rgba(150, 130, 190, .16); }
 .bt-body .bt-layer .cap { background: none; text-align: left; white-space: normal; padding: 0; }
 .bt-body .bt-layer.empty { background: none; outline: calc(var(--iu) * 1px) dashed var(--g4); outline-offset: calc(var(--iu) * -1px); justify-content: center; }
+.bt-body .bt-layer.laid { outline: calc(var(--iu) * 1px) solid var(--g4); outline-offset: calc(var(--iu) * -1px); }
+.bt-body .bt-layer .laid-tag { margin-left: auto; white-space: nowrap; color: var(--g6); font-size: .8em; }
 .bt-body .bt-layer.empty.next { outline-color: var(--g6); }
 .bt-body .bt-layer.empty .cap { color: var(--g6); }
 .bt-tray .pick .none { color: var(--amb); font-size: .75em; }

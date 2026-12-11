@@ -216,6 +216,16 @@ bottle would call after every layer, so trying costs nothing; a bottle that call
 and the player tries again. Each commission authors its own items and goal (#86), and the solver holds a case's
 layers to the fewest a calling needs, as the releasing's hours are held to its fewest charms, so a wasted layer shows.
 
+A case may carry `laid` layers (#838): item ids already in the bottle when it opens, bottom first, someone's attempt
+that the player repairs and cannot take out (take-out is refused `laid_layer`; the page draws them locked and Start
+again leaves them). They count toward the case's `layers` ceiling and the case must leave room for at least one more.
+Everything the solver counts begins with them: its bottles and winners include the laid prefix (so a cross-case check
+compares whole bottles), while `fewest_layers`, the layer-to-spare check and a guide's steps (the derived walk too)
+count only the layers added on top. A laid layer uses up no stock, and the reading is unchanged. What the laid layers
+make possible is a block: salt can win only when something laid sits above a call that cannot be left out, which no case
+without `laid` can show. A sealed plan, an everyday bottle's `Daylight` plan included, carries the laid layers, so
+sealing is unchanged.
+
 It costs what a keeping costs (story bible, Magic rules, "The worker pays"): the whole night and the next keeping's
 price in years, recorded `"calling_back"` so it sticks the water mark. The years are named before the seal, by the
 same `keeping_price` the command pays by. What is called back is still kept, so it hangs a ring on the wall with no due
@@ -272,8 +282,7 @@ The First stays callable after its commission lapses (design ruling on #225: Wat
 costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no
 due day, and runs as the guided First. Calling it late records the same result an on-time First does, which is what
 the dog keys on, so there is no new field: the listing is derived from that `"none"` and the reply's `stays_until`
-(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. While it
-stays, a night that ends with it open does not skip days. It stays through the night of day 159, not 161: the calendar
+(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. It stays through the night of day 159, not 161: the calendar
 shows each day for certain two days ahead (`CERTAIN_DAYS`), so a call on day 160 or 161 would change the shown day 162,
 and `check_whens` counts `stays_until` as the last day the First can be open. One who never calls it gets no dog, which
 the wall shows. Once an ending is fixed it is listed no more, as no working is ("Once an ending is fixed, play is its
@@ -344,6 +353,21 @@ customer's remedy is, on the spot, in the morning or afternoon, for the flat ser
 years and no night, hangs no ring, opens no commission, records no asker and so ties nobody. The visit concludes on the
 reply as a serve does. Letting the visitor go is a plain `next`: an ask that only makes up a bottle is a customer's
 errand, not an offer, so it has no decline and needs no echo (`Visit.is_offer`).
+
+No two bottles share an answer (#838): the content check `same_answer` (`app/gotobeds_app/content/callings/checks.py`)
+compares every pair of calling cases, night and everyday alike, by their winning bottles read as item kinds bottom first
+(the laid layers included), and refuses a pair with a bottle in common. The sims met all 55 pairs of the eleven cases
+together in at least one run, so no pair is left out for never meeting. A case may say `repeats: "<case id>"` to keep one
+pair on purpose; it exempts only that pair, and a `repeats` that names an unknown case, or one it no longer shares an
+answer with, is refused (`unknown_id`, `stale_repeats`). The shipped repeats are `wat_browband` after `wilf_step` and `ivy_ring` after
+`tom_door` (a night calling that is the glass bottle's first use of an idea an everyday bottle already taught, and canon
+that cannot be rewritten truthfully), and `ivy_hens` after `cobb_doorstep` (a deliberate ruling: every
+gentle daylight shape is taken, the lines differ, and it sits beside the `ivy_ring`/`tom_door` and
+`wat_browband`/`wilf_step` repeats). The rest differ by shape. Hob's dairy is angry, an ill wish turned back on whoever
+overlooked the churn with the pins and no honey (honey sends it back gentle: the folk rule says so); Josiah's stable
+opens with his sister's water and chestnut already in the crock (`laid`), so the way to win is salt over the chestnut,
+then the pins and the honey, and the request names her start so the laid layers are someone's attempt the player repairs.
+A daylight goal that reaches only a harm may be angry: it is the ill wish sent back, never a person named.
 
 Every daylight form shares one counter command and one reply field: `Daylight(visit, plan)` and the reply's `daylight`,
 `{kind, case}` (design ruling on #660). The kind is a field, so the bottle was moved onto it first and the knot and the

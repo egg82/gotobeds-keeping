@@ -1,14 +1,12 @@
 {
- "save_id": 1,
- "commands": 269,
- "day": 149,
- "month": 6,
- "day_of_month": 30,
- "weekday": "tuesday",
+ "save_id": 242,
+ "commands": 255,
+ "day": 150,
+ "month": 7,
+ "day_of_month": 1,
+ "weekday": "wednesday",
  "feast": null,
- "village_names": [
-  "Carter"
- ],
+ "village_names": [],
  "moon": "waning_gibbous",
  "season": "green",
  "weather": "fog",
@@ -25,26 +23,26 @@
     "portrait": "wat"
    },
    "due": {
-    "day": 152,
+    "day": 153,
     "month": 7,
-    "day_of_month": 3,
-    "weekday": "friday",
+    "day_of_month": 4,
+    "weekday": "saturday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [
-     "Carter"
+     "Chalk"
     ],
     "moon": "waning_gibbous",
     "events": [
      {
-      "id": "carter",
-      "name": "The carter",
+      "id": "chalk",
+      "name": "The chalk",
       "hour": null
      }
     ],
     "closed": [],
     "season": "green",
-    "weather": "fog"
+    "weather": null
    },
    "owes": null,
    "works": null,
@@ -58,6 +56,15 @@
    "terms": [],
    "taken": null,
    "declinable": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": "The mare's browband",
+    "no_second_chance": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": "wat"
+    }
+   },
    "no_counter_time": false
   }
  ],
@@ -92,17 +99,17 @@
    "count": 1
   },
   {
-   "id": "horse_chestnut",
-   "kind": "ingredient",
-   "name": "Horse chestnuts",
-   "icon": "chestnut",
-   "count": 2
-  },
-  {
    "id": "sage",
    "kind": "ingredient",
    "name": "Sage",
    "icon": "sage",
+   "count": 1
+  },
+  {
+   "id": "sundew",
+   "kind": "ingredient",
+   "name": "Sundew",
+   "icon": "sundew",
    "count": 1
   }
  ],
@@ -228,6 +235,75 @@
     "weather": "fog"
    },
    "renewal": null
+  },
+  {
+   "ring": "bryony",
+   "name": "Bryony's keeping",
+   "asked_by": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "kept": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "due": {
+    "day": 454,
+    "month": 5,
+    "day_of_month": 1,
+    "weekday": "saturday",
+    "years_ahead": 1,
+    "feast": {
+     "id": "may_day",
+     "name": "May Day",
+     "hour": null
+    },
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     },
+     {
+      "id": "may_fair",
+      "name": "The May fair",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": null
+   },
+   "is_due": false,
+   "holds_through": {
+    "day": 457,
+    "month": 5,
+    "day_of_month": 4,
+    "weekday": "tuesday",
+    "years_ahead": 1,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "renewal": null
   }
  ],
  "night_work": [],
@@ -244,30 +320,31 @@
    "ring": "browband",
    "name": "The mare's browband",
    "due": {
-    "day": 152,
+    "day": 153,
     "month": 7,
-    "day_of_month": 3,
-    "weekday": "friday",
+    "day_of_month": 4,
+    "weekday": "saturday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [
-     "Carter"
+     "Chalk"
     ],
     "moon": "waning_gibbous",
     "events": [
      {
-      "id": "carter",
-      "name": "The carter",
+      "id": "chalk",
+      "name": "The chalk",
       "hour": null
      }
     ],
     "closed": [],
     "season": "green",
-    "weather": "fog"
+    "weather": null
    },
    "stays_until": null,
+   "let_go": null,
    "hours": 6,
-   "years": 7,
+   "years": 8,
    "workable": true,
    "sticks_mark": true,
    "mark_on": {
@@ -299,15 +376,23 @@
  "stay_up": {
   "hours": 6,
   "sleeps": {
-   "day": 150,
+   "day": 151,
    "month": 7,
-   "day_of_month": 1,
-   "weekday": "wednesday",
+   "day_of_month": 2,
+   "weekday": "thursday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [],
+   "village_names": [
+    "Cobb"
+   ],
    "moon": "waning_gibbous",
-   "events": [],
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
    "closed": [],
    "season": "green",
    "weather": "fog"
@@ -322,7 +407,7 @@
     "name": "Bryony Teale",
     "portrait": "bryony"
    },
-   "trust": 6
+   "trust": 7
   },
   {
    "patron": {
@@ -350,12 +435,12 @@
   }
  ],
  "costs": {
-  "years_spent": 18,
-  "next_keeping_years": 7,
+  "years_spent": 25,
+  "next_keeping_years": 8,
   "years_limit": 45,
   "takes_last_years": false,
-  "years_after_next": 25,
-  "room_after_next": 2,
+  "years_after_next": 33,
+  "room_after_next": 1,
   "mornings_slept": 2,
   "sleep_band": 1,
   "memories_spent": 0,
@@ -386,19 +471,19 @@
  "chalk": {
   "readings": [
    {
-    "inches": 36,
+    "inches": 38,
     "stuck": false
    },
    {
-    "inches": 33,
+    "inches": 35,
     "stuck": false
    },
    {
-    "inches": 30,
+    "inches": 32,
     "stuck": false
    },
    {
-    "inches": 27,
+    "inches": 29,
     "stuck": false
    }
   ],
@@ -420,7 +505,7 @@
   "wall.jar": "linctus_jar",
   "counter.cups": null,
   "counter.mid_a": "calling_jug",
-  "counter.mid_b": "basket",
+  "counter.mid_b": null,
   "counter.books": "book_stack",
   "back.table": null,
   "back.crates": "crates_pair"
@@ -559,15 +644,23 @@
  "end_lands": {
   "slot": "morning",
   "day": {
-   "day": 150,
+   "day": 151,
    "month": 7,
-   "day_of_month": 1,
-   "weekday": "wednesday",
+   "day_of_month": 2,
+   "weekday": "thursday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [],
+   "village_names": [
+    "Cobb"
+   ],
    "moon": "waning_gibbous",
-   "events": [],
+   "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    }
+   ],
    "closed": [],
    "season": "green",
    "weather": "fog"

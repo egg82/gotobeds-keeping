@@ -1,0 +1,47 @@
+"""What letting a commission go now would do, for the page's confirm (`LetItGo`, docs/decisions/days.md, "Every played day is
+worth playing"): the cost its lapse would have and the object that goes back with it."""
+
+from pydantic import BaseModel
+
+from .... import engine
+from ....engine.passing.stood import missed, second_of
+from ...counter_views import accepted
+from ..items import PersonView, person
+
+
+class LetGoView(BaseModel):
+    """What a `let_it_go` command naming the commission would do, offered only while it would be accepted."""
+
+    promise_broken: bool
+    """Work was promised on it, so letting it go costs the patron's trust as its lapse would; False for a lapsed stay,
+    whose lapse already did."""
+    ring: str | None
+    """The name of the object that goes back with it, when its reply keeps one callable (`stays_until`); None otherwise."""
+    no_second_chance: PersonView | None
+    """Whose second offer of this visit (`Visit.second_chance_of`) never comes once it is let go, because its result then
+    is `"none"`, a state the second offer does not follow; None when it has no second offer, or follows a miss."""
+
+
+def let_go_view(state: engine.State, world: engine.World, visit: str, promised_only: bool) -> LetGoView | None:
+    """The view for the commission `visit`, open on the ledger or a lapsed stay; None when the command would be refused,
+    or a guided First's diagnosis (days 1-2 offer only the guided action, as `declinable` does), or, with `promised_only`,
+    when nothing was promised on it (it is turned down instead)."""
+    guided = any(v.id == visit and v.guided for v in world.content.visits)
+    if guided or not accepted(state, engine.LetItGo(visit), world):
+        return None
+    entry = next((o for o in (*state.ledger, *engine.stayed(state, world)) if o.visit == visit), None)
+    if entry is None or (promised_only and not entry.promised):
+        return None
+    until = engine.stays_until(world, entry)
+    ring = None if until is None else engine.stay_ring(world, visit, until)
+    names = {r.id: r.name for r in world.content.rings}
+    return LetGoView(promise_broken=entry in state.ledger and entry.promised, ring=None if ring is None else names[ring],
+                     no_second_chance=_no_second_chance(world, visit))
+
+
+def _no_second_chance(world: engine.World, visit: str) -> PersonView | None:
+    first = next(v for v in world.content.visits if v.id == visit)
+    again = second_of(world, visit)
+    if again is None or "none" in missed(first):
+        return None
+    return person(world.content, next(v.villager for v in world.content.visits if v.id == again))

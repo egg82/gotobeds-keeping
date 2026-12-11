@@ -12,6 +12,7 @@ from ...day_views import DayView, day_at
 from ..items import CounterRemedyView, PersonView, person
 from ..sources import NeedView, inputs_for
 from ..terms import TermView, offered_terms, taken_term
+from .let_go import LetGoView, let_go_view
 
 
 class CallBackView(BaseModel):
@@ -59,6 +60,9 @@ class LedgerView(BaseModel):
     """The term asked for its night work, paid when the work is done; None when none was asked."""
     declinable: bool
     """A `decline` command naming `visit` would be accepted now: it is not yet diagnosed or promised."""
+    let_go: LetGoView | None
+    """What a `let_it_go` command naming `visit` would do, when it would be accepted and work was promised on it (a commission
+    not yet promised is turned down: `declinable`); None otherwise."""
     no_counter_time: bool
     """It is not yet diagnosed, a remedy one of its outcomes owes is not on the shelf, and no counter slot is left before
     it falls due: a `serve` owing that remedy is refused `no_counter_time`, and the page says so on its note."""
@@ -86,6 +90,7 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
                       taken=taken_term(state, world, visit_id),
                       declinable=accepted(state, engine.Decline(visit_id), world),
+                      let_go=let_go_view(state, world, visit_id, promised_only=True),
                       no_counter_time=entry is not None and not entry.promised and _no_counter_time(state, world, visit, due))
 
 

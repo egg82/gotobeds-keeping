@@ -70,6 +70,8 @@ whose heading is not in that file.
   at the counter, never in its place.
 - [Declining is a verb on every offer](decisions/counter.md): turning an offer down is always allowed until work is
   promised, and costs nothing.
+- [Open work can be let go now](decisions/counter.md): a commission with work promised, or a lapsed stay, can be let go
+  at once, settling as its lapse would, behind a confirm that shows the cost.
 - [Every visit ends with the visitor going](decisions/counter.md): a visit ends on the visitor's last word and an exit
   line keyed on how it ended.
 - [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the

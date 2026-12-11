@@ -1,15 +1,13 @@
 {
  "state": {
-  "save_id": 37,
-  "commands": 26,
-  "day": 9,
+  "save_id": 220,
+  "commands": 29,
+  "day": 10,
   "month": 2,
-  "day_of_month": 10,
-  "weekday": "tuesday",
+  "day_of_month": 11,
+  "weekday": "wednesday",
   "feast": null,
-  "village_names": [
-   "Carter"
-  ],
+  "village_names": [],
   "moon": "waning_crescent",
   "season": "winter",
   "weather": "fog",
@@ -253,6 +251,7 @@
     "terms": [],
     "taken": null,
     "declinable": true,
+    "let_go": null,
     "no_counter_time": false
    },
    {
@@ -318,6 +317,11 @@
      "page": null
     },
     "declinable": false,
+    "let_go": {
+     "promise_broken": true,
+     "ring": null,
+     "no_second_chance": null
+    },
     "no_counter_time": false
    }
   ],
@@ -870,23 +874,15 @@
   "end_lands": {
    "slot": "afternoon",
    "day": {
-    "day": 9,
+    "day": 10,
     "month": 2,
-    "day_of_month": 10,
-    "weekday": "tuesday",
+    "day_of_month": 11,
+    "weekday": "wednesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Carter"
-    ],
+    "village_names": [],
     "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "winter",
     "weather": "fog"
@@ -1090,7 +1086,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 26,
+  "after": 29,
   "said": [
    {
     "line": {

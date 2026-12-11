@@ -2350,6 +2350,13 @@
             "type": "integer",
             "title": "Layers"
           },
+          "laid": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Laid"
+          },
           "guide": {
             "items": {
               "$ref": "#/components/schemas/BottleStepView"
@@ -2374,6 +2381,7 @@
           "comes",
           "gentle",
           "layers",
+          "laid",
           "guide",
           "done",
           "everyday"
@@ -2545,6 +2553,16 @@
               }
             ]
           },
+          "let_go": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LetGoView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "hours": {
             "type": "integer",
             "title": "Hours"
@@ -2592,6 +2610,7 @@
           "name",
           "due",
           "stays_until",
+          "let_go",
           "hours",
           "years",
           "workable",
@@ -4745,6 +4764,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/OpeningScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/LetItGoScreen"
                 }
               ],
               "discriminator": {
@@ -4758,6 +4780,7 @@
                   "forgetting": "#/components/schemas/ForgettingScreen",
                   "grimoire": "#/components/schemas/GrimoireScreen",
                   "jars": "#/components/schemas/PlainScreen",
+                  "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
@@ -5016,6 +5039,16 @@
             "type": "boolean",
             "title": "Declinable"
           },
+          "let_go": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LetGoView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "no_counter_time": {
             "type": "boolean",
             "title": "No Counter Time"
@@ -5038,10 +5071,71 @@
           "terms",
           "taken",
           "declinable",
+          "let_go",
           "no_counter_time"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."
+      },
+      "LetGoView": {
+        "properties": {
+          "promise_broken": {
+            "type": "boolean",
+            "title": "Promise Broken"
+          },
+          "ring": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ring"
+          },
+          "no_second_chance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "promise_broken",
+          "ring",
+          "no_second_chance"
+        ],
+        "title": "LetGoView",
+        "description": "What a `let_it_go` command naming the commission would do, offered only while it would be accepted."
+      },
+      "LetItGoScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "let_it_go",
+            "title": "Screen"
+          },
+          "visit": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Visit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen",
+          "visit"
+        ],
+        "title": "LetItGoScreen",
+        "description": "The confirm before a commission is let go: whose it is, by its visit."
       },
       "Lifted": {
         "properties": {
@@ -5949,6 +6043,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/OpeningScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/LetItGoScreen"
                 }
               ],
               "discriminator": {
@@ -5962,6 +6059,7 @@
                   "forgetting": "#/components/schemas/ForgettingScreen",
                   "grimoire": "#/components/schemas/GrimoireScreen",
                   "jars": "#/components/schemas/PlainScreen",
+                  "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
@@ -6038,6 +6136,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/OpeningScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/LetItGoScreen"
                 }
               ],
               "discriminator": {
@@ -6051,6 +6152,7 @@
                   "forgetting": "#/components/schemas/ForgettingScreen",
                   "grimoire": "#/components/schemas/GrimoireScreen",
                   "jars": "#/components/schemas/PlainScreen",
+                  "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",

@@ -33,7 +33,8 @@ def walk(state: State, until: int) -> State:
 
 
 def lapsed() -> State:
-    return walk(offered(), 153)
+    """The commission lapsed on day 153's night; the next played day is 156, and the stay is on its night."""
+    return at_night(walk(offered(), 156), 156)
 
 
 def at_night(state: State, day: int) -> State:
@@ -52,7 +53,7 @@ def test_calling_it_late_records_the_on_time_result_hangs_the_ring_and_moves_no_
     after = apply(state, CallBack("wat_teaches_calling", BAND), WORLD)
     assert dict(after.results)["wat_teaches_calling"] == "browband_called" and call_work(after, WORLD) == ()
     [band] = [h for h in after.wall if h.ring == "browband"]
-    assert band.due is None and band.called == ("wat_browband", 153) and (153, "calling_back") in after.workings
+    assert band.due is None and band.called == ("wat_browband", 156) and (156, "calling_back") in after.workings
     assert after.trust == state.trust and after.ledger == ()
 
 
@@ -75,8 +76,8 @@ def test_a_visit_never_owed_or_let_go_has_nothing_to_call() -> None:
         assert call_work(replace(at_night(new_game(1, WORLD), 155), results=results), WORLD) == ()
 
 
-def test_the_night_ends_without_a_skip_while_the_working_stays_and_skips_after_it() -> None:
-    assert lapsed().day == 153 and counter(lapsed(), WORLD) is None
+def test_the_night_skips_to_the_next_played_day_while_the_working_stays() -> None:
+    assert lapsed().day == 156 and counter(lapsed(), WORLD) is None
     after = apply(at_night(lapsed(), 159), EndSlot(), WORLD)
     assert after.day > 160
 
@@ -134,6 +135,6 @@ def test_the_view_names_the_stay_and_its_last_night_and_the_loss_the_night_it_go
 
 
 def test_the_nights_the_band_stays_the_sheet_lists_nothing() -> None:
-    for day in (155, 158):
+    for day in (155, 157):
         preview = preview_end_slot(at_night(lapsed(), day), WORLD)
         assert preview.lapses == () and preview.stays == ()

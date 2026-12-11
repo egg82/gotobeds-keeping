@@ -3,6 +3,7 @@
 // only what still fits its case.
 import type { LineView, PlaceView, Screen, WalkView } from '../api';
 import type { At } from '../grimoire/model';
+import type { LetGoAsk } from '../counter/time/let-it-go';
 import { backRoomFrom, type BackRoom, type CallFacts, type ForgetFacts, type ReleaseFacts, type WorkFacts } from './facts';
 import type { Plans } from './working';
 
@@ -29,6 +30,7 @@ export interface Over {
   end(): void;
   calendar(wait: string | null): void;
   grimoire(at: At): void;
+  letGo(ask: LetGoAsk): void;
   work(work: Work, plan: Plans): void;
 }
 
@@ -48,6 +50,10 @@ export function reopenOver(over: Screen, now: BackRoom, hands: Over, walk: WalkV
     case 'window': return hands.window();
     case 'jars': return hands.jars();
     case 'end_slot': return hands.end();
+    case 'let_it_go': {
+      const ask = now.callings.find((w) => w.visit === over.visit)?.letGo ?? null;
+      return ask === null ? undefined : hands.letGo(ask);
+    }
     case 'calendar': return hands.calendar(over.wait ?? null);
     case 'grimoire': return hands.grimoire({ section: over.section, page: over.page });
     case 'threading': return open(workable(room.work, over.visit), { ring: { ring: over.ring, picked: over.picked ?? null } });

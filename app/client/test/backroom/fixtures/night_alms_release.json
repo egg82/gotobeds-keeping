@@ -1,6 +1,6 @@
 {
- "save_id": 43,
- "commands": 105,
+ "save_id": 226,
+ "commands": 107,
  "day": 40,
  "month": 3,
  "day_of_month": 13,
@@ -58,6 +58,7 @@
    "terms": [],
    "taken": null,
    "declinable": true,
+   "let_go": null,
    "no_counter_time": false
   },
   {
@@ -105,6 +106,11 @@
     "page": null
    },
    "declinable": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": null,
+    "no_second_chance": null
+   },
    "no_counter_time": false
   }
  ],
@@ -431,7 +437,13 @@
     "season": "thaw",
     "weather": "rain"
    },
-   "later": [],
+   "later": [
+    {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
+    }
+   ],
    "workable": true,
    "sticks_mark": false,
    "mark_on": {
@@ -487,7 +499,13 @@
    "season": "thaw",
    "weather": "rain"
   },
-  "later": [],
+  "later": [
+   {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   }
+  ],
   "workable": true
  },
  "trust": [

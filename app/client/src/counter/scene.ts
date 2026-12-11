@@ -10,6 +10,7 @@ import { blankRow } from './make/labels';
 import { drawStock } from './make/stock';
 import { hasSourcing } from './source/rows';
 import { drawLedger, offeredMakes } from './talk/ledger';
+import type { LetGoAsk } from './time/let-it-go';
 import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
 import { hourOf, type Hour } from './room/hour';
@@ -37,6 +38,8 @@ export interface Actions extends Hands {
   openSupplies(): void;
   /** Ends the slot, asking first only when ending lets something go. */
   endSlot(control: HTMLElement): void;
+  /** Asks before a commission is let go now (`time/let-it-go.ts`). */
+  letItGo(ask: LetGoAsk, control: HTMLElement): void;
   toTitle(): void;
   /** Goes through to the back room; offered at night only. */
   openBackRoom(): void;
@@ -90,7 +93,7 @@ export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
 /** The notes on the wall, lit while the step about them is the one now. */
 function wallNotes(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
   const notes = drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.wants ?? [], counter?.day.number ?? 0, counter?.slot ?? null,
-    offeredMakes(counter?.recipes ?? []));
+    offeredMakes(counter?.recipes ?? []), (ask, control) => actions.letItGo(ask, control));
   if (stepAt(counter?.introductions ?? null, WALL) !== null) notes.classList.add('target');
   return notes;
 }
