@@ -201,10 +201,14 @@ def night_fits(state: State, world: World, due: int, reply: Reply) -> bool:
     return reply.releases is None and state.day + 1 not in state.slept
 
 
-def due_of(state: State, visit: Visit) -> int:
-    """The day `visit`'s work falls due: its commission's, or `due_in_days` from today when it is not on the ledger."""
+def due_of(state: State, world: World, visit: Visit) -> int:
+    """The day `visit`'s work falls due: its commission's, or `due_in_days` from today when it is not on the ledger (a
+    pool visit's, the pool's `promise_days`)."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
-    return opened.due if opened is not None else state.day + (visit.due_in_days or 0)
+    if opened is not None:
+        return opened.due
+    pool = world.content.customers
+    return state.day + (visit.due_in_days or ((pool.promise_days or 0) if pool is not None and visit.id in pool.visits else 0))
 
 
 def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) -> State:
@@ -214,7 +218,7 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
     a working's hours (`night_fits`), and `no_counter_time` for a counter remedy with none held and no counter slot
     left (`counter_time_left`): the shop never takes work it cannot do."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
-    due = due_of(state, visit)
+    due = due_of(state, world, visit)
     if reply.at_night and not night_open(state, world, due):
         raise Refused("back_room_sealed")
     if reply.at_night and not night_fits(state, world, due, reply):

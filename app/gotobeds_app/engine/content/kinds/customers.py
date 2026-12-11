@@ -4,7 +4,8 @@ played day is that day's `customers` (`model_days.py`), less on a story day (`st
 optional content kind; without it nobody comes but the story's beats):
 
 ```
-customers: {"pool": [customer, ...] (at least 1), "story_days"?: story_days, "recur_gap"?: int >= 1, "source"}
+customers: {"pool": [customer, ...] (at least 1), "story_days"?: story_days, "recur_gap"?: int >= 1, "promise_days"?: int >= 1,
+             "call_back"?: line id, "source"}
 story_days: {"from_day": int >= 1, "customers": {"morning"?: int >= 1, "afternoon"?: int >= 1}} (from that day on, a played
             day that places a story visit brings at most this many ordinary customers in each slot listed)
 customer:  {"visit": visit id (a diagnosis visit that nothing else places), "seasons"?: [calendar season id, ...]
@@ -17,6 +18,12 @@ customer:  {"visit": visit id (a diagnosis visit that nothing else places), "sea
 `recur_gap` (optional): the days a villager's case family (their visits that open on the same first request line) waits
 before it comes again; the draw passes over a family that came sooner (`engine/counter/customers.py`).
 
+`promise_days` (optional): the days a remedy a pool visit owes falls due in, read by `due_of` only when a serve owes (a
+pool visit carries no `due_in_days` of its own, which would put a customer let go on the ledger). `call_back` (optional): the
+line of the scene every pool visit that owes a remedy gets as its `returns`, one per visit (`<visit>_calls_back`, cast the
+visit's villager), built as the content is read (`with_call_backs`). Both are required once a pool visit hands a remedy over
+(`content/customers/checks.py`).
+
 A visit listed twice is `duplicate_id` at the repeat's `visit`. What the ids name, and that each visit is plain enough to
 come by chance, is checked across kinds (`content/customers/checks.py`)."""
 
@@ -26,9 +33,13 @@ from functools import cached_property
 from typing import Any
 
 from ...day import Slot
+from dataclasses import replace
+
 from ...fields import Fault, at, count, faults_as, listed, mapping, obj, text, texts
 from ..error import ContentFormatError, source
 from ..model_when import When
+from ..model import Visit
+from ..model_days import Scene
 from ..parse_visits import when_from_data
 
 
@@ -58,6 +69,10 @@ class Customers:
     story_days: StoryDays | None = None
     recur_gap: int | None = None
     """Days before a villager's case family may come again; None: no wait."""
+    promise_days: int | None = None
+    """Days a remedy a pool visit owes falls due in; None: a pool visit owes none."""
+    call_back: str | None = None
+    """The line of the scene a villager calls back for the remedy set aside for them; None: a pool visit owes none."""
 
     def of(self, season: str | None) -> tuple[Customer, ...]:
         """The entries that may come in `season` (None: a day no season covers), in content order."""
@@ -91,7 +106,7 @@ def _customer(data: Any, where: str) -> Customer:
 
 @faults_as(ContentFormatError)
 def customers_from_data(data: Any, where: str = "") -> Customers:
-    o = obj(data, where, ("pool", "source"), ("story_days", "recur_gap"))
+    o = obj(data, where, ("pool", "source"), ("story_days", "recur_gap", "promise_days", "call_back"))
     pw = at(where, "pool")
     pool = tuple(_customer(c, f"{pw}[{i}]") for i, c in enumerate(listed(o["pool"], pw, 1)))
     seen: set[str] = set()
@@ -101,4 +116,21 @@ def customers_from_data(data: Any, where: str = "") -> Customers:
         seen.add(c.visit)
     story = _story_days(o["story_days"], at(where, "story_days")) if "story_days" in o else None
     gap = count(o["recur_gap"], at(where, "recur_gap")) if "recur_gap" in o else None
-    return Customers(pool, source(o, where), story, gap)
+    promise = count(o["promise_days"], at(where, "promise_days")) if "promise_days" in o else None
+    back = text(o["call_back"], at(where, "call_back")) if "call_back" in o else None
+    return Customers(pool, source(o, where), story, gap, promise, back)
+
+
+def call_back_id(visit: str) -> str:
+    return f"{visit}_calls_back"
+
+
+def with_call_backs(pool: Customers | None, visits: tuple[Visit, ...], scenes: tuple[Scene, ...]) -> tuple[tuple[Visit, ...], tuple[Scene, ...]]:
+    """The visits and scenes with each pool visit that hands a remedy over given its call-back scene as `returns`: the
+    pool's one line in a scene of its own, since a return scene belongs to one visit and its villager."""
+    if pool is None or pool.call_back is None:
+        return visits, scenes
+    owing = [v for v in visits if v.id in pool.visits and any(r.hands_over is not None for r in v.on_outcome.values())]
+    made = {v.id for v in owing}
+    return (tuple(replace(v, returns=call_back_id(v.id)) if v.id in made else v for v in visits),
+            (*scenes, *(Scene(call_back_id(v.id), (v.villager,), (pool.call_back,), "draft") for v in owing)))

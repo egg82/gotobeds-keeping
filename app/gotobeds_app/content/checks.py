@@ -174,6 +174,8 @@ def _ask(v: Visit, w: str) -> Iterator[Problem]:
 
 def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
     ingredients = {x.id: x for x in content.ingredients}
+    pool = content.customers
+    promising = pool.visits if pool is not None and pool.promise_days is not None else frozenset()
     for i, v in enumerate(content.visits):
         w = f"visits[{i}]"
         if v.case is not None and v.case in cases:
@@ -186,7 +188,7 @@ def _visits(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
                 yield Problem(f"{w}.offers[{j}]", "not_offered_by")
         for k, r in v.on_outcome.items():
             for field, owed in (("hands_over", r.hands_over), ("works", r.works)):
-                if owed is not None and v.due_in_days is None:
+                if owed is not None and v.due_in_days is None and not (field == "hands_over" and v.id in promising):
                     yield Problem(f"{w}.on_outcome.{k}.{field}", "owes_without_due")
             if r.promised and not r.owes_work:
                 yield Problem(f"{w}.on_outcome.{k}.promised", "promised_without_hands_over")

@@ -69,7 +69,7 @@ def check_offer(state: State, after: State, world: World) -> list[Violation]:
     if beat is None or beat == counter(state, world) or not is_offer(world, beat):
         return []
     visit = next(v for v in world.content.visits if v.id == beat)
-    due = due_of(after, visit)
+    due = due_of(after, world, visit)
     if can_act(world.calendar, (after.day, after.slot), due, acting_slots(visit, world.content),
                lambda d, s: world.calendar.is_closed(d, s) or after.asleep(d, s)):
         return []

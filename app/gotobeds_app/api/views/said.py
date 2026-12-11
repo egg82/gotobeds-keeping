@@ -4,7 +4,7 @@ that crosses a band adds the shop's line for it (docs/decisions/workings.md, "Pa
 from ... import engine
 from ..line_views import LineView, line_view
 from .lots.cart import bought_line
-from .exits import exit_of, handed
+from .exits import exit_of, fills, handed
 from .ebba.list_line import list_lines_written
 
 
@@ -70,4 +70,4 @@ the visit, its pick's lines then its reply's, meeting what the reply meets; a `t
         return [line_view(world.content, reply.line, after)], reply.meets
     owed = next((o for o in after.ledger if o.visit == visit.id and o.promised), None)
     promised = visit.on_outcome[owed.outcome].promised if owed is not None and owed.outcome is not None else ()
-    return [line_view(world.content, x, after) for x in promised], None
+    return [line_view(world.content, x, after, fills(after, world, visit)) for x in promised], None

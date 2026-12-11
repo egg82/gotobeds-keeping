@@ -12,8 +12,33 @@ def _placed_days(content: Content) -> dict[str, int]:
     return {b: d.day for d in content.days.played for beats in d.beats.values() for b in beats}
 
 
+def _pool_promises(content: Content, calendar: Calendar, world: World) -> Iterator[Problem]:
+    """`not_offered_in_time` and `not_sourced_in_time` at `customers.pool[i].visit` for a pool visit that can owe a made
+    remedy on a played day it can come on, whose inputs are not offered, or cannot be sourced a day at a time, by the
+    pool's `promise_days` after it."""
+    pool = content.customers
+    if pool is None or pool.promise_days is None:
+        return
+    for day in (d for d in content.days.played if d.customers):
+        facts = calendar.facts(day.day)
+        marks = {m.id for m in facts.events}
+        for i, c in enumerate(pool.pool):
+            if (c.seasons is not None and facts.season not in c.seasons) or (c.events is not None and not marks & set(c.events)):
+                continue
+            visit = content.visit_by_id.get(c.visit)
+            for r in () if visit is None else visit.on_outcome.values():
+                if r.hands_over is None:
+                    continue
+                end = day.day + pool.promise_days
+                for reason, found in (("not_offered_in_time", short_between(world, r.hands_over, day.day, end)),
+                                      ("not_sourced_in_time", unsourced_between(world, r.hands_over, day.day, end))):
+                    if found:
+                        yield Problem(f"customers.pool[{i}].visit", reason, (*found, f"day {day.day}"))
+
+
 def check_supply(content: Content, calendar: Calendar) -> Iterator[Problem]:
     world = World(calendar, content)
+    yield from _pool_promises(content, calendar, world)
     placed = _placed_days(content)
     for i, v in enumerate(content.visits):
         day = placed.get(v.id)

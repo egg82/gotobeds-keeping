@@ -36,7 +36,7 @@ def test_a_lot_lists_what_it_takes_with_the_words_and_what_the_shop_holds() -> N
 def test_a_lot_bought_today_is_marked_so_in_the_sourcing() -> None:
     state = replace(_afternoon(2, sage=1), bought=(("cart_spirits", 2), ("carter_order", 1)))
     views = {v.id: v.bought for v in sourcing_view(state, WORLD)}
-    assert views == {"herb_bed": False, "carter_order": False, "cart_spirits": True}
+    assert views == {"herb_bed": False, "carter_order": False, "cart_spirits": True, "cart_ginger": False}
 
 
 def test_buying_a_lot_says_what_was_paid_and_what_came() -> None:
@@ -54,15 +54,15 @@ def test_the_end_sheet_says_the_cart_goes_on_while_any_lot_is_unbought() -> None
     assert _text(end_slot_view(state, WORLD).cart) == "Josiah's cart goes on to Coldhythe without your order."
     assert end_slot_view(state, WORLD).lets_go
     one = replace(state, bought=(("carter_order", 2),))
-    assert _text(end_slot_view(one, WORLD).cart) == "Josiah's cart goes on to Coldhythe with the spirits."
-    other = replace(state, bought=(("cart_spirits", 2),))
+    assert _text(end_slot_view(one, WORLD).cart) == "Josiah's cart goes on to Coldhythe with the ginger and spirits."
+    other = replace(state, bought=(("cart_spirits", 2), ("cart_ginger", 2)))
     assert _text(end_slot_view(other, WORLD).cart) == "Josiah's cart goes on to Coldhythe with the salt."
-    assert end_slot_view(replace(state, bought=(("carter_order", 2), ("cart_spirits", 2))), WORLD).cart is None
+    assert end_slot_view(replace(state, bought=(("carter_order", 2), ("cart_spirits", 2), ("cart_ginger", 2))), WORLD).cart is None
     assert end_slot_view(_afternoon(3), WORLD).cart is None
 
 
 def test_the_line_under_the_strip_names_the_next_cart_and_its_goods() -> None:
-    assert cart_line(_afternoon(2), WORLD) == "Josiah's cart today: salt, spirits."
-    assert cart_line(_afternoon(3), WORLD) == "Next cart, Friday: salt, spirits."
+    assert cart_line(_afternoon(2), WORLD) == "Josiah's cart today: salt, spirits, ginger."
+    assert cart_line(_afternoon(3), WORLD) == "Next cart, Friday: mustard seed, camphor, goose fat."
     assert cart_line(_afternoon(6), WORLD) is None, "Tuesday (day 9) is past the days the calendar shows"
-    assert cart_line(_afternoon(7), WORLD) == "Next cart, Tuesday: salt, spirits."
+    assert cart_line(_afternoon(7), WORLD) == "Next cart, Tuesday: salt, cloves, pearl barley."

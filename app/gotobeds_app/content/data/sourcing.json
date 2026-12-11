@@ -6,5 +6,11 @@
   {"id": "cart_spirits", "name": "Spirits, one bottle", "from": {"kind": "event", "event": "carter"}, "hours": 1,
    "brings": {"spirits": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "verb": "Buy", "source": "design"},
   {"id": "bryony_sundew", "name": "Ask Bryony for sundew", "from": {"kind": "forage", "villager": "bryony"}, "hours": 1,
-   "arrives_in_days": 2, "brings": {"sundew": 1}, "wants": ["sleep_tea", "valerian"], "source": "draft"}
+   "arrives_in_days": 2, "brings": {"sundew": 1}, "wants": ["sleep_tea", "valerian"], "source": "draft"},
+  {"id": "cart_ginger", "name": "Ginger, one root", "from": {"kind": "event", "event": "carter"}, "hours": 1, "brings": {"ginger": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "verb": "Buy", "source": "draft"},
+  {"id": "cart_mustard_seed", "name": "Mustard seed, one twist", "from": {"kind": "event", "event": "carter"}, "hours": 1, "brings": {"mustard_seed": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "verb": "Buy", "source": "draft"},
+  {"id": "cart_camphor", "name": "Camphor, one lump", "from": {"kind": "event", "event": "carter"}, "hours": 1, "brings": {"camphor": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "verb": "Buy", "source": "draft"},
+  {"id": "cart_cloves", "name": "Cloves, one twist", "from": {"kind": "event", "event": "carter"}, "hours": 1, "brings": {"cloves": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "verb": "Buy", "source": "draft"},
+  {"id": "cart_pearl_barley", "name": "Pearl barley, one scoop", "from": {"kind": "event", "event": "carter"}, "hours": 1, "brings": {"pearl_barley": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "verb": "Buy", "source": "draft"},
+  {"id": "cart_goose_fat", "name": "Goose fat, one crock", "from": {"kind": "event", "event": "carter"}, "hours": 1, "brings": {"goose_fat": 1}, "wants": ["bottled_stock", "sleep_tea", "salted_eel", "sage", "bog_myrtle"], "verb": "Buy", "source": "draft"}
 ]

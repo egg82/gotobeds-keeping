@@ -7,5 +7,12 @@
   {"id": "fog_syrup", "inputs": {"angelica": 1, "comfrey": 1}, "hours": [2, 1], "makes": "fog_syrup",
    "known_from": {"day": 30, "slot": "morning"}, "author": "you", "source": "draft"},
   {"id": "chestnut_bottle", "inputs": {"horse_chestnut": 1, "spirits": 1}, "hours": [2, 1], "makes": "bottled_stock",
-   "known_from": {"day": 1, "slot": "afternoon"}, "source": "design"}
+   "known_from": {"day": 1, "slot": "afternoon"}, "source": "design"},
+  {"id": "barley_water", "inputs": {"pearl_barley": 1}, "hours": [1, 1], "makes": "barley_water", "known_from": {"day": 3, "slot": "morning"}, "source": "draft"},
+  {"id": "oil_of_cloves", "inputs": {"cloves": 1}, "hours": [1, 1], "makes": "oil_of_cloves", "known_from": {"day": 3, "slot": "morning"}, "source": "draft"},
+  {"id": "camphor_ointment", "inputs": {"camphor": 1}, "hours": [1, 1], "makes": "camphor_ointment", "known_from": {"day": 3, "slot": "morning"}, "source": "draft"},
+  {"id": "warm_ginger", "inputs": {"ginger": 1}, "hours": [1, 1], "makes": "warm_ginger", "known_from": {"day": 3, "slot": "morning"}, "source": "draft"},
+  {"id": "goose_fat_rub", "inputs": {"goose_fat": 1}, "hours": [1, 1], "makes": "goose_fat_rub", "known_from": {"day": 3, "slot": "morning"}, "source": "draft"},
+  {"id": "mustard_plaster", "inputs": {"mustard_seed": 1}, "hours": [1, 1], "makes": "mustard_plaster", "known_from": {"day": 3, "slot": "morning"}, "source": "draft"},
+  {"id": "hot_salt_bag", "inputs": {"salt": 1}, "hours": [1, 1], "makes": "hot_salt_bag", "known_from": {"day": 3, "slot": "morning"}, "source": "draft"}
 ]

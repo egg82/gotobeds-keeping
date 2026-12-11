@@ -44,7 +44,7 @@ def give_way_view(state: engine.State, world: engine.World, visit: engine.Visit)
             if through is not None:
                 costs.append(WayCostView(remedy=remedy, kind="lapse", day=day_at(state, world, through + 1)))
         elif reply.releases is not None:
-            costs.append(WayCostView(remedy=remedy, kind="release", day=day_at(state, world, engine.due_of(state, visit))))
+            costs.append(WayCostView(remedy=remedy, kind="release", day=day_at(state, world, engine.due_of(state, world, visit))))
     served = {v for v, _, _ in state.diagnosed}
     first = not any(v.id in served and any(r.lapses is not None for r in v.on_outcome.values()) for v in world.content.visits)
     return GiveWayView(first=first, costs=costs)
