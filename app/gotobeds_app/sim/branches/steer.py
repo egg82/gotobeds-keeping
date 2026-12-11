@@ -8,13 +8,14 @@ from collections.abc import Iterator
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     DECLINED, TRADE_HOURS, Burn, CallBack, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, SetAside,
-    Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, known_recipes, makeable,
+    Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, guided_open, known_recipes, makeable,
     memories_at_stake, night_work, offers, standing, stopped, takes_last_years,
 )
 from gotobeds_app.minigames import forget, ring
 
 from ..players import Player, source_for, working_player
 from ..players.picks import take
+from .guided import leaves_alone
 from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]
@@ -91,7 +92,15 @@ def _thread_toward(state: State, library: Library, world: World, visit: Visit, a
 
 
 def _toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
-    """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player."""
+    """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player. A guided
+    First's visit at the counter holds the day (`engine/counter/guided/__init__.py`), so only a serve moves anything then."""
+    command = _aimed_at(state, library, world, visit, aim)
+    if guided_open(state, world) is None or isinstance(command, Serve):
+        return command
+    return leaves_alone(state, library, world, visit) if isinstance(command, Next) else None
+
+
+def _aimed_at(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
     if aim.startswith(PREFIX):
         return toward_terms(state, library, world, visit, aim.removeprefix(PREFIX))
     at_counter = counter(state, world) == visit.id

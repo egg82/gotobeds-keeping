@@ -46,8 +46,8 @@ def test_a_later_save_in_the_same_browser_may_skip_the_opening(make_client: Make
     assert client.get(f"/api/saves/{second}/state").json()["opening"]["skippable"] is True
 
 
-FIRST_SERVE = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
-PROMISE = {"visit": FIRST.visit, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
+FIRST_SERVE: dict[str, object] = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
+PROMISE: dict[str, object] = {"visit": FIRST.visit, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
 ARRIVALS = {x for v in shipped().content.villagers for x in v.arrival}
 
 

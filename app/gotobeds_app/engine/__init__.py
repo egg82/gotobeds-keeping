@@ -68,7 +68,7 @@ Villagers, ingredients, counter remedies, recipes, lines, visits, scenes and the
 `Diagnosis`, which `gotobeds_app.content` builds) where the sections above say `calendar`; `World(calendar)` has no content (`NO_CONTENT`), so no slot holds a beat and every rule
 above holds unchanged. With content, the played days' visits and scenes come to the counter one at a time, and the
 commands `Next`, `Decline` (`counter/decline.py`), `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
-deadlines are in `counter/visits.py`. A guided First's visit at the counter refuses `Decline` of it, `Next`, `EndSlot`, `Wait` and `WaitFor` with `GUIDED_OPEN` (`counter/guided.py`). `counter(state, world)` is the beat at the counter (`counter/order.py`). A visit or scene whose `when`
+deadlines are in `counter/visits.py`. A guided First's visit at the counter refuses `Decline` of it, `Next`, `EndSlot`, `Wait` and `WaitFor` with `GUIDED_OPEN` (`counter/guided/__init__.py`). `counter(state, world)` is the beat at the counter (`counter/order.py`). A visit or scene whose `when`
 does not hold does not come; `standing(state, beat)` is where a beat stands and `when_of(world, beat)` its `when`
 (`passing/beat_state.py`). `State` also carries `beat`, `ledger`
 (of `Open(visit, due)`) and `results` (`state.py`); `new_game` starts them at 0 and empty. Wire forms:
@@ -256,7 +256,6 @@ from .stored.upgrades import FORMAT, Unreadable, state_from_stored
 from .counter.order import counter, slot_beats
 from .counter.news import request_lines
 from .counter.customers import SERVE_HOURS, after_day, asks_wrong, away_on, coming, holding, is_customer, off_on, placed_day, places_form, serve_hours, wanted
-from .slots import spend
 from .counter.visits import TRADE_HOURS, due_of, night_fits, night_open, owe, owed, settle_trade
 from .counter.aside import calls_back
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
@@ -267,7 +266,7 @@ from .supply.blocked import blocked_wait
 from .counter.decline import DECLINED, is_offer
 from .counter.guided import GUIDED_OPEN, guided_open
 from .counter.daylight import FORMS, daylight_pick, first_daylight
-from .slots import day_facts, enter, is_shut, years_ahead
+from .slots import day_facts, enter, is_shut, spend, years_ahead
 from .world import MISS, NO_CONTENT, Called, Calling, Daylit, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Stay, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip

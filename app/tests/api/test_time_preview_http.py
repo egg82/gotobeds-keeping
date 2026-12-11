@@ -18,7 +18,7 @@ def start(make_client: Maker) -> tuple[TestClient, int]:
     return client, client.post("/api/saves", headers=W).json()["save_id"]
 
 
-PROMISE = {"visit": FIRST.visit, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
+PROMISE: dict[str, object] = {"visit": FIRST.visit, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
 """Her sleep tea promised: she is served, and her commission stays open on the ledger."""
 
 

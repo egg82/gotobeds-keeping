@@ -143,11 +143,11 @@ counter. The page offers nothing there but the case: no let-go, no keeping it fo
 is drawn inert, and a tap on it says "<Name> is still waiting at the counter.", Making's guided First having no
 explanation of its own to reuse).
 The engine refuses what the page never offers, with `guided_open`: `Decline` of that visit, `Next`, `EndSlot`, `Wait`
-and `WaitFor` (`app/gotobeds_app/engine/counter/guided.py`). So a player who can only press what is offered, and a
+and `WaitFor` (`app/gotobeds_app/engine/counter/guided/__init__.py`). So a player who can only press what is offered, and a
 sim player that picks only from the offered choices (`sim/players`), reach the same place: the guided case is the first
 diagnosis served. The tutorial principle is that each puzzle is taught once, wherever it lands in the story. This holds
 it for the one authored case; when content puts another diagnosis ahead of hers, a gate goes red
-(`tests/sim_contract/test_first_diagnosis.py`) and the derived walk is built then (#817's fit: a smallest subset of the
+(`tests/sim_contract/first/test_first_diagnosis.py`) and the derived walk is built then (#817's fit: a smallest subset of the
 case's true marks, the standing condition, the first winner's remedy, and commit; `not state.diagnosed` as "first").
 - **Found by the sim, not the page:** the sim's random player once ended the slot with her at the counter (seed 14 met
   another case first), and the page's End was live there too. Refusing Decline and defer alone would not have held it.

@@ -26,7 +26,7 @@ def start(make_client: Maker) -> tuple[TestClient, int]:
     return client, client.post("/api/saves", headers=W).json()["save_id"]
 
 
-FIRST_SERVE = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
+FIRST_SERVE: dict[str, object] = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
 """The guided First's neutral answer: the engine holds the day until she is answered."""
 
 

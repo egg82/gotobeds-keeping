@@ -4,11 +4,11 @@ never offers: `Decline` of the visit, `Next` (keeping it for later), `EndSlot`, 
 `GUIDED_OPEN`. The case's first diagnosis served is then the guided one however the player gets to it.
 `guided_open(state, world)` is the visit's id while it is at the counter, else None."""
 
-from ..commands import Command, Decline, EndSlot, Next, Wait, WaitFor
-from ..state import State
-from ..world import World
-from .order import counter
-from .visits import visit_of
+from ...commands import Command, Decline, EndSlot, Next, Wait, WaitFor
+from ...state import State
+from ...world import World
+from ..order import counter
+from ..visits import visit_of
 
 GUIDED_OPEN = "guided_open"
 HELD = (Next, EndSlot, Wait, WaitFor)

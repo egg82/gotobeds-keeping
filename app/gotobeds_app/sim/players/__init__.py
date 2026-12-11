@@ -75,7 +75,7 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
 
 def _guided(state: State, library: Library, world: World, rng: random.Random, obliging: bool) -> Serve | None:
     """The answer to the guided First's visit while it is at the counter: the page offers nothing else there (the engine
-    refuses the rest, `counter/guided.py`)."""
+    refuses the rest, `counter/guided/__init__.py`)."""
     visit = _visit(world, guided_open(state, world))
     return None if visit is None or visit.case not in library.cases else _serve(library, visit, rng, obliging)
 

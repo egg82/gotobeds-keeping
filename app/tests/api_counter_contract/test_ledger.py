@@ -6,7 +6,7 @@ from tests.api.seeded import seed
 from tests.api.test_make_http import Save
 from .play import CASE, SERVE, Maker, keys_anywhere, start
 
-PROMISE = {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
+PROMISE: dict[str, object] = {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
 """The sleep tea promised to her at the counter: her commission, owing the tea, due twelve days on."""
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
 WAT = "wat_kit_renewal"

@@ -68,8 +68,8 @@ whose heading is not in that file.
   and no line repeats in a day unless its scene is `repeatable`.
 - [A beat at the counter stays until it goes](decisions/counter.md): a beat a command brings comes right after the beat
   at the counter, never in its place.
-- [Declining is a verb on every offer](decisions/counter.md): turning an offer down is always allowed until work is
-  promised, and costs nothing.
+- [Declining is a verb on every offer](decisions/counter.md): turning an offer down is allowed until work is
+  promised (not a guided First's visit at the counter), and costs nothing.
 - [Open work can be let go now](decisions/counter.md): a commission with work promised, or a lapsed stay, can be let go
   at once, settling as its lapse would, behind a confirm that shows the cost.
 - [Every visit ends with the visitor going](decisions/counter.md): a visit ends on the visitor's last word and an exit

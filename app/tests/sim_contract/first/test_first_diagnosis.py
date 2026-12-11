@@ -1,5 +1,6 @@
-"""The first diagnosis a run serves is the guided case (docs/decisions/teaching.md, "The server refuses what the page never offers on a guided First").
-The page offers no way past her visit and the engine refuses it (`counter/guided.py`), so this holds while hers is the first
+"""The first diagnosis a run serves is the guided case (docs/decisions/teaching.md, "The server refuses what the page
+never offers on a guided First").
+The page offers no way past her visit and the engine refuses it (`counter/guided/__init__.py`), so this holds while hers is the first
 diagnosis the days bring. When content puts another diagnosis ahead of it, that case is the first served and plays with no
 walk: this goes red, and what to do next is to build #817's derived walk (docs/decisions/teaching.md; `app/client/src/
 diagnosis/guide/`)."""

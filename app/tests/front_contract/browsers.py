@@ -62,7 +62,7 @@ def join(browser: TestClient, code: str) -> Response:
 def advance(browser: TestClient, save_id: object, after: int) -> None:
     """The next command of a save that just plays on: the guided First's answer when the log is empty (the engine holds
     the day until she is answered, `tests/guided.py`), else the slot ending."""
-    command = ({"kind": "serve", "payload": {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}}
+    command: dict[str, object] = ({"kind": "serve", "payload": {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}}
                if after == 0 else {"kind": "end_slot", "payload": {}})
     done = browser.post(f"/api/saves/{save_id}/commands", headers=W, json={"after": after, **command})
     assert done.status_code == 200, done.text

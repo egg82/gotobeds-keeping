@@ -12,7 +12,7 @@ from tests.guided import FIRST
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
-FIRST_SERVE = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
+FIRST_SERVE: dict[str, object] = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
 
 
 def start(make_client: Maker) -> tuple[TestClient, int]:
@@ -51,7 +51,8 @@ def test_the_guided_first_hides_its_declines_and_the_engine_refuses_them_but_a_n
     state = client.get(f"/api/saves/{save_id}/state").json()
     assert (state["counter"]["beat"], state["counter"]["guided"]) == ("bryony_gran_tired", True)
     assert (state["counter"]["declinable"], state["counter"]["deferrable"]) == (False, False)  # the guided First offers neither
-    for kind, payload in (("next", {}), ("decline", {"visit": "bryony_gran_tired"}), ("end_slot", {})):
+    held_by: list[tuple[str, dict[str, object]]] = [("next", {}), ("decline", {"visit": "bryony_gran_tired"}), ("end_slot", {})]
+    for kind, payload in held_by:
         held = send(client, save_id, 0, kind, payload)
         assert (held.status_code, held.json()) == (422, {"error": "guided_open"}), kind
     assert send(client, save_id, 0, "serve", FIRST_SERVE).status_code == 200

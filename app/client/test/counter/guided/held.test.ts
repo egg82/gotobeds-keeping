@@ -1,13 +1,13 @@
 // A guided First's visit holds the day (#817): while it is at the counter the bar's End is drawn inert, its name saying why,
 // and a tap on it says why; End is live again once the visit is gone. From the captured day-one state.
 import assert from 'node:assert/strict';
-import type { StateView } from '../../src/api';
-import { counterFrom } from '../../src/counter/facts';
-import { drawCounter, type Actions } from '../../src/counter/scene';
-import { heldText } from '../../src/counter/talk/choices';
-import { talkFor } from '../../src/counter/talk/talk';
-import bryonyState from './fixtures/bryony_state.json';
-import { asDoc, asFake, FakeDocument, type FakeElement } from '../dom';
+import type { StateView } from '../../../src/api';
+import { counterFrom } from '../../../src/counter/facts';
+import { drawCounter, type Actions } from '../../../src/counter/scene';
+import { heldText } from '../../../src/counter/talk/choices';
+import { talkFor } from '../../../src/counter/talk/talk';
+import bryonyState from '../fixtures/bryony_state.json';
+import { asDoc, asFake, FakeDocument, type FakeElement } from '../../dom';
 
 const none = () => undefined;
 const said: string[] = [];

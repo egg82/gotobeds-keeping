@@ -40,3 +40,6 @@ def _first() -> engine.Serve:
 
 FIRST = _first()
 """The guided visit served as `unheld` serves it, for a fixed log that starts from a new game: put it first."""
+
+PROMISE = engine.Serve(FIRST.visit, "bryony_sleepless", "sleep_tea")
+"""The guided visit served her sleep tea, which leaves her commission open on the wall: for a walk that needs it open."""
