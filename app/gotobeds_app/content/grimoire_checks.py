@@ -164,7 +164,8 @@ def _closes(content: Content, where: str, i: int, e: Entry) -> Iterator[Problem]
 
 def _case_records(content: Content, diagnoses: Mapping[str, diagnosis.Case]) -> Iterator[Problem]:
     """Each entry's record, in data order; then, once the grimoire has any record, the words they share, each diagnosis
-    visit with none, and each answer of a recorded visit's case with no phrase saying what was done."""
+    visit with none, each answer of a recorded visit's case with no phrase saying what was done, and each condition of
+    such a case that shows more than two rows the other way from the truth (a wrong answer's record names at most two)."""
     recorded: set[str] = set()
     for i, e in enumerate(content.grimoire.entries):
         where = f"grimoire.entries[{i}]"
@@ -182,6 +183,9 @@ def _case_records(content: Content, diagnoses: Mapping[str, diagnosis.Case]) -> 
     cases = dict.fromkeys(v.case for v in content.visits if v.id in recorded and v.case in diagnoses)
     yield from (Problem(f"cases.{c}.remedies[{j}]", "missing_phrase") for c in cases if c is not None
                 for j, r in enumerate(diagnoses[c].remedies) if r.did is None)
+    yield from (Problem(f"cases.{c}.conditions[{j}]", "too_many_misread") for c in cases if c is not None
+                for j, k in enumerate(diagnoses[c].conditions)
+                if len(diagnosis.clashes(k, diagnoses[c].truth, diagnoses[c].marked)) > 2)
 
 
 def _record(content: Content, where: str, e: Entry, again: bool) -> Iterator[Problem]:

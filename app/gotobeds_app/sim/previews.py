@@ -5,6 +5,7 @@ from dataclasses import replace
 
 from gotobeds_app.engine import (SLOT_HOURS, Due, EndSlotPreview, Next, Open, Slot, State, WaitPreview, World, apply, counter,
                                  holds_through, is_customer, is_shut)
+from gotobeds_app.engine.marsh.written import note_written
 
 from .violation import END_SLOT_PREVIEW, WAIT_PREVIEW, Violation
 
@@ -55,6 +56,8 @@ def _expected_results(before: State, preview: EndSlotPreview, world: World) -> l
     outcomes = {o.visit: o.outcome or "" for o in before.ledger}
     out: list[tuple[str, str]] = []
     for a in preview.ahead:
+        if a.effect == "unseen":
+            out += note_written(before, world, a.beat).results[len(before.results):]
         if a.effect not in ("commission", "asks_nothing") and not (a.effect == "leaves" and is_customer(world, a.beat)):
             out.append((a.beat, "seen" if a.effect == "unseen" else _settled(before, world, a.beat) if a.effect == "settles" else "left"))
         out += [(v, outcomes[v]) for v in a.takes]
