@@ -30,6 +30,17 @@ class AheadView(BaseModel):
     """Each remedy set aside that the villager takes as the beat goes, in ledger order; empty for most beats."""
 
 
+class StayView(BaseModel):
+    """A commission that lapses as the day turns while the villager leaves its object with the shop, or that object going."""
+
+    visit: str
+    villager: PersonView
+    ring: str
+    """The name of the ring the object is for, as the wall names it."""
+    until: DayView
+    """The last night it can still be called."""
+
+
 class EndSlotPreviewView(BaseModel):
     """What an `end_slot` command would do, exactly."""
 
@@ -43,6 +54,12 @@ class EndSlotPreviewView(BaseModel):
     lapses: list[LedgerView]
     """The commissions that resolve to nothing as each new day begins on the way, ledger ones and those `ahead` opens
     alike; empty when play lands today."""
+    stays: list[StayView]
+    """The commissions of the lapses that lapse on the way but whose object stays with the shop, each with its last night;
+    not in `lapses`, and the commission itself is gone from the ledger and its promise broken."""
+    stays_gone: list[StayView]
+    """The objects that stayed and go as a new day begins on the way: their last night is past. Lost, though no
+    commission goes with them."""
     gives_way: list[RingView]
     """The rings on the wall that give way unrenewed as a new day begins on the way, as the wall shows them now; empty
     when play lands today."""
@@ -59,7 +76,7 @@ class EndSlotPreviewView(BaseModel):
     unsalted today."), in the order the wants were seen. Once walked past, a want holds no slot and is listed here no
     more."""
     lets_go: bool
-    """Ending the slot lets something go: a beat `ahead`, a want, a lapse or a ring giving way. The page asks first only then;
+    """Ending the slot lets something go: a beat `ahead`, a want, a lapse, a stay going or a ring giving way. The page asks first only then;
     with nothing to lose it ends the slot as asked."""
 
 
@@ -97,6 +114,13 @@ def _lapse(due: engine.Due, state: engine.State, world: engine.World) -> LedgerV
     return ledger_entry(state, world, due.ref, due.day)
 
 
+def _stay(due: engine.Stay, state: engine.State, world: engine.World) -> StayView:
+    visit = next(v for v in world.content.visits if v.id == due.ref)
+    ring = engine.stay_ring(world, due.ref, due.day)
+    name = next((r.name for r in world.content.rings if r.id == ring), "")
+    return StayView(visit=due.ref, villager=person(world.content, visit.villager), ring=name, until=day_at(state, world, due.day))
+
+
 def _giving(due: engine.Due, state: engine.State, world: engine.World) -> RingView:
     return ring_view(state, world, next(h for h in state.wall if h.ring == due.ref))
 
@@ -108,12 +132,15 @@ def _wants(state: engine.State, world: engine.World, scenes: tuple[str, ...]) ->
 
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
+    staying = {s.ref for s in preview.stays if not s.gone}
     line = None if preview.skip_line is None else line_view(world.content, preview.skip_line, state)
     return EndSlotPreviewView(ahead=[_ahead(a, state, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_shown(state, world, preview.arrives),
-                              lapses=[_lapse(d, state, world) for d in preview.lapses if d.kind == "commission"],
+                              lapses=[_lapse(d, state, world) for d in preview.lapses if d.kind == "commission" and d.ref not in staying],
+                              stays=[_stay(s, state, world) for s in preview.stays if not s.gone],
+                              stays_gone=[_stay(s, state, world) for s in preview.stays if s.gone],
                               gives_way=[_giving(d, state, world) for d in preview.lapses if d.kind == "ring"],
                               skipped=[day_shown(state, world, d) for d in preview.skipped], skip_line=line,
                               passing=passing_lines(world.content, preview.passing, state),
                               wants=_wants(state, world, preview.wants),
-                              lets_go=bool(preview.ahead or preview.wants or preview.lapses))
+                              lets_go=bool(preview.ahead or preview.wants or preview.lapses or preview.stays))
