@@ -32,6 +32,8 @@ export interface Note {
   asked: string | null;
   /** The terms still to ask, while they are being asked (work promised from the wall, until the slot ends). */
   terms: { label: string; payload: { visit: string; term: string } }[];
+  /** Why its remedy can't be promised now, when the API says no counter time is left before it falls due; null otherwise. */
+  short: string | null;
 }
 
 /** What the patron owes for the work once it is done, from the term's fields: the rarity's items, the secret's page, or
@@ -62,6 +64,9 @@ function noteNeeds(needs: LedgerView['needs']): string[] {
   return lacking.length > 0 || needs.length === 0 ? lacking : [`Uses ${namesText(needs)}`];
 }
 
+/** What a note says when the API's `no_counter_time` is set, as the counter says a night too short. */
+export const NO_COUNTER_TIME = 'No counter time is left before this falls due.';
+
 /** `today`: the day number the note is read on, for when a villager calls back. */
 export function noteOf(entry: LedgerView, today = 0): Note {
   const first = entry.villager.name.split(' ')[0] ?? entry.villager.name;
@@ -75,6 +80,7 @@ export function noteOf(entry: LedgerView, today = 0): Note {
     decline: entry.declinable ? { kind: 'decline', payload: { visit: entry.visit } } : null,
     asked: entry.taken === null ? null : askedText(entry.taken),
     terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
+    short: entry.no_counter_time ? NO_COUNTER_TIME : null,
   };
 }
 
@@ -84,6 +90,7 @@ function drawNote(doc: Document, note: Note, offered: TermView[], send: Send): H
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
   li.append(...note.needs.map((line) => el(doc, 'span', 'needs', line)));
   li.append(el(doc, 'span', 'due', note.due));
+  if (note.short !== null) li.append(el(doc, 'span', 'needs', note.short));
   if (note.asked !== null) li.append(el(doc, 'span', 'asked', note.asked));
   const visit = note.visit;
   if (note.terms.length > 0) {

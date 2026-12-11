@@ -544,6 +544,38 @@
       "source": "draft"
     },
     {
+      "id": "list_1",
+      "line": "list_written_1",
+      "names": 1,
+      "moves": "list_moves",
+      "when": {"hold": "names", "is": ["one", "two", "three", "four"]},
+      "source": "design"
+    },
+    {
+      "id": "list_2",
+      "line": "list_written_2",
+      "names": 2,
+      "moves": "list_moves",
+      "when": {"hold": "names", "is": ["two", "three", "four"]},
+      "source": "design"
+    },
+    {
+      "id": "list_3",
+      "line": "list_written_3",
+      "names": 3,
+      "moves": "list_moves",
+      "when": {"hold": "names", "is": ["three", "four"]},
+      "source": "design"
+    },
+    {
+      "id": "list_4",
+      "line": "list_written_4",
+      "names": 4,
+      "moves": "list_moves",
+      "when": {"hold": "names", "is": ["four"]},
+      "source": "design"
+    },
+    {
       "id": "grey_ivy_tea",
       "line": "ivy_tea_back",
       "after": "ivy",

@@ -111,7 +111,7 @@ releasing costs the next morning: `State.slept` records it, `State.asleep(day, s
 `is_shut(state, world, day, slot)` is whether any slot is open to the player, calendar and sleep together
 (`slots.py`). A slept-through morning passes on its own and its beats come in the afternoon (`counter/order.py`);
 `mornings_slept(state)` counts the sleep paid (`standing/costs.py`). A releasing that leaves nothing held takes the ring
-off the wall, recorded `"released"`. Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.
+off the wall, recorded `"released"`. `board_shown(state, world)` is whether a done one opened on its board (`back_room/release.py`). Wire form: `("unthread", {"visit": str, "charms": [str, ...]})`.
 
 A serve whose reply names `calls` leaves the visit owed a calling back (`Open.calls`); `CallBack(visit, layers)` seals
 its bottle at night through the world's `Calling`, at `keeping_price` years, hanging the case's ring with no due date
@@ -221,8 +221,8 @@ from .supply.schedule import (
 )
 from .supply.source import SOURCING_SLOT, Offer, feeds_owed, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
-from .back_room.call import CallWork, call_work
-from .back_room.release import ReleaseWork, release_work
+from .back_room.call import CallWork, call_work, stay_ring
+from .back_room.release import ReleaseWork, board_shown, release_work
 from .back_room.forgetting import ForgetWork, forget_work
 from .back_room.renewal import Renewal, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
@@ -234,7 +234,7 @@ from .standing.met import arriving, met, shown
 from .standing.known import tags_known
 from .standing.pages import WAY_STATES, finishing_piece, pieces, progress, way_patrons, way_state
 from .standing.ways import Reach, on_calendar, reach
-from .standing.blank_list import ListName, list_lines, list_names, yours_written
+from .standing.blank_list import ListName, full_name_of, list_lines, list_names, releasing_wrote, yours_written
 from .standing.achievements import earned
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, readings, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, scene_lines, sealed_nights,
@@ -268,13 +268,13 @@ from .counter.decline import DECLINED, is_offer
 from .counter.daylight import FORMS, daylight_pick
 from .slots import day_facts, enter, is_shut, years_ahead
 from .world import MISS, NO_CONTENT, Called, Calling, Daylit, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
-from .end_slot import Ahead, EndSlotPreview, Waitable, preview_end_slot, waitable
+from .end_slot import Ahead, EndSlotPreview, Stay, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
     "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "settle_trade", "Next", "beat_kind", "BEAT_KINDS", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
-    "Days", "Due", "EndSlot", "FindClue", "clue_seen", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply", "Riding",
+    "Days", "Due", "Stay", "EndSlot", "FindClue", "clue_seen", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply", "Riding",
     "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "Visit", "News", "request_lines", "SAID_STATES", "CALENDAR_STATES", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
@@ -283,10 +283,10 @@ __all__ = [
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "YEARS_LEFT", "at_edge", "about_ending", "frozen", "GAME_OVER", "card_line", "close_chosen", "close_scenes", "last_slot", "over", "has_scenes", "scene_step",
     "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between",
-    "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
+    "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "releasing_wrote", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
-    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "release_work", "StayUp", "StayUpOffer",
+    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "board_shown", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS", "years_band", "years_crossed", "YEARS_BANDS",
     "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Shown", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
@@ -295,6 +295,6 @@ __all__ = [
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
-    "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work",
+    "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_ring",
     "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "DECLINED", "is_offer",
 ]

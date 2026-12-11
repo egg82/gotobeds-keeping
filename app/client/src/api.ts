@@ -35,6 +35,7 @@ export type DueView = components['schemas']['DueView'];
 export type CaseView = components['schemas']['CaseView'];
 export type AheadView = components['schemas']['AheadView'];
 export type EndSlotPreviewView = components['schemas']['EndSlotPreviewView'];
+export type StayView = components['schemas']['StayView'];
 export type WaitableView = components['schemas']['WaitableView'];
 export type StockView = components['schemas']['StockView'];
 export type RecipeView = components['schemas']['RecipeView'];

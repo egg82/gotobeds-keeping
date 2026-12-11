@@ -277,6 +277,13 @@ and `check_whens` counts `stays_until` as the last day the First can be open. On
 the wall shows. Once an ending is fixed it is listed no more, as no working is ("Once an ending is fixed, play is its
 own scenes").
 
+The End sheet says what the stay does (#810). The night the commission falls due it is a lapse as always (it leaves the
+ledger, records `"none"`, costs what a lapse costs), but the preview lists it as a `"stay"` with the last night, shown
+as a let-go line and not under Lapses: the object is not lost yet. The night after the last night the object goes: the
+preview lists it as `"stayed"` (`stays_gone`), shown under Lapses, and records no result, since the lapse was recorded
+when the commission fell due. Both come from `staying()` and the reply's `stays_until`, the listing the night work
+uses, so the sheet cannot disagree with it.
+
 The first fen calling is Hob Dunnage's, on day 162 (#195): Moss, his collie, went into the fen after a strayed heifer.
 Hob farms next to Wat, so he hears that Wat taught the shop; the visit comes only once the guided First was sealed, a
 `when` on `wat_teaches_calling` standing `browband_called` (design ruling on #224: a player whose First lapsed has never

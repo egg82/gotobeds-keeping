@@ -90,6 +90,13 @@ with a guided First plays its surface whatever the count, since that is where th
 are unchanged: every case still passes the solver from every start, so a case that later gains a second answer is
 already a sound puzzle.
 
+Whether a releasing's board showed is the ring as it was met, never as it hangs fresh (design session, 2026-12-10, #825): Maud's
+whole release has a board on a fresh ring and plays in one tap once her earlier releases have let the ring out. The record
+is `board_shown` (`app/gotobeds_app/engine/back_room/release.py`), read from `State.results` alone: a one-tap releasing takes
+off the same set whenever it is done, so each ring's done releasings replay exactly up to the first one that was not one tap,
+which showed its board. Anything that is taught on a board, such as a guided First, keys on it and never on whether a case has a
+surface when fresh.
+
 Maud's releases served in turn have one winning set by construction (#518 search), so they play as one tap; unthreading
 stays the rarest working, as the design doc ranks it (design session, 2026-12-03, #518).
 

@@ -113,6 +113,8 @@ whose heading is not in that file.
 
 - [A name on Ebba's list is written once, and the water mark moves](decisions/marsh.md): a patron who lets go without
   forgetting gets their name on Ebba's list, once.
+- [The keeper is shown writing the name](decisions/marsh.md): each name written on Ebba's list comes with a shop line saying it,
+  at the slot's closing, or at a releasing's reply at night, and the forecast sentence only while it is true.
 - [Workings stick the water mark, week by week](decisions/marsh.md): a week with more workings than releasings and no
   name written sticks Saturday's chalk reading.
 - [The Assessor reads the chalk](decisions/marsh.md): Cobb's stage rises with each stuck reading and falls with each
