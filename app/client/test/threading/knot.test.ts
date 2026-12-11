@@ -38,6 +38,22 @@ const svg = (layer: FakeElement, cls: string): boolean => layer.all().some((e) =
   assert.ok(has(layer, '.knot-held') && svg(layer, 'knot-tie') && has(layer, '.charm-icon'));
 }
 {
+  // Tie off is greyed while a place is empty and the foot says why, on a knot as on a keeping; a full ring has no such line.
+  const knot = { ...kit, everyday: true, goal_line: 'Tie it to the post.' };
+  const layer = layerOf(knot);
+  assert.equal(layer.querySelector<FakeElement>('.th-goal')?.text, 'Tie it to the post.', 'the authored goal line is drawn');
+  assert.equal(layer.querySelector<FakeElement>('.missing')?.text, '4 of the 4 places are still empty. Tie off once every place holds a charm.');
+  for (const [charm, at] of [['tooth', 0], ['bit', 1], ['grass', 2]] as const) {
+    tap(layer, `[data-key="charm-${charm}"]`);
+    tap(layer, `[data-key="place-${at}"]`);
+  }
+  assert.equal(layer.querySelector<FakeElement>('.missing')?.text, '1 of the 4 places is still empty. Tie off once every place holds a charm.');
+  assert.equal(layer.querySelector<FakeElement>('.th-reading'), null, 'no reading is said while a place is empty');
+  tap(layer, '[data-key="charm-feather"]');
+  tap(layer, '[data-key="place-3"]');
+  assert.equal(layer.querySelector<FakeElement>('.missing'), null, 'a full knot has no line');
+}
+{
   const layer = layerOf({ ...kit, everyday: true, thread: null });
   assert.equal(layer.querySelector<FakeElement>('.th-knot')?.style.props['--thread'], undefined, 'no colour set: the page default');
 }

@@ -36,20 +36,25 @@ function capital(words: string): string {
 /** The goal as the ring reads it now, and once it holds, whether the ring holds the case's side subject too (the side
  * effect, named before the tie-off as the burning names a herb that goes too). None for a knot without a guided First:
  * it is not told whether it is right, only the asker's miss line answers a tie-off that is not
- * (docs/decisions/principles.md, "A refused seal at the counter is the asker's to answer"). */
-export function statusOf(table: ThreadingView, reading: Reading): string | null {
+ * (docs/decisions/principles.md, "A refused seal at the counter is the asker's to answer"). None too for an unguided
+ * ring with an empty place: a result is read only from a whole ring, and each charm's caption already says what it does. */
+export function statusOf(table: ThreadingView, ring: Ring, reading: Reading): string | null {
   if (table.everyday && table.guide.length === 0) return null;
+  if (table.guide.length === 0 && ring.some((c) => c === null)) return null;
   const goal = capital(STATES[reading.verdict](subjectName(table, table.goal)));
   if (table.side === null || !table.holds.includes(reading.verdict)) return goal;
   const side = subjectName(table, table.side);
   return withSide(table, reading) ? `${goal}. The ring holds ${side} too.` : `${goal}. The ring leaves ${side} alone.`;
 }
 
-/** What a greyed "Tie off" still wants: the ring as threaded frees or leaves unheld the one it is for. Null while the
- * ring has an empty place, when it ties off, on a guided First (whose own words say what to do), for a knot (never
- * greyed), and for a verdict that has no line. */
+/** What a greyed "Tie off" still wants: every place filled, then a ring that frees or leaves unheld the one it is for.
+ * The empty-places line says nothing of the answer, so it serves a knot too. Null on a guided First (whose own words say
+ * what to do), when it ties off, for a full knot (never greyed), and for a verdict that has no line. */
 export function missLine(table: ThreadingView, ring: Ring, reading: Reading, guided: boolean): string | null {
-  if (guided || table.everyday || ring.some((c) => c === null) || table.holds.includes(reading.verdict)) return null;
+  if (guided) return null;
+  const empty = ring.filter((c) => c === null).length;
+  if (empty > 0) return `${empty} of the ${ring.length} places ${empty === 1 ? 'is' : 'are'} still empty. Tie off once every place holds a charm.`;
+  if (table.everyday || table.holds.includes(reading.verdict)) return null;
   const name = subjectName(table, table.goal);
   if (reading.verdict === 'freed') return `As it's threaded, this ring frees ${name}. Tie off once it holds fast.`;
   if (reading.verdict === 'unheld') return `As it's threaded, nothing holds ${name}. Tie off once it holds fast.`;
