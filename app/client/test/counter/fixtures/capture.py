@@ -130,17 +130,11 @@ save('source/fixtures/ordered_cart', play(*cart, ('source', {'sourcing': 'carter
 save('source/fixtures/tended_bed', play(*tea, ('source', {'sourcing': 'herb_bed'})).last)
 
 
-def go(s, state):
-    """One step on: her held visit answered with nothing promised, any other beat let go, else the slot ended."""
+def go(s, state, kind=None):
+    """`kind` (by default let the beat go, else end the slot), or her held visit answered when it is what holds the day."""
     if (state['counter'] or {}).get('beat') == 'bryony_gran_tired':
-        return s.do(*FIRST[:1], **FIRST[1])
-    return s.do('next' if state['counter'] else 'end_slot')
-
-
-def end(s):
-    """The slot ended, or her held visit answered when it is what holds the day."""
-    state = s.get('state')
-    return go(s, state) if (state['counter'] or {}).get('beat') == 'bryony_gran_tired' else s.do('end_slot')
+        return s.do(FIRST[0], **FIRST[1])
+    return s.do(kind or ('next' if state['counter'] else 'end_slot'))
 
 
 def ended_until(s, done):
@@ -174,16 +168,14 @@ save('counter/fixtures/end_slot_preview_night_lapse', s.get('end-slot-preview'))
 
 def at_wat_night():
     s = Save()
-    while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
-        assert end(s)[0] == 200
+    while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal': assert go(s, s.get('state'), 'end_slot')[0] == 200
     code, asked = s.do('serve', visit='wat_kit_renewal', condition='keeping_slack', remedy='renew')
     assert code == 200
     save('terms/fixtures/wat_terms_asked', asked)
     code, taken = s.do('terms', visit='wat_kit_renewal', term='wat_chestnuts')
     assert code == 200
     save('terms/fixtures/wat_terms_taken', taken)
-    while s.get('state')['slot'] != 'night':
-        assert end(s)[0] == 200
+    while s.get('state')['slot'] != 'night': assert go(s, s.get('state'), 'end_slot')[0] == 200
     return s
 
 
@@ -195,8 +187,7 @@ save('backroom/fixtures/thread_tied', s.do('thread', visit='wat_kit_renewal', ch
 
 def at_keep_gran():
     s = Save()
-    while (s.get('state')['counter'] or {}).get('beat') != 'bryony_keep_gran':
-        assert end(s)[0] == 200
+    while (s.get('state')['counter'] or {}).get('beat') != 'bryony_keep_gran': assert go(s, s.get('state'), 'end_slot')[0] == 200
     return s
 
 
@@ -209,11 +200,9 @@ def at_michaelmas_night():
     """Wat told Kit's keeping isn't due, then the story's played days let go up to Michaelmas: with nothing open no slot
     holds before it, and the slack ring's renewal holds its first night."""
     s = Save()
-    while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
-        assert end(s)[0] == 200
+    while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal': assert go(s, s.get('state'), 'end_slot')[0] == 200
     assert s.do('serve', visit='wat_kit_renewal', condition='keeping_holds', remedy='not_due')[0] == 200
-    while not any(r['ring'] == 'kit' and r['is_due'] for r in s.get('state')['wall']):
-        assert end(s)[0] == 200
+    while not any(r['ring'] == 'kit' and r['is_due'] for r in s.get('state')['wall']): assert go(s, s.get('state'), 'end_slot')[0] == 200
     assert s.get('state')['slot'] == 'night'
     return s
 
@@ -224,10 +213,8 @@ save('backroom/fixtures/kit_cord', s.get('rings/kit/cord'))
 save('backroom/fixtures/renewed_kit', s.do('renew', ring='kit')[1])
 s = at_michaelmas_night()
 kit = next(r for r in s.get('state')['wall'] if r['ring'] == 'kit')
-while s.get('state')['day'] < kit['holds_through']['day']:
-    assert end(s)[0] == 200
-while s.get('state')['slot'] != 'night':
-    assert end(s)[0] == 200
+while s.get('state')['day'] < kit['holds_through']['day']: assert go(s, s.get('state'), 'end_slot')[0] == 200
+while s.get('state')['slot'] != 'night': assert go(s, s.get('state'), 'end_slot')[0] == 200
 save('backroom/fixtures/end_slot_preview_ring_gives_way', s.get('end-slot-preview'))
 
 
@@ -235,11 +222,9 @@ def at_alms_release_night():
     """Wat's second visit asks which of Mother Sedge's three rings to drop, and the almswoman's is released: the night owes
     her one-tap releasing, on the shipped content."""
     s = Save()
-    while (s.get('state')['counter'] or {}).get('beat') != 'wat_sedge_rings':
-        assert end(s)[0] == 200
+    while (s.get('state')['counter'] or {}).get('beat') != 'wat_sedge_rings': assert go(s, s.get('state'), 'end_slot')[0] == 200
     assert s.do('serve', visit='wat_sedge_rings', condition='alms_wrong', remedy='alms_release')[0] == 200
-    while s.get('state')['slot'] != 'night' or not s.get('state')['release_work']:
-        assert end(s)[0] == 200
+    while s.get('state')['slot'] != 'night' or not s.get('state')['release_work']: assert go(s, s.get('state'), 'end_slot')[0] == 200
     return s
 
 
@@ -269,8 +254,7 @@ save('grimoire/fixtures/salted_eel', play(*eel, ('make', {'recipe': 'salt_eel'})
 
 def wat_told():
     s = Save()
-    while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
-        assert end(s)[0] == 200
+    while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal': assert go(s, s.get('state'), 'end_slot')[0] == 200
     assert s.do('serve', visit='wat_kit_renewal', condition='kit_asking', remedy='tell_kit')[0] == 200
     return s
 
