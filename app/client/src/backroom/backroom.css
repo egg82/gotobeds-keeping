@@ -93,8 +93,7 @@
 .ring-sheet .ring-card { display: grid; gap: .3em; justify-items: center; text-align: center; }
 .ring-sheet .ring-line { margin: 0; text-align: center; color: var(--g4); line-height: 1.35; text-wrap: pretty; }
 .ring-sheet .ring-card .price { font-size: .95em; color: #7a4d0b; }
-/* What a one-tap releasing takes off: the plate's amber on the caption, the price line's on one thin stroke across the tile. */
-.ring-sheet .cap .taken { color: var(--amb); }
+/* What a one-tap releasing takes off: the price line's amber on one thin stroke across the tile. */
 .ring-sheet .socket.off .cross { display: none; }
 .ring-sheet .socket.off::after { content: ""; position: absolute; inset: 0; pointer-events: none;
   background: linear-gradient(to top right, transparent calc(50% - 1px), #7a4d0b calc(50% - 1px), #7a4d0b calc(50% + 1px), transparent calc(50% + 1px)); }
