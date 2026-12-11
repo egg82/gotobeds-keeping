@@ -13,14 +13,14 @@ assert.equal(chalk.readings.length, 4, 'the door keeps four readings');
 assert.ok(chalkLabel(chalk).startsWith('Water mark: '), 'the door reads the way the room line does');
 
 const stuck = { readings: [{ inches: 50, stuck: false }, { inches: 50, stuck: true }, { inches: 50, stuck: true }], weeks_stuck: 2, crowd: [] as ('waiting' | 'passing')[] };
-assert.equal(chalkLabel(stuck), 'Water mark: still 2 Saturdays');
-assert.equal(chalkLabel({ ...stuck, weeks_stuck: 1 }), 'Water mark: still 1 Saturday');
-assert.equal(chalkLabel({ ...stuck, weeks_stuck: 0 }), 'Water mark: moved', 'a moving mark never says it stuck');
+assert.equal(chalkLabel(stuck), 'Water mark: stuck 2 Saturdays running');
+assert.equal(chalkLabel({ ...stuck, weeks_stuck: 1 }), 'Water mark: stuck last time');
+assert.equal(chalkLabel({ ...stuck, weeks_stuck: 0 }), 'Water mark: moved last time', 'a moving mark never says it stuck');
 
-assert.equal(waterText(stuck), 'Water mark: still 2 Saturdays');
+assert.equal(waterText(stuck), 'Water mark: stuck 2 Saturdays running');
 assert.equal(waterText({ readings: [], weeks_stuck: 0, crowd: [] }), null);
-assert.equal(waterText(stuck, 'Thu: notice'), 'Water mark: still 2 Saturdays · Thu: notice', 'a known next visit folds into the line');
-assert.equal(waterText({ ...stuck, weeks_stuck: 0 }, 'Thu: notice'), 'Water mark: moved · Thu: notice');
+assert.equal(waterText(stuck, 'Thu: notice'), 'Water mark: stuck 2 Saturdays running · Thu: notice', 'a known next visit folds into the line');
+assert.equal(waterText({ ...stuck, weeks_stuck: 0 }, 'Thu: notice'), 'Water mark: moved last time · Thu: notice');
 
 assert.deepEqual(strokeLengths(stuck), ['long', 'short', 'short'], 'a moved reading is long and a still one short');
 const mixed = { ...stuck, readings: [{ inches: 40, stuck: false }, { inches: 46, stuck: false }, { inches: 46, stuck: true }, { inches: 46, stuck: true }] };
