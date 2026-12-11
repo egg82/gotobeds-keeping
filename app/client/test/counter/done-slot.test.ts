@@ -53,7 +53,7 @@ assert.equal(closed.slip?.all().filter((e: FakeElement) => e.tag === 'button').l
 
 // The step about the slot passing lights End, and End passes it as the slot ends.
 const step = { id: 'slot_passes', points_at: END_DONE, line: 'Press End.' };
-const lit = room({ ...counter, introductions: { on: true, step, greyed: [] } }, 0);
+const lit = room({ ...counter, introductions: { on: true, step, greyed: [], tidy: null } }, 0);
 assert.ok(lit.end?.classList.contains('target'), 'End is lit by the step');
 assert.equal(lit.live.filter((b) => b.classList.contains('target')).length, 1, 'nothing else is lit');
 assert.equal(lit.slip?.all().find((e: FakeElement) => e.dataset['action'] === 'go_on')?.classList.contains('target'), false, 'Go on is not lit');

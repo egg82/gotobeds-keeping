@@ -4606,13 +4606,24 @@
             },
             "type": "array",
             "title": "Greyed"
+          },
+          "tidy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IntroductionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "on",
           "step",
-          "greyed"
+          "greyed",
+          "tidy"
         ],
         "title": "IntroductionsView"
       },

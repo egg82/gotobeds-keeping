@@ -67,7 +67,8 @@ issue that writes the slot.
 With "Introduce the shop" on, day 1's morning brings the notes on the wall and the slot passing on End, its
 afternoon the grimoire, its night the wait for the cart after Wilf goes. Day 2's morning brings the salt eels' step at the
 mortar once Josiah has gone, the morning the salt comes and the shop can make them, and its night the calendar; the
-window and End come at later quiet moments (the diligent run's order). The back room's door comes at the first night
+window and End come at later quiet moments (the diligent run's order). The shelves' step comes on the first tap on a jar,
+on any day, and not at a quiet moment after that. The back room's door comes at the first night
 with work there (`docs/decisions/teaching.md`, "Every mechanic is pointed
 at once, the first time it is needed").
 
