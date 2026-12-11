@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 35,
-  "commands": 204,
+  "commands": 197,
   "day": 51,
   "month": 3,
   "day_of_month": 24,
@@ -93,21 +93,24 @@
     "kind": "remedy",
     "name": "Salve for reed cuts",
     "icon": "honey",
-    "count": 1
+    "count": 1,
+    "no_more": true
    },
    {
     "id": "salt",
     "kind": "ingredient",
     "name": "Salt",
     "icon": "salt",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "sleep_tea",
     "kind": "remedy",
     "name": "Sleep tea",
     "icon": "kettle",
-    "count": 1
+    "count": 1,
+    "no_more": false
    }
   ],
   "recipes": [
@@ -953,7 +956,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 204,
+  "after": 197,
   "said": [
    {
     "line": {
