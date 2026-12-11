@@ -69,7 +69,7 @@ afternoon the grimoire, its night the wait for the cart after Wilf goes. Day 2's
 mortar once Josiah has gone, the morning the salt comes and the shop can make them, and its night the calendar; the
 window and End come at later quiet moments (the diligent run's order). The shelves' step comes on the first tap on a jar,
 on any day, and not at a quiet moment after that. The back room's door comes at the first night
-with work there (`docs/decisions/teaching.md`, "Every mechanic is pointed
+with work there to do, and its early tap says nothing waits there yet (`docs/decisions/teaching.md`, "Every mechanic is pointed
 at once, the first time it is needed").
 
 ### Lent: days 9 to 42
@@ -104,6 +104,7 @@ The nine nights before Lady Day (16 to 24 March) are worked like any others this
 | 58 | Tue 31 Mar | Wat's second chance for Mother Sedge's rings, `wat_almswoman_chest`, when his day-40 visit lapsed (never after a decline): the almswoman hasn't left her bed in a fortnight, and Wat asks for something for her chest; her nephew is what she is waiting on. First, if the stranger was given the sleep tea on day 54, Josiah says he took him up to Coldhythe sober (`echo_jory_kept`). If Bryony told Gran first, Gran is speaking to her again (`echo_gran_first`, `echo_gran_first_late`) | 3 | counter | day | built |
 | 61 | Fri 3 Apr | An anchor day with two ordinary customers, not one: Good Friday is the one plain anchor day in Ivy's Easter window (days 58 to 63; day 58 is a story day), so the second customer is her second chance to be drawn and say the feast news. If Wat fetched the almswoman's nephew, Josiah's cart goes past with Wat on the seat (`echo_wat_nephew_cart`) | | | day | #828 |
 | 65 | Tue 7 Apr | Wat's echo if the almswoman's chest was turned down, `echo_wat_almswoman_chest`. Wat's second chance for Kit's ring, `wat_kit_supper`, when his day-10 visit lapsed (never after a decline): Kit has not eaten in two years and talks about when he's grown. A kept boy isn't hungry; Kit wants the keeping stopped, as he asked at Christmas, and telling Wat so ends with him saying he'll ask Kit properly. First, the almswoman: her nephew came for ten minutes (`echo_nephew_fetched`), or Wat sat with her himself (`echo_sat_with_her`) | 3 | counter | day | built |
+| 68 | Fri 10 Apr | An anchor day with one customer. If the yarrow went on Wilf's thumb after day 54, so the day-54 echo never came, he holds it up, clean (`echo_wilf_thumb_clean_late`, the same line) | 1 | counter | day | #875 |
 
 ### Easter to the May fair: days 71 to 89
 
