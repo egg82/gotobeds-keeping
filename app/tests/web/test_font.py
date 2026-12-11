@@ -1,6 +1,7 @@
 """The page's pixel face draws B as B: rendered from the label floor (11px) to speaker-name size (40px), "Bryony BG"
-shows each B with two closed counters, which G never has, so "Bryony" cannot read "Gryony" (#220). The face is found
-the way the page finds it: the first family of --pixel in style.css, and that family's @font-face file."""
+shows each B with two closed counters, which G never has, so "Bryony" cannot read "Gryony" (#220). It draws 5 as 5: "5S" shows a 5 whose top bar runs the glyph's
+full width with square corners, and a 5 that never draws like S, so "Thu 5 Mar" cannot read "Thu S Mar" (#897). The
+face is found the way the page finds it: the first family of --pixel in style.css, and that family's @font-face file."""
 import re
 from pathlib import Path
 
@@ -9,6 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 CLIENT = Path(__file__).resolve().parents[2] / "client" / "src"
 TEXT = "Bryony BG"
 SIZES = range(11, 41)
+FIVES = "5S"
 Bitmap = list[list[bool]]
 
 
@@ -21,13 +23,13 @@ def bundled_face() -> Path:
     return CLIENT / face[1]
 
 
-def glyphs(face: Path, size: int) -> list[Bitmap]:
-    """TEXT drawn on one line, cut at each advance, inked where coverage is at least half."""
+def glyphs(face: Path, size: int, text: str = TEXT) -> list[Bitmap]:
+    """text drawn on one line, cut at each advance, inked where coverage is at least half."""
     font = ImageFont.truetype(str(face), size, layout_engine=ImageFont.Layout.BASIC)
     ascent, descent = font.getmetrics()
-    image = Image.new("L", (round(font.getlength(TEXT)) + 4, ascent + descent + 2), 0)
-    ImageDraw.Draw(image).text((2, 1), TEXT, font=font, fill=255)
-    cuts = [2 + round(font.getlength(TEXT[:i])) for i in range(len(TEXT) + 1)]
+    image = Image.new("L", (round(font.getlength(text)) + 4, ascent + descent + 2), 0)
+    ImageDraw.Draw(image).text((2, 1), text, font=font, fill=255)
+    cuts = [2 + round(font.getlength(text[:i])) for i in range(len(text) + 1)]
     cover, width = image.tobytes(), image.width
     return [[[cover[y * width + x] >= 128 for x in range(a, b)] for y in range(image.height)]
             for a, b in zip(cuts, cuts[1:])]
@@ -76,3 +78,19 @@ def test_every_b_has_two_counters_and_g_does_not_from_the_label_floor_up() -> No
         assert counters(g) < 2 and b != g, f"{size}px: G draws like B"
         if size in (11, 40):
             assert counters(o) == 1, f"{size}px: the o of Bryony shows no counter, so counting sees nothing"
+
+
+def top_bar_is_square(ink: Bitmap) -> bool:
+    """The topmost inked row reaches both the leftmost and the rightmost inked column."""
+    cols = [x for x in range(len(ink[0])) if any(row[x] for row in ink)]
+    top = next(row for row in ink if any(row))
+    return top[cols[0]] and top[cols[-1]]
+
+
+def test_the_five_has_a_square_topped_bar_and_s_does_not_from_the_label_floor_up() -> None:
+    face = bundled_face()
+    for size in SIZES:
+        five, s = glyphs(face, size, FIVES)
+        assert sum(map(sum, five)) and sum(map(sum, s)), f"{size}px: nothing drawn"
+        assert top_bar_is_square(five), f"{size}px: the 5 has a rounded top, so it reads as S"
+        assert five != s, f"{size}px: 5 draws like S"
