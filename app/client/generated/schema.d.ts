@@ -788,6 +788,8 @@ export interface components {
             readings: components["schemas"]["ChalkReadingView"][];
             /** Weeks Stuck */
             weeks_stuck: number;
+            /** Seen */
+            seen: boolean;
             /** Crowd */
             crowd: ("waiting" | "passing")[];
         };
@@ -2496,6 +2498,8 @@ export interface components {
             arrivals: components["schemas"]["ArrivalView"][];
             /** Expected */
             expected: components["schemas"]["PersonView"][];
+            /** Rumours */
+            rumours: components["schemas"]["RumourView"][];
             /** Walk */
             walk: boolean;
         };

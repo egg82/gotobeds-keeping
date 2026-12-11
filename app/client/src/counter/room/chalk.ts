@@ -18,9 +18,10 @@ export function chalkLabel(chalk: ChalkView): string {
 }
 
 /** The day strip's line on a narrow screen, where the door is too small to read, and the room line: how the week reads, and
- * the next visit when one is known ("Thu: notice", room/assessor.ts). "Water mark: stuck 2 Saturdays running · Thu: notice". */
+ * the next visit when one is known ("Thu: notice", room/assessor.ts). "Water mark: stuck 2 Saturdays running · Thu: notice".
+ * Nothing until the server says the shop has seen a reading of its own (`seen`): before that there is no last time. */
 export function waterText(chalk: ChalkView, nextVisit: string | null = null): string | null {
-  if (chalk.readings.length === 0) return null;
+  if (!chalk.seen || chalk.readings.length === 0) return null;
   return `${chalkLabel(chalk)}${nextVisit === null ? '' : ` · ${nextVisit}`}`;
 }
 

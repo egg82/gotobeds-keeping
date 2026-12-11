@@ -52,7 +52,7 @@ cheated of time:
   read the door and did not come in. When Cobb is said his is the last sentence and the carter is left out. Over 14
   days later only the feasts are said, and the chalk if it stood still at least once; over 30 days later the count is in months
   (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
-  more past it). Days none of which carried a calendar event are called quiet, except the one next day. Each fact is an authored fragment picked by event id and count
+  more past it). Days none of which carried a calendar event are called quiet, except the one next day, and the quiet opener counts the days that went unplayed, not the date difference (#864): one reads "After a quiet Wednesday." (its weekday), two or more "After two quiet days." (the number in words); the plain form counts the date difference ("Two days later."). Each fact is an authored fragment picked by event id and count
   (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them.
   Once an ending is fixed the wall holds (`docs/decisions/endings.md, "Once an ending is fixed, play is its own
   scenes"`), so a ring

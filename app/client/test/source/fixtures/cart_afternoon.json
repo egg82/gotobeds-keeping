@@ -641,6 +641,7 @@
    }
   ],
   "weeks_stuck": 0,
+  "seen": false,
   "crowd": [
    "waiting",
    "waiting",
