@@ -1,6 +1,6 @@
 {
  "save_id": 44,
- "commands": 97,
+ "commands": 98,
  "day": 40,
  "month": 3,
  "day_of_month": 13,
@@ -437,13 +437,7 @@
     "season": "thaw",
     "weather": "rain"
    },
-   "later": [
-    {
-     "id": "lettice",
-     "name": "Lettice Crane",
-     "portrait": "lettice"
-    }
-   ],
+   "later": [],
    "workable": true,
    "sticks_mark": false,
    "mark_on": {
@@ -499,13 +493,7 @@
    "season": "thaw",
    "weather": "rain"
   },
-  "later": [
-   {
-    "id": "lettice",
-    "name": "Lettice Crane",
-    "portrait": "lettice"
-   }
-  ],
+  "later": [],
   "workable": true
  },
  "trust": [

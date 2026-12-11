@@ -1,6 +1,9 @@
 """Sourcing and empty slots: while work is open, a sourcing the engine accepts keeps an afternoon from passing on a played
 day, or when it comes with a calendar event; the herb bed alone never stops a day the story does not fill unless what
-it brings would let something owed be made (`test_promise.py`), and with nothing open nothing stops."""
+it brings would let something owed be made (`test_promise.py`), and with nothing open only the cart holds a played
+day's afternoon, unless that day is marked `event_hold: false`."""
+from typing import Any
+
 from gotobeds_app.engine import EndSlot, Slot, apply
 
 from tests.source_contract import build as sb
@@ -34,6 +37,19 @@ def test_the_cart_does_not_stop_it_when_it_cannot_be_paid() -> None:
     day2 = apply(apply(sb.owe(w), EndSlot(), w), EndSlot(), w)
     after = apply(day2, EndSlot(), w)
     assert (after.day, after.slot) == (3, Slot.MORNING)
+
+
+def test_the_cart_holds_a_played_carter_afternoon_with_nothing_open() -> None:
+    w = sb.world(played=((1, vb.day_of()), (2, vb.day_of()), (8, vb.day_of(["d_owe"]))))
+    landed = apply(vb.place(w, 1, "morning"), EndSlot(), w)
+    assert not landed.ledger and (landed.day, landed.slot) == (2, Slot.AFTERNOON)
+
+
+def test_a_carter_day_marked_not_to_hold_passes_its_empty_afternoon() -> None:
+    exempt: dict[str, Any] = {**vb.day_of(), "event_hold": False}
+    w = sb.world(played=((1, vb.day_of()), (2, exempt), (8, vb.day_of(["d_owe"]))))
+    landed = apply(vb.place(w, 1, "morning"), EndSlot(), w)
+    assert (landed.day, landed.slot) == (8, Slot.MORNING)
 
 
 def test_the_herb_bed_alone_never_stops_an_unplayed_afternoon() -> None:

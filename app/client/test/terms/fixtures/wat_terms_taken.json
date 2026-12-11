@@ -2,12 +2,14 @@
  "state": {
   "save_id": 38,
   "commands": 19,
-  "day": 10,
+  "day": 9,
   "month": 2,
-  "day_of_month": 11,
-  "weekday": "wednesday",
+  "day_of_month": 10,
+  "weekday": "tuesday",
   "feast": null,
-  "village_names": [],
+  "village_names": [
+   "Carter"
+  ],
   "moon": "waning_crescent",
   "season": "winter",
   "weather": "fog",
@@ -830,15 +832,23 @@
   "end_lands": {
    "slot": "afternoon",
    "day": {
-    "day": 10,
+    "day": 9,
     "month": 2,
-    "day_of_month": 11,
-    "weekday": "wednesday",
+    "day_of_month": 10,
+    "weekday": "tuesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Carter"
+    ],
     "moon": "waning_crescent",
-    "events": [],
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "winter",
     "weather": "fog"

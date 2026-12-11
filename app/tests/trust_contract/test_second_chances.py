@@ -16,8 +16,8 @@ DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() 
 VISITS = {v.id: v for v in LIB.content.visits}
 
 SECOND_CHANCES = [
-    ("wat_almswoman_chest", 59, "wat_sedge_rings", ("none",), "alms_release"),
-    ("wat_kit_supper", 66, "wat_kit_renewal", ("none",), "wat_told"),
+    ("wat_almswoman_chest", 58, "wat_sedge_rings", ("none",), "alms_release"),
+    ("wat_kit_supper", 65, "wat_kit_renewal", ("none",), "wat_told"),
 ]
 
 

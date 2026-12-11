@@ -10,9 +10,9 @@ from tests.sim_contract.lib import bryony_at_the_counter
 ASK = "bryony_sundew"
 
 
-@pytest.mark.parametrize("day", [4, 71])
+@pytest.mark.parametrize("day", [4, 72])
 def test_asking_bryony_for_sundew_puts_her_basket_on_a_day_the_calendar_showed_certain(day: int):
-    """Regression: a sundew asked for on day 4 or 71 comes two days later, and her basket's day was once already shown
+    """Regression: a sundew asked for on day 4 or 72 comes two days later, and her basket's day was once already shown
     certain, which the supply check read as what was shown not coming."""
     state, world = bryony_at_the_counter(day)
     offer = next((o for o in offers(state, world) if o.sourcing.id == ASK), None)

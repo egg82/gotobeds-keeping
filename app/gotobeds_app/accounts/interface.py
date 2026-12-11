@@ -1,4 +1,4 @@
-"""Accounts and sign-in (docs/systems.md): who is asking. An account is a browser, held by a session cookie, with no
+"""Accounts and sign-in (docs/systems/app.md): who is asking. An account is a browser, held by a session cookie, with no
 sign-up, password or email; it is made when the player begins their first game. Another browser joins it with a
 short transfer code. The implementation is service.py, on Postgres; NullAccounts answers when the app has no database.
 Callers hold this interface, never the implementation. The cookie and the Origin check are the HTTP side's.

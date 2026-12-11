@@ -25,8 +25,10 @@ CLOSED = next(d for d in range(1, 800) if ORDINARY.is_closed(d, Slot.NIGHT))
 """The first closed night of the fixture calendar; the closing runs on from it."""
 RING_VISIT = "wat_kit_renewal"
 RING = WORLD.content.rings[0]
-BASE = replace(library().content, rings=library().content.rings[:1])
-"""The shipped content with only the first ring, so a planted closed night reads as one problem."""
+_ALONE = tuple(v if v.id == RING_VISIT else replace(v, due_in_days=None) for v in library().content.visits)
+BASE = replace(library().content, rings=library().content.rings[:1], visits=_ALONE)
+"""The shipped content with only the first ring and only the ring's commission dated, so a planted closed night reads as
+one problem (a played visit due inside the fixture's closed nights would read as a second)."""
 BEFORE = new_game(1, WORLD)
 
 

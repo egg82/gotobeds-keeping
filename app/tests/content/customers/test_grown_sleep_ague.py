@@ -46,7 +46,7 @@ def test_each_copy_adds_its_features_and_a_line_per_feature_that_points_at_only_
     grown = [base + "_grown", base + "_grown_more"][:len(added)]
     assert visit.request[len(plain.request):] == tuple(grown)
     assert [_points(g) for g in grown] == [{("feature", f)} for f in added]
-    assert visit.again == plain.again == base + "_again"
+    assert visit.again[0] == plain.again[0] == base + "_again"
     assert _points(base + "_again") == _points(plain.request[0])
 
 

@@ -57,7 +57,8 @@ assert.deepEqual([later[7]?.kind, later[7]?.afterGap, later[7]?.pins], ['named',
 
 // A deadline inside the week is pinned on its square.
 const thirtyFive = weekOf(counterFrom(dueToday as StateView), [], scheduleThirtyFive as ScheduleView);
-assert.deepEqual(thirtyFive[0]?.pins, ['Lettice Crane', 'Abner Thew']);
+assert.deepEqual(thirtyFive[0]?.pins, ['Lettice Crane']);
+assert.deepEqual(thirtyFive[2]?.pins, ['Abner Thew']);
 assert.equal(thirtyFive.length, 7);
 
 // Once the last years are paid the API serves the whole week as certain days, the walk's day marked and it and the days
@@ -77,6 +78,14 @@ assert.ok(days.every((d) => !d.text.includes('Nothing heard')), 'no square says 
 // A deadline is composed from the ledger, so the page leaves it off the walk's day and after it.
 const walkToday = { ...scheduleThirtyFive, certain: scheduleThirtyFive.certain.map((d, i) => ({ ...d, walk: i === 0 })) } as ScheduleView;
 assert.deepEqual(weekOf(counterFrom(dueToday as StateView), [], walkToday)[0]?.pins, []);
+
+// The legend names a deadline only when a day in view carries one.
+const legend = (counter: typeof morning, schedule: ScheduleView) => asFake(drawCalendar(asDoc(new FakeDocument()), counter, options, schedule)).kids
+  .filter((k): k is FakeElement => typeof k !== 'string')[0]!;
+assert.ok(!legend(morning, one).text.includes('deadline'), 'no deadline in view, no deadline chip');
+assert.ok(legend(morning, one).text.includes('Rumour in italics'), 'the other chips stay');
+assert.ok(legend(counterFrom(dueToday as StateView), scheduleThirtyFive as ScheduleView).text.includes('deadline'), 'a deadline in the week shows the chip');
+assert.ok(legend(owed, one).text.includes('deadline'), 'a deadline past the week, drawn after the gap, shows it too');
 
 // With no wait on offer the panel has no heading either.
 assert.equal(asFake(drawWaits(asDoc(new FakeDocument()), 1, [], [], [], async () => undefined as never)).kids.length, 0);

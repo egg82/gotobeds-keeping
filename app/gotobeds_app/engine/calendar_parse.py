@@ -9,6 +9,7 @@
              "closes": [slot, ...]  # optional: "morning" | "afternoon" | "night", closed on the days it holds
              "closes_in_ending": str  # optional, with `closes`: the closure holds only in the ending with this id
              "closes_after": str    # optional, with `closes_in_ending`: a feast id; the closure holds only after its first day
+             "played": bool         # optional, default false: every day it holds before the ending day is a played day
             }, ...],
  "moon": {"source": str,            # where the dates come from
           "phases": [{"date": "YYYY-MM-DD", "phase": "new" | "first_quarter" | "full" | "last_quarter"}, ...]},
@@ -32,7 +33,7 @@ from typing import Any
 
 from .calendar import WEEKDAYS, Calendar, Event, Feast, Spell
 from .day import Slot
-from .fields import count, faults_as, listed, month_day, obj, text
+from .fields import count, faults_as, flag, listed, month_day, obj, text
 from .moon import PRINCIPAL, Moon, MoonTable
 from .water import Water
 from .when import MonthDay, When
@@ -98,7 +99,8 @@ def _feast(data: Any, where: str) -> Feast:
 
 
 def _event(data: Any, where: str) -> Event:
-    o = obj(data, where, ("id", "name", "when"), ("village_name", "hour", "closes", "closes_in_ending", "closes_after"))
+    o = obj(data, where, ("id", "name", "when"), ("village_name", "hour", "closes", "closes_in_ending", "closes_after",
+                                                     "played"))
     village = text(o["village_name"], f"{where}.village_name") if "village_name" in o else None
     hour = _hour(o["hour"], f"{where}.hour") if "hour" in o else None
     closes = _slots(o["closes"], f"{where}.closes") if "closes" in o else frozenset[Slot]()
@@ -109,7 +111,7 @@ def _event(data: Any, where: str) -> Event:
     if after is not None and ending is None:
         raise CalendarFormatError(f"{where}.closes_after", "bad_value")
     return Event(text(o["id"], f"{where}.id"), text(o["name"], f"{where}.name"), _when(o["when"], f"{where}.when"),
-                 village, hour, closes, ending, after)
+                 village, hour, closes, ending, after, flag(o["played"], f"{where}.played") if "played" in o else False)
 
 
 def _spells(data: Any, where: str) -> tuple[Spell, ...]:

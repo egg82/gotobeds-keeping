@@ -6,11 +6,12 @@ from collections.abc import Iterator, Mapping
 from ..engine import BANDS, Calendar, Content, Paid, Term, Visit
 from ..minigames.diagnosis import Case, check_case
 from .arrivals.checks import check_arrivals
+from .assessor.checks import check_stages, item_speakers
 from .news.checks import check_speaker_news
 from .problem import Problem
 from .riding.checks import check_riding
 from .when_checks import conditions
-from .placement.checks import check_placement, check_quiet_thursday
+from .placement.checks import check_days, check_placement
 from .customers.checks import check_customers
 from .exits.checks import check_exits
 from .years_marks.checks import check_years_marks, marks_lines
@@ -110,7 +111,7 @@ def _aftermaths(content: Content) -> list[tuple[str, str]]:
 def _speech(content: Content) -> Iterator[Problem]:
     by_id = {x.id: x for x in content.lines}
     heard: set[str] = set()
-    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *((v.again,) if v.again else ()), *((v.again_signs,) if v.again_signs else ()), *(n.line for n in v.news))} | {n.line for v in content.villagers for n in v.news}
+    request_lines = {x for v in content.visits if v.kind == "diagnosis" for x in (*v.request, *v.again, *v.again_signs, *(n.line for n in v.news))} | {n.line for v in content.villagers for n in v.news}
     speakers = [(f"visits[{i}]", v.lines, {v.villager}) for i, v in enumerate(content.visits)]
     speakers += [(f"scenes[{i}]", (*s.lines, *((s.leaves,) if s.leaves else ())), set(s.cast)) for i, s in enumerate(content.scenes)]
     speakers += [(f"recipes[{i}]", (r.unchanged,), set[str]()) for i, r in enumerate(content.recipes) if r.unchanged]
@@ -121,6 +122,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
     speakers += [("figure", (content.figure.passing, content.figure.jar), set[str]())] if content.figure is not None else []
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(content.assessor.signs if content.assessor else ())]
+    speakers += item_speakers(content)
     vignettes = (*content.idle.vignettes, *content.idle.warm, *content.idle.once) if content.idle is not None else ()
     speakers += [(f"idle.vignettes[{i}]", (g.line, *([g.moves] if g.moves else [])), {v.id for v in content.villagers}) for i, g in enumerate(vignettes)]
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
@@ -208,21 +210,6 @@ def _cases(content: Content, cases: Mapping[str, Case]) -> Iterator[Problem]:
             yield Problem(f"cases.{case_id}", "case_fails", verdict.failures)
 
 
-def _assessor(content: Content, calendar: Calendar) -> Iterator[Problem]:
-    law = content.assessor
-    if law is None:
-        return
-    if not any(e.id == law.visits_on for e in calendar.events):
-        yield Problem("assessor.visits_on", "unknown_id")
-    scenes, stages, lines = {s.id for s in content.scenes}, {s.id for s in law.stages}, {x.id for x in content.lines}
-    named = [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(law.stages)]
-    yield from (Problem(where, "unknown_id") for where, scene in [*named, ("assessor.warning", law.warning), ("assessor.call", law.call)]
-                if scene is not None and scene not in scenes)
-    for i, sign in enumerate(law.signs):
-        refs = (("from", sign.start, stages), ("line", sign.line, lines), ("instead_of", sign.instead_of, lines))
-        yield from (Problem(f"assessor.signs[{i}].{k}", "unknown_id") for k, v, known in refs if v is not None and v not in known)
-
-
 def _figure(content: Content) -> Iterator[Problem]:
     figure = content.figure
     if figure is not None:
@@ -294,7 +281,7 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
     Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals, the days-passed fragments); empty
     means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(content, cases), *check_placement(content), *check_quiet_thursday(content, calendar), *_assessor(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
+            *_recipes(content), *_cases(content, cases), *check_placement(content), *check_days(content, calendar), *check_stages(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_terms(content),
             *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content),
             *check_years_marks(content))

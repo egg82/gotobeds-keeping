@@ -8,6 +8,7 @@ Part of the village bible; the index is `docs/story.md`.
 
 - About fifty-six. Lives in Coldhythe's upper town with his widowed sister, who was at school with Mother Sedge (shipped) and nurses his coughs. His wife died six winters ago; he wore her shawl on the cart every winter since, until the wind took it (shipped). **[show]**
 - Owns the cart and an old gelding (shipped "He's heard worse from me"). Owes the bridge toll every trip. **[under]**
+- His father had the round forty years ago, and Josiah rode beside him every trip; old Agnes Teale, losing the years, asks whether he is the carter's boy (`josiah_news_green_01`). **[show]**
 - The shop's bank: he sells its bottled stock at Coldhythe market on commission and settles the chandler (`docs/story/village/living-with-the-marsh.md`, "Money, land and relief"). His two sacks of salt a cart are a village trade. **[under]**
 - He knew the shopkeeper first: they came down nine summers ago as the Coldhythe chandler's clerk, to settle the shop's muddled account for salt and bottles, and stayed (proposed; `docs/story/village/shopkeeper.md`, "The nine years before"). **[show]**
 - A typical week: Tuesday and Friday he leaves Coldhythe before light, reaches Mardle in the morning with salt, spirits, bottles and letters, eats at the Bells, and goes back up with whatever Mardle sends. Other days he carts for Coldhythe's farms. Winter means ruts and floods on the road; summer means dust. **[under]**
@@ -76,7 +77,7 @@ Day 89, the May fair, a Friday cart. It teaches the repair: his sister has start
 **Winter**
 1. *marsh.* Day 2, after the salt, in `josiah_cart`: what asking is, in Coldhythe's word (`docs/story/village/almanac.md`, "Days 1 to 5"). **[show]**
 2. *ordinary.* "Read me this, friend, would you? My sister writes small, and this light's no good to anybody." The letter is about candles gone up a farthing. **[show]**
-3. *ordinary, tease.* "Friday, then, at the dock, as you used to call the staithe. A whole year you said it, and nobody put you right." Another day, with no tease in it: "You came down here to settle a debt for the chandler. Nine years, and he's still waiting." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only d215 and d261, where beats cast him.
+3. *ordinary, tease.* "Friday, then, at the dock, as you used to call the staithe. A whole year you said it, and nobody put you right." Another day, with no tease in it: "You came down here to settle a debt for the chandler. Nine years, and he's still waiting." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only days 184 and 201, where beats cast him.
 
 **Thaw**
 4. *thread.* Before day 30: "My sister leaves broth on Mother Sedge's step of a Sunday. The basin's back on the step Monday, washed." **[show]**
@@ -88,6 +89,6 @@ Day 89, the May fair, a Friday cart. It teaches the repair: his sister has start
 8. *thread.* "A Coldhythe man with a covered waggon wants to buy my round. I told him my old horse would miss the ruts." Sets up his want. **[show]**
 
 **Harvest**
-9. *feast.* "Hiring fair at Coldhythe. Every lad in the county stood in a row with a bit of whipcord in his hat, to show what work he wanted. I took three of Mardle's lads up and brought two back." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only d215 and d261, where beats cast him.
-10. *thread.* Once, never early: "I ask Ivy every Friday if she's coming up to Coldhythe. She never does. I keep asking." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only d215 and d261, where beats cast him.
+9. *feast.* "Hiring fair at Coldhythe. Every lad in the county stood in a row with a bit of whipcord in his hat, to show what work he wanted. I took three of Mardle's lads up and brought two back." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only days 184 and 201, where beats cast him.
+10. *thread.* Once, never early: "I ask Ivy every Friday if she's coming up to Coldhythe. She never does. I keep asking." **[show]** **Unplaced:** no carter day after d2 in winter; harvest carter days are only days 184 and 201, where beats cast him.
 11. *marsh.* Late, never early: "In Coldhythe they've a saying for a woman gone grey too young: she's been at the old work, the kind Mother Sedge did." Coldhythe's phrase in a Coldhythe mouth; nobody in Mardle says it. **[show]** **Placed:** d261, in the `josiah_shawl` opening (`josiah_shawl_grey`, after `josiah_heard_from_wat`), as "She was forty-four and looked a hundred and four. In Coldhythe they've a saying for a woman gone grey too young: she's been at the old work, the kind Mother Sedge did."

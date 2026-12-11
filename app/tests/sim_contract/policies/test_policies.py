@@ -35,7 +35,7 @@ SURE = replace(AIMS_ONE, miss=0.0, neglect=1.0)
 
 def test_the_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
     assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "drifts", "works_hard", "keeps_the_years",
-                            "lets_bryony_down", "works_to_the_seal"]
+                            "lets_the_wedding_stand", "lets_the_wedding_go", "lets_bryony_down", "works_to_the_seal"]
     assert variants(WORLD, AIMS_ONE) == ("nine_nights", "honest_prices", "something_new", "sent_home")
     assert variants(WORLD, POLICIES["aims_two"]) == ("the_broker", "led_home", "boots_that_fit")
     assert variants(WORLD, POLICIES["careful"]) == ("everyone_else",)
@@ -160,8 +160,8 @@ def test_the_only_policy_run_for_light_is_the_careful_one():
 PACE_DAY = 217
 """The day after the yes-to-every-patron run's walk into the marsh is at its latest; the full run to the ending is the sweep's."""
 STEP_SCENES_DAY = 262
-"""The morning after day 261, the first played day after the step is reached (day 216 for the yes run at seed 1) on which
-Amos has a beat to ride his scene on: a run stopped at `PACE_DAY` is before the day those scenes ride, so the test that
+"""The morning after day 261, the first morning after the step is reached on which Amos has a beat to ride his scene
+on (seed 1's yes run walks into the marsh on day 185, so the test plays seeds 1 and 2): a run stopped at `PACE_DAY` is before the day those scenes ride, so the test that
 asks whether each came runs to here."""
 YES = POLICIES["yes_to_everything"]
 
@@ -206,10 +206,10 @@ def test_a_policy_that_should_stay_partway_turns_the_pace_check_red_when_it_reac
 
 
 def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_held_one_that_plays_fails():
-    runs, _ = pace_failures(shipped(), (YES,), STEP_SCENES_DAY, seeds=1)
+    runs, _ = pace_failures(shipped(), (YES,), STEP_SCENES_DAY, seeds=2)
     scenes = step_scenes(WORLD)
     assert {"ebba_at_step", "ebba_post_0", "bryony_comes_by_front", "amos_comes_by_front"} <= set(scenes)
-    held = {"bryony_comes_by_front": 405, "hob_comes_by_front": 405}
+    held = {"bryony_comes_by_front": 405}
     assert step_failures(WORLD, runs, held) == ()
     assert {f.violation.detail.split()[0] for f in step_failures(WORLD, runs, {})} >= {"bryony_comes_by_front"}
     came = step_failures(WORLD, runs, {**held, "ebba_post_0": 405})

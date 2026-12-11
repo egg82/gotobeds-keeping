@@ -32,12 +32,12 @@ def guided_plan() -> tuple[str, ...]:
     return tuple(s.act.charm for s in guide.steps if isinstance(s.act, Take))
 
 
-def test_abner_is_a_patron_on_day_31_who_brings_mauds_ring() -> None:
+def test_abner_is_a_patron_on_day_33_who_brings_mauds_ring() -> None:
     [abner] = [v for v in LIB.content.villagers if v.id == "abner"]
     [day] = [d for d in LIB.content.days.played if any(VISIT in beats for beats in d.beats.values())]
     visit = next(v for v in LIB.content.visits if v.id == VISIT)
     [ring] = [r for r in LIB.content.rings if r.id == "maud"]
-    assert (abner.role, day.day, visit.due_in_days, visit.hangs) == ("patron", 31, 4, ("maud",))
+    assert (abner.role, day.day, visit.due_in_days, visit.hangs) == ("patron", 33, 4, ("maud",))
     assert (ring.villager, ring.holders, LIB.unthreadings[RELEASE].ring) == ("abner", ("abner",), "maud")
     assert (ring.calling_back, ring.due, ring.threading) == (True, None, None)
 
@@ -69,9 +69,9 @@ def test_the_guided_release_frees_her_nights_sleeps_through_the_morning_and_leav
 
 
 def _wilf_on_day_40(state: State, world: World) -> str:
-    """Which of Wilf's eel beats comes to the counter after day 31, and on what day: day 40, in either branch."""
-    while state.day <= 31 or counter(state, world) not in ("wilf_eels_dead", "wilf_eels_still"):
-        state = apply(state, Next() if state.day > 31 and counter(state, world) else EndSlot(), world)
+    """Which of Wilf's eel beats comes to the counter after day 33, and on what day: day 40, in either branch."""
+    while state.day <= 33 or counter(state, world) not in ("wilf_eels_dead", "wilf_eels_still"):
+        state = apply(state, Next() if state.day > 33 and counter(state, world) else EndSlot(), world)
     return f"{state.day}:{counter(state, world)}"
 
 

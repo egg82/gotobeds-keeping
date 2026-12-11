@@ -1,4 +1,4 @@
-"""Each patron's trust in the shopkeeper (docs/systems.md, "Patrons"; docs/decisions/trust.md, "Per-patron trust, no
+"""Each patron's trust in the shopkeeper (docs/systems/engine.md, "Patrons"; docs/decisions/trust.md, "Per-patron trust, no
 global meter"). Only a villager whose `role` is `"patron"` keeps trust; anyone else's visits move nothing.
 
 Trust moves when a patron's visit ends, by what the work met (`Reply.meets`): concluding it, by a serve that needs no

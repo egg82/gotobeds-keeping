@@ -78,4 +78,4 @@ def test_each_effect_is_a_scene_keyed_on_its_band(scene: str, patron: str, bands
 
 def test_a_wary_run_leaves_a_releasing_owed_to_lapse() -> None:
     """Abner's first job is a releasing, which owes night work: the steered wary run leaves it owed."""
-    assert trust_aims(world(), "abner", "wary", 31)[0] == ("abner_maud_sleep", "owed")
+    assert trust_aims(world(), "abner", "wary", 33)[0] == ("abner_maud_sleep", "owed")

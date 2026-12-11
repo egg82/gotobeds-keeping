@@ -43,6 +43,7 @@ SERVE_HOURS = 1
 cost nothing to serve."""
 
 _kept = Kept[tuple[int, frozenset[int] | None], dict[tuple[int, Slot], tuple[str, ...]]]()
+_placed = Kept[None, dict[str, int]]()
 
 
 def family(content: Content, visit: str) -> tuple[str, str]:
@@ -66,7 +67,15 @@ def places_form(content: Content, beat: str) -> bool:
 
 def placed_day(content: Content, beat: str) -> int | None:
     """The played day `beat` is placed on, in any slot; None if no played day places it."""
-    return next((d.day for d in content.days.played if any(beat in bs for bs in d.beats.values())), None)
+    kept = _placed.of(content)
+    if None not in kept:
+        days = dict[str, int]()
+        for d in content.days.played:
+            for bs in d.beats.values():
+                for b in bs:
+                    days.setdefault(b, d.day)
+        kept[None] = days
+    return kept[None].get(beat)
 
 
 def after_day(content: Content, entry: Customer) -> int:
@@ -217,6 +226,9 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
     seen = set[str]()
     out = dict[tuple[int, Slot], tuple[str, ...]]()
     last = dict[tuple[str, str], int]()
+    families = dict[tuple[str, str], list[str]]()
+    for c in pool.pool:
+        families.setdefault(family(content, c.visit), []).append(c.visit)
     for played in content.days.played:
         season = world.calendar.facts(played.day).season
         if season is None:
@@ -228,7 +240,7 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
         for slot in FRONT:
             came: list[str] = []
             count = wanted(content, played, slot)
-            waiting = _waiting(content, pool, last, played.day)
+            waiting = _waiting(pool, families, last, played.day)
             while len(came) < count:
                 skip = bag.skips(seen, off | waiting)
                 here = {content.visit_by_id[c].villager for c in came}
@@ -246,11 +258,11 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
     return out
 
 
-def _waiting(content: Content, pool: Customers, last: dict[tuple[str, str], int], day: int) -> frozenset[str]:
+def _waiting(pool: Customers, families: dict[tuple[str, str], list[str]], last: dict[tuple[str, str], int], day: int) -> frozenset[str]:
     """The pool's visits whose family came fewer than `recur_gap` days before `day`: the draw passes over them."""
     gap = pool.recur_gap
     return frozenset() if gap is None else frozenset(
-        c.visit for c in pool.pool if (at := last.get(family(content, c.visit))) is not None and day - at < gap)
+        v for f, at in last.items() if day - at < gap for v in families.get(f, ()))
 
 
 def coming(world: World, seed: int, day: int, slot: Slot, held: frozenset[int] | None = None) -> tuple[str, ...]:

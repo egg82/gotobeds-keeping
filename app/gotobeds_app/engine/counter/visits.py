@@ -1,4 +1,4 @@
-"""Visits and scenes played from content (docs/systems.md, "Day and slots"): what the beat at the counter does, and
+"""Visits and scenes played from content (docs/systems/engine.md, "Day and slots"): what the beat at the counter does, and
 what the player does with it and with the ledger. The order they come in is `order.py`'s.
 
 Commands (refusals checked in the order listed; a refusal changes nothing):
@@ -67,6 +67,7 @@ from ..slots import counter_time_left, is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
+from ..marsh.written import note_written
 from .lapsing.lapse import lapse
 from .wants import put_up
 from .customers import is_customer, serve_hours
@@ -95,7 +96,7 @@ def _record(state: State, beat: str, result: str) -> State:
 def _seen(state: State, world: World, beat: str) -> State:
     """The scene `beat` recorded `"seen"`, its cast letting go of the ring its `lets_go` names, and what its `step` writes."""
     scene = next((s for s in world.content.scenes if s.id == beat), None)
-    after = _record(state, beat, "seen")
+    after = _record(note_written(state, world, beat), beat, "seen")
     ring = scene.lets_go if scene is not None else None
     for holder in scene.cast if scene is not None and ring is not None else ():
         after = let_go(after, ring or "", holder)

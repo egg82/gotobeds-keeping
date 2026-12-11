@@ -9,9 +9,9 @@ from gotobeds_app.services import shipped
 SEED = 3
 
 
-def _with_morning(beats: tuple[str, ...], customers: int, day: int = 15) -> tuple[World, int]:
-    """The shipped world with `day`'s morning placing `beats` and writing `customers`: the world and the day. Day 15 is
-    before the story days begin; day 37 is one."""
+def _with_morning(beats: tuple[str, ...], customers: int, day: int = 12) -> tuple[World, int]:
+    """The shipped world with `day`'s morning placing `beats` and writing `customers`: the world and the day. Day 12 is
+    a plain anchor day; day 37 is a story day."""
     lib = shipped()
     days = list(lib.content.days.played)
     i = next(i for i, d in enumerate(days) if d.day == day)

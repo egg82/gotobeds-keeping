@@ -22,7 +22,7 @@ from gotobeds_app.minigames.ring import unthread
 from tests.content.customers.story_world import story_world
 
 LIB = shipped()
-WORLD = story_world(LIB, apart=("lettice_smoke",))  # first in day 246's afternoon, ahead of Wat's second offer
+WORLD = story_world(LIB, apart=("lettice_smoke",))  # first in day 247's afternoon, ahead of Wat's second offer
 DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() for b in beats}
 VISITS = {v.id: v for v in LIB.content.visits}
 
@@ -63,7 +63,7 @@ KIT = Hung("kit", 240, ("wat",))
 
 def test_the_visits_fall_on_the_year_plans_days() -> None:
     assert [DAYS[b] for b in ("wat_kit_grow", "kit_fair_growing", "kit_fair_as_was", "wat_teaches_calling",
-                              "josiah_wat_coldhythe", "wat_kit_cough")] == [81, 89, 89, 150, 150, 246]
+                              "josiah_wat_coldhythe", "wat_kit_cough")] == [81, 89, 89, 149, 149, 247]
     assert [VISITS[v].due_in_days for v in ("wat_kit_grow", "wat_teaches_calling", "wat_kit_cough")] == [5, 3, 4]
 
 
@@ -81,19 +81,19 @@ def test_kept_through_the_third_visit_kit_goes_to_the_fair_as_he_was_and_wat_com
     for result in ("none", "wat_tonic", "wat_settled"):
         results = (("wat_kit_grow", result),)
         assert beats_at_counter(morning(89, results=results))[0] == "kit_fair_as_was"
-        assert holds(morning(246, results=results), WORLD, when_of(WORLD, "wat_kit_cough"))
-    assert not holds(morning(246, results=(("wat_kit_grow", "kit_grows"),)), WORLD, when_of(WORLD, "wat_kit_cough"))
+        assert holds(morning(247, results=results), WORLD, when_of(WORLD, "wat_kit_cough"))
+    assert not holds(morning(247, results=(("wat_kit_grow", "kit_grows"),)), WORLD, when_of(WORLD, "wat_kit_cough"))
 
 
 def test_saltcote_is_the_visits_result_and_leaves_the_ring_where_it_was() -> None:
     renewed = replace(KIT, due=240 + 365)
-    state = serve(morning(246, results=(("wat_kit_grow", "wat_tonic"),), wall=(renewed,)), "wat_kit_cough", "saltcote_kit")
+    state = serve(morning(247, results=(("wat_kit_grow", "wat_tonic"),), wall=(renewed,)), "wat_kit_cough", "saltcote_kit")
     assert dict(state.results)["wat_kit_cough"] == "kit_to_saltcote" and "wat_kit_saltcote" in dict(state.learned)
     assert state.wall == (renewed,) and "list_wat_easy_end" not in dict(state.learned)
 
 
 def test_a_trusted_wat_teaches_the_calling_back_and_that_finishes_his_way() -> None:
-    state = morning(150, trust=(("wat", 3),))
+    state = morning(149, trust=(("wat", 3),))
     assert beats_at_counter(state) == ["wat_teaches_calling"]
     state = apply(state, Choose("wat_teaches_calling", "wat_teaches"), WORLD)
     assert [o.calls for o in state.ledger] == ["wat_browband"] and "wat_way_taught" in dict(state.learned)
@@ -101,12 +101,12 @@ def test_a_trusted_wat_teaches_the_calling_back_and_that_finishes_his_way() -> N
     assert done is not None and done.finished
     state = apply(to_night(state), CallBack("wat_teaches_calling", ("water", "honey")), WORLD)
     [band] = [h for h in state.wall if h.ring == "browband"]
-    assert band.due is None and band.called == ("wat_browband", 150) and (150, "calling_back") in state.workings
+    assert band.due is None and band.called == ("wat_browband", 149) and (149, "calling_back") in state.workings
 
 
 def test_a_wat_who_does_not_trust_the_shop_sends_word_by_josiah_instead() -> None:
     for trust in (2, -1):
-        assert beats_at_counter(morning(150, trust=(("wat", trust),))) == ["josiah_wat_coldhythe"]
+        assert beats_at_counter(morning(149, trust=(("wat", trust),))) == ["josiah_wat_coldhythe"]
 
 
 BAND = ("water", "honey")
@@ -121,9 +121,9 @@ def way_open(state: State) -> bool:
     return found.open
 
 
-def test_a_wat_who_was_not_close_on_day_150_but_is_by_his_fourth_visit_teaches_then() -> None:
-    assert beats_at_counter(morning(150, trust=(("wat", 2),))) == ["josiah_wat_coldhythe"]
-    state = noon(246, trust=(("wat", 3),))
+def test_a_wat_who_was_not_close_on_day_149_but_is_by_his_fourth_visit_teaches_then() -> None:
+    assert beats_at_counter(morning(149, trust=(("wat", 2),))) == ["josiah_wat_coldhythe"]
+    state = noon(247, trust=(("wat", 3),))
     assert beats_at_counter(state) == [AGAIN]
     state = apply(state, Choose(AGAIN, "wat_teaches"), WORLD)
     assert [o.calls for o in state.ledger] == ["wat_browband"] and "wat_way_taught" in dict(state.learned)
@@ -132,17 +132,17 @@ def test_a_wat_who_was_not_close_on_day_150_but_is_by_his_fourth_visit_teaches_t
     assert done is not None and done.finished
     state = apply(to_night(state), CallBack(AGAIN, BAND), WORLD)
     [band] = [h for h in state.wall if h.ring == "browband"]
-    assert band.called == ("wat_browband", 246) and (246, "calling_back") in state.workings
+    assert band.called == ("wat_browband", 247) and (247, "calling_back") in state.workings
 
 
 def test_a_wat_whose_trust_never_reaches_close_offers_nothing_and_the_way_closes() -> None:
     for wat in (2, -1):
-        assert beats_at_counter(noon(246, trust=(("wat", wat),))) == []
+        assert beats_at_counter(noon(247, trust=(("wat", wat),))) == []
         assert not way_open(morning(247, trust=(("wat", wat),)))
 
 
 def test_the_way_closes_through_the_second_offer_only_once_the_calendar_shows_it_with_the_tea_called_back_for_that_afternoon() -> None:
-    owed = serve(morning(246, trust=(("wat", 1),), results=(("wat_kit_grow", "none"),)), "wat_kit_cough", "easy_end_kit")
+    owed = serve(morning(247, trust=(("wat", 1),), results=(("wat_kit_grow", "none"),)), "wat_kit_cough", "easy_end_kit")
     afternoon = apply(apply(replace(owed, stock=(("sleep_tea", 1),)), SetAside("wat_kit_cough"), WORLD), EndSlot(), WORLD)
     assert counter(afternoon, WORLD) == "wat_back_for_tea"
     closed = apply(afternoon, EndSlot(), WORLD)
@@ -151,19 +151,19 @@ def test_the_way_closes_through_the_second_offer_only_once_the_calendar_shows_it
     assert on_calendar(afternoon, WORLD, AGAIN) and shown is not None and shown.risk == AGAIN
 
 
-def test_trust_lost_since_day_150_loses_it_as_before() -> None:
-    assert beats_at_counter(noon(246, trust=(("wat", 1),), results=((FIRST, "left"),))) == []
+def test_trust_lost_since_day_149_loses_it_as_before() -> None:
+    assert beats_at_counter(noon(247, trust=(("wat", 1),), results=((FIRST, "left"),))) == []
 
 
 def test_it_comes_only_while_the_first_offer_was_never_taken_or_turned_down() -> None:
     for result, comes in (("left", True), ("declined", False), ("none", False), ("browband_called", False)):
-        state = noon(246, trust=(("wat", 3),), results=((FIRST, result),))
+        state = noon(247, trust=(("wat", 3),), results=((FIRST, result),))
         assert (beats_at_counter(state) == [AGAIN]) == comes, result
 
 
 def test_the_late_first_lapses_and_stays_on_the_night_listing_through_day_255() -> None:
-    state = apply(noon(246, trust=(("wat", 3),)), Choose(AGAIN, "wat_teaches"), WORLD)
-    while state.day < 250:
+    state = apply(noon(247, trust=(("wat", 3),)), Choose(AGAIN, "wat_teaches"), WORLD)
+    while state.day < 251:
         state = apply(state, Next() if counter(state, WORLD) else EndSlot(), WORLD)
     assert state.ledger == () and dict(state.results)[AGAIN] == "none"
     night = replace(state, slot=Slot.NIGHT, hours_left=SLOT_HOURS[Slot.NIGHT], beat=0)
@@ -238,12 +238,12 @@ def test_releasing_kit_then_lets_him_grow_writes_wat_s_name_and_keeps_the_cough_
 
 
 def test_left_it_stands_as_left_and_kit_s_cough_still_comes():
-    state = morning(246, results=((GROW, "none"), (GROW_AGAIN, "left")))
+    state = morning(247, results=((GROW, "none"), (GROW_AGAIN, "left")))
     assert stands(state, WORLD, GROW) == "left" and holds(state, WORLD, when_of(WORLD, "wat_kit_cough"))
 
 
 def test_turned_down_it_is_echoed_in_the_next_chapter():
-    seen = beats_at_counter(morning(120, results=((GROW, "none"), (GROW_AGAIN, "declined"))))
+    seen = beats_at_counter(morning(121, results=((GROW, "none"), (GROW_AGAIN, "declined"))))
     assert "echo_wat_kit_again" in seen
-    assert "echo_wat_kit_again" not in beats_at_counter(morning(120, results=((GROW, "none"), (GROW_AGAIN, "left"))))
+    assert "echo_wat_kit_again" not in beats_at_counter(morning(121, results=((GROW, "none"), (GROW_AGAIN, "left"))))
 

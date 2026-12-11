@@ -1,4 +1,4 @@
-"""Which ending the save reaches (docs/systems.md, "Endings"; docs/decisions/endings.md, "The patron who trusts you most
+"""Which ending the save reaches (docs/systems/engine.md, "Endings"; docs/decisions/endings.md, "The patron who trusts you most
 picks the ending"; story bible, Story tab, "Endings"). Derived from the save, never stored. From the walk's dawn
 (`standing/costs.py`, `walk_day`) the ending is the marsh, whatever the day and whatever any patron's trust; otherwise
 it is None before the content's ending day, and from that day the rule picks it, first that applies:

@@ -1,15 +1,17 @@
 {
  "save_id": 39,
  "commands": 50,
- "day": 22,
+ "day": 23,
  "month": 2,
- "day_of_month": 23,
- "weekday": "monday",
+ "day_of_month": 24,
+ "weekday": "tuesday",
  "feast": null,
- "village_names": [],
- "moon": "waxing_crescent",
+ "village_names": [
+  "Carter"
+ ],
+ "moon": "first_quarter",
  "season": "thaw",
- "weather": "fog",
+ "weather": "snow",
  "slot": "morning",
  "slot_closed": false,
  "hours_left": 4,
@@ -304,18 +306,26 @@
    "comes_with": null,
    "brought_by": "Bryony Teale",
    "arrives": {
-    "day": 24,
+    "day": 25,
     "month": 2,
-    "day_of_month": 25,
-    "weekday": "wednesday",
+    "day_of_month": 26,
+    "weekday": "thursday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Cobb"
+    ],
     "moon": "waxing_gibbous",
-    "events": [],
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
     "closed": [],
     "season": "thaw",
-    "weather": "snow"
+    "weather": "fog"
    },
    "hours": 1,
    "brings": [

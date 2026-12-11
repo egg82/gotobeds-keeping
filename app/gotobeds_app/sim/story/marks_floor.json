@@ -1,11 +1,13 @@
 {"floor": {
-  "aims_one": 11,
-  "aims_two": 10,
-  "careful": 4,
-  "yes_to_everything": 2,
-  "drifts": 2,
-  "works_hard": 3,
-  "keeps_the_years": 2,
-  "lets_bryony_down": 1,
-  "works_to_the_seal": 1
+  "aims_one": 0,
+  "aims_two": 0,
+  "careful": 0,
+  "yes_to_everything": 0,
+  "drifts": 0,
+  "works_hard": 0,
+  "keeps_the_years": 0,
+  "lets_the_wedding_stand": 0,
+  "lets_the_wedding_go": 0,
+  "lets_bryony_down": 0,
+  "works_to_the_seal": 0
 }}

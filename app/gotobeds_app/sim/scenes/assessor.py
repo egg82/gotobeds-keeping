@@ -2,7 +2,7 @@
 run of the work-hard-write-nothing schedule (`workings.py`), with the choices of a policy that names the stage taken
 ahead of it, paced to bring Cobb to that stage on one of his visits, played to past the day that tells it (the
 visit's own: its morning when that is played, else its afternoon); and Wat's warning comes in such a run, steered into its own
-`when` too, paced to bring the stage he warns of to a visit whose day before is played, the morning it rides on. Each
+`when` too, paced to bring the stage he warns of to a visit with a played day before it, the morning it rides on. Each
 target tries those visits earliest first, plays unchecked until one brings its scene, then plays that one again with every invariant
 checked. A scene no visit brings fails, unless `assessor_held.json` holds it (`held.py`)."""
 
@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import World, when_of
+from gotobeds_app.engine import World, eve_of, when_of
 
 from ..run import Failure, Run, play
 from ..branches.check import Branch, together
@@ -35,7 +35,7 @@ class Target:
     """The step of the ladder Cobb must stand on at the visit."""
     visits: tuple[tuple[int, int], ...]
     """Cobb's visits to pace toward, earliest first, each with the day a run toward it plays to: past the day that
-    tells it, or past the day before for the warning."""
+    tells it, or up to the visit's own day for the warning."""
     ahead: tuple[Aim, ...] = ()
     """Aims taken ahead of the schedule's: the warning's own `when`, or the choices of the policy in `policies.json`
     that names the stage."""
@@ -60,7 +60,7 @@ def cobb_visits(world: World) -> tuple[int, ...]:
 
 def targets(world: World) -> tuple[Target, ...]:
     """A target per stage on each of Cobb's visits, then Wat's warning at the stage he
-    warns of on his visits whose day before is played."""
+    warns of on his visits that follow a played day within a week."""
     law = world.content.assessor
     if law is None:
         return ()
@@ -70,8 +70,8 @@ def targets(world: World) -> tuple[Target, ...]:
     out = [Target(s.scene, s.id, s.level, told, chosen.get(s.id, ())) for s in law.stages]
     if law.warning is not None:
         when = when_of(world, law.warning)
-        eves = tuple((v, v) for v in cobb_visits(world) if v - 1 in played)
-        last = max((v for v, _ in eves), default=1) - 1
+        eves = tuple((v, v) for v in cobb_visits(world) if any(eve_of(world, d, v) for d in played))
+        last = max((max(d for d in played if d < v) for v, _ in eves), default=1)
         ahead = together(world, [(c, c.states[0]) for c in when.conditions], last) if when else ()
         out.append(Target(law.warning, WARNING, law.warning_from, eves, ahead))
     return tuple(out)

@@ -1,4 +1,4 @@
-"""Game content as data files, read at load (docs/systems.md, "Content loader and checks"). Loading does the I/O; the
+"""Game content as data files, read at load (docs/systems/content.md, "Content loader and checks"). Loading does the I/O; the
 engine's pure parsers (`gotobeds_app.engine.content_from_data`, format in `engine/content/__init__.py`) and the
 diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, and `check_content` checks them.
 
@@ -42,7 +42,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `not_went_day` at `endings.endings[i].figures[j].day` for an Everyone else ending whose figure does not move on that date.
   The Assessor, in `check_content` after placement: `unknown_id` at `assessor.visits_on` for no calendar event,
   at `assessor.stages[i].scene`, `assessor.call` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
-  `assessor.signs[i].line` or `assessor.signs[i].instead_of` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
+  `assessor.signs[i].line` or `assessor.signs[i].instead_of` for no line, at `assessor.stages[i].found.after` for a line its scene lacks and at `assessor.stages[i].found.lines[j]` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).
   Ebba's figure, after the Assessor: its `at_step` counts as placed (`unknown_id` there for no scene); `unknown_id` at
   `figure.passing` or `figure.jar` for no line.
@@ -130,7 +130,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   unless `went` names exactly the visit's `on_outcome` keys; `went_without_case` at `.went` on any other entry; and,
   once the grimoire has any record, `missing_field` at `grimoire.record` when the words records share are absent,
   `missing_record` at `visits[i]` for a diagnosis visit with no record, and `missing_phrase` at
-  `cases.<case id>.remedies[j]` for an answer of a recorded visit's case with no `did`.
+  `cases.<case id>.remedies[j]` for an answer of a recorded visit's case with no `did`, and `too_many_misread` at
+  `cases.<case id>.conditions[j]` for a condition that shows more than two rows the other way from the truth.
   The loader raises `ContentCheckError` with `check_content`'s problems followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each
@@ -185,7 +186,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `scenes[i]` for one placed nowhere; `waits_before_own_day` at `visits[i].waits_until` for a wait that ends before the
      day the visit is placed on; `knot_in_keeping_window` at `visits[i]` for a daylight knot on a played day from
      the day a visit asks for a threaded keeping through its `due_in_days`. Then, per played day: `missing_skip_line` at `days.played[i]` when it
-     `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
+     `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not;
+     `quiet_on_thursday` at `days.played[i].quiet`; `echo_on_heavy_day` at `days.played[i].echo_pair` for a day carrying
+     an echo pair that places a heavy beat; `event_day_unplayed` at `calendar.events[i]`, detail the day, for a day before
+     the ending day that a `played` event holds and no played day stands on.
      A scene in `days.riding`, or named by a visit's `returns`, counts as placed. After the shelves, `riding/checks.py`: `unknown_id` at
      `days.riding[i].villager` for no villager; at `days.riding[i].scene`, `ride_without_once` for a scene whose `when`
      lacks `{"beat": <itself>, "is": ["unmet"]}` and `ride_without_condition` for one with no condition of any other kind.

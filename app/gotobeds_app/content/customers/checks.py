@@ -91,10 +91,10 @@ def _returns(content: Content, pool: Customers) -> Iterator[Problem]:
         if visit is None or not visit.request:
             continue
         w = f"customers.pool[{i}].visit"
-        if visit.again is None:
+        if not visit.again:
             if sizes[family(content, c.visit)] > 1:
                 yield Problem(w, "again_missing")
-        elif _points(content, visit.again) != _points(content, visit.request[0]):
+        elif any(_points(content, x) != _points(content, visit.request[0]) for x in visit.again):
             yield Problem(w, "again_span")
 
 

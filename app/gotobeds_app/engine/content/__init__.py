@@ -1,4 +1,4 @@
-"""The content format (docs/systems.md, "Content loader and checks"): villagers, ingredients, counter remedies, recipes,
+"""The content format (docs/systems/content.md, "Content loader and checks"): villagers, ingredients, counter remedies, recipes,
 lines, visits, scenes and the played days as data, parsed by pure functions into frozen values. Callers import from `gotobeds_app.engine`.
 
 `content_from_data(data) -> Content` takes `{"villagers": [...], "ingredients": [...], "remedies": [...], "recipes": [...],
@@ -35,7 +35,9 @@ villager:   {"id", "name", "role": "patron" | "regular" | "keeper", "portrait"?:
              least 1; read before the first beat that brings them to the counter), "source"}
 ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false),
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
-             "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`), "source"}
+             "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`),
+             "rare"?: bool (the Assessor's weighing writes it down when the shelves hold it; default false), "said"?: str (lower
+             case, as a line says it mid-sentence: exactly when `rare`, else `missing_field` or `unknown_field` there), "source"}
   supply:   {"kind": "herb_bed"} | {"kind": "event", "event": calendar event id}
           | {"kind": "trade", "villager": id} | {"kind": "forage", "villager": id}
 remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
@@ -66,11 +68,12 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
             (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: and "heavy"?: as a scene's, ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "news"?: [{"line": line id, "when"?: when}, ...] (at least 1; said after the request: the first whose
-                      "when" holds, so the last carries none; `counter/news.py`),
-                      "again"?: line id (an ordinary customer's return line: said in place of the first two request lines
-                      when the villager's case family has come before; `counter/customers.py`, `returning`),
-                      "again_signs"?: line id (said after "again" on a return, pointing at the same features as the
-                      second request line; `counter/news.py`),
+                      "when" holds and that the save has not said, each once a save; `counter/news.py`),
+                      "again"?: [line id, ...] (at least 1; an ordinary customer's return lines: one is said in place of
+                      the first two request lines when the villager's case family has come before, the first not yet
+                      said in the save; `counter/news.py`),
+                      "again_signs"?: [line id, ...] (at least 1; said after "again" on a return, picked the same way,
+                      each pointing at the same features as the second request line; `counter/news.py`),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
                                                          "line": line id, "hands_over"?: counter remedy id,
                                                          "promised"?: [line id, ...] (at least 1), "works"?: ring id,
@@ -154,8 +157,9 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
                that slot, drawn from the `customers` pool), "customers_ask"?: "wrong" (the
                day's customers come only from pool visits with a reply that meets only the request), "quiet"?: bool
                (default false; true: no riding scene of any kind comes on the day, and the Assessor's news waits for
-               the next played day that is not quiet), "break_day"?: bool (default false; true: a day placed only so no
-               pass runs past a week, whose week the simulator holds to showing a mark), "source"}
+               the next played day that is not quiet), "echo_pair"?: bool (default false; true: the day carries an echo pair
+               placed for the week cap, whose week the simulator holds to showing a mark), "event_hold"?: bool (default
+               true; false: a calendar event's sourcing does not hold the afternoon while nothing is open), "source"}
                after: the day falls `days` after the day of the earlier played day (in data order) that places
                `beat`, so a patron's next visit moves with the last; resolved at parse, `PlayedDay.day` is the result
   unplaced:   {"beat": visit or scene id, "week": int >= 1, "source"}

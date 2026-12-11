@@ -14,21 +14,33 @@ stage:    {"id", "name": str (what a visit at this stage does, as the page says 
            "level": int >= 1 (the fewest stages up the ladder he must stand), "scene": scene id (his visit,
            riding along on a played visit day; its lines are what the state's block quotes),
            "book_away_days"?: int (Ebba's recipe book goes to the county for this many days),
-           "seal_nights"?: int (the back room is sealed for this many nights, from the visit's own), "source"}
+           "seal_nights"?: int (the back room is sealed for this many nights, from the visit's own),
+           "writes"?: true (the visit writes down the first rare ingredient the shelves hold, in data order),
+           "cites"?: stage id (a stage that `writes`: the visit cites what that stage's last visit wrote),
+           "found"?: found (beside `writes` or `cites`: lines the scene adds when an item is written or cited), "source"}
+found:    {"after": line id of the stage's scene, "lines": [line id, ...] (at least 1; their `item` spans say the item)}
 sign:     {"id", "from": stage id (shown while he stands at that stage or higher), "line": line id,
            "label": str (a few words for beside the chalk: display text only),
            "instead_of"?: line id (a scene says this sign's line in that line's place while the sign shows), "source"}
 ```
 
 Ids are unique per list (`duplicate_id`); a `level` not above the stage before is `bad_value`; a `warning_from` naming no
-stage is `unknown_id`. What the ids name is
+stage is `unknown_id`; a `cites` naming no stage that `writes` is `unknown_id`; `found` beside neither `writes` nor `cites`,
+or beside both, is `bad_value`. What the ids name is
 checked across kinds (`content/checks.py`). The numbers are placeholders under #64."""
 
 from dataclasses import dataclass
 from typing import Any
 
-from ..fields import Fault, at, count, faults_as, listed, obj, text, unique
+from ..fields import Fault, at, count, faults_as, flag, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
+
+
+@dataclass(frozen=True)
+class ItemLines:
+    """Lines a stage's scene adds after the line `after` when the visit has an item to name."""
+    after: str
+    lines: tuple[str, ...]
 
 
 @dataclass(frozen=True)
@@ -46,6 +58,12 @@ class Stage:
     """Days Ebba's recipe book is away from a visit at this stage; 0: it stays."""
     seal_nights: int = 0
     """Nights the back room is sealed from a visit at this stage, its own night first; 0: none."""
+    writes: bool = False
+    """The visit writes down the first rare ingredient the shelves hold (`marsh/written.py`)."""
+    cites: str | None = None
+    """A stage id: the visit cites the item that stage's last visit wrote down."""
+    found: ItemLines | None = None
+    """What the scene adds when there is an item to name."""
 
 
 @dataclass(frozen=True)
@@ -74,12 +92,22 @@ class Assessor:
     """The scene that opens a visit played on its own afternoon, ahead of the stage's scene."""
 
 
+def _found(data: Any, where: str) -> ItemLines:
+    o = obj(data, where, ("after", "lines"))
+    return ItemLines(text(o["after"], at(where, "after")), texts(o["lines"], at(where, "lines"), 1))
+
+
 def _stage(data: Any, where: str) -> Stage:
-    o = obj(data, where, ("id", "name", "label", "level", "scene", "source"), ("book_away_days", "seal_nights"))
+    o = obj(data, where, ("id", "name", "label", "level", "scene", "source"), ("book_away_days", "seal_nights", "writes", "cites", "found"))
+    writes = flag(o["writes"], at(where, "writes")) if "writes" in o else False
+    cites = text(o["cites"], at(where, "cites")) if "cites" in o else None
+    found = _found(o["found"], at(where, "found")) if "found" in o else None
+    if found is not None and writes == (cites is not None):
+        raise Fault(at(where, "found"), "bad_value")
     return Stage(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), text(o["label"], at(where, "label")),
                  count(o["level"], at(where, "level")), text(o["scene"], at(where, "scene")),
                  source(o, where), count(o.get("book_away_days", 0), at(where, "book_away_days"), 0),
-                 count(o.get("seal_nights", 0), at(where, "seal_nights"), 0))
+                 count(o.get("seal_nights", 0), at(where, "seal_nights"), 0), writes, cites, found)
 
 
 def _sign(data: Any, where: str) -> Sign:
@@ -97,6 +125,9 @@ def assessor_from_data(data: Any, where: str = "") -> Assessor:
     signs = tuple(_sign(s, f"{gw}[{i}]") for i, s in enumerate(listed(o["signs"], gw)))
     unique([s.id for s in stages], sw)
     unique([s.id for s in signs], gw)
+    for i, s in enumerate(stages):
+        if s.cites is not None and not any(t.id == s.cites and t.writes for t in stages):
+            raise Fault(f"{sw}[{i}].cites", "unknown_id")
     for i in range(1, len(stages)):
         if stages[i].level <= stages[i - 1].level:
             raise Fault(f"{sw}[{i}].level", "bad_value")

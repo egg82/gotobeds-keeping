@@ -38,14 +38,18 @@ played morning brings ordinary customers after its story beats, each with a smal
   a family one of whose visits has come to the counter on this save (written into `State.said` as it arrives, `has_come`) says its `again` line
   and then its `again_signs` line in place of its ask and signs, then the rows the larger size adds, so a family drawn only on a day the player skipped
   still gets its plain ask. The ask and signs of a case are never said twice in a save
-  (`app/gotobeds_app/sim/showings.py`). Each `again` line carries the ask's own span with the same `points_at`: the
+  (`app/gotobeds_app/sim/showings.py`). `again` and `again_signs` are each a list of lines, and a return says the
+  first of each not yet said in the save, written to `State.said` as it arrives (`app/gotobeds_app/engine/counter/news.py`),
+  so a family's third size opens on words its second did not use; the shipped line stays first, and a family whose
+  lines are all said opens on its first again. Each `again` line carries the ask's own span with the same `points_at`: the
   customer's guess is a clue, so a return keeps it and the `asked` reply stays true (`again_span`, and `again_missing`
   for a size with no return line, `app/gotobeds_app/content/customers/checks.py`). The `again` line says nothing a grid row
   turns on: no fever, sweat, phlegm, wet, rain, damp, water or fog, and no weekday name. **The `again_signs` line says the
   signs again in new words** (design ruling on #745, reading #712's rule as the `again` line's alone): a clue is always in
   the text (`docs/decisions/teaching.md`, "Minigames teach by trying, not by text"), and a return that said only its
-  `again` line left two or three conditions standing on every return. One line serves every size of a family, so it
-  names nothing seasonal and no weekday, and it points at the same features as the family's signs line, never a row the
+  `again` line left two or three conditions standing on every return. One list serves every size of a family, so no
+  line in it names anything seasonal or a weekday, implies the trouble came before when the family's truth says it did
+  not, or hints a row a larger size adds, and each points at the same features as the family's signs line, never a row the
   larger sizes add (`again_signs_missing`, `again_signs_span`). Every diagnosis visit's grid, first and on a return, must
   leave exactly one condition standing from the features its said lines point at and its ringed features, or two for a
   dilemma ("A dilemma leaves two standing, and the page says so") (`grid_open`,
@@ -58,7 +62,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   function of the seed and of route facts settled before the day it opens, so replay is safe. A condition that flips
   inside a season would rework every earlier day's draw and what was seen. The draws are kept per seed and per set of
   entries whose `when` holds (`holding`, `engine/counter/customers.py`). The simulator's round check leaves out entries
-  that cannot come that day. Josiah has one visit in thaw and one in green and none in harvest: a carter day he can come on needs a free Josiah and a slot, and the only harvest ones, days 215 and 261, have his own beats (the echo and the shawl) and one customer, so a harvest visit would never be drawn and `content_reached` refuses it (design ruling on #667). Foxglove is a shelf remedy of the ankles family in harvest (Amos's `ankles_swollen_harvest`, and Ivy's
+  that cannot come that day. Josiah has one visit each in thaw, green and harvest: a carter day he can come on needs a free Josiah and a slot. Days 215 and 261 have his own beats (the echo and the shawl) and one customer, so a visit there would never be drawn (design ruling on #667); his harvest visit is drawn on days 184 and 201, the harvest carter days with a free slot for it (#837). Foxglove is a shelf remedy of the ankles family in harvest (Amos's `ankles_swollen_harvest`, and Ivy's
   `ankles_standing_harvest`, where it is a wrong answer; design ruling on #768), not a counter remedy with a recipe; no case
   of Maud's lists it, so her dropsy stays an angelica draught.
 - **What serving one spends: an hour, never stock.** The remedy is a shelf preparation: a jar from Ebba's shelf, made
@@ -156,9 +160,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   A copy replaces any reused line that says what its season cannot hold (Hob's heifers, the cold, water, damp). Ivy's green
   and harvest sleep visits wait on `ivy_forget`: they come only while her forgetting is undone, and so only after day 125, where the forgetting is
   placed (`after_day`), so the grief does not outlive the months and the last night she asked to lose.
-  **The break days' readings** (design ruling on #768). The break days that keep any pass to a week
-  (`docs/decisions/days.md`, "Every played day is worth playing") added 17 mornings of three customers, so the green and
-  harvest bags gained readings of their own, each with no earlier size: in green one in every family (Wilf's horsefly
+  **The anchor days' readings** (design ruling on #768). The anchor days that keep any pass to a week
+  (`docs/decisions/days.md`, "Every played day is worth playing") bring a customer on every carter day the story
+  leaves empty, so the green and harvest bags gained readings of their own, each with no earlier size: in green one in every family (Wilf's horsefly
   bite, his nights after eels and his cracked tooth, Ivy's custard kept too long and her cough from the Bells' rugs,
   Amos's back after the scythe), in harvest one in each of the four families drawn least (Ivy's ankles from the copper,
   Wilf's fen ague and his cough from nights at the traps, Amos's wasp sting). Each copies its family's table with a
@@ -176,13 +180,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   reaches it and new lines carry the rest. A visit with no unsaid candidate brings no news: silence beats a verbatim
   repeat. The simulator prints per run and season the news lines said, the customers who said none and the repeats, which
   must be 0 (`sim.news`, `app/gotobeds_app/sim/story/said/news.py`), a readout and never a failure: silences near zero is the
-  aim, and a season that shows them is where the regulars' news lines are written next. A visit keeps the line it said while it is at the counter. A villager may also
+  aim, and a season that shows them is where the regulars' news lines are written next. A visit keeps the line it said for the current stay only (a reload on the same day says the same line); a visit that returns in a later stay takes its next unsaid candidate, or says nothing (design ruling, on the repeat of a returning visit's line). A villager may also
   carry a `news` list of candidates, each with a `when`: they are checked before the visit's own list of any of their
   diagnosis visits that has one, with the same said-once rule, so a line meant for every visit of a regular is declared
   once on them (a per-season line for every regular needs exactly this). A customer pool visit of such a villager (a diagnosis visit the pool draws) must carry a `news` list of its own (its fallback), or their lines
   never reach it: content checks refuse one that has none (`unreachable_news`), so a pool entry added later cannot strand a line. Story visits are placed beats, not draws, so they cannot strand an ordered line and are not checked.
 - **`State.said` records once-limited lines that were shown.** `(where, line, day)` is written when a once-limited line is
-  rendered (a news candidate, at the visit's coming to the counter, and an odd vignette as it closes a slot; a customer let go unseen writes
+  rendered (a news candidate and a return's `again` and `again_signs` lines, at the visit's coming to the counter, and an odd vignette as it closes a slot; a customer let go unseen writes
   nothing), by `engine/counter/said.py` (`note_said`, `was_said`, `said_on` for what a day showed) so any closer with once-limited lines of its own uses the one
   record. A `when` on `said` (`{"said": "<line id>"}`, or `is: ["unsaid"]`) holds once that line was written; a content
   check refuses one naming a line that does not exist or that nothing can write. The record is stored state, so

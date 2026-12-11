@@ -16,8 +16,8 @@ from gotobeds_app.sim.branches.routes import load_routes, missing, route_player
 
 MIXES = ("the_broker", "led_home", "boots_that_fit")
 ENDING_DAY = 285
-LED_HOME_WAYS_DONE = 121
-"""The morning after Led home's best play finishes Lettice's way (day 120; Bryony's is day 89), with both patrons'
+LED_HOME_WAYS_DONE = 122
+"""The morning after Led home's best play finishes Lettice's way (day 121; Bryony's is day 89), with both patrons'
 trust already final: an ending day the plant can move to, so its runs stop there rather than on the real one."""
 
 

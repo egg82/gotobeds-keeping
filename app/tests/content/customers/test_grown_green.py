@@ -36,7 +36,7 @@ def test_the_copy_adds_one_feature_that_a_reading_can_tell_apart_and_one_line_th
     assert [f.id for f in case.features] == [f.id for f in plain_case.features] + [NEW_FEATURE[base]]
     assert check_case(case).ok
     assert visit.request == plain.request + (base + "_grown",)
-    assert visit.again == plain.again == base + "_again"
+    assert visit.again[0] == plain.again[0] == base + "_again"
     points = {(p.kind, p.id) for span in LINES[base + "_grown"].spans for p in span.points_at}
     assert points == {("feature", NEW_FEATURE[base])}
 

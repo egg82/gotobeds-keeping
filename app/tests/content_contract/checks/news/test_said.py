@@ -1,5 +1,5 @@
 """A `when` on `said` (`counter/said.py`): it parses with or without `is`, holds once the line is in `State.said`, and names a
-line that exists and that a candidate with a `when` can write (its place among the kinds is pinned in `test_when_fields.py`)."""
+line that exists and that a news candidate can write (its place among the kinds is pinned in `test_when_fields.py`)."""
 from dataclasses import replace
 from typing import Any
 
@@ -39,8 +39,8 @@ def _with_said(line: str, news_when: Any) -> list[tuple[str, str, tuple[str, ...
 def test_a_said_that_names_a_line_that_cannot_be_written_is_a_problem_and_a_real_one_is_not() -> None:
     plain = {"hold": "stuck", "is": ["moving"]}
     assert _with_said("ann_tonic", plain) == []
+    assert _with_said("ann_cordial", plain) == [], "the fallback is said once and written too"
     assert _with_said("no_such_line", plain) == [("scenes[0].when.said", "unknown_id", ())]
-    assert _with_said("ann_cordial", plain) == [("scenes[0].when.said", "never_said", ())], "the fallback is never written"
     assert _with_said("ann_plain", plain) == [("scenes[0].when.said", "never_said", ())], "a line no candidate carries"
 
 

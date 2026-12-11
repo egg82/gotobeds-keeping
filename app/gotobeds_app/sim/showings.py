@@ -10,6 +10,7 @@ from dataclasses import dataclass, field
 
 from gotobeds_app.engine import Slot, State, World, arriving, counter, met, request_lines, scene_lines
 from gotobeds_app.engine.counter.news import opening_lines
+from gotobeds_app.engine.marsh.written import item_lines
 
 from .violation import ARRIVAL, LINE_TWICE, Violation
 
@@ -27,7 +28,7 @@ def lines_of(world: World, beat: str, state: State) -> tuple[tuple[str, ...], bo
     arrival = arriving(state, content, cast_of(world, beat))
     scene = content.scene_by_id.get(beat)
     if scene is not None:
-        return (*arrival, *scene_lines(state, world, scene.lines)), scene.repeatable
+        return (*arrival, *item_lines(state, world, beat, scene_lines(state, world, scene.lines), True)), scene.repeatable
     visit = content.visit_by_id[beat]
     return (*arrival, *opening_lines(state, world, visit), *request_lines(state, world, visit)), False
 
@@ -67,12 +68,12 @@ class Showings:
         """A violation for each ask or signs line of `beat`, a customer with a return line, that an earlier showing read,
         and for a case family that has been asked before whose showing does not open on its return line."""
         visit = world.content.visit_by_id.get(beat)
-        if visit is None or visit.again is None:
+        if visit is None or not visit.again:
             return []
         found = [Violation(LINE_TWICE, f"day {day}: {line} shown by {beat} and again, after {self.asked[line]}")
                  for line in visit.request[:2] if line in ids and line in self.asked]
-        if visit.request[0] in self.asked and visit.again not in ids:
-            found.append(Violation(LINE_TWICE, f"day {day}: {beat} came back without its return line {visit.again}"))
+        if visit.request[0] in self.asked and not set(visit.again) & set(ids):
+            found.append(Violation(LINE_TWICE, f"day {day}: {beat} came back without its return line {' or '.join(visit.again)}"))
         self.asked.update({line: beat for line in visit.request[:2] if line in ids})
         return found
 

@@ -22,7 +22,7 @@ whose heading is not in that file.
 - [Time is spent, never raced](decisions/days.md): a day is a few slots, every commitment states its hours before the
   player commits, and nothing is timed.
 - [Every played day is worth playing](decisions/days.md): a day is played only when something important or fun fills it;
-  any other day passes as one line.
+  any other day passes as one line, except that every day the carter comes is played.
 - [A quiet day is one whose own scene wants the morning to itself](decisions/days.md): a played day marked `quiet` has no
   riding scene; the Assessor's stages are told on their own Thursday, so none rides onto it.
 - [The game is deterministic; chance decides flavour only](decisions/days.md): a save is its seed plus its commands, and
@@ -123,6 +123,8 @@ whose heading is not in that file.
   name written sticks Saturday's chalk reading.
 - [The Assessor reads the chalk](decisions/marsh.md): Cobb's stage rises with each stuck reading and falls with each
   moving one.
+- [The weighing writes down a rare item](decisions/marsh.md): Cobb's weighing writes down the first rare ingredient the
+  shelves hold, and the notice cites it.
 - [The no-tea sign and Cobb's cup](decisions/marsh.md): on a day the no-tea sign shows, his scenes open on the sign's line,
   not the cup offered and declined.
 - [A stage's day is played](decisions/marsh.md): a day on which Cobb's visit reaches a stage is never folded into passed days; a skip or
@@ -163,6 +165,8 @@ whose heading is not in that file.
 
 - [Sourcing is an afternoon's commitment, paid in hours and in kind](decisions/trade.md): the afternoon brings stock in
   from the herb bed or the carter, each stating its hours and price.
+- [The cart holds its afternoon](decisions/trade.md): every carter day is played, and while the cart's order can be
+  accepted its afternoon waits for the player, with the ledger empty too; day 2 is exempt.
 - [Trade is in kind; there is no coin](decisions/trade.md): nothing counts money; regulars trade goods and patrons pay
   in rarities or secrets.
 - [A standing arrangement settles on Go on](decisions/trade.md): a trade that offers no real choice, such as Josiah's
@@ -176,6 +180,8 @@ whose heading is not in that file.
   true, and nothing removes it.
 - [A case is recorded on its villager's page](decisions/grimoire.md): each diagnosis with a result gets one entry on its
   villager's grimoire page.
+- [A wrong answer names the misread row](decisions/grimoire.md): its record says which rows the named condition shows the
+  other way from the truth, straight after `Found:`.
 - [The name is earned by a recipe in the shopkeeper's own hand](decisions/grimoire.md): the regulars use the player's
   name from the first hand-over of a remedy the shopkeeper worked out.
 

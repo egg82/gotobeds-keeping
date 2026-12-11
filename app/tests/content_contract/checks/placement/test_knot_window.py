@@ -33,7 +33,7 @@ def test_the_shipped_knots_stand_clear_of_every_keeping() -> None:
     assert day[KNOT] < day[KEEPING], "control: the knot is placed, two days before the keeping it used to share a day with"
 
 
-@pytest.mark.parametrize("day", [22, 25])
+@pytest.mark.parametrize("day", [23, 25])
 def test_a_knot_on_the_day_a_keeping_is_asked_or_inside_its_due_window_goes_red(day: int) -> None:
     content = shipped().content
     i = next(i for i, v in enumerate(content.visits) if v.id == KNOT)
@@ -43,4 +43,5 @@ def test_a_knot_on_the_day_a_keeping_is_asked_or_inside_its_due_window_goes_red(
 
 def test_a_knot_the_day_after_the_window_closes_is_clear() -> None:
     content = shipped().content
-    assert _knot_problems(_with_knot_on(content, 30)) == []
+    assert any(d.day == 33 for d in content.days.played), "control: the first played day past the window"
+    assert _knot_problems(_with_knot_on(content, 33)) == []

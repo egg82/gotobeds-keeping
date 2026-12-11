@@ -1,4 +1,4 @@
-"""The marsh's hold (docs/systems.md, "The marsh's hold"; docs/decisions/marsh.md, "Workings stick the water mark, week
+"""The marsh's hold (docs/systems/engine.md, "The marsh's hold"; docs/decisions/marsh.md, "Workings stick the water mark, week
 by week"): the water mark on the church door and the spread through the village, both derived from the save, never
 stored, so replay gives the same answer.
 

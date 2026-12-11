@@ -241,15 +241,27 @@
      "kind": "fact",
      "text": "Not Lettice. Her sleep tea never touched what kept her awake.",
      "written": {
-      "day": 15,
+      "day": 16,
       "month": 2,
-      "day_of_month": 16,
-      "weekday": "monday",
+      "day_of_month": 17,
+      "weekday": "tuesday",
       "years_ahead": 0,
-      "feast": null,
-      "village_names": [],
-      "moon": "waning_crescent",
-      "events": [],
+      "feast": {
+       "id": "shrove_tuesday",
+       "name": "Shrove Tuesday",
+       "hour": null
+      },
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "thaw",
       "weather": "fog"
@@ -367,6 +379,7 @@
      "record": {
       "lines": [
        "Found: Gran's low",
+       "\"Gran still has opinions\" was Yes. Gran's low needs No.",
        "Gave her a cordial for Gran.",
        "Gran gave the sexton a piece of her mind on Saturday. She isn't low."
       ]
@@ -413,15 +426,23 @@
      "kind": "fact",
      "text": "Bryony wanted a draught to give Tom Reeder a cough bad enough to put the wedding off.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -444,15 +465,23 @@
      "kind": "fact",
      "text": "Her gran is Nan Teale.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -499,21 +528,21 @@
      "kind": "fact",
      "text": "I've pinned Ebba's list at the front of her notes. She left five lines under \"if nobody minded\", and I write a name there when someone stops holding on too hard. I can count four people in Mardle who were holding on that hard: Bryony, Wat, Abner and Lettice. I can't think who the fifth line is for.",
      "written": {
-      "day": 25,
+      "day": 26,
       "month": 2,
-      "day_of_month": 26,
-      "weekday": "thursday",
+      "day_of_month": 27,
+      "weekday": "friday",
       "years_ahead": 0,
       "feast": null,
       "village_names": [
-       "Cobb"
+       "Carter"
       ],
       "moon": "waxing_gibbous",
       "events": [
        {
-        "id": "cobb",
-        "name": "Cobb",
-        "hour": 10
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
        }
       ],
       "closed": [],
@@ -783,15 +812,23 @@
      "kind": "fact",
      "text": "She keeps the Five Bells, the inn at the end of the street.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -810,15 +847,27 @@
      "kind": "fact",
      "text": "She bolted the inn door on Jory on her wedding night. He knocked for a long while, and then he stopped.",
      "written": {
-      "day": 15,
+      "day": 16,
       "month": 2,
-      "day_of_month": 16,
-      "weekday": "monday",
+      "day_of_month": 17,
+      "weekday": "tuesday",
       "years_ahead": 0,
-      "feast": null,
-      "village_names": [],
-      "moon": "waning_crescent",
-      "events": [],
+      "feast": {
+       "id": "shrove_tuesday",
+       "name": "Shrove Tuesday",
+       "hour": null
+      },
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "thaw",
       "weather": "fog"
@@ -837,15 +886,27 @@
      "kind": "fact",
      "text": "Lettice wanted to stop dreaming of Jory knocking at the inn door. Sunday makes eleven years.",
      "written": {
-      "day": 15,
+      "day": 16,
       "month": 2,
-      "day_of_month": 16,
-      "weekday": "monday",
+      "day_of_month": 17,
+      "weekday": "tuesday",
       "years_ahead": 0,
-      "feast": null,
-      "village_names": [],
-      "moon": "waning_crescent",
-      "events": [],
+      "feast": {
+       "id": "shrove_tuesday",
+       "name": "Shrove Tuesday",
+       "hour": null
+      },
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "thaw",
       "weather": "fog"
@@ -871,21 +932,21 @@
      "kind": "fact",
      "text": "Jory's coat burned on my stove once she had told me about the door. At Christmas it lay all night on her kitchen fire and came out cold.",
      "written": {
-      "day": 25,
+      "day": 26,
       "month": 2,
-      "day_of_month": 26,
-      "weekday": "thursday",
+      "day_of_month": 27,
+      "weekday": "friday",
       "years_ahead": 0,
       "feast": null,
       "village_names": [
-       "Cobb"
+       "Carter"
       ],
       "moon": "waxing_gibbous",
       "events": [
        {
-        "id": "cobb",
-        "name": "Cobb",
-        "hour": 10
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
        }
       ],
       "closed": [],
@@ -906,21 +967,21 @@
      "kind": "fact",
      "text": "Lettice wanted Jory's coat gone. The moth won't touch it, and her kitchen fire wouldn't take it. She carried it in herself.",
      "written": {
-      "day": 25,
+      "day": 26,
       "month": 2,
-      "day_of_month": 26,
-      "weekday": "thursday",
+      "day_of_month": 27,
+      "weekday": "friday",
       "years_ahead": 0,
       "feast": null,
       "village_names": [
-       "Cobb"
+       "Carter"
       ],
       "moon": "waxing_gibbous",
       "events": [
        {
-        "id": "cobb",
-        "name": "Cobb",
-        "hour": 10
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
        }
       ],
       "closed": [],
@@ -968,15 +1029,23 @@
      "kind": "fact",
      "text": "She is Bryony's gran.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -1103,15 +1172,23 @@
      "kind": "fact",
      "text": "He deals in horses.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -1130,15 +1207,23 @@
      "kind": "fact",
      "text": "He is thirty-four, and anyone would guess fifty.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -1157,15 +1242,23 @@
      "kind": "fact",
      "text": "He took Kit to Mother Sedge in Coldhythe for his keeping, not to us, until she shut her door on him.",
      "written": {
-      "day": 10,
+      "day": 9,
       "month": 2,
-      "day_of_month": 11,
-      "weekday": "wednesday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
+      "village_names": [
+       "Carter"
+      ],
       "moon": "waning_crescent",
-      "events": [],
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -1184,15 +1277,27 @@
      "kind": "fact",
      "text": "Wat wanted Kit's keeping renewed now, though Mother Sedge said it would hold till Michaelmas.",
      "written": {
-      "day": 15,
+      "day": 16,
       "month": 2,
-      "day_of_month": 16,
-      "weekday": "monday",
+      "day_of_month": 17,
+      "weekday": "tuesday",
       "years_ahead": 0,
-      "feast": null,
-      "village_names": [],
-      "moon": "waning_crescent",
-      "events": [],
+      "feast": {
+       "id": "shrove_tuesday",
+       "name": "Shrove Tuesday",
+       "hour": null
+      },
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "thaw",
       "weather": "fog"
@@ -1348,18 +1453,26 @@
      "hand": "mine",
      "text": "Bryony never asked the marsh to keep Gran. She has still asked it for nothing.",
      "written": {
-      "day": 22,
+      "day": 23,
       "month": 2,
-      "day_of_month": 23,
-      "weekday": "monday",
+      "day_of_month": 24,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
-      "moon": "waxing_crescent",
-      "events": [],
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "first_quarter",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "thaw",
-      "weather": "fog"
+      "weather": "snow"
      },
      "finishes": false
     },
@@ -1437,15 +1550,27 @@
      "hand": "mine",
      "text": "Lettice doesn't want Jory back. Since she told me about the door, I think what she wants is never to have had him.",
      "written": {
-      "day": 15,
+      "day": 16,
       "month": 2,
-      "day_of_month": 16,
-      "weekday": "monday",
+      "day_of_month": 17,
+      "weekday": "tuesday",
       "years_ahead": 0,
-      "feast": null,
-      "village_names": [],
-      "moon": "waning_crescent",
-      "events": [],
+      "feast": {
+       "id": "shrove_tuesday",
+       "name": "Shrove Tuesday",
+       "hour": null
+      },
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "thaw",
       "weather": "fog"
@@ -1457,21 +1582,21 @@
      "hand": "mine",
      "text": "Jory's coat burned the day she next came in. Her holding on to him had kept it from burning.",
      "written": {
-      "day": 25,
+      "day": 26,
       "month": 2,
-      "day_of_month": 26,
-      "weekday": "thursday",
+      "day_of_month": 27,
+      "weekday": "friday",
       "years_ahead": 0,
       "feast": null,
       "village_names": [
-       "Cobb"
+       "Carter"
       ],
       "moon": "waxing_gibbous",
       "events": [
        {
-        "id": "cobb",
-        "name": "Cobb",
-        "hour": 10
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
        }
       ],
       "closed": [],
@@ -1503,21 +1628,21 @@
    {
     "name": "Lettice Crane",
     "written": {
-     "day": 25,
+     "day": 26,
      "month": 2,
-     "day_of_month": 26,
-     "weekday": "thursday",
+     "day_of_month": 27,
+     "weekday": "friday",
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Carter"
      ],
      "moon": "waxing_gibbous",
      "events": [
       {
-       "id": "cobb",
-       "name": "Cobb",
-       "hour": 10
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
       }
      ],
      "closed": [],

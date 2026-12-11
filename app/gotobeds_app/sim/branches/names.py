@@ -14,6 +14,7 @@ from gotobeds_app.engine import YOURS, When, World
 from ..run import Failure, Run
 from ..violation import NOT_CHECKED, Violation
 from .check import SEED, aims
+from ..sweep.shard import mine, pick
 from .pool import Steer, play_steered
 
 NAME_WRITTEN = "name_written"
@@ -63,5 +64,6 @@ def check_names(library: Library, only: frozenset[str] | None = None, jobs: int 
         for state in learned.states:
             named.append((e.id, state))
             steers.append((SEED, f"name:{e.id}:{state}", day + SETTLE_DAYS, aims(world, learned.beat, state)))
-    runs = play_steered(library, steers, jobs, checked)
-    return tuple(Named(id, state, run, any(x == id for x, _ in run.state.learned)) for (id, state), run in zip(named, runs))
+    keep = mine([(s[0], s[1]) for s in steers])
+    runs = play_steered(library, pick(steers, keep), jobs, checked)
+    return tuple(Named(id, state, run, any(x == id for x, _ in run.state.learned)) for (id, state), run in zip(pick(named, keep), runs))

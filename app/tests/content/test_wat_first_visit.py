@@ -34,7 +34,7 @@ def test_wat_is_a_patron_who_comes_after_week_one_with_kits_ring() -> None:
     visit = next(v for v in LIB.content.visits if v.id == VISIT)
     [ring] = [r for r in LIB.content.rings if r.id == "kit"]
     assert wat.role == "patron" and day.day > 7
-    assert (visit.due_in_days, visit.hangs, ring.villager, ring.threading) == (3, ("kit",), "wat", "kit_keeping")
+    assert (visit.due_in_days, visit.hangs, ring.villager, ring.threading) == (4, ("kit",), "wat", "kit_keeping")
 
 
 def test_the_chart_reads_to_telling_him_and_renewing_is_the_request() -> None:

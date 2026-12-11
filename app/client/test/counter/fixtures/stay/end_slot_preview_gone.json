@@ -3,15 +3,23 @@
  "hours_unspent": 6,
  "next_slot": "morning",
  "arrives": {
-  "day": 162,
+  "day": 163,
   "month": 7,
-  "day_of_month": 13,
-  "weekday": "monday",
+  "day_of_month": 14,
+  "weekday": "tuesday",
   "years_ahead": 0,
   "feast": null,
-  "village_names": [],
-  "moon": "waning_crescent",
-  "events": [],
+  "village_names": [
+   "Carter"
+  ],
+  "moon": "new",
+  "events": [
+   {
+    "id": "carter",
+    "name": "The carter",
+    "hour": null
+   }
+  ],
   "closed": [],
   "season": "green",
   "weather": "fog"
@@ -54,28 +62,6 @@
  "gives_way": [],
  "skipped": [
   {
-   "day": 159,
-   "month": 7,
-   "day_of_month": 10,
-   "weekday": "friday",
-   "years_ahead": 0,
-   "feast": null,
-   "village_names": [
-    "Carter"
-   ],
-   "moon": "waning_crescent",
-   "events": [
-    {
-     "id": "carter",
-     "name": "The carter",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "green",
-   "weather": "fog"
-  },
-  {
    "day": 160,
    "month": 7,
    "day_of_month": 11,
@@ -102,6 +88,20 @@
    "month": 7,
    "day_of_month": 12,
    "weekday": "sunday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_crescent",
+   "events": [],
+   "closed": [],
+   "season": "green",
+   "weather": "fog"
+  },
+  {
+   "day": 162,
+   "month": 7,
+   "day_of_month": 13,
+   "weekday": "monday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],
