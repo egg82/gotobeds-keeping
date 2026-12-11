@@ -486,8 +486,9 @@ A commission with work promised on it can be let go from its wall note, and a la
 slip (`LetItGo`, `app/gotobeds_app/engine/counter/lapsing/let_it_go.py`). It settles as its lapse would, only sooner: the same
 `"none"` result and the same trust cost, a promise broken for work promised and nothing for a stay, whose lapse already
 paid. A stay is ended with it, so the object goes back and the late call is not offered. The button asks first, and the
-confirm says the cost. There is no new outcome and no new state: a stay let go records its `"none"` twice, which the
-listing reads (`app/gotobeds_app/engine/back_room/call.py`, `end_stay`). A commission whose remedy is set aside never
+confirm says the cost, and, for a first offer whose second offer follows only an unmet or left first, that the patron
+will not offer it again. There is no new outcome: a stay let go is recorded in `State.let_go`, which the listing reads
+(`app/gotobeds_app/engine/back_room/call.py`, `end_stay`). A commission whose remedy is set aside never
 lapses, so it is refused. A commission not yet promised is turned down instead, which keeps its echo. It exists so a player who will not do the
 work is not held to it night by night until its date.
 

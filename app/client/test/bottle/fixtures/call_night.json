@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 242,
  "commands": 255,
  "day": 150,
  "month": 7,
@@ -56,8 +56,16 @@
    "terms": [],
    "taken": null,
    "declinable": false,
-   "no_counter_time": false,
-   "let_go": null
+   "let_go": {
+    "promise_broken": true,
+    "ring": "The mare's browband",
+    "no_second_chance": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": "wat"
+    }
+   },
+   "no_counter_time": false
   }
  ],
  "wants": [],
@@ -334,11 +342,11 @@
     "weather": null
    },
    "stays_until": null,
+   "let_go": null,
    "hours": 6,
    "years": 8,
    "workable": true,
-   "sticks_mark": true,
-   "let_go": null
+   "sticks_mark": true
   }
  ],
  "forget_work": [],

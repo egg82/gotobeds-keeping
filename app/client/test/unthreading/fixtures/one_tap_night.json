@@ -1,5 +1,5 @@
 {
- "save_id": 2,
+ "save_id": 245,
  "commands": 177,
  "day": 80,
  "month": 4,
@@ -65,11 +65,12 @@
    "terms": [],
    "taken": null,
    "declinable": false,
-   "no_counter_time": false,
    "let_go": {
     "promise_broken": true,
-    "ring": null
-   }
+    "ring": null,
+    "no_second_chance": null
+   },
+   "no_counter_time": false
   }
  ],
  "wants": [],

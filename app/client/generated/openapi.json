@@ -5044,12 +5044,23 @@
               }
             ],
             "title": "Ring"
+          },
+          "no_second_chance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "promise_broken",
-          "ring"
+          "ring",
+          "no_second_chance"
         ],
         "title": "LetGoView",
         "description": "What a `let_it_go` command naming the commission would do, offered only while it would be accepted."

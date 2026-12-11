@@ -1501,6 +1501,7 @@ export interface components {
             promise_broken: boolean;
             /** Ring */
             ring: string | null;
+            no_second_chance: components["schemas"]["PersonView"] | null;
         };
         /** Lifted */
         Lifted: {

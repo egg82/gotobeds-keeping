@@ -76,6 +76,10 @@ def test_the_page_is_offered_let_it_go_for_promised_work_and_a_stay_but_not_the_
     assert owed is not None and owed.promise_broken and owed.ring == "The mare's browband"
     stay = let_go_view(lapsed(), WORLD, "wat_teaches_calling", promised_only=False)
     assert stay is not None and not stay.promise_broken and stay.ring == "The mare's browband"
+    assert owed.no_second_chance is not None and owed.no_second_chance.id == "wat", "his second offer follows only an unmet or left First"
+    kit = Open("wat_kit_grow", 100, outcome="wat_release_kit", releases="kit_whole")
+    keeping = let_go_view(replace(new_game(1, WORLD), ledger=(kit,), day=95, slot=Slot.AFTERNOON), WORLD, kit.visit, promised_only=True)
+    assert keeping is not None and keeping.promise_broken and keeping.no_second_chance is None, "a diagnosis is offered again after a miss"
     first = replace(new_game(1, WORLD), ledger=(Open("bryony_gran_tired", 12, owes="sleep_tea", outcome="bryony_sleep_tea"),))
     assert let_go_view(first, WORLD, "bryony_gran_tired", promised_only=True) is None, "days 1-2 offer only the guided action"
 
