@@ -304,6 +304,7 @@
     }
    ],
    "weeks_stuck": 0,
+   "seen": false,
    "crowd": [
     "waiting",
     "waiting",
@@ -609,7 +610,8 @@
   "introductions": {
    "on": false,
    "step": null,
-   "greyed": []
+   "greyed": [],
+   "tidy": null
   },
   "end_card": null
  },

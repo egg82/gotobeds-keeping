@@ -17,7 +17,7 @@ assert.deepEqual(unknownTargets(steps.steps), []);
 assert.deepEqual(unknownTargets([...steps.steps, { points_at: 'open_cupboard' }]), ['open_cupboard'], 'a target the vocabulary lacks is caught');
 
 const calendar = { id: 'calendar', points_at: 'open_calendar', line: 'The calendar.' };
-const intros: IntroductionsView = { on: true, step: null, greyed: [calendar] };
+const intros: IntroductionsView = { on: true, step: null, greyed: [calendar], tidy: null };
 const doc = new FakeDocument();
 const button = asFake(mark(actionButton(asDoc(doc), 'open_calendar', {}, 'obj', () => undefined), intros, 'open_calendar'));
 assert.ok(button.classList.contains('greyed') && !button.classList.contains('target'));
@@ -32,12 +32,12 @@ const introduce = (id: string, line: string | null, then: () => void) => { order
 viaIntro(intros, 'open_calendar', () => order.push('opened'), introduce)?.(asDom(button));
 assert.deepEqual(order, ['calendar:The calendar.', 'opened'], 'a greyed tap says its line, then opens');
 order.length = 0;
-const lit: IntroductionsView = { on: true, step: calendar, greyed: [calendar] };
+const lit: IntroductionsView = { on: true, step: calendar, greyed: [calendar], tidy: null };
 viaIntro(lit, 'open_calendar', () => order.push('opened'), introduce)?.(asDom(button));
 assert.deepEqual(order, ['calendar:-', 'opened'], "the step's own control: its line is already on screen");
 assert.equal(viaIntro(intros, 'open_calendar', null, introduce), null, 'inert stays inert');
 const opened = () => undefined;
-assert.equal(viaIntro({ on: false, step: null, greyed: [] }, 'open_calendar', opened, introduce), opened, 'nothing to introduce: the tap is as it was');
+assert.equal(viaIntro({ on: false, step: null, greyed: [], tidy: null }, 'open_calendar', opened, introduce), opened, 'nothing to introduce: the tap is as it was');
 
 assert.equal(stepOn(lit, ['stay_up']), null, 'a step for another screen is not drawn here');
 assert.equal(stepOn(lit, ['open_calendar'])?.id, 'calendar');

@@ -104,7 +104,8 @@ the move to the list and goes no further: the list rule's full statement still w
 
 **The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a chalk stroke
 drawn in code, long for a reading that moved and short for one that stuck, keyed on the reading's `stuck` field, so a run
-of still Saturdays is a column of stubs (no art, no words on the door), and the
+of still Saturdays is a column of stubs (no art, no words on the door). The door itself is code-drawn too: an arched stone-grey
+outline with the strokes in white (#751; the planks tile read as a slatted noticeboard), and the
 day strip and the door's label say how the past weeks went, in the past tense and never as a forecast: "Water mark: moved
 last time", "Water mark: stuck last time", or "Water mark: stuck 2 Saturdays running" counting the run up (never "0 Saturdays"). A working's preview says what the door will read on Saturday in four
 strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door's water mark will
@@ -154,6 +155,11 @@ and the stage's `label`, one or two plain words in `assessor.json` that every st
 Thu: notice"), and the plaque's own line for it gives way on a narrow screen; while it hangs on Saturday's mark the
 plaque's line stays. A wide screen is unchanged. A visit that reaches no stage earns no played day and passes with the days around it
 ("Every played day is worth playing"); one that reaches a stage is played ("A stage's day is played").
+
+**The water mark's row waits for a reading of the shop's own** (#864). The readings before day one are the village's, so
+"Water mark: moved last time" on the first morning names a last time there was not. The state's `chalk.seen` is true from the
+first Saturday chalked after day one, and until then the page draws no water-mark row, on a phone or a wide screen alike
+(the door's strokes stay).
 
 **The day block names the water mark on a narrow screen only** (#422). On a wide screen
 the window beside the day block already shows the readings chalked on the church door, so the block does not say them

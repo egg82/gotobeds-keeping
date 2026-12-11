@@ -46,7 +46,7 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     assert state.pop("offered_wait") is None  # the wait for the cart after Wilf goes: test_counter_day_one.py
     assert (state.pop("slot_done"), state.pop("closing")) == (False, None)  # Bryony is at the counter: test_wait_http.py
     assert [s["id"] for s in state.pop("shelves")] == ["front", "ebba"]  # tests/content_contract/test_shelves.py
-    assert state.pop("introductions") == {"on": False, "step": None, "greyed": []}  # tests/api/test_introduce_http.py
+    assert state.pop("introductions") == {"on": False, "step": None, "greyed": [], "tidy": None}  # tests/api/test_introduce_http.py
     assert state.pop("chalk") is not None  # test_hold_http.py
     assert state.pop("figures") == []  # day one is fog: tests/marsh_contract/test_figure_http.py
     assert state.pop("dressing")["corner.chair"] == "chair_side"  # every place at its default: tests/content/dressing/

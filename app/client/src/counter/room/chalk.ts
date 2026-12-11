@@ -1,7 +1,7 @@
 // The church door across the way, seen at the window's edge: the sexton's last readings of the water, chalked one under
 // another as a chalk stroke, long if it moved and short if it stuck, the newest at the foot. The server decides whether each stuck; the
-// page only draws it, and the words stay in the label. No owned sprite is a church door, so the door is the planks tile
-// with code-drawn strokes, as the cords are.
+// page only draws it, and the words stay in the label. No owned sprite is a church door, so the door is an arched
+// stone-grey outline with code-drawn strokes, as the cords are.
 import type { ChalkView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
@@ -12,15 +12,18 @@ function weekText(weeks: number): string {
   return weeks === 1 ? 'stuck last time' : `stuck ${weeks} Saturdays running`;
 }
 
-/** What a screen reader hears for the door; the day strip's line without the next visit. */
+/** What a screen reader hears for the door; the day strip's line without the next visit. Until the shop has seen a reading
+ * of its own (`seen`) the door is only named: there is no last time to report. */
 export function chalkLabel(chalk: ChalkView): string {
+  if (!chalk.seen) return 'The church door';
   return `Water mark: ${weekText(chalk.weeks_stuck)}`;
 }
 
 /** The day strip's line on a narrow screen, where the door is too small to read, and the room line: how the week reads, and
- * the next visit when one is known ("Thu: notice", room/assessor.ts). "Water mark: stuck 2 Saturdays running · Thu: notice". */
+ * the next visit when one is known ("Thu: notice", room/assessor.ts). "Water mark: stuck 2 Saturdays running · Thu: notice".
+ * Nothing until the server says the shop has seen a reading of its own (`seen`): before that there is no last time. */
 export function waterText(chalk: ChalkView, nextVisit: string | null = null): string | null {
-  if (chalk.readings.length === 0) return null;
+  if (!chalk.seen || chalk.readings.length === 0) return null;
   return `${chalkLabel(chalk)}${nextVisit === null ? '' : ` · ${nextVisit}`}`;
 }
 

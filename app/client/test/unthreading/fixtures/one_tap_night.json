@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 192,
+ "commands": 194,
  "day": 79,
  "month": 4,
  "day_of_month": 21,
@@ -522,6 +522,7 @@
    }
   ],
   "weeks_stuck": 0,
+  "seen": true,
   "crowd": [
    "waiting",
    "waiting",
@@ -795,7 +796,8 @@
  "introductions": {
   "on": false,
   "step": null,
-  "greyed": []
+  "greyed": [],
+  "tidy": null
  },
  "end_card": null
 }

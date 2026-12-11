@@ -31,6 +31,7 @@
      "portrait": "bryony"
     }
    ],
+   "rumours": [],
    "walk": false
   },
   {
@@ -78,6 +79,32 @@
     }
    ],
    "expected": [],
+   "rumours": [
+    {
+     "id": "fog_lifting",
+     "line": {
+      "id": "rumour_fog_lifts",
+      "speaker": {
+       "kind": "villager",
+       "id": "bryony",
+       "name": "Bryony Teale"
+      },
+      "mood": "glad",
+      "spans": [
+       {
+        "text": "Gran says the fog lifts by the end of the week. Her knees are never wrong, she says.",
+        "points_at": [],
+        "cue": null
+       }
+      ],
+      "backdrop": null,
+      "figures": [],
+      "light": null,
+      "hand": null
+     },
+     "icon": null
+    }
+   ],
    "walk": false
   },
   {
@@ -124,6 +151,32 @@
     }
    ],
    "expected": [],
+   "rumours": [
+    {
+     "id": "coldhythe_crossing",
+     "line": {
+      "id": "rumour_coldhythe_crossing",
+      "speaker": {
+       "kind": "villager",
+       "id": "josiah",
+       "name": "Josiah Thurlow"
+      },
+      "mood": "neutral",
+      "spans": [
+       {
+        "text": "Coldhythe folk are talking of coming all the way down here, now nobody there will open a door to them.",
+        "points_at": [],
+        "cue": null
+       }
+      ],
+      "backdrop": null,
+      "figures": [],
+      "light": null,
+      "hand": null
+     },
+     "icon": null
+    }
+   ],
    "walk": false
   }
  ],

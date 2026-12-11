@@ -1,6 +1,6 @@
 {
  "save_id": 171,
- "commands": 533,
+ "commands": 544,
  "day": 417,
  "month": 3,
  "day_of_month": 25,
@@ -212,6 +212,7 @@
    }
   ],
   "weeks_stuck": 0,
+  "seen": true,
   "crowd": [
    "waiting",
    "waiting",
@@ -391,7 +392,8 @@
  "introductions": {
   "on": false,
   "step": null,
-  "greyed": []
+  "greyed": [],
+  "tidy": null
  },
  "end_card": {
   "title": "Nine nights",

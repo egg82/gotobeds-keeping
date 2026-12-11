@@ -2712,6 +2712,10 @@
             "type": "integer",
             "title": "Weeks Stuck"
           },
+          "seen": {
+            "type": "boolean",
+            "title": "Seen"
+          },
           "crowd": {
             "items": {
               "type": "string",
@@ -2728,6 +2732,7 @@
         "required": [
           "readings",
           "weeks_stuck",
+          "seen",
           "crowd"
         ],
         "title": "ChalkView",
@@ -4606,13 +4611,24 @@
             },
             "type": "array",
             "title": "Greyed"
+          },
+          "tidy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/IntroductionView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "on",
           "step",
-          "greyed"
+          "greyed",
+          "tidy"
         ],
         "title": "IntroductionsView"
       },
@@ -8158,6 +8174,13 @@
             "type": "array",
             "title": "Expected"
           },
+          "rumours": {
+            "items": {
+              "$ref": "#/components/schemas/RumourView"
+            },
+            "type": "array",
+            "title": "Rumours"
+          },
           "walk": {
             "type": "boolean",
             "title": "Walk"
@@ -8168,6 +8191,7 @@
           "day",
           "arrivals",
           "expected",
+          "rumours",
           "walk"
         ],
         "title": "SupplyDayView",

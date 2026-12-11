@@ -28,7 +28,7 @@ Part of the village bible; the index is `docs/story.md`.
 | Complaint (pool visit) | Brought on by | Season | What she says or shows |
 | --- | --- | --- | --- |
 | Chilblains | washing the Bells' linen in cold water | winter, thaw | fingers the colour of radishes, hot, itching, skin whole **[show]** |
-| Feverish cough | sitting late in the damp at the inn | winter | bubbling under the breastbone, hot and cold by turns **[show]** |
+| Feverish cough | sitting late in the damp at the inn | winter; starts when the fog comes back, from late October | bubbling under the breastbone, hot and cold by turns **[show]** |
 | Sore eyes: strained | sewing black cloth by rushlight late at the Bells | winter, harvest evenings | both eyes, worse by evening, nothing stuck; she holds the needle at arm's length. Eyebright water and a second candle **[show]** |
 | Sore eyes: a stye | the same, and rubbing them | winter, harvest | one eye, a lump on the lid, not stuck shut. Warm bread poultice. Signs line: "My mother rubbed a stye with her wedding ring. I've nothing to rub it with." Plants the bare finger months before `ivy_ring` **[show]** |
 | Dry cough | the fever going round; her open window | thaw, green | no rattle; window open, blankets off **[show]** |

@@ -39,13 +39,14 @@ const CI = {
     'mortar, asking who the tea is for', 'supplies', 'grimoire', 'window', 'shelves', 'back room, a slack ring', 'back room, six slack rings', 'threading',
     'diagnosis', 'bottle', 'forgetting', 'unthreading', 'the lane', 'Settings', 'Settings, credits', 'saves',
     'another device', 'opening, naming the shop', 'opening, its last line'],
-  /** [view, screen] walked besides: the calendar the owner reported, at 4K, where nothing may scroll. */
-  extra: [['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar']],
+  /** [view, screen] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll. */
+  extra: [['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
+    ['4K full screen', 'back room, six slack rings']],
 };
 
 /** Today's breakages put back, each on a screen and view where it hides something: [screen, view, CSS]. */
 const PLANTS = {
-  'the calendar at its old width, uncapped': ['calendar, a wait\'s costs', '1080p (4K 200%)',
+  'the calendar at its old width, uncapped': ['calendar, a wait\'s costs', '1080p zoom 150',
     '.calendar-sheet { width: min(92vw, 56em) !important; max-height: none !important; } .calendar-sheet > .cal { overflow: visible !important; }'],
   'the diagnosis in one column': ['diagnosis', '1080p (4K 200%)',
     '[data-layout="wide"] .dx { grid-template-columns: minmax(0, 1fr) !important; grid-template-areas: none !important; } [data-layout="wide"] .dx > * { grid-area: auto !important; }'],

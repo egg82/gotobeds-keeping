@@ -397,6 +397,7 @@
    }
   ],
   "weeks_stuck": 0,
+  "seen": false,
   "crowd": [
    "waiting",
    "waiting",
@@ -789,7 +790,12 @@
     "points_at": "end_slot",
     "line": "End moves on to the next part of the day and leaves any hours unspent. If promised work would be missed, it asks first."
    }
-  ]
+  ],
+  "tidy": {
+   "id": "shelves",
+   "points_at": "open_shelves",
+   "line": "The jars on the shelves are out of place. Ebba ran a pencil line along the labels when she put them up, so it runs unbroken only when every jar is in its place. Tidying takes no time."
+  }
  },
  "end_card": null
 }

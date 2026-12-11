@@ -137,7 +137,9 @@
       {"case": "ivy_husband", "pieces": 4},
       {"case": "tom_bryony", "pieces": 5},
       {"case": "hob_moss_gone", "pieces": 5},
-      {"case": "bells_sickroom", "pieces": 4}
+      {"case": "bells_sickroom", "pieces": 4},
+      {"case": "amos_sickroom", "pieces": 4},
+      {"case": "ivy_sickroom", "pieces": 4}
     ]
   }
 }
