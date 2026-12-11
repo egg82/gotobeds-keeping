@@ -1,15 +1,17 @@
 """A wait for the carter lands where the cart can be used (docs/decisions/trade.md, "Sourcing is an afternoon's
 commitment, paid in hours and in kind"): committed from the day-22 morning of the sim's first seed, with nothing in stock
 that the cart takes, it landed on a Tuesday whose afternoon passed unseen."""
+import random
 from dataclasses import replace
 
 import pytest
 
 from gotobeds_app.engine import (EndSlot, Refused, Slot, State, WaitFor, World, apply, counter, new_game, preview_wait, slot_done,
-                                 sourceable)
+                                 sourceable, waitable)
 from gotobeds_app.engine.slots import enter
 from gotobeds_app.engine.stock import put
 from gotobeds_app.sim.landing import check_wait_usable
+from gotobeds_app.sim.players import _plan, working_player
 from gotobeds_app.sim.run import play, steps
 from tests.sim_contract.lib import library
 
@@ -77,3 +79,21 @@ def test_a_morning_with_a_beat_to_play_is_not_checked() -> None:
     landed = apply(put(night, (("bottled_stock", 1),)), WaitFor("carter"), world)
     assert (landed.day, counter(landed, world)) == (2, "josiah_cart") and not slot_done(landed, world)
     assert check_wait_usable(landed, "carter", world) == []
+
+
+def test_a_refused_carter_row_leaves_the_working_players_next_draw_unchanged() -> None:
+    world = library().world()
+    run = play(library(), 1, "diligent", 40, checked=False)
+    bare = next(before for before, _ in steps(run, world) if [w.id for w in _plan(before, library(), world, frozenset(), False).later] == ["carter"]
+                and before.held("bottled_stock") == 0)
+    assert next(w for w in waitable(bare, world) if w.id == "carter").refused == "no_sourcing_on_arrival"
+    stocked = put(bare, (("bottled_stock", 1),))
+    after_draw = []
+    for state in (bare, stocked):
+        draws = []
+        for seed in range(40):
+            rng = random.Random(seed)
+            working_player(state, library(), world, rng, obliging=False)
+            draws.append(rng.random())
+        after_draw.append(draws)
+    assert after_draw[0] == after_draw[1]

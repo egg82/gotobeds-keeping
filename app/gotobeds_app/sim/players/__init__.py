@@ -265,9 +265,18 @@ def _planned(state: State, library: Library, world: World, avoid: frozenset[str]
     night = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
     if any(w.visit not in avoid for w in night) or renewals(state, world):
         return _Plan(command=EndSlot())  # a wait would give up the nights the owed threading or renewal needs
-    later = tuple(w for w in waits(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state, world))
+    later = tuple(w for w in waits(state, world) if _arrival(state, world, w) <= ring_horizon(state, world))
     lacking = any(o.owes is not None and not o.set_aside and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
     return _Plan(later=later, lacking=lacking)  # lacking: a wait would give up the afternoon that sources it
+
+
+def _arrival(state: State, world: World, wait: Waitable) -> int:
+    """The day `wait` lands on, or beyond any horizon when it is refused. The carter's wait refused for lack of anything he
+    takes (`no_sourcing_on_arrival`) keeps its place among the draws, so a draw is the same as before the refusal existed."""
+    if wait.preview is not None:
+        return wait.preview.arrives.day
+    arrival = world.calendar.next_start(state.day, wait.id) if wait.refused == "no_sourcing_on_arrival" else None
+    return 10**9 if arrival is None else arrival
 
 
 def working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool,
@@ -283,7 +292,10 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
         return rng.choice(plan.choices)
     if not (plan.later and rng.random() < 0.25):
         return EndSlot()
-    return EndSlot() if plan.lacking else WaitFor(rng.choice(plan.later).id)
+    if plan.lacking:
+        return EndSlot()
+    drawn = rng.choice(plan.later)
+    return EndSlot() if drawn.preview is None else WaitFor(drawn.id)
 
 
 def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
