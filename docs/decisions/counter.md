@@ -156,9 +156,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   A copy replaces any reused line that says what its season cannot hold (Hob's heifers, the cold, water, damp). Ivy's green
   and harvest sleep visits wait on `ivy_forget`: they come only while her forgetting is undone, and so only after day 125, where the forgetting is
   placed (`after_day`), so the grief does not outlive the months and the last night she asked to lose.
-  **The break days' readings** (design ruling on #768). The break days that keep any pass to a week
-  (`docs/decisions/days.md`, "Every played day is worth playing") added 17 mornings of three customers, so the green and
-  harvest bags gained readings of their own, each with no earlier size: in green one in every family (Wilf's horsefly
+  **The anchor days' readings** (design ruling on #768). The anchor days that keep any pass to a week
+  (`docs/decisions/days.md`, "Every played day is worth playing") bring a customer on every carter day the story
+  leaves empty, so the green and harvest bags gained readings of their own, each with no earlier size: in green one in every family (Wilf's horsefly
   bite, his nights after eels and his cracked tooth, Ivy's custard kept too long and her cough from the Bells' rugs,
   Amos's back after the scythe), in harvest one in each of the four families drawn least (Ivy's ankles from the copper,
   Wilf's fen ague and his cough from nights at the traps, Amos's wasp sting). Each copies its family's table with a
