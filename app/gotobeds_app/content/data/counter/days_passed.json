@@ -5,11 +5,11 @@
              "nearly_months": "days_passed_nearly_months"},
   "feasts": {"one": "days_passed_feast_one", "two": "days_passed_feast_two", "many": "days_passed_feast_many"},
   "events": [
-    {"event": "carter", "met": "josiah", "source": "design", "lines": {
+    {"event": "carter", "met": "josiah", "alone": true, "source": "design", "lines": {
       "one": ["days_passed_carter_one"],
       "two": ["days_passed_carter_two"],
       "many": ["days_passed_carter_many"]}},
-    {"event": "chalk", "long": ["named", "still", "still_every", "still_then_moved", "mixed"], "source": "design", "lines": {
+    {"event": "chalk", "alone": true, "long": ["named", "still", "still_every", "still_then_moved", "mixed"], "source": "design", "lines": {
       "moved": ["days_passed_chalk_moved", "days_passed_chalk_moved_2", "days_passed_chalk_moved_3", "days_passed_chalk_moved_4"],
       "moved_every": ["days_passed_chalk_moved_every", "days_passed_chalk_moved_every_2", "days_passed_chalk_moved_every_3", "days_passed_chalk_moved_every_4"],
       "named": ["days_passed_chalk_named", "days_passed_chalk_named_2", "days_passed_chalk_named_3", "days_passed_chalk_named_4"],

@@ -1,5 +1,5 @@
 {
- "save_id": 171,
+ "save_id": 1,
  "commands": 551,
  "day": 417,
  "month": 3,
@@ -393,6 +393,174 @@
   },
   "past_next": true
  },
+ "week": [
+  {
+   "day": {
+    "day": 417,
+    "month": 3,
+    "day_of_month": 25,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": {
+     "id": "lady_day",
+     "name": "Lady Day",
+     "hour": null
+    },
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 418,
+    "month": 3,
+    "day_of_month": 26,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 419,
+    "month": 3,
+    "day_of_month": 27,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 420,
+    "month": 3,
+    "day_of_month": 28,
+    "weekday": "sunday",
+    "years_ahead": 0,
+    "feast": {
+     "id": "easter",
+     "name": "Easter Sunday",
+     "hour": null
+    },
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "played": false,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 421,
+    "month": 3,
+    "day_of_month": 29,
+    "weekday": "monday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "played": false,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 422,
+    "month": 3,
+    "day_of_month": 30,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "last_quarter",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "played": false,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 423,
+    "month": 3,
+    "day_of_month": 31,
+    "weekday": "wednesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_crescent",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "played": false,
+   "due": []
+  }
+ ],
  "shelves": [],
  "introductions": {
   "on": false,
