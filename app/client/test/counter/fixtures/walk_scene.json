@@ -745,7 +745,7 @@
     "season": "winter",
     "weather": "fog"
    },
-   "played": true,
+   "played": false,
    "due": []
   },
   {
@@ -868,13 +868,7 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [
-    {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
-    }
-   ]
+   "due": []
   }
  ],
  "shelves": [

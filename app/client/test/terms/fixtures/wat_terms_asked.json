@@ -845,11 +845,6 @@
     "played": true,
     "due": [
      {
-      "id": "bryony",
-      "name": "Bryony Teale",
-      "portrait": "bryony"
-     },
-     {
       "id": "wat",
       "name": "Wat Fenner",
       "portrait": "wat"

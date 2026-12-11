@@ -111,3 +111,15 @@ def test_a_thaw_week_plays_every_day_while_two_commissions_stay_open_and_a_green
 
     assert played(30) == [30, 31, 32, 33, 34, 35, 36]
     assert played(121) == [121, 124, 125, 126, 127]
+
+
+def test_a_taken_commission_is_due_on_its_day_and_one_still_being_asked_is_not():
+    asking = week_view(morning_of(30), WORLD)
+    assert all(d.due == [] for d in asking), "Josiah's fog cough is not on the ledger until the counter takes it"
+    state = new_game(4, WORLD)
+    for command in play(library(), 4, "diligent", 32, checked=False).log:
+        if state.day == 30 and any(o.visit == "josiah_fog_cough" for o in state.ledger):
+            break
+        state = engine.apply(state, command, WORLD)
+    taken = week_view(state, WORLD)
+    assert {d.day.day: [p.name for p in d.due] for d in taken if d.due} == {33: ["Josiah Thurlow"]}
