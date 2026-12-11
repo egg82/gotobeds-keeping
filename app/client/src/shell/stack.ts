@@ -1,4 +1,4 @@
-// The page shell's pushdown state stack (docs/systems.md, "Page shell"): the counter, the back room, a minigame's work
+// The page shell's pushdown state stack (docs/systems/app.md, "Page shell"): the counter, the back room, a minigame's work
 // surface, a sheet. Each state draws into its own layer; pushing one lays a layer on top and popping removes it, so
 // what lay beneath comes back as it was. A state that `covers` takes the surface alone and hides the layers beneath.
 // The stack also says what the page should sound like: the place the topmost states stand in and the day's weather,

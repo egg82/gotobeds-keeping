@@ -3,7 +3,7 @@ inside a function too. A new edge fails until it is added to ALLOWED, and that i
 belongs where it is; an entry nothing uses fails too, so the list stays what the code is. No import cycles.
 
 The PURE units (the engine and the minigame rules) import nothing but themselves and the standard library: no other
-unit, no third-party package, so they stay a pure function of their inputs (docs/systems.md, "The engine")."""
+unit, no third-party package, so they stay a pure function of their inputs (docs/systems/engine.md, "The engine")."""
 import ast
 import sys
 from pathlib import Path

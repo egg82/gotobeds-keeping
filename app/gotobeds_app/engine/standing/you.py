@@ -1,4 +1,4 @@
-"""The player's own name and how lines refer to them (docs/systems.md, "Commands"; the story bible's "You and Ebba").
+"""The player's own name and how lines refer to them (docs/systems/engine.md, "Commands"; the story bible's "You and Ebba").
 
 `Name(name, gender, introduce)` is the save's first command, setting the "Introduce the shop" switch too (a name from
 before introductions, with `introduce` None, turns it on with the bar's controls already introduced): the player is at turn 0 and has no name yet, or it is refused
