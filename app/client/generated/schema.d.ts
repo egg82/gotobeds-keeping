@@ -1483,6 +1483,8 @@ export interface components {
             taken: components["schemas"]["TermView"] | null;
             /** Declinable */
             declinable: boolean;
+            /** No Counter Time */
+            no_counter_time: boolean;
         };
         /** Lifted */
         Lifted: {

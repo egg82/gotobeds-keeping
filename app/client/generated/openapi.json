@@ -4962,6 +4962,10 @@
           "declinable": {
             "type": "boolean",
             "title": "Declinable"
+          },
+          "no_counter_time": {
+            "type": "boolean",
+            "title": "No Counter Time"
           }
         },
         "type": "object",
@@ -4980,7 +4984,8 @@
           "calls_back",
           "terms",
           "taken",
-          "declinable"
+          "declinable",
+          "no_counter_time"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."
