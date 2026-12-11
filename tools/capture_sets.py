@@ -29,6 +29,7 @@ class CaptureSet:
     varies: tuple[str, ...] = ()  # "save_id", "stamps", "codes": what a recapture of unchanged code may change
     fixed_route: bool = False  # its recorded route is valid only for its SEED, so the control (another SEED) cannot play it
     folder: str = ""  # where its capture.py lives under the test directory, when not <name>/fixtures
+    part: str = ""  # the part of a shared capture.py it runs (the script's fifth argument), when the script has parts
 
     @property
     def script(self) -> Path:
@@ -37,7 +38,12 @@ class CaptureSet:
 
 SETS = (
     # The counter capture plays its saves on one account, deleting each before the next, so its ids are the database's.
-    CaptureSet("counter", "edge", 50, True, ("save_id",)),
+    # Its parts are sets of their own, each walking its own long days, so no shard waits on the whole of it.
+    CaptureSet("counter", "edge", 50, True, ("save_id",), folder="counter/fixtures", part="counter"),
+    CaptureSet("counter_lapse", "edge", 5, True, ("save_id",), folder="counter/fixtures", part="lapse"),
+    CaptureSet("counter_ring", "edge", 12, True, ("save_id",), folder="counter/fixtures", part="ring"),
+    CaptureSet("counter_michaelmas", "edge", 4, False, ("save_id",), folder="counter/fixtures", part="michaelmas"),
+    CaptureSet("counter_ways", "edge", 3, True, ("save_id",), folder="counter/fixtures", part="ways"),
     # The front shows saves' times and a transfer code, which the server takes from its clock and a random source.
     CaptureSet("front", "edge", 17, False, ("stamps", "codes")),
     # The back-room sets play the shipped content over the database they are given, which a recapture by hand has written to;
@@ -57,12 +63,15 @@ SETS = (
 # The shards the CI `capture` job splits the sets into (`check_capture.py --shard k/n`, n being the length of this): a shard
 # per leg, so each stays well inside the job's timeout. Every set is named in exactly one; partition_problems says
 # otherwise, and tests/tools/test_capture_shards.py holds it. Balanced by a local run of each set alone (seconds, with
-# three captures side by side): counter 30; front 5, bottle 4, forgetting 4, unthreading 5, assessor 3 (21); terms 4,
-# give_way 5, endcard 8, stay 6 (23).
+# three captures side by side): counter 14, counter_lapse 18, counter_ring 14, counter_michaelmas 21, counter_ways 13;
+# front 4.5, bottle 4.5, forgetting 4, unthreading 5, assessor 3, terms 4, give_way 5, endcard 8, stay 4.5. Each leg's CI
+# time is about 30 s of setup plus twice its local time, and the legs aim at about half of the 3 minutes.
 SHARDS: tuple[tuple[str, ...], ...] = (
-    ("counter",),
-    ("front", "bottle", "forgetting", "unthreading", "assessor"),
-    ("terms", "give_way", "endcard", "stay"),
+    ("counter_michaelmas", "assessor"),
+    ("counter_lapse", "bottle"),
+    ("counter_ring", "endcard", "forgetting"),
+    ("counter", "give_way", "terms"),
+    ("counter_ways", "front", "unthreading", "stay"),
 )
 
 

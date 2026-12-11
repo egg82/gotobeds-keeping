@@ -101,7 +101,7 @@ def capture(cset: CaptureSet, script: Path, admin: str) -> dict[str, str]:
     with tempfile.TemporaryDirectory() as out, empty_database(admin, cset.kind == "edge") as (database, edge):
         for d in {p.parent.relative_to(TEST) for p in TEST.glob("*/fixtures/")}:
             (Path(out) / d / "fixtures").mkdir(parents=True)
-        argv = {"edge": [edge, out, database], "process": [database, out], "engine": [out]}[cset.kind]
+        argv = {"edge": [edge, out, database], "process": [database, out], "engine": [out]}[cset.kind] + ([cset.part] if cset.part else [])
         run = subprocess.run([sys.executable, str(script), *argv], cwd=ROOT / "app", env=environment(database), capture_output=True, text=True)
         if run.returncode:
             raise CaptureFailed(f"{cset.name}: {script.name} failed: {run.stderr[-600:]}")

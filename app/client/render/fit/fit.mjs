@@ -30,8 +30,8 @@ const PREFS = ['normal', 'large', 'larger'].flatMap((size) => ['pixel', 'plain']
 const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
 
 /** What a 390-wide phone at 150% browser zoom (260x563) is walked on: the counter, a cart afternoon's supplies sheet, lot cards and
- * payment prompt, and the End sheet. */
-const PHONE = ['resting, with a commission on the wall', 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through'];
+ * payment prompt, the End sheet, the mortar, and the threading, bottle and unthreading screens. */
+const PHONE = ['resting, with a commission on the wall', 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'mortar', 'mortar, asking who the tea is for', 'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through'];
 
 /** CI's walk: the 1080p laptop and the smallest art scale (whose type floor makes text the largest share of the screen),
  * at the largest text in both fonts, over one screen of each kind. Everything else scales with the art, so 4K draws the
@@ -62,7 +62,7 @@ const PLANTS = {
   'the notes run out of the ledger over the bar, unclipped': ['resting, with a commission on the wall', '1080p (4K 200%)',
     '.ledger-col { overflow: visible !important; align-content: end !important; } .ledger-col > .ledger { margin-bottom: -4em; }'],
   'the phone\'s ledger pushed out past the screen\'s edge': ['resting, with a commission on the wall', 'phone zoom 150', '.ledger-col { position: relative !important; left: 8em !important; }'],
-  'a held clip grown past its ceiling': ['resting, the fullest stock', 'phone zoom 150', 'nav.shelf.region span { line-height: 2 !important; }'],
+  'the End label taller than the bar': ['resting, the fullest stock', 'phone zoom 150', 'nav.shelf.region span { line-height: 2 !important; }'],
   'a new clip on the screen that holds one': ['resting, the fullest stock', 'phone zoom 150', '.plaque, .slip { position: relative !important; left: 9em !important; }'],
   'the week scrolling with its scrollbar hidden': ['calendar, a wait\'s costs', '1080p zoom 150', '.calendar-sheet > .cal { scrollbar-width: none; }'],
   'the 4K calendar with tall leaves and the wait under the week': ['calendar, a wait\'s costs', '4K 100%',
