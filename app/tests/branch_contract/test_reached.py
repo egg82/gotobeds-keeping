@@ -67,7 +67,7 @@ def test_a_feast_line_in_a_visit_opening_counts_as_said_and_goes_red_when_placed
     lib = library()
     run = play(lib, 1, "diligent", 21, checked=False)
     pancakes = "wilf_news_shrove_pancakes"
-    assert ("wilf_knot", pancakes, 20) in run.state.said
+    assert ("wilf_knot", pancakes, 19) in run.state.said
     assert not [f for f in check_feast_lines(lib.world(), (run,)) if pancakes in f.violation.detail]
     content = lib.content
     bare = tuple(replace(v, opening=tuple(x for x in v.opening if x != pancakes)) for v in content.visits)

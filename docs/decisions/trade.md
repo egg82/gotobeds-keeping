@@ -17,7 +17,15 @@ it comes with the carter. A wait for the cart lands where the cart can be used: 
 no carter sourcing would be accepted on its arrival afternoon (`no_sourcing_on_arrival`, the shop holds nothing he takes).
 On a day the story does not
 fill the herb bed stops the afternoon only while what it brings would let something owed be made, and with nothing open
-nothing stops (`docs/decisions/days.md, "Every played day is worth playing"`).
+only the cart stops (`docs/decisions/days.md, "Every played day is worth playing"`; "The cart holds its afternoon", below).
+
+## The cart holds its afternoon
+
+Every day the carter comes is played, so the afternoon on one is never passed on its own: while an order from the cart can be
+accepted now the afternoon waits for the player to order or to end it, with the ledger empty as much as with work open. A cart the player cannot pay never holds it, since an empty slot is
+never offered. Day 2 is the one carter day that does not hold: its own trade stands in for the cart (`event_hold:
+false` on that day in `days.json`). The key is the sourcing's `supply.kind` and the played day's field, never the
+weekday (`app/gotobeds_app/engine/supply/source.py`, `stops`).
 
 The forager is Bryony (owner, 2026-12-01). While one of her visits is at the counter, in whatever slot, the player can
 ask her for a named plant from Ebba's routes: a sourcing of its own, stating its hours and its price in kind (a remedy

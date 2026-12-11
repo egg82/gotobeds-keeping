@@ -1,9 +1,15 @@
-"""Splitting the sweep's invariant checking across jobs: every run is played in every job, since the cross-run checks
-(`branches/reached.py`) read them all, but a run's invariants and replay are checked only in the shard that owns its
-(seed, player) name, so the shards' checked runs together are every run, once."""
+"""Splitting the sweep across jobs: the steered runs (the branch, term-band and name runs) are each played in the one shard
+that owns their (seed, name), so the shards' runs together are every run, once, and a run's invariants and replay are
+checked where it is played. The checks across runs (`branches/reached.py`) that ask whether anything reached something
+read the shard's own runs only, so a shard writes what its runs did not reach (`summary.py`) and
+`tools/check_sweep_summaries.py` fails what no shard reached."""
 
 import zlib
+from collections.abc import Sequence
 from dataclasses import dataclass
+from typing import TypeVar
+
+T = TypeVar("T")
 
 
 @dataclass(frozen=True)
@@ -38,3 +44,26 @@ def use(shard: Shard) -> None:
 
 def owned(seed: int, player: str) -> bool:
     return _ACTIVE[0].owns(seed, player)
+
+
+_ALL: list[str] = []
+_OWNED: list[str] = []
+
+
+def mine(steers: Sequence[tuple[int, str]]) -> list[int]:
+    """The positions in `steers`, each a run's (seed, name), of those this shard plays; every name is recorded for the
+    summary, so the shards' lists can be checked to hold every run once."""
+    names = [f"{seed}:{name}" for seed, name in steers]
+    keep = [i for i, (seed, name) in enumerate(steers) if owned(seed, name)]
+    _ALL.extend(names)
+    _OWNED.extend(names[i] for i in keep)
+    return keep
+
+
+def pick(items: Sequence[T], keep: list[int]) -> list[T]:
+    return [items[i] for i in keep]
+
+
+def recorded() -> tuple[list[str], list[str]]:
+    """Every steered run's name this process met, and those it played."""
+    return sorted(_ALL), sorted(_OWNED)

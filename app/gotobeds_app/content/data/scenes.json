@@ -499,6 +499,8 @@
   {"id": "echo_break_133a", "cast": [], "lines": ["echo_break_133a"], "when": {"beat": "abner_maud_yesterday", "is": ["maud_yesterday"]}, "source": "draft"},
   {"id": "echo_break_133b", "cast": [], "lines": ["echo_break_133b"], "when": {"beat": "abner_maud_yesterday", "is": ["abner_bitters", "abner_sage", "declined", "none"]}, "source": "draft"},
   {"id": "echo_break_141a", "cast": [], "lines": ["echo_break_141a"], "when": {"beat": "wilf_warts", "is": ["wilf_warts_tied"]}, "source": "draft"},
+  {"id": "echo_wilf_warts_tied", "cast": [], "lines": ["echo_wilf_warts_tied"], "when": {"beat": "wilf_warts", "is": ["wilf_warts_tied"]}, "source": "design"},
+  {"id": "echo_wilf_warts_left", "cast": [], "lines": ["echo_wilf_warts_left"], "when": {"beat": "wilf_warts", "is": ["left"]}, "source": "design"},
   {"id": "echo_break_141b", "cast": [], "lines": ["echo_break_141b"], "when": {"beat": "wilf_warts", "is": ["left"]}, "source": "draft"},
   {"id": "echo_break_149a", "cast": [], "lines": ["echo_break_149a"], "when": {"beat": "abner_maud_yesterday", "is": ["maud_yesterday"]}, "source": "draft"},
   {"id": "echo_break_149b", "cast": [], "lines": ["echo_break_149b"], "when": {"beat": "abner_maud_yesterday", "is": ["abner_bitters", "abner_sage", "declined", "none"]}, "source": "draft"},

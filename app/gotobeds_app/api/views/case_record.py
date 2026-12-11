@@ -36,9 +36,28 @@ def case_record(state: engine.State, world: engine.World, named: Named, entry: e
         return CaseRecordView(lines=[words.not_seen_to])
     reply = visit.on_outcome.get(result)
     found, did = named(visit.case, *served)
-    lines = [None if found is None else f"{words.found} {found}", did, dict(entry.went).get(result),
+    lines = [None if found is None else f"{words.found} {found}", misread_line(world, visit.case, served[0], found), did,
+             dict(entry.went).get(result),
              words.real_trouble if reply is not None and reply.meets == "real_problem" else None]
     return CaseRecordView(lines=[x for x in lines if x is not None])
+
+
+def misread_line(world: engine.World, case_id: str, condition: str, found: str | None) -> str | None:
+    """The line naming the rows the served `condition` shows the other way from the customer's truth (`Diagnosis.misread`);
+    None for a condition the truth leaves standing, or one whose name is unknown."""
+    rows = world.cases[case_id].misread(condition)
+    words = world.content.grimoire.record
+    if not rows or found is None or words is None:
+        return None
+    said = {"yes": words.yes, "no": words.no}
+    if len(rows) == 1:
+        [row] = rows
+        ring = next((r.name for r in world.content.rings if r.id == row.ring), None)
+        template, fields = (words.misread_one, {}) if ring is None else (words.misread_ring, {"ring": ring})
+        return template.format(row=row.name, truth=said[row.truth], condition=found, has=said[row.has], **fields)
+    first, second = rows[:2]
+    return words.misread_two.format(row1=first.name, truth1=said[first.truth], row2=second.name, truth2=said[second.truth],
+                                    condition=found)
 
 
 class FamilyRecordView(BaseModel):

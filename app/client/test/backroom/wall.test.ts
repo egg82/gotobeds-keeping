@@ -22,7 +22,8 @@ function wall(rings: RingFacts[]): { layer: FakeElement; taps: RenewFacts[] } {
   const button = tap(layer, '.renew');
   assert.deepEqual(taps, [renew], 'one tap opens the ring\'s screen: nothing is paid here');
   assert.match(button.text, /Takes 6 h.*−3 years/, 'the night and the years are on the control');
-  assert.equal(button.attrs['aria-label'], "Renew Kit's keeping: Takes 6 hours. Costs 3 years. Gives way after Friday 2 October.");
+  assert.equal(button.attrs['aria-label'], "Renew: Kit's keeping. Takes 6 hours. Costs 3 years. Gives way after Friday 2 October.");
+  assert.match(button.text, /^Renew: Kit's keeping/, 'it names the ring it renews');
 }
 
 {
@@ -44,4 +45,19 @@ assert.equal(wall([slack]).layer.querySelector('.why'), null, 'a live Renew has 
 {
   const { layer } = wall([{ ...slack, slack: false, state: 'tight till Michaelmas', renew: null }]);
   assert.equal(layer.querySelector('.renew'), null, 'a tight ring offers no renewal');
+}
+
+// With several slack rings the wall has one Renew, for the ring last chosen (the first until another is tapped), and it
+// names that ring as the ring's own name field writes it.
+{
+  const rings = ['kit', 'wat', 'sedge'].map((id) => ({ ...slack, ring: id, name: `The ${id} keeping`, renew: { ...renew, ring: id } }));
+  const { layer, taps } = wall(rings);
+  assert.equal(layer.querySelectorAll('.renew').length, 1, 'the cost is drawn once, not once a ring');
+  assert.match(tap(layer, '.renew').text, /^Renew: The kit keeping/, 'the bar names the first ring');
+  layer.querySelectorAll<FakeElement>('.pick')[2]?.click();
+  const chosen = tap(layer, '.renew');
+  assert.match(chosen.text, /^Renew: The sedge keeping/, 'the name follows the chosen ring');
+  assert.match(chosen.attrs['aria-label'] ?? '', /^Renew: The sedge keeping\./, 'and so does its accessible name');
+  assert.deepEqual(taps.map((r) => r.ring), ['kit', 'sedge'], 'the chosen ring is the one renewed');
+  assert.equal(layer.querySelectorAll('.renew').length, 1, 'and still drawn once');
 }

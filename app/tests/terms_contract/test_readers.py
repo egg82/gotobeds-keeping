@@ -41,7 +41,7 @@ def test_a_job_whose_readers_are_gone_is_reported_once_per_kind() -> None:
 def test_a_reader_before_the_job_settles_or_after_the_next_job_does_not_count() -> None:
     d = data()
     unplace(d, *LETTICE, *SEDGE)
-    place(d, 41, *LETTICE)
+    place(d, 44, *LETTICE)
     place(d, 89, *SEDGE)
     found = problems(d)
     assert ("lettice_forget", "term_without_reader", ("rarity",)) in found

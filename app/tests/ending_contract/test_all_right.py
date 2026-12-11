@@ -82,7 +82,7 @@ def test_the_shopkeeper_s_own_name_goes_on_the_last_line_before_the_list_is_show
 
 
 def test_a_played_save_with_every_name_written_reaches_the_ending_and_the_shopkeeper_writes_the_last_line():
-    w, eve = shipped_world(), walk(until=ENDING_DAY - 1)
+    w, eve = shipped_world(), walk(until=ENDING_DAY - 2)
     kept = tuple((b, r) for b, r in eve.results if b not in {*FATES.values(), "abner_maud_years", "lettice_coat"})
     met = (("bryony_tom_cough", "bryony_told"), ("lettice_dream", "lettice_confessed"), ("lettice_coat", "coat_burns"),
            ("wat_kit_grow", "kit_grows"), ("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing"))

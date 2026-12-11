@@ -20,6 +20,7 @@ from gotobeds_app.engine.passing.stood import stands
 
 from ..run import Failure, Run, steps
 from ..violation import BRANCH_REACHABLE, CHECKED_NIGHTLY, NOT_CHECKED, Violation
+from ..sweep.shard import mine, pick
 from .memories import memory_aims
 from .pool import Steer, play_judged
 from .steer import Aim
@@ -198,7 +199,8 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 steers.append((SEED, f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
                                (*extra[0], *body, *performed(world, beat), *rest, *extra[1])))
                 judges.append(_judge(world, beat, c, state))
-    return tuple(play_judged(library, steers, judges, jobs, checked))
+    keep = mine([(s[0], s[1]) for s in steers])
+    return tuple(play_judged(library, pick(steers, keep), pick(judges, keep), jobs, checked))
 
 
 def _judge(world: World, beat: str, c: When, state: str) -> Callable[[Run], Branch]:

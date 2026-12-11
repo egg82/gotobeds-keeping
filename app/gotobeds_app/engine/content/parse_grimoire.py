@@ -3,7 +3,7 @@ Ebba writes about an ingredient, a villager or a patron's way back to Ebba. Whic
 (`standing/known.py`). Format, in `grimoire.json` (an optional content kind, empty when absent):
 
 ```
-grimoire: {"tags": [tag, ...], "entries": [entry, ...], "record"?: {"found", "real_trouble", "not_seen_to"}}
+grimoire: {"tags": [tag, ...], "entries": [entry, ...], "record"?: {"found", "real_trouble", "not_seen_to", "yes", "no", "misread_one", "misread_two", "misread_ring"}}
 tag:      {"id", "name"}   an ingredient's `tags` name these ids; `name` is display text
 entry:    {"id", "about": {"ingredient": id} | {"villager": id} | {"way": patron id} | {"list": patron id or "you"} (exactly one key),
            "hand": "mine" | "ebba" (whose writing it is), "kind": "fact" | "guess" | "gap", "text",
@@ -27,16 +27,18 @@ way's page, writing this entry finishes the way. `counts_when_learned`: on a way
 about `{"list": "you"}` is the shopkeeper's own line, written in the save's own name, so its `text` is only what the
 content calls it. An
 entry learned by `case` is that visit's record: its `text` is what was asked and `went` says how each outcome went;
-`record` holds the words every record shares (display text). A
+`record` holds the words every record shares (display text); each `misread_*` is a template whose `{fields}` are exactly
+`MISREAD_FIELDS`'s for it (`bad_value` otherwise). A
 repeated tag or
 entry id is `duplicate_id`; `about` with both or neither key is `conflicting_fields` or `missing_field`. References are
 checked by `gotobeds_app.content.check_content`. `text` and `name` are display words only."""
 
+from string import Formatter
 from typing import Any
 
 from ..fields import Fault, at, choice, faults_as, flag, listed, mapping, obj, text, unique
 from .error import ContentFormatError, source
-from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, Concluded, Entry, Grimoire, Found, Learned, Made, Met, Paid, RecordWords, Shown, Tag, Used
+from .model_grimoire import ABOUT, ENTRY_KINDS, HANDS, MISREAD_FIELDS, Concluded, Entry, Grimoire, Found, Learned, Made, Met, Paid, RecordWords, Shown, Tag, Used
 from .parse_visits import when_from_data
 
 
@@ -112,5 +114,17 @@ def grimoire_from_data(data: Any, where: str = "") -> Grimoire:
 
 
 def _record(data: Any, where: str) -> RecordWords:
-    o = obj(data, where, ("found", "real_trouble", "not_seen_to"))
-    return RecordWords(*(text(o[k], at(where, k)) for k in ("found", "real_trouble", "not_seen_to")))
+    o = obj(data, where, ("found", "real_trouble", "not_seen_to", "yes", "no", *MISREAD_FIELDS))
+    words = {k: text(v, at(where, k)) for k, v in o.items()}
+    for k, fields in MISREAD_FIELDS.items():
+        if _template_fields(words[k]) != fields:
+            raise Fault(at(where, k), "bad_value")
+    return RecordWords(**words)
+
+
+def _template_fields(template: str) -> frozenset[str]:
+    """The `{names}` in `template`; none when it is not a template (an unmatched brace)."""
+    try:
+        return frozenset(name for _, name, _, _ in Formatter().parse(template) if name is not None)
+    except ValueError:
+        return frozenset()

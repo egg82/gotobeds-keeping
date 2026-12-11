@@ -175,7 +175,11 @@ How it is built (#353 part D):
   any other `end_slot`; the mortar (both its steps) by a `make` of a want's recipe; the back room by a working, a
   renewal or `stay_up`; staying up by `stay_up`; the offered wait by a `wait_for` of it; the calendar by any other
   `wait_for`; the wall's notes by `set_aside`, `hand_over` or a `decline` of a note on the wall; the shelves by
-  `find_clue`. The grimoire and the window are only read, so nothing uses them.
+  `find_clue`, or by the first tidy tap (next bullet). The grimoire and the window are only read, so nothing uses them.
+- **The shelves' step comes on the first tidy tap, not only at a quiet moment.** The state serves it as `introductions.tidy`
+  from day one, while the step is not done and the switch is on, whatever the slot or who is at the counter. The first tap
+  on a jar in the shelves sheet shows its line in the sheet, once, and sends `introduce` for it, so it is done and its
+  quiet moment never comes. The text is the step's own; only the moment moved (#753).
 - **Greyed** is dimmed in place, never hidden, with the control's name and focus kept. Only the bar's controls grey: a
   mechanic's step lights a control that has its own live and inert rules (the mortar is the make guide's on day 1).
   The bar draws no cords button: nothing opens, so nothing is drawn; one comes back only with the field the server

@@ -50,8 +50,8 @@ def test_his_seal_is_told_on_its_own_thursday_afternoon_and_never_rides_onto_the
 def test_a_morning_slept_through_is_skipped_on_the_ninth_shutters_and_waits_for_the_next_slept_played_morning() -> None:
     slept_36 = day(36, slot=Slot.AFTERNOON, slept=(36,), results=(("ninth_shutters", "seen"),))
     assert "ebba_chair_slept" not in slot_beats(slept_36, WORLD, 36, Slot.AFTERNOON), "no rider on a quiet day"
-    after = replace(slept_36, day=41, slept=(36, 41))
-    assert "ebba_chair_slept" in slot_beats(after, WORLD, 41, Slot.AFTERNOON) and comes(after, WORLD, "ebba_chair_slept"), \
+    after = replace(slept_36, day=44, slept=(36, 44))
+    assert "ebba_chair_slept" in slot_beats(after, WORLD, 44, Slot.AFTERNOON) and comes(after, WORLD, "ebba_chair_slept"), \
         "the next played morning that was slept through"
     awake = replace(after, slept=(36,))
     assert not comes(awake, WORLD, "ebba_chair_slept"), "an earlier slept morning does not carry over"

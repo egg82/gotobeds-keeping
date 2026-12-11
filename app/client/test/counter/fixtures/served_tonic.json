@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 72,
+  "save_id": 2,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -478,7 +478,8 @@
   "introductions": {
    "on": false,
    "step": null,
-   "greyed": []
+   "greyed": [],
+   "tidy": null
   },
   "end_card": null
  },

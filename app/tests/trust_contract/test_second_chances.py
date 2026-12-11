@@ -17,8 +17,8 @@ VISITS = {v.id: v for v in LIB.content.visits}
 
 SECOND_CHANCES = [
     ("bryony_friend_awake", 37, "bryony_gran_tired", ("none", "gran_tonic", "gran_cordial"), "bryony_sleep_tea"),
-    ("wat_almswoman_chest", 59, "wat_sedge_rings", ("none",), "alms_release"),
-    ("wat_kit_supper", 66, "wat_kit_renewal", ("none",), "wat_told"),
+    ("wat_almswoman_chest", 58, "wat_sedge_rings", ("none",), "alms_release"),
+    ("wat_kit_supper", 65, "wat_kit_renewal", ("none",), "wat_told"),
 ]
 
 

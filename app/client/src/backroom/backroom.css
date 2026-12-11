@@ -5,7 +5,7 @@
 /* The rings hang beside the window, nothing over them; the wall takes all the room the table's candle leaves, so a ring's
    Renew is never cut off (#548). The ledger's rows: the day's label, the years, the night's slips, the choices. */
 .back .band-top { grid-template-areas: "win rings"; gap: calc(var(--u) * 3px); }
-.back .band-top > .keepings { grid-area: rings; align-self: stretch; }
+.back .band-top > .wall-hang { grid-area: rings; align-self: stretch; }
 [data-layout="wide"] .counter.back { grid-template-rows: minmax(0, 1fr) auto 12%; }
 [data-layout="wide"] .back .band-top { grid-template-rows: minmax(0, 1fr); padding-block: calc(var(--u) * 2px); }
 .back .ledger-col { grid-template-columns: minmax(0, 1fr); grid-template-areas: "plaque" "years" "slips" "choices"; }
@@ -58,16 +58,26 @@
    where the rows outgrow the wall (a small screen at a large text size) does the wall scroll, its scrollbar shown. */
 [data-layout="wide"] .keepings { display: grid; grid-template-columns: repeat(var(--pegs, 6), minmax(0, max-content)); overflow-y: auto; }
 [data-layout="tall"] .keep { flex-shrink: 0; }
+[data-layout="wide"] .keep .kl { font-size: .85em; }
 /* A phone's empty wall: the caption stands just under the beam, centred in the gap between the window and the hearth,
    touching neither (the hearth is the corner's right-most 17 art pixels). */
 [data-layout="tall"] .keepings.pegged:has(> .bare) { padding-top: calc(var(--ru) * 8px); padding-right: calc(var(--ru) * 19px); }
 [data-layout="tall"] .keepings .bare { align-self: flex-start; margin-inline: auto; text-align: center; text-wrap: balance; }
 
-/* A slack ring's renewal on its frame: the counter's .obj button, with the price under the word (new for #76). */
-.keep .renew { flex-direction: column; gap: .1em; margin-top: .25em; padding: .15em .5em; font-size: .85em; }
-.keep .renew .price { font-size: .85em; color: var(--g7); }
+.wall-hang { display: flex; flex-direction: column; min-width: 0; min-height: 0; gap: calc(var(--u) * 2px); }
+.wall-hang > .keepings { flex: 0 1 auto; }
+.renew-bar { flex: none; display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding-bottom: .3em; }
+/* With several slack rings a frame's art and words are the button that chooses it; the chosen one is outlined in amber. */
+.keep .pick { display: flex; flex-direction: column; align-items: center; gap: .15em; padding: 0; border: 0; background: none;
+  color: inherit; font: inherit; cursor: pointer; }
+.keep.chosen { outline: var(--fw) solid var(--amb); outline-offset: calc(var(--fw) * -1); }
+
+/* A slack ring's renewal, under the wall: the counter's .obj button, with the price under the word (new for #76), said once. */
+.renew-bar .renew { flex-direction: column; align-items: flex-start; gap: .15em; padding: .35em .9em; font-size: 1em; text-align: left;
+  background: rgb(17 23 21 / .94); }
+.renew-bar .renew .price { font-size: .85em; color: var(--g7); }
 /* What a greyed Renew still wants, under its button on the frame. */
-.keep .why { font-size: .85em; color: var(--g7); text-align: center; }
+.renew-bar .why { font-size: .85em; color: var(--g7); text-align: center; }
 
 /* Staying up and a one-tap releasing: the back room's choices, each priced in the morning it costs. */
 .choices .stay-up, .choices .unthread-now { flex-direction: column; align-items: flex-start; gap: .15em; }
