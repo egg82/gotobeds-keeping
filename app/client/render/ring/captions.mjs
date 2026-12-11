@@ -1,4 +1,4 @@
-// A real-browser check that on a ring's own screen (a renewal, a one-tap releasing) no caption plate is overdrawn by the
+// A real-browser check that on a renewal's ring screen (a one-way releasing's is a plain picture, with no captions) no caption plate is overdrawn by the
 // cord or a stretch (docs/decisions/presentation.md, "Captions draw above the cord"): at each phone width, the topmost thing
 // at points across every caption's box is the caption, with the ring's drawings made hit-testable, and the plate is
 // opaque, so nothing drawn beneath it shows through. By element boxes and computed style, never by looking at a picture.
@@ -10,7 +10,7 @@ import { ROUTES, SCREENS } from '../screens.mjs';
 import { reach, stub } from '../stage.mjs';
 
 const WIDTHS = [360, 390];
-const SHEETS = [['back room, a slack ring', 'renew'], ['back room, a one-tap releasing', 'unthread_now']];
+const SHEETS = [['back room, a slack ring', 'renew']];
 const CORD = JSON.parse(readFileSync('test/unthreading/fixtures/first.json', 'utf8'));
 const PIXEL = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGD4DwABBAEAwS2OUAAAAABJRU5ErkJggg==', 'base64');
 
@@ -68,7 +68,7 @@ for (const width of WIDTHS) {
     ok &&= found.length === 0;
   }
 }
-const caught = await drawn(browser, 390, SHEETS[1], '.ring-sheet .th-ring .cord-art { position: relative; z-index: 2; }');
+const caught = await drawn(browser, 390, SHEETS[0], '.ring-sheet .th-ring .cord-art { position: relative; z-index: 2; }');
 lines.push(`390, plant "the cord stacked above the captions": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
 ok &&= caught.length > 0;
 await browser.close();

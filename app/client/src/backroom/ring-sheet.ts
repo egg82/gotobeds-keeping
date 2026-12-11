@@ -26,6 +26,9 @@ export interface RingScreen {
   /** What the card says besides the price: whose it is, when it falls due, who comes back. */
   notes: string[];
   price: Part[];
+  /** The cord is a plain picture of the keeping being undone: a releasing that is one-way (`ReleaseWork.one_tap`), where
+   * nothing is chosen, so no place is framed, captioned or numbered. */
+  plain: boolean;
   /** The sheet's one action: "Tie it again" for a renewal, "Unthread it" for a releasing. */
   action: Extract<ActionId, 'tie_again' | 'unthread_sheet'>;
 }
@@ -33,22 +36,22 @@ export interface RingScreen {
 /** A slack ring's renewal: the ring, its last day and what renewing it costs. */
 export function renewScreen(room: BackRoom, renew: RenewFacts, cord: UnthreadingView | null): RingScreen {
   return { cord, ring: room.rings.find((r) => r.ring === renew.ring) ?? null, title: renew.title, line: renew.line,
-    notes: [`Asked by ${renew.who}`, renew.due], price: renew.price, action: 'tie_again' };
+    notes: [`Asked by ${renew.who}`, renew.due], price: renew.price, plain: false, action: 'tie_again' };
 }
 
 /** A one-tap releasing: the ring it releases from, who it is for, and the morning it costs. */
 export function releaseScreen(room: BackRoom, work: ReleaseFacts, cord: UnthreadingView | null): RingScreen {
   return { cord, ring: room.rings.find((r) => r.ring === work.ring) ?? null, title: work.title, line: work.line,
     notes: [[work.who, work.due].filter((s) => s !== '').join(' · '), work.later].filter((s) => s !== ''), price: work.price,
-    action: 'unthread_sheet' };
+    plain: work.oneTap, action: 'unthread_sheet' };
 }
 
 /** The cord as the releasing surface draws it, every charm at its place, with the kept face inside as the wall's ring shows
  * it; nothing on it acts. The charms a one-tap releasing takes off are drawn crossed and numbered, as a plan pencils them. */
-function cordOf(doc: Document, cord: UnthreadingView, ring: RingFacts | null): HTMLElement {
+function cordOf(doc: Document, cord: UnthreadingView, ring: RingFacts | null, plain: boolean): HTMLElement {
   const plan = cord.takes_off;
   const hand = { plan, reading: readingOf(cord, plan), hours: cord.hours, live: liveOf(cord), step: null, guided: false, locked: true };
-  const drawn = drawCord(doc, { table: cord, hand, act: () => undefined });
+  const drawn = drawCord(doc, { table: cord, hand, act: () => undefined }, plain);
   if (ring !== null) drawn.append(el(doc, 'div', 'ring-face', ...face(doc, ring)));
   return el(doc, 'div', 'un ring-cord', drawn);
 }
@@ -74,7 +77,7 @@ export class RingSheet implements PageState {
     const card = el(doc, 'div', 'ring-card', ...notes.map((n) => el(doc, 'span', 'k', n)), priceEl(doc, price));
     card.setAttribute('aria-label', 'What it costs');
     layer.append(sheetOf(el(doc, 'div', 'sheet ring-sheet', el(doc, 'b', 'sheet-title', title),
-      ...(this.screen.cord !== null ? [cordOf(doc, this.screen.cord, ring)] : ring === null ? [] : [drawRing(doc, { ...ring, renew: null })]),
+      ...(this.screen.cord !== null ? [cordOf(doc, this.screen.cord, ring, this.screen.plain)] : ring === null ? [] : [drawRing(doc, { ...ring, renew: null })]),
       ...(line === null ? [] : [el(doc, 'p', 'ring-line', line)]), card, el(doc, 'div', 'wait-foot', keep, go))));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
