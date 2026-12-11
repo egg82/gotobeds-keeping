@@ -8,6 +8,7 @@ Part of the village bible; the index is `docs/story.md`.
 
 - About fifty-two. Never married. Lives alone at the dairy at the west end of the street, where the drove gate lets out to the washes, with Moss, the black collie, until July. Wat Fenner's paddock is over the fence. **[show]**
 - Seven milking cows, two heifers and a bull calf most years, and a pig fattened on the whey, killed at Martinmas. He owns the cows outright and rents the Holme, the wet pasture down the drove, from the rector's glebe. He pays in coin at Lady Day and Michaelmas, with a modus tithe on the cows. The coin comes from cheese and butter that go up to Coldhythe's Monday market on Josiah's Friday cart. **[under]**
+- A cheese-and-butter dairy takes each calf off its cow within days and rears it on the pail, so no calf of his runs at foot. **[under]**
 - Pays the shop two pats of butter for his syrup, the price he always paid Ebba (shipped). Wat has been trying to sell him a pony for two years (shipped news). **[show]**
 - His mother swore by goose fat and sniffed every jug on the street of a morning; his father went bent in the back; Hob broke his left wrist at fourteen (shipped). **[show]**
 - A typical day. Winter: up before light, milks by lantern in the fog, hand-churns, carries the pails up from the paddock, eats a heavy dinner (bacon, cheese, suet), sleeps on the settle an hour, milks again at dusk. Thaw: calving, up in the night with heifers. Green: the cows go out on the washes; the May and June flush brings more butter than anyone can use, so he makes cheese; hay off the washes from late June. Harvest: the cheese ripens, and by Martinmas he brings the herd in before the floods cover the drove. **[under]**
@@ -97,7 +98,7 @@ Day 30, the afternoon, in the thaw frosts. It teaches the bent pins. Proposed: t
 2. *ordinary, tease.* A day-10 visit, with ice on the dykes: the rake (`docs/story/village/almanac.md`, "Weeks 2 to 4"). He says no more about it. **[show]**
 3. *thread.* "Bought a red heifer at Candlemas. In calf. Walked her down behind Josiah's cart and she never stopped complaining." Sets up the heifer. **[show]**
 4. *marsh.* Day 10, before the sweet churn of day 15: the churn sours on time (`docs/story/village/almanac.md`, "Weeks 2 to 4"), so the sweet churn reads wrong. **[show]**
-5. *ordinary.* Second winter: "Cows are in for the winter. They stand in the byre and look at me as if I'd done it." **[show]**
+5. *ordinary.* Second winter: "Cows are in for the winter. They stand in the cowhouse and look at me as if I'd done it." **[show]**
 
 **Thaw** (days 14-72)
 6. *ordinary, Moss.* "That red heifer's learned the gate. She was in Wat's yard and Moss had her out of it before Wat had his boots on." Moss alive, and the heifer's habit. **[show]**
