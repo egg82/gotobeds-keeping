@@ -31,15 +31,15 @@ def test_every_unread_token_is_held_and_every_held_token_is_unread() -> None:
 
 
 def test_a_planted_unread_token_is_caught() -> None:
-    assert ("wilf_eels", "left") in unread(_without(shipped(), "echo_wilf_eels_left"))
+    assert ("abner_offer", "left") in unread(_without(shipped(), "echo_abner_offer_left"))
 
 
 def test_a_reader_that_waits_on_an_ending_is_not_in_play() -> None:
     library = shipped()
-    echo = library.content.scene_by_id["echo_wilf_eels_left"].when
+    echo = library.content.scene_by_id["echo_abner_offer_left"].when
     assert echo is not None
     late = replace(echo, also=(When(beat=None, states=("memories",), ending="spread_thin"),))
-    assert ("wilf_eels", "left") in unread(_rewhen(library, "echo_wilf_eels_left", late))
+    assert ("abner_offer", "left") in unread(_rewhen(library, "echo_abner_offer_left", late))
 
 
 def test_a_condition_naming_every_way_is_ordering_not_a_mark() -> None:

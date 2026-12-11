@@ -12,7 +12,7 @@ from tests.content.customers.story_world import story_world
 
 LIB = shipped()
 WORLD = story_world(LIB)
-SCENES = {"bryony_grey_hair": ("bryony", 22, 1), "hob_looks_old": ("hob", 215, 2), "wilf_gone_old": ("wilf", 54, 3)}
+SCENES = {"bryony_grey_hair": ("bryony", 23, 1), "hob_looks_old": ("hob", 215, 2), "wilf_gone_old": ("wilf", 54, 3)}
 """Scene: (the regular, a day one of their visits comes, the keepings that bring the years to its band)."""
 
 
@@ -68,7 +68,7 @@ def test_ending_the_slot_keeps_away_the_remark_a_years_line_said_earlier_that_mo
     """Bryony's first-grey morning with Wilf at the counter and Hob behind him: walked with `Next()`, Hob says his years
     line on reaching the counter, so her remark stays away. Ending the slot lets Hob go unreached, writing nothing, and
     still lets go only the beats that walk does, so the remark is kept for a later visit of hers."""
-    state = replace(engine.new_game(1, WORLD), day=22, workings=keepings(1), next_up=("wilf_hands_chilblains", "hob_stomach_chill"))
+    state = replace(engine.new_game(1, WORLD), day=23, workings=keepings(1), next_up=("wilf_hands_chilblains", "hob_stomach_chill"))
     walked, now = list[str](), state
     while (beat := engine.counter(now, WORLD)) is not None:
         walked.append(beat)

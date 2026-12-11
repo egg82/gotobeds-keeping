@@ -28,7 +28,7 @@ def test_each_echo_comes_after_its_visit_and_before_the_ending_day() -> None:
 
 
 def test_wilf_shows_his_hands_before_he_asks_for_the_charm() -> None:
-    beats = _slot(10, "afternoon")
+    beats = _slot(9, "afternoon")
     assert beats.index("echo_wilf_eels_left") < beats.index("wilf_bottle")
 
 

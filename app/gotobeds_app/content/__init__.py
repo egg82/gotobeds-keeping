@@ -186,7 +186,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `scenes[i]` for one placed nowhere; `waits_before_own_day` at `visits[i].waits_until` for a wait that ends before the
      day the visit is placed on; `knot_in_keeping_window` at `visits[i]` for a daylight knot on a played day from
      the day a visit asks for a threaded keeping through its `due_in_days`. Then, per played day: `missing_skip_line` at `days.played[i]` when it
-     `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not.
+     `ends_arc` with no `skip_line`; `skip_line_without_ends_arc` at `days.played[i].skip_line` for one that does not;
+     `quiet_on_thursday` at `days.played[i].quiet`; `echo_on_heavy_day` at `days.played[i].echo_pair` for a day carrying
+     an echo pair that places a heavy beat; `event_day_unplayed` at `calendar.events[i]`, detail the day, for a day before
+     the ending day that a `played` event holds and no played day stands on.
      A scene in `days.riding`, or named by a visit's `returns`, counts as placed. After the shelves, `riding/checks.py`: `unknown_id` at
      `days.riding[i].villager` for no villager; at `days.riding[i].scene`, `ride_without_once` for a scene whose `when`
      lacks `{"beat": <itself>, "is": ["unmet"]}` and `ride_without_condition` for one with no condition of any other kind.

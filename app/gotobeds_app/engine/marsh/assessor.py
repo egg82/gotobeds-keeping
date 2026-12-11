@@ -15,6 +15,7 @@ from dataclasses import dataclass
 from ..content import Assessor, Recipe, Stage
 from ..endings.after import frozen
 from ..state import State, replace
+from ..supply.schedule import WEEK_DAYS
 from ..world import World
 from ..standing.blank_list import written_on
 from .hold import Reading, readings
@@ -152,7 +153,7 @@ def sealed_until(state: State, world: World, day: int) -> int | None:
 
 
 def warns_of(world: World, stage: Stage | None) -> bool:
-    """Wat warns the day before a visit at this stage: at the content's `warning_from` stage or higher."""
+    """Wat warns before a visit at this stage: at the content's `warning_from` stage or higher."""
     law = world.content.assessor
     return law is not None and stage is not None and stage.level >= law.warning_from
 
@@ -161,13 +162,20 @@ def _played(world: World, day: int) -> bool:
     return day in world.content.played_by_day
 
 
+def eve_of(world: World, today: int, visit_day: int) -> bool:
+    """`today` is the last played day before the visit on `visit_day`, no more than a week ahead of it: the day Wat
+    warns of the visit on."""
+    return (_played(world, today) and 0 < visit_day - today <= WEEK_DAYS
+            and not any(today < d < visit_day for d in world.content.played_by_day))
+
+
 def riders(state: State, world: World, day: int) -> tuple[str, ...]:
-    """What rides along on `day`'s morning when it is a played day: Wat's warning the day before a visit at a stage he
-    warns of (its own `when` decides who warns). The visit's own scene is the afternoon's (`own_scene`)."""
+    """What rides along on `day`'s morning when it is a played day: Wat's warning on the last played day before a visit
+    at a stage he warns of (its own `when` decides who warns). The visit's own scene is the afternoon's (`own_scene`)."""
     law = world.content.assessor
     if law is None or law.warning is None or not _could_act(state, world):
         return ()
-    stage = next((c.stage for c in calls(state, world) if c.day == day + 1), None)
+    stage = next((c.stage for c in calls(state, world) if eve_of(world, day, c.day)), None)
     return (law.warning,) if warns_of(world, stage) else ()
 
 

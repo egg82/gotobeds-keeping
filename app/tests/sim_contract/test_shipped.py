@@ -27,7 +27,7 @@ SEEDS = (1, 2, 3)
 MAY_FAIR_ENDS = 90
 """The morning after the May fair: Wat's keepings and their renewals are counted to here, before the summer's."""
 GRAN_ASKED_BY = {who: (("bryony_keep_gran", who),) for who in ("bryony_asked", "you_asked")}
-"""Day 22's one story pick that changes what a run pays: who asked for Gran's keeping. A test that depends on it names the
+"""Day 23's one story pick that changes what a run pays: who asked for Gran's keeping. A test that depends on it names the
 pick, because the player's own choice comes from the seed's random stream and moves with any change in the commands before."""
 ALMSWOMAN_FREED = ("wat_sedge_rings", "almswoman_freed")
 """Day 40's winning answer that frees Mother Sedge's almswoman rather than letting her ring lapse: named for the same reason."""
@@ -70,8 +70,8 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
     assert run.failures == () and check_replay(seed, run.log, library().world(), run.state) == []
     ended = run.state.ending is not None and over(run.state, library().world())  # an ending's end card stops play
     assert run.state.day >= per_pr_day(library()) or ended
-    walked = walk_day(run.state, library().world())  # the days after the dawn the shopkeeper walks into the marsh are never played
-    days = [d for d in library().content.days.played if d.day <= run.state.day and (walked is None or d.day < walked)]
+    walked = walk_day(run.state, library().world())  # the days after the dawn the shopkeeper walks into the marsh are never played; the dawn itself is reached
+    days = [d for d in library().content.days.played if d.day <= run.state.day and (walked is None or d.day <= walked)]
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
     assert ungated <= run.readout.played_days <= {d.day for d in days}  # a branch's days come only on its branch
     assert run.readout.total() and run.readout.minutes > 0
@@ -122,8 +122,8 @@ def test_a_pinned_pick_is_taken_on_every_seed_and_leaves_the_rest_of_the_run_alo
     """Seeds 1 to 5 of the diligent player pick both ways unpinned; pinned, each takes the aimed one, and only the pick
     differs from the seed's own run."""
     for seed in range(1, 6):
-        own = play(library(), seed, "diligent", 23, checked=False)
-        pinned_run = play(library(), seed, "diligent", 23, using=pinned(PLAYERS["diligent"], GRAN_ASKED_BY[asked_by]), checked=False)
+        own = play(library(), seed, "diligent", 24, checked=False)
+        pinned_run = play(library(), seed, "diligent", 24, using=pinned(PLAYERS["diligent"], GRAN_ASKED_BY[asked_by]), checked=False)
         assert [c.pick for c in pinned_run.log if isinstance(c, Choose)] == [asked_by]
         assert [c for c in own.log if not isinstance(c, Choose)] == [c for c in pinned_run.log if not isinstance(c, Choose)]
 

@@ -25,7 +25,7 @@ def _wilf_passed(w: World) -> State:
 
 def _abner_passed(w: World) -> State:
     """Abner's next visit, his trust wary, with his first visit (making Maud sleep) passed before it reached the counter."""
-    return replace(new_game(1, w), day=125, slot=Slot.MORNING, hours_left=4, results=(("abner_maud_sleep", "none"),),
+    return replace(new_game(1, w), day=124, slot=Slot.MORNING, hours_left=4, results=(("abner_maud_sleep", "none"),),
                    passed=("abner_maud_sleep",), trust=(("abner", -1),))
 
 

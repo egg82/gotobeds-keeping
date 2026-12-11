@@ -22,7 +22,7 @@ whose heading is not in that file.
 - [Time is spent, never raced](decisions/days.md): a day is a few slots, every commitment states its hours before the
   player commits, and nothing is timed.
 - [Every played day is worth playing](decisions/days.md): a day is played only when something important or fun fills it;
-  any other day passes as one line.
+  any other day passes as one line, except that every day the carter comes is played.
 - [A quiet day is one whose own scene wants the morning to itself](decisions/days.md): a played day marked `quiet` has no
   riding scene; the Assessor's stages are told on their own Thursday, so none rides onto it.
 - [The game is deterministic; chance decides flavour only](decisions/days.md): a save is its seed plus its commands, and
@@ -163,6 +163,8 @@ whose heading is not in that file.
 
 - [Sourcing is an afternoon's commitment, paid in hours and in kind](decisions/trade.md): the afternoon brings stock in
   from the herb bed or the carter, each stating its hours and price.
+- [The cart holds its afternoon](decisions/trade.md): every carter day is played, and while the cart's order can be
+  accepted its afternoon waits for the player, with the ledger empty too; day 2 is exempt.
 - [Trade is in kind; there is no coin](decisions/trade.md): nothing counts money; regulars trade goods and patrons pay
   in rarities or secrets.
 - [A standing arrangement settles on Go on](decisions/trade.md): a trade that offers no real choice, such as Josiah's

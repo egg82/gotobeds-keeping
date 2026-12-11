@@ -126,6 +126,6 @@ def test_the_shipped_smokes_are_solved_on_the_real_content() -> None:
 
 def test_each_smoke_is_the_first_beat_of_an_afternoon_that_writes_no_customers() -> None:
     played = library().content.played_by_day
-    for day, visit in ((54, "wilf_smoke"), (246, "lettice_smoke")):
+    for day, visit in ((54, "wilf_smoke"), (247, "lettice_smoke")):
         assert played[day].beats[Slot.AFTERNOON][0] == visit
         assert played[day].customers.get(Slot.AFTERNOON, 0) == 0

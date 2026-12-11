@@ -22,8 +22,8 @@ def main(out: Path) -> None:
     states = {
         # Friday after the seal: sealed till Tuesday, the book away, next Thursday hanging on Saturday's chalk.
         "sealed": replace(three, day=33),
-        # The Wednesday before: Wat trusts you, and tomorrow's visit is known.
-        "warned": replace(three, day=31, trust=(("wat", engine.BOND),)),
+        # The Tuesday before, the last played day before the visit: Wat trusts you, and Thursday's visit is known.
+        "warned": replace(three, day=30, trust=(("wat", engine.BOND),)),
         # A week worked, before its Saturday: nothing yet, and what a stuck mark would bring.
         "climbing": replace(start, day=12, workings=((8, "keeping"),)),
         # Cobb's April count day, which Wat's third visit makes a played day, with Gran not kept: the count on the plaque.
