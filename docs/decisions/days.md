@@ -53,7 +53,7 @@ cheated of time:
   days later only the feasts are said, and the chalk if it stood still at least once; over 30 days later the count is in months
   (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
   more past it). Days none of which carried a calendar event are called quiet, except the one next day, and the quiet opener counts the days that went unplayed, not the date difference (#864): one reads "After a quiet Wednesday." (its weekday), two or more "After two quiet days." (the number in words); the plain form counts the date difference ("Two days later."). Each fact is an authored fragment picked by event id and count
-  (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them.
+  (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them. Cobb's and the chalk's facts are each a bag of three or four wordings, picked by the week the fact fell in (a seeded shuffle bag, so a save hears each before any repeats, and the same pass always says the same one); the wording is flavour, never a different fact.
   Once an ending is fixed the wall holds (`docs/decisions/endings.md, "Once an ending is fixed, play is its own
   scenes"`), so a ring
   whose due day falls among the days passed is said to hold, in place of the chalk, which bears on nothing then: "Four
