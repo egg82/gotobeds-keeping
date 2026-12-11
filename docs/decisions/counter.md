@@ -413,6 +413,11 @@ twice in one day unless its scene carries `repeatable`, a field in the content. 
 that does, checking the lines each beat brings as it comes to the counter. Lines that ride in on later days are across
 days, and unaffected.
 
+An opening line of a visit may carry a `when` (`{"line": <id>, "when": <as a scene's>}` in place of the bare id): it is said
+only while that holds, each entry decided on its own, in data order (#797), as a scene's `when` decides the scene. The same
+parser, evaluator and content checks read it (`engine/counter/news.py`, `content/openings/checks.py`). The `when` is read each
+time the counter is drawn, so it should key on state the visit does not itself change.
+
 ## A beat at the counter stays until it goes
 
 A beat whose `when` does not hold is passed over and can still come later in the slot, until a beat after it goes. So

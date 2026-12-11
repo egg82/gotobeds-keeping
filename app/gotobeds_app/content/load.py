@@ -37,6 +37,7 @@ from .news.order import check_news_order
 from .news.first_case import check_first_cases
 from .news.calendar_when import check_calendar_whens
 from .dressing.checks import check_dressing
+from .openings.checks import check_openings
 
 DATA = Path(__file__).with_name("data")
 IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelves.json"), "endings": Path("story", "endings.json"),
@@ -144,7 +145,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
                 + check_term_readers(content) + check_second_chances(content)
-                + check_endings(content, cal) + check_achievements(content) + tuple(check_dressing(content))
+                + check_endings(content, cal) + check_achievements(content) + tuple(check_dressing(content)) + tuple(check_openings(content))
                 + _sizes(data_dir, content, cases, callings, threadings, unthreadings, forgettings))
     if problems:
         raise ContentCheckError(problems)

@@ -612,6 +612,7 @@
   {"id": "lettice_brings_cups", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Lettice comes in at closing time and sets two cups on your counter, side by side."},
   {"id": "lettice_two_cups", "speaker": "lettice", "mood": "neutral", "source": "bible", "text": "You've waited for Ebba every day since she went, and that's what keeps her out there. Drink to her from the second cup, and you'll forget her, and then you'll stop waiting."},
   {"id": "lettice_cups_price", "speaker": "lettice", "mood": "worried", "source": "bible", "text": "You'd forget her. That's the price, and this time you'd be the one paying it, not me."},
+  {"id": "lettice_cups_price_yours", "speaker": "lettice", "mood": "worried", "source": "design", "text": "You'd forget her. That's the price, and you'd be the one paying it."},
   {"id": "lettice_cups_choose", "speaker": "lettice", "mood": "neutral", "source": "design", "text": "Keep them on your shelf, and I'll come back with the jug. Or give them here, and I'll carry them home now."},
   {"id": "lettice_cups_kept", "speaker": "shop", "mood": "neutral", "source": "design", "spans": [{"text": "You set the two cups on the shelf behind the counter, side by side. Lettice watches you do it, nods once, and "}, {"text": "goes back down to the Bells", "cue": "door"}, {"text": "."}]},
   {"id": "lettice_cups_returned", "speaker": "lettice", "mood": "neutral", "source": "design", "text": "Suit yourself. Somebody has to go on waiting for her."},
