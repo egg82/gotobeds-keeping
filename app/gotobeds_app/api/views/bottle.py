@@ -7,6 +7,7 @@ from ... import engine
 from ...services import BottleTable
 from ..day_views import DayView, day_at, mark_day
 from .items import PersonView, person
+from .wall.let_go import LetGoView, let_go_view
 
 
 class BottleItemView(BaseModel):
@@ -97,6 +98,8 @@ class CallWorkView(BaseModel):
     """The last day it may be done; None when the commission lapsed and the working stays on the listing."""
     stays_until: DayView | None
     """Set with a null `due`: the last day, with its date fields, whose night the lapsed working can still be called."""
+    let_go: LetGoView | None
+    """For a lapsed working that stays (`stays_until` set), what a `let_it_go` naming `visit` would do; None otherwise."""
     hours: int
     """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
     years: int
@@ -119,7 +122,8 @@ def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkVie
     def day(n: int | None) -> DayView | None:
         return None if n is None else day_at(state, world, n)
     return [CallWorkView(visit=w.visit, calling=w.calling, villager=person(world.content, patrons[w.visit]), ring=w.ring,
-                         name=names[w.ring], due=day(w.due), stays_until=day(w.stays_until), hours=w.hours, years=w.years,
+                         name=names[w.ring], due=day(w.due), stays_until=day(w.stays_until),
+                         let_go=None if w.stays_until is None else let_go_view(state, world, w.visit, promised_only=False), hours=w.hours, years=w.years,
                          workable=w.refused is None,
                          sticks_mark=engine.sticks_next(state, world, 1), mark_on=mark_day(state, world),
                          first=engine.first_working(state, "calling_back"))

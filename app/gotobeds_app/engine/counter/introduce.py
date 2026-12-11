@@ -31,7 +31,7 @@ from ..back_room.night import night_work
 from ..back_room.release import release_work
 from ..back_room.renewal import renewals
 from ..back_room.stay_up import stay_up_offer
-from ..commands import (Burn, CallBack, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Renew,
+from ..commands import (Burn, CallBack, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Renew,
                         SetAside, StayUp, Thread, Unthread, WaitFor)
 from ..content import AT_NEED, Introduction
 from ..day import Slot
@@ -161,6 +161,8 @@ def _uses(before: State, world: World, command: Command) -> set[str]:
             return {"wall"}
         case Decline():
             return {"wall"} if _on_wall(before, world, command) else set()
+        case LetItGo():
+            return {"wall"} if any(o.visit == command.visit for o in before.ledger) else {"to_back_room"}
         case FindClue():
             return {"open_shelves"}
         case _:

@@ -18,7 +18,7 @@ function room(view: StateView, sel: string): { opened: string[]; now: ReleaseFac
   const now: ReleaseFacts[] = [];
   const noop = (): void => {};
   const actions: RoomActions = {
-    openWork: (w) => opened.push(w.visit), unthreadNow: (w) => now.push(w), renew: noop, stayUp: noop, openCalendar: noop,
+    openWork: (w) => opened.push(w.visit), unthreadNow: (w) => now.push(w), renew: noop, letItGo: noop, stayUp: noop, openCalendar: noop,
     openWindow: noop, openGrimoire: noop, openJars: noop, endSlot: noop, toCounter: noop, introduce: (_i, _l, then) => then(),
   };
   const drawn = asFake(drawBackRoom(asDoc(new FakeDocument()), counterFrom(view), backRoomFrom(view), [], actions));

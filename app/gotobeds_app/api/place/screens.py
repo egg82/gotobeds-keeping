@@ -101,6 +101,13 @@ class ForgettingScreen(Worked):
     cut: Id | None = None
 
 
+class LetItGoScreen(BaseModel):
+    """The confirm before a commission is let go: whose it is, by its visit."""
+
+    screen: Literal["let_it_go"]
+    visit: Id
+
+
 class OpeningScreen(BaseModel):
     screen: Literal["opening"]
     index: int = Field(default=0, ge=0, le=FAR)
@@ -108,12 +115,12 @@ class OpeningScreen(BaseModel):
 
 
 Screen = Annotated[PlainScreen | CalendarScreen | ShelvesScreen | GrimoireScreen | MakeScreen | BackRoomScreen
-                   | DiagnosisScreen | ThreadingScreen | PlanScreen | ForgettingScreen | OpeningScreen,
+                   | DiagnosisScreen | ThreadingScreen | PlanScreen | ForgettingScreen | OpeningScreen | LetItGoScreen,
                    Field(discriminator="screen")]
 
 OVER_COUNTER = {"calendar", "window", "shelves", "grimoire", "make", "source", "wait", "end_slot", "diagnosis", "opening",
-                "back_room", "bottle", "threading", "forgetting"}
-OVER_BACK_ROOM = {"calendar", "window", "grimoire", "jars", "end_slot", "threading", "unthreading", "bottle", "forgetting"}
+                "back_room", "bottle", "threading", "forgetting", "let_it_go"}
+OVER_BACK_ROOM = {"calendar", "window", "grimoire", "jars", "end_slot", "threading", "unthreading", "bottle", "forgetting", "let_it_go"}
 
 
 class Screens(BaseModel):
