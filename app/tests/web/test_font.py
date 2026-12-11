@@ -1,7 +1,7 @@
 """The page's pixel face draws B as B: rendered from the label floor (11px) to speaker-name size (40px), "Bryony BG"
 shows each B with two closed counters, which G never has, so "Bryony" cannot read "Gryony" (#220). It draws 5 as 5: "5S" shows a 5 whose top bar runs the glyph's
-full width with square corners, and a 5 that never draws like S, so "Thu 5 Mar" cannot read "Thu S Mar" (#897). The
-face is found the way the page finds it: the first family of --pixel in style.css, and that family's @font-face file."""
+full width with square corners, and a 5 that never draws like S, so "Thu 5 Mar" cannot read "Thu S Mar" (#897). It draws C as C: "CO" shows a C whose right side is open for at least two
+rows, so "Carter" cannot read "Oarter" (#903). The face is found the way the page finds it: the first family of --pixel in style.css, and that family's @font-face file."""
 import re
 from pathlib import Path
 
@@ -11,6 +11,7 @@ CLIENT = Path(__file__).resolve().parents[2] / "client" / "src"
 TEXT = "Bryony BG"
 SIZES = range(11, 41)
 FIVES = "5S"
+CO = "CO"
 Bitmap = list[list[bool]]
 
 
@@ -94,3 +95,19 @@ def test_the_five_has_a_square_topped_bar_and_s_does_not_from_the_label_floor_up
         assert sum(map(sum, five)) and sum(map(sum, s)), f"{size}px: nothing drawn"
         assert top_bar_is_square(five), f"{size}px: the 5 has a rounded top, so it reads as S"
         assert five != s, f"{size}px: 5 draws like S"
+
+
+def open_right_rows(ink: Bitmap) -> int:
+    """Rows between the glyph's top and bottom inked rows with no ink in the two rightmost inked columns."""
+    cols = [x for x in range(len(ink[0])) if any(row[x] for row in ink)]
+    rows = [y for y, row in enumerate(ink) if any(row)]
+    return sum(not any(ink[y][x] for x in cols[-2:]) for y in range(rows[0], rows[-1] + 1))
+
+
+def test_the_c_is_open_on_the_right_and_o_is_not_from_the_label_floor_up() -> None:
+    face = bundled_face()
+    for size in SIZES:
+        c, o = glyphs(face, size, CO)
+        assert sum(map(sum, c)) and sum(map(sum, o)), f"{size}px: nothing drawn"
+        assert open_right_rows(c) >= 2, f"{size}px: the C is open on the right for {open_right_rows(c)} rows, so it reads as O"
+        assert open_right_rows(o) == 0 and c != o, f"{size}px: O is open on the right"
