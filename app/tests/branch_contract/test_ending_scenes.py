@@ -73,7 +73,6 @@ def test_every_scene_waiting_on_an_ending_is_searched():
     assert {h["beat"] for h in held} <= beats
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#795: a beat aimed unmet is steered up its own chain")
 def test_a_beat_aimed_unmet_is_not_steered_to_come():
     world = library().world()
     when = when_of(world, "lettice_cups_again")
@@ -82,7 +81,6 @@ def test_a_beat_aimed_unmet_is_not_steered_to_come():
     assert waits and not [a for a in aims(world, "lettice_cups_again", "unmet") if a[0] in waits]
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#795: no shop candidate stops taking work at its band")
 def test_some_customers_has_a_candidate_that_declines_work_once_its_band_is_kept():
     lib = library()
     world = lib.world()
