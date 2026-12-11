@@ -15,7 +15,7 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "amos_ache_rheumatism",
+   "beat": "amos_cough_feverish",
    "kind": "diagnosis",
    "who": [
     {
@@ -76,7 +76,7 @@
      "hand": null
     },
     {
-     "id": "amos_ache_rheumatism_ask",
+     "id": "amos_cough_feverish_ask",
      "speaker": {
       "kind": "villager",
       "id": "amos",
@@ -90,17 +90,17 @@
        "cue": null
       },
       {
-       "text": "sprained my knee",
+       "text": "a cold gone to my chest",
        "points_at": [
         {
          "kind": "condition",
-         "id": "sprain"
+         "id": "chest_fever"
         }
        ],
        "cue": null
       },
       {
-       "text": " on the tower stair. A cold compress would set it right, if you'd make one up.",
+       "text": ". I'd like some elderberry syrup, if you'd be so good.",
        "points_at": [],
        "cue": null
       }
@@ -111,7 +111,7 @@
      "hand": null
     },
     {
-     "id": "amos_ache_rheumatism_signs",
+     "id": "amos_cough_feverish_signs",
      "speaker": {
       "kind": "villager",
       "id": "amos",
@@ -120,26 +120,26 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "It has swollen round the joint",
+       "text": "It rattles in my chest",
        "points_at": [
         {
          "kind": "feature",
-         "id": "swollen"
+         "id": "rattles"
         }
        ],
        "cue": null
       },
       {
-       "text": ". ",
+       "text": " like a loose slate, and ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "Through a dry week I hardly know it's there, but when the rain sets in I limp the length of the churchyard",
+       "text": "these last two days I've sweated through my shirt in a cold church",
        "points_at": [
         {
          "kind": "feature",
-         "id": "damp"
+         "id": "feverish"
         }
        ],
        "cue": null
@@ -176,7 +176,7 @@
      "hand": null
     }
    ],
-   "case": "ache_rheumatism",
+   "case": "cough_feverish",
    "guided": false,
    "trade": null,
    "picks": null,
@@ -193,17 +193,17 @@
    "give_way": null,
    "remedy_from": [
     {
-     "remedy": "willow",
+     "remedy": "elder_rob",
      "kind": "shelf",
      "needs": []
     },
     {
-     "remedy": "mustard",
+     "remedy": "coltsfoot",
      "kind": "shelf",
      "needs": []
     },
     {
-     "remedy": "witch_hazel",
+     "remedy": "horehound",
      "kind": "shelf",
      "needs": []
     }
