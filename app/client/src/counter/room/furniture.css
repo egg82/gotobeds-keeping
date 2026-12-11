@@ -1,10 +1,11 @@
 /* The front room's art (room/furniture.ts): every piece at the room's one scale, --ru CSS pixels per art pixel, graded
    by what it is made of. It lies over the wall's tiles and under the window, and takes no taps. */
 .counter:not(.back) > .band-top::before { background: var(--art-room-wall) 0 100% / calc(42px * var(--ru)) calc(44px * var(--ru));
-  filter: saturate(.4) brightness(.42); }
-.counter:not(.back) > .surface::before { background: var(--art-room-top) 0 0 / calc(40px * var(--ru)) calc(40px * var(--ru));
-  filter: saturate(.5) brightness(.5); }
-.counter:not(.back) > .shelf::before { filter: saturate(.6) brightness(.62); }
+  filter: var(--grade-wall); }
+.counter:not(.back) > .surface::before { filter: var(--grade-top); }
+[data-layout="tall"] .counter:not(.back) > .ledger-col::before { background: var(--art-room-wall) 0 0 / calc(42px * var(--ru)) calc(44px * var(--ru));
+  filter: var(--grade-wall); }
+.counter:not(.back) > .shelf::before { filter: var(--grade-bar); }
 
 .room-art { position: absolute; inset: 0; z-index: 0; pointer-events: none; isolation: isolate; }
 .region > .room-art { position: absolute; z-index: 0; }
@@ -32,16 +33,17 @@
 .counter[data-slot="night"] :is(.room-art, .rm-things) .sprite, .counter[data-slot="night"] .rm-beam { filter: brightness(.55) saturate(.85); }
 .counter[data-slot="night"] .rm-beam { filter: saturate(.6) brightness(.34); }
 .counter[data-slot="night"] .room-art .stove { filter: saturate(.7) brightness(.7); }
-.counter:not(.back)[data-slot="night"] > .band-top::before { filter: saturate(.4) brightness(.42) brightness(.55); }
-.counter:not(.back)[data-slot="night"] > .shelf::before { filter: saturate(.6) brightness(.62) brightness(.55); }
+.counter:not(.back)[data-slot="night"] > .band-top::before, [data-layout="tall"] .counter:not(.back)[data-slot="night"] > .ledger-col::before {
+  filter: var(--grade-wall) var(--step-wall); }
+.counter:not(.back)[data-slot="night"] > .shelf::before { filter: var(--grade-bar) var(--step-bar); }
 [data-layout="wide"] .counter:not(.back)[data-slot="night"] { --lamp: 94% 78%; }
 .counter:not(.back)[data-slot="night"] > .surface::before {
   background: radial-gradient(ellipse 46% 110% at var(--lamp), var(--amb-glow), transparent 70%),
     var(--art-room-top) 0 0 / calc(40px * var(--ru)) calc(40px * var(--ru));
-  filter: saturate(.5) brightness(.5) brightness(.6); }
+  filter: var(--grade-top) var(--step-top); }
 
 /* What each piece is made of. */
-.room-art .wood img, .rm-things .wood img { filter: saturate(.6) brightness(.8) sepia(.12); }
+.room-art .wood img, .rm-things .wood img { filter: var(--grade-wood); }
 .room-art .door-wood img { filter: saturate(.58) brightness(.95) sepia(.14); }
 .room-art .chair img { filter: saturate(.45) brightness(.5) sepia(.2); }
 .room-art .jars img, .rm-things .jars img { filter: saturate(.7) brightness(.85); }

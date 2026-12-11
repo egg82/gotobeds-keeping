@@ -7,7 +7,6 @@
   --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
   --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
   --amb: #e8a84e; --amb-glow: rgba(232, 168, 78, .42);
-  --grade: grayscale(.62) sepia(.28) hue-rotate(52deg) saturate(.8) brightness(.78);
   font-size: calc(max(13px, calc(var(--u) * 2.2px)) * var(--ts, 1));
   line-height: 1.25;
   text-align: left;
@@ -27,8 +26,11 @@
 [data-layout="wide"] .dx-foot { grid-area: foot; align-self: end; }
 .diagnosis-layer[data-layout="tall"] { grid-template-columns: minmax(0, 1fr); }
 
-.dx { display: grid; gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); min-height: 100%; align-content: start; }
+.dx { position: relative; display: grid; gap: calc(var(--u) * 3px); padding: calc(var(--u) * 3px); min-height: 100%; align-content: start; }
 .dx > * { min-width: 0; }
+/* The surface is the counter top alone, so the ground is its art (room/grades.css), at the counter's grade and night step. */
+.diagnosis-layer::before { filter: var(--grade-top); }
+:root:has(.counter[data-slot="night"]) .diagnosis-layer::before { filter: var(--grade-top) var(--step-top); }
 
 .dx-request { display: flex; gap: calc(var(--u) * 3px); align-items: flex-start; }
 .dx-request .portrait { flex: none; align-self: flex-start; }

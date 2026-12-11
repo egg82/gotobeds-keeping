@@ -1,13 +1,11 @@
 /* The front page (the lane: the shop seen from the causeway) and the sheets laid over it, after the screen mock-up's
-   sections 8 and 9. The tokens are the counter's (counter.css, "--g0" to "--grade"), copied exactly; the 9-slice frames
+   sections 8 and 9. The tokens are the counter's (counter.css, "--g0" to "--amb-glow"), copied exactly; the 9-slice frames
    are the cut set's (room/frames.css). Type is --fs, set from the lane's art scale, times the player's --ts. */
 
 .lane-layer, .lane-sheet-layer {
   --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
   --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
   --amb: #e8a84e; --amb-glow: rgba(232, 168, 78, .42);
-  --grade: grayscale(.62) sepia(.28) hue-rotate(52deg) saturate(.8) brightness(.78);
-  --grade-back: grayscale(.66) sepia(.28) hue-rotate(52deg) saturate(.75) brightness(.46);
   font-size: calc(var(--fs, 14px) * var(--ts, 1));
   line-height: 1.25;
   text-align: left;
@@ -20,10 +18,11 @@
 .lane-backdrop { position: absolute; inset: 0; image-rendering: pixelated; pointer-events: none; }
 .lane-causeway { position: absolute; pointer-events: none; }
 .lane-art, .lane-strip { position: absolute; pointer-events: none; }
-.lane-art.far img { filter: var(--grade) brightness(.82) contrast(.8); }
+.fogged img { filter: var(--fog-grade); }
+.lane-art.far img { filter: var(--fog-grade) brightness(.82) contrast(.8); }
 .lane-art.warm img { filter: none; }
 .lane-strip { background-repeat: no-repeat; image-rendering: pixelated; }
-.lane-strip.grade { filter: var(--grade); }
+.lane-strip.fogged { filter: var(--fog-grade); }
 .lane-strip.smoke { filter: grayscale(1) brightness(.75); opacity: .7; animation: lane-frames 1.4s steps(4) var(--since, 0s) 9; }
 @keyframes lane-frames { to { background-position: var(--strip) 0; } }
 .lane-glow {
@@ -65,7 +64,7 @@
 .lane .plate .sub { color: var(--g7); font-size: .78em; }
 .lane .plate .count { color: var(--amb); margin-left: .2em; }
 .lane .plate.corner { top: 12px; right: 12px; font-size: .9em; min-height: 44px; }
-.plate-icon { display: block; flex: none; image-rendering: pixelated; filter: var(--grade); }
+.plate-icon { display: block; flex: none; image-rendering: pixelated; filter: var(--fog-grade); }
 .plates.stack { position: absolute; left: 12px; right: 12px; display: grid; gap: 8px; }
 .plates.stack .plate { position: static; width: 100%; white-space: normal; min-width: 0; overflow-wrap: break-word; }
 .plates.stack .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(9em, 1fr)); gap: 8px; }
@@ -94,7 +93,7 @@
 @keyframes lane-sheet-in { from { opacity: 0; transform: translateY(4%); } }
 .lane-sheet.wood { color: var(--g8); background: var(--g2); border-image-source: var(--f-sheet_wood); }
 .lane-sheet.wood::before {
-  content: ""; position: absolute; inset: 0; background: var(--art-planks) 0 0 / 96px 48px; image-rendering: pixelated; filter: var(--grade-back);
+  content: ""; position: absolute; inset: 0; background: var(--art-planks) 0 0 / 96px 48px; image-rendering: pixelated; filter: var(--fog-grade-back);
 }
 .lane-sheet > * { position: relative; }
 .lane-sheet-head { display: flex; align-items: center; gap: 10px; padding: 4px 4px 4px 14px; border-bottom: 2px solid var(--g7); }
