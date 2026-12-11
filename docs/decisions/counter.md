@@ -147,7 +147,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   ruling on #806). Hob's sleep has a winter visit of its own on the thaw table, the nap on the settle after his dinner, since
   the thaw one is calving nights. Josiah's tooth has neither a winter nor a harvest copy: his only winter carter day with
   customers is day 2, which his own beat takes, and harvest is the ruling above. Hob's sleep has no harvest copy: after Moss,
-  "lost someone lately" reads as yes, and his harvest bad nights are grief, a family of their own.
+  "lost someone lately" reads as yes, and his harvest bad nights are grief, a family of their own (#807): `hob_sleep_grief_harvest`
+  shares Ivy's `sleep_grief_harvest` case, and is drawn only where Moss is not on his step, `hob_moss` declined, left, none or
+  unmet (the states his bowl news line uses; the drove-gate line stays off unmet; in an unmet run its `grown` line is the first the player
+  hears she is gone). It has its own missed exit, since the shared one has Hob wince.
   The sleep copies add whether they have lost someone lately, the tooth copies whether the mouth tastes foul. Where one mark would
   single out a condition, a green table lets the other condition take that cell either way: wind takes a swollen cheek in the
   tooth tables, and grief takes dozing by day in the three sleep tables. The ague harvest case adds whether they have been sick
@@ -236,7 +239,9 @@ played morning brings ordinary customers after its story beats, each with a smal
 - **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
   every played day from day 10 to Martinmas has a rumour in that window (`app/tests/supply_contract/test_rumour_spread.py`
   walks them). Each is about a day the calendar holds (a feast, a church day, a market, the chalk or a carter's run),
-  placed on that day and said by whoever would carry it (`rumours.json`).
+  placed on that day and said by whoever would carry it (`rumours.json`). A rumour stays on its day once the day turns
+  certain, in its italic line under the certain facts, until that day is today (`rumours` on a certain day of the
+  schedule, #864): withdrawing it would read as information taken back. "Nothing heard" still shows only in the rumoured range.
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as

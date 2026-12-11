@@ -23,7 +23,7 @@ export interface Goods {
   wantedBy: string[];
 }
 
-/** A rumour as told, never a promise. */
+/** A rumour as told, never a promise; it stays on its day once the day turns certain, under the certain facts. */
 export interface Said {
   text: string;
   icon: string | null;
@@ -68,6 +68,10 @@ function whoOf(people: PersonView[], arrivals: ArrivalView[]): Who[] {
   }));
 }
 
+function saidOf(rumours: RumourDayView['rumours']): Said[] {
+  return rumours.map((r) => ({ text: r.line.spans.map((s) => s.text).join(''), icon: r.icon }));
+}
+
 function certainSquare(d: SupplyDayView, today: number): Square {
   const square = blank(d.day, 'certain', d.day.day === today);
   const brought = d.arrivals.filter((a) => a.by !== 'visit');
@@ -76,13 +80,14 @@ function certainSquare(d: SupplyDayView, today: number): Square {
     text: `${a.by === 'forage' ? `${firstName(a.name)}'s basket` : a.name}: ${names(a.ingredients).join(', ')}`, icon: a.ingredients[0]?.icon ?? null, wantedBy: a.wanted_by.map((p) => p.name),
   }));
   square.who = whoOf(d.expected, d.arrivals);
+  square.said = saidOf(d.rumours);
   square.walk = d.walk;
   return square;
 }
 
 function rumourSquare(d: RumourDayView): Square {
   const square = blank(d.day, 'rumour', false);
-  square.said = d.rumours.map((r) => ({ text: r.line.spans.map((s) => s.text).join(''), icon: r.icon }));
+  square.said = saidOf(d.rumours);
   square.who = whoOf(d.expected, []);
   return square;
 }

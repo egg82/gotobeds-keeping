@@ -283,39 +283,7 @@
   "release_work": [],
   "call_work": [],
   "forget_work": [],
-  "stay_up": {
-   "hours": 6,
-   "sleeps": {
-    "day": 2,
-    "month": 2,
-    "day_of_month": 3,
-    "weekday": "tuesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
-   },
-   "later": [
-    {
-     "id": "josiah",
-     "name": "Josiah Thurlow",
-     "portrait": "josiah"
-    }
-   ],
-   "workable": true
-  },
+  "stay_up": null,
   "trust": [
    {
     "patron": {
@@ -404,6 +372,7 @@
     }
    ],
    "weeks_stuck": 0,
+   "seen": false,
    "crowd": [
     "waiting",
     "waiting",

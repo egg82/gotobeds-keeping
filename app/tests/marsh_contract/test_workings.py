@@ -4,7 +4,6 @@ from dataclasses import replace
 
 from gotobeds_app.engine import StayUp, Unthread, apply, forget, keepings_paid, new_game
 from tests.back_room_contract.test_release import WHOLE, owed, world
-from tests.visits_contract.build import to_slot
 
 
 def test_a_forgetting_is_recorded_as_a_working_on_its_night_and_costs_no_years() -> None:
@@ -24,6 +23,6 @@ def test_a_releasing_is_recorded_on_its_night() -> None:
 
 def test_staying_up_is_not_a_working() -> None:
     w = world()
-    night = to_slot(new_game(1, w), w, 1, "night")
+    night = owed(w)
     after = apply(night, StayUp(), w)
     assert after.workings == night.workings and after.slept == (2,)

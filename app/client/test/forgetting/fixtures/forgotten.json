@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 131,
+  "commands": 132,
   "day": 44,
   "month": 3,
   "day_of_month": 17,
@@ -334,31 +334,7 @@
   "release_work": [],
   "call_work": [],
   "forget_work": [],
-  "stay_up": {
-   "hours": 6,
-   "sleeps": {
-    "day": 45,
-    "month": 3,
-    "day_of_month": 18,
-    "weekday": "wednesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "nine_nights",
-      "name": "The nine nights",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "thaw",
-    "weather": "fog"
-   },
-   "later": [],
-   "workable": true
-  },
+  "stay_up": null,
   "trust": [
    {
     "patron": {
@@ -447,6 +423,7 @@
     }
    ],
    "weeks_stuck": 0,
+   "seen": true,
    "crowd": [
     "waiting",
     "waiting",
@@ -768,7 +745,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 131,
+  "after": 132,
   "said": [
    {
     "line": {

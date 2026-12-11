@@ -386,7 +386,7 @@ its conditions can be steered (each state they name, a kept result through each 
 each visit that offers it), any ring it waits on lapsed left unrenewed, and the leaning toward the one colouring it
 waits on (`app/gotobeds_app/sim/scenes/leanings.py`): for sleep, staying up on every night whose morning brings nobody,
 which is sleep paid and never a working; for memories, every forgetting worked, no years paid, and a night or two
-stayed up after the last visit so memories still lead; for light, no ring renewed; and for The shop's customers, every
+stayed up, on a night the rules offer it (work owed), so memories still lead; for light, no ring renewed; and for The shop's customers, every
 route on file with the back room never opened. A route may renew each ring only on the last night it holds and burn
 each forgetting only on its due night (`works_late`), a real way to play, since the screen offers both every night until
 then: Spread thin's late route with Lettice's forgetting renews Mother Sedge's rings on nights 42 and 46 and burns the
