@@ -28,10 +28,11 @@ class CaptureSet:
     seeded: bool  # whether any answer it captures reads the save's seed (the check holds this both ways)
     varies: tuple[str, ...] = ()  # "save_id", "stamps", "codes": what a recapture of unchanged code may change
     fixed_route: bool = False  # its recorded route is valid only for its SEED, so the control (another SEED) cannot play it
+    folder: str = ""  # where its capture.py lives under the test directory, when not <name>/fixtures
 
     @property
     def script(self) -> Path:
-        return TEST / self.name / "fixtures" / "capture.py"
+        return TEST / (self.folder or f"{self.name}/fixtures") / "capture.py"
 
 
 SETS = (
@@ -49,6 +50,8 @@ SETS = (
     CaptureSet("give_way", "edge", 1, False, ("save_id",), fixed_route=True),
     # The end card's state: a route on file played in process to Nine nights' end card, appended to one save.
     CaptureSet("endcard", "edge", 1, False, ("save_id",), fixed_route=True),
+    # The End sheet's preview while a lapsed commission's object stays: seed 8's obliging player to Wat's First, in process.
+    CaptureSet("stay", "process", 2, False, fixed_route=True, folder="counter/fixtures/stay"),
 )
 
 # Committed JSON that no set's capture writes, each with why it needs none.

@@ -14,6 +14,8 @@ import endAfternoon from './fixtures/end_slot_preview_afternoon.json';
 import endMorning from './fixtures/end_slot_preview_morning.json';
 import endNight from './fixtures/end_slot_preview_night_lapse.json';
 import endRing from '../backroom/fixtures/end_slot_preview_ring_gives_way.json';
+import endStay from './fixtures/stay/end_slot_preview_on.json';
+import endStayGone from './fixtures/stay/end_slot_preview_gone.json';
 import endWant from './fixtures/want/end_slot_preview.json';
 import endSlot from './fixtures/end_slot_result.json';
 import previewCarter from './fixtures/wait_preview_carter.json';
@@ -55,6 +57,12 @@ assert.equal(said(letGoLines(night)[1]!), '6 hours go unspent', 'and says it in 
 assert.deepEqual(lapseLines(night), ['Lettice Crane · due Sunday 8 March', 'Abner Thew · due Sunday 8 March']);
 // A slack ring's last night says it gives way as the day turns, named and dated as the wall shows it.
 assert.deepEqual(lapseLines(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
+// A lapsing commission whose object stays is not listed as lost: the sheet says the stay, and the night it ends lists it.
+const stays = endStay as EndSlotPreviewView;
+assert.deepEqual(lapseLines(stays), []);
+assert.deepEqual(letGoLines(stays).map(shown).slice(0, 2),
+  ['No one is at the counter.', "Wat Fenner's commission lapses. The mare's browband stays with you until Friday night."]);
+assert.deepEqual(lapseLines(endStayGone as EndSlotPreviewView), ["The mare's browband · can't be called back after Friday night"]);
 // A want holding the slot is let go for the rest of the day, in the shop's line from the preview.
 assert.deepEqual(letGoLines(endWant as EndSlotPreviewView).map(shown), ['No one is at the counter.', 'The eels go unsalted today.', '3 h unspent']);
 assert.equal((endWant as EndSlotPreviewView).lets_go, true, 'so the sheet asks first');

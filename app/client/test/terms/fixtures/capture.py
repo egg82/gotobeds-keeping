@@ -30,13 +30,13 @@ def call(method, path, body=None):
 
 ROUTE = [
     ('serve', {'visit': 'bryony_gran_tired', 'condition': 'bryony_sleepless', 'remedy': 'sleep_tea'}), ('next', {}), ('wait', {'hours': 1}),
-    ('serve', {'visit': 'ivy_hands_chilblains', 'condition': 'chilblains', 'remedy': 'comfrey'}), ('wait', {'hours': 2}), ('end_slot', {}),
+    ('serve', {'visit': 'ivy_sleep_grief', 'condition': 'grief', 'remedy': 'heartsease'}), ('wait', {'hours': 2}), ('end_slot', {}),
     ('make', {'recipe': 'sleep_tea'}), ('source', {'sourcing': 'herb_bed'}), ('end_slot', {}), ('next', {}),
     ('set_aside', {'visit': 'bryony_gran_tired'}), ('end_slot', {}), ('next', {}), ('trade', {'visit': 'josiah_cart'}),
     ('end_slot', {}), ('end_slot', {}), ('end_slot', {}), ('wait_for', {'target': 'chalk'}), ('end_slot', {}),
     ('source', {'sourcing': 'herb_bed'}), ('end_slot', {}), ('end_slot', {}), ('next', {}), ('next', {}), ('end_slot', {}),
     ('end_slot', {}), ('end_slot', {}), ('next', {}), ('wait', {'hours': 2}),
-    ('serve', {'visit': 'ivy_stomach_bad', 'condition': 'indigestion', 'remedy': 'peppermint'}), ('end_slot', {}), ('next', {}),
+    ('serve', {'visit': 'ivy_ache_sprain', 'condition': 'stiffness', 'remedy': 'mustard'}), ('end_slot', {}), ('next', {}),
     ('wait_for', {'target': 'chalk'}), ('end_slot', {}), ('end_slot', {}), ('wait', {'hours': 5}),
     ('serve', {'visit': 'wat_kit_renewal', 'condition': 'keeping_slack', 'remedy': 'renew'}),
 ]

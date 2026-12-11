@@ -198,7 +198,12 @@ blend the invariant runs. It plays named policies, each with seeded noise
 
 - **aims for one patron** and **aims for two**: one variant per patron ending and per mix. The aimed patrons' visits are
   served for the most trust, a visit that is not aimed at is let go most of the time, and an aimed visit slips now and
-  then. The aimed ending is the row its target sits on.
+  then. The aimed ending is the row its target sits on. What the row needs beyond trust is read from it and laid over
+  those aims (`app/gotobeds_app/sim/policies/rows.py`): a way it needs finished has the visit that writes the finishing
+  piece served so, where trust would let that visit go (Lettice's cups kept); a beat its `when` names, and that beat's
+  second chance, are held in the states it allows (Kit still kept for Boots that fit); and a way it needs left
+  unfinished is closed by its patron asking for a keeping, when the finishing piece waits on their never having asked
+  (Bryony asks for Gran's keeping). A row that needs something none of these can bring fails loudly.
 - **the careful counter player**: meets each patron's real problem with a remedy or a releasing, never a keeping, a
   calling back or a forgetting. Its target is Everyone else is all right, and the light version's. It diagnoses as a
   person does, not perfectly: with the policy's `diagnosis_error` chance (0.2, a placeholder like the let-go rate

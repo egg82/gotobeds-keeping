@@ -57,6 +57,32 @@ not a name is written, since the hint matters most to a player who hasn't writte
 - **Rejected:** a stored list. Every name is already a written-once grimoire entry, as a way's pieces are.
 - **Rejected:** Bryony's gauge line added to every report. Said at each of six posts, a clue turns into a refrain.
 
+## The keeper is shown writing the name
+
+A name written on Ebba's list is shown when it happens (playtest 5: "the new name on Ebba's list" pointed at something no
+screen had shown, and a forecast of a still mark went untrue with nothing on screen saying so). One shop line, "You take
+out Ebba's sheet, the one headed "If nobody minded", and write «name» on the «first» line", comes with each name:
+
+- **In the front room** it is the slot's closing (`app/gotobeds_app/content/data/front/idle.json`, a closing with `names` k and a `when` on `hold`
+  `names`), said once, in the order the names were written, at the first done slot after the beat. A beat's own
+  `aftermath` or a warm line outranks it, so it comes at the next closing. The name is the k-th entry of `list_names`
+  (the `name` fill, the villager's full name), the ordinal is k, authored in line k: both come from fields.
+- **At night** the three names a releasing writes (Gran freed, Maud whole, Kit's keeping) are said by the working: its reply
+  carries the line (`app/gotobeds_app/api/views/said.py`), and no closing says them, since the next front-room closing can be days away. The
+  name is such a one when its entry is learned on an unthreading case's outcome (`releasing_wrote`).
+- **The forecast.** A closing's second sentence, "The church door's water mark will move on Saturday after all.", is read on
+  while `hold` `forecast` is `ahead`: the coming Saturday's reading moves because a name was written this week, where a
+  keeping's preview (one more working tonight) would have said it stays still (`app/gotobeds_app/engine/marsh/hold.py`, `forecast_moved`). It never
+  prints once that Saturday has been read, and never at a releasing, whose preview already said the mark moves.
+  Measured over the policies and players, seeds 1 to 12: of 359 names written, the keeping preview had said "still" for
+  326 (nothing worked yet that week) and 20 more (one working), never in the 13 weeks that already held a releasing;
+  every front-room closing (216) fell before the Saturday the name moved.
+
+- **Rejected:** the forecast sentence at a releasing. Its preview says "will move" in all 359 names, so there is nothing to
+  correct, and the next closing comes after the Saturday in most of them.
+- **Rejected:** a riding scene: it comes on a later morning and has no name to fill.
+- **Rejected:** `aftermath`: one fixed line per beat, no fills, and the coat and the wedding already own theirs.
+
 ## Workings stick the water mark, week by week
 
 Every Saturday the sexton chalks the landing post's level on the church door across from the shop window, and the door
@@ -79,8 +105,8 @@ the move to the list and goes no further: the list rule's full statement still w
 **The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a chalk stroke
 drawn in code, long for a reading that moved and short for one that stuck, keyed on the reading's `stuck` field, so a run
 of still Saturdays is a column of stubs (no art, no words on the door), and the
-day strip and the door's label say the newest in words: "Water mark: moved", or "Water mark: still 2
-Saturdays" counting the run up (never "still 0"). A working's preview says what the door will read on Saturday in four
+day strip and the door's label say how the past weeks went, in the past tense and never as a forecast: "Water mark: moved
+last time", "Water mark: stuck last time", or "Water mark: stuck 2 Saturdays running" counting the run up (never "0 Saturdays"). A working's preview says what the door will read on Saturday in four
 strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door's water mark will
 stay still on Saturday 21 March", "... move on Saturday 21 March all the same", "... stay still on Saturday 21 March all the same",
 "... move on Saturday 21 March"). The date is the Saturday the engine reads next (`mark_on`, from `next_reading`), named
@@ -124,7 +150,7 @@ suspicion follows the chalk the village can see. They show beside the church doo
 and on a narrow screen with the reading in the day strip (design ruling on #92). What his next visit brings is never the line a crowded screen drops,
 since it is the one the player can act on; the seal and the book away also show in their own places (the counter's
 sealed line, the mortar sheet). Once a visit's stage is known it folds into the day strip's chalk line as the weekday
-and the stage's `label`, one or two plain words in `assessor.json` that every stage must carry ("Water mark: still 2 Saturdays ·
+and the stage's `label`, one or two plain words in `assessor.json` that every stage must carry ("Water mark: stuck 2 Saturdays running ·
 Thu: notice"), and the plaque's own line for it gives way on a narrow screen; while it hangs on Saturday's mark the
 plaque's line stays. A wide screen is unchanged. A visit that reaches no stage earns no played day and passes with the days around it
 ("Every played day is worth playing"); one that reaches a stage is played ("A stage's day is played").

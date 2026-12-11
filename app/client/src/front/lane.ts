@@ -22,13 +22,13 @@ const SIZE: Record<string, readonly [number, number]> = {
 };
 
 /** One scenery sprite, its top-left at (x, y), at scale `s`. */
-function art(doc: Document, id: string, x: number, y: number, s: number, cls = 'grade'): HTMLElement {
+function art(doc: Document, id: string, x: number, y: number, s: number, cls = 'fogged'): HTMLElement {
   const [w, h] = SIZE[id] ?? [16, 16];
   return place(sprite(doc, 'scenery', id, `lane-art ${cls}`), x, y, s, w, h);
 }
 
 /** One scenery sprite standing with its bottom centre at (x, y). */
-function stand(doc: Document, id: string, x: number, y: number, s: number, cls = 'grade'): HTMLElement {
+function stand(doc: Document, id: string, x: number, y: number, s: number, cls = 'fogged'): HTMLElement {
   const [w, h] = SIZE[id] ?? [16, 16];
   return art(doc, id, x - (w * s) / 2, y - h * s, s, cls);
 }
@@ -87,7 +87,7 @@ function shop(doc: Document, lane: Lane, look: Look): HTMLElement[] {
   parts.push(art(doc, 'roof', x(0), y(0), s), art(doc, 'chimney', x(77), y(16), s));
   parts.push(art(doc, look.lit ? 'wall_lit' : 'wall_shut', x(1), y(78), s));
   if (look.lit) parts.push(art(doc, 'window_panes', x(5), y(78), s, 'warm'), glow(doc, x(1), y(72), s, 40));
-  parts.push(place(strip(doc, 'anim', 'door_open', 'grade', 4, look.doorFrame, s), x(53), y(78), s, 16, 32));
+  parts.push(place(strip(doc, 'anim', 'door_open', 'fogged', 4, look.doorFrame, s), x(53), y(78), s, 16, 32));
   if (look.doorFrame > 0) parts.push(glow(doc, x(45), y(78), s, 32));
   parts.push(art(doc, 'sign_pouch', x(76), y(84), s));
   return parts;

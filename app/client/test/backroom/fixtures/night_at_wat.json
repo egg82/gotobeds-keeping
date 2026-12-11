@@ -55,7 +55,8 @@
    "calls_back": null,
    "terms": [],
    "taken": null,
-   "declinable": true
+   "declinable": true,
+   "no_counter_time": false
   },
   {
    "visit": "wat_kit_renewal",
@@ -119,7 +120,8 @@
     ],
     "page": null
    },
-   "declinable": false
+   "declinable": false,
+   "no_counter_time": false
   }
  ],
  "wants": [],

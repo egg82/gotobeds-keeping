@@ -1,14 +1,18 @@
 /* The back room's art (backroom/furniture.ts) at the room's scale, behind the rings: the log wall, the floor's things and
    the work table. Grades and the night step follow the front room's (counter/room/furniture.css). */
 .counter.back > .band-top::before { background: var(--art-room-log) 0 100% / calc(48px * var(--ru)) calc(32px * var(--ru));
-  filter: saturate(.4) brightness(.42); }
-.counter.back[data-slot="night"] > .band-top::before { filter: saturate(.4) brightness(.42) brightness(.66); }
-.counter.back > .surface::before { background: var(--art-room-top) 0 0 / calc(40px * var(--ru)) calc(40px * var(--ru));
-  filter: saturate(.45) brightness(.4); }
+  filter: var(--grade-wall); }
+.counter.back[data-slot="night"] > .band-top::before, [data-layout="tall"] .counter.back[data-slot="night"] > .ledger-col::before { filter: var(--grade-wall) var(--step-back); }
+.counter.back > .surface::before { filter: var(--grade-top-back); }
+[data-layout="tall"] .counter.back > .ledger-col::before { background: var(--art-room-log) 0 0 / calc(48px * var(--ru)) calc(32px * var(--ru));
+  filter: var(--grade-wall); }
 .counter.back[data-slot="night"] > .surface::before {
   background: radial-gradient(ellipse 46% 110% at var(--lamp), var(--amb-glow), transparent 70%),
     var(--art-room-top) 0 0 / calc(40px * var(--ru)) calc(40px * var(--ru));
-  filter: saturate(.45) brightness(.4) brightness(.66); }
+  filter: var(--grade-top-back) var(--step-back); }
+
+.counter.back > .shelf::before { filter: var(--grade-bar); }
+.counter.back[data-slot="night"] > .shelf::before { filter: var(--grade-bar) var(--step-back); }
 
 .back-art .rm-under-win { position: absolute; bottom: 0; left: calc(var(--u) * 4px + var(--wu) * 7px); translate: -50% 0; }
 .back-art .rm-floor { position: absolute; bottom: 0; left: calc(var(--u) * 4px + var(--wu) * 14px + var(--ru) * 6px);
