@@ -69,10 +69,23 @@ class HoldingView(BaseModel):
     and always empty for a counter remedy (no recipe takes one)."""
     label: str | None
     """Ebba's label for a counter remedy: what it treats and for whom; None for an ingredient or when she left none."""
+    no_more: bool
+    """A counter remedy nothing in the game makes or brings in again, so what the shop holds is all there will be; False
+    for an ingredient and for any remedy a recipe, trade, payment, rarity or sourcing can restock."""
     owed: list[OwedView]
     """For a counter remedy this trade takes: the owed commissions with none set aside, in ledger order, that the shop
     could no longer all set one aside for after it (one set aside is out of stock, spoken for); empty for an
     ingredient, a remedy the trade leaves alone, or when stock still covers them."""
+
+
+def unrestockable(content: engine.Content) -> frozenset[str]:
+    """The counter remedies nothing in the content brings into stock after day one: no recipe makes one, no trade
+    offers one, no reply pays one, no term's rarity brings one and no sourcing (a cart lot) brings one."""
+    arrives = {r.makes for r in content.recipes}
+    arrives |= {x for v in content.visits for x in v.offers}
+    arrives |= {x for v in content.visits for r in v.on_outcome.values() for x, _ in (*r.pays, *(b for t in r.terms for b in t.brings))}
+    arrives |= {x for s in content.sourcing for x, _ in s.brings}
+    return frozenset(r.id for r in content.remedies if r.id not in arrives)
 
 
 def person(content: engine.Content, villager_id: str) -> PersonView:
@@ -99,4 +112,5 @@ def holding_view(state: engine.State, after: engine.State, world: engine.World, 
     used = [CounterRemedyView(id=m, name=remedies[m].name) for m in makes]
     label = remedies[item].label if kind == "remedy" else None
     return HoldingView(id=item, name=name, kind=kind, held_now=state.held(item), held_after=after.held(item), used_in=used,
-                       label=label, owed=_owed_short(state, after, world, item) if kind == "remedy" else [])
+                       label=label,
+                       no_more=kind == "remedy" and item in unrestockable(world.content), owed=_owed_short(state, after, world, item) if kind == "remedy" else [])

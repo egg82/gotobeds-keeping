@@ -10,6 +10,7 @@
   color: var(--g8); text-align: center; }
 .held .name { overflow-wrap: anywhere; line-height: 1.15; }
 .held .count { font-size: .85em; line-height: 1; color: var(--amb); }
+.held .no-more { font-size: .85em; line-height: 1.2; color: var(--g7); }
 .held-none { color: var(--g6); font-size: .9em; }
 /* On a wide screen the stock lies along the wall's foot in rows of small tiles, each icon beside its name and count, every
    tray as wide as its share of the things (--n, stock.ts), so the fullest stock fits the counter top under the tall wall. */
@@ -19,6 +20,7 @@
 [data-layout="wide"] .held { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: 0 calc(var(--iu) * 2px);
   justify-items: start; min-width: 0; max-width: none; padding: calc(var(--iu) * 1px) calc(var(--iu) * 2px); text-align: left; }
 [data-layout="wide"] .held > .sprite { grid-row: span 2; align-self: center; }
+[data-layout="wide"] .held .no-more { grid-column: 1 / -1; }
 [data-layout="wide"] .held .name { overflow-wrap: break-word; }
 
 /* The mortar's sheet: one card per recipe, what it uses and its hours before its button. */

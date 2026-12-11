@@ -193,49 +193,56 @@
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "bog_myrtle",
     "kind": "ingredient",
     "name": "Bog myrtle",
     "icon": "myrtle",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "comfrey",
     "kind": "ingredient",
     "name": "Comfrey",
     "icon": "comfrey",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "reed_salve",
     "kind": "remedy",
     "name": "Salve for reed cuts",
     "icon": "honey",
-    "count": 1
+    "count": 1,
+    "no_more": true
    },
    {
     "id": "sage",
     "kind": "ingredient",
     "name": "Sage",
     "icon": "sage",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "salt",
     "kind": "ingredient",
     "name": "Salt",
     "icon": "salt",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "sundew",
     "kind": "ingredient",
     "name": "Sundew",
     "icon": "sundew",
-    "count": 1
+    "count": 1,
+    "no_more": false
    }
   ],
   "recipes": [
@@ -486,6 +493,7 @@
       "held_after": 0,
       "used_in": [],
       "label": "For anyone who can't sleep.",
+      "no_more": false,
       "owed": []
      },
      {
@@ -501,6 +509,7 @@
        }
       ],
       "label": null,
+      "no_more": false,
       "owed": []
      }
     ]

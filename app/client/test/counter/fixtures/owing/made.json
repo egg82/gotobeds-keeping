@@ -150,14 +150,16 @@
    "kind": "remedy",
    "name": "Bottled remedies for Coldhythe",
    "icon": "water",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "reed_salve",
    "kind": "remedy",
    "name": "Salve for reed cuts",
    "icon": "honey",
-   "count": 1
+   "count": 1,
+   "no_more": true
   }
  ],
  "recipes": [
@@ -358,6 +360,7 @@
       }
      ],
      "label": null,
+     "no_more": false,
      "owed": []
     },
     {
@@ -368,6 +371,7 @@
      "held_after": 1,
      "used_in": [],
      "label": null,
+     "no_more": false,
      "owed": []
     },
     {
@@ -378,6 +382,7 @@
      "held_after": 1,
      "used_in": [],
      "label": null,
+     "no_more": false,
      "owed": []
     },
     {
@@ -388,6 +393,7 @@
      "held_after": 1,
      "used_in": [],
      "label": null,
+     "no_more": false,
      "owed": []
     },
     {
@@ -398,6 +404,7 @@
      "held_after": 1,
      "used_in": [],
      "label": null,
+     "no_more": false,
      "owed": []
     }
    ]
