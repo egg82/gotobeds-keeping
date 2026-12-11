@@ -3,8 +3,6 @@
 from collections import defaultdict
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.engine import World, new_game
 from gotobeds_app.engine.counter.customers import family_key
 from gotobeds_app.engine.counter.news import request_lines, with_news_said
