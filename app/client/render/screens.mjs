@@ -90,11 +90,11 @@ const DRESSED = Object.fromEntries(JSON.parse(readFileSync('../gotobeds_app/cont
   .map((p) => [p.id, p.options.find((o) => o.prop !== null)?.prop ?? null]));
 
 /** The state a screen opens on: named, so the page goes straight to the counter rather than the opening. A screen with
- * `rings` hangs that many copies of its captured state's first ring, each under its own id: the most the wall holds. One
+ * `rings` hangs that many copies of its captured state's first ring, each under its own id (the fourth named "The ferryman's keeping", to show a name with an article): the most the wall holds. One
  * marked `dressed` has every place of the room dressed (DRESSED). */
 export function startState(screen) {
   const state = stateOf(screen.state);
-  const wall = screen.rings === undefined ? state.wall : Array.from({ length: screen.rings }, (_, i) => ({ ...state.wall[0], ring: `${state.wall[0].ring}_${i}` }));
+  const wall = screen.rings === undefined ? state.wall : Array.from({ length: screen.rings }, (_, i) => ({ ...state.wall[0], ring: `${state.wall[0].ring}_${i}`, name: i === 3 ? "The ferryman's keeping" : state.wall[0].name }));
   const dressing = screen.dressed === true ? DRESSED : state.dressing;
   return { ...state, wall, dressing, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };
 }

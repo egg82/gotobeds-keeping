@@ -31,7 +31,8 @@ the counter top at its right, by the ledger's edge, while it is asked; its rows 
 their words, and it covers no stock, tool or candle (design session, #771). The back room's rings hang from iron hooks
 on the beam beside the window, each further row under its own length of beam, never hidden: as many to a beam and as
 large as let every ring show without the wall scrolling (`app/client/src/backroom/pegs.ts`), so six slack rings fit a
-1080p laptop at normal text. On a phone the two stack: a strip of the room
+1080p laptop at normal text and a 4K screen at every text size (#790). The wall has one Renew, under the beam, for the
+slack ring last tapped (the first until another is), so its cost is said once however many rings are slack. On a phone the two stack: a strip of the room
 with the window at a third of the width, then the ledger, with a price card straight under its choices, then the
 counter top. Nothing is squeezed to the viewport, so a note never sits under a choice
 (`app/client/render/fit/wall-note.mjs` checks it from 390 to 768 wide). Superseded (2026-12-07, #771): the three bands, with the window,
