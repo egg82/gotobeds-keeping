@@ -61,6 +61,9 @@ class BottleView(BaseModel):
     comes: list[str]
     gentle: bool
     layers: int
+    laid: list[str]
+    """Item ids already in the bottle when it opens, bottom first: they are in the plan, count toward `layers`, and cannot
+    be taken out. The guide's steps are for the layers put in on top of them."""
     guide: list[BottleStepView]
     """The guide, in order, ending in the seal; empty when the case has none."""
     done: str
@@ -72,7 +75,7 @@ class BottleView(BaseModel):
 
 def bottle_view(table: BottleTable) -> BottleView:
     return BottleView(
-        id=table.id, comes=list(table.comes), gentle=table.gentle, layers=table.layers, done=table.done,
+        id=table.id, comes=list(table.comes), gentle=table.gentle, layers=table.layers, laid=list(table.laid), done=table.done,
         everyday=table.everyday,
         items=[BottleItemView(id=i.id, name=i.name, kind=i.kind, calls=list(i.calls), ingredient=i.ingredient, rule=i.rule)
                for i in table.items],

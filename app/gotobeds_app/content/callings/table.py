@@ -58,6 +58,9 @@ class BottleTable:
     done: str
     everyday: bool = False
     """An everyday bottle, made up at the counter in a crock; False for a calling back."""
+    laid: tuple[str, ...] = ()
+    """The item ids already in the bottle when it opens, bottom first; the player cannot take them out. They are part of
+    `layers`, and the guide's steps are for the layers on top of them."""
 
 
 def _step(step: bottle.Step) -> BottleStep:
@@ -73,7 +76,7 @@ def bottle_table_of(case: bottle.Case, everyday: bool = False) -> BottleTable:
                        tuple(BottleSubject(s.id, s.name, s.living, s.fen) for s in case.subjects),
                        case.goal.comes, case.goal.gentle, case.layers,
                        () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done,
-                       everyday)
+                       everyday, case.laid)
 
 
 def bottle_tables_of(callings: Mapping[str, BottleCalling]) -> Mapping[str, BottleTable]:

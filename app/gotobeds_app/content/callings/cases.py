@@ -2,16 +2,18 @@
 and the engine meet.
 
 ```
-[{"ring": ring id, "everyday": true, "source": source, ...the witch bottle case format (`minigames.bottle.case_from_data`)}, ...]
+[{"ring": ring id, "everyday": true, "repeats": case id, "source": source, ...the witch bottle case format (`minigames.bottle.case_from_data`)}, ...]
 ```
 
 `ring` is the `calling_back` content ring a calling back hangs on the wall (design ruling on #99: what is called back is
 still kept, so it is a ring, held by the water, with no due date). `everyday` (optional, default false) marks an
 everyday bottle, made up at the counter for a customer and hanging nothing (docs/decisions/workings.md, "Every working
-has an everyday form at the counter"): it has no `ring`, and every other case must have one. `source` is every content
+has an everyday form at the counter"): it has no `ring`, and every other case must have one. `repeats` (optional) names an
+earlier case this one deliberately gives the same answer as, which exempts that one pair from the `same_answer` check
+(`checks.py`). `source` is every content
 entry's (`"draft"` for lines still to review). `ContentFormatError` at `callings`, or at `callings[i]` plus the case
 format's own path: `missing_field` or `bad_type` at `.ring` (`unknown_field` there beside `everyday`), `bad_type` at
-`.everyday`, `missing_field` or `bad_value` at `.source`, `duplicate_id` at `callings[i].id`. The checks across kinds
+`.everyday` or `.repeats`, `missing_field` or `bad_value` at `.source`, `duplicate_id` at `callings[i].id`. The checks across kinds
 are `checks.py`."""
 
 from collections.abc import Mapping
@@ -29,6 +31,8 @@ class BottleCalling:
     case: bottle.Case
     source: str = "draft"
     everyday: bool = False
+    repeats: str | None = None
+    """The id of the case whose answer this one deliberately shares."""
 
     @property
     def guided(self) -> bool:
@@ -40,14 +44,11 @@ class BottleCalling:
         return tuple(self.case.subject(s).kind for s in self.case.goal.comes)
 
     def seal(self, layers: tuple[str, ...]) -> Called:
-        """The bottle of `layers`, bottom first, sealed: its `outcome` id and the stock ingredients it uses up. The
+        """The bottle of `layers`, bottom first (the case's laid layers first), sealed: its `outcome` id and the stock ingredients it uses up. The
         minigame's refusal codes pass through as the engine's; a bottle that calls the wrong thing is refused
         `uncalled`, so it costs nothing."""
         try:
-            plan = bottle.start(self.case)
-            for item in layers:
-                plan = bottle.add(self.case, plan, item)
-            result = bottle.seal(self.case, plan)
+            result = bottle.seal(self.case, bottle.Plan(layers))
         except bottle.Refused as refused:
             raise Refused(refused.reason) from None
         if result.outcome is None:
@@ -69,6 +70,9 @@ def _calling(entry: Any, w: str) -> BottleCalling:
     everyday = entry.get("everyday", False)
     if not isinstance(everyday, bool):
         raise ContentFormatError(f"{w}.everyday", "bad_type")
+    repeats = entry.get("repeats")
+    if repeats is not None and not isinstance(repeats, str):
+        raise ContentFormatError(f"{w}.repeats", "bad_type")
     ring = entry.get("ring")
     if everyday and "ring" in entry:
         raise ContentFormatError(f"{w}.ring", "unknown_field")
@@ -78,10 +82,10 @@ def _calling(entry: Any, w: str) -> BottleCalling:
     if origin not in SOURCES:
         raise ContentFormatError(f"{w}.source", "missing_field" if origin is None else "bad_value")
     try:
-        case = bottle.case_from_data({k: v for k, v in entry.items() if k not in ("ring", "everyday", "source")})
+        case = bottle.case_from_data({k: v for k, v in entry.items() if k not in ("ring", "everyday", "repeats", "source")})
     except bottle.CaseFormatError as e:
         raise ContentFormatError(f"{w}.{e.where}" if e.where else w, e.reason) from None
-    return BottleCalling(ring if isinstance(ring, str) else None, case, origin, everyday)
+    return BottleCalling(ring if isinstance(ring, str) else None, case, origin, everyday, repeats)
 
 
 def callings_from_data(data: Any) -> dict[str, BottleCalling]:
