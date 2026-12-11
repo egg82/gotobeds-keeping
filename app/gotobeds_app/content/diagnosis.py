@@ -3,7 +3,7 @@
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from ..engine import Refused
+from ..engine import Misread, Refused
 from ..minigames import diagnosis as minigame
 
 
@@ -32,3 +32,10 @@ class CaseDiagnosis:
     def treats_one(self, outcome: str) -> bool:
         return all(sum(r.id in ids for ids in self.case.treats.values()) == 1
                    for r in self.case.remedies if r.outcome == outcome)
+
+    def misread(self, condition: str) -> tuple[Misread, ...]:
+        if condition not in {c.id for c in self.case.conditions}:
+            return ()
+        rows = {f.id: f for f in self.case.features}
+        return tuple(Misread(rows[f].name, rows[f].ring, self.case.truth[f], self.case.condition(condition).has[f])
+                     for f in minigame.clashes(self.case.condition(condition), self.case.truth, self.case.marked))

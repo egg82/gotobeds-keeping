@@ -130,7 +130,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   unless `went` names exactly the visit's `on_outcome` keys; `went_without_case` at `.went` on any other entry; and,
   once the grimoire has any record, `missing_field` at `grimoire.record` when the words records share are absent,
   `missing_record` at `visits[i]` for a diagnosis visit with no record, and `missing_phrase` at
-  `cases.<case id>.remedies[j]` for an answer of a recorded visit's case with no `did`.
+  `cases.<case id>.remedies[j]` for an answer of a recorded visit's case with no `did`, and `too_many_misread` at
+  `cases.<case id>.conditions[j]` for a condition that shows more than two rows the other way from the truth.
   The loader raises `ContentCheckError` with `check_content`'s problems followed by these, in that order.
 - `check_content(content, calendar, cases) -> tuple[Problem, ...]`: pure; every problem, empty when sound.
   `Problem(where, reason, detail)`; `detail` is empty except where noted. Problems come in this order of checks, each

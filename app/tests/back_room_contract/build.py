@@ -8,7 +8,7 @@ real_problem), `odd` (concludes, meets neither) and `tea` (owes the counter reme
 holds only for charms `("a", "b", "c")`; their other orders tie slack; any other charm is unknown."""
 from typing import Any
 
-from gotobeds_app.engine import Refused, World, content_from_data
+from gotobeds_app.engine import Misread, Refused, World, content_from_data
 from tests.visits_contract.build import calendar
 
 RING_DUE_DAY = 4
@@ -68,6 +68,9 @@ class Case:
 
     def treats_one(self, outcome: str) -> bool:
         return True
+
+    def misread(self, condition: str) -> tuple[Misread, ...]:
+        return ()
 
 
 class Keeping:

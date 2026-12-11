@@ -12,6 +12,7 @@ from gotobeds_app.engine import (
     Calendar,
     Command,
     EndSlot,
+    Misread,
     Next,
     Refused,
     Slot,
@@ -135,6 +136,9 @@ class FakeCase:
 
     def treats_one(self, outcome: str) -> bool:
         return sum(o == outcome for o in self.table.values()) == 1
+
+    def misread(self, condition: str) -> tuple[Misread, ...]:
+        return ()
 
 
 def calls(w: World, case: str) -> list[tuple[str, str]]:
