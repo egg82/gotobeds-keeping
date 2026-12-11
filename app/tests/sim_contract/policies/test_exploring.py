@@ -35,3 +35,12 @@ def test_a_played_seed_serves_the_tea_and_sees_the_clue():
     run = play(LIBRARY, 2, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 2), checked=False)
     assert Serve(FOG, "cold_coming", "bed_tea") in run.log
     assert [s for s, _ in run.state.clues] == ["ebba"]
+
+
+def test_the_seeds_that_let_the_gating_offers_go_leave_them_unanswered():
+    kept = play(LIBRARY, 1, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 1), checked=False)
+    let_go = play(LIBRARY, 2, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 2), checked=False)
+    assert dict(kept.state.results)["bryony_keep_gran"] == "gran_kept"
+    assert dict(let_go.state.results)["bryony_keep_gran"] == "left"
+    assert dict(let_go.state.results)["wat_kit_renewal"] == "none"
+    assert not any(isinstance(c, Serve) and c.visit == "wat_kit_renewal" for c in let_go.log)
