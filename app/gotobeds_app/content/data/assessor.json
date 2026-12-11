@@ -7,6 +7,8 @@
       "label": "weighs your stock",
       "level": 1,
       "scene": "cobb_weighs",
+      "writes": true,
+      "found": {"after": "cobb_weigh_form", "lines": ["cobb_weigh_found", "cobb_weigh_found_said"]},
       "source": "bible"
     },
     {
@@ -15,6 +17,8 @@
       "label": "notice; book taken",
       "level": 2,
       "scene": "cobb_notice",
+      "cites": "weighs",
+      "found": {"after": "cobb_notice_door", "lines": ["cobb_notice_cited"]},
       "book_away_days": 14,
       "source": "bible"
     },
