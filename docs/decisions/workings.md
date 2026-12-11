@@ -362,8 +362,9 @@ together in at least one run, so no pair is left out for never meeting. A case m
 pair on purpose; it exempts only that pair, and a `repeats` that names an unknown case, or one it no longer shares an
 answer with, is refused (`unknown_id`, `stale_repeats`). The shipped repeats are `wat_browband` after `wilf_step` and `ivy_ring` after
 `tom_door` (a night calling that is the glass bottle's first use of an idea an everyday bottle already taught, and canon
-that cannot be rewritten truthfully), and `ivy_hens` after `cobb_doorstep` (a second
-subject changes no winning kinds). The rest differ by shape. Hob's dairy is angry, an ill wish turned back on whoever
+that cannot be rewritten truthfully), and `ivy_hens` after `cobb_doorstep` (a deliberate ruling: every
+gentle daylight shape is taken, the lines differ, and it sits beside the `ivy_ring`/`tom_door` and
+`wat_browband`/`wilf_step` repeats). The rest differ by shape. Hob's dairy is angry, an ill wish turned back on whoever
 overlooked the churn with the pins and no honey (honey sends it back gentle: the folk rule says so); Josiah's stable
 opens with his sister's water and chestnut already in the crock (`laid`), so the way to win is salt over the chestnut,
 then the pins and the honey, and the request names her start so the laid layers are someone's attempt the player repairs.
