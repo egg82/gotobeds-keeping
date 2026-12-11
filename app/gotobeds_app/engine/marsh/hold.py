@@ -18,7 +18,8 @@ to the latest reading, and `longest_stuck`, the longest run of the year so far),
 how many names are written on Ebba's list, the marsh's grip loosening (a regular's milk souring keys on it), and
 `CHALKED_BANDS` for how many Saturdays have been chalked since day one, and
 `POST_BANDS` for where Ebba stands on the causeway (`marsh/figure.py`), which the regulars' back-door signs key on, and
-`REPORT_BANDS` for the post whose report is due this morning, which each of Bryony's reports and the gauge key on."""
+`REPORT_BANDS` for the post whose report is due this morning, which each of Bryony's reports and the gauge key on, and
+`FORECAST_BANDS` for whether the coming Saturday moves only because of a name just written (the line that says so)."""
 
 from dataclasses import dataclass
 from typing import Literal
@@ -49,8 +50,11 @@ walk past on the first still Saturday, and from the second nobody is there (docs
 CHALKED_BANDS = ("none", "one", "two", "many")
 """Saturdays chalked since day one as a band: none, one, two, `"many"` for three or more. The readings before day one are not
 counted, so a line that waits on a week the mark moved waits on a real reading of the game's own."""
+FORECAST_BANDS = ("none", "ahead")
+"""`"ahead"` while the coming Saturday's reading moves only because of a name written this week: a keeping's preview would have
+said it stays still (`forecast_moved`)."""
 HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "longest_stuck": STUCK_BANDS, "chalked": CHALKED_BANDS,
-              "names": NAMES_BANDS, "post": POST_BANDS, "report": REPORT_BANDS}
+              "names": NAMES_BANDS, "post": POST_BANDS, "report": REPORT_BANDS, "forecast": FORECAST_BANDS}
 """What a `when` on `hold` may name, each with the bands it stands in."""
 
 
@@ -153,6 +157,20 @@ def sticks_next(state: State, world: World, working: int) -> bool | None:
     return _week(state, written_on(state, world), max(last[-1], 0) if last else 0, nxt, working)
 
 
+def forecast_moved(state: State, world: World) -> bool:
+    """The coming reading moves because of a name written since the last one, where a keeping's preview (`sticks_next`
+    with one more working tonight) would have said it stays still: the week's workings outnumber its releasings without
+    the name. False when no reading comes."""
+    calendar = world.calendar
+    water = calendar.water
+    nxt = None if water is None else calendar.next_start(state.day, water.read_on)
+    if water is None or nxt is None:
+        return False
+    last = _days(calendar, water.read_on, state.day - 7, state.day)
+    since = max(last[-1], 0) if last else 0
+    return _named(written_on(state, world), since, nxt) and _worked(state, since, nxt, 1)
+
+
 def spread(state: State) -> int:
     """How many keepings are in place."""
     return len(state.wall)
@@ -185,4 +203,6 @@ def hold_band(state: State, world: World, reading: str) -> str:
         from .figure import report_due
         due = report_due(state, world, state.day)
         return REPORT_BANDS[0] if due is None else str(due)
+    if reading == "forecast":
+        return FORECAST_BANDS[int(forecast_moved(state, world))]
     return spread_band(state) if reading == "spread" else stuck_band(state, world, reading == "longest_stuck")

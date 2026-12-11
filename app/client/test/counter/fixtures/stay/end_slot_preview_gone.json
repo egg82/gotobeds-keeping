@@ -1,0 +1,97 @@
+{
+ "ahead": [],
+ "hours_unspent": 6,
+ "next_slot": "morning",
+ "arrives": {
+  "day": 162,
+  "month": 7,
+  "day_of_month": 13,
+  "weekday": "monday",
+  "years_ahead": 0,
+  "feast": null,
+  "village_names": [],
+  "moon": "waning_crescent",
+  "events": [],
+  "closed": [],
+  "season": "green",
+  "weather": "fog"
+ },
+ "lapses": [],
+ "stays": [],
+ "stays_gone": [
+  {
+   "visit": "wat_teaches_calling",
+   "villager": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "ring": "The mare's browband",
+   "until": {
+    "day": 159,
+    "month": 7,
+    "day_of_month": 10,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   }
+  }
+ ],
+ "gives_way": [],
+ "skipped": [
+  {
+   "day": 160,
+   "month": 7,
+   "day_of_month": 11,
+   "weekday": "saturday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [
+    "Chalk"
+   ],
+   "moon": "waning_crescent",
+   "events": [
+    {
+     "id": "chalk",
+     "name": "The chalk",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "green",
+   "weather": "fog"
+  },
+  {
+   "day": 161,
+   "month": 7,
+   "day_of_month": 12,
+   "weekday": "sunday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_crescent",
+   "events": [],
+   "closed": [],
+   "season": "green",
+   "weather": "fog"
+  }
+ ],
+ "skip_line": null,
+ "passing": [],
+ "wants": [],
+ "lets_go": true
+}

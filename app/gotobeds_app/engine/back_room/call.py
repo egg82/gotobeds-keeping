@@ -81,6 +81,12 @@ def _stay_replies(world: World) -> tuple[tuple[str, str, int, str | None], ...]:
     return found
 
 
+def stay_ring(world: World, visit: str, until: int) -> str | None:
+    """The ring that the stay of `visit` ending on night `until` is a calling of; None when no reply says so."""
+    calling = next((c for v, _, u, c in _stay_replies(world) if v == visit and u == until and c is not None), None)
+    return None if calling is None else world.callings[calling].ring
+
+
 def stayed(state: State, world: World) -> tuple[Open, ...]:
     return staying(state, world, state.day)
 
@@ -110,7 +116,8 @@ def _listed(state: State, world: World, o: Open, calling: str, due: int | None, 
                     _refusal(state, world, o.visit))
 
 
-def _stays_until(world: World, o: Open) -> int | None:
+def stays_until(world: World, o: Open) -> int | None:
+    """The last night `o`, a lapsed commission that stays, can be called; None when it has no such reply."""
     visit = visit_of(world, o.visit)
     return None if visit is None or o.outcome is None else visit.on_outcome[o.outcome].stays_until
 
@@ -119,7 +126,7 @@ def call_work(state: State, world: World) -> tuple[CallWork, ...]:
     if frozen(state):
         return ()
     return (*(_listed(state, world, o, o.calls, o.due) for o in state.ledger if o.calls is not None),
-            *(_listed(state, world, o, o.calls, None, _stays_until(world, o)) for o in stayed(state, world) if o.calls is not None))
+            *(_listed(state, world, o, o.calls, None, stays_until(world, o)) for o in stayed(state, world) if o.calls is not None))
 
 
 def _hang(state: State, world: World, ring_id: str, calling: str) -> State:

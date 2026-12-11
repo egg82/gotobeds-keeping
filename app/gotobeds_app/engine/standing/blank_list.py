@@ -11,7 +11,7 @@ the causeway is empty. It is not a patron's name, so the readings of how many na
 
 from dataclasses import dataclass
 
-from ..content import YOURS, Entry
+from ..content import YOURS, Entry, When
 from ..passing.kept import Kept
 from ..state import State
 from ..world import World
@@ -55,6 +55,20 @@ def _list_names(state: State, world: World) -> tuple[ListName, ...]:
         if patron is not None and patron not in out:
             out[patron] = ListName(patron, entry, day)
     return tuple(out.values())
+
+
+def releasing_wrote(world: World, name: ListName) -> bool:
+    """The name was written by a releasing in the back room: its entry is learned on the outcome of an unthreading case, so
+    the working says the line itself (`api/views/said.py`) and no closing does (`counter/idle.py`)."""
+    entry = next(e for e in entries(world) if e.id == name.entry)
+    learned = entry.learned
+    outcomes = {case.outcome for case in world.releases.values()}
+    return isinstance(learned, When) and learned.beat is not None and all(s in outcomes for s in learned.states)
+
+
+def full_name_of(world: World, name: ListName) -> str:
+    """The full name of the patron the written name is, as their villager data has it."""
+    return next(v.name for v in world.content.villagers if v.id == name.patron)
 
 
 def yours_written(state: State, world: World) -> int | None:
