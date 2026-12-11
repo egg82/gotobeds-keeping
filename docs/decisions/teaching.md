@@ -151,6 +151,10 @@ it for the one authored case; when content puts another diagnosis ahead of hers,
 case's true marks, the standing condition, the first winner's remedy, and commit; `not state.diagnosed` as "first").
 - **Found by the sim, not the page:** the sim's random player once ended the slot with her at the counter (seed 14 met
   another case first), and the page's End was live there too. Refusing Decline and defer alone would not have held it.
+- **A lapsed First is echoed once:** the guided First can still lapse unserved, because her due day passes while the player
+  is elsewhere. `echo_bryony_tea_never_came` (when `bryony_gran_tired` is `none`) is her one line about it, on the first
+  played day after day 14 where she is not cast (day 16's morning). The echo for a refusal no longer exists, since the
+  First is never refused.
 
 ## Every mechanic is pointed at once, the first time it is needed
 

@@ -7,7 +7,7 @@
     {"day": 7, "morning": ["walk_to_third_post", "bryony_says_we", "bryony_sees_you_home"], "afternoon": [], "night": [], "ends_arc": true, "skip_line": "week_one_quiet", "source": "design"},
     {"day": 9, "morning": ["wat_kit_renewal"], "afternoon": ["echo_bryony_tom_cough", "bryony_jory_gossip", "nan_in_for_linctus", "echo_wilf_eels_left", "wilf_bottle"], "night": [], "customers": {"morning": 3}, "source": "design"},
     {"day": 12, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
-    {"day": 16, "morning": ["lettice_dream", "hob_sweet_churn", "echo_hob_kit_talking"], "afternoon": ["bryony_basket_on_step"], "night": [], "customers": {"morning": 3}, "source": "design"},
+    {"day": 16, "morning": ["lettice_dream", "hob_sweet_churn", "echo_hob_kit_talking", "echo_bryony_tea_never_came"], "afternoon": ["bryony_basket_on_step"], "night": [], "customers": {"morning": 3}, "source": "design"},
     {"after": {"beat": "walk_to_third_post", "days": 12}, "morning": [], "afternoon": ["wilf_knot"], "night": [], "customers": {"morning": 3}, "source": "design"},
     {"after": {"beat": "walk_to_third_post", "days": 16}, "morning": ["bryony_keep_gran"], "afternoon": [], "night": [], "customers": {"morning": 3}, "source": "design"},
     {"day": 25, "morning": [], "afternoon": ["cobb_call_saltcote"], "night": [], "customers": {"morning": 1}, "source": "design"},

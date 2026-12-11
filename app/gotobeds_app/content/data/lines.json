@@ -734,6 +734,7 @@
   {"id": "shelf_ebba_clue", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went."},
   {"id": "echo_bryony_at_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony is waiting at the door when you open up."},
   {"id": "echo_bryony_out_of_wind", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony comes in out of the wind with her shawl over her head."},
+  {"id": "echo_bryony_lying_awake", "speaker": "bryony", "mood": "cross", "source": "design", "text": "You saw it was me that wasn't sleeping, and you said you'd make the tea. I'm still lying awake, if you wondered."},
   {"id": "echo_tom_cough_no", "speaker": "bryony", "mood": "cross", "source": "draft", "text": "Tom's as healthy as ever, since you wouldn't give him that cough. They read the banns again on Sunday, and Gran sang louder than anybody."},
   {"id": "echo_wat_early", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat Fenner is in before you've got the shutters down."},
   {"id": "echo_kit_renewal_no", "speaker": "wat", "mood": "sheepish", "source": "draft", "text": "You turned me away about Kit's ring in February. I've not come to argue it over again."},

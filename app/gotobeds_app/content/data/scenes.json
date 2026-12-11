@@ -96,6 +96,7 @@
   {"id": "ivy_cant_picture", "cast": ["ivy"], "lines": ["ivy_in_with_eggs", "ivy_cant_picture", "ivy_mornings_easier"], "when": {"beat": "lettice_forget", "is": ["brother_burnt"]}, "source": "bible"},
   {"id": "echo_bryony_tom_again", "cast": ["bryony"], "lines": ["echo_bryony_with_the_cake", "echo_tom_again_no"], "when": {"beat": "bryony_tom_again", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_bryony_tom_cough", "cast": ["bryony"], "lines": ["echo_bryony_out_of_wind", "echo_tom_cough_no"], "when": {"beat": "bryony_tom_cough", "is": ["declined"]}, "source": "draft"},
+  {"id": "echo_bryony_tea_never_came", "cast": ["bryony"], "lines": ["echo_bryony_lying_awake"], "when": {"beat": "bryony_gran_tired", "is": ["none"]}, "source": "design"},
   {"id": "echo_wat_kit_renewal", "cast": ["wat"], "lines": ["echo_wat_early", "echo_kit_renewal_no"], "when": {"beat": "wat_kit_renewal", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_lettice_dream", "cast": ["lettice"], "lines": ["echo_lettice_unslept", "echo_dream_no"], "when": {"beat": "lettice_dream", "is": ["declined"]}, "source": "draft"},
   {"id": "echo_bryony_keep_gran", "cast": ["nan"], "lines": ["echo_keep_gran_no"], "when": {"beat": "bryony_keep_gran", "is": ["declined"]}, "source": "draft"},
