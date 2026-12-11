@@ -7,7 +7,8 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import LEAVE_KINDS, NEWS_TAGS, OWN_ONLY_KINDS, DaylightForm, News, Pick, Reply, Term, Visit, When
+from .model import LEAVE_KINDS, OWN_ONLY_KINDS, DaylightForm, Pick, Reply, Term, Visit, When
+from .parse_news import news_candidates
 from .kinds.when_data import when_from_data
 from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced, Want
 
@@ -114,28 +115,6 @@ _FIELDS = {
     "ask": ((*_COMMON, "opening", "picks", "on_outcome"), ("due_in_days", "hangs", "when", "unannounced", "waits_until", "second_chance_of", "fixed_by_date", "leaves",
                                                             "aftermath", "heavy")),
 }
-
-
-def news_candidates(data: Any, where: str) -> tuple[News, ...]:
-    """A visit's news candidates or an ending's end card, in order; the last has no `when`, so one always holds."""
-    out: list[News] = []
-    for i, value in enumerate(listed(data, where, 1)):
-        w = f"{where}[{i}]"
-        n = obj(value, w, ("line",), ("when",))
-        out.append(News(text(n["line"], at(w, "line")), _when(n, w)))
-    if out[-1].when is not None:
-        raise Fault(at(f"{where}[{len(out) - 1}]", "when"), "bad_value")
-    return tuple(out)
-
-
-def speaker_news(data: Any, where: str) -> tuple[News, ...]:
-    """A villager's news candidates, in order: each carries a `when`, since a visit's own list supplies the one with none, and a `tag`."""
-    out: list[News] = []
-    for i, value in enumerate(listed(data, where, 1)):
-        w = f"{where}[{i}]"
-        n = obj(value, w, ("line", "when", "tag"))
-        out.append(News(text(n["line"], at(w, "line")), when_from_data(n["when"], at(w, "when")), choice(n["tag"], at(w, "tag"), NEWS_TAGS)))
-    return tuple(out)
 
 
 def _waits(o: Any, where: str) -> int | None:

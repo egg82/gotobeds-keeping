@@ -8,7 +8,7 @@ from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping,
 from ..marsh.posts import BACK_STEP, FAR_POST
 from .error import ContentFormatError, source
 from .model import Line, Piece, Rumour, Span, Villager
-from .parse_visits import speaker_news
+from .parse_news import speaker_news
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 
 ROLES = ("patron", "regular", "keeper")
