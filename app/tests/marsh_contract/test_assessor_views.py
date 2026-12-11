@@ -25,12 +25,15 @@ def test_the_block_says_the_seal_the_book_and_what_saturday_decides() -> None:
     assert view.warning == [], "the day after a visit carries no warning"
 
 
-def test_wat_warns_the_day_before_only_when_he_trusts_you() -> None:
-    eve = replace(STUCK, day=31)
+def test_wat_warns_on_the_last_played_day_before_a_visit_only_when_he_trusts_you() -> None:
+    eve = replace(STUCK, day=30)
     view = assessor_view(eve, WORLD)
     assert view is not None and view.warning == []
-    trusted = assessor_view(replace(eve, trust=(("wat", engine.BOND),)), WORLD)
+    trust = (("wat", engine.BOND),)
+    trusted = assessor_view(replace(eve, trust=trust), WORLD)
     assert trusted is not None and len(trusted.warning) == 2
+    unplayed = assessor_view(replace(eve, day=31, trust=trust), WORLD)
+    assert unplayed is not None and unplayed.warning == [], "Wednesday 31 is not played: the warning is Tuesday's"
 
 
 def test_an_ask_whose_work_the_seal_shuts_out_offers_no_pick_and_says_why() -> None:

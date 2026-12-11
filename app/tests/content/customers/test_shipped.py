@@ -1,7 +1,7 @@
 """The front room's ordinary customers as shipped (#344): one on day one, after Bryony and making's First, one on day two,
 after Josiah's cart, written per played day and none in an afternoon; each brings a reading from one of four shared
 families, of two features in winter and thaw, three in green and four in harvest (#520); from day 4 every played morning before the ending brings three, keeping or not, or as many as the
-day's own beats leave free. Letting one go is free and leaves no record at all;
+day's own beats leave free, and one on an anchor day with no beat of its own or only an echo pair. Letting one go is free and leaves no record at all;
 serving one takes an hour and records its outcome: no ledger, no trust, no stock, and no promise kept for the shop's
 colouring."""
 from dataclasses import replace
@@ -17,25 +17,32 @@ from gotobeds_app.services import shipped
 LIB = shipped()
 WORLD = LIB.world()
 POOL = LIB.content.customers
+COBB_ALONE = {25}
+"""The Thursday Cobb's call comes in the afternoon with nothing else on it: its morning brings one customer, as an anchor day's."""
 DAY_ONE = (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sleep_tea", "bryony_gran_tired"), Next())
 """Bryony served, her tea made for her (making's First), Ebba's label read."""
 
 
-def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_villager_left_free_but_the_walk_home_day() -> None:
+def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_villager_left_free_but_the_walk_home_and_anchor_days() -> None:
     assert POOL is not None and LIB.content.endings is not None
     written = {d.day: dict(d.customers) for d in LIB.content.days.played}
     assert written[1] == written[2] == {Slot.MORNING: 1}
     quiet = {d.day for d in LIB.content.days.played if d.quiet}
+    anchor = {d.day for d in LIB.content.days.played if d.day < LIB.content.endings.day and
+              all(b.startswith("echo_break_") for beats in d.beats.values() for b in beats)} | COBB_ALONE
+    assert anchor - COBB_ALONE, "the control: the shipped days hold anchor days with no beat"
     for day, counts in written.items():
         if day == 7:
             assert counts == {}, "the walk to the third post comes home before the counter opens (#456)"
         elif day in quiet:
             assert counts == {Slot.MORNING: 2}, "a quiet day keeps to its own scene and two customers (#632)"
+        elif day in anchor:
+            assert counts == {Slot.MORNING: 1}, "an anchor day with no beat of its own, or only an echo pair, brings one customer"
         elif 4 <= day < LIB.content.endings.day:
             season = WORLD.calendar.facts(day).season
             marks = {m.id for m in WORLD.calendar.facts(day).events}
-            plain = [c for c in POOL.of(season) if c.when is None and (c.events is None or marks & set(c.events))]
-            free = {WORLD.content.visit_by_id[c.visit].villager for c in plain} - theirs(LIB.content, day)
+            open_to_all = [c for c in POOL.of(season) if c.when is None and (c.events is None or marks & set(c.events))]
+            free = {WORLD.content.visit_by_id[c.visit].villager for c in open_to_all} - theirs(LIB.content, day)
             assert counts == {Slot.MORNING: min(3, len(free))}, day
     assert all(Slot.AFTERNOON not in c for c in written.values())
 

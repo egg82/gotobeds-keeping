@@ -362,7 +362,7 @@
   {"id": "cobb_seal_wax", "speaker": "shop", "mood": "worried", "source": "draft", "text": "There's red wax across the back-room latch and its frame, pressed with the county's seal, and a card is tied to the latch, written in Mr Cobb's hand."},
   {"id": "cobb_seal_order", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "By the county's order, this room is sealed from the date written beside the seal. Any work promised for the nights it stays shut will go unmet, and I'm sorry for whoever was waiting on it."},
   {"id": "wat_drops_voice", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat stops at the counter on his way to the paddock and drops his voice, as if Mr Cobb, the county's inspector of remedies, might be listening at the door."},
-  {"id": "wat_cobb_tomorrow", "speaker": "wat", "mood": "worried", "source": "draft", "text": "He's been standing at the church door with his notebook. He'll be in here tomorrow at ten, so check what's on your shelves."},
+  {"id": "wat_cobb_tomorrow", "speaker": "wat", "mood": "worried", "source": "draft", "text": "He's been standing at the church door with his notebook. He'll be in here on Thursday at ten, so check what's on your shelves."},
   {"id": "sign_no_tea", "speaker": "shop", "mood": "worried", "source": "draft", "text": "Mr Cobb says no to the cup before you've lifted the pot."},
   {"id": "sign_child_step", "speaker": "shop", "mood": "worried", "source": "draft", "text": "A child ran up and touched your step for a dare, then ran off shrieking."},
   {"id": "bryony_gran_on_the_stairs", "speaker": "bryony", "mood": "sheepish", "source": "draft", "text": "Gran came down the stairs this morning cursing her knees on every step. She told me what you did for her."},
