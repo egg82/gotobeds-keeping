@@ -1,0 +1,60 @@
+{
+ "ahead": [],
+ "hours_unspent": 6,
+ "next_slot": "night",
+ "arrives": {
+  "day": 154,
+  "month": 7,
+  "day_of_month": 5,
+  "weekday": "sunday",
+  "years_ahead": 0,
+  "feast": null,
+  "village_names": [],
+  "moon": "waning_gibbous",
+  "events": [],
+  "closed": [],
+  "season": "green",
+  "weather": "fog"
+ },
+ "lapses": [],
+ "stays": [
+  {
+   "visit": "wat_teaches_calling",
+   "villager": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "ring": "The mare's browband",
+   "until": {
+    "day": 159,
+    "month": 7,
+    "day_of_month": 10,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   }
+  }
+ ],
+ "stays_gone": [],
+ "gives_way": [],
+ "skipped": [],
+ "skip_line": null,
+ "passing": [],
+ "wants": [],
+ "lets_go": true
+}

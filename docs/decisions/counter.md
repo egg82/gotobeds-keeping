@@ -344,6 +344,10 @@ that is said. This keys on the ingredient's `kept` field, never on words.
 - **Rejected:** explaining why a kept thing didn't change. The first sign is meant to be noticed, not told.
 - **Rejected:** refusing a diagnosis until the remedy is in stock. It broke the guided first puzzle in the morning and
   every saved log that had already served it.
+- **Different:** `no_counter_time`. The rejected rule refused while the remedy could still be made in time; this one
+  refuses only when no time is left. A diagnosis whose remedy the shop holds none of is refused when no counter slot is
+  left before it falls due, the counter twin of `night_too_short` (docs/decisions/principles.md, "Every shown number
+  comes true"), and its wall note says "No counter time is left before this falls due." (design ruling on #795).
 - **Rejected:** hiding a make the stock refuses. The Mortar went dead with Fog syrup owed and nothing said why (#576).
 
 ## A promised remedy is set aside, and collected

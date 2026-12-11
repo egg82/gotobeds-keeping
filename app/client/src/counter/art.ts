@@ -58,7 +58,6 @@ const FRAMES = ['live', 'live_hi', 'alert', 'idle', 'dark', 'tray', 'paper', 'pa
 export function artVars(): Record<string, string> {
   const css = (kind: Kind, id: string): string => `url(${artUrl(kind, id)})`;
   const vars: Record<string, string> = {
-    '--art-wall': css('tiles', 'wall'),
     '--art-planks': css('tiles', 'planks'),
     '--art-front': css('tiles', 'counter_front'),
     '--art-fog1': css('scenery', 'fog1'),

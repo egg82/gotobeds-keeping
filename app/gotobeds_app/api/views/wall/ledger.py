@@ -6,6 +6,7 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .... import engine
+from ....engine.slots import counter_time_left
 from ...counter_views import accepted
 from ...day_views import DayView, day_at
 from ..items import CounterRemedyView, PersonView, person
@@ -58,6 +59,9 @@ class LedgerView(BaseModel):
     """The term asked for its night work, paid when the work is done; None when none was asked."""
     declinable: bool
     """A `decline` command naming `visit` would be accepted now: it is not yet diagnosed or promised."""
+    no_counter_time: bool
+    """It is not yet diagnosed, a remedy one of its outcomes owes is not on the shelf, and no counter slot is left before
+    it falls due: a `serve` owing that remedy is refused `no_counter_time`, and the page says so on its note."""
 
 
 def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
@@ -81,7 +85,13 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
                       taken=taken_term(state, world, visit_id),
-                      declinable=accepted(state, engine.Decline(visit_id), world))
+                      declinable=accepted(state, engine.Decline(visit_id), world),
+                      no_counter_time=entry is not None and not entry.promised and _no_counter_time(state, world, visit, due))
+
+
+def _no_counter_time(state: engine.State, world: engine.World, visit: engine.Visit, due: int) -> bool:
+    owed = [r.hands_over for r in visit.on_outcome.values() if r.hands_over is not None and state.held(r.hands_over) == 0]
+    return bool(owed) and not counter_time_left(state, world, due)
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:

@@ -49,4 +49,8 @@ def test_the_hours_or_a_later_night_let_it_be_taken() -> None:
 
 
 def test_counter_work_is_never_held_to_the_night() -> None:
-    assert _owe(tonight(0), COUNTER).ledger[-1].owes == "tea"
+    assert _owe(tonight(0, due_in=1), COUNTER).ledger[-1].owes == "tea", "tomorrow's counter is still to come"
+    assert _owe(replace(tonight(0), stock=(("tea", 1),)), COUNTER).ledger[-1].owes == "tea", "one is on the shelf"
+    with pytest.raises(Refused) as raised:
+        _owe(tonight(0), COUNTER)
+    assert raised.value.reason == "no_counter_time", "due tonight with none held: no counter time is left (#795)"
