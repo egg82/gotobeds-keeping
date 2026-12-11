@@ -80,24 +80,7 @@
  ],
  "gentle": true,
  "layers": 5,
- "guide": [
-  {
-   "act": "add",
-   "item": "sundew",
-   "lights": [
-    {
-     "kind": "item",
-     "id": "sundew"
-    },
-    {
-     "kind": "subject",
-     "id": "jory"
-    }
-   ],
-   "do": "Put the sundew in first.",
-   "why": "The taken in the fen answer only with sundew beneath."
-  }
- ],
- "done": "The bottle is sealed.",
+ "guide": [],
+ "done": "",
  "everyday": false
 }

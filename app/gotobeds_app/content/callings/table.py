@@ -54,8 +54,7 @@ class BottleTable:
     layers: int
     """The most layers the bottle takes."""
     steps: tuple[BottleStep, ...]
-    """The guide's steps in order; empty for a case with none. With no "seal" step it is a teach: once its layers are in,
-    the player plays alone."""
+    """The guide's steps in order, ending in the seal; empty for a case with none."""
     done: str
     everyday: bool = False
     """An everyday bottle, made up at the counter in a crock; False for a calling back."""

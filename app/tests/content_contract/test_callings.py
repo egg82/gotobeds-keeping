@@ -97,5 +97,5 @@ def test_the_shipped_first_is_a_two_layer_guided_calling_the_solver_passes() -> 
     lib = shipped()
     c = lib.callings["wat_browband"]
     assert c.ring in {r.id for r in lib.content.rings if r.calling_back}
-    assert c.case.layers == 2 and c.case.guide is not None and not bottle.is_teach(c.case.guide)
+    assert c.case.layers == 2 and c.case.guide is not None
     assert bottle.check_case(c.case).ok and c.source == "draft"

@@ -61,8 +61,7 @@ class BottleView(BaseModel):
     gentle: bool
     layers: int
     guide: list[BottleStepView]
-    """The guide, in order; empty when the case has none. With no "seal" step it is a teach: once its layers are in,
-    the player plays alone."""
+    """The guide, in order, ending in the seal; empty when the case has none."""
     done: str
     """The line the guided First ends on; empty when not guided."""
     everyday: bool

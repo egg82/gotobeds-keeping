@@ -43,9 +43,9 @@ def test_the_calendar_shows_bryonys_valerian_on_day_162_only_on_a_save_she_comes
         assert (shown == [("bryony_reed_cuts", ("valerian",))], "bryony" in day.expected) == (comes, comes), result
 
 
-def test_the_bottle_teaches_the_sundew_under_a_call_into_the_fen() -> None:
+def test_the_bottle_needs_the_sundew_under_a_call_into_the_fen() -> None:
     case = LIB.callings["hob_moss"].case
-    assert case.guide is not None and bottle.is_teach(case.guide) and [s.act for s in case.guide.steps] == [bottle.Add("sundew")]
+    assert case.guide is None and all(w[0] == "sundew" for w in bottle.winners(case))
     assert case.subject("moss").fen and bottle.winners(case) == (BOTTLE,)
 
 

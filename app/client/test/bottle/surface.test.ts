@@ -48,13 +48,6 @@ const ready = hand(first, ['water', 'honey'], true);
 assert.equal(ready.step?.act, 'seal');
 assert.ok(allows(ready, { kind: 'seal' }) && !allows(ready, { kind: 'undo' }));
 
-// A teach guides only the sundew under the call, then steps back.
-const teach = hand(lettice, [], true);
-assert.ok(allows(teach, { kind: 'add', item: 'sundew' }) && !allows(teach, { kind: 'add', item: 'water' }));
-const taught = hand(lettice, ['sundew'], true);
-assert.equal(taught.step, null);
-assert.ok(allows(taught, { kind: 'add', item: 'salt' }) && allows(taught, { kind: 'undo' }) && !isTarget(taught, { kind: 'seal' }));
-
 // Unguided: any unused item goes in until the bottle is full; the seal and Take out need a layer.
 const free = hand(first, [], false);
 assert.ok(allows(free, { kind: 'add', item: 'honey' }) && !allows(free, { kind: 'seal' }) && !allows(free, { kind: 'undo' }));
