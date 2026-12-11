@@ -764,7 +764,12 @@
   "introductions": {
    "on": true,
    "step": null,
-   "greyed": []
+   "greyed": [],
+   "tidy": {
+    "id": "shelves",
+    "points_at": "open_shelves",
+    "line": "The jars on the shelves are out of place. Ebba ran a pencil line along the labels when she put them up, so it runs unbroken only when every jar is in its place. Tidying takes no time."
+   }
   },
   "end_card": null
  },
