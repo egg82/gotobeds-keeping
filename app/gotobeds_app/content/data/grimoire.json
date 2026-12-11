@@ -1,6 +1,9 @@
 {
   "tags": [{"id": "warming", "name": "warming"}, {"id": "binding", "name": "binding"}, {"id": "sleep", "name": "sleep"}, {"id": "memory", "name": "memory"}, {"id": "warding", "name": "warding"}],
-  "record": {"found": "Found:", "real_trouble": "Not what was asked. What was wrong.", "not_seen_to": "Not seen to."},
+  "record": {"found": "Found:", "real_trouble": "Not what was asked. What was wrong.", "not_seen_to": "Not seen to.", "yes": "Yes", "no": "No",
+    "misread_one": "\"{row}\" was {truth}. {condition} needs {has}.",
+    "misread_two": "\"{row1}\" was {truth1}, and \"{row2}\" was {truth2}. {condition} needs both the other way.",
+    "misread_ring": "\"{row}\" was {truth}, and {ring} shows it. {condition} needs {has}."},
   "entries": [
     {"id": "bryony_seventeen", "about": {"villager": "bryony"}, "hand": "mine", "kind": "fact", "text": "She is seventeen.", "learned": {"shown": "bryony_asks_seventeen"}, "source": "draft"},
     {"id": "bryony_gran_nan", "about": {"villager": "bryony"}, "hand": "mine", "kind": "fact", "text": "Her gran is Nan Teale.", "learned": {"shown": "nan_in_for_linctus"}, "source": "draft"},

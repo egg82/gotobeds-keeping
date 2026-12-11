@@ -2,23 +2,23 @@
 the rows the served condition shows the other way from the customer's truth, read from the case's fields."""
 from typing import Any
 
+import json
+import re
+from pathlib import Path
+
 import pytest
 
 from gotobeds_app.api.views.grimoire import grimoire_view
+from gotobeds_app.content import check_grimoire
 from gotobeds_app.content.diagnosis import CaseDiagnosis
-from gotobeds_app.engine import Serve, World, apply, content_from_data
-from gotobeds_app.minigames.diagnosis import case_from_data
+from gotobeds_app.engine import ContentFormatError, Serve, World, apply, content_from_data
+from gotobeds_app.minigames.diagnosis import case_from_data, survivors
 
 from tests.grimoire_contract import build as gb
 from tests.visits_contract import build as vb
 
-pytestmark = pytest.mark.xfail(strict=True, reason="#754: a wrong answer names the misread row")
-
 NAMES = {"c1": "Chill", "c2": "Nerves", "c3": "Damp", "r1": "Rubbed it in.", "r2": "Gave a tonic.", "r3": "Gave a draught."}
-WORDS = {"found": "Found:", "real_trouble": "What was wrong.", "not_seen_to": "Not seen to.", "yes": "Yes", "no": "No",
-         "misread_one": '"{row}" was {truth}. {condition} needs {has}.',
-         "misread_two": '"{row1}" was {truth1}, and "{row2}" was {truth2}. {condition} needs both the other way.',
-         "misread_ring": '"{row}" was {truth}, and {ring} shows it. {condition} needs {has}.'}
+WORDS = gb.WORDS
 
 
 def case(ring: str | None = None) -> dict[str, Any]:
@@ -68,4 +68,54 @@ def test_a_misread_ring_row_names_its_ring() -> None:
 
 
 def test_a_right_answer_names_no_row() -> None:
-    assert lines(("c1", "r1")) == ["Found: Chill", "Rubbed it in.", "went well"]
+    assert lines(("c1", "r1")) == ["Found: Chill", "Rubbed it in.", "went well", "What was wrong."]
+
+
+def test_the_condition_and_rows_come_from_the_case_fields_in_row_order() -> None:
+    diagnosis = CaseDiagnosis(case_from_data(case("kit")))
+    assert [(m.name, m.ring, m.truth, m.has) for m in diagnosis.misread("c2")] == [
+        ("She is yawning", "kit", "yes", "no"), ("It is worse at night", None, "yes", "no")]
+    assert diagnosis.misread("c1") == diagnosis.misread("nope") == ()
+
+
+def test_a_template_must_use_exactly_its_own_fields() -> None:
+    for key, bad in (("misread_one", "{row} was {truth}. {condition} needs {has} and {ring}."), ("misread_two", "{row1} was {truth1}."),
+                     ("misread_ring", "{row} {truth} {ring} {condition} {has")):
+        data = gb.content_data([])
+        data["grimoire"]["record"] = {**WORDS, key: bad}
+        with pytest.raises(ContentFormatError) as raised:
+            content_from_data(data)
+        assert raised.value.where == f"grimoire.record.{key}"
+
+
+def test_a_condition_showing_three_rows_the_other_way_is_refused() -> None:
+    three = case()
+    three["features"].append({"id": "f3", "name": "It aches"})
+    three["truth"]["f3"] = "yes"
+    for c in three["conditions"]:
+        c["has"]["f3"] = "no" if c["id"] == "c2" else "either"
+    three["conditions"][1]["has"]["f2"] = "no"
+    data = gb.content_data([{**gb.entry("case_d_plain", {"case": "d_plain"}), "about": {"villager": "wilf"}, "went": {"cured_a": "a"}}])
+    data["grimoire"]["record"] = WORDS
+    found = check_grimoire(content_from_data(data), {}, {}, diagnoses={"case_a": case_from_data(three)})
+    assert [(p.where, p.reason) for p in found if p.reason == "too_many_misread"] == [("cases.case_a.conditions[1]", "too_many_misread")]
+
+
+def test_yes_and_no_are_written_as_the_table_cells_show_them() -> None:
+    table = (Path(__file__).parents[2] / "client/src/diagnosis/draw/table.ts").read_text()
+    [(yes, no)] = re.findall(r"SAYS: Record<string, string> = \{ yes: '(\w+)', no: '(\w+)'", table)
+    record = json.loads((Path(gb.__file__).parents[2] / "gotobeds_app/content/data/grimoire.json").read_text())["record"]
+    assert (record["yes"], record["no"]) == (yes, no)
+
+
+def test_every_shipped_wrong_answer_names_one_or_two_rows_and_a_right_one_none() -> None:
+    cases = json.loads((Path(gb.__file__).parents[2] / "gotobeds_app/content/data/cases.json").read_text())
+    seen = {0: 0, 1: 0, 2: 0}
+    for raw in cases:
+        diagnosis, built = CaseDiagnosis(case_from_data(raw)), case_from_data(raw)
+        for c in built.conditions:
+            rows = diagnosis.misread(c.id)
+            standing = c.id in survivors(built, built.truth)
+            assert (not rows) == standing and len(rows) <= 2 and all(m.truth != m.has for m in rows), (built.id, c.id)
+            seen[len(rows)] += 1
+    assert all(seen.values()), seen
