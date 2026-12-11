@@ -8,7 +8,7 @@ from gotobeds_app.engine import (
     mornings_slept, new_game, release_work, sleep_band, stay_up_offer, to_wire,
 )
 from tests.back_room_contract.test_release import WHOLE, owed, world
-from tests.visits_contract.build import refusal, to_slot
+from tests.visits_contract.build import refusal
 
 
 def night():
