@@ -5,9 +5,12 @@ real lapse from Wat's offer on day 150."""
 import random
 from dataclasses import replace
 
+import pytest
+
 from gotobeds_app.api.views.bottle import call_work_view
 from gotobeds_app.engine import (
-    SLOT_HOURS, CallBack, Choose, EndSlot, Next, Slot, State, apply, call_work, counter, holds, new_game, when_of,
+    SLOT_HOURS, CallBack, Choose, EndSlot, Next, Slot, State, apply, call_work, counter, holds, new_game, preview_end_slot,
+    when_of,
 )
 from gotobeds_app.engine.passing.reach import possible
 from gotobeds_app.engine.endings.reached import Reached
@@ -105,3 +108,16 @@ def test_once_an_ending_is_fixed_the_lapsed_first_is_not_listed_and_holds_no_nig
     assert call_work(ended, WORLD) == () and call_work_view(ended, WORLD) == []
     assert apply(ended, EndSlot(), WORLD).day > 157
     assert not possible(ended, WORLD, when_of(WORLD, "hob_moss")), "the dog stays out of reach once nothing can be called"
+
+
+@pytest.mark.xfail(strict=True, reason="#810: the End sheet lists the commission under Lapses the night it lapses, though the band stays")
+def test_the_night_the_commission_falls_due_the_sheet_does_not_list_it_as_lapsing() -> None:
+    state = at_night(walk(offered(), 153), 153)
+    assert [o.visit for o in state.ledger] == ["wat_teaches_calling"]
+    assert [d.ref for d in preview_end_slot(state, WORLD).lapses] == []
+
+
+@pytest.mark.xfail(strict=True, reason="#810: the night the band goes, nothing on the End sheet lists it")
+def test_the_night_the_band_goes_the_sheet_lists_it() -> None:
+    preview = preview_end_slot(at_night(lapsed(), 159), WORLD)
+    assert [d.ref for d in preview.lapses] == ["wat_teaches_calling"]
