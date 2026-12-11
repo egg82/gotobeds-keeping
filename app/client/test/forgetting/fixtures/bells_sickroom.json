@@ -94,6 +94,41 @@
   "rue"
  ],
  "wish": null,
- "guide": [],
+ "guide": [
+  {
+   "act": "light",
+   "herb": "myrtle",
+   "tie": null,
+   "lights": [
+    {
+     "kind": "herb",
+     "id": "myrtle"
+    }
+   ],
+   "do": "Leave the loose end at the glowing herb.",
+   "why": "When it's done: Myrtle: it burns, and its smoke drives off the flies."
+  },
+  {
+   "act": "cut",
+   "herb": null,
+   "tie": "sage_rue",
+   "lights": [
+    {
+     "kind": "tie",
+     "id": "sage_rue"
+    }
+   ],
+   "do": "Cut the glowing thread.",
+   "why": "Fire doesn't cross a cut thread."
+  },
+  {
+   "act": "commit",
+   "herb": null,
+   "tie": null,
+   "lights": [],
+   "do": "Bind the bundle.",
+   "why": "Nothing is paid until you do this."
+  }
+ ],
  "done": ""
 }

@@ -26,7 +26,7 @@ def table_of(case: Case) -> dict[str, Any]:
     t = ring_table_of(case, case.open)
     return {
         "id": t.id, "places": t.places, "goal": t.goal, "holds": list(t.holds), "guide": [], "done": "", "everyday": t.everyday, "thread": t.thread,
-        "side": t.side,
+        "side": t.side, "goal_line": t.goal_line,
         "charms": [{"id": c.id, "name": c.name, "kind": c.kind, "names": c.names, "asks": c.asks, "rule": c.rule} for c in t.charms],
         "subjects": [{"id": i, "name": n} for i, n in t.subjects],
     }

@@ -24,8 +24,10 @@ at the least.
 from dataclasses import dataclass
 
 from ..ring.solver import MAX_WIN_SHARE
+from .finished import finished
 from .guide import check_guide, guided_plan
-from .model import Case, Plan
+from ..walk import BIND_BUNDLE, CUT, CUT_WHY, DONE, LAST_WHY, LIGHT, LIGHT_BUNDLE, LOOSE_END, WET
+from .model import Case, Commit, Cut, Guide, Light, Piece, Plan, Step, Wet
 from .rules import Reading, reading
 
 NO_WINNER = "no_winner"
@@ -101,3 +103,26 @@ def check_case(case: Case) -> Check:
     guided = check_guide(case, case.guide) if case.guide is not None else ()
     dearer = (GUIDE_DEARER,) if not guided and _guide_dearer(case, fewest) else ()
     return Check(every, tuple(p for p, _ in won), share, failures + guided + dearer)
+
+
+def walk(case: Case) -> Guide | None:
+    """The guided First `case` plays when it authors none: the forgetting plan that burns the fewest herbs and, among
+    those, lists first by the herbs' and ties' order on the hearth, then light, wet and cut in that order and the
+    commit, each herb's `why` what it does once
+    the bundle is lit (`finished`). None when no plan forgets. It has no closing line."""
+    herbs = {h.id: n for n, h in enumerate(case.herbs)}
+    ties = {t.id: n for n, t in enumerate(case.ties)}
+    best = min(_won(case), key=lambda w: (len(w[1].burnt), herbs.get(w[0].light or "", -1), herbs.get(w[0].wet or "", -1), ties.get(w[0].cut or "", -1)),
+               default=None)
+    if best is None:
+        return None
+    plan = best[0]
+    made = finished(case, plan)
+    steps = [Step(Light(plan.light), (Piece("herb", plan.light),), LOOSE_END if case.smoke else LIGHT,
+                  DONE + made[plan.light])] if plan.light else []
+    if plan.wet:
+        steps.append(Step(Wet(plan.wet), (Piece("herb", plan.wet),), WET, DONE + made[plan.wet]))
+    if plan.cut:
+        steps.append(Step(Cut(plan.cut), (Piece("tie", plan.cut),), CUT, CUT_WHY))
+    steps.append(Step(Commit(), (), BIND_BUNDLE if case.smoke else LIGHT_BUNDLE, LAST_WHY))
+    return Guide(tuple(steps), "")

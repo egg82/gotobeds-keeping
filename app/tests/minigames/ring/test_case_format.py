@@ -25,6 +25,13 @@ def test_the_guide_is_optional() -> None:
     assert case_from_data(data).guide is None
 
 
+def test_the_goal_line_is_optional_and_read_as_written() -> None:
+    assert case_from_data(small_data()).goal_line is None
+    data = small_data()
+    data["goal_line"] = "Tie it to the post."
+    assert case_from_data(data).goal_line == "Tie it to the post."
+
+
 def edit(path: tuple[Any, ...], value: Any) -> Callable[[dict[str, Any]], None]:
     def go(d: dict[str, Any]) -> None:
         node: Any = d
@@ -60,6 +67,7 @@ CASES: list[tuple[Callable[[dict[str, Any]], None], str, str]] = [
     (edit(("charms", 0, "asks"), "yes"), "charms[0].asks", "bad_type"),
     (edit(("subjects",), []), "subjects", "too_few"),
     (edit(("goal",), "nobody"), "goal", "unknown_id"),
+    (edit(("goal_line",), ""), "goal_line", "bad_type"),
     (edit(("holds",), {}), "holds", "too_few"),
     (edit(("holds",), {"freed": "x"}), "holds.freed", "bad_value"),
     (edit(("holds",), {"fast": ""}), "holds.fast", "bad_type"),

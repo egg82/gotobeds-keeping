@@ -1,11 +1,11 @@
-"""The witch bottle case format and its guided First, and the teach that guides only a first layer."""
+"""The witch bottle case format and its guided First."""
 from typing import Any
 
 import pytest
 
 from gotobeds_app.minigames.bottle import (Add, CaseFormatError, Plan, Seal, allowed, case_from_data, check_guide,
-                                           current_step, is_teach)
-from tests.minigames.bottle.sample import first, first_data, lettice, lettice_data
+                                           current_step)
+from tests.minigames.bottle.sample import first, first_data, lettice
 
 
 def test_the_samples_read() -> None:
@@ -53,23 +53,12 @@ def test_bad_data_is_refused_where_it_is(path: tuple[Any, ...], value: object, w
 def test_the_first_allows_one_action_per_step_until_it_seals() -> None:
     case = first()
     guide = case.guide
-    assert guide is not None and not is_teach(guide)
+    assert guide is not None
     assert allowed(guide, Plan(()), Add("water"))
     assert not allowed(guide, Plan(()), Add("honey"))
     assert not allowed(guide, Plan(()), Seal())
     assert allowed(guide, Plan(("water",)), Add("honey"))
-    step = current_step(guide, Plan(("water", "honey")))
-    assert step is not None and step.act == Seal()
-    assert check_guide(case, guide) == ()
-
-
-def test_a_teach_guides_its_first_layer_then_steps_back() -> None:
-    case = lettice()
-    guide = case.guide
-    assert guide is not None and is_teach(guide)
-    assert allowed(guide, Plan(()), Add("sundew")) and not allowed(guide, Plan(()), Add("water"))
-    assert current_step(guide, Plan(("sundew",))) is None
-    assert allowed(guide, Plan(("sundew",)), Add("salt")) and allowed(guide, Plan(("sundew",)), Seal())
+    assert current_step(guide, Plan(("water", "honey"))).act == Seal()
     assert check_guide(case, guide) == ()
 
 
@@ -78,7 +67,7 @@ def test_a_seal_before_the_last_step_or_a_refused_layer_fails_the_guide() -> Non
     data["guide"]["steps"].insert(0, {"act": {"kind": "seal"}, "lights": [], "do": "d", "why": "w"})
     case = case_from_data(data)
     assert case.guide is not None and check_guide(case, case.guide) == ("guide_seal_not_last",)
-    data = lettice_data()
-    data["guide"]["steps"].append(dict(data["guide"]["steps"][0]))
+    data = first_data()
+    data["guide"]["steps"].insert(1, dict(data["guide"]["steps"][0]))
     case = case_from_data(data)
     assert case.guide is not None and check_guide(case, case.guide) == ("guide_refused",)

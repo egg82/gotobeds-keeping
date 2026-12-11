@@ -741,6 +741,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** First */
+            first: boolean;
         };
         /**
          * CaseRecordView
@@ -975,6 +977,8 @@ export interface components {
             kind: string;
             /** Case */
             case: string;
+            /** First */
+            first: boolean;
         };
         /** DiagnosisScreen */
         DiagnosisScreen: {
@@ -1184,6 +1188,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** First */
+            first: boolean;
         };
         /**
          * ForgettingScreen
@@ -1669,6 +1675,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** First */
+            first: boolean;
         };
         /**
          * OfferedWaitView
@@ -1965,6 +1973,8 @@ export interface components {
             one_tap: boolean;
             /** Line */
             line: string | null;
+            /** First */
+            first: boolean;
         };
         /**
          * RemedyFromView
@@ -2541,6 +2551,8 @@ export interface components {
             thread: string | null;
             /** Side */
             side: string | null;
+            /** Goal Line */
+            goal_line: string | null;
         };
         /** TieView */
         TieView: {

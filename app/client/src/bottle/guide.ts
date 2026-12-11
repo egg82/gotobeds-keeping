@@ -1,8 +1,7 @@
 // Which taps the bottle surface lets through. Putting a layer in is one tap on an item; "Take out the top layer" takes
 // the last one out and Start again all of them. While a guide runs (the case's `guide`, from the API), only its current
-// step's action acts (docs/decisions/teaching.md, "Minigames teach by trying, not by text"); a teach (a guide with no
-// seal) steps back once its layers are in. The step a plan is on follows the server's `current_step`
-// (gotobeds_app/minigames/bottle/guide.py).
+// step's action acts (docs/decisions/teaching.md, "Minigames teach by trying, not by text"). The step a plan is on
+// follows the server's `current_step` (gotobeds_app/minigames/bottle/guide.py).
 import type { BottleView, LineView } from '../api';
 import type { Plan, Reading } from './reading';
 
@@ -19,7 +18,7 @@ export interface Hand {
   reading: Reading;
   /** The most layers the bottle takes. */
   layers: number;
-  /** The guided step now current, or null (unguided, a teach stepped back, or the walk-through). */
+  /** The guided step now current, or null (unguided, or the walk-through). */
   step: Step | null;
   guided: boolean;
   /** What the asker said to the last seal that missed, until the plan changes; null otherwise. */
@@ -28,8 +27,7 @@ export interface Hand {
   locked: boolean;
 }
 
-/** The step `plan` is on: the first layer it does not have at that height, else the seal; null once a teach's layers
- * are all in. */
+/** The step `plan` is on: the first layer it does not have at that height, else the seal. */
 export function currentStep(guide: Step[], plan: Plan): Step | null {
   return guide.find((s, i) => s.act !== 'add' || plan[i] !== s.item) ?? null;
 }

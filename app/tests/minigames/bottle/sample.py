@@ -1,7 +1,6 @@
 """Witch bottle cases for the tests, ported from the minigame mock-up's bottle. `first_data()` is a two-layer guided
 First (a call, then honey on top, the salt left out); `lettice_data()` the mock-up's Lettice's bottle with the sundew ruling on #99 added:
-Jory and the drowned stand in the fen, so the call reaches them only with sundew beneath it, which its
-one-step teach shows."""
+Jory and the drowned stand in the fen, so the call reaches them only with sundew beneath it."""
 import copy
 from typing import Any
 
@@ -47,13 +46,6 @@ LETTICE: dict[str, Any] = {
     "goal": {"comes": ["jory"], "gentle": True},
     "layers": 5,
     "outcome": "jory_comes",
-    "guide": {
-        "steps": [
-            {"act": {"kind": "add", "item": "sundew"}, "lights": [{"kind": "item", "id": "sundew"}, {"kind": "subject", "id": "jory"}],
-             "do": "Put the sundew in first.", "why": "The taken in the fen answer only with sundew beneath."},
-        ],
-        "done": "The bottle is sealed.",
-    },
 }
 
 
