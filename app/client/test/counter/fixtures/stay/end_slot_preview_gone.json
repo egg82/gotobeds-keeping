@@ -54,6 +54,28 @@
  "gives_way": [],
  "skipped": [
   {
+   "day": 159,
+   "month": 7,
+   "day_of_month": 10,
+   "weekday": "friday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waning_crescent",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "green",
+   "weather": "fog"
+  },
+  {
    "day": 160,
    "month": 7,
    "day_of_month": 11,

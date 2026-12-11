@@ -184,9 +184,9 @@ export function nightText(day: Pick<DayView, 'weekday'>): string {
   return `${capitalise(day.weekday)} night`;
 }
 
-/** "Until Friday night": the last night a lapsed working can be done. */
-export function untilNightText(day: Pick<DayView, 'weekday'>): string {
-  return `Until ${nightText(day)}`;
+/** "Lapsed · can still be called back until Friday night": a lapsed working, and the last night it can still be done. */
+export function lapsedNightText(day: Pick<DayView, 'weekday'>): string {
+  return `Lapsed · can still be called back until ${nightText(day)}`;
 }
 
 /** "Tue 10 Mar": `dayText` short, for a line that must fit the plaque. */
