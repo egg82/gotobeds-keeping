@@ -61,3 +61,27 @@ def test_a_visit_with_every_candidate_said_brings_no_news_and_the_readout_counts
     season = W.calendar.facts(day).season
     assert said.per_season() == {season: (1, 0, 0)}
     assert silent.per_season() == {season: (0, 1, 0)}
+
+
+def _first_visit_with_news():
+    for d in W.content.days.played:
+        for slot in FRONT:
+            for v in coming(W, SEED, d.day, slot):
+                if W.content.visit_by_id[v].news:
+                    return d.day, W.content.visit_by_id[v]
+    raise AssertionError("no visit with news")
+
+
+def test_a_reload_in_the_same_stay_keeps_the_line_it_said():
+    day, visit = _first_visit_with_news()
+    state = with_news_said(replace(new_game(SEED, W), day=day, next_up=(visit.id,)), W)
+    line = news_line(state, W, visit)
+    assert line is not None and news_line(state, W, visit) == line
+
+
+def test_a_visit_in_a_later_stay_does_not_say_the_line_of_its_earlier_stay():
+    day, visit = _first_visit_with_news()
+    first = news_line(replace(new_game(SEED, W), day=day, next_up=(visit.id,)), W, visit)
+    later = replace(new_game(SEED, W), day=day + 40, next_up=(visit.id,), said=((visit.id, first, day),))
+    assert news_line(later, W, visit) != first
+    assert with_news_said(later, W).said.count((visit.id, first, day)) == 1
