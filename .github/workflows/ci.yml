@@ -218,9 +218,10 @@ jobs:
 
   # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering/simulator.md,
   # "Simulator"): every steered branch and name, and the route floor. Two jobs, since the two together would not fit the
-  # pull-request budget; the branch runs are independent, so sim-sweep plays them across the runner's cores. Its two
-  # legs play every run, and each checks the invariants of its own half of them (`--shard`); the job fails, or is
-  # cancelled, unless both legs pass, so ci-ok still waits on the one name.
+  # pull-request budget; the branch runs are independent, so sim-sweep plays them across the runner's cores. Its four
+  # legs play every run, and each checks the invariants of its own quarter of them (`--shard`); two legs took 1:36 to
+  # 2:51 and one was cancelled at the 3 minutes. The job fails, or is cancelled, unless every leg passes, so ci-ok still
+  # waits on the one name; tests/gates/test_sweep_shards.py holds that the legs are every shard of one split.
   sim-sweep:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -229,7 +230,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ["1/2", "2/2"]
+        shard: ["1/4", "2/4", "3/4", "4/4"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
