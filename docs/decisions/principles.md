@@ -156,6 +156,11 @@ What counts as a mark, and how it is checked:
   story weeks with no mark may not rise above its floor in `marks_floor.json`, and one under its floor fails until the
   floor is lowered: the floor started at what was measured after the first batch of echoes (#760) and only tightens,
   toward none.
+- **News on a reading counts toward density** (design ruling on #799). A news line whose `when` reads a patron's `trust`,
+  a patron's `way`, or the `years` spent or left, naming some of that reading's states and not all, is a mark in the
+  density count (`is_news_mark`, `app/gotobeds_app/content/marks/`): how the player kept the shop decides which holds.
+  A scene or visit keyed so is not counted. A rumour is not counted yet: it has no `when` and is told on its day to every
+  player alike, so it answers no choice. The floor was not touched.
 - **The room.** A choice that the story says changes a physical thing in the shop shows in the room, wherever the kit
   has the art for it.
 
