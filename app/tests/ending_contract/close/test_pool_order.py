@@ -3,9 +3,8 @@ then ends"): groups come by kind, and a group's kind is a field on the group, ne
 from dataclasses import replace
 
 from gotobeds_app.engine import close_chosen
-from gotobeds_app.engine.content.model_endings import POOL_KINDS
-from tests.ending_contract.close.test_close import _fixed
-from tests.ending_contract.shipped_walk import shipped_world
+from gotobeds_app.engine.content.model_endings import POOL_KINDS, Close
+from tests.ending_contract.shipped_walk import fixed, shipped_world
 
 CONTROL = (("bryony_keep_gran", "you_asked"), ("nan_undo_gran", "gran_freed"), ("lettice_forget", "declined"),
            ("wat_kit_grow", "kit_grows"), ("wat_sedge_rings", "almswoman_freed"), ("abner_maud_changing", "maud_changing"),
@@ -14,26 +13,25 @@ CONTROL = (("bryony_keep_gran", "you_asked"), ("nan_undo_gran", "gran_freed"), (
 Maud changing, and Bryony's wedding off."""
 
 
-def _pool():
-    close = shipped_world().content.endings.close
-    assert close is not None and close.pool
-    return close.pool
+def _close() -> Close:
+    endings = shipped_world().content.endings
+    assert endings is not None and endings.close is not None
+    return endings.close
 
 
 def test_every_pool_group_has_a_kind_and_the_kinds_come_in_the_rules_order():
-    kinds = [g.kind for g in _pool()]
+    kinds = [g.kind for g in _close().pool]
     assert all(k in POOL_KINDS for k in kinds), kinds
     assert set(kinds) == set(POOL_KINDS), "every kind is used, so the order below covers each"
     assert kinds == sorted(kinds, key=POOL_KINDS.index)
 
 
 def test_the_finale_groups_carry_no_kind():
-    close = shipped_world().content.endings.close
-    assert all(g.kind is None for g in close.finale)
+    assert all(g.kind is None for g in _close().finale)
 
 
 def test_the_control_close_plays_both_refusals_with_every_release_held():
     w = shipped_world()
-    state = replace(_fixed("nine_nights", "patron", CONTROL), learned=(("list_bryony_tom", 200),))
+    state = replace(fixed("nine_nights", "patron", "light", results=CONTROL), learned=(("list_bryony_tom", 200),))
     played = close_chosen(state, w, "nine_nights")
     assert "epi_lettice_refused_warm" in played and "epi_wedding_off_warm" in played
