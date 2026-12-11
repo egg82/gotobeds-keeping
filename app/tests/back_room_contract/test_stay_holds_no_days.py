@@ -4,37 +4,30 @@ import pytest
 from dataclasses import replace
 
 from gotobeds_app import engine
-from gotobeds_app.engine import (
-    SLOT_HOURS, EndSlot, Open, Refused, Slot, apply, call_work, new_game, preview_end_slot,
-)
+from gotobeds_app.engine import SLOT_HOURS, EndSlot, Open, Refused, Slot, State, apply, call_work, new_game, preview_end_slot
 from gotobeds_app.engine.counter.visits import expire
 from gotobeds_app.engine.commands.wire import from_wire, to_wire
-from gotobeds_app.services import shipped
-from tests.back_room_contract.test_browband_stays import BAND, WORLD, at_night, offered, walk
+from tests.back_room_contract.test_browband_stays import WORLD, at_night, offered, walk
 
-_pending = pytest.mark.xfail(strict=True, raises=(AssertionError, AttributeError, Refused), reason="#832")
 KEEPING = Open("bryony_gran_tired", 100, owes="sleep_tea", outcome="bryony_sleep_tea")
 
 
-def lapse_night() -> "State":  # noqa: F821
+def lapse_night() -> State:
     return at_night(walk(offered(), 153), 153)
 
 
-@_pending
 def test_a_night_ends_with_a_skip_while_the_stay_is_callable() -> None:
     after = apply(lapse_night(), EndSlot(), WORLD)
     assert after.day == 158 and after.ledger == ()
     assert [w.refused for w in call_work(at_night(after, 158), WORLD)] == [None], "still callable on the next played night"
 
 
-@_pending
 def test_the_sheet_on_the_lapse_night_shows_the_skip_and_the_stay_still_callable() -> None:
     preview = preview_end_slot(lapse_night(), WORLD)
     assert preview.arrives.day == 158 and [d.day for d in preview.skipped] == [154, 155, 156, 157]
     assert [(s.day, s.ref, s.gone) for s in preview.stays] == [(159, "wat_teaches_calling", False)]
 
 
-@_pending
 def test_a_skip_past_the_last_night_lists_the_object_as_gone() -> None:
     state = replace(at_night(walk(offered(), 158), 158), day=158)
     after = preview_end_slot(state, WORLD)
@@ -42,7 +35,6 @@ def test_a_skip_past_the_last_night_lists_the_object_as_gone() -> None:
     assert [(s.day, s.ref, s.gone) for s in after.stays] == [(159, "wat_teaches_calling", True)]
 
 
-@_pending
 def test_letting_an_owed_calling_go_lapses_it_now_and_ends_its_stay() -> None:
     owed = offered()
     lapsed = expire(replace(owed, day=owed.day + 5), WORLD)
@@ -52,7 +44,6 @@ def test_letting_an_owed_calling_go_lapses_it_now_and_ends_its_stay() -> None:
     assert call_work(at_night(after, 152), WORLD) == (), "the object goes back with the lapse"
 
 
-@_pending
 def test_letting_a_lapsed_stay_go_ends_it_and_costs_nothing_more() -> None:
     state = walk(offered(), 154)
     after = apply(state, engine.LetItGo("wat_teaches_calling"), WORLD)
@@ -60,7 +51,6 @@ def test_letting_a_lapsed_stay_go_ends_it_and_costs_nothing_more() -> None:
     assert apply(at_night(after, 153), EndSlot(), WORLD).day >= 158
 
 
-@_pending
 def test_letting_owed_work_go_settles_it_as_its_lapse_would() -> None:
     state = replace(new_game(1, WORLD), ledger=(KEEPING,), day=95, slot=Slot.AFTERNOON, hours_left=SLOT_HOURS[Slot.AFTERNOON])
     lapsed = expire(replace(state, day=KEEPING.due + 1), WORLD)
@@ -69,7 +59,6 @@ def test_letting_owed_work_go_settles_it_as_its_lapse_would() -> None:
     assert dict(after.trust) != dict(state.trust), "a promise broken moves trust"
 
 
-@_pending
 def test_it_is_refused_for_what_is_not_open_and_for_a_remedy_set_aside() -> None:
     state = replace(new_game(1, WORLD), ledger=(replace(KEEPING, set_aside=True),))
     for visit in ("bryony_gran_tired", "nobody"):
@@ -77,6 +66,5 @@ def test_it_is_refused_for_what_is_not_open_and_for_a_remedy_set_aside() -> None
             apply(replace(new_game(1, WORLD) if visit == "nobody" else state), engine.LetItGo(visit), WORLD)
 
 
-@_pending
 def test_the_wire_form_round_trips() -> None:
     assert to_wire(engine.LetItGo("x")) == ("let_it_go", {"visit": "x"}) and from_wire("let_it_go", {"visit": "x"}) == engine.LetItGo("x")

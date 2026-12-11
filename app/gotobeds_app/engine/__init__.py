@@ -202,7 +202,7 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw
 from .commands import (
-    Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
+    Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
     Unthread, Wait, WaitFor)
 from .beat import KINDS as BEAT_KINDS, beat_kind
 from .commands.wire import from_wire, to_wire
@@ -221,7 +221,7 @@ from .supply.schedule import (
 )
 from .supply.source import SOURCING_SLOT, Offer, feeds_owed, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
-from .back_room.call import CallWork, call_work, stay_ring
+from .back_room.call import CallWork, call_work, stay_ring, stayed, stays_until
 from .back_room.release import ReleaseWork, board_shown, release_work
 from .back_room.forgetting import ForgetWork, forget_work
 from .back_room.renewal import Renewal, renewals
@@ -295,6 +295,6 @@ __all__ = [
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
-    "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_ring",
-    "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "DECLINED", "is_offer",
+    "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_ring", "stayed", "stays_until",
+    "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "LetItGo", "DECLINED", "is_offer",
 ]

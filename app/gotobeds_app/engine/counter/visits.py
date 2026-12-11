@@ -67,7 +67,7 @@ from ..slots import counter_time_left, is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
-from .lapse import lapse
+from .lapsing.lapse import lapse
 from .wants import put_up
 from .customers import is_customer, serve_hours
 from ..standing.first_case import note_first_case
@@ -175,7 +175,7 @@ def lapsing(state: State, day: int) -> tuple[Open, ...]:
 
 
 def expire(state: State, world: World) -> State:
-    """On entering a day: every commission due before it lapses (`lapse.py`)."""
+    """On entering a day: every commission due before it lapses (`lapsing/lapse.py`)."""
     return lapse(state, world, lapsing(state, state.day))
 
 

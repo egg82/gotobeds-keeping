@@ -732,6 +732,7 @@ export interface components {
             name: string;
             due: components["schemas"]["DayView"] | null;
             stays_until: components["schemas"]["DayView"] | null;
+            let_go: components["schemas"]["LetGoView"] | null;
             /** Hours */
             hours: number;
             /** Years */
@@ -1487,8 +1488,19 @@ export interface components {
             taken: components["schemas"]["TermView"] | null;
             /** Declinable */
             declinable: boolean;
+            let_go: components["schemas"]["LetGoView"] | null;
             /** No Counter Time */
             no_counter_time: boolean;
+        };
+        /**
+         * LetGoView
+         * @description What a `let_it_go` command naming the commission would do, offered only while it would be accepted.
+         */
+        LetGoView: {
+            /** Promise Broken */
+            promise_broken: boolean;
+            /** Ring */
+            ring: string | null;
         };
         /** Lifted */
         Lifted: {

@@ -56,6 +56,7 @@
    "terms": [],
    "taken": null,
    "declinable": true,
+   "let_go": null,
    "no_counter_time": false
   },
   {
@@ -121,6 +122,10 @@
     "page": null
    },
    "declinable": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": null
+   },
    "no_counter_time": false
   }
  ],

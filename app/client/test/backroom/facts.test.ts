@@ -109,6 +109,8 @@ assert.deepEqual([held.state, held.slack, held.renew], ['no due date', false, nu
 // A lapsed calling that stays has no due day (the API sends `due` null and `stays_until` its last day, with the
 // calendar's weekday): the slip names Wat and the last night, not a deadline.
 const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', villager: { id: 'wat', name: 'Wat Fenner', portrait: null },
-  due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' }, hours: 6, years: 3, workable: true, sticks_mark: null };
+  due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' },
+  let_go: { promise_broken: false, ring: 'The band' }, hours: 6, years: 3, workable: true, sticks_mark: null };
 const staysSlip = callFacts(stays, [], before.costs);
-assert.deepEqual([staysSlip.who, staysSlip.due], ['Wat Fenner', 'Until Friday night']);
+assert.deepEqual([staysSlip.who, staysSlip.due], ['Wat Fenner', 'Lapsed, until Friday night']);
+assert.deepEqual(staysSlip.letGo, { visit: 'v', first: 'Wat', view: { promise_broken: false, ring: 'The band' } });

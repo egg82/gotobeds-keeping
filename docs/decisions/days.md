@@ -41,7 +41,8 @@ Days pass without play in two ways, both cheap, first-class engine paths, and ne
 cheated of time:
 
 - **A chapter skip**, made by the game: it runs only when the ledger is empty, with no open commission, promise or
-  deadline. While anything is open the game never skips a day.
+  deadline. While anything is open the game never skips a day. A lapsed commission's object left callable (a stay) is not
+  open: it holds no days, and stays callable on any played night until its last (`docs/decisions/workings.md`).
   The skip is part of ending a night: any night whose dawn finds the ledger empty lands on the next played day's
   morning, and the end-slot preview shows it first. With no later played day in content there is no skip. After an arc's
   last day the pages end on that day's `skip_line`, in the shop's voice. Any other pass, a wait's too, ends on one line

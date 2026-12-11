@@ -1,10 +1,10 @@
 """A commission settling as a missed date does (docs/decisions/days.md, "Every played day is worth playing"): it leaves the
 ledger recording `"none"`, and work promised on it is a promise broken to its patron. Entering a day lapses every commission
-due before it (`visits.expire`); `LetGo` lapses one now (`let_it_go.py`)."""
+due before it (`visits.expire`); `LetItGo` lapses one now (`let_it_go.py`)."""
 
-from ..standing.patrons import broken
-from ..state import Open, State, replace
-from ..world import World
+from ...standing.patrons import broken
+from ...state import Open, State, replace
+from ...world import World
 
 
 def lapse(state: State, world: World, gone: tuple[Open, ...]) -> State:

@@ -18,6 +18,7 @@ import { JarSheet } from '../jars/sheet';
 import type { Send } from '../counter/talk/choices';
 import { DOWN_LINE, FULL_DAY_LINE } from '../counter/talk/play';
 import { EndSheet, endSlot } from '../counter/time/end';
+import { LetItGoSheet } from '../counter/time/let-it-go';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { openThreading } from '../threading/open';
 import { openUnthreading } from '../unthreading/open';
@@ -123,6 +124,7 @@ export class BackRoomState implements PageState {
         (control) => this.send(view, control, 'renew', { ring: renew.ring })),
       unthreadNow: (work) => void this.openRing(view, () => getUnthreading(view.save_id, work.release), (cord) => releaseScreen(backRoomFrom(view), work, cord),
         (control) => this.send(view, control, 'unthread', { visit: work.visit, charms: [] })),
+      letItGo: (ask) => this.stack.push(new LetItGoSheet(this.stack, ask, this.links.send)),
       stayUp: (control) => void this.send(view, control, 'stay_up', {}),
       openCalendar: () => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send)),
       openWindow: () => this.stack.push(new WindowSheet(this.stack, counter)),

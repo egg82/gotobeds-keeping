@@ -2545,6 +2545,16 @@
               }
             ]
           },
+          "let_go": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LetGoView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "hours": {
             "type": "integer",
             "title": "Hours"
@@ -2578,6 +2588,7 @@
           "name",
           "due",
           "stays_until",
+          "let_go",
           "hours",
           "years",
           "workable",
@@ -4979,6 +4990,16 @@
             "type": "boolean",
             "title": "Declinable"
           },
+          "let_go": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LetGoView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "no_counter_time": {
             "type": "boolean",
             "title": "No Counter Time"
@@ -5001,10 +5022,37 @@
           "terms",
           "taken",
           "declinable",
+          "let_go",
           "no_counter_time"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."
+      },
+      "LetGoView": {
+        "properties": {
+          "promise_broken": {
+            "type": "boolean",
+            "title": "Promise Broken"
+          },
+          "ring": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ring"
+          }
+        },
+        "type": "object",
+        "required": [
+          "promise_broken",
+          "ring"
+        ],
+        "title": "LetGoView",
+        "description": "What a `let_it_go` command naming the commission would do, offered only while it would be accepted."
       },
       "Lifted": {
         "properties": {

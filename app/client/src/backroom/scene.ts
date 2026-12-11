@@ -13,6 +13,7 @@ import { actionButton, decision, region, type ActionId } from '../actions/vocabu
 import type { Kind } from '../counter/art';
 import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
+import type { LetGoAsk } from '../counter/time/let-it-go';
 import { drawBackFurniture, drawTableThings } from './furniture';
 import './furniture.css';
 
@@ -24,6 +25,8 @@ export interface RoomActions {
   unthreadNow(work: ReleaseFacts, control: HTMLElement): void;
   /** Opens the screen of a slack ring on the wall, where it is renewed: no threading. */
   renew(renew: RenewFacts, control: HTMLElement): void;
+  /** Asks before a lapsed working's stay is let go (`counter/time/let-it-go.ts`). */
+  letItGo(ask: LetGoAsk, control: HTMLElement): void;
   /** Stays up the night: another night's hours for tomorrow's morning. */
   stayUp(control: HTMLElement): void;
   openCalendar(): void;
@@ -67,6 +70,14 @@ function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | Fo
   return slip;
 }
 
+/** The button under a lapsed calling's slip that lets it go, which ends its stay; nothing for a working still owed. */
+function letGoNote(doc: Document, work: CallFacts, actions: RoomActions): HTMLElement[] {
+  const ask = work.letGo;
+  if (ask === null) return [];
+  const button = actionButton(doc, 'let_it_go', { visit: work.visit }, 'obj hand quiet', (b) => actions.letItGo(ask, b));
+  return [decision(region(el(doc, 'div', 'stay-note', button), 'wall'))];
+}
+
 /** A releasing with nothing to decide, opened from the choices row on its ring's screen, with the slip's price and note. */
 function unthreadNow(doc: Document, work: ReleaseFacts, actions: RoomActions): HTMLElement {
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price),
@@ -108,7 +119,9 @@ function said(doc: Document, lines: LineView[]): HTMLElement[] {
 function slips(doc: Document, room: BackRoom, lines: LineView[], actions: RoomActions): HTMLElement {
   const releases = room.releases.filter((r) => !r.oneTap);
   return region(el(doc, 'div', 'slips',
-    ...[...room.work, ...releases, ...room.callings, ...room.forgettings].map((w) => workSlip(doc, w, actions)),
+    ...[...room.work, ...releases].map((w) => workSlip(doc, w, actions)),
+    ...room.callings.flatMap((w) => [workSlip(doc, w, actions), ...letGoNote(doc, w, actions)]),
+    ...room.forgettings.map((w) => workSlip(doc, w, actions)),
     ...said(doc, lines)), 'surface');
 }
 

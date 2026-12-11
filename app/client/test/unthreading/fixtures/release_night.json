@@ -107,7 +107,11 @@
     "page": null
    },
    "declinable": false,
-   "no_counter_time": false
+   "no_counter_time": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": null
+   }
   }
  ],
  "wants": [],

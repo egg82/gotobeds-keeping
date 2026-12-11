@@ -56,7 +56,8 @@
    "terms": [],
    "taken": null,
    "declinable": false,
-   "no_counter_time": false
+   "no_counter_time": false,
+   "let_go": null
   }
  ],
  "wants": [],
@@ -336,7 +337,8 @@
    "hours": 6,
    "years": 8,
    "workable": true,
-   "sticks_mark": true
+   "sticks_mark": true,
+   "let_go": null
   }
  ],
  "forget_work": [],
