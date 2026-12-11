@@ -68,7 +68,7 @@ With "Introduce the shop" on, day 1's morning brings the notes on the wall and t
 afternoon the grimoire, its night the wait for the cart after Wilf goes. Day 2's morning brings the salt eels' step at the
 mortar once Josiah has gone, the morning the salt comes and the shop can make them, and its night the calendar; the
 window and End come at later quiet moments (the diligent run's order). The back room's door comes at the first night
-with work there (`docs/decisions/teaching.md`, "Every mechanic is pointed
+with work there to do, and its early tap says nothing waits there yet (`docs/decisions/teaching.md`, "Every mechanic is pointed
 at once, the first time it is needed").
 
 ### Lent: days 10 to 42

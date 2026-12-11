@@ -12,7 +12,8 @@ field of the state:
 - `wait_offered`: the settled counter offers a wait (`supply/blocked.py`).
 - `want_makeable`: a want's recipe can be made now.
 - `want_at_night`: it is night, and a want's recipe is known and its inputs held, so it could be made by day.
-- `night_work`: it is night and the back room holds work: a working owed or a ring to renew.
+- `night_work`: it is night and the back room holds work that can be done now: a working owed or a ring to renew, not
+  one refused.
 - `night_short`: it is night, staying up is accepted, and some owed working needs more hours than the night has left.
 - `quiet`: the slot holds nothing more (`passing/empty.py`, `is_empty`).
 - `slot_passes`: the slot holds nothing more; the step points at the pass itself, so it alone does not hold the slot.
@@ -25,11 +26,7 @@ slot). A save named before introductions counts every step with `greys` as done 
 A thing the save has already used counts as introduced, in every save: as a command applies, `used` records each step
 whose `points_at` that command used (`_uses`), not shown, until an ending is fixed. It changes nothing a command does."""
 
-from ..back_room.call import call_work
-from ..back_room.forgetting import forget_work
-from ..back_room.night import night_work
-from ..back_room.release import release_work
-from ..back_room.renewal import renewals
+from ..back_room.doable import SHORT, refusals
 from ..back_room.stay_up import stay_up_offer
 from ..commands import (Burn, CallBack, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Renew,
                         SetAside, StayUp, Thread, Unthread, WaitFor)
@@ -45,8 +42,6 @@ from ..world import World
 from .order import counter
 from .wants import standing
 
-SHORT = "not_enough_hours"
-
 
 def done(state: State, intro: Introduction) -> bool:
     return (state.bar_introduced and intro.greys) or any(i == intro.id for i, _, _, _ in state.introduced)
@@ -55,12 +50,6 @@ def done(state: State, intro: Introduction) -> bool:
 def _shown_here(state: State) -> bool:
     """A step has been on screen in this slot already."""
     return any(shown and (d, s) == (state.day, state.slot) for _, d, s, shown in state.introduced)
-
-
-def _work(state: State, world: World) -> list[str | None]:
-    """Why each piece of the night's owed work would be refused (None: it can be done now)."""
-    return [w.refused for w in (*night_work(state, world), *release_work(state, world), *call_work(state, world),
-                                *forget_work(state, world))]
 
 
 def _could_make(state: State, world: World) -> bool:
@@ -84,10 +73,10 @@ def holds(state: State, world: World, when: str) -> bool:
         case "want_at_night":
             return night and _could_make(state, world)
         case "night_work":
-            return night and (bool(_work(state, world)) or bool(renewals(state, world)))
+            return night and None in refusals(state, world)
         case "night_short":
             offer = stay_up_offer(state, world)
-            return night and offer is not None and offer.refused is None and SHORT in _work(state, world)
+            return night and offer is not None and offer.refused is None and SHORT in refusals(state, world)
         case "quiet" | "slot_passes":
             return is_empty(state, world)
         case _:

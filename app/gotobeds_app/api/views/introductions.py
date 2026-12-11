@@ -13,7 +13,7 @@ class IntroductionView(BaseModel):
     points_at: str
     """The action id (the client's vocabulary) of the control it lights, or "wall" for the notes on the wall."""
     line: str
-    """What the shop says, in its voice."""
+    """What the shop says, in its voice; for a greyed control, what it says when tapped early."""
 
 
 class IntroductionsView(BaseModel):
@@ -27,11 +27,11 @@ class IntroductionsView(BaseModel):
     opens it. Empty with the switch off."""
 
 
-def _view(intro: engine.Introduction) -> IntroductionView:
-    return IntroductionView(id=intro.id, points_at=intro.points_at, line=intro.line)
+def _view(intro: engine.Introduction, line: str) -> IntroductionView:
+    return IntroductionView(id=intro.id, points_at=intro.points_at, line=line)
 
 
 def introductions_view(state: engine.State, world: engine.World) -> IntroductionsView:
     now = engine.introduction_step(state, world)
-    return IntroductionsView(on=state.introducing, step=None if now is None else _view(now),
-                             greyed=[_view(g) for g in engine.greyed(state, world)])
+    return IntroductionsView(on=state.introducing, step=None if now is None else _view(now, now.line),
+                             greyed=[_view(g, g.grey_line or g.line) for g in engine.greyed(state, world)])

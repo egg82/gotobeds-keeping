@@ -7,7 +7,8 @@ is introduced and nothing is greyed):
 introductions: {"steps": [step, ...] (at least 1), "source"}
 step:          {"id", "points_at": a vocabulary action id (app/client/src/actions/vocabulary.ts), "wall" (the notes
                 on the counter's wall) or "end_done_slot" (End while the slot is done), "when": one of `WHEN`, "line": what the shop says, "greys"?: bool (default false:
-                true for a control on the bar, drawn greyed until its step is done or skipped), "source"}
+                true for a control on the bar, drawn greyed until its step is done or skipped), "grey_line"?: what
+                the greyed control says when tapped instead of `line` (default `line`; only with "greys"), "source"}
 ```
 
 A step id repeated is `duplicate_id`, and so is a second step pointing at the same thing with the same `when`; a
@@ -35,17 +36,21 @@ class Introduction:
     when: str
     line: str
     greys: bool
+    grey_line: str | None
     source: str
 
 
 def _step(data: Any, where: str) -> Introduction:
-    o = obj(data, where, ("id", "points_at", "when", "line", "source"), ("greys",))
+    o = obj(data, where, ("id", "points_at", "when", "line", "source"), ("greys", "grey_line"))
     when = text(o["when"], at(where, "when"))
     if when not in WHEN:
         raise Fault(at(where, "when"), "unknown_when")
+    greys = flag(o["greys"], at(where, "greys")) if "greys" in o else False
+    grey_line = text(o["grey_line"], at(where, "grey_line")) if "grey_line" in o else None
+    if grey_line is not None and not greys:
+        raise Fault(at(where, "grey_line"), "grey_line_without_greys")
     return Introduction(text(o["id"], at(where, "id")), text(o["points_at"], at(where, "points_at")), when,
-                        text(o["line"], at(where, "line")), flag(o["greys"], at(where, "greys")) if "greys" in o else False,
-                        source(o, where))
+                        text(o["line"], at(where, "line")), greys, grey_line, source(o, where))
 
 
 @faults_as(ContentFormatError)

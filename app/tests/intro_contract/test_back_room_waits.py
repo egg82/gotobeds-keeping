@@ -1,10 +1,11 @@
 """The back room says work waits only when it does (#746): its greyed tap line is true at any moment, a refused owed
 item is not night work, and staying up is offered only on a night with work that can be done tonight. Each from a real
 state of the shipped content."""
+
 import pytest
 
 from gotobeds_app.api.views.introductions import introductions_view
-from gotobeds_app.engine import EndSlot, Name, Serve, Slot, State, Wait, apply, counter, new_game, night_work, stay_up_offer
+from gotobeds_app.engine import EndSlot, Name, Refused, Serve, Slot, State, StayUp, Wait, apply, counter, new_game, night_work, stay_up_offer
 from gotobeds_app.engine.counter.introduce import holds
 from tests.sim_contract.lib import library
 
@@ -24,7 +25,6 @@ def _night(owed: bool) -> State:
     return state
 
 
-@pytest.mark.xfail(strict=True, reason="#746")
 def test_the_greyed_back_room_says_nothing_waits_whatever_the_moment() -> None:
     world = library().world()
     for state in (_night(False), _night(True)):
@@ -32,7 +32,6 @@ def test_the_greyed_back_room_says_nothing_waits_whatever_the_moment() -> None:
         assert grey.line == "Nothing waits in the back room yet."
 
 
-@pytest.mark.xfail(strict=True, reason="#746")
 def test_a_refused_owed_item_is_not_night_work() -> None:
     world = library().world()
     state = apply(_night(True), Wait(1), world)
@@ -41,9 +40,14 @@ def test_a_refused_owed_item_is_not_night_work() -> None:
     assert holds(_night(True), world, "night_work"), "work that can be done tonight still counts"
 
 
-@pytest.mark.xfail(strict=True, reason="#746")
 def test_staying_up_is_offered_only_on_a_night_with_work_to_do_tonight() -> None:
     world = library().world()
     assert stay_up_offer(_night(False), world) is None
     offer = stay_up_offer(_night(True), world)
     assert offer is not None and offer.refused is None
+
+
+def test_staying_up_with_nothing_to_do_tonight_is_refused() -> None:
+    world = library().world()
+    with pytest.raises(Refused, match="no_work_tonight"):
+        apply(_night(False), StayUp(), world)

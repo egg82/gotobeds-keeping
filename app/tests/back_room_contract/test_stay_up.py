@@ -13,7 +13,7 @@ from tests.visits_contract.build import refusal, to_slot
 
 def night():
     w = world()
-    return w, to_slot(new_game(1, w), w, 1, "night")
+    return w, owed(w)
 
 
 def test_the_offer_states_the_hours_and_the_morning_before_the_player_commits() -> None:
