@@ -142,6 +142,10 @@
   {"visit": "ivy_ankles_standing_harvest", "seasons": ["harvest"], "source": "draft"},
   {"visit": "wilf_ague_lode_harvest", "seasons": ["harvest"], "source": "draft"},
   {"visit": "amos_hands_sting_harvest", "seasons": ["harvest"], "source": "draft"},
-  {"visit": "wilf_cough_nights_harvest", "seasons": ["harvest"], "source": "draft"}
+  {"visit": "wilf_cough_nights_harvest", "seasons": ["harvest"], "source": "draft"},
+    {"visit": "tom_ache_stiff_green", "seasons": ["green"], "source": "draft", "when": {"beat": "tom_lady_day", "is": ["seen"]}},
+    {"visit": "tom_hands_chapped_green", "seasons": ["green"], "source": "draft", "when": {"beat": "tom_lady_day", "is": ["seen"]}},
+    {"visit": "tom_ache_stiff_harvest", "seasons": ["harvest"], "source": "draft", "when": {"beat": "tom_lady_day", "is": ["seen"]}},
+    {"visit": "tom_hands_chapped_harvest", "seasons": ["harvest"], "source": "draft", "when": {"beat": "tom_lady_day", "is": ["seen"]}}
   ]
 }
