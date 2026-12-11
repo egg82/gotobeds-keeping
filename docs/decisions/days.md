@@ -73,7 +73,6 @@ cheated of time:
   day is among the days passed, and when one is said the chalk's fragment is not. With three facts or more the count
   takes the first and the rest are listed in the second sentence: "Seventeen days go by. The cattle come up off the
   washes as the pigs go into the salting tubs."
-- An open night job (a stay, or work that can only be done at night) keeps days from being skipped, but not an unplayed day's empty morning and afternoon: they pass on their own, and play lands on the night the work can be done. The End button names that night.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
   nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless
