@@ -245,16 +245,16 @@ class Visit:
     heavy: bool = False
     """As `Scene.heavy`."""
     news: tuple[News, ...] = ()
-    """The village news said after `request`, as an ordered list of candidates: the first whose `when` holds and that the
-    save has not said is said, and none when every one is said or waits. Empty for a visit with none (`counter/news.py`,
-    `request_lines`)."""
+    """The village news said after `request`, as ordered candidates: the first whose `when` holds and that the save has not
+    said is said, and none when every one is said or waits (`counter/news.py`, `request_lines`)."""
     again: tuple[str, ...] = ()
-    """An ordinary customer's return lines, in order: one is said in place of the first two request lines when the
-    villager's case family has come before, the first not yet said in the save (`counter/news.py`, `request_lines`); each
-    carries the family's asked span. Empty for a visit with none."""
+    """An ordinary customer's return lines, in order: the first not yet said in the save is said in place of the first two
+    request lines when the villager's case family has come before (`counter/news.py`); each carries the asked span."""
     again_signs: tuple[str, ...] = ()
     """The lines a return may say after `again`, picked the same way, in new words, each pointing at the same features as
     the second request line, so a return's grid can be read from what it says."""
+    opening_when: tuple[When | None, ...] = ()
+    """The `when` each opening line carries (`counter/news.py`), or () when none does."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))

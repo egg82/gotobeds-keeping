@@ -7,7 +7,9 @@ from typing import Any
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import LEAVE_KINDS, NEWS_TAGS, OWN_ONLY_KINDS, DaylightForm, News, Pick, Reply, Term, Visit, When
+from .model import LEAVE_KINDS, OWN_ONLY_KINDS, DaylightForm, Pick, Reply, Term, Visit, When
+from .kinds.news_data import news_candidates
+from .kinds.opening_data import opening_from_data
 from .kinds.when_data import when_from_data
 from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced, Want
 
@@ -116,28 +118,6 @@ _FIELDS = {
 }
 
 
-def news_candidates(data: Any, where: str, last_holds: bool = True) -> tuple[News, ...]:
-    """A visit's news or an end card, in order; an end card's last (`last_holds`) has no `when`, so one always holds."""
-    out: list[News] = []
-    for i, value in enumerate(listed(data, where, 1)):
-        w = f"{where}[{i}]"
-        n = obj(value, w, ("line",), ("when",))
-        out.append(News(text(n["line"], at(w, "line")), _when(n, w)))
-    if last_holds and out[-1].when is not None:
-        raise Fault(at(f"{where}[{len(out) - 1}]", "when"), "bad_value")
-    return tuple(out)
-
-
-def speaker_news(data: Any, where: str) -> tuple[News, ...]:
-    """A villager's news candidates, in order: each carries a `when` and a `tag`."""
-    out: list[News] = []
-    for i, value in enumerate(listed(data, where, 1)):
-        w = f"{where}[{i}]"
-        n = obj(value, w, ("line", "when", "tag"))
-        out.append(News(text(n["line"], at(w, "line")), when_from_data(n["when"], at(w, "when")), choice(n["tag"], at(w, "tag"), NEWS_TAGS)))
-    return tuple(out)
-
-
 def _waits(o: Any, where: str) -> int | None:
     """The last day an unannounced visit waits to; no other waits, since the calendar would show it."""
     if "waits_until" in o and not o.get("unannounced", False):
@@ -173,14 +153,14 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
                                       "again_signs"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
-    opening = texts(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
+    opening, opening_when = opening_from_data(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
     on_outcome = _replies(o["on_outcome"], at(where, "on_outcome")) if "on_outcome" in o else {}
     picks = _picks(o["picks"], at(where, "picks")) if "picks" in o else ()
     for i, p in enumerate(picks):
         if not p.lines and not (p.outcome in on_outcome and on_outcome[p.outcome].concludes):
             raise Fault(at(f"{at(where, 'picks')}[{i}]", "lines"), "bad_value")
     return Visit(
-        id=text(o["id"], at(where, "id")), villager=text(o["villager"], at(where, "villager")), kind=kind, opening=opening,
+        id=text(o["id"], at(where, "id")), villager=text(o["villager"], at(where, "villager")), kind=kind, opening=opening, opening_when=opening_when,
         case=text(o["case"], at(where, "case")) if "case" in o else None,
         request=texts(o["request"], at(where, "request"), 1) if "request" in o else (),
         on_outcome=on_outcome,
