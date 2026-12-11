@@ -147,7 +147,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   ruling on #806). Hob's sleep has a winter visit of its own on the thaw table, the nap on the settle after his dinner, since
   the thaw one is calving nights. Josiah's tooth has neither a winter nor a harvest copy: his only winter carter day with
   customers is day 2, which his own beat takes, and harvest is the ruling above. Hob's sleep has no harvest copy: after Moss,
-  "lost someone lately" reads as yes, and his harvest bad nights are grief, a family of their own.
+  "lost someone lately" reads as yes, and his harvest bad nights are grief, a family of their own (#807): `hob_sleep_grief_harvest`
+  shares Ivy's `sleep_grief_harvest` case, and is drawn only where Moss is not on his step, `hob_moss` declined, left, none or
+  unmet (the same states his drove-gate and bowl news lines use; in an unmet run its `grown` line is the first the player
+  hears she is gone). It has its own missed exit, since the shared one has Hob wince.
   The sleep copies add whether they have lost someone lately, the tooth copies whether the mouth tastes foul. Where one mark would
   single out a condition, a green table lets the other condition take that cell either way: wind takes a swollen cheek in the
   tooth tables, and grief takes dozing by day in the three sleep tables. The ague harvest case adds whether they have been sick

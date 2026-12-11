@@ -106,6 +106,7 @@
   {"visit": "hob_sleep_wrong_hours", "seasons": ["thaw"], "source": "draft"},
   {"visit": "hob_sleep_wrong_hours_winter", "seasons": ["winter"], "source": "draft"},
   {"visit": "hob_sleep_wrong_hours_green", "seasons": ["green"], "source": "draft"},
+  {"visit": "hob_sleep_grief_harvest", "seasons": ["harvest"], "source": "draft", "when": {"beat": "hob_moss", "is": ["declined", "left", "none", "unmet"]}},
   {"visit": "ivy_sleep_grief", "seasons": ["winter", "thaw"], "source": "draft"},
   {"visit": "ivy_sleep_grief_green", "seasons": ["green"], "source": "draft", "when": {"beat": "ivy_forget", "is": ["unmet", "open", "owed", "promised", "left", "declined"]}},
   {"visit": "ivy_sleep_grief_harvest", "seasons": ["harvest"], "source": "draft", "when": {"beat": "ivy_forget", "is": ["unmet", "open", "owed", "promised", "left", "declined"]}},
