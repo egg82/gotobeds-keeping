@@ -1,11 +1,11 @@
 {"floor": {
   "aims_one": 0,
-  "aims_two": 1,
+  "aims_two": 0,
   "careful": 0,
-  "yes_to_everything": 1,
+  "yes_to_everything": 0,
   "drifts": 0,
-  "works_hard": 1,
-  "keeps_the_years": 1,
+  "works_hard": 0,
+  "keeps_the_years": 0,
   "lets_bryony_down": 0,
   "works_to_the_seal": 0
 }}

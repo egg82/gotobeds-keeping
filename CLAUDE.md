@@ -7,7 +7,7 @@ wins. Read the decisions index, then the area file under `docs/decisions/` that 
 The queue is the Gotobed's Keeping: Work board (https://github.com/users/egg82/projects/4): issues, top first, and a PR
 that finishes one says `Closes #n` (`Part of #n` when it finishes only part).
 How code is built and shipped, the pod split, the two sites and the rules carried over from Ostmere:
-`docs/engineering.md`, an index in the same shape over `docs/engineering/`. The inventory of systems: `docs/systems.md`.
+`docs/engineering.md`, an index in the same shape over `docs/engineering/`. The inventory of systems: `docs/systems.md`, an index over `docs/systems/`.
 **Load the `agentic-engineering` skill before changing anything here**, and name it in every writer's brief.
 Every change reaches `main` through a pull request (`gh pr create`); the merge waits on CI's `ci-ok` check, and the
 implementing session merges its own PRs once it is green, and seeds the sites' assets volumes with `tools/assets/seed.sh`

@@ -8,6 +8,7 @@ Part of the village bible; the index is `docs/story.md`.
 
 - About fifty-six. Lives in Coldhythe's upper town with his widowed sister, who was at school with Mother Sedge (shipped) and nurses his coughs. His wife died six winters ago; he wore her shawl on the cart every winter since, until the wind took it (shipped). **[show]**
 - Owns the cart and an old gelding (shipped "He's heard worse from me"). Owes the bridge toll every trip. **[under]**
+- His father had the round forty years ago, and Josiah rode beside him every trip; old Agnes Teale, losing the years, asks whether he is the carter's boy (`josiah_news_green_01`). **[show]**
 - The shop's bank: he sells its bottled stock at Coldhythe market on commission and settles the chandler (`docs/story/village/living-with-the-marsh.md`, "Money, land and relief"). His two sacks of salt a cart are a village trade. **[under]**
 - He knew the shopkeeper first: they came down nine summers ago as the Coldhythe chandler's clerk, to settle the shop's muddled account for salt and bottles, and stayed (proposed; `docs/story/village/shopkeeper.md`, "The nine years before"). **[show]**
 - A typical week: Tuesday and Friday he leaves Coldhythe before light, reaches Mardle in the morning with salt, spirits, bottles and letters, eats at the Bells, and goes back up with whatever Mardle sends. Other days he carts for Coldhythe's farms. Winter means ruts and floods on the road; summer means dust. **[under]**

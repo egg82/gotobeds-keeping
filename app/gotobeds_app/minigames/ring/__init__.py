@@ -1,4 +1,4 @@
-"""The ring minigames (docs/systems.md, "Minigames"): a keeping is a ring of charms on a cord, each acting on its
+"""The ring minigames (docs/systems/minigames.md, "Minigames"): a keeping is a ring of charms on a cord, each acting on its
 neighbours. This package holds ring threading, the keeping's working: fill the places so the ring holds its goal.
 Pure: standard library only, nothing from the rest of the app. The reading in `rules.py` is the one unthreading
 (a releasing) will share.

@@ -7,7 +7,8 @@ from .error import ContentFormatError, source
 from .model_endings import (ENDING_KINDS, FICTIONS, FIGURES, MOST_EPILOGUE, PATRONS_OF_KIND, POOL_KINDS, Close, CloseGroup, EndingType,
                             Endings, Fate, Stand)
 from .model_when import When
-from .parse_visits import news_candidates, when_from_data
+from .kinds.when_data import when_from_data
+from .kinds.news_data import news_candidates
 
 
 def _figures(data: Any, where: str) -> tuple[Stand, ...]:

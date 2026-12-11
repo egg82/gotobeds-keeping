@@ -174,6 +174,13 @@ def print_customers(run: Run, pools: dict[str, int]) -> None:
                   repeat_rate=round(share, 2), target=REPEAT_TARGET, over=over, pool=pools.get(season, 0))
 
 
+def print_news(run: Run) -> None:
+    """The ordinary customers' news readout (`story/said/news.py`): per season, the news lines said, the customers who said none
+    and the lines said that the run had already said (0 while the once-a-save rule holds). A readout, never a failure."""
+    for season, (said, silent, repeats) in run.readout.news.per_season().items():
+        logs.info(LOG, "sim.news", seed=run.seed, player=run.player, season=season, said=said, silent=silent, repeats=repeats)
+
+
 def print_pace(run: Run) -> None:
     logs.info(LOG, "sim.pace", seed=run.seed, player=run.player, ebba_post=post_on(run.state, run.state.day),
               workings=counted(run), final_day=run.state.day)

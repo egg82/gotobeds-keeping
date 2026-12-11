@@ -108,7 +108,7 @@
      "hand": null
     },
     {
-     "id": "ivy_stomach_indigestion_news",
+     "id": "ivy_news_thaw_6",
      "speaker": {
       "kind": "villager",
       "id": "ivy",
@@ -117,7 +117,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "They've put new benches in at the inn. The old ones gave everybody splinters.",
+       "text": "My rent falls due at Lady Day. Lettice takes part of it in mending, and she writes every shirt on her slate beside my name. She's never got it wrong.",
        "points_at": [],
        "cue": null
       }

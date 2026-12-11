@@ -1,4 +1,4 @@
-"""What the grimoire can say (docs/systems.md, "Grimoire"): the tags ingredients carry, and every entry the shopkeeper or
+"""What the grimoire can say (docs/systems/engine.md, "Grimoire"): the tags ingredients carry, and every entry the shopkeeper or
 Ebba writes about an ingredient, a villager or a patron's way back to Ebba. Which entries a save has written is `State.learned`
 (`standing/known.py`). Format, in `grimoire.json` (an optional content kind, empty when absent):
 
