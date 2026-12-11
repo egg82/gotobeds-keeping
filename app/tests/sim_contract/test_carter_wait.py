@@ -3,7 +3,10 @@ commitment, paid in hours and in kind"): committed from the day-22 morning of th
 that the cart takes, it landed on a Tuesday whose afternoon passed unseen."""
 import pytest
 
-from gotobeds_app.engine import EndSlot, Refused, Slot, State, WaitFor, World, apply, slot_done, sourceable
+from gotobeds_app.engine import EndSlot, Refused, Slot, State, WaitFor, World, apply, preview_wait, slot_done, sourceable
+from gotobeds_app.engine.slots import enter
+from gotobeds_app.engine.stock import put
+from gotobeds_app.sim.landing import check_wait_usable
 from gotobeds_app.sim.run import play, steps
 from tests.sim_contract.lib import library
 
@@ -35,8 +38,30 @@ def _reaches_a_carter_afternoon(before: State, world: World) -> bool:
     return False
 
 
-@pytest.mark.xfail(strict=True, reason="#833: preview_wait checks only that the arrival morning is not empty")
 def test_a_committed_carter_wait_reaches_an_afternoon_where_the_cart_can_be_used() -> None:
     mornings = _day_22_mornings()
     assert {p for p, _, _ in mornings} == {"diligent", "obliging"}
     assert all(_reaches_a_carter_afternoon(before, world) for _, before, world in mornings)
+
+
+def test_the_wait_is_refused_when_the_shop_holds_nothing_the_cart_takes() -> None:
+    for _, before, world in _day_22_mornings():
+        assert not any(before.held(r) for r in ("bottled_stock", "sleep_tea"))
+        with pytest.raises(Refused) as refused:
+            preview_wait(before, world, "carter")
+        assert refused.value.reason == "no_sourcing_on_arrival"
+
+
+def test_the_wait_is_offered_once_the_shop_holds_a_bottled_remedy() -> None:
+    _, before, world = _day_22_mornings()[0]
+    stocked = put(before, (("bottled_stock", 1),))
+    assert preview_wait(stocked, world, "carter").arrives.day == 23
+    assert _reaches_a_carter_afternoon(stocked, world)
+    assert check_wait_usable(apply(stocked, WaitFor("carter"), world), "carter", world) == []
+
+
+def test_the_sim_check_goes_red_on_a_landing_with_nothing_the_cart_takes() -> None:
+    _, before, world = _day_22_mornings()[0]
+    landed = enter(before, world, 23, Slot.MORNING)
+    assert [v.invariant for v in check_wait_usable(landed, "carter", world)] == ["wait_unusable"]
+    assert check_wait_usable(landed, "lady_day", world) == []

@@ -24,7 +24,7 @@ class WaitableView(BaseModel):
     """The day `wait_for` this id would land on; None when the rules refuse it, and `refused` says why. The days it
     passes are `wait-preview`'s, asked for the one row opened."""
     refused: str | None
-    """The refusal code (`no_such_day`, `past_the_walk`, `played_day_between`, `owed_between`, `lands_empty`); None when `arrives` is there."""
+    """The refusal code (`no_such_day`, `past_the_walk`, `played_day_between`, `owed_between`, `lands_empty`, `no_sourcing_on_arrival`); None when `arrives` is there."""
 
 
 class WaitablesView(BaseModel):

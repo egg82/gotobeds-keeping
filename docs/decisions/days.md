@@ -89,7 +89,8 @@ cheated of time:
   the player commits, the prompt shows exactly what will pass and what is due ("Wait for the cart: Tuesday. Sedge's
   keeping is due Friday."), and what it shows comes true ("Every shown number comes true"). A wait never passes a
   played day: the engine refuses it, so the story's days are always played, and a wait that would land on a morning that
-  passes on its own is refused too. So is a wait that would carry a promise past its day (`owed_between`): work promised
+  passes on its own is refused too, and so is a wait for the carter when no carter sourcing would be accepted on its
+  arrival afternoon (`no_sourcing_on_arrival`: the shop holds nothing he takes). So is a wait that would carry a promise past its day (`owed_between`): work promised
   and not set aside whose due day is today or a day the wait passes, keyed on the due day alone. A ring's slack does
   not count (letting a ring give way is a choice the game offers), nor does a commission not yet diagnosed. End still
   moves a day at a time, so the player is never trapped. Ending a slot shows the same way what it
