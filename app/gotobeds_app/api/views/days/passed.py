@@ -3,7 +3,7 @@ long, a feast among them, what the calendar's events did on them, and once an en
 place of the chalk, each said by an authored fragment
 (`counter/days_passed.json`, `engine/content/kinds/days_passed.py`) picked by event id and count (an event's fact is a bag of
 wordings, one picked by the week it fell in), filled and joined into
-at most two sentences. The facts are read off the state after the command, so the chalk and the Assessor's visits on
+the feasts' sentence and a sentence for each event. The facts are read off the state after the command, so the chalk and the Assessor's visits on
 the passed days are what replay gives; nothing here is stored in the save."""
 
 from collections.abc import Callable
@@ -68,9 +68,10 @@ def bagged(state: engine.State, e: EventLines, case: str, day: int) -> str:
     return engine.nth(state.seed, f"days_passed.{e.event}.{case}", day // WEEK, e.lines[case])
 
 
-def _event(e: EventLines, passed_days: list[engine.DayFacts], later: int, state: engine.State, world: engine.World) -> Said | None:
-    """The event's fragment for the days: its line id and fills; None when it held on none of them, names someone not
-    yet met, or is not among its `long` cases over a long pass."""
+def _event(e: EventLines, passed_days: list[engine.DayFacts], later: int, state: engine.State,
+           world: engine.World) -> tuple[Said, int] | None:
+    """The event's fragment for the days: its line id and fills, and the first day it fell on; None when it held on none
+    of them, names someone not yet met, or is not among its `long` cases over a long pass."""
     days = [d for d in passed_days if any(m.id == e.event for m in d.events)]
     if not days or (e.met is not None and e.met not in engine.met(state)):
         return None
@@ -80,7 +81,7 @@ def _event(e: EventLines, passed_days: list[engine.DayFacts], later: int, state:
             if kind == ASSESSOR_CASES else _counted(days, _day))
     if said is None or (later > LONG_PASS and said[0] not in e.long):
         return None
-    return bagged(state, e, said[0], days[0].day), said[1]
+    return (bagged(state, e, said[0], days[0].day), said[1]), days[0].day
 
 
 def _rings(passed: DaysPassed, days: list[engine.DayFacts], state: engine.State) -> Said | None:
@@ -127,16 +128,14 @@ def _sentence(text: str) -> str:
 
 
 def _sentences(passed: DaysPassed, opener: str | None, joined: list[tuple[str, str]],
-               alone: list[tuple[EventLines, str]]) -> list[str]:
-    """The opener on its own (when there is one), then the facts. With an `alone` event said: every other fragment but those it outranks in
-    one sentence, then the event's own. Else the fragments in one sentence."""
-    if alone:
-        event, said = alone[0]
-        others = [text for of, text in joined if of not in event.outranks]
-        sentences = [*([passed.listed(others)] if others else []), said]
-    else:
-        facts = [text for _, text in joined]
-        sentences = [passed.listed(facts)] if facts else []
+               alone: list[tuple[EventLines, int, str]]) -> list[str]:
+    """The opener on its own (when there is one), then the facts: the fragments that are not `alone` in one sentence
+    (less any an `alone` event `outranks`), then each `alone` event's own, in the calendar order of the day it first
+    fell on, so a Thursday said after a Saturday never reads as the Thursday that follows."""
+    outranked = {x for event, _, _ in alone for x in event.outranks}
+    facts = [text for of, text in joined if of not in outranked]
+    own = [text for event, _, text in sorted(alone, key=lambda a: a[1]) if event.event not in outranked]
+    sentences = [*([passed.listed(facts)] if facts else []), *own]
     return sentences if opener is None else [opener, *sentences]
 
 
@@ -150,18 +149,19 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     if passed is None or not days:
         return None
     joined = [("", _said(world, state, *f)) for f in _feasts(passed, days)]
-    alone: list[tuple[EventLines, str]] = []
+    alone: list[tuple[EventLines, int, str]] = []
     rings = _rings(passed, days, state)
     on = {d.day for d in days}
     vignettes = [v.line for v in passed.vignettes if v.day in on]
     chalked_on = None if world.calendar.water is None else world.calendar.water.read_on
     for e in passed.events:
         quiet = (rings is not None or bool(vignettes)) and e.event == chalked_on
-        said = None if quiet else _event(e, days, later, state, world)
-        if said is None:
+        found = None if quiet else _event(e, days, later, state, world)
+        if found is None:
             continue
+        said, day = found
         if e.alone:
-            alone.append((e, _said(world, state, *said)))
+            alone.append((e, day, _said(world, state, *said)))
         else:
             joined.append((e.event, _said(world, state, *said)))
     if rings is not None:

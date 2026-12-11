@@ -10,15 +10,16 @@ days_passed: {"counts": {case: line id, ...} (`COUNT_CASES`: how much time went 
               ninety), "hundred": str, "vignettes"?: [vignette, ...], "source"}
 vignette:    {"day": game day, "line": line id} (said beside the feasts when that day is among the days passed)
 event:       {"event": calendar event id, "met"?: villager id (said only once the player has met them),
-              "alone"?: bool (always its own sentence; default false), "outranks"?: [event id, ...] (events left
+              "alone"?: bool (always its own sentence, said in the calendar order of its first day; default false), "outranks"?: [event id, ...] (events left
               unsaid when this one is said), "long"?: [case, ...] (the cases still said
               over a pass longer than `LONG_PASS` days; default none), "lines": {case: [line id, ...]} (a bag of
               wordings of the one fact, at least 1, no id twice: the pass says the week's pick, `api/views/days/passed.py`),
               "source"}
 ```
 
-The line opens with how many days later it is, as a sentence of its own. Then, when an event that stands `alone` is
-said, every other fragment but those it `outranks` in one sentence and its own last; else the fragments, listed in one. A vignette is a fixed day's picture of the village (the winter after Martinmas,
+The line opens with how many days later it is, as a sentence of its own. Then the fragments that are not `alone`, listed in one
+sentence (less those an `alone` event said `outranks`), and each `alone` event said as a sentence of its own, ordered by
+the day it first fell on. A vignette is a fixed day's picture of the village (the winter after Martinmas,
 docs/decisions/days.md, "Every played day is worth playing"); when one is said, the chalk's fragment is not.
 
 The cases an event's `lines` must name follow from what the event is: the calendar water's `read_on` event the chalk
