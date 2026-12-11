@@ -77,42 +77,48 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "bog_myrtle",
    "kind": "ingredient",
    "name": "Bog myrtle",
    "icon": "myrtle",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "cold_eel",
    "kind": "ingredient",
    "name": "Eel",
    "icon": "fish",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "comfrey",
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "horse_chestnut",
    "kind": "ingredient",
    "name": "Horse chestnuts",
    "icon": "chestnut",
-   "count": 2
+   "count": 2,
+   "no_more": false
   },
   {
    "id": "sage",
    "kind": "ingredient",
    "name": "Sage",
    "icon": "sage",
-   "count": 1
+   "count": 1,
+   "no_more": false
   }
  ],
  "recipes": [],

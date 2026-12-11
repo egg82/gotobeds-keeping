@@ -70,6 +70,8 @@ class Scene:
     heavy: bool = False
     """The scene is a heavy beat: its slot closes on its `aftermath`, else a warm line, and the next slot of the day on a
     warm line (`counter/idle.py`)."""
+    echo: bool = False
+    """The scene echoes how an earlier visit ended; a played day that places only echoes is an anchor day."""
 
 
 @dataclass(frozen=True)

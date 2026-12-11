@@ -19,12 +19,13 @@ from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim.story import ways
 from gotobeds_app.sim.story.ways import check_ways
 from tests.content.customers.story_world import apart_from
+from tests.guided import PROMISE, past_guided
 from tests.sim_contract.lib import day_one_world, library
 
 
 def _wait_case() -> tuple[State, State]:
     world = day_one_world()
-    before = replace(new_game(1, world), ledger=(Open("bryony_gran_tired", 1),))
+    before = replace(past_guided(new_game(1, world), world), ledger=(Open("bryony_gran_tired", 1),))
     return before, apply(before, WaitFor("carter"), world)
 
 
@@ -56,7 +57,7 @@ def test_a_date_shown_that_is_not_the_day_reached_goes_red():
 
 def test_an_end_slot_preview_that_is_not_what_happens_goes_red():
     world = day_one_world()
-    before = new_game(1, world)
+    before = apply(new_game(1, world), PROMISE, world)
     preview, after = preview_end_slot(before, world), apply(before, EndSlot(), world)
     assert check_end_slot(before, after, preview, world) == []
     assert check_end_slot(before, after, replace(preview, next_slot=Slot.NIGHT), world)
@@ -75,16 +76,16 @@ def test_an_end_slot_date_that_is_wrong_goes_red():
 
 def test_a_log_that_does_not_replay_to_the_state_goes_red():
     world = day_one_world()
-    log = (Wait(1), EndSlot())
-    final = apply(apply(new_game(5, world), log[0], world), log[1], world)
+    log = (PROMISE, EndSlot())
+    final = replay(5, log, world)
     assert check_replay(5, log, world, final) == []
     assert check_replay(5, log, world, replace(final, hours_left=final.hours_left + 1))
-    assert check_replay(5, (Wait(99),), world, final)
+    assert check_replay(5, (PROMISE, Wait(99)), world, final)
 
 
 def test_a_state_that_changes_through_its_stored_form_goes_red(monkeypatch: pytest.MonkeyPatch):
     world = day_one_world()
-    log = (Wait(1), EndSlot())
+    log = (PROMISE, EndSlot())
     final = replay(5, log, world)
     assert check_replay(5, log, world, final) == []
     real = replay_check.state_from_wire
@@ -147,7 +148,7 @@ def _made(log: tuple[Command, ...], recipe: str) -> tuple[State, State, Recipe, 
 
 
 def test_a_make_that_spends_other_hours_than_shown_goes_red():
-    before, after, shown, world = _made((EndSlot(),), "sleep_tea")
+    before, after, shown, world = _made((PROMISE, EndSlot()), "sleep_tea")
     assert check_make(before, after, shown, world) == []
     assert check_make(before, after, replace(shown, hours=(shown.hours[0] + 1,)), world)
     assert check_make(before, replace(after, stock=before.stock), shown, world)
@@ -155,12 +156,12 @@ def test_a_make_that_spends_other_hours_than_shown_goes_red():
 
 
 def test_a_make_whose_next_hours_rise_goes_red():
-    before, after, shown, world = _made((EndSlot(),), "sleep_tea")
+    before, after, shown, world = _made((PROMISE, EndSlot()), "sleep_tea")
     assert check_make(before, after, replace(shown, hours=(1, 2)), world)
 
 
 def test_a_make_that_changes_a_kept_input_goes_red():
-    day_two = (Next(), EndSlot(), EndSlot(), Trade("wilf_eels"), EndSlot(), Trade("josiah_cart"), EndSlot())
+    day_two = (PROMISE, Next(), EndSlot(), EndSlot(), Trade("wilf_eels"), EndSlot(), Trade("josiah_cart"), EndSlot())
     before, after, shown, world = _made(day_two, "salt_eel")
     assert after.held("cold_eel") == 1 and check_make(before, after, shown, world) == []
     eaten = tuple((k, n) for k, n in after.stock if k != "cold_eel")

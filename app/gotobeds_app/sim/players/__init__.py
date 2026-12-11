@@ -1,5 +1,5 @@
 """Seeded players: each picks one command from what the state allows. `random` wanders (and may try what is refused,
-declining now and then);
+declining now and then, but never what a guided First's visit holds back: it serves it);
 `diligent` threads the rings it owes, releases the keepings it owes, calls back what it owes (asking for the sundew a bottle
 needs), burns the bundles it owes and renews the slack rings on the wall, sets a shelf remedy aside for what it owes, makes
 what it owes and lacks for the promise it sets it aside for, or what a want holding the slot names (sourcing an input it can't make it from), serves every commission
@@ -17,7 +17,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     TRADE_HOURS, Choose, Command, Decline, EndSlot, Make, Next, Open, Renew, Serve, SetAside, Source, State,
     Terms, Trade, Visit, terms_offered,
-    Wait, WaitFor, Waitable, World, call_work, counter, forget_work, holds_through, makeable, memories_at_stake, night_work, offers,
+    Wait, WaitFor, Waitable, World, call_work, counter, forget_work, guided_open, holds_through, makeable, memories_at_stake, night_work, offers,
     recipe_for, release_work, renewals, sourceable,
 )
 from gotobeds_app.engine.passing.empty import wanted_now
@@ -73,7 +73,16 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     yield EndSlot()
 
 
+def _guided(state: State, library: Library, world: World, rng: random.Random, obliging: bool) -> Serve | None:
+    """The answer to the guided First's visit while it is at the counter: the page offers nothing else there (the engine
+    refuses the rest, `counter/guided/__init__.py`)."""
+    visit = _visit(world, guided_open(state, world))
+    return None if visit is None or visit.case not in library.cases else _serve(library, visit, rng, obliging)
+
+
 def random_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
+    if (guided := _guided(state, library, world, rng, False)) is not None:
+        return guided
     beat = counter(state, world)
     targets = serve_targets(state, library, world)
     kinds: dict[str, int] = {"end_slot": 3, "wait": 1, "wait_for": 1, "make": 1, "source": 1}
@@ -258,6 +267,8 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
                    avoid: frozenset[str] = frozenset()) -> Command:
     """The `diligent` (or `obliging`) player's choice, leaving alone every visit in `avoid`: never served, handed over
     or threaded, and let go when it is at the counter."""
+    if (guided := _guided(state, library, world, rng, obliging)) is not None:
+        return guided
     plan = _plan(state, library, world, avoid, obliging)
     if plan.command is not None:
         return plan.command

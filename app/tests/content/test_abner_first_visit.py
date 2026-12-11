@@ -6,6 +6,7 @@ from gotobeds_app.services import shipped
 from gotobeds_app.engine import EndSlot, Next, Serve, State, Unthread, World, apply, counter, new_game, release_work, trust
 from gotobeds_app.minigames.diagnosis import check_case, winners
 from gotobeds_app.minigames.ring.unthread import Take
+from tests.guided import unheld
 
 LIB = shipped()
 VISIT = "abner_maud_sleep"
@@ -15,7 +16,7 @@ RELEASE = "maud_nights"
 def abner_at_counter(world: World) -> State:
     state = new_game(1, world)
     while counter(state, world) != VISIT:
-        state = apply(state, EndSlot(), world)
+        state = apply(state, unheld(state, world, EndSlot()), world)
     return state
 
 

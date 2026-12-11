@@ -4,6 +4,7 @@ seeded roll per visit, that lets an aimed visit slip or a visit it does not aim 
 import random
 
 from gotobeds_app.engine import Visit, World
+from gotobeds_app.engine.endings.fixed import fate_routes, fates
 
 from ..branches.placed import LET_GO, placed_days
 from ..branches.steer import Aim
@@ -16,12 +17,29 @@ HARMFUL_REPLIES = ("works", "calls", "forgets")
 """What a reply may own for a careful player to refuse it: a keeping, a calling back or a forgetting to work at night."""
 
 
-def _unharmful(visit: Visit) -> str:
-    """The outcome of `visit` that meets its real problem with no keeping, calling back or forgetting owed, or the
-    let-go aim when none does."""
-    found = (o for o, r in visit.on_outcome.items()
-             if r.meets == "real_problem" and all(getattr(r, field) is None for field in HARMFUL_REPLIES))
-    return next(found, LET_GO[visit.kind])
+def fate_outcomes(world: World) -> dict[str, frozenset[str]]:
+    """For each visit a list entry meeting a patron's fate reads (`fixed.fate_routes`), the outcomes that write the entry."""
+    found: dict[str, set[str]] = {}
+    for fate in fates(world):
+        for route in fate_routes(world, fate.patron):
+            for c in route.conditions:
+                if c.beat in world.content.visit_by_id:
+                    found.setdefault(c.beat, set()).update(c.states)
+    return {beat: frozenset(states) for beat, states in found.items()}
+
+
+def _result(world: World, visit: Visit, outcome: str) -> str:
+    """The result `visit` records once served with `outcome`: that of the releasing it owes, else the outcome itself."""
+    releases = visit.on_outcome[outcome].releases
+    return outcome if releases is None else world.releases[releases].outcome
+
+
+def _unharmful(world: World, visit: Visit, meeting: frozenset[str]) -> str:
+    """The outcome of `visit` that meets its real problem with no keeping, calling back or forgetting owed, one whose
+    result writes a patron's fate (`meeting`) before any other, or the let-go aim when none does."""
+    found = [o for o, r in visit.on_outcome.items()
+             if r.meets == "real_problem" and all(getattr(r, field) is None for field in HARMFUL_REPLIES)]
+    return next((o for o in found if _result(world, visit, o) in meeting), found[0] if found else LET_GO[visit.kind])
 
 
 def _let_down(world: World, patron: str | None, aimed: dict[str, str]) -> dict[str, str]:
@@ -48,7 +66,8 @@ def _aimed(world: World, policy: Policy, aim: str | None, end: int) -> dict[str,
     if policy.serves == "workings":
         return _let_down(world, policy.lets_down, working_aims(world))
     if policy.serves == "real_problems":
-        return {v.id: _unharmful(v) for v in world.content.visits
+        writes = fate_outcomes(world)
+        return {v.id: _unharmful(world, v, writes.get(v.id, frozenset())) for v in world.content.visits
                 if any(r.meets == "real_problem" and (r.credits or v.villager) in patrons for r in v.on_outcome.values())}
     return {}
 

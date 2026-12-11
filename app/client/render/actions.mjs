@@ -28,7 +28,7 @@ async function drawn(browser, screen, [width, height], plant) {
   const gap = screen.terms === true ? placed(await page.evaluate(termsGap)) : null;
   const cue = screen.terms === true && width < 600 ? cued(await page.evaluate(cueStates), screen.cue === true) : null;
   await page.close();
-  return [...violations(got, ACTIONS, labelOf), ...(gap === null ? [] : [gap]), ...(cue === null ? [] : [cue])];
+  return [...violations(got, ACTIONS, labelOf, screen.held), ...(gap === null ? [] : [gap]), ...(cue === null ? [] : [cue])];
 }
 
 /** Breakages put into a drawn screen, each of which the gate must report: [screen, change, true when only a phone has it]. */

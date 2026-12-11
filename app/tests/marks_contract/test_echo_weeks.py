@@ -39,4 +39,6 @@ def test_the_shipped_echo_pairs_each_place_their_echo_pair() -> None:
     for d in lib.content.days.played:
         if d.day in days:
             first, second = list(d.beats.values())[0][:2]
-            assert first.startswith("echo_break_") and first.endswith("a") and second == first[:-1] + "b"
+            scenes = lib.content.scene_by_id
+            when_first, when_second = scenes[first].when, scenes[second].when
+            assert scenes[first].echo and scenes[second].echo and when_first and when_second and when_first.beat == when_second.beat

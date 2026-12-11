@@ -1,7 +1,7 @@
 """Named player policies for the reach readout (docs/decisions/trust.md, "Every way and ending has two routes"). The
 readout asks how often a player who aims at an ending reaches it, so each policy is a player a person could be, played
 with seeded noise, and reach is counted per policy and per ending it aims at (`runs.py`), a readout that never fails a
-build.
+build against its target, and held to a floor that only tightens (`reach_floor.py`).
 
 `policies.json`:
 

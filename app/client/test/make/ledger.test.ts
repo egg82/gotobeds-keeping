@@ -4,7 +4,7 @@ import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { callBackWhen, drawLedger, noteOf } from '../../src/counter/talk/ledger';
 import { asDoc, asFake, FakeDocument } from '../dom';
-import wilfAfterNext from '../counter/fixtures/wilf_after_next.json';
+import commissionDue from '../counter/fixtures/state_commission_due_today.json';
 import promised from '../diagnosis/fixtures/serve_promised.json';
 import eelAfternoon from './fixtures/eel_afternoon.json';
 import madeForShelf from './fixtures/made_for_shelf.json';
@@ -13,11 +13,11 @@ import teaAfternoon from './fixtures/tea_afternoon.json';
 import orderedCart from '../source/fixtures/ordered_cart.json';
 
 // Put off undiagnosed: the villager and the date, nothing owed and nothing to set aside; it can still be turned down.
-const putOff = noteOf((wilfAfterNext as CommandResult).state.ledger[0]!);
-assert.deepEqual(putOff, { visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: null, needs: [], due: 'By Saturday 14 February', aside: null,
-  decline: { kind: 'decline', payload: { visit: 'bryony_gran_tired' } }, letGo: null, asked: null, terms: [], short: null });
+const putOff = noteOf((commissionDue as StateView).ledger[0]!);
+assert.deepEqual(putOff, { visit: 'lettice_son_walks', who: 'Lettice Crane', owes: null, needs: [], due: 'By Sunday 8 March', aside: null,
+  decline: { kind: 'decline', payload: { visit: 'lettice_son_walks' } }, letGo: null, asked: null, terms: [], short: null });
 // With no counter time left before it falls due, the note says so, keyed on the API's field.
-const lateEntry = { ...(wilfAfterNext as CommandResult).state.ledger[0]!, no_counter_time: true };
+const lateEntry = { ...(commissionDue as StateView).ledger[0]!, no_counter_time: true };
 assert.equal(noteOf(lateEntry).short, 'No counter time is left before this falls due.');
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.

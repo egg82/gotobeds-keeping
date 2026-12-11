@@ -6,6 +6,7 @@ from typing import Any
 
 from gotobeds_app.accounts.interface import Accounts
 from gotobeds_app.saves.interface import Command, Saves
+from tests.guided import FIRST
 from tests.pg import StepClock, load
 from tests.saves_contract.fake import FakeAccounts, FakeSaves, Store
 
@@ -24,6 +25,10 @@ class World:
 
 def cmd(kind: str = "go", **payload: object) -> Command:
     return Command(kind, dict(payload))
+
+
+FIRST_CMD = Command(*engine.to_wire(FIRST))
+"""The guided First served as `tests/guided.py` serves it: the first command a log of this game can hold."""
 
 
 def fake_world(clock: StepClock) -> World:

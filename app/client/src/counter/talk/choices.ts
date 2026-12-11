@@ -10,7 +10,7 @@ import { listOf } from '../../grimoire/model';
 import { sprite } from '../art';
 import { el } from '../dom';
 import { costFigures, refusedName, takesFigure, type SlotFacts } from '../facts';
-import { holdsFigure, labelText, owedFigures, usedText } from './holdings';
+import { holdsFigure, labelText, NO_MORE_TEXT, owedFigures, usedText } from './holdings';
 import { amount, costEls, figure, figureEl, plural } from '../figure';
 import { sealedText } from '../room/assessor';
 import { actionButton, labelOf, region, type ActionId, type Fill } from '../../actions/vocabulary';
@@ -57,6 +57,12 @@ export function choiceSpecs(visit: CounterView): Spec[] {
     return [...later, ...decline];
   }
   return decline;
+}
+
+/** Why a guided First's visit holds the day while it is at the counter: the API refuses ending or waiting then
+ * (`guided_open`), so End is inert and a tap on it says this. */
+export function heldText(visit: CounterView): string {
+  return `${firstName(visit)} is still waiting at the counter.`;
 }
 
 /** The visitor's first name, for a label that names them ("Let Wilf go"); "them" when the beat names nobody. */
@@ -173,6 +179,7 @@ export function itemBlock(doc: Document, holding: HoldingView | undefined, icon:
   if (used !== null) block.append(el(doc, 'span', 'used', used));
   const label = labelText(holding);
   if (label !== null) block.append(el(doc, 'span', 'used', label));
+  if (holding.no_more) block.append(el(doc, 'span', 'used', NO_MORE_TEXT));
   block.append(...owedFigures(holding).map((o) => el(doc, 'span', 'owed', o.who, ' ', figureEl(doc, o.figure))));
   return block;
 }

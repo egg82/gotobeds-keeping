@@ -7,6 +7,7 @@ from gotobeds_app.api.counter_views import counter_view
 from gotobeds_app.api.views.wall.ledger import ledger_view
 from gotobeds_app.api.views.terms import term_view
 from gotobeds_app.services import shipped
+from tests.guided import unheld
 
 WORLD = shipped().world()
 PRICES = [(v.id, o, t) for v in WORLD.content.visits for o, r in v.on_outcome.items() for t in r.terms]
@@ -54,6 +55,6 @@ def _at_keep_gran() -> engine.State:
     if not _KEPT:
         state = engine.new_game(1, WORLD)
         while engine.counter(state, WORLD) != "bryony_keep_gran":
-            state = engine.apply(state, engine.EndSlot(), WORLD)
+            state = engine.apply(state, unheld(state, WORLD, engine.EndSlot()), WORLD)
         _KEPT.append(state)
     return _KEPT[0]

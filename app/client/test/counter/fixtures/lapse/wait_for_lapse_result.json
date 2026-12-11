@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 35,
-  "commands": 201,
+  "commands": 195,
   "day": 51,
   "month": 3,
   "day_of_month": 24,
@@ -93,21 +93,24 @@
     "kind": "remedy",
     "name": "Salve for reed cuts",
     "icon": "honey",
-    "count": 1
+    "count": 1,
+    "no_more": true
    },
    {
     "id": "salt",
     "kind": "ingredient",
     "name": "Salt",
     "icon": "salt",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "sleep_tea",
     "kind": "remedy",
     "name": "Sleep tea",
     "icon": "kettle",
-    "count": 1
+    "count": 1,
+    "no_more": false
    }
   ],
   "recipes": [
@@ -940,7 +943,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Four days later. Josiah's cart comes and goes on Friday, and the water mark on the church door moves on Saturday.",
+     "text": "Four days later. Josiah's cart comes and goes on Friday, and Amos reads the water level on Saturday and chalks a new number on the church door.",
      "points_at": [],
      "cue": null
     }
@@ -953,7 +956,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 201,
+  "after": 195,
   "said": [
    {
     "line": {
@@ -966,7 +969,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Four days later. Josiah's cart comes and goes on Friday, and the water mark on the church door moves on Saturday.",
+       "text": "Four days later. Josiah's cart comes and goes on Friday, and Amos reads the water level on Saturday and chalks a new number on the church door.",
        "points_at": [],
        "cue": null
       }

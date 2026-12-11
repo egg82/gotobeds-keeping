@@ -1,6 +1,6 @@
 {
- "save_id": 33,
- "commands": 141,
+ "save_id": 34,
+ "commands": 134,
  "day": 35,
  "month": 3,
  "day_of_month": 8,
@@ -103,21 +103,24 @@
    "kind": "remedy",
    "name": "Salve for reed cuts",
    "icon": "honey",
-   "count": 1
+   "count": 1,
+   "no_more": true
   },
   {
    "id": "salt",
    "kind": "ingredient",
    "name": "Salt",
    "icon": "salt",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "valerian",
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 1
+   "count": 1,
+   "no_more": false
   }
  ],
  "recipes": [

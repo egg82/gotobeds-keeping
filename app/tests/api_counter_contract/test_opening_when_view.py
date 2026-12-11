@@ -6,6 +6,7 @@ from gotobeds_app import engine
 from gotobeds_app.api.counter_views import counter_view
 from gotobeds_app.api.line_views import LineView
 from gotobeds_app.services import shipped
+from tests.guided import past_guided
 
 WORLD = shipped().world()
 VISIT = "bryony_keep_gran"
@@ -24,7 +25,7 @@ def _view(state: engine.State, world: engine.World) -> list[LineView]:
 
 
 def test_the_last_opening_line_is_said_only_while_its_when_holds() -> None:
-    state = engine.new_game(1, WORLD)
+    state = past_guided(engine.new_game(1, WORLD), WORLD)
     while engine.counter(state, WORLD) != VISIT:
         state = engine.apply(state, engine.EndSlot(), WORLD)
     visit = WORLD.content.visit_by_id[VISIT]

@@ -1,6 +1,6 @@
 {
- "save_id": 37,
- "commands": 28,
+ "save_id": 38,
+ "commands": 21,
  "day": 9,
  "month": 2,
  "day_of_month": 10,
@@ -17,50 +17,6 @@
  "hours_left": 6,
  "counter": null,
  "ledger": [
-  {
-   "visit": "bryony_gran_tired",
-   "villager": {
-    "id": "bryony",
-    "name": "Bryony Teale",
-    "portrait": "bryony"
-   },
-   "due": {
-    "day": 13,
-    "month": 2,
-    "day_of_month": 14,
-    "weekday": "saturday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "winter",
-    "weather": "fog"
-   },
-   "owes": null,
-   "works": null,
-   "releases": null,
-   "calls": null,
-   "forgets": null,
-   "set_aside": false,
-   "needs": [],
-   "asidable": false,
-   "calls_back": null,
-   "terms": [],
-   "taken": null,
-   "declinable": true,
-   "let_go": null,
-   "no_counter_time": false
-  },
   {
    "visit": "wat_kit_renewal",
    "villager": {
@@ -118,6 +74,7 @@
        }
       ],
       "label": null,
+      "no_more": false,
       "owed": []
      }
     ],
@@ -139,21 +96,24 @@
    "kind": "remedy",
    "name": "Salve for reed cuts",
    "icon": "honey",
-   "count": 1
+   "count": 1,
+   "no_more": true
   },
   {
    "id": "salt",
    "kind": "ingredient",
    "name": "Salt",
    "icon": "salt",
-   "count": 1
+   "count": 1,
+   "no_more": false
   },
   {
    "id": "valerian",
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 1
+   "count": 1,
+   "no_more": false
   }
  ],
  "recipes": [],
