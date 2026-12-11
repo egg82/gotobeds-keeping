@@ -20,7 +20,8 @@ rolled.
   arrivals (`arrivals_for`, then `coming_on`) and who is expected; an arrival's `wanted_by` lists the owed commissions on the ledger, due that day or
   later, whose remedy's recipe takes one of its ingredients. `rumoured` is the days after those up to `WEEK_DAYS` from
   today (none once the walk is set: every day of the week is then certain), each with the ids of the rumours content places on it (data order) and who is expected. A rumoured day never
-  carries arrivals: past the certain days nothing is promised. Once the last years are paid (`standing/costs.py`,
+  carries arrivals: past the certain days nothing is promised. A rumour stays on its day once the day turns certain (the
+  certain day's `rumours`), until the day is today. Once the last years are paid (`standing/costs.py`,
   `walk_day`), the whole week is certain, and the walk's day and every day after it show nothing, since nothing else comes once the shopkeeper walks
   into the marsh, and the walk's day is marked `walk`: it is always a certain day, the dawn after the working's night.
 - `short_between(world, remedy, first, last)`: the inputs of the first recipe (content order) that makes `remedy` which
@@ -62,6 +63,8 @@ class SupplyDay:
     """Villager ids."""
     walk: bool = False
     """The shopkeeper walks into the marsh at this day's dawn."""
+    rumours: tuple[str, ...] = ()
+    """Rumour ids content placed on the day, kept once it turns certain, until it is today (data order)."""
 
 
 @dataclass(frozen=True)
@@ -155,7 +158,8 @@ def _supply_day(state: State, world: World, day: int) -> SupplyDay:
     owed = [(o, _wants(world, o)) for o in state.ledger if o.owes is not None and o.due >= day]
     arrivals = tuple(Arrival(a.by, a.ref, a.ingredients, tuple(o.visit for o, wants in owed if wants & set(a.ingredients)))
                      for a in (*arrivals_for(state, world, day), *coming_on(state, world, day)))
-    return SupplyDay(day, arrivals, expected_on(state, world, day))
+    rumours = tuple(r.id for r in world.content.rumours if r.day == day and day > state.day)
+    return SupplyDay(day, arrivals, expected_on(state, world, day), rumours=rumours)
 
 
 _scheduled = Kept[None, Schedule]()

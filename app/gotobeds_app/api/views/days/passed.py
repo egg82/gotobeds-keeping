@@ -84,12 +84,16 @@ def _rings(passed: DaysPassed, days: list[engine.DayFacts], state: engine.State)
 
 def _opener(passed: DaysPassed, days: list[engine.DayFacts], later: int) -> Said:
     """How long ago the next played day is: the next day, days, or months past `MONTHS_PAST` days. "Quiet" only when no
-    day passed carried a calendar event, and not for the next day."""
-    quiet = "" if any(d.events for d in days) else "_quiet"
+    day passed carried a calendar event, and not for the next day; it counts the days that went unplayed, not the date
+    difference: "After a quiet Wednesday", "After two quiet days"."""
     if later == 1:
         return passed.counts["day"], {}
+    if later <= MONTHS_PAST and not any(d.events for d in days):
+        if len(days) == 1:
+            return passed.counts["day_quiet"], {"weekday": _day(days[0])}
+        return passed.counts["days_quiet"], {"count": passed.number(len(days))}
     if later <= MONTHS_PAST:
-        return passed.counts[f"days{quiet}"], {"count": passed.number(later)}
+        return passed.counts["days"], {"count": passed.number(later)}
     whole, by = passed.months(later)
     unit = "month" if whole == 1 else "months"
     case = "nearly_months" if by == "nearly" else f"{unit}_over" if by == "over" else unit
