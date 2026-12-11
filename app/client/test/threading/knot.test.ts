@@ -42,12 +42,12 @@ const svg = (layer: FakeElement, cls: string): boolean => layer.all().some((e) =
   const knot = { ...kit, everyday: true, goal_line: 'Tie it to the post.' };
   const layer = layerOf(knot);
   assert.equal(layer.querySelector<FakeElement>('.th-goal')?.text, 'Tie it to the post.', 'the authored goal line is drawn');
-  assert.equal(layer.querySelector<FakeElement>('.missing')?.text, '4 of the 4 places are still empty. Tie off once every place holds a charm.');
+  assert.equal(layer.querySelector<FakeElement>('.missing')?.text, 'Fill all 4 places to tie off. 4 are empty.');
   for (const [charm, at] of [['tooth', 0], ['bit', 1], ['grass', 2]] as const) {
     tap(layer, `[data-key="charm-${charm}"]`);
     tap(layer, `[data-key="place-${at}"]`);
   }
-  assert.equal(layer.querySelector<FakeElement>('.missing')?.text, '1 of the 4 places is still empty. Tie off once every place holds a charm.');
+  assert.equal(layer.querySelector<FakeElement>('.missing')?.text, 'Fill all 4 places to tie off. 1 is empty.');
   assert.equal(layer.querySelector<FakeElement>('.th-reading'), null, 'no reading is said while a place is empty');
   tap(layer, '[data-key="charm-feather"]');
   tap(layer, '[data-key="place-3"]');

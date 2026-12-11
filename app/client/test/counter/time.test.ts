@@ -76,7 +76,7 @@ const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }
 assert.deepEqual(letGoLines(plainVisit).map(shown), ['Wilf Saberton leaves unserved.', '1 h unspent']);
 assert.equal(letGoLines({ ...morning, ahead: [{ ...wilf, kind: 'scene' as const }] })[0], 'Wilf Saberton leaves.', 'a scene keeps its own line');
 assert.equal(said(letGoLines(plainVisit)[1]!), '1 hour goes unspent');
-assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves unserved.'], 'no hours left, none said to go unspent');
+assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves without trading.'], 'a waiting trade keeps its own line; no hours left, none said to go unspent');
 assert.deepEqual(letGoLines({ ...morning, ahead: [{ ...wilf, effect: 'settles' as const }], hours_unspent: 0 }), ['Wilf Saberton leaves, and the trade settles as they go.'], 'a settling trade is made as it goes');
 
 // The calendar offers only the waits the rules allow now (docs/decisions/principles.md, "Every option works as worded,

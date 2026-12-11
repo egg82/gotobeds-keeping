@@ -53,7 +53,7 @@ export function statusOf(table: ThreadingView, ring: Ring, reading: Reading): st
 export function missLine(table: ThreadingView, ring: Ring, reading: Reading, guided: boolean): string | null {
   if (guided) return null;
   const empty = ring.filter((c) => c === null).length;
-  if (empty > 0) return `${empty} of the ${ring.length} places ${empty === 1 ? 'is' : 'are'} still empty. Tie off once every place holds a charm.`;
+  if (empty > 0) return `Fill all ${ring.length} places to tie off. ${empty} ${empty === 1 ? 'is' : 'are'} empty.`;
   if (table.everyday || table.holds.includes(reading.verdict)) return null;
   const name = subjectName(table, table.goal);
   if (reading.verdict === 'freed') return `As it's threaded, this ring frees ${name}. Tie off once it holds fast.`;

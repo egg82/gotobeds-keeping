@@ -15,6 +15,7 @@ function aheadLine(beat: AheadView): string {
   if (beat.effect === 'asks_nothing') return `${names(beat)} leaves, and you have asked nothing for the work.`;
   if (beat.effect === 'settles') return `${names(beat)} leaves, and the trade settles as they go.`;
   if (beat.effect === 'unseen') return beat.who.length === 0 ? 'The scene goes unread.' : `The scene with ${names(beat)} goes unread.`;
+  if (beat.kind === 'trade') return `${names(beat)} leaves without trading.`;
   return beat.kind === 'scene' ? `${names(beat)} leaves.` : `${names(beat)} leaves unserved.`;
 }
 
