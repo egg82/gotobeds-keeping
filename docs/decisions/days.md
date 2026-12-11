@@ -71,7 +71,8 @@ cheated of time:
   their own customers. Where a week needs a mark, its anchor day carries an echo pair (`echo_pair` in `days.json`),
   placed on the nearest anchor day, never one with a heavy beat: one echo before the customer in the shop's voice,
   what you see from the counter or overhear at the door of how a recent visit ended, so the week shows a mark
-  (`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear"). The echo has no cast, so it
+  (`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear"). An echo is a scene marked `echo: true` in `scenes.json`, and a day that places only echoes is an anchor day; nothing reads an id's
+  words to tell. The echo has no cast, so it
   brings nobody and the day's customer is drawn as on any other day (design ruling on #782). The pool grew for them (`docs/decisions/counter.md`, "The front room's
   ordinary customers"). The winter after Martinmas stays one pass, since the ending is fixed, and carries two
   vignettes at fixed days in the fragments' data (`vignettes`): the cattle off the washes and the pigs salted on day

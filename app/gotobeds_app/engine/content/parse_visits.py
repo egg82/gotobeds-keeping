@@ -191,7 +191,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
 def scene_from_data(data: Any, where: str = "") -> Scene:
     o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "lets_go", "shows_list", "step",
                                                                      "leaves", "repeatable", "wants", "label",
-                                                                     "aftermath", "heavy"))
+                                                                     "aftermath", "heavy", "echo"))
     if ("label" in o) != (o.get("step") == "keep_label"):
         raise Fault(at(where, "label"), "bad_value")
     return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
@@ -205,7 +205,8 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
                  flag(o["repeatable"], at(where, "repeatable")) if "repeatable" in o else False,
                  wants=_want(o["wants"], at(where, "wants")) if "wants" in o else None,
                  aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
-                 heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False)
+                 heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
+                 echo=flag(o["echo"], at(where, "echo")) if "echo" in o else False)
 
 
 def _want(data: Any, where: str) -> Want:

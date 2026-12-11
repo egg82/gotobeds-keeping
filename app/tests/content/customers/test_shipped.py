@@ -8,6 +8,7 @@ from dataclasses import replace
 
 import pytest
 
+from gotobeds_app.engine.content import Content
 from gotobeds_app.engine import (SERVE_HOURS, Make, Next, Refused, Serve, Slot, Visit, Wait, apply, counter, is_customer,
                                  new_game, promises_kept, replay, slot_beats)
 from gotobeds_app.engine.counter.customers import theirs
@@ -25,13 +26,32 @@ DAY_ONE = (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sl
 """Bryony served, her tea made for her (making's First), Ebba's label read."""
 
 
+def echo_only_days(content: Content) -> set[int]:
+    """The played days whose placed beats are all scenes marked `echo`, a day with no beat at all among them."""
+    echoes = {s.id for s in content.scenes if s.echo}
+    return {d.day for d in content.days.played if all(b in echoes for beats in d.beats.values() for b in beats)}
+
+
+def test_a_day_is_an_anchor_day_by_its_scenes_echo_field_not_by_their_ids() -> None:
+    content = LIB.content
+    day = next(d for d in content.days.played if d.day in echo_only_days(content) and any(bs for bs in d.beats.values()))
+    first = next(b for bs in day.beats.values() for b in bs)
+    unmarked = replace(content, scenes=tuple(replace(s, echo=False) if s.id == first else s for s in content.scenes))
+    assert day.day not in echo_only_days(unmarked), "an echo scene unmarked ends the anchor day"
+    scenes = content.scene_by_id
+    placed = next(d for d in content.days.played if d.day not in echo_only_days(content) and
+                  all(b in scenes for bs in d.beats.values() for b in bs))
+    ids = {b for bs in placed.beats.values() for b in bs}
+    marked = replace(content, scenes=tuple(replace(s, echo=True) if s.id in ids else s for s in content.scenes))
+    assert echo_only_days(content) < echo_only_days(marked), "a scene with any id, marked echo, counts as one"
+
+
 def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_villager_left_free_but_the_walk_home_and_anchor_days() -> None:
     assert POOL is not None and LIB.content.endings is not None
     written = {d.day: dict(d.customers) for d in LIB.content.days.played}
     assert written[1] == written[2] == {Slot.MORNING: 1}
     quiet = {d.day for d in LIB.content.days.played if d.quiet}
-    anchor = {d.day for d in LIB.content.days.played if d.day < LIB.content.endings.day and
-              all(b.startswith("echo_") for beats in d.beats.values() for b in beats)} | COBB_ALONE
+    anchor = {d for d in echo_only_days(LIB.content) if d < LIB.content.endings.day} | COBB_ALONE
     assert anchor - COBB_ALONE, "the control: the shipped days hold anchor days with no beat"
     for day, counts in written.items():
         if day == 7:
