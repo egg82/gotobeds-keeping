@@ -176,8 +176,9 @@ How it is built (#353 part D):
 - **The list** is `app/gotobeds_app/content/data/front/introductions.json`, in priority order: each step has an id, `points_at` (a vocabulary action
   id, or `"wall"` for the notes on the counter's wall), `when` (one of a fixed set of moments, each a field of the
   state: a note on the wall, a wait offered, a want the shop can make now, a want that could be made by day while it is
-  night, the first night with work in the back room, a night short of hours, a quiet moment, the slot passing), its
-  line, and `greys` for a control on the bar. The engine decides the step now and the greyed controls
+  night, the first night with work in the back room that can be done now (a refused one is not work), a night short of hours, a quiet moment, the slot passing), its
+  line, `greys` for a control on the bar, and for a greyed control an optional `grey_line`, what its early tap says
+  instead of `line` (the back room's: "Nothing waits in the back room yet.", true at any moment). The engine decides the step now and the greyed controls
   (`app/gotobeds_app/engine/counter/introduce.py`) and the state view carries both; the page only draws them.
 - **When a step comes.** In a quiet moment: nobody at the counter and no beat on screen, so a step never interrupts a
   visit or a guided First, and never shows under a visitor's last line (the slip's "Go on" clears a reply first; the

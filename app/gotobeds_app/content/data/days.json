@@ -25,7 +25,7 @@
     {"day": 58, "morning": ["echo_jory_kept", "echo_gran_first", "echo_gran_first_late", "wat_almswoman_chest"], "afternoon": [], "night": [], "customers": {"morning": 3}, "source": "draft"},
     {"day": 61, "morning": ["echo_wat_nephew_cart"], "afternoon": [], "night": [], "customers": {"morning": 2}, "source": "design"},
     {"day": 65, "morning": ["echo_wat_almswoman_chest", "echo_nephew_fetched", "echo_sat_with_her", "wat_kit_supper"], "afternoon": [], "night": [], "customers": {"morning": 3}, "source": "draft"},
-    {"day": 68, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
+    {"day": 68, "morning": ["echo_wilf_thumb_clean_late"], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
     {"day": 72, "morning": ["echo_wat_kit_supper", "bryony_terms_sundew", "bryony_terms_nothing", "bryony_keep_cottage"], "afternoon": [], "night": [], "customers": {"morning": 3}, "source": "design"},
     {"after": {"beat": "bryony_keep_cottage", "days": 3}, "morning": ["echo_bryony_keep_cottage", "echo_bryony_cottage_unkept", "bryony_cottage_sundew", "bryony_cottage_nothing", "echo_cottage_latch", "bryony_lets_cottage_go"], "afternoon": ["agnes_walks_home"], "night": [], "customers": {"morning": 3}, "source": "design"},
     {"day": 79, "morning": ["nan_undo_gran"], "afternoon": ["wilf_forget"], "night": [], "customers": {"morning": 3}, "source": "design"},

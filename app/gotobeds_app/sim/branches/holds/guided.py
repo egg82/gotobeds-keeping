@@ -19,3 +19,9 @@ def leaves_alone(state: State, library: Library, world: World, visit: Visit) -> 
             if after.trust == state.trust and after.ledger == state.ledger and after.results != state.results:
                 return serve
     return None
+
+
+def is_guided(world: World, beat: str) -> bool:
+    """Whether `beat` is a guided First's visit."""
+    visit = world.content.visit_by_id.get(beat)
+    return visit is not None and visit.guided

@@ -15,7 +15,8 @@ from gotobeds_app.minigames import forget, ring
 
 from ..players import Player, source_for, working_player
 from ..players.picks import take
-from .guided import LAPSED, leaves_alone
+from .holds.guided import LAPSED, leaves_alone
+from .holds.late import AFTER
 from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]
@@ -101,6 +102,8 @@ def _toward(state: State, library: Library, world: World, visit: Visit, aim: str
 
 
 def _aimed_at(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
+    if aim.startswith(AFTER):
+        return None
     if aim.startswith(PREFIX):
         return toward_terms(state, library, world, visit, aim.removeprefix(PREFIX))
     at_counter = counter(state, world) == visit.id
