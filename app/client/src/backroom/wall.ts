@@ -18,9 +18,9 @@ export function face(doc: Document, ring: RingFacts): HTMLElement[] {
 }
 
 /** The frame's "Renew" with what it costs; it opens the ring's screen while the rules allow, and pulses refused otherwise. */
-function renewButton(doc: Document, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
-  const button = actionButton(doc, 'renew', { ring: renew.ring }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, priceEl(doc, renew.price));
-  button.setAttribute('aria-label', `Renew ${renew.title}: ${partsSay(renew.price)}. ${renew.due}.`);
+function renewButton(doc: Document, ring: RingFacts, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
+  const button = actionButton(doc, 'renew', { ring: renew.ring, name: ring.name }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, priceEl(doc, renew.price));
+  button.setAttribute('aria-label', `Renew: ${ring.name}. ${partsSay(renew.price)}. ${renew.due}.`);
   const why = renew.workable ? null : renewWhy(renew.refused);
   return why === null ? [button] : [button, el(doc, 'span', 'why', why)];
 }
@@ -71,7 +71,8 @@ export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): H
       li.classList.toggle('chosen', id === ring.ring);
       li.querySelector('.pick')?.setAttribute('aria-pressed', String(id === ring.ring));
     }
-    bar.replaceChildren(...(ring.renew === null ? [] : renewButton(doc, ring.renew, onRenew)));
+    frames.get(ring.ring)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    bar.replaceChildren(...(ring.renew === null ? [] : renewButton(doc, ring, ring.renew, onRenew)));
   };
   const slack = rings.filter((r) => r.renew !== null);
   for (const ring of rings) {
