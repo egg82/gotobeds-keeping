@@ -642,7 +642,8 @@
      "closed": [],
      "season": "winter",
      "weather": "fog"
-    }
+    },
+    "first": true
    }
   ],
   "release_work": [],

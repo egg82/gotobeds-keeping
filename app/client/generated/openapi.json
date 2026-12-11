@@ -2577,6 +2577,10 @@
                 "type": "null"
               }
             ]
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
@@ -2592,7 +2596,8 @@
           "years",
           "workable",
           "sticks_mark",
-          "mark_on"
+          "mark_on",
+          "first"
         ],
         "title": "CallWorkView",
         "description": "A commission owed a calling back, done in the back room at night by the `call_back` command: the seal's preview."
@@ -3358,12 +3363,17 @@
           "case": {
             "type": "string",
             "title": "Case"
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
         "required": [
           "kind",
-          "case"
+          "case",
+          "first"
         ],
         "title": "DaylightView",
         "description": "A daylight form a pick performs."
@@ -3985,6 +3995,10 @@
                 "type": "null"
               }
             ]
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
@@ -3998,7 +4012,8 @@
           "workable",
           "short_of_memories",
           "sticks_mark",
-          "mark_on"
+          "mark_on",
+          "first"
         ],
         "title": "ForgetWorkView",
         "description": "A commission owed a forgetting, burnt at the hearth at night by the `burn` command: the burn's commit preview."
@@ -5583,6 +5598,10 @@
                 "type": "null"
               }
             ]
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
@@ -5597,7 +5616,8 @@
           "workable",
           "holds_till",
           "sticks_mark",
-          "mark_on"
+          "mark_on",
+          "first"
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
@@ -6477,6 +6497,10 @@
               }
             ],
             "title": "Line"
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
@@ -6492,7 +6516,8 @@
           "sticks_mark",
           "mark_on",
           "one_tap",
-          "line"
+          "line",
+          "first"
         ],
         "title": "ReleaseWorkView",
         "description": "A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit\npreview."

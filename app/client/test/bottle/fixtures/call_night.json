@@ -358,7 +358,8 @@
     "closed": [],
     "season": "green",
     "weather": null
-   }
+   },
+   "first": true
   }
  ],
  "forget_work": [],

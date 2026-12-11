@@ -467,7 +467,8 @@
     "closed": [],
     "season": "thaw",
     "weather": "fog"
-   }
+   },
+   "first": true
   }
  ],
  "stay_up": {

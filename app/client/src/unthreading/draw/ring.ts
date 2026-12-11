@@ -44,7 +44,7 @@ function stretches(doc: Document, ui: Ui): HTMLImageElement[] {
   return [...seen].sort((x, y) => x - y).map((i) => art(doc, `arc${n}_${i}`));
 }
 
-function place(doc: Document, ui: Ui, at: number): HTMLElement {
+function place(doc: Document, ui: Ui, at: number, plain: boolean): HTMLElement {
   const { hand, table } = ui;
   const charm = table.charms[at];
   if (charm === undefined) return el(doc, 'div', 'spot');
@@ -55,22 +55,28 @@ function place(doc: Document, ui: Ui, at: number): HTMLElement {
     ? el(doc, 'span', 'socket gone', sprite(doc, 'rings', 'socket_empty', 'sk', 'var(--iu)'))
     : el(doc, 'span', `socket${off >= 0 ? ' off' : ''}`, sprite(doc, 'rings', 'socket', 'sk', 'var(--iu)'),
       sprite(doc, 'icons', charm.id, 'charm-icon', 'var(--iu)'));
-  if (off >= 0) socket.append(el(doc, 'span', 'cross', '×'), el(doc, 'span', 'nth', String(off + 1)));
+  if (off >= 0) socket.append(el(doc, 'span', 'cross', '×'), ...(plain ? [] : [el(doc, 'span', 'nth', String(off + 1))]));
+  const a = (-90 + (at * 360) / table.charms.length) * (Math.PI / 180);
+  const spot = el(doc, 'div', `spot${other ? ' other' : ''}${gone ? ' gone' : ''}`);
+  spot.style.left = `${(50 + RADIUS_SHARE * 100 * Math.cos(a)).toFixed(2)}%`;
+  spot.style.top = `${(50 + RADIUS_SHARE * 100 * Math.sin(a)).toFixed(2)}%`;
+  if (plain) {
+    spot.append(socket);
+    return spot;
+  }
   const button = control(doc, ui, { kind: 'take', charm: charm.id }, `place-${at}`, `place${other ? ' other' : ''}${gone ? ' gone' : ''}`, socket);
   button.setAttribute('aria-label', gone ? `${charm.name}, gone` : other ? `${charm.name}, not tonight`
     : off >= 0 ? `${charm.name}, pencilled off ${off + 1}` : `Pencil off ${charm.name}`);
   const words = captionOf(table, hand.plan, hand.reading, at);
-  const a = (-90 + (at * 360) / table.charms.length) * (Math.PI / 180);
-  const spot = el(doc, 'div', `spot${other ? ' other' : ''}${gone ? ' gone' : ''}`, button,
-    el(doc, 'span', 'cap', el(doc, 'b', '', charm.name), off >= 0 && !gone && !other ? el(doc, 'span', 'taken', words) : words));
-  spot.style.left = `${(50 + RADIUS_SHARE * 100 * Math.cos(a)).toFixed(2)}%`;
-  spot.style.top = `${(50 + RADIUS_SHARE * 100 * Math.sin(a)).toFixed(2)}%`;
+  spot.append(button, el(doc, 'span', 'cap', el(doc, 'b', '', charm.name), off >= 0 && !gone && !other ? el(doc, 'span', 'taken', words) : words));
   return spot;
 }
 
-export function drawRing(doc: Document, ui: Ui): HTMLElement {
+/** `plain`: the ring as a picture, each charm's socket alone, with no frame to tap, no caption and no order badge (a
+ * one-way releasing's sheet, where nothing is chosen). */
+export function drawRing(doc: Document, ui: Ui, plain = false): HTMLElement {
   const ring = el(doc, 'div', ui.table.charms.length > MANY ? 'th-ring many' : 'th-ring', art(doc, 'cord'), ...stretches(doc, ui));
-  for (let at = 0; at < ui.table.charms.length; at++) ring.append(place(doc, ui, at));
+  for (let at = 0; at < ui.table.charms.length; at++) ring.append(place(doc, ui, at, plain));
   ring.setAttribute('role', 'group');
   ring.setAttribute('aria-label', 'The cord');
   return ring;
