@@ -7819,6 +7819,13 @@
           "end_lands": {
             "$ref": "#/components/schemas/EndLandsView"
           },
+          "week": {
+            "items": {
+              "$ref": "#/components/schemas/WeekDayView"
+            },
+            "type": "array",
+            "title": "Week"
+          },
           "shelves": {
             "items": {
               "$ref": "#/components/schemas/ShelfView"
@@ -7880,6 +7887,7 @@
           "closing",
           "offered_wait",
           "end_lands",
+          "week",
           "shelves",
           "introductions",
           "end_card"
@@ -8941,6 +8949,32 @@
           "reach"
         ],
         "title": "WayPageView"
+      },
+      "WeekDayView": {
+        "properties": {
+          "day": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "played": {
+            "type": "boolean",
+            "title": "Played"
+          },
+          "due": {
+            "items": {
+              "$ref": "#/components/schemas/PersonView"
+            },
+            "type": "array",
+            "title": "Due"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "played",
+          "due"
+        ],
+        "title": "WeekDayView",
+        "description": "One day of the strip."
       },
       "YouView": {
         "properties": {

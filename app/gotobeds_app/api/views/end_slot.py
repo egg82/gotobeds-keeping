@@ -11,6 +11,7 @@ from ..counter_views import CounterRemedyView, PersonView, person
 from .wall.ledger import LedgerView, ledger_entry
 from ..day_views import DayView, day_at, day_shown
 from ..line_views import LineView, line_view, passing_lines
+from .days.passed import days_passed_line
 
 
 class AheadView(BaseModel):
@@ -67,8 +68,8 @@ class EndSlotPreviewView(BaseModel):
     """The days passed without play, the day after today through the day before `arrives`; empty when play lands today
     or tomorrow. The game passes days only with nothing left open."""
     skip_line: LineView | None
-    """The line in the shop's voice the days end on when they follow an arc's end; None otherwise (the
-    command's result then composes one from what passed, `views/days/passed.py`)."""
+    """The line in the shop's voice for the days skipped, as the command's result says it: the arc's own when they follow an
+    arc's end, else the one composed from what passed (`views/days/passed.py`); None when no day is skipped."""
     passing: list[LineView]
     """The short lines for what rides along on played days and goes unseen as `skipped` passes (Ebba at the back step)."""
     wants: list[LineView]
@@ -130,17 +131,26 @@ def _wants(state: engine.State, world: engine.World, scenes: tuple[str, ...]) ->
     return [line_view(world.content, w.let_go, state) for s in scenes if (w := wants[s]) is not None]
 
 
+def _skip_line(preview: engine.EndSlotPreview, state: engine.State, world: engine.World) -> LineView | None:
+    if not preview.skipped:
+        return None
+    if preview.skip_line is not None:
+        return line_view(world.content, preview.skip_line, state)
+    return days_passed_line(engine.apply(state, engine.EndSlot(), world), world, list(preview.skipped),
+                            preview.arrives.day - state.day)
+
+
 def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
     staying = {s.ref for s in preview.stays if not s.gone}
-    line = None if preview.skip_line is None else line_view(world.content, preview.skip_line, state)
     return EndSlotPreviewView(ahead=[_ahead(a, state, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_shown(state, world, preview.arrives),
                               lapses=[_lapse(d, state, world) for d in preview.lapses if d.kind == "commission" and d.ref not in staying],
                               stays=[_stay(s, state, world) for s in preview.stays if not s.gone],
                               stays_gone=[_stay(s, state, world) for s in preview.stays if s.gone],
                               gives_way=[_giving(d, state, world) for d in preview.lapses if d.kind == "ring"],
-                              skipped=[day_shown(state, world, d) for d in preview.skipped], skip_line=line,
+                              skipped=[day_shown(state, world, d) for d in preview.skipped],
+                              skip_line=_skip_line(preview, state, world),
                               passing=passing_lines(world.content, preview.passing, state),
                               wants=_wants(state, world, preview.wants),
                               lets_go=bool(preview.ahead or preview.wants or preview.lapses or preview.stays))

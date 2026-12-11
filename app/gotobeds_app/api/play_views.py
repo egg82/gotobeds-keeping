@@ -20,6 +20,7 @@ from .views.ebba.list_line import list_line
 from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
 from .views.end_slot import EndLandsView, end_lands_view
+from .week_views import WeekDayView, week_view
 from .views.front import ShelfView, shelves_view
 from .views.introductions import IntroductionsView, introductions_view
 from .views.wall.wants import WantView, wants_view
@@ -178,6 +179,8 @@ class StateView(BaseModel):
     (`engine/supply/blocked.py`); None with someone at the counter, nothing open or nothing blocked."""
     end_lands: EndLandsView
     """Where `end_slot` would land from here, whatever the slot holds."""
+    week: list[WeekDayView]
+    """The week strip: the seven days from today, today first, each played or passing as the End control plays out."""
     shelves: list[ShelfView]
     """The front room's arranging shelves, in content order; none once an ending is fixed."""
     introductions: IntroductionsView
@@ -240,7 +243,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
                      slot_done=engine.slot_done(state, world) and card is None, closing=None if card else closing_line(state, world),
-                     offered_wait=offered_wait(state, world), end_lands=end_lands_view(state, world), shelves=shelves_view(state, world.content),
+                     offered_wait=offered_wait(state, world), end_lands=end_lands_view(state, world), week=week_view(state, world), shelves=shelves_view(state, world.content),
                      introductions=introductions_view(state, world), end_card=card)
 
 
