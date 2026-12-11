@@ -1,5 +1,5 @@
 """What each layer of a finished bottle makes, in the reading's own terms: the line a derived walk gives as the step's
-why (`solver.walk`), in the finished bottle's mood. A layer that makes nothing has no line."""
+why (`solver.walk`): its running result up to that layer, as the Rules panel shows it. A layer that makes nothing has no line."""
 from .model import Case, Plan
 from .rules import reading
 
@@ -14,9 +14,9 @@ def finished(case: Case, layers: tuple[str, ...], everyday: bool) -> dict[str, s
     a call for a bottle at a calling, what it catches for an everyday one."""
     read = reading(case, Plan(layers))
     out: dict[str, str] = {}
-    mood = "gentle" if read.gentle else "angry"
     for item_id, call in zip(layers, read.calls):
         name = case.item(item_id).name
+        mood = "gentle" if call is not None and call.gentle else "angry"
         if call is None:
             continue
         if call.who:

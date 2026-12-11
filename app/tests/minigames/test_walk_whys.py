@@ -15,8 +15,8 @@ def test_a_bottle_step_says_what_its_layer_makes_once_done() -> None:
     walk = bottle.walk(call.case, call.everyday)
     assert walk is not None
     assert [s.why for s in walk.steps] == [
-        DONE + "Hob's own water: the bottle catches the ill luck on Hob's dairy and the dairy cat, gentle.",
-        DONE + "Bent pins: the bottle catches the ill luck on Hob's dairy, gentle.",
+        DONE + "Hob's own water: the bottle catches the ill luck on Hob's dairy and the dairy cat, angry.",
+        DONE + "Bent pins: the bottle catches the ill luck on Hob's dairy, angry.",
         DONE + "Honey: the bottle catches the ill luck on Hob's dairy, gentle.", LAST_WHY]
     away = LIB.callings["wat_browband"]
     fen = bottle.walk(away.case, away.everyday)
