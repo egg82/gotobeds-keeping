@@ -252,7 +252,8 @@ def print_run(run: Run, world: World) -> None:
               customers=out.customers, makes=out.makes, set_asides=out.set_asides, contested=out.contested, hand_overs=out.hand_overs, threadings=out.threadings, releasings=out.releasings,
               forgettings=out.forgettings,
               years=years_spent(run.state, world),
-              lapsed=out.lapsed, missed_offered=out.misses.offered, missed_none_offered=out.misses.none_offered, missed_in_seal=out.missed_in_seal, empty_nights=out.empty.most, assessor_level=out.assessor_level,
+              lapsed=out.lapsed, missed_offered=out.misses.offered, missed_none_offered=out.misses.none_offered, carter_days=len(out.trades.carter_days), cart_trades=out.trades.bought, trades_per_carter_day=out.trades.per_day(),
+              carter_days_traded=out.trades.share(), missed_in_seal=out.missed_in_seal, empty_nights=out.empty.most, assessor_level=out.assessor_level,
               minutes=out.minutes, customer_minutes=out.customer_minutes, ebba_post=_post(stands_at(run.state, world, run.state.day)),
               ebba_post_martinmas=_post(out.martinmas_post), ending=out.ending or "-", violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
     for failure in run.failures:

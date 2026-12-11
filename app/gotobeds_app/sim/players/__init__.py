@@ -26,6 +26,7 @@ from gotobeds_app.minigames.diagnosis import winners
 from ..deadlines import calling_needs
 from .picks import picks
 from .price import heeding_price
+from .stocking import asking_first
 from .waiting import arrival, wait_targets, waits
 from .workings import threads
 
@@ -80,6 +81,7 @@ def _guided(state: State, library: Library, world: World, rng: random.Random, ob
     return None if visit is None or visit.case not in library.cases else _serve(library, visit, rng, obliging)
 
 
+@asking_first
 def random_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
     if (guided := _guided(state, library, world, rng, False)) is not None:
         return guided
@@ -284,10 +286,12 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
     return EndSlot() if drawn.preview is None else WaitFor(drawn.id)
 
 
+@asking_first
 def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
     return heeding_price(state, world, working_player(state, library, world, rng, obliging=False))
 
 
+@asking_first
 def obliging_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
     return working_player(state, library, world, rng, obliging=True)
 

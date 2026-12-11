@@ -30,7 +30,7 @@ def _first_next(world: engine.World, seed_: int, player: str, beat: str) -> tupl
 
 
 @pytest.mark.parametrize(("seed_", "player", "beat"), [(1, "obliging", "scene"), (1, "obliging", "let_go"),
-                                                       (6, "random", "closes_terms")])
+                                                       (2, "random", "closes_terms")])
 def test_a_next_logs_the_beat_it_advanced_and_the_readout_prices_the_same_one(
         make_client: Maker, db_url: str, caplog: pytest.LogCaptureFixture, seed_: int, player: str, beat: str):
     save = Save(make_client)

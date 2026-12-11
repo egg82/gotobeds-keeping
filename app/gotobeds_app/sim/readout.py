@@ -16,6 +16,7 @@ from .story.pacing import Pacing
 from .story.empty import EmptyNights
 from .story.slept import SleptMornings
 from .story.rounds import Rounds
+from .guarantee.trades import Trades
 
 # Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
 # that tools/play_minutes.py measures from real play and prints beside each of these. Every value is a tuning
@@ -108,6 +109,8 @@ class Readout:
     """Commissions that ran out unserved."""
     misses: Misses = field(default_factory=Misses)
     """Of the lapses owing a remedy, whose miss each was (`misses.py`)."""
+    trades: Trades = field(default_factory=Trades)
+    """The lots bought on the days the cart came (`trades.py`)."""
     missed_in_seal: int = 0
     """Of those, the ones due on a night the Assessor sealed: the player's doing, never a failure."""
     assessor_level: int = 0
@@ -175,6 +178,7 @@ class Readout:
                 self.came.setdefault(season, []).extend(here)
                 self.came_on.setdefault(state.day, []).extend(here)
                 self.rounds.slot(world, season, state.day, here, holding(state, world))
+        self.trades.reach(state, world)
         self.nights.reach(state, world)
         self.news.reach(state, world)
         self.empty.reach(state)
@@ -199,6 +203,7 @@ class Readout:
             if beat in world.content.scene_by_id and result != "seen":
                 continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
+        self.trades.record(before, command, world)
         self.nights.record(before, command)
         self.slept.record(before, after, world)
         kind = beat_kind(command, before, after)
