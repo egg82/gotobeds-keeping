@@ -107,6 +107,7 @@ export class BackRoomState implements PageState {
       end: () => this.stack.push(new EndSheet(this.stack, counter, this.links.send)),
       calendar: (wait) => this.stack.push(new CalendarSheet(this.stack, counter, this.links.send, wait)),
       grimoire: (at) => this.stack.push(new GrimoireSheet(this.stack, view.save_id, fetch, at)),
+      letGo: (ask) => this.stack.push(new LetItGoSheet(this.stack, ask, this.links.send)),
       work: (work, plan) => this.openWork(view, work, null, plan),
     }, walk);
   }

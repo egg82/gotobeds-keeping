@@ -1432,7 +1432,7 @@ export interface components {
              * Screens
              * @default []
              */
-            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"])[];
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"])[];
             /** After */
             after: number;
             /** Said */
@@ -1510,6 +1510,19 @@ export interface components {
             /** Ring */
             ring: string | null;
             no_second_chance: components["schemas"]["PersonView"] | null;
+        };
+        /**
+         * LetItGoScreen
+         * @description The confirm before a commission is let go: whose it is, by its visit.
+         */
+        LetItGoScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "let_it_go";
+            /** Visit */
+            visit: string;
         };
         /** Lifted */
         Lifted: {
@@ -1813,7 +1826,7 @@ export interface components {
              * Screens
              * @default []
              */
-            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"])[];
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"])[];
             /** After */
             after: number;
             /** Index */
@@ -1831,7 +1844,7 @@ export interface components {
              * Screens
              * @default []
              */
-            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"])[];
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"])[];
             /** After */
             after: number;
             /** Said */

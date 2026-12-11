@@ -1,7 +1,7 @@
 // Letting a commission go now, asked first: what it costs and what goes back with it, from the API's `let_go`, then the one
 // button that does it. "Keep it" is first in reach and takes the focus, so a stray Enter keeps the commission. The page
 // states what the API says and works nothing out.
-import type { LetGoView } from '../../api';
+import type { LetGoView, Screen } from '../../api';
 import type { PageState, StateStack } from '../../shell/stack';
 import { el } from '../dom';
 import { applyScale, scaleFor } from '../scale';
@@ -36,6 +36,7 @@ export function letItGoLines(ask: LetGoAsk): string[] {
 
 export class LetItGoSheet implements PageState {
   trace() { return { screen: 'let_it_go' }; }
+  keep(): Screen { return { screen: 'let_it_go', visit: this.ask.visit }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 

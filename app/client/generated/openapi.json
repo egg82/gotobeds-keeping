@@ -4756,6 +4756,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/OpeningScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/LetItGoScreen"
                 }
               ],
               "discriminator": {
@@ -4769,6 +4772,7 @@
                   "forgetting": "#/components/schemas/ForgettingScreen",
                   "grimoire": "#/components/schemas/GrimoireScreen",
                   "jars": "#/components/schemas/PlainScreen",
+                  "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
@@ -5101,6 +5105,29 @@
         ],
         "title": "LetGoView",
         "description": "What a `let_it_go` command naming the commission would do, offered only while it would be accepted."
+      },
+      "LetItGoScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "let_it_go",
+            "title": "Screen"
+          },
+          "visit": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Visit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen",
+          "visit"
+        ],
+        "title": "LetItGoScreen",
+        "description": "The confirm before a commission is let go: whose it is, by its visit."
       },
       "Lifted": {
         "properties": {
@@ -6008,6 +6035,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/OpeningScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/LetItGoScreen"
                 }
               ],
               "discriminator": {
@@ -6021,6 +6051,7 @@
                   "forgetting": "#/components/schemas/ForgettingScreen",
                   "grimoire": "#/components/schemas/GrimoireScreen",
                   "jars": "#/components/schemas/PlainScreen",
+                  "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
@@ -6097,6 +6128,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/OpeningScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/LetItGoScreen"
                 }
               ],
               "discriminator": {
@@ -6110,6 +6144,7 @@
                   "forgetting": "#/components/schemas/ForgettingScreen",
                   "grimoire": "#/components/schemas/GrimoireScreen",
                   "jars": "#/components/schemas/PlainScreen",
+                  "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
