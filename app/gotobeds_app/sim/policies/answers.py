@@ -21,9 +21,11 @@ class Taken:
     picked: frozenset[Answer] = frozenset()
     clues: frozenset[str] = frozenset()
     """The shelves whose clue was seen."""
+    said: frozenset[str] = frozenset()
+    """The news lines said."""
 
     def __or__(self, other: "Taken") -> "Taken":
-        return Taken(self.came | other.came, self.picked | other.picked, self.clues | other.clues)
+        return Taken(self.came | other.came, self.picked | other.picked, self.clues | other.clues, self.said | other.said)
 
 
 def offered(library: Library, world: World, visit_id: str) -> tuple[str, ...]:
@@ -45,7 +47,8 @@ def taken(library: Library, world: World, run: Run) -> Taken:
             picked.add((visit.id, library.cases[visit.case or ""].remedy(command.remedy).outcome))
         elif isinstance(command, Choose | Daylight):
             picked |= {(visit.id, p.outcome) for p in visit.picks if take(library, visit, p.outcome) == command}
-    return Taken(frozenset(run.readout.first_came), frozenset(picked), frozenset(shelf for shelf, _ in run.state.clues))
+    return Taken(frozenset(run.readout.first_came), frozenset(picked), frozenset(shelf for shelf, _ in run.state.clues),
+                 frozenset(line for _, line, _ in run.state.said))
 
 
 def unpicked(library: Library, world: World, found: Taken) -> list[Answer]:

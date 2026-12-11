@@ -239,6 +239,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   now says, or that is no thread or marsh line any more, fails as stale. A line that loses every stay to a thread payoff is
   moved or cut, never held: the hold is for a line whose beat only the player's own play can bring (Amos's stuck-mark
   lines), which no steered run makes.
+  A line only the nightly says stays held with a `sweep` field (#910): `"reach"` for a line the `--reach` policies' runs say
+  (`tries_every_answer`), `"seeds"` for one only the seeded random runs of `--seeds N` say. The pull request's `--seeds 0`
+  leaves such a line alone, the nightly's sweep named on it fails if its runs miss the line, and a line held with no
+  `sweep` fails as stale on any sweep that says it. `--reach` answers only for the lines held for it.
 - **Cobb's Thursdays are placed scenes, not customers** (#643). He accepts nothing from a shop he inspects, so he never
   comes through the pool. Days 25, 46, 81 and 284 each place one scene of his, gated on his introduction having been
   seen: the cup offered and declined, then one news line. The first three come in the afternoon, and day 284's at the end

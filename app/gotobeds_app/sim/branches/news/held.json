@@ -1,10 +1,10 @@
 {"held": [
   {"line": "amos_news_thaw_6", "issue": 892, "reason": "holds on Amos's stuck-mark count reaching three, which only the player's own play sets; no steered or paced run holds it"},
-  {"line": "amos_still_three", "issue": 892, "reason": "holds on Amos's stuck-mark count reaching three, which only the player's own play sets; no steered or paced run holds it"},
+  {"line": "amos_still_three", "issue": 910, "reason": "holds on Amos's stuck-mark count reaching three: said by works_to_the_seal in 9 of its 100 runs on `--reach --seeds 100`, in no steered or paced run and none of the 495 of `--seeds 10`", "sweep": "reach"},
   {"line": "amos_still_four", "issue": 892, "reason": "holds on Amos's stuck-mark count reaching four, which only the player's own play sets; no steered or paced run holds it"},
-  {"line": "amos_news_harvest_14", "issue": 910, "reason": "reached only by tries_every_answer (#901), measured said in 100 of 100 of its runs on --reach --seeds 100, none in the 1,600 runs of other policies"},
-  {"line": "josiah_news_thaw_13", "issue": 910, "reason": "reached only by tries_every_answer (#901), measured said in 13 of 100 of its runs on --reach --seeds 100, every run that offered it, none in the 1,600 runs of other policies"},
-  {"line": "hob_news_june_clover", "issue": 910, "reason": "said in 4 of 572 runs on --seeds 10 (diligent 2, shop 2) and none in the 523 of --seeds 0"},
-  {"line": "ivy_first_case_harvest_wrong", "issue": 910, "reason": "said in 2 of 572 runs on --seeds 10 (obliging 1, tries_every_answer 1) and 1 of 523 on --seeds 0 (tries_every_answer)"},
-  {"line": "wilf_news_no_first_eel", "issue": 910, "reason": "said in 2 of 572 runs on --seeds 10 (both random) and none in the 523 of --seeds 0"}
+  {"line": "amos_news_harvest_14", "issue": 910, "reason": "reached only by tries_every_answer (#901): said in 100 of its 100 runs on `--reach --seeds 100`, in none of the other 1,600", "sweep": "reach"},
+  {"line": "josiah_news_thaw_13", "issue": 910, "reason": "reached only by tries_every_answer (#901): said in 13 of its 100 runs on `--reach --seeds 100`, every run that offered it, in none of the other 1,600", "sweep": "reach"},
+  {"line": "hob_news_june_clover", "issue": 910, "reason": "said by the seeded random runs: 2 of 495 runs on `--seeds 10` (diligent 2), none on `--seeds 0`; also 100 of 1,700 on `--reach --seeds 100`", "sweep": "seeds"},
+  {"line": "ivy_first_case_harvest_wrong", "issue": 910, "reason": "a wrong first-case diagnosis comes only from random players: 1 of 495 runs on `--seeds 10` (obliging), none on `--seeds 0`; also 94 of 1,700 on `--reach --seeds 100`", "sweep": "seeds"},
+  {"line": "wilf_news_no_first_eel", "issue": 910, "reason": "said by the seeded random runs: 2 of 495 runs on `--seeds 10` (both random), none on `--seeds 0`; also 4 of 1,700 on `--reach --seeds 100`", "sweep": "seeds"}
 ]}

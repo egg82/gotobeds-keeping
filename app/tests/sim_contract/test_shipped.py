@@ -178,8 +178,11 @@ def test_the_command_line_prints_readouts_and_the_unchecked(capsys: pytest.Captu
         return ()
 
     monkeypatch.setattr(sim_main, "check_feast_lines", all_said)
-    monkeypatch.setattr(sim_main, "check_news_lines", all_said)
-    monkeypatch.setattr(sim_main, "check_held_lines", all_said)
+    def news_said(world: World, said: frozenset[str], sweep: str = "pr") -> tuple[Failure, ...]:  # its own test: branch_contract/test_news_lines.py
+        return ()
+
+    monkeypatch.setattr(sim_main, "check_news_lines", news_said)
+    monkeypatch.setattr(sim_main, "check_held_lines", news_said)
     def all_written(world: World, runs: tuple[Run, ...]) -> tuple[Failure, ...]:  # its own test: book_contract/test_arrival.py
         return ()
 
@@ -218,6 +221,10 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
         return [Measured(policy, "nine_nights", reach, ())]
 
     monkeypatch.setattr(sim_main, "measure", one_run)
+    def news_said(world: World, said: frozenset[str], sweep: str) -> tuple[Failure, ...]:  # its own test: branch_contract/test_news_lines.py
+        return ()
+
+    monkeypatch.setattr(sim_main, "check_news_lines", news_said)
     assert main(["--reach", "--seeds", "1"]) == 0
     out = capsys.readouterr().out
     assert "policy=aims_one aim=nine_nights ending=nine_nights target=60 measured=100.0 runs=1" in out
