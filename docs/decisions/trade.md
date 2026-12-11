@@ -13,7 +13,9 @@ what sourcing can put in stock. The squeeze is the price and the hours: the shop
 Josiah's counter trade or the cart, and a sleep tea the cart takes may be the one Bryony is owed.
 
 While work is open, a sourcing the player could do keeps an afternoon from passing on its own on a played day, or when
-it comes with the carter, so a wait for the cart lands where the cart can be used. On a day the story does not
+it comes with the carter. A wait for the cart lands where the cart can be used: it is refused, and so not offered, when
+no carter sourcing would be accepted on its arrival afternoon (`no_sourcing_on_arrival`, the shop holds nothing he takes).
+On a day the story does not
 fill the herb bed stops the afternoon only while what it brings would let something owed be made, and with nothing open
 nothing stops (`docs/decisions/days.md, "Every played day is worth playing"`).
 
