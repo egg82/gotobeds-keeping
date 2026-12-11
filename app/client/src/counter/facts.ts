@@ -2,7 +2,7 @@
 // fields (the slot id, the moon id); nothing is decided from text.
 import type {
   AssessorView, ChalkView, CounterView, DayView, IntroductionsView, LedgerView, LineView, OfferedWaitView, OpeningView, RecipeView, RingView, ShelfView, SourcingView, StateView, StockView,
-  WantView, YouView,
+  WantView, WeekDayView, YouView,
 } from '../api';
 import type { Blanks } from './make/labels';
 import { figure, plural, type Figure } from './figure';
@@ -88,6 +88,8 @@ export interface Counter {
   /** Where End lands when that is beyond the next slot ("night", "Fri 27 Mar", "Sat 28 Mar, afternoon"), as the API says
    * (`end_lands`); null when it lands on the next slot, and the control says no more than "End morning". */
   endLands: string | null;
+  /** The week strip: the seven days from today, today first, each played or passing as the End control plays out. */
+  week: WeekDayView[];
   /** The vignette a done front-room slot closes on; null when the slot is not done, or at night. */
   closing: LineView | null;
   /** The ending's card once play is over (the API's `end_card`): its name and a line in the past tense. Every command is
@@ -163,6 +165,7 @@ export function counterFrom(state: StateView): Counter {
     offeredWait: state.offered_wait,
     slotDone: state.slot_done,
     endLands: endLandsText(state),
+    week: state.week,
     closing: state.closing,
     endCard: state.end_card,
     shelves: state.shelves,
