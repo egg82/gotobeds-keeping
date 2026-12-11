@@ -31,7 +31,7 @@ def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_village
     assert written[1] == written[2] == {Slot.MORNING: 1}
     quiet = {d.day for d in LIB.content.days.played if d.quiet}
     anchor = {d.day for d in LIB.content.days.played if d.day < LIB.content.endings.day and
-              all(b.startswith("echo_break_") for beats in d.beats.values() for b in beats)} | COBB_ALONE
+              all(b.startswith("echo_") for beats in d.beats.values() for b in beats)} | COBB_ALONE
     assert anchor - COBB_ALONE, "the control: the shipped days hold anchor days with no beat"
     for day, counts in written.items():
         if day == 7:
