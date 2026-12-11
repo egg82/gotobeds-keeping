@@ -608,7 +608,11 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": [
+    "Salt",
+    "Spirits"
+   ]
   },
   {
    "day": {
@@ -626,7 +630,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -652,7 +657,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -684,7 +690,8 @@
      "name": "Wat Fenner",
      "portrait": "wat"
     }
-   ]
+   ],
+   "lots": []
   },
   {
    "day": {
@@ -710,7 +717,8 @@
     "weather": null
    },
    "played": false,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -728,7 +736,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -746,7 +755,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "lots": []
   }
  ],
  "shelves": [

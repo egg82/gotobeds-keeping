@@ -413,6 +413,9 @@
      }
     ],
     "wants": [],
+    "lot": false,
+    "bought": false,
+    "pays": [],
     "takeable": true,
     "holdings": [
      {
@@ -519,6 +522,45 @@
       "id": "bog_myrtle",
       "name": "Bog myrtle",
       "kind": "ingredient"
+     }
+    ],
+    "lot": true,
+    "bought": true,
+    "pays": [
+     {
+      "id": "bottled_stock",
+      "name": "Bottled remedies for Coldhythe",
+      "kind": "remedy",
+      "said": "bottle",
+      "held": 0
+     },
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "said": "sleep tea",
+      "held": 0
+     },
+     {
+      "id": "salted_eel",
+      "name": "Salted eel",
+      "kind": "remedy",
+      "said": "salted eel",
+      "held": 0
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient",
+      "said": "sage",
+      "held": 0
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient",
+      "said": "bog myrtle",
+      "held": 0
      }
     ],
     "takeable": false,
@@ -638,6 +680,45 @@
       "id": "bog_myrtle",
       "name": "Bog myrtle",
       "kind": "ingredient"
+     }
+    ],
+    "lot": true,
+    "bought": false,
+    "pays": [
+     {
+      "id": "bottled_stock",
+      "name": "Bottled remedies for Coldhythe",
+      "kind": "remedy",
+      "said": "bottle",
+      "held": 0
+     },
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "said": "sleep tea",
+      "held": 0
+     },
+     {
+      "id": "salted_eel",
+      "name": "Salted eel",
+      "kind": "remedy",
+      "said": "salted eel",
+      "held": 0
+     },
+     {
+      "id": "sage",
+      "name": "Sage",
+      "kind": "ingredient",
+      "said": "sage",
+      "held": 0
+     },
+     {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "kind": "ingredient",
+      "said": "bog myrtle",
+      "held": 0
      }
     ],
     "takeable": false,
@@ -963,7 +1044,11 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": [
+     "Salt",
+     "Spirits"
+    ]
    },
    {
     "day": {
@@ -981,7 +1066,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -1007,7 +1093,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -1033,7 +1120,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -1059,7 +1147,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -1077,7 +1166,8 @@
      "weather": null
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -1095,7 +1185,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    }
   ],
   "shelves": [
@@ -1232,14 +1323,55 @@
   "end_card": null
  },
  "passed": [],
- "said": [],
+ "said": [
+  {
+   "id": "cart_bought",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "Josiah takes your ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "sleep tea",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": " and hands down the ",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": "salt",
+     "points_at": [],
+     "cue": null
+    },
+    {
+     "text": ".",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null,
+   "hand": null
+  }
+ ],
  "place": {
   "screens": [],
   "after": 9,
   "said": [
    {
     "line": {
-     "id": "ivy_customer_goes_left",
+     "id": "cart_bought",
      "speaker": {
       "kind": "shop",
       "id": null,
@@ -1248,14 +1380,24 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "\"Never mind, then,\" Ivy says. She ",
+       "text": "Josiah takes your ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "goes out with nothing",
+       "text": "sleep tea",
        "points_at": [],
-       "cue": "door"
+       "cue": null
+      },
+      {
+       "text": " and hands down the ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "salt",
+       "points_at": [],
+       "cue": null
       },
       {
        "text": ".",
@@ -1268,13 +1410,7 @@
      "light": null,
      "hand": null
     },
-    "people": [
-     {
-      "id": "ivy",
-      "name": "Ivy Pask",
-      "portrait": "ivy"
-     }
-    ]
+    "people": []
    }
   ],
   "passed": [],

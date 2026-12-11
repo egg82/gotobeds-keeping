@@ -393,6 +393,9 @@
       "kind": "ingredient"
      }
     ],
+    "lot": false,
+    "bought": false,
+    "pays": [],
     "takeable": true,
     "holdings": [
      {
@@ -829,7 +832,11 @@
      "weather": "snow"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": [
+     "Salt",
+     "Spirits"
+    ]
    },
    {
     "day": {
@@ -847,7 +854,8 @@
      "weather": "snow"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -873,7 +881,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -899,7 +908,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -925,7 +935,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -943,7 +954,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -961,7 +973,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    }
   ],
   "shelves": [

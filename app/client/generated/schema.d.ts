@@ -2294,6 +2294,8 @@ export interface components {
             wants: components["schemas"]["PriceView"][];
             /** Lot */
             lot: boolean;
+            /** Bought */
+            bought: boolean;
             /** Pays */
             pays: components["schemas"]["PayView"][];
             /** Takeable */

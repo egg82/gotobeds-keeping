@@ -390,6 +390,9 @@
     }
    ],
    "wants": [],
+   "lot": false,
+   "bought": false,
+   "pays": [],
    "takeable": true,
    "holdings": [
     {
@@ -496,6 +499,45 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient"
+    }
+   ],
+   "lot": true,
+   "bought": false,
+   "pays": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "said": "bottle",
+     "held": 0
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "said": "sleep tea",
+     "held": 0
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "said": "salted eel",
+     "held": 0
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "said": "sage",
+     "held": 0
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "said": "bog myrtle",
+     "held": 0
     }
    ],
    "takeable": false,
@@ -615,6 +657,45 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient"
+    }
+   ],
+   "lot": true,
+   "bought": false,
+   "pays": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "said": "bottle",
+     "held": 0
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "said": "sleep tea",
+     "held": 0
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "said": "salted eel",
+     "held": 0
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "said": "sage",
+     "held": 0
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "said": "bog myrtle",
+     "held": 0
     }
    ],
    "takeable": false,
@@ -940,7 +1021,11 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": [
+    "Salt",
+    "Spirits"
+   ]
   },
   {
    "day": {
@@ -958,7 +1043,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -984,7 +1070,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -1010,7 +1097,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -1036,7 +1124,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -1054,7 +1143,8 @@
     "weather": null
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -1072,7 +1162,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   }
  ],
  "shelves": [

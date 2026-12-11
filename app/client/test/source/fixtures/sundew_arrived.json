@@ -1,5 +1,5 @@
 {
- "save_id": 45,
+ "save_id": 46,
  "commands": 27,
  "day": 6,
  "month": 2,
@@ -574,7 +574,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -598,7 +599,8 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
-   ]
+   ],
+   "lots": []
   },
   {
    "day": {
@@ -616,7 +618,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -642,7 +645,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -660,7 +664,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -686,7 +691,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -712,7 +718,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   }
  ],
  "shelves": [

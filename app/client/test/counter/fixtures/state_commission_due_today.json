@@ -1,5 +1,5 @@
 {
- "save_id": 33,
+ "save_id": 34,
  "commands": 135,
  "day": 35,
  "month": 3,
@@ -688,7 +688,8 @@
      "name": "Lettice Crane",
      "portrait": "lettice"
     }
-   ]
+   ],
+   "lots": []
   },
   {
    "day": {
@@ -706,7 +707,8 @@
     "weather": null
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -738,6 +740,10 @@
      "name": "Abner Thew",
      "portrait": "abner"
     }
+   ],
+   "lots": [
+    "Salt",
+    "Spirits"
    ]
   },
   {
@@ -756,7 +762,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -782,7 +789,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -808,7 +816,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -834,7 +843,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   }
  ],
  "shelves": [

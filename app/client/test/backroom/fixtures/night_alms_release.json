@@ -777,6 +777,10 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
+   ],
+   "lots": [
+    "Salt",
+    "Spirits"
    ]
   },
   {
@@ -803,7 +807,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -821,7 +826,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -851,7 +857,8 @@
      "name": "Wat Fenner",
      "portrait": "wat"
     }
-   ]
+   ],
+   "lots": []
   },
   {
    "day": {
@@ -882,7 +889,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -906,7 +914,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -937,7 +946,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   }
  ],
  "shelves": [

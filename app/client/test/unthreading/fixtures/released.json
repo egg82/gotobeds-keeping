@@ -523,7 +523,11 @@
      "weather": "rain"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": [
+     "Salt",
+     "Spirits"
+    ]
    },
    {
     "day": {
@@ -549,7 +553,8 @@
      "weather": "rain"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -567,7 +572,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -585,7 +591,8 @@
      "weather": null
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -611,7 +618,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -629,7 +637,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "lots": []
    },
    {
     "day": {
@@ -655,7 +664,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "lots": []
    }
   ],
   "shelves": [

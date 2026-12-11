@@ -1,5 +1,5 @@
 {
- "save_id": 22,
+ "save_id": 23,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -345,6 +345,9 @@
     }
    ],
    "wants": [],
+   "lot": false,
+   "bought": false,
+   "pays": [],
    "takeable": true,
    "holdings": [
     {
@@ -649,7 +652,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -675,7 +679,11 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": [
+    "Salt",
+    "Spirits"
+   ]
   },
   {
    "day": {
@@ -693,7 +701,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -719,7 +728,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -745,7 +755,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -771,7 +782,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   },
   {
    "day": {
@@ -789,7 +801,8 @@
     "weather": null
    },
    "played": true,
-   "due": []
+   "due": [],
+   "lots": []
   }
  ],
  "shelves": [

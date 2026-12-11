@@ -7466,6 +7466,10 @@
             "type": "boolean",
             "title": "Lot"
           },
+          "bought": {
+            "type": "boolean",
+            "title": "Bought"
+          },
           "pays": {
             "items": {
               "$ref": "#/components/schemas/PayView"
@@ -7496,6 +7500,7 @@
           "brings",
           "wants",
           "lot",
+          "bought",
           "pays",
           "takeable",
           "holdings"
