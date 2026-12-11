@@ -114,7 +114,6 @@
             {"line": "josiah_news_thaw_04", "when": [{"season": "today", "is": ["thaw"]}, {"calendar": "candlemas", "within": [13, 55]}], "tag": "ordinary"},
             {"line": "josiah_news_green_16", "when": [{"season": "today", "is": ["green"]}, {"calendar": "midsummer_eve", "within": [-21, 21]}], "tag": "ordinary"},
             {"line": "josiah_news_green_07", "when": [{"season": "today", "is": ["green"]}, {"calendar": "midsummer_eve", "within": [-8, 38]}], "tag": "ordinary"},
-            {"line": "josiah_news_strawberries", "when": [{"season": "today", "is": ["green"]}, {"calendar": "midsummer_eve", "within": [-14, 38]}], "tag": "ordinary"},
             {"line": "josiah_news_green_09", "when": [{"season": "today", "is": ["green"]}, {"calendar": "midsummer_eve", "within": [-14, 38]}], "tag": "ordinary"},
             {"line": "josiah_news_apples", "when": [{"season": "today", "is": ["harvest"]}, {"calendar": "michaelmas", "within": [-25, 40]}], "tag": "ordinary"},
             {"line": "josiah_news_road_soup", "when": [{"season": "today", "is": ["harvest"]}, {"calendar": "michaelmas", "within": [-25, 62]}], "tag": "ordinary"},

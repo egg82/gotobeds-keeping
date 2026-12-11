@@ -168,32 +168,7 @@
     "season": "winter",
     "weather": "fog"
    },
-   "rumours": [
-    {
-     "id": "eels_if_the_lode_holds",
-     "line": {
-      "id": "rumour_eels_lode",
-      "speaker": {
-       "kind": "villager",
-       "id": "wilf",
-       "name": "Wilf Saberton"
-      },
-      "mood": "neutral",
-      "spans": [
-       {
-        "text": "The water in the lode is up past the second post. If it stays that high, I'll have eels for you.",
-        "points_at": [],
-        "cue": null
-       }
-      ],
-      "backdrop": null,
-      "figures": [],
-      "light": null,
-      "hand": null
-     },
-     "icon": "fish"
-    }
-   ],
+   "rumours": [],
    "expected": [
     {
      "id": "bryony",
