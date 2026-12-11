@@ -78,3 +78,12 @@ def test_the_page_is_offered_let_it_go_for_promised_work_and_a_stay_but_not_the_
     assert stay is not None and not stay.promise_broken and stay.ring == "The mare's browband"
     first = replace(new_game(1, WORLD), ledger=(Open("bryony_gran_tired", 12, owes="sleep_tea", outcome="bryony_sleep_tea"),))
     assert let_go_view(first, WORLD, "bryony_gran_tired", promised_only=True) is None, "days 1-2 offer only the guided action"
+
+
+@pytest.mark.xfail(strict=True, reason="a stay let go is told from one missed by counting `none` results (#832)")
+def test_a_visit_placed_twice_and_let_go_once_still_reads_as_let_go() -> None:
+    state = lapsed()
+    twice = replace(state, results=(*state.results, ("wat_teaches_calling", "none")))
+    assert call_work(twice, WORLD) != (), "two lapses are not a let go: the stay is still callable"
+    gone = apply(twice, engine.LetItGo("wat_teaches_calling"), WORLD)
+    assert call_work(gone, WORLD) == ()
