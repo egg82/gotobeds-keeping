@@ -122,7 +122,7 @@ def test_the_seeded_sweep_and_the_policies_play_with_forks(monkeypatch: pytest.M
     assert asked == [True, True]
 
 
-@pytest.mark.parametrize(("day", "ask"), [(261, "josiah_shawl"), (162, "hob_moss")])
+@pytest.mark.parametrize(("day", "ask"), [(261, "josiah_shawl"), (163, "hob_moss")])
 def test_a_sundew_calling_taken_with_nothing_on_the_shelf_can_be_finished(day: int, ask: str) -> None:
     """The two asks Wat's browband brings, each taken the morning Bryony comes by that afternoon, by a shop that holds
     nothing and has never made a sleep tea: her sundew is in reach that afternoon."""

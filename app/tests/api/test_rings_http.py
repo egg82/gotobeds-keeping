@@ -40,7 +40,7 @@ def at_michaelmas(make_client: Maker) -> Save:
     assert save.send("serve", {"visit": VISIT, "condition": "keeping_holds", "remedy": "not_due"}).status_code == 200
     [ring] = save.state()["wall"]
     assert (ring["is_due"], ring["renewal"]) == (False, None)
-    seed(save, lambda s: None if s.day >= MICHAELMAS else engine.EndSlot())
+    seed(save, lambda s: None if s.day > MICHAELMAS or (s.day == MICHAELMAS and s.slot is engine.Slot.NIGHT) else engine.EndSlot())
     assert (save.state()["day"], save.state()["slot"]) == (MICHAELMAS, "night")
     return save
 

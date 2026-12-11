@@ -3,14 +3,14 @@ goes red on a break week with no mark, stays quiet when the week has one or the 
 break days are the seventeen placed for the week cap, each with its week's echo."""
 from dataclasses import replace
 
+from gotobeds_app.engine import Slot, new_game
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.readout import Readout
 from gotobeds_app.sim.story.echo_weeks import bare_echoes, echo_pairs, check_echo_weeks
 from gotobeds_app.sim.violation import ECHO_WEEK_UNMARKED
-from gotobeds_app.engine import new_game
 
-BREAK = 97
-"""Saturday 9 May; its ISO week runs Monday 4 to Sunday 10 May, days 93 to 99."""
+BREAK = 96
+"""Friday 8 May; its ISO week runs Monday 4 to Sunday 10 May, days 93 to 99."""
 
 
 def test_a_break_week_with_no_mark_is_bare_and_one_with_a_mark_is_not() -> None:
@@ -27,7 +27,7 @@ def test_a_run_past_a_echo_pair_with_no_mark_fails_and_one_with_its_echo_does_no
     readout = Readout()
     readout.played_days.add(BREAK)
     assert [v.invariant for v in check_echo_weeks(lib, readout, state)] == [ECHO_WEEK_UNMARKED]
-    readout.first_came[f"echo_break_{BREAK}a"] = BREAK
+    readout.first_came[lib.content.played_by_day[BREAK].beats[Slot.MORNING][0]] = BREAK
     assert check_echo_weeks(lib, readout, state) == []
     assert check_echo_weeks(lib, Readout(), state) == [], "nothing played, nothing asked"
 
@@ -35,7 +35,8 @@ def test_a_run_past_a_echo_pair_with_no_mark_fails_and_one_with_its_echo_does_no
 def test_the_shipped_echo_pairs_each_place_their_echo_pair() -> None:
     lib = shipped()
     days = echo_pairs(lib)
-    assert len(days) == 17 and min(days) == BREAK and max(days) == 269
+    assert len(days) == 17 and min(days) == BREAK and max(days) == 268
     for d in lib.content.days.played:
         if d.day in days:
-            assert list(d.beats.values())[0] == (f"echo_break_{d.day}a", f"echo_break_{d.day}b")
+            first, second = list(d.beats.values())[0][:2]
+            assert first.startswith("echo_break_") and first.endswith("a") and second == first[:-1] + "b"

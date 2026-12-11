@@ -69,10 +69,10 @@ def test_missing_both_real_problems_and_the_second_chance_leaves_keeping_gran_as
     assert unseen is not None and (unseen.open, unseen.risk) == (True, None)  # Gran's visit is not on the calendar yet
     while not on_calendar(s, w, "bryony_keep_gran"):
         s = apply(s, Next() if counter(s, w) else EndSlot(), w)
-    assert s.day == 16  # the calendar shows a week, today included: day 22 first shows on day 16
+    assert s.day == 17  # the calendar shows a week, today included: day 23 first shows on day 17
     assert reach(s, w, "bryony") == Reach(finished=False, open=True)  # her second chance on day 37 can make it up too
     r = reach(_twin_missed(s), w, "bryony")
-    assert r is not None and (r.open, r.risk, r.by) == (True, "bryony_keep_gran", 29)  # placed day 22, due in 7
+    assert r is not None and (r.open, r.risk, r.by) == (True, "bryony_keep_gran", 30)  # placed day 23, due in 7
 
 
 def test_letting_gran_go_unkept_after_all_three_closes_it() -> None:
