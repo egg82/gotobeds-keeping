@@ -18,9 +18,9 @@ export function face(doc: Document, ring: RingFacts): HTMLElement[] {
 }
 
 /** The frame's "Renew" with what it costs; it opens the ring's screen while the rules allow, and pulses refused otherwise. */
-function renewButton(doc: Document, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
-  const button = actionButton(doc, 'renew', { ring: renew.ring }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, priceEl(doc, renew.price));
-  button.setAttribute('aria-label', `Renew ${renew.title}: ${partsSay(renew.price)}. ${renew.due}.`);
+function renewButton(doc: Document, ring: RingFacts, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
+  const button = actionButton(doc, 'renew', { ring: renew.ring, name: ring.name }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, priceEl(doc, renew.price));
+  button.setAttribute('aria-label', `Renew: ${ring.name}. ${partsSay(renew.price)}. ${renew.due}.`);
   const why = renew.workable ? null : renewWhy(renew.refused);
   return why === null ? [button] : [button, el(doc, 'span', 'why', why)];
 }
@@ -32,11 +32,19 @@ function peg(doc: Document): HTMLElement {
   return beam;
 }
 
-function hung(doc: Document, ring: RingFacts, onRenew: OnRenew, pegged = true): HTMLElement {
+/** A ring's frame; with `pick` a slack ring's art and words are a button that chooses it for the wall's one Renew. */
+function hung(doc: Document, ring: RingFacts, pick: ((li: HTMLElement) => void) | null = null, pegged = true): HTMLElement {
   const art = sprite(doc, 'rings', ring.slack ? 'slack' : 'tight', 'ring-art', 'var(--rk)');
-  const li = decision(el(doc, 'li', ring.slack ? 'keep slack' : 'keep', ...(pegged ? [peg(doc)] : []), el(doc, 'span', 'hang', art, ...face(doc, ring)),
-    el(doc, 'b', 'kl', ring.name), el(doc, 'span', 'ks', ring.state),
-    ...(ring.renew === null ? [] : renewButton(doc, ring.renew, onRenew))));
+  const body = [el(doc, 'span', 'hang', art, ...face(doc, ring)), el(doc, 'b', 'kl', ring.name), el(doc, 'span', 'ks', ring.state)];
+  const li = el(doc, 'li', ring.slack ? 'keep slack' : 'keep', ...(pegged ? [peg(doc)] : []));
+  if (pick === null || ring.renew === null) li.append(...body);
+  else {
+    const choose = el(doc, 'button', 'pick', ...body);
+    choose.type = 'button';
+    choose.dataset['control'] = 'ring';
+    choose.addEventListener('click', () => pick(li));
+    li.append(choose);
+  }
   li.dataset['ring'] = ring.ring;
   li.setAttribute('aria-label', `${ring.name}, for ${ring.who}: ${ring.state}`);
   return li;
@@ -45,15 +53,33 @@ function hung(doc: Document, ring: RingFacts, onRenew: OnRenew, pegged = true): 
 /** One ring, read-only: the wall's own drawing with no beam and no renewal, for a screen that shows a ring as
  * evidence. */
 export function drawRing(doc: Document, ring: RingFacts): HTMLElement {
-  const one = el(doc, 'ul', 'keepings', hung(doc, ring, () => undefined, false));
+  const one = el(doc, 'ul', 'keepings', hung(doc, ring, null, false));
   one.setAttribute('aria-label', ring.name);
   return one;
 }
 
+/** The wall: the rings on the beam, and under them the one Renew for the chosen slack ring (the first until another is
+ * tapped), so the cost is said once however many rings are slack. */
 export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): HTMLElement {
-  const wall = region(el(doc, 'ul', 'keepings pegged'), 'wall');
-  wall.setAttribute('aria-label', 'Keepings');
-  if (rings.length === 0) wall.append(el(doc, 'li', 'bare', 'Nothing hangs here yet.'));
-  for (const ring of rings) wall.append(hung(doc, ring, onRenew));
-  return wall;
+  const beam = el(doc, 'ul', 'keepings pegged');
+  beam.setAttribute('aria-label', 'Keepings');
+  if (rings.length === 0) beam.append(el(doc, 'li', 'bare', 'Nothing hangs here yet.'));
+  const bar = el(doc, 'div', 'renew-bar');
+  const frames = new Map<string, HTMLElement>();
+  const choose = (ring: RingFacts): void => {
+    for (const [id, li] of frames) {
+      li.classList.toggle('chosen', id === ring.ring);
+      li.querySelector('.pick')?.setAttribute('aria-pressed', String(id === ring.ring));
+    }
+    frames.get(ring.ring)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+    bar.replaceChildren(...(ring.renew === null ? [] : renewButton(doc, ring, ring.renew, onRenew)));
+  };
+  const slack = rings.filter((r) => r.renew !== null);
+  for (const ring of rings) {
+    const li = hung(doc, ring, slack.length > 1 ? () => choose(ring) : null);
+    frames.set(ring.ring, li);
+    beam.append(li);
+  }
+  if (slack.length > 0) choose(slack[0]!);
+  return decision(region(el(doc, 'div', 'wall-hang', beam, bar), 'wall'));
 }

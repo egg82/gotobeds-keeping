@@ -104,7 +104,8 @@ the move to the list and goes no further: the list rule's full statement still w
 
 **The door reads moved or still, and the street stops waiting when it sticks** (#634). Each week on the door is a chalk stroke
 drawn in code, long for a reading that moved and short for one that stuck, keyed on the reading's `stuck` field, so a run
-of still Saturdays is a column of stubs (no art, no words on the door), and the
+of still Saturdays is a column of stubs (no art, no words on the door). The door itself is code-drawn too: an arched stone-grey
+outline with the strokes in white (#751; the planks tile read as a slatted noticeboard), and the
 day strip and the door's label say how the past weeks went, in the past tense and never as a forecast: "Water mark: moved
 last time", "Water mark: stuck last time", or "Water mark: stuck 2 Saturdays running" counting the run up (never "0 Saturdays"). A working's preview says what the door will read on Saturday in four
 strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door's water mark will

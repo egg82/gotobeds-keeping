@@ -64,7 +64,7 @@ export const ACTIONS = {
   note_turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   note_decline: { label: named, outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   let_it_go: { label: fixed('Let it go'), outcome: 'declines', region: 'wall', content: true },
-  renew: { label: fixed('Renew'), outcome: 'opens_working', region: 'wall', content: true },
+  renew: { label: (f) => `Renew: ${named(f)}`, outcome: 'opens_working', region: 'wall', content: true },
 
   open_shelves: { label: fixed('Shelves'), outcome: 'opens_sheet', region: 'surface' },
   open_supplies: { label: fixed('Supplies'), outcome: 'opens_sheet', region: 'surface' },
