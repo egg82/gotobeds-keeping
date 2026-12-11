@@ -3,7 +3,7 @@ that crosses a band adds the shop's line for it (docs/decisions/workings.md, "Pa
 
 from ... import engine
 from ..line_views import LineView, line_view
-from .cart import bought_line
+from .lots.cart import bought_line
 from .exits import exit_of, handed
 from .ebba.list_line import list_lines_written
 

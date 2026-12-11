@@ -58,6 +58,7 @@ export const SCREENS = [
   { name: 'mortar', state: 'make/fixtures/eel_afternoon', steps: [tap('open_mortar')] },
   { name: 'mortar, asking who the tea is for', state: 'make/fixtures/tea_afternoon', steps: [tap('open_mortar')] },
   { name: 'supplies', state: 'source/fixtures/cart_afternoon', steps: [tap('open_supplies')] },
+  { name: 'supplies, paying', state: 'source/fixtures/cart_afternoon', steps: [tap('open_supplies'), tap('buy_lot'), { do: 'wait', for: '[data-action="pay_with"]' }] },
   { name: 'grimoire', state: 'counter/fixtures/empty_counter', steps: [tap('open_grimoire')] },
   { name: 'window', state: 'counter/fixtures/empty_counter', steps: [tap('open_window')] },
   { name: 'shelves', state: 'counter/fixtures/empty_counter', steps: [tap('open_shelves')] },

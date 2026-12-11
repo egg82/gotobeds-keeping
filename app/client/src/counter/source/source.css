@@ -10,3 +10,6 @@
 .pay-prompt .ask { margin: .3em 0 .5em; }
 .pay-prompt .pay-choices { display: grid; gap: .4em; }
 .pay-prompt .pay-choices .hold { margin-left: .5em; color: var(--g4); font-size: .85em; }
+/* The sheet keeps to the screen with the cart's lots in it: only where the cards are too tall do they scroll in their own box, the head staying in view. */
+.source-sheet { max-height: calc(100vh - var(--u) * 4px); box-sizing: border-box; grid-template-rows: auto minmax(0, 1fr); }
+.source-sheet > .recipes { min-height: 0; overflow-y: auto; align-content: start; }

@@ -33,6 +33,16 @@ const held = (id: string): number => ordered.stock.find((s) => s.id === id)?.cou
 for (const h of shown.holdings) assert.equal(held(h.id), h.held_after, h.id);
 assert.equal(held('sleep_tea'), 0, 'the first wanted remedy held is the one taken');
 
+// The lots are cards with what each takes and how many the shop holds; the herb bed is not a lot. Buying one marks that lot
+// bought and no other, and the week strip names the cart's goods on its days.
+assert.deepEqual(tuesday.sourcing.map((s) => s.lot), [false, true, true]);
+assert.deepEqual(tuesday.sourcing[0]!.pays, []);
+assert.deepEqual(tuesday.sourcing[1]!.pays.map((p) => [p.id, p.said, p.held]),
+  [['bottled_stock', 'bottle', 0], ['sleep_tea', 'sleep tea', 1], ['salted_eel', 'salted eel', 0], ['sage', 'sage', 0], ['bog_myrtle', 'bog myrtle', 0]]);
+assert.deepEqual(tuesday.sourcing.map((s) => s.bought), [false, false, false]);
+assert.deepEqual(counterFrom(ordered).sourcing.map((s) => s.bought), [false, true, false]);
+assert.deepEqual(ordered.week.slice(0, 2).map((w) => w.lots), [['Salt', 'Spirits'], []]);
+
 // After trading the bottles to Josiah at the counter, the cart is listed but refused: nothing left to pay with.
 const traded = counterFrom(eelAfternoon as StateView);
 const refused = traded.sourcing.find((s) => s.id === 'carter_order')!;

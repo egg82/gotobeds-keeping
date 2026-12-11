@@ -150,7 +150,7 @@ function mortar(doc: Document, counter: Counter | null, actions: Actions, guide:
 function supplies(doc: Document, counter: Counter | null, actions: Actions, guide: MakeGuide | null): HTMLElement {
   const icon = [sprite(doc, 'icons', 'myrtle', 'icon grade', 'var(--su)')];
   const live = counter !== null && guide === null && hasSourcing(counter.sourcing);
-  const cart = live && counter.sourcing.some((s) => s.lot);
+  const cart = live && counter.sourcing.some((s) => s.lot && !s.bought);
   return iconButton(doc, 'open_supplies', {}, cart ? 'obj tool live target' : live ? 'obj tool live' : 'obj tool', live ? () => actions.openSupplies() : null, icon);
 }
 

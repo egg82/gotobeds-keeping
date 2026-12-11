@@ -11,7 +11,7 @@ from ..counter_views import CounterRemedyView, PersonView, person
 from .wall.ledger import LedgerView, ledger_entry
 from ..day_views import DayView, day_at, day_shown
 from ..line_views import LineView, line_view, passing_lines
-from .cart import unbought_line
+from .lots.cart import unbought_line
 from .days.passed import days_passed_line
 
 
@@ -79,7 +79,7 @@ class EndSlotPreviewView(BaseModel):
     unsalted today."), in the order the wants were seen. Once walked past, a want holds no slot and is listed here no
     more."""
     cart: LineView | None
-    """On a cart afternoon with no lot bought, the line saying the cart goes on without the shop's order; None otherwise."""
+    """On a cart afternoon with a lot still unbought, the line saying the cart goes on without the shop's order; None otherwise."""
     lets_go: bool
     """Ending the slot lets something go: a beat `ahead`, a want, a lapse, a stay going, a ring giving way or the cart's lots (`cart`). The page asks first only then;
     with nothing to lose it ends the slot as asked."""
@@ -144,7 +144,7 @@ def _skip_line(preview: engine.EndSlotPreview, state: engine.State, world: engin
                             preview.arrives.day - state.day, opener=False)
 
 
-def end_slot_view(state: engine.State, world: engine.World, cart_bought: bool = False) -> EndSlotPreviewView:
+def end_slot_view(state: engine.State, world: engine.World, cart_bought: frozenset[str] = frozenset()) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
     cart = unbought_line(state, world, cart_bought)
     staying = {s.ref for s in preview.stays if not s.gone}

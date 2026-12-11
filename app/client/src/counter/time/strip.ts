@@ -11,7 +11,11 @@ function cell(doc: Document, d: WeekDayView, today: boolean): HTMLElement {
   const classes = ['day', d.played ? 'played' : 'passes', today ? 'today' : ''].filter((c) => c !== '').join(' ');
   const li = el(doc, 'li', classes, el(doc, 'b', 'wd', capitalise(d.day.weekday).slice(0, 3)), el(doc, 'span', 'dt', dayNumber(d.day)));
   for (const name of d.day.village_names) li.append(el(doc, 'span', 'what', name));
-  if (d.lots.length > 0) li.append(el(doc, 'span', 'lots', d.lots.join(', ').toLowerCase()));
+  if (d.lots.length > 0) {
+    const lots = el(doc, 'span', 'lots', d.lots.join(', ').toLowerCase());
+    lots.title = `The cart brings ${lots.textContent}`;
+    li.append(lots);
+  }
   for (const who of d.due) li.append(el(doc, 'span', 'due', `${firstName(who.name)} due`));
   const said = [today ? 'today' : '', d.played ? '' : 'no play'].filter((t) => t !== '');
   if (said.length > 0) li.append(el(doc, 'span', 'sr', said.join(', ')));

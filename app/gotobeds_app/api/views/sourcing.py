@@ -45,6 +45,8 @@ class SourcingView(BaseModel):
     """What it takes one of, counter remedies or ingredients, the first the shop holds; empty when it takes nothing."""
     lot: bool
     """A lot on the cart today: the page draws it as a card with its payment choices, and a `source` may name one of `pays`."""
+    bought: bool
+    """A lot already bought today: the page offers it no Buy. False for anything else."""
     pays: list[PayView]
     """For a lot, each thing it takes, in content order, with how many the shop holds; empty for anything else."""
     takeable: bool
@@ -54,7 +56,7 @@ class SourcingView(BaseModel):
     after a `source`."""
 
 
-def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer) -> SourcingView:
+def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer, bought: frozenset[str]) -> SourcingView:
     s = offer.sourcing
     ingredients = {i.id: i for i in world.content.ingredients}
     after = engine.apply(state, engine.Source(s.id), world) if offer.refused is None else state
@@ -66,7 +68,7 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
     arrives = day_at(state, world, state.day + s.arrives_in_days) if s.arrives_in_days > 0 else None
     return SourcingView(
         id=s.id, name=s.name, comes_with=event, brought_by=forager, arrives=arrives, hours=s.hours,
-        takeable=offer.refused is None, lot=said is not None, pays=pays,
+        takeable=offer.refused is None, lot=said is not None, bought=s.id in bought, pays=pays,
         brings=[BringView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n)
                 for x, n in s.brings],
         wants=(wants := [price_view(world, r) for r in s.wants]),
@@ -74,5 +76,5 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
                   *(holding_view(state, after, world, r.id, r.kind) for r in wants)])
 
 
-def sourcing_view(state: engine.State, world: engine.World) -> list[SourcingView]:
-    return [_sourcing_view(state, world, o) for o in engine.offers(state, world)]
+def sourcing_view(state: engine.State, world: engine.World, bought: frozenset[str] = frozenset()) -> list[SourcingView]:
+    return [_sourcing_view(state, world, o, bought) for o in engine.offers(state, world)]
