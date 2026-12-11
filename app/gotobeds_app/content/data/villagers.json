@@ -151,7 +151,6 @@
             {"line": "hob_first_case_green_wrong", "when": [{"first_case": "hob", "is": ["wrong"]}, {"season": "today", "is": ["green"]}], "tag": "thread"},
             {"line": "hob_news_thews_pie", "when": {"season": "today", "is": ["green"]}, "tag": "marsh"},
             {"line": "hob_news_midsummer_bonfire", "when": {"calendar": "midsummer_eve", "within": [1, 10]}, "tag": "feast"},
-            {"line": "hob_news_thaw_1", "when": {"calendar": "shrove_tuesday", "within": [1, 10]}, "tag": "feast"},
             {"line": "hob_news_harvest_1", "when": {"calendar": "lammas", "within": [0, 20]}, "tag": "feast"},
             {"line": "hob_news_milk_jug", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "bryony_keep_gran", "is": ["gran_kept"]}], "tag": "ordinary"},
             {"line": "hob_news_thaw_2", "when": [{"season": "today", "is": ["thaw"]}, {"weather": "today", "is": ["snow"]}], "tag": "ordinary"},
