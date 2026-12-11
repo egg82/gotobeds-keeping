@@ -31,6 +31,8 @@ Part of the village bible; the index is `docs/story.md`.
 | Nettle or hay rash | turf-digging along the drove edge | green | itchy weals, not hot; dock and a cool wash **[show]** |
 | Can't sleep: a day coming | the week before Lady Day | thaw | can't get off, sleeps once off; sleep tea. After Lady Day he doesn't come in for it **[show]** |
 
+His green counter visits land in late April and early May, before sedge and turf. Then he is carrying bundles up Abner's ladder for the thatching, and his ache and cut hands come from that.
+
 ### Want and secret
 
 - Want: Bryony, until Lady Day. Then to stop thinking about her (shipped forget ask, day 176). **[show]**
@@ -65,7 +67,8 @@ Items 3 to 5 are the routes where Bryony calls the wedding off (`bryony_called_i
 
 On the married routes, he and Bryony live in the staithe cottage from Lady Day, and the bottle stays under its door.
 
-6. December: first reed of the new season to Abner. **[show]**
+6. Harvest, from Lammas: reaping on the high ground for wages until the reed is ready. The man who leads the reapers says he binds too slowly. Sedge ends in August, and part of what he earns goes home. **[show]**
+7. December: first reed of the new season to Abner. **[show]**
 
 ### News he'd carry
 
