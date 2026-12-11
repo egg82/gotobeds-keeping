@@ -2,9 +2,9 @@
 
 from typing import Any
 
-from ..fields import Fault, at, choice, listed, obj, text
-from .kinds.when_data import when_from_data
-from .model import NEWS_TAGS, News
+from ...fields import Fault, at, choice, listed, obj, text
+from .when_data import when_from_data
+from ..model import NEWS_TAGS, News
 
 
 def news_candidates(data: Any, where: str) -> tuple[News, ...]:

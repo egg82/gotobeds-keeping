@@ -1,4 +1,4 @@
-"""What a diagnosis visit says at the counter after its opening: the request lines, then one news line.
+"""What a visit says at the counter: its opening lines, then a diagnosis visit's request lines and one news line.
 
 The news is chosen from the visit's candidates in order. A villager's own candidates (`Villager.news`) come before the visit's list. A candidate with a `when` is said at most once a save: it is
 taken while its `when` holds and no visit has said it, and the visit then keeps it (written to `State.said` when the
@@ -30,6 +30,13 @@ def news_line(state: State, world: World, visit: Visit) -> str | None:
     if kept is not None and any(n.line == kept for n in options):
         return kept
     return next((n.line for n in options if n.when is None or (not was_said(state, n.line) and holds(state, world, n.when))), None)
+
+
+def opening_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
+    """The line ids of `visit`'s opening said now: each entry whose `when` holds (one with none always does), in data order,
+    as a scene's own `when` gates the scene."""
+    whens = visit.opening_when or (None,) * len(visit.opening)
+    return tuple(x for x, when in zip(visit.opening, whens, strict=True) if holds(state, world, when))
 
 
 def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:

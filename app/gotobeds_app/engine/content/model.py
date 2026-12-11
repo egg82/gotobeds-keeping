@@ -253,6 +253,8 @@ class Visit:
     again_signs: str | None = None
     """The line a return says after `again`, in new words, pointing at the same features as the second request line, so a
     return's grid can be read from what it says (`counter/news.py`, `request_lines`)."""
+    opening_when: tuple[When | None, ...] = ()
+    """The `when` each opening line carries (`counter/news.py`), or () when none does."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))

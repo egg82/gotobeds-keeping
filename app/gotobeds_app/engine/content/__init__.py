@@ -100,7 +100,8 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
   term:             {"id", "kind": "rarity" | "secret" | "nothing", "name": str (what the choice says), "line": line id
                      (the patron's answer), "brings"?: {ingredient id: int >= 1, ...} (exactly when "rarity"),
                      "trust"?: [band, ...] (at least 1; offered only while the paying patron's trust stands in one)}
-                      "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1,
+                      "opening"?: [line id | {"line": line id, "when"?: as a scene's}, ...] (an entry with a `when` is said only
+                                while it holds: `counter/news.py`; the same on `trade` and `ask`), "guided"?: bool (default false), "due_in_days"?: int >= 1,
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
                                 the counter), "when"?: as a scene's (the visit comes only while it holds)
   kind "trade":     + "opening": [line id, ...] (at least 1), "offers": [ingredient id, ...] (at least 1),

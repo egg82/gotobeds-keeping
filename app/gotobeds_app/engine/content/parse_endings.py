@@ -8,7 +8,7 @@ from .model_endings import (ENDING_KINDS, FICTIONS, FIGURES, MOST_EPILOGUE, PATR
                             Endings, Fate, Stand)
 from .model_when import When
 from .kinds.when_data import when_from_data
-from .parse_news import news_candidates
+from .kinds.news_data import news_candidates
 
 
 def _figures(data: Any, where: str) -> tuple[Stand, ...]:
