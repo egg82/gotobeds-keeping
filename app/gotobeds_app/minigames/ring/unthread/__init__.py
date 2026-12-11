@@ -1,4 +1,4 @@
-"""Unthreading, the releasing working (docs/systems.md, "Minigames"): a cascade of removals from a keeping's ring. Take
+"""Unthreading, the releasing working (docs/systems/minigames.md, "Minigames"): a cascade of removals from a keeping's ring. Take
 charms off one at a time and the cord closes up behind each, so neighbours change and what was held can be freed. It
 reads the ring the way threading does (`gotobeds_app.minigames.ring`), sharing its charms and reading. Pure: standard
 library only.

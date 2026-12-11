@@ -1,4 +1,4 @@
-"""Save places (docs/systems.md, "Saves"): where a save's player is reading at the counter, kept so that leaving to the
+"""Save places (docs/systems/app.md, "Saves"): where a save's player is reading at the counter, kept so that leaving to the
 menu and coming back draws exactly what was drawn. A place is not game state: it is never a command, never replayed,
 never read by the rules, and neither the log's cap nor the daily command limit counts it. Each save has at most one,
 written at a log length (`position`) and for a showing (the day, slot and beat on the counter then); the API holds it

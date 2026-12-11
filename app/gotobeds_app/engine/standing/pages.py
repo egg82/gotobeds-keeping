@@ -1,4 +1,4 @@
-"""The pages of Ebba's notes, one per patron's way (docs/systems.md, "Patrons"): which entries are on each page, how many
+"""The pages of Ebba's notes, one per patron's way (docs/systems/engine.md, "Patrons"): which entries are on each page, how many
 of its pieces are written, and whether its finishing piece is. Derived from the save and the grimoire, never stored.
 Whether a way can still be finished is `standing/ways.py`'s."""
 

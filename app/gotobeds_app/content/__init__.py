@@ -1,4 +1,4 @@
-"""Game content as data files, read at load (docs/systems.md, "Content loader and checks"). Loading does the I/O; the
+"""Game content as data files, read at load (docs/systems/content.md, "Content loader and checks"). Loading does the I/O; the
 engine's pure parsers (`gotobeds_app.engine.content_from_data`, format in `engine/content/__init__.py`) and the
 diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, and `check_content` checks them.
 

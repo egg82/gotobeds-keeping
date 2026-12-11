@@ -1,4 +1,4 @@
-"""The service locator (docs/systems.md, "Service locator"): which implementation answers each system. One instance per
+"""The service locator (docs/systems/app.md, "Service locator"): which implementation answers each system. One instance per
 app, built by its entry point and held on `app.state.services`; every field defaults to its Null Object, so an entry
 point that wires nothing gets systems that answer "unavailable", never a plausible wrong answer. Callers hold the
 interfaces named here, never an implementation."""

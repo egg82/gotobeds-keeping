@@ -1,4 +1,4 @@
-"""Saves (docs/systems.md): several per account, each a seed plus the log of the player's commands, written forward
+"""Saves (docs/systems/app.md): several per account, each a seed plus the log of the player's commands, written forward
 only (docs/decisions/days.md, "The game is deterministic; chance decides flavour only"). The implementation is
 service.py, on Postgres; NullSaves answers when the app has no database. Callers hold this interface, never the
 implementation.

@@ -1,4 +1,4 @@
-"""Forgetting, the working that removes someone from a person's mind (docs/systems.md, "Minigames"): fire spreading
+"""Forgetting, the working that removes someone from a person's mind (docs/systems/minigames.md, "Minigames"): fire spreading
 through a bound bundle of herbs at the hearth, each herb one of the asker's memories. Light one herb, wet one so it
 will not catch and cut one tie so fire cannot cross it; every herb that burns is forgotten. Pure: standard library
 only, sharing the ring minigames' format checks (`..ring.fields`).

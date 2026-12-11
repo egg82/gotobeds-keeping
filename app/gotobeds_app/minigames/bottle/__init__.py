@@ -1,4 +1,4 @@
-"""The witch bottle, the calling-back working (docs/systems.md, "Minigames"): layers in a sealed bottle, each acting on
+"""The witch bottle, the calling-back working (docs/systems/minigames.md, "Minigames"): layers in a sealed bottle, each acting on
 the layer beneath it, with the bottle's reading live after every layer. It shares the ring minigames' case-format
 checks, refusal and win-share limit (`gotobeds_app.minigames.ring`). Pure: standard library only.
 

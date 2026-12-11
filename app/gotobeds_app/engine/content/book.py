@@ -1,4 +1,4 @@
-"""The shopkeeper's account book (docs/systems.md, "Content loader and checks"): the ledger the opening shows and a page
+"""The shopkeeper's account book (docs/systems/content.md, "Content loader and checks"): the ledger the opening shows and a page
 for each villager. The engine never reads it; the API shows it, and `check_content` checks it against the villagers
 and scenes. Format, in `book.json` (an optional content kind, empty when absent):
 
