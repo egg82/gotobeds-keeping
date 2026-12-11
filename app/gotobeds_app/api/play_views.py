@@ -16,6 +16,7 @@ from .counter_views import CounterView, counter_view
 from .views.wall.ledger import LedgerView, ledger_view
 from .day_views import DayView, MarkView, day_at, day_shown
 from .line_views import LineView, line_view, passing_lines
+from .views.ebba.list_line import list_line
 from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
 from .views.end_slot import EndLandsView, end_lands_view
@@ -245,7 +246,10 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
 
 def closing_line(state: engine.State, world: engine.World) -> LineView | None:
     line = engine.closing_line(state, world)
-    return None if line is None else line_view(world.content, line, state)
+    if line is None:
+        return None
+    vignette = engine.closing(state, world)
+    return line_view(world.content, line, state) if vignette is None or vignette.names is None else list_line(state, world, vignette, True)
 
 
 def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | None:
