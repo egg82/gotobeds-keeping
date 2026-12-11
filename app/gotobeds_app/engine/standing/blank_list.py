@@ -66,9 +66,9 @@ def releasing_wrote(world: World, name: ListName) -> bool:
     return isinstance(learned, When) and learned.beat is not None and all(s in outcomes for s in learned.states)
 
 
-def first_name_of(world: World, name: ListName) -> str:
-    """The first name of the patron the written name is."""
-    return next(v.name for v in world.content.villagers if v.id == name.patron).split(" ")[0]
+def full_name_of(world: World, name: ListName) -> str:
+    """The full name of the patron the written name is, as their villager data has it."""
+    return next(v.name for v in world.content.villagers if v.id == name.patron)
 
 
 def yours_written(state: State, world: World) -> int | None:

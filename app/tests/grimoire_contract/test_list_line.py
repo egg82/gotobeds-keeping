@@ -73,7 +73,7 @@ def test_a_releasing_writes_its_own_line_and_the_closings_leave_that_name_alone(
     before = new_game(1, real)
     after = replace(before, learned=(("list_wat_grows", 2),))
     [line] = list_lines_written(before, after, real)
-    assert "".join(s.text for s in line.spans) == 'You take out Ebba\'s sheet, the one headed "If nobody minded", and write Wat on the first line.'
+    assert "".join(s.text for s in line.spans) == 'You take out Ebba\'s sheet, the one headed "If nobody minded", and write Wat Fenner on the first line.'
     assert list_lines_written(before, replace(before, learned=(("list_lettice", 2),)), real) == []
 
 

@@ -51,8 +51,8 @@ class Vignette:
     after: str | None = None
     """A closing: the villager whose visit the slot must have played, or None."""
     names: int | None = None
-    """A closing on Ebba's list: it says the name on that line, the `names`th written (`standing/blank_list.py`), its first name
-    filling the line's `visitor` span. A name a releasing wrote is said by that working instead."""
+    """A closing on Ebba's list: it says the name on that line, the `names`th written (`standing/blank_list.py`), its full name
+    filling the line's `name` span. A name a releasing wrote is said by that working instead."""
     moves: str | None = None
     """A list closing: the line, one sentence, read on after the writing line while the coming Saturday moves only because of
     that name (`hold` `forecast`, `ahead`)."""

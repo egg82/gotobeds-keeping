@@ -66,7 +66,7 @@ out Ebba's sheet, the one headed "If nobody minded", and write «name» on the �
 - **In the front room** it is the slot's closing (`app/gotobeds_app/content/data/front/idle.json`, a closing with `names` k and a `when` on `hold`
   `names`), said once, in the order the names were written, at the first done slot after the beat. A beat's own
   `aftermath` or a warm line outranks it, so it comes at the next closing. The name is the k-th entry of `list_names`
-  (the `visitor` fill), the ordinal is k, authored in line k: both come from fields.
+  (the `name` fill, the villager's full name), the ordinal is k, authored in line k: both come from fields.
 - **At night** the three names a releasing writes (Gran freed, Maud whole, Kit's keeping) are said by the working: its reply
   carries the line (`app/gotobeds_app/api/views/said.py`), and no closing says them, since the next front-room closing can be days away. The
   name is such a one when its entry is learned on an unthreading case's outcome (`releasing_wrote`).

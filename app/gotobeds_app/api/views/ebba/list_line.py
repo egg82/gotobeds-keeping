@@ -10,7 +10,7 @@ def list_line(state: engine.State, world: engine.World, vignette: engine.Vignett
     moving only because of that name, the vignette's `moves` sentence read on after it."""
     assert vignette.names is not None
     name = engine.list_names(state, world)[vignette.names - 1]
-    view = line_view(world.content, vignette.line, state, {"visitor": engine.first_name_of(world, name)})
+    view = line_view(world.content, vignette.line, state, {"name": engine.full_name_of(world, name)})
     if with_forecast and vignette.moves is not None and engine.hold_band(state, world, "forecast") == "ahead":
         more = line_view(world.content, vignette.moves, state).spans
         view = view.model_copy(update={"spans": [*view.spans, more[0].model_copy(update={"text": " " + more[0].text}), *more[1:]]})
