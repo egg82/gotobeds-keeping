@@ -18,6 +18,6 @@ LIGHT_BUNDLE = "Light the bundle."
 BIND_BUNDLE = "Bind the bundle."
 
 DONE = "When it's done: "
-FILLER_WHY = "{} has no charm beside it to act on; it fills its place."
+FILLER_WHY = "{} has nothing beside it to act on. It only fills the place."
 CUT_WHY = "Fire doesn't cross a cut thread."
 LAST_WHY = "Nothing is paid until you do this."
