@@ -197,6 +197,10 @@ class State:
     season whose outcome id alone tells right from wrong, written as it is served (`standing/first_case.py`); at most one
     row per villager and season start, so a later serve that season never replaces it. Added at format 5."""
 
+    let_go: tuple[str, ...] = ()
+    """The visits the keeper let go while their stay was open (`LetItGo`, `back_room/call.py`): the stay is over, and the
+    visit's `"none"` stands for a lapse alone. Added at format 6."""
+
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
 

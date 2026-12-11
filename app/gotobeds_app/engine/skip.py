@@ -4,8 +4,8 @@ skip, ending on that day's `skip_line`. It is part of ending a night: `preview_e
 `EndSlot` lands where the preview says.
 
 A night's end skips when all hold: a later played day exists and is not tomorrow; the ledger as tomorrow begins
-(after tonight's beats are let go and past-due commissions lapse) is empty, and no lapsed calling back still stays callable
-(`back_room/call.py`, `staying`); and no ring on the wall would hang slack on
+(after tonight's beats are let go and past-due commissions lapse) is empty (a lapsed calling back that stays callable,
+`back_room/call.py`, holds no days); and no ring on the wall would hang slack on
 a day the skip passes, since a slack ring is work open and one left past its last day gives way unseen. The skip passes every day from tomorrow
 through the day before that played day without play, and play lands on its morning. Otherwise there is no skip: with
 anything open, or with no later played day in content, the night ends on tomorrow as any night does. Once an ending is

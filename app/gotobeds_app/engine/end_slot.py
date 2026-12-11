@@ -127,12 +127,12 @@ def _landing(state: State) -> tuple[Slot, int]:
     return (ORDER[i + 1], state.day) if i + 1 < len(ORDER) else (ORDER[0], state.day + 1)
 
 
-def _stays(gone: State, world: World, today: int, day: int, lapsing: tuple[Open, ...]) -> tuple[Stay, ...]:
-    """The stays as `day` begins: each lapsing commission whose object stays callable, then each stay callable `today`
-    that is not on `day`."""
-    kept = {o.visit: stays_until(world, o) or o.due for o in staying(gone, world, day)}
-    on = tuple(Stay(kept[o.visit], o.visit, False) for o in lapsing if o.visit in kept)
-    return on + tuple(Stay(today, o.visit, True) for o in staying(gone, world, today) if o.visit not in kept)
+def _stays(gone: State, world: World, today: int, arrives: int, lapsing: tuple[Open, ...]) -> tuple[Stay, ...]:
+    """The stays as play arrives on `arrives`: each lapsing commission whose object stays callable, gone when its last
+    night is before `arrives`, then each stay callable `today` that is not on `arrives`."""
+    on = tuple(Stay(until, o.visit, until < arrives) for o in lapsing if (until := stays_until(world, o)) is not None)
+    kept = {o.visit for o in staying(gone, world, arrives)}
+    return on + tuple(Stay(stays_until(world, o) or today, o.visit, True) for o in staying(gone, world, today) if o.visit not in kept)
 
 
 def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], tuple[Stay, ...], ChapterSkip | None]:
@@ -146,12 +146,12 @@ def _cross(state: State, world: World) -> tuple[State, tuple[Due, ...], tuple[St
         skip = chapter_skip(world, state.day, (), ())
         return dawn(enter(gone, world, day if skip is None else skip.arrives, slot), world), (), (), skip
     lapsing = visits.lapsing(gone, day)
-    open_at_dawn = (*(o for o in gone.ledger if o not in lapsing), *staying(gone, world, day))
+    open_at_dawn = tuple(o for o in gone.ledger if o not in lapsing)
     skip = chapter_skip(world, state.day, open_at_dawn, gone.wall, stop_day(gone, world))
     arrives = day if skip is None else skip.arrives
     lapses = tuple(Due(o.due, "commission", o.visit) for o in lapsing)
     lapses += tuple(Due(last, "ring", h.ring) for last, h in giving_way(gone, world, arrives))
-    return dawn(enter(gone, world, arrives, slot), world), lapses, _stays(gone, world, state.day, day, lapsing), skip
+    return dawn(enter(gone, world, arrives, slot), world), lapses, _stays(gone, world, state.day, arrives, lapsing), skip
 
 
 def settle(state: State, world: World) -> State:

@@ -11,6 +11,7 @@ from .counter.aside import set_aside
 from .counter.hand_over import hand_over
 from .counter.idle import close, wait
 from .counter.decline import decline
+from .counter.lapsing.let_it_go import let_it_go
 from .back_room.call import call_back
 from .counter.daylight import perform
 from .back_room.forgetting import burn
@@ -18,7 +19,7 @@ from .back_room.night import thread
 from .back_room.release import unthread
 from .back_room.renewal import renew_ring
 from .back_room.stay_up import stay_up
-from .commands import (Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Thread, Trade,
+from .commands import (Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Thread, Trade,
                        Terms, Unthread, Wait, WaitFor)
 from .day import Slot
 from .end_slot import run_end_slot, settle
@@ -68,6 +69,8 @@ def apply(state: State, command: Command, world: World) -> State:
             after = visits.next_beat(state, world)
         case Decline():
             after = decline(state, world, command)
+        case LetItGo():
+            after = let_it_go(state, world, command)
         case Serve():
             after = visits.serve(state, world, command)
         case Trade():

@@ -8,6 +8,8 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
     Next()       ("next", {}): let the beat at the counter go without acting on it (`counter/visits.py`).
     Decline(visit)  ("decline", {"visit": str}): turn down the offer at the counter or an open commission
                  (`counter/decline.py`).
+    LetItGo(visit)  ("let_it_go", {"visit": str}): settle an open commission now as its lapse would, or end the stay of
+                 a lapsed one (`counter/lapsing/let_it_go.py`).
     Serve(visit, condition, remedy)  ("serve", {"visit": str, "condition": str, "remedy": str}): commit a diagnosis
                  for the visit at the counter or an open commission: the case condition and remedy chosen.
     Trade(visit)  ("trade", {"visit": str}): take the trade the visitor at the counter offers.
@@ -116,6 +118,11 @@ class Thread:
 
 
 @dataclass(frozen=True)
+class LetItGo:
+    visit: str
+
+
+@dataclass(frozen=True)
 class Renew:
     ring: str
 
@@ -190,6 +197,6 @@ class IntroduceShop:
     on: bool
 
 
-type Command = (Wait | EndSlot | WaitFor | Next | Decline | Serve | Trade | Make | SetAside | HandOver | Thread | Renew | Name | Choose | Source
+type Command = (Wait | EndSlot | WaitFor | Next | Decline | LetItGo | Serve | Trade | Make | SetAside | HandOver | Thread | Renew | Name | Choose | Source
                 | Unthread | StayUp | Terms | CallBack | Daylight | Burn | FindClue | Introduce | IntroduceShop)
 type Payload = dict[str, object]

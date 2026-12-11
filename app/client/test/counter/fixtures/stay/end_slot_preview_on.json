@@ -1,17 +1,25 @@
 {
  "ahead": [],
  "hours_unspent": 6,
- "next_slot": "night",
+ "next_slot": "morning",
  "arrives": {
-  "day": 154,
+  "day": 158,
   "month": 7,
-  "day_of_month": 5,
-  "weekday": "sunday",
+  "day_of_month": 9,
+  "weekday": "thursday",
   "years_ahead": 0,
   "feast": null,
-  "village_names": [],
-  "moon": "waning_gibbous",
-  "events": [],
+  "village_names": [
+   "Cobb"
+  ],
+  "moon": "waning_crescent",
+  "events": [
+   {
+    "id": "cobb",
+    "name": "Cobb",
+    "hour": 10
+   }
+  ],
   "closed": [],
   "season": "green",
   "weather": "fog"
@@ -52,7 +60,72 @@
  ],
  "stays_gone": [],
  "gives_way": [],
- "skipped": [],
+ "skipped": [
+  {
+   "day": 154,
+   "month": 7,
+   "day_of_month": 5,
+   "weekday": "sunday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_gibbous",
+   "events": [],
+   "closed": [],
+   "season": "green",
+   "weather": "fog"
+  },
+  {
+   "day": 155,
+   "month": 7,
+   "day_of_month": 6,
+   "weekday": "monday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_gibbous",
+   "events": [],
+   "closed": [],
+   "season": "green",
+   "weather": "fog"
+  },
+  {
+   "day": 156,
+   "month": 7,
+   "day_of_month": 7,
+   "weekday": "tuesday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "last_quarter",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "green",
+   "weather": "fog"
+  },
+  {
+   "day": 157,
+   "month": 7,
+   "day_of_month": 8,
+   "weekday": "wednesday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_crescent",
+   "events": [],
+   "closed": [],
+   "season": "green",
+   "weather": "fog"
+  }
+ ],
  "skip_line": null,
  "passing": [],
  "wants": [],

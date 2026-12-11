@@ -9,6 +9,7 @@ import type { Links } from '../backroom/state';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import { screenOf } from './reopen';
 import { endSlot } from './time/end';
+import { LetItGoSheet, type LetGoAsk } from './time/let-it-go';
 import { makeGuide } from './make/guide';
 import { nightfall } from './time/nightfall';
 import { drawCounter } from './scene';
@@ -68,9 +69,7 @@ export class CounterState implements PageState {
   }
 
   private fit(): void {
-    const layer = this.layer;
-    if (layer === undefined) return;
-    applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
+    if (this.layer !== undefined) applyScale(this.layer, scaleFor(this.layer.clientWidth, this.layer.clientHeight));
   }
 
   /** The counter as drawn: a save still waiting for its player's name shows an empty room, no visitor yet. */
@@ -107,6 +106,7 @@ export class CounterState implements PageState {
       openWait: () => this.open({ screen: 'wait' }),
       toTitle: () => this.stack.replace(this.home()),
       endSlot: (control: HTMLElement) => { if (this.counter !== null && !this.sending) void endSlot(this.stack, this.counter, (k, p, c) => this.send(k, p, c), control); },
+      letItGo: (ask: LetGoAsk) => { if (!this.sending) this.stack.push(new LetItGoSheet(this.stack, ask, (k, p, c) => this.send(k, p, c))); },
       openBackRoom: () => this.open({ screen: 'back_room', table: null }),
       advance: () => this.advance(),
       say: (line: string) => { this.message = line; if (this.layer !== undefined) this.show(this.layer.ownerDocument, this.layer); },
