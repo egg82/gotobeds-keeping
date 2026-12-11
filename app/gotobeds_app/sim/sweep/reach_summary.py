@@ -1,0 +1,64 @@
+"""What a `--reach` shard writes (`--summary`), and the one judgement of the whole sweep made from every shard's file
+(`tools/check_reach_summaries.py`): the reach floor and the news ledger's `reach` holds ask about all of a sweep's runs, which a
+shard sees a share of, so a shard writes its counts and the lines its runs said, and `judge` reads their sum."""
+
+import json
+from collections.abc import Sequence
+from dataclasses import dataclass
+from pathlib import Path
+
+from gotobeds_app.engine import World
+
+from ... import logs
+from ..branches.news.lines import check_held_lines, check_news_lines
+from ..policies.reach_floor import floor_failures, load_reach_floor
+from ..report import LOG, print_failure, print_reach_floor
+from ..run import Failure
+from .shard import Shard
+
+
+@dataclass(frozen=True)
+class Leg:
+    shard: str
+    seeds: int
+    rows: dict[str, tuple[int, int]]
+    said: frozenset[str]
+
+
+def write(path: Path, shard: Shard, seeds: int, rows: dict[str, tuple[int, int]], said: frozenset[str]) -> None:
+    path.write_text(json.dumps({"shard": str(shard), "seeds": seeds, "rows": rows, "said": sorted(said)}))
+
+
+def read(text: str) -> Leg:
+    raw = json.loads(text)
+    return Leg(str(raw["shard"]), int(raw["seeds"]), {str(k): (int(v[0]), int(v[1])) for k, v in raw["rows"].items()},
+               frozenset(str(x) for x in raw["said"]))
+
+
+def problems(legs: Sequence[Leg]) -> list[str]:
+    """What is wrong with the legs taken together: not every shard of one split, or runs of different seeds or rows."""
+    counts = {leg.shard.partition("/")[2] for leg in legs}
+    indexes = sorted(int(leg.shard.partition("/")[0]) for leg in legs)
+    if not legs or indexes != list(range(1, len(legs) + 1)) or counts != {str(len(legs))}:
+        return [f"shards {[leg.shard for leg in legs]} are not every shard of one split"]
+    found = [] if len({leg.seeds for leg in legs}) == 1 else ["the shards played different seed counts"]
+    return found + ([] if all(leg.rows.keys() == legs[0].rows.keys() for leg in legs) else ["the shards played different rows"])
+
+
+def total(legs: Sequence[Leg]) -> dict[str, tuple[int, int]]:
+    """Each row's runs that reached its ending and runs played, over every shard."""
+    return {row: (sum(leg.rows[row][0] for leg in legs), sum(leg.rows[row][1] for leg in legs)) for row in legs[0].rows}
+
+
+def judge(world: World, seeds: int, rows: dict[str, tuple[int, int]], said: frozenset[str]) -> list[Failure]:
+    """The sweep's reach floor and its news holds over its `seeds` seeds, logged; the holds only at the floor's own count of
+    seeds, the one they were measured at."""
+    floor = load_reach_floor()
+    held = floor_failures(rows, seeds, floor)
+    print_reach_floor(seeds, floor[0], held)
+    judged = seeds == floor[0]
+    news = [*(check_news_lines(world, said, sweep="reach") if judged else ()), *check_held_lines(world, said)]
+    logs.info(LOG, "sim.reach_holds", seeds=seeds, floor_seeds=floor[0], checked=str(judged).lower(), violations=len(news))
+    for failure in news:
+        print_failure(failure)
+    return held + news

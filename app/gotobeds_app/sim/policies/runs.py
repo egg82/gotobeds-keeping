@@ -11,6 +11,7 @@ from ..players import PLAYERS, Player
 from ..players.exploring import exploring
 from ..branches.pool import Forked
 from ..run import Failure, Run, play
+from ..sweep.shard import owned
 from ..story.close import Closed, close_of, missed_card
 from ..story.reach import Reach
 from .aims import policy_aims
@@ -47,23 +48,28 @@ def ending_day(world: World) -> int:
     return (world.content.endings.day if world.content.endings is not None else 0) + 1
 
 
+def run_name(policy: Policy, aim: str | None) -> str:
+    return policy.name if aim is None else f"{policy.name}:{aim}"
+
+
 def _played(library: Library, job: tuple[int, str | None, int]) -> Run:
     """The run of seed `job[2]` of the variant aiming at `job[1]` of the `job[0]`th policy: an index, since a worker
     process reads the policies itself."""
     i, aim, seed = job
     world, policy = library.world(), load_policies()[i]
-    name = policy.name if aim is None else f"{policy.name}:{aim}"
+    name = run_name(policy, aim)
     return play(library, seed, name, ending_day(world), using=policy_player(world, policy, aim, seed), forks=True)
 
 
 def measure(library: Library, seeds: int, only: frozenset[str] | None = None, jobs: int = 1) -> list[Measured]:
     """Each policy, each variant of it, played with seeds 1..`seeds` to the morning after the ending day, across `jobs`
-    processes (`branches/pool.py`); `only` limits it to those policies."""
+    processes (`branches/pool.py`); `only` limits it to those policies. A sharded sweep plays only the runs its shard owns
+    (`sweep/shard.py`), so a row's `Reach` counts those."""
     world, policies = library.world(), load_policies()
     kept = [(i, aim) for i, p in enumerate(policies) if only is None or p.name in only for aim in variants(world, p)]
     found = {key: (Reach(), list[Failure](), list[Closed](), [Taken()]) for key in kept}
     with Forked(library, jobs) as pool:
-        plays = [(i, aim, seed) for i, aim in kept for seed in range(1, seeds + 1)]
+        plays = [(i, aim, seed) for i, aim in kept for seed in range(1, seeds + 1) if owned(seed, run_name(policies[i], aim))]
         for (i, aim, _), run in zip(plays, pool.each(_played, plays), strict=True):
             found[i, aim][0].add(run)
             found[i, aim][3][0] |= taken(library, world, run)
