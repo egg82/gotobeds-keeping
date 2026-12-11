@@ -4,7 +4,8 @@ their checks, and each case as the engine's `Forgetting`: the only place the two
 `check_forgettings(content, forgettings)`: `case_fails` at `forgettings.<case id>` for a case `forget.check_case` does
 not pass, detail its failure codes; `thread_crosses_card` at the same path for a case whose thread runs through a
 card it does not tie or whose knot lands on one, at the phone's width or the desktop's, detail each as
-`<width>:<tie id>:<herb id>`; then per visit reply naming `forgets`, `unknown_id` at
+`<width>:<tie id>:<herb id>`; `smoke_twin` at the same path for a smoke that shares an answer shape with an earlier one
+(`shapes.py`), detail that smoke's id then the shapes; then per visit reply naming `forgets`, `unknown_id` at
 `visits[i].on_outcome.<k>.forgets` for a case not here, `everyday_forgotten` there for a smoke (a smoke is burnt at the counter,
 never at night) and `owes_without_due` there when the visit has no `due_in_days`; per reply whose `daylight` form is a
 `smoke` of a case here: `not_smoke` at `.daylight.case` when the case holds memories, and `outcome_mismatch` there when its
@@ -17,6 +18,7 @@ from typing import Any, TypeGuard
 from ...engine import MISS, Called, Content, ContentFormatError, Forgotten, Refused
 from ...minigames import forget
 from ..problem import Problem
+from .shapes import twins
 
 
 def _is_list(x: object) -> TypeGuard[list[Any]]:
@@ -46,6 +48,8 @@ def _problems(content: Content, forgettings: Mapping[str, forget.Case]) -> Itera
             yield Problem(f"forgettings.{case_id}", "case_fails", verdict.failures)
         if found := forget.layout.crossings({h.id: h.at for h in case.herbs}, [(t.id, *t.herbs) for t in case.ties]):
             yield Problem(f"forgettings.{case_id}", "thread_crosses_card", tuple(found))
+    for later, earlier, shared in twins({k: c for k, c in forgettings.items() if c.smoke}):
+        yield Problem(f"forgettings.{later}", "smoke_twin", (earlier, *map(str, shared)))
     yield from _replies(content, forgettings)
 
 

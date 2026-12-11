@@ -48,7 +48,7 @@ assert.ok(week.slice(3).every((s) => s.goods.length === 0), 'no arrivals on a ru
 const said = one.rumoured.map((d) => d.rumours.map((r) => r.line.spans.map((x) => x.text).join('')));
 assert.ok(said.flat().length > 0, 'the captured week has rumours to compare');
 assert.deepEqual(week.slice(3).map((s) => s.said.map((x) => x.text)), said, 'each rumour on its day, as authored');
-assert.equal(week[3]?.said[0]?.icon, 'fish');
+assert.deepEqual(week[3]?.said, []);
 
 // A deadline past the week follows after a gap.
 const later = weekOf(owed, options, one);

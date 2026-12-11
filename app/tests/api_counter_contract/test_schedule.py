@@ -51,8 +51,8 @@ def test_a_rumour_comes_with_its_authored_line_on_its_day(make_client: Maker):
     for day in rumoured:
         want = [r["id"] for r in rumours if r["day"] == day["day"]["day"]]
         assert [r["id"] for r in day["rumours"]] == want
-    eels = rumoured[0]["rumours"][0]
-    assert eels["line"]["id"] == "rumour_eels_lode" and eels["icon"] == "fish" and eels["line"]["spans"]
+    fog = rumoured[1]["rumours"][0]
+    assert fog["line"]["id"] == "rumour_fog_lifts" and fog["line"]["spans"]
 
 
 def test_an_owed_commission_is_named_on_the_arrivals_that_can_supply_it(make_client: Maker):

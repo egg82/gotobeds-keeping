@@ -28,7 +28,7 @@ def test_the_shipped_content_passes() -> None:
     assert check_daylight(shipped().content, _forms()) == ()
 
 
-@pytest.mark.parametrize(("kind", "days"), [("bottle", [9, 30, 46, 89, 177, 215]), ("knot", [19, 121, 149, 184]), ("smoke", [54, 247])])
+@pytest.mark.parametrize(("kind", "days"), [("bottle", [9, 30, 46, 89, 177, 215]), ("knot", [19, 121, 149, 184]), ("smoke", [54, 247, 254, 268])])
 def test_the_shipped_form_days_sit_on_afternoons_with_no_customers_in_them(kind: str, days: list[int]) -> None:
     played = shipped().content.days.played
     placed = _form_days(kind)

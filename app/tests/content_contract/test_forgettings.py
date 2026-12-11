@@ -2,12 +2,14 @@
 and reports a case the solver fails and a reply naming an unknown case or owing a forgetting with no due day. The
 shipped file holds Lettice's guided First, placed for the visit that asks her to forget her brother."""
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pytest
 
 from gotobeds_app.content import ContentCheckError, Problem, load_content
 from gotobeds_app.content.forgettings import check_forgettings, forgettings_from_data
+from gotobeds_app.content.forgettings.shapes import answers, twins
 from gotobeds_app.engine import ContentFormatError
 from gotobeds_app.minigames import forget
 from tests.content_contract.build import GONE, calendar, content, data, put, write
@@ -94,3 +96,14 @@ def test_the_shipped_first_is_lettices_guided_bundle_costing_one_memory() -> Non
     assert case.guide is not None and forget.fewest_memories(case) == 1
     assert forget.check_case(case).ok
     assert all(h.memory is not None for h in case.herbs)
+
+
+def test_two_smokes_with_one_answer_shape_are_twins() -> None:
+    smokes = {k: c for k, c in library().forgettings.items() if c.smoke}
+    assert sorted(smokes) == ["amos_sickroom", "bells_sickroom", "ivy_sickroom", "wilf_sickroom"]
+    assert list(twins(smokes)) == []
+    assert answers(smokes["wilf_sickroom"]), "the control: a smoke has winning shapes to compare"
+    planted = {**smokes, "wilf_again": replace(smokes["wilf_sickroom"], id="wilf_again")}
+    assert [(a, b) for a, b, _ in twins(planted)] == [("wilf_again", "wilf_sickroom")]
+    problems = check_forgettings(content(data()), planted)
+    assert [(p.where, p.reason) for p in problems if p.reason == "smoke_twin"] == [("forgettings.wilf_again", "smoke_twin")]
