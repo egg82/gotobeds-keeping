@@ -66,7 +66,7 @@ cheated of time:
   `app/gotobeds_app/sim/story/week_cap.py`). Every day the carter comes is played (design ruling on #828): each Tuesday and
   Friday from day 2 to the ending day is an anchor day in `days.json`, so a skip or a wait always lands where the cart
   can be used, and the content check refuses a missing one (`event_day_unplayed`, on the calendar's `played` events).
-  An anchor day the story does not fill has one customer to read, so the day holds the core play and is no padding,
+  An anchor day the story does not fill has one customer to read (day 61, Good Friday, has two: it is the one plain anchor day in Ivy's Easter window, and her feast news needs the second draw), so the day holds the core play and is no padding,
   and the cart's afternoon (`docs/decisions/trade.md`, "The cart holds its afternoon"). The days the story fills keep
   their own customers. Where a week needs a mark, its anchor day carries an echo pair (`echo_pair` in `days.json`),
   placed on the nearest anchor day, never one with a heavy beat: one echo before the customer in the shop's voice,
