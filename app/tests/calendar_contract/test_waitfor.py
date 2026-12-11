@@ -220,3 +220,16 @@ def test_next_start_is_the_landing_day_or_none() -> None:
     assert calendar.next_start(1, "nobody") is None
     assert calendar.next_start(1, "every") is None
     assert calendar.next_start(1, "toofar") is None
+
+
+@pytest.mark.parametrize(("target", "start", "lands"), LANDINGS)
+def test_starts_by_is_next_start_without_looking_past_the_bound(target: str, start: int, lands: int):
+    calendar = world()
+    assert calendar.next_start(start, target) == lands
+    assert calendar.starts_by(start, target, lands) and calendar.starts_by(start, target, lands + 5)
+    assert not calendar.starts_by(start, target, lands - 1)
+
+
+@pytest.mark.parametrize(("target", "start"), NO_DAY)
+def test_starts_by_finds_no_start_where_there_is_none(target: str, start: int):
+    assert not world().starts_by(start, target, start + 1000)

@@ -17,8 +17,8 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     TRADE_HOURS, Choose, Command, Decline, EndSlot, Make, Next, Open, Renew, Serve, SetAside, Source, State,
     Terms, Trade, Visit, terms_offered,
-    Wait, WaitFor, Waitable, World, call_work, counter, forget_work, holds_through, makeable, memories_at_stake, night_work, offers,
-    recipe_for, release_work, renewals, sourceable, waitable,
+    Wait, WaitFor, World, call_work, counter, forget_work, holds_through, makeable, memories_at_stake, night_work, offers,
+    recipe_for, release_work, renewals, sourceable,
 )
 from gotobeds_app.engine.passing.empty import wanted_now
 from gotobeds_app.minigames.diagnosis import winners
@@ -26,25 +26,10 @@ from gotobeds_app.minigames.diagnosis import winners
 from ..deadlines import calling_needs
 from .picks import picks
 from .price import heeding_price
+from .waits import wait_targets, waits_by
 from .workings import threads
 
 Player = Callable[[State, Library, World, random.Random], Command]
-
-_waits_of: list[tuple[State, World, tuple[Waitable, ...]]] = []
-
-
-def waits(state: State, world: World) -> tuple[Waitable, ...]:
-    """`waitable(state, world)`, kept for the state asked about last: one step asks the same state eight times over
-    (the player's retries, then every command), and each listing previews every feast and event."""
-    if not _waits_of or _waits_of[0][0] is not state or _waits_of[0][1] is not world:
-        _waits_of[:] = [(state, world, waitable(state, world))]
-    return _waits_of[0][2]
-
-
-def wait_targets(world: World) -> tuple[str, ...]:
-    """The ids `waitable` lists, in its order: every feast, then every event. A draw among them, or a try of each,
-    needs no preview."""
-    return (*(f.id for f in world.calendar.feasts), *(e.id for e in world.calendar.events))
 
 
 def _visit(world: World, beat: str | None) -> Visit | None:
@@ -229,7 +214,7 @@ class _Plan:
     command: Command | None = None
     serve: Visit | None = None
     choices: tuple[Command, ...] = ()
-    later: tuple[Waitable, ...] = ()
+    later: Callable[[], Iterator[str]] | None = None
     lacking: bool = False
 
 
@@ -265,9 +250,8 @@ def _planned(state: State, library: Library, world: World, avoid: frozenset[str]
     night = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
     if any(w.visit not in avoid for w in night) or renewals(state, world):
         return _Plan(command=EndSlot())  # a wait would give up the nights the owed threading or renewal needs
-    later = tuple(w for w in waits(state, world) if w.preview is not None and w.preview.arrives.day <= ring_horizon(state, world))
     lacking = any(o.owes is not None and not o.set_aside and o.visit not in avoid and state.held(o.owes) == 0 for o in state.ledger)
-    return _Plan(later=later, lacking=lacking)  # lacking: a wait would give up the afternoon that sources it
+    return _Plan(later=lambda: waits_by(state, world, ring_horizon(state, world)), lacking=lacking)  # lacking: a wait would give up the afternoon that sources it
 
 
 def working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool,
@@ -281,9 +265,9 @@ def working_player(state: State, library: Library, world: World, rng: random.Ran
         return _serve(library, plan.serve, rng, obliging)
     if plan.choices:
         return rng.choice(plan.choices)
-    if not (plan.later and rng.random() < 0.25):
+    if plan.later is None or next(plan.later(), None) is None or rng.random() >= 0.25:
         return EndSlot()
-    return EndSlot() if plan.lacking else WaitFor(rng.choice(plan.later).id)
+    return EndSlot() if plan.lacking else WaitFor(rng.choice(tuple(plan.later())))
 
 
 def diligent_player(state: State, library: Library, world: World, rng: random.Random) -> Command:

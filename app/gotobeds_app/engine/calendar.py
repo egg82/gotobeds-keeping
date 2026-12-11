@@ -179,6 +179,11 @@ class Calendar:
         rule = next((x.when for x in (*self.feasts, *self.events) if x.id == target), None)
         return rule is not None and any(rule.starts(self.date_of(d)) for d in range(day - last, day - first + 1))
 
+    def starts_by(self, day: int, target: str, last: int) -> bool:
+        """Whether `next_start(day, target)` falls on or before `last`, without looking past it."""
+        rule = next((x.when for x in (*self.feasts, *self.events) if x.id == target), None)
+        return rule is not None and any(rule.starts(self.date_of(d)) for d in range(day + 1, min(last, day + SEARCH_DAYS) + 1))
+
     def next_start(self, day: int, target: str) -> int | None:
         """The first game day after `day` on which the feast or event `target` begins a run (holds, and did not
         hold the day before), looking `SEARCH_DAYS` ahead; None if there is none or `target` is not known."""
