@@ -6,18 +6,18 @@ import type { Outcome, StateView, UnthreadingView } from '../../src/api';
 import { backRoomFrom } from '../../src/backroom/facts';
 import { StateStack } from '../../src/shell/stack';
 import { UnthreadingState, type Job } from '../../src/unthreading/state';
-import { laterText } from '../../src/unthreading/words';
 import { FakeDocument, FakeElement, asDom, closingOf, serve, settle, stubObserver, tap } from '../dom';
 import firstJson from './fixtures/first.json';
-import oneTapJson from './fixtures/one_tap_night.json';
+import laterJson from './fixtures/later_night.json';
 
 stubObserver();
 const table = firstJson as UnthreadingView;
-const [slip] = backRoomFrom(oneTapJson as StateView).releases;
+// Gran's releasing on the night it falls due, captured over the shipped content: the morning it sleeps through has Wat and
+// Bryony in it, so the slip names them.
+const [slip] = backRoomFrom(laterJson as StateView).releases;
 assert.ok(slip !== undefined);
-// No shipped night sleeps through a morning someone comes back on (the nights before a played day carry no commission
-// that is one-tap), so the page is pinned with a written line.
-const later = laterText(['Wat Fenner']);
+const later = slip.later;
+assert.equal(later, 'Wat Fenner and Bryony Teale come back in the afternoon.', 'the shipped night names who comes back');
 const job: Job = { visit: slip.visit, release: 'first', first: true, title: slip.title, who: slip.who, due: slip.due, price: slip.price,
   later };
 
