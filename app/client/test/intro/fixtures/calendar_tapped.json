@@ -818,7 +818,7 @@
     {
      "id": "back_room",
      "points_at": "to_back_room",
-     "line": "There is work waiting in the back room tonight. Go through to do it."
+     "line": "Nothing waits in the back room yet."
     },
     {
      "id": "grimoire",

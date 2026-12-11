@@ -55,7 +55,7 @@ modules.
   raises `Refused("unknown_command")` or `Refused("bad_payload")` (missing, extra or mistyped fields; a bool is not an
   int); `from_wire(*to_wire(c)) == c` for every command, including ones `apply` would refuse (a `Wait(0)`, a
   `WaitFor("nobody")`).
-- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`). `blocked_wait(state, world)`: the counter's `Waitable` (`supply/blocked.py`).
+- `draw(state, stream, items) -> (item, State)`: the next item from a seeded shuffle bag (`chance.py`); `nth(seed, stream, n, items)`, the item after `n` draws for a stream whose count content fixes. `blocked_wait(state, world)`: the counter's `Waitable` (`supply/blocked.py`).
 
 # Content
 
@@ -200,7 +200,7 @@ ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `do
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
-from .chance import draw
+from .chance import draw, nth
 from .commands import (
     Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
     Unthread, Wait, WaitFor)
@@ -276,7 +276,7 @@ __all__ = [
     "Ahead", "EndSlotPreview", "Waitable", "WeekDay", "week", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "Misread", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "settle_trade", "Next", "beat_kind", "BEAT_KINDS", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "Stay", "EndSlot", "FindClue", "clue_seen", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply", "Riding",
     "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "Visit", "News", "request_lines", "news_line", "SAID_STATES", "CALENDAR_STATES", "Wait", "WaitFor", "WaitPreview", "apply",
-    "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
+    "calendar_from_data", "content_from_data", "days_from_data", "draw", "nth", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "stood_down", "short_of", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR", "worth",

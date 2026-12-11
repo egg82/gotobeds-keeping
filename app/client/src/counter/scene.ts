@@ -229,7 +229,8 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     ...(counter?.endCard != null ? [] : [counter?.slotDone === true && !guided ? endDone(doc, counter, (b) => actions.endSlot(b), actions.introduce)
       : endButton(doc, counter, guided ? null : (b) => actions.endSlot(b), actions.introduce)]),
     shelfButton(doc, 'icons', 'lantern', 'menu', () => actions.toTitle()),
-    via(['props', 'door'], 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
+    // By day the door opens nothing, but a greyed tap still says its line (viaIntro), as the other greyed controls do.
+    via(['props', 'door'], 'to_back_room', counter === null ? null : live(counter.slot.id === 'night' ? () => actions.openBackRoom() : () => undefined)),
   );
   return bar;
 }

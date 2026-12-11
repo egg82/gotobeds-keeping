@@ -2,12 +2,14 @@
 buys another night's hours, paid by tomorrow's morning, slept through as a releasing's is (`State.slept`; `release.py`).
 
 `StayUp()`: refusals, in order: `not_night`, `slot_closed` (the night is shut), `already_asleep` (tomorrow's morning is
-already slept through: one stay-up a night, and none after a releasing, nor a releasing after a stay-up). Otherwise the night gains `NIGHT_WORK_HOURS`
+already slept through: one stay-up a night, and none after a releasing, nor a releasing after a stay-up), `no_work_tonight`
+(nothing owed or slack can be done tonight, even with the hours it buys: `doable.py`). Otherwise the night gains `NIGHT_WORK_HOURS`
 hours, so a second working fits, and tomorrow's morning is shut, passing on its own with its beats coming in the
 afternoon.
 
 `stay_up_offer(state, world)` is the commit preview the page shows before the player chooses: the hours it buys, the
-morning it costs, who that morning would have brought, and why `StayUp` would be refused. None outside the night."""
+morning it costs, who that morning would have brought, and why `StayUp` would be refused. None outside the night, and on
+a night with nothing to do tonight, where staying up is no choice to offer."""
 
 from dataclasses import dataclass
 
@@ -17,6 +19,7 @@ from ..errors import Refused
 from ..slots import is_shut
 from ..state import State, replace
 from ..world import World
+from .doable import doable_tonight
 from .night import NIGHT_WORK_HOURS
 from ..endings.after import frozen
 
@@ -33,6 +36,9 @@ class StayUpOffer:
     """Why `StayUp` would be refused, or None."""
 
 
+NO_WORK = "no_work_tonight"
+
+
 def _refusal(state: State, world: World) -> str | None:
     if state.slot is not Slot.NIGHT:
         return "not_night"
@@ -40,6 +46,8 @@ def _refusal(state: State, world: World) -> str | None:
         return "slot_closed"
     if state.day + 1 in state.slept:
         return "already_asleep"
+    if not doable_tonight(state, world):
+        return NO_WORK
     return None
 
 
@@ -48,7 +56,10 @@ def stay_up_offer(state: State, world: World) -> StayUpOffer | None:
         return None
     if state.slot is not Slot.NIGHT:
         return None
-    return StayUpOffer(NIGHT_WORK_HOURS, state.day + 1, placed(world, state.day + 1, Slot.MORNING), _refusal(state, world))
+    refused = _refusal(state, world)
+    if refused == NO_WORK:
+        return None
+    return StayUpOffer(NIGHT_WORK_HOURS, state.day + 1, placed(world, state.day + 1, Slot.MORNING), refused)
 
 
 def stay_up(state: State, world: World) -> State:

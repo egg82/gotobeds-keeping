@@ -6,7 +6,7 @@ from dataclasses import replace
 from gotobeds_app import engine
 from gotobeds_app.api.views.days.passed import days_passed_line
 from gotobeds_app.engine.content.kinds.days_passed import Vignette
-from tests.api.days.test_days_passed import CHALK, MET, PASSED, WORKED, WORLD, count, frag, later, said
+from tests.api.days.test_days_passed import MET, PASSED, WORKED, WORLD, at, count, frag, later, said
 
 PIGS, SKATERS = (next(v.line for v in PASSED.vignettes if v.day == d) for d in (293, 316))
 WINTER = 285
@@ -40,4 +40,4 @@ def test_a_vignette_said_drops_the_chalk() -> None:
     after = replace(WORKED, day=15)
     line = days_passed_line(after, world, [engine.day_facts(after, world, d) for d in range(12, 15)], 3)
     assert line is not None and line.spans[0].text == later(count("days", 3), frag(PIGS))
-    assert said(range(12, 15), WORKED) == later(count("days", 3), frag(CHALK["still"], weekday="Saturday"))
+    assert said(range(12, 15), WORKED) == later(count("days", 3), at("chalk", "still", range(12, 15), weekday="Saturday"))
