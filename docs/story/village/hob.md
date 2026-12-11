@@ -57,13 +57,13 @@ Cowpox is real: milkers caught it from cows' teats, and country people knew it k
 
 Day 30, the afternoon, in the thaw frosts. It teaches the bent pins. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
-- **Why:** the butter won't come. The real cause is cream too cold in the frost, and Ebba's label says so (`hob_charm_label`): "Warm the cream, not the bottle."
+- **Why:** the butter won't come, and Hob thinks the churn has been overlooked. The real cause is cream too cold in the frost, and Ebba's label says so (`hob_charm_label`): "Warm the cream, not the bottle." The bottle is angry: the ill wish goes back to whoever laid it, with no honey, and he never says who ("Not that I'm saying").
 - **The lines:**
   - `hob_bottle_butter`: "Butter won't come. I've churned till my arm's dead, and the cream sits there thin as whey."
-  - `hob_bottle_mother`: "My mother had a bottle under the dairy step. It's rusted through. I'd like another, against whatever's got into the churn."
-  - `hob_bottle_cat`: "That's my own water in the jug. And put pins in it. The cat sleeps on that step, and I won't have the bottle drawing her in."
-  - `hob_charm_made`: "If the butter comes, I won't say it was the bottle. I won't say it wasn't, either."
-- **What goes in:** his own water, which draws the ill luck and the dairy cat with it; bent pins turn the cat back; honey.
+  - `hob_bottle_mother`: "My mother had a bottle under the dairy step. It's rusted through. I'd like another. Somebody has overlooked that churn: wished it ill, and meant it. I want that sent back to whoever it came from. Not that I'm saying who."
+  - `hob_bottle_cat`: "That's my own water in the jug. And put pins in it. The cat sleeps on that step, and I won't have the bottle drawing her in. And leave the honey out. Honey would let whoever it was off lightly."
+  - `hob_charm_made`: "If the butter comes, I won't say it was the bottle. If somebody's cream turns sour this month, I won't say that was the bottle either. Not that I'm saying anything."
+- **What goes in:** his own water, which draws the ill luck and the dairy cat with it; bent pins turn the cat back; no honey, since honey would send the ill wish back gentle. Decoys: honey and salt.
 - **Later payoff** (proposed, not in #618): "Butter came Tuesday. The bottle or the thaw, I won't say." If the sweet churn has played: "I had a bottle off you for butter that wouldn't come. There's no bottle for milk that won't turn."
 
 ### Ties
