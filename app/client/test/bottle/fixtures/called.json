@@ -205,25 +205,7 @@
   "release_work": [],
   "call_work": [],
   "forget_work": [],
-  "stay_up": {
-   "hours": 6,
-   "sleeps": {
-    "day": 150,
-    "month": 7,
-    "day_of_month": 1,
-    "weekday": "wednesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "green",
-    "weather": "fog"
-   },
-   "later": [],
-   "workable": true
-  },
+  "stay_up": null,
   "trust": [
    {
     "patron": {

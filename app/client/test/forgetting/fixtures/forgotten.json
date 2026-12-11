@@ -334,31 +334,7 @@
   "release_work": [],
   "call_work": [],
   "forget_work": [],
-  "stay_up": {
-   "hours": 6,
-   "sleeps": {
-    "day": 45,
-    "month": 3,
-    "day_of_month": 18,
-    "weekday": "wednesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "nine_nights",
-      "name": "The nine nights",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "thaw",
-    "weather": "fog"
-   },
-   "later": [],
-   "workable": true
-  },
+  "stay_up": null,
   "trust": [
    {
     "patron": {
