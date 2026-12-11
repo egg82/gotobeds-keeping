@@ -108,4 +108,4 @@ def test_staying_up_is_priced_before_it_is_chosen_and_then_does_what_it_said(mak
     assert after["stay_up"]["workable"] is False
     assert save.send("stay_up", {}).json() == {"error": "already_asleep"}
     morning = save.send("end_slot").json()["state"]
-    assert (morning["day"], morning["slot"] != "morning") == (before["day"] + 1, True) and morning["costs"]["sleep_band"] == 1
+    assert (morning["day"], morning["slot"]) == (before["day"] + 1, "night") and morning["costs"]["sleep_band"] == 1
