@@ -171,5 +171,39 @@
     "burn": ["sage", "myrtle"],
     "spare": ["rue"],
     "outcomes": {"done": "bells_sickroom_bound"}
+  },
+  {
+    "id": "amos_sickroom",
+    "herbs": [
+      {"id": "rosemary", "short": "Rosemary", "kind": "reed", "at": {"x": 16, "y": 4}, "effect": "clears a thick head", "icon": "rosemary", "rule": "Dry rosemary. It burns, and passes fire to every herb tied to it. Folk say its smoke clears a thick head."},
+      {"id": "sage", "short": "Sage", "kind": "reed", "at": {"x": 50, "y": 4}, "effect": "sweetens the air", "icon": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it. Folk say its smoke sweetens the air."},
+      {"id": "angelica", "short": "Angelica", "kind": "reed", "at": {"x": 84, "y": 4}, "effect": "keeps off fever", "icon": "angelica", "rule": "Dry angelica. It burns, and passes fire to every herb tied to it. Folk say its smoke keeps off fever."},
+      {"id": "myrtle", "short": "Myrtle", "kind": "myrtle", "at": {"x": 50, "y": 16}, "effect": "gives Amos a headache", "icon": "myrtle", "catches_from": "sage", "rule": "Bog myrtle. It burns one way: it catches only from the sage, and passes fire to nothing. Amos says its smoke gives him a headache."}
+    ],
+    "ties": [
+      {"id": "sage_rosemary", "herbs": ["sage", "rosemary"]},
+      {"id": "sage_angelica", "herbs": ["sage", "angelica"]},
+      {"id": "sage_myrtle", "herbs": ["sage", "myrtle"]}
+    ],
+    "burn": ["sage", "rosemary", "angelica"],
+    "spare": ["myrtle"],
+    "outcomes": {"done": "amos_sickroom_bound"}
+  },
+  {
+    "id": "ivy_sickroom",
+    "herbs": [
+      {"id": "rosemary", "short": "Rosemary", "kind": "reed", "at": {"x": 16, "y": 4}, "effect": "clears a thick head", "icon": "rosemary", "rule": "Dry rosemary. It burns, and passes fire to every herb tied to it. Folk say its smoke clears a thick head."},
+      {"id": "sage", "short": "Sage", "kind": "reed", "at": {"x": 50, "y": 4}, "effect": "sweetens the air", "icon": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it. Folk say its smoke sweetens the air."},
+      {"id": "myrtle", "short": "Myrtle", "kind": "myrtle", "at": {"x": 84, "y": 4}, "effect": "drives off the flies", "icon": "myrtle", "catches_from": "green", "passes_to": "sage", "rule": "Dried bog myrtle. It burns one way: it catches only from the green sprig, and passes fire only to the sage. Folk say its smoke drives off the flies."},
+      {"id": "green", "short": "Sprig", "kind": "myrtle", "at": {"x": 84, "y": 16}, "effect": "sets off a cough", "icon": "myrtle", "catches_from": "myrtle", "rule": "A green sprig of bog myrtle, picked this morning. It burns one way: it catches only from the dry myrtle, and passes fire to nothing. Being green, it smoulders, and its thick smoke sets off a cough."}
+    ],
+    "ties": [
+      {"id": "sage_myrtle", "herbs": ["sage", "myrtle"]},
+      {"id": "sage_rosemary", "herbs": ["sage", "rosemary"]},
+      {"id": "myrtle_green", "herbs": ["myrtle", "green"]}
+    ],
+    "burn": ["sage", "rosemary", "myrtle"],
+    "spare": ["green"],
+    "outcomes": {"done": "ivy_sickroom_bound"}
   }
 ]

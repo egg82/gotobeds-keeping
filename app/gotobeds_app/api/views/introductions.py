@@ -25,6 +25,9 @@ class IntroductionsView(BaseModel):
     greyed: list[IntroductionView]
     """The bar's controls still greyed, each with the step that introduces it; tapping one sends its `introduce` and
     opens it. Empty with the switch off."""
+    tidy: IntroductionView | None
+    """The shelves' step for the first tidy tap: the page shows its line in the shelves sheet and sends `introduce` for it,
+    whatever day it is. None with the switch off, an ending fixed, or the step done."""
 
 
 def _view(intro: engine.Introduction) -> IntroductionView:
@@ -33,5 +36,6 @@ def _view(intro: engine.Introduction) -> IntroductionView:
 
 def introductions_view(state: engine.State, world: engine.World) -> IntroductionsView:
     now = engine.introduction_step(state, world)
+    first = engine.tidy_step(state, world)
     return IntroductionsView(on=state.introducing, step=None if now is None else _view(now),
-                             greyed=[_view(g) for g in engine.greyed(state, world)])
+                             greyed=[_view(g) for g in engine.greyed(state, world)], tidy=None if first is None else _view(first))

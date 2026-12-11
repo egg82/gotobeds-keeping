@@ -39,8 +39,9 @@ const CI = {
     'mortar, asking who the tea is for', 'supplies', 'grimoire', 'window', 'shelves', 'back room, a slack ring', 'back room, six slack rings', 'threading',
     'diagnosis', 'bottle', 'forgetting', 'unthreading', 'the lane', 'Settings', 'Settings, credits', 'saves',
     'another device', 'opening, naming the shop', 'opening, its last line'],
-  /** [view, screen] walked besides: the calendar the owner reported, at 4K, where nothing may scroll. */
-  extra: [['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar']],
+  /** [view, screen] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll. */
+  extra: [['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
+    ['4K full screen', 'back room, six slack rings']],
 };
 
 /** Today's breakages put back, each on a screen and view where it hides something: [screen, view, CSS]. */
