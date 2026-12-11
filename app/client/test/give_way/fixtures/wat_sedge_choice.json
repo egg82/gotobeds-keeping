@@ -1057,11 +1057,7 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": [
-    "Salt",
-    "Spirits"
-   ]
+   "due": []
   },
   {
    "day": {
@@ -1087,8 +1083,7 @@
     "weather": "rain"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -1106,8 +1101,7 @@
     "weather": "rain"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -1131,8 +1125,7 @@
     "weather": "rain"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -1163,8 +1156,7 @@
     "weather": "rain"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -1188,8 +1180,7 @@
     "weather": "fog"
    },
    "played": false,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -1220,10 +1211,10 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   }
  ],
+ "week_cart": "Josiah's cart today: salt, spirits.",
  "shelves": [
   {
    "id": "front",

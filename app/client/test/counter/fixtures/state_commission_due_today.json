@@ -688,8 +688,7 @@
      "name": "Lettice Crane",
      "portrait": "lettice"
     }
-   ],
-   "lots": []
+   ]
   },
   {
    "day": {
@@ -707,8 +706,7 @@
     "weather": null
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -740,10 +738,6 @@
      "name": "Abner Thew",
      "portrait": "abner"
     }
-   ],
-   "lots": [
-    "Salt",
-    "Spirits"
    ]
   },
   {
@@ -762,8 +756,7 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -789,8 +782,7 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -816,8 +808,7 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -843,10 +834,10 @@
     "weather": "rain"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   }
  ],
+ "week_cart": "Next cart, Tuesday: salt, spirits.",
  "shelves": [
   {
    "id": "front",

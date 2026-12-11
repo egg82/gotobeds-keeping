@@ -574,8 +574,7 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -599,8 +598,7 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
-   ],
-   "lots": []
+   ]
   },
   {
    "day": {
@@ -618,8 +616,7 @@
     "weather": "fog"
    },
    "played": false,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -645,8 +642,7 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -664,8 +660,7 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -691,8 +686,7 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -718,10 +712,10 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   }
  ],
+ "week_cart": null,
  "shelves": [
   {
    "id": "front",

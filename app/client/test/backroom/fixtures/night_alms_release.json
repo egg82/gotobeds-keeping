@@ -777,10 +777,6 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
-   ],
-   "lots": [
-    "Salt",
-    "Spirits"
    ]
   },
   {
@@ -807,8 +803,7 @@
     "weather": "rain"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -826,8 +821,7 @@
     "weather": "rain"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -857,8 +851,7 @@
      "name": "Wat Fenner",
      "portrait": "wat"
     }
-   ],
-   "lots": []
+   ]
   },
   {
    "day": {
@@ -889,8 +882,7 @@
     "weather": "rain"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -914,8 +906,7 @@
     "weather": "fog"
    },
    "played": false,
-   "due": [],
-   "lots": []
+   "due": []
   },
   {
    "day": {
@@ -946,10 +937,10 @@
     "weather": "fog"
    },
    "played": true,
-   "due": [],
-   "lots": []
+   "due": []
   }
  ],
+ "week_cart": "Josiah's cart today: salt, spirits.",
  "shelves": [
   {
    "id": "front",
