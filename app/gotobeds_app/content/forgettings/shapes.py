@@ -19,6 +19,8 @@ def answers(case: forget.Case) -> set[Shape]:
     """The shape of every winning plan of `case`."""
     out: set[Shape] = set()
     for plan in forget.winners(case):
+        if plan.light is None:
+            continue
         tie = next((t for t in case.ties if t.id == plan.cut), None)
         out.add((_label(case, plan.light), _label(case, plan.wet) if plan.wet else "-",
                  tuple(sorted(_label(case, h) for h in tie.herbs)) if tie else "-"))
