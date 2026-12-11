@@ -151,7 +151,9 @@ def reach(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     held = reach_failures(found, seeds, floor)
     print_reach_floor(seeds, floor[0], held)
     said = reduce(Taken.__or__, (m.taken for m in found), Taken()).said
-    news = [*check_news_lines(world, said, sweep="reach"), *check_held_lines(world, said)]
+    judged = seeds == floor[0]
+    news = [*(check_news_lines(world, said, sweep="reach") if judged else ()), *check_held_lines(world, said)]
+    logs.info(LOG, "sim.reach_holds", seeds=seeds, floor_seeds=floor[0], checked=str(judged).lower(), violations=len(news))
     for failure in news:
         print_failure(failure)
     return failures + held + news

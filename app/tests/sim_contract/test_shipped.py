@@ -8,7 +8,8 @@ from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game,
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
-from gotobeds_app.sim.violation import CHECKED_NIGHTLY
+from gotobeds_app.sim.branches.reached import CONTENT_REACHED
+from gotobeds_app.sim.violation import CHECKED_NIGHTLY, Violation
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim.branches import Branch, Named, check_names
@@ -233,6 +234,30 @@ def test_the_reach_readout_prints_each_ending_beside_the_target_of_the_one_the_p
     assert "ending=light target=- measured=0.0" in out  # the light version's target is the careful policy's
     assert "event=sim.hours policy=aims_one aim=nine_nights least=12.5 mean=12.5 most=12.5 customers=5.0 band=10-14 runs=1 hours_model=12.5 hours_measured=0.0 unpriced_kinds=0" in out
     assert "event=sim.done seeds=1 shard=1/1 floor=false reach=true endings=false imperfect=false violations=0" in out
+
+
+@pytest.mark.parametrize(("seeds", "violations", "checked"), [(1, 0, "false"), (100, 1, "true")])
+def test_reach_holds_are_judged_only_at_the_floors_seed_count(
+        capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch, seeds: int, violations: int, checked: str):
+    """A planted hold no run says fails at the floor's 100 seeds and is not judged, with the readout saying so, at any other."""
+    def one_run(lib: Library, seeds: int, *, jobs: int) -> list[Measured]:
+        return []
+
+    def planted(world: World, said: frozenset[str], sweep: str) -> tuple[Failure, ...]:
+        return (Failure(0, "reached", Violation(CONTENT_REACHED, "planted reach hold, said in no run"), ()),)
+
+    monkeypatch.setattr(sim_main, "measure", one_run)
+    def no_floor(found: list[Measured], seeds: int, floor: tuple[int, dict[str, float]]) -> list[Failure]:
+        return []
+
+    def none_stale(world: World, said: frozenset[str]) -> tuple[Failure, ...]:
+        return ()
+
+    monkeypatch.setattr(sim_main, "reach_failures", no_floor)
+    monkeypatch.setattr(sim_main, "check_news_lines", planted)
+    monkeypatch.setattr(sim_main, "check_held_lines", none_stale)
+    assert main(["--reach", "--seeds", str(seeds)]) == violations
+    assert f"event=sim.reach_holds seeds={seeds} floor_seeds=100 checked={checked} violations={violations}" in capsys.readouterr().out
 
 
 def test_the_weighing_on_an_unplayed_thursday_stops_a_skip_and_is_played_that_afternoon() -> None:
