@@ -63,12 +63,16 @@ cheated of time:
   **No pass runs past a week before Martinmas** (owner's point on #768, after a playtest's month vanished: "A few days
   or a week is somewhat believable, given the cadence displayed"). A skip or a wait that lands on or before the ending
   day passes at most 7 days; the simulator fails any that passes more (`pass_over_week`,
-  `app/gotobeds_app/sim/story/week_cap.py`). Where the story's days leave a longer stretch, `year.md` places a break day
-  every 8th day (`break_day` in `days.json`): a played day with the three ordinary customers every morning has, each a
-  case to read, so the day holds the core play and is no padding, and one echo before them in the shop's voice, what
-  you see from the counter or overhear at the door of how a recent visit ended, so the week shows a mark (`docs/decisions/principles.md`, "Every choice leaves a mark the
-  player can see or hear"). The echo has no cast, so it brings nobody and the day's customers are drawn as on any
-  other day (design ruling on #782). The pool grew for them (`docs/decisions/counter.md`, "The front room's
+  `app/gotobeds_app/sim/story/week_cap.py`). Every day the carter comes is played (design ruling on #828): each Tuesday and
+  Friday from day 2 to the ending day is an anchor day in `days.json`, so a skip or a wait always lands where the cart
+  can be used, and the content check refuses a missing one (`event_day_unplayed`, on the calendar's `played` events).
+  An anchor day the story does not fill has one customer to read (day 61, Good Friday, has two: it is the one plain anchor day in Ivy's Easter window, and her feast news needs the second draw), so the day holds the core play and is no padding,
+  and the cart's afternoon (`docs/decisions/trade.md`, "The cart holds its afternoon"). The days the story fills keep
+  their own customers. Where a week needs a mark, its anchor day carries an echo pair (`echo_pair` in `days.json`),
+  placed on the nearest anchor day, never one with a heavy beat: one echo before the customer in the shop's voice,
+  what you see from the counter or overhear at the door of how a recent visit ended, so the week shows a mark
+  (`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear"). The echo has no cast, so it
+  brings nobody and the day's customer is drawn as on any other day (design ruling on #782). The pool grew for them (`docs/decisions/counter.md`, "The front room's
   ordinary customers"). The winter after Martinmas stays one pass, since the ending is fixed, and carries two
   vignettes at fixed days in the fragments' data (`vignettes`): the cattle off the washes and the pigs salted on day
   293, inside the shortest winter skip, and the first skaters on day 316. Each is said beside the feasts only when its
@@ -80,7 +84,9 @@ cheated of time:
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless
   a want on the wall names its recipe: Wilf's eel under salt holds the slot while it can be made, until the slot is
   first ended with it open ("A slot with nothing more in it closes on a vignette", the wants paragraph).
-  A sourcing holds an afternoon while work is open on a played day, or when it comes with a calendar event. On a day
+  A sourcing holds an afternoon while work is open on a played day, or when it comes with a calendar event, which holds
+  it with nothing open as well, on a played day that does not set `event_hold` false (the carter's, on every day
+  but day 2: `docs/decisions/trade.md`, "The cart holds its afternoon"). On a day
   the story does not fill, the herb bed holds the afternoon only while what it brings would let something owed be made
   (Maud's angelica draught, #750): a small thing never earns a day, but a promise never loses the afternoon its remedy
   needs. It is the refusal the skip makes at a stage's day (`docs/decisions/marsh.md`, "A stage's day is played"), a
@@ -127,8 +133,8 @@ aims_one for nine_nights and sent_home ran 0.32-0.39 h under the others, all of 
 and call-backs, with customers identical). The simulator prices every command by its kind, and each price is set from real play, from the time each command
 was committed, never guessed once play has measured it (owner, on #308).
 
-- **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate. A break
-  day is not padding: its customers are commissions, the game's core play.
+- **Rejected:** padding a quiet day so it can be played, and a playtime or played-day count as a goal or a gate. An anchor
+  day is not padding: its customer is a commission, the game's core play.
 - **Rejected:** winter vignettes placed at fractions of the skip. A shown day must come true, so each has a fixed day.
 
 ## A quiet day is one whose own scene wants the morning to itself

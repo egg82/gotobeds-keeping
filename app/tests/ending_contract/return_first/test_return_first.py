@@ -22,10 +22,11 @@ def _morning_of_the_walk() -> State:
 
 
 def _morning_of_the_ending_day() -> State:
-    """The ending day's morning on a save that works no night, Abner's angelica set aside for him."""
+    """The morning the return plays, on a save that works no night, Abner's angelica set aside for him: the day after the
+    last played day, which the ending day follows."""
     w = shipped_world()
     assert w.content.endings is not None
-    eve = w.content.endings.day - 1
+    eve = max(d.day for d in w.content.days.played if d.day < w.content.endings.day)
     state = walk(until=eve)
     while not (state.day == eve and state.slot is Slot.NIGHT):
         state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
@@ -39,7 +40,10 @@ def test_a_queued_return_plays_before_the_ending_is_fixed(morning: Callable[[], 
     w, state = shipped_world(), morning()
     assert counter(state, w) == RETURN and state.ending is None
     after = apply(state, Next(), w)
-    assert after.ledger == () and after.ending is not None and after.ending.kind == kind
+    assert after.ledger == ()
+    while after.ending is None:
+        after = apply(after, EndSlot() if counter(after, w) is None else Next(), w)
+    assert after.ending.kind == kind
     assert after.ending == ending(replace(after, ending=None), w), "the ending is the one the save picks after the return"
     assert not check_ending(state, after, w)
     assert counter(after, w) is not None, "the ending's own scenes come next"

@@ -1,7 +1,8 @@
 // The arranging shelves, laid over the counter: each shelf a row of jars on a board, each jar's label crossed by a
 // piece of Ebba's pencil line. Tap a jar to lift it and another to swap the two. Moving a jar sends nothing and nothing
 // can go wrong; once the line runs unbroken, a shelf that holds a clue shows it under the board (the API's `clue`) and,
-// the first time, tells the server it was seen (`find_clue`, which writes the grimoire entry). The order is kept for
+// the first time, tells the server it was seen (`find_clue`, which writes the grimoire entry). The first tap on any
+// jar shows the shelves' step (the API's `tidy`) and tells the server it was shown (`introduce`). The order is kept for
 // the rest of the page session, and in the save's place while the sheet is open. Closed by its button or Escape.
 import './shelves.css';
 import type { JarView, LineView, Screen, ShelfView } from '../../api';
@@ -12,6 +13,7 @@ import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { arranged, inOrder, meets, stroke, swap } from './order';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
+import type { Payload } from '../talk/choices';
 
 const SVG = 'http://www.w3.org/2000/svg';
 const kept = new Map<string, string[]>();
@@ -107,15 +109,29 @@ export class ShelvesSheet implements PageState {
   private onKey: ((e: KeyboardEvent) => void) | undefined;
 
   private rows: ShelfRow[] = [];
+  private tidied = false;
+  private note: HTMLElement | undefined;
 
-  /** `orders` and `lifted`: each shelf's jars and the jar in hand as a reload found them; a shelf whose jars no longer
+  /** `record`: sends a command the sheet's own taps cause, without redrawing the counter, so the sheet stays open.
+   * `orders` and `lifted`: each shelf's jars and the jar in hand as a reload found them; a shelf whose jars no longer
    * match is found as it is. */
-  constructor(private readonly stack: StateStack, private readonly counter: Counter, private readonly found: (shelf: string) => void,
+  constructor(private readonly stack: StateStack, private readonly counter: Counter, private readonly record: (kind: string, payload: Payload) => void,
     orders: Readonly<Record<string, string[]>> = {}, private readonly lifted: { shelf: string; at: number } | null = null) {
     for (const shelf of counter.shelves) {
       const order = orders[shelf.id];
       if (order !== undefined) kept.set(this.key(shelf.id), order);
     }
+  }
+
+  private found = (shelf: string): void => this.record('find_clue', { shelf });
+
+  /** The first tap on a jar: the shelves' step says why, once, and the server is told it was shown. */
+  private tidy(): void {
+    const step = this.counter.introductions.tidy;
+    if (this.tidied || step === null || this.note === undefined) return;
+    this.tidied = true;
+    this.note.append(el(this.note.ownerDocument, 'p', 'intro-line', step.line));
+    this.record('introduce', { intro: step.id });
   }
 
   private key(shelf: string): string {
@@ -138,9 +154,11 @@ export class ShelvesSheet implements PageState {
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const close = actionButton(doc, 'close', {}, 'obj close', () => this.stack.pop());
     const lifted = (shelf: string): number | null => (this.lifted?.shelf === shelf ? this.lifted.at : null);
-    this.rows = this.counter.shelves.map((s) => new ShelfRow(doc, s, this.key(s.id), this.found, () => this.stack.kept(), lifted(s.id)));
+    this.rows = this.counter.shelves.map((s) => new ShelfRow(doc, s, this.key(s.id), this.found, () => { this.stack.kept(); this.tidy(); }, lifted(s.id)));
     const rows = this.rows.map((r) => r.node);
-    layer.append(sheetOf(el(doc, 'div', 'sheet shelves-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Shelves'), close), ...rows)));
+    this.note = el(doc, 'div', 'intro-step');
+    this.note.setAttribute('role', 'status');
+    layer.append(sheetOf(el(doc, 'div', 'sheet shelves-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Shelves'), close), this.note, ...rows)));
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     close.focus();

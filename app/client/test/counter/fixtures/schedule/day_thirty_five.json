@@ -193,13 +193,7 @@
     "weather": "rain"
    },
    "rumours": [],
-   "expected": [
-    {
-     "id": "lettice",
-     "name": "Lettice Crane",
-     "portrait": "lettice"
-    }
-   ]
+   "expected": []
   }
  ]
 }

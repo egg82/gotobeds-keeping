@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 41,
-  "commands": 235,
+  "commands": 254,
   "day": 240,
   "month": 9,
   "day_of_month": 29,
@@ -383,15 +383,23 @@
   "end_lands": {
    "slot": "morning",
    "day": {
-    "day": 246,
+    "day": 243,
     "month": 10,
-    "day_of_month": 5,
-    "weekday": "monday",
+    "day_of_month": 2,
+    "weekday": "friday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
-    "moon": "waning_crescent",
-    "events": [],
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "harvest",
     "weather": "rain"
@@ -526,7 +534,8 @@
   "introductions": {
    "on": false,
    "step": null,
-   "greyed": []
+   "greyed": [],
+   "tidy": null
   },
   "end_card": null
  },
@@ -555,7 +564,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 235,
+  "after": 254,
   "said": [
    {
     "line": {

@@ -233,17 +233,17 @@ def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:
 
 def _played(data: Any, where: str, earlier: tuple[PlayedDay, ...]) -> PlayedDay:
     o = obj(data, where, (*(s.value for s in ORDER), "source"),
-            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask", "quiet", "break_day"))
+            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask", *_FLAGS))
     day = _day(o, where, earlier)
     beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
     ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
     skip_line = text(o["skip_line"], at(where, "skip_line")) if "skip_line" in o else None
     return PlayedDay(day, beats, ends_arc, source(o, where), skip_line, _customers(o.get("customers"), at(where, "customers")),
                      choice(o["customers_ask"], at(where, "customers_ask"), ASKS) if "customers_ask" in o else None,
-                     flag(o["quiet"], at(where, "quiet")) if "quiet" in o else False,
-                     flag(o["break_day"], at(where, "break_day")) if "break_day" in o else False)
+                     **{k: flag(o[k], at(where, k)) for k in _FLAGS if k in o})
 
 
+_FLAGS = ("quiet", "echo_pair", "event_hold")
 ASKS = ("wrong",)
 """What a played day's `customers_ask` may say: only that its customers ask for the wrong remedy."""
 

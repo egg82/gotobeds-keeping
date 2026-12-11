@@ -1,13 +1,15 @@
 {
  "state": {
   "save_id": 37,
-  "commands": 28,
-  "day": 10,
+  "commands": 25,
+  "day": 9,
   "month": 2,
-  "day_of_month": 11,
-  "weekday": "wednesday",
+  "day_of_month": 10,
+  "weekday": "tuesday",
   "feast": null,
-  "village_names": [],
+  "village_names": [
+   "Carter"
+  ],
   "moon": "waning_crescent",
   "season": "winter",
   "weather": "fog",
@@ -740,15 +742,23 @@
   "end_lands": {
    "slot": "afternoon",
    "day": {
-    "day": 10,
+    "day": 9,
     "month": 2,
-    "day_of_month": 11,
-    "weekday": "wednesday",
+    "day_of_month": 10,
+    "weekday": "tuesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Carter"
+    ],
     "moon": "waning_crescent",
-    "events": [],
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "winter",
     "weather": "fog"
@@ -883,7 +893,8 @@
   "introductions": {
    "on": false,
    "step": null,
-   "greyed": []
+   "greyed": [],
+   "tidy": null
   },
   "end_card": null
  },
@@ -912,7 +923,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 28,
+  "after": 25,
   "said": [
    {
     "line": {

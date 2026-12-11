@@ -120,7 +120,7 @@ def test_bryony_says_she_called_it_off_and_her_name_is_written_by_either_visit(
     ((("lettice_dream", "lettice_confessed"), ("lettice_coat", "coat_burns")), "list_lettice"),
     ((("lettice_dream", "none"), ("lettice_coat_held", "coat_held")), "list_lettice_late")])
 def test_lettice_s_name_is_written_when_the_coat_burns_by_either_visit(aims: tuple[tuple[str, str], ...], entry: str):
-    _, learned = _learned(aims, 32)
+    _, learned = _learned(aims, 34)
     assert entry in learned
 
 

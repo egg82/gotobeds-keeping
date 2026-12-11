@@ -63,8 +63,8 @@ def test_the_visits_fall_on_the_year_plans_days_and_owe_what_the_bible_asks() ->
     days = {b: d.day for d in lib().content.days.played for beats in d.beats.values() for b in beats}
     visits = {v.id: v for v in lib().content.visits}
     assert [days[b] for b in ("abner_maud_yesterday", "abner_maud_years", "abner_maud_dropsy", "abner_offer",
-                              "abner_maud_changing", "abner_maud_water")] == [125, 176, 185, 215, 276, 276]
-    assert [visits[v].due_in_days for v in ("abner_maud_yesterday", "abner_maud_years", "abner_maud_changing")] == [6, 5, 7]
+                              "abner_maud_changing", "abner_maud_water")] == [124, 177, 184, 215, 275, 275]
+    assert [visits[v].due_in_days for v in ("abner_maud_yesterday", "abner_maud_years", "abner_maud_changing")] == [7, 4, 7]
     [offer_day] = [d for d in lib().content.days.played if d.day == 215]
     assert offer_day.ends_arc
     assert [lib().unthreadings[c].case.frees for c in ("maud_yesterday", "maud_years", "maud_whole")] == [
@@ -72,7 +72,7 @@ def test_the_visits_fall_on_the_year_plans_days_and_owe_what_the_bible_asks() ->
 
 
 def test_each_releasing_lets_the_ring_out_from_where_the_last_left_it() -> None:
-    state, hours = drive(RELEASE, 177)
+    state, hours = drive(RELEASE, 178)
     ring = maud(state)
     assert ring is not None and ring.settled == ("nights", "twelfth", "years")
     assert ring.off == ("stone", "ring_gold", "ring_silver")
@@ -145,7 +145,7 @@ def test_taking_it_frees_her_years_late_and_the_last_visit_is_the_whole_release_
 
 
 def test_left_it_stands_as_left_and_she_goes_back_to_the_water() -> None:
-    state = morning(276, results=((FIRST, "none"), (AGAIN, "left")))
+    state = morning(275, results=((FIRST, "none"), (AGAIN, "left")))
     assert stands(state, WORLD, FIRST) == "left" and holds(state, WORLD, when_of(WORLD, "abner_maud_water"))
     assert not holds(state, WORLD, when_of(WORLD, "abner_maud_changing"))
 

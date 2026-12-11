@@ -52,42 +52,6 @@
    "declinable": true,
    "let_go": null,
    "no_counter_time": true
-  },
-  {
-   "visit": "abner_maud_sleep",
-   "villager": {
-    "id": "abner",
-    "name": "Abner Thew",
-    "portrait": "abner"
-   },
-   "due": {
-    "day": 35,
-    "month": 3,
-    "day_of_month": 8,
-    "weekday": "sunday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_gibbous",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "fog"
-   },
-   "owes": null,
-   "works": null,
-   "releases": null,
-   "calls": null,
-   "forgets": null,
-   "set_aside": false,
-   "needs": [],
-   "asidable": false,
-   "calls_back": null,
-   "terms": [],
-   "taken": null,
-   "declinable": true,
-   "let_go": null,
-   "no_counter_time": false
   }
  ],
  "stays": [],

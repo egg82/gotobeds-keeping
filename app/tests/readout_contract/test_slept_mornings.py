@@ -14,7 +14,7 @@ from gotobeds_app.sim.run import Run
 from gotobeds_app.sim.story.slept import Slept
 
 WORLD = shipped().world()
-PLAYED, UNPLAYED = 41, 42
+PLAYED, UNPLAYED = 44, 45
 assert PLAYED in WORLD.content.played_by_day and UNPLAYED not in WORLD.content.played_by_day
 
 
@@ -45,11 +45,11 @@ def test_a_command_that_sleeps_nothing_counts_nothing() -> None:
 def test_the_line_names_the_night_and_the_day_slept_and_a_run_with_none_says_so(caplog: pytest.LogCaptureFixture) -> None:
     readout = Readout()
     _stay_up(readout, UNPLAYED - 1)
-    quiet = Run(2, "q", 41, _night(40), (), (), Readout(), 0)
-    run = Run(1, "p", 41, _night(40), (), (), readout, 0)
+    quiet = Run(2, "q", 44, _night(43), (), (), Readout(), 0)
+    run = Run(1, "p", 44, _night(43), (), (), readout, 0)
     with caplog.at_level(logging.INFO, logger="gotobeds.sim"):
         print_slept(run)
         print_slept(quiet)
     fields = [getattr(r, "fields") for r in caplog.records if r.getMessage() == "sim.slept_mornings"]
-    assert fields == [{"seed": 1, "player": "p", "slept": 1, "unplayed": 1, "nights": "41:42"},
+    assert fields == [{"seed": 1, "player": "p", "slept": 1, "unplayed": 1, "nights": "44:45"},
                       {"seed": 2, "player": "q", "slept": 0, "unplayed": 0, "nights": "-"}]

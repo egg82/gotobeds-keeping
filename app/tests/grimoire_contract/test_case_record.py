@@ -13,7 +13,7 @@ from tests.grimoire_contract import build as gb
 from tests.visits_contract import build as vb
 
 NAMES = {"c1": "Chill", "c2": "Nerves", "r1": "Rubbed it in.", "r2": "Gave a tonic."}
-WORDS = {"found": "Found:", "real_trouble": "What was wrong.", "not_seen_to": "Not seen to."}
+WORDS = gb.WORDS
 
 
 def named(case: str, condition: str, remedy: str) -> tuple[str | None, str | None]:

@@ -142,16 +142,16 @@ save('counter/fixtures/owing/unmade', ended_until(play(SLEEP_TEA), still_waiting
 shelf = ended_until(play(SLEEP_TEA, FOR_SHELF), still_waiting)  # day 4, the tea on the shelf and nothing set aside
 save('counter/fixtures/owing/shelf', shelf.get('state'))
 save('counter/fixtures/walk_scene', ended_until(play(), at_walk).get('state'))
-at_35 = lambda st: (st['day'], st['slot']) == (35, 'morning')  # Abner's commission, let go on day 31, is due today
+at_35 = lambda st: (st['day'], st['slot']) == (35, 'morning')  # Lettice's commission is due today, and Abner's, let go on day 33, in two days
 s = ended_until(play(), at_35)
 save('counter/fixtures/state_commission_due_today', s.get('state'))
 save('counter/fixtures/schedule/day_thirty_five', s.get('schedule'))
-at_28 = lambda st: (st['day'], st['slot']) == (28, 'morning')  # Lettice's held coat, let go on day 25, falls due tomorrow; no played day lies between here and the cart
-s = ended_until(play(SLEEP_TEA, FOR_SHELF), at_28)  # a sleep tea on the shelf is what the cart takes, so the wait for it is offered
+at_47 = lambda st: (st['day'], st['slot'], st['counter']) == (47, 'morning', None)  # Bryony's commission, let go on day 46, falls due on day 50; the morning is done and no played day lies between here and the cart
+s = ended_until(play(SLEEP_TEA, FOR_SHELF), at_47)  # a sleep tea on the shelf is what the cart takes, so the wait for it is offered
 save('counter/fixtures/lapse/state_commission_lapsing', s.get('state'))
-save('counter/fixtures/lapse/waitable_day_twenty_eight', s.get('waitable'))
+save('counter/fixtures/lapse/waitable_day_forty_seven', s.get('waitable'))
 save('counter/fixtures/lapse/wait_preview_lapse', s.get('wait-preview?target=carter'))
-save('counter/fixtures/lapse/wait_for_lapse_result', ended_until(play(SLEEP_TEA, FOR_SHELF), at_28).do('wait_for', target='carter')[1])
+save('counter/fixtures/lapse/wait_for_lapse_result', ended_until(play(SLEEP_TEA, FOR_SHELF), at_47).do('wait_for', target='carter')[1])
 s = ended_until(play(), at_35)
 s.do('end_slot')
 s.do('end_slot')
@@ -192,15 +192,14 @@ save('ask/fixtures/keep_gran_you_asked', at_keep_gran().do('choose', visit='bryo
 
 
 def at_michaelmas_night():
-    """Wat told Kit's keeping isn't due, then the story's played days let go up to Michaelmas: with nothing open no slot
-    holds before it, and the slack ring's renewal holds its first night."""
+    """Wat told Kit's keeping isn't due, then the story's played days let go up to Michaelmas: the carter's Tuesday is a
+    played day, so the slack ring is due that morning and its renewal holds the night after."""
     s = Save()
     while (s.get('state')['counter'] or {}).get('beat') != 'wat_kit_renewal':
         assert s.do('end_slot')[0] == 200
     assert s.do('serve', visit='wat_kit_renewal', condition='keeping_holds', remedy='not_due')[0] == 200
-    while not any(r['ring'] == 'kit' and r['is_due'] for r in s.get('state')['wall']):
+    while not (s.get('state')['slot'] == 'night' and any(r['ring'] == 'kit' and r['is_due'] for r in s.get('state')['wall'])):
         assert s.do('end_slot')[0] == 200
-    assert s.get('state')['slot'] == 'night'
     return s
 
 
