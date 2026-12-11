@@ -117,9 +117,10 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
     state, ahead of the trust, asking and terms aims beside it (a visit takes the first aim naming it, and a trust aim
     serves every visit of the patron). A condition there on trust, asking, terms or a fate is steered into its first state too, as of the day the beat
     waiting on it is placed (an unannounced visit waits on Bryony's trust and asking); the chain goes on through every
-    condition on a beat, so a beat waiting on two others has both played."""
+    condition on a beat, so a beat waiting on two others has both played. A beat aimed `unmet` has no chain: playing what
+    it waits on into its first states would bring it in."""
     out: list[Aim] = [(beat, state)]
-    seen, queue = {beat}, [beat]
+    seen, queue = {beat}, [beat] if state != "unmet" else []
     while queue:
         at = queue.pop(0)
         up = when_of(world, at)
