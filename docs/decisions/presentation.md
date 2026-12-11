@@ -60,6 +60,10 @@ also walks the counter, a cart afternoon's supplies sheet with its payment promp
 563 (a 390-wide phone at 150% browser zoom): there the column scrolls down, as on any phone, and the mortar's recipes
 scroll in their own box under its head, but every line and control still shows whole inside the screen's width. Clips
 that size found are held by name in `app/client/render/fit/held.mjs`, a list that only shrinks (empty now).
+The threading, unthreading and bottle screens are walked there too. Their layer is the phone's column in the same sense (it
+scrolls down on a phone, as the counter does, so a player with a long reading can reach the foot), and what it must not do
+is run wider than the screen: on a phone the ring takes the screen's width, shrinking from its whole-scale size, and a
+crowded ring's captions wrap at a share of the screen's width.
 The bought art never enters git or a public image (`docs/engineering/shipping.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 

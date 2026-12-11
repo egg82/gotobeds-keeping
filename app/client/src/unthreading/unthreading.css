@@ -16,7 +16,7 @@
 .un .th-ring.many .cap { white-space: normal; width: max-content; max-width: 8em; font-size: .68em; }
 /* A tall screen has no room for a larger ring at a whole scale, so a crowded one drops each charm's name from its caption:
    the icon, the lit charm and the rules list still name it. */
-[data-layout="tall"] .un .th-ring.many .cap { max-width: 9em; font-size: .62em; line-height: 1.05; }
+[data-layout="tall"] .un .th-ring.many .cap { max-width: min(9em, 28vw); font-size: .62em; line-height: 1.05; }
 [data-layout="tall"] .un .th-ring.many .cap b { display: none; }
 /* The larger ring gives way to the screen's height, down to the plain ring's size, so a short laptop screen keeps the page whole. */
 [data-layout="wide"] .un .th-ring.many { --side: min(calc(150px * (var(--iu) + 1)), max(calc(150px * var(--iu)), calc(100vh - 360px)));

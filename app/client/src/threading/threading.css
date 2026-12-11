@@ -42,6 +42,8 @@
 
 /* The ring: the cord and its stretches at --iu, a place every 360/n degrees with its caption under it. */
 .th-ring { position: relative; width: calc(150px * var(--iu)); height: calc(150px * var(--iu)); margin: 0 auto calc(var(--iu) * 10px); }
+/* A phone narrower than the ring's whole-scale width (260 CSS px at 150% zoom) draws it smaller, to the screen's width. */
+[data-layout="tall"] .th-ring { max-width: 100%; height: auto; aspect-ratio: 1; }
 .th-ring .cord-art { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
 .spot { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1px; width: max-content;
   transform: translate(-50%, calc(var(--iu) * -11px)); }
