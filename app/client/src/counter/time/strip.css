@@ -1,0 +1,16 @@
+/* The week strip (time/strip.ts): seven days at the head of the ledger column. A day play lands on is a raised board; a day
+   that passes is flat, dashed and dim; today carries the plaque's amber rule; a deadline is amber on its day. */
+.weekstrip { grid-area: strip; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: calc(var(--u) * 1px); }
+.weekstrip .day { position: relative; display: grid; align-content: start; gap: .1em; padding: .3em .2em .35em; min-width: 0;
+  overflow-wrap: anywhere; }
+.weekstrip .wd { font-weight: 400; font-size: .78em; letter-spacing: .08em; text-transform: uppercase; }
+.weekstrip .dt { font-size: .85em; }
+.weekstrip .what, .weekstrip .due { font-size: .74em; line-height: 1.15; overflow-wrap: normal; }
+.weekstrip .played { background: var(--g2); border-top: calc(var(--u) * .7px) solid var(--g5); color: var(--g8); }
+.weekstrip .played .dt { color: var(--g6); }
+.weekstrip .passes { background: transparent; border-top: calc(var(--u) * .7px) dashed var(--g3); color: var(--g5); }
+.weekstrip .today { background: rgba(17, 23, 21, .72); border-top: 0; box-shadow: inset calc(var(--u) * 1px) 0 0 var(--amb); padding-left: .35em; }
+.weekstrip .today .wd { color: var(--amb); }
+.weekstrip .due { color: var(--amb); }
+.weekstrip .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

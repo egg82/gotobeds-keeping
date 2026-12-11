@@ -54,6 +54,8 @@ assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView).map(shown), ['No
 const night = endNight as EndSlotPreviewView;
 assert.deepEqual(letGoLines(night).map(shown), ['No one is at the counter.', '6 h unspent', 'The day ends and the next begins.']);
 assert.equal(said(letGoLines(night)[1]!), '6 hours go unspent', 'and says it in words');
+assert.deepEqual(letGoLines({ ...night, skip_line: (endRing as EndSlotPreviewView).skip_line }).map(shown), ['No one is at the counter.', '6 h unspent'],
+  'days that pass say so in their own line, which stands where the day-turn line would');
 assert.deepEqual(lapseLines(night), ['Lettice Crane · due Sunday 8 March']);
 // A slack ring's last night says it gives way as the day turns, named and dated as the wall shows it.
 assert.deepEqual(lapseLines(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
