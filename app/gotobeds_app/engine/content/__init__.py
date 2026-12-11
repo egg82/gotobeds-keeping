@@ -56,7 +56,8 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
              "source", "backdrop"?: "counter" | "window" | "front" | "step" (the picture a scene's page draws behind
              the line), "figures"?: [post, ...] (at least 1; a still figure at each, 1 to 7 on the window, 0, the back
              step, to 7 on the step, none on the counter or the front), "light"?: "dawn" | "four_am" | "dusk" | "lamp"
-             (figures and light only with a backdrop),
+             (figures and light only with a backdrop), "names_weekday"?: [weekday, ...] (at least 1; the weekdays the
+             text names as one particular day, never a habit; the pool check keeps the line off the days it can play on),
              and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door" | "back_door",
              "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn"), the shop door's

@@ -54,6 +54,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   leave exactly one condition standing from the features its said lines point at and its ringed features, or two for a
   dilemma ("A dilemma leaves two standing, and the page says so") (`grid_open`,
   `app/gotobeds_app/content/customers/grids.py`).
+  **A pool line names no weekday it can be said on** (#828). A pool visit comes on any played day with customers in its
+  seasons, so a line that says "on Friday" reads as today on a Friday. A line that names a weekday as one particular day
+  declares it as `names_weekday` in `lines.json`, and `pool_line_names_play_day` refuses a declaration that falls on a
+  weekday of those days, in the seasons of a pool visit that says the line (a villager's news line: in any season;
+  `app/gotobeds_app/content/weekday_lines/checks.py`). A habit ("Thursday nights I lie awake", "every Sunday") is no
+  particular day and declares nothing. The check reads the field and never the prose, so a pool line that names a weekday
+  and declares none is for a reviewer to catch.
   **A pool entry may wait** (design ruling on #633): `events` keeps it to the days a calendar event falls on (Josiah, on
   the carter's Tuesdays and Fridays), and `when`, beat conditions only, keeps it to the days after the latest day those
   beats are placed, while they stand so (Tom after Lady Day's scene, Agnes after her walk home). The entry is skipped on
