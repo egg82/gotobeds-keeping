@@ -1,5 +1,5 @@
 {
- "save_id": 43,
+ "save_id": 0,
  "commands": 107,
  "day": 40,
  "month": 3,
@@ -441,7 +441,8 @@
    "workable": true,
    "sticks_mark": false,
    "one_tap": true,
-   "line": "There's only the one way to take this cord down."
+   "line": "There's only the one way to take this cord down.",
+   "first": true
   }
  ],
  "call_work": [],

@@ -13,7 +13,7 @@ it too only when the owned art has the expression. At the end it walks through w
 way. Each working is walked through once, on the first case of it a run meets, wherever that falls in the story: the
 guided First is authored on the case the story brings first, and when a run reaches another case of that working first,
 a walk is derived from the case's solver winner (the winning plan that lists first on the board, each step saying its
-piece's own rule line). Unthreading keeps its authored First for now (the first releasing of a save, as it stands), pending #825. Every other case plays unguided, and the rules panel and the live reading show a new piece. In play a minigame takes the work surface alone, shows only its pieces, the goal and
+piece's reading once the working is done, after "When it's done:"). Unthreading's First moves to the first board met: it plays on the first releasing that draws a board on the ring as it is met, keyed on `board_shown` (below), so a releasing that plays in one tap never uses it up. Every other case plays unguided, and the rules panel and the live reading show a new piece. In play a minigame takes the work surface alone, shows only its pieces, the goal and
 a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case and up to the working's ceiling (below); previews stay
 everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in
 for free, and its cost is paid only on commit. No minigame says "wrong answer"; a combination that contradicts the

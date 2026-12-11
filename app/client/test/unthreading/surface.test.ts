@@ -26,7 +26,7 @@ function hand(plan: Plan, guided: boolean): Hand {
 const [slip] = backRoomFrom(night).releases;
 const [work] = night.release_work;
 assert.ok(slip !== undefined && work !== undefined);
-assert.deepEqual([slip.kind, slip.ring, slip.visit, slip.release, slip.guided, slip.workable, slip.oneTap, slip.line],
+assert.deepEqual([slip.kind, slip.ring, slip.visit, slip.release, slip.first, slip.workable, slip.oneTap, slip.line],
   ['release', work.ring, work.visit, work.release, true, work.workable, false, null]);
 assert.equal(slip.title, night.wall.find((r) => r.ring === work.ring)?.name);
 assert.equal(slip.who, night.ledger.find((e) => e.visit === work.visit)?.villager.name);
@@ -38,8 +38,8 @@ assert.ok(tap !== undefined && tapWork !== undefined);
 assert.deepEqual([tap.oneTap, tap.later], [true, `${tapWork.later.map((p) => p.name).join(', ')} comes back in the afternoon.`]);
 assert.deepEqual(backRoomFrom(released.state).releases, [], 'released: the slip leaves the table');
 assert.equal(released.state.costs.mornings_slept, 1);
-assert.equal(backRoomFrom({ ...night, costs: { ...night.costs, mornings_slept: 1 } }).releases[0]?.guided, false,
-  'the First plays only before the first morning slept');
+assert.equal(backRoomFrom({ ...night, release_work: night.release_work.map((w) => ({ ...w, first: false })) }).releases[0]?.first, false,
+  'the First plays only while no releasing has shown its board');
 
 // Guided: only the lead comes off, then only the commit; nothing else acts.
 const start = hand([], true);

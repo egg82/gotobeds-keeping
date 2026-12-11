@@ -6450,6 +6450,10 @@
               }
             ],
             "title": "Line"
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
@@ -6464,7 +6468,8 @@
           "workable",
           "sticks_mark",
           "one_tap",
-          "line"
+          "line",
+          "first"
         ],
         "title": "ReleaseWorkView",
         "description": "A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit\npreview."

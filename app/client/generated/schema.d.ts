@@ -1968,6 +1968,8 @@ export interface components {
             one_tap: boolean;
             /** Line */
             line: string | null;
+            /** First */
+            first: boolean;
         };
         /**
          * RemedyFromView

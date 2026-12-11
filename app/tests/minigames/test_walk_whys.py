@@ -3,6 +3,7 @@ each minigame), and a charm that acts on nothing never gets a step while a winne
 from typing import Any
 
 from gotobeds_app.minigames import bottle, forget, ring
+from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.minigames.walk import CUT_WHY, DONE, FILLER_WHY, LAST_WHY
 from gotobeds_app.services import shipped
 
@@ -72,3 +73,11 @@ def test_every_forgetting_step_has_a_finished_reading() -> None:
         walk = forget.walk(case)
         assert walk is not None
         assert all(s.why in (CUT_WHY, LAST_WHY) or s.why.startswith(DONE) for s in walk.steps), case.id
+
+
+def test_an_unthreading_step_says_what_the_charm_frees_as_it_comes_off() -> None:
+    walk = unthread.walk(LIB.unthreadings["maud_nights"].case)
+    assert walk is not None
+    assert [s.why for s in walk.steps] == [DONE + "Doorstep stone comes off, freeing her nights.", LAST_WHY]
+    gate = unthread.walk(LIB.unthreadings["maud_years"].case)
+    assert gate is not None and gate.steps[1].why == DONE + "Bedside taper comes off, and the cord closes up round the gap."

@@ -24,10 +24,14 @@ charm set (`Check.sets` is 1) has nothing to decide, so it is played for the pla
 which always plays (docs/decisions/teaching.md, "Minigames teach by trying, not by text").
 """
 from dataclasses import dataclass, replace
+from functools import cache
 
 from ..solver import MAX_WIN_SHARE
+from ...walk import DONE, LAST_WHY, TAKE_OFF, UNTHREAD
+from .finished import finished
+from ..model import Commit, Piece
 from .guide import check_guide
-from .model import Case, Plan
+from .model import Case, Guide, Plan, Step, Take
 from .rules import reading, start, take
 
 START_UNHELD = "start_unheld"
@@ -61,6 +65,7 @@ def _grow(case: Case, plan: Plan, out: list[Plan]) -> None:
             _grow(case, take(case, plan, c), out)
 
 
+@cache
 def plans(case: Case) -> tuple[tuple[str, ...], ...]:
     """Every plan of `case`, in the order the cord lists its charms in play."""
     out: list[Plan] = []
@@ -118,3 +123,17 @@ def fewest_hours(case: Case) -> int | None:
                     grown.setdefault((frozenset(after.taken), frozenset(read.fates.items())), after)
         frontier = list(grown.values())
     return None
+
+
+def walk(case: Case) -> Guide | None:
+    """The guided First `case` plays when it authors none: its releasing plan that takes the fewest charms and, among
+    those, lists first by the charms' order on the cord, a step per charm and then the unthreading, each charm's `why`
+    what its coming off does once the plan is done (`finished`). None when no plan releases. It has no closing line."""
+    order = {c: n for n, c in enumerate(case.live)}
+    won = winners(case)
+    if not won:
+        return None
+    best = min(won, key=lambda p: (len(p), tuple(order[c] for c in p)))
+    done = finished(case, best)
+    steps = tuple(Step(Take(c), (Piece("charm", c),), TAKE_OFF, DONE + done[c]) for c in best)
+    return Guide((*steps, Step(Commit(), tuple(Piece("subject", s) for s in case.frees), UNTHREAD, LAST_WHY)), "")

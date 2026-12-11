@@ -3,6 +3,7 @@ shipped case that can be the first of its working has one, it is sound under the
 follows is the same on every call, and each commit line starts with its button's label."""
 import re
 from pathlib import Path
+from dataclasses import replace
 from typing import Any
 
 import pytest
@@ -11,6 +12,7 @@ from gotobeds_app.content.unthreadings import hanging
 from gotobeds_app.minigames import bottle, forget, ring
 from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.services import shipped
+from tests.minigames.unthread import sample as unthread_sample
 
 LIB = shipped()
 VOCABULARY = Path(__file__).resolve().parents[2] / "client" / "src" / "actions" / "vocabulary.ts"
@@ -32,13 +34,15 @@ def _labels() -> dict[str, str]:
     found.update({"loose": loose, "light": light})
     found["wet"] = _find(r"kind: 'wet', herb: h\.id \}, [^,]+, '([^']+)'", bundle)[0]
     found["cut"] = _find(r"`(Cut) the tie between", bundle)[0]
-    assert {"seal", "tie_off", "light_bundle", "bind_bundle", "loose", "light", "wet", "cut"} <= set(found), "the probe read no labels"
+    assert {"seal", "tie_off", "unthread", "light_bundle", "bind_bundle", "loose", "light", "wet", "cut"} <= set(found), "the probe read no labels"
     return found
 
 
 def _label_of(case: Any, step: Any) -> str | None:
     """The action id of the control `step` points at when it has a label, else None (an item or a charm is told by its name)."""
     act = step.act
+    if isinstance(case, unthread.Case):
+        return "unthread" if isinstance(act, ring.Commit) else None
     if isinstance(act, (bottle.Seal, ring.Commit)):
         return "seal" if isinstance(act, bottle.Seal) else "tie_off"
     if isinstance(act, forget.Commit):
@@ -53,6 +57,7 @@ def _cases() -> list[tuple[str, Any, Any]]:
     out: list[tuple[str, Any, Any]] = []
     out += [(i, c.case, bottle.walk(c.case, c.everyday)) for i, c in LIB.callings.items()]
     out += [(i, c, ring.walk(c)) for i, c in LIB.threadings.items()]
+    out += [(i, u.case, unthread.walk(u.case)) for i, u in LIB.unthreadings.items()]
     out += [(i, c, forget.walk(c)) for i, c in LIB.forgettings.items()]
     return out
 
@@ -79,6 +84,7 @@ def _sound(check: Any, case: Any, walk: Any) -> bool:
 def test_every_derived_walk_is_sound_for_its_case() -> None:
     assert all(_sound(bottle.check_guide, c.case, bottle.walk(c.case, c.everyday)) for c in LIB.callings.values())
     assert all(_sound(ring.check_guide, t, ring.walk(t)) for t in LIB.threadings.values())
+    assert all(_sound(unthread.check_guide, u.case, unthread.walk(u.case)) for u in LIB.unthreadings.values())
     assert all(_sound(forget.check_guide, f, forget.walk(f)) for f in LIB.forgettings.values())
     assert not _sound(bottle.check_guide, LIB.callings["hob_dairy"].case, bottle.walk(LIB.callings["wat_browband"].case)), \
         "the check can fail: a walk for another case is not sound here"
@@ -100,11 +106,14 @@ def test_a_smoke_light_step_says_loose_end_and_a_keeping_says_light() -> None:
     assert smoke.steps[0].do.startswith("Leave the loose end") and keeping.steps[0].do.startswith("Light")
 
 
-def test_a_releasing_never_plays_a_derived_walk() -> None:
-    assert not hasattr(unthread, "walk")
-    assert all(hanging(u.case, (), ()).guide == u.case.guide for u in LIB.unthreadings.values())
-    assert any(u.case.guide is None for u in LIB.unthreadings.values()), "the check saw a case with no authored guide"
-    assert all(hanging(u.case, ("x",), ()).guide is None for u in LIB.unthreadings.values())  # not on the ring as first hung
+def test_a_releasing_with_a_board_and_no_authored_guide_gets_the_walk_on_the_ring_as_met() -> None:
+    bare = replace(unthread_sample.two_sets(), guide=None)
+    walk = hanging(bare, (), ()).guide
+    assert bare.guide is None and walk is not None and walk.steps[-1].do == "Unthread it."
+    assert hanging(replace(unthread_sample.first(), guide=None), (), ()).guide is None, "a one-tap case plays no walk"
+    own = unthread_sample.first()
+    assert hanging(own, (), ()).guide == own.guide and own.guide is not None
+    assert hanging(own, ("x",), ()).guide is None, "an authored guide stays on the ring as first hung"
 
 
 def test_the_probe_can_return_a_label_it_did_not_expect() -> None:

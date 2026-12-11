@@ -119,6 +119,9 @@ class ReleaseWorkView(BaseModel):
     line: str | None
     """The shop's narration under the ring on a one-tap releasing's screen, saying why there is nothing to decide; None
     when the releasing has a choice in it."""
+    first: bool
+    """No releasing has opened on its board yet (`engine.board_shown`): the first one that draws a board plays its guided
+    First."""
 
 
 class StayUpView(BaseModel):
@@ -228,7 +231,8 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
                             hours=w.hours, sleeps=day_at(state, world, w.sleeps),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
                             sticks_mark=engine.sticks_next(state, world, -1), one_tap=w.one_tap,
-                            line=ONE_TAP_RELEASE_LINE if w.one_tap else None)
+                            line=ONE_TAP_RELEASE_LINE if w.one_tap else None,
+                            first=not engine.board_shown(state, world))
             for w in engine.release_work(state, world)]
 
 
