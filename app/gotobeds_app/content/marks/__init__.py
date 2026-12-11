@@ -56,9 +56,13 @@ def named(library: Library, c: When) -> frozenset[Token]:
 
 def is_mark(library: Library, when: When | None) -> bool:
     """`when` holds a mark and reads no ending."""
-    if when is None or any(getattr(c, k) is not None for c in when.conditions for k in ENDING_KEYS):
+    if when is None or _reads_ending(when):
         return False
     return any(named(library, c) or _on_first_case(c) for c in when.conditions)
+
+
+def _reads_ending(when: When) -> bool:
+    return any(getattr(c, k) is not None for c in when.conditions for k in ENDING_KEYS)
 
 
 def _on_first_case(c: When) -> bool:
