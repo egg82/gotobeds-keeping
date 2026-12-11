@@ -82,7 +82,7 @@ ROUTE = [
     ('end_slot', {}), ('next', {}),
     ('serve', {'visit': 'wilf_ache_sprain', 'condition': 'sprain', 'remedy': 'witch_hazel'}),
     ('serve', {'visit': 'hob_ague_relapse', 'condition': 'ague', 'remedy': 'willow_ague'}),
-    ('wait_for', {'target': 'carter'}),
+    ('make', {'recipe': 'sleep_tea'}), ('wait_for', {'target': 'carter'}),
     ('serve', {'visit': 'josiah_tooth_wind', 'condition': 'wind', 'remedy': 'salt_bag'}),
     ('serve', {'visit': 'wilf_hands_festered', 'condition': 'festered', 'remedy': 'yarrow'}),
     ('serve', {'visit': 'ivy_cough_feverish', 'condition': 'chest_fever', 'remedy': 'elder_rob'}),

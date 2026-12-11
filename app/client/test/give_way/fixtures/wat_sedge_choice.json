@@ -1,6 +1,6 @@
 {
  "save_id": 74,
- "commands": 99,
+ "commands": 100,
  "day": 40,
  "month": 3,
  "day_of_month": 13,
@@ -396,18 +396,18 @@
    "count": 1
   },
   {
+   "id": "sleep_tea",
+   "kind": "remedy",
+   "name": "Sleep tea",
+   "icon": "kettle",
+   "count": 1
+  },
+  {
    "id": "sundew",
    "kind": "ingredient",
    "name": "Sundew",
    "icon": "sundew",
    "count": 2
-  },
-  {
-   "id": "valerian",
-   "kind": "ingredient",
-   "name": "Valerian",
-   "icon": "valerian",
-   "count": 1
   }
  ],
  "recipes": [
@@ -430,8 +430,38 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 1,
-   "refused": null,
-   "missing": [],
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      },
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "bryony",
+        "name": "Bryony Teale",
+        "portrait": "bryony"
+       },
+       "slot": null,
+       "weekdays": []
+      }
+     ]
+    }
+   ],
    "owed_to": [],
    "preselected": null
   },
@@ -832,7 +862,7 @@
   "mornings_slept": 1,
   "sleep_band": 1,
   "memories_spent": 0,
-  "next_memory": "Fog syrup",
+  "next_memory": "Sleep tea",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
