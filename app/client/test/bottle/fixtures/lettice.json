@@ -80,7 +80,92 @@
  ],
  "gentle": true,
  "layers": 5,
- "guide": [],
+ "guide": [
+  {
+   "act": "add",
+   "item": "sundew",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "sundew"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "r"
+  },
+  {
+   "act": "add",
+   "item": "water",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "water"
+    },
+    {
+     "kind": "subject",
+     "id": "drowned"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "r"
+  },
+  {
+   "act": "add",
+   "item": "braid",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "braid"
+    },
+    {
+     "kind": "subject",
+     "id": "jory"
+    },
+    {
+     "kind": "subject",
+     "id": "lettice"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "r"
+  },
+  {
+   "act": "add",
+   "item": "mirror",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "mirror"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "r"
+  },
+  {
+   "act": "add",
+   "item": "honey",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "honey"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "r"
+  },
+  {
+   "act": "seal",
+   "item": null,
+   "lights": [
+    {
+     "kind": "subject",
+     "id": "jory"
+    }
+   ],
+   "do": "Seal it.",
+   "why": "Nothing is paid until you do this."
+  }
+ ],
  "done": "",
  "everyday": false
 }

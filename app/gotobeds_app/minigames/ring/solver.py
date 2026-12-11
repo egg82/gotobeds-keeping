@@ -23,8 +23,9 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from itertools import permutations
 
+from ..walk import LAST_WHY, THREAD, TIE_OFF
 from .guide import check_guide
-from .model import Case, Plan, Verdict
+from .model import Case, Charm, Commit, Guide, Piece, Place, Plan, Step, Verdict
 from .rules import reading, with_side
 
 MAX_WIN_SHARE = 0.4
@@ -109,3 +110,21 @@ def check_case(case: Case) -> Check:
     ) if bad)
     guided = check_guide(case, case.guide) if case.guide is not None else ()
     return Check(every, won, share, failures + guided)
+
+
+def _lights(charm: Charm) -> tuple[Piece, ...]:
+    return (Piece("charm", charm.id), *((Piece("subject", charm.names),) if charm.names is not None else ()))
+
+
+def walk(case: Case) -> Guide | None:
+    """The guided First `case` plays when it authors none: the holding ring, without its side effect, that lists first by
+    the charms' order on the board, each charm threaded in its place in turn and then the tie-off, each charm's `why` its
+    own rule line. None when no ring holds clean. It has no closing line."""
+    order = {c.id: n for n, c in enumerate(case.charms)}
+    clean = [r for r in winners(case) if not r.side]
+    if not clean:
+        return None
+    best = min(clean, key=lambda r: tuple(order[c] for c in r.charms))
+    named = {c.id: c for c in case.charms}
+    steps = tuple(Step(Place(c, at), _lights(named[c]), THREAD, named[c].rule) for at, c in enumerate(best.charms))
+    return Guide((*steps, Step(Commit(), (Piece("subject", case.goal),), TIE_OFF, LAST_WHY)), "")

@@ -48,6 +48,19 @@ const ready = hand(first, ['water', 'honey'], true);
 assert.equal(ready.step?.act, 'seal');
 assert.ok(allows(ready, { kind: 'seal' }) && !allows(ready, { kind: 'undo' }));
 
+// A walk derived on the server for a case with no authored guide (the hand-made lettice table) is walked by the same step
+// function: one layer per step in the winner's order, the seal last, each layer's why the item's own rule line.
+const walked: string[] = [];
+let built: Plan = [];
+for (let step = currentStep(lettice.guide, built); step !== null && step.act === 'add'; step = currentStep(lettice.guide, built)) {
+  assert.equal(step.why, lettice.items.find((i) => i.id === step.item)?.rule);
+  walked.push(step.item ?? '');
+  built = [...built, step.item ?? ''];
+}
+assert.equal(lettice.guide.length, walked.length + 1);
+assert.equal(currentStep(lettice.guide, built)?.act, 'seal');
+assert.equal(readingOf(lettice, built).status, 'answered', 'the derived walk is a winning bottle');
+
 // Unguided: any unused item goes in until the bottle is full; the seal and Take out need a layer.
 const free = hand(first, [], false);
 assert.ok(allows(free, { kind: 'add', item: 'honey' }) && !allows(free, { kind: 'seal' }) && !allows(free, { kind: 'undo' }));
@@ -65,8 +78,8 @@ assert.equal(comesOf(lettice, readingOf(lettice, ['honey'])), 'Nothing comes. Th
 assert.equal(captionOf(lettice, readingOf(lettice, ['honey']), 0), 'does nothing');
 assert.equal(goalOf(lettice), 'Jory comes alone, gentle.');
 assert.equal(goalOf({ ...lettice, comes: ['jory', 'lettice'], gentle: false }), 'Jory and lettice come, angry, and no one else.');
-assert.equal(statusOf(lettice, readingOf(lettice, ['sundew', 'water', 'braid', 'mirror', 'honey'])), 'Seal it now and the call takes hold.');
-assert.equal(statusOf(lettice, r), 'Not what the calling asks for yet.');
+assert.equal(statusOf(lettice, readingOf(lettice, ['sundew', 'water', 'braid', 'mirror', 'honey']), true), 'Seal it now and the call takes hold.');
+assert.equal(statusOf(lettice, r, true), 'Not what the calling asks for yet.');
 
 // An everyday bottle reads what it catches, in folk words, and never "calls".
 {
@@ -76,16 +89,16 @@ assert.equal(statusOf(lettice, r), 'Not what the calling asks for yet.');
   assert.equal(comesOf(crock, caught), 'It catches band, angry.');
   assert.equal(comesOf(crock, readingOf(crock, ['honey'])), 'It catches nothing. The crock is only a crock.');
   assert.equal(goalOf(crock), 'Catch band and nothing else, gentle.');
-  assert.equal(statusOf(crock, readingOf(crock, ['water', 'honey'])), 'Seal it now and it is made up the way folk make it.');
-  assert.equal(statusOf(crock, caught), 'That is not how folk make it yet.');
+  assert.equal(statusOf(crock, readingOf(crock, ['water', 'honey']), true), 'Seal it now and it is made up the way folk make it.');
+  assert.equal(statusOf(crock, caught, true), 'That is not how folk make it yet.');
 }
 
 // A folk bottle with no guided First gives no verdict; a seal that misses is answered by the asker's line alone.
 {
   const folk = { ...first, everyday: true, guide: [] };
   const wrong = hand(folk, ['water'], false);
-  assert.equal(statusOf(folk, wrong.reading), null);
-  const job = { visit: slip.visit, calling: 'first', title: slip.title, who: slip.who, due: '', price: [], years: figure('1 h', 'Takes 1 hour', 'Takes'), held: {} };
+  assert.equal(statusOf(folk, wrong.reading, false), null);
+  const job = { visit: slip.visit, calling: 'first', title: slip.title, who: slip.who, due: '', price: [], years: figure('1 h', 'Takes 1 hour', 'Takes'), held: {}, first: false };
   const leave = { back: () => undefined, done: () => undefined, firstRuns: false };
   const drawn = (miss: Hand['miss']) => asFake(drawSurface(asDoc(new FakeDocument()),
     { table: folk, hand: { ...wrong, miss }, held: {}, act: () => undefined }, job, false, leave, 'counter'));
@@ -99,7 +112,7 @@ assert.equal(statusOf(lettice, r), 'Not what the calling asks for yet.');
 
 // Sealed, the First ends on its one line and the one control back to the room.
 {
-  const job = { visit: slip.visit, calling: 'first', title: slip.title, who: slip.who, due: '', price: [], years: slip.years, held: {} };
+  const job = { visit: slip.visit, calling: 'first', title: slip.title, who: slip.who, due: '', price: [], years: slip.years, held: {}, first: true };
   const sealed = { ...hand(first, ['water', 'honey'], true), locked: true, step: null };
   const left: string[] = [];
   const page = asFake(drawSurface(asDoc(new FakeDocument()), { table: first, hand: sealed, held: {}, act: () => undefined }, job, true,

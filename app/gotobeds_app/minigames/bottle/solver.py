@@ -20,7 +20,8 @@ from itertools import permutations
 
 from ..ring.solver import MAX_WIN_SHARE
 from .guide import check_guide
-from .model import Case, Plan
+from ..walk import LAST_WHY, PUT_IN, SEAL
+from .model import Add, Case, Guide, Piece, Plan, Seal, Step
 from .rules import reading
 
 NO_WINNER = "no_winner"
@@ -79,3 +80,20 @@ def check_case(case: Case) -> Check:
     ) if bad)
     guided = check_guide(case, case.guide) if case.guide is not None else ()
     return Check(every, won, share, failures + guided)
+
+
+def _lights(case: Case, item: str) -> tuple[Piece, ...]:
+    return (Piece("item", item), *(Piece("subject", s) for s in case.item(item).calls))
+
+
+def walk(case: Case) -> Guide | None:
+    """The guided First `case` plays when it authors none: its winning bottle that lists first on the board (every winner
+    is `layers` tall, so the fewest-layers rule never decides), a step per layer and then the seal, each layer's `why` the
+    item's own rule line. None when no bottle wins. It has no closing line."""
+    order = {i.id: n for n, i in enumerate(case.items)}
+    won = winners(case)
+    if not won:
+        return None
+    best = min(won, key=lambda w: (len(w), tuple(order[x] for x in w)))
+    steps = tuple(Step(Add(x), _lights(case, x), PUT_IN, case.item(x).rule) for x in best)
+    return Guide((*steps, Step(Seal(), tuple(Piece("subject", s) for s in case.goal.comes), SEAL, LAST_WHY)), "")

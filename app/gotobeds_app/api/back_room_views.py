@@ -85,6 +85,9 @@ class NightWorkView(BaseModel):
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
+    first: bool
+    """The first case of this working the save has met: its guided First plays on this case, whichever it is
+    (`engine.first_working`)."""
 
 
 class ReleaseWorkView(BaseModel):
@@ -116,6 +119,8 @@ class ReleaseWorkView(BaseModel):
     line: str | None
     """The shop's narration under the ring on a one-tap releasing's screen, saying why there is nothing to decide; None
     when the releasing has a choice in it."""
+    first: bool
+    """No releasing with a surface is done yet: this one's guided First plays if it has a surface (`engine.first_release`)."""
 
 
 class StayUpView(BaseModel):
@@ -202,7 +207,8 @@ def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
 def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkView]:
     return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_at(state, world, w.due),
                           hours=w.hours, years=w.years, side=_side_price(state, world, w.years_side),
-                          workable=w.refused is None, sticks_mark=engine.sticks_next(state, world, 1))
+                          workable=w.refused is None, sticks_mark=engine.sticks_next(state, world, 1),
+                          first=engine.first_working(state, "keeping"))
             for w in engine.night_work(state, world)]
 
 
@@ -224,7 +230,8 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
                             hours=w.hours, sleeps=day_at(state, world, w.sleeps),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
                             sticks_mark=engine.sticks_next(state, world, -1), one_tap=w.one_tap,
-                            line=ONE_TAP_RELEASE_LINE if w.one_tap else None)
+                            line=ONE_TAP_RELEASE_LINE if w.one_tap else None,
+                            first=engine.first_release(state, world))
             for w in engine.release_work(state, world)]
 
 

@@ -55,7 +55,7 @@ export function drawCharms(doc: Document, ui: Ui): HTMLElement {
 
 /** The goal as the ring reads it (none for an unguided knot), then what the asker said to a knot that missed. */
 export function drawStatus(doc: Document, ui: Ui): HTMLElement {
-  const now = statusOf(ui.table, ui.reading);
+  const now = statusOf(ui.table, ui.reading, ui.hand.guided);
   const status = now === null ? [] : [el(doc, 'p', 'th-reading', now)];
   status.forEach((p) => p.setAttribute('aria-live', 'polite'));
   const miss = ui.hand.miss;

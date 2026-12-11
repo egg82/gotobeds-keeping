@@ -51,14 +51,14 @@ assert.equal(isTarget(free(empty), pick('tooth')), false, 'nothing glows unguide
 // The words: each charm says what it does now, and the goal reads from the verdict.
 const held = readingOf(kit, full);
 assert.deepEqual([0, 1, 3].map((i) => captionOf(kit, full, held, i)), ['names Kit', 'holds Kit', 'roots Kit']);
-assert.equal(statusOf(kit, held), 'Kit held fast');
+assert.equal(statusOf(kit, held, true), 'Kit held fast');
 const freed: Ring = ['tooth', 'bit', 'grass', 'feather'];
 assert.equal(captionOf(kit, freed, readingOf(kit, freed), 3), 'frees Kit');
-assert.equal(statusOf(kit, readingOf(kit, freed)), 'Kit freed');
+assert.equal(statusOf(kit, readingOf(kit, freed), true), 'Kit freed');
 const apart: Ring = ['bit', null, null, null];
 assert.equal(captionOf(kit, apart, readingOf(kit, apart), 0), 'holds nothing');
 assert.equal(captionOf(kit, apart, readingOf(kit, apart), 1), null);
-assert.equal(statusOf(kit, readingOf(kit, empty)), 'Kit not held');
+assert.equal(statusOf(kit, readingOf(kit, empty), true), 'Kit not held');
 assert.equal(goalOf(kit), 'Hold Kit.');
 
 // What a greyed Tie off says: one line for a ring that frees the subject, one for a ring that holds nothing; none while a

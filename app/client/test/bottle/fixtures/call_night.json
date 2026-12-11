@@ -336,7 +336,8 @@
    "hours": 6,
    "years": 8,
    "workable": true,
-   "sticks_mark": true
+   "sticks_mark": true,
+   "first": true
   }
  ],
  "forget_work": [],

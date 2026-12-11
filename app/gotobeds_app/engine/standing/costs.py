@@ -226,3 +226,16 @@ def pay_calling_back(state: State) -> State:
 def pay_keeping(state: State) -> State:
     """`state` with one more keeping paid for today, at `keeping_price(state)`."""
     return replace(state, workings=(*state.workings, (state.day, "keeping")))
+
+
+def first_working(state: State, kind: str) -> bool:
+    """No working of `kind` (`"keeping"`, `"calling_back"` or `"forgetting"`) is done yet: the first case of it a run meets is
+    the one its guided First is walked on (docs/decisions/teaching.md, "Minigames teach by trying, not by text")."""
+    return not any(k == kind for _, k in state.workings)
+
+
+def first_release(state: State, world: World) -> bool:
+    """No releasing that has a surface is done yet: a releasing that plays in one tap (`Release.one_tap`) has nothing to walk
+    through, so it never uses up the first. A done case is told by the `outcome` it recorded on `State.results`."""
+    done = {result for _, result in state.results}
+    return not any(r.outcome in done and not r.one_tap() for r in world.releases.values())

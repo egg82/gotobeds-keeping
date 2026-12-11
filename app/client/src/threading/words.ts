@@ -37,8 +37,8 @@ function capital(words: string): string {
  * effect, named before the tie-off as the burning names a herb that goes too). None for a knot without a guided First:
  * it is not told whether it is right, only the asker's miss line answers a tie-off that is not
  * (docs/decisions/principles.md, "A refused seal at the counter is the asker's to answer"). */
-export function statusOf(table: ThreadingView, reading: Reading): string | null {
-  if (table.everyday && table.guide.length === 0) return null;
+export function statusOf(table: ThreadingView, reading: Reading, guided: boolean): string | null {
+  if (table.everyday && !guided) return null;
   const goal = capital(STATES[reading.verdict](subjectName(table, table.goal)));
   if (table.side === null || !table.holds.includes(reading.verdict)) return goal;
   const side = subjectName(table, table.side);

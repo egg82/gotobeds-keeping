@@ -21,10 +21,10 @@ from .guide import allowed, check_guide, current_step
 from .model import Add, Case, Goal, Guide, Item, Piece, Plan, Seal, Step, Subject
 from .parse import case_from_data
 from .rules import Call, Outcome, Reading, Status, add, reading, seal, start, take_out
-from .solver import Check, bottles, check_case, fewest_layers, winners
+from .solver import Check, bottles, check_case, fewest_layers, walk, winners
 
 __all__ = [
     "Add", "Call", "Case", "CaseFormatError", "Check", "Goal", "Guide", "Item", "Outcome", "Piece", "Plan", "Reading",
     "Refused", "Seal", "Status", "Step", "Subject", "add", "allowed", "bottles", "case_from_data", "check_case",
-    "check_guide", "current_step", "fewest_layers", "reading", "seal", "start", "take_out", "winners",
+    "check_guide", "current_step", "fewest_layers", "reading", "seal", "start", "take_out", "walk", "winners",
 ]

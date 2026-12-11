@@ -52,12 +52,17 @@ def hanging(case: unthread.Case, off: tuple[str, ...], settled: tuple[str, ...])
     """`case` opened on its ring as it hangs now: the charms in `off` gone from the cord, the subjects in `settled`
     freed by an earlier releasing (their charms gone with them), and `hours` the fewest charms a winning plan takes off
     from there (`unthread.fewest_hours`; every charm in play when none wins, which the checks report). The preview and
-    the command both read the hours from here, so the shown number comes true. A guided First is kept only on the ring
-    as first hung."""
+    the command both read the hours from here, so the shown number comes true. A guide is kept only on the ring as first
+    hung: the case's own, or, when it has none and it does not play in one tap, the walk its solver gives
+    (`unthread.walk`)."""
+    fresh = not off and not settled
     opened = replace(case, gone=tuple(c.id for c in case.charms if c.id in off),
                      settled=tuple(s.id for s in case.subjects if s.id in settled),
-                     hours=len(case.charms), guide=case.guide if not off and not settled else None)
-    return replace(opened, hours=unthread.fewest_hours(opened) or max(len(opened.live), 1))
+                     hours=len(case.charms), guide=case.guide if fresh else None)
+    opened = replace(opened, hours=unthread.fewest_hours(opened) or max(len(opened.live), 1))
+    if fresh and opened.guide is None and unthread.one_tap(opened) is None:
+        return replace(opened, guide=unthread.walk(opened))
+    return opened
 
 
 def _fields(entry: Any, w: str, allowed: tuple[str, ...]) -> Mapping[str, Any]:

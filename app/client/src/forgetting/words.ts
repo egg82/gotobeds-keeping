@@ -43,8 +43,8 @@ export function goalOf(table: ForgettingView): string | null {
 /** The reading's verdict in a line: what lighting the plan would do. None for a smoke without a guided First: it is not told
  * whether it is right, only the asker's miss line answers a bundle that is not (docs/decisions/principles.md, "A refused
  * seal at the counter is the asker's to answer"). */
-export function statusOf(table: ForgettingView, reading: Reading): string | null {
-  if (table.everyday && table.guide.length === 0) return null;
+export function statusOf(table: ForgettingView, reading: Reading, guided: boolean): string | null {
+  if (table.everyday && !guided) return null;
   switch (reading.status) {
     case 'unlit': return 'Nothing is lit yet.';
     case 'smoulders': return "It won't catch: moss and a wetted herb never burn.";

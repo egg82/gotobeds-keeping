@@ -34,6 +34,7 @@ def test_the_listing_is_the_seal_preview_with_its_years(make_client: Maker) -> N
     assert (work["visit"], work["calling"], work["ring"], work["hours"], work["years"], work["workable"]) == (
         "v_pat", "first", "band", 6, 3, True)
     assert work["years"] == state["costs"]["next_keeping_years"]
+    assert work["first"] is True  # no calling back is done yet: this is the one whose guided First plays
     assert [e["calls"] for e in state["ledger"]] == ["first"]
 
 
@@ -45,7 +46,7 @@ def test_the_case_table_carries_no_answer(make_client: Maker) -> None:
     assert [i["id"] for i in table["items"]] == ["water", "braid", "mirror", "honey", "salt", "sundew"]
     assert table["items"][5]["ingredient"] == "sundew" and table["subjects"][1]["fen"] is True
     assert (table["comes"], table["gentle"], table["layers"]) == (["jory"], True, 5)
-    assert [s["act"] for s in table["guide"]] == ["add"] and table["guide"][0]["item"] == "sundew"
+    assert [s["act"] for s in table["guide"]] == ["add"] * 5 + ["seal"] and table["guide"][0]["item"] == "sundew"  # a derived walk
     assert "jory_comes" not in str(table)
     assert save.client.get("/api/callings/nope").status_code == 404
 

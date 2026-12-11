@@ -10,7 +10,10 @@ dimmed and inert), and each step saying why in a few words, naming the rule that
 the request that matter are linked to the pieces they name, as data on the request's lines, never found by matching
 words. A clue is always in the text (her break in speech, then a beat in the shop's voice for the yawn); the portrait carries
 it too only when the owned art has the expression. At the end it walks through why the puzzle was solved that
-way. Each later puzzle adds one idea while the guide steps back. In play a minigame takes the work surface alone, shows only its pieces, the goal and
+way. Each working is walked through once, on the first case of it a run meets, wherever that falls in the story: the
+guided First is authored on the case the story brings first, and when a run reaches another case of that working first,
+a walk is derived from the case's solver winner (the winning plan that lists first on the board, each step saying its
+piece's own rule line). Every other case plays unguided, and the rules panel and the live reading show a new piece. In play a minigame takes the work surface alone, shows only its pieces, the goal and
 a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case and up to the working's ceiling (below); previews stay
 everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in
 for free, and its cost is paid only on commit. No minigame says "wrong answer"; a combination that contradicts the

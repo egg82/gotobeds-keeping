@@ -69,7 +69,7 @@ def _step(step: forget.Step) -> ForgetStep:
 
 
 def forget_table_of(case: forget.Case) -> ForgetTable:
-    guide = case.guide
+    guide = case.guide if case.guide is not None else forget.walk(case)
     return ForgetTable(case.id, case.smoke, tuple(ForgetHerb(h.id, h.short, h.memory, h.effect, h.icon, h.kind, h.catches_from, h.passes_to, h.rule, *h.at)
                                       for h in case.herbs),
                        tuple((t.id, *t.herbs) for t in case.ties), case.burn, case.spare, case.wish,

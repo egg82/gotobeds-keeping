@@ -32,6 +32,8 @@ export interface Job {
   years: Figure;
   /** What the shop holds of each stock item a layer can use up (the sundew), by id. */
   held: Record<string, number>;
+  /** The first case of its working the save has met: its guided First plays. */
+  first: boolean;
 }
 
 export interface Work {
@@ -62,16 +64,16 @@ export class BottleState extends WorkingState {
   }
 
   private get guided(): boolean {
-    return this.work.table.guide.length > 0;
+    return this.work.job.first && this.work.table.guide.length > 0;
   }
 
-  /** A guided First (a guide ending in a seal) runs: Undo and Start again are not offered. */
+  /** A guided First runs: Undo and Start again are not offered. */
   protected get firstRuns(): boolean {
-    return this.work.table.guide.some((s) => s.act === 'seal');
+    return this.guided;
   }
 
   protected get walks(): boolean {
-    return this.work.table.done !== '';
+    return this.guided && this.work.table.done !== '';
   }
 
   private ui(): Ui {

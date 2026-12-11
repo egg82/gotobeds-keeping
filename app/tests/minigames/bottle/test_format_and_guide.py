@@ -5,7 +5,7 @@ import pytest
 
 from gotobeds_app.minigames.bottle import (Add, CaseFormatError, Plan, Seal, allowed, case_from_data, check_guide,
                                            current_step)
-from tests.minigames.bottle.sample import first, first_data, lettice, lettice_data
+from tests.minigames.bottle.sample import first, first_data, lettice
 
 
 def test_the_samples_read() -> None:

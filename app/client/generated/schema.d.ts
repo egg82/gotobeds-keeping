@@ -740,6 +740,8 @@ export interface components {
             workable: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
+            /** First */
+            first: boolean;
         };
         /**
          * CaseRecordView
@@ -974,6 +976,8 @@ export interface components {
             kind: string;
             /** Case */
             case: string;
+            /** First */
+            first: boolean;
         };
         /** DiagnosisScreen */
         DiagnosisScreen: {
@@ -1182,6 +1186,8 @@ export interface components {
             short_of_memories: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
+            /** First */
+            first: boolean;
         };
         /**
          * ForgettingScreen
@@ -1665,6 +1671,8 @@ export interface components {
             workable: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
+            /** First */
+            first: boolean;
         };
         /**
          * OfferedWaitView
@@ -1960,6 +1968,8 @@ export interface components {
             one_tap: boolean;
             /** Line */
             line: string | null;
+            /** First */
+            first: boolean;
         };
         /**
          * RemedyFromView

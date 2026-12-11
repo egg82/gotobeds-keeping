@@ -66,7 +66,7 @@ def _step(step: ring.Step) -> RingStep:
 
 
 def ring_table_of(case: ring.Case, everyday: bool = False) -> RingTable:
-    guide = case.guide
+    guide = case.guide if case.guide is not None else ring.walk(case)
     return RingTable(case.id, case.places, tuple(RingCharm(c.id, c.name, c.kind, c.names, c.asks, c.rule) for c in case.charms),
                      tuple((s.id, s.name) for s in case.subjects), case.goal,
                      tuple(case.holds),

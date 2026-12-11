@@ -440,7 +440,8 @@
    ],
    "workable": true,
    "short_of_memories": false,
-   "sticks_mark": true
+   "sticks_mark": true,
+   "first": true
   }
  ],
  "stay_up": {

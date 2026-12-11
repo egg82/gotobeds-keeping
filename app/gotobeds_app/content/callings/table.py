@@ -68,7 +68,7 @@ def _step(step: bottle.Step) -> BottleStep:
 
 
 def bottle_table_of(case: bottle.Case, everyday: bool = False) -> BottleTable:
-    guide = case.guide
+    guide = case.guide if case.guide is not None else bottle.walk(case)
     return BottleTable(case.id, tuple(BottleItem(i.id, i.name, i.kind, i.calls, i.ingredient, i.rule) for i in case.items),
                        tuple(BottleSubject(s.id, s.name, s.living, s.fen) for s in case.subjects),
                        case.goal.comes, case.goal.gentle, case.layers,
