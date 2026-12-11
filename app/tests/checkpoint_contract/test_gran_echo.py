@@ -15,9 +15,10 @@ def test_a_checkpoint_naming_the_scene_loses_it_and_the_rest_is_untouched():
     raw: Any = json.loads(next(GOLDEN.glob("*-end.json")).read_text())
     stored: Wire = raw
     assert GONE not in json.dumps(stored), "the control: the golden never named it"
-    planted: Wire = {**stored, "next_up": [GONE, *stored["next_up"]], "passed": [*stored["passed"], GONE],
-                     "wants": [*stored["wants"], GONE], "wants_passed": [GONE, *stored["wants_passed"]],
-                     "results": [*stored["results"], [GONE, "seen"]]}
+    lists: dict[str, list[str]] = {k: raw[k] for k in ("next_up", "passed", "wants", "wants_passed")}
+    planted: Wire = {**stored, "next_up": [GONE, *lists["next_up"]], "passed": [*lists["passed"], GONE],
+                     "wants": [*lists["wants"], GONE], "wants_passed": [GONE, *lists["wants_passed"]],
+                     "results": [*raw["results"], [GONE, "seen"]]}
     got = upgrades.UPGRADES[6].run(planted)
     assert GONE not in json.dumps(got)
     assert got == stored

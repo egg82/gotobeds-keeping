@@ -31,11 +31,11 @@ Token = tuple[str, str]
 
 
 def ways(library: Library, visit: Visit) -> frozenset[str]:
-    """The results `visit` can end in."""
+    """The results `visit` can end in: never `declined` for a guided First, which the page does not offer to turn down."""
     own = outcomes_of(library.content, library.threadings, library.unthreadings, visit, library.callings, library.forgettings)
     lapses = visit.due_in_days is not None
     lets_go = "left" in visit.leaves and (visit.kind in ("ask", "trade") or not lapses)
-    return frozenset({*own, *(["declined"] if "declined" in visit.leaves else []), *(["none"] if lapses else []),
+    return frozenset({*own, *(["declined"] if "declined" in visit.leaves and not visit.guided else []), *(["none"] if lapses else []),
                       *(["left"] if lets_go else []), *(["traded"] if visit.kind == "trade" else [])})
 
 

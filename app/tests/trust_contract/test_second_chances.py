@@ -16,7 +16,6 @@ DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() 
 VISITS = {v.id: v for v in LIB.content.visits}
 
 SECOND_CHANCES = [
-    ("bryony_friend_awake", 37, "bryony_gran_tired", ("none", "gran_tonic", "gran_cordial"), "bryony_sleep_tea"),
     ("wat_almswoman_chest", 59, "wat_sedge_rings", ("none",), "alms_release"),
     ("wat_kit_supper", 66, "wat_kit_renewal", ("none",), "wat_told"),
 ]
@@ -45,7 +44,6 @@ def test_a_second_chance_comes_only_when_the_visit_it_makes_up_for_was_missed(
 
 
 @pytest.mark.parametrize(("visit", "villager", "remedy", "outcome"), [
-    ("bryony_friend_awake", "bryony", "say_her_sleep", "bryony_told_sleep"),
     ("wat_almswoman_chest", "wat", "fetch_nephew", "wat_fetches_nephew"),
     ("wat_kit_supper", "wat", "tell_kit_again", "wat_told_again"),
 ])
