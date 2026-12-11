@@ -5,6 +5,7 @@ from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.services import shipped
+from tests.guided import FIRST
 
 WORLD = shipped().world()
 VISIT = next(v for v in WORLD.content.visits if v.id == "josiah_cart")
@@ -16,7 +17,7 @@ def holding(state: engine.State, item: str, n: int) -> engine.State:
 
 
 def at_josiah() -> engine.State:
-    state = engine.replay(1, (engine.Next(), engine.EndSlot(), engine.EndSlot(), engine.Trade("wilf_eels"), engine.EndSlot()), WORLD)
+    state = engine.replay(1, (FIRST, engine.EndSlot(), engine.Trade("wilf_eels"), engine.EndSlot()), WORLD)
     assert engine.counter(state, WORLD) == "josiah_cart"
     return state
 
@@ -45,7 +46,7 @@ def test_the_stock_moves_as_the_trade_command_moves_it() -> None:
 
 
 def test_a_trade_that_does_not_settle_is_let_go_with_nothing_moved() -> None:
-    state = engine.replay(1, (engine.Next(), engine.EndSlot(), engine.EndSlot()), WORLD)
+    state = engine.replay(1, (FIRST, engine.EndSlot()), WORLD)
     assert engine.counter(state, WORLD) == "wilf_eels"
     state = holding(state, "reed_salve", 1)
     assert engine.apply(state, engine.Next(), WORLD).stock == state.stock

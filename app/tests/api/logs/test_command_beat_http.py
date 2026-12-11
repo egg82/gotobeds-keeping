@@ -49,7 +49,8 @@ def test_a_next_logs_the_beat_it_advanced_and_the_readout_prices_the_same_one(
 
 def test_a_serve_logs_its_own_beat(make_client: Maker, caplog: pytest.LogCaptureFixture):
     save = Save(make_client)
+    save.past_first()
     caplog.set_level(logging.INFO, logger="gotobeds.saves")
     assert save.send("wait", {"hours": 1}).status_code == 200
-    line = next(dict(getattr(r, "fields")) for r in caplog.records if r.msg == "save.command")
+    line = [dict(getattr(r, "fields")) for r in caplog.records if r.msg == "save.command"][-1]
     assert line["beat"] == "wait" and line["kind"] == "wait"

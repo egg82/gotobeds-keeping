@@ -85,7 +85,7 @@ def test_a_place_whose_showing_no_longer_matches_falls_back_to_the_start(make_cl
 
 def test_a_silent_command_in_the_same_showing_keeps_the_reading(make_client: Maker):
     save = Save(make_client)
-    label = save.send("next").json()
+    label = save.past_first().json()
     assert label["state"]["counter"]["beat"] == "sleep_tea_label"
     put(save, 1, 1)
     made = save.send("make", {"recipe": "sleep_tea"}).json()
@@ -96,10 +96,11 @@ def test_a_silent_command_in_the_same_showing_keeps_the_reading(make_client: Mak
 
 def test_days_passed_keep_their_pages_open_until_closed(make_client: Maker):
     save = Save(make_client)
+    save.past_first()
     waited = save.send("wait_for", {"target": "carter"}).json()
     kept = waited["place"]
     assert (kept["passed"], kept["pages"]) == (waited["passed"], True) and kept["passed"]
-    put(save, 1, 0, pages=False)
+    put(save, kept["after"], 0, pages=False)
     assert place(save)["pages"] is False
 
 

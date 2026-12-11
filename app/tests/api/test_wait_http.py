@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from gotobeds_app import engine
 from tests.api.seeded import seed
 from tests.api.test_make_http import Save
+from tests.guided import FIRST
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
@@ -16,6 +17,14 @@ Maker = Callable[[int], TestClient]
 def start(make_client: Maker) -> tuple[TestClient, int]:
     client = make_client(1)
     return client, client.post("/api/saves", headers=W).json()["save_id"]
+
+
+def start_past_first(make_client: Maker) -> tuple[TestClient, int]:
+    """A save with the guided First served (the engine holds the day until she is), one command in the log."""
+    client, save_id = start(make_client)
+    done = send(client, save_id, 0, "serve", {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy})
+    assert done.status_code == 200
+    return client, save_id
 
 
 def send(client: TestClient, save_id: int, after: int, kind: str, payload: dict[str, object]):
@@ -36,40 +45,41 @@ def test_the_preview_names_the_days_that_pass_and_changes_nothing(make_client: M
 
 
 def test_a_committed_wait_passes_the_previewed_days(make_client: Maker):
-    client, save_id = start(make_client)
-    over_day_two = send(client, save_id, 0, "wait_for", {"target": "cobb"})
+    client, save_id = start_past_first(make_client)
+    over_day_two = send(client, save_id, 1, "wait_for", {"target": "cobb"})
     assert (over_day_two.status_code, over_day_two.json()) == (422, {"error": "played_day_between"})
-    assert send(client, save_id, 0, "wait_for", {"target": "carter"}).status_code == 200
+    assert send(client, save_id, 1, "wait_for", {"target": "carter"}).status_code == 200
     preview = client.get(f"/api/saves/{save_id}/wait-preview", params={"target": "cobb"}).json()
-    done = send(client, save_id, 1, "wait_for", {"target": "cobb"})
+    done = send(client, save_id, 2, "wait_for", {"target": "cobb"})
     assert done.status_code == 200
     result = done.json()
     assert result["passed"] == preview["days"] and [d["day"] for d in result["passed"]] == [2, 3]
     state = result["state"]
-    assert (state["day"], state["weekday"], state["slot"], state["village_names"], state["commands"]) == (4, "thursday", "morning", ["Cobb"], 2)
+    assert (state["day"], state["weekday"], state["slot"], state["village_names"], state["commands"]) == (4, "thursday", "morning", ["Cobb"], 3)
     assert client.get(f"/api/saves/{save_id}/state").json() == state
 
 
 def test_other_commands_pass_no_days(make_client: Maker):
-    client, save_id = start(make_client)
-    assert send(client, save_id, 0, "end_slot", {}).json()["passed"] == []
+    client, save_id = start_past_first(make_client)
+    assert send(client, save_id, 1, "end_slot", {}).json()["passed"] == []
 
 
 def test_wait_refusals_are_422_with_their_codes_and_write_nothing(make_client: Maker):
-    client, save_id = start(make_client)
+    client, save_id = start_past_first(make_client)
     got = client.get(f"/api/saves/{save_id}/wait-preview", params={"target": "nobody"})
     assert (got.status_code, got.json()) == (422, {"error": "unknown_target"})
-    sent = send(client, save_id, 0, "wait_for", {"target": "nobody"})
+    sent = send(client, save_id, 1, "wait_for", {"target": "nobody"})
     assert (sent.status_code, sent.json()) == (422, {"error": "unknown_target"})
-    assert send(client, save_id, 0, "wait_for", {"target": 3}).json() == {"error": "bad_payload"}
-    assert client.get(f"/api/saves/{save_id}/state").json()["commands"] == 0
+    assert send(client, save_id, 1, "wait_for", {"target": 3}).json() == {"error": "bad_payload"}
+    assert client.get(f"/api/saves/{save_id}/state").json()["commands"] == 1
 
 
 def test_the_nine_nights_are_open_nights_in_year_one(make_client: Maker):
-    client, save_id = start(make_client)
-    refused_wait = send(client, save_id, 0, "wait_for", {"target": "nine_nights"})
+    client, save_id = start_past_first(make_client)
+    refused_wait = send(client, save_id, 1, "wait_for", {"target": "nine_nights"})
     assert (refused_wait.status_code, refused_wait.json()) == (422, {"error": "played_day_between"})
     save = Save.of(client, save_id)
+    save.log = 1
     seed(save, lambda s: None if s.day >= 43 and s.slot is engine.Slot.NIGHT else engine.EndSlot())
     night = save.state()
     assert night["day"] == 43  # a night inside the nine nights is entered like any other

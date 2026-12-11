@@ -48,13 +48,11 @@ def test_serving_gives_the_reply_and_wilfs_trade_comes_that_night(make_client: M
 
 def test_a_commission_left_open_is_on_the_ledger_with_its_due_day(make_client: Maker):
     client, save_id = start(make_client)
-    body = send(client, save_id, 0, "next", {}).json()
-    assert [ln["id"] for ln in body["said"]] == ["bryony_goes_left"] and body["meets"] is None
+    body = send(client, save_id, 0, "serve", {"visit": "bryony_gran_tired", "condition": "bryony_sleepless", "remedy": "sleep_tea"}).json()
+    assert [ln["id"] for ln in body["said"]][:1] == ["bryony_promised_sleep_tea"]
     (entry,) = body["state"]["ledger"]
     assert (entry["visit"], entry["villager"]["id"], entry["due"]["day"]) == ("bryony_gran_tired", "bryony", 13)
     assert entry["villager"]["name"] and {"month", "day_of_month", "weekday"} <= set(entry["due"]) and "year" not in entry["due"]
-    served = send(client, save_id, 1, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"}).json()
-    assert served["meets"] == "request" and served["state"]["ledger"] == []
 
 
 def test_the_case_table_shows_the_grimoire_and_not_the_truth(make_client: Maker):

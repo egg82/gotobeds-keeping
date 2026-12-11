@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 37,
-  "commands": 25,
+  "save_id": 38,
+  "commands": 18,
   "day": 9,
   "month": 2,
   "day_of_month": 10,
@@ -105,50 +105,6 @@
    "remedy_from": []
   },
   "ledger": [
-   {
-    "visit": "bryony_gran_tired",
-    "villager": {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
-    },
-    "due": {
-     "day": 13,
-     "month": 2,
-     "day_of_month": 14,
-     "weekday": "saturday",
-     "years_ahead": 0,
-     "feast": null,
-     "village_names": [
-      "Chalk"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "chalk",
-       "name": "The chalk",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "winter",
-     "weather": "fog"
-    },
-    "owes": null,
-    "works": null,
-    "releases": null,
-    "calls": null,
-    "forgets": null,
-    "set_aside": false,
-    "needs": [],
-    "asidable": false,
-    "calls_back": null,
-    "terms": [],
-    "taken": null,
-    "declinable": true,
-    "let_go": null,
-    "no_counter_time": false
-   },
    {
     "visit": "wat_kit_renewal",
     "villager": {
@@ -928,7 +884,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 25,
+  "after": 18,
   "said": [
    {
     "line": {
@@ -956,11 +912,6 @@
       "id": "wat",
       "name": "Wat Fenner",
       "portrait": "wat"
-     },
-     {
-      "id": "bryony",
-      "name": "Bryony Teale",
-      "portrait": "bryony"
      }
     ]
    }

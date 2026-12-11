@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 40,
-  "commands": 58,
+  "save_id": 41,
+  "commands": 51,
   "day": 23,
   "month": 2,
   "day_of_month": 24,
@@ -982,7 +982,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 58,
+  "after": 51,
   "said": [
    {
     "line": {

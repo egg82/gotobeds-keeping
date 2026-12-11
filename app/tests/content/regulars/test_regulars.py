@@ -31,7 +31,7 @@ def test_hob_ivy_and_amos_are_regulars_with_a_face_and_a_page():
 
 def test_hob_s_churn_comes_on_day_fifteen_only_after_kit_s_ring_was_renewed():
     days = {d.day: d.beats for d in LIB.content.days.played}
-    assert days[16][engine.Slot.MORNING] == ("lettice_dream", "hob_sweet_churn", "echo_hob_kit_talking")
+    assert days[16][engine.Slot.MORNING] == ("lettice_dream", "hob_sweet_churn", "echo_hob_kit_talking", "echo_bryony_tea_never_came")
     renewed = replace(morning(16, 1), results=(("wat_kit_renewal", "kit_kept"),), wall=(KIT,),
                       workings=((11, "keeping"),))
     assert engine.counter(renewed, WORLD) == "hob_sweet_churn"

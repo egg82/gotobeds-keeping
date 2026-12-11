@@ -16,6 +16,9 @@ def test_end_lands_names_where_end_slot_lands_and_whether_it_passes_more_than_th
     past, next_slot, seen = 0, 0, 0
     for command in play(library(), SEED, "diligent", DAYS, checked=False).log:
         seen += 1
+        if engine.guided_open(state, world) is not None:  # End is inert there: the engine refuses it
+            state = engine.apply(state, command, world)
+            continue
         lands = end_lands_view(state, world)
         after = engine.apply(state, engine.EndSlot(), world)
         assert (lands.slot, lands.day.day) == (after.slot.value, after.day), f"command {seen}"
