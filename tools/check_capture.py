@@ -3,6 +3,8 @@ and those bytes are the committed fixtures.
 
     cd app && GOTOBEDS_TEST_PG=postgresql://postgres@127.0.0.1/postgres python ../tools/check_capture.py
 
+`--shard k/n` runs only the sets of shard k (SHARDS in capture_sets.py, n of them) and leaves the check for committed
+fixtures no set writes to tools/check_capture_orphans.py, which takes each shard's `--seen <file>`.
 For every capture set it runs the capture twice into empty directories, each over its own empty database (and its own
 API, for a set that talks to one), and compares every file once the fields the set lets vary are normalised. Then the
 first capture is compared with the files committed under app/client/test, so a content or contract change that moves
@@ -13,6 +15,7 @@ Each capture starts from an empty database because the front's answers carry the
 The three captures of a set run side by side, each over its own database. A script, not a test: the captures take
 about a minute, over the per-test ceiling."""
 
+import json
 import os
 import re
 import socket
@@ -30,7 +33,7 @@ from pathlib import Path
 import psycopg
 from psycopg import sql
 
-from capture_sets import BY_HAND, SETS, TEST, CaptureSet, normalise
+from capture_sets import SETS, SHARDS, TEST, CaptureSet, normalise, orphan_message, partition_problems, shard_sets, uncaptured
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED_LINE = re.compile(r"^SEED = (\d+)", re.M)
@@ -131,12 +134,6 @@ def stale(cset: CaptureSet, fresh: dict[str, str]) -> list[str]:
     return missing + sorted(k for k, text in committed.items() if text != fresh[k])
 
 
-def uncaptured(captured: set[str]) -> list[str]:
-    """The JSON files committed anywhere under the test directory that no set's capture writes and BY_HAND does not list."""
-    committed = {str(p.relative_to(TEST)) for p in TEST.rglob("*.json")}
-    return sorted(committed - captured - BY_HAND.keys())
-
-
 def check(cset: CaptureSet, admin: str, seen: set[str]) -> tuple[bool, str]:
     with ThreadPoolExecutor(3) as pool:
         runs = [pool.submit(capture, cset, cset.script, admin), pool.submit(capture, cset, cset.script, admin)]
@@ -163,23 +160,44 @@ def check(cset: CaptureSet, admin: str, seen: set[str]) -> tuple[bool, str]:
                   f"the control moved {len(shifted)}" + ("" if cset.seeded else ", as a set whose answers do not read the seed"))
 
 
-def main() -> int:
+def shard_argument(text: str) -> tuple[int, int]:
+    k, _, n = text.partition("/")
+    if not (k.isdigit() and n.isdigit()):
+        raise SystemExit(f"--shard takes k/n, got {text!r}")
+    return int(k), int(n)
+
+
+def main(argv: list[str]) -> int:
+    problems = partition_problems(SETS, SHARDS)
+    if problems:
+        print("the shards in tools/capture_sets.py are not a partition of the capture sets: " + "; ".join(problems), flush=True)
+        return 1
+    sets, seen_out = SETS, None
+    if "--shard" in argv:
+        k, n = shard_argument(argv[argv.index("--shard") + 1])
+        if n != len(SHARDS) or not 1 <= k <= n:
+            print(f"--shard {k}/{n}: SHARDS in tools/capture_sets.py has {len(SHARDS)} shards", flush=True)
+            return 1
+        sets = shard_sets(SETS, SHARDS, k, n)
+    if "--seen" in argv:
+        seen_out = Path(argv[argv.index("--seen") + 1])
     admin = os.environ["GOTOBEDS_TEST_PG"]
     failed = 0
     seen: set[str] = set()
-    for cset in SETS:
+    for cset in sets:
         try:
             ok, line = check(cset, admin, seen)
         except CaptureFailed as ex:
             ok, line = False, str(ex)
         print(("capture check ok: " if ok else "") + line, flush=True)
         failed += not ok
-    orphans = uncaptured(seen)
+    if seen_out:
+        seen_out.write_text(json.dumps(sorted(seen)))
+    orphans = [] if "--shard" in argv else uncaptured(seen)
     if orphans:
-        print(f"{len(orphans)} committed fixtures that no capture writes (they go stale unseen): {orphans}; capture them in a set's "
-              "capture.py, list them in BY_HAND in tools/capture_sets.py with a reason, or remove them", flush=True)
+        print(orphan_message(orphans), flush=True)
     return 1 if failed or orphans else 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))
