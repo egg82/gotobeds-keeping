@@ -2,7 +2,7 @@
 `State.results`): the page walks the player through that case, whichever it is."""
 from dataclasses import replace
 
-from gotobeds_app.engine import Slot, State, first_daylight, first_release, first_working
+from gotobeds_app.engine import Slot, State, first_daylight, first_working
 from gotobeds_app.services import shipped
 
 WORLD = shipped().world()
@@ -25,9 +25,3 @@ def test_a_daylight_form_is_first_until_a_visit_it_performed_is_concluded() -> N
     assert first_daylight(at(results=(("hob_bottle", "left"),)), WORLD, "bottle")  # left unmade: not a performed form
     assert not first_daylight(at(results=(("wilf_smoke", "wilf_sickroom_bound"),)), WORLD, "smoke")
 
-
-def test_a_one_tap_releasing_does_not_use_up_the_first_and_a_surface_one_does() -> None:
-    one_tap = at(results=(("nan_undo_gran", "gran_freed"),))
-    surfaced = at(results=(("abner_maud_sleep", "maud_sleeps"),))
-    assert first_release(at(), WORLD) and first_release(one_tap, WORLD)
-    assert not first_release(surfaced, WORLD)

@@ -143,7 +143,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     ring: work.ring,
     visit: work.visit,
     release: work.release,
-    first: work.first,
+    guided: costs.mornings_slept === 0,
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,

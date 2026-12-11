@@ -33,7 +33,7 @@ const kinds: Record<string, Make> = {
   unthreading: (stack, guided, onDone) => {
     const table = unthreadingJson as UnthreadingView;
     stack.push(new UnthreadingState(stack, { ...at, table: guided ? table : { ...table, guide: [] },
-      job: { ...base, release: table.id, first: guided, later: '' } }, onDone));
+      job: { ...base, release: table.id, guided, later: '' } }, onDone));
   },
   bottle: (stack, guided, onDone) => {
     const table = bottleJson as BottleView;

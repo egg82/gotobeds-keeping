@@ -333,8 +333,7 @@
    "workable": true,
    "sticks_mark": false,
    "one_tap": false,
-   "line": null,
-   "first": true
+   "line": null
   }
  ],
  "call_work": [],

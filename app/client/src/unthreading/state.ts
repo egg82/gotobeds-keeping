@@ -18,8 +18,8 @@ import { traceStep } from '../telemetry';
 export interface Job {
   visit: string;
   release: string;
-  /** The first releasing with a surface the shopkeeper does: its guided First plays. */
-  first: boolean;
+  /** The case's guided First plays: the first releasing the shopkeeper does. */
+  guided: boolean;
   title: string;
   who: string;
   due: string;
@@ -55,7 +55,7 @@ export class UnthreadingState extends WorkingState {
   }
 
   private get guided(): boolean {
-    return this.work.job.first && this.work.table.guide.length > 0;
+    return this.work.job.guided && this.work.table.guide.length > 0;
   }
 
   protected get firstRuns(): boolean {
@@ -63,7 +63,7 @@ export class UnthreadingState extends WorkingState {
   }
 
   protected get walks(): boolean {
-    return this.guided && this.work.table.done !== '';
+    return this.guided;
   }
 
   private ui(): Ui {

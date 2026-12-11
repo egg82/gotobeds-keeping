@@ -14,7 +14,7 @@ stubObserver();
 const table = firstJson as UnthreadingView;
 const [slip] = backRoomFrom(oneTapJson as StateView).releases;
 assert.ok(slip !== undefined && slip.later !== '', 'a shipped night that names who comes back');
-const job: Job = { visit: slip.visit, release: 'first', first: true, title: slip.title, who: slip.who, due: slip.due, price: slip.price,
+const job: Job = { visit: slip.visit, release: 'first', guided: true, title: slip.title, who: slip.who, due: slip.due, price: slip.price,
   later: slip.later };
 
 function open(at: Job, ...replies: { status: number; body?: unknown }[]) {
@@ -73,7 +73,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
 
 // Unguided: Undo and Start again work the plan, the rules stay open across a redraw, Escape leaves with nothing.
 {
-  const { doc, layer, stack, done, server } = open({ ...job, first: false });
+  const { doc, layer, stack, done, server } = open({ ...job, guided: false });
   layer.querySelector<FakeElement>('details.rules')!.open = true;
   tap(layer, '[data-key="place-1"]');
   assert.equal(focusedKey(doc), 'place-1');
@@ -94,7 +94,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
 
 // Unguided: a refused or unreachable release shakes the control and keeps the plan; an answer ends the page.
 {
-  const { layer, stack, done, server } = open({ ...job, first: false }, { status: 422, body: { error: 'x' } },
+  const { layer, stack, done, server } = open({ ...job, guided: false }, { status: 422, body: { error: 'x' } },
     { status: 500 }, { status: 409 });
   tap(layer, '[data-key="place-3"]');
   tap(layer, '[data-key="commit"]');

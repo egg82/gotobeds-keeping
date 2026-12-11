@@ -24,10 +24,10 @@ from .guide import allowed, check_guide, current_step
 from .model import Case, Guide, Plan, Step, Take
 from .parse import case_from_data
 from .rules import Fate, Outcome, Reading, Status, commit, reading, start, take, undo
-from .solver import Check, check_case, fewest_hours, one_tap, plans, walk, winners
+from .solver import Check, check_case, fewest_hours, one_tap, plans, winners
 
 __all__ = [
     "Act", "Case", "CaseFormatError", "Charm", "Check", "Commit", "Fate", "Guide", "Outcome", "Piece", "Plan", "Reading",
     "Refused", "Status", "Step", "Subject", "SubjectReading", "Take", "allowed", "case_from_data", "check_case",
-    "check_guide", "commit", "current_step", "fewest_hours", "one_tap", "plans", "reading", "start", "take", "undo", "walk", "winners",
+    "check_guide", "commit", "current_step", "fewest_hours", "one_tap", "plans", "reading", "start", "take", "undo", "winners",
 ]

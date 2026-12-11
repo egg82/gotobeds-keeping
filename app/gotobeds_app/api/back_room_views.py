@@ -119,8 +119,6 @@ class ReleaseWorkView(BaseModel):
     line: str | None
     """The shop's narration under the ring on a one-tap releasing's screen, saying why there is nothing to decide; None
     when the releasing has a choice in it."""
-    first: bool
-    """No releasing with a surface is done yet: this one's guided First plays if it has a surface (`engine.first_release`)."""
 
 
 class StayUpView(BaseModel):
@@ -230,8 +228,7 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
                             hours=w.hours, sleeps=day_at(state, world, w.sleeps),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
                             sticks_mark=engine.sticks_next(state, world, -1), one_tap=w.one_tap,
-                            line=ONE_TAP_RELEASE_LINE if w.one_tap else None,
-                            first=engine.first_release(state, world))
+                            line=ONE_TAP_RELEASE_LINE if w.one_tap else None)
             for w in engine.release_work(state, world)]
 
 

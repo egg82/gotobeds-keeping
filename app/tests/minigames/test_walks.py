@@ -1,4 +1,4 @@
-"""The guided First a case plays when it authors none (`bottle.walk`, `ring.walk`, `unthread.walk`, `forget.walk`): every
+"""The guided First a case plays when it authors none (`bottle.walk`, `ring.walk`, `forget.walk`): every
 shipped case that can be the first of its working has one, it is sound under the minigame's own guide check, the winner it
 follows is the same on every call, and each commit line starts with its button's label."""
 import re
@@ -19,7 +19,7 @@ VOCABULARY = Path(__file__).resolve().parents[2] / "client" / "src" / "actions" 
 def _labels() -> dict[str, str]:
     """Each working control's label in the client's vocabulary, read as data: `id: { label: fixed('Label'), ...`."""
     found = dict(re.findall(r"^\s+(\w+): \{ label: fixed\('([^']+)'\)", VOCABULARY.read_text(), re.M))
-    assert {"seal", "tie_off", "unthread", "light_bundle", "bind_bundle"} <= set(found), "the probe read no labels"
+    assert {"seal", "tie_off", "light_bundle", "bind_bundle"} <= set(found), "the probe read no labels"
     return found
 
 
@@ -28,7 +28,6 @@ def _cases() -> list[tuple[str, Any, Any, str]]:
     out: list[tuple[str, Any, Any, str]] = []
     out += [(i, c.case, bottle.walk(c.case), "seal") for i, c in LIB.callings.items()]
     out += [(i, c, ring.walk(c), "tie_off") for i, c in LIB.threadings.items()]
-    out += [(i, u.case, unthread.walk(u.case), "unthread") for i, u in LIB.unthreadings.items()]
     out += [(i, c, forget.walk(c), "bind_bundle" if c.smoke else "light_bundle") for i, c in LIB.forgettings.items()]
     return out
 
@@ -48,7 +47,6 @@ def _sound(check: Any, case: Any, walk: Any) -> bool:
 def test_every_derived_walk_is_sound_for_its_case() -> None:
     assert all(_sound(bottle.check_guide, c.case, bottle.walk(c.case)) for c in LIB.callings.values())
     assert all(_sound(ring.check_guide, t, ring.walk(t)) for t in LIB.threadings.values())
-    assert all(_sound(unthread.check_guide, u.case, unthread.walk(u.case)) for u in LIB.unthreadings.values())
     assert all(_sound(forget.check_guide, f, forget.walk(f)) for f in LIB.forgettings.values())
     assert not _sound(bottle.check_guide, LIB.callings["hob_dairy"].case, bottle.walk(LIB.callings["wat_browband"].case)), \
         "the check can fail: a walk for another case is not sound here"
@@ -70,10 +68,11 @@ def test_a_smoke_light_step_says_loose_end_and_a_keeping_says_light() -> None:
     assert smoke.steps[0].do.startswith("Leave the loose end") and keeping.steps[0].do.startswith("Light")
 
 
-def test_a_one_tap_releasing_keeps_no_guide_and_a_surface_releasing_gets_the_walk() -> None:
-    assert hanging(LIB.unthreadings["gran_undone"].case, (), ()).guide is None
-    assert hanging(LIB.unthreadings["sedge_girl_release"].case, (), ()).guide is not None
-    assert hanging(LIB.unthreadings["maud_whole"].case, ("x",), ()).guide is None  # not on the ring as first hung
+def test_a_releasing_never_plays_a_derived_walk() -> None:
+    assert not hasattr(unthread, "walk")
+    assert all(hanging(u.case, (), ()).guide == u.case.guide for u in LIB.unthreadings.values())
+    assert any(u.case.guide is None for u in LIB.unthreadings.values()), "the check saw a case with no authored guide"
+    assert all(hanging(u.case, ("x",), ()).guide is None for u in LIB.unthreadings.values())  # not on the ring as first hung
 
 
 def test_the_probe_can_return_a_label_it_did_not_expect() -> None:

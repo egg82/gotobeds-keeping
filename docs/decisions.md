@@ -86,7 +86,7 @@ whose heading is not in that file.
 ## Teaching the mechanics: [decisions/teaching.md](decisions/teaching.md)
 
 - [Minigames teach by trying, not by text](decisions/teaching.md): each working is walked through once, on the first
-  case of it a run meets, wherever that falls in the story; every other case plays unguided. It also sets each case's
+  case of it a run meets, wherever that falls in the story (unthreading keeps its authored First for now, pending #825); every other case plays unguided. It also sets each case's
   size and how any working is pencilled, then committed.
 - [Every mechanic is pointed at once, the first time it is needed](decisions/teaching.md): every mechanic's first use is
   pointed at once, in the world, and never again.
