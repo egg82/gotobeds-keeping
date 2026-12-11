@@ -1342,6 +1342,8 @@ export interface components {
             used_in: components["schemas"]["CounterRemedyView"][];
             /** Label */
             label: string | null;
+            /** No More */
+            no_more: boolean;
             /** Owed */
             owed: components["schemas"]["OwedView"][];
         };
@@ -2480,6 +2482,8 @@ export interface components {
             icon: string | null;
             /** Count */
             count: number;
+            /** No More */
+            no_more: boolean;
         };
         /** SubjectView */
         SubjectView: {

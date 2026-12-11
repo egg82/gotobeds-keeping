@@ -87,6 +87,7 @@
        "held_after": 1,
        "used_in": [],
        "label": null,
+       "no_more": false,
        "owed": []
       }
      ],
@@ -164,21 +165,24 @@
     "kind": "remedy",
     "name": "Salve for reed cuts",
     "icon": "honey",
-    "count": 1
+    "count": 1,
+    "no_more": true
    },
    {
     "id": "salt",
     "kind": "ingredient",
     "name": "Salt",
     "icon": "salt",
-    "count": 1
+    "count": 1,
+    "no_more": false
    },
    {
     "id": "valerian",
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 1
+    "count": 1,
+    "no_more": false
    }
   ],
   "recipes": [
@@ -399,6 +403,7 @@
       "held_after": 0,
       "used_in": [],
       "label": "For anyone who can't sleep.",
+      "no_more": false,
       "owed": []
      },
      {
@@ -414,6 +419,7 @@
        }
       ],
       "label": null,
+      "no_more": false,
       "owed": []
      }
     ]
