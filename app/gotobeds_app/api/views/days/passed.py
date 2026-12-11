@@ -1,7 +1,8 @@
 """The shop's one line for days that pass unplayed (docs/decisions/days.md, "Every played day is worth playing"): how
 long, a feast among them, what the calendar's events did on them, and once an ending is fixed the rings that hold in
 place of the chalk, each said by an authored fragment
-(`counter/days_passed.json`, `engine/content/kinds/days_passed.py`) picked by event id and count, filled and joined into
+(`counter/days_passed.json`, `engine/content/kinds/days_passed.py`) picked by event id and count (an event's fact is a bag of
+wordings, one picked by the week it fell in), filled and joined into
 at most two sentences. The facts are read off the state after the command, so the chalk and the Assessor's visits on
 the passed days are what replay gives; nothing here is stored in the save."""
 
@@ -15,6 +16,8 @@ from ...line_views import LineView, SpanView, line_view, speaker_view
 
 LINE_ID = "days_passed"
 """The id the composed line is sent under: it is made of fragments, so it is no line of the content's own."""
+
+WEEK = 7
 
 Said = tuple[str, dict[str, str]]
 """A fragment's case or line id, and what fills its spans."""
@@ -58,6 +61,13 @@ def _assessor(days: list[engine.DayFacts], state: engine.State, world: engine.Wo
     return "idle_every" if len(visits) > 1 and len(idle) == len(visits) else "idle", {"weekday": _day(next(d for d in days if d.day == idle[0].day))}
 
 
+def bagged(state: engine.State, e: EventLines, case: str, day: int) -> str:
+    """The wording of the event's fact for `case`, from its bag: the pick for the week `day` falls in, a seeded shuffle
+    bag per case (`engine.nth`), so a save hears every wording once before any repeats, and the same pass always says the
+    same one. `day` is the first of the passed days the event fell on."""
+    return engine.nth(state.seed, f"days_passed.{e.event}.{case}", day // WEEK, e.lines[case])
+
+
 def _event(e: EventLines, passed_days: list[engine.DayFacts], later: int, state: engine.State, world: engine.World) -> Said | None:
     """The event's fragment for the days: its line id and fills; None when it held on none of them, names someone not
     yet met, or is not among its `long` cases over a long pass."""
@@ -70,7 +80,7 @@ def _event(e: EventLines, passed_days: list[engine.DayFacts], later: int, state:
             if kind == ASSESSOR_CASES else _counted(days, _day))
     if said is None or (later > LONG_PASS and said[0] not in e.long):
         return None
-    return e.lines[said[0]], said[1]
+    return bagged(state, e, said[0], days[0].day), said[1]
 
 
 def _rings(passed: DaysPassed, days: list[engine.DayFacts], state: engine.State) -> Said | None:

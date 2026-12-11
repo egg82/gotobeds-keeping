@@ -85,7 +85,7 @@ def note_of(before: engine.State, command: engine.Command, world: engine.World) 
     step = engine.introduction_step(before, world)
     if step is not None and step.id == command.intro:
         return None
-    return next((g.line for g in engine.greyed(before, world) if g.id == command.intro), None)
+    return next((g.tapped for g in engine.greyed(before, world) if g.id == command.intro), None)
 
 
 def said_views(before: engine.State, said: list[LineView], world: engine.World) -> list[SaidView]:
