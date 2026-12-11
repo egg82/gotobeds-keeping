@@ -89,26 +89,31 @@
    "name": "The carter",
    "kind": "event",
    "arrives": {
-    "day": 30,
+    "day": 51,
     "month": 3,
-    "day_of_month": 3,
+    "day_of_month": 24,
     "weekday": "tuesday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
     ],
-    "moon": "full",
+    "moon": "waxing_crescent",
     "events": [
      {
       "id": "carter",
       "name": "The carter",
       "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
      }
     ],
     "closed": [],
     "season": "thaw",
-    "weather": "rain"
+    "weather": "fog"
    },
    "refused": null
   },
@@ -123,8 +128,34 @@
    "id": "chalk",
    "name": "The chalk",
    "kind": "event",
-   "arrives": null,
-   "refused": "played_day_between"
+   "arrives": {
+    "day": 48,
+    "month": 3,
+    "day_of_month": 21,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "refused": null
   },
   {
    "id": "nine_nights",

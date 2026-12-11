@@ -1,13 +1,15 @@
 {
  "state": {
   "save_id": 37,
-  "commands": 32,
-  "day": 10,
+  "commands": 29,
+  "day": 9,
   "month": 2,
-  "day_of_month": 11,
-  "weekday": "wednesday",
+  "day_of_month": 10,
+  "weekday": "tuesday",
   "feast": null,
-  "village_names": [],
+  "village_names": [
+   "Carter"
+  ],
   "moon": "waning_crescent",
   "season": "winter",
   "weather": "fog",
@@ -162,23 +164,15 @@
   "stay_up": {
    "hours": 6,
    "sleeps": {
-    "day": 11,
+    "day": 10,
     "month": 2,
-    "day_of_month": 12,
-    "weekday": "thursday",
+    "day_of_month": 11,
+    "weekday": "wednesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
+    "village_names": [],
     "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "winter",
     "weather": "fog"
@@ -404,23 +398,15 @@
   "end_lands": {
    "slot": "morning",
    "day": {
-    "day": 11,
+    "day": 10,
     "month": 2,
-    "day_of_month": 12,
-    "weekday": "thursday",
+    "day_of_month": 11,
+    "weekday": "wednesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
+    "village_names": [],
     "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "winter",
     "weather": "fog"
@@ -604,7 +590,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 32,
+  "after": 29,
   "said": [
    {
     "line": {
