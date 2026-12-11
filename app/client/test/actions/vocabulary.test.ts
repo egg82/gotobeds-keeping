@@ -13,7 +13,7 @@ const PLACES: Record<Outcome, Region[]> = {
   commits: ['choices', 'wall', 'sheet', 'working'],
   opens_working: ['choices', 'wall', 'surface'],
   spends_time: ['choices', 'bar', 'sheet'],
-  opens_sheet: ['bar', 'surface', 'sheet'],
+  opens_sheet: ['bar', 'surface'],
   goes: ['bar', 'sheet', 'working'],
 };
 
