@@ -5,9 +5,10 @@ from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.engine import SLOT_HOURS, EndSlot, Open, Refused, Slot, State, apply, call_work, new_game, preview_end_slot
+from gotobeds_app.api.views.wall.let_go import let_go_view
 from gotobeds_app.engine.counter.visits import expire
 from gotobeds_app.engine.commands.wire import from_wire, to_wire
-from tests.back_room_contract.test_browband_stays import WORLD, at_night, offered, walk
+from tests.back_room_contract.test_browband_stays import WORLD, at_night, lapsed, offered, walk
 
 KEEPING = Open("bryony_gran_tired", 100, owes="sleep_tea", outcome="bryony_sleep_tea")
 
@@ -68,3 +69,12 @@ def test_it_is_refused_for_what_is_not_open_and_for_a_remedy_set_aside() -> None
 
 def test_the_wire_form_round_trips() -> None:
     assert to_wire(engine.LetItGo("x")) == ("let_it_go", {"visit": "x"}) and from_wire("let_it_go", {"visit": "x"}) == engine.LetItGo("x")
+
+
+def test_the_page_is_offered_let_it_go_for_promised_work_and_a_stay_but_not_the_guided_first() -> None:
+    owed = let_go_view(offered(), WORLD, "wat_teaches_calling", promised_only=True)
+    assert owed is not None and owed.promise_broken and owed.ring == "The mare's browband"
+    stay = let_go_view(lapsed(), WORLD, "wat_teaches_calling", promised_only=False)
+    assert stay is not None and not stay.promise_broken and stay.ring == "The mare's browband"
+    first = replace(new_game(1, WORLD), ledger=(Open("bryony_gran_tired", 12, owes="sleep_tea", outcome="bryony_sleep_tea"),))
+    assert let_go_view(first, WORLD, "bryony_gran_tired", promised_only=True) is None, "days 1-2 offer only the guided action"

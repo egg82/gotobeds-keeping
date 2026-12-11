@@ -19,8 +19,10 @@ class LetGoView(BaseModel):
 
 def let_go_view(state: engine.State, world: engine.World, visit: str, promised_only: bool) -> LetGoView | None:
     """The view for the commission `visit`, open on the ledger or a lapsed stay; None when the command would be refused,
-    or, with `promised_only`, when nothing was promised on it (it is turned down instead)."""
-    if not accepted(state, engine.LetItGo(visit), world):
+    or a guided First's diagnosis (days 1-2 offer only the guided action, as `declinable` does), or, with `promised_only`,
+    when nothing was promised on it (it is turned down instead)."""
+    guided = any(v.id == visit and v.guided for v in world.content.visits)
+    if guided or not accepted(state, engine.LetItGo(visit), world):
         return None
     entry = next((o for o in (*state.ledger, *engine.stayed(state, world)) if o.visit == visit), None)
     if entry is None or (promised_only and not entry.promised):

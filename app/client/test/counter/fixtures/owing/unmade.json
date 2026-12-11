@@ -147,10 +147,7 @@
    "terms": [],
    "taken": null,
    "declinable": false,
-   "let_go": {
-    "promise_broken": true,
-    "ring": null
-   },
+   "let_go": null,
    "no_counter_time": false
   }
  ],

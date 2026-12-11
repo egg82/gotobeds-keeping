@@ -30,14 +30,14 @@ const shelved = (madeForShelf as CommandResult).state;
 const shelf = noteOf(shelved.ledger[0]!, shelved.day);
 assert.deepEqual(shelf, {
   visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: 'Sleep tea owed', needs: [], due: 'By Saturday 14 February',
-  aside: { kind: 'set_aside', payload: { visit: 'bryony_gran_tired' } }, decline: null, letGo: { visit: 'bryony_gran_tired', first: 'Bryony', view: { promise_broken: true, ring: null } }, asked: null, terms: [],
+  aside: { kind: 'set_aside', payload: { visit: 'bryony_gran_tired' } }, decline: null, letGo: null, asked: null, terms: [],
   short: null,
 });
 const actions = (ledger: StateView['ledger']): string[] => {
   const wall = asFake(drawLedger(asDoc(new FakeDocument()), ledger, () => {}));
   return wall.all().flatMap((e) => (e.dataset['action'] === undefined ? [] : [e.dataset['action']]));
 };
-assert.deepEqual(actions(shelved.ledger), ['set_aside', 'let_it_go']);
+assert.deepEqual(actions(shelved.ledger), ['set_aside']);
 
 // Owed with none on the shelf and the valerian gone to the cart: the note says what the tea needs and where it comes
 // from, the first source the API lists (#576). Built from `needs`, so another ingredient or source changes the line.
