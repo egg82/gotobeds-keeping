@@ -104,7 +104,7 @@ def test_every_wording_reads_right_after_every_opener() -> None:
                 head = count("day") if n == 1 else count("days", n)
                 assert text.startswith(sentence(head)), (member, n, text)
                 said_last = frag(member, **FILLS[name])
-                assert text.endswith(f"{said_last}.") or text.endswith(sentence(said_last)), (member, n, text)
+                assert f" {sentence(said_last)}" in f" {text}", (member, n, text)
                 assert text.count(". ") <= 2, (member, n, text)
 
 

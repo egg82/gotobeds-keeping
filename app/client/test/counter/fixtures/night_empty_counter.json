@@ -348,6 +348,170 @@
   },
   "past_next": false
  },
+ "week": [
+  {
+   "day": {
+    "day": 1,
+    "month": 2,
+    "day_of_month": 2,
+    "weekday": "monday",
+    "years_ahead": 0,
+    "feast": {
+     "id": "candlemas",
+     "name": "Candlemas",
+     "hour": null
+    },
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 2,
+    "month": 2,
+    "day_of_month": 3,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 3,
+    "month": 2,
+    "day_of_month": 4,
+    "weekday": "wednesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 4,
+    "month": 2,
+    "day_of_month": 5,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 5,
+    "month": 2,
+    "day_of_month": 6,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 6,
+    "month": 2,
+    "day_of_month": 7,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 7,
+    "month": 2,
+    "day_of_month": 8,
+    "weekday": "sunday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "winter",
+    "weather": null
+   },
+   "played": true,
+   "due": []
+  }
+ ],
  "shelves": [
   {
    "id": "front",
