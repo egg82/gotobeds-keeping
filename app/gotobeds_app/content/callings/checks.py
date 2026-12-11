@@ -6,7 +6,11 @@ Problems, in order, per case in data order: `unknown_id` at `callings[i].ring` f
 for an everyday bottle, `everyday_reaches` at `callings[i].items[j]` for a `reach` item and at `callings[i].subjects[j]`
 for a subject in the fen (an everyday bottle never uses the fen: docs/decisions/workings.md, "Every working has an
 everyday form at the counter"); `unknown_id` at `callings[i].items[j].ingredient` for an ingredient content does not
-have; `case_fails` at `callings.<case id>`, detail the solver's failure codes. Then per visit reply naming `calls`:
+have; `case_fails` at `callings.<case id>`, detail the solver's failure codes. Then across cases (no two bottles share an
+answer, #838): `same_answer` at `callings.<case id>`, detail the case before it in the file, for two cases whose winning
+bottles, read as item kinds bottom first (the laid layers included), have one in common, unless one of the two says
+`repeats` the other; `unknown_id` at `callings.<case id>.repeats` for a `repeats` naming no case, and
+`stale_repeats` there for one naming a case it no longer shares an answer with. Then per visit reply naming `calls`:
 `unknown_id` at `visits[i].on_outcome.<k>.calls` for a case not here, `everyday_at_night` there for an everyday bottle,
 and `owes_without_due` there when the visit has no `due_in_days`. Then per reply whose `daylight` form is a `bottle` of a case here: `not_everyday` at
 `visits[i].on_outcome.<k>.daylight.case` for a calling back, and `outcome_mismatch` there when the case's `outcome` is not `<k>` (the result the bottle records is the reply's key). What
@@ -50,6 +54,25 @@ def _cases(content: Content, callings: Mapping[str, BottleCalling]) -> Iterator[
             yield Problem(f"callings.{c.case.id}", "case_fails", failures)
 
 
+def _answers(callings: Mapping[str, BottleCalling]) -> dict[str, set[tuple[str, ...]]]:
+    return {id: {tuple(c.case.item(x).kind for x in w) for w in bottle.winners(c.case)} for id, c in callings.items()}
+
+
+def _twins(callings: Mapping[str, BottleCalling]) -> Iterator[Problem]:
+    answers = _answers(callings)
+    for id, c in callings.items():
+        if c.repeats is not None and c.repeats not in callings:
+            yield Problem(f"callings.{id}.repeats", "unknown_id")
+        elif c.repeats is not None and not answers[id] & answers[c.repeats]:
+            yield Problem(f"callings.{id}.repeats", "stale_repeats", (c.repeats,))
+    ids = list(callings)
+    for n, id in enumerate(ids):
+        for before in ids[:n]:
+            exempt = callings[id].repeats == before or callings[before].repeats == id
+            if answers[id] & answers[before] and not exempt:
+                yield Problem(f"callings.{id}", "same_answer", (before,))
+
+
 def _replies(content: Content, callings: Mapping[str, BottleCalling]) -> Iterator[Problem]:
     for i, v in enumerate(content.visits):
         for k, r in v.on_outcome.items():
@@ -76,4 +99,4 @@ def _bottle(w: str, key: str, calling: BottleCalling | None) -> Iterator[Problem
 
 def check_callings(content: Content, callings: Mapping[str, BottleCalling]) -> tuple[Problem, ...]:
     """Every problem (module docstring), in order."""
-    return (*_cases(content, callings), *_replies(content, callings))
+    return (*_cases(content, callings), *_twins(callings), *_replies(content, callings))

@@ -20,7 +20,7 @@ function layerRow(doc: Document, ui: Ui, at: number): HTMLElement {
   const laid = at < hand.laid;
   const row = el(doc, 'li', laid ? 'bt-layer laid' : 'bt-layer', sprite(doc, 'icons', item.id, 'item-icon', 'var(--iu)'),
     el(doc, 'span', 'cap', el(doc, 'b', '', item.name), captionOf(table, hand.reading, at)),
-    ...(laid ? [el(doc, 'span', 'tag', 'already in')] : []));
+    ...(laid ? [el(doc, 'span', 'laid-tag', 'already in')] : []));
   if (laid) row.dataset['laid'] = 'true';
   return row;
 }
