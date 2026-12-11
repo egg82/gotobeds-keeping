@@ -2,7 +2,7 @@
 `api/views/days/passed.py`):
 
 - `unknown_id` at `days_passed.counts.<case>`, `days_passed.feasts.<case>`, `days_passed.rings.<case>`,
-  `days_passed.events[i].lines.<case>` (no
+  `days_passed.events[i].lines.<case>[j]` (no
   such line), `days_passed.events[i].event` (no such calendar event), `days_passed.events[i].met` (no such villager)
   or `days_passed.events[i].outranks` (no such event among the fragments).
 - `unknown_id` at `days_passed.vignettes[i].line` (no such line).
@@ -27,7 +27,8 @@ def fragments(content: Content) -> list[tuple[str, str]]:
     out += [(f"days_passed.feasts.{k}", x) for k, x in passed.feasts.items()]
     out += [(f"days_passed.rings.{k}", x) for k, x in passed.rings.items()]
     out += [(f"days_passed.vignettes[{i}].line", v.line) for i, v in enumerate(passed.vignettes)]
-    return out + [(f"days_passed.events[{i}].lines.{k}", x) for i, e in enumerate(passed.events) for k, x in e.lines.items()]
+    return out + [(f"days_passed.events[{i}].lines.{k}[{j}]", x) for i, e in enumerate(passed.events)
+                  for k, bag in e.lines.items() for j, x in enumerate(bag)]
 
 
 def check_days_passed(content: Content, calendar: Calendar) -> Iterator[Problem]:

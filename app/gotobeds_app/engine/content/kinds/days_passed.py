@@ -12,7 +12,9 @@ vignette:    {"day": game day, "line": line id} (said beside the feasts when tha
 event:       {"event": calendar event id, "met"?: villager id (said only once the player has met them),
               "alone"?: bool (always its own sentence; default false), "outranks"?: [event id, ...] (events left
               unsaid when this one is said), "long"?: [case, ...] (the cases still said
-              over a pass longer than `LONG_PASS` days; default none), "lines": {case: line id, ...}, "source"}
+              over a pass longer than `LONG_PASS` days; default none), "lines": {case: [line id, ...]} (a bag of
+              wordings of the one fact, at least 1, no id twice: the pass says the week's pick, `api/views/days/passed.py`),
+              "source"}
 ```
 
 The line opens with how many days later it is, as a sentence of its own. Then, when an event that stands `alone` is
@@ -71,7 +73,7 @@ class EventLines:
     event: str
     met: str | None
     """The villager the fragments name: they are said only once the player has met them."""
-    lines: Mapping[str, str]
+    lines: Mapping[str, tuple[str, ...]]
     source: str
     alone: bool = False
     long: tuple[str, ...] = ()
@@ -130,13 +132,20 @@ def _lines(data: Any, where: str) -> Mapping[str, str]:
     return {k: text(v, at(where, k)) for k, v in mapping(data, where).items()}
 
 
+def _bags(data: Any, where: str) -> Mapping[str, tuple[str, ...]]:
+    bags = {k: texts(v, at(where, k), 1) for k, v in mapping(data, where).items()}
+    for k, bag in bags.items():
+        unique(list(bag), at(where, k))
+    return bags
+
+
 def _event(data: Any, where: str) -> EventLines:
     o = obj(data, where, ("event", "lines", "source"), ("met", "alone", "long", "outranks"))
     met = text(o["met"], at(where, "met")) if "met" in o else None
     alone = flag(o["alone"], at(where, "alone")) if "alone" in o else False
     long = texts(o["long"], at(where, "long"), 1) if "long" in o else ()
     outranks = texts(o["outranks"], at(where, "outranks"), 1) if "outranks" in o else ()
-    return EventLines(text(o["event"], at(where, "event")), met, _lines(o["lines"], at(where, "lines")), source(o, where),
+    return EventLines(text(o["event"], at(where, "event")), met, _bags(o["lines"], at(where, "lines")), source(o, where),
                       alone, long, outranks)
 
 
