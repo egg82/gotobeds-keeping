@@ -1,0 +1,63 @@
+// A real-browser check of the week strip at the head of the ledger column, on a phone and on a wide screen: seven cells
+// side by side inside the column, every label inside its own cell, the strip clear of the plaque under it, and a day that
+// passes drawn apart from a day play lands on. The page is the built bundle with its API stubbed from a captured week
+// (a commission lapsing, Wednesday and Thursday passing), so it needs no server and no bought art.
+// Usage: npm run build && node render/fit/week-strip.mjs
+import { chromium } from 'playwright-core';
+import { reach, stub } from '../stage.mjs';
+
+const SCREEN = { name: 'a week with a deadline and two passing days', state: 'counter/fixtures/lapse/state_commission_lapsing', steps: [{ do: 'read' }] };
+const SIZES = [[390, 844], [1280, 720]];
+// The cells given a width of their own: the seven no longer share the column.
+const WIDE_CELLS = '.weekstrip { grid-template-columns: repeat(7, 12em) !important; }';
+
+/** What is wrong with the strip as laid out: cells off the column, a label outside its cell, a strip over the plaque. */
+function measure() {
+  const box = (e) => e.getBoundingClientRect();
+  const strip = document.querySelector('.weekstrip');
+  if (strip === null) return { problems: ['no week strip'], cw: document.documentElement.clientWidth };
+  const col = box(document.querySelector('.ledger-col'));
+  const s = box(strip);
+  const cells = [...strip.querySelectorAll('.day')];
+  const problems = [];
+  if (cells.length !== 7) problems.push(`${cells.length} cells, not 7`);
+  const right = Math.max(...cells.map((c) => box(c).right));
+  if (s.left < col.left - 0.5 || right > col.right + 0.5 || right > document.documentElement.clientWidth + 0.5) problems.push('the strip runs out of the column');
+  if (!cells.some((c) => c.classList.contains('passes')) || !cells.some((c) => c.classList.contains('played'))) problems.push('played and passing days are not both drawn');
+  const [played, passes] = [cells.find((c) => c.classList.contains('played')), cells.find((c) => c.classList.contains('passes'))];
+  if (played && passes && getComputedStyle(played).backgroundColor === getComputedStyle(passes).backgroundColor) problems.push('a passing day looks like a played one');
+  for (const c of cells) {
+    const b = box(c);
+    for (const l of c.querySelectorAll('.what, .due')) {
+      const lb = box(l);
+      if (lb.right > b.right + 0.5 || l.scrollWidth > l.clientWidth + 1) problems.push(`"${l.textContent}" runs out of its cell`);
+    }
+  }
+  const plaque = document.querySelector('.plaque');
+  if (plaque !== null && box(plaque).top < s.bottom - 0.5) problems.push('the strip is over the plaque');
+  return { problems, cw: document.documentElement.clientWidth };
+}
+
+async function stripAt(browser, [width, height], plant) {
+  const page = await browser.newPage({ viewport: { width, height } });
+  await stub(page, SCREEN);
+  await reach(page, SCREEN);
+  if (plant) { await page.addStyleTag({ content: plant }); await page.waitForTimeout(50); }
+  const got = await page.evaluate(measure);
+  await page.close();
+  if (got.cw !== width && !plant) got.problems.push(`laid out at ${got.cw}, not ${width}`);
+  return got.problems;
+}
+
+const browser = await chromium.launch({ executablePath: process.env.CHROME });
+let failed = false;
+for (const size of SIZES) {
+  const real = await stripAt(browser, size);
+  console.log(`${size[0]} wide: ${real.length === 0 ? 'ok' : real.join('; ')}`);
+  if (real.length > 0) failed = true;
+}
+const caught = await stripAt(browser, SIZES[0], WIDE_CELLS);
+console.log(`${SIZES[0][0]} wide, plant "cells given widths of their own": ${caught.length > 0 ? 'caught' : 'MISSED'}`);
+if (caught.length === 0) failed = true;
+await browser.close();
+process.exit(failed ? 1 : 0);

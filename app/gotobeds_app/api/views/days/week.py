@@ -5,9 +5,9 @@ from dataclasses import replace
 
 from pydantic import BaseModel
 
-from .. import engine
-from .counter_views import PersonView, person
-from .day_views import DayView, day_shown
+from .... import engine
+from ...counter_views import PersonView, person
+from ...day_views import DayView, day_shown
 
 
 class WeekDayView(BaseModel):

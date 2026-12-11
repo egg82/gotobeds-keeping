@@ -2,13 +2,14 @@
 // that passes is flat and dim, today carries the plaque's amber rule, and a deadline is amber on its day. The page names
 // what the API says (the village's names, who is due) and works nothing out.
 import type { WeekDayView } from '../../api';
-import { capitalise } from '../facts';
+import { capitalise, dayNumber } from '../facts';
 import { el } from '../dom';
 import { firstName } from '../source/rows';
+import './strip.css';
 
 function cell(doc: Document, d: WeekDayView, today: boolean): HTMLElement {
   const classes = ['day', d.played ? 'played' : 'passes', today ? 'today' : ''].filter((c) => c !== '').join(' ');
-  const li = el(doc, 'li', classes, el(doc, 'b', 'wd', capitalise(d.day.weekday).slice(0, 3)), el(doc, 'span', 'dt', String(d.day.day_of_month)));
+  const li = el(doc, 'li', classes, el(doc, 'b', 'wd', capitalise(d.day.weekday).slice(0, 3)), el(doc, 'span', 'dt', dayNumber(d.day)));
   for (const name of d.day.village_names) li.append(el(doc, 'span', 'what', name));
   for (const who of d.due) li.append(el(doc, 'span', 'due', `${firstName(who.name)} due`));
   const said = [today ? 'today' : '', d.played ? '' : 'no play'].filter((t) => t !== '');

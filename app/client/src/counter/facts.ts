@@ -182,6 +182,11 @@ export function dayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month' 
   return `${capitalise(day.weekday)} ${day.day_of_month} ${MONTHS[day.month - 1] ?? ''}${laterYear(day)}`.trim();
 }
 
+/** The day's number in its month, for a cell that names the weekday beside it. */
+export function dayNumber(day: Pick<DayView, 'day_of_month'>): string {
+  return String(day.day_of_month);
+}
+
 /** "Friday night", by the calendar's own weekday. */
 export function nightText(day: Pick<DayView, 'weekday'>): string {
   return `${capitalise(day.weekday)} night`;

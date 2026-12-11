@@ -700,6 +700,175 @@
    },
    "past_next": false
   },
+  "week": [
+   {
+    "day": {
+     "day": 51,
+     "month": 3,
+     "day_of_month": 24,
+     "weekday": "tuesday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waxing_crescent",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      },
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": true,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 52,
+     "month": 3,
+     "day_of_month": 25,
+     "weekday": "wednesday",
+     "years_ahead": 0,
+     "feast": {
+      "id": "lady_day",
+      "name": "Lady Day",
+      "hour": null
+     },
+     "village_names": [],
+     "moon": "first_quarter",
+     "events": [],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": false,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 53,
+     "month": 3,
+     "day_of_month": 26,
+     "weekday": "thursday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Cobb"
+     ],
+     "moon": "waxing_gibbous",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Cobb",
+       "hour": 10
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": false,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 54,
+     "month": 3,
+     "day_of_month": 27,
+     "weekday": "friday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waxing_gibbous",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": true,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 55,
+     "month": 3,
+     "day_of_month": 28,
+     "weekday": "saturday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waxing_gibbous",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": false,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 56,
+     "month": 3,
+     "day_of_month": 29,
+     "weekday": "sunday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [],
+     "moon": "waxing_gibbous",
+     "events": [],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": false,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 57,
+     "month": 3,
+     "day_of_month": 30,
+     "weekday": "monday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [],
+     "moon": "waxing_gibbous",
+     "events": [],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": false,
+    "due": []
+   }
+  ],
   "shelves": [
    {
     "id": "front",

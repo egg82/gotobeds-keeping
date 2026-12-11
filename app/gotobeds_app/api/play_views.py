@@ -20,7 +20,7 @@ from .views.ebba.list_line import list_line
 from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
 from .views.end_slot import EndLandsView, end_lands_view
-from .week_views import WeekDayView, week_view
+from .views.days.week import WeekDayView, week_view
 from .views.front import ShelfView, shelves_view
 from .views.introductions import IntroductionsView, introductions_view
 from .views.wall.wants import WantView, wants_view

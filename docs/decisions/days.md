@@ -235,6 +235,12 @@ it lands: "End morning · to night", "End night · to Thu 5 Feb", the day in the
 unless it is the morning. The server says it (the state's `end_lands`, from the same run `end_slot` commits, with
 `past_next`); the page does no date arithmetic. The end-of-slot sheet's End button carries the same label (one action, one
 vocabulary entry). When it lands on the next slot the label is "End morning" as ever.
+The counter shows the week ahead as a strip of seven days at the head of the ledger column, today first (the state's `week`, from the same run as
+`end_lands`): a day play lands on is a raised board and a day that passes is flat and dim, so the greyed cell says it and the label does not.
+A day carries the village's name for it ("Carter", "Cobb", "Chalk") and "<first name> due" where a commission is last servable. Today's cell
+carries the weekday and the village's name, so the plaque under it keeps the hours and the law, and the back room's plaque keeps its own date. The
+End sheet says what the skipped days pass in the same composed line the page shows after them (`skip_line`), not a second composer. The page does no
+date arithmetic, and the strip changes no state.
 "End morning" is the only control that passes time, whether the slot is done or ended early. "Go on" is talk only: on
 a done slot's closing line it closes the slip, passes no time and moves the focus to End, and while the step about the
 slot passing is up, End is the control it lights (design ruling on #562, superseding the stood-down End of #413: the

@@ -112,7 +112,26 @@
    "weather": "fog"
   }
  ],
- "skip_line": null,
+ "skip_line": {
+  "id": "days_passed",
+  "speaker": {
+   "kind": "shop",
+   "id": null,
+   "name": null
+  },
+  "mood": "neutral",
+  "spans": [
+   {
+    "text": "Four days later. The water mark on the church door moves on Saturday.",
+    "points_at": [],
+    "cue": null
+   }
+  ],
+  "backdrop": null,
+  "figures": [],
+  "light": null,
+  "hand": null
+ },
  "passing": [],
  "wants": [],
  "lets_go": true

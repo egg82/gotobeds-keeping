@@ -585,6 +585,172 @@
   },
   "past_next": false
  },
+ "week": [
+  {
+   "day": {
+    "day": 149,
+    "month": 6,
+    "day_of_month": 30,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 150,
+    "month": 7,
+    "day_of_month": 1,
+    "weekday": "wednesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 151,
+    "month": 7,
+    "day_of_month": 2,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 152,
+    "month": 7,
+    "day_of_month": 3,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": [
+    {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": "wat"
+    }
+   ]
+  },
+  {
+   "day": {
+    "day": 153,
+    "month": 7,
+    "day_of_month": 4,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": null
+   },
+   "played": false,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 154,
+    "month": 7,
+    "day_of_month": 5,
+    "weekday": "sunday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": []
+  },
+  {
+   "day": {
+    "day": 155,
+    "month": 7,
+    "day_of_month": 6,
+    "weekday": "monday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": []
+  }
+ ],
  "shelves": [
   {
    "id": "front",

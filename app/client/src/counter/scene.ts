@@ -11,6 +11,7 @@ import { drawStock } from './make/stock';
 import { hasSourcing } from './source/rows';
 import { drawLedger, offeredMakes } from './talk/ledger';
 import type { LetGoAsk } from './time/let-it-go';
+import { drawStrip } from './time/strip';
 import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
 import { hourOf, type Hour } from './room/hour';
