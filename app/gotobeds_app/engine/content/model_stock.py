@@ -86,6 +86,8 @@ class Sourcing:
     source: str
     arrives_in_days: int = 0
     """Days after the asking that what it brings reaches stock, at that day's dawn (`passing/dawn.py`); 0: at once."""
+    verb: str = "Do it"
+    """The word on its button: what the player does to take it up ("Buy" for a lot on the cart)."""
 
 
 @dataclass(frozen=True)

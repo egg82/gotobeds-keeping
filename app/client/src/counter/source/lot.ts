@@ -23,7 +23,7 @@ export function lotCard(doc: Document, view: SourcingView, buy: () => void): HTM
   const brings = view.brings.map((b) => itemBlock(doc, held(b.ingredient.id),
     b.ingredient.icon === null ? null : sprite(doc, 'icons', b.ingredient.icon, 'icon grade', 'var(--su)'),
     `${b.ingredient.name}${countText(b.count)}`));
-  const go = view.bought ? el(doc, 'p', 'bought', 'Bought today.') : actionButton(doc, 'buy_lot', { sourcing: view.id }, 'obj make-go', view.takeable ? () => buy() : null);
+  const go = view.bought ? el(doc, 'p', 'bought', 'Bought today.') : actionButton(doc, 'bring_in', { sourcing: view.id, verb: view.verb }, 'obj make-go', view.takeable ? () => buy() : null);
   if (!view.bought) go.setAttribute('aria-label', `Buy ${view.name}`);
   const box = el(doc, 'li', 'recipe source-card lot-card', el(doc, 'b', 'makes', view.name, ' · ', figureEl(doc, takesFigure(view.hours)), ' · for:'));
   box.append(pair(doc, 'Takes one', ...view.pays.map((p) => payItem(doc, p))), pair(doc, 'Brings', ...brings), go);

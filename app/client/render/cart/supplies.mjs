@@ -39,7 +39,7 @@ await page.locator('[data-action="open_supplies"]').click();
 await settle(page);
 const titles = await page.locator('.lot-card .makes').allTextContents();
 check(`two lot cards, each naming its hours: ${JSON.stringify(titles)}`, titles.length === 2 && titles.every((t) => /· Takes 1 h · for:$/.test(t)));
-await page.locator('[data-action="buy_lot"]').first().click();
+await page.locator('[data-action="bring_in"]').first().click();
 await settle(page);
 check('Buy asks what goes up to Coldhythe for it', (await page.locator('.pay-prompt .ask').textContent()) === PROMPT);
 await page.close();
@@ -52,7 +52,7 @@ const one = await open(cart, ['carter_order']);
 check('one lot of two bought: Supplies still glows', await glows(one));
 await one.locator('[data-action="open_supplies"]').click();
 await settle(one);
-check('the bought lot offers no Buy, the other does', await one.locator('[data-action="buy_lot"]').count() === 1 && await one.locator('.lot-card .bought').count() === 1);
+check('the bought lot offers no Buy, the other does', await one.locator('[data-action="bring_in"]').count() === 1 && await one.locator('.lot-card .bought').count() === 1);
 await one.close();
 
 const all = await open(cart, ['carter_order', 'cart_spirits']);

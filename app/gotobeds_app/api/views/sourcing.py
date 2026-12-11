@@ -30,6 +30,8 @@ class SourcingView(BaseModel):
     id: str
     """What a `source` command names as `sourcing`."""
     name: str
+    verb: str
+    """The word on its button, authored with the sourcing."""
     comes_with: str | None
     """The calendar event it comes with, by its display name (the carter); None for the herb bed, which is always there,
     and for a forager."""
@@ -67,7 +69,7 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
     pays = [] if said is None else [PayView(**price_view(world, r).model_dump(), said=said[r], held=state.held(r)) for r in s.wants]
     arrives = day_at(state, world, state.day + s.arrives_in_days) if s.arrives_in_days > 0 else None
     return SourcingView(
-        id=s.id, name=s.name, comes_with=event, brought_by=forager, arrives=arrives, hours=s.hours,
+        id=s.id, name=s.name, verb=s.verb, comes_with=event, brought_by=forager, arrives=arrives, hours=s.hours,
         takeable=offer.refused is None, lot=said is not None, bought=(s.id, state.day) in state.bought, pays=pays,
         brings=[BringView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n)
                 for x, n in s.brings],

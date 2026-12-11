@@ -20,7 +20,7 @@ function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
   const brings = view.brings.map((b) => itemBlock(doc, held(b.ingredient.id),
     b.ingredient.icon === null ? null : sprite(doc, 'icons', b.ingredient.icon, 'icon grade', 'var(--su)'),
     `${b.ingredient.name}${countText(b.count)}`));
-  const go = actionButton(doc, 'bring_in', { sourcing: row.command.payload.sourcing }, 'obj make-go', row.takeable ? (b) => send(row.command.kind, row.command.payload, b) : null);
+  const go = actionButton(doc, 'bring_in', { sourcing: row.command.payload.sourcing, verb: view.verb }, 'obj make-go', row.takeable ? (b) => send(row.command.kind, row.command.payload, b) : null);
   go.setAttribute('aria-label', row.name);
   const box = el(doc, 'li', 'recipe source-card', el(doc, 'b', 'makes', row.name));
   if (row.when !== null) box.append(el(doc, 'span', 'when', row.when));
