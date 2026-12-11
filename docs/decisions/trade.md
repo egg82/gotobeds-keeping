@@ -34,8 +34,21 @@ reachable within its `promise_days`, and every input a standing want needs is re
 a player who sources once a day, from the herb bed or a lot on the cart that day (`not_sourced_in_time`;
 `engine/supply/guarantee.py`). Nothing is rolled and no lot is held back, so a miss is the player's: the simulator reads each
 commission that lapses owing a remedy as "a source was offered in the window" or "none was offered", and the second is a
-failure (`sim/guarantee/misses.py`). The cart's lots are not saved state: what was bought is in stock, and a lot no checkpoint holds
-needs no upgrade step (no id is removed, and the stored form does not change).
+failure (`sim/guarantee/misses.py`). Which lot was bought today is saved state (`State.bought`, a lot's id and the day, added
+at checkpoint FORMAT 8 with an empty `UPGRADES` step, since no live save holds one), so a second `Source` on a bought lot is
+refused (`already_bought`), over the API as in the engine.
+
+The lots are bought in the supplies sheet, where the player finds them cold. On a cart afternoon the slip says Josiah's cart
+is in, and the Supplies button glows for as long as one lot is unbought. Each lot is a card ("Salt, one bag · Takes 1 h ·
+for:", what it takes with the stock held, what it brings) with its own Buy; the herb bed's card keeps "Do it". Both are
+`bring_in`, whose label is the sourcing's authored `verb` (a lot's is "Buy"), so no second control shares its outcome.
+Buy asks "What goes up to Coldhythe for it?" and lists each payment the shop holds, one choice each, nothing committed until
+one is picked; closing the prompt loses nothing. The pick says what happened ("Josiah takes your sage and hands down the
+salt.") and the card turns to "Bought today." with no Buy. A lot is bought once a day. On ending the slot with a lot
+unbought, the End sheet says "Josiah's cart goes on to Coldhythe without your order." and asks first. One line under the week
+strip, at the panel's normal text size, names the lots: "Next cart, Friday: salt, spirits." or "Josiah's cart today: salt,
+spirits.". The missed-chance line and the "Needs salt" line on a commission wait for the imported goods, since no commission
+needs a cart input until then.
 
 ## The cart holds its afternoon
 
