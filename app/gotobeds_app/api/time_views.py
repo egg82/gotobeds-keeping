@@ -24,7 +24,7 @@ class WaitableView(BaseModel):
     """The day `wait_for` this id would land on; None when the rules refuse it, and `refused` says why. The days it
     passes are `wait-preview`'s, asked for the one row opened."""
     refused: str | None
-    """The refusal code (`no_such_day`, `past_the_walk`, `played_day_between`, `owed_between`, `lands_empty`); None when `arrives` is there."""
+    """The refusal code (`no_such_day`, `past_the_walk`, `played_day_between`, `owed_between`, `lands_empty`, `no_sourcing_on_arrival`); None when `arrives` is there."""
 
 
 class WaitablesView(BaseModel):
@@ -39,13 +39,14 @@ def passing(before: engine.State, after: engine.State, command: engine.Command,
     composed from what passed (`views/days/passed.py`, read off `after`). Nothing for any other command or an end of
     slot with no skip."""
     if isinstance(command, engine.WaitFor):
-        days, own = list(engine.preview_wait(before, world, command.target).days), None
+        wait = engine.preview_wait(before, world, command.target)
+        days, own, later = list(wait.days), None, wait.arrives.day - before.day
     elif isinstance(command, engine.EndSlot):
         preview = engine.preview_end_slot(before, world)
-        days, own = list(preview.skipped), preview.skip_line
+        days, own, later = list(preview.skipped), preview.skip_line, preview.arrives.day - before.day
     else:
         return [], []
-    line = days_passed_line(after, world, days) if own is None else line_view(world.content, own, before)
+    line = days_passed_line(after, world, days, later) if own is None else line_view(world.content, own, before)
     return [day_shown(before, world, d) for d in days], [] if line is None else [line]
 
 

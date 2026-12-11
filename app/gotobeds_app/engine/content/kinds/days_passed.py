@@ -4,7 +4,7 @@ text. Format, in `counter/days_passed.json` (an optional content kind; without i
 
 ```
 days_passed: {"counts": {case: line id, ...} (`COUNT_CASES`: how much time went by), "feasts": {case: line id, ...}
-              (`FEAST_CASES`, for the feasts among them), "events": [event, ...], "rings": {case: line id, ...}
+              (`COUNTED_CASES`, for the feasts among them), "events": [event, ...], "rings": {case: line id, ...}
               (`RING_CASES`: once an ending is fixed, the rings that fell due on the days and hold), "and": str (what joins the last two
               fragments of a sentence), "then": str (what joins the others), "numbers": [str, ...] (the words for 1 to 19), "tens": [str, ...] (twenty to
               ninety), "hundred": str, "vignettes"?: [vignette, ...], "source"}
@@ -15,9 +15,8 @@ event:       {"event": calendar event id, "met"?: villager id (said only once th
               over a pass longer than `LONG_PASS` days; default none), "lines": {case: line id, ...}, "source"}
 ```
 
-The line is at most two sentences. When an event that stands `alone` is said, the count takes every other fragment but
-those it `outranks`, and the event's sentence is the second; else the count, joined with one fragment when three are
-said, then the other fragments, listed. A vignette is a fixed day's picture of the village (the winter after Martinmas,
+The line opens with how many days later it is, as a sentence of its own. Then, when an event that stands `alone` is
+said, every other fragment but those it `outranks` in one sentence and its own last; else the fragments, listed in one. A vignette is a fixed day's picture of the village (the winter after Martinmas,
 docs/decisions/days.md, "Every played day is worth playing"); when one is said, the chalk's fragment is not.
 
 The cases an event's `lines` must name follow from what the event is: the calendar water's `read_on` event the chalk
@@ -32,22 +31,20 @@ from ...fields import at, count, faults_as, flag, listed, mapping, obj, text, te
 from ..error import ContentFormatError, source
 
 LONG_PASS = 14
-"""Days past which a pass is long: only the feasts and each event's `long` cases are said."""
+"""Days later past which a pass is long: only the feasts and each event's `long` cases are said."""
 MONTHS_PAST = 30
-"""Days past which the count is in months."""
+"""Days later past which the count is in months."""
 MONTH_DAYS = 30.4
 """Days in a month for that count: the months are rounded to the nearest whole (half up), "nearly" said when the days
 fall short of the whole, and "over" when they run past it by `OVER_DAYS` or more."""
 OVER_DAYS = 7
-COUNT_CASES = ("day", "day_quiet", "days", "days_quiet", "month", "month_over", "months", "months_over", "nearly_months")
-"""One day or several (`count`), each with a `_quiet` form for days that carry no calendar event; one month or over
-one, several, over several or nearly several (`count`), past `MONTHS_PAST` days."""
+COUNT_CASES = ("day", "days", "days_quiet", "month", "month_over", "months", "months_over", "nearly_months")
+"""How long ago the next played day is, as the line's own first sentence ("Five days later."): the next day or
+several (`count`), the several with a `_quiet` form for days that carry no calendar event; one month or over one, several, over
+several or nearly several (`count`), past `MONTHS_PAST` days."""
 COUNTED_CASES = ("one", "two", "many")
 """Once (`weekday`; a feast's `feast` too), twice (`first`, `last`: weekdays, or the two feasts' names), three times
 or more (feasts: the first's and last's names as `first`, `last`)."""
-FEAST_CASES = ("only", "only_quiet", *COUNTED_CASES)
-"""The feasts among the days: `only` when the one day passed is a feast (`feast`), said in place of the count, and
-`only_quiet` when that day carries no calendar event; else as counted."""
 CHALK_CASES = ("moved", "moved_every", "named", "still", "still_every", "still_then_moved", "mixed")
 """One reading that moved or stood still (`weekday`), every reading so (`weekday`), every reading moved but one or more
 only because a name was written that week (`named`, `weekday`), the first stuck and the rest moved, anything else."""

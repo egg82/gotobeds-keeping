@@ -1,6 +1,6 @@
 {
- "save_id": 34,
- "commands": 111,
+ "save_id": 72,
+ "commands": 114,
  "day": 28,
  "month": 3,
  "day_of_month": 1,
@@ -48,6 +48,7 @@
    "terms": [],
    "taken": null,
    "declinable": true,
+   "let_go": null,
    "no_counter_time": false
   }
  ],
@@ -68,10 +69,10 @@
    "count": 1
   },
   {
-   "id": "valerian",
-   "kind": "ingredient",
-   "name": "Valerian",
-   "icon": "valerian",
+   "id": "sleep_tea",
+   "kind": "remedy",
+   "name": "Sleep tea",
+   "icon": "kettle",
    "count": 1
   }
  ],
@@ -94,9 +95,39 @@
    ],
    "author": "ebba",
    "forgotten": false,
-   "hours": 2,
-   "refused": null,
-   "missing": [],
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      },
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "bryony",
+        "name": "Bryony Teale",
+        "portrait": "bryony"
+       },
+       "slot": null,
+       "weekdays": []
+      }
+     ]
+    }
+   ],
    "owed_to": [],
    "preselected": null
   },
@@ -307,7 +338,7 @@
     "name": "Bryony Teale",
     "portrait": "bryony"
    },
-   "trust": 0
+   "trust": -1
   },
   {
    "patron": {
@@ -344,7 +375,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": null,
+  "next_memory": "Sleep tea",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {

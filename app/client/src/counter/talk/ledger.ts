@@ -7,12 +7,16 @@
 // arrival it waits on or, once that has come, the API's line on when it can be made, and, while the mortar offers its
 // make, what it takes (with the hours left when the API says they refuse it); it can be turned down the same way.
 import type { LedgerView, RecipeView, TermView, WantView } from '../../api';
+import type { LetGoAsk } from '../time/let-it-go';
 import { el } from '../dom';
 import { costFigures, dayFactsOf, dayText, type SlotFacts } from '../facts';
 import { namesText, needsLines } from '../needs';
 import { priceEl } from '../figure';
 import { termsCard, type Send } from './choices';
 import { actionButton, decision, region } from '../../actions/vocabulary';
+
+/** Opens the confirm for letting a commission go, over the control that asked. */
+export type OpenLetGo = (ask: LetGoAsk, control: HTMLElement) => void;
 
 /** What one note says and offers: `owes` names what a settled diagnosis is owed (a remedy, or a keeping threaded at
  * night), null before, or whom the remedy set aside was made for; `due` the day it is open through, or, once a remedy is
@@ -28,6 +32,8 @@ export interface Note {
   aside: { kind: 'set_aside'; payload: { visit: string } } | null;
   /** Turning it down, while it is not yet promised; null otherwise. */
   decline: { kind: 'decline'; payload: { visit: string } } | null;
+  /** Letting it go now, once work is promised on it: what the confirm says; null otherwise. */
+  letGo: LetGoAsk | null;
   /** The term asked for the work, paid when it is done; null when none was. */
   asked: string | null;
   /** The terms still to ask, while they are being asked (work promised from the wall, until the slot ends). */
@@ -78,13 +84,14 @@ export function noteOf(entry: LedgerView, today = 0): Note {
     due: entry.calls_back !== null ? `${first} calls back for it ${callBackWhen(entry.calls_back, today)}.` : `By ${dayText(entry.due)}`,
     aside: entry.asidable ? { kind: 'set_aside', payload: { visit: entry.visit } } : null,
     decline: entry.declinable ? { kind: 'decline', payload: { visit: entry.visit } } : null,
+    letGo: entry.let_go === null ? null : { visit: entry.visit, first, view: entry.let_go },
     asked: entry.taken === null ? null : askedText(entry.taken),
     terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
     short: entry.no_counter_time ? NO_COUNTER_TIME : null,
   };
 }
 
-function drawNote(doc: Document, note: Note, offered: TermView[], send: Send): HTMLElement {
+function drawNote(doc: Document, note: Note, offered: TermView[], send: Send, letGo: OpenLetGo): HTMLElement {
   const li = decision(el(doc, 'li', 'note', el(doc, 'b', 'who', note.who)));
   li.dataset['visit'] = note.visit;
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
@@ -104,6 +111,10 @@ function drawNote(doc: Document, note: Note, offered: TermView[], send: Send): H
   if (note.decline !== null) {
     const decline = note.decline;
     li.append(actionButton(doc, 'note_turn_down', { visit }, 'obj hand quiet', (b) => send(decline.kind, decline.payload, b)));
+  }
+  if (note.letGo !== null) {
+    const ask = note.letGo;
+    li.append(actionButton(doc, 'let_it_go', { visit }, 'obj hand quiet', (b) => letGo(ask, b)));
   }
   return li;
 }
@@ -138,12 +149,12 @@ export function offeredMakes(recipes: RecipeView[]): string[] {
 }
 
 /** `today`: the day number the wall is read on; `slot`, the slot now, for the hours left beside a want's make; `offered`,
- * the recipes the mortar lists now. */
+ * the recipes the mortar lists now; `letGo` asks before a commission is let go. */
 export function drawLedger(doc: Document, entries: LedgerView[], send: Send, wants: WantView[] = [], today = 0,
-  slot: SlotFacts | null = null, offered: string[] = []): HTMLElement {
+  slot: SlotFacts | null = null, offered: string[] = [], letGo: OpenLetGo = () => {}): HTMLElement {
   const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
-  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today), entry.terms, send));
+  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today), entry.terms, send, letGo));
   for (const want of wants) wall.append(drawWant(doc, want, send, today, slot, offered));
   return wall;
 }

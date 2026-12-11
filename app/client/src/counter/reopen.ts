@@ -17,6 +17,8 @@ import type { Send } from './talk/choices';
 import { EndSheet } from './time/end';
 import { WaitOfferSheet } from './time/offer';
 import { WindowSheet } from './window/window-sheet';
+import { LetItGoSheet } from './time/let-it-go';
+import { noteOf } from './talk/ledger';
 
 /** What the screens need from the counter beneath. */
 export interface Over {
@@ -72,6 +74,11 @@ export function screenOf(screen: Screen, above: Screen | null, over: Over, walk:
     case 'source': return new SourceSheet(stack, counter, send);
     case 'wait': return counter.offeredWait === null ? null : new WaitOfferSheet(stack, counter, send);
     case 'end_slot': return new EndSheet(stack, counter, send);
+    case 'let_it_go': {
+      const entry = counter.ledger.find((e) => e.visit === screen.visit);
+      const ask = entry === undefined ? null : noteOf(entry).letGo;
+      return ask === null ? null : new LetItGoSheet(stack, ask, send);
+    }
     default: return null;
   }
 }

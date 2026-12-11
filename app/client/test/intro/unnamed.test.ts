@@ -10,7 +10,7 @@ import { asDoc, asFake, FakeDocument, type FakeElement } from '../dom';
 const none = () => undefined;
 const actions = {
   openCalendar: none, openWindow: none, openShelves: none, openGrimoire: none, openMortar: none, openSupplies: none,
-  endSlot: none, toTitle: none, openBackRoom: none, advance: none, send: none, openCase: none,
+  endSlot: none, letItGo: none, toTitle: none, openBackRoom: none, advance: none, send: none, openCase: none,
   openWait: none, introduce: none, clearTalk: none, closeSlip: none, say: none,
 } satisfies Actions;
 

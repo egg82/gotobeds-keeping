@@ -7,7 +7,7 @@ from gotobeds_app.engine import (
 
 from .dates import check_end_slot_date, check_wait_dates
 from .deadlines import check_calling_stock, check_deadlines, check_offer
-from .landing import check_landing
+from .landing import check_landing, check_wait_usable
 from .making import check_make
 from .night import attempt_thread
 from .previews import check_end_slot, check_wait
@@ -51,7 +51,7 @@ def _wait_for(state: State, command: WaitFor, world: World) -> tuple[State | Non
     if entry.preview is None:
         return after, [Violation(WAITABLE_LISTING, f"{command.target}: listed refused as {entry.refused}, accepted")]
     found = check_wait(state, after, entry.preview, world) + check_wait_dates(state, entry.preview, world)
-    return after, found + check_landing(after, world)
+    return after, found + check_landing(after, world) + check_wait_usable(after, command.target, world)
 
 
 def _make(state: State, command: Make, world: World) -> tuple[State | None, list[Violation]]:

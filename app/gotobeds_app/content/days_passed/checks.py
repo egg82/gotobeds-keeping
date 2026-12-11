@@ -8,13 +8,13 @@
 - `unknown_id` at `days_passed.vignettes[i].line` (no such line).
 - `not_shop` at a fragment's path: every fragment is said in the shop's voice.
 - `wrong_cases` at `days_passed.counts`, `days_passed.feasts`, `days_passed.rings` or `days_passed.events[i].lines`:
-  the cases named are not exactly the ones needed (`COUNT_CASES`, `FEAST_CASES`, `RING_CASES`, or the event's kind by `cases_of`), so no fact can go
+  the cases named are not exactly the ones needed (`COUNT_CASES`, `COUNTED_CASES`, `RING_CASES`, or the event's kind by `cases_of`), so no fact can go
   unsaid and no fragment go unused; at `days_passed.events[i].long`: a case the event's kind has not."""
 
 from collections.abc import Iterator
 
 from ...engine import Calendar, Content
-from ...engine.content.kinds.days_passed import COUNT_CASES, FEAST_CASES, RING_CASES, cases_of
+from ...engine.content.kinds.days_passed import COUNT_CASES, COUNTED_CASES, RING_CASES, cases_of
 from ..problem import Problem
 
 
@@ -44,7 +44,7 @@ def check_days_passed(content: Content, calendar: Calendar) -> Iterator[Problem]
     villagers = {v.id for v in content.villagers}
     chalked_on = None if calendar.water is None else calendar.water.read_on
     assessed_on = None if content.assessor is None else content.assessor.visits_on
-    for where, named, needed in (("counts", passed.counts, COUNT_CASES), ("feasts", passed.feasts, FEAST_CASES),
+    for where, named, needed in (("counts", passed.counts, COUNT_CASES), ("feasts", passed.feasts, COUNTED_CASES),
                                  ("rings", passed.rings, RING_CASES)):
         if set(named) != set(needed):
             yield Problem(f"days_passed.{where}", "wrong_cases")
