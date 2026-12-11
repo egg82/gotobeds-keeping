@@ -50,8 +50,8 @@ assert.ok(watSent !== undefined && watSent.length === 4, 'found, what was done, 
 assert.deepEqual(wat.lines[6]!.record, watSent, 'the record draws the lines the API sends, in order');
 const toms = page(sectionsOf(watTold as GrimoireView)[1]!.pages.find((p) => p.id === 'bryony'));
 assert.deepEqual(toms.lines.map((l) => [l.id, l.record]),
-  [['bryony_tom_lady_day', undefined], ['case_bryony_tom_cough', sent('bryony', 'case_bryony_tom_cough')]],
-  'what her asking showed, then the case');
+  [['case_bryony_gran_tired', sent('bryony', 'case_bryony_gran_tired')], ['case_bryony_tom_cough', sent('bryony', 'case_bryony_tom_cough')]],
+  'her first visit, answered at the counter, then the case');
 assert.equal(toms.lines[1]!.record?.length, 1, 'lapsed: one line, and nothing more');
 
 // Spreads: two facing pages on a wide screen, one on a phone; no turn past either end.

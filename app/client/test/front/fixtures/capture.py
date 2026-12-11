@@ -44,17 +44,21 @@ def save(name, status, body):
     print(name, status)
 
 
+FIRST = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_low', 'remedy': 'cordial'})  # her visit holds the day: the answer that leaves nothing promised
+
+
 def play(b, save_id, kinds):
     after = 0
     for kind in kinds:
-        status, _ = b.call('POST', f'/api/saves/{save_id}/commands', {'after': after, 'kind': kind, 'payload': {}})
+        kind, payload = (kind, {}) if isinstance(kind, str) else kind
+        status, _ = b.call('POST', f'/api/saves/{save_id}/commands', {'after': after, 'kind': kind, 'payload': payload})
         assert status == 200, (kind, status)
         after += 1
 
 
 def day_two(b):
     status, made = new_save(b)
-    play(b, made['save_id'], ['next', 'end_slot', 'end_slot', 'end_slot'])
+    play(b, made['save_id'], [FIRST, 'end_slot', 'end_slot', 'end_slot'])
     return made
 
 
@@ -63,7 +67,7 @@ save('saves_empty', *a.call('GET', '/api/saves'))
 save('me_none', *a.call('GET', '/api/me'))
 first = new_save(a)
 save('save_made', *first)
-play(a, first[1]['save_id'], ['next'])
+play(a, first[1]['save_id'], [FIRST])
 day_two(a)
 new_save(a)
 save('saves_three', *a.call('GET', '/api/saves'))

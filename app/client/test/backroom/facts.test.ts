@@ -90,9 +90,9 @@ assert.deepEqual(backRoomFrom(renewedState).rings.filter((r) => r.ring === 'kit'
   [[false, 'tight till Michaelmas next year', null]]);
 assert.equal(said(backRoomFrom(renewedState).years), '3 years spent');
 
-// The ledger note for a diagnosis owed a keeping says so; one owed nothing yet says nothing.
+// The ledger note for a diagnosis owed a keeping says so.
 const notes = before.ledger.map(noteOf);
-assert.deepEqual(notes.map((n) => [n.visit, n.owes]), [['bryony_gran_tired', null], ['wat_kit_renewal', 'Keeping owed']]);
+assert.deepEqual(notes.map((n) => [n.visit, n.owes]), [['wat_kit_renewal', 'Keeping owed']]);
 
 // Staying up is offered at night with its price said before the player commits, and not at all off the night.
 assert.deepEqual(room.stayUp && { ...room.stayUp, price: shown(room.stayUp.price) },

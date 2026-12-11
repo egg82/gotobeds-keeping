@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 37,
-  "commands": 32,
+  "save_id": 38,
+  "commands": 22,
   "day": 10,
   "month": 2,
   "day_of_month": 11,
@@ -15,52 +15,7 @@
   "slot_closed": false,
   "hours_left": 0,
   "counter": null,
-  "ledger": [
-   {
-    "visit": "bryony_gran_tired",
-    "villager": {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
-    },
-    "due": {
-     "day": 13,
-     "month": 2,
-     "day_of_month": 14,
-     "weekday": "saturday",
-     "years_ahead": 0,
-     "feast": null,
-     "village_names": [
-      "Chalk"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "chalk",
-       "name": "The chalk",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "winter",
-     "weather": "fog"
-    },
-    "owes": null,
-    "works": null,
-    "releases": null,
-    "calls": null,
-    "forgets": null,
-    "set_aside": false,
-    "needs": [],
-    "asidable": false,
-    "calls_back": null,
-    "terms": [],
-    "taken": null,
-    "declinable": true,
-    "let_go": null,
-    "no_counter_time": false
-   }
-  ],
+  "ledger": [],
   "wants": [],
   "stock": [
    {
@@ -399,34 +354,26 @@
    "name_max": 24
   },
   "opening": null,
-  "slot_done": false,
+  "slot_done": true,
   "closing": null,
   "offered_wait": null,
   "end_lands": {
    "slot": "morning",
    "day": {
-    "day": 11,
+    "day": 15,
     "month": 2,
-    "day_of_month": 12,
-    "weekday": "thursday",
+    "day_of_month": 16,
+    "weekday": "monday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
+    "village_names": [],
     "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
+    "events": [],
     "closed": [],
-    "season": "winter",
+    "season": "thaw",
     "weather": "fog"
    },
-   "past_next": false
+   "past_next": true
   },
   "shelves": [
    {
@@ -605,7 +552,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 32,
+  "after": 22,
   "said": [
    {
     "line": {

@@ -30,7 +30,7 @@ assert.ok(named.every((s) => s.pins.length === 0), 'no commission, no pin');
 const owed = counterFrom(emptyCounter.state as StateView);
 const pinned = weekOf(owed, options);
 assert.deepEqual(pinned.map((s) => s.weekday), ['Monday', 'Tuesday', 'Saturday']);
-assert.deepEqual(pinned[2]?.pins, ['Bryony Teale'], 'the deadline is a pin on its day; nothing owed yet, so only her name');
+assert.deepEqual(pinned[2]?.pins, ['Bryony Teale · Sleep tea'], 'the deadline is a pin on its day, naming her and what she is owed');
 assert.deepEqual(pinned.map((s) => s.afterGap), [false, false, true], 'the days between are marked, not made up');
 
 // The week from the API.
@@ -53,7 +53,7 @@ assert.equal(week[3]?.said[0]?.icon, 'fish');
 // A deadline past the week follows after a gap.
 const later = weekOf(owed, options, one);
 assert.deepEqual(later.map((s) => s.number), [1, 2, 3, 4, 5, 6, 7, 13]);
-assert.deepEqual([later[7]?.kind, later[7]?.afterGap, later[7]?.pins], ['named', true, ['Bryony Teale']]);
+assert.deepEqual([later[7]?.kind, later[7]?.afterGap, later[7]?.pins], ['named', true, ['Bryony Teale · Sleep tea']]);
 
 // A deadline inside the week is pinned on its square.
 const thirtyFive = weekOf(counterFrom(dueToday as StateView), [], scheduleThirtyFive as ScheduleView);
