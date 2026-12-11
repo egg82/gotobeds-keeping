@@ -94,6 +94,12 @@ def release_work(state: State, world: World) -> tuple[ReleaseWork, ...]:
     return tuple(_work(state, world, o, o.releases) for o in state.ledger if o.releases is not None)
 
 
+def board_shown(state: State, world: World) -> bool:
+    """Some done releasing opened on its board."""
+    done = {result for _, result in state.results}
+    return any(r.outcome in done and not r.one_tap() for r in world.releases.values())
+
+
 def _sleep(state: State) -> State:
     return replace(state, slept=(*state.slept, state.day + 1), workings=(*state.workings, (state.day, "releasing")))
 
