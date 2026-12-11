@@ -25,4 +25,4 @@ def test_a_save_signed_with_the_switch_on_greys_the_bar_and_each_command_moves_i
     assert (tapped["day"], tapped["slot"], tapped["hours_left"]) == (signed["day"], signed["slot"], signed["hours_left"])
     assert send(client, save_id, 2, "introduce", {"intro": "calendar"}).json() == {"error": "already_introduced"}
     off = send(client, save_id, 2, "introduce_shop", {"on": False}).json()["state"]["introductions"]
-    assert off == {"on": False, "step": None, "greyed": []}
+    assert off == {"on": False, "step": None, "greyed": [], "tidy": None}
