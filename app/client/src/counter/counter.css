@@ -88,7 +88,7 @@
 .ledger-col {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  grid-template-areas: "portrait plaque" "talk talk" "notes notes";
+  grid-template-areas: "strip strip" "portrait plaque" "talk talk" "notes notes";
   align-content: start;
   align-items: start;
   gap: calc(var(--u) * 2px);
@@ -256,7 +256,7 @@
 [data-layout="tall"] .shelf .obj.end { flex: 1.5; }
 /* Eight labels share a phone's width under their icons: they keep their size at every text size, or the words clip. */
 [data-layout="tall"] .portrait.empty { display: none; }
-[data-layout="tall"] .ledger-col:has(.portrait.empty) { grid-template-areas: "plaque plaque" "talk talk" "notes notes"; }
+[data-layout="tall"] .ledger-col:has(.portrait.empty) { grid-template-areas: "strip strip" "plaque plaque" "talk talk" "notes notes"; }
 [data-layout="tall"] .notice, [data-layout="tall"] .open-shop { top: 35%; }
 
 :root[data-motion="off"] :is(.view .fog, .candle, .glow, .stove) { animation: none; }

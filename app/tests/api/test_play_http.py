@@ -54,6 +54,8 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
     assert state.pop("end_card") is None  # play is over only after an ending's closing: tests/ending_contract/close/
     lands = state.pop("end_lands")  # tests/api/test_end_lands.py
     assert (lands["slot"], lands["day"]["day"], lands["past_next"]) == ("afternoon", 1, False)
+    week = state.pop("week")  # tests/api/days/test_week_strip.py
+    assert [d["day"]["day"] for d in week] == list(range(1, 8)) and week[0]["played"]
     assert state == {"save_id": save_id, "commands": 0, "day": 1, "month": 2, "day_of_month": 2, "weekday": "monday",
                      "feast": {"id": "candlemas", "name": "Candlemas", "hour": None}, "village_names": [],
                      "moon": "waning_gibbous", "season": "winter", "weather": "fog", "slot": "morning", "slot_closed": False,

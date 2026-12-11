@@ -588,6 +588,204 @@
    },
    "past_next": true
   },
+  "week": [
+   {
+    "day": {
+     "day": 44,
+     "month": 3,
+     "day_of_month": 17,
+     "weekday": "tuesday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      },
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "rain"
+    },
+    "played": true,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 45,
+     "month": 3,
+     "day_of_month": 18,
+     "weekday": "wednesday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": false,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 46,
+     "month": 3,
+     "day_of_month": 19,
+     "weekday": "thursday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Cobb"
+     ],
+     "moon": "new",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Cobb",
+       "hour": 10
+      },
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": true,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 47,
+     "month": 3,
+     "day_of_month": 20,
+     "weekday": "friday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waxing_crescent",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      },
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": true,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 48,
+     "month": 3,
+     "day_of_month": 21,
+     "weekday": "saturday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waxing_crescent",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      },
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": false,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 49,
+     "month": 3,
+     "day_of_month": 22,
+     "weekday": "sunday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [],
+     "moon": "waxing_crescent",
+     "events": [
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": false,
+    "due": []
+   },
+   {
+    "day": {
+     "day": 50,
+     "month": 3,
+     "day_of_month": 23,
+     "weekday": "monday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [],
+     "moon": "waxing_crescent",
+     "events": [
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": false,
+    "due": []
+   }
+  ],
   "shelves": [
    {
     "id": "front",

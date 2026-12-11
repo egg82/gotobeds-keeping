@@ -49,6 +49,13 @@ comments on the one already open, with each failed job's `sim.violation` lines. 
 A new kind of condition or a new patron adds a class, and so one run per pull request; a new branch in an existing
 class adds none.
 
+A steered run aimed `traded` at a trade leaves the other trades that want the same remedy `left` when the shop holds fewer
+of it than there are trades wanting it (`app/gotobeds_app/sim/branches/rivals.py`): the one `reed_salve` goes to the trade
+aimed, and the three that want it are each reached in a run of their own, never in one. A run aimed at a calling back's
+outcome takes that calling's winning bottle, and passes by any other keeping or calling back that would leave too few years
+for the calling-backs aimed and not yet made (`room_after_next`), since the one at day 261 would otherwise take the last
+years and the walk would come first (`app/gotobeds_app/sim/branches/steer.py`).
+
 Every run reads out its estimated `minutes`: every command it plays priced by its kind (`beat_kind` in
 `app/gotobeds_app/engine/beat.py`, the one classifier the `save.command` log line names too), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
 measures, in the same unit, a command: serve, make, hand-over, each kind of night working, renew, wait, a Next that saw

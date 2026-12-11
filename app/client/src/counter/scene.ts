@@ -11,6 +11,7 @@ import { drawStock } from './make/stock';
 import { hasSourcing } from './source/rows';
 import { drawLedger, offeredMakes } from './talk/ledger';
 import type { LetGoAsk } from './time/let-it-go';
+import { drawStrip } from './time/strip';
 import { atEnd } from './talk/talk';
 import { drawParts, type Hands, type Parts, type Reading } from './talk/visitor';
 import { heldText } from './talk/choices';
@@ -49,13 +50,13 @@ export interface Actions extends Hands {
 }
 
 /** The label under the window: the day (weekday, the village's name, the feast, the moon), the slot with its hours, the
- * water mark and the village's signs in words on a narrow screen, and the Assessor's news (room/assessor.ts). */
-export function plaque(doc: Document, counter: Counter | null): HTMLElement {
+ * water mark and the village's signs in words on a narrow screen, and the Assessor's news (room/assessor.ts). The counter's
+ * week strip carries the weekday and the village's name in today's cell (`dated` false), so its plaque keeps the rest. */
+export function plaque(doc: Document, counter: Counter | null, dated = true): HTMLElement {
   const box = el(doc, 'div', 'plaque');
   if (counter === null) return box;
   const { day, slot } = counter;
-  const when = [day.weekday, ...day.villageNames].join(' · ');
-  box.append(el(doc, 'b', 'when', when));
+  if (dated) box.append(el(doc, 'b', 'when', [day.weekday, ...day.villageNames].join(' · ')));
   if (day.feast !== null) box.append(el(doc, 'span', 'feast', day.feast));
   if (day.moon !== null) box.append(el(doc, 'span', 'moon', day.moon));
   const left = hoursFigure(slot);
@@ -104,11 +105,12 @@ function topBand(doc: Document, counter: Counter | null): HTMLElement {
   return el(doc, 'div', 'band-top region wall', drawFurniture(doc, stove(doc), counter?.dressing ?? null), winSlot(doc, counter));
 }
 
-/** The ledger column, which holds every word: the day's label, the customer's face in the hatch, the talk and the notes. */
+/** The ledger column, which holds every word: the week strip, the day's label, the customer's face in the hatch, the talk and the
+ * notes. */
 function ledgerColumn(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   // Once play is over the end card is the column's only word: no day plaque forecasting a visit, no face, no talk, no notes.
   if (counter?.endCard != null) return el(doc, 'div', 'ledger-col region wall', endCardEl(doc, counter.endCard));
-  return el(doc, 'div', 'ledger-col region wall', plaque(doc, counter), parts.portrait, talk(doc, parts.slip, parts.choices),
+  return el(doc, 'div', 'ledger-col region wall', ...(counter === null ? [] : [drawStrip(doc, counter.week)]), plaque(doc, counter, false), parts.portrait, talk(doc, parts.slip, parts.choices),
     wallNotes(doc, counter, actions));
 }
 

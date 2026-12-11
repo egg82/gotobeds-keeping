@@ -2388,6 +2388,8 @@ export interface components {
             closing: components["schemas"]["LineView"] | null;
             offered_wait: components["schemas"]["OfferedWaitView"] | null;
             end_lands: components["schemas"]["EndLandsView"];
+            /** Week */
+            week: components["schemas"]["WeekDayView"][];
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
             introductions: components["schemas"]["IntroductionsView"];
@@ -2765,6 +2767,17 @@ export interface components {
             /** Total */
             total: number;
             reach: components["schemas"]["ReachView"] | null;
+        };
+        /**
+         * WeekDayView
+         * @description One day of the strip.
+         */
+        WeekDayView: {
+            day: components["schemas"]["DayView"];
+            /** Played */
+            played: boolean;
+            /** Due */
+            due: components["schemas"]["PersonView"][];
         };
         /**
          * YouView

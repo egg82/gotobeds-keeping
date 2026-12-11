@@ -48,12 +48,12 @@ cheated of time:
   last day the pages end on that day's `skip_line`, in the shop's voice. Any other pass, a wait's too, ends on one line
   of a few sentences the server composes from what passed, so the player can tell empty days from missed story:
   how long it is until play lands, counted as the date difference the way players count it (Monday to Saturday is "Five
-  days later.", and the next day "The next day."; design ruling on #826), as a sentence of its own, then the feasts among the days, the carter's days, Saturday's chalk and whether it moved (a mark that moved only because a name was written that week says so, in a line of its own), and a Thursday Mr Cobb
-  read the door and did not come in. When Cobb is said his is the last sentence and the carter is left out. Over 14
+  days later.", and the next day "The next day."; design ruling on #826), as a sentence of its own, then the feasts among the days in one sentence, and each of the carter's days, Saturday's chalk and whether it moved (a mark that moved only because a name was written that week says so, in a line of its own), and a Thursday Mr Cobb
+  read the door and did not come in as a sentence of its own, in the calendar order of the day each first fell on (a Thursday said after a Saturday would read as the Thursday that follows). When Cobb is said the carter is left out. Over 14
   days later only the feasts are said, and the chalk if it stood still at least once; over 30 days later the count is in months
   (30.4 days a month, rounded half up, "nearly" when the days fall short of the whole, "over" when they run a week or
   more past it). Days none of which carried a calendar event are called quiet, except the one next day, and the quiet opener counts the days that went unplayed, not the date difference (#864): one reads "After a quiet Wednesday." (its weekday), two or more "After two quiet days." (the number in words); the plain form counts the date difference ("Two days later."). Each fact is an authored fragment picked by event id and count
-  (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them. Cobb's and the chalk's facts are each a bag of three or four wordings, picked by the week the fact fell in (a seeded shuffle bag, so a save hears each before any repeats, and the same pass always says the same one); the wording is flavour, never a different fact.
+  (`app/gotobeds_app/content/data/counter/days_passed.json`), and a person is named only once the player has met them. Cobb's and the chalk's facts are each a bag of three or four wordings, picked by the week the fact fell in (a seeded shuffle bag, so a save hears each before any repeats, and the same pass always says the same one); the wording is flavour, never a different fact, and one that names a weekday leads with it, as the carter's and the chalk's do too ("On Thursday, Mr Cobb reads the water mark..."; the chalk's "still, then moved" and "mixed" wordings keep their time phrase beside its partner).
   Once an ending is fixed the wall holds (`docs/decisions/endings.md, "Once an ending is fixed, play is its own
   scenes"`), so a ring
   whose due day falls among the days passed is said to hold, in place of the chalk, which bears on nothing then: "Four
@@ -236,6 +236,12 @@ it lands: "End morning · to night", "End night · to Thu 5 Feb", the day in the
 unless it is the morning. The server says it (the state's `end_lands`, from the same run `end_slot` commits, with
 `past_next`); the page does no date arithmetic. The end-of-slot sheet's End button carries the same label (one action, one
 vocabulary entry). When it lands on the next slot the label is "End morning" as ever.
+The counter shows the week ahead as a strip of seven days at the head of the ledger column, today first (the state's `week`, from the same run as
+`end_lands`): a day play lands on is a raised board and a day that passes is flat and dim, so the greyed cell says it and the label does not.
+A day carries the village's name for it ("Carter", "Cobb", "Chalk") and "<first name> due" where a commission is last servable. Today's cell
+carries the weekday and the village's name, so the plaque under it keeps the hours and the law, and the back room's plaque keeps its own date. The
+End sheet says what the skipped days pass in the same composed line the page shows after them (`skip_line`), not a second composer, without the count ("Three days later."): its button already says where play lands. A pass that has only the count to say leaves `skip_line` empty, and the sheet keeps "The day ends and the next begins."; when `skip_line` is said, it stands where that line would. The page does no
+date arithmetic, and the strip changes no state.
 "End morning" is the only control that passes time, whether the slot is done or ended early. "Go on" is talk only: on
 a done slot's closing line it closes the slip, passes no time and moves the focus to End, and while the step about the
 slot passing is up, End is the control it lights (design ruling on #562, superseding the stood-down End of #413: the

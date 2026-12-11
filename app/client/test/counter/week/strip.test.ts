@@ -1,0 +1,33 @@
+// The week strip: seven cells from the API's `week`, today first. A day play lands on is `played`, a day that passes is
+// `passes`; the labels are the village's names and "<first name> due". From captured API output (a week with a lapsing
+// commission, Wednesday and Thursday passing).
+import assert from 'node:assert/strict';
+import type { StateView } from '../../../src/api';
+import { counterFrom } from '../../../src/counter/facts';
+import { plaque } from '../../../src/counter/scene';
+import { drawStrip } from '../../../src/counter/time/strip';
+import { FakeDocument, asDoc, asFake } from '../../dom';
+import lapsing from '../fixtures/lapse/state_commission_lapsing.json';
+
+const doc = asDoc(new FakeDocument());
+const counter = counterFrom(lapsing as StateView);
+const strip = asFake(drawStrip(doc, counter.week));
+const cells = strip.kids.map((k) => (typeof k === 'string' ? null : k)).filter((k) => k !== null);
+
+assert.equal(cells.length, 7, 'seven days');
+assert.deepEqual(cells.map((c) => c.className.split(' ').filter((x) => x !== 'day')),
+  [['played', 'today'], ['played'], ['played'], ['played'], ['played'], ['passes'], ['passes']], 'today first; Wednesday and Thursday pass');
+assert.deepEqual(cells.map((c) => c.dataset['day']), counter.week.map((d) => String(d.day.day)), 'a cell names its day by the API\'s number');
+const said = (i: number) => cells[i]!.kids.map((k) => (typeof k === 'string' ? k : k.className + ':' + k.text));
+assert.ok(said(0).includes('wd:Fri') && said(0).includes('what:Carter'), 'today carries the weekday and the village\'s name');
+assert.ok(said(3).includes('due:Bryony due'), 'a deadline names the first name');
+assert.ok(said(6).includes('what:Cobb'), 'Cobb shows on a day that passes');
+assert.ok(said(5).includes('sr:no play'), 'a passing day says so to a screen reader');
+assert.ok(said(0).includes('sr:today'), 'today says so to a screen reader');
+
+// The control: a week with no passing day draws none.
+assert.equal(asFake(drawStrip(doc, counter.week.map((d) => ({ ...d, played: true })))).kids.filter((k) => typeof k !== 'string' && k.classList.contains('passes')).length, 0);
+
+// The counter's plaque leaves the weekday to today's cell; the back room's keeps it.
+assert.equal(asFake(plaque(doc, counter, false)).kids.filter((k) => typeof k !== 'string' && k.className === 'when').length, 0);
+assert.equal(asFake(plaque(doc, counter)).kids.filter((k) => typeof k !== 'string' && k.className === 'when').length, 1);

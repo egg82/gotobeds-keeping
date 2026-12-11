@@ -22,6 +22,7 @@ from .passing.empty import holding, passes
 from .skip import ChapterSkip, chapter_skip, stop_day
 from .slots import day_facts, enter
 from .state import Open, State
+from .supply.schedule import WEEK_DAYS
 from .wait import Due, WaitPreview, preview_wait
 from .world import World
 
@@ -190,6 +191,25 @@ def preview_end_slot(state: State, world: World) -> EndSlotPreview:
     `"none"` in that order. When `skipped` is not empty the ledger it lands with is empty: a skip never passes open
     work."""
     return run_end_slot(state, world)[0]
+
+
+@dataclass(frozen=True)
+class WeekDay:
+    facts: DayFacts
+    played: bool
+    """Play lands on the day when each slot is ended in turn from now: today, and every day an `EndSlot` arrives on. The
+    days a run skips pass without play."""
+
+
+def week(state: State, world: World) -> tuple[WeekDay, ...]:
+    """The `WEEK_DAYS` days from today, each played or passing as ending slot after slot, with everything let go, plays
+    out: the same run `preview_end_slot` takes its landing from, carried on from where it lands. Changes nothing."""
+    last = state.day + WEEK_DAYS - 1
+    played, at = {state.day}, state
+    while at.day < last:
+        at = run_end_slot(at, world)[1]
+        played.add(at.day)
+    return tuple(WeekDay(day_facts(state, world, d), d in played) for d in range(state.day, last + 1))
 
 
 def waitable(state: State, world: World) -> tuple[Waitable, ...]:
