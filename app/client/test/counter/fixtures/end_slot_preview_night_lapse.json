@@ -88,6 +88,8 @@
    "no_counter_time": false
   }
  ],
+ "stays": [],
+ "stays_gone": [],
  "gives_way": [],
  "skipped": [],
  "skip_line": null,
