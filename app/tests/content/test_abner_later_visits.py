@@ -18,6 +18,7 @@ from gotobeds_app.engine import (
 from gotobeds_app.engine.passing.stood import stands
 from gotobeds_app.minigames.ring import unthread
 from gotobeds_app.sim import play
+from tests.guided import unheld
 
 
 @cache
@@ -39,7 +40,7 @@ def drive(serve: Mapping[str, str], until: int) -> tuple[State, list[int]]:
         beat = counter(state, world)
         if beat is not None:
             served = beat in serve and all(o.visit != beat for o in state.ledger)  # once served, Next asks no terms
-            state = apply(state, Serve(beat, _condition(beat, serve[beat]), serve[beat]) if served else Next(), world)
+            state = apply(state, Serve(beat, _condition(beat, serve[beat]), serve[beat]) if served else unheld(state, world, Next()), world)
             continue
         work = [w for w in release_work(state, world) if w.refused is None]
         if work:
@@ -47,7 +48,7 @@ def drive(serve: Mapping[str, str], until: int) -> tuple[State, list[int]]:
             hours.append(case.hours)
             state = apply(state, Unthread(work[0].visit, unthread.winners(case)[0]), world)
             continue
-        state = apply(state, EndSlot(), world)
+        state = apply(state, unheld(state, world, EndSlot()), world)
     return state, hours
 
 

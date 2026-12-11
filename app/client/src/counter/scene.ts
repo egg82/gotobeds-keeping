@@ -212,6 +212,14 @@ export function shelfBar(doc: Document): HTMLElement {
   return bar;
 }
 
+/** End as `endButton` draws it; held with `why`, a tap on it says why in the shop's line. */
+function heldEnd(doc: Document, counter: Counter | null, endSlot: ((control: HTMLElement) => void) | null, actions: Actions,
+  why: string | null): HTMLElement {
+  const button = endButton(doc, counter, endSlot, actions.introduce, why);
+  if (why !== null) button.addEventListener('click', () => actions.say(why));
+  return button;
+}
+
 /** The edge shelf. While a guided First runs, every shelf control but Menu is inert: only the lit one acts. End is the
  * only control that passes the slot, done or not (`endDone`). Menu is never greyed or inert: the server keeps the
  * place, so leaving mid-First comes back to it. */
@@ -228,7 +236,7 @@ function shelf(doc: Document, counter: Counter | null, actions: Actions, guided:
     el(doc, 'span', 'spacer'),
     // Every command is refused once play is over, so End is not drawn: no slot passing, no date after the last day.
     ...(counter?.endCard != null ? [] : [counter?.slotDone === true && !guided ? endDone(doc, counter, (b) => actions.endSlot(b), actions.introduce)
-      : endButton(doc, counter, guided || held !== null ? null : (b) => actions.endSlot(b), actions.introduce, held)]),
+      : heldEnd(doc, counter, guided || held !== null ? null : (b) => actions.endSlot(b), actions, held)]),
     shelfButton(doc, 'icons', 'lantern', 'menu', () => actions.toTitle()),
     via(['props', 'door'], 'to_back_room', counter?.slot.id === 'night' ? live(() => actions.openBackRoom()) : null),
   );

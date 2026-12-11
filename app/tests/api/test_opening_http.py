@@ -7,6 +7,7 @@ from typing import Any
 from fastapi.testclient import TestClient
 
 from gotobeds_app.services import shipped
+from tests.guided import FIRST
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
@@ -33,7 +34,7 @@ def test_a_new_save_opens_on_the_ledger_and_the_command_after_signing_closes_it(
     signed = send(client, save_id, 0, "name", {"name": "Ysolde", "gender": "she"}).json()["state"]
     assert signed["opening"] == opening, "the lines are read after signing, so a reload mid-lines draws them again"
     assert client.get(f"/api/saves/{save_id}/state").json()["opening"] == opening
-    played = send(client, save_id, 1, "next", {}).json()["state"]
+    played = send(client, save_id, 1, "serve", FIRST_SERVE).json()["state"]
     assert played["opening"] is None
 
 
@@ -45,6 +46,8 @@ def test_a_later_save_in_the_same_browser_may_skip_the_opening(make_client: Make
     assert client.get(f"/api/saves/{second}/state").json()["opening"]["skippable"] is True
 
 
+FIRST_SERVE = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
+PROMISE = {"visit": FIRST.visit, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
 ARRIVALS = {x for v in shipped().content.villagers for x in v.arrival}
 
 
@@ -60,13 +63,13 @@ def test_each_villager_arrives_on_their_first_visit_only(make_client: Maker):
     counter = client.get(f"/api/saves/{save_id}/state").json()["counter"]
     assert counter["beat"] == "bryony_gran_tired" and "pages" not in counter
     assert [ln["id"] for ln in counter["lines"][:3]] == ["bryony_arrives", "bryony_greets", "bryony_asks_for_gran"]
-    send(client, save_id, 1, "next", {})
+    send(client, save_id, 1, "serve", PROMISE)
     send(client, save_id, 2, "end_slot", {})
     moved = send(client, save_id, 3, "end_slot", {}).json()["state"]  # Wilf comes on day one's night
     assert moved["counter"]["beat"] == "wilf_eels" and arrival(moved["counter"]) == ["wilf_arrives", "wilf_greets"]
     reloaded = client.get(f"/api/saves/{save_id}/state").json()["counter"]
     assert arrival(reloaded) == ["wilf_arrives", "wilf_greets"], "reloading mid-visit reads it again"
-    served = send(client, save_id, 4, "serve", {"visit": "bryony_gran_tired", "condition": "gran_tired", "remedy": "tonic"})
-    assert served.status_code == 200 and arrival(served.json()["state"]["counter"]) == ["wilf_arrives", "wilf_greets"]
+    made = send(client, save_id, 4, "wait", {"hours": 1})
+    assert made.status_code == 200 and arrival(made.json()["state"]["counter"]) == ["wilf_arrives", "wilf_greets"]
     traded = send(client, save_id, 5, "trade", {"visit": "wilf_eels"}).json()["state"]
     assert traded["counter"]["beat"] == "salt_jar_empty" and arrival(traded["counter"]) == [], "met once, he never arrives again"

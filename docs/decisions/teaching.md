@@ -140,7 +140,8 @@ load check refuses a diagnosis case with more conditions than the plan's `diagno
 
 A guided First's diagnosis visit (`guided` in `visits.json`, the visit's static flag) holds the day while it is at the
 counter. The page offers nothing there but the case: no let-go, no keeping it for later, and no waiting (the bar's End
-is drawn inert and a line says whose case comes first: "<Name>'s case comes first. Settle it before you move on.").
+is drawn inert, and a tap on it says "<Name> is still waiting at the counter.", Making's guided First having no
+explanation of its own to reuse).
 The engine refuses what the page never offers, with `guided_open`: `Decline` of that visit, `Next`, `EndSlot`, `Wait`
 and `WaitFor` (`app/gotobeds_app/engine/counter/guided.py`). So a player who can only press what is offered, and a
 sim player that picks only from the offered choices (`sim/players`), reach the same place: the guided case is the first

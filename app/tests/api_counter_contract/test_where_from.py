@@ -14,7 +14,7 @@ from gotobeds_app.api.views.wall.ledger import ledger_view
 from gotobeds_app.services import shipped
 
 from .play import CASE
-from tests.guided import unheld
+from tests.guided import past_guided, unheld
 
 HERB_BED: dict[str, Any] = {"kind": "herb_bed", "name": None, "who": None, "slot": "afternoon", "weekdays": []}
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
@@ -71,13 +71,13 @@ def test_a_visit_whose_replies_hand_nothing_over_says_nothing_of_where_it_comes_
 
 
 def test_every_remedy_of_an_ordinary_customer_is_from_the_shelf_and_a_scene_has_none():
-    state = _until(engine.apply(engine.new_game(1, world()), engine.Next(), world()),
+    state = _until(past_guided(engine.new_game(1, world()), world()),
                    lambda s: engine.is_customer(world(), engine.counter(s, world()) or ""))
     card = counter_view(state, world())
     assert card is not None and card.case is not None and card.serve_hours == engine.SERVE_HOURS
     assert _from(card) == [(r, "shelf", []) for r in world().cases[card.case].outcomes()]
     assert len(card.remedy_from) == 3
-    scene = counter_view(engine.apply(engine.new_game(1, world()), engine.Next(), world()), world())
+    scene = counter_view(past_guided(engine.new_game(1, world()), world()), world())
     assert scene is not None and (scene.kind, scene.remedy_from) == ("scene", [])
 
 

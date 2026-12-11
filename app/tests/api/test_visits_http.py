@@ -4,10 +4,15 @@ from collections.abc import Callable
 
 from fastapi.testclient import TestClient
 
+from gotobeds_app import engine
+from tests.api.seeded import seed
 from tests.api.test_back_room_http import at_wat
+from tests.api.test_make_http import Save
+from tests.guided import FIRST
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
+FIRST_SERVE = {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}
 
 
 def start(make_client: Maker) -> tuple[TestClient, int]:
@@ -31,29 +36,33 @@ def test_a_diagnosis_is_served_and_a_bad_pairing_is_refused_and_written_nowhere(
 def test_the_next_beat_trades_and_a_wait_over_the_story_is_refused(make_client: Maker):
     client, save_id = start(make_client)
     assert send(client, save_id, 0, "trade", {"visit": "wilf_eels"}).json() == {"error": "not_here"}
-    for n, kind in enumerate(("next", "end_slot", "end_slot")):
-        assert send(client, save_id, n, kind, {}).status_code == 200
-    traded = send(client, save_id, 3, "trade", {"visit": "wilf_eels"})
+    for n, (kind, payload) in enumerate([("serve", FIRST_SERVE), ("end_slot", {})]):
+        assert send(client, save_id, n, kind, payload).status_code == 200
+    traded = send(client, save_id, 2, "trade", {"visit": "wilf_eels"})
     assert traded.status_code == 200 and traded.json()["state"]["hours_left"] == 5
-    assert send(client, save_id, 4, "next", {}).status_code == 200  # the empty salt jar
-    assert send(client, save_id, 5, "next", {}).json() == {"error": "nothing_here"}
+    assert send(client, save_id, 3, "next", {}).status_code == 200  # the empty salt jar
+    assert send(client, save_id, 4, "next", {}).json() == {"error": "nothing_here"}
     due = client.get(f"/api/saves/{save_id}/wait-preview", params={"target": "nine_nights"})
     assert (due.status_code, due.json()) == (422, {"error": "played_day_between"})
 
 
-def test_the_guided_first_hides_its_declines_but_the_engine_still_accepts_them_and_a_note_can_be_declined(make_client: Maker):
+def test_the_guided_first_hides_its_declines_and_the_engine_refuses_them_but_a_note_can_be_declined(make_client: Maker):
     client, save_id = start(make_client)
     state = client.get(f"/api/saves/{save_id}/state").json()
     assert (state["counter"]["beat"], state["counter"]["guided"]) == ("bryony_gran_tired", True)
     assert (state["counter"]["declinable"], state["counter"]["deferrable"]) == (False, False)  # the guided First offers neither
-    let_go = send(client, save_id, 0, "next", {}).json()["state"]
-    [note] = let_go["ledger"]
-    assert (note["visit"], note["declinable"]) == ("bryony_gran_tired", True)
-    assert let_go["counter"] is None or let_go["counter"]["declinable"] is False
-    declined = send(client, save_id, 1, "decline", {"visit": "bryony_gran_tired"})
+    for kind, payload in (("next", {}), ("decline", {"visit": "bryony_gran_tired"}), ("end_slot", {})):
+        held = send(client, save_id, 0, kind, payload)
+        assert (held.status_code, held.json()) == (422, {"error": "guided_open"}), kind
+    assert send(client, save_id, 0, "serve", FIRST_SERVE).status_code == 200
+    save = Save.of(client, save_id)
+    save.log = 1
+    seed(save, lambda s: engine.EndSlot() if not s.ledger else None)
+    [note] = save.state()["ledger"]
+    assert (note["visit"], note["declinable"]) == ("bryony_tom_cough", True)
+    declined = save.send("decline", {"visit": "bryony_tom_cough"})
     assert declined.status_code == 200 and declined.json()["state"]["ledger"] == []
-    again = client.post(f"/api/saves/{save_id}/commands", headers=W,
-                        json={"after": 2, "kind": "decline", "payload": {"visit": "bryony_gran_tired"}})
+    again = save.send("decline", {"visit": "bryony_tom_cough"})
     assert (again.status_code, again.json()) == (422, {"error": "not_here"})
 
 

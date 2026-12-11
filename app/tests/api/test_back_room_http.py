@@ -96,6 +96,7 @@ def test_bryony_asking_offers_the_cut_in_and_either_pick_owes_grans_keeping(make
 
 def test_staying_up_is_priced_before_it_is_chosen_and_then_does_what_it_said(make_client: Maker) -> None:
     save = Save(make_client)
+    save.past_first()
     while save.state()["slot"] != "night":
         save.send("end_slot")
     before = save.state()

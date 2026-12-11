@@ -6,6 +6,7 @@ from collections.abc import Callable
 from gotobeds_app import engine
 from gotobeds_app.minigames.diagnosis import check_case
 from gotobeds_app.services import shipped
+from tests.guided import unheld
 
 LIB = shipped()
 WORLD = LIB.world()
@@ -75,7 +76,7 @@ def test_sending_bryony_to_gran_first_closes_her_visit_at_the_trust_telling_her_
     for _ in range(120):
         if engine.counter(state, WORLD) == "bryony_tom_cough":
             break
-        state = engine.apply(state, engine.Next() if engine.counter(state, WORLD) else engine.EndSlot(), WORLD)
+        state = engine.apply(state, unheld(state, WORLD, engine.Next() if engine.counter(state, WORLD) else engine.EndSlot()), WORLD)
     told, gran = (engine.apply(state, engine.Serve("bryony_tom_cough", "bryony_unwilling", r), WORLD)
                   for r in SECONDS["bryony_tom_cough"])
     assert (told.results[-1], gran.results[-1]) == (("bryony_tom_cough", "bryony_told"), ("bryony_tom_cough", "bryony_to_gran"))

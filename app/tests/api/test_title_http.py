@@ -4,6 +4,7 @@ from fastapi.testclient import TestClient
 
 from gotobeds_app.accounts.interface import CODES_PER_ACCOUNT, GUESSES_PER_CLIENT
 from tests.api.test_saves_http import ORIGIN, second_browser
+from tests.guided import FIRST
 
 SUMMARY_KEYS = {"day", "weekday", "day_of_month", "month", "feast", "village_names"}
 
@@ -13,7 +14,11 @@ def start(client: TestClient) -> dict[str, object]:
 
 
 def end_slots(client: TestClient, save_id: object, times: int) -> None:
-    for after in range(times):
+    """Serves the guided First (the day waits on her), then ends the slot `times` times."""
+    first = client.post(f"/api/saves/{save_id}/commands", headers=ORIGIN, json={
+        "after": 0, "kind": "serve", "payload": {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy}})
+    assert first.status_code == 200
+    for after in range(1, times + 1):
         done = client.post(f"/api/saves/{save_id}/commands", headers=ORIGIN,
                            json={"after": after, "kind": "end_slot", "payload": {}})
         assert done.status_code == 200

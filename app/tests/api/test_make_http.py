@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from gotobeds_app import engine
 from gotobeds_app.api.stock_views import recipes_view
 from gotobeds_app.services import shipped
+from tests.guided import FIRST
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
@@ -33,6 +34,14 @@ class Save:
             self.log += 1
         return sent
 
+    def promise_first(self):
+        """Promises the guided First her sleep tea, which leaves her commission open on the wall till she calls back."""
+        return self.send("serve", {"visit": FIRST.visit, "condition": "bryony_sleepless", "remedy": "sleep_tea"})
+
+    def past_first(self):
+        """Serves the guided First its neutral answer (`tests/guided.py`): the engine holds the day until she is answered."""
+        return self.send("serve", {"visit": FIRST.visit, "condition": FIRST.condition, "remedy": FIRST.remedy})
+
     def state(self) -> dict[str, Any]:
         return self.client.get(f"/api/saves/{self.id}/state").json()
 
@@ -49,7 +58,7 @@ def test_day_one_opens_with_its_stock_and_nothing_to_make(make_client: Maker):
 
 def test_ebbas_label_offers_the_sleep_tea_with_its_hours_and_making_it_moves_the_stock(make_client: Maker):
     save = Save(make_client)
-    afternoon = save.send("next").json()["state"]
+    afternoon = save.past_first().json()["state"]
     assert afternoon["counter"]["beat"] == "sleep_tea_label"
     assert afternoon["recipes"] == [{
         "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 2, "refused": None, "missing": [], "author": "ebba", "forgotten": False,
@@ -77,7 +86,7 @@ def test_a_make_the_rules_refuse_is_422_with_its_code_and_writes_nothing(make_cl
 
 def test_a_trade_says_whether_it_can_be_taken(make_client: Maker):
     save = Save(make_client)
-    save.send("next")
+    save.promise_first()
     save.send("end_slot")
     trade = save.send("end_slot").json()["state"]["counter"]["trade"]
     assert trade["takeable"] is True
@@ -87,7 +96,8 @@ def test_a_trade_says_whether_it_can_be_taken(make_client: Maker):
 
 def test_salting_the_kept_eel_says_the_shops_line_and_leaves_the_eel(make_client: Maker):
     save = Save(make_client)
-    for kind, payload in [("next", {}), ("end_slot", {}), ("end_slot", {}), ("trade", {"visit": "wilf_eels"}),
+    save.promise_first()
+    for kind, payload in [("end_slot", {}), ("end_slot", {}), ("trade", {"visit": "wilf_eels"}),
                           ("end_slot", {}), ("trade", {"visit": "josiah_cart"}), ("end_slot", {})]:
         assert save.send(kind, payload).status_code == 200
     assert [(r["id"], r["refused"]) for r in save.state()["recipes"]] == [("sleep_tea", None), ("salt_eel", None), ("chestnut_bottle", "not_in_stock")]

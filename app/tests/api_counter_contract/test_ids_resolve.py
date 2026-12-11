@@ -30,7 +30,7 @@ def test_the_case_the_counter_names_is_in_the_case_route(make_client: Maker):
 
 def test_a_ledger_entrys_visit_is_a_case_the_page_can_open(make_client: Maker):
     play = start(make_client)
-    entry = play.send("next").json()["state"]["ledger"][0]
+    entry = play.send("serve", {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}).json()["state"]["ledger"][0]
     assert play.case(entry["visit"]).status_code == 200
     assert entry["villager"]["id"] == "bryony"
 

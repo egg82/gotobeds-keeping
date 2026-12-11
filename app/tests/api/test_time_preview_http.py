@@ -7,6 +7,7 @@ from gotobeds_app import engine
 from gotobeds_app.services import shipped
 from tests.api.seeded import seed, world_of
 from tests.api.test_make_http import Save
+from tests.guided import FIRST
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
@@ -15,6 +16,10 @@ Maker = Callable[[int], TestClient]
 def start(make_client: Maker) -> tuple[TestClient, int]:
     client = make_client(1)
     return client, client.post("/api/saves", headers=W).json()["save_id"]
+
+
+PROMISE = {"visit": FIRST.visit, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
+"""Her sleep tea promised: she is served, and her commission stays open on the ledger."""
 
 
 def send(client: TestClient, save_id: int, after: int, kind: str, payload: dict[str, object]):
@@ -39,10 +44,11 @@ def test_the_end_slot_preview_names_each_beat_ahead_with_its_effect_and_changes_
 
 def test_ending_the_slot_does_what_the_preview_said(make_client: Maker):
     client, save_id = start(make_client)
+    assert send(client, save_id, 0, "serve", PROMISE).status_code == 200
     body = client.get(f"/api/saves/{save_id}/end-slot-preview").json()
-    state = send(client, save_id, 0, "end_slot", {}).json()["state"]
+    state = send(client, save_id, 1, "end_slot", {}).json()["state"]
     assert (state["slot"], state["day"], state["hours_left"]) == (body["next_slot"], body["arrives"]["day"], 4)
-    assert [(o["visit"], o["due"]["day"]) for o in state["ledger"]] == [("bryony_gran_tired", body["ahead"][0]["due"]["day"])]
+    assert [(o["visit"], o["due"]["day"]) for o in state["ledger"]] == [("bryony_gran_tired", 13)]
     after = client.get(f"/api/saves/{save_id}/end-slot-preview").json()
     assert (after["ahead"], after["next_slot"]) == ([], "night")
 
@@ -51,6 +57,8 @@ def test_the_night_preview_says_what_lapses_as_the_day_turns(make_client: Maker)
     client, save_id = start(make_client)
     save = Save.of(client, save_id)
     world = world_of(save)
+    send(client, save_id, 0, "serve", PROMISE)
+    save.log = 1
     seed(save, lambda s: None if s.day == 13 and s.slot is engine.Slot.NIGHT
          else engine.Next() if engine.counter(s, world) else engine.EndSlot())
     n = save.log
@@ -75,8 +83,10 @@ def test_waitable_lists_every_feast_and_event_with_its_preview_or_refusal(make_c
     assert (by_id["cobb"]["arrives"], by_id["cobb"]["refused"]) == (None, "played_day_between")
     assert all("preview" not in w for w in items)
     assert client.get(f"/api/saves/{save_id}/state").json()["commands"] == 0
-    assert send(client, save_id, 0, "wait_for", {"target": "cobb"}).json() == {"error": "played_day_between"}
-    assert send(client, save_id, 0, "wait_for", {"target": "carter"}).status_code == 200
+    assert send(client, save_id, 0, "wait_for", {"target": "carter"}).json() == {"error": "guided_open"}
+    assert send(client, save_id, 0, "serve", PROMISE).status_code == 200
+    assert send(client, save_id, 1, "wait_for", {"target": "cobb"}).json() == {"error": "played_day_between"}
+    assert send(client, save_id, 1, "wait_for", {"target": "carter"}).status_code == 200
 
 
 def test_the_previews_need_a_save_of_the_callers(make_client: Maker):
