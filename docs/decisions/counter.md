@@ -240,7 +240,7 @@ played morning brings ordinary customers after its story beats, each with a smal
   moved or cut, never held: the hold is for a line whose beat only the player's own play can bring (Amos's stuck-mark
   lines), which no steered run makes.
   A line only the nightly says stays held with a `sweep` field (#910): `"reach"` for a line the `--reach` policies' runs say
-  (`tries_every_answer`), `"seeds"` for one only the seeded random runs of `--seeds N` say. The pull request's `--seeds 0`
+  (`tries_every_answer`), `"seeds"` for one only the seeded random runs of `--seeds N` say (no line is held for it today). The pull request's `--seeds 0`
   leaves such a line alone, the nightly's sweep named on it fails if its runs miss the line, and a line held with no
   `sweep` fails as stale on any sweep that says it. `--reach` answers only for the lines held for it.
 - **Cobb's Thursdays are placed scenes, not customers** (#643). He accepts nothing from a shop he inspects, so he never
