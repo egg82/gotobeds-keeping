@@ -254,6 +254,23 @@ data: a sign names the line it stands in for (`instead_of` in `assessor.json`), 
 read from the stage the door stands at, the state the plaque reads, never from the lines' text (`scene_lines`). The
 sign's line is said by the scene alone, once, and the simulator's repeated-line check watches that.
 
+## The weighing writes down a rare item
+
+Design ruling on #755 (cold playtest 4). Nothing is ever booked: no record of how stock came in is kept, so every rare
+item the shelves hold is one the ledger cannot account for, whatever its source (village bible, "Mr Pellam Cobb", "Ties").
+At the weighing Cobb writes the first rare ingredient the shelves hold, in data order, and the stage-2 notice cites that
+item. Rare is a field on the ingredient (`rare`, with `said`, its lower-case name for mid-sentence; sundew and horse
+chestnut, never the eel, which is kept), and the stages carry the rest as data in `assessor.json`: `writes` on the
+weighing, `cites` on the notice, and for each a `found` object naming the line the new lines follow. The new lines
+play only when there is an item: no rare item held, and the weighing plays its three lines as before, with the notice
+citing nothing. The item is recorded in the weighing's own result, as a row `(cobb_weighs, <ingredient id>)` ahead of its
+`"seen"`, so the notice cites the same item though it was sold since, and no stored form moved. A line says the item with
+an `item` span, filled from `said` (`written.py`). Wat's "check what's on your shelves" stays, since the weighing now reads
+them.
+
+- **Rejected:** a record of how each rare item came in (gift, trade, bought). Nothing is booked, so there is nothing to
+  tell the weighing apart from.
+
 ## Cobb counts the Saltcote children
 
 Forty years ago the hamlet of Saltcote had its children kept from the sickness, and forty-one have stood in its shallows
@@ -380,7 +397,8 @@ day that is, with Ebba's reports and the gauge last among them, and so earn no p
 one without a condition of its own and without `{"beat": <itself>, "is": ["unmet"]}`, so no sign can ride every
 morning (`ride_without_condition`, `ride_without_once`; design rulings on #191 and #193, 2026-12-01). A riding scene
 may name a `villager`, and then rides only on a played day where a visit or scene of theirs comes, which is that
-regular's visit; "their first visit after" is the first such day on which the `when` holds. A beat of theirs placed that
+regular's visit, an ordinary customer of the pool included (#748; `app/gotobeds_app/engine/counter/customers.py`,
+`coming`); "their first visit after" is the first such day on which the `when` holds. A beat of theirs placed that
 day whose own `when` does not hold, such as an echo of an offer that was not turned down, is no visit, so the regular
 does not walk in to say a sign with nothing else to come for.
 

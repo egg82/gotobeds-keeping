@@ -1,13 +1,15 @@
 {
  "state": {
-  "save_id": 117,
-  "commands": 256,
-  "day": 150,
-  "month": 7,
-  "day_of_month": 1,
-  "weekday": "wednesday",
+  "save_id": 1,
+  "commands": 272,
+  "day": 149,
+  "month": 6,
+  "day_of_month": 30,
+  "weekday": "tuesday",
   "feast": null,
-  "village_names": [],
+  "village_names": [
+   "Carter"
+  ],
   "moon": "waning_gibbous",
   "season": "green",
   "weather": "fog",
@@ -47,17 +49,17 @@
     "count": 1
    },
    {
+    "id": "horse_chestnut",
+    "kind": "ingredient",
+    "name": "Horse chestnuts",
+    "icon": "chestnut",
+    "count": 2
+   },
+   {
     "id": "sage",
     "kind": "ingredient",
     "name": "Sage",
     "icon": "sage",
-    "count": 1
-   },
-   {
-    "id": "sundew",
-    "kind": "ingredient",
-    "name": "Sundew",
-    "icon": "sundew",
     "count": 1
    }
   ],
@@ -185,75 +187,6 @@
     "renewal": null
    },
    {
-    "ring": "bryony",
-    "name": "Bryony's keeping",
-    "asked_by": {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
-    },
-    "kept": {
-     "id": "bryony",
-     "name": "Bryony Teale",
-     "portrait": "bryony"
-    },
-    "due": {
-     "day": 454,
-     "month": 5,
-     "day_of_month": 1,
-     "weekday": "saturday",
-     "years_ahead": 1,
-     "feast": {
-      "id": "may_day",
-      "name": "May Day",
-      "hour": null
-     },
-     "village_names": [
-      "Chalk"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "chalk",
-       "name": "The chalk",
-       "hour": null
-      },
-      {
-       "id": "may_fair",
-       "name": "The May fair",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "green",
-     "weather": null
-    },
-    "is_due": false,
-    "holds_through": {
-     "day": 457,
-     "month": 5,
-     "day_of_month": 4,
-     "weekday": "tuesday",
-     "years_ahead": 1,
-     "feast": null,
-     "village_names": [
-      "Carter"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "carter",
-       "name": "The carter",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "green",
-     "weather": "fog"
-    },
-    "renewal": null
-   },
-   {
     "ring": "browband",
     "name": "The mare's browband",
     "asked_by": {
@@ -275,23 +208,15 @@
   "stay_up": {
    "hours": 6,
    "sleeps": {
-    "day": 151,
+    "day": 150,
     "month": 7,
-    "day_of_month": 2,
-    "weekday": "thursday",
+    "day_of_month": 1,
+    "weekday": "wednesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
+    "village_names": [],
     "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "green",
     "weather": "fog"
@@ -306,7 +231,7 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     },
-    "trust": 7
+    "trust": 6
    },
    {
     "patron": {
@@ -334,12 +259,12 @@
    }
   ],
   "costs": {
-   "years_spent": 33,
-   "next_keeping_years": 9,
+   "years_spent": 25,
+   "next_keeping_years": 8,
    "years_limit": 45,
    "takes_last_years": false,
-   "years_after_next": 42,
-   "room_after_next": 0,
+   "years_after_next": 33,
+   "room_after_next": 1,
    "mornings_slept": 2,
    "sleep_band": 1,
    "memories_spent": 0,
@@ -370,19 +295,19 @@
   "chalk": {
    "readings": [
     {
-     "inches": 38,
+     "inches": 36,
      "stuck": false
     },
     {
-     "inches": 35,
+     "inches": 33,
      "stuck": false
     },
     {
-     "inches": 32,
+     "inches": 30,
      "stuck": false
     },
     {
-     "inches": 29,
+     "inches": 27,
      "stuck": false
     }
    ],
@@ -404,7 +329,7 @@
    "wall.jar": "linctus_jar",
    "counter.cups": null,
    "counter.mid_a": null,
-   "counter.mid_b": null,
+   "counter.mid_b": "basket",
    "counter.books": "book_stack",
    "back.table": null,
    "back.crates": "crates_pair"
@@ -543,21 +468,21 @@
   "end_lands": {
    "slot": "morning",
    "day": {
-    "day": 158,
+    "day": 152,
     "month": 7,
-    "day_of_month": 9,
-    "weekday": "thursday",
+    "day_of_month": 3,
+    "weekday": "friday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [
-     "Cobb"
+     "Carter"
     ],
-    "moon": "waning_crescent",
+    "moon": "waning_gibbous",
     "events": [
      {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
      }
     ],
     "closed": [],
@@ -724,7 +649,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 256,
+  "after": 272,
   "said": [
    {
     "line": {

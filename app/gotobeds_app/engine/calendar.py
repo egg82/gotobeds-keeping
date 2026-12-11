@@ -70,6 +70,9 @@ class Event:
     closes_after: str | None = None
     """With `closes_in_ending`: the id of the feast the ending plays at. The closure holds only on days after its first
     day, so the years before the ending can play are ordinary ones."""
+    played: bool = False
+    """Every day it holds before the ending day is a played day, which the content checks hold
+    (docs/decisions/days.md, "Every played day is worth playing")."""
 
 
 @dataclass(frozen=True)

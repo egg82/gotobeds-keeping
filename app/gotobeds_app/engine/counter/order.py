@@ -26,7 +26,7 @@ from ..state import State, replace
 from ..world import World
 from .customers import coming, holding
 from .terms import asking
-from .riding import riding
+from .riding import rides
 from .waiting import waiting
 
 
@@ -54,8 +54,7 @@ def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str,
     played = world.content.played_by_day.get(day)
     if played is None or played.quiet:
         return dawn + here
-    rides = tuple(s for s, theirs in riding(world, day) if theirs is None or any(comes(state, world, b) for b in theirs))
-    return dawn + here + riders(state, world, day) + rides
+    return dawn + here + riders(state, world, day) + rides(state, world, day)
 
 
 def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:

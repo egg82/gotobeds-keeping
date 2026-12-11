@@ -23,7 +23,7 @@ def check(lib: Library = LIB, data: dict[str, Any] | None = None) -> list[tuple[
     return [(p.where, p.reason, p.detail) for p in check_affordable(lib.content, lib.calendar, lib.forgettings, data)]
 
 
-TOM_ASK, TOM_DUE = 176, 186
+TOM_ASK, TOM_DUE = 177, 187
 RECIPES_REACHED = 185
 
 
@@ -49,7 +49,7 @@ def test_a_case_whose_cheapest_burn_outruns_the_recipes_offered_is_refused_at_it
     assert check(dearer) == [(WHERE["lettice_brother"], "unaffordable", ("3>2",))]
 
 
-def test_tom_is_short_a_recipe_on_day_176_but_has_it_by_his_due_day() -> None:
+def test_tom_is_short_a_recipe_on_day_177_but_has_it_by_his_due_day() -> None:
     assert len(recipes_offered(WORLD, TOM_ASK)) == 2 and len(recipes_offered(WORLD, RECIPES_REACHED)) == 3
     assert check(data={"held": []}) == []
 
@@ -62,7 +62,7 @@ def test_a_forgetting_whose_recipes_come_after_its_due_day_is_refused() -> None:
 
 
 def test_a_forgetting_whose_recipes_come_on_the_due_day_with_no_night_left_is_refused(monkeypatch: pytest.MonkeyPatch) -> None:
-    close(monkeypatch, lambda d, s: s is Slot.NIGHT and d in (RECIPES_REACHED, TOM_DUE))
+    close(monkeypatch, lambda d, s: s is Slot.NIGHT and RECIPES_REACHED <= d <= TOM_DUE)
     assert check() == [(WHERE["tom_bryony"], "unaffordable", (f"no_slot:{TOM_ASK + 10}",))]
 
 
@@ -82,7 +82,7 @@ def test_a_held_case_now_in_reach_must_have_its_line_removed() -> None:
 
 
 def test_the_loader_refuses_an_unaffordable_case(monkeypatch: pytest.MonkeyPatch) -> None:
-    close(monkeypatch, lambda d, s: s is Slot.NIGHT and d in (RECIPES_REACHED, TOM_DUE))
+    close(monkeypatch, lambda d, s: s is Slot.NIGHT and RECIPES_REACHED <= d <= TOM_DUE)
     with pytest.raises(ContentCheckError) as e:
         load_content()
     assert [(p.where, p.reason) for p in e.value.problems] == [(WHERE["tom_bryony"], "unaffordable")]

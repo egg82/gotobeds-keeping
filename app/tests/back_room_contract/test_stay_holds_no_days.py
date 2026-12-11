@@ -14,25 +14,24 @@ KEEPING = Open("bryony_gran_tired", 100, owes="sleep_tea", outcome="bryony_sleep
 
 
 def lapse_night() -> State:
-    return at_night(walk(offered(), 153), 153)
+    return at_night(walk(offered(), 152), 152)
 
 
 def test_a_night_ends_with_a_skip_while_the_stay_is_callable() -> None:
     after = apply(lapse_night(), EndSlot(), WORLD)
-    assert after.day == 158 and after.ledger == ()
-    assert [w.refused for w in call_work(at_night(after, 158), WORLD)] == [None], "still callable on the next played night"
+    assert after.day == 156 and after.ledger == ()
+    assert [w.refused for w in call_work(at_night(after, 156), WORLD)] == [None], "still callable on the next played night"
 
 
 def test_the_sheet_on_the_lapse_night_shows_the_skip_and_the_stay_still_callable() -> None:
     preview = preview_end_slot(lapse_night(), WORLD)
-    assert preview.arrives.day == 158 and [d.day for d in preview.skipped] == [154, 155, 156, 157]
+    assert preview.arrives.day == 156 and [d.day for d in preview.skipped] == [153, 154, 155]
     assert [(s.day, s.ref, s.gone) for s in preview.stays] == [(159, "wat_teaches_calling", False)]
 
 
 def test_a_skip_past_the_last_night_lists_the_object_as_gone() -> None:
-    state = replace(at_night(walk(offered(), 158), 158), day=158)
-    after = preview_end_slot(state, WORLD)
-    assert after.arrives.day == 162
+    after = preview_end_slot(at_night(lapsed(), 159), WORLD)
+    assert after.arrives.day == 163
     assert [(s.day, s.ref, s.gone) for s in after.stays] == [(159, "wat_teaches_calling", True)]
 
 
@@ -48,8 +47,8 @@ def test_letting_an_owed_calling_go_lapses_it_now_and_ends_its_stay() -> None:
 def test_letting_a_lapsed_stay_go_ends_it_and_costs_nothing_more() -> None:
     state = walk(offered(), 154)
     after = apply(state, engine.LetItGo("wat_teaches_calling"), WORLD)
-    assert after.trust == state.trust and call_work(at_night(after, 158), WORLD) == ()
-    assert apply(at_night(after, 153), EndSlot(), WORLD).day >= 158
+    assert after.trust == state.trust and call_work(at_night(after, 156), WORLD) == ()
+    assert apply(at_night(after, 153), EndSlot(), WORLD).day == 156
 
 
 def test_letting_owed_work_go_settles_it_as_its_lapse_would() -> None:

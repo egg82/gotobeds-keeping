@@ -1,20 +1,20 @@
 {
  "save_id": 239,
  "commands": 37,
- "day": 13,
+ "day": 9,
  "month": 2,
- "day_of_month": 14,
- "weekday": "saturday",
+ "day_of_month": 10,
+ "weekday": "tuesday",
  "feast": null,
  "village_names": [
-  "Chalk"
+  "Carter"
  ],
  "moon": "waning_crescent",
  "season": "winter",
  "weather": "fog",
- "slot": "night",
+ "slot": "morning",
  "slot_closed": false,
- "hours_left": 1,
+ "hours_left": 4,
  "counter": null,
  "ledger": [
   {
@@ -111,21 +111,21 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 2
+   "count": 1
   },
   {
    "id": "bog_myrtle",
    "kind": "ingredient",
    "name": "Bog myrtle",
    "icon": "myrtle",
-   "count": 2
+   "count": 1
   },
   {
    "id": "comfrey",
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 2
+   "count": 1
   },
   {
    "id": "reed_salve",
@@ -139,7 +139,7 @@
    "kind": "ingredient",
    "name": "Sage",
    "icon": "sage",
-   "count": 2
+   "count": 1
   },
   {
    "id": "salt",
@@ -160,10 +160,166 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 2
+   "count": 1
   }
  ],
- "recipes": [],
+ "recipes": [
+  {
+   "id": "sleep_tea",
+   "makes": {
+    "id": "sleep_tea",
+    "name": "Sleep tea"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": null,
+   "missing": [],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "salt_eel",
+   "makes": {
+    "id": "salted_eel",
+    "name": "Salted eel"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": "fish"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "salt",
+      "name": "Salt",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "cold_eel",
+      "name": "Eel",
+      "icon": "fish"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "wilf",
+        "name": "Wilf Saberton",
+        "portrait": "wilf"
+       },
+       "slot": null,
+       "weekdays": []
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "chestnut_bottle",
+   "makes": {
+    "id": "bottled_stock",
+    "name": "Bottled remedies for Coldhythe"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "horse_chestnut",
+      "name": "Horse chestnuts",
+      "icon": "chestnut"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "spirits",
+      "name": "Spirits",
+      "icon": "spirits"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "horse_chestnut",
+      "name": "Horse chestnuts",
+      "icon": "chestnut"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "wat",
+        "name": "Wat Fenner",
+        "portrait": "wat"
+       },
+       "slot": null,
+       "weekdays": []
+      }
+     ]
+    },
+    {
+     "ingredient": {
+      "id": "spirits",
+      "name": "Spirits",
+      "icon": "spirits"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ]
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null
+  }
+ ],
  "sourcing": [],
  "wall": [
   {
@@ -286,16 +442,16 @@
    },
    "sticks_mark": true,
    "mark_on": {
-    "day": 20,
+    "day": 13,
     "month": 2,
-    "day_of_month": 21,
+    "day_of_month": 14,
     "weekday": "saturday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Chalk"
     ],
-    "moon": "waxing_crescent",
+    "moon": "waning_crescent",
     "events": [
      {
       "id": "chalk",
@@ -304,8 +460,8 @@
      }
     ],
     "closed": [],
-    "season": "thaw",
-    "weather": "snow"
+    "season": "winter",
+    "weather": "fog"
    },
    "first": true
   }
@@ -313,25 +469,7 @@
  "release_work": [],
  "call_work": [],
  "forget_work": [],
- "stay_up": {
-  "hours": 6,
-  "sleeps": {
-   "day": 14,
-   "month": 2,
-   "day_of_month": 15,
-   "weekday": "sunday",
-   "years_ahead": 0,
-   "feast": null,
-   "village_names": [],
-   "moon": "waning_crescent",
-   "events": [],
-   "closed": [],
-   "season": "thaw",
-   "weather": "fog"
-  },
-  "later": [],
-  "workable": true
- },
+ "stay_up": null,
  "trust": [
   {
    "patron": {
@@ -403,6 +541,10 @@
  "chalk": {
   "readings": [
    {
+    "inches": 54,
+    "stuck": false
+   },
+   {
     "inches": 56,
     "stuck": false
    },
@@ -412,10 +554,6 @@
    },
    {
     "inches": 59,
-    "stuck": false
-   },
-   {
-    "inches": 60,
     "stuck": false
    }
   ],
@@ -474,6 +612,33 @@
   ],
   "last_visit": {
    "on": {
+    "day": 4,
+    "month": 2,
+    "day_of_month": 5,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "winter",
+    "weather": "fog"
+   },
+   "stage": null,
+   "lines": [],
+   "news": false
+  },
+  "next_visit": {
+   "on": {
     "day": 11,
     "month": 2,
     "day_of_month": 12,
@@ -494,33 +659,6 @@
     "closed": [],
     "season": "winter",
     "weather": "fog"
-   },
-   "stage": null,
-   "lines": [],
-   "news": false
-  },
-  "next_visit": {
-   "on": {
-    "day": 18,
-    "month": 2,
-    "day_of_month": 19,
-    "weekday": "thursday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
-    "moon": "waxing_crescent",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
-    "closed": [],
-    "season": "thaw",
-    "weather": "snow"
    },
    "known": true,
    "stage": null,
@@ -545,25 +683,52 @@
  },
  "opening": null,
  "slot_done": true,
- "closing": null,
+ "closing": {
+  "id": "idle_warm_bread",
+  "speaker": {
+   "kind": "shop",
+   "id": null,
+   "name": null
+  },
+  "mood": "neutral",
+  "spans": [
+   {
+    "text": "The kitchen girl from the Bells leaves a heel of bread on your step in a cloth, and goes off without knocking.",
+    "points_at": [],
+    "cue": null
+   }
+  ],
+  "backdrop": null,
+  "figures": [],
+  "light": null,
+  "hand": null
+ },
  "offered_wait": null,
  "end_lands": {
-  "slot": "morning",
+  "slot": "afternoon",
   "day": {
-   "day": 15,
+   "day": 9,
    "month": 2,
-   "day_of_month": 16,
-   "weekday": "monday",
+   "day_of_month": 10,
+   "weekday": "tuesday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [],
+   "village_names": [
+    "Carter"
+   ],
    "moon": "waning_crescent",
-   "events": [],
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    }
+   ],
    "closed": [],
-   "season": "thaw",
+   "season": "winter",
    "weather": "fog"
   },
-  "past_next": true
+  "past_next": false
  },
  "shelves": [
   {

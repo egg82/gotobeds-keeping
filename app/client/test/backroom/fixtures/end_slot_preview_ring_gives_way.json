@@ -3,15 +3,23 @@
  "hours_unspent": 6,
  "next_slot": "morning",
  "arrives": {
-  "day": 246,
+  "day": 247,
   "month": 10,
-  "day_of_month": 5,
-  "weekday": "monday",
+  "day_of_month": 6,
+  "weekday": "tuesday",
   "years_ahead": 0,
   "feast": null,
-  "village_names": [],
+  "village_names": [
+   "Carter"
+  ],
   "moon": "waning_crescent",
-  "events": [],
+  "events": [
+   {
+    "id": "carter",
+    "name": "The carter",
+    "hour": null
+   }
+  ],
   "closed": [],
   "season": "harvest",
   "weather": "rain"
@@ -138,6 +146,20 @@
    "month": 10,
    "day_of_month": 4,
    "weekday": "sunday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waning_crescent",
+   "events": [],
+   "closed": [],
+   "season": "harvest",
+   "weather": "rain"
+  },
+  {
+   "day": 246,
+   "month": 10,
+   "day_of_month": 5,
+   "weekday": "monday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],

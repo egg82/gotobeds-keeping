@@ -12,7 +12,7 @@ from gotobeds_app.services import shipped
 
 LIB = shipped()
 W: World = LIB.world()
-THAW, GREEN = 20, 100
+THAW, GREEN = 19, 100
 
 
 def visit(ident: str) -> Visit:
@@ -83,7 +83,7 @@ def test_a_visit_whose_outcome_cannot_tell_writes_nothing_and_the_control_does()
 
 def test_each_regular_remembers_every_season_but_where_no_later_visit_is_free_to_say_it() -> None:
     """Wilf comes once in winter in every run, so no later winter visit of his is left to say a line. Hob's two winter
-    visits and his harvest ones carry his story lines (the sour churn on day 10, the red heifer, the drove gate after Moss
+    visits and his harvest ones carry his story lines (the sour churn on day 9, the red heifer, the drove gate after Moss
     and his mark on the vestry list), which come first. Measured: none of those four seasons' lines was said in 170 runs
     (seeds 1-10, every player and policy variant), so they are not written."""
     covered = {(p.id, s) for p in W.content.villagers for n in p.news if n.when is not None

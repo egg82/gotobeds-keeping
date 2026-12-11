@@ -1,5 +1,5 @@
-"""The sweep's shards (`sim/sweep/shard.py`): each run's invariants are checked in exactly one shard, every run is played in
-all of them, and a shard goes red on a violation in a run it owns and stays quiet on one it does not."""
+"""The sweep's shards (`sim/sweep/shard.py`): each steered run is played, and so checked, in exactly one shard, the shards' runs
+together are the unsharded runs, and a shard goes red on a violation in a run it owns and plays none it does not."""
 from collections.abc import Iterator
 from dataclasses import replace
 
@@ -7,6 +7,7 @@ import pytest
 
 from gotobeds_app.engine import EndSlotPreview, State, World, preview_end_slot
 from gotobeds_app.sim import play
+from gotobeds_app.sim.branches import check_branches, gated
 from gotobeds_app.sim.sweep.shard import Shard, parse, use
 from tests.sim_contract.lib import library
 
@@ -60,3 +61,36 @@ def test_a_planted_violation_goes_red_in_the_shard_that_owns_the_run_and_only_th
     skipped = play(library(), seed, player, 8)
     assert [f.violation.invariant for f in owned.failures] == ["end_slot_preview"]
     assert skipped.failures == () and skipped.log[:len(owned.log)] == owned.log and skipped.state.day >= 8
+
+
+BEATS = frozenset(b for b, _, _ in list(gated(library().world()))[:6])
+
+
+def _played(count: int) -> list[list[str]]:
+    """The steered runs each shard of `count` plays of the first beats, by name."""
+    out: list[list[str]] = []
+    for i in range(count):
+        use(Shard(i, count))
+        out.append(sorted(b.run.player for b in check_branches(library(), only=BEATS)))
+    return out
+
+
+def test_the_shards_steered_runs_together_are_the_unsharded_runs_once_each():
+    use(Shard())
+    whole = sorted(b.run.player for b in check_branches(library(), only=BEATS))
+    assert len(whole) >= 5
+    for count in (2,):
+        legs = _played(count)
+        assert all(legs) and sorted(n for leg in legs for n in leg) == whole
+
+
+def test_a_planted_violation_in_a_steered_run_goes_red_in_that_runs_shard_only(monkeypatch: pytest.MonkeyPatch):
+    _broken(monkeypatch)
+    use(Shard())
+    red = sorted(b.run.player for b in check_branches(library(), only=BEATS) if b.failures)
+    assert len(red) >= 5
+    for i in range(3):
+        use(Shard(i, 3))
+        shard = check_branches(library(), only=BEATS)
+        assert [b.run.player for b in shard if b.failures] == [b.run.player for b in shard]
+        assert sorted(b.run.player for b in shard if b.failures) == sorted(n for n in red if Shard(i, 3).owns(1, n))

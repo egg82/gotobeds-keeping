@@ -1,58 +1,58 @@
 {
  "state": {
-  "save_id": 73,
-  "commands": 115,
-  "day": 30,
+  "save_id": 35,
+  "commands": 200,
+  "day": 51,
   "month": 3,
-  "day_of_month": 3,
+  "day_of_month": 24,
   "weekday": "tuesday",
   "feast": null,
   "village_names": [
    "Carter"
   ],
-  "moon": "full",
+  "moon": "waxing_crescent",
   "season": "thaw",
-  "weather": "rain",
+  "weather": "fog",
   "slot": "morning",
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "lettice_son_walks",
+   "beat": "ivy_stomach_indigestion",
    "kind": "diagnosis",
    "who": [
     {
-     "id": "lettice",
-     "name": "Lettice Crane",
-     "portrait": "lettice"
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
     }
    ],
    "lines": [
     {
-     "id": "lettice_boy_asks",
+     "id": "ivy_stomach_indigestion_ask",
      "speaker": {
       "kind": "villager",
-      "id": "lettice",
-      "name": "Lettice Crane"
+      "id": "ivy",
+      "name": "Ivy Pask"
      },
      "mood": "worried",
      "spans": [
       {
-       "text": "I want something to ",
+       "text": "I think I've eaten something that had turned. Could you make me up some ",
        "points_at": [],
        "cue": null
       },
       {
-       "text": "stop my boy walking in his sleep",
+       "text": "barley water",
        "points_at": [
         {
          "kind": "condition",
-         "id": "sleepwalking"
+         "id": "bad_food"
         }
        ],
        "cue": null
       },
       {
-       "text": ". Three nights this week I've found his bed empty and him out on the causeway in his nightshirt.",
+       "text": "?",
        "points_at": [],
        "cue": null
       }
@@ -63,31 +63,41 @@
      "hand": null
     },
     {
-     "id": "lettice_boy_answers",
+     "id": "ivy_stomach_indigestion_signs",
      "speaker": {
       "kind": "villager",
-      "id": "lettice",
-      "name": "Lettice Crane"
+      "id": "ivy",
+      "name": "Ivy Pask"
      },
      "mood": "neutral",
      "spans": [
       {
-       "text": "When I call him, ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "he turns round and says he's coming, Mam",
+       "text": "It comes on every time I eat",
        "points_at": [
         {
          "kind": "feature",
-         "id": "answers"
+         "id": "after_food"
         }
        ],
        "cue": null
       },
       {
-       "text": ", as polite as you like.",
+       "text": ", but ",
+       "points_at": [],
+       "cue": null
+      },
+      {
+       "text": "I've slept cool and dry every night",
+       "points_at": [
+        {
+         "kind": "feature",
+         "id": "feverish"
+        }
+       ],
+       "cue": null
+      },
+      {
+       "text": ".",
        "points_at": [],
        "cue": null
       }
@@ -98,66 +108,16 @@
      "hand": null
     },
     {
-     "id": "lettice_boy_boots",
+     "id": "ivy_news_thaw_6",
      "speaker": {
       "kind": "villager",
-      "id": "lettice",
-      "name": "Lettice Crane"
+      "id": "ivy",
+      "name": "Ivy Pask"
      },
-     "mood": "cross",
+     "mood": "neutral",
      "spans": [
       {
-       "text": "And ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "he'd put his boots on and tied a double knot in each",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "boots"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": ". I can't get him to do that for school.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null,
-     "hand": null
-    },
-    {
-     "id": "lettice_boy_post",
-     "speaker": {
-      "kind": "villager",
-      "id": "lettice",
-      "name": "Lettice Crane"
-     },
-     "mood": "worried",
-     "spans": [
-      {
-       "text": "He goes as far as ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "the second post and stops there",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "second_post"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": ". The duck-shooters say a man stands in the reeds by that post at dawn, and none of them know him.",
+       "text": "My rent falls due at Lady Day. Lettice takes part of it in mending, and she writes every shirt on her slate beside my name. She's never got it wrong.",
        "points_at": [],
        "cue": null
       }
@@ -168,7 +128,7 @@
      "hand": null
     }
    ],
-   "case": "lettice_son_walks",
+   "case": "stomach_indigestion",
    "guided": false,
    "trade": null,
    "picks": null,
@@ -176,48 +136,28 @@
    "terms": null,
    "night_short": null,
    "sealed_until": null,
-   "declinable": true,
-   "deferrable": true,
+   "declinable": false,
+   "deferrable": false,
    "blank_list": null,
    "owing": null,
-   "serve_hours": 0,
+   "serve_hours": 1,
    "serve_refused": null,
    "give_way": null,
    "remedy_from": [
     {
-     "remedy": "bedtime_tea",
-     "kind": "made",
-     "needs": [
-      {
-       "ingredient": {
-        "id": "valerian",
-        "name": "Valerian",
-        "icon": "valerian"
-       },
-       "count": 1,
-       "short": 1,
-       "sources": [
-        {
-         "kind": "herb_bed",
-         "name": null,
-         "who": null,
-         "slot": "afternoon",
-         "weekdays": []
-        },
-        {
-         "kind": "trade",
-         "name": null,
-         "who": {
-          "id": "bryony",
-          "name": "Bryony Teale",
-          "portrait": "bryony"
-         },
-         "slot": null,
-         "weekdays": []
-        }
-       ]
-      }
-     ]
+     "remedy": "barley_water",
+     "kind": "shelf",
+     "needs": []
+    },
+    {
+     "remedy": "ginger",
+     "kind": "shelf",
+     "needs": []
+    },
+    {
+     "remedy": "peppermint",
+     "kind": "shelf",
+     "needs": []
     }
    ]
   },
@@ -563,6 +503,20 @@
      "weather": "rain"
     },
     "renewal": null
+   },
+   {
+    "ring": "maud",
+    "name": "Maud's keeping",
+    "asked_by": {
+     "id": "abner",
+     "name": "Abner Thew",
+     "portrait": "abner"
+    },
+    "kept": null,
+    "due": null,
+    "is_due": false,
+    "holds_through": null,
+    "renewal": null
    }
   ],
   "night_work": [],
@@ -641,11 +595,7 @@
   "chalk": {
    "readings": [
     {
-     "inches": 59,
-     "stuck": false
-    },
-    {
-     "inches": 60,
+     "inches": 62,
      "stuck": false
     },
     {
@@ -653,7 +603,11 @@
      "stuck": false
     },
     {
-     "inches": 62,
+     "inches": 60,
+     "stuck": false
+    },
+    {
+     "inches": 59,
      "stuck": false
     }
    ],
@@ -712,8 +666,40 @@
    ],
    "last_visit": {
     "on": {
-     "day": 25,
-     "month": 2,
+     "day": 46,
+     "month": 3,
+     "day_of_month": 19,
+     "weekday": "thursday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Cobb"
+     ],
+     "moon": "new",
+     "events": [
+      {
+       "id": "cobb",
+       "name": "Cobb",
+       "hour": 10
+      },
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "stage": null,
+    "lines": [],
+    "news": false
+   },
+   "next_visit": {
+    "on": {
+     "day": 53,
+     "month": 3,
      "day_of_month": 26,
      "weekday": "thursday",
      "years_ahead": 0,
@@ -732,33 +718,6 @@
      "closed": [],
      "season": "thaw",
      "weather": "fog"
-    },
-    "stage": null,
-    "lines": [],
-    "news": false
-   },
-   "next_visit": {
-    "on": {
-     "day": 32,
-     "month": 3,
-     "day_of_month": 5,
-     "weekday": "thursday",
-     "years_ahead": 0,
-     "feast": null,
-     "village_names": [
-      "Cobb"
-     ],
-     "moon": "waning_gibbous",
-     "events": [
-      {
-       "id": "cobb",
-       "name": "Cobb",
-       "hour": 10
-      }
-     ],
-     "closed": [],
-     "season": "thaw",
-     "weather": "rain"
     },
     "known": true,
     "stage": null,
@@ -788,26 +747,31 @@
   "end_lands": {
    "slot": "afternoon",
    "day": {
-    "day": 30,
+    "day": 51,
     "month": 3,
-    "day_of_month": 3,
+    "day_of_month": 24,
     "weekday": "tuesday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [
      "Carter"
     ],
-    "moon": "full",
+    "moon": "waxing_crescent",
     "events": [
      {
       "id": "carter",
       "name": "The carter",
       "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
      }
     ],
     "closed": [],
     "season": "thaw",
-    "weather": "rain"
+    "weather": "fog"
    },
    "past_next": false
   },
@@ -946,29 +910,95 @@
  },
  "passed": [
   {
-   "day": 28,
+   "day": 47,
    "month": 3,
-   "day_of_month": 1,
-   "weekday": "sunday",
+   "day_of_month": 20,
+   "weekday": "friday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [],
-   "moon": "waxing_gibbous",
-   "events": [],
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waxing_crescent",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    },
+    {
+     "id": "nine_nights",
+     "name": "The nine nights",
+     "hour": null
+    }
+   ],
    "closed": [],
    "season": "thaw",
    "weather": "fog"
   },
   {
-   "day": 29,
+   "day": 48,
    "month": 3,
-   "day_of_month": 2,
+   "day_of_month": 21,
+   "weekday": "saturday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [
+    "Chalk"
+   ],
+   "moon": "waxing_crescent",
+   "events": [
+    {
+     "id": "chalk",
+     "name": "The chalk",
+     "hour": null
+    },
+    {
+     "id": "nine_nights",
+     "name": "The nine nights",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  {
+   "day": 49,
+   "month": 3,
+   "day_of_month": 22,
+   "weekday": "sunday",
+   "years_ahead": 0,
+   "feast": null,
+   "village_names": [],
+   "moon": "waxing_crescent",
+   "events": [
+    {
+     "id": "nine_nights",
+     "name": "The nine nights",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "thaw",
+   "weather": "fog"
+  },
+  {
+   "day": 50,
+   "month": 3,
+   "day_of_month": 23,
    "weekday": "monday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],
-   "moon": "waxing_gibbous",
-   "events": [],
+   "moon": "waxing_crescent",
+   "events": [
+    {
+     "id": "nine_nights",
+     "name": "The nine nights",
+     "hour": null
+    }
+   ],
    "closed": [],
    "season": "thaw",
    "weather": "fog"
@@ -985,7 +1015,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Two quiet days later.",
+     "text": "Four days later. Josiah's cart comes and goes on Friday, and the water mark on the church door moves on Saturday.",
      "points_at": [],
      "cue": null
     }
@@ -998,7 +1028,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 115,
+  "after": 200,
   "said": [
    {
     "line": {
@@ -1011,7 +1041,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Two quiet days later.",
+       "text": "Four days later. Josiah's cart comes and goes on Friday, and the water mark on the church door moves on Saturday.",
        "points_at": [],
        "cue": null
       }
@@ -1026,29 +1056,95 @@
   ],
   "passed": [
    {
-    "day": 28,
+    "day": 47,
     "month": 3,
-    "day_of_month": 1,
-    "weekday": "sunday",
+    "day_of_month": 20,
+    "weekday": "friday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
-    "moon": "waxing_gibbous",
-    "events": [],
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "thaw",
     "weather": "fog"
    },
    {
-    "day": 29,
+    "day": 48,
     "month": 3,
-    "day_of_month": 2,
+    "day_of_month": 21,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   {
+    "day": 49,
+    "month": 3,
+    "day_of_month": 22,
+    "weekday": "sunday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   {
+    "day": 50,
+    "month": 3,
+    "day_of_month": 23,
     "weekday": "monday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [],
-    "moon": "waxing_gibbous",
-    "events": [],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "thaw",
     "weather": "fog"

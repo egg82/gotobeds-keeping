@@ -28,7 +28,7 @@ HANDS = ("ebba",)
 """Whose hand a line may be written in: Ebba's, the slanted face and violet ink of her notes (owner, on #758)."""
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn", "door", "back_door")
-FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast", "given", "name")
+FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast", "given", "name", "item")
 AUTHORS = ("ebba", "you")
 YOU = ("address", "subject", "object", "possessive")
 
@@ -53,7 +53,10 @@ def _supply(data: Any, where: str) -> Supply:
 
 @faults_as(ContentFormatError)
 def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
-    o = obj(data, where, ("id", "name", "from", "source"), ("kept", "on_hand", "icon", "tags"))
+    o = obj(data, where, ("id", "name", "from", "source"), ("kept", "on_hand", "icon", "tags", "rare", "said"))
+    rare = flag(o["rare"], at(where, "rare")) if "rare" in o else False
+    if rare != ("said" in o):
+        raise Fault(at(where, "said"), "missing_field" if rare else "unknown_field")
     supplies = tuple(_supply(s, f"{at(where, 'from')}[{i}]") for i, s in enumerate(listed(o["from"], at(where, "from"), 1)))
     return Ingredient(
         id=text(o["id"], at(where, "id")), name=text(o["name"], at(where, "name")), supplies=supplies,
@@ -61,6 +64,7 @@ def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
         on_hand=count(o["on_hand"], at(where, "on_hand"), 0) if "on_hand" in o else 0,
         icon=text(o["icon"], at(where, "icon")) if "icon" in o else None, source=source(o, where),
         tags=texts(o["tags"], at(where, "tags"), 1) if "tags" in o else (),
+        rare=rare, said=text(o["said"], at(where, "said")) if "said" in o else None,
     )
 
 

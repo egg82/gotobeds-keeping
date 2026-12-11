@@ -1,4 +1,4 @@
-"""Hob's collie, the first fen calling as shipped (#195): on day 162, once Wat's offer has taught the calling back, Hob
+"""Hob's collie, the first fen calling as shipped (#195): on day 163, once Wat's offer has taught the calling back, Hob
 asks for Moss back from the fen, and Bryony stops by that afternoon so the sundew the bottle needs can be asked of her;
 the bottle teaches the sundew, sealing it hangs Moss's ring, and turning Hob down is echoed on day 176. Each test starts
 from a state on the day it needs."""
@@ -23,11 +23,11 @@ def at(day: int, slot: Slot = Slot.MORNING, **fields: object) -> State:
 
 
 def taught(result: str = "browband_called", slot: Slot = Slot.MORNING, **fields: object) -> State:
-    return at(162, slot, results=(("wat_teaches_calling", result),), **fields)
+    return at(163, slot, results=(("wat_teaches_calling", result),), **fields)
 
 
-def test_hob_and_bryony_come_on_day_162_only_once_wats_offer_taught_the_calling() -> None:
-    assert (DAYS["hob_moss"], DAYS["bryony_reed_cuts"], DAYS["echo_hob_moss"]) == (162, 162, 176)
+def test_hob_and_bryony_come_on_day_163_only_once_wats_offer_taught_the_calling() -> None:
+    assert (DAYS["hob_moss"], DAYS["bryony_reed_cuts"], DAYS["echo_hob_moss"]) == (163, 163, 177)
     def afternoon(result: str) -> str | None:
         return counter(taught(result, Slot.AFTERNOON), WORLD)
     for result in ("browband_called",):
@@ -36,9 +36,9 @@ def test_hob_and_bryony_come_on_day_162_only_once_wats_offer_taught_the_calling(
         assert (counter(taught(result), WORLD), afternoon(result)) == (None, None), result
 
 
-def test_the_calendar_shows_bryonys_valerian_on_day_162_only_on_a_save_she_comes_to() -> None:
+def test_the_calendar_shows_bryonys_valerian_on_day_163_only_on_a_save_she_comes_to() -> None:
     for result, comes in (("browband_called", True), ("none", False), ("declined", False)):
-        [day] = [d for d in schedule(at(160, results=(("wat_teaches_calling", result),)), WORLD).certain if d.day == 162]
+        [day] = [d for d in schedule(at(161, results=(("wat_teaches_calling", result),)), WORLD).certain if d.day == 163]
         shown = [(a.ref, a.ingredients) for a in day.arrivals if a.by == "visit"]
         assert (shown == [("bryony_reed_cuts", ("valerian",))], "bryony" in day.expected) == (comes, comes), result
 
@@ -51,12 +51,12 @@ def test_the_bottle_needs_the_sundew_under_a_call_into_the_fen() -> None:
 
 def test_a_shop_with_no_sundew_or_sleep_tea_gets_both_from_bryony_and_seals_hobs_bottle() -> None:
     state = apply(taught(made=(("sleep_tea", 1),)), Choose("hob_moss", "hob_moss_owed"), WORLD)
-    assert [(o.calls, o.due) for o in state.ledger] == [("hob_moss", 166)]
+    assert [(o.calls, o.due) for o in state.ledger] == [("hob_moss", 167)]
     state = replace(state, slot=Slot.AFTERNOON, hours_left=SLOT_HOURS[Slot.AFTERNOON], beat=0)
     assert counter(state, WORLD) == "bryony_reed_cuts" and state.held("valerian") == 0
     for command in (Source("herb_bed"), Make("sleep_tea"), Source("bryony_sundew")):
         state = apply(state, command, WORLD)
-    assert [(c.day, c.sourcing) for c in state.coming] == [(164, "bryony_sundew")]
+    assert [(c.day, c.sourcing) for c in state.coming] == [(165, "bryony_sundew")]
     night = replace(state, day=164, slot=Slot.NIGHT, hours_left=SLOT_HOURS[Slot.NIGHT], coming=(), stock=(("sundew", 1),))
     state = apply(night, CallBack("hob_moss", BOTTLE), WORLD)
     [moss] = [h for h in state.wall if h.ring == "moss"]
@@ -83,8 +83,8 @@ def beats_at_counter(state: State) -> list[str]:
     return out
 
 
-def test_turning_hob_down_is_echoed_on_day_176() -> None:
+def test_turning_hob_down_is_echoed_on_day_177() -> None:
     declined = apply(taught(), Decline("hob_moss"), WORLD)
     assert dict(declined.results)["hob_moss"] == "declined"
-    assert "echo_hob_moss" in beats_at_counter(at(176, results=declined.results))
-    assert "echo_hob_moss" not in beats_at_counter(at(176, results=(("hob_moss", "moss_called"),)))
+    assert "echo_hob_moss" in beats_at_counter(at(177, results=declined.results))
+    assert "echo_hob_moss" not in beats_at_counter(at(177, results=(("hob_moss", "moss_called"),)))

@@ -207,8 +207,8 @@ def test_a_way_closing_through_a_visit_not_yet_on_the_calendar_goes_red():
 
 
 def test_a_visit_that_could_finish_a_way_shown_closed_coming_to_the_counter_goes_red(monkeypatch: pytest.MonkeyPatch):
-    world = apart_from(library(), ("lettice_smoke",)).world()  # first in day 246's afternoon: these are about Wat
-    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
+    world = apart_from(library(), ("lettice_smoke",)).world()  # first in day 247's afternoon: these are about Wat
+    start = replace(new_game(1, world), day=247, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
     back = apply(apply(replace(owed, stock=(("sleep_tea", 1),)), SetAside("wat_kit_cough"), world), EndSlot(), world)  # calls back after noon
     handed = apply(back, Next(), world)
@@ -234,14 +234,14 @@ def _dated(monkeypatch: pytest.MonkeyPatch, by: Callable[[State], int], slot: Sl
 
 
 def test_a_way_closing_with_time_alone_before_its_last_chances_end_goes_red(monkeypatch: pytest.MonkeyPatch):
-    world = apart_from(library(), ("lettice_smoke",)).world()  # first in day 246's afternoon: these are about Wat
-    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
+    world = apart_from(library(), ("lettice_smoke",)).world()  # first in day 247's afternoon: these are about Wat
+    start = replace(new_game(1, world), day=247, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
     afternoon = apply(owed, EndSlot(), world)  # no tea set aside by noon: he cannot call back before his offer
     assert check_ways(owed, afternoon, world) == []
-    _dated(monkeypatch, lambda _: 250)  # planted: Kit's visit's due day, as #313 found it
+    _dated(monkeypatch, lambda _: 251)  # planted: Kit's visit's due day, as #313 found it
     assert [v.detail for v in check_ways(owed, afternoon, world)] == [
-        "wat's way closed on day 246 with time alone, not after day 250, its last chance wat_kit_cough's last slot"]
+        "wat's way closed on day 247 with time alone, not after day 251, its last chance wat_kit_cough's last slot"]
 
 
 def test_a_way_closed_by_the_working_that_pays_the_last_years_is_not_time_alone():
@@ -258,15 +258,15 @@ def test_a_way_closed_by_the_working_that_pays_the_last_years_is_not_time_alone(
 
 
 def test_a_way_closing_with_time_alone_within_its_last_chances_slot_goes_red(monkeypatch: pytest.MonkeyPatch):
-    world = apart_from(library(), ("lettice_smoke",)).world()  # first in day 246's afternoon: these are about Wat
-    start = replace(new_game(1, world), day=246, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
+    world = apart_from(library(), ("lettice_smoke",)).world()  # first in day 247's afternoon: these are about Wat
+    start = replace(new_game(1, world), day=247, results=(("wat_kit_grow", "none"),), trust=(("wat", 2),))
     owed = apply(start, Serve("wat_kit_cough", "kit_ready", "easy_end_kit"), world)
     afternoon = apply(owed, EndSlot(), world)
     shown = reach(owed, world, "wat")
     assert shown is not None and shown.slot is Slot.MORNING and check_ways(owed, afternoon, world) == []
     _dated(monkeypatch, lambda state: state.day, Slot.AFTERNOON)  # planted: a chance that outlasts the morning
     assert [v.detail for v in check_ways(owed, afternoon, world)] == [
-        "wat's way closed on day 246 with time alone, not after day 246's afternoon, its last chance wat_kit_cough's last slot"]
+        "wat's way closed on day 247 with time alone, not after day 247's afternoon, its last chance wat_kit_cough's last slot"]
 
 
 def test_a_way_still_open_a_day_or_slot_past_its_last_chances_end_goes_red(monkeypatch: pytest.MonkeyPatch):

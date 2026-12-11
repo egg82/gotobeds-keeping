@@ -157,8 +157,8 @@ def test_a_branch_waiting_on_a_later_beat_goes_red():
     assert [f.violation.invariant for f in branch.failures] == [BRANCH_REACHABLE]
 
 
-PLACED_DAY = 5
-"""The day after Bryony's first visit, with nothing placed on it: the cheapest steered run a beat waiting on a beat has."""
+PLACED_DAY = 6
+"""The first unplayed day after Bryony's first visit, with nothing placed on it: the cheapest steered run a beat waiting on a beat has."""
 
 
 def _placed(kind: str) -> When:

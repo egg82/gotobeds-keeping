@@ -17,7 +17,7 @@ from .collected import Collected
 from .guarantee import check_accepted
 from .showings import Showings
 from .step import attempt, plain
-from .story.break_weeks import check_break_weeks
+from .story.echo_weeks import check_echo_weeks
 from .violation import CUSTOMER_REPEAT, CUSTOMER_ROUND, END_CARD, NO_SOFTLOCK, Violation
 
 MAX_STEPS = 4000
@@ -135,7 +135,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
     if not found and readout.rounds.repeated:
         found = [Violation(CUSTOMER_REPEAT, f"{readout.rounds.repeated} customers came again while an unseen visit of the season was left")]
     if not found and checked is True:
-        found = check_break_weeks(library, readout, state)
+        found = check_echo_weeks(library, readout, state)
     if not found and state.day < target_day and not (state.ending is not None and over(state, world)):
         found = [Violation(NO_SOFTLOCK, f"day {target_day} not reached in {max_steps} steps, on day {state.day}")]
     if not found:
