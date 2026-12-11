@@ -3686,6 +3686,16 @@
             "type": "array",
             "title": "Wants"
           },
+          "cart": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "lets_go": {
             "type": "boolean",
             "title": "Lets Go"
@@ -3705,6 +3715,7 @@
           "skip_line",
           "passing",
           "wants",
+          "cart",
           "lets_go"
         ],
         "title": "EndSlotPreviewView",
@@ -5954,6 +5965,44 @@
         ],
         "title": "PanelOpenEvent"
       },
+      "PayView": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ingredient",
+              "remedy"
+            ],
+            "title": "Kind"
+          },
+          "said": {
+            "type": "string",
+            "title": "Said"
+          },
+          "held": {
+            "type": "integer",
+            "title": "Held"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind",
+          "said",
+          "held"
+        ],
+        "title": "PayView",
+        "description": "One thing a lot on the cart takes in payment, as the card names it."
+      },
       "PersonView": {
         "properties": {
           "id": {
@@ -7413,6 +7462,17 @@
             "type": "array",
             "title": "Wants"
           },
+          "lot": {
+            "type": "boolean",
+            "title": "Lot"
+          },
+          "pays": {
+            "items": {
+              "$ref": "#/components/schemas/PayView"
+            },
+            "type": "array",
+            "title": "Pays"
+          },
           "takeable": {
             "type": "boolean",
             "title": "Takeable"
@@ -7435,6 +7495,8 @@
           "hours",
           "brings",
           "wants",
+          "lot",
+          "pays",
           "takeable",
           "holdings"
         ],
@@ -8975,13 +9037,21 @@
             },
             "type": "array",
             "title": "Due"
+          },
+          "lots": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Lots"
           }
         },
         "type": "object",
         "required": [
           "day",
           "played",
-          "due"
+          "due",
+          "lots"
         ],
         "title": "WeekDayView",
         "description": "One day of the strip."

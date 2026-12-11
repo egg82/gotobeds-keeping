@@ -1092,6 +1092,7 @@ export interface components {
             passing: components["schemas"]["LineView"][];
             /** Wants */
             wants: components["schemas"]["LineView"][];
+            cart: components["schemas"]["LineView"] | null;
             /** Lets Go */
             lets_go: boolean;
         };
@@ -1803,6 +1804,25 @@ export interface components {
             panel: string;
         };
         /**
+         * PayView
+         * @description One thing a lot on the cart takes in payment, as the card names it.
+         */
+        PayView: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "ingredient" | "remedy";
+            /** Said */
+            said: string;
+            /** Held */
+            held: number;
+        };
+        /**
          * PersonView
          * @description A villager.
          */
@@ -2272,6 +2292,10 @@ export interface components {
             brings: components["schemas"]["BringView"][];
             /** Wants */
             wants: components["schemas"]["PriceView"][];
+            /** Lot */
+            lot: boolean;
+            /** Pays */
+            pays: components["schemas"]["PayView"][];
             /** Takeable */
             takeable: boolean;
             /** Holdings */
@@ -2778,6 +2802,8 @@ export interface components {
             played: boolean;
             /** Due */
             due: components["schemas"]["PersonView"][];
+            /** Lots */
+            lots: string[];
         };
         /**
          * YouView

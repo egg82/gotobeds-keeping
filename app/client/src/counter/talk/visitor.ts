@@ -15,6 +15,7 @@ import { cueLine } from '../../sound/cue';
 import { END_DONE, quietNow, stepAt, stepBox, stepOn, viaIntro, WALL, type Introducer } from '../../intro/intro';
 
 const IDLE_LINE = 'No one is at the counter.';
+const CART_LINE = "Josiah's cart is in.";
 
 /** What the player is reading now: the talk, how far in, and the shop's line if the last command was refused. */
 export interface Reading {
@@ -78,8 +79,8 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   return {
     scene: drawScene(doc, counter, item?.line ?? null),
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
-    // Once play is over the end card says it; an idle "No one is at the counter" under it would say play goes on.
-    slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null || counter.endCard != null ? null : IDLE_LINE, finish),
+    // Once play is over the end card says it; an idle "No one is at the counter" under it would say play goes on. On a cart afternoon the idle line says the cart is in.
+    slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null || counter.endCard != null ? null : counter.sourcing.some((s) => s.lot) ? CART_LINE : IDLE_LINE, finish),
     work: drawWork(doc, shown, ready, counter?.slot ?? null),
     choices,
   };

@@ -6,7 +6,7 @@
   overflow-wrap: anywhere; }
 .weekstrip .wd { font-weight: 400; font-size: .78em; letter-spacing: .08em; text-transform: uppercase; }
 .weekstrip .dt { font-size: .85em; }
-.weekstrip .what, .weekstrip .due { font-size: .74em; line-height: 1.15; overflow-wrap: normal; }
+.weekstrip .what, .weekstrip .due, .weekstrip .lots { font-size: .74em; line-height: 1.15; overflow-wrap: normal; }
 .weekstrip .played { background: var(--g2); border-top: calc(var(--u) * .7px) solid var(--g5); color: var(--g8); }
 .weekstrip .played .dt { color: var(--g6); }
 .weekstrip .passes { background: transparent; border-top: calc(var(--u) * .7px) dashed var(--g3); color: var(--g5); }

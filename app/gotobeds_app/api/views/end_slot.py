@@ -11,6 +11,7 @@ from ..counter_views import CounterRemedyView, PersonView, person
 from .wall.ledger import LedgerView, ledger_entry
 from ..day_views import DayView, day_at, day_shown
 from ..line_views import LineView, line_view, passing_lines
+from .cart import unbought_line
 from .days.passed import days_passed_line
 
 
@@ -77,8 +78,10 @@ class EndSlotPreviewView(BaseModel):
     """For each want that holds the slot, the line in the shop's voice saying ending the slot lets it go ("The eels go
     unsalted today."), in the order the wants were seen. Once walked past, a want holds no slot and is listed here no
     more."""
+    cart: LineView | None
+    """On a cart afternoon with no lot bought, the line saying the cart goes on without the shop's order; None otherwise."""
     lets_go: bool
-    """Ending the slot lets something go: a beat `ahead`, a want, a lapse, a stay going or a ring giving way. The page asks first only then;
+    """Ending the slot lets something go: a beat `ahead`, a want, a lapse, a stay going, a ring giving way or the cart's lots (`cart`). The page asks first only then;
     with nothing to lose it ends the slot as asked."""
 
 
@@ -141,8 +144,9 @@ def _skip_line(preview: engine.EndSlotPreview, state: engine.State, world: engin
                             preview.arrives.day - state.day, opener=False)
 
 
-def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewView:
+def end_slot_view(state: engine.State, world: engine.World, cart_bought: bool = False) -> EndSlotPreviewView:
     preview = engine.preview_end_slot(state, world)
+    cart = unbought_line(state, world, cart_bought)
     staying = {s.ref for s in preview.stays if not s.gone}
     return EndSlotPreviewView(ahead=[_ahead(a, state, world) for a in preview.ahead], hours_unspent=preview.hours_unspent,
                               next_slot=preview.next_slot.value, arrives=day_shown(state, world, preview.arrives),
@@ -153,5 +157,5 @@ def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewVie
                               skipped=[day_shown(state, world, d) for d in preview.skipped],
                               skip_line=_skip_line(preview, state, world),
                               passing=passing_lines(world.content, preview.passing, state),
-                              wants=_wants(state, world, preview.wants),
-                              lets_go=bool(preview.ahead or preview.wants or preview.lapses or preview.stays))
+                              wants=_wants(state, world, preview.wants), cart=cart,
+                              lets_go=bool(preview.ahead or preview.wants or preview.lapses or preview.stays or cart is not None))

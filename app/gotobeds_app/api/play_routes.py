@@ -25,6 +25,7 @@ from .save_views import current, loaded
 from .time_views import EndSlotPreviewView, WaitablesView, end_slot_view, passing, waitables_view
 from .session import Account, SaveId, Svc, client_address
 from .views.achievements import keep_earned
+from .views.cart import bought_today, cart_open
 from .views.grimoire import GrimoireView, grimoire_view
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
@@ -61,7 +62,9 @@ def get_end_slot_preview(save_id: SaveId, account: Account, svc: Svc) -> EndSlot
     """What an `end_slot` command would let go and where it lands, from the save's current state. Never refused."""
     if account is None:
         raise NotFound()
-    return end_slot_view(current(svc, account, save_id)[1], svc.world)
+    state = current(svc, account, save_id)[1]
+    bought = cart_open(state, svc.world) and bought_today(svc.saves.load(account, save_id, whole=True), state, svc.world)
+    return end_slot_view(state, svc.world, bought)
 
 
 @router.get("/saves/{save_id}/waitable", response_model=WaitablesView,

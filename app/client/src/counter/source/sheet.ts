@@ -12,6 +12,7 @@ import { applyScale, scaleFor } from '../scale';
 import { itemBlock, pair, type Send } from '../talk/choices';
 import { countText, sourceRowOf } from './rows';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
+import { lotCard, payPrompt } from './lot';
 
 function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
   const row = sourceRowOf(view);
@@ -34,6 +35,8 @@ export class SourceSheet implements PageState {
   keep(): Screen { return { screen: 'source' }; }
   readonly covers = false;
   private onKey: ((e: KeyboardEvent) => void) | undefined;
+  /** The lot whose payment is being picked, or null while the cards show. */
+  private paying: string | null = null;
 
   constructor(private readonly stack: StateStack, private readonly counter: Counter, private readonly send: Send) {}
 
@@ -42,14 +45,27 @@ export class SourceSheet implements PageState {
     layer.classList.add('sheet-layer');
     applyScale(layer, scaleFor(layer.clientWidth, layer.clientHeight));
     const close = actionButton(doc, 'close', {}, 'obj close', () => this.stack.pop());
-    const list = el(doc, 'ul', 'recipes', ...this.counter.sourcing.map((view) => card(doc, view, this.send)));
-    list.setAttribute('aria-label', 'Supplies');
     const sheet = sheetOf(el(doc, 'div', 'sheet make-sheet source-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Supplies'), close)));
-    sheet.append(list);
+    sheet.append(this.cards(doc));
     layer.append(sheet);
     this.onKey = (e) => { if (e.key === 'Escape') this.stack.pop(); };
     doc.addEventListener('keydown', this.onKey);
     close.focus();
+  }
+
+  private cards(doc: Document): HTMLElement {
+    const paying = this.counter.sourcing.find((view) => view.id === this.paying);
+    const list = el(doc, 'ul', 'recipes', ...(paying !== undefined ? [payPrompt(doc, paying, this.send)] : this.counter.sourcing.map((view) => view.lot
+      ? lotCard(doc, view, () => this.pay(doc, view.id)) : card(doc, view, this.send))));
+    list.setAttribute('aria-label', 'Supplies');
+    return list;
+  }
+
+  private pay(doc: Document, lot: string): void {
+    this.paying = lot;
+    const old = doc.querySelector('.source-sheet .recipes');
+    old?.replaceWith(this.cards(doc));
+    doc.querySelector<HTMLElement>('.source-sheet .pay-choices .choice')?.focus();
   }
 
   exit(): void {

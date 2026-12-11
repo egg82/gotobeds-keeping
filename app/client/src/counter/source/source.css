@@ -6,3 +6,7 @@
 .source-card .hold, .source-card .used { color: var(--g4); font-size: .85em; }
 .source-card .owed { color: #7a4d0b; font-size: .85em; }
 .source-card .when { color: var(--g4); font-size: .85em; }
+.lot-card .makes .fig { display: inline; }
+.pay-prompt .ask { margin: .3em 0 .5em; }
+.pay-prompt .pay-choices { display: grid; gap: .4em; }
+.pay-prompt .pay-choices .hold { margin-left: .5em; color: var(--g4); font-size: .85em; }
