@@ -12,6 +12,10 @@ from tests.sim_contract.lib import library
 VISIT = "wat_kit_renewal"
 
 
+def owed_night() -> State:
+    return _night(True)
+
+
 def _night(owed: bool) -> State:
     """A night of the shipped content: with Kit's threading owed (one working's hours, as Wat leaves it) or with nothing owed."""
     world = library().world()
