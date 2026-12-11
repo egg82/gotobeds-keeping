@@ -20,10 +20,16 @@ def whole_again() -> Iterator[None]:
 
 
 def test_every_run_has_exactly_one_owner_among_the_shards_and_each_shard_has_some():
-    for count in (1, 2, 3):
+    for count in (1, 2, 3, 4):
         shards = [Shard(i, count) for i in range(count)]
         assert all(sum(s.owns(*k) for s in shards) == 1 for k in KEYS)
         assert all(any(s.owns(*k) for k in KEYS) for s in shards)
+
+
+def test_a_split_missing_a_shard_leaves_runs_unchecked():
+    whole = [Shard(i, 4) for i in range(4)]
+    assert not all(sum(s.owns(*k) for s in whole[:3]) == 1 for k in KEYS)
+    assert all(sum(s.owns(*k) for s in whole) == 1 for k in KEYS)
 
 
 def test_a_shard_is_read_as_i_of_n_counted_from_one_and_anything_else_is_refused():
