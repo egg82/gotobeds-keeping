@@ -1,6 +1,7 @@
 /* The counter. One art pixel is --u CSS pixels (an integer set by state.ts), so every sprite stays crisp.
    Palette ramp and amber accent are the screen mock-up's (game-design/ui-v2). */
 @import './room/frames.css';
+@import './room/grades.css';
 @import './room/window.css';
 @import './room/night.css';
 @import './room/furniture.css';
@@ -13,8 +14,6 @@
   --g0: #111715; --g1: #1a221f; --g2: #252f2b; --g3: #33403a; --g4: #4a5851; --g5: #6b7a72;
   --g6: #97a59c; --g7: #c5cec6; --g8: #e2e7df;
   --amb: #e8a84e; --amb-glow: rgba(232, 168, 78, .42);
-  --grade: grayscale(.62) sepia(.28) hue-rotate(52deg) saturate(.8) brightness(.78);
-  --grade-back: grayscale(.66) sepia(.28) hue-rotate(52deg) saturate(.75) brightness(.46);
   font-size: calc(max(13px, calc(var(--u) * 2.2px)) * var(--ts, 1));
   line-height: 1.25;
   text-align: left;
@@ -60,19 +59,14 @@
 .sprite { display: block; flex: none; position: relative; }
 .sprite img { display: block; width: 100%; height: 100%; image-rendering: pixelated; user-select: none; }
 .sprite.missing { outline: 2px dashed rgba(151, 165, 156, .25); outline-offset: -2px; }
-.grade img { filter: var(--grade); }
-.face img { filter: saturate(.7) brightness(.96); }
+.grade img, .face img { filter: var(--grade-prop); }
 
-/* Wall, planks and counter edge: tiled art at whole-number scale, pulled into fog green by one grade. */
+/* Wall, counter top and bar: the room's tiled art at whole-number scale, graded by its material (room/grades.css; the
+   wall's and the table's tiles and grades are room/furniture.css's and backroom/furniture.css's). */
 .wall::before, .planks::before, .front::before {
-  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  image-rendering: pixelated; filter: var(--grade);
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; image-rendering: pixelated;
 }
-.wall::before { background: var(--art-wall) 0 0 / calc(32px * var(--u)) calc(16px * var(--u)); }
-.planks::before {
-  background: var(--art-planks) 0 0 / calc(32px * var(--u)) calc(16px * var(--u));
-  border-top: calc(var(--u) * 2px) solid var(--g0);
-}
+.planks::before { border-top: calc(var(--u) * 2px) solid var(--g0); }
 .front::before {
   background: var(--art-front) 0 100% / calc(64px * var(--u)) calc(18px * var(--u)) repeat-x, var(--g2);
   border-top: 2px solid rgba(0, 0, 0, .4);

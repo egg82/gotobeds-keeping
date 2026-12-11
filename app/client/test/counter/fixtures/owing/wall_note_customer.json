@@ -18,7 +18,7 @@
  "slot_closed": false,
  "hours_left": 4,
  "counter": {
-  "beat": "amos_cough_chesty",
+  "beat": "amos_ache_sprain",
   "kind": "diagnosis",
   "who": [
    {
@@ -79,7 +79,7 @@
     "hand": null
    },
    {
-    "id": "amos_cough_chesty_ask",
+    "id": "amos_ache_sprain_ask",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -88,22 +88,22 @@
     "mood": "worried",
     "spans": [
      {
-      "text": "I'd like some ",
+      "text": "My wrist has gone stiff since I wound the church clock on Saturday. I'd like a mustard plaster for ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "coltsfoot",
+      "text": "the stiffness",
       "points_at": [
        {
         "kind": "condition",
-        "id": "dry_cough"
+        "id": "stiffness"
        }
       ],
       "cue": null
      },
      {
-      "text": " for this cough, if you'd make some up.",
+      "text": ".",
       "points_at": [],
       "cue": null
      }
@@ -114,7 +114,7 @@
     "hand": null
    },
    {
-    "id": "amos_cough_chesty_signs",
+    "id": "amos_ache_sprain_signs",
     "speaker": {
      "kind": "villager",
      "id": "amos",
@@ -123,32 +123,32 @@
     "mood": "neutral",
     "spans": [
      {
-      "text": "When I climb the tower stair every cough comes wet and loose, and I bring up phlegm at the top",
+      "text": "It's gone so thick I can't find the knob of bone at the side of it",
       "points_at": [
        {
         "kind": "feature",
-        "id": "rattles"
+        "id": "swollen"
        }
       ],
       "cue": null
      },
      {
-      "text": ". ",
+      "text": ". The winding handle kicked back and pulled it right round. But ",
       "points_at": [],
       "cue": null
      },
      {
-      "text": "I've no fever",
+      "text": "the damp makes no difference to it",
       "points_at": [
        {
         "kind": "feature",
-        "id": "feverish"
+        "id": "damp"
        }
       ],
       "cue": null
      },
      {
-      "text": ". I'd know if I had.",
+      "text": ".",
       "points_at": [],
       "cue": null
      }
@@ -179,7 +179,7 @@
     "hand": null
    }
   ],
-  "case": "cough_chesty",
+  "case": "ache_sprain",
   "guided": false,
   "trade": null,
   "picks": null,
@@ -196,17 +196,17 @@
   "give_way": null,
   "remedy_from": [
    {
-    "remedy": "elder_rob",
+    "remedy": "willow",
     "kind": "shelf",
     "needs": []
    },
    {
-    "remedy": "coltsfoot",
+    "remedy": "mustard",
     "kind": "shelf",
     "needs": []
    },
    {
-    "remedy": "horehound",
+    "remedy": "witch_hazel",
     "kind": "shelf",
     "needs": []
    }

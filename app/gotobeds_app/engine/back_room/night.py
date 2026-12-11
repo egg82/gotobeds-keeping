@@ -28,7 +28,7 @@ from ..state import Open, State, replace
 from ..counter import terms
 from ..counter.visits import concluded, visit_of
 from ..world import World
-from .wall import renew, ring_of, threading_of
+from .wall import renew, ring_of, threading_of, tied_due
 from ..endings.after import frozen
 
 NIGHT_WORK_HOURS = SLOT_HOURS[Slot.NIGHT]
@@ -49,6 +49,8 @@ class NightWork:
     """What tying it off with its side effect costs, a year over `years`; None when its threading has no side effect."""
     refused: str | None
     """Why `Thread` would be refused before the ring is read, or None."""
+    holds_till: int
+    """The day the ring is due once tied tonight (`tied_due`): tight until then, whatever the ask named."""
 
 
 def _owed_threading(state: State, visit: str) -> Open | None:
@@ -91,7 +93,8 @@ def night_work(state: State, world: World) -> tuple[NightWork, ...]:
     if frozen(state):
         return ()
     return tuple(NightWork(o.visit, o.works, threading_of(world, o.works), o.due, NIGHT_WORK_HOURS, keeping_price(state),
-                           _side_years(state, world, threading_of(world, o.works)), _refusal(state, world, o.visit))
+                           _side_years(state, world, threading_of(world, o.works)), _refusal(state, world, o.visit),
+                           tied_due(state, world, o.works))
                  for o in state.ledger if o.works is not None)
 
 

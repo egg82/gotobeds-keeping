@@ -70,8 +70,8 @@ assert.equal(goalOf({ ...table, everyday: true }), null, 'a smoke states no goal
 assert.equal(statusOf(table, uncut), 'The son would burn.');
 assert.equal(statusOf(table, readingOf(table, ready.plan)), 'Lighting this forgets the door.');
 assert.equal(statusOf(table, readingOf(table, { ...NONE, light: 'wed' })), "It won't catch: moss and a wetted herb never burn.");
-assert.equal(shown(priceOf(1, ['Tea'])), '−1 memory · The label on Tea goes blank');
-assert.equal(shown(priceOf(2, ['Tea', 'Salve', 'Broth'])), '−2 memories · The labels on Tea and Salve go blank');
+assert.equal(shown(priceOf(1, ['Tea'])), '−1 memory · The label on Tea goes blank until you make it again');
+assert.equal(shown(priceOf(2, ['Tea', 'Salve', 'Broth'])), '−2 memories · The labels on Tea and Salve go blank until you make them again');
 assert.equal(shown(priceOf(3, ['Tea'])), '−3 memories · Have 1');
 assert.equal(said(priceOf(3, ['Tea'])), 'Costs 3 memories. You have only 1 to give');
 assert.equal(shown(priceOf(0, ['Tea'])), 'A memory of your own goes for each herb that burns');

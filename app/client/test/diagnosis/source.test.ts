@@ -1,5 +1,5 @@
 // Where a picked remedy comes from (#580), from real API output: nothing is said until a remedy is picked, the remedies
-// stay unmarked, and the foot then says "From Ebba's shelf" or "Must be made · uses …, needs …", keyed on `remedy_from`
+// stay unmarked, and the foot then says "From Ebba's shelf, not your stock" or "Must be made · uses …, needs …", keyed on `remedy_from`
 // and on the stock (`short`), never on words.
 import assert from 'node:assert/strict';
 import type { CaseView, StateView } from '../../src/api';
@@ -24,7 +24,7 @@ assert.equal(sourceLine(bryony, 'sleep_tea'), 'Must be made · uses valerian');
 assert.equal(sourceLine(bryony, 'tonic'), null, 'a remedy with neither source says nothing');
 // Every customer's remedy is a jar from the shelf.
 assert.ok(customer.remedy_from.length > 0 && customer.remedy_from.every((f) => f.kind === 'shelf'));
-assert.equal(sourceLine(customer, customer.remedy_from[0]!.remedy), "From Ebba's shelf");
+assert.equal(sourceLine(customer, customer.remedy_from[0]!.remedy), "From Ebba's shelf, not your stock");
 
 // "uses" for what the stock holds, "needs" for what it lacks, from `short` alone.
 const valerian = bryony.remedy_from[0]!.needs[0]!;

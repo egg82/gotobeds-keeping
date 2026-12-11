@@ -85,6 +85,10 @@
       {"case": "ague_sick_harvest", "pieces": 4},
       {"case": "hands_sting_harvest", "pieces": 4},
       {"case": "cough_tight_harvest", "pieces": 4},
+      {"case": "sleep_day_coming_harvest", "pieces": 4},
+      {"case": "sleep_grief_harvest", "pieces": 4},
+      {"case": "tooth_hollow_harvest", "pieces": 4},
+      {"case": "tooth_abscess_harvest", "pieces": 4},
       {"case": "wat_kit_cough", "pieces": 5},
       {"case": "abner_maud_changing", "pieces": 5},
       {"case": "abner_maud_water", "pieces": 5}
