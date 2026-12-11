@@ -1,8 +1,10 @@
 """Parsers for villagers, ingredients, counter remedies, recipes, sourcing, lines and rumours: one JSON-shaped dict in,
 one frozen entry out."""
 
+from collections.abc import Mapping
 from typing import Any
 
+from ..calendar import WEEKDAYS
 from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from ..marsh.posts import BACK_STEP, FAR_POST
@@ -159,9 +161,16 @@ def _picture(o: Any, where: str) -> tuple[str | None, tuple[int, ...], str | Non
     return backdrop, figures, choice(o["light"], at(where, "light"), LIGHTS) if "light" in o else None
 
 
+def _weekdays(o: Mapping[str, Any], where: str) -> tuple[str, ...]:
+    if "names_weekday" not in o:
+        return ()
+    w = at(where, "names_weekday")
+    return tuple(choice(x, f"{w}[{i}]", WEEKDAYS) for i, x in enumerate(listed(o["names_weekday"], w, 1)))
+
+
 @faults_as(ContentFormatError)
 def line_from_data(data: Any, where: str = "") -> Line:
-    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop", "figures", "light", "hand"))
+    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop", "figures", "light", "hand", "names_weekday"))
     if "text" in o and "spans" in o:
         raise Fault(where, "conflicting_fields")
     if "spans" in o:
@@ -174,7 +183,7 @@ def line_from_data(data: Any, where: str = "") -> Line:
     backdrop, figures, light = _picture(o, where)
     return Line(text(o["id"], at(where, "id")), text(o["speaker"], at(where, "speaker")),
                 choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where), backdrop, figures, light,
-                choice(o["hand"], at(where, "hand"), HANDS) if "hand" in o else None)
+                choice(o["hand"], at(where, "hand"), HANDS) if "hand" in o else None, _weekdays(o, where))
 
 
 @faults_as(ContentFormatError)
