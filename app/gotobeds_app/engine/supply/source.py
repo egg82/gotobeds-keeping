@@ -24,7 +24,6 @@ Otherwise it spends `hours`, takes one `pays` when it names one, else one of the
 (none when `wants` is empty), and puts each `brings` (ingredient, count) in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
 `Coming(today + arrives_in_days, sourcing)` on `State.coming`, which the supply calendar shows on that day
 (`schedule.py`) and `arrive` puts in stock as that day is entered.
-A lot from a rotating cart (`lots.py`) also marks today on `State.bought_on`.
 
 `offers(state, world)` is every sourcing whose supply comes now, each with what it would take and the refusal code or
 None; `sourceable(state, world)` the ones `Source` accepts now. `stops(state, world)`: while work is open on the ledger,
@@ -49,7 +48,7 @@ from ..state import Coming, State, replace
 from ..stock import put, take
 from ..world import World
 from ..endings.after import frozen
-from .lots import on_cart, rotates
+from .lots import on_cart
 from .needs import owed_remedies, unblocks
 
 SOURCING_SLOT = Slot.AFTERNOON
@@ -102,8 +101,6 @@ def source(state: State, world: World, command: Source) -> State:
         raise Refused("not_in_stock")
     if paid is not None:
         after = take(after, ((paid, 1),))
-    if rotates(world, sourcing.supply.ref) and sourcing.supply.kind == "event":
-        after = replace(after, bought_on=state.day)
     if sourcing.arrives_in_days == 0:
         return put(after, sourcing.brings)
     return replace(after, coming=(*after.coming, Coming(state.day + sourcing.arrives_in_days, sourcing.id)))

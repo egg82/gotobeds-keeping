@@ -18,8 +18,7 @@ from .years_marks.checks import check_years_marks, marks_lines
 from .endings.close_checks import end_card_lines
 from .days_passed.checks import check_days_passed, fragments
 from .returns.checks import check_returns
-from .lots_checks import check_lots, lots_lines
-from .source_checks import check_sourcing
+from .source_checks import check_lots, check_sourcing, lots_lines
 from .supply_checks import check_supply
 
 

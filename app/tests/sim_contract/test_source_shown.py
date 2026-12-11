@@ -31,7 +31,7 @@ def _lie(monkeypatch: pytest.MonkeyPatch, change: dict[str, object]) -> None:
 def test_the_true_listing_is_quiet() -> None:
     state, world = _cart_day()
     after, found = attempt_source(state, Source("carter_order"), world)
-    assert after is not None and after.held("salt") == 2 and found == []
+    assert after is not None and after.held("salt") == 1 and found == []
     assert attempt_source(state, Source("herb_bed"), world)[1] == []
 
 

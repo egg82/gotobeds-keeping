@@ -197,13 +197,16 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      ingredient ids in recipe order, when the visit is on a played day and some input of the first recipe making that
      remedy is offered (`engine.offered`) on no day from that played day through its due day: work accepted at the
      counter always has its ingredients offered in time.
+     `not_sourced_in_time` at the same path, detail the inputs, when each is offered but no single sourcing a day (the herb bed,
+     or a lot on the cart that day) brings them all in that window; and at `scenes[i].wants` when the want's recipe
+     inputs cannot be so sourced in the `WEEK_DAYS` from the scene's played day: the rotation can't leave a player short.
   8. Sourcing (`source_checks.py`), per sourcing in data order: `unknown_id` at `sourcing[i].from` for an event no
      calendar event has or a forager no villager is; `not_forage` at `sourcing[i].arrives_in_days` when a herb-bed or
      event sourcing brings later, `past_certain_days` there when a forager brings later than `CERTAIN_DAYS`; at `sourcing[i].brings.<id>` for no ingredient, at `sourcing[i].wants[j]` for no counter
      remedy or ingredient; `not_supplied_by` at `sourcing[i].brings.<id>` when the ingredient's `from` does not list the sourcing's
      supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed`, `event`
      or `forage` supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
-     Then the cart's lots (`lots_checks.py`): `unknown_id` at `lots.event` for no calendar event, at `lots.bought` or
+     Then the cart's lots (`source_checks.py`): `unknown_id` at `lots.event` for no calendar event, at `lots.bought` or
      `lots.unbought` for no line, at `lots.seasons.<season>` for no calendar season and at
      `lots.seasons.<season>[i][j]` for no sourcing of the event; `no_loads` at `lots.seasons.<season>` for a calendar
      season with no list; `never_on_cart` at `sourcing[i]` for a sourcing of the event no load names; `unsaid_payment` at

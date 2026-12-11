@@ -4,19 +4,13 @@ A pure function of the world and the day, so a lot the calendar or a needs line 
 
 - `on_cart(world, event, day)`: the ids of `event`'s sourcings that come on `day`, in the load's order; empty when the
   event does not hold that day. With no rotation for the event, every one of its sourcings, in content order.
-- `cart_days(world, ingredient, first, last)`: the days from `first` through `last` on which a lot brings `ingredient`.
-- `rotates(world, event)`: content turns `event`'s sourcings by a rotation."""
+- `cart_days(world, ingredient, first, last)`: the days from `first` through `last` on which a lot brings `ingredient`."""
 
 from ..content import Sourcing
 from ..passing.kept import Kept
 from ..world import World
 
 _ordinals = Kept[str, dict[int, int]]()
-
-
-def rotates(world: World, event: str | None) -> bool:
-    lots = world.content.lots
-    return lots is not None and lots.event == event
 
 
 def _holds(world: World, event: str, day: int) -> bool:

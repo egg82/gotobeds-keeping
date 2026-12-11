@@ -47,8 +47,7 @@ class Span:
     their commission falls due (`"due"`), from the same calendar function the ledger shows it by; or, in a days-passed
     fragment (`kinds/days_passed.py`), the count in words (`"count"`), a weekday (`"weekday"`, `"first"`,
     `"last"`) or a feast's name (`"feast"`); or, in a news line, the name of what was given at the speaker's first case
-    of the season (`"given"`, `standing/first_case.py`); or, in a line saying a name written on Ebba's list, that patron's full name (`"name"`, `standing/blank_list.py`); or, in a line a stage's `found` adds, the rare ingredient the visit names, by its `said` (`"item"`, `marsh/written.py`); or, in the line for a lot bought from the cart, what paid for it and the good
-    (`"pays"`, `"good"`, `kinds/lots.py`); `text` stands in where there is nothing to fill it from."""
+    of the season (`"given"`, `standing/first_case.py`); or, in a line saying a name written on Ebba's list, that patron's full name (`"name"`, `standing/blank_list.py`); or, in a line a stage's `found` adds, the rare ingredient the visit names, by its `said` (`"item"`, `marsh/written.py`); or, in a cart lot's bought line, what paid and the good (`"pays"`, `"good"`, `kinds/lots.py`); `text` stands in where there is nothing to fill it from."""
 
 
 @dataclass(frozen=True)
