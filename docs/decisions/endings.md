@@ -321,7 +321,7 @@ whose `when` holds (the "first that applies" of a visit's news), unless the endi
 - the epilogue pool: one line per other choice, at most `most` of them (four; never more than five, which the parser
   holds), the first groups that hold in data order, so every replay plays the same ones. The order is the design
   session's: a person kept or called back first, then what was refused to someone's face, then releases, then counter
-  fixes, then the browband every calling run has. A group skips the endings whose own scenes already say it (Kit in
+  fixes, then the browband every calling run has. Each pool group carries a `kind` (kept, refused, released, fixed, browband), and a test holds the data in that order. A group skips the endings whose own scenes already say it (Kit in
   Honest prices, The broker, Spread thin, Boots that fit and Everyone else; Maud in Something new, The broker, Spread thin
   and Everyone else; Lettice's forgetting in Sent home, Led home and Spread thin; Bryony's wedding in Spread thin and
   Everyone else). The almswoman's release plays in Spread thin too: Wat's lines there about Mother Sedge's rings say who

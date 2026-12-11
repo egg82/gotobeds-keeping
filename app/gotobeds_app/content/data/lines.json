@@ -911,7 +911,7 @@
   {"id": "sent_kettle", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You go through to put the kettle on. She has already taken down two cups."},
   {"id": "close_years_home_first", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Ebba reaches up and touches the grey over your ear, and frowns at it the way she frowns at a label she didn't write."},
   {"id": "close_years_home_second", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Ebba watches you stand up in two goes, a hand on the wall first. She says nothing, and gives you her arm the next time."},
-  {"id": "close_years_home_third", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Ebba looks at you across the counter for a long moment, as if she's checking you against the ledger."},
+  {"id": "close_years_home_third", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Ebba holds the lamp up to your face. Then she sets it down and pulls her own chair out for you."},
   {"id": "close_years_home_plain", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Ebba takes your hand and keeps hold of it for the rest of the morning."},
   {"id": "close_years_stranger_first", "speaker": "shop", "mood": "neutral", "source": "design", "text": "She looks at the grey over your ears a moment longer than a stranger would."},
   {"id": "close_years_stranger_second", "speaker": "shop", "mood": "neutral", "source": "design", "text": "She takes the heavy jars down from the top shelf herself, before you can reach for the steps."},
