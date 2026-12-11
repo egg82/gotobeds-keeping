@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from .. import engine
 from ..engine.counter.news import opening_lines
+from ..engine.marsh.written import item_fills, item_lines
 from ..engine.standing.first_case import given
 from .day_views import DayView, day_at
 from .views.blank_list import BlankListView, blank_list_view
@@ -213,9 +214,9 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
         scene = next(s for s in content.scenes if s.id == beat)
-        fills = _returned_fills(state, world)
+        fills = {**(_returned_fills(state, world) or {}), **item_fills(state, world, scene.id, True)}
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
-                           lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast), *engine.scene_lines(state, world, scene.lines))],
+                           lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast), *item_lines(state, world, scene.id, engine.scene_lines(state, world, scene.lines), True))],
                            case=None, guided=None, trade=None,
                            picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, night_short=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
                            give_way=None, remedy_from=[],

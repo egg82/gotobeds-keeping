@@ -1,5 +1,6 @@
 """The grimoire over HTTP: herb-bed pages and their tags from the start, a page appearing as its villager is met, the
 entry the diagnosis writes, dated and attributed, and nothing to see in another account's save."""
+from gotobeds_app.content.diagnosis import CaseDiagnosis
 from gotobeds_app.services import shipped
 
 from .play import CASE, Maker, start
@@ -45,7 +46,12 @@ def test_a_concluded_diagnosis_writes_its_record_with_the_names_from_its_table(m
     [kept] = [e for e in lib.content.grimoire.entries if e.id == entry["id"]]
     words = lib.content.grimoire.record
     assert words is not None
-    assert entry["record"]["lines"] == [f"{words.found} {case.condition('gran_tired').name}", case.remedy("tonic").did,
+    [row] = CaseDiagnosis(case).misread("gran_tired")
+    assert row.ring is None, "a plain row, so the one-row template"
+    said = {"yes": words.yes, "no": words.no}
+    misread = words.misread_one.format(row=row.name, truth=said[row.truth], condition=case.condition("gran_tired").name,
+                                       has=said[row.has])
+    assert entry["record"]["lines"] == [f"{words.found} {case.condition('gran_tired').name}", misread, case.remedy("tonic").did,
                                         dict(kept.went)["gran_tonic"]], "met the request, so no real-trouble line"
 
 

@@ -157,17 +157,19 @@ function square(doc: Document, s: Square): HTMLElement {
   return li;
 }
 
-function key(doc: Document): HTMLElement {
-  return el(doc, 'p', 'cal-key', el(doc, 'span', '', el(doc, 'b', '', 'Certain'), ' upright'), el(doc, 'i', '', 'Rumour in italics'),
-    el(doc, 'span', 'pin', 'deadline'));
+function key(doc: Document, deadline: boolean): HTMLElement {
+  const chips = [el(doc, 'span', '', el(doc, 'b', '', 'Certain'), ' upright'), el(doc, 'i', '', 'Rumour in italics')];
+  if (deadline) chips.push(el(doc, 'span', 'pin', 'deadline'));
+  return el(doc, 'p', 'cal-key', ...chips);
 }
 
 export function drawCalendar(doc: Document, counter: Counter, options: Option[], schedule: ScheduleView | null = null): HTMLElement {
   const list = el(doc, 'ol', 'week');
   list.setAttribute('aria-label', 'Calendar');
-  for (const s of weekOf(counter, options, schedule)) {
+  const squares = weekOf(counter, options, schedule);
+  for (const s of squares) {
     if (s.afterGap) list.append(el(doc, 'li', 'gap', '…'));
     list.append(square(doc, s));
   }
-  return el(doc, 'div', 'cal', key(doc), list);
+  return el(doc, 'div', 'cal', key(doc, squares.some((s) => s.pins.length > 0)), list);
 }

@@ -16,6 +16,16 @@ NO_CONTENT = Content((), (), (), (), (), (), Days((), ()), ())
 """Content with nothing in it: no played days, so every slot holds no beats."""
 
 
+@dataclass(frozen=True)
+class Misread:
+    """A row of a case's table that a condition shows the other way from the customer's truth: the row's `name`, the
+    `ring` that is its evidence (None for a plain row), what was `truth` and what the condition `has`, each "yes" or "no"."""
+    name: str
+    ring: str | None
+    truth: str
+    has: str
+
+
 class Diagnosis(Protocol):
     def serve(self, condition: str, remedy: str) -> str:
         """The `outcome` id of `remedy` when the player commits `condition` and `remedy` (cured or worsened alike). Raises
@@ -35,6 +45,11 @@ class Diagnosis(Protocol):
     def treats_one(self, outcome: str) -> bool:
         """Every remedy leading to `outcome` treats exactly one condition, so the outcome id alone says which condition
         the remedy was given for."""
+        ...
+
+    def misread(self, condition: str) -> tuple[Misread, ...]:
+        """The rows `condition` shows the other way from the customer's truth, in the case's row order; empty for a
+        condition the truth leaves standing and for one the case lacks."""
         ...
 
 

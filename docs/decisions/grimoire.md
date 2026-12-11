@@ -42,6 +42,26 @@ Once any record exists, every diagnosis visit must have exactly one, and every a
 - **Rejected:** deriving what was named and given from the outcome id. The case format lets remedies share an outcome,
   and a remedy listed under two conditions gives the same outcome for both.
 
+## A wrong answer names the misread row
+
+A record of an answer the truth did not stand behind carries one more line, straight after `Found:`, naming the rows the
+named condition shows the other way from the customer's truth (design session, #754). Both are fields of the case: the
+rows are `Diagnosis.misread(condition)`, the case's markable rows where the condition's `has` is the opposite of its
+`truth` (`clashes`), and the condition's name is the one `Found:` already carries. A condition the truth leaves standing
+has no such row, so no outcome id or word is read to tell a wrong answer. The line is about the condition against the
+truth, not about the player's pencil: marks live on the page and never reach the server, and a row the player left unmarked
+is as misread as one marked wrong. One row reads `"{row}" was Yes. {Condition} needs No.`; a row a keeping shows adds
+`and {ring name} shows it`; two rows read `"{row1}" was Yes, and "{row2}" was No. {Condition} needs both the other way.`
+Yes and No are written as the table's cells show them. There is no pronoun. The three templates, and the Yes and No
+words, are `record` words in `grimoire.json`; the load check refuses a template that does not use exactly its fields, and a
+condition that shows more than two rows the other way (`too_many_misread`), since the line names at most two. Today 153 of
+the 202 servable wrong answers misread one row and 49 two. A row that only shows an earlier record (`family`) is never
+marked, so it is never named.
+
+- **Rejected:** carrying the player's marks on the serve command, to name the rows they marked wrong. It changes the save
+  log and would be silent for a player who answered without marking.
+- **Rejected:** naming only the first of two rows. It would leave a player who misread the second one unnamed.
+
 ## The name is earned by a recipe in the shopkeeper's own hand
 
 Until the player has earned it, the regulars call them by what a line's span authors ("address"); from then on the

@@ -4,6 +4,7 @@ the next will do, and what that means for the recipe book and the back room, so 
 from pydantic import BaseModel
 
 from ... import engine
+from ...engine.marsh.written import item_fills, item_lines
 from ..day_views import DayView, day_at
 from ..line_views import LineView, line_view
 
@@ -102,7 +103,8 @@ def _day(state: engine.State, world: engine.World, day: int) -> DayView:
 
 def _scene_lines(state: engine.State, world: engine.World, scene_id: str) -> list[LineView]:
     scene = next(s for s in world.content.scenes if s.id == scene_id)
-    return [line_view(world.content, ln, state) for ln in scene.lines]
+    fills = item_fills(state, world, scene_id, False)
+    return [line_view(world.content, ln, state, fills) for ln in item_lines(state, world, scene_id, scene.lines, False)]
 
 
 def _played(world: engine.World, day: int) -> bool:

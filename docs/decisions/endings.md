@@ -188,6 +188,9 @@ reads it the same way.
 The price she names when she offers the cups (in both openings, `lettice_offers_cups` and `lettice_cups_again`) splits the same
 way (#797): `lettice_forget` standing `brother_burnt` hears "this time you'd be the one paying it, not me", and every other
 result it can leave, including none, hears "you'd be the one paying it" (`lettice_cups_price_yours`).
+Every scene that splits on `lettice_forget` follows the same rule (`sent_cups*`, `sent_lettice*`, `spread_lettice*`,
+`led_cups*`, `led_lettice*`): `brother_burnt` hears the brother version, and every other result, unmet and owed included,
+hears the remembering one (a derived test covers every result a save can hold, scene by scene).
 Lettice's line over the cups, which every version shares, never names her brother, since in one version she no longer remembers him; the
 shopkeeper's narration does. Smallest calls (draft): the cups at the ending day's closing; every recipe's label blanked
 rather than only those made, so the row the line promises is there in every save; and the mastery the blanking reset
