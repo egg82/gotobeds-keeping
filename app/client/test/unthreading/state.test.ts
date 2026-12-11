@@ -6,6 +6,7 @@ import type { Outcome, StateView, UnthreadingView } from '../../src/api';
 import { backRoomFrom } from '../../src/backroom/facts';
 import { StateStack } from '../../src/shell/stack';
 import { UnthreadingState, type Job } from '../../src/unthreading/state';
+import { laterText } from '../../src/unthreading/words';
 import { FakeDocument, FakeElement, asDom, closingOf, serve, settle, stubObserver, tap } from '../dom';
 import firstJson from './fixtures/first.json';
 import oneTapJson from './fixtures/one_tap_night.json';
@@ -13,9 +14,12 @@ import oneTapJson from './fixtures/one_tap_night.json';
 stubObserver();
 const table = firstJson as UnthreadingView;
 const [slip] = backRoomFrom(oneTapJson as StateView).releases;
-assert.ok(slip !== undefined && slip.later !== '', 'a shipped night that names who comes back');
+assert.ok(slip !== undefined);
+// No shipped night sleeps through a morning someone comes back on (the nights before a played day carry no commission
+// that is one-tap), so the page is pinned with a written line.
+const later = laterText(['Wat Fenner']);
 const job: Job = { visit: slip.visit, release: 'first', first: true, title: slip.title, who: slip.who, due: slip.due, price: slip.price,
-  later: slip.later };
+  later };
 
 function open(at: Job, ...replies: { status: number; body?: unknown }[]) {
   const doc = new FakeDocument();
@@ -42,7 +46,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   tap(layer, '[data-key="commit"]');
   assert.match(cls(layer, 'commit'), /refused/);
   assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.attrs['aria-disabled'], undefined, 'Back stays live before the commit');
-  assert.equal(layer.querySelector<FakeElement>('.later')?.text, slip.later);
+  assert.equal(layer.querySelector<FakeElement>('.later')?.text, later);
   stack.pop();
   assert.equal((doc.listeners['keydown'] ?? []).length, 0, 'leaving the page takes its key listener off');
 }

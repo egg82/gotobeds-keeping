@@ -35,7 +35,7 @@ assert.equal(slip.later, '', 'no one is due back in the afternoon');
 const [tap] = backRoomFrom(oneTapJson as StateView).releases;
 const [tapWork] = (oneTapJson as StateView).release_work;
 assert.ok(tap !== undefined && tapWork !== undefined);
-assert.deepEqual([tap.oneTap, tap.later], [true, `${tapWork.later.map((p) => p.name).join(', ')} comes back in the afternoon.`]);
+assert.deepEqual([tap.oneTap, tap.later], [true, laterText(tapWork.later.map((p) => p.name))]);
 assert.deepEqual(backRoomFrom(released.state).releases, [], 'released: the slip leaves the table');
 assert.equal(released.state.costs.mornings_slept, 1);
 assert.equal(backRoomFrom({ ...night, release_work: night.release_work.map((w) => ({ ...w, first: false })) }).releases[0]?.first, false,
