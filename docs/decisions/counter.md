@@ -461,8 +461,8 @@ that only makes up an everyday bottle is a customer's errand, let go with `next`
 working has an everyday form at the counter"). Nor is an ask whose picks each conclude it as chosen, marked `concludes`
 and owing nothing (Lettice's two cups: giving them back is one of its picks, so a "Turn it down" beside it would offer the
 same answer twice, `docs/decisions/principles.md`, "Every option works as worded, and none is offered twice").
-Turning one down (`Decline`) is always allowed, at the counter or from its note on the ledger, until work for it is
-promised. It costs no hours and moves no trust, and it records `"declined"` as the visit's result. Letting a visitor go
+Turning one down (`Decline`) is allowed, at the counter or from its note on the ledger, until work for it is
+promised, except while a guided First's visit is at the counter (below). It costs no hours and moves no trust, and it records `"declined"` as the visit's result. Letting a visitor go
 is not declining: a commission let go stays on the ledger until its due day, and it holds the chapter skip while it
 does, so declining is how the player clears an offer not yet promised, and "Let it go" (below) work that is.
 
@@ -471,8 +471,9 @@ The first choice on a diagnosis visit is "Look into it", which opens the case; t
 commission stays on the wall until its due day) and "Turn it down" (`Decline`), both quiet. "Turn it down" is the one
 label for declining, at the counter and on a wall note, where it is quiet. On
 a guided First the counter offers only "Look into it", lit, and the API says so (`declinable` and `deferrable` false,
-keyed on the visit's `guided` field): the engine still accepts a decline there, so "always allowed" above holds for
-the rules, and the page draws what the API offers, as it does for a guided step in a minigame.
+keyed on the visit's `guided` field), and the engine refuses a decline there as well as keeping it for later,
+ending the slot and waiting, with `guided_open` (`docs/decisions/teaching.md`, "The server refuses what the page never
+offers on a guided First"). The page draws what the API offers, as it does for a guided step in a minigame.
 
 Advancing is one word in one place, and a decision never shares it. "Go on" sits in the slip's foot and is the only
 way to read on: through the lines, and, at the last line of a scene that holds no decision, out of the scene (`next`).

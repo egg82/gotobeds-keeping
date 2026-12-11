@@ -11,6 +11,7 @@ from gotobeds_app.engine import (
 from gotobeds_app.minigames.ring import check_case, winners
 
 from tests.content.customers.story_world import story_world
+from tests.guided import unheld
 
 LIB = shipped()
 VISIT = "bryony_keep_gran"
@@ -25,7 +26,7 @@ def at_counter(world: World, renew_kit: bool = False) -> State:
         elif renew_kit and state.slot.value == "night" and night_work(state, world):
             state = apply(state, Thread("wat_kit_renewal", ("tooth", "bit", "feather", "grass")), world)
         else:
-            state = apply(state, EndSlot(), world)
+            state = apply(state, unheld(state, world, EndSlot()), world)
     return state
 
 

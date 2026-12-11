@@ -258,28 +258,24 @@
    },
    "entries": [
     {
-     "id": "bryony_tom_lady_day",
+     "id": "case_bryony_gran_tired",
      "hand": "mine",
      "kind": "fact",
-     "text": "She is to marry Tom Reeder at Lady Day.",
+     "text": "Bryony wanted something for Gran, who was getting tired, she said. She yawned halfway through saying it.",
      "written": {
-      "day": 4,
+      "day": 1,
       "month": 2,
-      "day_of_month": 5,
-      "weekday": "thursday",
+      "day_of_month": 2,
+      "weekday": "monday",
       "years_ahead": 0,
-      "feast": null,
-      "village_names": [
-       "Cobb"
-      ],
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
       "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "cobb",
-        "name": "Cobb",
-        "hour": 10
-       }
-      ],
+      "events": [],
       "closed": [],
       "season": "winter",
       "weather": "fog"
@@ -290,7 +286,14 @@
       "portrait": "bryony"
      },
      "closed_by": null,
-     "record": null
+     "record": {
+      "lines": [
+       "Found: Gran's low",
+       "\"Gran still has opinions\" was Yes. Gran's low needs No.",
+       "Gave her a cordial for Gran.",
+       "Gran gave the sexton a piece of her mind on Saturday. She isn't low."
+      ]
+     }
     },
     {
      "id": "case_bryony_tom_cough",
@@ -298,15 +301,23 @@
      "kind": "fact",
      "text": "Bryony wanted a draught to give Tom Reeder a cough bad enough to put the wedding off.",
      "written": {
-      "day": 8,
+      "day": 9,
       "month": 2,
-      "day_of_month": 9,
-      "weekday": "monday",
+      "day_of_month": 10,
+      "weekday": "tuesday",
       "years_ahead": 0,
       "feast": null,
-      "village_names": [],
-      "moon": "last_quarter",
-      "events": [],
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
       "closed": [],
       "season": "winter",
       "weather": "fog"

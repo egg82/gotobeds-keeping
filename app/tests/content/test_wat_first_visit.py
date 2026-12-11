@@ -7,6 +7,7 @@ from gotobeds_app.engine import (
 )
 from gotobeds_app.minigames.diagnosis import check_case, winners
 from gotobeds_app.minigames.ring import Place
+from tests.guided import unheld
 
 LIB = shipped()
 VISIT = "wat_kit_renewal"
@@ -16,7 +17,7 @@ def wat_at_counter(world: World) -> State:
     """Bryony and the week let go, until Wat is at the counter."""
     state = new_game(1, world)
     while counter(state, world) != VISIT:
-        state = apply(state, EndSlot(), world)
+        state = apply(state, unheld(state, world, EndSlot()), world)
     return state
 
 

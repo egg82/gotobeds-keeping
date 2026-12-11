@@ -248,7 +248,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
 
 def check_echoes(content: Content) -> tuple[Problem, ...]:
     """`decline_without_echo` at `visits[i]` for a placed offer with a played day after its last open day and no echo
-    placed after it."""
+    placed after it; a guided First's visit is never declined, so it needs none."""
     return tuple(_echoes(content))
 
 
@@ -266,7 +266,7 @@ def _echoes(content: Content) -> Iterator[Problem]:
     days = placed_days(content)
     echoes = _echo_days(content, days)
     for i, v in enumerate(content.visits):
-        if not v.is_offer or v.id not in days:
+        if not v.is_offer or v.guided or v.id not in days:
             continue
         settled = last_open(content, v.id, days[v.id])
         if any(d.day > settled for d in content.days.played) and not any(d > settled for d in echoes.get(v.id, ())):

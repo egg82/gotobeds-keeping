@@ -53,15 +53,15 @@ def test_after_the_tea_her_next_visit_opens_on_her_having_slept(make_client: Mak
     assert [line["id"] for line in state["counter"]["lines"]] == ["bryony_slept"]
 
 
-def test_turning_her_down_shows_her_go_with_nothing_for_gran(make_client: Maker):
-    declined = Save(make_client).send("decline", {"visit": CASE}).json()
-    assert [s["id"] for s in declined["said"]] == ["bryony_goes_declined"]
+def test_turning_her_down_is_refused_while_her_guided_visit_is_at_the_counter(make_client: Maker):
+    declined = Save(make_client).send("decline", {"visit": CASE})
+    assert (declined.status_code, declined.json()) == (422, {"error": "guided_open"})
 
 
 def _at_wilf(make_client: Maker) -> Save:
     save = Save(make_client)
-    for kind in ("next", "end_slot", "end_slot"):
-        save.send(kind)
+    save.past_first()
+    save.send("end_slot")
     assert save.state()["counter"]["beat"] == "wilf_eels"
     return save
 

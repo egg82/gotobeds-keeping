@@ -15,7 +15,7 @@ from gotobeds_app.db.engine import read_only
 from gotobeds_app.saves.service import PgSaves
 from gotobeds_app.services import Services
 from tests.pg import StepClock
-from tests.saves_contract.world import World, cmd, pg_world
+from tests.saves_contract.world import FIRST_CMD, World, cmd, pg_world
 
 SECRET = "Quillwort Ledger"
 BROKEN = cmd("serve", visit="nobody_here", remedy="x", condition="y")
@@ -49,7 +49,7 @@ def test_a_set_of_good_saves_passes_and_says_so(pg: World, db_url: str, caplog: 
     account = pg.accounts.create().account_id
     pg.saves.create(account)
     played = pg.saves.create(account)
-    pg.saves.append(account, played.save_id, 0, [cmd("end_slot")])
+    pg.saves.append(account, played.save_id, 0, [FIRST_CMD])
     passed, lines = run(db_url, 1, caplog)
     assert passed
     assert [(ln["event"], ln.get("outcome")) for ln in lines] == [("saves.check", "ok"), ("saves.check", "ok"),
@@ -127,7 +127,7 @@ def test_the_check_changes_no_row_even_for_a_save_whose_read_would_leave_a_snaps
         pg: World, db_url: str, caplog: pytest.LogCaptureFixture):
     account = pg.accounts.create().account_id
     save = pg.saves.create(account)
-    pg.saves.append(account, save.save_id, 0, [cmd("end_slot")])    # no checkpoint and no snapshot
+    pg.saves.append(account, save.save_id, 0, [FIRST_CMD])    # no checkpoint and no snapshot
     before = snapshot_of_rows(db_url)
     assert before["save_snapshots"] == before["save_checkpoints"] == []
     passed, _ = run(db_url, 1, caplog)

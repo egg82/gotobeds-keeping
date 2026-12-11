@@ -258,10 +258,10 @@ chance back, so none of these numbers rests on a decline.
 - **A second chance is a visit that comes only when the one it makes up for was missed**, as Lettice's `lettice_coat_held` is
   for her coat: left to lapse, or answered with a remedy that missed the real problem, never turned down (ruling on #260:
   the invariant is about a missed visit, not a declined one). Each re-offers the missed visit's real problem, so **it is worth
-  what the visit it makes up for is worth** (ruling on #310): Bryony's two are worth 4, as her sleep tea and her told no
-  are, Wat's release of Kit again 3, the rest 2. It cannot be earned twice, since it comes only when the original was
-  missed. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37, after her day-1
-  visit) is her own sleeplessness in a thinner disguise; Wat's almswoman (`wat_almswoman_chest`, day 59, after Mother
+  what the visit it makes up for is worth** (ruling on #310): Wat's release of Kit again is worth 3, the rest 2. It cannot be earned twice, since it comes only when the original was
+  missed. Bryony's friend who can't sleep (`bryony_friend_awake`, day 37) comes after her day-1
+  visit when the tonic or the cordial answered it, and is her own sleeplessness in a thinner disguise (that visit is the
+  guided First, which is never turned down, so it is not a second chance); Wat's almswoman (`wat_almswoman_chest`, day 59, after Mother
   Sedge's rings went unanswered) re-offers the nephew he should tell to his face; Kit's supper (`wat_kit_supper`, day 66,
   after Kit's ring went unanswered) re-offers Wat 1's problem, that Kit asked at Christmas for the keeping to stop, and
   ends with Wat saying he will ask Kit properly (`wat_told_again`), a step in the story toward Wat 3's release, as
