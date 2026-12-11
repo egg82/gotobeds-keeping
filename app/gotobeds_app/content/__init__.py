@@ -95,7 +95,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   kind), and `ring_no_open_night` at `rings[i].due` for a
   ring with a due date and no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
   `detail` is the due day.
-  `check_echoes(content)` (`when_checks.py`): `decline_without_echo` at `visits[i]` for a placed offer (`Visit.is_offer`)
+  `check_echoes(content)` (`when_checks.py`): `decline_without_echo` at `visits[i]` for a placed offer (`Visit.is_offer`, not a guided First: that one is never turned down)
   with a played day after the last day it can be turned down (its played day plus `due_in_days`) and no echo placed
   after that day: a visit or scene whose `when` is that offer standing `"declined"` and nothing else.
   `check_second_chances(content)` (`offers/second_chance.py`): `unknown_id` at `visits[i].second_chance_of`; `not_a_second_chance`

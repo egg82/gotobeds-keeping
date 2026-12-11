@@ -15,9 +15,9 @@ from typing import TypeGuard
 
 from ..state import State, Wire, state_from_wire
 
-FORMAT = 6
+FORMAT = 7
 """The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began; 2 adds `said`; 3 adds `warm`;
-4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`; 6 adds `let_go`."""
+4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`; 6 adds `let_go`; 7 is 6's form with the Gran-tired echo scene retired (#817)."""
 OLDEST_FORMAT = 1
 """The oldest format a checkpoint can hold: every format from here below FORMAT has a step."""
 
@@ -45,11 +45,26 @@ def _keeps_ring(data: Wire) -> Wire:
     return {**data, "results": [new if r == old else r for r in results]}
 
 
+def _without_gran_echo(data: Wire) -> Wire:
+    """`echo_bryony_gran_tired` is gone (#817: a guided First is never declined, so its echo never plays): a checkpoint
+    that queued it, passed it over or recorded it seen no longer names it."""
+    gone = "echo_bryony_gran_tired"
+    results = data["results"]
+    if not _is_list(results):
+        raise ValueError("results is not a list")
+    lists = {k: [b for b in v if b != gone] for k in ("next_up", "passed", "wants", "wants_passed")
+             if _is_list(v := data[k])}
+    if len(lists) != 4:
+        raise ValueError("a beat list is not a list")
+    return {**data, **lists, "results": [r for r in results if not (_is_list(r) and r[:1] == [gone])]}
+
+
 UPGRADES: dict[int, Step] = {1: Step(lambda data: {**data, "said": []}),
                              2: Step(lambda data: {**data, "warm": {"settled": 0, "first": 0, "later": 0, "rest": False}}),
                              3: Step(_keeps_ring, {"outcome": frozenset({"abner_leave_ring"})}),
                              4: Step(lambda data: {**data, "first_cases": []}),
-                             5: Step(lambda data: {**data, "let_go": []})}
+                             5: Step(lambda data: {**data, "let_go": []}),
+                             6: Step(_without_gran_echo, {"beat": frozenset({"echo_bryony_gran_tired"})})}
 """UPGRADES[f] carries a state stored at format f to format f + 1."""
 
 

@@ -254,7 +254,6 @@ day (`content/when_checks.py`, `check_echoes`). Echoes ride on days that are alr
 |---|---|---|
 | `bryony_tom_cough` | `echo_bryony_tom_cough` | 10 |
 | `bryony_tom_again` | `echo_bryony_tom_again` | 54 |
-| `bryony_gran_tired` | `echo_bryony_gran_tired` | 22 |
 | `lettice_dream` | `echo_lettice_dream`, ahead of her coat | 25 |
 | `lettice_coat`, `lettice_coat_held` | `echo_lettice_coat`, `echo_lettice_coat_held` | 31 |
 | `bryony_keep_gran` | `echo_bryony_keep_gran`, Nan | 31 |
