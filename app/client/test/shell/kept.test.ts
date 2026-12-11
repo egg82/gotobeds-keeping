@@ -83,7 +83,7 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
 {
   const opened: string[] = [];
   const hands = { window: () => opened.push('window'), jars: () => opened.push('jars'), end: () => opened.push('end'),
-    calendar: (wait: string | null) => opened.push(`calendar ${wait}`), grimoire: () => opened.push('grimoire'),
+    calendar: (wait: string | null) => opened.push(`calendar ${wait}`), grimoire: () => opened.push('grimoire'), letGo: (ask: { visit: string }) => opened.push(`letGo ${ask.visit}`),
     work: (work: { visit: string }, plan: unknown) => opened.push(`work ${work.visit} ${JSON.stringify(plan)}`) };
   const night = backRoomFrom(nightJson as StateView);
   const owed = night.work[0]!;
@@ -93,7 +93,13 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
   reopenOver({ screen: 'threading', visit: 'gone', ring: [], picked: null, walked: false }, room, hands);
   reopenOver({ screen: 'bottle', visit: 'a', plan: [], walked: false }, room, hands);
   reopenOver({ screen: 'calendar', wait: 'carter' }, room, hands);
-  assert.deepEqual(opened, ['work a {"ring":{"ring":["x"],"picked":null}}', 'calendar carter']);
+  const ask = { visit: 'c', first: 'Wat', view: { promise_broken: true, ring: null, no_second_chance: null } };
+  const calling = night.callings[0]!;
+  const lapsed: BackRoom = { ...room, callings: [{ ...calling, visit: 'c', letGo: ask }, { ...calling, visit: 'd', letGo: null }] };
+  reopenOver({ screen: 'let_it_go', visit: 'c' }, lapsed, hands);
+  reopenOver({ screen: 'let_it_go', visit: 'd' }, lapsed, hands);
+  reopenOver({ screen: 'let_it_go', visit: 'gone' }, lapsed, hands);
+  assert.deepEqual(opened, ['work a {"ring":{"ring":["x"],"picked":null}}', 'calendar carter', 'letGo c']);
   const line: LineView = { id: 'l', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', spans: [], figures: [] };
   const place: PlaceView = { after: 1, said: [{ line, people: [] }], passed: [], index: 0, pages: false, note: 'a note', screens: [] };
   assert.deepEqual(tableOf(place, 'said'), [line]);

@@ -80,7 +80,7 @@ def test_every_command_gets_the_kind_the_readout_prices_and_each_next_is_a_scene
     assert closed > 0, "no run reaches a terms asking: steer a run in RUNS (fixtures/minutes_runs.py) into one"
     assert kinds["closes_terms"] == closed
     missing = set(readout.MINUTES) - set(kinds)
-    never = {"stay_up", "find_clue", "name", "hand_over", "introduce"}  # the simulator never sends these
+    never = {"stay_up", "find_clue", "name", "hand_over", "introduce", "let_it_go"}  # the simulator never sends these
     assert missing == never, f"kinds {sorted(missing ^ never)} missing or unexpected: change RUNS"
     assert [kinds[k] for k in ("keeping", "releasing", "calling_back", "forgetting")] == [
         wire[k] for k in ("thread", "unthread", "call_back", "burn")]

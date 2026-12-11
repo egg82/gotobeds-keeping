@@ -1,8 +1,8 @@
 """Captures the End sheet's preview for a commission whose object stays: python client/test/counter/fixtures/stay/capture.py
 <database url> <test dir>, from app/, into <test dir>/counter/fixtures/stay. It plays the shipped content in process (the
 sim's obliging player until Wat's First bottle is owed at night, `wat_teaches_calling`, then nights ended without
-working it) and writes the preview on the night the commission falls due (`on`) and on the night the band's stay ends
-(`gone`), each as the bare response body."""
+working it) and writes the preview on the night the commission falls due (`on`) and on the last played night before the band's
+stay ends (`gone`), each as the bare response body."""
 import json
 import os
 import sys
@@ -47,8 +47,7 @@ def main(database: str, out: str) -> None:
         write(out, "on", save.client.get(f"/api/saves/{save.id}/end-slot-preview").json())
 
         def last_night(state):
-            return state.slot is engine.Slot.NIGHT and any(
-                w.visit == VISIT and w.stays_until == state.day for w in engine.call_work(state, world))
+            return state.slot is engine.Slot.NIGHT and any(s.gone for s in engine.preview_end_slot(state, world).stays)
 
         seed(save, let_pass(last_night))
         write(out, "gone", save.client.get(f"/api/saves/{save.id}/end-slot-preview").json())

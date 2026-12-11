@@ -15,9 +15,9 @@ from typing import TypeGuard
 
 from ..state import State, Wire, state_from_wire
 
-FORMAT = 5
+FORMAT = 6
 """The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began; 2 adds `said`; 3 adds `warm`;
-4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`."""
+4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`; 6 adds `let_go`."""
 OLDEST_FORMAT = 1
 """The oldest format a checkpoint can hold: every format from here below FORMAT has a step."""
 
@@ -48,7 +48,8 @@ def _keeps_ring(data: Wire) -> Wire:
 UPGRADES: dict[int, Step] = {1: Step(lambda data: {**data, "said": []}),
                              2: Step(lambda data: {**data, "warm": {"settled": 0, "first": 0, "later": 0, "rest": False}}),
                              3: Step(_keeps_ring, {"outcome": frozenset({"abner_leave_ring"})}),
-                             4: Step(lambda data: {**data, "first_cases": []})}
+                             4: Step(lambda data: {**data, "first_cases": []}),
+                             5: Step(lambda data: {**data, "let_go": []})}
 """UPGRADES[f] carries a state stored at format f to format f + 1."""
 
 
