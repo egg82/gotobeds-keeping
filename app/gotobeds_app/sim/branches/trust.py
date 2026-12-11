@@ -7,13 +7,14 @@ from gotobeds_app.engine import Visit, World
 from .placed import LET_GO, placed_before, placed_days
 from .steer import Aim
 
-def _best(visit: Visit) -> str:
+def best(visit: Visit, among: frozenset[str] | None = None) -> str:
     """The outcome that earns `visit`'s patron the most trust, or the let-go aim when no reply concludes on its own
     reply alone (a keeping's result is its threading's, which the steered player does not choose). Of equals, the first
-    in the data, so a second humane response never displaces the one listed first."""
+    in the data, so a second humane response never displaces the one listed first. With `among`, only those outcomes
+    are weighed."""
     order = ("real_problem", "request")
     found = [(order.index(r.meets), i, o) for i, (o, r) in enumerate(visit.on_outcome.items())
-             if r.meets in order and r.works is None]
+             if r.meets in order and r.works is None and (among is None or o in among)]
     return min(found)[2] if found else LET_GO[visit.kind]
 
 
@@ -22,7 +23,7 @@ def trust_aims(world: World, patron: str, band: str, day: int) -> tuple[Aim, ...
     leaves the first that can owe work owed (so the promise lapses) and lets the rest go; `"even"` lets every one go."""
     visits = placed_before(world, patron, day)
     if band == "close":
-        return tuple((v.id, _best(v)) for v in visits)
+        return tuple((v.id, best(v)) for v in visits)
     owing = next((v.id for v in visits if band == "wary" and any(r.owes_work for r in v.on_outcome.values())), None)
     return tuple((v.id, "owed" if v.id == owing else LET_GO[v.kind]) for v in visits)
 
