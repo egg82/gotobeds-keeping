@@ -17,6 +17,7 @@ NEEDS_MORE_THAN_TRUST = (
     ("aims_two", "led_home"),  # Lettice's way is finished only by keeping the cups, which earns no trust
     ("aims_two", "boots_that_fit"),  # Bryony's way left unfinished, and Kit still kept
     ("aims_one", "sent_home"),  # the cups again
+    ("careful", "everyone_else"),  # every fate met, which no trust earns
 )
 
 
@@ -24,7 +25,7 @@ NEEDS_MORE_THAN_TRUST = (
 def test_a_noiseless_aimed_policy_reaches_the_row_it_aims_at(name: str, aim: str):
     lib = shipped()
     world = lib.world()
-    sure = replace(POLICIES[name], miss=0.0, neglect=1.0)
+    sure = replace(POLICIES[name], miss=0.0, neglect=1.0, diagnosis_error=0.0)
     run = play(lib, 1, f"{name}:{aim}", ending_day(world), using=policy_player(world, sure, aim, 1), checked=False)
     assert run.state.ending is not None and run.state.ending.id == aim
 
