@@ -60,28 +60,17 @@ class CallWork:
 def staying(state: State, world: World, day: int) -> tuple[Open, ...]:
     """The lapsed commissions still callable on `day` (today, or the day about to be entered): the visit's last result
     is `"none"`, or its commission falls due before `day`, and a reply of it has `stays_until` on or after `day`. None
-    is on the ledger as `day` begins; `due` is `day`. One let go (`end_stay`) is not listed."""
+    is on the ledger as `day` begins; `due` is `day`. One in `state.let_go` is not listed."""
     lapsing = {o.visit: o.outcome for o in state.ledger if o.due < day}
     on = {o.visit for o in state.ledger if o.due >= day}
-    ended = _ended(state)
     return tuple(Open(v, day, outcome=key, calls=calls)
-                 for v, key, until, calls in _stay_replies(world) if v not in on and v not in ended and day <= until
+                 for v, key, until, calls in _stay_replies(world) if v not in on and v not in state.let_go and day <= until
                  and (lapsing.get(v) == key or next((x for b, x in reversed(state.results) if b == v), "") == "none"))
-
-
-def _ended(state: State) -> set[str]:
-    """The visits whose stay was let go: their `"none"` is recorded twice (a visit with a stay is placed once, so a lapse
-    never records it twice)."""
-    seen, twice = set[str](), set[str]()
-    for visit, result in state.results:
-        if result == "none":
-            (twice if visit in seen else seen).add(visit)
-    return twice
 
 
 def end_stay(state: State, visit: str) -> State:
     """`state` with the stay of `visit`, whose `"none"` is already recorded, let go: its object goes back with the lapse."""
-    return replace(state, results=(*state.results, (visit, "none")))
+    return replace(state, let_go=(*state.let_go, visit))
 
 
 _stays = Kept[None, tuple[tuple[str, str, int, str | None], ...]]()
