@@ -1,6 +1,11 @@
 """The wall calendar's schedule over HTTP: certain days and rumoured days as separate lists, a rumoured day carrying no
 arrivals, and who is expected as the shipped played days place them."""
 import json
+from dataclasses import replace
+
+from gotobeds_app import engine
+from gotobeds_app.api.schedule_views import schedule_view
+from gotobeds_app.services import shipped
 
 from .play import DATA, CASE, Maker, start
 
@@ -15,8 +20,16 @@ def test_day_one_shows_three_certain_days_then_four_rumoured(make_client: Maker)
     assert [d["day"]["day"] for d in plan["certain"]] == [1, 2, 3]
     assert [d["day"]["day"] for d in plan["rumoured"]] == [4, 5, 6, 7]
     assert all(set(d) == {"day", "rumours", "expected"} for d in plan["rumoured"])  # nothing there reads as an arrival
-    assert all(set(d) == {"day", "arrivals", "expected", "walk"} for d in plan["certain"])
+    assert all(set(d) == {"day", "arrivals", "expected", "rumours", "walk"} for d in plan["certain"])
     assert [d["walk"] for d in plan["certain"]] == [False] * 3  # no years paid: no walk
+
+
+def test_a_rumour_stays_on_its_day_after_the_day_turns_certain() -> None:
+    world = shipped().world()
+    plan = schedule_view(replace(engine.new_game(1, world), day=3), world)  # day 3: the fog rumoured for day 5 now falls on a certain day
+    assert [d.day.day for d in plan.certain] == [3, 4, 5]
+    assert [r.id for r in plan.certain[2].rumours] == ["fog_lifting"]
+    assert plan.certain[0].rumours == [] and 5 not in [d.day.day for d in plan.rumoured]
 
 
 def test_arrivals_and_visitors_are_the_shipped_placements(make_client: Maker):

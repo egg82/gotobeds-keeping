@@ -58,6 +58,11 @@ assert.deepEqual([later[7]?.kind, later[7]?.afterGap, later[7]?.pins], ['named',
 // A deadline inside the week is pinned on its square.
 const thirtyFive = weekOf(counterFrom(dueToday as StateView), [], scheduleThirtyFive as ScheduleView);
 assert.deepEqual(thirtyFive[0]?.pins, ['Lettice Crane']);
+const keptWords = (scheduleThirtyFive as ScheduleView).certain[2]!.rumours.map((r) => r.line.spans.map((x) => x.text).join(''));
+assert.ok(keptWords.length > 0, 'the captured week has a rumour on a day that has turned certain');
+assert.deepEqual([thirtyFive[2]?.kind, thirtyFive[2]?.said.map((x) => x.text)], ['certain', keptWords], 'a rumour stays on its day once the day is certain');
+const keptSquare = asFake(drawCalendar(asDoc(new FakeDocument()), counterFrom(dueToday as StateView), [], scheduleThirtyFive as ScheduleView)).querySelectorAll<FakeElement>('li.leaf')[2]!;
+assert.ok(keptSquare.text.includes(keptWords[0]!) && !keptSquare.text.includes('Nothing heard'), 'and is drawn in its upright square');
 assert.deepEqual(thirtyFive[2]?.pins, ['Abner Thew']);
 assert.equal(thirtyFive.length, 7);
 

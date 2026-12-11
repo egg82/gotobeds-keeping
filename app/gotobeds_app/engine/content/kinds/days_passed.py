@@ -38,9 +38,10 @@ MONTH_DAYS = 30.4
 """Days in a month for that count: the months are rounded to the nearest whole (half up), "nearly" said when the days
 fall short of the whole, and "over" when they run past it by `OVER_DAYS` or more."""
 OVER_DAYS = 7
-COUNT_CASES = ("day", "days", "days_quiet", "month", "month_over", "months", "months_over", "nearly_months")
+COUNT_CASES = ("day", "day_quiet", "days", "days_quiet", "month", "month_over", "months", "months_over", "nearly_months")
 """How long ago the next played day is, as the line's own first sentence ("Five days later."): the next day or
-several (`count`), the several with a `_quiet` form for days that carry no calendar event; one month or over one, several, over
+several (`count`), the day and the several with a `_quiet` form for days that carry no calendar event, which counts the
+days that went unplayed (the one's `weekday`, the several's `count`) and not the date difference; one month or over one, several, over
 several or nearly several (`count`), past `MONTHS_PAST` days."""
 COUNTED_CASES = ("one", "two", "many")
 """Once (`weekday`; a feast's `feast` too), twice (`first`, `last`: weekdays, or the two feasts' names), three times

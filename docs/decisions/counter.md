@@ -239,7 +239,9 @@ played morning brings ordinary customers after its story beats, each with a smal
 - **Rumours reach Martinmas.** A player stands only on a played day and reads the four days after the certain ones, so
   every played day from day 10 to Martinmas has a rumour in that window (`app/tests/supply_contract/test_rumour_spread.py`
   walks them). Each is about a day the calendar holds (a feast, a church day, a market, the chalk or a carter's run),
-  placed on that day and said by whoever would carry it (`rumours.json`).
+  placed on that day and said by whoever would carry it (`rumours.json`). A rumour stays on its day once the day turns
+  certain, in its italic line under the certain facts, until that day is today (`rumours` on a certain day of the
+  schedule, #864): withdrawing it would read as information taken back. "Nothing heard" still shows only in the rumoured range.
 - **No pair comes again in a season.** A villager whose bag for the season is spent is out of the draw until the season
   turns, so no villager-and-problem pair repeats within a season, for every villager and not only those with one
   problem (Nan and Josiah have one each; design session ruling on #457). The seeded bags and the determinism are as

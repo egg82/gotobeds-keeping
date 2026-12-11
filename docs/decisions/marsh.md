@@ -156,6 +156,11 @@ Thu: notice"), and the plaque's own line for it gives way on a narrow screen; wh
 plaque's line stays. A wide screen is unchanged. A visit that reaches no stage earns no played day and passes with the days around it
 ("Every played day is worth playing"); one that reaches a stage is played ("A stage's day is played").
 
+**The water mark's row waits for a reading of the shop's own** (#864). The readings before day one are the village's, so
+"Water mark: moved last time" on the first morning names a last time there was not. The state's `chalk.seen` is true from the
+first Saturday chalked after day one, and until then the page draws no water-mark row, on a phone or a wide screen alike
+(the door's strokes stay).
+
 **The day block names the water mark on a narrow screen only** (#422). On a wide screen
 the window beside the day block already shows the readings chalked on the church door, so the block does not say them
 again; a phone's window is too small to read the door, so the day strip says the mark in words. Both are drawn from the
