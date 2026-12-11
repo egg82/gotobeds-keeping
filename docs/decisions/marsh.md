@@ -397,7 +397,8 @@ day that is, with Ebba's reports and the gauge last among them, and so earn no p
 one without a condition of its own and without `{"beat": <itself>, "is": ["unmet"]}`, so no sign can ride every
 morning (`ride_without_condition`, `ride_without_once`; design rulings on #191 and #193, 2026-12-01). A riding scene
 may name a `villager`, and then rides only on a played day where a visit or scene of theirs comes, which is that
-regular's visit; "their first visit after" is the first such day on which the `when` holds. A beat of theirs placed that
+regular's visit, an ordinary customer of the pool included (#748; `app/gotobeds_app/engine/counter/customers.py`,
+`coming`); "their first visit after" is the first such day on which the `when` holds. A beat of theirs placed that
 day whose own `when` does not hold, such as an echo of an offer that was not turned down, is no visit, so the regular
 does not walk in to say a sign with nothing else to come for.
 
