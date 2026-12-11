@@ -1,6 +1,6 @@
 {
  "save_id": 41,
- "commands": 234,
+ "commands": 253,
  "day": 240,
  "month": 9,
  "day_of_month": 29,
@@ -562,7 +562,8 @@
  "introductions": {
   "on": false,
   "step": null,
-  "greyed": []
+  "greyed": [],
+  "tidy": null
  },
  "end_card": null
 }

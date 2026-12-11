@@ -1,6 +1,6 @@
-"""The regulars' callings-back after Moss as shipped (#302): Ivy's wedding ring on day 185, Amos's church bell on day 215
+"""The regulars' callings-back after Moss as shipped (#302): Ivy's wedding ring on day 184, Amos's church bell on day 215
 and Josiah's late wife's shawl on day 261, Tuesday's cart. Each comes only once Wat's First was sealed, keyed as Moss is
-on `wat_teaches_calling`, so a late teaching on day 246 skips the two dated before it and still brings the shawl. Each is
+on `wat_teaches_calling`, so a late teaching on day 247 skips the two dated before it and still brings the shawl. Each is
 an ask that can be turned down and is echoed, each bottle adds one idea (narrowing, the mirror, then both earlier ideas
 with sundew), and each sealing pays a keeping's years and hangs a kept thing's ring. Each test starts from a state on
 the day it needs."""
@@ -16,7 +16,7 @@ LIB = shipped()
 WORLD = LIB.world()
 DAYS = {b: (d.day, slot) for d in LIB.content.days.played for slot, beats in d.beats.items() for b in beats}
 FIRST = ("wat_teaches_calling", "browband_called")
-CASES = (("ivy_ring", 185, Slot.MORNING, "ivy_ring_owed", "wedding_ring", ("water", "braid", "honey")),
+CASES = (("ivy_ring", 184, Slot.MORNING, "ivy_ring_owed", "wedding_ring", ("water", "braid", "honey")),
          ("amos_bell", 215, Slot.AFTERNOON, "amos_bell_owed", "church_bell", ("mere", "mirror", "honey")),
          ("josiah_shawl", 261, Slot.MORNING, "josiah_shawl_owed", "shawl", ("sundew", "fen", "thread", "honey")))
 
@@ -34,9 +34,9 @@ def beats_at_counter(state: State) -> list[str]:
 
 
 def test_the_cases_fall_on_the_rulings_days_and_ramp_two_items_at_a_time_under_the_ceiling() -> None:
-    assert [DAYS[v] for v, *_ in CASES] == [(185, Slot.MORNING), (215, Slot.AFTERNOON), (261, Slot.MORNING)]
+    assert [DAYS[v] for v, *_ in CASES] == [(184, Slot.MORNING), (215, Slot.AFTERNOON), (261, Slot.MORNING)]
     assert DAYS["bryony_fen_edge"] == (261, Slot.AFTERNOON)
-    assert [DAYS[f"echo_{v}"][0] for v, *_ in CASES] == [215, 246, 276]
+    assert [DAYS[f"echo_{v}"][0] for v, *_ in CASES] == [215, 247, 275]
     order = ("wat_browband", "hob_moss", "ivy_ring", "amos_bell", "josiah_shawl")
     assert [len(LIB.callings[c].case.items) for c in order] == [3, 3, 4, 4, 5]
     assert max(len(LIB.callings[c].case.items) for c in order) <= 6  # the bottle's ceiling
@@ -68,7 +68,7 @@ def test_ivys_bottle_needs_the_narrowing_and_amoss_the_mirror_and_the_shawl_has_
 
 def test_each_sealing_pays_a_keepings_years_and_hangs_a_kept_things_ring() -> None:
     for visit, day, slot, pick, ring, sealed in CASES:
-        owed = apply(at(day, slot, results=(FIRST,), workings=((150, "calling_back"),)), Choose(visit, pick), WORLD)
+        owed = apply(at(day, slot, results=(FIRST,), workings=((149, "calling_back"),)), Choose(visit, pick), WORLD)
         assert [(o.calls, o.due) for o in owed.ledger] == [(visit, day + 4)]
         night = replace(owed, slot=Slot.NIGHT, hours_left=SLOT_HOURS[Slot.NIGHT], stock=(("sundew", 1),))
         done = apply(night, CallBack(visit, sealed), WORLD)

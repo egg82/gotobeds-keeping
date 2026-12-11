@@ -1,0 +1,901 @@
+{
+ "save_id": 3,
+ "commands": 216,
+ "day": 88,
+ "month": 4,
+ "day_of_month": 30,
+ "weekday": "thursday",
+ "feast": null,
+ "village_names": [
+  "Cobb"
+ ],
+ "moon": "waxing_gibbous",
+ "season": "green",
+ "weather": "fog",
+ "slot": "night",
+ "slot_closed": false,
+ "hours_left": 6,
+ "counter": null,
+ "ledger": [
+  {
+   "visit": "nan_undo_gran",
+   "villager": {
+    "id": "nan",
+    "name": "Nan Teale",
+    "portrait": "nan"
+   },
+   "due": {
+    "day": 88,
+    "month": 4,
+    "day_of_month": 30,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "owes": null,
+   "works": null,
+   "releases": "gran_undone",
+   "calls": null,
+   "forgets": null,
+   "set_aside": false,
+   "needs": [],
+   "asidable": false,
+   "calls_back": null,
+   "terms": [],
+   "taken": null,
+   "declinable": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": null,
+    "no_second_chance": null
+   },
+   "no_counter_time": false
+  }
+ ],
+ "wants": [],
+ "stock": [
+  {
+   "id": "angelica",
+   "kind": "ingredient",
+   "name": "Angelica",
+   "icon": "angelica",
+   "count": 1
+  },
+  {
+   "id": "bog_myrtle",
+   "kind": "ingredient",
+   "name": "Bog myrtle",
+   "icon": "myrtle",
+   "count": 1
+  },
+  {
+   "id": "cold_eel",
+   "kind": "ingredient",
+   "name": "Eel",
+   "icon": "fish",
+   "count": 1
+  },
+  {
+   "id": "comfrey",
+   "kind": "ingredient",
+   "name": "Comfrey",
+   "icon": "comfrey",
+   "count": 1
+  },
+  {
+   "id": "sage",
+   "kind": "ingredient",
+   "name": "Sage",
+   "icon": "sage",
+   "count": 1
+  }
+ ],
+ "recipes": [],
+ "sourcing": [],
+ "wall": [
+  {
+   "ring": "kit",
+   "name": "Kit's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "kept": null,
+   "due": {
+    "day": 240,
+    "month": 9,
+    "day_of_month": 29,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": {
+     "id": "michaelmas",
+     "name": "Michaelmas",
+     "hour": null
+    },
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "fog"
+   },
+   "is_due": false,
+   "holds_through": {
+    "day": 243,
+    "month": 10,
+    "day_of_month": 2,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "harvest",
+    "weather": "rain"
+   },
+   "renewal": null
+  },
+  {
+   "ring": "gran",
+   "name": "Gran's keeping",
+   "asked_by": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "kept": {
+    "id": "nan",
+    "name": "Nan Teale",
+    "portrait": "nan"
+   },
+   "due": {
+    "day": 388,
+    "month": 2,
+    "day_of_month": 24,
+    "weekday": "wednesday",
+    "years_ahead": 1,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": "snow"
+   },
+   "is_due": false,
+   "holds_through": {
+    "day": 391,
+    "month": 2,
+    "day_of_month": 27,
+    "weekday": "saturday",
+    "years_ahead": 1,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "renewal": null
+  },
+  {
+   "ring": "maud",
+   "name": "Maud's keeping",
+   "asked_by": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "kept": null,
+   "due": null,
+   "is_due": false,
+   "holds_through": null,
+   "renewal": null
+  },
+  {
+   "ring": "sedge_ferry",
+   "name": "The ferryman's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "kept": null,
+   "due": {
+    "day": 407,
+    "month": 3,
+    "day_of_month": 15,
+    "weekday": "monday",
+    "years_ahead": 1,
+    "feast": null,
+    "village_names": [],
+    "moon": "first_quarter",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "is_due": false,
+   "holds_through": {
+    "day": 407,
+    "month": 3,
+    "day_of_month": 15,
+    "weekday": "monday",
+    "years_ahead": 1,
+    "feast": null,
+    "village_names": [],
+    "moon": "first_quarter",
+    "events": [],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
+   "renewal": null
+  },
+  {
+   "ring": "sedge_alms",
+   "name": "The almswoman's keeping",
+   "asked_by": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "kept": null,
+   "due": {
+    "day": 411,
+    "month": 3,
+    "day_of_month": 19,
+    "weekday": "friday",
+    "years_ahead": 1,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "is_due": false,
+   "holds_through": {
+    "day": 411,
+    "month": 3,
+    "day_of_month": 19,
+    "weekday": "friday",
+    "years_ahead": 1,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "renewal": null
+  }
+ ],
+ "night_work": [],
+ "release_work": [
+  {
+   "visit": "nan_undo_gran",
+   "release": "gran_undone",
+   "ring": "gran",
+   "due": {
+    "day": 88,
+    "month": 4,
+    "day_of_month": 30,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "hours": 6,
+   "sleeps": {
+    "day": 89,
+    "month": 5,
+    "day_of_month": 1,
+    "weekday": "friday",
+    "years_ahead": 0,
+    "feast": {
+     "id": "may_day",
+     "name": "May Day",
+     "hour": null
+    },
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "full",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     },
+     {
+      "id": "may_fair",
+      "name": "The May fair",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": null
+   },
+   "later": [
+    {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": "wat"
+    },
+    {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    }
+   ],
+   "workable": true,
+   "sticks_mark": false,
+   "mark_on": {
+    "day": 90,
+    "month": 5,
+    "day_of_month": 2,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "one_tap": true,
+   "line": "There's only the one way to take this cord down.",
+   "first": true
+  }
+ ],
+ "call_work": [],
+ "forget_work": [],
+ "stay_up": {
+  "hours": 6,
+  "sleeps": {
+   "day": 89,
+   "month": 5,
+   "day_of_month": 1,
+   "weekday": "friday",
+   "years_ahead": 0,
+   "feast": {
+    "id": "may_day",
+    "name": "May Day",
+    "hour": null
+   },
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "full",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    },
+    {
+     "id": "may_fair",
+     "name": "The May fair",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "green",
+   "weather": null
+  },
+  "later": [
+   {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   }
+  ],
+  "workable": true
+ },
+ "trust": [
+  {
+   "patron": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   },
+   "trust": 4
+  },
+  {
+   "patron": {
+    "id": "wat",
+    "name": "Wat Fenner",
+    "portrait": "wat"
+   },
+   "trust": 2
+  },
+  {
+   "patron": {
+    "id": "lettice",
+    "name": "Lettice Crane",
+    "portrait": "lettice"
+   },
+   "trust": 6
+  },
+  {
+   "patron": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "trust": 1
+  }
+ ],
+ "costs": {
+  "years_spent": 18,
+  "next_keeping_years": 7,
+  "years_limit": 45,
+  "takes_last_years": false,
+  "years_after_next": 25,
+  "room_after_next": 2,
+  "mornings_slept": 0,
+  "sleep_band": 0,
+  "memories_spent": 0,
+  "next_memory": "Sleep tea",
+  "forgot_ebba": false,
+  "kept_label": null,
+  "blank_line": {
+   "id": "blank_jar_tap",
+   "speaker": {
+    "kind": "shop",
+    "id": null,
+    "name": null
+   },
+   "mood": "neutral",
+   "spans": [
+    {
+     "text": "The label on this jar is blank. You can't think what it held.",
+     "points_at": [],
+     "cue": null
+    }
+   ],
+   "backdrop": null,
+   "figures": [],
+   "light": null,
+   "hand": null
+  }
+ },
+ "chalk": {
+  "readings": [
+   {
+    "inches": 55,
+    "stuck": false
+   },
+   {
+    "inches": 53,
+    "stuck": false
+   },
+   {
+    "inches": 51,
+    "stuck": false
+   },
+   {
+    "inches": 49,
+    "stuck": false
+   }
+  ],
+  "weeks_stuck": 0,
+  "crowd": [
+   "waiting",
+   "waiting",
+   "waiting"
+  ]
+ },
+ "dressing": {
+  "corner.chair": "chair_side",
+  "door.hook": "apron_blue",
+  "corner.peg": "coat_yours",
+  "door.notice": null,
+  "window.sill": "sill_green",
+  "wall.shelf": "wallshelf_c",
+  "wall.cups": null,
+  "wall.jar": "linctus_jar",
+  "counter.cups": null,
+  "counter.mid_a": null,
+  "counter.mid_b": null,
+  "counter.books": "book_stack",
+  "back.table": null,
+  "back.crates": "crates_pair"
+ },
+ "figures": [],
+ "assessor": {
+  "level": 0,
+  "stage": null,
+  "stages": [
+   {
+    "id": "weighs",
+    "name": "weighs your rare stock against the ledger",
+    "label": "weighs your stock",
+    "level": 1,
+    "book_away_days": 0,
+    "seal_nights": 0
+   },
+   {
+    "id": "notice",
+    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "label": "notice; book taken",
+    "level": 2,
+    "book_away_days": 14,
+    "seal_nights": 0
+   },
+   {
+    "id": "seal",
+    "name": "seals the back room",
+    "label": "back room sealed",
+    "level": 3,
+    "book_away_days": 0,
+    "seal_nights": 5
+   }
+  ],
+  "last_visit": {
+   "on": {
+    "day": 88,
+    "month": 4,
+    "day_of_month": 30,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "stage": null,
+   "lines": [],
+   "news": false
+  },
+  "next_visit": {
+   "on": {
+    "day": 95,
+    "month": 5,
+    "day_of_month": 7,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "rain"
+   },
+   "known": false,
+   "stage": null,
+   "if_stuck": "weighs",
+   "if_moving": null
+  },
+  "book_back": null,
+  "sealed": null,
+  "warning": [],
+  "signs": [],
+  "count": {
+   "on": {
+    "day": 81,
+    "month": 4,
+    "day_of_month": 23,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "rain"
+   },
+   "children": 41,
+   "always": 41,
+   "news": false
+  }
+ },
+ "you": {
+  "name": null,
+  "gender": null,
+  "genders": [
+   "she",
+   "he",
+   "they"
+  ],
+  "name_max": 24
+ },
+ "opening": null,
+ "slot_done": false,
+ "closing": null,
+ "offered_wait": null,
+ "end_lands": {
+  "slot": "morning",
+  "day": {
+   "day": 89,
+   "month": 5,
+   "day_of_month": 1,
+   "weekday": "friday",
+   "years_ahead": 0,
+   "feast": {
+    "id": "may_day",
+    "name": "May Day",
+    "hour": null
+   },
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "full",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    },
+    {
+     "id": "may_fair",
+     "name": "The May fair",
+     "hour": null
+    }
+   ],
+   "closed": [],
+   "season": "green",
+   "weather": null
+  },
+  "past_next": false
+ },
+ "shelves": [
+  {
+   "id": "front",
+   "name": "The shelf by the door",
+   "jars": [
+    {
+     "id": "coltsfoot",
+     "label": "Coltsfoot",
+     "icon": "jar_flask_gold",
+     "mark": 3
+    },
+    {
+     "id": "goose_grease",
+     "label": "Goose fat",
+     "icon": "jar_flask_grey",
+     "mark": 0
+    },
+    {
+     "id": "feverfew",
+     "label": "Feverfew",
+     "icon": "jar_vial",
+     "mark": 4
+    },
+    {
+     "id": "horehound",
+     "label": "Horehound",
+     "icon": "jar_flask_red",
+     "mark": 1
+    },
+    {
+     "id": "elder_rob",
+     "label": "Elder rob",
+     "icon": "jar_flask_blue",
+     "mark": 2
+    }
+   ],
+   "clue": [],
+   "found": false
+  },
+  {
+   "id": "ebba",
+   "name": "Ebba's shelf",
+   "jars": [
+    {
+     "id": "yarrow",
+     "label": "Yarrow",
+     "icon": "jar_pink",
+     "mark": 4
+    },
+    {
+     "id": "tansy",
+     "label": "Tansy",
+     "icon": "jar_tall_green",
+     "mark": 1
+    },
+    {
+     "id": "henbane",
+     "label": "Henbane",
+     "icon": "jar_squat",
+     "mark": 5
+    },
+    {
+     "id": "rue",
+     "label": "Rue",
+     "icon": "jar_tall_red",
+     "mark": 0
+    },
+    {
+     "id": "vervain",
+     "label": "Vervain",
+     "icon": "jar_wide_blue",
+     "mark": 3
+    },
+    {
+     "id": "mugwort",
+     "label": "Mugwort",
+     "icon": "jar_capped",
+     "mark": 2
+    }
+   ],
+   "clue": [
+    {
+     "id": "shelf_ebba_clue",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "With her jars back in order, the pencil line runs unbroken across the labels. On the bare board behind them, Ebba has kept a column of Saturdays with the water mark beside each, the number the sexton chalks on the church door. It is 58 every time, line after line up the board. The last Saturday is the one before she went.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null
+    },
+    {
+     "id": "shelf_ebba_copy",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You copy her column into the back of the ledger, one Saturday to a line, and leave the foot of it blank.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null
+    }
+   ],
+   "found": false
+  }
+ ],
+ "introductions": {
+  "on": false,
+  "step": null,
+  "greyed": [],
+  "tidy": null
+ },
+ "end_card": null
+}

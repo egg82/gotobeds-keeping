@@ -213,7 +213,18 @@
      "icon": null
     }
    ],
-   "expected": []
+   "expected": [
+    {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": "wat"
+    },
+    {
+     "id": "wilf",
+     "name": "Wilf Saberton",
+     "portrait": "wilf"
+    }
+   ]
   },
   {
    "day": {
@@ -231,18 +242,7 @@
     "weather": "fog"
    },
    "rumours": [],
-   "expected": [
-    {
-     "id": "wat",
-     "name": "Wat Fenner",
-     "portrait": "wat"
-    },
-    {
-     "id": "wilf",
-     "name": "Wilf Saberton",
-     "portrait": "wilf"
-    }
-   ]
+   "expected": []
   }
  ]
 }

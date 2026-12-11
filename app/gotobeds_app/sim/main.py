@@ -4,6 +4,7 @@
 import argparse
 import logging
 from collections.abc import Sequence
+from pathlib import Path
 
 from .. import logs
 from gotobeds_app.content import Library, load_content
@@ -23,6 +24,7 @@ from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import measure
 from .sweep.shard import parse, use
+from .sweep.summary import write as write_summary
 from .branches.pool import Forked
 from gotobeds_app.engine import World
 
@@ -59,14 +61,16 @@ def named_pace_failures(world: World, paced: tuple[Run, ...], pace: Sequence[Fai
     return counted_failures
 
 
-def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> list[Failure]:
+def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
+             absent: list[Failure] | None = None) -> list[Failure]:
     """Plays seeds 1..`seeds` with each player to `days` (default `target_day`), printing each run's vignette and customer repeats,
     and with the player who never opens the back room (`branches/shop.py`), a seed to a process of `jobs`, then the shop's introductions
     (`branches/introduced.py`), then every branch and every name on Ebba's list (`branches/`), printing as
     it goes, and where the policies that name it leave Ebba's figure (`story/pace.py`), and each policy's story weeks with no
     mark against its floor (`story/marks.py`); then every visit and case reached by one of those steered runs, and every customer on a day asking for ones who ask wrong asking wrong (`branches/reached.py`), and every
     entry a meeting or a beat shown writes, written in one of the policies' runs (`story/history.py`); last, Cobb's stage
-    scenes and Wat's warning on the work-hard schedule (`scenes/assessor.py`)."""
+    scenes and Wat's warning on the work-hard schedule (`scenes/assessor.py`). With `absent` given, the shard's steered runs are
+    only its own, so what none of them reached is put there for `tools/check_sweep_summaries.py`, not counted as a failure."""
     target = days if days is not None else target_day(library)
     world = library.world()
     failures = [Failure(0, "cases", v, ()) for v in [*check_cases(library), *check_weather(library.calendar)]]
@@ -108,7 +112,9 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1) -> l
         steered.append(named.run)
     unreached = check_reached(world, steered) + check_feast_lines(world, [*steered, *paced])
     print_reached(world, len(steered), unreached)
-    failures += unreached
+    failures += unreached if absent is None else []
+    if absent is not None:
+        absent += unreached
     asked, wrong = check_asked(world, steered)
     print_asked(asked, wrong)
     failures += wrong
@@ -176,16 +182,24 @@ def main(argv: Sequence[str] | None = None) -> int:
     parser.add_argument("--imperfect", action="store_true",
                         help="run only the imperfect players, seeds 1..N each, for their acceptances' forks (the nightly runs it on its own)")
     parser.add_argument("--shard", default="1/1", metavar="I/N",
-                        help="check the invariants of shard I of N of the runs (every run is still played): the N jobs together check each once")
+                        help="play shard I of N of the steered runs: the N jobs together play each once (`sweep/shard.py`)")
+    parser.add_argument("--summary", type=Path, default=None, metavar="FILE",
+                        help="write what this shard played and did not reach, for `tools/check_sweep_summaries.py` (required with a sharded sweep)")
     parser.add_argument("--jobs", type=int, default=1,
                         help="processes the seeded, branch, floor and reach runs are played across (CI passes its runner's cores)")
     args = parser.parse_args(argv)
-    use(parse(args.shard))
+    shard = parse(args.shard)
+    if shard.count > 1 and (args.summary is None or args.floor or args.reach or args.endings or args.imperfect):
+        parser.error("a sharded sweep needs --summary, and only the sweep is sharded")
+    use(shard)
     logs.setup()
     library = load_content()
+    absent: list[Failure] | None = [] if args.summary is not None else None
     failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs) if args.reach else \
         endings(library, args.jobs) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
-        simulate(library, args.seeds, args.days, args.jobs)
+        simulate(library, args.seeds, args.days, args.jobs, absent)
+    if args.summary is not None:
+        write_summary(args.summary, shard, absent or [])
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
               shard=args.shard, floor=args.floor, reach=args.reach, endings=args.endings, imperfect=args.imperfect,
               violations=len(failures))

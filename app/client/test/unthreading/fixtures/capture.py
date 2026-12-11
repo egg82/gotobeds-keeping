@@ -1,7 +1,7 @@
 """Captures the API's real answers for the releasing tests: python client/test/unthreading/fixtures/capture.py <database
 url> <test dir>, from app/, into <test dir>/unthreading. It plays the shipped content (saves dealt SEED, the sim's diligent
 player until Maud's guided releasing is owed at night, `abner_maud_sleep`; a second save, the obliging player until
-Gran's one-tap releasing is, `nan_undo_gran`) through the real app in process, over the given database, and writes each
+Gran's one-tap releasing is, `nan_undo_gran`; a third, where that releasing waits until the night it falls due) through the real app in process, over the given database, and writes each
 answer as the bare response body. Run again after the contract changes."""
 import json
 import os
@@ -14,6 +14,7 @@ SEED = 8  # the save is dealt from this seed, so a recapture of unchanged code w
 W = {"Origin": "https://testserver"}
 GUIDED = ("diligent", "abner_maud_sleep")
 ONE_TAP = ("obliging", "nan_undo_gran")
+LAST_NIGHT = 88  # the night Gran's releasing falls due; the morning after it, day 89, brings several back
 
 
 def main(database: str, out: str) -> None:
@@ -54,6 +55,11 @@ def main(database: str, out: str) -> None:
         tapped = night_of(*ONE_TAP).state()
         assert [w["one_tap"] for w in tapped["release_work"] if w["visit"] == ONE_TAP[1]] == [True]
         write("one_tap_night", tapped)
+        held = night_of(*ONE_TAP)  # Gran's releasing is let wait: on its last night, the morning slept through has people in it
+        seed(held, lambda s: None if (s.day, s.slot) == (LAST_NIGHT, engine.Slot.NIGHT) else engine.EndSlot())
+        waiting = held.state()
+        assert [w["later"] != [] for w in waiting["release_work"] if w["visit"] == ONE_TAP[1]] == [True]
+        write("later_night", waiting)
 
 
 if __name__ == "__main__":

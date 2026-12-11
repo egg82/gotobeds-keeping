@@ -46,7 +46,7 @@ modules.
   preview, refused)`: its `preview_wait` when `WaitFor(id)` would be accepted, else the refusal code.
 - `Introduce(intro)` marks an introduction step done and `IntroduceShop(on)` turns the save's switch; neither spends
   time or gates another command. `introduction_step(state, world)` is the step now and `greyed(state, world)` the bar's
-  controls still to introduce (`counter/introduce.py`).
+  controls still to introduce (`counter/introduce.py`); `tidy_step` is the shelves' step for the first tidy tap, from day one.
 - `Refused` is an exception with a `reason` attribute holding the code; `apply`, `replay`, `preview_wait` and `from_wire` raise it.
 - `replay(seed, commands, calendar, start=None) -> State`: `new_game` (or `start`, the state the log's earlier commands gave) then `apply` of each, in order; `Refused` if any is refused. `state_to_wire(state)` is a state as JSON-shaped data, a save's snapshot, and `state_from_wire` reads it back exactly (`state.py`). `state_from_stored(format, data)` reads a checkpoint
   stored at an older `FORMAT`, through the upgrade chain (`stored/upgrades.py`), or raises `Unreadable` naming the cause.
@@ -237,7 +237,7 @@ from .standing.ways import Reach, on_calendar, reach
 from .standing.blank_list import ListName, full_name_of, list_lines, list_names, releasing_wrote, yours_written
 from .standing.achievements import earned
 from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, next_reading, readings, spread, sticks_next
-from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, last_call, level_now, next_call, scene_lines, sealed_nights,
+from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, eve_of, last_call, level_now, next_call, scene_lines, sealed_nights,
                               sealed_until, stage_now, warns_of)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
 from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fiction_state, fix
@@ -262,18 +262,18 @@ from .counter.aside import calls_back
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.clue import seen as clue_seen
 from .counter.idle import closing, closing_line, slot_done
-from .counter.introduce import greyed, step as introduction_step
+from .counter.introduce import greyed, step as introduction_step, tidy as tidy_step
 from .supply.blocked import blocked_wait
 from .counter.decline import DECLINED, is_offer
 from .counter.daylight import FORMS, daylight_pick, first_daylight
 from .slots import day_facts, enter, is_shut, years_ahead
-from .world import MISS, NO_CONTENT, Called, Calling, Daylit, Diagnosis, Forgetting, Forgotten, Keeping, Release, Released, World
+from .world import MISS, NO_CONTENT, Called, Calling, Daylit, Diagnosis, Forgetting, Forgotten, Keeping, Misread, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Stay, Waitable, preview_end_slot, waitable
 from .skip import ChapterSkip
 from .wait import Due, WaitPreview, preview_wait
 
 __all__ = [
-    "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "settle_trade", "Next", "beat_kind", "BEAT_KINDS", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
+    "Ahead", "EndSlotPreview", "Waitable", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "Misread", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "settle_trade", "Next", "beat_kind", "BEAT_KINDS", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "Stay", "EndSlot", "FindClue", "clue_seen", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply", "Riding",
     "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "Visit", "News", "request_lines", "news_line", "SAID_STATES", "CALENDAR_STATES", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "from_wire", "ingredient_from_data",
@@ -292,9 +292,9 @@ __all__ = [
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "next_reading", "readings", "spread", "sticks_next",
-    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
+    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "eve_of", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "first_daylight", "first_working", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_ring", "stayed", "stays_until",
-    "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "LetItGo", "DECLINED", "is_offer",
+    "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "tidy_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "LetItGo", "DECLINED", "is_offer",
 ]

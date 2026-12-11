@@ -11,7 +11,7 @@ WORLD = shipped().world()
 
 
 def _at_cups() -> engine.State:
-    state = engine.State(seed=1, day=120, slot=engine.Slot.AFTERNOON, hours_left=engine.SLOT_HOURS[engine.Slot.AFTERNOON],
+    state = engine.State(seed=1, day=121, slot=engine.Slot.AFTERNOON, hours_left=engine.SLOT_HOURS[engine.Slot.AFTERNOON],
                          turn=0)
     state = replace(state, trust=(("lettice", 3),), met=("lettice",))
     while engine.counter(state, WORLD) != "lettice_offers_cups":

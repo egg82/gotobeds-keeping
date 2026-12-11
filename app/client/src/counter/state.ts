@@ -122,7 +122,7 @@ export class CounterState implements PageState {
   /** Lays `screen` over the counter as a place keeps it (`reopen.ts`), with `above` laid on the back room in turn. */
   private open(screen: Screen, above: Screen | null = null, walk: WalkView | null = null): void {
     const state = screenOf(screen, above, {
-      stack: this.stack, counter: this.counter, place: this.place, send: (k, p, c) => this.send(k, p, c), findClue: (s) => this.findClue(s),
+      stack: this.stack, counter: this.counter, place: this.place, send: (k, p, c) => this.send(k, p, c), record: (k, p) => this.record(k, p),
       guide: () => this.guide(), links: () => this.links(), named: (c) => this.named(c), openCase: (pencilled, walked) => this.openCase(null, pencilled, walked),
     }, walk);
     if (state !== null) this.stack.push(state);
@@ -144,12 +144,12 @@ export class CounterState implements PageState {
     });
   }
 
-  /** A shelf's clue was shown: the server writes the grimoire entry; the counter takes the newer state without redrawing, so the shelves stay open. */
-  private findClue(shelf: string): void {
+  /** A command the shelves' own taps cause (a clue shown, the first tidy tap): the counter takes the newer state without redrawing, so the shelves stay open. */
+  private record(kind: string, payload: Payload): void {
     const { counter } = this;
     if (counter === null || this.sending) return;
     this.sending = true;
-    void postCommand(counter.saveId, counter.commands, 'find_clue', { shelf }).then((outcome) => {
+    void postCommand(counter.saveId, counter.commands, kind, payload).then((outcome) => {
       this.sending = false;
       if (outcome.kind === 'played') [this.counter, this.place] = [counterFrom(outcome.result.state), outcome.result.place];
     });

@@ -57,7 +57,8 @@ assert.deepEqual([later[7]?.kind, later[7]?.afterGap, later[7]?.pins], ['named',
 
 // A deadline inside the week is pinned on its square.
 const thirtyFive = weekOf(counterFrom(dueToday as StateView), [], scheduleThirtyFive as ScheduleView);
-assert.deepEqual(thirtyFive[0]?.pins, ['Lettice Crane', 'Abner Thew']);
+assert.deepEqual(thirtyFive[0]?.pins, ['Lettice Crane']);
+assert.deepEqual(thirtyFive[2]?.pins, ['Abner Thew']);
 assert.equal(thirtyFive.length, 7);
 
 // Once the last years are paid the API serves the whole week as certain days, the walk's day marked and it and the days

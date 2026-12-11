@@ -1,7 +1,8 @@
 """Every beat is placed once, by a day, a return, a riding, the book, the Assessor, Ebba's figure, an ending (its scenes, card or
 close) or the ordinary customers' pool (the reasons: `content/__init__.py`), a played day's skip line goes with `ends_arc`, no
-daylight knot falls on a day a keeping is being taught (`_knots_apart`), and a visit's `waits_until` is not before the day
-it is placed on."""
+daylight knot falls on a day a keeping is being taught (`_knots_apart`), a visit's `waits_until` is not before the day
+it is placed on, every day a `played` calendar event holds before the ending day is played, and no echo pair rides a
+heavy beat's day."""
 
 from collections import Counter
 from collections.abc import Iterator
@@ -73,3 +74,32 @@ def check_quiet_thursday(content: Content, calendar: Calendar) -> Iterator[Probl
     for i, d in enumerate(content.days.played):
         if d.quiet and calendar.facts(d.day).weekday == "thursday":
             yield Problem(f"days.played[{i}].quiet", "quiet_on_thursday")
+
+
+def check_played_events(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    """`event_day_unplayed` at `calendar.events[i]`, detail the day, for each day before the ending day that a `played`
+    event holds and no played day stands on (docs/decisions/days.md, "Every played day is worth playing")."""
+    if content.endings is None:
+        return
+    played = {d.day for d in content.days.played}
+    for i, e in enumerate(calendar.events):
+        if e.played:
+            for day in range(1, content.endings.day):
+                if day not in played and e.when.holds(calendar.date_of(day)):
+                    yield Problem(f"calendar.events[{i}]", "event_day_unplayed", (str(day),))
+
+
+def check_echo_not_heavy(content: Content) -> Iterator[Problem]:
+    """`echo_on_heavy_day` at `days.played[i].echo_pair` for a day carrying an echo pair that also places a heavy beat:
+    an echo never rides a heavy beat's day."""
+    heavy = content.heavy_beats
+    for i, d in enumerate(content.days.played):
+        if d.echo_pair and heavy & {b for beats in d.beats.values() for b in beats}:
+            yield Problem(f"days.played[{i}].echo_pair", "echo_on_heavy_day")
+
+
+def check_days(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    """The per-day placement checks that need the calendar or the beats' kinds."""
+    yield from check_quiet_thursday(content, calendar)
+    yield from check_played_events(content, calendar)
+    yield from check_echo_not_heavy(content)

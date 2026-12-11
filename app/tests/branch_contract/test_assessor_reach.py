@@ -7,7 +7,7 @@ from functools import partial
 import pytest
 
 from gotobeds_app.api.views.assessor import assessor_view
-from gotobeds_app.engine import calls
+from gotobeds_app.engine import calls, eve_of
 from gotobeds_app.engine.marsh.hold import readings
 from gotobeds_app.sim import play
 from gotobeds_app.sim.policies import load_policies
@@ -49,14 +49,14 @@ def test_a_stage_the_schedule_brings_comes_and_its_held_line_goes_stale():
                                                    "cobb_gone is held under #2 and is not checked"]
 
 
-def test_the_notice_on_thursday_60_is_warned_of_on_59_and_told_on_the_day():
+def test_the_notice_on_thursday_60_is_warned_of_on_the_last_played_day_before_it_and_told_on_the_day():
     world = library().world()
     warning = replace(targets(world)[-1], visits=((67, 67),))
     branch = climb(library(), warning)
     acted = {c.day: c.stage.id for c in calls(branch.run.state, world) if c.stage is not None}
     assert branch.came and acted.get(60) == "notice" and not any(s != "weighs" for d, s in acted.items() if d != 60)
     seen = [b for b, _ in branch.run.state.results if b in ("wat_warns_cobb", "cobb_notice")]
-    assert seen == ["wat_warns_cobb", "cobb_notice"], "warned the day before, told on Thursday 60 itself"
+    assert seen == ["wat_warns_cobb", "cobb_notice"], "warned of on the last played day before, told on Thursday 60 itself"
 
 
 def test_the_notice_on_thursday_32_is_on_the_day_strip_of_the_last_played_day_before_it():
@@ -71,7 +71,7 @@ def test_the_notice_on_thursday_32_is_on_the_day_strip_of_the_last_played_day_be
     assert (view.next_visit.on.day, view.next_visit.known, view.next_visit.stage) == (32, True, "notice")
 
 
-def test_every_stage_is_a_target_on_each_visit_and_the_warning_on_each_eve_that_is_played():
+def test_every_stage_is_a_target_on_each_visit_and_the_warning_on_each_visit_with_a_played_day_before_it():
     world = library().world()
     law = world.content.assessor
     assert law is not None
@@ -82,7 +82,7 @@ def test_every_stage_is_a_target_on_each_visit_and_the_warning_on_each_eve_that_
     assert 60 in told and told[60] == 61, "Thursday 60 is told on the day, so a run plays to the day after"
     assert all(t.visits and dict(t.visits) == told for t in found if t.stage != WARNING)
     warning = found[-1]
-    assert warning.visits and all(v - 1 in played and day == v for v, day in warning.visits) and warning.ahead
+    assert warning.visits and all(any(eve_of(world, d, v) for d in played) and day == v for v, day in warning.visits) and warning.ahead
     assert warning.level == law.warning_from == 2, "Wat warns of the notice and the seal, not the weighing"
 
 

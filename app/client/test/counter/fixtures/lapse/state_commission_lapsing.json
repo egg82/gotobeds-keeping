@@ -1,13 +1,15 @@
 {
- "save_id": 72,
- "commands": 114,
- "day": 28,
+ "save_id": 34,
+ "commands": 199,
+ "day": 47,
  "month": 3,
- "day_of_month": 1,
- "weekday": "sunday",
+ "day_of_month": 20,
+ "weekday": "friday",
  "feast": null,
- "village_names": [],
- "moon": "waxing_gibbous",
+ "village_names": [
+  "Carter"
+ ],
+ "moon": "waxing_crescent",
  "season": "thaw",
  "weather": "fog",
  "slot": "morning",
@@ -16,22 +18,28 @@
  "counter": null,
  "ledger": [
   {
-   "visit": "lettice_coat_held",
+   "visit": "bryony_tom_again",
    "villager": {
-    "id": "lettice",
-    "name": "Lettice Crane",
-    "portrait": "lettice"
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
    },
    "due": {
-    "day": 29,
+    "day": 50,
     "month": 3,
-    "day_of_month": 2,
+    "day_of_month": 23,
     "weekday": "monday",
     "years_ahead": 0,
     "feast": null,
     "village_names": [],
-    "moon": "waxing_gibbous",
-    "events": [],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "thaw",
     "weather": "fog"
@@ -187,6 +195,75 @@
    "preselected": null
   },
   {
+   "id": "fog_syrup",
+   "makes": {
+    "id": "fog_syrup",
+    "name": "Fog syrup"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "angelica",
+      "name": "Angelica",
+      "icon": "angelica"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "comfrey",
+      "name": "Comfrey",
+      "icon": "comfrey"
+     },
+     "count": 1
+    }
+   ],
+   "author": "you",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "angelica",
+      "name": "Angelica",
+      "icon": "angelica"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      }
+     ]
+    },
+    {
+     "ingredient": {
+      "id": "comfrey",
+      "name": "Comfrey",
+      "icon": "comfrey"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
    "id": "chestnut_bottle",
    "makes": {
     "id": "bottled_stock",
@@ -324,6 +401,20 @@
     "weather": "rain"
    },
    "renewal": null
+  },
+  {
+   "ring": "maud",
+   "name": "Maud's keeping",
+   "asked_by": {
+    "id": "abner",
+    "name": "Abner Thew",
+    "portrait": "abner"
+   },
+   "kept": null,
+   "due": null,
+   "is_due": false,
+   "holds_through": null,
+   "renewal": null
   }
  ],
  "night_work": [],
@@ -402,11 +493,11 @@
  "chalk": {
   "readings": [
    {
-    "inches": 59,
+    "inches": 61,
     "stuck": false
    },
    {
-    "inches": 60,
+    "inches": 62,
     "stuck": false
    },
    {
@@ -414,7 +505,7 @@
     "stuck": false
    },
    {
-    "inches": 62,
+    "inches": 60,
     "stuck": false
    }
   ],
@@ -473,8 +564,40 @@
   ],
   "last_visit": {
    "on": {
-    "day": 25,
-    "month": 2,
+    "day": 46,
+    "month": 3,
+    "day_of_month": 19,
+    "weekday": "thursday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Cobb"
+    ],
+    "moon": "new",
+    "events": [
+     {
+      "id": "cobb",
+      "name": "Cobb",
+      "hour": 10
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "stage": null,
+   "lines": [],
+   "news": false
+  },
+  "next_visit": {
+   "on": {
+    "day": 53,
+    "month": 3,
     "day_of_month": 26,
     "weekday": "thursday",
     "years_ahead": 0,
@@ -494,36 +617,9 @@
     "season": "thaw",
     "weather": "fog"
    },
+   "known": false,
    "stage": null,
-   "lines": [],
-   "news": false
-  },
-  "next_visit": {
-   "on": {
-    "day": 32,
-    "month": 3,
-    "day_of_month": 5,
-    "weekday": "thursday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Cobb"
-    ],
-    "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "cobb",
-      "name": "Cobb",
-      "hour": 10
-     }
-    ],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "known": true,
-   "stage": null,
-   "if_stuck": null,
+   "if_stuck": "weighs",
    "if_moving": null
   },
   "book_back": null,
@@ -549,15 +645,28 @@
  "end_lands": {
   "slot": "afternoon",
   "day": {
-   "day": 28,
+   "day": 47,
    "month": 3,
-   "day_of_month": 1,
-   "weekday": "sunday",
+   "day_of_month": 20,
+   "weekday": "friday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [],
-   "moon": "waxing_gibbous",
-   "events": [],
+   "village_names": [
+    "Carter"
+   ],
+   "moon": "waxing_crescent",
+   "events": [
+    {
+     "id": "carter",
+     "name": "The carter",
+     "hour": null
+    },
+    {
+     "id": "nine_nights",
+     "name": "The nine nights",
+     "hour": null
+    }
+   ],
    "closed": [],
    "season": "thaw",
    "weather": "fog"
@@ -692,7 +801,8 @@
  "introductions": {
   "on": false,
   "step": null,
-  "greyed": []
+  "greyed": [],
+  "tidy": null
  },
  "end_card": null
 }

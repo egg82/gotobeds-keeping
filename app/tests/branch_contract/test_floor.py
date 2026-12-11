@@ -201,5 +201,5 @@ def test_a_route_that_works_late_burns_a_forgetting_on_its_due_night_and_still_r
     late = next(r for r in load_routes(lib.world()) if r.late and ("lettice_forget", "lettice_forget_owed") in r.aims)
     nights = [[(d, kind) for d, kind in play(lib, 1, "late", 53, using=route_player(r), checked=False).state.workings
                if d > 40] for r in (replace(late, late=False), late)]
-    assert nights == [[(41, "forgetting"), (42, "keeping"), (46, "keeping")],
+    assert nights == [[(42, "keeping"), (44, "forgetting"), (46, "keeping")],
                       [(42, "keeping"), (46, "keeping"), (51, "forgetting")]]
