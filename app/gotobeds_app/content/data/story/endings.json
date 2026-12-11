@@ -36,13 +36,13 @@
       {"kind": "kept", "scenes": ["epi_moss_warm", "epi_moss_marsh"]},
       {"kind": "kept", "scenes": ["epi_lettice_forgot_warm", "epi_lettice_forgot_marsh"], "skip": ["sent_home", "led_home", "spread_thin"]},
       {"kind": "refused", "scenes": ["epi_ivy_refused_warm", "epi_ivy_refused_marsh", "epi_amos_refused_warm", "epi_amos_refused_marsh", "epi_josiah_refused_warm", "epi_josiah_refused_marsh"]},
+      {"kind": "refused", "scenes": ["epi_wedding_off_warm", "epi_wedding_off_marsh"], "skip": ["spread_thin", "everyone_else"]},
+      {"kind": "refused", "scenes": ["epi_lettice_refused_warm", "epi_lettice_refused_marsh"], "skip": ["sent_home", "led_home", "spread_thin"]},
       {"kind": "released", "scenes": ["epi_gran_freed_warm", "epi_gran_freed_marsh"]},
       {"kind": "released", "scenes": ["epi_maud_whole_warm", "epi_maud_grey_warm", "epi_maud_yesterday_warm", "epi_maud_nights_warm", "epi_maud_whole_marsh", "epi_maud_grey_marsh", "epi_maud_yesterday_marsh", "epi_maud_nights_marsh"], "skip": ["something_new", "the_broker", "spread_thin", "everyone_else"]},
       {"kind": "released", "scenes": ["epi_kit_grows_warm", "epi_kit_grows_marsh"], "skip": ["honest_prices", "the_broker", "spread_thin", "boots_that_fit", "everyone_else"]},
       {"kind": "released", "scenes": ["epi_almswoman_warm", "epi_almswoman_marsh"]},
       {"kind": "fixed", "scenes": ["epi_nephew_warm", "epi_nephew_marsh"]},
-      {"kind": "refused", "scenes": ["epi_wedding_off_warm", "epi_wedding_off_marsh"], "skip": ["spread_thin", "everyone_else"]},
-      {"kind": "refused", "scenes": ["epi_lettice_refused_warm", "epi_lettice_refused_marsh"], "skip": ["sent_home", "led_home", "spread_thin"]},
       {"kind": "browband", "scenes": ["epi_browband_warm", "epi_browband_marsh"]}
     ]
   },

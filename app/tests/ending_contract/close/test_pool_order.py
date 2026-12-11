@@ -1,6 +1,6 @@
 """The epilogue pool's order follows its rule (docs/decisions/endings.md, "The ending acknowledges what the player did,
 then ends"): groups come by kind, and a group's kind is a field on the group, never read from its ids."""
-import pytest
+from dataclasses import replace
 
 from gotobeds_app.engine import close_chosen
 from gotobeds_app.engine.content.model_endings import POOL_KINDS
@@ -20,7 +20,6 @@ def _pool():
     return close.pool
 
 
-@pytest.mark.xfail(strict=True, reason="#819: the releases are listed before the refusals")
 def test_every_pool_group_has_a_kind_and_the_kinds_come_in_the_rules_order():
     kinds = [g.kind for g in _pool()]
     assert all(k in POOL_KINDS for k in kinds), kinds
@@ -33,9 +32,8 @@ def test_the_finale_groups_carry_no_kind():
     assert all(g.kind is None for g in close.finale)
 
 
-@pytest.mark.xfail(strict=True, reason="#819: the releases come before the refusals, so four of them close the cap")
 def test_the_control_close_plays_both_refusals_with_every_release_held():
     w = shipped_world()
-    state = _fixed("nine_nights", "patron", CONTROL)
+    state = replace(_fixed("nine_nights", "patron", CONTROL), learned=(("list_bryony_tom", 200),))
     played = close_chosen(state, w, "nine_nights")
     assert "epi_lettice_refused_warm" in played and "epi_wedding_off_warm" in played
