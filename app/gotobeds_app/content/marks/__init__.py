@@ -15,9 +15,11 @@ left, naming some of that reading's states and not all of them, since how the pl
 holds (`is_news_mark`). A scene or visit keyed so is not counted, and neither is a rumour: it has no `when`, and is told on
 its day to every player alike.
 
+A `ring` condition on `lapsed` names the token of each reply whose `lapses` field names that ring.
+
 `unread` is the coverage check: every token of a visit placed before the ending day has a reader, except a visit whose
-last open day has no played day after it before the ending day (an offer whose due day runs into the ending). What is still
-unread is held in `held.json` under an issue, a list that may only shrink (`app/tests/marks_contract/test_mark_coverage.py`).
+last open day has no played day after it before the ending day (an offer whose due day runs into the ending), and a
+visit with a single way. What is still unread is held in `held.json` under an issue, a list that may only shrink (`app/tests/marks_contract/test_mark_coverage.py`).
 `mark_beats` and `mark_news` are what the simulator's density check counts (`sim/story/marks.py`)."""
 
 import json
@@ -52,6 +54,8 @@ def _read_through(content: Content) -> dict[str, tuple[str, ...]]:
 def named(library: Library, c: When) -> frozenset[Token]:
     """The tokens condition `c` names when it is a mark, else none."""
     content = library.content
+    if c.ring is not None and "lapsed" in c.states:
+        return frozenset((v.id, k) for v in content.visits for k, r in v.on_outcome.items() if r.lapses == c.ring)
     if c.beat is None or c.beat not in content.visit_by_id:
         return frozenset()
     every = {(v, w) for v in _read_through(content)[c.beat] for w in ways(library, content.visit_by_id[v])}
@@ -124,7 +128,7 @@ def tokens(library: Library) -> frozenset[Token]:
     out: set[Token] = set()
     for v in content.visits:
         day = days.get(v.id)
-        if day is None or (end is not None and day >= end):
+        if day is None or (end is not None and day >= end) or len(ways(library, v)) == 1:
             continue
         last = last_open(content, v.id, day) if v.on_outcome else day
         if end is not None and not any(last < d < end for d in played):

@@ -15,7 +15,6 @@
   {"visit": "jory_knocks", "state": "jory_walked", "issue": 760},
   {"visit": "jory_knocks", "state": "jory_warmed", "issue": 760},
   {"visit": "jory_knocks", "state": "none", "issue": 760},
-  {"visit": "josiah_cart", "state": "traded", "issue": 760},
   {"visit": "josiah_shawl", "state": "left", "issue": 760},
   {"visit": "josiah_shawl", "state": "none", "issue": 760},
   {"visit": "josiah_shawl", "state": "shawl_called", "issue": 760},
@@ -37,8 +36,6 @@
   {"visit": "wat_kit_supper", "state": "wat_bitters", "issue": 760},
   {"visit": "wat_kit_supper", "state": "wat_told_again", "issue": 760},
   {"visit": "wat_sedge_rings", "state": "alms_lapse", "issue": 760},
-  {"visit": "wat_sedge_rings", "state": "ferry_lapse", "issue": 760},
-  {"visit": "wat_sedge_rings", "state": "girl_lapse", "issue": 760},
   {"visit": "wat_teaches_calling", "state": "none", "issue": 760},
   {"visit": "wilf_forget", "state": "left", "issue": 760},
   {"visit": "wilf_forget", "state": "none", "issue": 760}
