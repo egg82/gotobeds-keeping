@@ -17,7 +17,7 @@ The contract, re-exported here; callers import from `gotobeds_app.minigames.diag
 """
 from .model import Case, Condition, Feature, Plan, Remedy
 from .parse import CaseFormatError, case_from_data
-from .rules import Outcome, Reading, Refused, commit, pencil, pick_condition, pick_remedy, reading, survivors
+from .rules import Outcome, Reading, Refused, clashes, commit, pencil, pick_condition, pick_remedy, reading, survivors
 from .solver import (
     MAX_BLIND_SHARE, MAX_WINNERS, MIN_READING_SHARE, Answer, Verdict, check_case, min_reading, winners,
 )
@@ -25,5 +25,5 @@ from .solver import (
 __all__ = [
     "MAX_BLIND_SHARE", "MAX_WINNERS", "MIN_READING_SHARE", "Answer", "Case", "CaseFormatError", "Condition",
     "Feature", "Outcome", "Plan", "Reading", "Refused", "Remedy", "Verdict", "case_from_data", "check_case",
-    "commit", "min_reading", "pencil", "pick_condition", "pick_remedy", "reading", "survivors", "winners",
+    "clashes", "commit", "min_reading", "pencil", "pick_condition", "pick_remedy", "reading", "survivors", "winners",
 ]
