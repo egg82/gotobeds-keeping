@@ -1,15 +1,14 @@
 """Counter work taken on from the wall (docs/decisions/principles.md, "Every shown number comes true"): a diagnosis let go
 for later and served on its due day owes a remedy that only a counter slot can make. Served in the afternoon, the fork
-finishes it; served that night, no counter slot is left before it falls due."""
+finishes it; served that night with none on the shelf, it is refused `no_counter_time`, since no counter slot is left
+before it falls due."""
 from dataclasses import replace
 from typing import Any
 
-import pytest
-
-from gotobeds_app.engine import Next, Refused, Serve, State, World, apply, content_from_data, new_game
+from gotobeds_app.engine import Next, Serve, State, World, apply, content_from_data, new_game
 from gotobeds_app.sim.guarantee import check_accepted
 from tests.sim_contract.lib import library
-from tests.visits_contract.build import calendar, cases, content_data, day_of, to_slot
+from tests.visits_contract.build import calendar, cases, content_data, day_of, refusal, to_slot
 
 LIB = library()
 
@@ -37,12 +36,12 @@ def test_counter_work_served_from_the_wall_with_a_counter_slot_left_is_finished(
     assert check_accepted(before, apply(before, Serve("d_one", "c1", "r1"), w), LIB, w) == []
 
 
-@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#795: the shop takes counter work on its due day's night, when nothing can make it")
-def test_counter_work_served_on_its_due_night_is_refused_or_finished() -> None:
+def test_counter_work_served_on_its_due_night_with_none_on_the_shelf_is_refused() -> None:
     w = _world()
-    before = _left_for_later(w, "night")
-    try:
-        after = apply(before, Serve("d_one", "c1", "r1"), w)
-    except Refused:
-        return
-    assert check_accepted(before, after, LIB, w) == []
+    assert refusal(_left_for_later(w, "night"), Serve("d_one", "c1", "r1"), w) == "no_counter_time"
+
+
+def test_counter_work_served_on_its_due_night_with_one_on_the_shelf_is_taken_and_finished() -> None:
+    w = _world()
+    before = replace(_left_for_later(w, "night"), stock=(("brew", 1),))
+    assert check_accepted(before, apply(before, Serve("d_one", "c1", "r1"), w), LIB, w) == []

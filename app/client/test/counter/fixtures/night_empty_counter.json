@@ -59,7 +59,8 @@
    "calls_back": null,
    "terms": [],
    "taken": null,
-   "declinable": true
+   "declinable": true,
+   "no_counter_time": false
   }
  ],
  "wants": [],

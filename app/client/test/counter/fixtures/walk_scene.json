@@ -1,5 +1,5 @@
 {
- "save_id": 102,
+ "save_id": 32,
  "commands": 31,
  "day": 7,
  "month": 2,
@@ -284,7 +284,8 @@
    "calls_back": null,
    "terms": [],
    "taken": null,
-   "declinable": true
+   "declinable": true,
+   "no_counter_time": false
   },
   {
    "visit": "bryony_tom_cough",
@@ -318,7 +319,8 @@
    "calls_back": null,
    "terms": [],
    "taken": null,
-   "declinable": true
+   "declinable": true,
+   "no_counter_time": false
   }
  ],
  "wants": [],

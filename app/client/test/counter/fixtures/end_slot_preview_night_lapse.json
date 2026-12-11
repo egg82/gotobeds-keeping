@@ -49,7 +49,8 @@
    "calls_back": null,
    "terms": [],
    "taken": null,
-   "declinable": true
+   "declinable": true,
+   "no_counter_time": true
   },
   {
    "visit": "abner_maud_sleep",
@@ -83,7 +84,8 @@
    "calls_back": null,
    "terms": [],
    "taken": null,
-   "declinable": true
+   "declinable": true,
+   "no_counter_time": false
   }
  ],
  "gives_way": [],

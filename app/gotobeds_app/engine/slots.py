@@ -2,7 +2,7 @@
 save plays it."""
 
 from .calendar import DayFacts
-from .day import SLOT_HOURS, Slot
+from .day import ORDER, SLOT_HOURS, Slot
 from .errors import Refused
 from .marsh.assessor import sealed_nights
 from .state import State, replace
@@ -33,6 +33,18 @@ def is_shut(state: State, world: World, day: int, slot: Slot) -> bool:
     the calendar alone."""
     return (world.calendar.is_closed(day, slot, played_ending(state)) or state.asleep(day, slot)
             or (slot is Slot.NIGHT and day in sealed_nights(state, world)))
+
+
+def counter_time_left(state: State, world: World, due: int) -> bool:
+    """A front-counter slot from now through `due` is open, where a counter remedy could still be made: this one while it
+    has hours left, or a later one. With none, work owing a counter remedy is refused `no_counter_time`
+    (`counter/visits.py`, `owe`)."""
+    counter = (Slot.MORNING, Slot.AFTERNOON)
+    if state.slot in counter and state.hours_left > 0 and not is_shut(state, world, state.day, state.slot):
+        return True
+    later = [(state.day, s) for s in counter if ORDER.index(s) > ORDER.index(state.slot)]
+    later += [(d, s) for d in range(state.day + 1, due + 1) for s in counter]
+    return any(not is_shut(state, world, d, s) for d, s in later)
 
 
 def enter(state: State, world: World, day: int, slot: Slot) -> State:
