@@ -3,12 +3,14 @@
 import type { StockView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
+import { NO_MORE_TEXT } from '../talk/holdings';
 import { traysOf, type Held } from './rows';
 
 function tile(doc: Document, held: Held): HTMLElement {
   const li = el(doc, 'li', 'held');
   if (held.icon !== null) li.append(sprite(doc, 'icons', held.icon, 'icon grade', 'var(--iu)'));
   li.append(el(doc, 'span', 'name', held.name), el(doc, 'span', 'count', held.count));
+  if (held.noMore) li.append(el(doc, 'span', 'no-more', NO_MORE_TEXT));
   li.dataset['id'] = held.id;
   return li;
 }

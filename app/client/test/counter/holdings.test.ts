@@ -2,7 +2,10 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, HoldingView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { holdsFigure, labelText, owedFigures, usedText } from '../../src/counter/talk/holdings';
+import { holdsFigure, labelText, NO_MORE_TEXT, owedFigures, usedText } from '../../src/counter/talk/holdings';
+import { itemBlock } from '../../src/counter/talk/choices';
+import { drawStock } from '../../src/counter/make/stock';
+import { FakeDocument, asDoc, asFake } from '../dom';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
 
 const trade = counterFrom((wilfAfterNext as CommandResult).state).visit!.trade!;
@@ -24,3 +27,17 @@ assert.deepEqual(owedFigures(salve!), [], 'the captured trade owes nothing');
 const owing: HoldingView = { ...salve!, owed: [{ villager: { id: 'bryony', name: 'Bryony', portrait: null }, left_after: 0 }] };
 assert.deepEqual(owedFigures(owing), [{ who: 'Bryony',
   figure: { label: 'Owed', text: '1 → 0', say: 'Bryony is owed Salve for reed cuts. Stock: 1, then 0' } }]);
+
+// A remedy nothing makes or brings in again says so under its stock, on the trade card and on the shelf; the server's field decides.
+const doc = asDoc(new FakeDocument());
+const SAID = "You can't make more of this. Once it's gone, it's gone.";
+assert.equal(NO_MORE_TEXT, SAID);
+assert.equal(salve!.no_more, true, 'the captured salve has no way back');
+assert.equal(eel!.no_more, false, 'an ingredient never says it');
+assert.ok(asFake(itemBlock(doc, salve, null, salve!.name)).text.includes(SAID), 'the trade card says it');
+assert.ok(!asFake(itemBlock(doc, { ...salve!, no_more: false }, null, salve!.name)).text.includes(SAID), 'a remedy that can be restocked does not');
+assert.ok(!asFake(itemBlock(doc, eel, null, eel!.name)).text.includes(SAID));
+const stock = [{ id: 'reed_salve', kind: 'remedy', name: 'Salve for reed cuts', icon: 'honey', count: 1, no_more: true },
+  { id: 'sleep_tea', kind: 'remedy', name: 'Sleep tea', icon: 'kettle', count: 2, no_more: false }] as const;
+const shelf = asFake(drawStock(doc, [...stock]));
+assert.equal(shelf.all().filter((e) => e.text === SAID).length, 1, 'only the remedy with no way back says it on the shelf');
