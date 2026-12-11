@@ -121,6 +121,8 @@ whose heading is not in that file.
   name written sticks Saturday's chalk reading.
 - [The Assessor reads the chalk](decisions/marsh.md): Cobb's stage rises with each stuck reading and falls with each
   moving one.
+- [The weighing writes down a rare item](decisions/marsh.md): Cobb's weighing writes down the first rare ingredient the
+  shelves hold, and the notice cites it.
 - [The no-tea sign and Cobb's cup](decisions/marsh.md): on a day the no-tea sign shows, his scenes open on the sign's line,
   not the cup offered and declined.
 - [A stage's day is played](decisions/marsh.md): a day on which Cobb's visit reaches a stage is never folded into passed days; a skip or

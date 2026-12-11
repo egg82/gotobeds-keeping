@@ -31,7 +31,6 @@ def _says(state: engine.State) -> dict[str, str]:
     return {x.id: "".join(s.text for s in x.spans) for x in view.lines}
 
 
-@pytest.mark.xfail(strict=True, reason="#755: the weighing reads no shelves yet")
 def test_the_weighing_writes_down_the_rare_item_held() -> None:
     says = _says(_at(11, (2,), WEIGH, (("cold_eel", 1), ("sundew", 2))))
     ids = list(says)
@@ -40,7 +39,6 @@ def test_the_weighing_writes_down_the_rare_item_held() -> None:
     assert says[FOUND_SAID].startswith("Your ledger does not account for this sundew, so")
 
 
-@pytest.mark.xfail(strict=True, reason="#755: the weighing reads no shelves yet")
 def test_the_first_rare_item_in_data_order_is_the_one_written() -> None:
     both = _says(_at(11, (2,), WEIGH, (("horse_chestnut", 2), ("sundew", 1))))
     only = _says(_at(11, (2,), WEIGH, (("horse_chestnut", 2),)))
@@ -53,14 +51,12 @@ def test_with_no_rare_item_held_the_weighing_plays_as_it_did() -> None:
     assert list(says) == ["cobb_weigh_scales", "cobb_weigh_form", "cobb_weigh_signed"]
 
 
-@pytest.mark.xfail(strict=True, reason="#755: nothing is written down yet")
 def test_the_item_is_written_in_the_weighings_own_result() -> None:
     world = library().world()
     after = engine.apply(_at(11, (2,), WEIGH, (("sundew", 1), ("horse_chestnut", 1))), engine.Next(), world)
     assert [r for r in after.results if r[0] == WEIGH] == [(WEIGH, "sundew"), (WEIGH, "seen")]
 
 
-@pytest.mark.xfail(strict=True, reason="#755: the notice cites nothing yet")
 def test_the_notice_cites_what_was_written_though_it_was_sold_since() -> None:
     world = library().world()
     weighed = engine.apply(_at(11, (2,), WEIGH, (("sundew", 1),)), engine.Next(), world)
@@ -83,7 +79,6 @@ def test_a_notice_after_a_weighing_that_wrote_nothing_cites_nothing() -> None:
     assert list(_says(later)) == ["cobb_notice_door", "cobb_notice_text"]
 
 
-@pytest.mark.xfail(strict=True, reason="#755: no rare field yet")
 def test_a_found_line_after_a_line_the_scene_lacks_is_a_content_problem() -> None:
     world = library().world()
     law = world.content.assessor
@@ -91,3 +86,23 @@ def test_a_found_line_after_a_line_the_scene_lacks_is_a_content_problem() -> Non
     bad = replace(law.stages[0], found=replace(law.stages[0].found, after="no_such_line"))
     found = {(p.where, p.reason) for p in check_content(replace(world.content, assessor=replace(law, stages=(bad, *law.stages[1:]))), world.calendar, {})}
     assert ("assessor.stages[0].found.after", "unknown_id") in found
+
+
+def test_a_rare_ingredient_with_no_said_name_is_not_content() -> None:
+    from gotobeds_app.engine.content.error import ContentFormatError
+    from gotobeds_app.engine.content.parse_entries import ingredient_from_data
+    base = {"id": "x", "name": "X", "from": [{"kind": "herb_bed"}], "source": "design"}
+    assert ingredient_from_data({**base, "rare": True, "said": "x"}).said == "x"
+    for bad in ({**base, "rare": True}, {**base, "said": "x"}):
+        with pytest.raises(ContentFormatError):
+            ingredient_from_data(bad)
+
+
+def test_letting_the_slot_end_over_the_weighing_writes_the_item_the_preview_expects() -> None:
+    from gotobeds_app.sim.previews import check_end_slot
+    world = library().world()
+    before = _at(11, (2,), WEIGH, (("sundew", 1),))
+    preview, after = engine.preview_end_slot(before, world), engine.apply(before, engine.EndSlot(), world)
+    assert [r for r in after.results if r[0] == WEIGH] == [(WEIGH, "sundew"), (WEIGH, "seen")]
+    assert check_end_slot(before, after, preview, world) == []
+    assert check_end_slot(before, replace(after, results=tuple(r for r in after.results if r != (WEIGH, "sundew"))), preview, world)

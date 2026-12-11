@@ -193,6 +193,8 @@ class Readout:
                 self.lapsed += 1
                 self.missed_in_seal += dues.get(beat, 0) in sealed_nights(before, world)
                 continue
+            if beat in world.content.scene_by_id and result != "seen":
+                continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
         self.nights.record(before, command)
         self.slept.record(before, after, world)
