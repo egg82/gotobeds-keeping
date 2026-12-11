@@ -42,18 +42,18 @@
 .view .fall.rain { color: var(--g6); }
 
 /* The church door through the window's lower right pane (room/chalk.ts), placed in window units so it stays inside the
-   pane at any scale: the planks tile, darkened, with the water mark's last readings chalked one under another as strokes,
-   long for a reading that moved and short for one that stuck, so a stuck run reads as a column of stubs. */
+   pane at any scale: an arched stone doorway in the greys, with the water mark's last readings chalked one under another
+   in white, long for a reading that moved and short for one that stuck, so a stuck run reads as a column of stubs. */
 .view .church-door {
   position: absolute; right: calc(1.25px * var(--wu)); bottom: calc(2.2px * var(--wu)); z-index: 2;
   width: calc(2.5px * var(--wu)); height: calc(3.5px * var(--wu)); box-sizing: border-box;
   padding: calc(.2px * var(--wu)) 0;
   display: flex; flex-direction: column; align-items: center; justify-content: space-evenly;
-  background: var(--art-planks) 0 0 / calc(32px * var(--vk)) calc(16px * var(--vk)) repeat; image-rendering: pixelated;
+  background: var(--g4); border: calc(.12px * var(--wu)) solid var(--g6); border-bottom: 0;
+  border-radius: calc(1.25px * var(--wu)) calc(1.25px * var(--wu)) 0 0;
 }
-.church-door::before { content: ""; position: absolute; inset: 0; background: rgb(17 23 21 / .6); }
 .church-door .row { position: relative; display: flex; justify-content: center; width: 80%; height: calc(.5px * var(--wu)); align-items: center; }
-.church-door .stroke { height: calc(.14px * var(--wu)); background: var(--g8); opacity: .92; }
+.church-door .stroke { height: calc(.14px * var(--wu)); background: var(--g8); }
 .church-door .stroke.long { width: 100%; }
 .church-door .stroke.short { width: 35%; }
 
