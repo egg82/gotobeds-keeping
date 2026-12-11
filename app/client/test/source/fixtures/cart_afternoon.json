@@ -1,5 +1,5 @@
 {
- "save_id": 27,
+ "save_id": 28,
  "commands": 8,
  "day": 2,
  "month": 2,
@@ -456,7 +456,7 @@
   },
   {
    "id": "carter_order",
-   "name": "Order from Josiah's cart",
+   "name": "Salt, one bag",
    "comes_with": "The carter",
    "brought_by": null,
    "arrives": null,
@@ -468,8 +468,128 @@
       "name": "Salt",
       "icon": "salt"
      },
-     "count": 2
+     "count": 1
+    }
+   ],
+   "wants": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy"
     },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
+    }
+   ],
+   "takeable": true,
+   "holdings": [
+    {
+     "id": "salt",
+     "name": "Salt",
+     "kind": "ingredient",
+     "held_now": 1,
+     "held_after": 2,
+     "used_in": [
+      {
+       "id": "salted_eel",
+       "name": "Salted eel"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "held_now": 1,
+     "held_after": 0,
+     "used_in": [],
+     "label": "For anyone who can't sleep.",
+     "no_more": false,
+     "owed": [
+      {
+       "villager": {
+        "id": "bryony",
+        "name": "Bryony Teale",
+        "portrait": "bryony"
+       },
+       "left_after": 0
+      }
+     ]
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    }
+   ]
+  },
+  {
+   "id": "cart_spirits",
+   "name": "Spirits, one bottle",
+   "comes_with": "The carter",
+   "brought_by": null,
+   "arrives": null,
+   "hours": 1,
+   "brings": [
     {
      "ingredient": {
       "id": "spirits",
@@ -489,26 +609,25 @@
      "id": "sleep_tea",
      "name": "Sleep tea",
      "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
     }
    ],
    "takeable": true,
    "holdings": [
-    {
-     "id": "salt",
-     "name": "Salt",
-     "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 3,
-     "used_in": [
-      {
-       "id": "salted_eel",
-       "name": "Salted eel"
-      }
-     ],
-     "label": null,
-     "no_more": false,
-     "owed": []
-    },
     {
      "id": "spirits",
      "name": "Spirits",
@@ -555,6 +674,39 @@
        "left_after": 0
       }
      ]
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
     }
    ]
   }

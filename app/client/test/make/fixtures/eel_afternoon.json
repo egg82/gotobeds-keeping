@@ -1,5 +1,5 @@
 {
- "save_id": 23,
+ "save_id": 24,
  "commands": 7,
  "day": 2,
  "month": 2,
@@ -456,7 +456,7 @@
   },
   {
    "id": "carter_order",
-   "name": "Order from Josiah's cart",
+   "name": "Salt, one bag",
    "comes_with": "The carter",
    "brought_by": null,
    "arrives": null,
@@ -467,14 +467,6 @@
       "id": "salt",
       "name": "Salt",
       "icon": "salt"
-     },
-     "count": 2
-    },
-    {
-     "ingredient": {
-      "id": "spirits",
-      "name": "Spirits",
-      "icon": "spirits"
      },
      "count": 1
     }
@@ -489,6 +481,21 @@
      "id": "sleep_tea",
      "name": "Sleep tea",
      "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
     }
    ],
    "takeable": false,
@@ -509,6 +516,109 @@
      "no_more": false,
      "owed": []
     },
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "For anyone who can't sleep.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    }
+   ]
+  },
+  {
+   "id": "cart_spirits",
+   "name": "Spirits, one bottle",
+   "comes_with": "The carter",
+   "brought_by": null,
+   "arrives": null,
+   "hours": 1,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "spirits",
+      "name": "Spirits",
+      "icon": "spirits"
+     },
+     "count": 1
+    }
+   ],
+   "wants": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy"
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
+    }
+   ],
+   "takeable": false,
+   "holdings": [
     {
      "id": "spirits",
      "name": "Spirits",
@@ -544,6 +654,39 @@
      "held_after": 0,
      "used_in": [],
      "label": "For anyone who can't sleep.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
      "no_more": false,
      "owed": []
     }
