@@ -1,12 +1,14 @@
 """The first tidy tap on the shelves shows the shelves' step at once (docs/decisions/teaching.md, "Every mechanic is
 pointed at once, the first time it is needed"): the state carries it as `tidy` from the first day, and the step is
 done once told."""
+from typing import Any
+
 from fastapi.testclient import TestClient
 
 from .test_http import W, Maker, send
 
 
-def _signed(client: TestClient, introduce: bool) -> tuple[int, dict]:
+def _signed(client: TestClient, introduce: bool) -> tuple[int, dict[str, Any]]:
     save_id = client.post("/api/saves", headers=W).json()["save_id"]
     state = send(client, save_id, 0, "name", {"name": "Tester", "gender": "she", "introduce": introduce}).json()["state"]
     return save_id, state
