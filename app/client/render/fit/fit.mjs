@@ -31,7 +31,7 @@ const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
 
 /** What a 390-wide phone at 150% browser zoom (260x563) is walked on: the counter, a cart afternoon's supplies sheet, lot cards and
  * payment prompt, and the End sheet. */
-const PHONE = ['resting, with a commission on the wall', 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot'];
+const PHONE = ['resting, with a commission on the wall', 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through'];
 
 /** CI's walk: the 1080p laptop and the smallest art scale (whose type floor makes text the largest share of the screen),
  * at the largest text in both fonts, over one screen of each kind. Everything else scales with the art, so 4K draws the
