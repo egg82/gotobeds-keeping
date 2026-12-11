@@ -21,6 +21,7 @@ from gotobeds_app.engine.passing.stood import stands
 from ..run import Failure, Run, steps
 from ..violation import BRANCH_REACHABLE, CHECKED_NIGHTLY, NOT_CHECKED, Violation
 from ..sweep.shard import mine, pick
+from .guided import LAPSED
 from .memories import memory_aims
 from .pool import Steer, play_judged
 from .steer import Aim
@@ -133,7 +134,13 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
         out += together(world, steer, _placed_on(world, at)) if steer else ()
         seen.update(ahead)
         queue += ahead
+    out = [(b, LAPSED if s == "none" and _guided(world, b) else s) for b, s in out]
     return (*out, *left_alone(world, [b for b, _ in out]))
+
+
+def _guided(world: World, beat: str) -> bool:
+    visit = world.content.visit_by_id.get(beat)
+    return visit is not None and visit.guided
 
 
 def left_alone(world: World, beats: Iterable[str], but: str | None = None) -> tuple[Aim, ...]:
