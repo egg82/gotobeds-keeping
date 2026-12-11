@@ -59,7 +59,6 @@ class Line:
     """A villager id, or `"shop"` for the shop's own voice."""
     mood: str
     spans: tuple[Span, ...]
-    """The text in order; a plain line is one span pointing at nothing."""
     source: str
     backdrop: str | None = None
     """The picture a scene's page draws behind this line, one of `BACKDROPS`; None leaves the page's own."""
