@@ -1,7 +1,9 @@
 """The ending scenes' check (`sim/scenes/endings.py`) goes red on a scene waiting on an ending that no route on file
-brings, stays quiet on one a route brings, and judges only the held lines of the beats it checked."""
+brings, stays quiet on one a route brings, and judges only the held lines of the beats it checked. A beat a scene waits
+on unmet is not steered to come, and The shop's middle colouring has a candidate that stops taking work in its band."""
 
 import json
+import random
 from dataclasses import replace
 from functools import partial
 from pathlib import Path
@@ -9,10 +11,13 @@ from pathlib import Path
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Days, Slot, When
+from gotobeds_app.engine import Days, Decline, Slot, When, new_game, when_of
+from gotobeds_app.engine.endings.colour import SHOP_BANDS
 from gotobeds_app.sim import play
 from gotobeds_app.sim.scenes import check_ending_scenes, endings
-from gotobeds_app.sim.scenes.endings import ending_beats
+from gotobeds_app.sim.branches.check import aims
+from gotobeds_app.sim.scenes.endings import candidates, ending_beats
+from gotobeds_app.sim.scenes.leanings import candidate_player
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
 
@@ -66,3 +71,23 @@ def test_every_scene_waiting_on_an_ending_is_searched():
     assert beats and beats <= on_ending
     held = json.loads(endings.HELD_FILE.read_text())["held"]
     assert {h["beat"] for h in held} <= beats
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#795: a beat aimed unmet is steered up its own chain")
+def test_a_beat_aimed_unmet_is_not_steered_to_come():
+    world = library().world()
+    when = when_of(world, "lettice_cups_again")
+    assert when is not None
+    waits = {c.beat for c in when.conditions if c.beat is not None}
+    assert waits and not [a for a in aims(world, "lettice_cups_again", "unmet") if a[0] in waits]
+
+
+@pytest.mark.xfail(strict=True, raises=AssertionError, reason="#795: no shop candidate stops taking work at its band")
+def test_some_customers_has_a_candidate_that_declines_work_once_its_band_is_kept():
+    lib = library()
+    world = lib.world()
+    _, day, when = next(t for t in ending_beats(world) if t[0] == "shop_some")
+    start = new_game(1, world)
+    kept = replace(start, results=(*start.results, *(("bryony_tom_cough", "bryony_told"),) * SHOP_BANDS[0]))
+    asked = [candidate_player(world, c)(kept, lib, world, random.Random(1)) for c in candidates(lib, "shop_some", day, when)]
+    assert Decline("bryony_gran_tired") in asked
