@@ -17,5 +17,7 @@
    "scene": "bryony_comes_by_front", "about": "promises Bryony and lets her down, works the back room, forgets to stay ahead of the years"},
   {"name": "works_to_the_seal", "serves": "workings", "miss": 0.1, "stage": "seal",
    "chooses": {"bryony_tom_cough": "bryony_told", "bryony_keep_gran": "declined"},
-   "about": "tells Bryony to say no to Tom herself, so her name is on the list by Lady Day, turns down keeping Gran, then works the back room: the cottage, Wilf's forgetting and Bryony's own keeping stick three readings running"}
+   "about": "tells Bryony to say no to Tom herself, so her name is on the list by Lady Day, turns down keeping Gran, then works the back room: the cottage, Wilf's forgetting and Bryony's own keeping stick three readings running"},
+  {"name": "tries_every_answer", "player": "diligent", "explores": true,
+   "about": "plays as the diligent player but answers each visit with the answer its seed turns to, so across seeds every answer is taken, and sees Ebba's clue on its seed's day"}
 ]}
