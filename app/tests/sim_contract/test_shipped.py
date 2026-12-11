@@ -12,6 +12,7 @@ from gotobeds_app.sim.branches.reached import CONTENT_REACHED
 from gotobeds_app.sim.violation import CHECKED_NIGHTLY, Violation
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
+from gotobeds_app.sim.sweep import reach_summary
 from gotobeds_app.sim.branches import Branch, Named, check_names
 from gotobeds_app.sim.branches.steer import once_per_state, pinned, steered
 from gotobeds_app.sim.players import PLAYERS
@@ -247,15 +248,15 @@ def test_reach_holds_are_judged_only_at_the_floors_seed_count(
         return (Failure(0, "reached", Violation(CONTENT_REACHED, "planted reach hold, said in no run"), ()),)
 
     monkeypatch.setattr(sim_main, "measure", one_run)
-    def no_floor(found: list[Measured], seeds: int, floor: tuple[int, dict[str, float]]) -> list[Failure]:
+    def no_floor(rows: dict[str, tuple[int, int]], seeds: int, floor: tuple[int, dict[str, float]]) -> list[Failure]:
         return []
 
     def none_stale(world: World, said: frozenset[str]) -> tuple[Failure, ...]:
         return ()
 
-    monkeypatch.setattr(sim_main, "reach_failures", no_floor)
-    monkeypatch.setattr(sim_main, "check_news_lines", planted)
-    monkeypatch.setattr(sim_main, "check_held_lines", none_stale)
+    monkeypatch.setattr(reach_summary, "floor_failures", no_floor)
+    monkeypatch.setattr(reach_summary, "check_news_lines", planted)
+    monkeypatch.setattr(reach_summary, "check_held_lines", none_stale)
     assert main(["--reach", "--seeds", str(seeds)]) == violations
     assert f"event=sim.reach_holds seeds={seeds} floor_seeds=100 checked={checked} violations={violations}" in capsys.readouterr().out
 

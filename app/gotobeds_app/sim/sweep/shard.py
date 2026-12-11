@@ -42,6 +42,10 @@ def use(shard: Shard) -> None:
     _ACTIVE[:] = [shard]
 
 
+def active() -> Shard:
+    return _ACTIVE[0]
+
+
 def owned(seed: int, player: str) -> bool:
     return _ACTIVE[0].owns(seed, player)
 
