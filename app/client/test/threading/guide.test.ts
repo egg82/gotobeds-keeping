@@ -60,6 +60,9 @@ assert.equal(captionOf(kit, apart, readingOf(kit, apart), 0), 'holds nothing');
 assert.equal(captionOf(kit, apart, readingOf(kit, apart), 1), null);
 assert.equal(statusOf(kit, readingOf(kit, empty)), 'Kit not held');
 assert.equal(goalOf(kit), 'Hold Kit.');
+// The goal line is the case's own where it has one; the built line keys on the field, not on what any text says.
+assert.equal(goalOf({ ...kit, goal_line: 'Tie it to the post.' }), 'Tie it to the post.');
+assert.equal(goalOf({ ...kit, goal_line: null }), 'Hold Kit.');
 
 // What a greyed Tie off says: one line for a ring that frees the subject, one for a ring that holds nothing; none while a
 // place is empty, when the ring holds, or on the guided First.

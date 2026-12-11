@@ -56,7 +56,8 @@ export function missLine(table: ThreadingView, ring: Ring, reading: Reading, gui
   return null;
 }
 
-/** The goal line over the ring. */
+/** The goal line over the ring: the case's authored line where it has one, else built from its goal subject. */
 export function goalOf(table: ThreadingView): string {
+  if (table.goal_line !== null) return table.goal_line;
   return `Hold ${subjectName(table, table.goal)}.`;
 }

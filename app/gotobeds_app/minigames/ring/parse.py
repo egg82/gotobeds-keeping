@@ -12,6 +12,7 @@
  "holds":    {"fast" | "asked": outcome id},        # at least one
  "guide":    {...},                                 # optional: the guided First (`guide.py`)
  "thread":   "#rrggbb",                             # optional: the colour a daylight knot's thread is drawn in
+ "goal_line": str,                                  # optional: the goal line over the ring, where the built one misleads
  "side":     {"subject": subject id,                # optional: a side effect, another subject the ring may hold too
               "holds": {"fast" | "asked": outcome id}}}   # the same keys as `holds`, every outcome id new
 ```
@@ -29,6 +30,7 @@ from .model import HOLDING, KINDS, SUBJECT_KINDS, Case, Charm, Kind, Side, Subje
 MAX_PLACES = 7
 MAX_CHARMS = 8
 TOP = ("id", "places", "charms", "subjects", "goal", "holds")
+OPTIONAL = ("guide", "thread", "side", "goal_line")
 
 
 def _kind(value: str) -> Kind:
@@ -119,7 +121,7 @@ def _thread(top: Mapping[str, Any]) -> str | None:
 
 def case_from_data(data: Any) -> Case:
     """The `Case` that `data` describes, or `CaseFormatError`."""
-    top = obj(data, "", TOP, ("guide", "thread", "side"))
+    top = obj(data, "", TOP, OPTIONAL)
     places = count(top["places"], "places", 2, MAX_PLACES)
     subjects = subjects_from(top["subjects"])
     sids = [s.id for s in subjects]
@@ -130,4 +132,4 @@ def case_from_data(data: Any) -> Case:
     guide = guide_from_data(top["guide"], [c.id for c in charms], sids) if "guide" in top else None
     holds = _holds(top["holds"])
     return Case(text(top["id"], "id"), places, charms, subjects, goal, holds, guide, _thread(top),
-                side=_side(top, sids, goal, holds))
+                side=_side(top, sids, goal, holds), goal_line=text(top["goal_line"], "goal_line") if "goal_line" in top else None)

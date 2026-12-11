@@ -2535,6 +2535,8 @@ export interface components {
             thread: string | null;
             /** Side */
             side: string | null;
+            /** Goal Line */
+            goal_line: string | null;
         };
         /** TieView */
         TieView: {
