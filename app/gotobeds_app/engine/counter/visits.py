@@ -67,11 +67,12 @@ from ..slots import counter_time_left, is_shut, spend
 from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
+from .lapse import lapse
 from .wants import put_up
 from .customers import is_customer, serve_hours
 from ..standing.first_case import note_first_case
 from .order import behind, counter, gone, showing
-from ..standing.patrons import broken, kept, record_asker
+from ..standing.patrons import kept, record_asker
 from ..standing.you import earn_name
 from ..state import Open, State, replace
 from ..stock import put, take
@@ -174,16 +175,8 @@ def lapsing(state: State, day: int) -> tuple[Open, ...]:
 
 
 def expire(state: State, world: World) -> State:
-    """On entering a day: every commission due before it leaves the ledger, recording `"none"`; each one owed work
-    is a broken promise to its patron."""
-    gone = lapsing(state, state.day)
-    after = replace(state, ledger=tuple(o for o in state.ledger if o not in gone),
-                    results=(*state.results, *((o.visit, "none") for o in gone)))
-    for o in gone:
-        visit = visit_of(world, o.visit)
-        if o.promised and visit is not None:
-            after = broken(after, world, visit)
-    return after
+    """On entering a day: every commission due before it lapses (`lapse.py`)."""
+    return lapse(state, world, lapsing(state, state.day))
 
 
 def played_between(world: World, today: int, arrival: int) -> bool:
