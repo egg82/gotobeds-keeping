@@ -13,7 +13,7 @@ import { MakeSheet } from './make/sheet';
 import { CalendarSheet } from './sheet';
 import { ShelvesSheet } from './shelves/sheet';
 import { SourceSheet } from './source/sheet';
-import type { Send } from './talk/choices';
+import type { Payload, Send } from './talk/choices';
 import { EndSheet } from './time/end';
 import { WaitOfferSheet } from './time/offer';
 import { WindowSheet } from './window/window-sheet';
@@ -26,7 +26,7 @@ export interface Over {
   counter: Counter | null;
   place: PlaceView;
   send: Send;
-  findClue(shelf: string): void;
+  record(kind: string, payload: Payload): void;
   guide(): MakeGuide | null;
   links(): Links;
   named(counter: Counter): void;
@@ -68,7 +68,7 @@ export function screenOf(screen: Screen, above: Screen | null, over: Over, walk:
       return null;
     }
     case 'window': return new WindowSheet(stack, counter);
-    case 'shelves': return new ShelvesSheet(stack, counter, (shelf) => over.findClue(shelf), screen.orders, screen.lifted ?? null);
+    case 'shelves': return new ShelvesSheet(stack, counter, (kind, payload) => over.record(kind, payload), screen.orders, screen.lifted ?? null);
     case 'grimoire': return new GrimoireSheet(stack, counter.saveId, fetch, { section: screen.section, page: screen.page });
     case 'make': return new MakeSheet(stack, counter, send, over.guide(), { ...screen.aside });
     case 'source': return new SourceSheet(stack, counter, send);

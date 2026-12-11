@@ -1385,6 +1385,7 @@ export interface components {
             step: components["schemas"]["IntroductionView"] | null;
             /** Greyed */
             greyed: components["schemas"]["IntroductionView"][];
+            tidy: components["schemas"]["IntroductionView"] | null;
         };
         /** JarView */
         JarView: {

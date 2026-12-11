@@ -104,6 +104,14 @@ def step(state: State, world: World) -> Introduction | None:
                  if not done(state, s) and (free or s.when in AT_NEED) and holds(state, world, s.when)), None)
 
 
+def tidy(state: State, world: World) -> Introduction | None:
+    """The shelves' step for the first tidy tap, from the first day: the step pointing at the shelves while it is not
+    done, with the switch on and no ending fixed. Whether its quiet moment has come does not matter."""
+    if not state.introducing or frozen(state):
+        return None
+    return next((s for s in world.content.introductions if s.points_at == "open_shelves" and not done(state, s)), None)
+
+
 def holds_slot(state: State, world: World) -> bool:
     """A step is pending that the slot waits on: any but the one about the slot passing."""
     now = step(state, world)

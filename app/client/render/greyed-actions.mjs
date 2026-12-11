@@ -27,7 +27,7 @@ for (const [refused, want, greyed] of [['not_night', 'Rings are tied again at ni
   await page.route(/\/api\/saves\/\d+\/state/, (route) => route.fulfill({ json: state }));
   await reach(page, renew);
   const got = await page.evaluate(() => ({
-    line: document.querySelector('.keep .why')?.textContent ?? null,
+    line: document.querySelector('.renew-bar .why')?.textContent ?? null,
     greyed: document.querySelector('[data-action="renew"]')?.getAttribute('aria-disabled') === 'true',
   }));
   check(`Renew refused ${refused}: line ${JSON.stringify(got.line)}, ${got.greyed ? 'greyed' : 'live'}`, got.line === want && got.greyed === greyed);
