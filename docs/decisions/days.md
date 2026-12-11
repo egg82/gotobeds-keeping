@@ -62,7 +62,7 @@ cheated of time:
   or a week is somewhat believable, given the cadence displayed"). A skip or a wait that lands on or before the ending
   day passes at most 7 days; the simulator fails any that passes more (`pass_over_week`,
   `app/gotobeds_app/sim/story/week_cap.py`). Where the story's days leave a longer stretch, `year.md` places a break day
-  every 8th day (`break_day` in `days.json`): a played day with the three ordinary customers every morning has, each a
+  every 8th day (`echo_pair` in `days.json`): a played day with the three ordinary customers every morning has, each a
   case to read, so the day holds the core play and is no padding, and one echo before them in the shop's voice, what
   you see from the counter or overhear at the door of how a recent visit ended, so the week shows a mark (`docs/decisions/principles.md`, "Every choice leaves a mark the
   player can see or hear"). The echo has no cast, so it brings nobody and the day's customers are drawn as on any

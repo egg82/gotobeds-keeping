@@ -153,7 +153,7 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
                that slot, drawn from the `customers` pool), "customers_ask"?: "wrong" (the
                day's customers come only from pool visits with a reply that meets only the request), "quiet"?: bool
                (default false; true: no riding scene of any kind comes on the day, and the Assessor's news waits for
-               the next played day that is not quiet), "break_day"?: bool (default false; true: a day placed only so no
+               the next played day that is not quiet), "echo_pair"?: bool (default false; true: a day placed only so no
                pass runs past a week, whose week the simulator holds to showing a mark), "source"}
                after: the day falls `days` after the day of the earlier played day (in data order) that places
                `beat`, so a patron's next visit moves with the last; resolved at parse, `PlayedDay.day` is the result
