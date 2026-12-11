@@ -8,10 +8,10 @@ from collections.abc import Iterator
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     DECLINED, TRADE_HOURS, Burn, CallBack, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, SetAside,
-    Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, counter, forget_work, guided_open, known_recipes, makeable,
-    memories_at_stake, night_work, offers, standing, stopped, takes_last_years,
+    Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, call_work, counter, forget_work, guided_open, known_recipes, makeable,
+    memories_at_stake, night_work, offers, room_after_next, standing, stopped, takes_last_years,
 )
-from gotobeds_app.minigames import forget, ring
+from gotobeds_app.minigames import bottle, forget, ring
 
 from ..players import Player, source_for, working_player
 from ..players.picks import take
@@ -92,6 +92,16 @@ def _thread_toward(state: State, library: Library, world: World, visit: Visit, a
     return None if won is None else Thread(visit.id, won.charms)
 
 
+def _call_toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
+    """The `CallBack` that seals `visit`'s owed calling into the outcome `aim` names, once the night allows it; None when
+    no bottle calls so."""
+    work = next((w for w in call_work(state, world) if w.visit == visit.id and w.refused is None), None)
+    if work is None:
+        return None
+    won = next((b for b in bottle.winners(library.callings[work.calling].case) if world.callings[work.calling].seal(b).outcome == aim), None)
+    return None if won is None else CallBack(visit.id, won)
+
+
 def _toward(state: State, library: Library, world: World, visit: Visit, aim: str) -> Command | None:
     """The command that moves `visit` toward `aim` now, or None to leave the choice to the diligent player. A guided
     First's visit at the counter holds the day (`engine/counter/guided/__init__.py`), so only a serve moves anything then."""
@@ -117,6 +127,8 @@ def _aimed_at(state: State, library: Library, world: World, visit: Visit, aim: s
             return _burn_toward(state, library, world, visit, aim)
         if any(o.visit == visit.id and o.works is not None for o in state.ledger):
             return _thread_toward(state, library, world, visit, aim)
+        if any(o.visit == visit.id and o.calls is not None for o in state.ledger):
+            return _call_toward(state, library, world, visit, aim)
         if not at_counter or any(o.visit == visit.id for o in state.ledger):
             return None
         pick = aim if aim in visit.on_outcome else visit.picks[0].outcome
@@ -136,6 +148,25 @@ def _first_aimed(state: State, library: Library, world: World, aims: tuple[Aim, 
         if command is not None:
             return command
     return None
+
+
+def calls_owed(state: State, world: World, aims: tuple[Aim, ...]) -> int:
+    """How many aimed call-backs the run has still to make: a beat whose reply owes a calling back, aimed at the calling's
+    outcome (not at the pick that owes it) and not yet recorded."""
+    done = set(state.results)
+    return sum(1 for beat, aim in aims if aim not in LEAVE_ALONE | {"left", DECLINED} and (beat, aim) not in done
+               and (v := world.content.visit_by_id.get(beat)) is not None and aim not in v.on_outcome
+               and any(r.calls is not None for r in v.on_outcome.values()))
+
+
+def _spares_years(state: State, world: World, aims: tuple[Aim, ...], command: Command) -> bool:
+    """`command`, a keeping or calling back the aims don't name, leaves room for the aimed call-backs still to make:
+    the years it costs would otherwise leave a call-back short of them, and the walk comes first."""
+    if not isinstance(command, Thread | CallBack) or any(command.visit == b for b, _ in aims):
+        return True
+    owed = calls_owed(state, world, aims)
+    room = room_after_next(state, world)
+    return owed == 0 or room is not None and room >= owed
 
 
 def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> Player:
@@ -158,7 +189,8 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> P
             return command
         command = working_player(state, library, world, rng, obliging=False, avoid=avoid)
         if isinstance(command, WaitFor) and not waits or (
-                not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state, world)):
+                not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state, world)) or (
+                not _spares_years(state, world, aims, command)):
             return EndSlot()
         return command
 

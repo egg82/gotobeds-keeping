@@ -25,6 +25,7 @@ from .holds.guided import LAPSED, is_guided
 from .holds.late import after_aims, seed_after
 from .memories import memory_aims
 from .pool import Steer, play_judged
+from .rivals import rivals
 from .steer import Aim
 from .asked import asked_aims, performed
 from .trust import short_aims, trust_aims
@@ -137,6 +138,8 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
         seen.update(ahead)
         queue += ahead
     out = [(b, LAPSED if s == "none" and is_guided(world, b) else s) for b, s in out]
+    aimed = {b for b, _ in out}
+    out += [r for b, s in out if s == "traded" for r in rivals(world, b) if r[0] not in aimed]
     return (*out, *left_alone(world, [b for b, _ in out]))
 
 
