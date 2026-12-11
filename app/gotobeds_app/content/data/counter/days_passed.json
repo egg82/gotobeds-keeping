@@ -6,14 +6,20 @@
   "feasts": {"one": "days_passed_feast_one", "two": "days_passed_feast_two", "many": "days_passed_feast_many"},
   "events": [
     {"event": "carter", "met": "josiah", "source": "design", "lines": {
-      "one": "days_passed_carter_one", "two": "days_passed_carter_two", "many": "days_passed_carter_many"}},
-    {"event": "chalk", "source": "design", "long": ["named", "still", "still_every", "still_then_moved", "mixed"], "lines": {
-      "moved": "days_passed_chalk_moved", "moved_every": "days_passed_chalk_moved_every",
-      "named": "days_passed_chalk_named",
-      "still": "days_passed_chalk_still", "still_every": "days_passed_chalk_still_every",
-      "still_then_moved": "days_passed_chalk_still_then_moved", "mixed": "days_passed_chalk_mixed"}},
+      "one": ["days_passed_carter_one"],
+      "two": ["days_passed_carter_two"],
+      "many": ["days_passed_carter_many"]}},
+    {"event": "chalk", "long": ["named", "still", "still_every", "still_then_moved", "mixed"], "source": "design", "lines": {
+      "moved": ["days_passed_chalk_moved", "days_passed_chalk_moved_2", "days_passed_chalk_moved_3", "days_passed_chalk_moved_4"],
+      "moved_every": ["days_passed_chalk_moved_every", "days_passed_chalk_moved_every_2", "days_passed_chalk_moved_every_3", "days_passed_chalk_moved_every_4"],
+      "named": ["days_passed_chalk_named", "days_passed_chalk_named_2", "days_passed_chalk_named_3", "days_passed_chalk_named_4"],
+      "still": ["days_passed_chalk_still", "days_passed_chalk_still_2", "days_passed_chalk_still_3", "days_passed_chalk_still_4"],
+      "still_every": ["days_passed_chalk_still_every", "days_passed_chalk_still_every_2", "days_passed_chalk_still_every_3", "days_passed_chalk_still_every_4"],
+      "still_then_moved": ["days_passed_chalk_still_then_moved", "days_passed_chalk_still_then_moved_2", "days_passed_chalk_still_then_moved_3"],
+      "mixed": ["days_passed_chalk_mixed", "days_passed_chalk_mixed_2", "days_passed_chalk_mixed_3"]}},
     {"event": "cobb", "met": "cobb", "alone": true, "outranks": ["carter"], "source": "design", "lines": {
-      "idle": "days_passed_cobb_idle", "idle_every": "days_passed_cobb_idle_every"}}
+      "idle": ["days_passed_cobb_idle", "days_passed_cobb_idle_2", "days_passed_cobb_idle_3", "days_passed_cobb_idle_4"],
+      "idle_every": ["days_passed_cobb_idle_every", "days_passed_cobb_idle_every_2", "days_passed_cobb_idle_every_3", "days_passed_cobb_idle_every_4"]}}
   ],
   "rings": {"one": "days_passed_ring_holds", "many": "days_passed_rings_hold"},
   "vignettes": [{"day": 293, "line": "days_passed_winter_pigs"}, {"day": 316, "line": "days_passed_winter_skaters"}],

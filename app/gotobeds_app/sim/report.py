@@ -119,6 +119,14 @@ def print_introduced(failures: tuple[Failure, ...]) -> None:
         print_failure(failure)
 
 
+def print_reach_floor(seeds: int, floor_seeds: int, failures: list[Failure]) -> None:
+    """Whether each aimed row's reach held its floor (`policies/reach_floor.py`); `checked=false` for a run of other seeds."""
+    logs.info(LOG, "sim.reach_floor", seeds=seeds, floor_seeds=floor_seeds, checked=str(seeds == floor_seeds).lower(),
+              violations=len(failures))
+    for failure in failures:
+        print_failure(failure)
+
+
 def print_reach(measured: Measured, world: World) -> None:
     """One policy's reach per ending, against the target of the one it aims at; a readout, never a failure. Then how
     each ending it reached closed: runs per count of epilogue lines, and runs that reached the end card."""
