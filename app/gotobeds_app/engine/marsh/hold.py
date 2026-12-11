@@ -140,16 +140,22 @@ def _runs(every: tuple[Reading, ...]) -> tuple[int, int]:
     return stuck, longest
 
 
+def next_reading(state: State, world: World) -> int | None:
+    """The game day of the next reading of the water mark after today; None when the calendar has no water or no reading
+    comes."""
+    water = world.calendar.water
+    return None if water is None else world.calendar.next_start(state.day, water.read_on)
+
+
 def sticks_next(state: State, world: World, working: int) -> bool | None:
     """Whether the next reading after today will be stuck if tonight brings one more working (`working` 1) or one more
     releasing (-1), given this week's so far, names included; None when the calendar has no water or no reading
     comes."""
-    calendar = world.calendar
-    water = calendar.water
-    nxt = None if water is None else calendar.next_start(state.day, water.read_on)
+    water = world.calendar.water
+    nxt = next_reading(state, world)
     if water is None or nxt is None:
         return None
-    last = _days(calendar, water.read_on, state.day - 7, state.day)
+    last = _days(world.calendar, water.read_on, state.day - 7, state.day)
     return _week(state, written_on(state, world), max(last[-1], 0) if last else 0, nxt, working)
 
 
