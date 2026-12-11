@@ -79,9 +79,9 @@ def _says(state: State, visit: str) -> tuple[str, ...]:
 def _skipped_day_gets_the_plain_ask() -> None:
     day, visit, earlier = _pair(1)
     v = W.content.visit_by_id[visit]
-    assert v.again is not None and v.again_signs is not None and len(v.request) > 2
+    assert v.again and v.again_signs and len(v.request) > 2
     came = _at(1, day, visit, _earlier(1, _day_of(1, earlier), earlier))
-    assert _says(came, visit)[:len(v.request)] == (v.again, v.again_signs, *v.request[2:])
+    assert _says(came, visit)[:len(v.request)] == (v.again[0], v.again_signs[0], *v.request[2:])
     assert _says(_at(1, day, visit), visit)[:2] == v.request[:2]
 
 

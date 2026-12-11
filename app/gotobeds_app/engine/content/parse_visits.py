@@ -202,8 +202,8 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
         heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
         news=news_candidates(o["news"], at(where, "news")) if "news" in o else (),
-        again=text(o["again"], at(where, "again")) if "again" in o else None,
-        again_signs=text(o["again_signs"], at(where, "again_signs")) if "again_signs" in o else None,
+        again=texts(o["again"], at(where, "again"), 1) if "again" in o else (),
+        again_signs=texts(o["again_signs"], at(where, "again_signs"), 1) if "again_signs" in o else (),
     )
 
 

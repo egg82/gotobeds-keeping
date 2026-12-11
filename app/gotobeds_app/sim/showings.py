@@ -66,12 +66,12 @@ class Showings:
         """A violation for each ask or signs line of `beat`, a customer with a return line, that an earlier showing read,
         and for a case family that has been asked before whose showing does not open on its return line."""
         visit = world.content.visit_by_id.get(beat)
-        if visit is None or visit.again is None:
+        if visit is None or not visit.again:
             return []
         found = [Violation(LINE_TWICE, f"day {day}: {line} shown by {beat} and again, after {self.asked[line]}")
                  for line in visit.request[:2] if line in ids and line in self.asked]
-        if visit.request[0] in self.asked and visit.again not in ids:
-            found.append(Violation(LINE_TWICE, f"day {day}: {beat} came back without its return line {visit.again}"))
+        if visit.request[0] in self.asked and not set(visit.again) & set(ids):
+            found.append(Violation(LINE_TWICE, f"day {day}: {beat} came back without its return line {' or '.join(visit.again)}"))
         self.asked.update({line: beat for line in visit.request[:2] if line in ids})
         return found
 
