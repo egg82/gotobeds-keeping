@@ -17,8 +17,12 @@ function layerRow(doc: Document, ui: Ui, at: number): HTMLElement {
     const next = at === hand.plan.length;
     return el(doc, 'li', `bt-layer empty${next ? ' next' : ''}`, el(doc, 'span', 'cap', next ? 'next layer' : ''));
   }
-  return el(doc, 'li', 'bt-layer', sprite(doc, 'icons', item.id, 'item-icon', 'var(--iu)'),
-    el(doc, 'span', 'cap', el(doc, 'b', '', item.name), captionOf(table, hand.reading, at)));
+  const laid = at < hand.laid;
+  const row = el(doc, 'li', laid ? 'bt-layer laid' : 'bt-layer', sprite(doc, 'icons', item.id, 'item-icon', 'var(--iu)'),
+    el(doc, 'span', 'cap', el(doc, 'b', '', item.name), captionOf(table, hand.reading, at)),
+    ...(laid ? [el(doc, 'span', 'tag', 'already in')] : []));
+  if (laid) row.dataset['laid'] = 'true';
+  return row;
 }
 
 export function drawBottle(doc: Document, ui: Ui): HTMLElement {
