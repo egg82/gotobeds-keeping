@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 177,
+ "commands": 178,
  "day": 80,
  "month": 4,
  "day_of_month": 22,
@@ -65,6 +65,11 @@
    "terms": [],
    "taken": null,
    "declinable": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": null,
+    "no_second_chance": null
+   },
    "no_counter_time": false
   }
  ],
@@ -449,7 +454,8 @@
     "weather": "rain"
    },
    "one_tap": true,
-   "line": "There's only the one way to take this cord down."
+   "line": "There's only the one way to take this cord down.",
+   "first": true
   }
  ],
  "call_work": [],

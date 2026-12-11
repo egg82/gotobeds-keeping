@@ -2,9 +2,10 @@
 // the workings have cost. Words here present explicit fields (`is_due`, `renewal`, `years`, a day's feast); nothing is
 // decided.
 import type { CallWorkView, ForgetWorkView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
-import { dayText, laterYear, takesFigure, untilNightText } from '../counter/facts';
+import { dayText, laterYear, takesFigure, lapsedNightText } from '../counter/facts';
 import { figure, plural, type Figure, type Part } from '../counter/figure';
 import { costFigure, holdsText, lastYearsText, markText, priced, sidePriceOf, yearsAfterParts } from './price';
+import type { LetGoAsk } from '../counter/time/let-it-go';
 import type { Tie } from '../threading/state';
 import type { Job as CallJob } from '../bottle/state';
 import type { Job as ForgetJob } from '../forgetting/state';
@@ -93,6 +94,8 @@ export interface WorkFacts {
   visit: string;
   tie: Tie;
   threading: string;
+  /** The first keeping the save has met: its guided First plays. */
+  first: boolean;
   title: string;
   who: string;
   due: string;
@@ -109,6 +112,7 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     visit: work.visit,
     tie: { kind: 'thread', visit: work.visit },
     threading: work.threading,
+    first: work.first,
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
@@ -140,7 +144,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     ring: work.ring,
     visit: work.visit,
     release: work.release,
-    guided: costs.mornings_slept === 0,
+    first: work.first,
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
@@ -156,6 +160,8 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
 export interface CallFacts extends CallJob {
   kind: 'call';
   workable: boolean;
+  /** Letting a lapsed working go, which ends the stay: what the confirm says; null for a working still owed. */
+  letGo: LetGoAsk | null;
 }
 
 /** The night's slip for a calling back: its price is the night and the keeping price in years, from the API. */
@@ -166,12 +172,14 @@ export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: 
     calling: work.calling,
     title: work.name,
     who: work.villager.name,
-    due: work.due !== null ? `By ${dayText(work.due)}` : work.stays_until !== null ? untilNightText(work.stays_until) : '',
+    due: work.due !== null ? `By ${dayText(work.due)}` : work.stays_until !== null ? lapsedNightText(work.stays_until) : '',
     price: priced([takesFigure(work.hours), costFigure(work.years), markText(work.sticks_mark, false, work.mark_on),
       yearsAfterParts(costs), lastYearsText(costs)]),
     years: figure(`−${plural(work.years, 'year')}`, `Sealing it costs ${plural(work.years, 'year')}`, 'Sealing'),
     held: Object.fromEntries(stock.map((s) => [s.id, s.count])),
+    first: work.first,
     workable: work.workable,
+    letGo: work.let_go === null ? null : { visit: work.visit, first: work.villager.name.split(' ')[0] ?? work.villager.name, view: work.let_go },
   };
 }
 
@@ -197,6 +205,7 @@ export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[]): ForgetF
     price: priced(['Takes the night', figure(plural(work.fewest, 'memory', 'memories'),
       `Costs at least ${plural(work.fewest, 'memory', 'memories')}`, 'At least'), markText(work.sticks_mark, false, work.mark_on)]),
     blanks: work.blanks,
+    first: work.first,
     short: work.short_of_memories ? 'You have too few memories to give for it.' : '',
     workable: work.workable,
   };

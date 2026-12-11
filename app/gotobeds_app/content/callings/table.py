@@ -54,11 +54,13 @@ class BottleTable:
     layers: int
     """The most layers the bottle takes."""
     steps: tuple[BottleStep, ...]
-    """The guide's steps in order; empty for a case with none. With no "seal" step it is a teach: once its layers are in,
-    the player plays alone."""
+    """The guide's steps in order, ending in the seal; empty for a case with none."""
     done: str
     everyday: bool = False
     """An everyday bottle, made up at the counter in a crock; False for a calling back."""
+    laid: tuple[str, ...] = ()
+    """The item ids already in the bottle when it opens, bottom first; the player cannot take them out. They are part of
+    `layers`, and the guide's steps are for the layers on top of them."""
 
 
 def _step(step: bottle.Step) -> BottleStep:
@@ -69,12 +71,12 @@ def _step(step: bottle.Step) -> BottleStep:
 
 
 def bottle_table_of(case: bottle.Case, everyday: bool = False) -> BottleTable:
-    guide = case.guide
+    guide = case.guide if case.guide is not None else bottle.walk(case, everyday)
     return BottleTable(case.id, tuple(BottleItem(i.id, i.name, i.kind, i.calls, i.ingredient, i.rule) for i in case.items),
                        tuple(BottleSubject(s.id, s.name, s.living, s.fen) for s in case.subjects),
                        case.goal.comes, case.goal.gentle, case.layers,
                        () if guide is None else tuple(_step(s) for s in guide.steps), "" if guide is None else guide.done,
-                       everyday)
+                       everyday, case.laid)
 
 
 def bottle_tables_of(callings: Mapping[str, BottleCalling]) -> Mapping[str, BottleTable]:

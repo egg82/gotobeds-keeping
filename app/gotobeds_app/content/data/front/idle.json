@@ -39,12 +39,6 @@
       "source": "draft"
     },
     {
-      "id": "bell",
-      "line": "idle_bell",
-      "source": "draft",
-      "from_day": 6
-    },
-    {
       "id": "pedlar",
       "line": "idle_pedlar",
       "source": "draft"
@@ -612,6 +606,12 @@
     }
   ],
   "once": [
+    {
+      "id": "bell",
+      "line": "idle_bell",
+      "source": "draft",
+      "from_day": 6
+    },
     {
       "id": "knock",
       "line": "idle_knock",

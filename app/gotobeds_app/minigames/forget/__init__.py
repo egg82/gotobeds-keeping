@@ -24,11 +24,11 @@ from .guide import allowed, check_guide, current_step
 from .model import BURNABLE, KINDS, Case, Commit, Cut, Guide, Herb, Light, Piece, Plan, Step, Tie, Verdict, Wet
 from .parse import case_from_data
 from .rules import Outcome, Reading, Refused, Status, commit, cut, light, reading, start, wet
-from .solver import Check, check_case, fewest_memories, plans, winners
+from .solver import Check, check_case, fewest_memories, plans, walk, winners
 
 __all__ = [
     "BURNABLE", "KINDS", "Case", "CaseFormatError", "Check", "Commit", "Cut", "Guide", "Herb", "Light", "Outcome",
     "Piece", "Plan", "Reading", "Refused", "Status", "Step", "Tie", "Verdict", "Wet", "allowed", "case_from_data",
     "check_case", "check_guide", "commit", "current_step", "cut", "fewest_memories", "layout", "light", "plans", "reading",
-    "start", "wet", "winners",
+    "start", "walk", "wet", "winners",
 ]

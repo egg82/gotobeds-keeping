@@ -13,9 +13,10 @@ from .marsh.figure import passed
 from .passing.dawn import dawn
 from .passing.empty import passes
 from .skip import stop_day
+from .supply.source import sourceable
 from .slots import day_facts, enter
 from .standing.costs import walk_day
-from .state import State
+from .state import State, replace
 from .counter import let_go, visits
 from .counter.aside import calls_back
 from .world import World
@@ -64,7 +65,8 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
     arrival at the back step, the walk's dawn; or a villager calling back for a remedy set aside, `counter/aside.py`),
     lies before the arrival; Refused("owed_between") when work promised and not set aside falls due today or on a day the
     wait would pass, so a wait never carries a promise past its day (a ring's slack, whose giving way is a choice, and
-    a commission not yet diagnosed do not count); Refused("lands_empty") when the arrival morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says.
+    a commission not yet diagnosed do not count); Refused("lands_empty") when the arrival morning is empty and would pass on its own (`passing/empty.py`), so the wait could not land where it says;
+    Refused("no_sourcing_on_arrival") when `target` is an event that brings a sourcing (the carter) and none would be accepted on the arrival afternoon, so the wait could not land where the cart can be used.
     Changes nothing."""
     calendar = world.calendar
     if not calendar.knows(target):
@@ -83,7 +85,11 @@ def preview_wait(state: State, world: World, target: str) -> WaitPreview:
         raise Refused("played_day_between")
     if any(o.promised and not o.set_aside and o.due < arrival for o in gone.ledger):
         raise Refused("owed_between")
-    if passes(dawn(enter(gone, world, arrival, Slot.MORNING), world), world):
+    landed = dawn(enter(gone, world, arrival, Slot.MORNING), world)
+    if passes(landed, world):
         raise Refused("lands_empty")
+    brings = [s for s in world.content.sourcing if s.supply.kind == "event" and s.supply.ref == target]
+    if brings and not any(s in brings for s in sourceable(replace(landed, slot=Slot.AFTERNOON), world)):
+        raise Refused("no_sourcing_on_arrival")
     return WaitPreview(target, tuple(day_facts(state, world, d) for d in range(state.day, arrival)), day_facts(state, world, arrival),
                        due_on(gone, world, state.day, arrival - 1), passed(state, world, range(state.day + 1, arrival)))

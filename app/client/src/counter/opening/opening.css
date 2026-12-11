@@ -34,6 +34,8 @@
 .opening-foot:empty { display: none; }
 .opening .obj { font-size: 1.05em; min-width: 7em; }
 .opening .skip { --fr: var(--f-idle); color: var(--g7); margin-right: auto; }
+/* The tools and the bar beneath are inert until the opening ends; hidden, they do not show through under Skip (#840). */
+.counter-layer:has(~ .opening-layer:not(.leaving)) :is(.surface .tool, .shelf .obj) { visibility: hidden; }
 
 /* The book: a paper spread, Ebba's page left and yours right; one above the other on a phone. */
 .book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); color: var(--g1); text-align: left;

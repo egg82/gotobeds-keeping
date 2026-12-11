@@ -14,6 +14,7 @@ from .returns.state_when import state_when
 from .endings.checks import ending_when
 from .news.checks import news_candidates, said_when
 from .dressing.checks import dressing_whens
+from .openings.checks import opening_whens
 from .callings import BottleCalling
 from .unthreadings import Unthreading
 
@@ -210,7 +211,7 @@ def gated(content: Content) -> list[tuple[str, str, When | None, bool]]:
     and a dressing option's are not)."""
     out = [(f"visits[{i}]", v.id, v.when, not v.unannounced) for i, v in enumerate(content.visits)]
     out += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
-    out += [(where, place, when, False) for where, place, when in dressing_whens(content)]
+    out += [(where, place, when, False) for where, place, when in (*dressing_whens(content), *opening_whens(content))]
     return out + [(where, beat, n.when, False) for where, beat, n in news_candidates(content)]
 
 

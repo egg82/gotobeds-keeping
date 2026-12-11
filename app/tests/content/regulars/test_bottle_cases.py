@@ -57,12 +57,11 @@ def test_a_late_teaching_skips_the_cases_before_it_and_brings_the_shawl() -> Non
         assert visit not in beats_at_counter(at(day, slot, results=late[:1])), visit
 
 
-def test_ivys_bottle_teaches_narrowing_and_amoss_the_mirror_and_the_shawl_has_no_guide() -> None:
+def test_ivys_bottle_needs_the_narrowing_and_amoss_the_mirror_and_the_shawl_has_no_guide() -> None:
     ivy, amos, shawl = (LIB.callings[v].case for v, *_ in CASES)
-    for case, items, kind in ((ivy, ["water", "braid"], "narrow"), (amos, ["mere", "mirror"], "turn_back")):
-        assert case.guide is not None and bottle.is_teach(case.guide)
-        assert [s.act for s in case.guide.steps] == [bottle.Add(i) for i in items]
-        assert case.item(items[1]).kind == kind and not bottle.check_case(case).failures
+    for case, item, kind in ((ivy, "braid", "narrow"), (amos, "mirror", "turn_back")):
+        assert case.guide is None and case.item(item).kind == kind and not bottle.check_case(case).failures
+        assert all(item in w for w in bottle.winners(case))
     assert shawl.guide is None and shawl.subject("shawl").fen and not bottle.check_case(shawl).failures
     assert all(v[-1] in bottle.winners(LIB.callings[v[0]].case) for v in CASES)
 

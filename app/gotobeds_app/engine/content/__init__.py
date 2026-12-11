@@ -66,11 +66,12 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
             (at least 1; the line showing the visitor go, by how the visit ended), "aftermath"?: and "heavy"?: as a scene's, ...}
   kind "diagnosis": + "case": case id, "request": [line id, ...] (at least 1),
                       "news"?: [{"line": line id, "when"?: when}, ...] (at least 1; said after the request: the first whose
-                      "when" holds, so the last carries none; `counter/news.py`),
-                      "again"?: line id (an ordinary customer's return line: said in place of the first two request lines
-                      when the villager's case family has come before; `counter/customers.py`, `returning`),
-                      "again_signs"?: line id (said after "again" on a return, pointing at the same features as the
-                      second request line; `counter/news.py`),
+                      "when" holds and that the save has not said, each once a save; `counter/news.py`),
+                      "again"?: [line id, ...] (at least 1; an ordinary customer's return lines: one is said in place of
+                      the first two request lines when the villager's case family has come before, the first not yet
+                      said in the save; `counter/news.py`),
+                      "again_signs"?: [line id, ...] (at least 1; said after "again" on a return, picked the same way,
+                      each pointing at the same features as the second request line; `counter/news.py`),
                       "on_outcome": {remedy outcome id: {"meets": "real_problem" | "request" | "neither",
                                                          "line": line id, "hands_over"?: counter remedy id,
                                                          "promised"?: [line id, ...] (at least 1), "works"?: ring id,
@@ -100,7 +101,8 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
   term:             {"id", "kind": "rarity" | "secret" | "nothing", "name": str (what the choice says), "line": line id
                      (the patron's answer), "brings"?: {ingredient id: int >= 1, ...} (exactly when "rarity"),
                      "trust"?: [band, ...] (at least 1; offered only while the paying patron's trust stands in one)}
-                      "opening"?: [line id, ...], "guided"?: bool (default false), "due_in_days"?: int >= 1,
+                      "opening"?: [line id | {"line": line id, "when"?: as a scene's}, ...] (an entry with a `when` is said only
+                                while it holds: `counter/news.py`; the same on `trade` and `ask`), "guided"?: bool (default false), "due_in_days"?: int >= 1,
                       "hangs"?: [ring id, ...] (at least 1; each goes on the back-room wall as the visit leaves
                                 the counter), "when"?: as a scene's (the visit comes only while it holds)
   kind "trade":     + "opening": [line id, ...] (at least 1), "offers": [ingredient id, ...] (at least 1),

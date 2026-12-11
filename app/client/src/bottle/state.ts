@@ -32,6 +32,8 @@ export interface Job {
   years: Figure;
   /** What the shop holds of each stock item a layer can use up (the sundew), by id. */
   held: Record<string, number>;
+  /** The first case of its working the save has met: its guided First plays. */
+  first: boolean;
 }
 
 export interface Work {
@@ -54,7 +56,9 @@ export class BottleState extends WorkingState {
   /** `pencilled`: the layers put in as a reload found them, kept while each is still one of this case's items. */
   constructor(stack: StateStack, private readonly work: Work, onDone: Done, pencilled?: readonly string[], walked = false) {
     super(stack, onDone, walked);
-    this.pencil = keptList(pencilled, work.table.items.map((i) => i.id), work.table.layers, false);
+    const kept = keptList(pencilled, work.table.items.map((i) => i.id), work.table.layers, false);
+    const { laid } = work.table;
+    this.pencil = laid.every((id, at) => kept[at] === id) ? kept : [...laid];
   }
 
   protected plan(walked: boolean): Screen {
@@ -62,23 +66,24 @@ export class BottleState extends WorkingState {
   }
 
   private get guided(): boolean {
-    return this.work.table.guide.length > 0;
+    return this.work.job.first && this.work.table.guide.length > 0;
   }
 
-  /** A guided First (a guide ending in a seal) runs: Undo and Start again are not offered. */
+  /** A guided First runs: Undo and Start again are not offered. */
   protected get firstRuns(): boolean {
-    return this.work.table.guide.some((s) => s.act === 'seal');
+    return this.guided;
   }
 
   protected get walks(): boolean {
-    return this.work.table.done !== '';
+    return this.guided && this.work.table.done !== '';
   }
 
   private ui(): Ui {
     const { table, job } = this.work;
     const { locked } = this;
-    const hand: Hand = { plan: this.pencil, reading: readingOf(table, this.pencil), layers: table.layers, guided: this.guided,
-      locked, miss: this.miss, step: this.guided && !locked ? currentStep(table.guide, this.pencil) : null };
+    const hand: Hand = { plan: this.pencil, reading: readingOf(table, this.pencil), layers: table.layers, laid: table.laid.length,
+      guided: this.guided, locked, miss: this.miss,
+      step: this.guided && !locked ? currentStep(table.guide, this.pencil, table.laid.length) : null };
     return { table, hand, held: job.held, act: (action, control) => this.act(action, control) };
   }
 
@@ -112,7 +117,7 @@ export class BottleState extends WorkingState {
         this.pencil = this.pencil.slice(0, -1);
         break;
       case 'clear':
-        this.pencil = [];
+        this.pencil = this.pencil.slice(0, this.work.table.laid.length);
         break;
     }
     this.miss = null;

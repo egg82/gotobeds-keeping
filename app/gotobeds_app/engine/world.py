@@ -137,7 +137,7 @@ class Daylit(Protocol):
     @property
     def guided(self) -> bool:
         """The case walks the player through the whole making, to the seal: its own steps say what is wrong, so it needs no
-        miss line. A teach that guides only the first layers is not guided."""
+        miss line."""
         ...
 
     @property

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 16,
+  "save_id": 168,
   "commands": 6,
   "day": 2,
   "month": 2,
@@ -266,6 +266,7 @@
     "terms": [],
     "taken": null,
     "declinable": true,
+    "let_go": null,
     "no_counter_time": false
    }
   ],
@@ -899,7 +900,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Candlemas goes by quietly.",
+     "text": "The next day. Candlemas goes by.",
      "points_at": [],
      "cue": null
     }
@@ -925,7 +926,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Candlemas goes by quietly.",
+       "text": "The next day. Candlemas goes by.",
        "points_at": [],
        "cue": null
       }

@@ -663,6 +663,8 @@ export interface components {
             gentle: boolean;
             /** Layers */
             layers: number;
+            /** Laid */
+            laid: string[];
             /** Guide */
             guide: components["schemas"]["BottleStepView"][];
             /** Done */
@@ -732,6 +734,7 @@ export interface components {
             name: string;
             due: components["schemas"]["DayView"] | null;
             stays_until: components["schemas"]["DayView"] | null;
+            let_go: components["schemas"]["LetGoView"] | null;
             /** Hours */
             hours: number;
             /** Years */
@@ -741,6 +744,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** First */
+            first: boolean;
         };
         /**
          * CaseRecordView
@@ -975,6 +980,8 @@ export interface components {
             kind: string;
             /** Case */
             case: string;
+            /** First */
+            first: boolean;
         };
         /** DiagnosisScreen */
         DiagnosisScreen: {
@@ -1184,6 +1191,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** First */
+            first: boolean;
         };
         /**
          * ForgettingScreen
@@ -1425,7 +1434,7 @@ export interface components {
              * Screens
              * @default []
              */
-            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"])[];
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"])[];
             /** After */
             after: number;
             /** Said */
@@ -1489,8 +1498,33 @@ export interface components {
             taken: components["schemas"]["TermView"] | null;
             /** Declinable */
             declinable: boolean;
+            let_go: components["schemas"]["LetGoView"] | null;
             /** No Counter Time */
             no_counter_time: boolean;
+        };
+        /**
+         * LetGoView
+         * @description What a `let_it_go` command naming the commission would do, offered only while it would be accepted.
+         */
+        LetGoView: {
+            /** Promise Broken */
+            promise_broken: boolean;
+            /** Ring */
+            ring: string | null;
+            no_second_chance: components["schemas"]["PersonView"] | null;
+        };
+        /**
+         * LetItGoScreen
+         * @description The confirm before a commission is let go: whose it is, by its visit.
+         */
+        LetItGoScreen: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            screen: "let_it_go";
+            /** Visit */
+            visit: string;
         };
         /** Lifted */
         Lifted: {
@@ -1669,6 +1703,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** First */
+            first: boolean;
         };
         /**
          * OfferedWaitView
@@ -1792,7 +1828,7 @@ export interface components {
              * Screens
              * @default []
              */
-            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"])[];
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"])[];
             /** After */
             after: number;
             /** Index */
@@ -1810,7 +1846,7 @@ export interface components {
              * Screens
              * @default []
              */
-            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"])[];
+            screens: (components["schemas"]["PlainScreen"] | components["schemas"]["CalendarScreen"] | components["schemas"]["ShelvesScreen"] | components["schemas"]["GrimoireScreen"] | components["schemas"]["MakeScreen"] | components["schemas"]["BackRoomScreen"] | components["schemas"]["DiagnosisScreen"] | components["schemas"]["ThreadingScreen"] | components["schemas"]["PlanScreen"] | components["schemas"]["ForgettingScreen"] | components["schemas"]["OpeningScreen"] | components["schemas"]["LetItGoScreen"])[];
             /** After */
             after: number;
             /** Said */
@@ -1965,6 +2001,8 @@ export interface components {
             one_tap: boolean;
             /** Line */
             line: string | null;
+            /** First */
+            first: boolean;
         };
         /**
          * RemedyFromView

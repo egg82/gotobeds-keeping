@@ -38,9 +38,9 @@ function capital(words: string): string {
  * it is not told whether it is right, only the asker's miss line answers a tie-off that is not
  * (docs/decisions/principles.md, "A refused seal at the counter is the asker's to answer"). None too for an unguided
  * ring with an empty place: a result is read only from a whole ring, and each charm's caption already says what it does. */
-export function statusOf(table: ThreadingView, ring: Ring, reading: Reading): string | null {
-  if (table.everyday && table.guide.length === 0) return null;
-  if (table.guide.length === 0 && ring.some((c) => c === null)) return null;
+export function statusOf(table: ThreadingView, ring: Ring, reading: Reading, guided: boolean): string | null {
+  if (table.everyday && !guided) return null;
+  if (!guided && ring.some((c) => c === null)) return null;
   const goal = capital(STATES[reading.verdict](subjectName(table, table.goal)));
   if (table.side === null || !table.holds.includes(reading.verdict)) return goal;
   const side = subjectName(table, table.side);
@@ -60,6 +60,9 @@ export function missLine(table: ThreadingView, ring: Ring, reading: Reading, gui
   if (reading.verdict === 'unheld') return `As it's threaded, nothing holds ${name}. Tie off once it holds fast.`;
   return null;
 }
+
+/** The guide's line once the step's charm is in hand and its place is the control that glows. */
+export const PLACE_LINE = 'Put it on the glowing place.';
 
 /** The goal line over the ring: the case's authored line where it has one, else built from its goal subject. */
 export function goalOf(table: ThreadingView): string {

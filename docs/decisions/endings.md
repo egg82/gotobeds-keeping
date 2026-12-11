@@ -185,6 +185,9 @@ the kettle boils. What it reads, each through a `when`: Lettice's own forgetting
 and the promise the shopkeeper made over the cups on day 120 (`lettice_offers_cups` standing `cups_kept`, the only
 result that finishes her way, so every save that reaches the ending), which she says she kept on their slate. Led home
 reads it the same way.
+The price she names when she offers the cups (in both openings, `lettice_offers_cups` and `lettice_cups_again`) splits the same
+way (#797): `lettice_forget` standing `brother_burnt` hears "this time you'd be the one paying it, not me", and every other
+result it can leave, including none, hears "you'd be the one paying it" (`lettice_cups_price_yours`).
 Lettice's line over the cups, which every version shares, never names her brother, since in one version she no longer remembers him; the
 shopkeeper's narration does. Smallest calls (draft): the cups at the ending day's closing; every recipe's label blanked
 rather than only those made, so the row the line promises is there in every save; and the mastery the blanking reset

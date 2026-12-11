@@ -28,22 +28,22 @@ const kinds: Record<string, Make> = {
   threading: (stack, guided, onDone) => {
     const table = threadingJson as ThreadingView;
     stack.push(new ThreadingState(stack, { ...at, table: guided ? table : { ...table, guide: [] },
-      job: { ...base, tie: { kind: 'thread', visit: base.visit }, threading: table.id } }, onDone));
+      job: { ...base, tie: { kind: 'thread', visit: base.visit }, threading: table.id, first: guided } }, onDone));
   },
   unthreading: (stack, guided, onDone) => {
     const table = unthreadingJson as UnthreadingView;
     stack.push(new UnthreadingState(stack, { ...at, table: guided ? table : { ...table, guide: [] },
-      job: { ...base, release: table.id, guided, later: '' } }, onDone));
+      job: { ...base, release: table.id, first: guided, later: '' } }, onDone));
   },
   bottle: (stack, guided, onDone) => {
     const table = bottleJson as BottleView;
     stack.push(new BottleState(stack, { ...at, table: guided ? table : { ...table, guide: [] },
-      job: { ...base, calling: table.id, years: figure('−3 years', 'Costs 3 years', 'Sealing'), held: {} } }, onDone));
+      job: { ...base, calling: table.id, years: figure('−3 years', 'Costs 3 years', 'Sealing'), held: {}, first: guided } }, onDone));
   },
   forgetting: (stack, guided, onDone) => {
     const table = forgettingJson as ForgettingView;
     stack.push(new ForgettingState(stack, { ...at, table: guided ? table : { ...table, guide: [] },
-      job: { ...base, forgetting: table.id, blanks: [] } }, onDone));
+      job: { ...base, forgetting: table.id, blanks: [], first: guided } }, onDone));
   },
 };
 

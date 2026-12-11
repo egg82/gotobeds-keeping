@@ -9,11 +9,9 @@ The format, the optional `guide` of a case:
             "do": str, "why": str}, ...],
  "done":  str}
 ```
-At least one step and the closing line. A script that ends in a seal is a guided First; one with no seal is a teach: its
-layers are guided, then the guide steps back and the player plays alone (the sundew's first fen calling, design ruling
-on #99). Whether the script is sound for its case (every layer allowed by the rules, a seal only as the last step, and
-that seal calling) is `check_guide`; whether a teach's layers start some winning bottle is the solver's, and both run in
-its `check_case`."""
+At least one step and the closing line. A script ends in a seal. Whether the script is sound for its case (every layer
+allowed by the rules, a seal only as the last step, and that seal calling) is `check_guide`, run by the solver's
+`check_case`."""
 from typing import Any
 
 from ..ring.fields import CaseFormatError, choice, obj, rows, text
@@ -65,41 +63,34 @@ def guide_from_data(data: Any, items: list[str], subjects: list[str]) -> Guide:
                  text(r["done"], "guide.done"))
 
 
-def is_teach(guide: Guide) -> bool:
-    """The guide has no seal: once its layers are in, the player plays alone."""
-    return not isinstance(guide.steps[-1].act, Seal)
+def added(case: Case, plan: Plan) -> Plan:
+    """The layers of `plan` the player added: a guide's steps are for these, not the laid ones."""
+    return Plan(plan.layers[len(case.laid):])
 
 
-def current_step(guide: Guide, plan: Plan) -> Step | None:
-    """The step `plan` is on: the first layer it does not have at that height, else the seal. None once a teach's
-    layers are all in: the guide has stepped back."""
-    for i, step in enumerate(guide.steps):
-        if not isinstance(step.act, Add) or i >= len(plan.layers) or plan.layers[i] != step.act.item:
-            return step
-    return None
+def current_step(guide: Guide, plan: Plan) -> Step:
+    """The step `plan` (its added layers, `added`) is on: the first layer it does not have at that height, else the seal."""
+    return next(s for i, s in enumerate(guide.steps)
+                if not isinstance(s.act, Add) or i >= len(plan.layers) or plan.layers[i] != s.act.item)
 
 
 def allowed(guide: Guide, plan: Plan, act: Add | Seal) -> bool:
-    """True when `act` is the current step's action: while a guide runs, nothing else acts. Anything is, once it has
-    stepped back."""
-    step = current_step(guide, plan)
-    return step is None or step.act == act
+    """True when `act` is the current step's action: while a guide runs, nothing else acts."""
+    return current_step(guide, plan).act == act
 
 
 def check_guide(case: Case, guide: Guide) -> tuple[str, ...]:
     """Play `guide` through the rules from an empty bottle. Failures, at most one, in this order:
-    `guide_seal_not_last` (a seal before the last step), `guide_refused` (the rules refuse a layer), `guide_uncalled`
+    `guide_seal_not_last` (a seal before the last step, or a last step that is not one), `guide_refused` (the rules refuse a layer), `guide_uncalled`
     (the seal does not call). Empty when sound."""
     acts = [s.act for s in guide.steps]
-    if any(isinstance(a, Seal) for a in acts[:-1]):
+    if any(isinstance(a, Seal) for a in acts[:-1]) or not isinstance(acts[-1], Seal):
         return (GUIDE_SEAL_NOT_LAST,)
     plan = start(case)
-    for act in acts if is_teach(guide) else acts[:-1]:
+    for act in acts[:-1]:
         assert isinstance(act, Add)
         try:
             plan = add(case, plan, act.item)
         except Refused:
             return (GUIDE_REFUSED,)
-    if is_teach(guide):
-        return ()
     return () if seal(case, plan).kind == "called" else (GUIDE_UNCALLED,)

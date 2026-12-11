@@ -91,6 +91,7 @@
    "terms": [],
    "taken": null,
    "declinable": false,
+   "let_go": null,
    "no_counter_time": false
   }
  ],
@@ -530,7 +531,7 @@
  "opening": null,
  "slot_done": true,
  "closing": {
-  "id": "idle_net",
+  "id": "idle_winter_sledge",
   "speaker": {
    "kind": "shop",
    "id": null,
@@ -539,7 +540,7 @@
   "mood": "neutral",
   "spans": [
    {
-    "text": "A man down at the landing is mending a net. You can hear him swear each time the twine slips.",
+    "text": "A man drags a sledge of cut reed past the window. Its runners squeal on the frozen ruts.",
     "points_at": [],
     "cue": null
    }

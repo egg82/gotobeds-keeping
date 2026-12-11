@@ -8,6 +8,7 @@ Part of the village bible; the index is `docs/story.md`.
 
 - About fifty-two. Never married. Lives alone at the dairy at the west end of the street, where the drove gate lets out to the washes, with Moss, the black collie, until July. Wat Fenner's paddock is over the fence. **[show]**
 - Seven milking cows, two heifers and a bull calf most years, and a pig fattened on the whey, killed at Martinmas. He owns the cows outright and rents the Holme, the wet pasture down the drove, from the rector's glebe. He pays in coin at Lady Day and Michaelmas, with a modus tithe on the cows. The coin comes from cheese and butter that go up to Coldhythe's Monday market on Josiah's Friday cart. **[under]**
+- A cheese-and-butter dairy takes each calf off its cow within days and rears it on the pail, so no calf of his runs at foot. **[under]**
 - Pays the shop two pats of butter for his syrup, the price he always paid Ebba (shipped). Wat has been trying to sell him a pony for two years (shipped news). **[show]**
 - His mother swore by goose fat and sniffed every jug on the street of a morning; his father went bent in the back; Hob broke his left wrist at fourteen (shipped). **[show]**
 - A typical day. Winter: up before light, milks by lantern in the fog, hand-churns, carries the pails up from the paddock, eats a heavy dinner (bacon, cheese, suet), sleeps on the settle an hour, milks again at dusk. Thaw: calving, up in the night with heifers. Green: the cows go out on the washes; the May and June flush brings more butter than anyone can use, so he makes cheese; hay off the washes from late June. Harvest: the cheese ripens, and by Martinmas he brings the herd in before the floods cover the drove. **[under]**
@@ -57,13 +58,13 @@ Cowpox is real: milkers caught it from cows' teats, and country people knew it k
 
 Day 30, the afternoon, in the thaw frosts. It teaches the bent pins. Proposed: the lines below are #618's (head `0ac6176f`), not yet shipped. The rules every folk form keeps: `docs/story/village/living-with-the-marsh.md`, "Everyday folk forms at the counter". **[show]**
 
-- **Why:** the butter won't come. The real cause is cream too cold in the frost, and Ebba's label says so (`hob_charm_label`): "Warm the cream, not the bottle."
+- **Why:** the butter won't come, and Hob thinks the churn has been overlooked. The real cause is cream too cold in the frost, and Ebba's label says so (`hob_charm_label`): "Warm the cream, not the bottle." The bottle is angry: the ill wish goes back to whoever laid it, with no honey, and he never says who ("Not that I'm saying").
 - **The lines:**
   - `hob_bottle_butter`: "Butter won't come. I've churned till my arm's dead, and the cream sits there thin as whey."
-  - `hob_bottle_mother`: "My mother had a bottle under the dairy step. It's rusted through. I'd like another, against whatever's got into the churn."
-  - `hob_bottle_cat`: "That's my own water in the jug. And put pins in it. The cat sleeps on that step, and I won't have the bottle drawing her in."
-  - `hob_charm_made`: "If the butter comes, I won't say it was the bottle. I won't say it wasn't, either."
-- **What goes in:** his own water, which draws the ill luck and the dairy cat with it; bent pins turn the cat back; honey.
+  - `hob_bottle_mother`: "My mother had a bottle under the dairy step. It's rusted through. I'd like another. Somebody has overlooked that churn: wished it ill, and meant it. I want that sent back to whoever it came from. Not that I'm saying who."
+  - `hob_bottle_cat`: "That's my own water in the jug. And put pins in it. The cat sleeps on that step, and I won't have the bottle drawing her in. And leave the honey out. Honey would let whoever it was off lightly."
+  - `hob_charm_made`: "If the butter comes, I won't say it was the bottle. If somebody's cream turns sour this month, I won't say that was the bottle either. Not that I'm saying anything."
+- **What goes in:** his own water, which draws the ill luck and the dairy cat with it; bent pins turn the cat back; no honey, since honey would send the ill wish back gentle. Decoys: honey and salt.
 - **Later payoff** (proposed, not in #618): "Butter came Tuesday. The bottle or the thaw, I won't say." If the sweet churn has played: "I had a bottle off you for butter that wouldn't come. There's no bottle for milk that won't turn."
 
 ### Ties
@@ -97,7 +98,7 @@ Day 30, the afternoon, in the thaw frosts. It teaches the bent pins. Proposed: t
 2. *ordinary, tease.* A day-10 visit, with ice on the dykes: the rake (`docs/story/village/almanac.md`, "Weeks 2 to 4"). He says no more about it. **[show]**
 3. *thread.* "Bought a red heifer at Candlemas. In calf. Walked her down behind Josiah's cart and she never stopped complaining." Sets up the heifer. **[show]**
 4. *marsh.* Day 10, before the sweet churn of day 15: the churn sours on time (`docs/story/village/almanac.md`, "Weeks 2 to 4"), so the sweet churn reads wrong. **[show]**
-5. *ordinary.* Second winter: "Cows are in for the winter. They stand in the byre and look at me as if I'd done it." **[show]**
+5. *ordinary.* Second winter: "Cows are in for the winter. They stand in the cowhouse and look at me as if I'd done it." **[show]**
 
 **Thaw** (days 14-72)
 6. *ordinary, Moss.* "That red heifer's learned the gate. She was in Wat's yard and Moss had her out of it before Wat had his boots on." Moss alive, and the heifer's habit. **[show]**
