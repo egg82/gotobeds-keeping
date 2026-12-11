@@ -37,8 +37,7 @@ def said_by(state: State, line: str) -> str | None:
 
 
 def at(day: int) -> State:
-    """A new game on `day`, with Hob's Shrove line already told so that it does not take the stay the first-case line is read at."""
-    return replace(new_game(1, W), day=day, said=(("hob_tooth_hollow", "hob_news_thaw_1", day - 1),))
+    return replace(new_game(1, W), day=day)
 
 
 def test_a_right_first_case_is_remembered_by_the_next_visit_naming_what_was_given() -> None:
