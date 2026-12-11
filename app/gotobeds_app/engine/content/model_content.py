@@ -20,7 +20,7 @@ from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
 from .model_stock import CounterRemedy, Ingredient, Recipe, Ring, Sourcing
 from .model import Line, Rumour, Villager, Visit
-from .model_days import Days, PlayedDay, Scene
+from .model_days import Days, PlayedDay, Riding, Scene
 
 
 @dataclass(frozen=True)
@@ -120,6 +120,6 @@ class Content:
         return {v.returns: v.id for v in self.visits if v.returns is not None}
 
     @cached_property
-    def riding_by_day(self) -> dict[int, tuple[tuple[str, tuple[str, ...] | None], ...]]:
-        """The riding scenes that may come on a played day, worked out once per day (`counter/riding.py`)."""
+    def riding_by_day(self) -> dict[int, tuple[tuple[Riding, tuple[str, ...]], ...]]:
+        """Each riding scene with the beats a played day places of its villager, worked out once per day (`counter/riding.py`)."""
         return {}

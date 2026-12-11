@@ -208,7 +208,7 @@ def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_hel
     runs, _ = pace_failures(shipped(), (YES,), STEP_SCENES_DAY, seeds=2)
     scenes = step_scenes(WORLD)
     assert {"ebba_at_step", "ebba_post_0", "bryony_comes_by_front", "amos_comes_by_front"} <= set(scenes)
-    held = {"bryony_comes_by_front": 405, "hob_comes_by_front": 405}
+    held = {"bryony_comes_by_front": 405}
     assert step_failures(WORLD, runs, held) == ()
     assert {f.violation.detail.split()[0] for f in step_failures(WORLD, runs, {})} >= {"bryony_comes_by_front"}
     came = step_failures(WORLD, runs, {**held, "ebba_post_0": 405})
