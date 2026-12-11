@@ -4,7 +4,6 @@
 
 /** [view, screen, the clip's name as render/fit/fit-check.mjs words it before " by Npx", the most px it may stick out, issue]. */
 export const HELD = [
-  ['phone zoom 150', 'resting, the fullest stock', 'span out of nav.shelf.region', 3, 919],
 ];
 
 /** `found` (the check's lines for `screen` at `view`) with the held clips taken out, and a line for each held clip that is gone. */

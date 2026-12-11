@@ -24,7 +24,9 @@
 [data-layout="wide"] .held .name { overflow-wrap: break-word; }
 
 /* The mortar's sheet: one card per recipe, what it uses and its hours before its button. */
-.make-sheet { width: min(92vw, 34em); }
+.make-sheet { width: min(92vw, 34em); max-height: calc(100vh - var(--u) * 4px); box-sizing: border-box; display: flex; flex-direction: column; }
+/* The sheet keeps to the screen at any text size: only where the cards are too tall do they scroll in their own box, the head staying in view. */
+.make-sheet > .recipes { flex: 0 1 auto; min-height: 0; overflow-y: auto; align-content: start; }
 .recipes { list-style: none; margin: 0; padding: 0; display: grid; gap: calc(var(--u) * 2px);
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); }
 .recipe { display: grid; gap: .35em; align-content: start; padding: .5em .7em .6em; min-width: 0; color: var(--g1); }
