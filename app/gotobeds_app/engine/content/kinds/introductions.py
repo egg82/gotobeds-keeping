@@ -39,6 +39,11 @@ class Introduction:
     grey_line: str | None
     source: str
 
+    @property
+    def tapped(self) -> str:
+        """What a greyed control says when tapped early."""
+        return self.grey_line or self.line
+
 
 def _step(data: Any, where: str) -> Introduction:
     o = obj(data, where, ("id", "points_at", "when", "line", "source"), ("greys", "grey_line"))

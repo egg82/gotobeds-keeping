@@ -34,4 +34,4 @@ def _view(intro: engine.Introduction, line: str) -> IntroductionView:
 def introductions_view(state: engine.State, world: engine.World) -> IntroductionsView:
     now = engine.introduction_step(state, world)
     return IntroductionsView(on=state.introducing, step=None if now is None else _view(now, now.line),
-                             greyed=[_view(g, g.grey_line or g.line) for g in engine.greyed(state, world)])
+                             greyed=[_view(g, g.tapped) for g in engine.greyed(state, world)])
