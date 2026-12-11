@@ -160,14 +160,18 @@ played morning brings ordinary customers after its story beats, each with a smal
   after its `request`: the first whose `when` holds is said, so the last has none and the loader refuses a list whose
   last entry has one. It reads the same conditions as any content `when` (`hold`, `beat`, `trust` and the rest), is
   one deterministic choice with no chance in it, and every ordinary customer's shipped news line is the last entry.
-  A candidate with a `when` is said at most once a save: the first one that holds and has not been said wins, and the
-  last, with no `when`, repeats freely. A visit keeps the line it said while it is at the counter. A villager may also
+  Every candidate is said at most once a save (#822, replacing #634's "the last repeats freely"): the first one that holds
+  and has not been said wins, the last, with no `when`, included, so a shipped fallback plays on the first visit that
+  reaches it and new lines carry the rest. A visit with no unsaid candidate brings no news: silence beats a verbatim
+  repeat. The simulator prints per run and season the news lines said, the customers who said none and the repeats, which
+  must be 0 (`sim.news`, `app/gotobeds_app/sim/story/news.py`), a readout and never a failure: silences near zero is the
+  aim, and a season that shows them is where the regulars' news lines are written next. A visit keeps the line it said while it is at the counter. A villager may also
   carry a `news` list of candidates, each with a `when`: they are checked before the visit's own list of any of their
   diagnosis visits that has one, with the same said-once rule, so a line meant for every visit of a regular is declared
   once on them (a per-season line for every regular needs exactly this). A customer pool visit of such a villager (a diagnosis visit the pool draws) must carry a `news` list of its own (its fallback), or their lines
   never reach it: content checks refuse one that has none (`unreachable_news`), so a pool entry added later cannot strand a line. Story visits are placed beats, not draws, so they cannot strand an ordered line and are not checked.
 - **`State.said` records once-limited lines that were shown.** `(where, line, day)` is written when a once-limited line is
-  rendered (a news candidate with a `when`, at the visit's coming to the counter; a customer let go unseen writes
+  rendered (a news candidate, at the visit's coming to the counter, and an odd vignette as it closes a slot; a customer let go unseen writes
   nothing), by `engine/counter/said.py` (`note_said`, `was_said`, `said_on` for what a day showed) so any closer with once-limited lines of its own uses the one
   record. A `when` on `said` (`{"said": "<line id>"}`, or `is: ["unsaid"]`) holds once that line was written; a content
   check refuses one naming a line that does not exist or that nothing can write. The record is stored state, so
