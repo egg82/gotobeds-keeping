@@ -1,5 +1,5 @@
 """A news candidate tagged `filler` is said only when its visit has no unsaid news of its own (docs/decisions/counter.md,
-"A regular's news moves with the year")."""
+"The front room's ordinary customers")."""
 from dataclasses import replace
 
 from gotobeds_app.engine import News, State, World, new_game
