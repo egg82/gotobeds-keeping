@@ -2,8 +2,10 @@
 // shows whole, and none of them spills out of the room's area it belongs to (`spills`). A box that scrolls on its own (a long list) is allowed, with its scrollbar shown, and then only the box
 // itself has to show whole; a box the size of the screen that scrolls is the page scrolling, and is not. Runs inside the page: `cutOff` is passed to page.evaluate, so it closes over nothing.
 
-/** The reasons the drawn page hides something from the player, empty when everything is in reach. */
-export function cutOff() {
+/** The reasons the drawn page hides something from the player, empty when everything is in reach. With `column` set (the
+ * phone's layout, whose counter is as tall as its stock and scrolls down: docs/decisions/presentation.md) a screen-sized box
+ * may scroll down, and everything in it must still sit inside the screen's width. */
+export function cutOff(column = false) {
   const SLACK = 1;
   const out = [];
   const page = document.scrollingElement;
@@ -44,7 +46,9 @@ export function cutOff() {
   const seen = new Set();
   const scrollers = new Set();
   function check(e, rects, what) {
-    const { view, scroller } = window_(e);
+    const found = window_(e);
+    const { scroller } = found;
+    const view = column ? { ...found.view, left: Math.max(found.view.left, 0), right: Math.min(found.view.right, innerWidth) } : found.view;
     if (scroller !== null) scrollers.add(scroller);
     const worst = Math.max(...[...rects].filter((r) => r.width > 1 && r.height > 1).map((r) => cut(r, view)));
     if (worst > SLACK) {
@@ -67,7 +71,11 @@ export function cutOff() {
   for (let pending = [...scrollers]; pending.length > 0;) {
     const box = pending.pop();
     const r = box.getBoundingClientRect();
-    if (r.width >= innerWidth - SLACK && r.height >= innerHeight - SLACK) { out.push(`the screen (${name(box)}) scrolls ${box.scrollHeight - box.clientHeight}px down`); continue; }
+    if (r.width >= innerWidth - SLACK && r.height >= innerHeight - SLACK) {
+      if (column && box.scrollWidth <= box.clientWidth + SLACK) continue;
+      out.push(`the screen (${name(box)}) scrolls ${box.scrollHeight - box.clientHeight}px down`);
+      continue;
+    }
     if (getComputedStyle(box).scrollbarWidth === 'none') out.push(`${name(box)} scrolls with its scrollbar hidden`);
     const before = scrollers.size;
     check(box, [box.getBoundingClientRect()], 'a scrolling box');
