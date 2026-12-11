@@ -122,5 +122,6 @@
  "done": "Kit's cord is tied off. Your first keeping holds.",
  "everyday": false,
  "thread": null,
- "side": null
+ "side": null,
+ "goal_line": null
 }

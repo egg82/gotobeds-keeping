@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 from ... import engine
 from ...services import BottleTable
-from ..day_views import DayView, day_at
+from ..day_views import DayView, day_at, mark_day
 from .items import PersonView, person
 
 
@@ -106,6 +106,8 @@ class CallWorkView(BaseModel):
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
+    mark_on: DayView | None
+    """The day of that reading, the one `sticks_mark` is about; None with it."""
     first: bool
     """The first case of this working the save has met: its guided First plays on this case, whichever it is
     (`engine.first_working`)."""
@@ -119,5 +121,6 @@ def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkVie
     return [CallWorkView(visit=w.visit, calling=w.calling, villager=person(world.content, patrons[w.visit]), ring=w.ring,
                          name=names[w.ring], due=day(w.due), stays_until=day(w.stays_until), hours=w.hours, years=w.years,
                          workable=w.refused is None,
-                         sticks_mark=engine.sticks_next(state, world, 1), first=engine.first_working(state, "calling_back"))
+                         sticks_mark=engine.sticks_next(state, world, 1), mark_on=mark_day(state, world),
+                         first=engine.first_working(state, "calling_back"))
             for w in engine.call_work(state, world)]

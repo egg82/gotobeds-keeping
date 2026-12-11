@@ -426,6 +426,28 @@
    ],
    "workable": true,
    "sticks_mark": false,
+   "mark_on": {
+    "day": 83,
+    "month": 4,
+    "day_of_month": 25,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waxing_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": "rain"
+   },
    "one_tap": true,
    "line": "There's only the one way to take this cord down.",
    "first": true

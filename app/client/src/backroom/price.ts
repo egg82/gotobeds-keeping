@@ -1,15 +1,21 @@
 // What a working costs, as its price line says it before the player commits: the years in figures, what it does to the
 // church door's water mark, and the years left once it is paid. Words present the API's fields; nothing is decided.
-import type { CostsView, NightWorkView } from '../api';
-import { takesFigure } from '../counter/facts';
+import type { CostsView, DayView, NightWorkView } from '../api';
+import { dayText, takesFigure } from '../counter/facts';
 import { change, figure, plural, type Figure, type Part } from '../counter/figure';
 
-/** What a night's work does to the church door's next reading, from the API's `sticks_mark`, so the Assessor's ladder is
+/** What a night's work does to the church door's next reading on `mark_on`, from the API's `sticks_mark`, so the Assessor's ladder is
  * seen coming; null when no reading comes. A releasing never sticks it, so its words say whether it still does. */
-export function markText(sticks: boolean | null, releasing: boolean): string | null {
-  if (sticks === null) return null;
-  if (releasing) return sticks ? "The church door's water mark will stay still on Saturday all the same" : "The church door's water mark will move on Saturday";
-  return sticks ? "The church door's water mark will stay still on Saturday" : "The church door's water mark will move on Saturday all the same";
+export function markText(sticks: boolean | null, releasing: boolean, on: DayView | null): string | null {
+  if (sticks === null || on === null) return null;
+  const mark = `The church door's water mark will ${sticks ? 'stay still on' : 'move on'} ${dayText(on)}`;
+  if (releasing) return sticks ? `${mark} all the same` : mark;
+  return sticks ? mark : `${mark} all the same`;
+}
+
+/** What the ring holds till once tied tonight, from the API's `holds_till`: the ring's date, whatever the ask named. */
+export function holdsText(work: NightWorkView): string {
+  return `Holds till ${dayText(work.holds_till)}`;
 }
 
 export function priced(parts: (Part | Part[] | null)[]): Part[] {
@@ -52,5 +58,5 @@ export function sidePriceOf(work: NightWorkView, costs: CostsView): ((name: stri
   const at = { ...costs, takes_last_years: side.takes_last_years, years_after_next: side.years_after_next,
     room_after_next: side.room_after_next };
   return (name) => priced([takesFigure(work.hours), costFigure(side.years), `Holding ${name} too costs a year more.`,
-    markText(work.sticks_mark, false), yearsAfterParts(at), lastYearsText(at)]);
+    holdsText(work), markText(work.sticks_mark, false, work.mark_on), yearsAfterParts(at), lastYearsText(at)]);
 }

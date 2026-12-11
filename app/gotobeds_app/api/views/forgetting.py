@@ -6,7 +6,7 @@ from pydantic import BaseModel
 
 from ... import engine
 from ...saves.interface import NotFound
-from ..day_views import DayView, day_at
+from ..day_views import DayView, day_at, mark_day
 from ..errors import ErrorBody
 from ..routing.replay import ReplayRoute
 from ..session import Account, Svc
@@ -128,6 +128,8 @@ class ForgetWorkView(BaseModel):
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
+    mark_on: DayView | None
+    """The day of that reading, the one `sticks_mark` is about; None with it."""
     first: bool
     """The first case of this working the save has met: its guided First plays on this case, whichever it is
     (`engine.first_working`)."""
@@ -142,5 +144,5 @@ def forget_work_view(state: engine.State, world: engine.World) -> list[ForgetWor
     return [ForgetWorkView(visit=w.visit, forgetting=w.forgetting, due=day_at(state, world, w.due), hours=w.hours,
                            fewest=w.fewest, blanks=[_remedy_name(world, r) for r in w.blanks], workable=w.refused is None,
                            short_of_memories=w.refused == "too_few_memories", sticks_mark=engine.sticks_next(state, world, 1),
-                           first=engine.first_working(state, "forgetting"))
+                           mark_on=mark_day(state, world), first=engine.first_working(state, "forgetting"))
             for w in engine.forget_work(state, world)]

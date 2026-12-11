@@ -2,8 +2,6 @@
    .counter-layer) graded darker, after the mock-up's "The back room": the wall and wood drop to half brightness and the
    controls, faces and labels stay as they are. New here: the wall of keepings beside the window, the rings on their pegs,
    and in the ledger the years spent and the night's work. */
-.back .wall::before, .back .planks::before, .back .front::before { filter: var(--grade-back); }
-
 /* The rings hang beside the window, nothing over them; the wall takes all the room the table's candle leaves, so a ring's
    Renew is never cut off (#548). The ledger's rows: the day's label, the years, the night's slips, the choices. */
 .back .band-top { grid-template-areas: "win rings"; gap: calc(var(--u) * 3px); }

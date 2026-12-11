@@ -4,7 +4,7 @@ from pydantic import BaseModel
 
 from .. import engine
 from .counter_views import PersonView, person
-from .day_views import DayView, day_at
+from .day_views import DayView, day_at, mark_day
 from .line_views import LineView, line_view
 
 
@@ -28,6 +28,8 @@ class RenewalView(BaseModel):
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
+    mark_on: DayView | None
+    """The day of that reading, the one `sticks_mark` is about; None with it."""
 
 
 class RingView(BaseModel):
@@ -82,9 +84,13 @@ class NightWorkView(BaseModel):
     it has none."""
     workable: bool
     """`thread` would be accepted now with a ring that holds: it is night and the night has the hours."""
+    holds_till: DayView
+    """The day the ring is due once tied tonight: tight until then, whatever the ask named."""
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
+    mark_on: DayView | None
+    """The day of that reading, the one `sticks_mark` is about; None with it."""
     first: bool
     """The first case of this working the save has met: its guided First plays on this case, whichever it is
     (`engine.first_working`)."""
@@ -113,6 +119,8 @@ class ReleaseWorkView(BaseModel):
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
+    mark_on: DayView | None
+    """The day of that reading, the one `sticks_mark` is about; None with it."""
     one_tap: bool
     """It plays in one tap, with no releasing surface: it has one winning charm set and no guided First. `unthread`
     with `charms` empty does it."""
@@ -184,16 +192,16 @@ class CostsView(BaseModel):
     """What a tap on a blank jar says (`figure.jar`); None only when the content has no figure."""
 
 
-def _renewal(r: engine.Renewal, sticks: bool | None) -> RenewalView:
+def _renewal(r: engine.Renewal, sticks: bool | None, mark_on: DayView | None) -> RenewalView:
     return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, refused=r.refused, sticks_mark=sticks,
-                       line=RENEWAL_LINE)
+                       mark_on=mark_on, line=RENEWAL_LINE)
 
 
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewable: bool = True) -> RingView:
     """`h` as the wall draws it; `renewable` False leaves out the renewal, for a ring shown read-only."""
     ring = next(r for r in world.content.rings if r.id == h.ring)
     sticks = engine.sticks_next(state, world, 1)
-    renewal = next((_renewal(r, sticks) for r in engine.renewals(state, world) if r.ring == h.ring), None) if renewable else None
+    renewal = next((_renewal(r, sticks, mark_day(state, world)) for r in engine.renewals(state, world) if r.ring == h.ring), None) if renewable else None
     through, due = (None, None) if engine.frozen(state) else (engine.holds_through(world, h), h.due)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
                     kept=None if ring.kept is None else person(world.content, ring.kept),
@@ -209,6 +217,7 @@ def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkV
     return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_at(state, world, w.due),
                           hours=w.hours, years=w.years, side=_side_price(state, world, w.years_side),
                           workable=w.refused is None, sticks_mark=engine.sticks_next(state, world, 1),
+                          mark_on=mark_day(state, world), holds_till=day_at(state, world, w.holds_till),
                           first=engine.first_working(state, "keeping"))
             for w in engine.night_work(state, world)]
 
@@ -230,7 +239,7 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
     return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_at(state, world, w.due),
                             hours=w.hours, sleeps=day_at(state, world, w.sleeps),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
-                            sticks_mark=engine.sticks_next(state, world, -1), one_tap=w.one_tap,
+                            sticks_mark=engine.sticks_next(state, world, -1), mark_on=mark_day(state, world), one_tap=w.one_tap,
                             line=ONE_TAP_RELEASE_LINE if w.one_tap else None,
                             first=not engine.board_shown(state, world))
             for w in engine.release_work(state, world)]

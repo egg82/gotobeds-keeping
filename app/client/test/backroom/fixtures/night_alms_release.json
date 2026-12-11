@@ -1,5 +1,5 @@
 {
- "save_id": 0,
+ "save_id": 43,
  "commands": 107,
  "day": 40,
  "month": 3,
@@ -440,6 +440,28 @@
    ],
    "workable": true,
    "sticks_mark": false,
+   "mark_on": {
+    "day": 41,
+    "month": 3,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
    "one_tap": true,
    "line": "There's only the one way to take this cord down.",
    "first": true

@@ -29,12 +29,12 @@ function guideBox(doc: Document, ui: Ui, script: Script | null, walking: boolean
   return walking ? drawDone(doc, script, () => leave.done()) : drawStep(doc, script, ui);
 }
 
-/** Where the picked remedy comes from, by the API's `remedy_from` for it: "From Ebba's shelf" or "Must be made · uses
+/** Where the picked remedy comes from, by the API's `remedy_from` for it: "From Ebba's shelf, not your stock" or "Must be made · uses
  * valerian, needs comfrey". Null before a remedy is picked, and for one with neither source. */
 export function sourceLine(visit: CounterView, remedy: string | null): string | null {
   const from = visit.remedy_from.find((f) => f.remedy === remedy);
   if (from === undefined) return null;
-  return from.kind === 'shelf' ? "From Ebba's shelf" : `Must be made · ${usesNeedsText(from.needs)}`;
+  return from.kind === 'shelf' ? "From Ebba's shelf, not your stock" : `Must be made · ${usesNeedsText(from.needs)}`;
 }
 
 /** What a greyed "Settle on it" still wants, from which of the two picks is absent: the condition is picked on its column

@@ -59,7 +59,8 @@ export function threadPath(n: number, id: string): string {
 
 function cord(doc: Document, n: number, id: string): SVGElement {
   const svg = svgEl(doc, 'svg', { class: 'knot-cord', viewBox: `0 0 ${WIDTH} ${HEIGHT}`, 'aria-hidden': 'true' });
-  svg.append(svgEl(doc, 'path', { class: 'thread', d: threadPath(n, id) }));
+  const d = threadPath(n, id);
+  svg.append(svgEl(doc, 'path', { class: 'thread-lit', d }), svgEl(doc, 'path', { class: 'thread', d }));
   return svg;
 }
 

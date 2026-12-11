@@ -30,7 +30,8 @@ Nights are the scarce thing; each working's price lands where the player can't i
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
   forgetting's preview. A price you pick becomes "the jar I never use". Forgetting resets that recipe's mastery count,
   the real bite. It is relearned by making it again, at its first-make hours and with its inputs; no timer, no visit
-  (the grimoire keeps every fact). It stays on the mortar sheet under its blank label.
+  (the grimoire keeps every fact). It stays on the mortar sheet under its blank label. The forgetting's price says so:
+"The label on «remedy» goes blank until you make it again".
 - **Where each cost shows** (owner, 2026-12-01): memories as a row of Ebba's jars along the counter top, each a jar from the
   bought icon sheet with a blank paper label on its face and no visible text (design ruling on #691: not a bare box, not over
   the room line, over no button at any width), always in view, a tap on one saying the line `figure.jar` in the choices row ("The label on this jar is blank. You can't think what it held."); sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
@@ -91,7 +92,9 @@ it is due when its date next comes round, and left unrenewed it gives way as the
 was paid by whoever worked it before, so a dead worker's keeping runs to the end of its paid year like any other
 (Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
 night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
-Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
+Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. The
+threading's card says the term before the night is spent ("Holds till «date»", the API's `holds_till`, the day `renew`
+hangs the ring for), since a player who asked for a wedding would otherwise learn the real end only after paying the years. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
 tight one offers nothing to renew. Renewing is one action on the ring's own screen, with no threading to play: the wall's
 "Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
 (design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that

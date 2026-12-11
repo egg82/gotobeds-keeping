@@ -20,8 +20,8 @@ assert.deepEqual(room.rings, [{ ring: 'kit', name: "Kit's keeping", slack: false
 assert.deepEqual(room.work.map((w) => ({ ...w, price: shown(w.price), said: said(w.price) })), [{
   visit: 'wat_kit_renewal', tie: { kind: 'thread', visit: 'wat_kit_renewal' }, threading: 'kit_keeping', first: true,
   title: "Kit's keeping", who: 'Wat Fenner', due: 'By Saturday 14 February',
-  price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday · Years spent 0 → 3',
-  said: 'Takes 6 hours. Costs 3 years. The church door\'s water mark will stay still on Saturday. Years spent: 0, then 3', sidePrice: null, years: 3,
+  price: 'Takes 6 h · −3 years · Holds till Tuesday 29 September · The church door\'s water mark will stay still on Saturday 14 February · Years spent 0 → 3',
+  said: 'Takes 6 hours. Costs 3 years. Holds till Tuesday 29 September. The church door\'s water mark will stay still on Saturday 14 February. Years spent: 0, then 3', sidePrice: null, years: 3,
   workable: true,
 }]);
 assert.equal(shown(room.years), '0 years spent');
@@ -29,10 +29,12 @@ assert.equal(said(room.years), '0 years spent');
 
 // The church door's next reading, from the API's `sticks_mark`: a working sticks it, and a releasing says whether it
 // still does; with no reading coming, nothing is said.
-assert.equal(markText(false, false), 'The church door\'s water mark will move on Saturday all the same');
-assert.equal(markText(true, true), 'The church door\'s water mark will stay still on Saturday all the same');
-assert.equal(markText(false, true), 'The church door\'s water mark will move on Saturday');
-assert.equal(markText(null, false), null);
+const saturday = { ...before.ledger[0]!.due, weekday: 'saturday', day_of_month: 21, month: 3, years_ahead: 0 };
+assert.equal(markText(false, false, saturday), 'The church door\'s water mark will move on Saturday 21 March all the same');
+assert.equal(markText(true, true, saturday), 'The church door\'s water mark will stay still on Saturday 21 March all the same');
+assert.equal(markText(false, true, saturday), 'The church door\'s water mark will move on Saturday 21 March');
+assert.equal(markText(true, false, saturday), 'The church door\'s water mark will stay still on Saturday 21 March');
+assert.equal(markText(null, false, null), null);
 
 // The price shown is the API's own: the night's hours and the next keeping's years, never worked out on the page.
 const [work] = before.night_work;
@@ -40,7 +42,7 @@ assert.ok(work !== undefined && work.years === before.costs.next_keeping_years &
 
 // The working that brings the years to the limit says so on its price, from the API's `takes_last_years`.
 const walks = backRoomFrom({ ...before, costs: { ...before.costs, takes_last_years: true, room_after_next: null } });
-assert.equal(shown(walks.work[0]!.price), 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday · '
+assert.equal(shown(walks.work[0]!.price), 'Takes 6 h · −3 years · Holds till Tuesday 29 September · The church door\'s water mark will stay still on Saturday 14 February · '
   + 'This working takes your last years. At dawn you walk into the marsh.');
 
 // Every other one says the years spent once it is paid, from the API's `years_after_next`, and how many more fit
@@ -71,7 +73,7 @@ assert.deepEqual({ ...slack, renew: slack?.renew && { ...slack.renew, price: sho
   renew: {
     ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner',
     due: 'Gives way after Friday 2 October',
-    price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday · Years spent 0 → 3', workable: true, refused: null, line: "You'll tie the same knots again, in the same places.",
+    price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday 3 October · Years spent 0 → 3', workable: true, refused: null, line: "You'll tie the same knots again, in the same places.",
   },
 });
 const [slackRing] = slackState.wall;
@@ -109,6 +111,6 @@ assert.deepEqual([held.state, held.slack, held.renew], ['no due date', false, nu
 // A lapsed calling that stays has no due day (the API sends `due` null and `stays_until` its last day, with the
 // calendar's weekday): the slip names Wat and the last night, not a deadline.
 const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', villager: { id: 'wat', name: 'Wat Fenner', portrait: null },
-  due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' }, hours: 6, years: 3, workable: true, sticks_mark: null, first: true };
+  due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' }, hours: 6, years: 3, workable: true, sticks_mark: null, mark_on: null, first: true };
 const staysSlip = callFacts(stays, [], before.costs);
 assert.deepEqual([staysSlip.who, staysSlip.due], ['Wat Fenner', 'Until Friday night']);

@@ -115,6 +115,8 @@ class Case:
     knot, set by the content); false for the keeping's closed ring."""
     side: Side | None = None
     """The side effect a ring may also win with; None for a case with none."""
+    goal_line: str | None = None
+    """The goal line the page shows over the ring, where the line it builds from `goal` would mislead; None otherwise."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "holds", freeze(self.holds))

@@ -22,7 +22,8 @@ export interface Hand {
   step: Step | null;
   guided: boolean;
   /** The ring as threaded reads a verdict the case ties off on (`holds`); a tie-off on any other is refused at no cost.
-   * Always true for a knot: its Tie off is never greyed, and a miss is the asker's to answer. */
+   * Always true for a knot: a full ring's Tie off is never greyed, and a miss is the asker's to answer. (Any ring
+   * with an empty place is refused too: `allows` greys it first.) */
   holds: boolean;
   /** What the asker said to the knot that last missed, until the ring changes; null otherwise. */
   miss: LineView | null;

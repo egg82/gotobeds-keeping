@@ -740,6 +740,7 @@ export interface components {
             workable: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
+            mark_on: components["schemas"]["DayView"] | null;
             /** First */
             first: boolean;
         };
@@ -1186,6 +1187,7 @@ export interface components {
             short_of_memories: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
+            mark_on: components["schemas"]["DayView"] | null;
             /** First */
             first: boolean;
         };
@@ -1669,8 +1671,10 @@ export interface components {
             side: components["schemas"]["SidePriceView"] | null;
             /** Workable */
             workable: boolean;
+            holds_till: components["schemas"]["DayView"];
             /** Sticks Mark */
             sticks_mark: boolean | null;
+            mark_on: components["schemas"]["DayView"] | null;
             /** First */
             first: boolean;
         };
@@ -1964,6 +1968,7 @@ export interface components {
             workable: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
+            mark_on: components["schemas"]["DayView"] | null;
             /** One Tap */
             one_tap: boolean;
             /** Line */
@@ -2012,6 +2017,7 @@ export interface components {
             line: string;
             /** Sticks Mark */
             sticks_mark: boolean | null;
+            mark_on: components["schemas"]["DayView"] | null;
         };
         /**
          * RingView
@@ -2545,6 +2551,8 @@ export interface components {
             thread: string | null;
             /** Side */
             side: string | null;
+            /** Goal Line */
+            goal_line: string | null;
         };
         /** TieView */
         TieView: {

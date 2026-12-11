@@ -441,6 +441,33 @@
    "workable": true,
    "short_of_memories": false,
    "sticks_mark": true,
+   "mark_on": {
+    "day": 48,
+    "month": 3,
+    "day_of_month": 21,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
    "first": true
   }
  ],
