@@ -29,6 +29,8 @@ export interface Job {
   price: Part[];
   /** What tying off costs when the ring holds the side effect too, given the side subject's name; null with none. */
   sidePrice: ((name: string) => Part[]) | null;
+  /** The first case of its working the save has met: its guided First plays. */
+  first: boolean;
 }
 
 export interface Work {
@@ -63,7 +65,7 @@ export class ThreadingState extends WorkingState {
   }
 
   private get guided(): boolean {
-    return this.work.table.guide.length > 0;
+    return this.work.job.first && this.work.table.guide.length > 0;
   }
 
   protected get firstRuns(): boolean {
@@ -71,7 +73,7 @@ export class ThreadingState extends WorkingState {
   }
 
   protected get walks(): boolean {
-    return this.guided;
+    return this.guided && this.work.table.done !== '';
   }
 
   private ui(): Ui {

@@ -2545,6 +2545,16 @@
               }
             ]
           },
+          "let_go": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LetGoView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "hours": {
             "type": "integer",
             "title": "Hours"
@@ -2567,6 +2577,20 @@
               }
             ],
             "title": "Sticks Mark"
+          },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
@@ -2578,10 +2602,13 @@
           "name",
           "due",
           "stays_until",
+          "let_go",
           "hours",
           "years",
           "workable",
-          "sticks_mark"
+          "sticks_mark",
+          "mark_on",
+          "first"
         ],
         "title": "CallWorkView",
         "description": "A commission owed a calling back, done in the back room at night by the `call_back` command: the seal's preview."
@@ -3347,12 +3374,17 @@
           "case": {
             "type": "string",
             "title": "Case"
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
         "required": [
           "kind",
-          "case"
+          "case",
+          "first"
         ],
         "title": "DaylightView",
         "description": "A daylight form a pick performs."
@@ -3964,6 +3996,20 @@
               }
             ],
             "title": "Sticks Mark"
+          },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
@@ -3976,7 +4022,9 @@
           "blanks",
           "workable",
           "short_of_memories",
-          "sticks_mark"
+          "sticks_mark",
+          "mark_on",
+          "first"
         ],
         "title": "ForgetWorkView",
         "description": "A commission owed a forgetting, burnt at the hearth at night by the `burn` command: the burn's commit preview."
@@ -4708,6 +4756,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/OpeningScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/LetItGoScreen"
                 }
               ],
               "discriminator": {
@@ -4721,6 +4772,7 @@
                   "forgetting": "#/components/schemas/ForgettingScreen",
                   "grimoire": "#/components/schemas/GrimoireScreen",
                   "jars": "#/components/schemas/PlainScreen",
+                  "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
@@ -4979,6 +5031,16 @@
             "type": "boolean",
             "title": "Declinable"
           },
+          "let_go": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LetGoView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "no_counter_time": {
             "type": "boolean",
             "title": "No Counter Time"
@@ -5001,10 +5063,71 @@
           "terms",
           "taken",
           "declinable",
+          "let_go",
           "no_counter_time"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."
+      },
+      "LetGoView": {
+        "properties": {
+          "promise_broken": {
+            "type": "boolean",
+            "title": "Promise Broken"
+          },
+          "ring": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ring"
+          },
+          "no_second_chance": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PersonView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "promise_broken",
+          "ring",
+          "no_second_chance"
+        ],
+        "title": "LetGoView",
+        "description": "What a `let_it_go` command naming the commission would do, offered only while it would be accepted."
+      },
+      "LetItGoScreen": {
+        "properties": {
+          "screen": {
+            "type": "string",
+            "const": "let_it_go",
+            "title": "Screen"
+          },
+          "visit": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "pattern": "^[A-Za-z0-9_.:-]+$",
+            "title": "Visit"
+          }
+        },
+        "type": "object",
+        "required": [
+          "screen",
+          "visit"
+        ],
+        "title": "LetItGoScreen",
+        "description": "The confirm before a commission is let go: whose it is, by its visit."
       },
       "Lifted": {
         "properties": {
@@ -5538,6 +5661,9 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "holds_till": {
+            "$ref": "#/components/schemas/DayView"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -5548,6 +5674,20 @@
               }
             ],
             "title": "Sticks Mark"
+          },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
@@ -5560,7 +5700,10 @@
           "years",
           "side",
           "workable",
-          "sticks_mark"
+          "holds_till",
+          "sticks_mark",
+          "mark_on",
+          "first"
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
@@ -5892,6 +6035,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/OpeningScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/LetItGoScreen"
                 }
               ],
               "discriminator": {
@@ -5905,6 +6051,7 @@
                   "forgetting": "#/components/schemas/ForgettingScreen",
                   "grimoire": "#/components/schemas/GrimoireScreen",
                   "jars": "#/components/schemas/PlainScreen",
+                  "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
@@ -5981,6 +6128,9 @@
                 },
                 {
                   "$ref": "#/components/schemas/OpeningScreen"
+                },
+                {
+                  "$ref": "#/components/schemas/LetItGoScreen"
                 }
               ],
               "discriminator": {
@@ -5994,6 +6144,7 @@
                   "forgetting": "#/components/schemas/ForgettingScreen",
                   "grimoire": "#/components/schemas/GrimoireScreen",
                   "jars": "#/components/schemas/PlainScreen",
+                  "let_it_go": "#/components/schemas/LetItGoScreen",
                   "make": "#/components/schemas/MakeScreen",
                   "opening": "#/components/schemas/OpeningScreen",
                   "shelves": "#/components/schemas/ShelvesScreen",
@@ -6416,6 +6567,16 @@
             ],
             "title": "Sticks Mark"
           },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "one_tap": {
             "type": "boolean",
             "title": "One Tap"
@@ -6430,6 +6591,10 @@
               }
             ],
             "title": "Line"
+          },
+          "first": {
+            "type": "boolean",
+            "title": "First"
           }
         },
         "type": "object",
@@ -6443,8 +6608,10 @@
           "later",
           "workable",
           "sticks_mark",
+          "mark_on",
           "one_tap",
-          "line"
+          "line",
+          "first"
         ],
         "title": "ReleaseWorkView",
         "description": "A commission owed a releasing, done in the back room at night by the `unthread` command: the unthread's commit\npreview."
@@ -6545,6 +6712,16 @@
               }
             ],
             "title": "Sticks Mark"
+          },
+          "mark_on": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -6554,7 +6731,8 @@
           "workable",
           "refused",
           "line",
-          "sticks_mark"
+          "sticks_mark",
+          "mark_on"
         ],
         "title": "RenewalView",
         "description": "Renewing a slack ring from the wall, done at night by the `renew` command."
@@ -8186,6 +8364,17 @@
               }
             ],
             "title": "Side"
+          },
+          "goal_line": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Goal Line"
           }
         },
         "type": "object",
@@ -8200,7 +8389,8 @@
           "done",
           "everyday",
           "thread",
-          "side"
+          "side",
+          "goal_line"
         ],
         "title": "ThreadingView",
         "description": "A keeping to thread: `places` round the cord, each filled from `charms`, one to a place, so the ring holds\n`goal`. The `thread` command sends the charm ids in place order. It carries no answer: which verdicts hold are\nhere (so the page can grey a tie-off that would be refused), but what each would lead to stays on the server."

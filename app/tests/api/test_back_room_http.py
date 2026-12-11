@@ -69,6 +69,9 @@ def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client:
     assert knot["everyday"] is True and "wilf_sprain_tied" not in str(knot), "a knot is served the same way, marked everyday"
     assert (body["thread"], knot["thread"]) == (None, "#524d46"), "Wilf's stocking wool is the one case with a thread colour"
     assert client.get("/api/threadings/wilf_warts").json()["thread"] is None
+    lines = {c: client.get(f"/api/threadings/{c}").json()["goal_line"] for c in ("kit_keeping", "wilf_sprain", "hob_sprain", "agnes_wart", "wilf_warts")}
+    assert lines == {"kit_keeping": None, "wilf_sprain": None, "hob_sprain": None, "agnes_wart": None,
+                     "wilf_warts": "Tie Wilf's warts into the thread."}, "only the wart knot has an authored goal line"
     cottage = client.get("/api/threadings/cottage_keeping").json()
     assert (body["side"], cottage["side"]) == (None, "latch") and "cottage_kept_latch" not in str(cottage), \
         "a side effect names its subject, never the outcome it leads to"

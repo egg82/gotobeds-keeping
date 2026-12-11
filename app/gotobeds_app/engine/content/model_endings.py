@@ -24,7 +24,8 @@ ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one 
           "closing"?: [scene id, ...] (its last image in each version), "end_card"?: [{"line": line id, "when"?: when},
           ...] (the first that holds; the last has no `when`), "source"}
 close:   {"finale": [group, ...], "most": int 1..MOST_EPILOGUE, "pool": [group, ...]}, on `endings` as "close"?
-group:   {"scenes": [scene id, ...] (at least 1; the first whose `when` holds plays), "skip"?: [ending id, ...]}
+group:   {"scenes": [scene id, ...] (at least 1; the first whose `when` holds plays), "skip"?: [ending id, ...],
+          "kind": one of POOL_KINDS (a pool group only, and required there)}
 fate:    {"patron": villager id, "not_by"?: [grimoire entry id, ...] (entries that write this patron's name on Ebba's
           list without meeting this fate; any other of their list entries written meets it, `endings/fixed.py`)}
 figure:  {"who": one of FIGURES, "day": int >= 1 (the first day it stands there) or null (from the day the ending is
@@ -119,12 +120,20 @@ class EndingType:
     """The end card's line: the first candidate whose `when` holds, the last with none."""
 
 
+POOL_KINDS = ("kept", "refused", "released", "fixed", "browband")
+"""What a pool group tells, in the order the pool plays them (docs/decisions/endings.md, "The ending acknowledges what
+the player did, then ends"): a person kept or called back, what was refused to someone's face, a release, a counter fix,
+the browband."""
+
+
 @dataclass(frozen=True)
 class CloseGroup:
     """Scenes of which the first whose `when` holds comes, and the rest do not."""
     scenes: tuple[str, ...]
     skip: tuple[str, ...] = ()
     """Endings it never plays in, since their own scenes already say it."""
+    kind: str | None = None
+    """A pool group's kind, one of `POOL_KINDS`; finale groups carry none."""
 
 
 @dataclass(frozen=True)

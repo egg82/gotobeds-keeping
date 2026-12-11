@@ -154,7 +154,7 @@ async function markTold(browser, size, plant) {
       crowd: [...document.querySelectorAll('.win .crowd')].filter(shown).map((c) => c.classList.contains('waiting') ? 'waiting' : 'passing') };
   });
   await page.close();
-  const week = state.chalk.weeks_stuck === 0 ? 'moved' : `still ${state.chalk.weeks_stuck} ${state.chalk.weeks_stuck === 1 ? 'Saturday' : 'Saturdays'}`;
+  const n = state.chalk.weeks_stuck, week = n === 0 ? 'moved last time' : n === 1 ? 'stuck last time' : `stuck ${n} Saturdays running`;
   const out = [];
   if (size[0] < DESKTOP[0]) {
     if (got.water === null || !got.water.startsWith(`Water mark: ${week}`)) out.push('the day strip does not say how the week reads');

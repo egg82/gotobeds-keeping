@@ -147,11 +147,11 @@ s = ended_until(play(), at_35)
 save('counter/fixtures/state_commission_due_today', s.get('state'))
 save('counter/fixtures/schedule/day_thirty_five', s.get('schedule'))
 at_28 = lambda st: (st['day'], st['slot']) == (28, 'morning')  # Lettice's held coat, let go on day 25, falls due tomorrow; no played day lies between here and the cart
-s = ended_until(play(), at_28)
+s = ended_until(play(SLEEP_TEA, FOR_SHELF), at_28)  # a sleep tea on the shelf is what the cart takes, so the wait for it is offered
 save('counter/fixtures/lapse/state_commission_lapsing', s.get('state'))
 save('counter/fixtures/lapse/waitable_day_twenty_eight', s.get('waitable'))
 save('counter/fixtures/lapse/wait_preview_lapse', s.get('wait-preview?target=carter'))
-save('counter/fixtures/lapse/wait_for_lapse_result', ended_until(play(), at_28).do('wait_for', target='carter')[1])
+save('counter/fixtures/lapse/wait_for_lapse_result', ended_until(play(SLEEP_TEA, FOR_SHELF), at_28).do('wait_for', target='carter')[1])
 s = ended_until(play(), at_35)
 s.do('end_slot')
 s.do('end_slot')

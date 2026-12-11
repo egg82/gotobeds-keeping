@@ -17,6 +17,6 @@ export function counterJob(visit: CounterView | null): Job | null {
   if (visit === null || pick === null || pick.daylight === null) return null;
   return {
     tie: { kind: 'daylight', visit: visit.beat }, threading: pick.daylight.case, title: 'A knotted thread',
-    who: visit.who[0]?.name ?? '', due: '', price: [takesFigure(visit.serve_hours)], sidePrice: null,
+    who: visit.who[0]?.name ?? '', due: '', price: [takesFigure(visit.serve_hours)], sidePrice: null, first: pick.daylight.first,
   };
 }

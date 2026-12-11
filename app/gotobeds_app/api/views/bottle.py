@@ -5,8 +5,9 @@ from pydantic import BaseModel
 
 from ... import engine
 from ...services import BottleTable
-from ..day_views import DayView, day_at
+from ..day_views import DayView, day_at, mark_day
 from .items import PersonView, person
+from .wall.let_go import LetGoView, let_go_view
 
 
 class BottleItemView(BaseModel):
@@ -61,8 +62,7 @@ class BottleView(BaseModel):
     gentle: bool
     layers: int
     guide: list[BottleStepView]
-    """The guide, in order; empty when the case has none. With no "seal" step it is a teach: once its layers are in,
-    the player plays alone."""
+    """The guide, in order, ending in the seal; empty when the case has none."""
     done: str
     """The line the guided First ends on; empty when not guided."""
     everyday: bool
@@ -98,6 +98,8 @@ class CallWorkView(BaseModel):
     """The last day it may be done; None when the commission lapsed and the working stays on the listing."""
     stays_until: DayView | None
     """Set with a null `due`: the last day, with its date fields, whose night the lapsed working can still be called."""
+    let_go: LetGoView | None
+    """For a lapsed working that stays (`stays_until` set), what a `let_it_go` naming `visit` would do; None otherwise."""
     hours: int
     """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
     years: int
@@ -107,6 +109,11 @@ class CallWorkView(BaseModel):
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
+    mark_on: DayView | None
+    """The day of that reading, the one `sticks_mark` is about; None with it."""
+    first: bool
+    """The first case of this working the save has met: its guided First plays on this case, whichever it is
+    (`engine.first_working`)."""
 
 
 def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkView]:
@@ -115,7 +122,9 @@ def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkVie
     def day(n: int | None) -> DayView | None:
         return None if n is None else day_at(state, world, n)
     return [CallWorkView(visit=w.visit, calling=w.calling, villager=person(world.content, patrons[w.visit]), ring=w.ring,
-                         name=names[w.ring], due=day(w.due), stays_until=day(w.stays_until), hours=w.hours, years=w.years,
+                         name=names[w.ring], due=day(w.due), stays_until=day(w.stays_until),
+                         let_go=None if w.stays_until is None else let_go_view(state, world, w.visit, promised_only=False), hours=w.hours, years=w.years,
                          workable=w.refused is None,
-                         sticks_mark=engine.sticks_next(state, world, 1))
+                         sticks_mark=engine.sticks_next(state, world, 1), mark_on=mark_day(state, world),
+                         first=engine.first_working(state, "calling_back"))
             for w in engine.call_work(state, world)]

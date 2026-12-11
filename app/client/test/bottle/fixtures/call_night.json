@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 242,
  "commands": 255,
  "day": 150,
  "month": 7,
@@ -56,6 +56,15 @@
    "terms": [],
    "taken": null,
    "declinable": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": "The mare's browband",
+    "no_second_chance": {
+     "id": "wat",
+     "name": "Wat Fenner",
+     "portrait": "wat"
+    }
+   },
    "no_counter_time": false
   }
  ],
@@ -333,10 +342,34 @@
     "weather": null
    },
    "stays_until": null,
+   "let_go": null,
    "hours": 6,
    "years": 8,
    "workable": true,
-   "sticks_mark": true
+   "sticks_mark": true,
+   "mark_on": {
+    "day": 153,
+    "month": 7,
+    "day_of_month": 4,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": null
+   },
+   "first": true
   }
  ],
  "forget_work": [],

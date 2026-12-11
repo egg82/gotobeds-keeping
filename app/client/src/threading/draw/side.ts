@@ -4,7 +4,7 @@ import type { Room } from '../../actions/working';
 import { doneBox } from '../../backroom/done';
 import { sprite } from '../../counter/art';
 import { el } from '../../counter/dom';
-import { statusOf } from '../words';
+import { PLACE_LINE, statusOf } from '../words';
 import { control, type Ui } from './control';
 import { revealOnOpen } from '../../backroom/rules';
 import { traceRules } from '../../telemetry';
@@ -21,7 +21,8 @@ function stepBox(doc: Document, ui: Ui): HTMLElement {
   const steps = ui.table.guide;
   const step = ui.hand.step;
   const at = step === null ? steps.length : steps.indexOf(step);
-  const box = el(doc, 'div', 'th-guide', el(doc, 'p', 'now', step?.do ?? ''), el(doc, 'p', 'reason', step?.why ?? ''), pips(doc, steps.length, at));
+  const inHand = step?.act === 'place' && ui.hand.picked === step.charm;
+  const box = el(doc, 'div', 'th-guide', el(doc, 'p', 'now', inHand ? PLACE_LINE : step?.do ?? ''), el(doc, 'p', 'reason', step?.why ?? ''), pips(doc, steps.length, at));
   box.setAttribute('role', 'status');
   return box;
 }
@@ -55,7 +56,7 @@ export function drawCharms(doc: Document, ui: Ui): HTMLElement {
 
 /** The goal as the ring reads it (none for an unguided knot), then what the asker said to a knot that missed. */
 export function drawStatus(doc: Document, ui: Ui): HTMLElement {
-  const now = statusOf(ui.table, ui.reading);
+  const now = statusOf(ui.table, ui.hand.ring, ui.reading, ui.hand.guided);
   const status = now === null ? [] : [el(doc, 'p', 'th-reading', now)];
   status.forEach((p) => p.setAttribute('aria-live', 'polite'));
   const miss = ui.hand.miss;

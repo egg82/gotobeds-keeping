@@ -12,7 +12,7 @@ import kitJson from './fixtures/kit_keeping.json';
 stubObserver();
 const table = kitJson as ThreadingView;
 const thread: Job = { tie: { kind: 'thread', visit: 'v_kit' }, threading: 'kit_keeping', title: 'Kit', who: 'Wat',
-  due: 'Friday', price: ['Takes the night'], sidePrice: null };
+  due: 'Friday', price: ['Takes the night'], sidePrice: null, first: true };
 
 /** The same case with no guide: a keeping after the First plays unguided. */
 const unguided: ThreadingView = { ...table, guide: [] };
@@ -50,6 +50,15 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   assert.equal(layer.querySelector<FakeElement>('[data-key="back"]')?.attrs['aria-disabled'], undefined, 'Back stays live before the commit');
   stack.pop();
   assert.equal((doc.listeners['keydown'] ?? []).length, 0, 'leaving the page takes its key listener off');
+}
+
+// With the step's charm in hand the place is what glows, and the line says so; a tap on the place puts the next charm's line back.
+{
+  const { layer } = open(thread);
+  tap(layer, '[data-key="charm-tooth"]');
+  assert.equal(layer.querySelector<FakeElement>('.now')?.text, 'Put it on the glowing place.');
+  tap(layer, '[data-key="place-0"]');
+  assert.equal(layer.querySelector<FakeElement>('.now')?.text, 'Thread the bridle bit beside the tooth.', 'the next charm is told as a charm again');
 }
 
 // The guided First, step by step; the tie is held for the walk-through, then handed to the room on the way back.
@@ -152,7 +161,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
 // asker's line until the ring changes.
 {
   const knot: Job = { tie: { kind: 'daylight', visit: 'wilf_knot' }, threading: 'kit_keeping', title: 'A knotted thread',
-    who: 'Wilf Saberton', due: '', price: ['Takes 1 hour'], sidePrice: null };
+    who: 'Wilf Saberton', due: '', price: ['Takes 1 hour'], sidePrice: null, first: true };
   const line = { id: 'wilf_knot_miss', speaker: { kind: 'villager', id: 'wilf', name: 'Wilf Saberton' }, mood: 'neutral',
     spans: [{ text: "That's not how Ebba did them.", points_at: [], cue: null }] };
   const { layer, stack, server } = openOn({ ...unguided, everyday: true }, knot,

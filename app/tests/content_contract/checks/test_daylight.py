@@ -76,7 +76,7 @@ def test_every_unguided_case_has_a_miss_line_and_a_missing_one_goes_red() -> Non
 
 def test_a_guided_first_needs_no_miss_line_and_is_exempt_by_its_guide_not_its_name() -> None:
     lib = shipped()
-    assert lib.callings["wilf_step"].guided and not lib.callings["hob_dairy"].guided  # a teach is not a guided First
+    assert lib.callings["wilf_step"].guided and not lib.callings["hob_dairy"].guided
     wilf = next(v for v in lib.content.visits if v.id == "wilf_bottle")
     assert all(r.daylight is not None and r.daylight.miss is None for r in wilf.on_outcome.values())
     assert check_daylight(lib.content, _forms()) == ()

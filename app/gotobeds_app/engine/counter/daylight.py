@@ -60,3 +60,15 @@ def perform(state: State, world: World, command: Daylight) -> State:
     after = hang(take(after, tuple((i, 1) for i in done.uses)), world, visit)
     after = concluded(replace(after, results=(*after.results, (visit.id, done.outcome))), world, visit, reply)
     return behind(after, state, world)
+
+
+def first_daylight(state: State, world: World, kind: str) -> bool:
+    """No ask visit has been concluded by a daylight form of `kind` (`"bottle"`, `"knot"` or `"smoke"`) yet: a result is a
+    pick's outcome, and only a performed form's reply names a `daylight`, so a visit left or lapsed does not count. The
+    first case of a form a run meets is the one its guided First is walked on."""
+    for beat, result in state.results:
+        visit = visit_of(world, beat)
+        reply = None if visit is None else visit.on_outcome.get(result)
+        if reply is not None and reply.daylight is not None and reply.daylight.kind == kind:
+            return False
+    return True

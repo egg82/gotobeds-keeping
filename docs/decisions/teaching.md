@@ -10,7 +10,10 @@ dimmed and inert), and each step saying why in a few words, naming the rule that
 the request that matter are linked to the pieces they name, as data on the request's lines, never found by matching
 words. A clue is always in the text (her break in speech, then a beat in the shop's voice for the yawn); the portrait carries
 it too only when the owned art has the expression. At the end it walks through why the puzzle was solved that
-way. Each later puzzle adds one idea while the guide steps back. In play a minigame takes the work surface alone, shows only its pieces, the goal and
+way. Each working is walked through once, on the first case of it a run meets, wherever that falls in the story: the
+guided First is authored on the case the story brings first, and when a run reaches another case of that working first,
+a walk is derived from the case's solver winner (the winning plan that lists first on the board, each step saying its
+piece's reading once the working is done, after "When it's done:"). Unthreading's First moves to the first board met: it plays on the first releasing that draws a board on the ring as it is met, keyed on `board_shown` (below), so a releasing that plays in one tap never uses it up. Every other case plays unguided, and the rules panel and the live reading show a new piece. In play a minigame takes the work surface alone, shows only its pieces, the goal and
 a live reading after every step, and shows rules on demand. Difficulty is piece count, set per case and up to the working's ceiling (below); previews stay
 everywhere, so difficulty never comes from hidden information. A working is plan, then commit: steps are pencilled in
 for free, and its cost is paid only on commit. No minigame says "wrong answer"; a combination that contradicts the
@@ -89,6 +92,13 @@ Abner's served-in-turn releases are one tap until his cord gives them two answer
 with a guided First plays its surface whatever the count, since that is where the working is taught. The content checks
 are unchanged: every case still passes the solver from every start, so a case that later gains a second answer is
 already a sound puzzle.
+
+Whether a releasing's board showed is the ring as it was met, never as it hangs fresh (design session, 2026-12-10, #825): Maud's
+whole release has a board on a fresh ring and plays in one tap once her earlier releases have let the ring out. The record
+is `board_shown` (`app/gotobeds_app/engine/back_room/release.py`), read from `State.results` alone: a one-tap releasing takes
+off the same set whenever it is done, so each ring's done releasings replay exactly up to the first one that was not one tap,
+which showed its board. Anything that is taught on a board, such as a guided First, keys on it and never on whether a case has a
+surface when fresh.
 
 Maud's releases served in turn have one winning set by construction (#518 search), so they play as one tap; unthreading
 stays the rarest working, as the design doc ranks it (design session, 2026-12-03, #518).

@@ -273,6 +273,15 @@ the stove do. Text, controls, faces and icons keep their day look, so nothing ge
 or redrawn.
 Day 1's first night gets it like any other. It is checked in a browser by `app/client/render/night-room.mjs`.
 
+## The screens opened from the room sit on the room's art
+
+A screen or sheet opened from the room is drawn on that room's art with that room's grades, from one set of tokens
+(`app/client/src/counter/room/grades.css`): a ring under the back room's table at night, a daylight form and the
+diagnosis under the counter's top (with its night step), the shelf boards on the same top, a phone's ledger band on the
+room's wall, and the window's frame in wood. Each surface takes the grade its material has, with no hue shift. Only what
+is outdoors stays in the fog's green grade: the causeway, the lane's sheets and the view through the window.
+The interface (slips, cards, buttons, text colours) keeps its own palette.
+
 ## The room changes with the story
 
 The room's pieces follow the save's story (#773): your coat on the peg after day 7, Lettice's cups on the shelf once kept,
@@ -297,7 +306,7 @@ scenes on one night show what the slot holds; the page draws the piece and deriv
 
 ## Captions draw above the cord
 
-On a ring's own screen (a renewal, a one-tap releasing) each caption plate is opaque and draws above the cord and its
+On a renewal's ring screen (a one-way releasing's has no captions) each caption plate is opaque and draws above the cord and its
 stretches; the cord stays where it is (design session, #722). The counter's translucent plate lets the cord show through
 on the sheet's light ground, so the sheet's plates are solid and keep the counter's light text. It is checked in a browser
 by `app/client/render/ring/captions.mjs`.
@@ -316,8 +325,17 @@ the control is greyed rather than left live to shake. Unguided cases only: the g
 view sends the verdicts a tie-off holds on (`holds`, never what each leads to), and the page greys Tie off from those and
 its own live reading.
 
-- **Tie off** shows a line under the foot while the ring is full and does not hold: "As it's threaded, this ring frees
-  {name}. Tie off once it holds fast." or "As it's threaded, nothing holds {name}. Tie off once it holds fast."
+- **Tie off** shows a line under the foot while it is greyed. With a place empty (every unguided threading, knots
+  included, the count taken from the ring's length, #829): "Fill all {places} places to tie off. {n} {is|are}
+  empty." It says nothing of the answer, so a knot's miss stays the asker's to answer. With a full ring
+  that does not hold: "As it's threaded, this ring frees {name}. Tie off once it holds fast." or "As it's threaded,
+  nothing holds {name}. Tie off once it holds fast." A full knot is never greyed.
+- **The ring's status** reads a result only from a whole ring: an unguided ring with an empty place shows no status, never
+  "held fast" at two of five places (#829). The partial reading is not shown in its place, because "not held" at a gap
+  promises as much as "held fast" does, and each charm's caption already says what it does now. The guided First keeps its
+  status as it was.
+- **The End sheet** says a waiting customer "leaves unserved.", since "leaves." read as harmless (#829). A waiting trade
+  keeps "leaves without trading." and a scene keeps its own line.
 - **Unthread it** is greyed while the plan's status is not "released"; the status line beside the plan already says
   why, so it has no line of its own yet.
 - **Renew** was already greyed from the listing's refusal; its frame now says why, keyed on the server's `refused` code:

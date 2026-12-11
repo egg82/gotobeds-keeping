@@ -3,11 +3,12 @@
    scale to a whole number, never under 1. */
 .win { position: relative; width: calc(14px * var(--wu)); height: calc(14px * var(--wu)); }
 .win .frame { position: absolute; inset: 0; z-index: 3; }
+.win .frame img { filter: var(--grade-wood); }
 .win .view { position: absolute; inset: calc(1px * var(--wu)); overflow: hidden; z-index: 1; filter: brightness(var(--light, 1)); }
 .view .bd { position: absolute; inset: 0; image-rendering: pixelated;
   background: var(--art-view_day) 50% 100% / calc(128px * var(--vk)) calc(128px * var(--vk)) no-repeat, #2c3631; }
 .view.dusk .bd { background-image: var(--art-view_dusk); }
-.view .post, .view .prop { position: absolute; translate: -50% -100%; filter: var(--grade); top: calc(100% - var(--b) * var(--vk) * 1px); }
+.view .post, .view .prop { position: absolute; translate: -50% -100%; filter: var(--fog-grade); top: calc(100% - var(--b) * var(--vk) * 1px); }
 .view .post { --ps: max(1, round(var(--s) * var(--vk)));
   left: calc(50% - (var(--edge) + 1) * var(--vk) * 1px - var(--ps) * 2px); }
 .view .prop { --ps: max(1, round(var(--s) * var(--vk) / 2)); left: calc(50% + var(--dx) * var(--vk) * 1px); }
@@ -80,8 +81,8 @@
 /* The view from the back door (window.ts, `step`): the floor's planks as the step across the foreground, and a figure on
    it at the near scale, her feet on the step, several side by side and centred on the doorway. */
 .view .step-sill { position: absolute; left: 0; right: 0; bottom: 0; height: calc(9px * var(--vk)); z-index: 2;
-  background: var(--art-planks) 0 0 / calc(32px * var(--vk)) calc(16px * var(--vk)); image-rendering: pixelated;
-  filter: var(--grade) brightness(.62); border-top: calc(1px * var(--vk)) solid var(--g0); }
+  background: var(--art-room-top) 0 0 / calc(40px * var(--vk)) calc(40px * var(--vk)); image-rendering: pixelated;
+  filter: var(--grade-top-back) var(--step-back); border-top: calc(1px * var(--vk)) solid var(--g0); }
 .view .figure.at-step { --fs: max(1, round(var(--vk) * .65)); z-index: 3;
   left: calc(50% + (var(--n) - (var(--of) - 1) / 2) * 17 * var(--fs) * 1px);
   top: calc(100% - (6 * var(--vk) - 7 * var(--fs)) * 1px); }

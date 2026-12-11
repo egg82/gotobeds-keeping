@@ -9,9 +9,10 @@ from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make,
                                  daylight_pick, slot_beats)
 
 from .story.measured import MEASURED
-from .story.news import News
+from .story.said.news import News
 from .story.nights import Nights
 from .story.pacing import Pacing
+from .story.empty import EmptyNights
 from .story.slept import SleptMornings
 from .story.rounds import Rounds
 
@@ -44,6 +45,8 @@ MINUTES_CLOSES_TERMS = 0.0
 """A served visit let go while its terms are asked, taking none."""
 MINUTES_TRADE = 2.0
 MINUTES_DECLINE = 6.0
+MINUTES_LET_IT_GO = 1.0
+"""A commission let go now: the note's button and its confirm."""
 MINUTES_CHOOSE = 0.0
 MINUTES_TERMS = 0.0
 MINUTES_SOURCE = 0.0
@@ -57,7 +60,7 @@ MINUTES_INTRODUCE = 0.0
 MINUTES = {"serve": MINUTES_SERVE, "make": MINUTES_MAKE, "hand_over": MINUTES_HAND_OVER, "set_aside": MINUTES_SET_ASIDE, "keeping": MINUTES_KEEPING,
            "releasing": MINUTES_RELEASING, "calling_back": MINUTES_CALLING_BACK, "forgetting": MINUTES_FORGETTING,
            "daylight": MINUTES_DAYLIGHT, "renew": MINUTES_RENEW, "wait": MINUTES_WAIT, "scene": MINUTES_SCENE, "let_go": MINUTES_LET_GO,
-           "closes_terms": MINUTES_CLOSES_TERMS, "trade": MINUTES_TRADE, "decline": MINUTES_DECLINE,
+           "closes_terms": MINUTES_CLOSES_TERMS, "trade": MINUTES_TRADE, "decline": MINUTES_DECLINE, "let_it_go": MINUTES_LET_IT_GO,
            "choose": MINUTES_CHOOSE, "terms": MINUTES_TERMS, "source": MINUTES_SOURCE, "end_slot": MINUTES_END_SLOT,
            "wait_for": MINUTES_WAIT_FOR, "stay_up": MINUTES_STAY_UP, "find_clue": MINUTES_FIND_CLUE,
            "name": MINUTES_NAME, "introduce": MINUTES_INTRODUCE}
@@ -143,9 +146,11 @@ class Readout:
     nights: Nights = field(default_factory=Nights)
     """Night work against open nights over each named window of days (`story/nights.py`)."""
     news: News = field(default_factory=News)
-    """The news the ordinary customers said and the silences, per season (`story/news.py`)."""
+    """The news the ordinary customers said and the silences, per season (`story/said/news.py`)."""
     slept: SleptMornings = field(default_factory=SleptMornings)
     """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
+    empty: EmptyNights = field(default_factory=EmptyNights)
+    """The longest run of nights reached with an empty ledger (`story/empty.py`)."""
     pacing: Pacing = field(default_factory=Pacing)
     """The minutes by season and kind of command, model and measured (`story/pacing.py`)."""
     first_came: dict[str, int] = field(default_factory=dict[str, int])
@@ -169,6 +174,7 @@ class Readout:
                 self.rounds.slot(world, season, state.day, here, holding(state, world))
         self.nights.reach(state, world)
         self.news.reach(state, world)
+        self.empty.reach(state)
         at = counter(state, world)
         if at is not None:
             self.first_came.setdefault(at, state.day)

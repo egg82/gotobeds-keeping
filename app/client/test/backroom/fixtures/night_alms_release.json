@@ -1,5 +1,5 @@
 {
- "save_id": 43,
+ "save_id": 226,
  "commands": 107,
  "day": 40,
  "month": 3,
@@ -58,6 +58,7 @@
    "terms": [],
    "taken": null,
    "declinable": true,
+   "let_go": null,
    "no_counter_time": false
   },
   {
@@ -105,6 +106,11 @@
     "page": null
    },
    "declinable": false,
+   "let_go": {
+    "promise_broken": true,
+    "ring": null,
+    "no_second_chance": null
+   },
    "no_counter_time": false
   }
  ],
@@ -440,8 +446,31 @@
    ],
    "workable": true,
    "sticks_mark": false,
+   "mark_on": {
+    "day": 41,
+    "month": 3,
+    "day_of_month": 14,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_crescent",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
    "one_tap": true,
-   "line": "There's only the one way to take this cord down."
+   "line": "There's only the one way to take this cord down.",
+   "first": true
   }
  ],
  "call_work": [],

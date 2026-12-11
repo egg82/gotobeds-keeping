@@ -175,7 +175,7 @@ def print_customers(run: Run, pools: dict[str, int]) -> None:
 
 
 def print_news(run: Run) -> None:
-    """The ordinary customers' news readout (`story/news.py`): per season, the news lines said, the customers who said none
+    """The ordinary customers' news readout (`story/said/news.py`): per season, the news lines said, the customers who said none
     and the lines said that the run had already said (0 while the once-a-save rule holds). A readout, never a failure."""
     for season, (said, silent, repeats) in run.readout.news.per_season().items():
         logs.info(LOG, "sim.news", seed=run.seed, player=run.player, season=season, said=said, silent=silent, repeats=repeats)
@@ -232,7 +232,7 @@ def print_run(run: Run, world: World) -> None:
               customers=out.customers, makes=out.makes, set_asides=out.set_asides, contested=out.contested, hand_overs=out.hand_overs, threadings=out.threadings, releasings=out.releasings,
               forgettings=out.forgettings,
               years=years_spent(run.state, world),
-              lapsed=out.lapsed, missed_in_seal=out.missed_in_seal, assessor_level=out.assessor_level,
+              lapsed=out.lapsed, missed_in_seal=out.missed_in_seal, empty_nights=out.empty.most, assessor_level=out.assessor_level,
               minutes=out.minutes, customer_minutes=out.customer_minutes, ebba_post=_post(stands_at(run.state, world, run.state.day)),
               ebba_post_martinmas=_post(out.martinmas_post), ending=out.ending or "-", violations=len(run.failures), **{f"beats_{k}": v for k, v in sorted(out.total().items())})
     for failure in run.failures:

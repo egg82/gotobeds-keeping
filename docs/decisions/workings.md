@@ -30,7 +30,8 @@ Nights are the scarce thing; each working's price lands where the player can't i
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
   forgetting's preview. A price you pick becomes "the jar I never use". Forgetting resets that recipe's mastery count,
   the real bite. It is relearned by making it again, at its first-make hours and with its inputs; no timer, no visit
-  (the grimoire keeps every fact). It stays on the mortar sheet under its blank label.
+  (the grimoire keeps every fact). It stays on the mortar sheet under its blank label. The forgetting's price says so:
+"The label on «remedy» goes blank until you make it again".
 - **Where each cost shows** (owner, 2026-12-01): memories as a row of Ebba's jars along the counter top, each a jar from the
   bought icon sheet with a blank paper label on its face and no visible text (design ruling on #691: not a bare box, not over
   the room line, over no button at any width), always in view, a tap on one saying the line `figure.jar` in the choices row ("The label on this jar is blank. You can't think what it held."); sleep as a standing sign banded by total sleep spent (`SLEEP_BANDS`, placeholders), the shop looking
@@ -91,14 +92,16 @@ it is due when its date next comes round, and left unrenewed it gives way as the
 was paid by whoever worked it before, so a dead worker's keeping runs to the end of its paid year like any other
 (Mother Sedge's), and only such a ring carries a date in content. A ring the shopkeeper is first to tie is dated by the
 night it is threaded: it falls due on that date a year on, whatever it was asked for, since "until the wedding" is what
-Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
+Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. The
+threading's card says the term before the night is spent ("Holds till «date»", the API's `holds_till`, the day `renew`
+hangs the ring for), since a player who asked for a wedding would otherwise learn the real end only after paying the years. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
 tight one offers nothing to renew. Renewing is one action on the ring's own screen, with no threading to play: the wall's
 "Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
 (design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that
 plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unthread it"
 does it. The screen draws the ring's cord as the releasing surface does, every charm in its place and none acting, with the kept
 face inside; a releasing that plays in one tap says which charms it takes off (`takes_off` on its case's table, exactly what
-`unthread` with no charms removes, and empty for any case the player plays), and those are drawn crossed and numbered; a ring with no cord written is drawn as the wall hangs it. Each of the two screens carries one line of the shop's narration under the ring, saying why nothing is asked (a field on the view, `line`: "You'll tie the same knots again, in the same places." for a renewal, "There's only the one way to take this cord down." for a one-tap releasing; none on a releasing with a choice in it; design session, #714). Opening the screen costs nothing and "Not yet" holds the focus; the screen is not kept over a reload. New keepings stay threading puzzles and renewals ask no
+`unthread` with no charms removes, and empty for any case the player plays), and those are drawn crossed. The one-way releasing's ring is a plain picture of the keeping being undone: its charms and the crossed ones stay, but no place is framed, captioned or numbered, because nothing is chosen there (keyed on the same `one_tap` field the server decides; design session, #825). A renewal's ring keeps its places and captions. A ring with no cord written is drawn as the wall hangs it. Each of the two screens carries one line of the shop's narration under the ring, saying why nothing is asked (a field on the view, `line`: "You'll tie the same knots again, in the same places." for a renewal, "There's only the one way to take this cord down." for a one-tap releasing; none on a releasing with a choice in it; design session, #714). Opening the screen costs nothing and "Not yet" holds the focus; the screen is not kept over a reload. New keepings stay threading puzzles and renewals ask no
 new answer (owner, 2026-12-01, #304): a ring already tied needs none. Mother Sedge's three rings and
 Kit's at Michaelmas renew this way; Wat's February visit, which asks for Kit's ring to be tied, is the keeping's guided
 First and stays a threading. Four days because the bible's "within days" is short and urgent, the mock-up's
@@ -224,8 +227,7 @@ Sundew lets a call reach the taken in the fen, Jory and the drowned among them (
 forager's). It works from beneath: "the taken in the fen answer only with sundew beneath", so a call laid over sundew
 reaches past the third post and one with sundew above it does not. It is stock, used up by the seal; sealing without
 it is refused before anything is paid, and the simulator fails a calling owed with no way to bring sundew in before it
-falls due. The first time a fen subject shows in a bottle, its case carries a teach: a guide of one step putting the
-sundew under the call, after which the guide steps back.
+falls due. The first time a fen subject shows in a bottle is Wat's guided First, which puts the sundew under the call.
 
 The guided First is Wat's, on day 150 when he trusts the shop (`docs/decisions/trust.md, "Per-patron trust, no global meter"`): an ask visit whose
 one pick owes the calling. Two layers, the call and honey on top, on his drowned mare's browband, which he loves
@@ -270,8 +272,7 @@ The First stays callable after its commission lapses (design ruling on #225: Wat
 costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no
 due day, and runs as the guided First. Calling it late records the same result an on-time First does, which is what
 the dog keys on, so there is no new field: the listing is derived from that `"none"` and the reply's `stays_until`
-(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. While it
-stays, a night that ends with it open does not skip days. It stays through the night of day 159, not 161: the calendar
+(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. It stays through the night of day 159, not 161: the calendar
 shows each day for certain two days ahead (`CERTAIN_DAYS`), so a call on day 160 or 161 would change the shown day 162,
 and `check_whens` counts `stays_until` as the last day the First can be open. One who never calls it gets no dog, which
 the wall shows. Once an ending is fixed it is listed no more, as no working is ("Once an ending is fixed, play is its
@@ -303,12 +304,12 @@ its ceiling of 6:
 
 - **Ivy Pask's wedding ring**, day 185 (`ivy_ring`), thrown off the landing stage on the night of her husband's funeral.
   It comes back as it went in and never tarnishes. Its idea is narrowing: the landing-stage water calls up everything
-  the landing stage took, and a braid of her hair narrows the call to her ring. It teaches that in two guided steps, the
-  water and then the braid, since a teach guides layers from the bottom; then the guide steps back for the honey.
+  the landing stage took, and a braid of her hair narrows the call to her ring. The bottle plays unguided: the rules
+  panel and the live reading show the braid.
 - **Amos Rook's church bell**, day 215, the afternoon of his pear (`amos_bell`): it fell from the tower into the mere in
   a flood years ago, and the church has had no voice since. Called back, it rings the same note for ever. Its idea is
   the mirror: the mere water calls up the bell and the living eels in the mud below the tower, and a mirror turns the
-  living back. It is taught as Ivy's is.
+  living back. Its bottle plays unguided too.
 - **Josiah's late wife's shawl**, day 261 (`josiah_shawl`), the cart day nearest 260, taken into the fen by the wind. Its
   bottle brings no new idea: sundew beneath, and a thread from the shawl to narrow the call, unguided. It comes back
   kept, and nothing kept leaves the fen, so he cannot take it home to Coldhythe: he leaves it at the Five Bells, and it
@@ -442,8 +443,8 @@ herb's rule says what its smoke does), its Bind is never greyed, and a miss is t
 smoke.
 
 Six bottles ship, in teaching order, each a regular in their own voice: Wilf's for his mother's step (the guided First,
-day 10), Hob's dairy step (the bent pins, taught in two guided steps, day 30), Tom's new door (the shaving that narrows
-it, taught the same way, day 46), Josiah's stable step (a chestnut that catches the horse is the trap, day 89), Mrs
+day 10), Hob's dairy step (the bent pins, day 30), Tom's new door (the shaving that narrows
+it, day 46), Josiah's stable step (a chestnut that catches the horse is the trap, day 89), Mrs
 Cobb's doorstep (day 176) and Ivy's hen-house (day 215), the last two combining what came before. All are afternoon
 beats on days already played, placed where the customer draw keeps its count. None waits on another: a missed First
 costs nothing, and each later case teaches its own new idea.

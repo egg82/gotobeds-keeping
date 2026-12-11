@@ -1,0 +1,37 @@
+"""The epilogue pool's order follows its rule (docs/decisions/endings.md, "The ending acknowledges what the player did,
+then ends"): groups come by kind, and a group's kind is a field on the group, never read from its ids."""
+from dataclasses import replace
+
+from gotobeds_app.engine import close_chosen
+from gotobeds_app.engine.content.model_endings import POOL_KINDS, Close
+from tests.ending_contract.shipped_walk import fixed, shipped_world
+
+CONTROL = (("bryony_keep_gran", "you_asked"), ("nan_undo_gran", "gran_freed"), ("lettice_forget", "declined"),
+           ("wat_kit_grow", "kit_grows"), ("wat_sedge_rings", "almswoman_freed"), ("abner_maud_changing", "maud_changing"),
+           ("bryony_called_it_off", "seen"))
+"""Playtest 5's control close on seed 1: Gran freed, Lettice's forgetting declined, Kit grows, the almswoman released,
+Maud changing, and Bryony's wedding off."""
+
+
+def _close() -> Close:
+    endings = shipped_world().content.endings
+    assert endings is not None and endings.close is not None
+    return endings.close
+
+
+def test_every_pool_group_has_a_kind_and_the_kinds_come_in_the_rules_order():
+    kinds = [g.kind for g in _close().pool]
+    assert all(k in POOL_KINDS for k in kinds), kinds
+    assert set(kinds) == set(POOL_KINDS), "every kind is used, so the order below covers each"
+    assert kinds == sorted(kinds, key=POOL_KINDS.index)
+
+
+def test_the_finale_groups_carry_no_kind():
+    assert all(g.kind is None for g in _close().finale)
+
+
+def test_the_control_close_plays_both_refusals_with_every_release_held():
+    w = shipped_world()
+    state = replace(fixed("nine_nights", "patron", "light", results=CONTROL), learned=(("list_bryony_tom", 200),))
+    played = close_chosen(state, w, "nine_nights")
+    assert "epi_lettice_refused_warm" in played and "epi_wedding_off_warm" in played
