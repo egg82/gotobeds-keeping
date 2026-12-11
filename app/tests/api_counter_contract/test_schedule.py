@@ -26,10 +26,10 @@ def test_day_one_shows_three_certain_days_then_four_rumoured(make_client: Maker)
 
 def test_a_rumour_stays_on_its_day_after_the_day_turns_certain() -> None:
     world = shipped().world()
-    plan = schedule_view(replace(engine.new_game(1, world), day=2), world)  # day 2: the eels rumoured for day 4 now fall on a certain day
-    assert [d.day.day for d in plan.certain] == [2, 3, 4]
-    assert [r.id for r in plan.certain[2].rumours] == ["eels_if_the_lode_holds"]
-    assert plan.certain[0].rumours == [] and 4 not in [d.day.day for d in plan.rumoured]
+    plan = schedule_view(replace(engine.new_game(1, world), day=3), world)  # day 3: the fog rumoured for day 5 now falls on a certain day
+    assert [d.day.day for d in plan.certain] == [3, 4, 5]
+    assert [r.id for r in plan.certain[2].rumours] == ["fog_lifting"]
+    assert plan.certain[0].rumours == [] and 5 not in [d.day.day for d in plan.rumoured]
 
 
 def test_arrivals_and_visitors_are_the_shipped_placements(make_client: Maker):
