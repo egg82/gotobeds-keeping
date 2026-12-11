@@ -10,6 +10,7 @@ from ..branches.steer import Aim
 from ..branches.trust import trust_aims
 from ..scenes.workings import working_aims
 from .load import Policy
+from .rows import row_aims
 
 HARMFUL_REPLIES = ("works", "calls", "forgets")
 """What a reply may own for a careful player to refuse it: a keeping, a calling back or a forgetting to work at night."""
@@ -38,11 +39,12 @@ def _let_down(world: World, patron: str | None, aimed: dict[str, str]) -> dict[s
 
 
 def _aimed(world: World, policy: Policy, aim: str | None, end: int) -> dict[str, str]:
-    """Each visit the policy aims at, with the outcome that serves it."""
+    """Each visit the policy aims at, with the outcome that serves it: for `"trust"`, the row's patrons' visits served for
+    the most trust, with what the row needs beyond trust laid over them (`rows.py`)."""
     patrons = {v.id for v in world.content.villagers if v.role == "patron"}
     if policy.serves == "trust":
         row = next(e for e in (world.content.endings.endings if world.content.endings else ()) if e.id == aim)
-        return {beat: state for p in row.patrons for beat, state in trust_aims(world, p, "close", end - 1)}
+        return row_aims(world, row, {beat: state for p in row.patrons for beat, state in trust_aims(world, p, "close", end - 1)})
     if policy.serves == "workings":
         return _let_down(world, policy.lets_down, working_aims(world))
     if policy.serves == "real_problems":
