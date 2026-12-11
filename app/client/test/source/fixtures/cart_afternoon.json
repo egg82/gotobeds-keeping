@@ -343,6 +343,7 @@
   {
    "id": "herb_bed",
    "name": "Tend Ebba's herb bed",
+   "verb": "Do it",
    "comes_with": null,
    "brought_by": null,
    "arrives": null,
@@ -460,6 +461,7 @@
   {
    "id": "carter_order",
    "name": "Salt, one bag",
+   "verb": "Buy",
    "comes_with": "The carter",
    "brought_by": null,
    "arrives": null,
@@ -627,6 +629,7 @@
   {
    "id": "cart_spirits",
    "name": "Spirits, one bottle",
+   "verb": "Buy",
    "comes_with": "The carter",
    "brought_by": null,
    "arrives": null,

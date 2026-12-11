@@ -2281,6 +2281,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Verb */
+            verb: string;
             /** Comes With */
             comes_with: string | null;
             /** Brought By */

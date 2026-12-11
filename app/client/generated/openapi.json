@@ -7412,6 +7412,10 @@
             "type": "string",
             "title": "Name"
           },
+          "verb": {
+            "type": "string",
+            "title": "Verb"
+          },
           "comes_with": {
             "anyOf": [
               {
@@ -7493,6 +7497,7 @@
         "required": [
           "id",
           "name",
+          "verb",
           "comes_with",
           "brought_by",
           "arrives",

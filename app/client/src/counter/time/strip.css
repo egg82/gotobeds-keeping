@@ -4,7 +4,7 @@
 .weekcart { margin: .15em 0 0; line-height: 1.2; color: var(--g8); overflow-wrap: break-word; }
 .weekstrip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: calc(var(--u) * 1px); }
-.weekstrip .day { position: relative; display: grid; align-content: start; gap: .1em; padding: .15em .2em .2em; min-width: 0; grid-template-columns: minmax(0, 1fr);
+.weekstrip .day { position: relative; display: grid; align-content: start; gap: .1em; padding: .1em .2em .1em; min-width: 0; grid-template-columns: minmax(0, 1fr);
   overflow-wrap: anywhere; }
 .weekstrip .wd { font-weight: 400; font-size: .78em; letter-spacing: .08em; text-transform: uppercase; }
 .weekstrip .dt { font-size: .85em; }
