@@ -12,8 +12,8 @@ def _plays_guide(case: bottle.Case, guide: bottle.Guide) -> str | None:
     """Why following `guide` step by step does not end in a calling, or None when it does."""
     plan = bottle.start(case)
     for _ in guide.steps:
-        step = bottle.current_step(guide, plan)
-        if not bottle.allowed(guide, plan, step.act):
+        step = bottle.current_step(guide, bottle.added(case, plan))
+        if not bottle.allowed(guide, bottle.added(case, plan), step.act):
             return "the guide stops before its last step"
         if isinstance(step.act, bottle.Seal):
             return None if bottle.seal(case, plan).kind == "called" else "the guided bottle does not call"

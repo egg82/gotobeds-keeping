@@ -96,6 +96,10 @@ class Case:
     layers: int
     outcome: str
     guide: Guide | None
+    laid: tuple[str, ...] = ()
+    """Item ids already in the bottle when it opens, bottom first: someone's attempt the player repairs and cannot take
+    out. They count toward `layers`, and the solver's bottles and winners begin with them; `guide` steps and the
+    solver's `fewest_layers` count only the layers added on top."""
 
     def item(self, item_id: str) -> Item:
         return next(i for i in self.items if i.id == item_id)

@@ -18,6 +18,8 @@ export interface Hand {
   reading: Reading;
   /** The most layers the bottle takes. */
   layers: number;
+  /** How many layers at the bottom were laid before it opened: Take out and Start again leave them. */
+  laid: number;
   /** The guided step now current, or null (unguided, or the walk-through). */
   step: Step | null;
   guided: boolean;
@@ -27,9 +29,10 @@ export interface Hand {
   locked: boolean;
 }
 
-/** The step `plan` is on: the first layer it does not have at that height, else the seal. */
-export function currentStep(guide: Step[], plan: Plan): Step | null {
-  return guide.find((s, i) => s.act !== 'add' || plan[i] !== s.item) ?? null;
+/** The step `plan` is on: the first layer it does not have at that height (past the `laid` ones, which the guide's steps
+ * leave out), else the seal. */
+export function currentStep(guide: Step[], plan: Plan, laid = 0): Step | null {
+  return guide.find((s, i) => s.act !== 'add' || plan[laid + i] !== s.item) ?? null;
 }
 
 function stepAllows(step: Step | null, action: Action): boolean {
@@ -42,7 +45,7 @@ function stepAllows(step: Step | null, action: Action): boolean {
 export function allows(hand: Hand, action: Action): boolean {
   if (hand.locked) return false;
   const { plan } = hand;
-  const sound = action.kind === 'add' ? !plan.includes(action.item) && plan.length < hand.layers : plan.length > 0;
+  const sound = action.kind === 'add' ? !plan.includes(action.item) && plan.length < hand.layers : plan.length > hand.laid;
   return sound && (hand.guided ? stepAllows(hand.step, action) : true);
 }
 
