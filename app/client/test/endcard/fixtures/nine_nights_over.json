@@ -1,6 +1,6 @@
 {
  "save_id": 171,
- "commands": 541,
+ "commands": 544,
  "day": 417,
  "month": 3,
  "day_of_month": 25,
@@ -212,6 +212,7 @@
    }
   ],
   "weeks_stuck": 0,
+  "seen": true,
   "crowd": [
    "waiting",
    "waiting",

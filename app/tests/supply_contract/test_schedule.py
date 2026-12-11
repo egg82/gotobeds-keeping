@@ -51,6 +51,14 @@ def test_a_rumour_shows_on_its_day_only_while_that_day_lies_past_the_certain_one
     assert shown == want
 
 
+@pytest.mark.parametrize("today", range(1, 8))
+def test_a_rumour_stays_on_its_day_once_the_day_turns_certain_until_the_day_is_today(today: int) -> None:
+    plan = schedule(replace(new_game(1, world()), day=today), world())
+    kept = {d.day: d.rumours for d in plan.certain if d.rumours}
+    want = {day: (rid,) for rid, day in (("eels", 4), ("fog", 6)) if today < day <= today + CERTAIN_DAYS}
+    assert kept == want
+
+
 def test_the_carter_brings_what_names_him_on_his_days_and_an_event_nobody_names_brings_nothing() -> None:
     w = world()
     for day in range(1, 22):

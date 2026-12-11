@@ -17,6 +17,7 @@
    },
    "arrivals": [],
    "expected": [],
+   "rumours": [],
    "walk": false
   },
   {
@@ -36,6 +37,7 @@
    },
    "arrivals": [],
    "expected": [],
+   "rumours": [],
    "walk": false
   },
   {
@@ -87,6 +89,32 @@
      "id": "bryony",
      "name": "Bryony Teale",
      "portrait": "bryony"
+    }
+   ],
+   "rumours": [
+    {
+     "id": "bridge_road",
+     "line": {
+      "id": "rumour_bridge_road",
+      "speaker": {
+       "kind": "villager",
+       "id": "josiah",
+       "name": "Josiah Thurlow"
+      },
+      "mood": "neutral",
+      "spans": [
+       {
+        "text": "If the river's still over the bridge road on Tuesday, I'll come round by the top lane, friend. It's longer, and every gate on it wants opening.",
+        "points_at": [],
+        "cue": null
+       }
+      ],
+      "backdrop": null,
+      "figures": [],
+      "light": null,
+      "hand": null
+     },
+     "icon": null
     }
    ],
    "walk": false
