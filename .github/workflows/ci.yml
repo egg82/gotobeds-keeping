@@ -219,9 +219,11 @@ jobs:
   # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering/simulator.md,
   # "Simulator"): every steered branch and name, and the route floor. Two jobs, since the two together would not fit the
   # pull-request budget; the branch runs are independent, so sim-sweep plays them across the runner's cores. Its four
-  # legs play every run, and each checks the invariants of its own quarter of them (`--shard`); two legs took 1:36 to
-  # 2:51 and one was cancelled at the 3 minutes. The job fails, or is cancelled, unless every leg passes, so ci-ok still
-  # waits on the one name; tests/gates/test_sweep_shards.py holds that the legs are every shard of one split.
+  # legs each play their own quarter of the steered runs (`--shard`), since every leg playing every run took 1:34 to
+  # 2:51 and one was cancelled at the 3 minutes. Each writes a summary (`--summary`), and ci-ok checks them together
+  # (tools/check_sweep_summaries.py): every steered run played once, and what no leg's runs reached fails. The job fails,
+  # or is cancelled, unless every leg passes, so ci-ok still waits on the one name; tests/gates/test_sweep_shards.py
+  # holds that the legs are every shard of one split.
   sim-sweep:
     needs: changes
     if: needs.changes.outputs.code == 'true'
@@ -242,7 +244,11 @@ jobs:
       - working-directory: app
         run: |
           echo "nproc=$(nproc)"
-          time python -m gotobeds_app.sim --seeds 0 --jobs "$(nproc)" --shard ${{ matrix.shard }}
+          time python -m gotobeds_app.sim --seeds 0 --jobs "$(nproc)" --shard ${{ matrix.shard }} --summary "$RUNNER_TEMP/summary.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sweep-summary-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/summary.json
 
   sim-floor:
     needs: changes
@@ -374,6 +380,15 @@ jobs:
           path: seen
       - if: needs.changes.outputs.code == 'true'
         run: python3 tools/check_capture_orphans.py seen/*/seen.json
+      # The steered runs each sweep leg played (tools/check_sweep_summaries.py): every run once, and no visit, case or
+      # feast line that no leg's runs reached. Here for the same reason; it reads the summaries alone.
+      - if: needs.changes.outputs.code == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: sweep-summary-*
+          path: summaries
+      - if: needs.changes.outputs.code == 'true'
+        run: python3 tools/check_sweep_summaries.py summaries/*/summary.json
 
   # The pushed digest under its deployable name: a manifest copy, so no layer moves. always(), then the two results by
   # name, since the implicit success() would also require the skipped `docs`.
