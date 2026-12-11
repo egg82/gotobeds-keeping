@@ -143,6 +143,8 @@ class ThreadingView(BaseModel):
     side: str | None
     """The subject id a ring may hold too, winning with the side effect at a year more (the night work's `side` price);
     null when the case has none."""
+    goal_line: str | None
+    """The case's authored goal line, drawn over the ring in place of one built from `goal`; null for most cases."""
 
 
 @router.get("/threadings/{case_id}", response_model=ThreadingView, responses={404: {"model": ErrorBody}})
@@ -152,7 +154,7 @@ def get_threading(case_id: str, account: Account, svc: Svc) -> ThreadingView:
         raise NotFound()
     return ThreadingView(
         id=table.id, places=table.places, goal=table.goal, done=table.done, holds=list(table.holds), everyday=table.everyday,
-        thread=table.thread, side=table.side,
+        thread=table.thread, side=table.side, goal_line=table.goal_line,
         charms=[CharmView(id=c.id, name=c.name, kind=c.kind, names=c.names, asks=c.asks, rule=c.rule) for c in table.charms],
         subjects=[SubjectView(id=i, name=n) for i, n in table.subjects],
         guide=[StepView(act=s.act, charm=s.charm, at=s.at, lights=[PieceView(kind=k, id=i) for k, i in s.lights], do=s.do,

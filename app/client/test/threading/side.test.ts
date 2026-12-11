@@ -21,10 +21,10 @@ const sideRing: Ring = ['grass', 'key', 'nail', 'latch_string'];
 const cleanRing: Ring = ['feather', 'latch_string', 'key', 'nail'];
 assert.equal(withSide(cottage, readingOf(cottage, sideRing)), true);
 assert.equal(withSide(cottage, readingOf(cottage, cleanRing)), false);
-assert.equal(statusOf(cottage, readingOf(cottage, sideRing)), 'The cottage held fast. The ring holds Gran\'s latch too.');
-assert.equal(statusOf(cottage, readingOf(cottage, cleanRing)), 'The cottage held fast. The ring leaves Gran\'s latch alone.');
+assert.equal(statusOf(cottage, sideRing, readingOf(cottage, sideRing)), 'The cottage held fast. The ring holds Gran\'s latch too.');
+assert.equal(statusOf(cottage, cleanRing, readingOf(cottage, cleanRing)), 'The cottage held fast. The ring leaves Gran\'s latch alone.');
 // A ring that does not hold the goal says nothing of the latch: it would not tie off.
-assert.equal(statusOf(cottage, readingOf(cottage, [null, null, null, null])), 'The cottage not held');
+assert.equal(statusOf(cottage, [null, null, null, null], readingOf(cottage, [null, null, null, null])), null, 'nothing is read from a ring with an empty place');
 
 const state = night as StateView;
 const [work] = state.night_work as [NightWorkView];
