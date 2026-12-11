@@ -4,7 +4,7 @@ from typing import Any
 
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
-from .model_endings import (ENDING_KINDS, FICTIONS, FIGURES, MOST_EPILOGUE, PATRONS_OF_KIND, Close, CloseGroup, EndingType,
+from .model_endings import (ENDING_KINDS, FICTIONS, FIGURES, MOST_EPILOGUE, PATRONS_OF_KIND, POOL_KINDS, Close, CloseGroup, EndingType,
                             Endings, Fate, Stand)
 from .model_when import When
 from .parse_visits import news_candidates, when_from_data
@@ -82,19 +82,22 @@ def _fate(data: Any, where: str) -> Fate:
     return Fate(text(o["patron"], at(where, "patron")), not_by)
 
 
-def _groups(data: Any, where: str) -> tuple[CloseGroup, ...]:
+def _groups(data: Any, where: str, pool: bool = False) -> tuple[CloseGroup, ...]:
     out: list[CloseGroup] = []
     for i, g in enumerate(listed(data, where, 1)):
         here = f"{where}[{i}]"
-        o = obj(g, here, ("scenes",), ("skip",))
-        out.append(CloseGroup(texts(o["scenes"], at(here, "scenes"), 1), texts(o["skip"], at(here, "skip"), 1) if "skip" in o else ()))
+        o = obj(g, here, ("scenes", "kind") if pool else ("scenes",), ("skip",))
+        kind = text(o["kind"], at(here, "kind")) if pool else None
+        if kind is not None and kind not in POOL_KINDS:
+            raise Fault(at(here, "kind"), "bad_value")
+        out.append(CloseGroup(texts(o["scenes"], at(here, "scenes"), 1), texts(o["skip"], at(here, "skip"), 1) if "skip" in o else (), kind))
     return tuple(out)
 
 
 def _close(data: Any, where: str) -> Close:
     o = obj(data, where, ("finale", "most", "pool"))
     return Close(_groups(o["finale"], at(where, "finale")), count(o["most"], at(where, "most"), 1, MOST_EPILOGUE),
-                 _groups(o["pool"], at(where, "pool")))
+                 _groups(o["pool"], at(where, "pool"), True))
 
 
 @faults_as(ContentFormatError)
