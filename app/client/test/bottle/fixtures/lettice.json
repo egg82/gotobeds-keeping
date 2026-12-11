@@ -88,16 +88,84 @@
     {
      "kind": "item",
      "id": "sundew"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "When it's done: Sundew: the way into the fen is open."
+  },
+  {
+   "act": "add",
+   "item": "water",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "water"
     },
+    {
+     "kind": "subject",
+     "id": "drowned"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "When it's done: Water: the bottle calls drowned, angry."
+  },
+  {
+   "act": "add",
+   "item": "braid",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "braid"
+    },
+    {
+     "kind": "subject",
+     "id": "jory"
+    },
+    {
+     "kind": "subject",
+     "id": "lettice"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "When it's done: Braid: the bottle calls jory and lettice, angry."
+  },
+  {
+   "act": "add",
+   "item": "mirror",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "mirror"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "When it's done: Mirror: the bottle calls jory, angry."
+  },
+  {
+   "act": "add",
+   "item": "honey",
+   "lights": [
+    {
+     "kind": "item",
+     "id": "honey"
+    }
+   ],
+   "do": "Put in the glowing item.",
+   "why": "When it's done: Honey: the bottle calls jory, gentle."
+  },
+  {
+   "act": "seal",
+   "item": null,
+   "lights": [
     {
      "kind": "subject",
      "id": "jory"
     }
    ],
-   "do": "Put the sundew in first.",
-   "why": "The taken in the fen answer only with sundew beneath."
+   "do": "Seal it.",
+   "why": "Nothing is paid until you do this."
   }
  ],
- "done": "The bottle is sealed.",
+ "done": "",
  "everyday": false
 }

@@ -337,8 +337,31 @@
    "later": [],
    "workable": true,
    "sticks_mark": false,
+   "mark_on": {
+    "day": 34,
+    "month": 3,
+    "day_of_month": 7,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "rain"
+   },
    "one_tap": false,
-   "line": null
+   "line": null,
+   "first": true
   }
  ],
  "call_work": [],

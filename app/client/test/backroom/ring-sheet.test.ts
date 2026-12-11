@@ -57,11 +57,18 @@ const places = (layer: FakeElement): FakeElement[] => layer.all().filter((e) => 
   assert.equal(screen.action, 'unthread_sheet');
   const { sent, stack, layer } = open(screen);
   assert.equal(spots(layer).length, table.charms.length);
-  const marked = places(layer).filter((e) => /pencilled off/.test(e.attrs['aria-label'] ?? ''));
-  const named = table.takes_off.map((id, i) => `${table.charms.find((c) => c.id === id)?.name}, pencilled off ${i + 1}`);
-  assert.deepEqual(marked.map((e) => e.attrs['aria-label']), named, 'exactly the charms the command takes off are marked, in order');
-  assert.deepEqual(layer.all().filter((e) => e.classList.contains('taken')).map((e) => e.text), table.takes_off.map((_, i) => `off ${i + 1}`),
-    'each marked charm\'s caption is the taken one, which the sheet colours');
+  assert.equal(screen.plain, true, 'a one-way releasing draws the ring as a plain picture');
+  const has = (l: FakeElement, cls: string): number => l.all().filter((e) => e.classList.contains(cls)).length;
+  const pictured = ['place', 'cap', 'nth', 'taken'].map((c) => has(layer, c));
+  assert.deepEqual(pictured, [0, 0, 0, 0], 'no place is framed, captioned or numbered');
+  assert.equal(has(layer, 'socket'), table.charms.length, 'every charm is still drawn');
+  assert.equal(layer.all().filter((e) => e.classList.contains('socket') && e.classList.contains('off')).length, table.takes_off.length,
+    'the charms the command takes off are still drawn crossed');
+  const board = open({ ...screen, plain: false }).layer;
+  assert.deepEqual(['place', 'cap', 'nth', 'taken'].map((c) => has(board, c)),
+    [table.charms.length, table.charms.length, table.takes_off.length, table.takes_off.length],
+    'planted control: the same cord drawn as a board has its places, captions and badges');
+  assert.equal(releaseScreen(room, { ...work, oneTap: false }, table).plain, false, 'plain keys on the one-way field');
   assert.match(layer.querySelector<FakeElement>('.ring-card')?.text ?? '', /You'll sleep through tomorrow morning/);
   assert.equal(layer.querySelector<FakeElement>('.ring-line')?.text, "There's only the one way to take this cord down.");
   assert.equal(open({ ...screen, line: null }).layer.querySelector('.ring-line'), null, 'a screen with no line draws none');

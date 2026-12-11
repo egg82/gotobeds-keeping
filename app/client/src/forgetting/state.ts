@@ -29,6 +29,8 @@ export interface Job {
   price: Part[];
   /** The remedies whose labels go blank, in the order memories are spent (the API's `blanks`). */
   blanks: string[];
+  /** The first case of its working the save has met: its guided First plays. */
+  first: boolean;
 }
 
 export interface Work {
@@ -62,7 +64,7 @@ export class ForgettingState extends WorkingState {
   }
 
   private get guided(): boolean {
-    return this.work.table.guide.length > 0;
+    return this.work.job.first && this.work.table.guide.length > 0;
   }
 
   protected get firstRuns(): boolean {

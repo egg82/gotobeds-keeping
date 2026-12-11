@@ -107,14 +107,22 @@ def renew(state: State, world: World, ring_id: str) -> State:
     """`state` after the ring is tied tonight. Tied fresh, it is hung due on tonight's date a year on, held by its content
     `holders`; tied again, it is due when its own date next comes round, its holders as they were."""
     ring = ring_of(world, ring_id)
-    if ring.calling_back:
+    due = tied_due(state, world, ring_id)
+    current = hung(state, ring_id)
+    if current is None:
+        return replace(state, wall=(*state.wall, Hung(ring_id, due, ring.holders)))
+    return replace(state, wall=tuple(replace(h, due=due) if h is current else h for h in state.wall))
+
+
+def tied_due(state: State, world: World, ring_id: str) -> int:
+    """The day the ring is due once it is tied tonight, the day `renew` hangs it for: the term a threading shows before
+    it is done. Refused `no_renewal` for a calling back."""
+    if ring_of(world, ring_id).calling_back:
         raise Refused("no_renewal")
     current = hung(state, ring_id)
     if current is None:
-        due = _year_on(world, state.day)
-        return replace(state, wall=(*state.wall, Hung(ring_id, due, ring.holders)))
-    due = state.day if current.due is None else world.calendar.next_on(state.day + 1, *_date(world, current.due))
-    return replace(state, wall=tuple(replace(h, due=due) if h is current else h for h in state.wall))
+        return _year_on(world, state.day)
+    return state.day if current.due is None else world.calendar.next_on(state.day + 1, *_date(world, current.due))
 
 
 def giving_way(state: State, world: World, day: int) -> tuple[tuple[int, Hung], ...]:

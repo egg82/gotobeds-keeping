@@ -35,7 +35,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "You say it before she can: keep Gran as she is till the wedding.",
+       "text": "You say it before she can: keep Gran as she is, for the wedding and after.",
        "points_at": [],
        "cue": null
       }
@@ -486,7 +486,52 @@
     "years": 3,
     "side": null,
     "workable": false,
-    "sticks_mark": true
+    "holds_till": {
+     "day": 387,
+     "month": 2,
+     "day_of_month": 23,
+     "weekday": "tuesday",
+     "years_ahead": 1,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_gibbous",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "sticks_mark": true,
+    "mark_on": {
+     "day": 27,
+     "month": 2,
+     "day_of_month": 28,
+     "weekday": "saturday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waxing_gibbous",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "first": true
    }
   ],
   "release_work": [],
@@ -870,7 +915,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You say it before she can: keep Gran as she is till the wedding.",
+     "text": "You say it before she can: keep Gran as she is, for the wedding and after.",
      "points_at": [],
      "cue": null
     }
@@ -916,7 +961,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "You say it before she can: keep Gran as she is till the wedding.",
+       "text": "You say it before she can: keep Gran as she is, for the wedding and after.",
        "points_at": [],
        "cue": null
       }

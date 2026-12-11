@@ -231,7 +231,7 @@ vocabulary entry). When it lands on the next slot the label is "End morning" as 
 a done slot's closing line it closes the slip, passes no time and moves the focus to End, and while the step about the
 slot passing is up, End is the control it lights (design ruling on #562, superseding the stood-down End of #413: the
 owner, "Why have the button if 'go on' does the same thing? Especially when 'go on' is used for chats"). A line the page builds from a
-villager's name never fills in a pronoun: "Wilf Saberton leaves without trading", "Thu 5 Mar: Cobb seals the back room".
+villager's name never fills in a pronoun: "Wilf Saberton leaves unserved", "Thu 5 Mar: Cobb seals the back room".
 
 The wait for an arrival is offered on the settled counter, never in a visit: in the choices row once the visitor has
 gone, quieter than any primary, whenever something on the ledger is blocked on an arrival, later today or on a later day
