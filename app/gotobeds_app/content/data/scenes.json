@@ -482,6 +482,8 @@
   {"id": "echo_kit_to_ask", "cast": ["wat"], "lines": ["echo_wat_early", "echo_kit_to_ask_said"], "when": {"beat": "wat_kit_renewal", "is": ["wat_kit_to_ask"]}, "source": "draft"},
   {"id": "echo_kit_awake_end", "cast": ["wat"], "lines": ["echo_wat_early", "echo_kit_awake_end_said"], "when": {"beat": "wat_kit_cough", "is": ["wat_awake_end"]}, "source": "draft"},
   {"id": "echo_nephew_fetched", "cast": ["wat"], "lines": ["echo_wat_early", "echo_nephew_fetched_said"], "when": {"beat": "wat_almswoman_chest", "is": ["wat_fetches_nephew"]}, "source": "draft"},
+  {"id": "echo_sedge_girl_gone", "cast": ["wat"], "lines": ["echo_sedge_girl_in", "echo_sedge_girl_said"], "when": {"ring": "sedge_girl", "is": ["lapsed"]}, "source": "design"},
+  {"id": "echo_sedge_ferry_gone", "cast": ["wat"], "lines": ["echo_sedge_ferry_in", "echo_sedge_ferry_said"], "when": {"ring": "sedge_ferry", "is": ["lapsed"]}, "source": "design"},
   {"id": "echo_sat_with_her", "cast": ["wat"], "lines": ["echo_wat_early", "echo_sat_with_her_said"], "when": {"beat": "wat_almswoman_chest", "is": ["wat_sits_with_her"]}, "source": "draft"},
   {"id": "echo_lettice_label", "cast": ["lettice"], "lines": ["echo_label_kept_said"], "when": {"beat": "lettice_dream", "is": ["lettice_label_read"]}, "source": "draft"},
   {"id": "echo_coat_peg", "cast": ["lettice"], "lines": ["echo_lettice_idle", "echo_coat_peg_said"], "when": {"beat": "lettice_coat", "is": ["coat_burns"]}, "source": "draft"},
