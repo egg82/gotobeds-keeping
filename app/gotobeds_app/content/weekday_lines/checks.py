@@ -35,8 +35,11 @@ def check_weekday_lines(content: Content, calendar: Calendar) -> Iterator[Proble
     index = {x.id: i for i, x in declared.items()}
     clashes = defaultdict[int, set[str]](set)
     for c in pool:
+        visit = content.visit_by_id.get(c.visit)
+        if visit is None:
+            continue
         days = set[str]().union(*(weekdays[s] for s in c.seasons or weekdays))
-        for line in content.visit_by_id[c.visit].lines:
+        for line in visit.lines:
             if line in index:
                 clashes[index[line]] |= days & set(declared[index[line]].names_weekday)
     everyday = set[str]().union(*weekdays.values())
