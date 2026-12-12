@@ -200,6 +200,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `not_sourced_in_time` at the same path, detail the inputs, when each is offered but no single sourcing a day (the herb bed,
      or a lot on the cart that day) brings them all in that window; and at `scenes[i].wants` when the want's recipe
      inputs cannot be so sourced in the `WEEK_DAYS` from the scene's played day: the rotation can't leave a player short.
+     `never_drawable` at `customers.pool[i].seasons[j]`, detail the season, for a pool customer whose visit can owe a made
+     remedy and whom the draw keeps off (`off_on`) on every played customer day of that season.
   8. Sourcing (`source_checks.py`), per sourcing in data order: `unknown_id` at `sourcing[i].from` for an event no
      calendar event has or a forager no villager is; `not_forage` at `sourcing[i].arrives_in_days` when a herb-bed or
      event sourcing brings later, `past_certain_days` there when a forager brings later than `CERTAIN_DAYS`; at `sourcing[i].brings.<id>` for no ingredient, at `sourcing[i].wants[j]` for no counter
