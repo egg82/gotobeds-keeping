@@ -35,10 +35,13 @@ from .floor_runs import Runs
 from .placed import LET_GO, placed_days
 from .pool import Forked
 from .routes import Route, bad_aims, load_routes
+from ..sweep.shard import mine, pick
 
 HELD_FILE = Path(__file__).with_name("floor_held.json")
 WAY = "way:"
 """A target naming a patron's way, `"way:wat"`; any other target is an ending id."""
+LEG_SEED = 331
+"""Names the split that balances the legs' time (`shard_targets`); a way plays every route, so ways are the long targets."""
 UNSERVED = ("none", "left", "declined", "unmet", "open", "owed")
 
 
@@ -95,6 +98,14 @@ def targets(world: World) -> tuple[str, ...]:
     rows = tuple(e.id for e in endings.endings) if endings is not None else ()
     ways = tuple(WAY + v.id for v in world.content.villagers if v.role == "patron" and finishing_piece(world, v.id))
     return rows + ways
+
+
+def shard_targets(world: World) -> frozenset[str]:
+    """The targets this shard of a split floor judges (`sweep/shard.py`), each in one shard: a target's floors read only its
+    own routes' runs, so the shards judge the floor between them with no combine. The seed only spreads the targets over
+    the legs by their cost; any seed plays each target once."""
+    wanted = targets(world)
+    return frozenset(pick(wanted, mine([(LEG_SEED, t) for t in wanted])))
 
 
 def reached(world: World, state: State, target: str) -> bool:
