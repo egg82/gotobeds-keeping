@@ -24,7 +24,7 @@ from gotobeds_app.sim.story.marks import Density
 from gotobeds_app.sim.story.reach import Reach
 from tests.marsh_contract.build import on
 from tests.sim_contract.lib import library, ordinary_customers_remedies
-from tests.sim_contract.test_pinned_picks import ALMSWOMAN_FREED
+from tests.sim_contract.pinned.test_pinned_picks import ALMSWOMAN_FREED
 
 SEEDS = (1, 2, 3)
 MAUD_RELEASED = ("abner_maud_changing", "abner_release_whole")

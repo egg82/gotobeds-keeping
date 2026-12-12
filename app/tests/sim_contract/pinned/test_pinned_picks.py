@@ -19,8 +19,10 @@ pick, because the player's own choice comes from the seed's random stream and mo
 ALMSWOMAN_FREED = ("wat_sedge_rings", "almswoman_freed")
 """Day 40's winning answer that frees Mother Sedge's almswoman rather than letting her ring lapse: named for the same reason."""
 WINDOWS = (range(0, 45), range(45, MAY_FAIR_ENDS))
-TOLD = (3, "diligent", "bryony_asked", (ALMSWOMAN_FREED,))
-KEPT = (1, "obliging", "you_asked", ())
+Pins = tuple[int, str, str, tuple[tuple[str, str], ...]]
+"""Seed, player, who asked for Gran's keeping, and the other answers pinned."""
+TOLD: Pins = (3, "diligent", "bryony_asked", (ALMSWOMAN_FREED,))
+KEPT: Pins = (1, "obliging", "you_asked", ())
 
 
 def _playing(seed: int, player: str, asked_by: str, aims: tuple[tuple[str, str], ...], checked: bool | range = False):
@@ -37,7 +39,7 @@ def _whole_run_checks(seed: int, player: str, asked_by: str, aims: tuple[tuple[s
 
 @pytest.mark.parametrize("window", WINDOWS, ids=lambda w: f"from day {w.start}")
 @pytest.mark.parametrize("pins", [TOLD, KEPT], ids=["wat_told", "kit_kept"])
-def test_wats_visit_plays_with_no_invariant_broken_in_each_window(pins: tuple, window: range):
+def test_wats_visit_plays_with_no_invariant_broken_in_each_window(pins: Pins, window: range):
     assert _playing(*pins, checked=window).failures == ()
 
 
