@@ -30,6 +30,7 @@ from .sweep.reach_summary import judge, write as write_reach_summary
 from .sweep.shard import active, owned, parse, use
 from .sweep.summary import write as write_summary
 from .branches.pool import Forked
+from .branches.floor import shard_targets
 from gotobeds_app.engine import World
 
 
@@ -178,7 +179,7 @@ def endings(library: Library, jobs: int) -> list[Failure]:
 
 def floor(library: Library, jobs: int = 1) -> list[Failure]:
     """The route floor (`branches/floor.py`), printing each target and visit let go, then every failure."""
-    checked = check_floor(library, jobs=jobs)
+    checked = check_floor(library, only=shard_targets(library.world()), jobs=jobs)
     for f in checked.floors:
         print_floor(f)
     print_squeeze(checked.runs, checked.squeezed)
@@ -206,8 +207,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="processes the seeded, branch, floor and reach runs are played across (CI passes its runner's cores)")
     args = parser.parse_args(argv)
     shard = parse(args.shard)
-    if shard.count > 1 and (args.summary is None or args.floor or args.endings or args.imperfect):
-        parser.error("a sharded sweep needs --summary, and only the sweep is sharded")
+    if shard.count > 1 and (args.summary is None or args.endings or args.imperfect):
+        parser.error("a sharded run needs --summary, and only the sweep, the floor and reach are sharded")
     use(shard)
     logs.setup()
     library = load_content()
