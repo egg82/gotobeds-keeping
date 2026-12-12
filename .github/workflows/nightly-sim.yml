@@ -121,8 +121,13 @@ jobs:
   imperfect:
     # The imperfect players, played for each acceptance's fork (docs/decisions/principles.md, "Every shown number comes
     # true"): work accepted at the counter can be finished alone by its due day.
+    # Eight legs, each playing its own eighth of the runs (`--shard`); `imperfect-check` fails unless the legs played every run once.
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/8", "2/8", "3/8", "4/8", "5/8", "6/8", "7/8", "8/8"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -134,12 +139,34 @@ jobs:
       - working-directory: app
         env:
           SEEDS: ${{ inputs.reach_seeds || '100' }}
-        run: python -m gotobeds_app.sim --imperfect --seeds "$SEEDS" --jobs "$(nproc)"
+        run: python -m gotobeds_app.sim --imperfect --seeds "$SEEDS" --jobs "$(nproc)" --shard ${{ matrix.shard }} --summary "$RUNNER_TEMP/summary.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: imperfect-summary-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/summary.json
+  imperfect-check:
+    # Every imperfect run was played once, by one leg (tools/check_sweep_summaries.py).
+    needs: imperfect
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: imperfect-summary-*
+          path: summaries
+      - run: python3 tools/check_sweep_summaries.py summaries/*/summary.json
   endings:
     # Every scene that waits on an ending, steered to it (docs/decisions/endings.md, "Once an ending is fixed, play is its own
     # scenes"); the pull request's sweep checks only that each ending is reached.
+    # Eight legs, each steering its own eighth of the scenes (`--shard`); `endings-check` fails unless the legs steered every scene
+    # once, and on a held line that names no scene.
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/8", "2/8", "3/8", "4/8", "5/8", "6/8", "7/8", "8/8"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -151,7 +178,23 @@ jobs:
       - working-directory: app
         run: |
           echo "nproc=$(nproc)"
-          time python -m gotobeds_app.sim --endings --jobs "$(nproc)"
+          time python -m gotobeds_app.sim --endings --jobs "$(nproc)" --shard ${{ matrix.shard }} --summary "$RUNNER_TEMP/summary.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: endings-summary-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/summary.json
+  endings-check:
+    # Every ending scene was steered once, by one leg, and every held line names a scene (tools/check_sweep_summaries.py).
+    needs: endings
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: endings-summary-*
+          path: summaries
+      - run: python3 tools/check_sweep_summaries.py summaries/*/summary.json
   tests:
     # The whole suite once a night, to collect the per-test retimes (app/tests/time_gate.py): a test that keeps passing on
     # its second timing is creeping toward the ceiling, and the report counts it across nights. One job, since the nightly
@@ -232,7 +275,7 @@ jobs:
     # nightly-red, or comments on the one already open, with the run and its violation lines. It also counts each
     # test's retimes over the last nights (tools/retimes.py) and reports one retimed on three of them, passed or not.
     # A job that runs past its timeout ends cancelled, not failed, and failure() alone skips the report then.
-    needs: [simulate, simulate-check, floor, reach, reach-check, imperfect, endings, tests, capture]
+    needs: [simulate, simulate-check, floor, reach, reach-check, imperfect, imperfect-check, endings, endings-check, tests, capture]
     if: ${{ always() }}
     runs-on: ubuntu-latest
     timeout-minutes: 3

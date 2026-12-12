@@ -52,12 +52,18 @@
 
 /* A phone's wall holds the rings at their own width beside the window and scrolls sideways, and the strip grows to the
    tallest frame, so nothing sits over a frame's Renew (#304). */
-[data-layout="tall"] .counter.back { grid-template-rows: auto auto minmax(min-content, 1fr) calc(var(--u) * 23px); }
+[data-layout="tall"] .counter.back { min-height: 100%; height: max-content; overflow: clip;
+  grid-template-rows: auto auto minmax(min-content, 1fr) calc(var(--u) * 23px); }
+[data-layout="tall"] .counter.back > .shelf { position: sticky; bottom: 0; z-index: 6; }
+/* The night's End label names where the night lands, so it gets a wider button on a narrow phone to stay inside the bar. */
+[data-layout="tall"] .counter.back .shelf .obj.end { flex: 2.2; }
 [data-layout="tall"] .keepings { overflow-x: auto; overflow-y: hidden; min-height: max-content; }
 /* A wide wall holds every ring: those past the beam's width hang on a second row under it, never hidden past its end; only
    where the rows outgrow the wall (a small screen at a large text size) does the wall scroll, its scrollbar shown. */
 [data-layout="wide"] .keepings { display: grid; grid-template-columns: repeat(var(--pegs, 6), minmax(0, max-content)); overflow-y: auto; }
 [data-layout="tall"] .keep { flex-shrink: 0; }
+/* Where a phone's wall is narrower than two rings (a 390-wide phone at 150% zoom), the rings wrap onto rows under the beam, so none hangs past the screen's edge. */
+@media (max-width: 380px) { [data-layout="tall"] .keepings { flex-wrap: wrap; overflow-x: visible; } [data-layout="tall"] .keep { flex-shrink: 1; max-width: 100%; box-sizing: border-box; } }
 [data-layout="wide"] .keep .kl { font-size: .85em; }
 /* A phone's empty wall: the caption stands just under the beam, centred in the gap between the window and the hearth,
    touching neither (the hearth is the corner's right-most 17 art pixels). */
