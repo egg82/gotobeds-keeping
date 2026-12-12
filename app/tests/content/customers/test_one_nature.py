@@ -1,4 +1,4 @@
-"""One remedy has one nature in the pool (docs/decisions/trade.md, "Route plants are made at the counter"): a remedy a visit
+"""One remedy has one nature in the pool (docs/decisions/trade.md, "Pool remedies come from Ebba's shelf, not the routes"): a remedy a visit
 wins with from Ebba's shelf is not owed made by another, since the case foot would say both."""
 from dataclasses import replace
 

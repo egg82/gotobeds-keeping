@@ -36,7 +36,6 @@ from ..passing.kept import Kept
 from ..state import State
 from ..world import World
 from .draw.rounds import Round
-from .draw.unfinished import unfinished_on
 
 FRONT = (Slot.MORNING, Slot.AFTERNOON)
 
@@ -105,8 +104,8 @@ def _holding_now(state: State, world: World) -> frozenset[int]:
         i for i, c in enumerate(pool.pool) if c.when is not None and holds(state, world, c.when))
 
 
-def waiting_on(world: World, day: int, held: frozenset[int] | None) -> frozenset[str]:
-    """The pool's visits that wait on `day`: an entry whose `events` skip the day, or whose `when` has not held yet
+def off_on(world: World, day: int, held: frozenset[int] | None) -> frozenset[str]:
+    """The pool's visits that cannot come on `day`: an entry whose `events` skip the day, or whose `when` has not held yet
     (`held` None: every `when` holds)."""
     pool = world.content.customers
     if pool is None:
@@ -116,12 +115,6 @@ def waiting_on(world: World, day: int, held: frozenset[int] | None) -> frozenset
         c.visit for i, c in enumerate(pool.pool)
         if (c.events is not None and not events & set(c.events))
         or (c.when is not None and (day <= after_day(world.content, c) or (held is not None and i not in held))))
-
-
-def off_on(world: World, day: int, held: frozenset[int] | None) -> frozenset[str]:
-    """The pool's visits that cannot come on `day`: those that wait (`waiting_on`) and those owing a made remedy whose
-    finish is not guaranteed (`unfinished_on`)."""
-    return waiting_on(world, day, held) | unfinished_on(world, day)
 
 
 def theirs(content: Content, day: int) -> frozenset[str]:

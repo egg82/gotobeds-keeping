@@ -16,7 +16,7 @@ from gotobeds_app.sim.run import play, steps
 from tests.sim_contract.lib import library
 
 DAY = 25
-SEED = 10
+SEED = 7
 
 
 def _day_25_mornings() -> list[tuple[str, State, World]]:

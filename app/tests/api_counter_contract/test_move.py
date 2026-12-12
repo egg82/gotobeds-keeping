@@ -1,4 +1,4 @@
-"""Moving a set-aside unit over HTTP: a game dealt seed 3 and played by the diligent player reaches day 17 with Amos's plaster
+"""Moving a set-aside unit over HTTP: a game dealt seed 6 and played by the diligent player reaches day 6 with Amos's plaster
 set aside and Wilf's, for the same remedy, still owed. The wall note of the promise without a unit offers the move naming
 the other villager; the move re-points the unit; each refusal is a 422 with its code and leaves the log as it was."""
 import secrets
@@ -12,7 +12,7 @@ from tests.api.seeded import seed, world_of
 from tests.api.seeding.played import until
 from tests.api.test_make_http import Maker, Save
 
-SEED = 3
+SEED = 6
 
 
 def squeezed(state: engine.State) -> bool:
@@ -41,7 +41,7 @@ def test_the_note_without_a_unit_offers_the_move_naming_the_villager_who_holds_o
     assert (ledger["amos_ache_stiff"]["set_aside"], ledger["amos_ache_stiff"]["move"]) == (True, None)
     move = ledger["wilf_ache_stiff"]["move"]
     assert (move["source"], move["villager"]["id"], move["remedy"]["id"]) == ("amos_ache_stiff", "amos", "mustard_plaster")
-    assert ledger["wilf_stomach_bad"]["move"] is None, "nobody holds a barley water for him to take"
+    assert ledger["hob_hands_chapped"]["move"] is None, "nobody holds a goose fat rub for him to take"
 
 
 def test_a_move_re_points_the_unit_and_the_offer_then_runs_the_other_way(save: Save) -> None:
@@ -55,7 +55,7 @@ def test_a_move_re_points_the_unit_and_the_offer_then_runs_the_other_way(save: S
 
 @pytest.mark.parametrize(("payload", "code"), [
     ({"visit": "nobody", "source": "amos_ache_stiff"}, "not_owed"),
-    ({"visit": "wilf_ache_stiff", "source": "wilf_stomach_bad"}, "not_same_remedy"),
+    ({"visit": "wilf_ache_stiff", "source": "ivy_hands_chilblains"}, "not_same_remedy"),
     ({"visit": "amos_ache_stiff", "source": "wilf_ache_stiff"}, "already_set_aside"),
     ({"visit": "wilf_ache_stiff", "source": "wilf_ache_stiff"}, "nothing_set_aside"),
 ])

@@ -9,7 +9,7 @@ from gotobeds_app.sim.violation import LINE_TWICE
 from tests.sim_contract.lib import library
 
 W = library().world()
-CUSTOMER, SCENE = "hob_ache_stiff", "hob_cough_chesty"
+CUSTOMER, SCENE = "hob_ache_stiff", "hob_cough_dry"
 
 
 def _at(state: State, beat: str, day: int) -> State:

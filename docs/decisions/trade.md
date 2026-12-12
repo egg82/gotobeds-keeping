@@ -81,19 +81,14 @@ visit's alone. Two promises owing one remedy at once is a squeeze the player set
 (`docs/decisions/counter.md`, "A promised remedy is set aside, and collected"); the route floor fails a run that is
 offered no move.
 
-## Route plants are made at the counter
+## Pool remedies come from Ebba's shelf, not the routes
 
-Coltsfoot tea (a dry cough, green) and willow-bark tea (rheumatism, and the ague's willow answer) are made from what
-Bryony's routes bring, so a pool visit whose real problem they meet owes them as made, whatever the season (design
-session, #828). Yarrow, horehound, peppermint and elder rob stay on Ebba's shelf: a rob is the syrup boiled down in autumn
-and kept through winter, and the others are the winter medicines the bible gives from the shelf. A remedy has one
-nature across the pool, made or shelf (`two_natures`, `app/gotobeds_app/content/customers/checks.py`).
-
-The draw brings a visit owing a route-plant remedy only on a day its finish is guaranteed within `promise_days`
-(`unfinished_on`, `app/gotobeds_app/engine/counter/draw/unfinished.py`); cart goods keep the content check above. A pool
-entry owing such a remedy that the draw brings on no played day of a season it is listed for is refused
-(`never_drawable`, `app/gotobeds_app/content/supply_checks.py`): such a twin is cut, not retargeted, since a coltsfoot
-cough out of season is simply not a visitor.
+No pool remedy is made from a plant Bryony's routes bring: the remedies such a plant answers are on Ebba's shelf in every
+season, since herbs are dried and kept and the shelf is that stock (the owner's choice, #828). Making the pool's coltsfoot and willow-bark teas from what Bryony's routes bring
+was tried and rejected: it held those customers off the days the plant was out of its window, and cut the visits that
+then could never come. A remedy has one nature across the pool, made or shelf (`two_natures`,
+`app/gotobeds_app/content/customers/checks.py`), and a pool entry that can owe a made remedy but that the draw brings on
+no played day of a season it is listed for is refused (`never_drawable`, `app/gotobeds_app/content/supply_checks.py`).
 
 ## The cart holds its afternoon
 
@@ -207,7 +202,7 @@ Today only the salve for reed cuts qualifies: Wilf's day-1 trade, Bryony's reed 
 
 From Candlemas nettles to Michaelmas sloes Bryony picks for the shop, and on a picking Wednesday the player chooses which of Ebba's routes she walks (design session, #828). Each Wednesday from day 80 to day 234 is a played day of the calendar event `picking`, with no customers, and each route is a sourcing of that event: the same shape as a cart lot, and the afternoon is held the same way (`event_hold`). From day 241 those Wednesdays are ordinary days and the afternoon is the herb bed.
 
-A route's `windows` give each plant a from and a to date; a route brings only the plants in season on the day it is taken, and a route with none in season does not come, so it is never offered (`brings_on` and `comes_in`, `app/gotobeds_app/engine/supply/comes.py`). The plants only routes bring are route-only ingredients, so the pool remedies that win with them are owed as made, and the ingredient guarantee counts a route as the day's one sourcing beside the herb bed and the cart (`guarantee.py`). A made remedy whose input only a route brings cannot be owed after Michaelmas: the guarantee decides, with no hand list.
+A route's `windows` give each plant a from and a to date; a route brings only the plants in season on the day it is taken, and a route with none in season does not come, so it is never offered (`brings_on` and `comes_in`, `app/gotobeds_app/engine/supply/comes.py`). The plants only routes bring are route-only ingredients, and the ingredient guarantee counts a route as the day's one sourcing beside the herb bed and the cart (`guarantee.py`). A made remedy whose input only a route brings cannot be owed after Michaelmas: the guarantee decides, with no hand list.
 
 Three routes, named for places the village already has, bring two wild plants that come from nowhere else (coltsfoot and willow bark), and sundew, which Bryony's own ask also brings. Each plant is on a route only in the months it is real for an East Anglian fen, one of each a walk (`app/gotobeds_app/content/data/sourcing.json`, `windows`; `app/tests/supply_contract/test_route_only.py` holds the months, the one supply, and each route's windows). **Holt and churchyard**: willow bark from 15 April to 9 September (it runs into harvest, the bark being separable all summer). **Drove and wash pasture**: coltsfoot 1 May to 10 July. **Lode bank and third post**: sundew June to August. A picking Wednesday on which no route brings anything is an ordinary day, with no "Picking" in the strip and no prompt (`picking_days`, `app/gotobeds_app/engine/supply/comes.py`, applied as the content is loaded): the last walk is Wednesday 9 September (day 220). The herb bed brings none of them.
 

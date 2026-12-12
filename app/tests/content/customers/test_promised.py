@@ -1,5 +1,5 @@
 """A pool customer who needs a remedy made up is promised it by `promise_days` and called back, never put on the ledger
-by being let go (docs/decisions/trade.md, "A made remedy is promised, then called back for"). Seed 17's day-one customer is
+by being let go (docs/decisions/trade.md, "A made remedy is promised, then called back for"). Seed 6's day-one customer is
 Amos with a stiff ache, who is owed a mustard plaster."""
 from dataclasses import replace
 from functools import cache
@@ -21,7 +21,7 @@ def _world() -> engine.World:
 
 
 def _at_amos(world: engine.World) -> engine.State:
-    state = engine.new_game(17, world)
+    state = engine.new_game(6, world)
     for command in FIRST:
         state = engine.apply(state, command, world)
     assert engine.counter(state, world) == AMOS

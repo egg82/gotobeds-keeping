@@ -6,6 +6,7 @@
     "diagnosis": [
       {"case": "bryony_gran_tired", "pieces": 2},
       {"case": "cough_chesty", "pieces": 2},
+      {"case": "cough_dry", "pieces": 2},
       {"case": "cough_feverish", "pieces": 2},
       {"case": "hands_chapped", "pieces": 2},
       {"case": "hands_chilblains", "pieces": 2},
@@ -64,6 +65,7 @@
       {"case": "cough_chesty_harvest", "pieces": 4},
       {"case": "stomach_indigestion_harvest", "pieces": 4},
       {"case": "hands_festered_harvest", "pieces": 4},
+      {"case": "cough_dry_harvest", "pieces": 4},
       {"case": "stomach_chill_harvest", "pieces": 4},
       {"case": "ache_rheumatism_harvest", "pieces": 4},
       {"case": "ache_stiff_harvest", "pieces": 4},
@@ -82,6 +84,7 @@
       {"case": "ankles_standing_harvest", "pieces": 4},
       {"case": "ague_sick_harvest", "pieces": 4},
       {"case": "hands_sting_harvest", "pieces": 4},
+      {"case": "cough_tight_harvest", "pieces": 4},
       {"case": "sleep_day_coming_harvest", "pieces": 4},
       {"case": "sleep_grief_harvest", "pieces": 4},
       {"case": "tooth_hollow_harvest", "pieces": 4},
