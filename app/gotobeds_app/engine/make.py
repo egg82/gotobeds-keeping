@@ -30,6 +30,7 @@ from typing import Literal
 
 from .commands import Make
 from .counter.aside import aside, asidable
+from .supply.finish import hours_now
 from .counter.visits import counter
 from .counter.wants import made
 from .content import Recipe
@@ -56,11 +57,6 @@ def _known(state: State, world: World, recipe: Recipe) -> bool:
 def known_recipes(state: State, world: World) -> tuple[Recipe, ...]:
     """The recipes the shopkeeper knows at `state`'s day and slot, in data order, makeable now or not."""
     return tuple(r for r in world.content.recipes if _known(state, world, r))
-
-
-def hours_now(state: State, recipe: Recipe) -> int:
-    """The hours `Make(recipe)` costs at `state`: the entry for the times it has been made, the last once past them."""
-    return recipe.hours[min(dict(state.made).get(recipe.id, 0), len(recipe.hours) - 1)]
 
 
 def _mastered(state: State, recipe: Recipe) -> State:
