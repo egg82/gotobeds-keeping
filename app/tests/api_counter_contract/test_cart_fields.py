@@ -53,6 +53,6 @@ def test_a_promise_with_the_input_in_stock_names_no_cart() -> None:
 
 
 def test_a_lapsing_pool_promise_names_the_last_cart_that_carried_it_in_its_window() -> None:
-    assert shown(cart(promise(25), "cart_missed", lapsing=True)) == ("ginger", 23, "tuesday", "Ginger was on Josiah's cart on Tuesday 24 February.")
+    assert shown(cart(promise(25), "cart_missed", lapsing=True)) == ("ginger", 23, "tuesday", "Josiah's cart had ginger on Tuesday 24 February.")
     assert cart(promise(25), "cart_missed") is None, "only the lapse names it"
     assert cart(promise(25, STORY), "cart_missed", STORY, lapsing=True) is None, "only a pool promise does"

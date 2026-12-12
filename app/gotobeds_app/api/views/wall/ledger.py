@@ -59,7 +59,7 @@ class LedgerView(BaseModel):
     Friday"). None otherwise."""
     cart_missed: CartDayView | None
     """On a pool promise that lapses (`lapsing`, the End sheet's lapses): the last cart day inside its window that carried an
-    input the shop lacked, with the note's line ("Mustard seed was on Josiah's cart on Friday."). None otherwise."""
+    input the shop lacked, with the note's line ("Josiah's cart had mustard seed on Friday."). None otherwise."""
     calls_back: CallBackView | None
     """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
     return in); None unless `set_aside`."""

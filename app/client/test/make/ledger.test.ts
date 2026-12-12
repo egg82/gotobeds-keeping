@@ -15,6 +15,7 @@ import orderedCart from '../source/fixtures/ordered_cart.json';
 // Put off undiagnosed: the villager and the date, nothing owed and nothing to set aside; it can still be turned down.
 const putOff = noteOf((commissionDue as StateView).ledger[0]!);
 assert.deepEqual(putOff, { visit: 'lettice_son_walks', who: 'Lettice Crane', owes: null, needs: [], due: 'By Sunday 8 March', aside: null,
+  move: null, cartNext: null, cartMissed: null,
   decline: { kind: 'decline', payload: { visit: 'lettice_son_walks' } }, letGo: null, asked: null, terms: [], short: null });
 // With no counter time left before it falls due, the note says so, keyed on the API's field.
 const lateEntry = { ...(commissionDue as StateView).ledger[0]!, no_counter_time: true };
@@ -34,7 +35,7 @@ const shelved = (madeForShelf as CommandResult).state;
 const shelf = noteOf(shelved.ledger[0]!, shelved.day);
 assert.deepEqual(shelf, {
   visit: 'bryony_gran_tired', who: 'Bryony Teale', owes: 'Sleep tea owed', needs: [], due: 'By Saturday 14 February',
-  aside: { kind: 'set_aside', payload: { visit: 'bryony_gran_tired' } }, decline: null, letGo: null, asked: null, terms: [],
+  aside: { kind: 'set_aside', payload: { visit: 'bryony_gran_tired' } }, move: null, cartNext: null, cartMissed: null, decline: null, letGo: null, asked: null, terms: [],
   short: null,
 });
 const actions = (ledger: StateView['ledger']): string[] => {

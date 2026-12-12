@@ -38,9 +38,9 @@ def _short(state: engine.State, world: engine.World, remedy: str) -> list[Ingred
     return [] if recipe is None else [IngredientView(id=x, name=names[x].name, icon=names[x].icon) for x, n in recipe.inputs if state.held(x) < n]
 
 
-def _view(state: engine.State, world: engine.World, line: str, one: IngredientView, day: int, good: str) -> CartDayView:
+def _view(state: engine.State, world: engine.World, line: str, one: IngredientView, day: int) -> CartDayView:
     shown = day_at(state, world, day)
-    return CartDayView(ingredient=one, day=shown, line=line_view(world.content, line, state, {"good": good, "due": day_text(engine.day_facts(state, world, day), engine.years_ahead(state, world, day))}))
+    return CartDayView(ingredient=one, day=shown, line=line_view(world.content, line, state, {"good": one.name[0].lower() + one.name[1:], "due": day_text(engine.day_facts(state, world, day), engine.years_ahead(state, world, day))}))
 
 
 def next_cart(state: engine.State, world: engine.World, remedy: str, due: int) -> CartDayView | None:
@@ -51,7 +51,7 @@ def next_cart(state: engine.State, world: engine.World, remedy: str, due: int) -
     if lots is None or not found:
         return None
     day, one = min(found, key=lambda f: f[0])
-    return _view(state, world, lots.needs, one, day, one.name[0].lower() + one.name[1:])
+    return _view(state, world, lots.needs, one, day)
 
 
 def missed_cart(state: engine.State, world: engine.World, visit: str, remedy: str, due: int) -> CartDayView | None:
@@ -64,7 +64,7 @@ def missed_cart(state: engine.State, world: engine.World, visit: str, remedy: st
     if not found:
         return None
     day, one = max(found, key=lambda f: f[0])
-    return _view(state, world, lots.missed, one, day, one.name)
+    return _view(state, world, lots.missed, one, day)
 
 
 def move_offer(state: engine.State, world: engine.World, visit: str) -> MoveView | None:
