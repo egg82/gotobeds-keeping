@@ -3,8 +3,9 @@ what a sourcing names exists, and it brings only what the supply calendar says i
 shown supply and what sourcing can put in stock are one fact. Only a forager brings later, and never past the days the
 calendar shows for certain, so the day it shows comes true. The cart's lots (`engine/content/kinds/lots.py`) are checked here too:
 the rotation names its event's sourcings and only those, every season the calendar has a list, every sourcing of the event is
-on some load, a lot takes only what the bought line can say, and its two lines exist. That every needed input is on a cart in
-time is `supply_checks.py`."""
+on some load, a lot takes only what the bought line can say, and its two lines exist. Bryony's picking (`engine/content/kinds/picking.py`) is checked too: it names a
+calendar event and lines that exist, a window names one of its sourcing's `brings`, and only an event sourcing has windows. That
+every needed input is on a cart or a route in time is `supply_checks.py`."""
 
 from collections.abc import Iterator
 
@@ -75,3 +76,30 @@ def check_lots(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield Problem(f"sourcing[{i}]", "never_on_cart")
         if s.id in carted:
             yield from (Problem(f"sourcing[{i}].wants[{j}]", "unsaid_payment") for j, w in enumerate(s.wants) if w not in lots.said)
+
+
+LINES = ("prompt", "prompt_wary", "walked", "walked_wary")
+
+
+def picking_lines(content: Content) -> list[tuple[str, tuple[str, ...], set[str]]]:
+    """The picking's lines as `checks.py` counts who says what: all in the shop's voice."""
+    picking = content.picking
+    return [] if picking is None else [(f"picking.{k}", (getattr(picking, k),), set[str]()) for k in LINES]
+
+
+def check_picking(content: Content, calendar: Calendar) -> Iterator[Problem]:
+    for i, s in enumerate(content.sourcing):
+        brought = {x for x, _ in s.brings}
+        for x, _, _ in s.windows:
+            if s.supply.kind != "event":
+                yield Problem(f"sourcing[{i}].windows", "not_event")
+                break
+            if x not in brought:
+                yield Problem(f"sourcing[{i}].windows.{x}", "not_brought")
+    picking = content.picking
+    if picking is None:
+        return
+    if picking.event not in {e.id for e in calendar.events}:
+        yield Problem("picking.event", "unknown_id")
+    lines = {x.id for x in content.lines}
+    yield from (Problem(f"picking.{k}", "unknown_id") for k in LINES if getattr(picking, k) not in lines)

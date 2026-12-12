@@ -177,6 +177,8 @@ whose heading is not in that file.
   or nothing.
 - [A remedy that cannot be made again says so](decisions/trade.md): the shelf and the trade card say a remedy nothing makes or
   brings in again is all there will be.
+- [Bryony walks the route you pick](decisions/trade.md): picking Wednesdays from day 73 to 234; each route brings what is in
+  season, her walks stop once she has asked for a keeping.
 
 ## What the shopkeeper knows: [decisions/grimoire.md](decisions/grimoire.md)
 

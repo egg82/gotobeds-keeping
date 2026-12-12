@@ -51,11 +51,17 @@ def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_village
     written = {d.day: dict(d.customers) for d in LIB.content.days.played}
     assert written[1] == written[2] == {Slot.MORNING: 1}
     quiet = {d.day for d in LIB.content.days.played if d.quiet}
+    assert LIB.content.picking is not None
+    picking = next(e for e in LIB.calendar.events if e.id == LIB.content.picking.event)
+    walking = {d for d in written if picking.when.holds(LIB.calendar.date_of(d))}
+    assert walking, "the control: the shipped days hold picking Wednesdays"
     anchor = {d for d in echo_only_days(LIB.content) if d < LIB.content.endings.day} | COBB_ALONE
     assert anchor - COBB_ALONE, "the control: the shipped days hold anchor days with no beat"
     for day, counts in written.items():
         if day == 7:
             assert counts == {}, "the walk to the third post comes home before the counter opens (#456)"
+        elif day in walking:
+            assert counts == {}, "a picking Wednesday has no customers: Bryony walks a route (docs/decisions/trade.md)"
         elif day in quiet:
             assert counts == {Slot.MORNING: 2}, "a quiet day keeps to its own scene and two customers (#632)"
         elif day in EASTER_EVE:

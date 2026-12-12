@@ -130,7 +130,7 @@ def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
 
 
 def _windows(data: Any, where: str) -> tuple[tuple[str, tuple[int, int], tuple[int, int]], ...]:
-    out = []
+    out: list[tuple[str, tuple[int, int], tuple[int, int]]] = []
     for k, v in mapping(data, where).items():
         w = obj(v, at(where, k), ("from", "to"))
         start, end = month_day(w["from"], at(at(where, k), "from")), month_day(w["to"], at(at(where, k), "to"))

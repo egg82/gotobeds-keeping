@@ -54,3 +54,19 @@ def test_a_remedy_already_in_hand_to_make_needs_only_the_make(remedy: str) -> No
     w = _world((10,))
     inputs = {"angelica_draught": "angelica", "warm_ginger": "ginger"}[remedy]
     assert finish_refusal(_morning(10, w, **{inputs: 1}), w, 10, remedy) is None
+
+
+def test_a_remedy_only_a_route_can_supply_is_finished_on_a_walking_day_and_not_before_or_once_her_walks_stop() -> None:
+    w = _world()
+    tea = next(r for r in w.content.recipes if r.makes == ANGELICA)
+    recipes = tuple(replace(r, inputs=(("sundew", 1),)) if r is tea else r for r in w.content.recipes)
+    sourcing = tuple(s for s in w.content.sourcing if s.id != "bryony_sundew")
+    sundew = replace(w, content=replace(w.content, recipes=recipes, sourcing=sourcing))
+    state = _morning(112, sundew)
+    assert finish_refusal(state, sundew, 116, ANGELICA) == "no_counter_time"
+    assert finish_refusal(state, sundew, 124, ANGELICA) is None
+    assert finish_refusal(replace(state, asked=(("ring", "bryony"),)), sundew, 124, ANGELICA) == "no_counter_time"
+    wider = tuple(replace(s, brings=(*s.brings, ("comfrey", 1))) if s.id == "route_lode" else s for s in sundew.content.sourcing)
+    both = replace(sundew, content=replace(sundew.content, sourcing=wider))
+    assert finish_refusal(state, both, 116, ANGELICA) == "no_counter_time"  # the route comes for comfrey, not the sundew it is out of season for
+    assert finish_refusal(state, both, 124, ANGELICA) is None

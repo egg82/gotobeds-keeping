@@ -5,7 +5,7 @@ from dataclasses import replace
 
 from gotobeds_app.content import check_content
 from gotobeds_app.content.load import DATA
-from gotobeds_app.engine.content import days_from_data
+from gotobeds_app.engine.content import ContentFormatError, days_from_data
 from gotobeds_app.services import shipped
 
 LIB = shipped()
@@ -25,6 +25,10 @@ def test_every_anchored_after_pushed_a_day_late_leaves_its_carter_day_unplayed()
     for i in found:
         planted = json.loads(json.dumps(RAW))
         planted["played"][i]["after"]["days"] += 1
-        content = replace(LIB.content, days=days_from_data(planted))
+        try:
+            content = replace(LIB.content, days=days_from_data(planted))
+        except ContentFormatError as refused:
+            assert refused.reason == "bad_value", "pushed onto a day another entry holds, the days are refused out of order"
+            continue
         reasons = {p.reason for p in check_content(content, LIB.calendar, LIB.cases)}
         assert "event_day_unplayed" in reasons, planted["played"][i]["after"]

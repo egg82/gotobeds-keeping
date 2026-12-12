@@ -214,8 +214,7 @@ from .content import (
     ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data, visit_from_data,
 )
 from .supply.schedule import (
-    CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_for, arrivals_on, coming_on, expected_on, offered, recipe_for,
-    schedule, short_between,
+    CERTAIN_DAYS, WEEK_DAYS, Arrival, RumourDay, Schedule, SupplyDay, arrivals_for, arrivals_on, coming_on, expected_on, offered, recipe_for, schedule, short_between,
 )
 from .supply.guarantee import unsourced, unsourced_between
 from .supply.lots import cart_days, lots_on, on_cart

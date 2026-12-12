@@ -36,6 +36,6 @@ class Picking:
 @faults_as(ContentFormatError)
 def picking_from_data(data: Any, where: str = "picking") -> Picking:
     o = obj(data, where, ("event", "closed", "wary", "prompt", "prompt_wary", "walked", "walked_wary", "source"))
-    return Picking(text(o["event"], at(where, "event")), when_from_data(o["closed"], at(where, "closed")),
-                   when_from_data(o["wary"], at(where, "wary")),
-                   *(text(o[k], at(where, k)) for k in ("prompt", "prompt_wary", "walked", "walked_wary")), source(o, where))
+    line = {k: text(o[k], at(where, k)) for k in ("prompt", "prompt_wary", "walked", "walked_wary")}
+    return Picking(event=text(o["event"], at(where, "event")), closed=when_from_data(o["closed"], at(where, "closed")),
+                   wary=when_from_data(o["wary"], at(where, "wary")), source=source(o, where), **line)

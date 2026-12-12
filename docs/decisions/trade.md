@@ -187,3 +187,14 @@ from the content (`no_more`: nothing in the content brings the remedy in), never
 Today only the salve for reed cuts qualifies: Wilf's day-1 trade, Bryony's reed cuts and her fen edge each want the one pot.
 
 - **Rejected:** keying the line on the salve's id. A second such remedy would read differently from the first.
+
+## Bryony walks the route you pick
+
+From Candlemas nettles to Michaelmas sloes Bryony picks for the shop, and on a picking Wednesday the player chooses which of Ebba's routes she walks (design session, #828). Each Wednesday from day 73 to day 234 is a played day of the calendar event `picking`, with no customers, and each route is a sourcing of that event: the same shape as a cart lot, and the afternoon is held the same way (`event_hold`). From day 241 those Wednesdays are ordinary days and the afternoon is the herb bed.
+
+A route's `windows` give each plant a from and a to date; a route brings only the plants in season on the day it is taken, and a route with none in season does not come, so it is never offered (`brings_on` and `comes_in`, `app/gotobeds_app/engine/supply/comes.py`). The plants only routes bring are route-only ingredients, so the pool remedies that win with them are owed as made, and the ingredient guarantee counts a route as the day's one sourcing beside the herb bed and the cart (`guarantee.py`). A made remedy whose input only a route brings cannot be owed after Michaelmas: the guarantee decides, with no hand list.
+
+Once Bryony has asked for a keeping her walks stop (`app/gotobeds_app/content/data/counter/picking.json`, `closed`): no route comes and the afternoon is the herb bed. While she is wary the walk still happens: the basket is left on the step and she takes the route from a slip (`wary`), with one line of narration for that morning. Both are `when`s on state, never on text. Rain changes only the flavour of a walk, never the basket.
+
+- **Rejected:** routes that bring only what existing recipes use. That is the herb bed with extra steps, and a Wednesday with no customers makes it a choice with nothing in it.
+- **Rejected:** one sourcing per window segment. Editing a window would change ids that saved commands name.

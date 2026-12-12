@@ -211,7 +211,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `lots.seasons.<season>[i][j]` for no sourcing of the event; `no_loads` at `lots.seasons.<season>` for a calendar
      season with no list; `never_on_cart` at `sourcing[i]` for a sourcing of the event no load names; `unsaid_payment` at
      `sourcing[i].wants[j]` for a payment of such a sourcing that `lots.said` does not word. Then Bryony's picking
-     (`picking_checks.py`): `not_event` at `sourcing[i].windows` for windows on a sourcing whose supply is no calendar
+     (`source_checks.py`): `not_event` at `sourcing[i].windows` for windows on a sourcing whose supply is no calendar
      event, `not_brought` at `sourcing[i].windows.<id>` for a window on an ingredient it does not bring; `unknown_id` at
      `picking.event` for no calendar event and at `picking.prompt`, `picking.prompt_wary`, `picking.walked` or
      `picking.walked_wary` for no line.

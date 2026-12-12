@@ -2,15 +2,15 @@
 accepted one spends the hours it showed, takes the remedy it showed and brings what it listed, at once or, for one that
 arrives later, as coming on the day it showed (docs/decisions/principles.md, "Every shown number comes true")."""
 
-from gotobeds_app.engine import Coming, Refused, Source, Sourcing, State, World, apply, offers
+from gotobeds_app.engine import Coming, Refused, Source, Sourcing, State, World, apply, brings_on, offers
 
 from .violation import SOURCE_SHOWN, Violation
 
 
-def _moved(before: State, after: State, shown_takes: str | None, sourcing: Sourcing) -> list[str]:
+def _moved(before: State, after: State, shown_takes: str | None, sourcing: Sourcing, world: World) -> list[str]:
     wrong: list[str] = []
     later = sourcing.arrives_in_days > 0
-    for item, n in sourcing.brings:
+    for item, n in brings_on(world, sourcing, before.day):
         if after.held(item) - before.held(item) != (0 if later else n):
             wrong.append(f"{item} moved {after.held(item) - before.held(item)}, {0 if later else n} shown")
     coming = after.coming[len(before.coming):]
@@ -34,7 +34,7 @@ def attempt_source(state: State, command: Source, world: World) -> tuple[State |
         return None, []
     if shown is None or not listed:
         return after, [Violation(SOURCE_SHOWN, f"{command.sourcing}: not listed as accepted, accepted")]
-    found = [Violation(SOURCE_SHOWN, f"{command.sourcing}: {w}") for w in _moved(state, after, shown.takes, shown.sourcing)]
+    found = [Violation(SOURCE_SHOWN, f"{command.sourcing}: {w}") for w in _moved(state, after, shown.takes, shown.sourcing, world)]
     spent = state.hours_left - after.hours_left
     if spent != shown.sourcing.hours:
         found.append(Violation(SOURCE_SHOWN, f"{command.sourcing}: {shown.sourcing.hours} hours shown, {spent} spent"))
