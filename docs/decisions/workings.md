@@ -576,9 +576,10 @@ that many are offered an open day slot for the first make and an open night for 
 ending). The chestnut bottle never counts, since its horse chestnuts come only as a patron's terms. The check assumes
 Assessor level 0: a night the Assessor seals is work the player loses, as `deadlines.py` counts work missed in a seal.
 A case that fails is a content defect, refused unless held in `afford_held.json` with the issue that fixes it, a list that
-may only shrink and fails on a held case now in reach; it is empty. Tom's cheapest burn takes three memories and only the
-sleep tea and the fog syrup are offered when he asks on day 176, but the angelica draught comes on day 185, inside his
-ten days: he makes it and burns it that night, or does both on 186.
+may only shrink and fails on a held case now in reach; it is empty. The check counts recipes offered, not made: what a
+player holds is per run, and a plan that run cannot pay is greyed with its reason before the bundle opens. With the
+recipes the shop ships, every forgetting is payable from its asking day, Tom's included; a year with too few recipes is
+the diagnosis ramp's to fix (#303). The tests plant a restricted recipe set so the refusals still bite.
 The simulator counts the same recipes (`recipes_offered`). For an outcome they cannot pay for (a lost wish, one
 herb dearer), its branch run also takes Wat's horse chestnuts on his last visit before the ask and makes the chestnut
 bottle before the burn (`app/gotobeds_app/sim/branches/memories.py`), so every outcome is steered. The diligent player takes

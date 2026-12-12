@@ -39,3 +39,20 @@ def test_salt_and_spirits_on_one_cart_day_are_two_sourcings_and_a_cycle_of_carts
     assert unsourced(world, both, day, day) == ("salt", "spirits")
     assert unsourced(world, both, day, day + 11) == ()
     assert unsourced(world, [("salt", 2)], day, day) == ("salt",)  # control: one bag a day
+
+
+def _priced(world: World, wants: tuple[str, ...]) -> World:
+    sourcing = tuple(replace(s, wants=wants) if s.supply.kind == "event" else s for s in world.content.sourcing)
+    return World(world.calendar, replace(world.content, sourcing=sourcing))
+
+
+def test_a_lot_counts_only_when_its_price_is_payable_by_a_player_on_no_patrons_route() -> None:
+    world: World = shipped().world()
+    day = next(d for d in range(3, 40) if any(a.by == "event" and "salt" in a.ingredients for a in arrivals_on(world, d)))
+    assert unsourced(world, [("salt", 1)], day, day) == ()
+    assert unsourced(_priced(world, ("sage",)), [("salt", 1)], day, day) == ()  # a herb the bed grows
+    assert unsourced(_priced(world, ("sleep_tea",)), [("salt", 1)], day, day) == ()  # a remedy a known recipe makes from one
+    assert unsourced(_priced(world, ("moonstone",)), [("salt", 1)], day, day) == ("salt",)  # a good nobody holds
+    assert unsourced(_priced(world, ("moonstone",)), [("salt", 1)], day, day + 11) == ("salt",)
+    assert day < 185 and unsourced(_priced(world, ("angelica_draught",)), [("salt", 1)], day, day) == ("salt",)  # its recipe is not known yet
+    assert unsourced(_priced(world, ("angelica_draught",)), [("salt", 1)], 190, 200) == ()  # control: known by then

@@ -34,7 +34,8 @@ pays for two lots (sage and bog myrtle), and the size of a lot is the lever, not
 The guarantee is a content check that fails: every made-remedy promise, from every day it can open, has its inputs
 reachable within its `promise_days`, and every input a standing want needs is reachable within the week from its scene, by
 a player who sources once a day, from the herb bed or a lot on the cart that day (`not_sourced_in_time`;
-`engine/supply/guarantee.py`). Nothing is rolled and no lot is held back, so a miss is the player's: the simulator reads each
+`engine/supply/guarantee.py`). A lot counts only on a day its price is payable: one of its `wants` is a herb or a counter
+remedy a player on no patron's route can hold by then, since a trade offered in goods nobody holds is not offered. Nothing is rolled and no lot is held back, so a miss is the player's: the simulator reads each
 commission that lapses owing a remedy as "a source was offered in the window" or "none was offered", and the second is a
 failure (`sim/guarantee/misses.py`). Which lot was bought today is saved state (`State.bought`, a lot's id and the day, added
 at checkpoint FORMAT 8 with an empty `UPGRADES` step, since no live save holds one), so a second `Source` on a bought lot is

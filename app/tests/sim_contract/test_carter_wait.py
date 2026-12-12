@@ -50,13 +50,14 @@ def test_a_committed_carter_wait_reaches_an_afternoon_where_the_cart_can_be_used
 
 
 def test_the_wait_is_refused_when_the_shop_holds_nothing_the_cart_takes() -> None:
-    unset = [(b, w) for _, b, w in _day_25_mornings() if not any(o.set_aside for o in b.ledger)]  # a call-back due first is `played_day_between`
-    assert unset
-    for before, world in unset:
+    """A call-back due first (a set-aside held) is refused `played_day_between`; the rest `no_sourcing_on_arrival`."""
+    refused_with: dict[bool, set[str]] = {True: set(), False: set()}
+    for _, before, world in _day_25_mornings():
         assert not any(before.held(r) for r in ("bottled_stock", "sleep_tea"))
         with pytest.raises(Refused) as refused:
             preview_wait(before, world, "carter")
-        assert refused.value.reason == "no_sourcing_on_arrival"
+        refused_with[any(o.set_aside for o in before.ledger)].add(refused.value.reason)
+    assert refused_with == {True: {"played_day_between"}, False: {"no_sourcing_on_arrival"}}
 
 
 def test_the_wait_is_offered_once_the_shop_holds_a_bottled_remedy() -> None:
