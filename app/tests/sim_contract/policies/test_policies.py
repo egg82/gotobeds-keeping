@@ -191,6 +191,7 @@ def test_a_back_step_whose_line_never_plays_turns_the_pace_check_red(monkeypatch
         return ()
 
     monkeypatch.setattr(order, "at_dawn", never)
+    monkeypatch.setattr(order, "at_step", never)
     _, found = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
     [bad] = [f for f in found if f.player == YES.name]
     assert bad.violation.invariant == EBBA_PACE and "never played" in bad.violation.detail
