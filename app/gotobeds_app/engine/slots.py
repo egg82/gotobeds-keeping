@@ -35,16 +35,23 @@ def is_shut(state: State, world: World, day: int, slot: Slot) -> bool:
             or (slot is Slot.NIGHT and day in sealed_nights(state, world)))
 
 
-def counter_time_left(state: State, world: World, due: int) -> bool:
-    """A front-counter slot from now through `due` is open, where a counter remedy could still be made: this one while it
-    has hours left, or a later one. With none, work owing a counter remedy is refused `no_counter_time`
-    (`counter/visits.py`, `owe`)."""
+def counter_time_left(state: State, world: World, due: int, steps: tuple[int, ...] = ()) -> bool:
+    """Hours enough for the cheapest finish of a counter remedy: the open front-counter hours from now through `due` take
+    each of `steps` (a sourcing, then the make) whole in one slot, in order, as `spend` refuses an over-run. With none
+    left, work owing a counter remedy is refused `no_counter_time` (`counter/visits.py`, `owe`). With no steps, a slot with
+    hours is enough."""
     counter = (Slot.MORNING, Slot.AFTERNOON)
-    if state.slot in counter and state.hours_left > 0 and not is_shut(state, world, state.day, state.slot):
-        return True
-    later = [(state.day, s) for s in counter if ORDER.index(s) > ORDER.index(state.slot)]
-    later += [(d, s) for d in range(state.day + 1, due + 1) for s in counter]
-    return any(not is_shut(state, world, d, s) for d, s in later)
+    ahead = [(d, s) for d in range(state.day, due + 1) for s in counter
+             if d > state.day or (state.slot in counter and ORDER.index(s) >= ORDER.index(state.slot))]
+    room = [state.hours_left if (d, s) == (state.day, state.slot) else SLOT_HOURS[s] for d, s in ahead if not is_shut(state, world, d, s)]
+    for step in steps or (1,):
+        room = [h for h in room if h > 0]
+        while room and room[0] < step:
+            room.pop(0)
+        if not room:
+            return False
+        room[0] -= step
+    return True
 
 
 def enter(state: State, world: World, day: int, slot: Slot) -> State:
