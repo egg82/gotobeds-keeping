@@ -118,18 +118,30 @@ def test_a_regular_rides_only_on_a_day_where_a_visit_of_theirs_comes() -> None:
         "bryony_grey_hair": "bryony", "hob_looks_old": "hob", "wilf_gone_old": "wilf"}
 
 
-def test_a_riding_scene_without_its_once_or_its_condition_is_refused() -> None:
-    def problems(**when: tuple[engine.When, ...]) -> set[tuple[str, str]]:
-        scenes = tuple(replace(s, when=engine.When(None, ("step",), hold="post", also=when["also"]))
-                       if s.id == "hob_comes_by_front" else s for s in LIB.content.scenes)
-        found = check_content(replace(LIB.content, scenes=scenes), WORLD.calendar, LIB.cases)
-        return {(p.where, p.reason) for p in found}
-    once = engine.When("hob_comes_by_front", ("unmet",))
-    assert problems(also=(once,)) == set()
+def hob_ride_problems(when: engine.When | None, also: tuple[engine.When, ...]) -> set[tuple[str, str]]:
+    """What the content check refuses once Hob's front-door scene waits on `when` (the shipped one when None), with `also`."""
+    scenes = tuple(replace(s, when=when if when is not None else engine.When(None, ("step",), hold="post", also=also))
+                   if s.id == "hob_comes_by_front" else s for s in LIB.content.scenes)
+    return {(p.where, p.reason) for p in check_content(replace(LIB.content, scenes=scenes), WORLD.calendar, LIB.cases)}
+
+
+def ride_where() -> str:
     [riding] = [i for i, r in enumerate(LIB.content.days.riding) if r.scene == "hob_comes_by_front"]
-    where = f"days.riding[{riding}].scene"
-    assert problems(also=()) == {(where, "ride_without_once")}
-    assert problems(also=(engine.When("hob_comes_by_front", ("seen",)),)) == {(where, "ride_without_once")}
-    bare = replace(LIB.content, scenes=tuple(replace(s, when=engine.When("hob_comes_by_front", ("unmet",)))
-                                             if s.id == "hob_comes_by_front" else s for s in LIB.content.scenes))
-    assert {(p.where, p.reason) for p in check_content(bare, WORLD.calendar, LIB.cases)} == {(where, "ride_without_condition")}
+    return f"days.riding[{riding}].scene"
+
+
+def test_a_riding_scene_with_its_once_and_its_condition_is_accepted() -> None:
+    assert hob_ride_problems(None, (engine.When("hob_comes_by_front", ("unmet",)),)) == set()
+
+
+def test_a_riding_scene_without_its_once_is_refused() -> None:
+    assert hob_ride_problems(None, ()) == {(ride_where(), "ride_without_once")}
+
+
+def test_a_riding_scene_whose_once_is_not_unmet_is_refused() -> None:
+    assert hob_ride_problems(None, (engine.When("hob_comes_by_front", ("seen",)),)) == {(ride_where(), "ride_without_once")}
+
+
+def test_a_riding_scene_without_its_condition_is_refused() -> None:
+    bare = engine.When("hob_comes_by_front", ("unmet",))
+    assert hob_ride_problems(bare, ()) == {(ride_where(), "ride_without_condition")}
