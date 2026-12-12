@@ -50,7 +50,7 @@ def per_pr_day(lib: Library) -> int:
     return target_day(lib) if endings is None else min(target_day(lib), endings.day + 1)
 
 
-WINDOWS = (range(0, 40), range(40, 120), range(120, 10_000))
+WINDOWS = (range(0, 40), range(40, 120), range(120, 200), range(200, 10_000))
 """The days each test of a seeded run checks, so that each is under the per-test ceiling with room: the early days hold the
 most steps. Each plays the run from the start, the days before its own unchecked, and stops where its own end."""
 
@@ -63,13 +63,18 @@ def test_the_shipped_content_plays_with_no_invariant_broken(seed: int, player: s
     assert run.failures == ()
 
 
+REPLAYED_TO = 120
+"""The day a seeded run's log is replayed to in a pull request: the replay costs about as much as the play again, and a
+log's replay is the same pure `apply` on every day. The sweep's and the nightly's checked runs replay the whole year's."""
+
+
 @pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
 @pytest.mark.parametrize("seed", SEEDS)
-def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed: int, player: str):
-    """The run the window tests check, played to the end with nothing checked on the way: its log replays to its state,
-    and the days it played are those the content has."""
+def test_a_seeded_run_reaches_its_day_and_plays_the_days_it_should(seed: int, player: str):
+    """The run the window tests check, played to the end with nothing checked on the way: the days it played are those the
+    content has."""
     run = play(library(), seed, player, per_pr_day(library()), checked=False)
-    assert run.failures == () and check_replay(seed, run.log, library().world(), run.state) == []
+    assert run.failures == ()
     ended = run.state.ending is not None and over(run.state, library().world())  # an ending's end card stops play
     assert run.state.day >= per_pr_day(library()) or ended
     walked = walk_day(run.state, library().world())  # the days after the dawn the shopkeeper walks into the marsh are never played; the dawn itself is reached
@@ -77,6 +82,13 @@ def test_a_seeded_run_reaches_its_day_replays_and_plays_the_days_it_should(seed:
     ungated = {d.day for d in days if any(when_of(library().world(), b) is None for beats in d.beats.values() for b in beats)}
     assert ungated <= run.readout.played_days <= {d.day for d in days}  # a branch's days come only on its branch
     assert run.readout.total() and run.readout.minutes > 0
+
+
+@pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
+@pytest.mark.parametrize("seed", SEEDS)
+def test_a_seeded_runs_log_replays_to_its_state(seed: int, player: str):
+    run = play(library(), seed, player, min(REPLAYED_TO, per_pr_day(library())), checked=False)
+    assert run.failures == () and run.log and check_replay(seed, run.log, library().world(), run.state) == []
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():

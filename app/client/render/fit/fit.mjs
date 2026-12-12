@@ -14,19 +14,27 @@ import { build } from 'esbuild';
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright-core';
 import { coveredBy, cutOff, innerScrolls, spills } from './fit-check.mjs';
+import { afterHeld } from './held.mjs';
 import { FRONT, OPENING, SLIPS, frontStub } from './fit-front.mjs';
 import { SCREENS } from '../screens.mjs';
 import { reach, stub } from '../stage.mjs';
 
-/** [name, CSS width, CSS height, device pixel ratio]: 4K at 100/150/200% and a 1080p laptop, at browser zoom 100/125/150%. */
+/** [name, CSS width, CSS height, device pixel ratio, 'column' when the layout is the phone's scrolling column]: 4K at 100/150/200% and a 1080p laptop, at browser zoom 100/125/150%. */
 const VIEWPORTS = [
   ['4K 100%', 3840, 2030, 1], ['4K full screen', 3840, 2160, 1], ['4K 100% zoom 125', 3072, 1624, 1.25],
   ['4K 150%', 2560, 1310, 1.5], ['4K 100% zoom 150', 2560, 1353, 1.5], ['4K 150% zoom 125', 2048, 1048, 1.875],
   ['1080p (4K 200%)', 1920, 950, 1], ['1080p full screen', 1920, 1080, 1], ['4K 150% zoom 150', 1707, 873, 2.25],
-  ['1080p zoom 125', 1536, 760, 1.25], ['1080p zoom 150', 1280, 633, 1.5],
+  ['1080p zoom 125', 1536, 760, 1.25], ['1080p zoom 150', 1280, 633, 1.5], ['phone zoom 150', 260, 563, 1.5, 'column'],
 ];
 const PREFS = ['normal', 'large', 'larger'].flatMap((size) => ['pixel', 'plain'].map((font) => ({ size, font })));
 const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
+
+/** What a 390-wide phone at 150% browser zoom (260x563) is walked on: the counter, a cart afternoon's supplies sheet, lot cards and
+ * payment prompt, the End sheet, the mortar, the threading, bottle and unthreading screens, the back room, the window
+ * and the diagnosis table. */
+const PHONE = ['resting, with a commission on the wall', 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'mortar', 'mortar, asking who the tea is for',
+  'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
+  'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
 
 /** CI's walk: the 1080p laptop and the smallest art scale (whose type floor makes text the largest share of the screen),
  * at the largest text in both fonts, over one screen of each kind. Everything else scales with the art, so 4K draws the
@@ -40,7 +48,7 @@ const CI = {
     'diagnosis', 'bottle', 'forgetting', 'unthreading', 'the lane', 'Settings', 'Settings, credits', 'saves',
     'another device', 'opening, naming the shop', 'opening, its last line'],
   /** [view, screen] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll. */
-  extra: [['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
+  extra: [...PHONE.map((on) => ['phone zoom 150', on]), ['4K 100%', 'calendar, a wait\'s costs'], ['4K full screen', 'calendar'], ['4K 100%', 'back room, six slack rings'],
     ['4K full screen', 'back room, six slack rings']],
 };
 
@@ -56,6 +64,9 @@ const PLANTS = {
   'the talk slip clipping its line': ['the longest line said', '1080p (4K 200%)', '.slip { max-height: 6em; overflow: hidden; }'],
   'the notes run out of the ledger over the bar, unclipped': ['resting, with a commission on the wall', '1080p (4K 200%)',
     '.ledger-col { overflow: visible !important; align-content: end !important; } .ledger-col > .ledger { margin-bottom: -4em; }'],
+  'the phone\'s ledger pushed out past the screen\'s edge': ['resting, with a commission on the wall', 'phone zoom 150', '.ledger-col { position: relative !important; left: 8em !important; }'],
+  'the End label taller than the bar': ['resting, the fullest stock', 'phone zoom 150', 'nav.shelf.region span { line-height: 2 !important; }'],
+  'a new clip on the screen that holds one': ['resting, the fullest stock', 'phone zoom 150', '.plaque, .slip { position: relative !important; left: 9em !important; }'],
   'the week scrolling with its scrollbar hidden': ['calendar, a wait\'s costs', '1080p zoom 150', '.calendar-sheet > .cal { scrollbar-width: none; }'],
   'the 4K calendar with tall leaves and the wait under the week': ['calendar, a wait\'s costs', '4K 100%',
     '.calendar-sheet { gap: 1em !important; padding: 1em !important; } .calendar-sheet .week .leaf { min-height: 9em !important; } [data-layout="wide"] .calendar-sheet .wait-detail { display: grid !important; }'],
@@ -66,11 +77,12 @@ const prefsModule = (await build({ entryPoints: ['src/shell/prefs.ts'], bundle: 
 const view = (name) => VIEWPORTS.find((v) => v[0] === name);
 const screen = (name) => ALL.find((s) => s.name === name) ?? (() => { throw new Error(`no screen named "${name}"`); })();
 
-async function open(browser, [, width, height, dpr], target) {
+async function open(browser, [, width, height, dpr, column], target) {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: dpr });
   if (target.front === undefined) { await stub(page, target); await reach(page, target); } else { await frontStub(page); await target.front(page); }
   if (target.after !== undefined) await page.evaluate(...target.after);
   page.covers = target.covers;
+  page.column = column !== undefined;
   await page.addStyleTag({ content: STILL });
   await page.addScriptTag({ content: prefsModule });
   return page;
@@ -85,7 +97,7 @@ async function measure(page, prefs) {
     await document.fonts.ready;
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
   }, prefs);
-  return [...(await page.evaluate(cutOff)), ...(await page.evaluate(spills))];
+  return [...(await page.evaluate(cutOff, page.column)), ...(await page.evaluate(spills))];
 }
 
 /** What is cut off at `v`, and at 4K any box that scrolls its own contents too. */
@@ -105,7 +117,7 @@ async function walk(browser, v, target, prefsList) {
   const page = await open(browser, v, target);
   const out = [];
   for (const prefs of prefsList) {
-    const found = await read(page, v, prefs);
+    const found = afterHeld(await read(page, v, prefs), v[0], target.name);
     if (process.env.SHOTS !== undefined && found.length > 0) await shoot(page, target, v, prefs);
     out.push([found.length === 0, `${v[0]}, ${prefs.size} ${prefs.font}, ${target.name}: ${found.length === 0 ? 'ok' : found.join('; ')}`]);
   }
@@ -116,7 +128,7 @@ async function walk(browser, v, target, prefsList) {
 async function planted(browser, name, [on, at, css]) {
   const page = await open(browser, view(at), screen(on));
   await page.addStyleTag({ content: css });
-  const found = await read(page, view(at), CI.prefs[0]);
+  const found = afterHeld(await read(page, view(at), CI.prefs[0]), at, on);
   await page.close();
   return [[found.length > 0, `plant "${name}": ${found.length > 0 ? 'caught' : 'MISSED'}`]];
 }
