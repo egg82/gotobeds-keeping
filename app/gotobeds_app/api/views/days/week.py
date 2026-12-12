@@ -44,14 +44,24 @@ def cart_line(state: engine.State, world: engine.World) -> str | None:
     return None
 
 
+def _without_picking(facts: engine.DayFacts, world: engine.World) -> engine.DayFacts:
+    """`facts` with Bryony's picking left out: the strip names it no more once her walks have stopped."""
+    gone = world.content.picking.event if world.content.picking else None
+    names = {e.village_name for e in world.calendar.events if e.id == gone}
+    return replace(facts, events=tuple(e for e in facts.events if e.id != gone),
+                   village_names=tuple(n for n in facts.village_names if n not in names))
+
+
 def week_view(state: engine.State, world: engine.World) -> list[WeekDayView]:
     walk = engine.walk_day(state, world)
+    stopped = engine.picking_closed(state, world)
     owing = [] if engine.frozen(state) else list(state.ledger)
     villagers = {v.id: v.villager for v in world.content.visits}
     out: list[WeekDayView] = []
     for one in engine.week(state, world):
         walked = walk is not None and one.facts.day >= walk
         facts = replace(one.facts, events=(), feast=None, village_names=()) if walked else one.facts
+        facts = _without_picking(facts, world) if stopped else facts
         due = [] if walked else [person(world.content, villagers[o.visit]) for o in owing if o.due == one.facts.day]
         out.append(WeekDayView(day=day_shown(state, world, facts), played=one.played, due=due))
     return out

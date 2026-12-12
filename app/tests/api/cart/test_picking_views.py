@@ -75,3 +75,13 @@ def test_the_tied_line_reaches_the_page_as_the_closing_once_the_tie_closes_the_p
     untied = state_view(1, _at(80, engine.Slot.MORNING), WORLD).closing
     assert untied is None or "walk Ebba's routes" not in _text(untied)
     assert shown.route_prompt is None
+
+
+def test_the_strip_does_not_say_picking_once_the_tie_closes_the_walks() -> None:
+    def names(state: engine.State) -> list[list[str]]:
+        return [d.day.village_names for d in state_view(1, state, WORLD).week]
+    open_, tied = names(_at(80)), names(_at(80, asked=TIED))
+    assert open_[0] == ["Picking"] and "Picking" in sum(open_, [])
+    assert "Picking" not in sum(tied, []), "the walks have stopped: the strip names no picking"
+    assert "picking" not in {e.id for d in state_view(1, _at(80, asked=TIED), WORLD).week for e in d.day.events}
+    assert "picking" in {e.id for d in state_view(1, _at(80), WORLD).week for e in d.day.events}

@@ -27,9 +27,14 @@ def brings_on(world: World, sourcing: Sourcing, day: int) -> tuple[tuple[str, in
     return tuple((x, n) for x, n in sourcing.brings if x not in spans or _in(spans[x], on))
 
 
+def picking_closed(state: State, world: World) -> bool:
+    """Bryony's walks have stopped (`kinds/picking.py`, `closed`): the same on every day from today on."""
+    return world.content.picking is not None and holds(state, world, world.content.picking.closed)
+
+
 def walks_closed(state: State, world: World, sourcing: Sourcing) -> bool:
-    """`sourcing` is one of Bryony's routes and her walks have stopped (`kinds/picking.py`, `closed`)."""
-    return is_route(world, sourcing) and world.content.picking is not None and holds(state, world, world.content.picking.closed)
+    """`sourcing` is one of Bryony's routes and her walks have stopped."""
+    return is_route(world, sourcing) and picking_closed(state, world)
 
 
 def comes_in(world: World, sourcing: Sourcing, day: int, slot: Slot, state: State | None = None) -> bool:
