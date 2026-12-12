@@ -70,6 +70,8 @@ class Line:
     hand: str | None = None
     """Whose hand the page writes the line in, one of `HANDS` (Ebba's, with no portrait); None: as its speaker's."""
     names_weekday: tuple[str, ...] = ()  # weekdays named as one particular day, never a habit (`content/weekday_lines`)
+    enters: bool = False
+    """The line brings its villager in: a first meeting whose beat opens on one skips the arrival (`standing/met.py`)."""
 
     @property
     def text(self) -> str:

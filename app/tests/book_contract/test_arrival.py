@@ -5,7 +5,7 @@ from dataclasses import replace
 
 from gotobeds_app.engine import World, new_game
 from gotobeds_app.sim import Readout, Run, play
-from gotobeds_app.sim.showings import HELD_SECOND_ENTRANCE, Showings, arrivals, cast_of, lines_of
+from gotobeds_app.sim.showings import Showings
 from gotobeds_app.sim.story.history import check_history, shown_entries
 from gotobeds_app.sim.violation import ARRIVAL
 from tests.sim_contract.lib import day_one_world, library
@@ -31,34 +31,6 @@ def test_a_first_meeting_with_no_arrival_is_caught() -> None:
 def test_an_arrival_with_no_line_in_their_own_voice_is_caught() -> None:
     assert _first_showing(_bryony(day_one_world(), ("bryony_arrives",))) == [
         "day 1: bryony's arrival at bryony_gran_tired has no line of theirs"]
-
-
-def _entrances(world: World, beat: str) -> list[str]:
-    state = new_game(1, world)
-    return [v.detail for v in arrivals(state, world, beat, lines_of(world, beat, state)[0]) if "second entrance" in v.detail]
-
-
-def test_cobbs_first_meeting_plays_one_entrance() -> None:
-    assert _entrances(library().world(), "cobb_introduced") == []
-
-
-def test_a_beat_that_opens_on_narration_after_the_arrival_is_a_second_entrance() -> None:
-    world = library().world()
-    scenes = tuple(replace(s, lines=("cobb_intro_trap", *s.lines)) if s.id == "cobb_introduced" else s for s in world.content.scenes)
-    planted = replace(world, content=replace(world.content, scenes=scenes))
-    assert _entrances(planted, "cobb_introduced") == [
-        "day 1: cobb_introduced opens on a second entrance, cobb_intro_trap, after the arrival"]
-
-
-def _own_first(world: World, beat: str) -> str:
-    """The first line of `beat` after its cast's arrivals, with nobody met."""
-    arrival = sum(len(v.arrival) for v in world.content.villagers if v.id in cast_of(world, beat))
-    return lines_of(world, beat, new_game(1, world))[0][arrival]
-
-
-def test_every_held_second_entrance_still_opens_on_narration() -> None:
-    world = library().world()
-    assert {b for b in HELD_SECOND_ENTRANCE if world.content.line_by_id[_own_first(world, b)].speaker == "shop"} == HELD_SECOND_ENTRANCE
 
 
 def test_a_seeded_run_meets_everyone_with_an_arrival() -> None:

@@ -32,7 +32,8 @@ Keys, with optional ones marked `?`:
 
 ```
 villager:   {"id", "name", "role": "patron" | "regular" | "keeper", "portrait"?: sprite id, "arrival"?: [line id, ...] (at
-             least 1; read before the first beat that brings them to the counter), "source"}
+             least 1; read before the first beat that brings them to the counter, unless that beat's first line
+             `enters`), "source"}
 ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false),
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
              "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`),
@@ -58,6 +59,8 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
              step, to 7 on the step, none on the counter or the front), "light"?: "dawn" | "four_am" | "dusk" | "lamp"
              (figures and light only with a backdrop), "names_weekday"?: [weekday, ...] (at least 1; the weekdays the
              text names as one particular day, never a habit; the pool check keeps the line off the days it can play on),
+             "enters"?: bool (default false; the line brings its villager in: an arrival's narration, or a beat's first
+             line, which a first meeting then plays in place of the arrival, `standing/met.py`),
              and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door" | "back_door",
              "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn"), the shop door's

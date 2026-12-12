@@ -1,6 +1,6 @@
-"""A first meeting plays one entrance (docs/decisions/presentation.md, "A first meeting is an arrival"): a line that brings
-someone in is marked `enters`, a first meeting whose beat opens on one skips the arrival, and the simulator fails a first
-meeting that plays two."""
+"""A first meeting plays one entrance (docs/decisions/presentation.md, "Lines carry the scene in full sentences, and every
+name is introduced"): a line that brings someone in is marked `enters`, a first meeting whose beat opens on one skips the
+arrival, and the simulator fails a first meeting that plays two."""
 from dataclasses import replace
 
 import pytest
