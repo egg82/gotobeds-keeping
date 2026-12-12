@@ -7,7 +7,7 @@ import json
 import random
 from collections.abc import Callable
 from dataclasses import replace
-from functools import partial
+from functools import cache
 from pathlib import Path
 
 import pytest
@@ -16,7 +16,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, Decline, Slot, When, new_game, when_of
 from gotobeds_app.engine.endings.colour import SHOP_BANDS
 from gotobeds_app.sim import play
-from gotobeds_app.sim.run import Failure
+from gotobeds_app.sim.run import Failure, Run
 from gotobeds_app.sim.scenes import check_ending_scenes, endings
 from gotobeds_app.sim.branches.check import aims
 from gotobeds_app.sim.scenes.endings import candidates, ending_beats
@@ -30,10 +30,30 @@ UNREACHED = "planted_shop_light"
 REACHED = "planted_shop_any"
 
 
+@cache
+def _stood() -> Run:
+    return play(library(), 1, "diligent", 2, checked=False)
+
+
+def stood_run(came: str | None) -> Run:
+    """A run cut short on day 2 that reads as having brought `came`, or nothing: the search's judging is read here, and the
+    whole-route playing it stands in for is the nightly `--endings` job's (a run to day 285 is ~0.6 s, played twice)."""
+    run = _stood()
+    return run if came is None else replace(run, state=replace(run.state, results=(*run.state.results, (came, "came"))))
+
+
+def route_brings(monkeypatch: pytest.MonkeyPatch, brings: frozenset[str]) -> None:
+    """Every candidate's run of a beat in `brings` brings it; every other beat's runs bring nothing."""
+    def played(lib: Library, seed: int, name: str, day: int, **_: object) -> Run:
+        beat = name.removeprefix("ending:").split(":")[0]
+        return stood_run(beat if beat in brings else None)
+    monkeypatch.setattr(endings, "play", played)
+
+
 @pytest.fixture(autouse=True)
 def unchecked(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The branches' runs are read here, not their invariants, which the nightly job checks."""
-    monkeypatch.setattr(endings, "play", partial(play, checked=False))
+    """The routes' runs are stood in for here; a test that wants one brought says so with `route_brings`."""
+    route_brings(monkeypatch, frozenset())
 
 
 def planted() -> Library:
@@ -61,7 +81,8 @@ def test_an_ending_scene_no_route_brings_goes_red(tmp_path: Path):
         (BRANCH_REACHABLE, f"{UNREACHED} did not come with its ending the_shop")]
 
 
-def test_an_ending_scene_a_route_brings_comes(tmp_path: Path):
+def test_an_ending_scene_a_route_brings_comes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    route_brings(monkeypatch, frozenset({REACHED}))
     held = held_list(tmp_path, {REACHED: 1, "shop_few": 2})
     found = check_ending_scenes(planted(), only=frozenset({REACHED}), held_file=held)
     assert [(b.beat, b.came) for b in found.branches] == [(REACHED, True)]
