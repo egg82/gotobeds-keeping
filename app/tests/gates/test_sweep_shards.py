@@ -19,6 +19,13 @@ def test_the_sweep_legs_are_every_shard_of_one_split_and_each_runs_its_own():
     assert any(step.get("with", {}).get("name", "").startswith("sweep-summary-") for step in job["steps"])
 
 
+def test_the_floor_legs_are_every_shard_of_one_split_and_each_runs_its_own():
+    job = yaml.safe_load(CI.read_text())["jobs"]["sim-floor"]
+    assert shards(job["strategy"]["matrix"]["shard"])
+    assert any("--floor" in step.get("run", "") and "--shard ${{ matrix.shard }} --summary" in step["run"] for step in job["steps"])
+    assert any(step.get("with", {}).get("name", "").startswith("floor-summary-") for step in job["steps"])
+
+
 def test_ci_ok_checks_every_legs_summary():
     steps = yaml.safe_load(CI.read_text())["jobs"]["ci-ok"]["steps"]
     assert any(s.get("with", {}).get("pattern") == "sweep-summary-*" for s in steps)
@@ -28,3 +35,9 @@ def test_ci_ok_checks_every_legs_summary():
 def test_a_missing_a_repeated_and_a_mixed_split_go_red():
     assert shards(["1/2", "2/2"]) and shards(["1/1"])
     assert not shards(["1/2"]) and not shards(["1/2", "1/2"]) and not shards(["1/2", "2/3"]) and not shards([])
+
+
+def test_ci_ok_checks_every_floor_legs_summary():
+    steps = yaml.safe_load(CI.read_text())["jobs"]["ci-ok"]["steps"]
+    assert any(s.get("with", {}).get("pattern") == "floor-summary-*" for s in steps)
+    assert any("check_sweep_summaries.py" in s.get("run", "") and "floor-summaries/*/summary.json" in s["run"] for s in steps)
