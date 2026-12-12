@@ -1461,7 +1461,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "Bryony settles the basket on her arm and sets off down the street. By dusk she is back, and the basket is full.",
+     "text": "Bryony takes the basket and goes. She's back before dusk.",
      "points_at": [],
      "cue": null
     }
@@ -1487,7 +1487,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "Bryony settles the basket on her arm and sets off down the street. By dusk she is back, and the basket is full.",
+       "text": "Bryony takes the basket and goes. She's back before dusk.",
        "points_at": [],
        "cue": null
       }

@@ -31,6 +31,7 @@ function whenText(view: SourcingView): string | null {
     const basket = view.brought_by === null ? 'In the basket' : `In ${firstName(view.brought_by)}'s basket`;
     return `${basket} on ${dayText(view.arrives)}`;
   }
+  if (view.route) return "In Bryony's basket today";
   return view.comes_with === null ? null : `With ${midSentence(view.comes_with)} today`;
 }
 

@@ -4178,7 +4178,7 @@
   {"id": "josiah_customer_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"Keep it back for me, friend, and I'll call for it when I'm next through,\" Josiah says, and he "}, {"text": "goes out to the cart", "cue": "door"}, {"text": "."}]},
   {"id": "picking_prompt", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Bryony has the basket over her arm. Ebba's routes are pencilled inside the drawer. Which one should she walk today?"},
   {"id": "picking_prompt_wary", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba's routes are pencilled inside the drawer. Which one should Bryony walk today?"},
-  {"id": "picking_walked", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony settles the basket on her arm and sets off down the street. By dusk she is back, and the basket is full."},
+  {"id": "picking_walked", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Bryony takes the basket and goes. She's back before dusk."},
   {"id": "picking_walked_wary", "speaker": "shop", "mood": "worried", "source": "design", "text": "Bryony's basket is on the step, empty, with a cloth folded over the rim. She hasn't knocked. You pencil the route you chose on a slip and tuck it under the cloth, and when you look out again the basket is gone."},
   {"id": "picking_tied", "speaker": "shop", "mood": "worried", "source": "design", "text": "Bryony stops in the doorway with the empty basket on her arm. \"I can't walk Ebba's routes any more. You know why.\""}
 ]

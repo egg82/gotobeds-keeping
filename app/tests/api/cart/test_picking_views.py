@@ -57,7 +57,7 @@ def test_the_slip_prompt_is_the_servers_and_follows_the_wary_morning() -> None:
 
 
 def test_the_line_for_a_route_picked_is_walked_or_walked_wary_and_only_for_a_route() -> None:
-    for trust, start in (((), "Bryony settles the basket"), (WARY, "Bryony's basket is on the step, empty")):
+    for trust, start in (((), "Bryony takes the basket and goes"), (WARY, "Bryony's basket is on the step, empty")):
         before = _at(80, trust=trust)
         command = engine.Source("route_holt")
         after = engine.apply(before, command, WORLD)

@@ -88,11 +88,11 @@ assert.deepEqual(picking.sourcing.map((s) => [s.id, s.route, s.lot]), [['herb_be
 const [holt, drove] = picking.sourcing.filter((s) => s.route);
 assert.deepEqual(holt!.brings.map((b) => b.ingredient.id), ['comfrey', 'valerian']);
 assert.deepEqual(drove!.brings.map((b) => b.ingredient.id), ['bog_myrtle']);
-assert.deepEqual([sourceRowOf(holt!).when, sourceRowOf(holt!).cost.text, holt!.verb], ["With Bryony's picking today", '4 h', 'Choose']);
+assert.deepEqual([sourceRowOf(holt!).when, sourceRowOf(holt!).cost.text, holt!.verb], ["In Bryony's basket today", '4 h', 'Choose']);
 assert.equal(picking.routePrompt, 'Bryony has the basket over her arm. Ebba\'s routes are pencilled inside the drawer. Which one should she walk today?');
 assert.equal(tuesday.routePrompt, null, 'a cart afternoon has no route to pick');
 const walked = pickedRoute as CommandResult;
 assert.equal(counterFrom(walked.state).routePrompt, null, 'nothing left to pick once a route is walked');
 assert.equal(walked.said.map((l) => l.spans.map((s) => s.text).join('')).join(''),
-  'Bryony settles the basket on her arm and sets off down the street. By dusk she is back, and the basket is full.');
+  "Bryony takes the basket and goes. She's back before dusk.");
 for (const h of holt!.holdings) assert.equal(walked.state.stock.find((s) => s.id === h.id)?.count ?? 0, h.held_after, h.id);
