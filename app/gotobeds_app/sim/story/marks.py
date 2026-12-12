@@ -9,7 +9,7 @@ The empty weeks of each policy's runs, summed, may not rise above that policy's 
 policy under its floor fails too until the floor is lowered to it: the floor only tightens, toward none."""
 
 import json
-from collections.abc import Iterable
+from collections.abc import Collection, Iterable
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -22,6 +22,7 @@ from ..branches.pool import map_forked
 from ..policies import Policy, load_policies, variants
 from ..policies.runs import ending_day, policy_player
 from ..run import Failure, Run, play
+from ..sweep.shard import mine, pick
 from ..violation import MARK_DENSITY, Violation
 
 FLOOR_FILE = Path(__file__).with_name("marks_floor.json")
@@ -63,9 +64,11 @@ def _played(library: Library, job: tuple[Policy, str | None]) -> Run:
 
 
 def measure_density(library: Library, jobs: int = 1) -> list[Density]:
-    """Each policy's density over its runs, every variant at `SEED`."""
+    """Each policy's density over its runs, every variant at `SEED`; a policy is played, with all its variants, in the one
+    shard that owns it (`sweep/shard.py`), so its floor is judged where its runs are."""
     world = library.world()
-    plays = [(p, aim) for p in load_policies() for aim in variants(world, p)]
+    policies = pick(load_policies(), mine([(SEED, f"marks:{p.name}") for p in load_policies()]))
+    plays = [(p, aim) for p in policies for aim in variants(world, p)]
     beats, news, end = mark_beats(library), mark_news(library), ending_day(world) - 1
     found: dict[str, list[tuple[int, int]]] = {}
     for (policy, _), run in zip(plays, map_forked(library, _played, plays, jobs), strict=True):
@@ -77,9 +80,10 @@ def load_floor(path: Path = FLOOR_FILE) -> dict[str, int]:
     return {str(k): int(v) for k, v in json.loads(path.read_text())["floor"].items()}
 
 
-def density_failures(found: list[Density], floor: dict[str, int]) -> list[Failure]:
+def density_failures(found: list[Density], floor: dict[str, int], played: Collection[str] | None = None) -> list[Failure]:
     """A failure for each policy whose empty story weeks are over its floor, under it (lower the floor), or with no
-    floor, and for each floor naming no policy played."""
+    floor, and for each floor naming no policy played (`played`, default the policies of `found`; a shard's `found`
+    is only its own policies, so it passes every policy on file)."""
     out: list[str] = []
     for d in found:
         held = floor.get(d.policy)
@@ -89,5 +93,5 @@ def density_failures(found: list[Density], floor: dict[str, int]) -> list[Failur
             out.append(f"{d.policy} has {d.empty} story weeks with no mark over its runs, over its floor of {held}")
         elif d.empty < held:
             out.append(f"{d.policy} has {d.empty} story weeks with no mark, under its floor of {held}: lower the floor to {d.empty}")
-    out += [f"marks_floor.json names {p}, which no policy plays" for p in floor.keys() - {d.policy for d in found}]
+    out += [f"marks_floor.json names {p}, which no policy plays" for p in floor.keys() - ({d.policy for d in found} if played is None else set(played))]
     return [Failure(SEED, "marks", Violation(MARK_DENSITY, detail), ()) for detail in out]
