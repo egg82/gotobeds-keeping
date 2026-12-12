@@ -31,14 +31,21 @@ def whole_again() -> Iterator[None]:
     fresh()
 
 
-def test_the_shards_pace_runs_together_are_the_unsharded_runs_once_each():
+def test_the_shards_pace_runs_together_are_the_unsharded_runs_once_each(monkeypatch: pytest.MonkeyPatch):
+    planned: list[list[str]] = []
+
+    def stop(library: Library, play: object, plays: list[tuple[Policy, str | None, int | None, int]], jobs: int) -> list[Run]:
+        planned.append([f"{policy.name}:{aim}:{seed}" for policy, aim, _, seed in plays])
+        return []
+
+    monkeypatch.setattr("gotobeds_app.sim.story.pace.map_forked", stop)
     use(Shard())
-    whole = sorted(r.player + str(r.seed) for r in pace_failures(shipped(), (YES,), PACE_DAY, seeds=3)[0])
-    played: list[str] = []
+    pace_failures(shipped(), (YES,), PACE_DAY, seeds=3)
+    whole = sorted(planned.pop())
     for i in range(3):
         use(Shard(i, 3))
-        played += [r.player + str(r.seed) for r in pace_failures(shipped(), (YES,), PACE_DAY, seeds=3)[0]]
-    assert len(whole) == 3 and sorted(played) == whole
+        pace_failures(shipped(), (YES,), PACE_DAY, seeds=3)
+    assert len(whole) == 3 and sorted(p for shard in planned for p in shard) == whole
 
 
 def test_the_shards_density_policies_together_are_every_policy_once(monkeypatch: pytest.MonkeyPatch):
