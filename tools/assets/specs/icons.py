@@ -14,7 +14,7 @@ PICKS: dict[str, tuple[int, int]] = {
     "spirits": (6, 21), "sundew": (5, 18), "chestnut": (12, 21), "pins": (7, 25),
     "stocking": (0, 48), "red_wool": (2, 51), "touched_knot": (13, 24), "thorn": (5, 55), "eaves_earth": (4, 59),
     "thistledown": (0, 55), "dairy_cloth": (14, 52), "lead_shot": (14, 57),
-    "yarrow": (13, 18), "coltsfoot": (2, 18), "horehound": (9, 18), "willow_bark": (0, 21), "elderberries": (8, 19), "peppermint": (10, 18),
+    "yarrow": (13, 18), "coltsfoot": (2, 18), "horehound": (9, 18), "willow_bark": (0, 21), "elderberries": (13, 19), "peppermint": (10, 18),
     "key": (3, 22), "latch_string": (10, 32),
 }  # fmt: skip
 
