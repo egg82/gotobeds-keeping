@@ -11,5 +11,11 @@
   {"id": "warm_ginger", "name": "Warm ginger", "icon": "honey", "source": "draft"},
   {"id": "goose_fat_rub", "name": "Goose-fat rub", "icon": "honey", "source": "draft"},
   {"id": "mustard_plaster", "name": "Mustard plaster", "icon": "honey", "source": "draft"},
-  {"id": "hot_salt_bag", "name": "Hot salt bag", "icon": "honey", "source": "draft"}
+  {"id": "hot_salt_bag", "name": "Hot salt bag", "icon": "honey", "source": "draft"},
+  {"id": "yarrow_poultice", "name": "Yarrow poultice", "icon": "honey", "source": "draft"},
+  {"id": "willow_bark_tea", "name": "Willow-bark tea", "icon": "honey", "source": "draft"},
+  {"id": "coltsfoot_tea", "name": "Coltsfoot tea", "icon": "honey", "source": "draft"},
+  {"id": "horehound_syrup", "name": "Horehound syrup", "icon": "honey", "source": "draft"},
+  {"id": "peppermint_water", "name": "Peppermint water", "icon": "honey", "source": "draft"},
+  {"id": "elderberry_syrup", "name": "Elderberry syrup", "icon": "honey", "source": "draft"}
 ]

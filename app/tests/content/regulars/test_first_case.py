@@ -42,22 +42,22 @@ def at(day: int) -> State:
 
 def test_a_right_first_case_is_remembered_by_the_next_visit_naming_what_was_given() -> None:
     assert first_case(at(THAW), W, "hob") == "none"
-    after = served(at(THAW), "hob_cough_chesty", True)
+    after = served(at(THAW), "hob_ache_sprain", True)
     assert first_case(after, W, "hob") == "right"
-    given = answer(visit("hob_cough_chesty"), True).remedy
-    assert given_name(after, W, "hob") == LIB.cases["cough_chesty"].remedy(given).name
+    given = answer(visit("hob_ache_sprain"), True).remedy
+    assert given_name(after, W, "hob") == LIB.cases["ache_sprain"].remedy(given).name
     assert said_by(after, "hob_first_case_thaw_right") == "hob"
 
 
 def test_a_wrong_first_case_says_the_wrong_line_and_a_later_right_one_does_not_replace_it() -> None:
-    after = served(served(at(THAW), "hob_cough_chesty", False), "hob_stomach_indigestion", True)
+    after = served(served(at(THAW), "hob_cough_chesty", False), "hob_sleep_wrong_hours", True)
     assert first_case(after, W, "hob") == "wrong"
     assert said_by(after, "hob_first_case_thaw_wrong") == "hob"
     assert said_by(after, "hob_first_case_thaw_right") is None
 
 
 def test_the_record_is_the_seasons_own_and_another_villagers_is_apart() -> None:
-    after = served(at(THAW), "hob_cough_chesty", True)
+    after = served(at(THAW), "hob_ache_sprain", True)
     assert first_case(replace(after, day=GREEN), W, "hob") == "none"
     assert first_case(after, W, "ivy") == "none"
 
@@ -69,16 +69,16 @@ def test_a_season_is_keyed_on_its_first_day_so_the_december_winter_is_not_januar
     dec = next(d for d in range(14, 400) if W.calendar.facts(d).season == "winter")
     assert W.calendar.date_of(dec).month == 12 and season_start(W, dec) == dec and season_start(W, 5) == 1
     assert W.calendar.facts(dec + 3).season == W.calendar.facts(5).season
-    after = served(at(5), "hob_cough_chesty", True)
-    assert after.first_cases == (("hob", 1, "hob_cough_chesty"),)
+    after = served(at(5), "hob_ache_sprain", True)
+    assert after.first_cases == (("hob", 1, "hob_ache_sprain"),)
     assert first_case(replace(after, day=10), W, "hob") == "right"
     assert first_case(replace(after, day=dec + 3), W, "hob") == "none"
 
 
 def test_a_visit_whose_outcome_cannot_tell_writes_nothing_and_the_control_does() -> None:
     harvest = 200
-    assert first_case(served(at(harvest), "hob_cough_dry_harvest", True), W, "hob") == "none"
-    assert first_case(served(at(harvest), "hob_cough_chesty_harvest", True), W, "hob") == "right"
+    assert first_case(served(replace(at(harvest), stock=(("coltsfoot_tea", 1),)), "hob_cough_dry_harvest", True), W, "hob") == "none"
+    assert first_case(served(at(harvest), "hob_ache_sprain_harvest", True), W, "hob") == "right"
 
 
 def test_each_regular_remembers_every_season_but_where_no_later_visit_is_free_to_say_it() -> None:

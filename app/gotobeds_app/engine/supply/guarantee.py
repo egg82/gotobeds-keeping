@@ -70,3 +70,16 @@ def unsourced_between(world: World, remedy: str, first: int, last: int) -> tuple
     if recipe is None or short_between(world, remedy, first, last):
         return ()
     return unsourced(world, recipe.inputs, first, last)
+
+
+def finishable(world: World, remedy: str, first: int, last: int) -> bool:
+    """`remedy` is offered, and can be sourced a day at a time, from `first` through `last`: the pool's promise is kept on `first`."""
+    return not short_between(world, remedy, first, last) and not unsourced_between(world, remedy, first, last)
+
+
+def routed(world: World, remedy: str) -> bool:
+    """An input of the first recipe that makes `remedy` is one only Bryony's routes bring: the draw leaves its owing visits
+    off the days its finish is not guaranteed (`counter/customers.py`, `unfinished_on`)."""
+    recipe = recipe_for(world, remedy)
+    return recipe is not None and any(x in {g for s in world.content.sourcing if is_route(world, s) for g, _ in s.brings}
+                                      for x, _ in recipe.inputs)

@@ -14,11 +14,12 @@ import pytest
 
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
-    NIGHT_WORK_HOURS, TRUST_FOR, EndSlot, Next, Slot, State, apply, band, counter, expected_on, never_asked, new_game,
+    NIGHT_WORK_HOURS, TRUST_FOR, Command, EndSlot, Next, Refused, Slot, State, World, apply, band, counter, expected_on, never_asked, new_game,
     night_work, trust,
 )
 from gotobeds_app.minigames.ring.unthread import check_case
 from gotobeds_app.sim import play
+from gotobeds_app.sim.players import every_command
 from gotobeds_app.sim.branches.steer import Aim, steered
 from gotobeds_app.sim.run import Run
 
@@ -135,6 +136,16 @@ def test_kept_she_answers_her_terms_on_day_120(aim: str, said: str) -> None:
     assert [b for b in LATER if b in results] == [said]
 
 
+def _accepted(state: State, world: World, chosen: Command) -> State:
+    """`chosen` applied, or the first command the engine accepts when it refuses it (the simulator's own fallback)."""
+    for command in (chosen, *every_command(state, LIB, world)):
+        try:
+            return apply(state, command, world)
+        except Refused:
+            continue
+    raise AssertionError("no command is accepted")
+
+
 @cache
 def opened() -> State:
     """The state the moment Bryony's keeping goes on the ledger, its terms taken (nothing): the steered player's
@@ -142,7 +153,7 @@ def opened() -> State:
     world, chooser = LIB.world(), steered((*CLOSE_AND_ASKED, ("bryony_asks_seventeen", "terms:nothing")))
     state, rng = new_game(1, world), random.Random(0)
     while state.day <= DAYS["bryony_asks_seventeen"]:
-        state = apply(state, chooser(state, LIB, world, rng), world)
+        state = _accepted(state, world, chooser(state, LIB, world, rng))
         if any(o.visit == VISIT.id and not o.asking for o in state.ledger):
             return state
     raise AssertionError("the keeping never went on the ledger")
