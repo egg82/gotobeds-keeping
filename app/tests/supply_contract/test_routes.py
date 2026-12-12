@@ -16,6 +16,8 @@ from gotobeds_app.services import shipped
 WORLD = shipped().world()
 BY_ID = {s.id: s for s in WORLD.content.sourcing}
 HOLT, LODE = BY_ID["route_holt"], BY_ID["route_lode"]
+TWO_PLANT = replace(HOLT, brings=(*HOLT.brings, ("elderberries", 1)), windows=(*HOLT.windows, ("elderberries", (8, 25), (10, 15))))
+TWO_PLANT_WORLD = replace(WORLD, content=replace(WORLD.content, sourcing=tuple(TWO_PLANT if s is HOLT else s for s in WORLD.content.sourcing)))
 OUT_OF_SEASON, FIRST_SUNDEW, AUGUST = 115, 122, 192
 TIED = (("ring", "bryony"),)
 
@@ -25,7 +27,7 @@ def _afternoon(day: int, **held: int) -> State:
 
 
 def _route(**windows: dict[str, str]) -> dict[str, object]:
-    return {"id": "r", "name": "R", "from": {"kind": "event", "event": "picking"}, "hours": 4, "brings": {"willow_bark": 1, "yarrow": 1},
+    return {"id": "r", "name": "R", "from": {"kind": "event", "event": "picking"}, "hours": 4, "brings": {"willow_bark": 1},
             "windows": windows, "source": "draft"}
 
 
@@ -38,8 +40,8 @@ def test_windows_parse_to_month_and_day_spans_and_a_span_ending_before_it_starts
 
 
 def test_a_route_brings_each_plant_only_inside_its_own_window() -> None:
-    assert [x for x, _ in brings_on(WORLD, HOLT, 80)] == ["willow_bark", "yarrow"]
-    assert [x for x, _ in brings_on(WORLD, HOLT, AUGUST)] == ["willow_bark"]
+    assert [x for x, _ in brings_on(TWO_PLANT_WORLD, TWO_PLANT, AUGUST)] == ["willow_bark"]
+    assert [x for x, _ in brings_on(TWO_PLANT_WORLD, TWO_PLANT, AUGUST + 14)] == ["willow_bark", "elderberries"]
     assert brings_on(WORLD, LODE, OUT_OF_SEASON) == ()
     assert brings_on(WORLD, LODE, FIRST_SUNDEW) == (("sundew", 1),)
 
@@ -54,8 +56,8 @@ def test_a_route_with_nothing_in_season_does_not_come_and_cannot_be_taken_and_on
 
 
 def test_a_route_brings_only_what_is_in_season_when_it_is_taken() -> None:
-    after = apply(_afternoon(AUGUST), Source("route_holt"), WORLD)
-    assert (after.held("willow_bark"), after.held("yarrow")) == (1, 0)
+    after = apply(_afternoon(AUGUST), Source("route_holt"), TWO_PLANT_WORLD)
+    assert (after.held("willow_bark"), after.held("elderberries")) == (1, 0)
 
 
 def test_her_walks_stop_when_she_has_asked_for_a_keeping_and_no_route_comes() -> None:
@@ -76,8 +78,8 @@ def test_the_guarantee_counts_a_route_as_the_days_one_sourcing() -> None:
     assert unsourced(WORLD, [("sundew", 1)], OUT_OF_SEASON, FIRST_SUNDEW - 1) == ("sundew",)
     assert unsourced(WORLD, [("sundew", 1)], OUT_OF_SEASON, FIRST_SUNDEW) == ()
     assert unsourced(WORLD, [("sundew", 2)], FIRST_SUNDEW, FIRST_SUNDEW) == ("sundew",)  # one sundew a walk
-    assert unsourced(WORLD, [("sundew", 1), ("yarrow", 1)], FIRST_SUNDEW, FIRST_SUNDEW) == ("sundew", "yarrow")  # one sourcing a day
-    assert unsourced(WORLD, [("sundew", 1), ("yarrow", 1)], FIRST_SUNDEW, FIRST_SUNDEW + 7) == ()  # the next walk
+    assert unsourced(WORLD, [("sundew", 1), ("willow_bark", 1)], FIRST_SUNDEW, FIRST_SUNDEW) == ("sundew", "willow_bark")  # one sourcing a day
+    assert unsourced(WORLD, [("sundew", 1), ("willow_bark", 1)], FIRST_SUNDEW, FIRST_SUNDEW + 7) == ()  # the next walk
 
 
 def _morning(day: int, **fields: object) -> State:

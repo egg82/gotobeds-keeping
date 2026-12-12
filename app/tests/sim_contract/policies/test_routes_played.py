@@ -1,7 +1,7 @@
 """The sim plays Bryony's routes (docs/decisions/trade.md, "Bryony walks the route you pick"): a picking afternoon is
 answered with a route the stock-ahead buyer picks by what the shop is short of (seeded, never fresh random, when nothing
 is), the cart's buyer never takes a route for a lot, and every sim reader of a sourcing's `brings` asks `brings_on`, so a
-plant out of its window is not counted. Day 115 is Wed 27 May (no sundew), 122 Wed 3 Jun, 192 Wed 12 Aug (no yarrow on the holt route, no coltsfoot)."""
+plant out of its window is not counted. Day 115 is Wed 27 May (no sundew), 122 Wed 3 Jun, 192 Wed 12 Aug (no coltsfoot)."""
 from collections import Counter
 from dataclasses import replace
 
@@ -24,7 +24,7 @@ def _afternoon(day: int, seed: int = 1) -> State:
 def test_the_buyer_picks_the_route_bringing_what_it_is_short_of() -> None:
     state = _afternoon(AUGUST)
     assert pick_route(state, WORLD, Counter(sundew=2)) == Source("route_lode")
-    assert pick_route(state, WORLD, Counter(peppermint=2)) == Source("route_drove")
+    assert pick_route(_afternoon(FIRST_SUNDEW), WORLD, Counter(coltsfoot=2)) == Source("route_drove")
     assert pick_route(state, WORLD, Counter(willow_bark=2)) == Source("route_holt")
 
 
@@ -42,7 +42,7 @@ def test_a_picking_afternoon_is_answered_with_a_route_and_the_cart_buyer_never_t
     state = _afternoon(AUGUST)
     asked = stock_ahead(state, WORLD)
     assert isinstance(asked, Source) and asked.sourcing.startswith("route_")
-    assert buy(state, WORLD, Counter(willow_bark=3, sundew=3, peppermint=3)) is None
+    assert buy(state, WORLD, Counter(willow_bark=3, sundew=3, coltsfoot=3)) is None
 
 
 def test_no_route_is_picked_on_a_day_with_no_picking() -> None:
@@ -64,5 +64,5 @@ def test_the_player_never_sources_a_route_for_a_plant_it_does_not_bring_that_day
 def test_the_guarantee_fork_offers_a_route_only_for_a_plant_it_brings_that_day() -> None:
     entry = Open(visit="x", due=AUGUST + 7)
     bare = replace(_afternoon(AUGUST), stock=())
-    assert Source("route_holt") not in tools(bare, LIBRARY, WORLD, entry, frozenset({"yarrow"}))
+    assert Source("route_holt") not in tools(bare, LIBRARY, WORLD, entry, frozenset({"elderberries"}))
     assert Source("route_holt") in tools(bare, LIBRARY, WORLD, entry, frozenset({"willow_bark"}))

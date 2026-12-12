@@ -15,10 +15,7 @@
   {"id": "goose_fat_rub", "inputs": {"goose_fat": 1}, "hours": [1, 1], "makes": "goose_fat_rub", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
   {"id": "mustard_plaster", "inputs": {"mustard_seed": 1}, "hours": [1, 1], "makes": "mustard_plaster", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
   {"id": "hot_salt_bag", "inputs": {"salt": 1}, "hours": [1, 1], "makes": "hot_salt_bag", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
-  {"id": "yarrow_poultice", "inputs": {"yarrow": 1}, "hours": [1, 1], "makes": "yarrow_poultice", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
   {"id": "willow_bark_tea", "inputs": {"willow_bark": 1}, "hours": [1, 1], "makes": "willow_bark_tea", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
   {"id": "coltsfoot_tea", "inputs": {"coltsfoot": 1}, "hours": [1, 1], "makes": "coltsfoot_tea", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
-  {"id": "horehound_syrup", "inputs": {"horehound": 1}, "hours": [1, 1], "makes": "horehound_syrup", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
-  {"id": "peppermint_water", "inputs": {"peppermint": 1}, "hours": [1, 1], "makes": "peppermint_water", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
   {"id": "elderberry_syrup", "inputs": {"elderberries": 1}, "hours": [1, 1], "makes": "elderberry_syrup", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"}
 ]

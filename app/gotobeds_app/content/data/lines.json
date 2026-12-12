@@ -4176,7 +4176,6 @@
   {"id": "tom_customer_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"Sorry. I'll come back for it,\" Tom says, "}, {"text": "with his cap already back on", "cue": "door"}, {"text": "."}]},
   {"id": "agnes_customer_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"Will it be ready before my mam wants me home?\" Agnes asks, and she "}, {"text": "goes out into the lane", "cue": "door"}, {"text": "."}]},
   {"id": "josiah_customer_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"Keep it back for me, friend, and I'll call for it when I'm next through,\" Josiah says, and he "}, {"text": "goes out to the cart", "cue": "door"}, {"text": "."}]},
-  {"id": "nan_customer_goes_owed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "\"I'll be back for it,\" Nan says, and she "}, {"text": "goes out", "cue": "door"}, {"text": "."}]},
   {"id": "picking_prompt", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Bryony has the basket over her arm. Ebba's routes are pencilled inside the drawer. Where should she walk today?"},
   {"id": "picking_prompt_wary", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Ebba's routes are pencilled inside the drawer. Where should Bryony walk today?"},
   {"id": "picking_walked", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Bryony takes the basket and goes. She's back before dusk."},

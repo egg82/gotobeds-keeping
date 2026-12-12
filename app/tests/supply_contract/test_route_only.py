@@ -7,19 +7,17 @@ from gotobeds_app.engine.content import Content
 from gotobeds_app.services import shipped
 
 LIB = shipped()
-ROUTE_ONLY = ("yarrow", "coltsfoot", "horehound", "willow_bark", "elderberries", "peppermint")
+ROUTE_ONLY = ("coltsfoot", "willow_bark", "elderberries")
 PICKING = ("event", "picking")
 REAL_MONTHS: dict[str, tuple[int, int]] = {
-    "yarrow": (4, 11), "coltsfoot": (4, 7), "willow_bark": (4, 9), "horehound": (6, 9), "elderberries": (8, 10), "peppermint": (6, 9),
-    "sundew": (6, 8),
+    "coltsfoot": (4, 7), "willow_bark": (4, 9), "elderberries": (8, 10), "sundew": (6, 8),
 }
 """The first and last month each route plant is real for an East Anglian fen (the fact-checked draft's seasonality table)."""
 ROUTES = {
-    "route_holt": ("Holt and churchyard", {"willow_bark": ((4, 15), (9, 9)), "yarrow": ((4, 15), (7, 31))}),
-    "route_drove": ("Drove and wash pasture", {"coltsfoot": ((5, 1), (7, 10)), "horehound": ((6, 1), (7, 31)),
-                                               "peppermint": ((6, 1), (9, 30)), "yarrow": ((8, 1), (11, 30))}),
+    "route_holt": ("Holt and churchyard", {"willow_bark": ((4, 15), (9, 9))}),
+    "route_drove": ("Drove and wash pasture", {"coltsfoot": ((5, 1), (7, 10))}),
     "route_lode": ("Lode bank and third post", {"sundew": ((6, 1), (8, 31))}),
-    "route_coldhythe": ("Coldhythe road", {"horehound": ((8, 1), (9, 30)), "elderberries": ((8, 25), (10, 15))}),
+    "route_coldhythe": ("Coldhythe road", {"elderberries": ((8, 25), (10, 15))}),
 }
 
 
@@ -69,8 +67,8 @@ def test_a_route_plant_the_herb_bed_also_brings_is_caught() -> None:
 
 def test_a_route_plant_with_a_second_supply_is_caught() -> None:
     planted = replace(LIB.content, ingredients=tuple(
-        replace(i, supplies=(*i.supplies, type(i.supplies[0])("trade", "josiah"))) if i.id == "yarrow" else i for i in LIB.content.ingredients))
-    assert "yarrow: supplies" in route_faults(planted)
+        replace(i, supplies=(*i.supplies, type(i.supplies[0])("trade", "josiah"))) if i.id == "coltsfoot" else i for i in LIB.content.ingredients))
+    assert "coltsfoot: supplies" in route_faults(planted)
 
 
 def test_a_window_outside_the_plants_real_months_is_caught() -> None:
@@ -78,6 +76,6 @@ def test_a_window_outside_the_plants_real_months_is_caught() -> None:
     early = tuple(("coltsfoot", (3, 1), b) if x == "coltsfoot" else (x, a, b) for x, a, b in drove.windows)
     planted = replace(LIB.content, sourcing=tuple(replace(s, windows=early) if s is drove else s for s in LIB.content.sourcing))
     assert "route_drove: coltsfoot outside its months" in route_faults(planted)
-    late = tuple((x, a, (10, 31)) if x == "horehound" else (x, a, b) for x, a, b in drove.windows)
+    late = tuple((x, a, (10, 31)) if x == "coltsfoot" else (x, a, b) for x, a, b in drove.windows)
     planted = replace(LIB.content, sourcing=tuple(replace(s, windows=late) if s is drove else s for s in LIB.content.sourcing))
-    assert "route_drove: horehound outside its months" in route_faults(planted)
+    assert "route_drove: coltsfoot outside its months" in route_faults(planted)
