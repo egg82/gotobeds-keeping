@@ -32,8 +32,10 @@ from ..branches.routes import HARMFUL, UNSERVED, Route, load_routes
 from ..branches.steer import Aim
 from ..branches.trust import trust_aims
 from ..run import Failure, Run, play
+from ..sweep.shard import grouped, mine, missed, pick
 from .alternatives import alternatives
 from .held import judged, load_held
+from .parts import SPLIT_FILE, Part, PartBranch, load_split, parted
 from .leanings import YEARS, Candidate, Leaning, candidate_player, leanings, unrenewed
 
 HELD_FILE = Path(__file__).with_name("endings_held.json")
@@ -139,25 +141,48 @@ def _came(run: Run, beat: str) -> bool:
     return any(b == beat for b, _ in run.state.results)
 
 
-def search(library: Library, target: tuple[str, int, When]) -> Branch:
-    """The branch of one ending beat: the first candidate whose run brings it, played again checked; otherwise the last
-    candidate's run, unchecked, and the beat not come."""
-    beat, day, when = target
+def search(library: Library, part: Part) -> PartBranch:
+    """The branch of one ending beat, or of one part of its candidates (`parts.py`): the first candidate whose run brings
+    it, played again checked; otherwise the last candidate's run, unchecked, and the beat not come."""
+    beat, day, when = part.beat, part.day, part.when
     world, run, wanted = library.world(), None, ",".join(sorted(_endings(library.world(), when))) or "-"
-    for candidate in candidates(library, beat, day, when):
+    tried = candidates(library, beat, day, when)
+    if part.count > 1:
+        every = list(tried)
+        tried = iter(every[part.span(len(every))])
+    for candidate in tried:
         run = play(library, SEED, f"ending:{beat}", day + 1, using=candidate_player(world, candidate), checked=False)
         if _came(run, beat):
             checked = play(library, SEED, f"ending:{beat}", day + 1, using=candidate_player(world, candidate))
-            return Branch(beat, wanted, checked, _came(checked, beat), "its ending")
+            return PartBranch(beat, wanted, checked, _came(checked, beat), "its ending", part.name if part.count > 1 else "")
     run = run or play(library, SEED, f"ending:{beat}", 1, checked=False)
-    return Branch(beat, wanted, run, False, "its ending")
+    return PartBranch(beat, wanted, run, False, "its ending", part.name if part.count > 1 else "")
 
 
 def check_ending_scenes(library: Library, jobs: int = 1, only: frozenset[str] | None = None,
-                        held_file: Path = HELD_FILE) -> Scenes:
+                        held_file: Path = HELD_FILE, absent: list[Failure] | None = None,
+                        split_file: Path = SPLIT_FILE) -> Scenes:
     """Every ending beat's branch (`only` limits it to those beats), searched across `jobs` processes, judged against
-    the held list; with `only`, held lines outside it are not judged stale."""
-    beats = [t for t in ending_beats(library.world()) if only is None or t[0] in only]
-    branches = tuple(map_forked(library, search, beats, jobs))
+    the held list; with `only`, held lines outside it are not judged stale. With `absent` given, the shard plays only
+    the beats, or the parts of a long scene's search (`parts.py`), it owns (`sweep/shard.py`): a part that does not bring
+    its beat is no failure here, the scene fails once in `tools/check_sweep_summaries.py` if no part brought it. A held
+    line naming no ending beat at all, which every shard sees alike, goes to `absent` for that tool to fail once."""
+    every = ending_beats(library.world())
+    beats = [t for t in every if only is None or t[0] in only]
     held = {b: n for b, n in load_held(held_file).items() if only is None or b in only}
-    return Scenes(branches, judged(branches, held, "endings"))
+    if absent is None:
+        branches = tuple(map_forked(library, search, parted(beats, {}), jobs))
+        return Scenes(branches, judged(branches, held, "endings"))
+    split = {b: n for b, n in load_split(split_file).items() if b in {t[0] for t in beats}}
+    units = parted(beats, split)
+    for beat in split:
+        grouped(beat, [u.name for u in units if u.beat == beat])
+    units = pick(units, mine([(SEED, u.name) for u in units]))
+    branches = tuple(map_forked(library, search, units, jobs))
+    for b in branches:
+        if b.part and not b.came and b.beat not in held and not b.run.failures:
+            missed(b.part, b.failures[0].violation.detail)
+    named, played = {t[0] for t in every}, {u.beat for u in units}
+    absent += judged((), {b: n for b, n in held.items() if b not in named}, "endings")
+    settled = tuple(b for b in branches if not b.part or b.came or b.beat in held)
+    return Scenes(branches, judged(settled, {b: n for b, n in held.items() if b in played}, "endings"))

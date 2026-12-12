@@ -250,11 +250,20 @@ jobs:
           name: sweep-summary-${{ strategy.job-index }}
           path: ${{ runner.temp }}/summary.json
 
+  # The route floor, one leg per shard of its targets (`--shard`): the whole floor took 99 to 173 s here and was cancelled at
+  # the 3 minutes once. A target's floors read only its own routes' runs, so each leg judges its targets alone (the squeeze
+  # check fails in the leg whose runs squeeze), and each leg's summary lets ci-ok check that every target was judged once
+  # (tools/check_sweep_summaries.py). Each leg's script aims at about half its timeout; tests/gates/test_sweep_shards.py holds
+  # that the legs are every shard of one split.
   sim-floor:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -264,7 +273,12 @@ jobs:
           cache-dependency-path: app/requirements*.txt
       - run: pip install -r app/requirements.txt
       - working-directory: app
-        run: python -m gotobeds_app.sim --floor --jobs "$(nproc)"
+        run: |
+          time python -m gotobeds_app.sim --floor --jobs "$(nproc)" --shard ${{ matrix.shard }} --summary "$RUNNER_TEMP/summary.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: floor-summary-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/summary.json
 
   # The committed client fixtures against a fresh capture of every capture set (tools/check_capture.py), so a content or
   # contract change that moves an answer is recaptured in its own pull request, not found by the nightly. One leg per
@@ -279,7 +293,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3]
+        shard: [1, 2, 3, 4, 5]
     env:
       GOTOBEDS_TEST_PG: postgresql://postgres@127.0.0.1/postgres
     steps:
@@ -305,7 +319,7 @@ jobs:
           docker logs pg
           exit 1
       - working-directory: app
-        run: time python ../tools/check_capture.py --shard ${{ matrix.shard }}/3 --seen "$RUNNER_TEMP/seen.json"
+        run: time python ../tools/check_capture.py --shard ${{ matrix.shard }}/5 --seen "$RUNNER_TEMP/seen.json"
       - uses: actions/upload-artifact@v4
         with:
           name: capture-seen-${{ matrix.shard }}
@@ -389,6 +403,14 @@ jobs:
           path: summaries
       - if: needs.changes.outputs.code == 'true'
         run: python3 tools/check_sweep_summaries.py summaries/*/summary.json
+      # The floor's targets each leg judged (the same check): every target once.
+      - if: needs.changes.outputs.code == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          pattern: floor-summary-*
+          path: floor-summaries
+      - if: needs.changes.outputs.code == 'true'
+        run: python3 tools/check_sweep_summaries.py floor-summaries/*/summary.json
 
   # The pushed digest under its deployable name: a manifest copy, so no layer moves. always(), then the two results by
   # name, since the implicit success() would also require the skipped `docs`.

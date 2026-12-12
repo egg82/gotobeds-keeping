@@ -60,7 +60,7 @@ def print_held(branches: tuple[Branch, ...], failures: tuple[Failure, ...]) -> N
     did not come and is not held, and each stale held line."""
     for b in branches:
         logs.info(LOG, "sim.scene", beat=b.beat, state=b.state, came=b.came, player=b.run.player,
-                  final_day=b.run.state.day, commands=len(b.run.log))
+                  final_day=b.run.state.day, commands=len(b.run.log), **({"part": part} if (part := getattr(b, "part", "")) else {}))
     for failure in failures:
         print_failure(failure)
 

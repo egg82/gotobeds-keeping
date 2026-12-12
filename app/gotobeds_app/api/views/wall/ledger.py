@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from .... import engine
 from ....engine.slots import counter_time_left
+from ....engine.supply.finish import cheapest_finish
 from ...counter_views import accepted
 from ...day_views import DayView, day_at
 from ..items import CounterRemedyView, PersonView, person
@@ -110,7 +111,7 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
 
 def _no_counter_time(state: engine.State, world: engine.World, visit: engine.Visit, due: int) -> bool:
     owed = [r.hands_over for r in visit.on_outcome.values() if r.hands_over is not None and state.held(r.hands_over) == 0]
-    return bool(owed) and not counter_time_left(state, world, due)
+    return bool(owed) and not any(counter_time_left(state, world, due, cheapest_finish(state, world, x)) for x in owed)
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:

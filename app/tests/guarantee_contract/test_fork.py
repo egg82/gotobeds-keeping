@@ -17,7 +17,9 @@ from gotobeds_app.sim.players import PLAYERS
 from gotobeds_app.sim.players.imperfect import IMPERFECT, SLIPS
 from gotobeds_app.sim.policies import load_policies
 from gotobeds_app.sim.policies import runs as policy_runs
+from gotobeds_app.sim.guarantee import runs as guarantee_runs
 from gotobeds_app.sim.guarantee.fork import fork_at
+from gotobeds_app.sim.sweep.shard import Shard, use
 from tests.back_room_contract.build import Case
 from tests.back_room_contract.test_call import call_content
 from tests.minigames.bottle.sample import first, lettice
@@ -143,3 +145,17 @@ def test_the_imperfect_players_run_on_their_own_flag(monkeypatch: pytest.MonkeyP
     monkeypatch.setattr(sim_main, "imperfect_runs", runs)
     assert sim_main.main(["--imperfect", "--seeds", "2", "--jobs", "3"]) == 0
     assert asked == [(2, 3)]
+
+
+def test_shards_play_each_imperfect_run_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    def played_job(library: Library, job: tuple[str, int, int]) -> tuple[str, int, int]:
+        return job
+    monkeypatch.setattr(guarantee_runs, "_played", played_job)
+    played: list[Any] = []
+    try:
+        for index in range(3):
+            use(Shard(index, 3))
+            played += guarantee_runs.imperfect_runs(library(), 4, 9)
+    finally:
+        use(Shard())
+    assert sorted(played) == sorted((name, seed, 9) for name in IMPERFECT for seed in range(1, 5))

@@ -30,6 +30,7 @@ from .sweep.reach_summary import judge, write as write_reach_summary
 from .sweep.shard import active, owned, parse, use
 from .sweep.summary import write as write_summary
 from .branches.pool import Forked
+from .branches.floor import shard_targets
 from gotobeds_app.engine import World
 
 
@@ -169,16 +170,17 @@ def imperfect(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     return failures
 
 
-def endings(library: Library, jobs: int) -> list[Failure]:
-    """Every scene that waits on an ending, steered to it (`scenes/endings.py`), printing each and every failure."""
-    scenes = check_ending_scenes(library, jobs)
+def endings(library: Library, jobs: int, absent: list[Failure] | None = None) -> list[Failure]:
+    """Every scene that waits on an ending, steered to it (`scenes/endings.py`), printing each and every failure; a sharded
+    sweep plays the scenes its shard owns."""
+    scenes = check_ending_scenes(library, jobs, absent=absent)
     print_held(scenes.branches, scenes.failures)
     return list(scenes.failures)
 
 
 def floor(library: Library, jobs: int = 1) -> list[Failure]:
     """The route floor (`branches/floor.py`), printing each target and visit let go, then every failure."""
-    checked = check_floor(library, jobs=jobs)
+    checked = check_floor(library, only=shard_targets(library.world()), jobs=jobs)
     for f in checked.floors:
         print_floor(f)
     print_squeeze(checked.runs, checked.squeezed)
@@ -206,14 +208,14 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="processes the seeded, branch, floor and reach runs are played across (CI passes its runner's cores)")
     args = parser.parse_args(argv)
     shard = parse(args.shard)
-    if shard.count > 1 and (args.summary is None or args.floor or args.endings or args.imperfect):
-        parser.error("a sharded sweep needs --summary, and only the sweep is sharded")
+    if shard.count > 1 and args.summary is None:
+        parser.error("a sharded run needs --summary")
     use(shard)
     logs.setup()
     library = load_content()
     absent: list[Failure] | None = [] if args.summary is not None else None
     failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs, args.summary) if args.reach else \
-        endings(library, args.jobs) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
+        endings(library, args.jobs, absent) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
         simulate(library, args.seeds, args.days, args.jobs, absent)
     if args.summary is not None and not args.reach:
         write_summary(args.summary, shard, absent or [])

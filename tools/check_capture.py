@@ -60,12 +60,13 @@ def environment(database: str) -> dict[str, str]:
 
 
 def start_api(database: str) -> tuple[subprocess.Popen[bytes], str]:
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1", 0))
-        port = probe.getsockname()[1]
-    server = subprocess.Popen([sys.executable, "-m", "uvicorn", "gotobeds_app.api.app:create_app", "--factory", "--port", str(port)],
-                              cwd=ROOT / "app", env=environment(database), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    edge = f"http://127.0.0.1:{port}"
+    # The socket is bound here and handed to uvicorn, so no other capture's server can take the port between the choice and the start.
+    with socket.socket() as bound:
+        bound.bind(("127.0.0.1", 0))
+        edge = f"http://127.0.0.1:{bound.getsockname()[1]}"
+        server = subprocess.Popen([sys.executable, "-m", "uvicorn", "gotobeds_app.api.app:create_app", "--factory", "--fd", str(bound.fileno())],
+                                  cwd=ROOT / "app", env=environment(database), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                  pass_fds=[bound.fileno()])
     for _ in range(60):
         try:
             urllib.request.urlopen(edge + "/healthz")
@@ -101,7 +102,7 @@ def capture(cset: CaptureSet, script: Path, admin: str) -> dict[str, str]:
     with tempfile.TemporaryDirectory() as out, empty_database(admin, cset.kind == "edge") as (database, edge):
         for d in {p.parent.relative_to(TEST) for p in TEST.glob("*/fixtures/")}:
             (Path(out) / d / "fixtures").mkdir(parents=True)
-        argv = {"edge": [edge, out, database], "process": [database, out], "engine": [out]}[cset.kind]
+        argv = {"edge": [edge, out, database], "process": [database, out], "engine": [out]}[cset.kind] + ([cset.part] if cset.part else [])
         run = subprocess.run([sys.executable, str(script), *argv], cwd=ROOT / "app", env=environment(database), capture_output=True, text=True)
         if run.returncode:
             raise CaptureFailed(f"{cset.name}: {script.name} failed: {run.stderr[-600:]}")
