@@ -32,7 +32,8 @@ const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
 /** What a 390-wide phone at 150% browser zoom (260x563) is walked on: the counter, a cart afternoon's supplies sheet, lot cards and
  * payment prompt, the End sheet, the mortar, the threading, bottle and unthreading screens, the back room, the window
  * and the diagnosis table. */
-const PHONE = ['resting, with a commission on the wall', 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'mortar', 'mortar, asking who the tea is for',
+const NOTES = ['wall note, a move offered', 'wall note, the next cart', 'wall note, the cart missed', 'wall note, the book away', 'wall note, every line at once'];
+const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'mortar', 'mortar, asking who the tea is for',
   'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
   'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
 
