@@ -15,6 +15,13 @@ from gotobeds_app.engine.marsh.written import item_lines
 from .violation import ARRIVAL, LINE_TWICE, Violation
 
 
+HELD_SECOND_ENTRANCE = frozenset({"wilf_eel_dare", "hob_sweet_churn", "echo_hob_kit_talking", "nan_in_sitting", "nan_in_for_linctus",
+                                  "nan_back_step_knees", "abner_maud_sleep", "abner_maud_yesterday", "agnes_walks_home", "agnes_wart",
+                                  "cobb_call_saltcote", "echo_wat_kit_renewal"})
+"""The beats whose own first line is narration straight after a first meeting's arrival, found by the sweep on #956 and left
+to the design session; the list only shrinks (`tests/book_contract/test_arrival.py` fails one that no longer opens so)."""
+
+
 def cast_of(world: World, beat: str) -> tuple[str, ...]:
     """Who is at the counter for `beat`: a visit's villager or a scene's cast."""
     visit = world.content.visit_by_id.get(beat)
@@ -35,7 +42,8 @@ def lines_of(world: World, beat: str, state: State) -> tuple[tuple[str, ...], bo
 
 def arrivals(state: State, world: World, beat: str, ids: tuple[str, ...]) -> list[Violation]:
     """A violation for each of `beat`'s people met here for the first time whose arrival `ids` do not open on, or whose
-    arrival has no line in their own voice; the keeper, whose page is open from the start, has none."""
+    arrival has no line in their own voice; the keeper, whose page is open from the start, has none. A first meeting plays
+    one entrance, the arrival's: a beat's own first line is not narration (`HELD_SECOND_ENTRANCE` holds the sweep's rest)."""
     content, found = world.content, list[Violation]()
     known, lines = met(state), content.line_by_id
     at = 0
@@ -49,6 +57,8 @@ def arrivals(state: State, world: World, beat: str, ids: tuple[str, ...]) -> lis
         elif all(lines[x].speaker != who for x in own):
             found.append(Violation(ARRIVAL, f"day {state.day}: {who}'s arrival at {beat} has no line of theirs"))
         at += len(villager.arrival)
+    if 0 < at < len(ids) and lines[ids[at]].speaker == "shop" and beat not in HELD_SECOND_ENTRANCE:
+        found.append(Violation(ARRIVAL, f"day {state.day}: {beat} opens on a second entrance, {ids[at]}, after the arrival"))
     return found
 
 
