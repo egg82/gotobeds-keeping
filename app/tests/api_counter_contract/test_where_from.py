@@ -45,6 +45,8 @@ def _need(view: NeedView) -> tuple[str, int, int, list[dict[str, Any]]]:
 
 
 BRYONY_TRADES: dict[str, Any] = {"kind": "trade", "name": None, "who": BRYONY, "slot": None, "weekdays": []}
+PICKING: dict[str, Any] = {"kind": "event", "name": "Bryony's picking", "who": None, "slot": "afternoon", "weekdays": []}
+VALERIAN_FROM = [HERB_BED, BRYONY_TRADES, PICKING]
 
 
 def _from(card: CounterView | None) -> list[tuple[str, str, list[tuple[str, int, int, list[dict[str, Any]]]]]]:
@@ -56,10 +58,10 @@ def test_only_bryonys_sleep_tea_is_marked_made_and_it_says_what_it_uses_or_lacks
     new = engine.new_game(1, world())
     card = counter_view(new, world())
     assert card is not None and (card.beat, card.serve_hours) == (CASE, 0)
-    assert _from(card) == [("sleep_tea", "made", [("valerian", 1, 0, [HERB_BED, BRYONY_TRADES])])], \
+    assert _from(card) == [("sleep_tea", "made", [("valerian", 1, 0, VALERIAN_FROM)])], \
         "keyed by the remedy picked: the tonic and the cordial hand nothing over, so they say nothing"
     bare = replace(new, stock=tuple((x, n) for x, n in new.stock if x != "valerian"))
-    assert _from(counter_view(bare, world())) == [("sleep_tea", "made", [("valerian", 1, 1, [HERB_BED, BRYONY_TRADES])])]
+    assert _from(counter_view(bare, world())) == [("sleep_tea", "made", [("valerian", 1, 1, VALERIAN_FROM)])]
 
 
 def test_a_visit_whose_replies_hand_nothing_over_says_nothing_of_where_it_comes_from():
@@ -85,10 +87,10 @@ def test_an_owed_note_lists_its_recipe_with_what_it_lacks_only_while_none_is_hel
     owed = _owed_sleep_tea()
     entry = next(e for e in ledger_view(owed, world()) if e.visit == CASE)
     assert entry.owes is not None and entry.owes.id == "sleep_tea"
-    assert [_need(n) for n in entry.needs] == [("valerian", 1, 0, [HERB_BED, BRYONY_TRADES])], "the stock holds the valerian"
+    assert [_need(n) for n in entry.needs] == [("valerian", 1, 0, VALERIAN_FROM)], "the stock holds the valerian"
     short = replace(owed, stock=tuple((x, n) for x, n in owed.stock if x != "valerian"))
     entry = next(e for e in ledger_view(short, world()) if e.visit == CASE)
-    assert [_need(n) for n in entry.needs] == [("valerian", 1, 1, [HERB_BED, BRYONY_TRADES])]
+    assert [_need(n) for n in entry.needs] == [("valerian", 1, 1, VALERIAN_FROM)]
     held = replace(short, stock=(*short.stock, ("sleep_tea", 1)))
     assert next(e for e in ledger_view(held, world()) if e.visit == CASE).needs == [], "one on the shelf can be set aside"
 
