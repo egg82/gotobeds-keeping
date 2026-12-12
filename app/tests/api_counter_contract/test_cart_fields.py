@@ -31,14 +31,14 @@ def cart(state: engine.State, field: str, visit: str = POOL, due: int = DUE, lap
 
 
 def shown(found: CartDayView | None) -> tuple[str, int, str, str]:
-    """What a present field says: the ingredient, the day, its weekday and the line."""
+    """What a present field says: the ingredient, the day, its weekday and the line (the date as the ledger names it)."""
     assert found is not None
     return found.ingredient.id, found.day.day, found.day.weekday, text(found.line)
 
 
 def test_the_promise_names_the_next_cart_that_brings_what_it_lacks() -> None:
     assert WORLD.content.customers is not None and POOL in WORLD.content.customers.visits
-    assert shown(cart(promise(17), "cart_next")) == ("ginger", 23, "tuesday", "Needs ginger · Josiah's cart, Tuesday")
+    assert shown(cart(promise(17), "cart_next")) == ("ginger", 23, "tuesday", "Needs ginger · Josiah's cart, Tuesday 24 February")
     assert cart(promise(17), "cart_missed") is None
 
 
@@ -53,6 +53,6 @@ def test_a_promise_with_the_input_in_stock_names_no_cart() -> None:
 
 
 def test_a_lapsing_pool_promise_names_the_last_cart_that_carried_it_in_its_window() -> None:
-    assert shown(cart(promise(25), "cart_missed", lapsing=True)) == ("ginger", 23, "tuesday", "Ginger was on Josiah's cart on Tuesday.")
+    assert shown(cart(promise(25), "cart_missed", lapsing=True)) == ("ginger", 23, "tuesday", "Ginger was on Josiah's cart on Tuesday 24 February.")
     assert cart(promise(25), "cart_missed") is None, "only the lapse names it"
     assert cart(promise(25, STORY), "cart_missed", STORY, lapsing=True) is None, "only a pool promise does"

@@ -6,6 +6,7 @@ aside for someone else. Each is a field, with the words from the content's lines
 from pydantic import BaseModel
 
 from .... import engine
+from ....engine.content.date_text import day_text
 from ...day_views import DayView, day_at
 from ...line_views import LineView, line_view
 from ..items import CounterRemedyView, IngredientView, PersonView, person
@@ -17,7 +18,7 @@ class CartDayView(BaseModel):
     ingredient: IngredientView
     day: DayView
     line: LineView
-    """The note's line for it, filled: `good` the ingredient and `weekday` the day."""
+    """The note's line for it, filled: `good` the ingredient and `due` the day as the ledger names it ("Tuesday 17 February")."""
 
 
 class MoveView(BaseModel):
@@ -39,7 +40,7 @@ def _short(state: engine.State, world: engine.World, remedy: str) -> list[Ingred
 
 def _view(state: engine.State, world: engine.World, line: str, one: IngredientView, day: int, good: str) -> CartDayView:
     shown = day_at(state, world, day)
-    return CartDayView(ingredient=one, day=shown, line=line_view(world.content, line, state, {"good": good, "weekday": shown.weekday.capitalize()}))
+    return CartDayView(ingredient=one, day=shown, line=line_view(world.content, line, state, {"good": good, "due": day_text(engine.day_facts(state, world, day), engine.years_ahead(state, world, day))}))
 
 
 def next_cart(state: engine.State, world: engine.World, remedy: str, due: int) -> CartDayView | None:

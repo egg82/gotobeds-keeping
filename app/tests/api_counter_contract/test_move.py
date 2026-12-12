@@ -20,9 +20,13 @@ def squeezed(state: engine.State) -> bool:
     return any(o.owes in held and not o.set_aside for o in state.ledger)
 
 
+def fixed_bits(bits: int) -> int:
+    return SEED
+
+
 @pytest.fixture
 def save(make_client: Maker, monkeypatch: pytest.MonkeyPatch) -> Save:
-    monkeypatch.setattr(secrets, "randbits", lambda bits: SEED)
+    monkeypatch.setattr(secrets, "randbits", fixed_bits)
     made = Save(make_client)
     seed(made, until(shipped(), world_of(made), "diligent", SEED, squeezed))
     return made
