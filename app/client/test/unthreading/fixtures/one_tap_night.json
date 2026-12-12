@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 199,
+ "commands": 233,
  "day": 79,
  "month": 4,
  "day_of_month": 21,
@@ -73,14 +73,22 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
+   "count": 6,
+   "no_more": false
+  },
+  {
+   "id": "camphor",
+   "kind": "ingredient",
+   "name": "Camphor",
+   "icon": "salt",
    "count": 1,
    "no_more": false
   },
   {
-   "id": "bog_myrtle",
+   "id": "cloves",
    "kind": "ingredient",
-   "name": "Bog myrtle",
-   "icon": "myrtle",
+   "name": "Cloves",
+   "icon": "salt",
    "count": 1,
    "no_more": false
   },
@@ -97,15 +105,55 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
+   "count": 6,
+   "no_more": false
+  },
+  {
+   "id": "ginger",
+   "kind": "ingredient",
+   "name": "Ginger",
+   "icon": "salt",
    "count": 1,
    "no_more": false
   },
   {
-   "id": "sage",
+   "id": "mustard_seed",
    "kind": "ingredient",
-   "name": "Sage",
-   "icon": "sage",
+   "name": "Mustard seed",
+   "icon": "salt",
    "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "pearl_barley",
+   "kind": "ingredient",
+   "name": "Pearl barley",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "salt",
+   "kind": "ingredient",
+   "name": "Salt",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "sundew",
+   "kind": "ingredient",
+   "name": "Sundew",
+   "icon": "sundew",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 5,
    "no_more": false
   }
  ],
@@ -482,8 +530,8 @@
   "room_after_next": 2,
   "mornings_slept": 0,
   "sleep_band": 0,
-  "memories_spent": 0,
-  "next_memory": "Sleep tea",
+  "memories_spent": 1,
+  "next_memory": "Goose-fat rub",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
@@ -833,7 +881,7 @@
    "due": []
   }
  ],
- "week_cart": "Josiah's cart today: salt, spirits.",
+ "week_cart": "Josiah's cart today: ginger, mustard seed, camphor.",
  "shelves": [
   {
    "id": "front",

@@ -71,14 +71,19 @@
      "who": null,
      "ingredients": [
       {
-       "id": "salt",
-       "name": "Salt",
+       "id": "ginger",
+       "name": "Ginger",
        "icon": "salt"
       },
       {
-       "id": "spirits",
-       "name": "Spirits",
-       "icon": "spirits"
+       "id": "mustard_seed",
+       "name": "Mustard seed",
+       "icon": "salt"
+      },
+      {
+       "id": "camphor",
+       "name": "Camphor",
+       "icon": "salt"
       }
      ],
      "wanted_by": []

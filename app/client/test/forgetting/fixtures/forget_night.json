@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 132,
+ "commands": 155,
  "day": 44,
  "month": 3,
  "day_of_month": 17,
@@ -62,11 +62,11 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "lettice_carters",
-    "kind": "secret",
-    "name": "Ask her to tell you something she has heard",
+    "term": "lettice_nothing",
+    "kind": "nothing",
+    "name": "Ask for nothing",
     "brings": [],
-    "page": "Horse chestnuts"
+    "page": null
    },
    "declinable": false,
    "let_go": {
@@ -80,11 +80,99 @@
  "wants": [],
  "stock": [
   {
+   "id": "angelica",
+   "kind": "ingredient",
+   "name": "Angelica",
+   "icon": "angelica",
+   "count": 5,
+   "no_more": false
+  },
+  {
+   "id": "bog_myrtle",
+   "kind": "ingredient",
+   "name": "Bog myrtle",
+   "icon": "myrtle",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "camphor",
+   "kind": "ingredient",
+   "name": "Camphor",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "cloves",
+   "kind": "ingredient",
+   "name": "Cloves",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
    "id": "cold_eel",
    "kind": "ingredient",
    "name": "Eel",
    "icon": "fish",
    "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "comfrey",
+   "kind": "ingredient",
+   "name": "Comfrey",
+   "icon": "comfrey",
+   "count": 5,
+   "no_more": false
+  },
+  {
+   "id": "ginger",
+   "kind": "ingredient",
+   "name": "Ginger",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "goose_fat",
+   "kind": "ingredient",
+   "name": "Goose fat",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "mustard_seed",
+   "kind": "ingredient",
+   "name": "Mustard seed",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "pearl_barley",
+   "kind": "ingredient",
+   "name": "Pearl barley",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "sundew",
+   "kind": "ingredient",
+   "name": "Sundew",
+   "icon": "sundew",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "valerian",
+   "kind": "ingredient",
+   "name": "Valerian",
+   "icon": "valerian",
+   "count": 5,
    "no_more": false
   }
  ],
@@ -427,6 +515,8 @@
    "hours": 6,
    "fewest": 1,
    "blanks": [
+    "Warm ginger",
+    "Barley water",
     "Sleep tea"
    ],
    "workable": true,
@@ -531,7 +621,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Sleep tea",
+  "next_memory": "Warm ginger",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
@@ -930,7 +1020,7 @@
    "due": []
   }
  ],
- "week_cart": "Josiah's cart today: salt, spirits.",
+ "week_cart": "Josiah's cart today: salt, spirits, ginger.",
  "shelves": [
   {
    "id": "front",

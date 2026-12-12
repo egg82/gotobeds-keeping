@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 95,
+ "commands": 145,
  "day": 33,
  "month": 3,
  "day_of_month": 6,
@@ -99,11 +99,11 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "abner_salt",
-    "kind": "secret",
-    "name": "Ask him to teach you something he knows",
+    "term": "abner_nothing",
+    "kind": "nothing",
+    "name": "Ask for nothing",
     "brings": [],
-    "page": "Salt"
+    "page": null
    },
    "declinable": false,
    "let_go": {
@@ -117,10 +117,26 @@
  "wants": [],
  "stock": [
   {
-   "id": "bog_myrtle",
+   "id": "angelica",
    "kind": "ingredient",
-   "name": "Bog myrtle",
-   "icon": "myrtle",
+   "name": "Angelica",
+   "icon": "angelica",
+   "count": 5,
+   "no_more": false
+  },
+  {
+   "id": "camphor",
+   "kind": "ingredient",
+   "name": "Camphor",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "cloves",
+   "kind": "ingredient",
+   "name": "Cloves",
+   "icon": "salt",
    "count": 1,
    "no_more": false
   },
@@ -133,10 +149,42 @@
    "no_more": false
   },
   {
-   "id": "sage",
+   "id": "comfrey",
    "kind": "ingredient",
-   "name": "Sage",
-   "icon": "sage",
+   "name": "Comfrey",
+   "icon": "comfrey",
+   "count": 5,
+   "no_more": false
+  },
+  {
+   "id": "ginger",
+   "kind": "ingredient",
+   "name": "Ginger",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "goose_fat",
+   "kind": "ingredient",
+   "name": "Goose fat",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "mustard_seed",
+   "kind": "ingredient",
+   "name": "Mustard seed",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "pearl_barley",
+   "kind": "ingredient",
+   "name": "Pearl barley",
+   "icon": "salt",
    "count": 1,
    "no_more": false
   },
@@ -153,7 +201,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 1,
+   "count": 6,
    "no_more": false
   }
  ],
@@ -441,7 +489,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Fog syrup",
+  "next_memory": "Mustard plaster",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
@@ -805,7 +853,7 @@
    "due": []
   }
  ],
- "week_cart": "Josiah's cart today: salt, spirits.",
+ "week_cart": "Josiah's cart today: salt, spirits, ginger.",
  "shelves": [
   {
    "id": "front",

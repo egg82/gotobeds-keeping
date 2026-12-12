@@ -1,6 +1,6 @@
 {
- "save_id": 1,
- "commands": 107,
+ "save_id": 3,
+ "commands": 135,
  "day": 40,
  "month": 3,
  "day_of_month": 13,
@@ -375,10 +375,26 @@
  "wants": [],
  "stock": [
   {
-   "id": "bog_myrtle",
+   "id": "angelica",
    "kind": "ingredient",
-   "name": "Bog myrtle",
-   "icon": "myrtle",
+   "name": "Angelica",
+   "icon": "angelica",
+   "count": 4,
+   "no_more": false
+  },
+  {
+   "id": "camphor",
+   "kind": "ingredient",
+   "name": "Camphor",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "cloves",
+   "kind": "ingredient",
+   "name": "Cloves",
+   "icon": "salt",
    "count": 1,
    "no_more": false
   },
@@ -391,10 +407,34 @@
    "no_more": false
   },
   {
-   "id": "sage",
+   "id": "comfrey",
    "kind": "ingredient",
-   "name": "Sage",
-   "icon": "sage",
+   "name": "Comfrey",
+   "icon": "comfrey",
+   "count": 4,
+   "no_more": false
+  },
+  {
+   "id": "ginger",
+   "kind": "ingredient",
+   "name": "Ginger",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "mustard_seed",
+   "kind": "ingredient",
+   "name": "Mustard seed",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
+   "id": "pearl_barley",
+   "kind": "ingredient",
+   "name": "Pearl barley",
+   "icon": "salt",
    "count": 1,
    "no_more": false
   },
@@ -411,7 +451,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 1,
+   "count": 4,
    "no_more": false
   }
  ],
@@ -531,46 +571,9 @@
    ],
    "author": "you",
    "forgotten": false,
-   "hours": 1,
-   "refused": "not_in_stock",
-   "missing": [
-    {
-     "ingredient": {
-      "id": "angelica",
-      "name": "Angelica",
-      "icon": "angelica"
-     },
-     "count": 1,
-     "short": 1,
-     "sources": [
-      {
-       "kind": "herb_bed",
-       "name": null,
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": []
-      }
-     ]
-    },
-    {
-     "ingredient": {
-      "id": "comfrey",
-      "name": "Comfrey",
-      "icon": "comfrey"
-     },
-     "count": 1,
-     "short": 1,
-     "sources": [
-      {
-       "kind": "herb_bed",
-       "name": null,
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": []
-      }
-     ]
-    }
-   ],
+   "hours": 2,
+   "refused": null,
+   "missing": [],
    "owed_to": [],
    "preselected": null
   },
@@ -643,6 +646,229 @@
         "tuesday",
         "friday"
        ]
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "barley_water",
+   "makes": {
+    "id": "barley_water",
+    "name": "Barley water"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "pearl_barley",
+      "name": "Pearl barley",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": null,
+   "missing": [],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "oil_of_cloves",
+   "makes": {
+    "id": "oil_of_cloves",
+    "name": "Oil of cloves"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "cloves",
+      "name": "Cloves",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": null,
+   "missing": [],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "camphor_ointment",
+   "makes": {
+    "id": "camphor_ointment",
+    "name": "Camphor ointment"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "camphor",
+      "name": "Camphor",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": null,
+   "missing": [],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "warm_ginger",
+   "makes": {
+    "id": "warm_ginger",
+    "name": "Warm ginger"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "ginger",
+      "name": "Ginger",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": null,
+   "missing": [],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "goose_fat_rub",
+   "makes": {
+    "id": "goose_fat_rub",
+    "name": "Goose-fat rub"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "goose_fat",
+      "name": "Goose fat",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "goose_fat",
+      "name": "Goose fat",
+      "icon": "salt"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ]
+      }
+     ]
+    }
+   ],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "mustard_plaster",
+   "makes": {
+    "id": "mustard_plaster",
+    "name": "Mustard plaster"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "mustard_seed",
+      "name": "Mustard seed",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": null,
+   "missing": [],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "hot_salt_bag",
+   "makes": {
+    "id": "hot_salt_bag",
+    "name": "Hot salt bag"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "salt",
+      "name": "Salt",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 1,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "salt",
+      "name": "Salt",
+      "icon": "salt"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "event",
+       "name": "The carter",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": [
+        "tuesday",
+        "friday"
+       ]
+      },
+      {
+       "kind": "trade",
+       "name": null,
+       "who": {
+        "id": "josiah",
+        "name": "Josiah Thurlow",
+        "portrait": "josiah"
+       },
+       "slot": null,
+       "weekdays": []
       }
      ]
     }
@@ -792,7 +1018,7 @@
     "name": "Bryony Teale",
     "portrait": "bryony"
    },
-   "trust": 9
+   "trust": 4
   },
   {
    "patron": {
@@ -800,7 +1026,7 @@
     "name": "Wat Fenner",
     "portrait": "wat"
    },
-   "trust": 2
+   "trust": 1
   },
   {
    "patron": {
@@ -808,7 +1034,7 @@
     "name": "Lettice Crane",
     "portrait": "lettice"
    },
-   "trust": 6
+   "trust": 4
   },
   {
    "patron": {
@@ -816,20 +1042,20 @@
     "name": "Abner Thew",
     "portrait": "abner"
    },
-   "trust": 2
+   "trust": 1
   }
  ],
  "costs": {
-  "years_spent": 3,
-  "next_keeping_years": 4,
+  "years_spent": 7,
+  "next_keeping_years": 5,
   "years_limit": 45,
   "takes_last_years": false,
-  "years_after_next": 7,
+  "years_after_next": 12,
   "room_after_next": null,
-  "mornings_slept": 1,
-  "sleep_band": 1,
+  "mornings_slept": 0,
+  "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Fog syrup",
+  "next_memory": "Goose-fat rub",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
@@ -856,19 +1082,19 @@
  "chalk": {
   "readings": [
    {
+    "inches": 59,
+    "stuck": true
+   },
+   {
     "inches": 60,
     "stuck": false
    },
    {
-    "inches": 61,
-    "stuck": false
+    "inches": 60,
+    "stuck": true
    },
    {
-    "inches": 62,
-    "stuck": false
-   },
-   {
-    "inches": 61,
+    "inches": 59,
     "stuck": false
    }
   ],
@@ -1214,7 +1440,7 @@
    "due": []
   }
  ],
- "week_cart": "Josiah's cart today: salt, spirits.",
+ "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
  "shelves": [
   {
    "id": "front",
