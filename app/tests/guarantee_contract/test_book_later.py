@@ -24,7 +24,7 @@ def _world(shut: range) -> World:
     return replace(w, calendar=replace(w.calendar, events=(*w.calendar.events, *shutting)))
 
 
-def _taken(day: int, due: int, shut: range = range(195, 200), kept: tuple[tuple[int, str], ...] = KEPT) -> tuple[State, State, World]:
+def taken(day: int, due: int, shut: range = range(195, 200), kept: tuple[tuple[int, str], ...] = KEPT) -> tuple[State, State, World]:
     """The visit taken on `day`'s afternoon with no hours left, due `due`, the keepings `kept` chalked."""
     w = _world(shut)
     start = replace(new_game(92, w), day=184, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], stock=(),
@@ -38,21 +38,21 @@ def _taken(day: int, due: int, shut: range = range(195, 200), kept: tuple[tuple[
 
 
 def test_the_work_a_later_absence_leaves_no_day_for_is_forgiven_and_counted() -> None:
-    before, after, w = _taken(194, 201)
+    before, after, w = taken(194, 201)
     assert book_absences(after, w) == ((179, 193),)
     checked = accepted(before, after, LIB, w)
     assert (checked.violations, checked.exempt) == ([], 1)
 
 
 def test_an_absence_known_at_the_acceptance_is_not_forgiven() -> None:
-    before, after, w = _taken(196, 201)
+    before, after, w = taken(196, 201)
     assert book_absences(after, w) == ((179, 193), (200, 214))
     checked = accepted(before, after, LIB, w)
     assert (len(checked.violations), checked.exempt) == (1, 0)
 
 
 def test_another_refusal_in_the_way_is_not_forgiven() -> None:
-    before, after, w = _taken(194, 201, range(195, 202))
+    before, after, w = taken(194, 201, range(195, 202))
     checked = accepted(before, after, LIB, w)
     assert (len(checked.violations), checked.exempt) == (1, 0)
 
@@ -60,7 +60,7 @@ def test_another_refusal_in_the_way_is_not_forgiven() -> None:
 def test_an_absence_that_misses_the_window_is_not_forgiven() -> None:
     """The book is away from 186 to 200, known when the work is taken on day 190 for day 199; the reading of the next days
     sends it away again from 200, the day after the work falls due."""
-    before, after, w = _taken(190, 199, range(300, 301), tuple((d, "keeping") for d in (151, 152, 167, 169, 180, 188)))
+    before, after, w = taken(190, 199, range(300, 301), tuple((d, "keeping") for d in (151, 152, 167, 169, 180, 188)))
     assert book_absences(after, w) == ((186, 200),)
     checked = accepted(before, after, LIB, w)
     assert (len(checked.violations), checked.exempt) == (1, 0)

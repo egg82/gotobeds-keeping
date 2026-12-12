@@ -9,6 +9,8 @@ each acceptance the state is forked, and the fork must finish that commission by
 - It searches every tool that bears on the commission: its own work, every sourcing and trade that brings what the work
   needs or the remedy one wants in payment (taking every one offered), the counter's beat let go, the slot ended, and
   every wait that lands by the due day. A path is found when the commission is set aside or concluded with a result.
+  A state that provably cannot finish is never expanded (`prune.py`): the remedy is not held or known by heart, and no day
+  through the due day has both counter time and the book home.
 - A fork with no path, its search spent, is a `WORK_GUARANTEED` failure naming what was never held and where its
   sources were refused (`cause.py`); a search that runs past `BUDGET` states fails too, as undecided. A fork cut short
   by the ending being fixed is not a failure: from then the ledger holds. One failure is forgiven and counted
