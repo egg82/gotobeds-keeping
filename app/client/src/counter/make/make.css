@@ -56,7 +56,10 @@
 .note > :not(.hand) { grid-column: 1; }
 .note .owes { font-size: .9em; }
 .note .needs { font-size: .85em; color: var(--g3); }
-.note .hand { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+/* Each hand button has its own place: a lone one sits centred beside the lines, several stack down the right. */
+.note { grid-auto-flow: row dense; }
+.note .hand { grid-column: 2; grid-row: auto; align-self: center; }
+.note > .hand:only-of-type { grid-row: 1 / span 3; }
 /* The move's label names a remedy and a villager, too long to sit beside the lines: it takes its own row under them. */
 .note .hand.move { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .3em; }
 
