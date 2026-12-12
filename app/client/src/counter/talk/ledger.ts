@@ -129,7 +129,7 @@ function drawNote(doc: Document, note: Note, offered: TermView[], send: Send, le
   }
   if (note.move !== null) {
     const move = note.move;
-    li.append(actionButton(doc, 'move_aside', { visit, remedy: move.remedy, who: move.who }, 'obj move', (b) => send(move.kind, move.payload, b)));
+    li.append(actionButton(doc, 'move_aside', { visit, remedy: move.remedy, who: move.who }, 'obj hand move', (b) => send(move.kind, move.payload, b)));
   }
   if (note.decline !== null) {
     const decline = note.decline;

@@ -20,8 +20,8 @@ const buttons = (entry: StateView['ledger'][number]) => drawn(entry).all().filte
 assert.equal(buttons(base).length, 0, 'no move, no control');
 const [button] = buttons(owed);
 assert.ok(button, 'move set: a control');
-assert.equal(labelOf('move_aside', { remedy: 'Warm ginger', who: 'Hob' }), 'Take the warm ginger set aside for Hob');
-assert.equal(button.text.startsWith('Take the warm ginger set aside for Hob'), true, button.text);
+assert.equal(labelOf('move_aside', { remedy: 'Warm ginger', who: 'Hob' }), "Use Hob's warm ginger");
+assert.equal(button.text.startsWith("Use Hob's warm ginger"), true, button.text);
 
 // It sends the move for this promise's visit and the source the API names.
 button.click();
@@ -32,7 +32,7 @@ assert.equal(buttons({ ...owed, asidable: true }).length, 0);
 
 // The cart lines draw whole, dated, from the fields.
 const next = 'Needs ginger · Josiah\'s cart, Tuesday 24 February';
-const missed = "Ginger was on Josiah's cart on Tuesday 24 February.";
+const missed = "Josiah's cart had ginger on Tuesday 24 February.";
 const texts = (entry: StateView['ledger'][number]) => drawn(entry).all().filter((e) => e.className === 'needs').map((e) => e.text);
 assert.deepEqual(texts(base), []);
 const ingredient = { id: 'ginger', name: 'Ginger', icon: null };

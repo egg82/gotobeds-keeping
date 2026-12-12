@@ -58,7 +58,7 @@
 .note .needs { font-size: .85em; color: var(--g3); }
 .note .hand { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 /* The move's label names a remedy and a villager, too long to sit beside the lines: it takes its own row under them. */
-.note .move { text-align: left; font-size: .9em; margin-top: .3em; }
+.note .hand.move { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .3em; }
 
 [data-layout="tall"] .trays { flex: 1 1 100%; flex-wrap: wrap; order: 5; }
 

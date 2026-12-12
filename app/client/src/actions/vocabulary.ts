@@ -63,7 +63,7 @@ export const ACTIONS = {
   set_aside: { label: fixed('Set one aside'), outcome: 'commits', region: 'wall', content: true },
   note_turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   note_decline: { label: named, outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
-  move_aside: { label: (f) => `Take the ${lower(f, 'remedy')} set aside for ${String(f['who'])}`, outcome: 'commits', region: 'wall', content: true },
+  move_aside: { label: (f) => `Use ${String(f['who'])}'s ${lower(f, 'remedy')}`, outcome: 'commits', region: 'wall', content: true },
   let_it_go: { label: fixed('Let it go'), outcome: 'declines', region: 'wall', content: true },
   renew: { label: (f) => `Renew: ${named(f)}`, outcome: 'opens_working', region: 'wall', content: true },
 

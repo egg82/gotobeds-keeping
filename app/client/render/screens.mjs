@@ -26,7 +26,7 @@ const cartLine = (id, text) => ({ id, speaker: { id: 'shop', name: 'The shop', p
 const horse = { id: 'horse_chestnuts', name: 'Horse chestnuts', icon: null };
 const AT = { day: 30, month: 9, day_of_month: 30, weekday: 'wednesday', years_ahead: 0, feast: null, village_names: [], moon: 'new', events: [], closed: [], season: 'harvest', weather: 'clear' };
 const NEXT = { ingredient: horse, day: AT, line: cartLine('cart_needs', "Needs horse chestnuts · Josiah's cart, Wednesday 30 September") };
-const MISSED = { ingredient: horse, day: AT, line: cartLine('cart_missed', "Horse chestnuts was on Josiah's cart on Wednesday 30 September.") };
+const MISSED = { ingredient: horse, day: AT, line: cartLine('cart_missed', "Josiah's cart had horse chestnuts on Wednesday 30 September.") };
 const MOVE = { source: 'lettice_son_walks', villager: { id: 'lettice', name: 'Lettice Crane', portrait: null }, remedy: { id: 'reed_salve', name: 'Salve for reed cuts' } };
 
 const read = { do: 'read' };
