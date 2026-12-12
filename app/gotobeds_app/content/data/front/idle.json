@@ -581,6 +581,12 @@
       "line": "idle_small_girl",
       "when": {"years": "spent", "is": ["plain"]},
       "source": "draft"
+    },
+    {
+      "id": "picking_tied",
+      "line": "picking_tied",
+      "when": [{"asked": "bryony", "is": ["asked"]}, {"calendar": "picking", "within": [0, 0], "is": ["in"]}],
+      "source": "design"
     }
   ],
   "warm": [

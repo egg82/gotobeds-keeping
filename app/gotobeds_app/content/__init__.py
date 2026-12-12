@@ -214,7 +214,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      (`source_checks.py`): `not_event` at `sourcing[i].windows` for windows on a sourcing whose supply is no calendar
      event, `not_brought` at `sourcing[i].windows.<id>` for a window on an ingredient it does not bring; `unknown_id` at
      `picking.event` for no calendar event and at `picking.prompt`, `picking.prompt_wary`, `picking.walked` or
-     `picking.walked_wary` for no line.
+     `picking.walked_wary` for no line; `walk_shown` at `picking.closed` when a picking day falls on or within `CERTAIN_DAYS`
+     after a beat whose reply tying the walker asks the keeping is placed.
   9. Terms (`checks.py`, `check_terms`), per reply's `terms` in visit order: `terms_without_night_work` at
      `visits[i].on_outcome.<k>.terms` when the reply promises neither a keeping nor a releasing; `not_patron` there
      when the visit's villager is not a patron; `unknown_id` at `.terms[j].line` or `.terms[j].brings.<id>`;

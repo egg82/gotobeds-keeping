@@ -10,7 +10,9 @@ every needed input is on a cart or a route in time is `supply_checks.py`."""
 from collections.abc import Iterator
 
 from ..engine import CERTAIN_DAYS, Calendar, Content
+from ..engine.content.kinds.picking import Picking
 from .problem import Problem
+from .when_checks import placed_days
 
 STOCKED_KINDS = ("herb_bed", "event", "forage")
 """The supply kinds whose ingredients reach stock only by sourcing."""
@@ -103,3 +105,16 @@ def check_picking(content: Content, calendar: Calendar) -> Iterator[Problem]:
         yield Problem("picking.event", "unknown_id")
     lines = {x.id for x in content.lines}
     yield from (Problem(f"picking.{k}", "unknown_id") for k in LINES if getattr(picking, k) not in lines)
+    yield from _walks_shown(content, calendar, picking)
+
+
+def _walks_shown(content: Content, calendar: Calendar, picking: Picking) -> Iterator[Problem]:
+    """`walk_shown` at `picking.closed`: a walk already shown certain still happens (docs/decisions/principles.md, "Every
+    shown number comes true"), so no picking day falls from the day a beat asking the keeping that ties the walker is placed
+    through `CERTAIN_DAYS` after it: the day it closes walks first shows only walks it closes."""
+    days = placed_days(content)
+    askers = {c.asked for c in picking.closed.conditions if c.asked is not None}
+    for v in content.visits:
+        if days.get(v.id) is not None and any(r.asker in askers for r in v.on_outcome.values()):
+            if any(calendar.within(d, picking.event, 0, 0) for d in range(days[v.id], days[v.id] + CERTAIN_DAYS + 1)):
+                yield Problem("picking.closed", "walk_shown")

@@ -4,6 +4,7 @@ from dataclasses import replace
 
 from gotobeds_app.content import check_content
 from gotobeds_app.content.source_checks import check_picking
+from gotobeds_app.engine import CERTAIN_DAYS, Slot
 from gotobeds_app.engine.content import Content
 from gotobeds_app.services import shipped
 
@@ -53,3 +54,18 @@ def test_a_picking_line_spoken_by_a_villager_is_refused_as_the_shops_to_say() ->
     villager = next(x.id for x in LIB.content.lines if x.speaker != "shop")
     planted = replace(LIB.content, picking=replace(LIB.content.picking, prompt=villager))
     assert (f"picking.prompt:{villager}", "wrong_speaker") in {(p.where, p.reason) for p in check_content(planted, LIB.calendar, LIB.cases)}
+
+
+def _beat_on(content: Content, beat: str, day: int) -> Content:
+    """`content` with `beat` placed on `day`'s morning in place of where it stands."""
+    played = tuple(replace(d, beats={**d.beats, Slot.MORNING: tuple(b for b in d.beats[Slot.MORNING] if b != beat)}) for d in content.days.played)
+    moved = tuple(replace(d, beats={**d.beats, Slot.MORNING: (*d.beats[Slot.MORNING], beat)}) if d.day == day else d for d in played)
+    return replace(content, days=replace(content.days, played=moved))
+
+
+def test_a_picking_day_inside_the_days_a_tie_is_shown_is_refused_and_one_after_them_is_not() -> None:
+    assert LIB.content.picking is not None
+    first = next(d for d in range(1, 300) if LIB.calendar.within(d, LIB.content.picking.event, 0, 0))
+    tying = next(v.id for v in LIB.content.visits if any(r.asker == "bryony" for r in v.on_outcome.values()))
+    for day, refused in ((first - 1, True), (first, True), (first - CERTAIN_DAYS - 3, False)):
+        assert (("picking.closed", "walk_shown") in _found(_beat_on(LIB.content, tying, day))) is refused, day

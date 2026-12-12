@@ -9,6 +9,7 @@ import pytest
 from gotobeds_app.engine import (ContentFormatError, Refused, Slot, Source, State, apply, arrivals_for, brings_on, new_game, unsourced,
                                  walks_closed)
 from gotobeds_app.engine.content import sourcing_from_data
+from gotobeds_app.engine.counter.idle import close, closing_line
 from gotobeds_app.engine.supply.comes import comes_in
 from gotobeds_app.services import shipped
 
@@ -77,3 +78,17 @@ def test_the_guarantee_counts_a_route_as_the_days_one_sourcing() -> None:
     assert unsourced(WORLD, [("sundew", 2)], FIRST_SUNDEW, FIRST_SUNDEW) == ("sundew",)  # one sundew a walk
     assert unsourced(WORLD, [("sundew", 1), ("comfrey", 1)], FIRST_SUNDEW, FIRST_SUNDEW) == ("sundew", "comfrey")  # one sourcing a day
     assert unsourced(WORLD, [("sundew", 1), ("comfrey", 1)], FIRST_SUNDEW, FIRST_SUNDEW + 1) == ()
+
+
+def _morning(day: int, **fields: object) -> State:
+    return replace(new_game(1, WORLD), day=day, slot=Slot.MORNING, hours_left=4, **fields)
+
+
+def test_the_tied_line_is_said_once_on_the_first_picking_wednesday_after_the_tie_and_never_untied() -> None:
+    first, second = 80, 87
+    assert closing_line(_morning(first, asked=TIED), WORLD) == "picking_tied"
+    said = close(_morning(first, asked=TIED), WORLD)
+    assert closing_line(replace(said, day=second), WORLD) != "picking_tied", "said once a save"
+    other = closing_line(_morning(first + 4, asked=TIED), WORLD)
+    assert other is not None and other != "picking_tied", "a day with no picking: a closing, but not this one"
+    assert all(closing_line(_morning(d), WORLD) != "picking_tied" for d in (first, second, 122, 192)), "untied, never"
