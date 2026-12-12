@@ -17,6 +17,9 @@ stored form is a kind string and a JSON-shaped payload, so a log holds no engine
                  counter from stock (`make.py`), setting it aside for the owed commission `aside` names, if any.
     SetAside(visit)  ("set_aside", {"visit": str}): set one of the remedy an owed commission is owed aside for it from
                  stock (`counter/aside.py`).
+    MoveAside(visit, source)  ("move_aside", {"visit": str, "source": str}): re-point the unit set aside for the owed
+                 commission `source` to the owed commission `visit`, which owes the same remedy and holds none
+                 (`counter/aside.py`).
     HandOver(visit)  ("hand_over", {"visit": str}): hand an owed commission its remedy (`counter/visits.py`). Never sent
                  by the page: the villager's return commits it (`counter/aside.py`); kept so logs that hold it replay.
     Name(name, gender, introduce)  ("name", {"name": str, "gender": str} or with "introduce": bool): the player's own
@@ -104,6 +107,12 @@ class Make:
 @dataclass(frozen=True)
 class SetAside:
     visit: str
+
+
+@dataclass(frozen=True)
+class MoveAside:
+    visit: str
+    source: str
 
 
 @dataclass(frozen=True)
@@ -199,6 +208,6 @@ class IntroduceShop:
     on: bool
 
 
-type Command = (Wait | EndSlot | WaitFor | Next | Decline | LetItGo | Serve | Trade | Make | SetAside | HandOver | Thread | Renew | Name | Choose | Source
+type Command = (Wait | EndSlot | WaitFor | Next | Decline | LetItGo | Serve | Trade | Make | SetAside | MoveAside | HandOver | Thread | Renew | Name | Choose | Source
                 | Unthread | StayUp | Terms | CallBack | Daylight | Burn | FindClue | Introduce | IntroduceShop)
 type Payload = dict[str, object]

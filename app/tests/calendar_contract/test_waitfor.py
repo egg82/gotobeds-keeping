@@ -220,3 +220,12 @@ def test_next_start_is_the_landing_day_or_none() -> None:
     assert calendar.next_start(1, "nobody") is None
     assert calendar.next_start(1, "every") is None
     assert calendar.next_start(1, "toofar") is None
+
+
+def test_next_start_gives_the_same_answer_whatever_order_the_days_are_asked_in() -> None:
+    calendar = world()
+    days = [300, 1, 8, 0, 375, 7, 10, 400, 2, 15, -2]
+    asked = [(d, calendar.next_start(d, t)) for t in ("sat", "fair") for d in days]
+    fresh = [(d, world().next_start(d, t)) for t in ("sat", "fair") for d in days]
+    assert asked == fresh
+    assert asked[len(days) - 1][1] is not None and asked[-1][1] is not None

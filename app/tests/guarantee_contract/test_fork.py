@@ -12,7 +12,7 @@ from gotobeds_app.engine import SLOT_HOURS, Choose, EndSlot, Serve, Slot, State,
 from gotobeds_app.sim import Violation, play
 from gotobeds_app.sim import main as sim_main
 from gotobeds_app.sim import run as run_module
-from gotobeds_app.sim.guarantee import check_accepted
+from gotobeds_app.sim.guarantee import Checked, check_accepted
 from gotobeds_app.sim.players import PLAYERS
 from gotobeds_app.sim.players.imperfect import IMPERFECT, SLIPS
 from gotobeds_app.sim.policies import load_policies
@@ -92,10 +92,10 @@ def test_each_slip_plays_with_its_acceptances_forked(slip: str, monkeypatch: pyt
     name = f"{slip}:diligent"
     forked: list[str] = []
 
-    def seen(before: State, after: State, lib: Library, w: World) -> list[Violation]:
+    def seen(before: State, after: State, lib: Library, w: World) -> Checked:
         forked.extend(o.visit for o in after.ledger if o.promised and o not in before.ledger)
-        return [Violation("work_guaranteed", "planted")] if forked else []
-    monkeypatch.setattr(run_module, "check_accepted", seen)
+        return Checked([Violation("work_guaranteed", "planted")] if forked else [], 0)
+    monkeypatch.setattr(run_module, "accepted", seen)
     run = play(library(), 1, name, 3, using=IMPERFECT[name], forks=True)
     assert forked and [f.violation.detail for f in run.failures] == ["planted"], "the first acceptance is forked"
     assert not play(library(), 1, name, 3, using=IMPERFECT[name]).failures, "forks are off unless asked for"

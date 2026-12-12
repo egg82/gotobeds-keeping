@@ -95,7 +95,7 @@ export function winSlot(doc: Document, counter: Counter | null): HTMLElement {
 /** The notes on the wall, lit while the step about them is the one now. */
 function wallNotes(doc: Document, counter: Counter | null, actions: Actions): HTMLElement {
   const notes = drawLedger(doc, counter?.ledger ?? [], actions.send, counter?.wants ?? [], counter?.day.number ?? 0, counter?.slot ?? null,
-    offeredMakes(counter?.recipes ?? []), (ask, control) => actions.letItGo(ask, control));
+    offeredMakes(counter?.recipes ?? []), (ask, control) => actions.letItGo(ask, control), counter?.blanks.forgotEbba ?? false);
   if (stepAt(counter?.introductions ?? null, WALL) !== null) notes.classList.add('target');
   return notes;
 }

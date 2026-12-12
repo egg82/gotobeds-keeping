@@ -15,7 +15,9 @@ promises, and fails the run when that work alone can't be finished by its due da
 open night with fewer than a working's hours left that a stay-up can't make up (`night_too_short`), as it never takes
 work the Assessor's seal leaves no night for (`docs/decisions/marsh.md`, "The Assessor reads the chalk"), and the counter
 says why where the picks would be: "This working needs 6 hours. Only 2 are left before it falls due." (design rulings on
-#777 and #794). One working
+#777 and #794). The guarantee covers what is known at acceptance: a book absence decided
+after it, by the readings the player chalks later, is the player's own price, and the promise lapses like any other
+(design ruling on #828). One working
 changes the days already shown: the one that pays the last years, whose price says the walk comes at dawn. From then
 the calendar writes "You walk into the marsh." on the walk's day and shows nothing on it or after it, since nothing
 else comes; the days it takes are not held to what they showed before (design ruling on #394). The server keeps that

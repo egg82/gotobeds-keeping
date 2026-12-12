@@ -8,5 +8,11 @@
   {"id": "angelica", "name": "Angelica", "from": [{"kind": "herb_bed"}], "icon": "angelica", "tags": ["warming"], "source": "design"},
   {"id": "valerian", "name": "Valerian", "from": [{"kind": "herb_bed"}, {"kind": "trade", "villager": "bryony"}], "on_hand": 1, "icon": "valerian", "tags": ["sleep"], "source": "design"},
   {"id": "sundew", "name": "Sundew", "from": [{"kind": "forage", "villager": "bryony"}], "icon": "sundew", "rare": true, "said": "sundew", "source": "bible"},
-  {"id": "horse_chestnut", "name": "Horse chestnuts", "from": [{"kind": "trade", "villager": "wat"}], "icon": "chestnut", "tags": ["binding"], "rare": true, "said": "horse chestnut", "source": "design"}
+  {"id": "horse_chestnut", "name": "Horse chestnuts", "from": [{"kind": "trade", "villager": "wat"}], "icon": "chestnut", "tags": ["binding"], "rare": true, "said": "horse chestnut", "source": "design"},
+  {"id": "ginger", "name": "Ginger", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
+  {"id": "mustard_seed", "name": "Mustard seed", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
+  {"id": "camphor", "name": "Camphor", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
+  {"id": "cloves", "name": "Cloves", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
+  {"id": "pearl_barley", "name": "Pearl barley", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
+  {"id": "goose_fat", "name": "Goose fat", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"}
 ]

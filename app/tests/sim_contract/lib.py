@@ -5,7 +5,9 @@ from functools import cache
 
 from gotobeds_app.content import Library
 from gotobeds_app.services import shipped
-from gotobeds_app.engine import SLOT_HOURS, Days, Next, Slot, State, World, apply, new_game
+from gotobeds_app.engine import SLOT_HOURS, Days, Make, Next, Slot, State, World, apply, new_game
+from gotobeds_app.sim import Run
+from gotobeds_app.sim.run import steps
 
 
 @cache
@@ -42,3 +44,15 @@ def bryony_at_the_counter(day: int) -> tuple[State, World]:
         state = apply(replace(state, day=23), Next(), world)
     state = replace(state, day=day, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], stock=tuple(sorted((*state.stock, ("sleep_tea", 1)))))
     return state, world
+
+
+def ordinary_customers_remedies(run: Run) -> tuple[int, int]:
+    """The remedies `run` made, and the hand-overs it took, for the ordinary customers' promises: a pool visit's reply that
+    hands a remedy over."""
+    world, pool = library().world(), library().content.customers
+    assert pool is not None
+    owed = {r.hands_over for v in library().content.visits if v.id in pool.visits for r in v.on_outcome.values() if r.hands_over}
+    makes = {r.id for r in world.content.recipes if r.makes in owed}
+    handed = sum(b in pool.visits and r != "none" and any(o.visit == b and o.owes for o in before.ledger)
+                 for before, after in steps(run, world) if after is not None for b, r in after.results[len(before.results):])
+    return sum(isinstance(c, Make) and c.recipe in makes for c in run.log), handed

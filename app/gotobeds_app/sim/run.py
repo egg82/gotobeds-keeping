@@ -14,7 +14,7 @@ from .readout import Readout
 from .replay import check_replay
 from .sweep.shard import owned
 from .collected import Collected
-from .guarantee import check_accepted
+from .guarantee import accepted
 from .showings import Showings
 from .step import attempt, plain
 from .story.echo_weeks import check_echo_weeks
@@ -127,7 +127,10 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
             readout.record(state, after, world, command)
             missed = readout.misses.record(state, after, world)
             seen = showings.record(after, world) + collected.record(state, after, world) + missed
-            seen += check_accepted(state, after, library, world) if forks and on else []
+            if forks and on:
+                forked = accepted(state, after, library, world)
+                seen += forked.violations
+                readout.exempt_book += forked.exempt
             found = [*found, *seen] if on else found
             state = after
             readout.reach(state, world)

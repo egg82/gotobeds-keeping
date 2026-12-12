@@ -4,7 +4,7 @@ shard sees a share of, so a shard writes its counts and the lines its runs said,
 
 import json
 from collections.abc import Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 
 from gotobeds_app.engine import World
@@ -23,16 +23,18 @@ class Leg:
     seeds: int
     rows: dict[str, tuple[int, int]]
     said: frozenset[str]
+    exempt: dict[str, int] = field(default_factory=dict[str, int])
 
 
-def write(path: Path, shard: Shard, seeds: int, rows: dict[str, tuple[int, int]], said: frozenset[str]) -> None:
-    path.write_text(json.dumps({"shard": str(shard), "seeds": seeds, "rows": rows, "said": sorted(said)}))
+def write(path: Path, shard: Shard, seeds: int, rows: dict[str, tuple[int, int]], said: frozenset[str],
+          exempt: dict[str, int] | None = None) -> None:
+    path.write_text(json.dumps({"shard": str(shard), "seeds": seeds, "rows": rows, "said": sorted(said), "exempt": exempt or {}}))
 
 
 def read(text: str) -> Leg:
     raw = json.loads(text)
     return Leg(str(raw["shard"]), int(raw["seeds"]), {str(k): (int(v[0]), int(v[1])) for k, v in raw["rows"].items()},
-               frozenset(str(x) for x in raw["said"]))
+               frozenset(str(x) for x in raw["said"]), {str(k): int(v) for k, v in raw.get("exempt", {}).items()})
 
 
 def problems(legs: Sequence[Leg]) -> list[str]:
@@ -50,9 +52,17 @@ def total(legs: Sequence[Leg]) -> dict[str, tuple[int, int]]:
     return {row: (sum(leg.rows[row][0] for leg in legs), sum(leg.rows[row][1] for leg in legs)) for row in legs[0].rows}
 
 
-def judge(world: World, seeds: int, rows: dict[str, tuple[int, int]], said: frozenset[str]) -> list[Failure]:
+def total_exempt(legs: Sequence[Leg]) -> dict[str, int]:
+    """Each policy's forks forgiven for a book absence decided after the acceptance (`guarantee/exempt.py`), over every shard."""
+    return {run: sum(leg.exempt.get(run, 0) for leg in legs) for run in sorted({run for leg in legs for run in leg.exempt})}
+
+
+def judge(world: World, seeds: int, rows: dict[str, tuple[int, int]], said: frozenset[str],
+          exempt: dict[str, int] | None = None) -> list[Failure]:
     """The sweep's reach floor and its news holds over its `seeds` seeds, logged; the holds only at the floor's own count of
     seeds, the one they were measured at."""
+    for run, n in sorted((exempt or {}).items()):
+        logs.info(LOG, "sim.reach_exempt", policy=run, forks_forgiven=n)
     floor = load_reach_floor()
     held = floor_failures(rows, seeds, floor)
     print_reach_floor(seeds, floor[0], held)

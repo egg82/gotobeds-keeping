@@ -7,7 +7,7 @@ from .kinds.achievements import achievements_from_data
 from .assessor import assessor_from_data
 from .book import EMPTY_BOOK, book_from_data
 from .error import ContentFormatError
-from .kinds.customers import customers_from_data
+from .kinds.customers import customers_from_data, with_call_backs
 from .kinds.days_passed import days_passed_from_data
 from .kinds.dressing import dressing_from_data
 from .kinds.figure import figure_from_data
@@ -66,6 +66,7 @@ def content_from_data(data: Any) -> Content:
     years_marks = years_marks_from_data(o["years_marks"]) if "years_marks" in o else None
     dressing = dressing_from_data(o["dressing"]) if "dressing" in o else None
     lots = lots_from_data(o["lots"], "lots") if "lots" in o else None
+    visits, scenes = with_call_backs(customers, visits, scenes)
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
                           ("rumours", rumours), ("sourcing", sourcing)):

@@ -152,12 +152,16 @@
      }
     ],
     "asidable": false,
+    "move": null,
+    "cart_next": null,
+    "cart_missed": null,
     "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": false,
     "let_go": null,
-    "no_counter_time": false
+    "no_counter_time": false,
+    "book_away": null
    }
   ],
   "wants": [],

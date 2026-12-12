@@ -2,11 +2,11 @@
 `save.command` log line names, so the two cannot drift."""
 
 from .commands import (Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Name, Next,
-                       Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor)
+                       MoveAside, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor)
 from .state import State
 
 KINDS: dict[type[Command], str] = {
-    Serve: "serve", Make: "make", HandOver: "hand_over", SetAside: "set_aside", Thread: "keeping", Unthread: "releasing",
+    Serve: "serve", Make: "make", HandOver: "hand_over", SetAside: "set_aside", MoveAside: "set_aside", Thread: "keeping", Unthread: "releasing",
     CallBack: "calling_back", Daylight: "daylight", Burn: "forgetting", Renew: "renew", Wait: "wait", Trade: "trade", Decline: "decline", LetItGo: "let_it_go",
     Choose: "choose", Terms: "terms", Source: "source", EndSlot: "end_slot", WaitFor: "wait_for", StayUp: "stay_up",
     FindClue: "find_clue", Name: "name", Introduce: "introduce", IntroduceShop: "introduce"}

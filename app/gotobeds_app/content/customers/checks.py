@@ -9,8 +9,10 @@ played day's count can be met.
   played day places: the draw works out each entry's first day from where its beats are placed (`engine/counter/customers.py`,
   `after_day`).
 - `not_plain` at `customers.pool[i].visit` for a visit that is not a diagnosis, or carries anything that would put it on
-  the ledger, come back, or make its draw matter: a due day, a `when`, `guided`, `hangs`, `returns`, an offer, or a reply
-  that owes work, pays, asks terms, credits a patron, sets its own trust or lets go of a keeping.
+  the ledger, come back, or make its draw matter: a due day, a `when`, `guided`, `hangs`, `returns` (bar the call-back
+  scene the pool gives it), an offer, or a reply that owes night work, hands a remedy over for anything but the real problem, pays, asks terms, credits a patron, sets its own trust or lets go of a keeping.
+- `no_promise_days` at `customers.promise_days` and `no_call_back` at `customers.call_back` for a pool visit that hands a
+  remedy over while the pool names none, and `unknown_id` at `customers.call_back` for no line.
 - `no_missed_exit` at `customers.pool[i].visit` for a visit with no `missed` exit of its own: a wrong serve of a pool
   visit would otherwise leave with the served one.
 - `meets_not_winner` at `customers.pool[i].visit` for a visit whose `real_problem` outcomes are not exactly the outcomes
@@ -32,6 +34,7 @@ A pool visit counts as placed (`content/placement/checks.py`). Then every diagno
 from collections import Counter
 from collections.abc import Iterator, Mapping
 
+from ...engine.content.kinds.customers import call_back_id
 from ...engine import Calendar, Content, Customer, Customers, Visit, placed_day
 from ...engine.counter.customers import asks_wrong, family, theirs
 from ...minigames.diagnosis import Case, winners
@@ -43,8 +46,8 @@ from .grids import check_grids
 def _plain(v: Visit) -> bool:
     replies = v.on_outcome.values()
     return (v.kind == "diagnosis" and v.due_in_days is None and v.when is None and not v.guided and not v.hangs
-            and v.returns is None and not v.is_offer
-            and not any(r.owes_work or r.pays or r.terms or r.credits or r.trust is not None or r.lets_go for r in replies))
+            and v.returns in (None, call_back_id(v.id)) and not v.is_offer
+            and not any(r.at_night or (r.hands_over is not None and r.meets != "real_problem") or r.pays or r.terms or r.credits or r.trust is not None or r.lets_go for r in replies))
 
 
 def _verdict(v: Visit, case: Case) -> bool:
@@ -98,10 +101,22 @@ def _returns(content: Content, pool: Customers) -> Iterator[Problem]:
             yield Problem(w, "again_span")
 
 
+def _owing(content: Content, pool: Customers) -> Iterator[Problem]:
+    owes = any(r.hands_over is not None for c in pool.pool if (v := content.visit_by_id.get(c.visit)) is not None
+               for r in v.on_outcome.values())
+    if owes and pool.promise_days is None:
+        yield Problem("customers.promise_days", "no_promise_days")
+    if owes and pool.call_back is None:
+        yield Problem("customers.call_back", "no_call_back")
+    if pool.call_back is not None and pool.call_back not in {x.id for x in content.lines}:
+        yield Problem("customers.call_back", "unknown_id")
+
+
 def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
     pool = content.customers
     if pool is not None:
         yield from _pool(content, calendar, pool, cases)
+        yield from _owing(content, pool)
         yield from _returns(content, pool)
     yield from check_grids(content, cases)
     yield from check_family_rows(content, cases)

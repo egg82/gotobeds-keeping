@@ -91,7 +91,7 @@ assert.deepEqual(backRoomFrom(renewedState).rings.filter((r) => r.ring === 'kit'
 assert.equal(said(backRoomFrom(renewedState).years), '3 years spent');
 
 // The ledger note for a diagnosis owed a keeping says so.
-const notes = before.ledger.map(noteOf);
+const notes = before.ledger.map((e, i) => noteOf(e, i));
 assert.deepEqual(notes.map((n) => [n.visit, n.owes]), [['wat_kit_renewal', 'Keeping owed']]);
 
 // Staying up is offered at night with its price said before the player commits, and not at all off the night.

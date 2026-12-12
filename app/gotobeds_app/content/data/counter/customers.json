@@ -2,6 +2,8 @@
   "source": "design",
   "story_days": {"from_day": 32, "customers": {"morning": 2}},
   "recur_gap": 28,
+  "promise_days": 8,
+  "call_back": "customer_calls_back",
   "pool": [
     {"visit": "hob_hands_chapped", "seasons": ["winter", "thaw"], "source": "draft"},
     {"visit": "hob_cough_chesty", "seasons": ["winter", "thaw"], "source": "draft"},

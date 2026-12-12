@@ -379,9 +379,14 @@ that is said. This keys on the ingredient's `kept` field, never on words.
   every saved log that had already served it.
 - **Different:** `no_counter_time`. The rejected rule refused while the remedy could still be made in time; this one
   refuses only when no time is left. A diagnosis whose remedy the shop holds none of is refused when the open counter
-  slots through its due day hold no hours enough for its cheapest finish (the cheapest sourcing of each input the shop
-  lacks, then the make, each fitting whole inside one slot's hours, as `spend` refuses an over-run; #939), the counter twin of `night_too_short` (docs/decisions/principles.md, "Every shown number
-  comes true"), and its wall note says "No counter time is left before this falls due." (design ruling on #795).
+  slots through its due day hold no hours enough for a finish (each input the shop lacks sourced where the engine lets that sourcing happen: the herb bed and the
+  cart in an afternoon, a lot on a cart day, a price in kind the shop holds by then; then the make; each step fitting whole inside one slot's
+  hours, as `spend` refuses an over-run; #939, #828), the counter twin of `night_too_short` (docs/decisions/principles.md, "Every shown number
+  comes true"), and its wall note says "No counter time is left before this falls due." (design ruling on #795). Its sibling
+  is `book_away`, the same check run on the days the book is home (docs/decisions/marsh.md, "The Assessor reads the chalk"): when the
+  book is away on every day with counter hours before the due day and the recipe is not known by heart, the refusal is
+  `book_away` and the note says "The county has Ebba's recipe book until <day>. You don't know this one by heart."; where a
+  book-home day exists but the hours do not fit, it stays `no_counter_time` (design ruling on #828).
 - **Rejected:** hiding a make the stock refuses. The Mortar went dead with Fog syrup owed and nothing said why (#576).
 
 ## A promised remedy is set aside, and collected
@@ -404,10 +409,18 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   when they are served. When the only one is set aside for someone else, they are served and owed, and that unit stays
   where it is: which promise a scarce jar goes to is the player's choice, never taken silently by a serve. A diagnosis
   committed from the wall, with the villager gone, leaves them owed as before (design ruling on #385).
-- **A set-aside unit stays with its promise.** Once set aside, a unit goes only to the villager it was set aside for;
-  "Set one aside" takes from the shelf, never from another promise. This holds only while no content owes one remedy
-  twice at once, so the route floor (`--floor`) fails any run in which two promises with nothing set aside owe the
-  same remedy (`app/gotobeds_app/sim/branches/floor.py`): content that makes that squeeze has to bring a rule for moving a unit with it.
+- **A set-aside unit moves only by the player's word.** Once set aside, a unit goes to the villager it was set aside for
+  unless the player moves it: "Set one aside" takes from the shelf, never from another promise, and nothing moves a unit
+  on its own. When two promises owe one remedy and only one holds a unit, the note of the one without it offers to take
+  the one set aside for the other, naming that villager: "Use Amos's mustard plaster" (`MoveAside(visit, source)`, wire
+  `move_aside`, `app/gotobeds_app/engine/counter/aside.py`; the note's `move` field), drawn as "Set one aside" is and on
+  its own row. The page offers it only while the shelf holds no unit of the remedy, because then "Set one aside" costs
+  nobody anything and the move would cost another promise (design ruling on #828). It re-points the unit and nothing else: no hours,
+  no stock, no echo, and the promise left without one is owed again and lapses on its due day like any other. Refused
+  `not_owed` (either promise is not open for a counter remedy), `not_same_remedy`, `already_set_aside` (the target holds
+  one) and `nothing_set_aside` (the source holds none). A call-back already due this slot passes to the villager who now
+  holds it. The route floor (`--floor`) fails any run in which a promise owing a remedy another holds a unit of is offered
+  no such move (`app/gotobeds_app/sim/branches/floor.py`).
 - **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
   shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
   the shop's voice naming them) comes first in that slot, and "Go on" sees them take it, say what it meant in their own
@@ -429,7 +442,8 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   played by that hand-over, so such a save replays to the same results.
 
 - **Rejected:** a Hand over button (no choice behind it).
-- **Rejected for now:** moving a set-aside unit between promises, since no content owes one remedy twice at once.
+- **Rejected:** a move offered from the holder's note, or on the make sheet: the choice is made where the shortage is
+  seen, on the note of the promise that lacks a unit.
 - **Rejected:** a call-back for a jar already on the shelf (an errand with no reason reads as the game stalling).
 - **Rejected:** the button summoning the villager at once (an instant summoning; the timing has to be believable).
 - **Rejected:** the earliest-due promise taking a contested jar automatically (it decides the squeeze for the player).

@@ -2621,6 +2621,27 @@
         "title": "CallWorkView",
         "description": "A commission owed a calling back, done in the back room at night by the `call_back` command: the seal's preview."
       },
+      "CartDayView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "day": {
+            "$ref": "#/components/schemas/DayView"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "day",
+          "line"
+        ],
+        "title": "CartDayView",
+        "description": "A cart day carrying an input the shop lacks for a promise."
+      },
       "CaseRecordView": {
         "properties": {
           "lines": {
@@ -5040,6 +5061,36 @@
             "type": "boolean",
             "title": "Asidable"
           },
+          "move": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MoveView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cart_next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CartDayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cart_missed": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CartDayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "calls_back": {
             "anyOf": [
               {
@@ -5084,6 +5135,16 @@
           "no_counter_time": {
             "type": "boolean",
             "title": "No Counter Time"
+          },
+          "book_away": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -5099,12 +5160,16 @@
           "set_aside",
           "needs",
           "asidable",
+          "move",
+          "cart_next",
+          "cart_missed",
           "calls_back",
           "terms",
           "taken",
           "declinable",
           "let_go",
-          "no_counter_time"
+          "no_counter_time",
+          "book_away"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."
@@ -5558,6 +5623,28 @@
           "case"
         ],
         "title": "MinigameOpenEvent"
+      },
+      "MoveView": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "remedy": {
+            "$ref": "#/components/schemas/CounterRemedyView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "villager",
+          "remedy"
+        ],
+        "title": "MoveView",
+        "description": "The unit set aside for another promise for the same remedy, which a `move_aside` command naming this promise as\n`visit` and `source` as `source` would take."
       },
       "NeedView": {
         "properties": {

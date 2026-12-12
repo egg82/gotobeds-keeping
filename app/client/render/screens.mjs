@@ -21,6 +21,18 @@ export const ROUTES = {
   '/api/saves/1/unthreadings/': load('unthreading/fixtures/maud_nights'),
 };
 
+/** A cart line as the API composes it, whole and dated. */
+const cartLine = (id, text) => ({ id, speaker: { id: 'shop', name: 'The shop', portrait: null }, mood: 'neutral', spans: [{ text, style: null }], backdrop: null });
+const horse = { id: 'horse_chestnuts', name: 'Horse chestnuts', icon: null };
+const AT = { day: 30, month: 9, day_of_month: 30, weekday: 'wednesday', years_ahead: 0, feast: null, village_names: [], moon: 'new', events: [], closed: [], season: 'harvest', weather: 'clear' };
+const NEXT = { ingredient: horse, day: AT, line: cartLine('cart_needs', "Needs horse chestnuts · Josiah's cart, Wednesday 30 September") };
+const MISSED = { ingredient: horse, day: AT, line: cartLine('cart_missed', "Josiah's cart had horse chestnuts on Wednesday 30 September.") };
+const MOVE = { source: 'lettice_son_walks', villager: { id: 'lettice', name: 'Lettice Crane', portrait: null }, remedy: { id: 'reed_salve', name: 'Salve for reed cuts' } };
+
+/** The night's End sheet with its one lapse carrying the cart line, whole. */
+const NIGHT = load('counter/fixtures/end_slot_preview_night_lapse');
+const MISSED_NIGHT = { ...NIGHT, lapses: [{ ...NIGHT.lapses[0], cart_missed: MISSED }] };
+
 const read = { do: 'read' };
 const tap = (action) => ({ do: 'tap', action });
 const walk = { do: 'walk' };
@@ -39,6 +51,12 @@ export const SCREENS = [
   { name: 'the tea made for the shelf: the note sets one aside', state: 'make/fixtures/made_for_shelf', steps: [read] },
   { name: 'owed remedy on the shelf, nothing set aside', state: 'counter/fixtures/owing/shelf', steps: [read] },
   { name: 'owed remedy, not made', state: 'counter/fixtures/owing/unmade', steps: [read] },
+  { name: 'wall note, a move offered', state: 'counter/fixtures/empty_counter', note: { move: MOVE }, steps: [] },
+  { name: 'wall note, the next cart', state: 'counter/fixtures/empty_counter', note: { cart_next: NEXT }, steps: [] },
+  { name: 'wall note, the cart missed', state: 'counter/fixtures/empty_counter', note: { cart_missed: MISSED }, steps: [] },
+  { name: 'wall note, the book away', state: 'counter/fixtures/empty_counter', note: { book_away: AT }, steps: [] },
+  { name: 'wall note, two hands', state: 'counter/fixtures/empty_counter', note: { asidable: true, declinable: true }, steps: [] },
+  { name: 'wall note, every line at once', state: 'counter/fixtures/empty_counter', note: { move: MOVE, cart_next: NEXT, cart_missed: MISSED, book_away: AT }, steps: [] },
   { name: 'scene end', state: 'counter/fixtures/walk_scene', steps: [read] },
   { name: 'salt_jar_empty', state: 'make/fixtures/salt_jar', steps: [read] },
   { name: 'salt jar, after Wilf goes', state: 'make/fixtures/salt_jar', result: 'counter/fixtures/settled/after_wilf', steps: [read, tap('go_on')] },
@@ -50,6 +68,7 @@ export const SCREENS = [
   { name: 'resting, the slot done', state: 'counter/fixtures/settled/slot_done', steps: [] },
   { name: 'resting, a commission due today', state: 'counter/fixtures/state_commission_due_today', steps: [] },
   { name: 'end of the slot', state: 'counter/fixtures/empty_counter', steps: [tap('end_slot')] },
+  { name: 'end of the slot, a cart missed', state: 'counter/fixtures/empty_counter', preview: MISSED_NIGHT, steps: [tap('end_slot')] },
   { name: 'a promised commission, asked before it is let go', state: 'terms/fixtures/wat_terms_taken', steps: [tap('let_it_go')] },
   { name: 'the end card', state: 'endcard/fixtures/nine_nights_over', covers: '.end-card', steps: [{ do: 'wait', for: '.end-card' }] },
   { name: 'calendar', state: 'counter/fixtures/empty_counter', steps: [tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },
@@ -98,7 +117,8 @@ export function startState(screen) {
   const state = stateOf(screen.state);
   const wall = screen.rings === undefined ? state.wall : Array.from({ length: screen.rings }, (_, i) => ({ ...state.wall[0], ring: `${state.wall[0].ring}_${i}`, name: i === 3 ? "The ferryman's keeping" : state.wall[0].name }));
   const dressing = screen.dressed === true ? DRESSED : state.dressing;
-  return { ...state, wall, dressing, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };
+  const ledger = screen.note === undefined ? state.ledger : [{ ...state.ledger[0], ...screen.note }, ...state.ledger.slice(1)];
+  return { ...state, ledger, wall, dressing, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };
 }
 
 export const resultOf = (screen) => (screen.result === undefined ? null : load(screen.result));

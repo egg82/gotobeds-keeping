@@ -19,6 +19,8 @@ LIGHT = "light"
 @dataclass
 class Reach:
     runs: int = 0
+    exempt: int = 0
+    """Acceptance forks its runs forgave for a book absence decided after the acceptance (`guarantee/exempt.py`)."""
     endings: Counter[str] = field(default_factory=Counter[str])
     light: int = 0
     minutes: list[float] = field(default_factory=list[float])
@@ -40,6 +42,7 @@ class Reach:
 
     def add(self, run: Run) -> None:
         self.runs += 1
+        self.exempt += run.readout.exempt_book
         for season, (came, repeats) in run.readout.customer_repeats().items():
             self.seasons.setdefault(season, []).append(
                 (came, run.readout.written.get(season, 0), run.readout.short.get(season, 0), repeats,

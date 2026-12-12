@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 293,
+  "commands": 340,
   "day": 149,
   "month": 6,
   "day_of_month": 30,
@@ -25,14 +25,22 @@
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
+    "count": 7,
+    "no_more": false
+   },
+   {
+    "id": "camphor",
+    "kind": "ingredient",
+    "name": "Camphor",
+    "icon": "salt",
     "count": 1,
     "no_more": false
    },
    {
-    "id": "bog_myrtle",
+    "id": "cloves",
     "kind": "ingredient",
-    "name": "Bog myrtle",
-    "icon": "myrtle",
+    "name": "Cloves",
+    "icon": "salt",
     "count": 1,
     "no_more": false
    },
@@ -49,15 +57,55 @@
     "kind": "ingredient",
     "name": "Comfrey",
     "icon": "comfrey",
+    "count": 7,
+    "no_more": false
+   },
+   {
+    "id": "ginger",
+    "kind": "ingredient",
+    "name": "Ginger",
+    "icon": "salt",
     "count": 1,
     "no_more": false
    },
    {
-    "id": "sage",
+    "id": "goose_fat",
     "kind": "ingredient",
-    "name": "Sage",
-    "icon": "sage",
+    "name": "Goose fat",
+    "icon": "salt",
     "count": 1,
+    "no_more": false
+   },
+   {
+    "id": "horse_chestnut",
+    "kind": "ingredient",
+    "name": "Horse chestnuts",
+    "icon": "chestnut",
+    "count": 2,
+    "no_more": false
+   },
+   {
+    "id": "salt",
+    "kind": "ingredient",
+    "name": "Salt",
+    "icon": "salt",
+    "count": 1,
+    "no_more": false
+   },
+   {
+    "id": "sundew",
+    "kind": "ingredient",
+    "name": "Sundew",
+    "icon": "sundew",
+    "count": 2,
+    "no_more": false
+   },
+   {
+    "id": "valerian",
+    "kind": "ingredient",
+    "name": "Valerian",
+    "icon": "valerian",
+    "count": 6,
     "no_more": false
    }
   ],
@@ -185,6 +233,75 @@
     "renewal": null
    },
    {
+    "ring": "bryony",
+    "name": "Bryony's keeping",
+    "asked_by": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "kept": {
+     "id": "bryony",
+     "name": "Bryony Teale",
+     "portrait": "bryony"
+    },
+    "due": {
+     "day": 454,
+     "month": 5,
+     "day_of_month": 1,
+     "weekday": "saturday",
+     "years_ahead": 1,
+     "feast": {
+      "id": "may_day",
+      "name": "May Day",
+      "hour": null
+     },
+     "village_names": [
+      "Chalk"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "chalk",
+       "name": "The chalk",
+       "hour": null
+      },
+      {
+       "id": "may_fair",
+       "name": "The May fair",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "green",
+     "weather": null
+    },
+    "is_due": false,
+    "holds_through": {
+     "day": 457,
+     "month": 5,
+     "day_of_month": 4,
+     "weekday": "tuesday",
+     "years_ahead": 1,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waning_crescent",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "green",
+     "weather": "fog"
+    },
+    "renewal": null
+   },
+   {
     "ring": "browband",
     "name": "The mare's browband",
     "asked_by": {
@@ -211,7 +328,7 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     },
-    "trust": 6
+    "trust": 7
    },
    {
     "patron": {
@@ -239,16 +356,16 @@
    }
   ],
   "costs": {
-   "years_spent": 25,
-   "next_keeping_years": 8,
+   "years_spent": 33,
+   "next_keeping_years": 9,
    "years_limit": 45,
    "takes_last_years": false,
-   "years_after_next": 33,
-   "room_after_next": 1,
+   "years_after_next": 42,
+   "room_after_next": 0,
    "mornings_slept": 2,
    "sleep_band": 1,
-   "memories_spent": 0,
-   "next_memory": "Sleep tea",
+   "memories_spent": 4,
+   "next_memory": "Barley water",
    "forgot_ebba": false,
    "kept_label": null,
    "blank_line": {
@@ -275,19 +392,19 @@
   "chalk": {
    "readings": [
     {
-     "inches": 36,
+     "inches": 41,
+     "stuck": true
+    },
+    {
+     "inches": 38,
      "stuck": false
     },
     {
-     "inches": 33,
+     "inches": 35,
      "stuck": false
     },
     {
-     "inches": 30,
-     "stuck": false
-    },
-    {
-     "inches": 27,
+     "inches": 32,
      "stuck": false
     }
    ],
@@ -310,7 +427,7 @@
    "wall.jar": "linctus_jar",
    "counter.cups": null,
    "counter.mid_a": null,
-   "counter.mid_b": "basket",
+   "counter.mid_b": null,
    "counter.books": "book_stack",
    "back.table": null,
    "back.crates": "crates_pair"
@@ -449,28 +566,20 @@
   "end_lands": {
    "slot": "morning",
    "day": {
-    "day": 152,
+    "day": 150,
     "month": 7,
-    "day_of_month": 3,
-    "weekday": "friday",
+    "day_of_month": 1,
+    "weekday": "wednesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [
-     "Carter"
-    ],
+    "village_names": [],
     "moon": "waning_gibbous",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     }
-    ],
+    "events": [],
     "closed": [],
     "season": "green",
     "weather": "fog"
    },
-   "past_next": true
+   "past_next": false
   },
   "week": [
    {
@@ -514,7 +623,7 @@
      "season": "green",
      "weather": "fog"
     },
-    "played": false,
+    "played": true,
     "due": []
    },
    {
@@ -632,7 +741,7 @@
     "due": []
    }
   ],
-  "week_cart": "Josiah's cart today: salt, spirits.",
+  "week_cart": "Josiah's cart today: salt, spirits, ginger.",
   "shelves": [
    {
     "id": "front",
@@ -791,7 +900,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 293,
+  "after": 340,
   "said": [
    {
     "line": {

@@ -63,6 +63,6 @@ def test_the_end_sheet_says_the_cart_goes_on_while_any_lot_is_unbought() -> None
 
 def test_the_line_under_the_strip_names_the_next_cart_and_its_goods() -> None:
     assert cart_line(_afternoon(2), WORLD) == "Josiah's cart today: salt, spirits."
-    assert cart_line(_afternoon(3), WORLD) == "Next cart, Friday: salt, spirits."
+    assert cart_line(_afternoon(3), WORLD) == "Next cart, Friday: ginger, mustard seed, camphor."
     assert cart_line(_afternoon(6), WORLD) is None, "Tuesday (day 9) is past the days the calendar shows"
-    assert cart_line(_afternoon(7), WORLD) == "Next cart, Tuesday: salt, spirits."
+    assert cart_line(_afternoon(7), WORLD) == "Next cart, Tuesday: cloves, pearl barley, goose fat."

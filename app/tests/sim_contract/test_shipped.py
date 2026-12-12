@@ -23,7 +23,7 @@ from gotobeds_app.sim.scenes import Climbed
 from gotobeds_app.sim.story.marks import Density
 from gotobeds_app.sim.story.reach import Reach
 from tests.marsh_contract.build import on
-from tests.sim_contract.lib import library
+from tests.sim_contract.lib import library, ordinary_customers_remedies
 
 SEEDS = (1, 2, 3)
 MAY_FAIR_ENDS = 90
@@ -97,7 +97,9 @@ def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     assert run.readout.customers > 0  # and the ordinary customers who came
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     eels_salted = dict(run.state.results)["wilf_eels"] == "traded"  # whether the hours at his visit allow the trade is the run's own
-    assert (run.readout.makes, run.readout.hand_overs) == (4 + eels_salted, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted when taken
+    customers_made, customers_handed = ordinary_customers_remedies(run)
+    assert customers_made > 0 and customers_handed > 0  # control: the ordinary customers' promises are in the run's counts
+    assert (run.readout.makes - customers_made, run.readout.hand_overs - customers_handed) == (4 + eels_salted, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted when taken
 
 
 def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():

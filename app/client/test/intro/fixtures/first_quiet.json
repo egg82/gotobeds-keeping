@@ -59,6 +59,9 @@
    "set_aside": true,
    "needs": [],
    "asidable": false,
+   "move": null,
+   "cart_next": null,
+   "cart_missed": null,
    "calls_back": {
     "day": {
      "day": 1,
@@ -84,7 +87,8 @@
    "taken": null,
    "declinable": false,
    "let_go": null,
-   "no_counter_time": false
+   "no_counter_time": false,
+   "book_away": null
   }
  ],
  "wants": [],

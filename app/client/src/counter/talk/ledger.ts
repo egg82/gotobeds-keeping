@@ -6,12 +6,13 @@
 // there is nothing to hand over, since their return takes it. Below them, each want the shop has: its own line, then the
 // arrival it waits on or, once that has come, the API's line on when it can be made, and, while the mortar offers its
 // make, what it takes (with the hours left when the API says they refuse it); it can be turned down the same way.
-import type { LedgerView, RecipeView, TermView, WantView } from '../../api';
+import type { LedgerView, LineView, RecipeView, TermView, WantView } from '../../api';
 import type { LetGoAsk } from '../time/let-it-go';
 import { el } from '../dom';
 import { costFigures, dayFactsOf, dayText, type SlotFacts } from '../facts';
 import { namesText, needsLines } from '../needs';
 import { priceEl } from '../figure';
+import { bookAwayNote } from '../room/assessor';
 import { termsCard, type Send } from './choices';
 import { actionButton, decision, region } from '../../actions/vocabulary';
 
@@ -30,6 +31,12 @@ export interface Note {
   needs: string[];
   due: string;
   aside: { kind: 'set_aside'; payload: { visit: string } } | null;
+  /** Taking the unit set aside for another villager's promise for the same remedy, from the API's `move`, while this
+   * promise lacks one and none is on the shelf to set aside; null otherwise. */
+  move: { kind: 'move_aside'; payload: { visit: string; source: string }; remedy: string; who: string } | null;
+  /** The API's dated line for the next cart that brings what the make lacks, and the last one it missed; null when it sends none. */
+  cartNext: string | null;
+  cartMissed: string | null;
   /** Turning it down, while it is not yet promised; null otherwise. */
   decline: { kind: 'decline'; payload: { visit: string } } | null;
   /** Letting it go now, once work is promised on it: what the confirm says; null otherwise. */
@@ -58,6 +65,10 @@ export function callBackWhen(back: NonNullable<LedgerView['calls_back']>, today:
   return `on ${dayFactsOf(back.day).weekday} ${back.slot}`;
 }
 
+function lineText(line: LineView): string {
+  return line.spans.map((s) => s.text).join('');
+}
+
 function owesText(entry: LedgerView, first: string): string | null {
   if (entry.owes !== null) return entry.set_aside ? `${entry.owes.name}, made for ${first}` : `${entry.owes.name} owed`;
   return entry.works !== null ? 'Keeping owed' : entry.forgets !== null ? 'Forgetting owed' : null;
@@ -70,11 +81,12 @@ function noteNeeds(needs: LedgerView['needs']): string[] {
   return lacking.length > 0 || needs.length === 0 ? lacking : [`Uses ${namesText(needs)}`];
 }
 
-/** What a note says when the API's `no_counter_time` is set, as the counter says a night too short. */
+/** What a note says when the API's `no_counter_time` is set, as the counter says a night too short; with `book_away` set
+ * it says when the book comes back instead. */
 export const NO_COUNTER_TIME = 'No counter time is left before this falls due.';
 
-/** `today`: the day number the note is read on, for when a villager calls back. */
-export function noteOf(entry: LedgerView, today = 0): Note {
+/** `today`: the day number the note is read on, for when a villager calls back; `forgotEbba`: the book is no longer hers. */
+export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
   const first = entry.villager.name.split(' ')[0] ?? entry.villager.name;
   return {
     visit: entry.visit,
@@ -83,11 +95,16 @@ export function noteOf(entry: LedgerView, today = 0): Note {
     needs: noteNeeds(entry.needs),
     due: entry.calls_back !== null ? `${first} calls back for it ${callBackWhen(entry.calls_back, today)}.` : `By ${dayText(entry.due)}`,
     aside: entry.asidable ? { kind: 'set_aside', payload: { visit: entry.visit } } : null,
+    move: entry.move !== null && !entry.asidable
+      ? { kind: 'move_aside', payload: { visit: entry.visit, source: entry.move.source }, remedy: entry.move.remedy.name, who: entry.move.villager.name.split(' ')[0] ?? entry.move.villager.name }
+      : null,
+    cartNext: entry.cart_next === null ? null : lineText(entry.cart_next.line),
+    cartMissed: entry.cart_missed === null ? null : lineText(entry.cart_missed.line),
     decline: entry.declinable ? { kind: 'decline', payload: { visit: entry.visit } } : null,
     letGo: entry.let_go === null ? null : { visit: entry.visit, first, view: entry.let_go },
     asked: entry.taken === null ? null : askedText(entry.taken),
     terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
-    short: entry.no_counter_time ? NO_COUNTER_TIME : null,
+    short: entry.book_away !== null ? bookAwayNote(entry.book_away, forgotEbba) : entry.no_counter_time ? NO_COUNTER_TIME : null,
   };
 }
 
@@ -96,7 +113,9 @@ function drawNote(doc: Document, note: Note, offered: TermView[], send: Send, le
   li.dataset['visit'] = note.visit;
   if (note.owes !== null) li.append(el(doc, 'span', 'owes', note.owes));
   li.append(...note.needs.map((line) => el(doc, 'span', 'needs', line)));
+  if (note.cartNext !== null) li.append(el(doc, 'span', 'needs', note.cartNext));
   li.append(el(doc, 'span', 'due', note.due));
+  if (note.cartMissed !== null) li.append(el(doc, 'span', 'needs', note.cartMissed));
   if (note.short !== null) li.append(el(doc, 'span', 'needs', note.short));
   if (note.asked !== null) li.append(el(doc, 'span', 'asked', note.asked));
   const visit = note.visit;
@@ -107,6 +126,10 @@ function drawNote(doc: Document, note: Note, offered: TermView[], send: Send, le
   if (note.aside !== null) {
     const aside = note.aside;
     li.append(actionButton(doc, 'set_aside', { visit }, 'obj hand', (b) => send(aside.kind, aside.payload, b)));
+  }
+  if (note.move !== null) {
+    const move = note.move;
+    li.append(actionButton(doc, 'move_aside', { visit, remedy: move.remedy, who: move.who }, 'obj hand move', (b) => send(move.kind, move.payload, b)));
   }
   if (note.decline !== null) {
     const decline = note.decline;
@@ -149,12 +172,12 @@ export function offeredMakes(recipes: RecipeView[]): string[] {
 }
 
 /** `today`: the day number the wall is read on; `slot`, the slot now, for the hours left beside a want's make; `offered`,
- * the recipes the mortar lists now; `letGo` asks before a commission is let go. */
+ * the recipes the mortar lists now; `letGo` asks before a commission is let go; `forgotEbba`: the book is no longer hers. */
 export function drawLedger(doc: Document, entries: LedgerView[], send: Send, wants: WantView[] = [], today = 0,
-  slot: SlotFacts | null = null, offered: string[] = [], letGo: OpenLetGo = () => {}): HTMLElement {
+  slot: SlotFacts | null = null, offered: string[] = [], letGo: OpenLetGo = () => {}, forgotEbba = false): HTMLElement {
   const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
-  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today), entry.terms, send, letGo));
+  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today, forgotEbba), entry.terms, send, letGo));
   for (const want of wants) wall.append(drawWant(doc, want, send, today, slot, offered));
   return wall;
 }

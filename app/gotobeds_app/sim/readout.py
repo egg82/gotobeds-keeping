@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind, holding, wanted,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
-                                 daylight_pick, slot_beats)
+                                 daylight_pick, move_source, slot_beats)
 
 from .guarantee.misses import Misses
 from .story.measured import MEASURED
@@ -16,6 +16,7 @@ from .story.pacing import Pacing
 from .story.empty import EmptyNights
 from .story.slept import SleptMornings
 from .story.rounds import Rounds
+from .guarantee.trades import Trades
 
 # Estimated minutes of player time per command, by the kind `beat_kind` gives it: the same kinds, and the same unit,
 # that tools/play_minutes.py measures from real play and prints beside each of these. Every value is a tuning
@@ -96,8 +97,9 @@ class Readout:
     set_asides: int = 0
     """Remedies set aside for a promise, at making or from the shelf."""
     contested: int = 0
-    """Commands after which two or more owed commissions with nothing set aside owed the same remedy: the squeeze the
-    player settles by setting one aside (docs/decisions/counter.md, "A promised remedy is set aside, and collected")."""
+    """Commands after which an owed commission with nothing set aside owed a remedy that another holds a unit of, and no
+    move to it was offered: the squeeze with no rule for it (docs/decisions/counter.md, "A promised remedy is set aside,
+    and collected")."""
     threadings: int = 0
     """Rings threaded at night."""
     releasings: int = 0
@@ -106,8 +108,12 @@ class Readout:
     """Bundles burnt at night."""
     lapsed: int = 0
     """Commissions that ran out unserved."""
+    exempt_book: int = 0
+    """Acceptance forks forgiven because a book absence decided after the acceptance left no day to make the work (`guarantee/exempt.py`)."""
     misses: Misses = field(default_factory=Misses)
     """Of the lapses owing a remedy, whose miss each was (`misses.py`)."""
+    trades: Trades = field(default_factory=Trades)
+    """The lots bought on the days the cart came (`trades.py`)."""
     missed_in_seal: int = 0
     """Of those, the ones due on a night the Assessor sealed: the player's doing, never a failure."""
     assessor_level: int = 0
@@ -175,6 +181,7 @@ class Readout:
                 self.came.setdefault(season, []).extend(here)
                 self.came_on.setdefault(state.day, []).extend(here)
                 self.rounds.slot(world, season, state.day, here, holding(state, world))
+        self.trades.reach(state, world)
         self.nights.reach(state, world)
         self.news.reach(state, world)
         self.empty.reach(state)
@@ -199,6 +206,7 @@ class Readout:
             if beat in world.content.scene_by_id and result != "seen":
                 continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
+        self.trades.record(before, command, world)
         self.nights.record(before, command)
         self.slept.record(before, after, world)
         kind = beat_kind(command, before, after)
@@ -219,8 +227,8 @@ class Readout:
         owing = {o.visit for o in before.ledger if o.owes is not None}
         self.hand_overs += sum(b in owing and r != "none" for b, r in after.results[len(before.results):])
         self.set_asides += sum(o.set_aside for o in after.ledger) > sum(o.set_aside for o in before.ledger)
-        waiting = [o.owes for o in after.ledger if o.owes is not None and not o.set_aside]
-        self.contested += len(waiting) > len(set(waiting))
+        held = {o.owes for o in after.ledger if o.set_aside}
+        self.contested += any(o.owes in held and not o.set_aside and move_source(after, o.visit) is None for o in after.ledger)
         self.threadings += isinstance(command, Thread)
         self.releasings += isinstance(command, Unthread)
         self.forgettings += isinstance(command, Burn)

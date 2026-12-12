@@ -10,6 +10,7 @@ from gotobeds_app.engine import (
 
 from ..deadlines import calling_needs
 from ..players.workings import threads
+from .prune import hopeless
 
 
 def fork_at(after: State, visit: str) -> State:
@@ -121,6 +122,8 @@ def search(fork: State, library: Library, world: World, entry: Open, budget: int
     while stack:
         state = stack.pop()
         expanded.append(state)
+        if hopeless(state, world, entry):
+            continue
         for command in reversed(tools(state, library, world, entry, need)):
             if len(seen) >= budget:
                 return Searched(None, len(seen), froze, tuple(expanded))

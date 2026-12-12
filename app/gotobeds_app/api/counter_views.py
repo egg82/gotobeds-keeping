@@ -13,6 +13,7 @@ from .views.blank_list import BlankListView, blank_list_view
 from .views.forms.daylight import DaylightView, daylight_view
 from .views.wall.night_short import NightShortView, fits, night_short
 from .views.wall.give_way import GiveWayView, give_way_view
+from .views.exits import fills as exit_fills
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
 from .views.sources import NeedView, inputs_for
@@ -200,6 +201,12 @@ def _returned_fills(state: engine.State, world: engine.World) -> dict[str, str] 
     return {"visitor": name.split(" ")[0]}
 
 
+def _call_back_fills(state: engine.State, world: engine.World, beat: str) -> dict[str, str]:
+    """What a call-back scene's spans are filled with: the visitor, the remedy they come back for and the day it fell due."""
+    owner = world.content.returning.get(beat)
+    return {} if owner is None else exit_fills(state, world, world.content.visit_by_id[owner])
+
+
 def _given(state: engine.State, world: engine.World, villager: str) -> dict[str, str] | None:
     """What a `given` span says at `villager`'s visit: what they were given at their first case of the season."""
     name = given(state, world, villager)
@@ -214,7 +221,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
         scene = next(s for s in content.scenes if s.id == beat)
-        fills = {**(_returned_fills(state, world) or {}), **item_fills(state, world, scene.id, True)}
+        fills = {**(_returned_fills(state, world) or {}), **_call_back_fills(state, world, beat), **item_fills(state, world, scene.id, True)}
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast), *item_lines(state, world, scene.id, engine.scene_lines(state, world, scene.lines), True))],
                            case=None, guided=None, trade=None,
@@ -263,10 +270,10 @@ def _remedy_from(state: engine.State, world: engine.World, visit: engine.Visit) 
     out: list[RemedyFromView] = []
     for remedy, outcome in case.outcomes().items():
         reply = visit.on_outcome.get(outcome)
-        if shelf:
-            out.append(RemedyFromView(remedy=remedy, kind="shelf", needs=[]))
-        elif reply is not None and reply.hands_over is not None:
+        if reply is not None and reply.hands_over is not None:
             out.append(RemedyFromView(remedy=remedy, kind="made", needs=inputs_for(state, world, reply.hands_over)))
+        elif shelf:
+            out.append(RemedyFromView(remedy=remedy, kind="shelf", needs=[]))
     return out
 
 
@@ -275,7 +282,7 @@ def _night(reply: engine.Reply | None) -> bool:
 
 
 def _sealed_until(state: engine.State, world: engine.World, visit: engine.Visit) -> DayView | None:
-    if not any(_night(r) for r in visit.on_outcome.values()) or engine.night_open(state, world, engine.due_of(state, visit)):
+    if not any(_night(r) for r in visit.on_outcome.values()) or engine.night_open(state, world, engine.due_of(state, world, visit)):
         return None
     until = engine.sealed_until(state, world, state.day) or state.day
     return day_at(state, world, until)

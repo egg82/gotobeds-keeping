@@ -6,12 +6,12 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .... import engine
-from ....engine.slots import counter_time_left
-from ....engine.supply.finish import cheapest_finish
+from ....engine.supply.finish import book_return, finish_refusal
 from ...counter_views import accepted
 from ...day_views import DayView, day_at
 from ..items import CounterRemedyView, PersonView, person
 from ..sources import NeedView, inputs_for
+from .carts import CartDayView, MoveView, missed_cart, move_offer, next_cart
 from ..terms import TermView, offered_terms, taken_term
 from .let_go import LetGoView, let_go_view
 
@@ -50,6 +50,16 @@ class LedgerView(BaseModel):
     what it uses when nothing is. Empty otherwise."""
     asidable: bool
     """A `set_aside` command naming `visit` would be accepted now: it is owed, none is set aside, and the shelf holds one."""
+    move: MoveView | None
+    """While `owes` is owed with none set aside and another open promise for the same remedy holds one: moving it here
+    (`move_aside`) would be accepted; the note offers it, naming that villager. None otherwise."""
+    cart_next: CartDayView | None
+    """While `needs` is listed (nothing set aside, none on the shelf) and a cart lot brings an input the shop lacks before
+    the promise is due: the soonest cart day that does, with the note's line ("Needs mustard seed · Josiah's cart,
+    Friday"). None otherwise."""
+    cart_missed: CartDayView | None
+    """On a pool promise that lapses (`lapsing`, the End sheet's lapses): the last cart day inside its window that carried an
+    input the shop lacked, with the note's line ("Josiah's cart had mustard seed on Friday."). None otherwise."""
     calls_back: CallBackView | None
     """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
     return in); None unless `set_aside`."""
@@ -67,9 +77,13 @@ class LedgerView(BaseModel):
     no_counter_time: bool
     """It is not yet diagnosed, a remedy one of its outcomes owes is not on the shelf, and no counter slot is left before
     it falls due: a `serve` owing that remedy is refused `no_counter_time`, and the page says so on its note."""
+    book_away: DayView | None
+    """It is not yet diagnosed, and the county has the recipe book on every day with counter hours before it falls due, with
+    no outcome's remedy known by heart: a `serve` owing it is refused `book_away`, and the note says the day the book
+    comes back. None when `no_counter_time` is set or nothing refuses."""
 
 
-def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
+def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int, lapsing: bool = False) -> LedgerView:
     """The commission for `visit_id` due on `due`, with what `state` owes it, if anything."""
     visit = next(v for v in world.content.visits if v.id == visit_id)
     owed = engine.owed(state, visit_id)
@@ -82,22 +96,40 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     aside = entry is not None and entry.set_aside
     back = engine.calls_back(state, world, visit_id) if aside else None
     short = owes is not None and not aside and state.held(owes.id) == 0
+    short_of_time = _short_of_time(state, world, visit, entry, due) if entry is not None else (False, None)
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_at(state, world, due),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
                       set_aside=aside, needs=inputs_for(state, world, owes.id) if owes is not None and short else [],
                       asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),
+                      move=move_offer(state, world, visit_id),
+                      cart_next=next_cart(state, world, owes.id, due) if owes is not None and short else None,
+                      cart_missed=missed_cart(state, world, visit_id, owes.id, due) if owes is not None and short and lapsing else None,
                       calls_back=None if back is None else CallBackView(day=day_at(state, world, back[0]),
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
                       taken=taken_term(state, world, visit_id),
                       declinable=accepted(state, engine.Decline(visit_id), world),
                       let_go=let_go_view(state, world, visit_id, promised_only=True),
-                      no_counter_time=entry is not None and not entry.promised and _no_counter_time(state, world, visit, due))
+                      no_counter_time=short_of_time[0], book_away=short_of_time[1])
 
 
-def _no_counter_time(state: engine.State, world: engine.World, visit: engine.Visit, due: int) -> bool:
-    owed = [r.hands_over for r in visit.on_outcome.values() if r.hands_over is not None and state.held(r.hands_over) == 0]
-    return bool(owed) and not any(counter_time_left(state, world, due, cheapest_finish(state, world, x)) for x in owed)
+def _refusals(state: engine.State, world: engine.World, visit: engine.Visit, entry: engine.Open, due: int) -> list[str | None]:
+    """Why the finish of each remedy the shop lacks is refused (`finish_refusal`), None where it is not; empty when the shop
+    holds all of them. The remedies are those a `serve` of the undiagnosed `visit` may owe, or the one a promise owes."""
+    wanted = [None if entry.set_aside else entry.owes] if entry.promised else [r.hands_over for r in visit.on_outcome.values()]
+    return [finish_refusal(state, world, due, x) for x in wanted if x is not None and state.held(x) == 0]
+
+
+def _short_of_time(state: engine.State, world: engine.World, visit: engine.Visit, entry: engine.Open,
+                   due: int) -> tuple[bool, DayView | None]:
+    """(`no_counter_time`, `book_away`) for a note: every owed remedy is refused, for the hours unless all of them are
+    refused for the book, which comes back on the returned day. A promise says only the book (docs/decisions/marsh.md,
+    "The Assessor reads the chalk")."""
+    reasons = _refusals(state, world, visit, entry, due)
+    if not reasons or None in reasons:
+        return False, None
+    back = book_return(state, world, due) if all(r == "book_away" for r in reasons) else None
+    return back is None and not entry.promised, None if back is None else day_at(state, world, back)
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:

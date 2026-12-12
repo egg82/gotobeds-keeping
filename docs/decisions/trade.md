@@ -24,15 +24,18 @@ only the cart stops (`docs/decisions/days.md, "Every played day is worth playing
 The cart's one order is two lots of one: a bag of salt (`carter_order`, the id it always had) and a bottle of spirits
 (`cart_spirits`), each paid with one remedy or one herb-bed plant, the player's pick of its `wants` (`Source.pays`). Which
 lots the cart brings on a day is a rotation in `app/gotobeds_app/content/data/counter/lots.json` (a load per cart day, the nth cart day since day 1 taking
-load n mod the season's list), worked out from the calendar, never rolled (`engine/supply/lots.py`). Today every season's
-one load holds both lots; the file is the place the imported goods of a later change join the rotation. The calendar's
+load n mod the season's list), worked out from the calendar, never rolled (`engine/supply/lots.py`). Every
+season is one cycle of three loads: ginger, mustard seed and camphor; goose fat, pearl barley and cloves; salt, spirits and ginger
+again. The cycle starts on the first cart day after day 2: a cart day marked `event_hold: false` brings the load
+`lots.json` names as `unheld` (salt and spirits, as day 2's cart shipped) and does not count in the rotation. The calendar's
 arrivals list only the day's lot goods. The lots are paid in herb-bed plants as well as remedies, so one tending (2 hours)
 pays for two lots (sage and bog myrtle), and the size of a lot is the lever, not a count shown on the slip.
 
 The guarantee is a content check that fails: every made-remedy promise, from every day it can open, has its inputs
 reachable within its `promise_days`, and every input a standing want needs is reachable within the week from its scene, by
 a player who sources once a day, from the herb bed or a lot on the cart that day (`not_sourced_in_time`;
-`engine/supply/guarantee.py`). Nothing is rolled and no lot is held back, so a miss is the player's: the simulator reads each
+`engine/supply/guarantee.py`). A lot counts only on a day its price is payable: one of its `wants` is a herb or a counter
+remedy a player on no patron's route can hold by then, since a trade offered in goods nobody holds is not offered. Nothing is rolled and no lot is held back, so a miss is the player's: the simulator reads each
 commission that lapses owing a remedy as "a source was offered in the window" or "none was offered", and the second is a
 failure (`sim/guarantee/misses.py`). Which lot was bought today is saved state (`State.bought`, a lot's id and the day, added
 at checkpoint FORMAT 8 with an empty `UPGRADES` step, since no live save holds one), so a second `Source` on a bought lot is
@@ -49,8 +52,33 @@ unbought, the End sheet asks first and says so, built by the server: with nothin
 Coldhythe without your order."; with some bought, "Josiah's cart goes on to Coldhythe with the spirits." naming the unbought
 good. With every lot bought there is no line. One line under the week
 strip, at the panel's normal text size, names the lots: "Next cart, Friday: salt, spirits." or "Josiah's cart today: salt,
-spirits.". The missed-chance line and the "Needs salt" line on a commission wait for the imported goods, since no commission
-needs a cart input until then.
+spirits.". A commission lacking an input a cart lot brings says where and when, in the existing shape: "Needs mustard seed
+· Josiah's cart, Friday" for the soonest cart day on or before its due day (`LedgerView.cart_next`, from `lots.needs`).
+When a pool promise lapses, the End sheet's lapse says the last chance it had, under its own line: "Josiah's cart had mustard seed on
+Friday." for the last cart day inside its window (`promise_days` back from its due day) that carried an input the shop
+lacked (`LedgerView.cart_missed`, from `lots.missed`). Both days are fields from the rotation (`engine.cart_days`), the
+words content lines with fills, never parsed.
+
+## A made remedy is promised, then called back for
+
+An ordinary customer whose real problem is met by a remedy that has to be made up is owed it, as a regular is, but no
+commission is written for them: the pool's `promise_days` (`app/gotobeds_app/content/data/counter/customers.json`, 8) is how long the promise runs, read by
+`due_of` when the serve owes, since a pool visit carries no `due_in_days` of its own (one would put a customer the player lets
+go on the ledger). Serving the case says "You have no warm ginger made up. Hob will come back for it by Friday 13 March.",
+the remedy and the due day's date filled from the ledger as the wall note's. Setting the remedy aside sends the customer's
+call-back scene the next front-room slot (`call_back`, one scene per owing visit, built as the content is read, repeatable
+since two villagers may call back on one day): "Hob comes back for the warm ginger you set aside." The ledger is empty once it
+is handed over, and a promise with nothing set aside lapses on its due day as any does.
+
+Eight days, because the cart brings three lots a day and the six goods (ginger, mustard seed, camphor, goose fat, pearl barley
+and cloves) share the cycle with salt and spirits: an eight-day window always holds three cart days, which is three loads
+(four days held two, and six goods did not fit). That is a content check, not a hope: every pool visit that owes a remedy, from every
+day it can come, must have the remedy's goods offered and sourceable a day at a time inside `promise_days` of that day
+(`_pool_promises`, `content/supply_checks.py`); the six goods fill the first two loads of the cycle so a customer who comes on
+day 1 or 2, with only those two carts and day 2's own in their eight days, still has every good. The hot salt bag is a green
+visit's alone. Two promises owing one remedy at once is a squeeze the player settles with the move rule
+(`docs/decisions/counter.md`, "A promised remedy is set aside, and collected"); the route floor fails a run that is
+offered no move.
 
 ## The cart holds its afternoon
 

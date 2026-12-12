@@ -4,5 +4,12 @@
   {"id": "sleep_tea", "name": "Sleep tea", "icon": "kettle", "label": "For anyone who can't sleep.", "source": "draft"},
   {"id": "salted_eel", "name": "Salted eel", "icon": "fish", "source": "draft"},
   {"id": "angelica_draught", "name": "Angelica draught", "icon": "angelica", "label": "For swelled legs. Morning and night, with her feet up.", "source": "draft"},
-  {"id": "fog_syrup", "name": "Fog syrup", "icon": "honey", "label": "For a cough that comes down with the river fog. A spoonful morning and night.", "source": "draft"}
+  {"id": "fog_syrup", "name": "Fog syrup", "icon": "honey", "label": "For a cough that comes down with the river fog. A spoonful morning and night.", "source": "draft"},
+  {"id": "barley_water", "name": "Barley water", "icon": "honey", "source": "draft"},
+  {"id": "oil_of_cloves", "name": "Oil of cloves", "icon": "honey", "source": "draft"},
+  {"id": "camphor_ointment", "name": "Camphor ointment", "icon": "honey", "source": "draft"},
+  {"id": "warm_ginger", "name": "Warm ginger", "icon": "honey", "source": "draft"},
+  {"id": "goose_fat_rub", "name": "Goose-fat rub", "icon": "honey", "source": "draft"},
+  {"id": "mustard_plaster", "name": "Mustard plaster", "icon": "honey", "source": "draft"},
+  {"id": "hot_salt_bag", "name": "Hot salt bag", "icon": "honey", "source": "draft"}
 ]

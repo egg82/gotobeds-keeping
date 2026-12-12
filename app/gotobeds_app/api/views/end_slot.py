@@ -116,7 +116,7 @@ def _ahead(one: engine.Ahead, state: engine.State, world: engine.World) -> Ahead
 
 def _lapse(due: engine.Due, state: engine.State, world: engine.World) -> LedgerView:
     """A commission that resolves to nothing, as the ledger shows an open one; it may be one the slot's beats open."""
-    return ledger_entry(state, world, due.ref, due.day)
+    return ledger_entry(state, world, due.ref, due.day, lapsing=True)
 
 
 def _stay(due: engine.Stay, state: engine.State, world: engine.World) -> StayView:

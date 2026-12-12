@@ -42,17 +42,14 @@ from ..commands import Source
 from ..content import Sourcing
 from ..counter.order import counter
 from ..counter.visits import visit_of
-from ..day import Slot
 from ..errors import Refused
 from ..slots import spend
 from ..state import Coming, State, replace
 from ..stock import put, take
 from ..world import World
 from ..endings.after import frozen
-from .lots import on_cart
+from .comes import SOURCING_SLOT, comes_in, is_lot
 from .needs import owed_remedies, unblocks
-
-SOURCING_SLOT = Slot.AFTERNOON
 
 
 @dataclass(frozen=True)
@@ -71,11 +68,7 @@ def _comes(state: State, world: World, sourcing: Sourcing) -> bool:
         beat = counter(state, world)
         visit = None if beat is None else visit_of(world, beat)
         return visit is not None and visit.villager == sourcing.supply.ref and not visit.guided
-    if state.slot is not SOURCING_SLOT:
-        return False
-    if sourcing.supply.kind == "herb_bed":
-        return True
-    return sourcing.id in on_cart(world, sourcing.supply.ref or "", state.day)
+    return comes_in(world, sourcing, state.day, state.slot)
 
 
 def price(state: State, sourcing: Sourcing, pays: str | None = None) -> str | None:
@@ -84,12 +77,6 @@ def price(state: State, sourcing: Sourcing, pays: str | None = None) -> str | No
     if pays is not None:
         return pays if pays in sourcing.wants and state.held(pays) > 0 else None
     return next((r for r in sourcing.wants if state.held(r) > 0), None)
-
-
-def is_lot(world: World, sourcing: Sourcing) -> bool:
-    """`sourcing` is one of the cart's lots."""
-    lots = world.content.lots
-    return lots is not None and sourcing.supply.kind == "event" and sourcing.supply.ref == lots.event
 
 
 def source(state: State, world: World, command: Source) -> State:

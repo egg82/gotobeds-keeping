@@ -165,6 +165,8 @@ whose heading is not in that file.
 
 - [Sourcing is an afternoon's commitment, paid in hours and in kind](decisions/trade.md): the afternoon brings stock in
   from the herb bed or the carter, each stating its hours and price.
+- [A made remedy is promised, then called back for](decisions/trade.md): an ordinary customer owed a remedy that must be
+  made is promised it within the pool's `promise_days` (8), with the due date said; the call-back scene comes when it is set aside.
 - [The cart holds its afternoon](decisions/trade.md): every carter day is played, and while the cart's order can be
   accepted its afternoon waits for the player, with the ledger empty too; day 2 is exempt.
 - [Trade is in kind; there is no coin](decisions/trade.md): nothing counts money; regulars trade goods and patrons pay
