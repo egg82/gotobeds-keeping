@@ -97,7 +97,7 @@ def test_the_window_showing_her_there_first_takes_the_report() -> None:
     assert counter(on(12, *moved, (9, "keeping"), (10, "keeping")), w) == "post_5", "she moved after it"
 
 
-def test_at_the_back_step_the_morning_opens_on_her_the_day_she_arrives_and_every_played_day_after() -> None:
+def test_at_the_back_step_the_morning_opens_on_her_the_day_she_arrives_and_she_comes_every_played_day_after() -> None:
     w, step = world(), nights(*range(1, 5), 1, 1, 1, 2, 2, 2, 3, 3, 3, 4)
     assert post_on(on(5, *step), 5) == BACK_STEP
     assert counter(on(5, *step), w) == "at_step", "ahead of the placed beat, the day she arrives"
@@ -105,6 +105,15 @@ def test_at_the_back_step_the_morning_opens_on_her_the_day_she_arrives_and_every
     assert counter(on(6, *step), w) is None, "a day nothing is placed on, after the one she arrived"
     assert counter(on(9, *step, beat=1), w) == "post_0", "the back step is never shown, so reported"
     assert counter(on(9, *step, slot=Slot.AFTERNOON), w) is None
+
+
+def test_after_the_day_she_arrives_her_line_rides_after_the_mornings_own_beats() -> None:
+    w = world(played=(played_day(5, "placed"), played_day(9, "placed")))
+    step = nights(*range(1, 5), 1, 1, 1, 2, 2, 2, 3, 3, 3, 4)
+    assert counter(on(5, *step), w) == "at_step", "the day she arrives it opens the morning"
+    assert counter(on(9, *step), w) == "placed"
+    assert counter(on(9, *step, beat=1), w) == "at_step", "riding along after the placed beat"
+    assert counter(on(9, *step, beat=2), w) == "post_0", "and the back step's report after it"
 
 
 def test_the_gauge_rides_right_after_a_report_once_and_never_alone() -> None:

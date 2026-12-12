@@ -14,8 +14,8 @@ The fiction can also stand the shopkeeper on the causeway (`shopkeeper_at`), the
 to the workings' post, since an ending fixes nothing until its own scenes say so and riders stop once it is fixed.
 
 When she is at the back step, the content's `at_step` scene comes first on the morning of the day she arrives there
-(`arrival_day`), which is a beat and so stops a skip or a wait, and then on every played day's morning after; on days
-that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). The
+(`arrival_day`), which is a beat and so stops a skip or a wait; on every played day's morning after it rides along after
+the morning's own beats (`at_step`), and on days that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). The
 reports are riding scenes (`days.riding`): a report's `when` names the post on `hold`'s `report` reading, which is her
 post on a played day unless the window shows her there today or did on a played clear day since she reached it
 (`report_due`; it never shows the back step, so that post's report is always due). The scene's own `when` says the rest:
@@ -90,14 +90,20 @@ def seen_posts(state: State, world: World) -> tuple[int, ...]:
 
 
 def at_dawn(state: State, world: World, day: int) -> tuple[str, ...]:
-    """The scene that comes first on `day`'s morning: hers at the back step, on the day she arrives there and on any
-    played day after."""
+    """The scene that comes first on `day`'s morning: hers at the back step, on the day she arrives there."""
     figure = world.content.figure
-    if figure is None or post_on(state, day) != BACK_STEP:
+    if figure is None or post_on(state, day) != BACK_STEP or day != arrival_day(state):
         return ()
-    if day == arrival_day(state) or day in world.content.played_by_day:
-        return (figure.at_step,)
-    return ()
+    return (figure.at_step,)
+
+
+def at_step(state: State, world: World, day: int) -> tuple[str, ...]:
+    """The scene that rides along after the morning's own beats: hers at the back step, on any played day after the day
+    she arrives there."""
+    figure = world.content.figure
+    if figure is None or post_on(state, day) != BACK_STEP or day == arrival_day(state):
+        return ()
+    return (figure.at_step,) if day in world.content.played_by_day else ()
 
 
 def passed(state: State, world: World, days: range) -> tuple[str, ...]:

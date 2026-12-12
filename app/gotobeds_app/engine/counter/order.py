@@ -19,7 +19,7 @@ brought (a hand-over that ends the scene waiting for it, `hand_over.py`, can do 
 from ..day import Slot
 from ..endings.after import beats_on
 from ..marsh.assessor import own_scene, riders
-from ..marsh.figure import at_dawn
+from ..marsh.figure import at_dawn, at_step
 from ..passing.beat_state import comes
 from ..passing.kept import Kept
 from ..state import State, replace
@@ -44,17 +44,18 @@ def _own(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
 
 
 def _with_riders(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:
-    """The slot's own beats; on any morning, Ebba at the back step ahead of them; on a played day's morning that is not quiet, the
-    Assessor's scenes and then the riding scenes, Ebba's reports among them, riding along after them
-    (`marsh/assessor.py`, `counter/riding.py`)."""
+    """The slot's own beats; on the morning Ebba arrives at the back step, her line there ahead of them; on a played day's
+    morning after, that line riding along after them; on a played day's morning that is not quiet, the Assessor's scenes
+    and then the riding scenes, Ebba's reports among them, riding along after those (`marsh/figure.py`,
+    `marsh/assessor.py`, `counter/riding.py`)."""
     here = _own(state, world, day, slot)
     if slot is not Slot.MORNING:
         return here
-    dawn = at_dawn(state, world, day)
+    morning = at_dawn(state, world, day) + here + at_step(state, world, day)
     played = world.content.played_by_day.get(day)
     if played is None or played.quiet:
-        return dawn + here
-    return dawn + here + riders(state, world, day) + rides(state, world, day)
+        return morning
+    return morning + riders(state, world, day) + rides(state, world, day)
 
 
 def slot_beats(state: State, world: World, day: int, slot: Slot) -> tuple[str, ...]:

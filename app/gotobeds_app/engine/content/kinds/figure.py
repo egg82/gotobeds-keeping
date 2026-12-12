@@ -3,8 +3,8 @@ work"): the lines that say where she stands when the window can't show her. Form
 content kind; without it nothing is said):
 
 ```
-figure:  {"at_step": scene id (the morning she reaches the back step and each played day's after, ahead of the
-          beats), "passing": line id (the short line the skip and wait previews list while she stands there on
+figure:  {"at_step": scene id (opening the morning she reaches the back step, then riding along after the
+          beats of each played day's morning after), "passing": line id (the short line the skip and wait previews list while she stands there on
           days that pass unplayed), "jar": line id (the line a tap on Ebba's blank jars says), "source"}
 ```
 

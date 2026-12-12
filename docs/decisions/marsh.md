@@ -352,8 +352,8 @@ played day, unless the window has shown her there since she reached it, and neve
 gossip and the gossip stops (design ruling on #102, 2026-12-01). At the back step the window can't see her, and an empty
 causeway is also the Released ending's picture, so a line saying she stands at the back step opens the morning she
 arrives there, in the slot the window is first seen in, and Bryony says once that she won't cross the yard. That first
-dawn is a beat: it is played, and stops a chapter skip or a wait that would pass it. After that the line rides along
-only on days that are played anyway and never stops a skip or a wait; their previews list "Ebba is at the back step", a short line of its own
+dawn is a beat: it is played, and stops a chapter skip or a wait that would pass it. After that the line rides along,
+after the morning's own beats as the reports do, only on days that are played anyway, and never stops a skip or a wait; their previews list "Ebba is at the back step", a short line of its own
 (`figure.json`, `passing`), among what passes, so the player is never told she has gone (design ruling on #102, 2026-12-01). The
 reports are scenes, one per post, each a riding scene (`days.riding`) whose `when` names its post on `hold` `report`:
 the post whose report is due today (`app/gotobeds_app/engine/marsh/figure.py`, `report_due`; its bands are `none` and the posts 0 to 6), which is
