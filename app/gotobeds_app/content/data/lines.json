@@ -2980,8 +2980,6 @@
   {"id": "abner_greets", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "I'm sorry, are you open? I can come back later if you're not."},
   {"id": "nan_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nan Teale looks along your shelves before she looks at you."},
   {"id": "nan_greets", "speaker": "nan", "mood": "neutral", "source": "draft", "text": "Our Bryony says you're managing. I said I'd believe it when I saw it with my own eyes."},
-  {"id": "cobb_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "You watch Mr Pellam Cobb stop at the church door across the street and read the water mark. Then he "}, {"text": "comes in", "cue": "door"}, {"text": " with brass scales and a satchel of forms."}]},
-  {"id": "cobb_greets", "speaker": "cobb", "mood": "neutral", "source": "draft", "text": "Good day to you. I'm here on the county's business, and I shan't keep you a minute longer than the law requires."},
   {"id": "hob_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Hob Dunnage "}, {"text": "stamps the yard off his boots", "cue": "door"}, {"text": " on your mat as he comes in. He smells of the cowshed."}]},
   {"id": "hob_greets", "speaker": "hob", "mood": "glad", "source": "draft", "text": "The cows are in a mood today, the whole herd of them. I've come in here for a bit of peace."},
   {"id": "ivy_arrives", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Ivy Pask "}, {"text": "slips in quietly", "cue": "door"}, {"text": ", still in widow's black."}]},
