@@ -625,17 +625,9 @@
      "weekday": "wednesday",
      "years_ahead": 0,
      "feast": null,
-     "village_names": [
-      "Picking"
-     ],
+     "village_names": [],
      "moon": "waning_gibbous",
-     "events": [
-      {
-       "id": "picking",
-       "name": "Bryony's picking",
-       "hour": null
-      }
-     ],
+     "events": [],
      "closed": [],
      "season": "green",
      "weather": "fog"
