@@ -2,8 +2,6 @@
 quiet once it can, and a held line that comes, or is no longer checked, goes red too."""
 
 from dataclasses import replace
-from typing import Any
-
 import pytest
 
 from gotobeds_app.api.views.assessor import assessor_view
@@ -11,6 +9,8 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import calls, eve_of
 from gotobeds_app.engine.marsh.hold import readings
 from gotobeds_app.sim import Run, play
+from gotobeds_app.sim.players import Player
+from gotobeds_app.sim.run import MAX_STEPS
 from gotobeds_app.sim.policies import load_policies
 from gotobeds_app.sim.scenes import assessor
 from gotobeds_app.sim.scenes.assessor import SEED, WARNING, Target, climb, targets
@@ -29,8 +29,9 @@ WEIGHS = Target("cobb_weighs", "weighs", 1, ((25, 26),))
 @pytest.fixture(autouse=True)
 def unchecked(monkeypatch: pytest.MonkeyPatch) -> None:
     """The branches' runs are read here, not their invariants, which the sweep checks (`sim-sweep`)."""
-    def unchecked_play(lib: Library, seed: int, player: str, day: int, **kwargs: Any) -> Run:
-        return play(lib, seed, player, day, **{**kwargs, "checked": False})  # the search plays a found run again checked: that play is skipped too
+    def unchecked_play(lib: Library, seed: int, player: str, day: int, max_steps: int = MAX_STEPS,
+                       using: Player | None = None, checked: bool | range = True, forks: bool = False) -> Run:
+        return play(lib, seed, player, day, max_steps, using, False, forks)  # the search plays a found run again checked: that play is skipped too
 
     monkeypatch.setattr(assessor, "play", unchecked_play)
 
