@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 
 from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind, holding, wanted,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
-                                 daylight_pick, slot_beats)
+                                 daylight_pick, move_source, slot_beats)
 
 from .guarantee.misses import Misses
 from .story.measured import MEASURED
@@ -97,8 +97,9 @@ class Readout:
     set_asides: int = 0
     """Remedies set aside for a promise, at making or from the shelf."""
     contested: int = 0
-    """Commands after which two or more owed commissions with nothing set aside owed the same remedy: the squeeze the
-    player settles by setting one aside (docs/decisions/counter.md, "A promised remedy is set aside, and collected")."""
+    """Commands after which an owed commission with nothing set aside owed a remedy that another holds a unit of, and no
+    move to it was offered: the squeeze with no rule for it (docs/decisions/counter.md, "A promised remedy is set aside,
+    and collected")."""
     threadings: int = 0
     """Rings threaded at night."""
     releasings: int = 0
@@ -224,8 +225,8 @@ class Readout:
         owing = {o.visit for o in before.ledger if o.owes is not None}
         self.hand_overs += sum(b in owing and r != "none" for b, r in after.results[len(before.results):])
         self.set_asides += sum(o.set_aside for o in after.ledger) > sum(o.set_aside for o in before.ledger)
-        waiting = [o.owes for o in after.ledger if o.owes is not None and not o.set_aside]
-        self.contested += len(waiting) > len(set(waiting))
+        held = {o.owes for o in after.ledger if o.set_aside}
+        self.contested += any(o.owes in held and not o.set_aside and move_source(after, o.visit) is None for o in after.ledger)
         self.threadings += isinstance(command, Thread)
         self.releasings += isinstance(command, Unthread)
         self.forgettings += isinstance(command, Burn)

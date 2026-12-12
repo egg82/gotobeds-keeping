@@ -72,16 +72,17 @@ class Checked:
     held line no longer checked."""
     runs: int
     squeezed: int = 0
-    """Runs in which two or more promises with nothing set aside owed one remedy at once (`Readout.contested`). Any is a
-    failure: a set-aside unit stays with its promise, and moving one between promises is rejected only while no content
-    owes one remedy twice at once (docs/decisions/counter.md, "A promised remedy is set aside, and collected")."""
+    """Runs in which a promise with nothing set aside owed a remedy another promise held a unit of, and no move to it was
+    offered (`Readout.contested`). Any is a failure: a unit set aside moves between promises for one remedy, so a squeeze
+    without that move leaves the player no way to settle who it is for (docs/decisions/counter.md, "A promised remedy is set
+    aside, and collected")."""
 
     @property
     def failures(self) -> tuple[Failure, ...]:
         squeeze = () if not self.squeezed else (Failure(0, "floor", Violation(SQUEEZE_UNRULED, (
-            f"{self.squeezed} of {self.runs} floor runs had two promises owing one remedy at once; a set-aside unit stays "
-            "with its promise only while no content does this, so content that makes the squeeze brings a rule for "
-            "moving a set-aside unit (docs/decisions/counter.md, \"A promised remedy is set aside, and collected\")")),
+            f"{self.squeezed} of {self.runs} floor runs had a promise owing a remedy another promise held a unit of, with no "
+            "move offered to it; a unit set aside moves between promises for one remedy "
+            "(docs/decisions/counter.md, \"A promised remedy is set aside, and collected\")")),
             ()),)
         return self.broken + tuple(x for f in self.floors for x in f.failures) + squeeze
 

@@ -1,4 +1,5 @@
 {"event": "carter", "name": "Josiah's cart", "bought": "cart_bought", "unbought": "cart_unbought", "unbought_some": "cart_unbought_some",
+ "needs": "cart_needs", "missed": "cart_missed",
  "said": {"bottled_stock": "bottle", "sleep_tea": "sleep tea", "salted_eel": "salted eel", "sage": "sage", "bog_myrtle": "bog myrtle"},
  "seasons": {
   "winter": [["cart_ginger", "cart_mustard_seed", "cart_camphor"], ["cart_goose_fat", "cart_pearl_barley", "cart_cloves"], ["carter_order", "cart_spirits", "cart_ginger"]],

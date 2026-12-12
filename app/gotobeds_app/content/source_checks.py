@@ -49,7 +49,8 @@ def lots_lines(content: Content) -> list[tuple[str, tuple[str, ...], set[str]]]:
     """The lots' lines as `checks.py` counts who says what: both in the shop's voice."""
     lots = content.lots
     return [] if lots is None else [("lots.bought", (lots.bought,), set[str]()), ("lots.unbought", (lots.unbought,), set[str]()),
-                              ("lots.unbought_some", (lots.unbought_some,), set[str]())]
+                              ("lots.unbought_some", (lots.unbought_some,), set[str]()),
+                              ("lots.needs", (lots.needs,), set[str]()), ("lots.missed", (lots.missed,), set[str]())]
 
 
 def check_lots(content: Content, calendar: Calendar) -> Iterator[Problem]:
@@ -60,7 +61,7 @@ def check_lots(content: Content, calendar: Calendar) -> Iterator[Problem]:
         yield Problem("lots.event", "unknown_id")
     lines = {x.id for x in content.lines}
     yield from (Problem(f"lots.unheld[{j}]", "unknown_id") for j, x in enumerate(lots.unheld) if x not in {s.id for s in content.sourcing})
-    yield from (Problem(f"lots.{k}", "unknown_id") for k, x in (("bought", lots.bought), ("unbought", lots.unbought), ("unbought_some", lots.unbought_some)) if x not in lines)
+    yield from (Problem(f"lots.{k}", "unknown_id") for k, x in (("bought", lots.bought), ("unbought", lots.unbought), ("unbought_some", lots.unbought_some), ("needs", lots.needs), ("missed", lots.missed)) if x not in lines)
     carted = {s.id: s for s in content.sourcing if s.supply.kind == "event" and s.supply.ref == lots.event}
     for season, loads in lots.seasons.items():
         if season not in {s.id for s in calendar.seasons}:

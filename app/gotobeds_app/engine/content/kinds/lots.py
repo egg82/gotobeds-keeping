@@ -6,7 +6,9 @@ event's sourcings are on offer each day the event comes, by a fixed rotation per
 lots: {"event": calendar event id, "name": str (who brings them, mid-sentence: "Josiah's cart"), "bought": line id (the
        shop's line for a lot bought: `pays` and `good` fill it), "unbought": line id (the End sheet's line for a held
        afternoon left with nothing bought), "unbought_some": line id (the same with some bought: `good` fills it with the
-       unbought lot's good), "said": {payment id: str, ...} (each payment as `bought` says it),
+       unbought lot's good), "needs": line id (a promise's note, when a cart lot brings what it lacks: `good` and `weekday`
+       fill it), "missed": line id (a lapsing promise's note, naming the last cart that carried what it lacked: `good` and
+       `weekday` fill it), "said": {payment id: str, ...} (each payment as `bought` says it),
        "seasons": {season id: [[sourcing id, ...], ...], ...}, "unheld"?: [sourcing id, ...] (what the cart brings on
        a day it comes that is marked `event_hold: false`, in place of the rotation, which does not count that day), "source"}
 ```
@@ -29,6 +31,8 @@ class Lots:
     bought: str
     unbought: str
     unbought_some: str
+    needs: str
+    missed: str
     said: Mapping[str, str]
     seasons: Mapping[str, tuple[tuple[str, ...], ...]]
     source: str
@@ -44,10 +48,11 @@ def _loads(data: Any, where: str) -> tuple[tuple[str, ...], ...]:
 
 @faults_as(ContentFormatError)
 def lots_from_data(data: Any, where: str = "lots") -> Lots:
-    o = obj(data, where, ("event", "name", "bought", "unbought", "unbought_some", "said", "seasons", "source"), ("unheld",))
+    o = obj(data, where, ("event", "name", "bought", "unbought", "unbought_some", "needs", "missed", "said", "seasons", "source"), ("unheld",))
     said = {k: text(v, at(at(where, "said"), k)) for k, v in mapping(o["said"], at(where, "said")).items()}
     sw = at(where, "seasons")
     seasons = {k: _loads(v, at(sw, k)) for k, v in mapping(o["seasons"], sw).items()}
     return Lots(text(o["event"], at(where, "event")), text(o["name"], at(where, "name")), text(o["bought"], at(where, "bought")),
-                text(o["unbought"], at(where, "unbought")), text(o["unbought_some"], at(where, "unbought_some")), said, seasons, source(o, where),
+                text(o["unbought"], at(where, "unbought")), text(o["unbought_some"], at(where, "unbought_some")),
+                text(o["needs"], at(where, "needs")), text(o["missed"], at(where, "missed")), said, seasons, source(o, where),
                  texts(o["unheld"], at(where, "unheld")) if "unheld" in o else ())

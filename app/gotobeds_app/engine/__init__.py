@@ -79,7 +79,7 @@ does not hold does not come; `standing(state, beat)` is where a beat stands and 
 
 `State.stock` is what the shop holds, ingredients and counter remedies counted by id (`stock.py`); `new_game` starts
 it at every one's `on_hand`, and `state.held(id)` reads it. A trade pays from it and adds what is offered; a serve
-whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes`, `Open.outcome`); `SetAside(visit)`, or `Make(recipe, aside)`, sets one aside for it, and
+whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes`, `Open.outcome`); `SetAside(visit)`, or `Make(recipe, aside)`, sets one aside for it (`MoveAside(visit, source)` re-points one from another promise for the same remedy), and
 its villager calls back for it at the next front-room slot (`counter/aside.py`; `calls_back(state, world, visit)`, `owed(state, visit)`). `HandOver(visit)` is kept for logs that hold it.
 `Make(recipe)` turns inputs into a remedy, except that a kept input stops it (`make.py`; `stopped(world, recipe)`,
 `makeable(state, world)`; `refused_for_hours(state, world, recipe)` when only the hours stand in the way, `stood_down` when only the hours or
@@ -202,7 +202,7 @@ from .calendar import Calendar, DayFacts, Event, Feast, Mark
 from .calendar_parse import CalendarFormatError, calendar_from_data
 from .chance import draw, nth
 from .commands import (
-    Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Name, Next, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
+    Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Name, Next, MoveAside, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade,
     Unthread, Wait, WaitFor)
 from .beat import KINDS as BEAT_KINDS, beat_kind
 from .commands.wire import from_wire, to_wire
@@ -257,7 +257,7 @@ from .counter.order import counter, slot_beats
 from .counter.news import news_line, request_lines
 from .counter.customers import SERVE_HOURS, after_day, asks_wrong, away_on, coming, holding, is_customer, off_on, placed_day, places_form, serve_hours, wanted
 from .counter.visits import TRADE_HOURS, due_of, night_fits, night_open, owe, owed, settle_trade
-from .counter.aside import calls_back
+from .counter.aside import calls_back, move_source
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken
 from .counter.clue import seen as clue_seen
 from .counter.idle import closing, closing_line, slot_done
@@ -278,7 +278,7 @@ __all__ = [
     "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "Visit", "News", "request_lines", "news_line", "SAID_STATES", "CALENDAR_STATES", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "nth", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
-    "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "stood_down", "short_of", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
+    "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "MoveAside", "move_source", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "stood_down", "short_of", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR", "worth",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "YEARS_LEFT", "at_edge", "about_ending", "frozen", "GAME_OVER", "card_line", "close_chosen", "close_scenes", "last_slot", "over", "has_scenes", "scene_step",
     "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",

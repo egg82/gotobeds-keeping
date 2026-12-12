@@ -748,6 +748,15 @@ export interface components {
             first: boolean;
         };
         /**
+         * CartDayView
+         * @description A cart day carrying an input the shop lacks for a promise.
+         */
+        CartDayView: {
+            ingredient: components["schemas"]["IngredientView"];
+            day: components["schemas"]["DayView"];
+            line: components["schemas"]["LineView"];
+        };
+        /**
          * CaseRecordView
          * @description What a diagnosis came to, under the entry's `text` (what was asked).
          */
@@ -1498,6 +1507,9 @@ export interface components {
             needs: components["schemas"]["NeedView"][];
             /** Asidable */
             asidable: boolean;
+            move: components["schemas"]["MoveView"] | null;
+            cart_next: components["schemas"]["CartDayView"] | null;
+            cart_missed: components["schemas"]["CartDayView"] | null;
             calls_back: components["schemas"]["CallBackView"] | null;
             /** Terms */
             terms: components["schemas"]["TermView"][];
@@ -1649,6 +1661,17 @@ export interface components {
             minigame: string;
             /** Case */
             case: string;
+        };
+        /**
+         * MoveView
+         * @description The unit set aside for another promise for the same remedy, which a `move_aside` command naming this promise as
+         *     `visit` and `source` as `source` would take.
+         */
+        MoveView: {
+            /** Source */
+            source: string;
+            villager: components["schemas"]["PersonView"];
+            remedy: components["schemas"]["CounterRemedyView"];
         };
         /**
          * NeedView

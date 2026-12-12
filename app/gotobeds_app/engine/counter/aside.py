@@ -6,13 +6,18 @@ the player's choice.
 - `SetAside(visit)`: free, in any slot. Takes one of the remedy the commission for `visit` owes from stock and marks the
   commission `set_aside`. Refused, in this order: `not_owed` (no commission for `visit` owes a counter remedy),
   `already_set_aside`, `not_in_stock`.
+- `MoveAside(visit, source)`: free, in any slot. Re-points the unit set aside for the commission for `source` to the
+  one for `visit`, which owes the same remedy and holds none: the promise left without one is owed again, with no lapse
+  and no echo. Refused, in this order: `not_owed` (either names no commission owing a counter remedy),
+  `not_same_remedy`, `already_set_aside` (`visit` holds one), `nothing_set_aside` (`source` holds none). A call-back
+  already due this slot passes to the new holder's villager.
 
 A commission with a remedy set aside never lapses (`visits.py`, `expire`). Its villager's return scene (`Visit.returns`)
 comes first on entering the next front-room slot the shopkeeper is awake for (`slots.py`, `enter`), and when it goes it
 hands the remedy over (`visits.py`, `taken`), as any other visit or scene of theirs going does first. `calls_back` is
 when that is, the one answer the wall note shows and a wait is held to (`wait.py`)."""
 
-from ..commands import SetAside
+from ..commands import MoveAside, SetAside
 from ..day import ORDER, Slot
 from ..errors import Refused
 from ..state import Open, State, replace
@@ -40,6 +45,42 @@ def aside(state: State, entry: Open) -> State:
 
 def set_aside(state: State, world: World, command: SetAside) -> State:
     return aside(state, asidable(state, command.visit))
+
+
+def movable(state: State, command: MoveAside) -> tuple[Open, Open]:
+    """The commissions (`command.visit`'s, `command.source`'s) a move is between, or the refusal for it."""
+    target, source = owed(state, command.visit), owed(state, command.source)
+    if target is None or source is None:
+        raise Refused("not_owed")
+    if source.owes != target.owes:
+        raise Refused("not_same_remedy")
+    if target.set_aside:
+        raise Refused("already_set_aside")
+    if not source.set_aside:
+        raise Refused("nothing_set_aside")
+    return target, source
+
+
+def move_aside(state: State, world: World, command: MoveAside) -> State:
+    """`state` with the unit set aside for `command.source` set aside for `command.visit` instead."""
+    target, source = movable(state, command)
+    visits = world.content.visit_by_id
+    old, new = visits[source.visit].returns, visits[target.visit].returns
+    next_up = tuple(new if r == old else r for r in state.next_up)
+    ledger = tuple(replace(o, set_aside=o.visit == target.visit) if o.visit in (target.visit, source.visit) else o for o in state.ledger)
+    return replace(state, ledger=ledger, next_up=tuple(r for r in next_up if r is not None))
+
+
+def move_source(state: State, visit: str) -> str | None:
+    """The commission a unit could be moved to `visit` from: the first other open promise, in ledger order, that a
+    `MoveAside` would be accepted from; None when there is none."""
+    for other in state.ledger:
+        try:
+            movable(state, MoveAside(visit, other.visit))
+        except Refused:
+            continue
+        return other.visit
+    return None
 
 
 def calls_back(state: State, world: World, visit: str) -> tuple[int, Slot]:

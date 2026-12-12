@@ -28,7 +28,7 @@ whose `points_at` that command used (`_uses`), not shown, until an ending is fix
 
 from ..back_room.doable import SHORT, refusals
 from ..back_room.stay_up import stay_up_offer
-from ..commands import (Burn, CallBack, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Renew,
+from ..commands import (Burn, CallBack, Command, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, MoveAside, Renew,
                         SetAside, StayUp, Thread, Unthread, WaitFor)
 from ..content import AT_NEED, Introduction
 from ..day import Slot
@@ -141,7 +141,7 @@ def _wanted(state: State, world: World, command: Make) -> bool:
 def _uses(before: State, world: World, command: Command) -> set[str]:
     """The targets `command` uses: End on a done slot (an EndSlot from a slot with nothing more in it), End (any other
     EndSlot), the mortar (a Make of a want's recipe), the back room (a working, a renewal or staying up), staying up, the
-    offered wait (a WaitFor of it), the calendar (a WaitFor of anything else), the wall (SetAside, HandOver, or a
+    offered wait (a WaitFor of it), the calendar (a WaitFor of anything else), the wall (SetAside, MoveAside, HandOver, or a
     Decline of a note on it) and the shelves (FindClue)."""
     match command:
         case EndSlot():
@@ -154,7 +154,7 @@ def _uses(before: State, world: World, command: Command) -> set[str]:
             return {"to_back_room", "stay_up"}
         case WaitFor():
             return {"wait_offer" if _offered(before, world, command) else "open_calendar"}
-        case SetAside() | HandOver():
+        case SetAside() | MoveAside() | HandOver():
             return {"wall"}
         case Decline():
             return {"wall"} if _on_wall(before, world, command) else set()

@@ -11,6 +11,7 @@ from ...counter_views import accepted
 from ...day_views import DayView, day_at
 from ..items import CounterRemedyView, PersonView, person
 from ..sources import NeedView, inputs_for
+from .carts import CartDayView, MoveView, missed_cart, move_offer, next_cart
 from ..terms import TermView, offered_terms, taken_term
 from .let_go import LetGoView, let_go_view
 
@@ -49,6 +50,16 @@ class LedgerView(BaseModel):
     what it uses when nothing is. Empty otherwise."""
     asidable: bool
     """A `set_aside` command naming `visit` would be accepted now: it is owed, none is set aside, and the shelf holds one."""
+    move: MoveView | None
+    """While `owes` is owed with none set aside and another open promise for the same remedy holds one: moving it here
+    (`move_aside`) would be accepted; the note offers it, naming that villager. None otherwise."""
+    cart_next: CartDayView | None
+    """While `needs` is listed (nothing set aside, none on the shelf) and a cart lot brings an input the shop lacks before
+    the promise is due: the soonest cart day that does, with the note's line ("Needs mustard seed · Josiah's cart,
+    Friday"). None otherwise."""
+    cart_missed: CartDayView | None
+    """On a pool promise that lapses (`lapsing`, the End sheet's lapses): the last cart day inside its window that carried an
+    input the shop lacked, with the note's line ("Mustard seed was on Josiah's cart on Friday."). None otherwise."""
     calls_back: CallBackView | None
     """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
     return in); None unless `set_aside`."""
@@ -68,7 +79,7 @@ class LedgerView(BaseModel):
     it falls due: a `serve` owing that remedy is refused `no_counter_time`, and the page says so on its note."""
 
 
-def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int) -> LedgerView:
+def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int, lapsing: bool = False) -> LedgerView:
     """The commission for `visit_id` due on `due`, with what `state` owes it, if anything."""
     visit = next(v for v in world.content.visits if v.id == visit_id)
     owed = engine.owed(state, visit_id)
@@ -85,6 +96,9 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
                       set_aside=aside, needs=inputs_for(state, world, owes.id) if owes is not None and short else [],
                       asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),
+                      move=move_offer(state, world, visit_id),
+                      cart_next=next_cart(state, world, owes.id, due) if owes is not None and short else None,
+                      cart_missed=missed_cart(state, world, visit_id, owes.id, due) if owes is not None and short and lapsing else None,
                       calls_back=None if back is None else CallBackView(day=day_at(state, world, back[0]),
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],

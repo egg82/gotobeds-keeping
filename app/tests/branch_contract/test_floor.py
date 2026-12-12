@@ -13,6 +13,7 @@ from gotobeds_app.engine import (
     SLOT_HOURS, ContentFormatError, Next, Open, Slot, State, World, standing, visit_from_data,
 )
 from gotobeds_app.services import shipped
+from gotobeds_app.sim import readout as readout_module
 from gotobeds_app.sim.branches import floor, floor_runs
 from gotobeds_app.sim.branches.floor import Floor, check_floor, counts_toward, held, targets
 from gotobeds_app.sim.branches.routes import bad_aims, load_routes, missing
@@ -151,23 +152,32 @@ def test_fixed_by_date_is_refused_on_a_trade():
         visit_from_data({**_raw("bryony_reed_cuts"), "fixed_by_date": True})
 
 
-def _squeezed() -> Readout:
-    """A readout that saw two promises owing sleep tea at once with nothing set aside: Lettice's and a planted second."""
+def no_move(state: State, visit: str) -> None:
+    return None
+
+
+def _squeezed(monkeypatch: pytest.MonkeyPatch) -> Readout:
+    """A readout that saw Lettice's promise owing sleep tea with a unit set aside for a planted second, and the move to it
+    not offered (planted: the engine always offers it)."""
     w = shipped().world()
     before = State(seed=1, day=30, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], turn=0)
-    two = (Open("lettice_son_walks", 35, "sleep_tea", "boy_sleep_tea"), Open("jory_knocks", 35, "sleep_tea", "jory_sleeps"))
+    two = (Open("lettice_son_walks", 35, "sleep_tea", "boy_sleep_tea"), Open("jory_knocks", 35, "sleep_tea", "jory_sleeps", set_aside=True))
+    offered = Readout()
+    offered.record(before, replace(before, ledger=two), w, Next())
+    assert offered.contested == 0
+    monkeypatch.setattr(readout_module, "move_source", no_move)
     readout = Readout()
     readout.record(before, replace(before, ledger=two), w, Next())
     assert readout.contested == 1
     return readout
 
 
-def test_a_floor_run_with_two_promises_owing_one_remedy_fails_on_the_set_aside_rule(monkeypatch: pytest.MonkeyPatch):
+def test_a_floor_run_with_a_squeeze_and_no_move_offered_fails_on_the_set_aside_rule(monkeypatch: pytest.MonkeyPatch):
     w = shipped().world()
     route = next(r for r in load_routes(w) if r.name == "Lettice confesses")
     clean = check_floor(shipped(), (route,), {}, frozenset({"led_home"}), day=LETTICE_COAT_DAY, checked=False)
     assert clean.squeezed == 0 and not any(f.violation.invariant == SQUEEZE_UNRULED for f in clean.failures)
-    real, squeezed = floor_runs.play, _squeezed()
+    real, squeezed = floor_runs.play, _squeezed(monkeypatch)
 
     def planted_play(*args: Any, **kwargs: Any) -> Run:
         return replace(real(*args, **kwargs), readout=squeezed)

@@ -233,9 +233,9 @@ def print_slept(run: Run) -> None:
 
 
 def print_squeeze(runs: int, squeezed: int) -> None:
-    """How many of the floor's runs had two promises owing one remedy at once, so the player chose who a jar was for. Any
-    is also a failure (`branches/floor.py`, `Checked.failures`); with none, it says so rather than faking one."""
-    note = {} if squeezed else {"note": "no run had two promises owing one remedy at once"}
+    """How many of the floor's runs had a promise owing a remedy another promise held a unit of, with no move offered to it.
+    Any is also a failure (`branches/floor.py`, `Checked.failures`); with none, it says so rather than faking one."""
+    note = {} if squeezed else {"note": "no run had a squeeze with no move offered"}
     logs.info(LOG, "sim.squeeze", runs=runs, squeezed=squeezed, **note)
 
 

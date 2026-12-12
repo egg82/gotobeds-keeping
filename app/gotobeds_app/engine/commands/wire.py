@@ -5,7 +5,7 @@ from collections.abc import Callable
 from typing import TypeGuard
 
 from . import (Burn, CallBack, Choose, Command, Daylight, Decline, EndSlot, FindClue, HandOver, Introduce, IntroduceShop, LetItGo, Make, Name, Next, Payload,
-                       Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor)
+                       MoveAside, Renew, Serve, SetAside, Source, StayUp, Terms, Thread, Trade, Unthread, Wait, WaitFor)
 from ..errors import Refused
 
 
@@ -31,6 +31,8 @@ def to_wire(command: Command) -> tuple[str, Payload]:
             return "make", {"recipe": recipe} if aside is None else {"recipe": recipe, "aside": aside}
         case SetAside(visit=visit):
             return "set_aside", {"visit": visit}
+        case MoveAside(visit=visit, source=source):
+            return "move_aside", {"visit": visit, "source": source}
         case HandOver(visit=visit):
             return "hand_over", {"visit": visit}
         case Thread(visit=visit, charms=charms):
@@ -114,6 +116,7 @@ _FIELDS: dict[str, tuple[frozenset[str], Callable[[Payload], Command]]] = {
     "trade": (frozenset({"visit"}), lambda p: Trade(_str(p, "visit"))),
     "make": (frozenset({"recipe"}), lambda p: Make(_str(p, "recipe"))),
     "set_aside": (frozenset({"visit"}), lambda p: SetAside(_str(p, "visit"))),
+    "move_aside": (frozenset({"visit", "source"}), lambda p: MoveAside(_str(p, "visit"), _str(p, "source"))),
     "hand_over": (frozenset({"visit"}), lambda p: HandOver(_str(p, "visit"))),
     "thread": (frozenset({"visit", "charms"}), lambda p: Thread(_str(p, "visit"), _strs(p, "charms"))),
     "renew": (frozenset({"ring"}), lambda p: Renew(_str(p, "ring"))),

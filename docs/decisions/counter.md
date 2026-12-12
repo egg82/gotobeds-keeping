@@ -403,10 +403,16 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   when they are served. When the only one is set aside for someone else, they are served and owed, and that unit stays
   where it is: which promise a scarce jar goes to is the player's choice, never taken silently by a serve. A diagnosis
   committed from the wall, with the villager gone, leaves them owed as before (design ruling on #385).
-- **A set-aside unit stays with its promise.** Once set aside, a unit goes only to the villager it was set aside for;
-  "Set one aside" takes from the shelf, never from another promise. This holds only while no content owes one remedy
-  twice at once, so the route floor (`--floor`) fails any run in which two promises with nothing set aside owe the
-  same remedy (`app/gotobeds_app/sim/branches/floor.py`): content that makes that squeeze has to bring a rule for moving a unit with it.
+- **A set-aside unit moves only by the player's word.** Once set aside, a unit goes to the villager it was set aside for
+  unless the player moves it: "Set one aside" takes from the shelf, never from another promise, and nothing moves a unit
+  on its own. When two promises owe one remedy and only one holds a unit, the note of the one without it offers to take
+  the one set aside for the other, naming that villager (`MoveAside(visit, source)`, wire `move_aside`,
+  `app/gotobeds_app/engine/counter/aside.py`; the note's `move` field). It re-points the unit and nothing else: no hours,
+  no stock, no echo, and the promise left without one is owed again and lapses on its due day like any other. Refused
+  `not_owed` (either promise is not open for a counter remedy), `not_same_remedy`, `already_set_aside` (the target holds
+  one) and `nothing_set_aside` (the source holds none). A call-back already due this slot passes to the villager who now
+  holds it. The route floor (`--floor`) fails any run in which a promise owing a remedy another holds a unit of is offered
+  no such move (`app/gotobeds_app/sim/branches/floor.py`).
 - **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
   shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
   the shop's voice naming them) comes first in that slot, and "Go on" sees them take it, say what it meant in their own
@@ -428,7 +434,8 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   played by that hand-over, so such a save replays to the same results.
 
 - **Rejected:** a Hand over button (no choice behind it).
-- **Rejected for now:** moving a set-aside unit between promises, since no content owes one remedy twice at once.
+- **Rejected:** a move offered from the holder's note, or on the make sheet: the choice is made where the shortage is
+  seen, on the note of the promise that lacks a unit.
 - **Rejected:** a call-back for a jar already on the shelf (an errand with no reason reads as the game stalling).
 - **Rejected:** the button summoning the villager at once (an instant summoning; the timing has to be believable).
 - **Rejected:** the earliest-due promise taking a contested jar automatically (it decides the squeeze for the player).

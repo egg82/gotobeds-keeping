@@ -52,8 +52,12 @@ unbought, the End sheet asks first and says so, built by the server: with nothin
 Coldhythe without your order."; with some bought, "Josiah's cart goes on to Coldhythe with the spirits." naming the unbought
 good. With every lot bought there is no line. One line under the week
 strip, at the panel's normal text size, names the lots: "Next cart, Friday: salt, spirits." or "Josiah's cart today: salt,
-spirits.". The missed-chance line and the "Needs salt" line on a commission wait for the imported goods, since no commission
-needs a cart input until then.
+spirits.". A commission lacking an input a cart lot brings says where and when, in the existing shape: "Needs mustard seed
+· Josiah's cart, Friday" for the soonest cart day on or before its due day (`LedgerView.cart_next`, from `lots.needs`).
+When a pool promise lapses, the End sheet's lapse says the last chance it had: "Mustard seed was on Josiah's cart on
+Friday." for the last cart day inside its window (`promise_days` back from its due day) that carried an input the shop
+lacked (`LedgerView.cart_missed`, from `lots.missed`). Both days are fields from the rotation (`engine.cart_days`), the
+words content lines with fills, never parsed.
 
 ## A made remedy is promised, then called back for
 
