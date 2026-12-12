@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { CommandResult, ScheduleView, StateView } from '../../src/api';
 import { weekOf } from '../../src/counter/calendar';
 import { counterFrom } from '../../src/counter/facts';
-import { countText, hasSourcing, sourceRowOf } from '../../src/counter/source/rows';
+import { countText, hasSourcing, sheetOrder, sourceRowOf } from '../../src/counter/source/rows';
 import bryonyState from '../counter/fixtures/bryony_state.json';
 import eelAfternoon from '../make/fixtures/eel_afternoon.json';
 import teaAfternoon from '../make/fixtures/tea_afternoon.json';
@@ -91,6 +91,8 @@ assert.deepEqual(drove!.brings.map((b) => b.ingredient.id), ['bog_myrtle']);
 assert.deepEqual([sourceRowOf(holt!).when, sourceRowOf(holt!).cost.text, holt!.verb], ["In Bryony's basket today", '4 h', 'Choose']);
 assert.equal(picking.routePrompt, 'Bryony has the basket over her arm. Ebba\'s routes are pencilled inside the drawer. Which one should she walk today?');
 assert.equal(tuesday.routePrompt, null, 'a cart afternoon has no route to pick');
+assert.deepEqual(sheetOrder(picking.sourcing).map((s) => s.id), ['route_holt', 'route_drove', 'herb_bed'], 'the offered routes come first, then the herb bed');
+assert.deepEqual(sheetOrder(tuesday.sourcing).map((s) => s.id), ['herb_bed', 'carter_order', 'cart_spirits'], 'every other day keeps the API order');
 const walked = pickedRoute as CommandResult;
 assert.equal(counterFrom(walked.state).routePrompt, null, 'nothing left to pick once a route is walked');
 assert.equal(walked.said.map((l) => l.spans.map((s) => s.text).join('')).join(''),

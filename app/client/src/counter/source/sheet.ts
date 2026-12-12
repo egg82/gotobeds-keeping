@@ -10,7 +10,7 @@ import { figureEl } from '../figure';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { itemBlock, pair, type Send } from '../talk/choices';
-import { countText, sourceRowOf } from './rows';
+import { countText, sheetOrder, sourceRowOf } from './rows';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
 import { lotCard, payPrompt } from './lot';
 
@@ -55,7 +55,7 @@ export class SourceSheet implements PageState {
 
   private cards(doc: Document): HTMLElement {
     const paying = this.counter.sourcing.find((view) => view.id === this.paying);
-    const list = el(doc, 'ul', 'recipes', ...(paying !== undefined ? [payPrompt(doc, paying, this.send)] : this.counter.sourcing.map((view) => view.lot
+    const list = el(doc, 'ul', 'recipes', ...(paying !== undefined ? [payPrompt(doc, paying, this.send)] : sheetOrder(this.counter.sourcing).map((view) => view.lot
       ? lotCard(doc, view, () => this.pay(doc, view.id)) : card(doc, view, this.send))));
     list.setAttribute('aria-label', 'Supplies');
     return list;

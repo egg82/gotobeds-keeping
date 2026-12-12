@@ -50,6 +50,11 @@ export function countText(count: number): string {
   return count === 1 ? '' : ` ×${count}`;
 }
 
+/** The order the sheet lists them in: Bryony's routes first on a picking afternoon, then the rest as the API gave them. */
+export function sheetOrder(sourcing: SourcingView[]): SourcingView[] {
+  return [...sourcing.filter((view) => view.route), ...sourcing.filter((view) => !view.route)];
+}
+
 /** The counter object opens the sheet while anything comes now, takeable or not. */
 export function hasSourcing(sourcing: SourcingView[]): boolean {
   return sourcing.length > 0;
