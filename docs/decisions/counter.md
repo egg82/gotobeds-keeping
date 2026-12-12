@@ -379,8 +379,9 @@ that is said. This keys on the ingredient's `kept` field, never on words.
   every saved log that had already served it.
 - **Different:** `no_counter_time`. The rejected rule refused while the remedy could still be made in time; this one
   refuses only when no time is left. A diagnosis whose remedy the shop holds none of is refused when the open counter
-  slots through its due day hold no hours enough for its cheapest finish (the cheapest sourcing of each input the shop
-  lacks, then the make, each fitting whole inside one slot's hours, as `spend` refuses an over-run; #939), the counter twin of `night_too_short` (docs/decisions/principles.md, "Every shown number
+  slots through its due day hold no hours enough for a finish (each input the shop lacks sourced where the engine lets that sourcing happen: the herb bed and the
+  cart in an afternoon, a lot on a cart day, a price in kind the shop holds by then; then the make; each step fitting whole inside one slot's
+  hours, as `spend` refuses an over-run; #939, #828), the counter twin of `night_too_short` (docs/decisions/principles.md, "Every shown number
   comes true"), and its wall note says "No counter time is left before this falls due." (design ruling on #795). Its sibling
   is `book_away`, the same check run on the days the book is home (docs/decisions/marsh.md, "The Assessor reads the chalk"): when the
   book is away on every day with counter hours before the due day and the recipe is not known by heart, the refusal is

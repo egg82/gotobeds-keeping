@@ -217,7 +217,7 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
     from today; a keeping promised records who asked for it. Refused `back_room_sealed` when the work is a night's and
     the Assessor's seal leaves no open night before it falls due, then `night_too_short` when the last open night lacks
     a working's hours (`night_fits`), and for a counter remedy with none held `no_counter_time` when the counter slots
-    left have hours too few for its cheapest finish, `book_away` when the book is away on every day with hours and the
+    left have no finish that fits their hours and sourcing slots, `book_away` when the book is away on every day with hours and the
     recipe is not known by heart (`finish_refusal`): the shop never takes work it cannot do."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     due = due_of(state, world, visit)

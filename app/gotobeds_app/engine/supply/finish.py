@@ -1,9 +1,12 @@
-"""The hours of a counter remedy's cheapest finish, which `no_counter_time` asks the open counter slots to hold
-(`slots.py`, `counter_time_left`), and the one check at serve over its refusals: `book_away` or `no_counter_time`."""
+"""The one check at serve of whether a counter remedy can be finished by its due day, over its refusals: `book_away` or
+`no_counter_time`."""
+
+from collections.abc import Callable
 
 from ..content import Recipe
 from ..marsh.assessor import book_back, by_heart
-from ..slots import counter_room, counter_time_left
+from ..slots import counter_room, counter_slots
+from .comes import comes_in, is_lot
 from ..state import State
 from .schedule import recipe_for
 from ..world import World
@@ -14,28 +17,75 @@ def hours_now(state: State, recipe: Recipe) -> int:
     return recipe.hours[min(dict(state.made).get(recipe.id, 0), len(recipe.hours) - 1)]
 
 
-def cheapest_finish(state: State, world: World, remedy: str) -> tuple[int, ...]:
-    """The hours of each step that finishes `remedy` from `state`, in order, each done in one slot: the cheapest sourcing
-    of each input the shop lacks, then the make. Empty for a remedy no recipe makes."""
-    recipe = recipe_for(world, remedy)
-    if recipe is None:
-        return ()
-    steps = [min(s.hours for s in world.content.sourcing if any(x == item for x, _ in s.brings))
-             for item, n in recipe.inputs if state.held(item) < n
-             and any(x == item for s in world.content.sourcing for x, _ in s.brings)]
-    return (*steps, hours_now(state, recipe))
+def _plan(state: State, world: World, due: int, recipe: Recipe, barred: Callable[[int], bool]) -> bool:
+    """Whether the missing inputs can be sourced and `recipe` made, in order, in the open counter slots through `due`, each
+    sourcing only where `source.comes_in` and `Source` allow it (the slot, a cart day, a lot once a day, `pays` held, the
+    hours) and the make last, in a slot on a day `barred` does not bar. A sourcing goes in the earliest slot that takes it,
+    which is never worse than a later one (it only brings the make's earliest slot sooner), so only the choice of sourcing
+    and of what pays for it is searched (a sourcing that brings what an unpaid one wants counts as a step): a few inputs, a few
+    sourcings each."""
+    slots = counter_slots(state, world, due)
+    names = {x for s in world.content.sourcing for x, _ in s.brings} | {w for s in world.content.sourcing for w in s.wants}
+    names |= {x for x, _ in recipe.inputs}
+    have = {x: state.held(x) for x in names}
+
+    def missing(stock: dict[str, int], coming: tuple[tuple[int, str, int], ...]) -> list[str]:
+        return [x for x, n in recipe.inputs if stock[x] + sum(c for _, y, c in coming if y == x) < n
+                and any(x == y for s in world.content.sourcing for y, _ in s.brings)]
+
+    def go(at: int, left: tuple[int, ...], stock: dict[str, int], coming: tuple[tuple[int, str, int], ...],
+           bought: frozenset[tuple[str, int]], depth: int) -> bool:
+        need = missing(stock, coming)
+        if not need:
+            ready = max((d for d, _, _ in coming), default=0)
+            return any(slots[j][0] >= ready and left[j] >= hours_now(state, recipe) and not barred(slots[j][0])
+                       for j in range(at, len(slots)))
+        if depth == 0:
+            return False
+        wanted = set(need)
+        for s in world.content.sourcing:
+            if any(x in need for x, _ in s.brings) and not any(stock[w] + sum(c for _, y, c in coming if y == w) > 0 for w in s.wants):
+                wanted |= set(s.wants)
+        for s in sorted((s for s in world.content.sourcing if any(x in wanted for x, _ in s.brings)), key=lambda s: s.hours):
+            tried: set[str | None] = set()
+            for j in range(at, len(slots)):
+                day, slot, _ = slots[j]
+                if left[j] < s.hours or not comes_in(world, s, day, slot) or (s.id, day) in bought:
+                    continue
+                held = {x: n + sum(c for d, y, c in coming if y == x and d <= day) for x, n in stock.items()}
+                for pay in ([None] if not s.wants else [w for w in s.wants if held[w] > 0]):
+                    if pay in tried:
+                        continue
+                    tried.add(pay)
+                    after = dict(held)
+                    if pay is not None:
+                        after[pay] -= 1
+                    later = tuple(c for c in coming if c[0] > day)
+                    arriving = tuple((day + s.arrives_in_days, x, c) for x, c in s.brings)
+                    if s.arrives_in_days == 0:
+                        for x, c in s.brings:
+                            after[x] = after.get(x, 0) + c
+                        arriving = ()
+                    spent = left[:j] + (left[j] - s.hours,) + left[j + 1:]
+                    if go(j, spent, after, later + arriving, bought | {(s.id, day)} if is_lot(world, s) else bought, depth - 1):
+                        return True
+        return False
+    return go(0, tuple(h for _, _, h in slots), have, (), frozenset(state.bought), len(recipe.inputs) + 2)
 
 
 def finish_refusal(state: State, world: World, due: int, remedy: str) -> str | None:
-    """Why `remedy` cannot be finished by `due`, or None when it can: each step of its cheapest finish fits a counter slot's
-    hours, and its make falls on a day the book is home unless the recipe is known by heart. `book_away` when the book
-    is away on every day with counter hours left, `no_counter_time` when a book-home day exists but the hours do not fit."""
+    """Why `remedy` cannot be finished by `due`, or None when it can: each missing input sourced where the engine lets its
+    sourcing happen (`_plan`), then the make on a day the book is home unless the recipe is known by heart. `book_away`
+    when the book is away on every day with counter hours left, `no_counter_time` otherwise. A remedy no recipe makes is
+    never refused."""
     recipe = recipe_for(world, remedy)
-    away = recipe is not None and not by_heart(state, recipe)
+    if recipe is None:
+        return None if counter_room(state, world, due) else "no_counter_time"
+    away = not by_heart(state, recipe)
 
     def barred(day: int) -> bool:
         return away and book_back(state, world, day) is not None
-    if counter_time_left(state, world, due, cheapest_finish(state, world, remedy), barred):
+    if _plan(state, world, due, recipe, barred):
         return None
     room = counter_room(state, world, due)
     return "book_away" if room and all(barred(d) for d, _ in room) else "no_counter_time"
