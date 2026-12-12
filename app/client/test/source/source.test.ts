@@ -89,7 +89,7 @@ const [holt, drove] = picking.sourcing.filter((s) => s.route);
 assert.deepEqual(holt!.brings.map((b) => b.ingredient.id), ['willow_bark', 'yarrow']);
 assert.deepEqual(drove!.brings.map((b) => b.ingredient.id), ['coltsfoot', 'horehound', 'peppermint']);
 assert.deepEqual([sourceRowOf(holt!).when, sourceRowOf(holt!).cost.text, holt!.verb], ["In Bryony's basket today", '4 h', 'Choose']);
-assert.equal(picking.routePrompt, 'Bryony has the basket over her arm. Ebba\'s routes are pencilled inside the drawer. Which one should she walk today?');
+assert.equal(picking.routePrompt, 'Bryony has the basket over her arm. Ebba\'s routes are pencilled inside the drawer. Where should she walk today?');
 assert.equal(tuesday.routePrompt, null, 'a cart afternoon has no route to pick');
 assert.deepEqual(sheetOrder(picking.sourcing).map((s) => s.id), ['route_holt', 'route_drove', 'route_lode', 'herb_bed'], 'the offered routes come first, then the herb bed');
 assert.deepEqual(sheetOrder(tuesday.sourcing).map((s) => s.id), ['herb_bed', 'carter_order', 'cart_spirits'], 'every other day keeps the API order');
