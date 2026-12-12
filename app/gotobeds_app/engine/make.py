@@ -101,7 +101,8 @@ def makeable(state: State, world: World) -> tuple[Recipe, ...]:
 
 def accepts(state: State, world: World, recipe: Recipe) -> bool:
     """`Make(recipe)` would be accepted now: `recipe` is one `makeable` lists."""
-    if frozen(state):
+    stock = dict(state.stock)
+    if frozen(state) or any(stock.get(x, 0) < n for x, n in recipe.inputs):
         return False
     try:
         make(state, world, Make(recipe.id))

@@ -23,6 +23,7 @@ it is that phase; on the dates between two listed phases it is the one after the
 waxing_gibbous after first_quarter, waning_gibbous after full, waning_crescent after last_quarter. Before the first
 listed date or after the last it is None (unknown), never extrapolated. With no phases listed it is always None."""
 
+from bisect import bisect_right
 from dataclasses import dataclass
 from datetime import date, timedelta
 from functools import cached_property
@@ -128,7 +129,9 @@ class Calendar:
         return {}
 
     @cached_property
-    def _starts(self) -> dict[tuple[int, str], int | None]:
+    def _starts(self) -> dict[str, tuple[When | None, int, int, list[int]]]:
+        """Per feast or event id, its rule (None if unknown) and the days from the first to the last given on which it
+        begins a run, worked out so far."""
         return {}
 
     def facts(self, day: int, ending: str | None = None) -> DayFacts:
@@ -185,9 +188,15 @@ class Calendar:
     def next_start(self, day: int, target: str) -> int | None:
         """The first game day after `day` on which the feast or event `target` begins a run (holds, and did not
         hold the day before), looking `SEARCH_DAYS` ahead; None if there is none or `target` is not known."""
-        key = (day, target)
-        if key not in self._starts:
-            rule = next((x.when for x in (*self.feasts, *self.events) if x.id == target), None)
-            self._starts[key] = None if rule is None else next(
-                (d for d in range(day + 1, day + 1 + SEARCH_DAYS) if rule.starts(self.date_of(d))), None)
-        return self._starts[key]
+        if target not in self._starts:
+            self._starts[target] = (next((x.when for x in (*self.feasts, *self.events) if x.id == target), None), day + 1, day, [])
+        rule, first, done, days = self._starts[target]
+        if rule is None:
+            return None
+        last = day + SEARCH_DAYS
+        if day + 1 < first:
+            first, done, days = day + 1, day, []
+        days.extend(d for d in range(done + 1, last + 1) if rule.starts(self.date_of(d)))
+        self._starts[target] = (rule, first, max(done, last), days)
+        i = bisect_right(days, day)
+        return days[i] if i < len(days) and days[i] <= last else None
