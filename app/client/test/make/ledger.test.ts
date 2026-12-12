@@ -19,6 +19,10 @@ assert.deepEqual(putOff, { visit: 'lettice_son_walks', who: 'Lettice Crane', owe
 // With no counter time left before it falls due, the note says so, keyed on the API's field.
 const lateEntry = { ...(commissionDue as StateView).ledger[0]!, no_counter_time: true };
 assert.equal(noteOf(lateEntry).short, 'No counter time is left before this falls due.');
+// With the book away to the due day and the recipe not known by heart, it says when the book comes back, as the mortar sheet does.
+const bookEntry = { ...lateEntry, no_counter_time: false, book_away: lateEntry.due };
+assert.equal(noteOf(bookEntry).short, "The county has Ebba's recipe book until Sunday 8 March. You don't know this one by heart.");
+assert.equal(noteOf(bookEntry, 0, true).short, "The county has the recipe book until Sunday 8 March. You don't know this one by heart.");
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);

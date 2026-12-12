@@ -62,7 +62,8 @@
    "taken": null,
    "declinable": true,
    "let_go": null,
-   "no_counter_time": false
+   "no_counter_time": false,
+   "book_away": null
   },
   {
    "visit": "wat_sedge_rings",
@@ -117,7 +118,8 @@
     "ring": null,
     "no_second_chance": null
    },
-   "no_counter_time": false
+   "no_counter_time": false,
+   "book_away": null
   }
  ],
  "wants": [],

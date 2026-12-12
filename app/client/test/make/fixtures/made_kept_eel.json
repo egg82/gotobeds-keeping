@@ -96,7 +96,8 @@
     "taken": null,
     "declinable": false,
     "let_go": null,
-    "no_counter_time": false
+    "no_counter_time": false,
+    "book_away": null
    }
   ],
   "wants": [],

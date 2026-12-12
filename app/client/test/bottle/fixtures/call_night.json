@@ -70,7 +70,8 @@
      "portrait": "wat"
     }
    },
-   "no_counter_time": false
+   "no_counter_time": false,
+   "book_away": null
   }
  ],
  "wants": [],

@@ -381,7 +381,11 @@ that is said. This keys on the ingredient's `kept` field, never on words.
   refuses only when no time is left. A diagnosis whose remedy the shop holds none of is refused when the open counter
   slots through its due day hold no hours enough for its cheapest finish (the cheapest sourcing of each input the shop
   lacks, then the make, each fitting whole inside one slot's hours, as `spend` refuses an over-run; #939), the counter twin of `night_too_short` (docs/decisions/principles.md, "Every shown number
-  comes true"), and its wall note says "No counter time is left before this falls due." (design ruling on #795).
+  comes true"), and its wall note says "No counter time is left before this falls due." (design ruling on #795). Its sibling
+  is `book_away`, the same check run on the days the book is home (docs/decisions/marsh.md, "The Assessor reads the chalk"): when the
+  book is away on every day with counter hours before the due day and the recipe is not known by heart, the refusal is
+  `book_away` and the note says "The county has Ebba's recipe book until <day>. You don't know this one by heart."; where a
+  book-home day exists but the hours do not fit, it stays `no_counter_time` (design ruling on #828).
 - **Rejected:** hiding a make the stock refuses. The Mortar went dead with Fog syrup owed and nothing said why (#576).
 
 ## A promised remedy is set aside, and collected

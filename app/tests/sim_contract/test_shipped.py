@@ -4,7 +4,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine.marsh.assessor import calls, own_day, own_scene
-from gotobeds_app.engine import Choose, Make, Reached, World, keepings_paid, new_game, over, walk_day, when_of
+from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, over, walk_day, when_of
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
@@ -12,7 +12,6 @@ from gotobeds_app.sim.branches.reached import CONTENT_REACHED
 from gotobeds_app.sim.violation import CHECKED_NIGHTLY, Violation
 from gotobeds_app.sim.replay import check_replay
 from gotobeds_app.sim import main as sim_main
-from gotobeds_app.sim.run import steps
 from gotobeds_app.sim.sweep import reach_summary
 from gotobeds_app.sim.branches import Branch, Named, check_names
 from gotobeds_app.sim.branches.steer import once_per_state, pinned, steered
@@ -24,7 +23,7 @@ from gotobeds_app.sim.scenes import Climbed
 from gotobeds_app.sim.story.marks import Density
 from gotobeds_app.sim.story.reach import Reach
 from tests.marsh_contract.build import on
-from tests.sim_contract.lib import library
+from tests.sim_contract.lib import library, ordinary_customers_remedies
 
 SEEDS = (1, 2, 3)
 MAY_FAIR_ENDS = 90
@@ -85,18 +84,6 @@ def test_a_seeded_run_reaches_its_day_and_plays_the_days_it_should(seed: int, pl
     assert run.readout.total() and run.readout.minutes > 0
 
 
-def _ordinary_customers_remedies(run: Run) -> tuple[int, int]:
-    """The remedies `run` made, and the hand-overs it took, for the ordinary customers' promises: a pool visit's reply that
-    hands a remedy over."""
-    world, pool = library().world(), library().content.customers
-    assert pool is not None
-    owed = {r.hands_over for v in library().content.visits if v.id in pool.visits for r in v.on_outcome.values() if r.hands_over}
-    makes = {r.id for r in world.content.recipes if r.makes in owed}
-    handed = sum(b in pool.visits and r != "none" and any(o.visit == b and o.owes for o in before.ledger)
-                 for before, after in steps(run, world) if after is not None for b, r in after.results[len(before.results):])
-    return sum(isinstance(c, Make) and c.recipe in makes for c in run.log), handed
-
-
 @pytest.mark.parametrize("player", ["random", "diligent", "obliging"])
 @pytest.mark.parametrize("seed", SEEDS)
 def test_a_seeded_runs_log_replays_to_its_state(seed: int, player: str):
@@ -110,7 +97,7 @@ def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     assert run.readout.customers > 0  # and the ordinary customers who came
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     eels_salted = dict(run.state.results)["wilf_eels"] == "traded"  # whether the hours at his visit allow the trade is the run's own
-    customers_made, customers_handed = _ordinary_customers_remedies(run)
+    customers_made, customers_handed = ordinary_customers_remedies(run)
     assert customers_made > 0 and customers_handed > 0  # control: the ordinary customers' promises are in the run's counts
     assert (run.readout.makes - customers_made, run.readout.hand_overs - customers_handed) == (4 + eels_salted, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted when taken
 

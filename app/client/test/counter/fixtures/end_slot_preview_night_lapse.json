@@ -54,7 +54,8 @@
    "taken": null,
    "declinable": true,
    "let_go": null,
-   "no_counter_time": true
+   "no_counter_time": true,
+   "book_away": null
   }
  ],
  "stays": [],

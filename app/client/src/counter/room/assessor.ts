@@ -119,11 +119,20 @@ export function drawSigns(doc: Document, a: AssessorView | null): HTMLElement | 
   return box;
 }
 
-/** The mortar sheet's word while the county has the recipe book; null while it is home. Once the shopkeeper has
- * forgotten Ebba it is no longer hers. */
+/** Where the recipe book is: with the county until `back`. Once the shopkeeper has forgotten Ebba it is no longer hers. */
+function countyHasBook(back: Parameters<typeof dayText>[0], forgotEbba: boolean): string {
+  return `The county has ${forgotEbba ? 'the' : "Ebba's"} recipe book until ${dayText(back)}.`;
+}
+
+/** The mortar sheet's word while the county has the recipe book; null while it is home. */
 export function bookAwayText(a: AssessorView | null, forgotEbba = false): string | null {
-  return a === null || a.book_back === null ? null
-    : `The county has ${forgotEbba ? 'the' : "Ebba's"} recipe book until ${dayText(a.book_back)}. Only what you know by heart can be made.`;
+  return a === null || a.book_back === null ? null : `${countyHasBook(a.book_back, forgotEbba)} Only what you know by heart can be made.`;
+}
+
+/** A wall note's word when its remedy cannot be made by the day it falls due: the book is away to `back`, and this one is
+ * not known by heart. */
+export function bookAwayNote(back: Parameters<typeof dayText>[0], forgotEbba = false): string {
+  return `${countyHasBook(back, forgotEbba)} You don't know this one by heart.`;
 }
 
 /** What a visit at the counter says when the seal leaves no night for its work. */

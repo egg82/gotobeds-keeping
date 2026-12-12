@@ -5135,6 +5135,16 @@
           "no_counter_time": {
             "type": "boolean",
             "title": "No Counter Time"
+          },
+          "book_away": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -5158,7 +5168,8 @@
           "taken",
           "declinable",
           "let_go",
-          "no_counter_time"
+          "no_counter_time",
+          "book_away"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."

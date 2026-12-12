@@ -12,6 +12,7 @@ import { el } from '../dom';
 import { costFigures, dayFactsOf, dayText, type SlotFacts } from '../facts';
 import { namesText, needsLines } from '../needs';
 import { priceEl } from '../figure';
+import { bookAwayNote } from '../room/assessor';
 import { termsCard, type Send } from './choices';
 import { actionButton, decision, region } from '../../actions/vocabulary';
 
@@ -70,11 +71,12 @@ function noteNeeds(needs: LedgerView['needs']): string[] {
   return lacking.length > 0 || needs.length === 0 ? lacking : [`Uses ${namesText(needs)}`];
 }
 
-/** What a note says when the API's `no_counter_time` is set, as the counter says a night too short. */
+/** What a note says when the API's `no_counter_time` is set, as the counter says a night too short; with `book_away` set
+ * it says when the book comes back instead. */
 export const NO_COUNTER_TIME = 'No counter time is left before this falls due.';
 
-/** `today`: the day number the note is read on, for when a villager calls back. */
-export function noteOf(entry: LedgerView, today = 0): Note {
+/** `today`: the day number the note is read on, for when a villager calls back; `forgotEbba`: the book is no longer hers. */
+export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
   const first = entry.villager.name.split(' ')[0] ?? entry.villager.name;
   return {
     visit: entry.visit,
@@ -87,7 +89,7 @@ export function noteOf(entry: LedgerView, today = 0): Note {
     letGo: entry.let_go === null ? null : { visit: entry.visit, first, view: entry.let_go },
     asked: entry.taken === null ? null : askedText(entry.taken),
     terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
-    short: entry.no_counter_time ? NO_COUNTER_TIME : null,
+    short: entry.book_away !== null ? bookAwayNote(entry.book_away, forgotEbba) : entry.no_counter_time ? NO_COUNTER_TIME : null,
   };
 }
 
@@ -149,12 +151,12 @@ export function offeredMakes(recipes: RecipeView[]): string[] {
 }
 
 /** `today`: the day number the wall is read on; `slot`, the slot now, for the hours left beside a want's make; `offered`,
- * the recipes the mortar lists now; `letGo` asks before a commission is let go. */
+ * the recipes the mortar lists now; `letGo` asks before a commission is let go; `forgotEbba`: the book is no longer hers. */
 export function drawLedger(doc: Document, entries: LedgerView[], send: Send, wants: WantView[] = [], today = 0,
-  slot: SlotFacts | null = null, offered: string[] = [], letGo: OpenLetGo = () => {}): HTMLElement {
+  slot: SlotFacts | null = null, offered: string[] = [], letGo: OpenLetGo = () => {}, forgotEbba = false): HTMLElement {
   const wall = region(el(doc, 'ul', 'ledger'), 'wall');
   wall.setAttribute('aria-label', 'Commissions');
-  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today), entry.terms, send, letGo));
+  for (const entry of entries) wall.append(drawNote(doc, noteOf(entry, today, forgotEbba), entry.terms, send, letGo));
   for (const want of wants) wall.append(drawWant(doc, want, send, today, slot, offered));
   return wall;
 }
