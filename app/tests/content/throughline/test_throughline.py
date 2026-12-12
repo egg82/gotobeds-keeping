@@ -72,20 +72,20 @@ def test_the_street_knew_comes_in_the_variant_the_save_earned(results: tuple[tup
     assert comes(state, WORLD, "amos_street_knew_chair"), "the chair is turned on every variant"
 
 
-def test_a_run_that_finds_her_clue_hears_the_column_on_day_261_and_one_that_never_opens_the_back_room_still_hears_it() -> None:
+@pytest.mark.parametrize("finds", [False, True])
+def test_a_run_that_finds_her_clue_hears_the_column_on_day_261_and_one_that_never_opens_the_back_room_still_hears_it(finds: bool) -> None:
     """The simulator never finds a clue, so the run is forced to on the first morning: the branch is covered here."""
-    for finds in (False, True):
-        asked = [False]
+    asked = [False]
 
-        def using(state: State, library: Library, world: World, rng: random.Random) -> Command:
-            if finds and not asked[0]:
-                asked[0] = True
-                return FindClue("ebba")
-            return shut_door(state, library, world, rng)
-        run = play(LIB, 1, "shop", 262, using=using, checked=False)
-        seen = dict(run.state.results)
-        assert "amos_street_knew_untold" in seen and "amos_street_knew_chair" in seen, "The shop route still runs on day 261"
-        assert ("amos_street_knew_58s" in seen) is finds
+    def using(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        if finds and not asked[0]:
+            asked[0] = True
+            return FindClue("ebba")
+        return shut_door(state, library, world, rng)
+    run = play(LIB, 1, "shop", 262, using=using, checked=False)
+    seen = dict(run.state.results)
+    assert "amos_street_knew_untold" in seen and "amos_street_knew_chair" in seen, "The shop route still runs on day 261"
+    assert ("amos_street_knew_58s" in seen) is finds
 
 
 def test_the_apron_is_filled_in_both_everyone_else_versions_and_nowhere_else() -> None:

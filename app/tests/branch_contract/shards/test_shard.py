@@ -5,9 +5,11 @@ from dataclasses import replace
 
 import pytest
 
+from gotobeds_app.content import Library
 from gotobeds_app.engine import EndSlotPreview, State, World, preview_end_slot
-from gotobeds_app.sim import play
+from gotobeds_app.sim import Run, play
 from gotobeds_app.sim.branches import check_branches, gated
+from gotobeds_app.sim.branches.steer import steered
 from gotobeds_app.sim.sweep.shard import Shard, parse, use
 from tests.sim_contract.lib import library
 
@@ -75,7 +77,11 @@ def _played(count: int) -> list[list[str]]:
     return out
 
 
-def test_the_shards_steered_runs_together_are_the_unsharded_runs_once_each():
+def test_the_shards_steered_runs_together_are_the_unsharded_runs_once_each(monkeypatch: pytest.MonkeyPatch):
+    def stood(lib: Library, seed: int, name: str, day: int, **_: object) -> Run:
+        return play(lib, seed, name, 1, using=steered((), walks=False), checked=False)  # the names are judged, not the play
+
+    monkeypatch.setattr("gotobeds_app.sim.branches.pool.play", stood)
     use(Shard())
     whole = sorted(b.run.player for b in check_branches(library(), only=BEATS))
     assert len(whole) >= 5

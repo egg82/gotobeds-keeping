@@ -1,14 +1,17 @@
 """Reachable states for the snapshot contract: the simulator's players play the shipped content, and every state on the
 way is kept, so a test takes a snapshot at any point of a real log. Built once per process, with no invariant checked on
 the way: the sim tests check those."""
+import random
 from dataclasses import dataclass, fields, replace
 from functools import cache
 
 from gotobeds_app import engine
+from gotobeds_app.content import Library
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import play
 from gotobeds_app.sim.branches.steer import pinned
-from gotobeds_app.sim.players import PLAYERS
+from gotobeds_app.sim.players import PLAYERS, Player
+from gotobeds_app.sim.run import steps
 
 WALKS = ((1, "diligent", 40), (2, "obliging", 100), (3, "random", 80), (5, "obliging", 200))
 """Seed, player and the day to play to. The last walk is named first (`Name` is only accepted as a save's first command)
@@ -32,16 +35,21 @@ def world() -> engine.World:
     return shipped().world()
 
 
+def named_first(player: Player) -> Player:
+    """`player`, once the shopkeeper has a name: `Name` is only accepted as a save's first command, so the walk that keeps one
+    takes it first, and the rest of the run is the player's own (its draws start where an unnamed run's would)."""
+    def chooser(state: engine.State, library: Library, world: engine.World, rng: random.Random) -> engine.Command:
+        return engine.Name("Ada", "they") if state.name is None else player(state, library, world, rng)
+
+    return chooser
+
+
 @cache
 def walk(seed: int, player: str, day: int) -> Walk:
+    """The states are the ones the play passed through (`steps` keeps them from the playing rather than applying the log again)."""
     using = pinned(PLAYERS[player], TO_THE_MARSH) if seed == WALKS[-1][0] else None
-    log = play(shipped(), seed, player, day, using=using, checked=False).log
-    if seed == WALKS[-1][0]:
-        log = (engine.Name("Ada", "they"), *log)
-    states = [engine.new_game(seed, world())]
-    for command in log:
-        states.append(engine.apply(states[-1], command, world()))
-    return Walk(seed, log, tuple(states))
+    run = play(shipped(), seed, player, day, using=None if using is None else named_first(using), checked=False)
+    return Walk(seed, run.log, (engine.new_game(seed, world()), *(after for _, after in steps(run, world()) if after is not None)))
 
 
 def reached(w: Walk) -> set[str]:

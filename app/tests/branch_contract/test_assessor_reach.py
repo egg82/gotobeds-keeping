@@ -2,14 +2,15 @@
 quiet once it can, and a held line that comes, or is no longer checked, goes red too."""
 
 from dataclasses import replace
-from functools import partial
-
 import pytest
 
 from gotobeds_app.api.views.assessor import assessor_view
+from gotobeds_app.content import Library
 from gotobeds_app.engine import calls, eve_of
 from gotobeds_app.engine.marsh.hold import readings
-from gotobeds_app.sim import play
+from gotobeds_app.sim import Run, play
+from gotobeds_app.sim.players import Player
+from gotobeds_app.sim.run import MAX_STEPS
 from gotobeds_app.sim.policies import load_policies
 from gotobeds_app.sim.scenes import assessor
 from gotobeds_app.sim.scenes.assessor import SEED, WARNING, Target, climb, targets
@@ -28,7 +29,11 @@ WEIGHS = Target("cobb_weighs", "weighs", 1, ((25, 26),))
 @pytest.fixture(autouse=True)
 def unchecked(monkeypatch: pytest.MonkeyPatch) -> None:
     """The branches' runs are read here, not their invariants, which the sweep checks (`sim-sweep`)."""
-    monkeypatch.setattr(assessor, "play", partial(play, checked=False))
+    def unchecked_play(lib: Library, seed: int, player: str, day: int, max_steps: int = MAX_STEPS,
+                       using: Player | None = None, checked: bool | range = True, forks: bool = False) -> Run:
+        return play(lib, seed, player, day, max_steps, using, False, forks)  # the search plays a found run again checked: that play is skipped too
+
+    monkeypatch.setattr(assessor, "play", unchecked_play)
 
 
 def test_a_stage_the_schedule_cannot_bring_goes_red():
@@ -59,11 +64,14 @@ def test_the_notice_on_thursday_60_is_warned_of_on_the_last_played_day_before_it
     assert seen == ["wat_warns_cobb", "cobb_notice"], "warned of on the last played day before, told on Thursday 60 itself"
 
 
+def test_the_notice_run_to_thursday_32_brings_the_notice():
+    notice = next(t for t in targets(library().world()) if t.stage == "notice")
+    assert climb(library(), replace(notice, visits=((32, 38),))).came
+
+
 def test_the_notice_on_thursday_32_is_on_the_day_strip_of_the_last_played_day_before_it():
     """The sweep's notice run: once Saturday 27's chalk is up, the played days before Thursday 32 know what he brings."""
     world = library().world()
-    notice = next(t for t in targets(world) if t.stage == "notice")
-    assert climb(library(), replace(notice, visits=((32, 38),))).came
     eve = max(d.day for d in world.content.days.played if d.day < 32)
     run = play(library(), SEED, "assessor:notice:32", eve, using=paced(tuple(working_aims(world).items()), 2, 32))
     view = assessor_view(run.state, world)

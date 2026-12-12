@@ -75,10 +75,10 @@ function owesText(entry: LedgerView, first: string): string | null {
 }
 
 /** What an owed note says of the remedy's make: what it lacks and where that comes from, or what it uses when the stock
- * covers it. */
-function noteNeeds(needs: LedgerView['needs']): string[] {
-  const lacking = needsLines(needs);
-  return lacking.length > 0 || needs.length === 0 ? lacking : [`Uses ${namesText(needs)}`];
+ * covers it. The ingredient of the dated cart line (`cart_next`) is left out: that line says where it comes from. */
+function noteNeeds(needs: LedgerView['needs'], dated: LedgerView['cart_next']): string[] {
+  if (needs.some((n) => n.short > 0)) return needsLines(needs.filter((n) => n.ingredient.id !== dated?.ingredient.id));
+  return needs.length === 0 ? [] : [`Uses ${namesText(needs)}`];
 }
 
 /** What a note says when the API's `no_counter_time` is set, as the counter says a night too short; with `book_away` set
@@ -92,7 +92,7 @@ export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
     visit: entry.visit,
     who: entry.villager.name,
     owes: owesText(entry, first),
-    needs: noteNeeds(entry.needs),
+    needs: noteNeeds(entry.needs, entry.cart_next),
     due: entry.calls_back !== null ? `${first} calls back for it ${callBackWhen(entry.calls_back, today)}.` : `By ${dayText(entry.due)}`,
     aside: entry.asidable ? { kind: 'set_aside', payload: { visit: entry.visit } } : null,
     move: entry.move !== null && !entry.asidable
