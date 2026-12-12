@@ -56,15 +56,24 @@ assert.deepEqual(letGoLines(night).map(shown), ['No one is at the counter.', '6 
 assert.equal(said(letGoLines(night)[1]!), '6 hours go unspent', 'and says it in words');
 assert.deepEqual(letGoLines({ ...night, skip_line: (endRing as EndSlotPreviewView).skip_line }).map(shown), ['No one is at the counter.', '6 h unspent'],
   'days that pass say so in their own line, which stands where the day-turn line would');
-assert.deepEqual(lapseLines(night), ['Lettice Crane · due Sunday 8 March']);
+const lapseNames = (p: EndSlotPreviewView) => lapseLines(p).map((l) => l.line);
+assert.deepEqual(lapseNames(night), ['Lettice Crane · due Sunday 8 March']);
+assert.equal(lapseLines(night)[0]?.under, null, 'a commission the cart did not miss has no line under it');
+// A commission the cart missed carries the server's line, drawn whole under the lapse (never shortened).
+const span = (text: string) => ({ text, points_at: [], cue: null });
+const cartLine = { id: 'cart_missed', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', figures: [],
+  spans: [span("Josiah's cart had "), span('horse chestnuts'), span(' on Wednesday 30 September.')] } as LineView;
+const missedNight = { ...night, lapses: [{ ...night.lapses[0]!, cart_missed: { ingredient: { id: 'horse_chestnuts', name: 'Horse chestnuts', icon: null }, day: night.lapses[0]!.due, line: cartLine } }] };
+assert.deepEqual(lapseLines(missedNight as EndSlotPreviewView),
+  [{ line: 'Lettice Crane · due Sunday 8 March', under: "Josiah's cart had horse chestnuts on Wednesday 30 September." }]);
 // A slack ring's last night says it gives way as the day turns, named and dated as the wall shows it.
-assert.deepEqual(lapseLines(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
+assert.deepEqual(lapseNames(endRing as EndSlotPreviewView), ["Kit's keeping · gives way after Friday 2 October"]);
 // A lapsing commission whose object stays is not listed as lost: the sheet says the stay, and the night it ends lists it.
 const stays = endStay as EndSlotPreviewView;
 assert.deepEqual(lapseLines(stays), []);
 assert.deepEqual(letGoLines(stays).map(shown).slice(0, 2),
   ['No one is at the counter.', "Wat Fenner's commission lapses. The mare's browband stays with you until Friday night."]);
-assert.deepEqual(lapseLines(endStayGone as EndSlotPreviewView), ["The mare's browband · can't be called back after Friday night"]);
+assert.deepEqual(lapseNames(endStayGone as EndSlotPreviewView), ["The mare's browband · can't be called back after Friday night"]);
 // A want holding the slot is let go for the rest of the day, in the shop's line from the preview.
 assert.deepEqual(letGoLines(endWant as EndSlotPreviewView).map(shown), ['No one is at the counter.', 'The eels go unsalted today.', '3 h unspent']);
 assert.equal((endWant as EndSlotPreviewView).lets_go, true, 'so the sheet asks first');
