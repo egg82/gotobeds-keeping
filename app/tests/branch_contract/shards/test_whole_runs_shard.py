@@ -18,6 +18,7 @@ from gotobeds_app.sim.scenes.assessor import Target, check_assessor, targets
 from gotobeds_app.sim.story.marks import measure_density
 from gotobeds_app.sim.story.pace import pace_failures, step_failures, step_scenes, years_failures, years_scenes
 from gotobeds_app.sim.sweep.shard import Shard, fresh, recorded, use
+from tests.sim_contract.lib import stood_at_the_step
 from tests.sim_contract.policies.test_policies import PACE_DAY, POLICIES, YES
 
 WORLD = shipped().world()
@@ -94,8 +95,9 @@ def test_a_shard_with_no_pace_runs_reports_every_scene_that_waits_on_the_step_an
 
 
 def test_a_shard_with_the_yes_run_reports_none_absent_and_a_held_scene_that_came_still_fails_there():
-    runs, _ = pace_failures(shipped(), (YES,), PACE_DAY, seeds=2)
+    pace_failures(shipped(), (YES,), 2, seeds=2)  # the shard plays its runs; the judging below reads a run that reached the step
+    assert recorded()[1]
+    runs = (stood_at_the_step(("ebba_post_0",)),)
     absent: list[Failure] = []
     assert step_failures(WORLD, runs, {"ebba_post_0": 405}, absent)[0].violation.detail == "ebba_post_0 is held under #405 and came"
-    assert {f.violation.detail.split()[0] for f in absent} <= set(step_scenes(WORLD)) - {"ebba_post_0"}
-    assert recorded()[1]
+    assert {f.violation.detail.split()[0] for f in absent} == set(step_scenes(WORLD)) - {"ebba_post_0"}

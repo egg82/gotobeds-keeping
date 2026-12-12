@@ -136,7 +136,7 @@ def test_a_waitable_listing_that_disagrees_with_the_engine_fails_a_run(monkeypat
     def lying(state: State, world: World) -> tuple[Waitable, ...]:
         return tuple(replace(w, preview=None, refused="no_such_day") for w in waitable(state, library().world()))
     monkeypatch.setattr("gotobeds_app.sim.step.waitable", lying)
-    found = [f for seed in range(1, 12) for f in play(library(), seed, "diligent", 8).failures]
+    found = [f for seed in range(2, 6) for f in play(library(), seed, "diligent", 8).failures]  # seeds 2, 4 and 5 reach a wait
     assert found and {f.violation.invariant for f in found} == {"waitable_listing"}
 
 

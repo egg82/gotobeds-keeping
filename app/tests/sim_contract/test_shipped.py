@@ -4,7 +4,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine.marsh.assessor import calls, own_day, own_scene
-from gotobeds_app.engine import Choose, Reached, World, keepings_paid, new_game, over, walk_day, when_of
+from gotobeds_app.engine import Reached, World, new_game, over, walk_day, when_of
 from gotobeds_app.sim.branches.check import RIDING_UNSTEERED, SAVE_STATE_UNSTEERED
 from gotobeds_app.sim.deadlines import CALLING_WANTS
 from gotobeds_app.sim import NOT_CHECKED, check_branches, check_cases, play
@@ -24,22 +24,12 @@ from gotobeds_app.sim.story.marks import Density
 from gotobeds_app.sim.story.reach import Reach
 from tests.marsh_contract.build import on
 from tests.sim_contract.lib import library, ordinary_customers_remedies
+from tests.sim_contract.test_pinned_picks import ALMSWOMAN_FREED
 
 SEEDS = (1, 2, 3)
-MAY_FAIR_ENDS = 90
-"""The morning after the May fair: Wat's keepings and their renewals are counted to here, before the summer's."""
-GRAN_ASKED_BY = {who: (("bryony_keep_gran", who),) for who in ("bryony_asked", "you_asked")}
-"""Day 23's one story pick that changes what a run pays: who asked for Gran's keeping. A test that depends on it names the
-pick, because the player's own choice comes from the seed's random stream and moves with any change in the commands before."""
-ALMSWOMAN_FREED = ("wat_sedge_rings", "almswoman_freed")
-"""Day 40's winning answer that frees Mother Sedge's almswoman rather than letting her ring lapse: named for the same reason."""
 MAUD_RELEASED = ("abner_maud_changing", "abner_release_whole")
 """Day 276's winning answer that releases Maud whole rather than leaving Abner her ring (both meet her real problem):
 named, since which of the two the seed's draws land on moves with every pick added before it."""
-
-
-def _playing(seed: int, player: str, asked_by: str, *aims: tuple[str, str]):
-    return play(library(), seed, player, MAY_FAIR_ENDS, using=pinned(PLAYERS[player], (*GRAN_ASKED_BY[asked_by], *aims)))
 
 
 def per_pr_day(lib: Library) -> int:
@@ -102,18 +92,6 @@ def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     assert (run.readout.makes - customers_made, run.readout.hand_overs - customers_handed) == (4 + eels_salted, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted when taken
 
 
-def test_wats_visit_is_told_what_the_chart_showed_with_nothing_broken():
-    told = _playing(3, "diligent", "bryony_asked", ALMSWOMAN_FREED)
-    assert told.failures == ()
-    assert dict(told.state.results)["wat_kit_renewal"] == "wat_told" and keepings_paid(told.state) == 4  # Gran's, Mother Sedge's other two renewed once the almswoman is freed, and Bryony's at the May fair
-
-
-def test_wats_visit_has_kits_keeping_renewed_and_threaded_with_nothing_broken():
-    renewed = _playing(1, "obliging", "you_asked")
-    assert renewed.failures == ()
-    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 4  # Kit's, Gran's, and two of Mother Sedge's: two share night 46
-
-
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():
     """A player who releases the almswoman, the one the chart shows kept for the wrong reason, renews the other two
     inside their slack days: it never waits past a ring it could renew, so no year-long wait lapses them."""
@@ -123,25 +101,6 @@ def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been
     assert ("sedge_alms", "released") in run.state.released
     assert {h.ring for h in run.state.wall if h.due is not None and h.due > 60} >= {"sedge_ferry", "sedge_girl"}
     assert not [r for r, how in run.state.released if how == "lapsed"]
-
-
-@pytest.mark.parametrize("asked_by", GRAN_ASKED_BY)
-@pytest.mark.parametrize("player", ["diligent", "obliging"])
-def test_gran_is_kept_whoever_asked(player: str, asked_by: str):
-    run = _playing(1, player, asked_by)
-    assert dict(run.state.results)["bryony_keep_gran"] == "gran_kept"
-    assert [ring for ring, _ in run.state.asked].count("gran") == 1
-
-
-@pytest.mark.parametrize("asked_by", GRAN_ASKED_BY)
-def test_a_pinned_pick_is_taken_on_every_seed_and_leaves_the_rest_of_the_run_alone(asked_by: str):
-    """Seeds 1 to 5 of the diligent player pick both ways unpinned; pinned, each takes the aimed one, and only the pick
-    differs from the seed's own run."""
-    for seed in range(1, 6):
-        own = play(library(), seed, "diligent", 24, checked=False)
-        pinned_run = play(library(), seed, "diligent", 24, using=pinned(PLAYERS["diligent"], GRAN_ASKED_BY[asked_by]), checked=False)
-        assert [c.pick for c in pinned_run.log if isinstance(c, Choose)] == [asked_by]
-        assert [c for c in own.log if not isinstance(c, Choose)] == [c for c in pinned_run.log if not isinstance(c, Choose)]
 
 
 def test_a_seed_plays_the_same_every_time():
