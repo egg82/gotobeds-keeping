@@ -79,8 +79,8 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   return {
     scene: drawScene(doc, counter, item?.line ?? null),
     portrait: drawPortrait(doc, item === undefined ? null : personOf(item), item === undefined ? null : cueOf(item.line)),
-    // Once play is over the end card says it; an idle "No one is at the counter" under it would say play goes on. On a cart afternoon the idle line says the cart is in.
-    slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null || counter.endCard != null ? null : counter.sourcing.some((s) => s.lot) ? CART_LINE : IDLE_LINE, finish),
+    // Once play is over the end card says it; an idle "No one is at the counter" under it would say play goes on. On a picking afternoon it says what the server's prompt does, on a cart afternoon that the cart is in.
+    slip: drawSlip(doc, reading.talk, reading.index, hands.advance, counter === null || counter.endCard != null ? null : counter.routePrompt ?? (counter.sourcing.some((s) => s.lot) ? CART_LINE : IDLE_LINE), finish),
     work: drawWork(doc, shown, ready, counter?.slot ?? null),
     choices,
   };

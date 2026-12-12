@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from .. import engine
 from ..engine.room.dressing import dressing
+from .views.routes.picking import route_prompt
 from .views.sourcing import SourcingView, sourcing_view
 from .views.bottle import CallWorkView, call_work_view
 from .views.forgetting import ForgetWorkView, forget_work_view
@@ -134,6 +135,8 @@ class StateView(BaseModel):
     sourcing: list[SourcingView]
     """The afternoon's ways of bringing stock in whose supply comes today, in content order, each with its hours, what it
     brings and takes, and whether `source` accepts it now; empty outside the afternoon."""
+    route_prompt: LineView | None
+    """The slip's prompt while one of Bryony's routes is on offer, the wary morning's when she takes it from a note; None otherwise."""
     wall: list[RingView]
     """The rings on the back-room wall, in the order they were hung."""
     night_work: list[NightWorkView]
@@ -236,7 +239,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      slot_closed=state.slot.value in today.closed, hours_left=state.hours_left,
                      counter=counter_view(state, world), ledger=ledger_view(state, world), wants=wants_view(state, world),
                      stock=stock_view(state, world.content), recipes=recipes_view(state, world),
-                     sourcing=sourcing_view(state, world),
+                     sourcing=sourcing_view(state, world), route_prompt=route_prompt(state, world),
                      wall=wall_view(state, world), night_work=night_work_view(state, world),
                      release_work=release_work_view(state, world), call_work=call_work_view(state, world),
                      forget_work=forget_work_view(state, world), stay_up=stay_up_view(state, world),

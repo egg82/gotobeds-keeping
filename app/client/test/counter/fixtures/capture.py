@@ -291,6 +291,10 @@ def part_ways():
     save('grimoire/fixtures/lettice_named', s.get('grimoire'))  # the coat burns: her name first on Ebba's list, pinned
 
 
-PARTS = {'counter': part_counter, 'lapse': part_lapse, 'ring': part_ring, 'michaelmas': part_michaelmas, 'ways': part_ways}
+def part_picking():  # day 80, the first picking Wednesday's afternoon: every route offered, then one picked
+    s = slots_ended_until(Save(), lambda st: (st['day'], st['slot']) == (80, 'afternoon')); save('source/fixtures/picking_afternoon', s.get('state'))
+    save('source/fixtures/picked_route', s.do('source', sourcing='route_holt')[1])
+
+PARTS = {'counter': part_counter, 'lapse': part_lapse, 'ring': part_ring, 'michaelmas': part_michaelmas, 'ways': part_ways, 'picking': part_picking}
 for name in ([PART] if PART else PARTS):
     PARTS[name]()

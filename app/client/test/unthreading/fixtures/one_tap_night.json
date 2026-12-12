@@ -163,6 +163,7 @@
  ],
  "recipes": [],
  "sourcing": [],
+ "route_prompt": null,
  "wall": [
   {
    "ring": "kit",
@@ -433,9 +434,17 @@
     "weekday": "wednesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Picking"
+    ],
     "moon": "waxing_crescent",
-    "events": [],
+    "events": [
+     {
+      "id": "picking",
+      "name": "Bryony's picking",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "green",
     "weather": "rain"
@@ -481,9 +490,17 @@
    "weekday": "wednesday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [],
+   "village_names": [
+    "Picking"
+   ],
    "moon": "waxing_crescent",
-   "events": [],
+   "events": [
+    {
+     "id": "picking",
+     "name": "Bryony's picking",
+     "hour": null
+    }
+   ],
    "closed": [],
    "season": "green",
    "weather": "rain"
@@ -716,9 +733,17 @@
    "weekday": "wednesday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [],
+   "village_names": [
+    "Picking"
+   ],
    "moon": "waxing_crescent",
-   "events": [],
+   "events": [
+    {
+     "id": "picking",
+     "name": "Bryony's picking",
+     "hour": null
+    }
+   ],
    "closed": [],
    "season": "green",
    "weather": "rain"
@@ -760,9 +785,17 @@
     "weekday": "wednesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Picking"
+    ],
     "moon": "waxing_crescent",
-    "events": [],
+    "events": [
+     {
+      "id": "picking",
+      "name": "Bryony's picking",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "green",
     "weather": "rain"

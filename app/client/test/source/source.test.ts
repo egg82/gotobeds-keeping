@@ -15,6 +15,8 @@ import askedBryony from './fixtures/asked_bryony.json';
 import askedSchedule from './fixtures/asked_bryony_schedule.json';
 import bryonyAtCounter from './fixtures/bryony_at_counter.json';
 import sundewArrived from './fixtures/sundew_arrived.json';
+import pickingAfternoon from './fixtures/picking_afternoon.json';
+import pickedRoute from './fixtures/picked_route.json';
 
 // Tuesday afternoon, the bottles gone to Josiah as he went and a sleep tea made from the valerian still held: the herb bed and
 // Josiah's two lots, all takeable.
@@ -77,3 +79,20 @@ const square = weekOf(counterFrom(asked), [], askedSchedule as ScheduleView).fin
 assert.deepEqual(square.goods.map((g) => g.text), ['Bryony\'s basket: sundew']);
 assert.equal(heldIn(sundewArrived as StateView, 'sundew'), heldIn(asked, 'sundew') + 1);
 assert.deepEqual([countText(1), countText(2)], ['', ' ×2']);
+
+// Wednesday 22 April, the first picking afternoon: each route is a card brought by Bryony's picking, naming only the plants in season
+// that day (valerian and comfrey on the holt, bog myrtle on the drove), not a lot and not the herb bed. The slip's prompt is the
+// server's line, and once a route is walked the prompt goes and the server's line for it comes back with the command.
+const picking = counterFrom(pickingAfternoon as StateView);
+assert.deepEqual(picking.sourcing.map((s) => [s.id, s.route, s.lot]), [['herb_bed', false, false], ['route_holt', true, false], ['route_drove', true, false]]);
+const [holt, drove] = picking.sourcing.filter((s) => s.route);
+assert.deepEqual(holt!.brings.map((b) => b.ingredient.id), ['comfrey', 'valerian']);
+assert.deepEqual(drove!.brings.map((b) => b.ingredient.id), ['bog_myrtle']);
+assert.deepEqual([sourceRowOf(holt!).when, sourceRowOf(holt!).cost.text, holt!.verb], ["With Bryony's picking today", '4 h', 'Choose']);
+assert.equal(picking.routePrompt, 'Bryony has the basket over her arm. Ebba\'s routes are pencilled inside the drawer. Which one should she walk today?');
+assert.equal(tuesday.routePrompt, null, 'a cart afternoon has no route to pick');
+const walked = pickedRoute as CommandResult;
+assert.equal(counterFrom(walked.state).routePrompt, null, 'nothing left to pick once a route is walked');
+assert.equal(walked.said.map((l) => l.spans.map((s) => s.text).join('')).join(''),
+  'Bryony settles the basket on her arm and sets off down the street. By dusk she is back, and the basket is full.');
+for (const h of holt!.holdings) assert.equal(walked.state.stock.find((s) => s.id === h.id)?.count ?? 0, h.held_after, h.id);

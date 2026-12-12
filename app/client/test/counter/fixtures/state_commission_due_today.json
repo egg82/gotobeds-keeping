@@ -255,6 +255,13 @@
        "who": null,
        "slot": "afternoon",
        "weekdays": []
+      },
+      {
+       "kind": "event",
+       "name": "Bryony's picking",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
       }
      ]
     },
@@ -270,6 +277,13 @@
       {
        "kind": "herb_bed",
        "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      },
+      {
+       "kind": "event",
+       "name": "Bryony's picking",
        "who": null,
        "slot": "afternoon",
        "weekdays": []
@@ -658,6 +672,7 @@
   }
  ],
  "sourcing": [],
+ "route_prompt": null,
  "wall": [
   {
    "ring": "kit",

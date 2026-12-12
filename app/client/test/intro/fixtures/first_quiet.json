@@ -158,6 +158,13 @@
        },
        "slot": null,
        "weekdays": []
+      },
+      {
+       "kind": "event",
+       "name": "Bryony's picking",
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
       }
      ]
     }
@@ -167,6 +174,7 @@
   }
  ],
  "sourcing": [],
+ "route_prompt": null,
  "wall": [],
  "night_work": [],
  "release_work": [],

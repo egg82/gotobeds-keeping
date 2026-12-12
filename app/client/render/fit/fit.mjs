@@ -30,10 +30,10 @@ const PREFS = ['normal', 'large', 'larger'].flatMap((size) => ['pixel', 'plain']
 const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
 
 /** What a 390-wide phone at 150% browser zoom (260x563) is walked on: the counter, a cart afternoon's supplies sheet, lot cards and
- * payment prompt, the End sheet, the mortar, the threading, bottle and unthreading screens, the back room, the window
+ * payment prompt, a picking afternoon's route cards, the End sheet, the mortar, the threading, bottle and unthreading screens, the back room, the window
  * and the diagnosis table. */
 const NOTES = ['wall note, a move offered', 'wall note, the next cart', 'wall note, the cart missed', 'wall note, the book away', 'wall note, two hands', 'wall note, every line at once'];
-const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
+const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, picking', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
   'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
   'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
 
@@ -45,7 +45,7 @@ const CI = {
   prefs: [{ size: 'larger', font: 'pixel' }, { size: 'larger', font: 'plain' }],
   screens: ['the longest line said', 'the longest line narrated', 'the longest line said, with choices', 'trade decision',
     'resting, with a commission on the wall', 'resting, the fullest stock', 'resting, the fullest stock, every place dressed', 'back room, every place dressed', 'end of the slot', 'the end card', 'calendar, a wait\'s costs',
-    'mortar, asking who the tea is for', 'supplies', 'grimoire', 'window', 'shelves', 'back room, a slack ring', 'back room, six slack rings', 'threading',
+    'mortar, asking who the tea is for', 'supplies', 'supplies, picking', 'grimoire', 'window', 'shelves', 'back room, a slack ring', 'back room, six slack rings', 'threading',
     'diagnosis', 'bottle', 'forgetting', 'unthreading', 'the lane', 'Settings', 'Settings, credits', 'saves',
     'another device', 'opening, naming the shop', 'opening, its last line'],
   /** [view, screen] walked besides: the calendar the owner reported, and the wall at its fullest, at 4K, where nothing may scroll. */

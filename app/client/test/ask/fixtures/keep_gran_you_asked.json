@@ -698,6 +698,7 @@
       "kind": "ingredient"
      }
     ],
+    "route": false,
     "lot": false,
     "bought": false,
     "pays": [],
@@ -733,6 +734,7 @@
     ]
    }
   ],
+  "route_prompt": null,
   "wall": [
    {
     "ring": "kit",

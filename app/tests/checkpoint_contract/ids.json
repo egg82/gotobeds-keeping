@@ -1360,7 +1360,10 @@
   "cart_pearl_barley",
   "cart_spirits",
   "carter_order",
-  "herb_bed"
+  "herb_bed",
+  "route_drove",
+  "route_holt",
+  "route_lode"
  ],
  "term": [
   "abner_nothing",

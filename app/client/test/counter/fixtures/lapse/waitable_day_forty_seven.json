@@ -118,6 +118,13 @@
    "refused": null
   },
   {
+   "id": "picking",
+   "name": "Bryony's picking",
+   "kind": "event",
+   "arrives": null,
+   "refused": "played_day_between"
+  },
+  {
    "id": "cobb",
    "name": "Cobb",
    "kind": "event",

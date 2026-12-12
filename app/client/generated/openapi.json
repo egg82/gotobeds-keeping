@@ -7553,6 +7553,10 @@
             "type": "array",
             "title": "Wants"
           },
+          "route": {
+            "type": "boolean",
+            "title": "Route"
+          },
           "lot": {
             "type": "boolean",
             "title": "Lot"
@@ -7591,6 +7595,7 @@
           "hours",
           "brings",
           "wants",
+          "route",
           "lot",
           "bought",
           "pays",
@@ -7847,6 +7852,16 @@
             "type": "array",
             "title": "Sourcing"
           },
+          "route_prompt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "wall": {
             "items": {
               "$ref": "#/components/schemas/RingView"
@@ -8044,6 +8059,7 @@
           "stock",
           "recipes",
           "sourcing",
+          "route_prompt",
           "wall",
           "night_work",
           "release_work",

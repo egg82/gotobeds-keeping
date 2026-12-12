@@ -2318,6 +2318,8 @@ export interface components {
             brings: components["schemas"]["BringView"][];
             /** Wants */
             wants: components["schemas"]["PriceView"][];
+            /** Route */
+            route: boolean;
             /** Lot */
             lot: boolean;
             /** Bought */
@@ -2411,6 +2413,7 @@ export interface components {
             recipes: components["schemas"]["RecipeView"][];
             /** Sourcing */
             sourcing: components["schemas"]["SourcingView"][];
+            route_prompt: components["schemas"]["LineView"] | null;
             /** Wall */
             wall: components["schemas"]["RingView"][];
             /** Night Work */

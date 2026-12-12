@@ -83,6 +83,13 @@
         },
         "slot": null,
         "weekdays": []
+       },
+       {
+        "kind": "event",
+        "name": "Bryony's picking",
+        "who": null,
+        "slot": "afternoon",
+        "weekdays": []
        }
       ]
      }
@@ -369,6 +376,7 @@
      }
     ],
     "wants": [],
+    "route": false,
     "lot": false,
     "bought": false,
     "pays": [],
@@ -481,6 +489,7 @@
       "kind": "ingredient"
      }
     ],
+    "route": false,
     "lot": true,
     "bought": false,
     "pays": [
@@ -640,6 +649,7 @@
       "kind": "ingredient"
      }
     ],
+    "route": false,
     "lot": true,
     "bought": false,
     "pays": [
@@ -755,6 +765,7 @@
     ]
    }
   ],
+  "route_prompt": null,
   "wall": [],
   "night_work": [],
   "release_work": [],

@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 340,
+  "commands": 342,
   "day": 149,
   "month": 6,
   "day_of_month": 30,
@@ -97,7 +97,7 @@
     "kind": "ingredient",
     "name": "Sundew",
     "icon": "sundew",
-    "count": 2,
+    "count": 1,
     "no_more": false
    },
    {
@@ -111,6 +111,7 @@
   ],
   "recipes": [],
   "sourcing": [],
+  "route_prompt": null,
   "wall": [
    {
     "ring": "maud",
@@ -572,9 +573,17 @@
     "weekday": "wednesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Picking"
+    ],
     "moon": "waning_gibbous",
-    "events": [],
+    "events": [
+     {
+      "id": "picking",
+      "name": "Bryony's picking",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "green",
     "weather": "fog"
@@ -616,9 +625,17 @@
      "weekday": "wednesday",
      "years_ahead": 0,
      "feast": null,
-     "village_names": [],
+     "village_names": [
+      "Picking"
+     ],
      "moon": "waning_gibbous",
-     "events": [],
+     "events": [
+      {
+       "id": "picking",
+       "name": "Bryony's picking",
+       "hour": null
+      }
+     ],
      "closed": [],
      "season": "green",
      "weather": "fog"
@@ -900,7 +917,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 340,
+  "after": 342,
   "said": [
    {
     "line": {

@@ -122,6 +122,7 @@
  ],
  "recipes": [],
  "sourcing": [],
+ "route_prompt": null,
  "wall": [
   {
    "ring": "kit",

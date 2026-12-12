@@ -42,9 +42,11 @@ class SourcingView(BaseModel):
     hours: int
     """Hours of the slot a `source` spends: stated before the player commits, and exactly what it costs."""
     brings: list[BringView]
-    """In content order."""
+    """What it brings today, in content order: a route names only the plants in season."""
     wants: list[PriceView]
     """What it takes one of, counter remedies or ingredients, the first the shop holds; empty when it takes nothing."""
+    route: bool
+    """One of Bryony's routes: it brings what is in season today (`brings`), and a `source` sends her to walk it."""
     lot: bool
     """A lot on the cart today: the page draws it as a card with its payment choices, and a `source` may name one of `pays`."""
     bought: bool
@@ -68,13 +70,14 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
     said = lots.said if lots is not None and s.supply.kind == "event" and s.supply.ref == lots.event else None
     pays = [] if said is None else [PayView(**price_view(world, r).model_dump(), said=said[r], held=state.held(r)) for r in s.wants]
     arrives = day_at(state, world, state.day + s.arrives_in_days) if s.arrives_in_days > 0 else None
+    goods = engine.brings_on(world, s, state.day)
     return SourcingView(
         id=s.id, name=s.name, verb=s.verb, comes_with=event, brought_by=forager, arrives=arrives, hours=s.hours,
-        takeable=offer.refused is None, lot=said is not None, bought=(s.id, state.day) in state.bought, pays=pays,
+        takeable=offer.refused is None, route=engine.is_route(world, s), lot=said is not None, bought=(s.id, state.day) in state.bought, pays=pays,
         brings=[BringView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n)
-                for x, n in s.brings],
+                for x, n in goods],
         wants=(wants := [price_view(world, r) for r in s.wants]),
-        holdings=[*(holding_view(state, after, world, x, "ingredient") for x, _ in s.brings if arrives is None),
+        holdings=[*(holding_view(state, after, world, x, "ingredient") for x, _ in goods if arrives is None),
                   *(holding_view(state, after, world, r.id, r.kind) for r in wants)])
 
 

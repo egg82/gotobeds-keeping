@@ -1,6 +1,6 @@
 {
  "save_id": 3,
- "commands": 257,
+ "commands": 259,
  "day": 88,
  "month": 4,
  "day_of_month": 30,
@@ -163,6 +163,7 @@
  ],
  "recipes": [],
  "sourcing": [],
+ "route_prompt": null,
  "wall": [
   {
    "ring": "kit",
@@ -988,9 +989,17 @@
     "weekday": "wednesday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Picking"
+    ],
     "moon": "waning_gibbous",
-    "events": [],
+    "events": [
+     {
+      "id": "picking",
+      "name": "Bryony's picking",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "green",
     "weather": "rain"

@@ -44,6 +44,7 @@ SETS = (
     CaptureSet("counter_ring", "edge", 12, True, ("save_id",), folder="counter/fixtures", part="ring"),
     CaptureSet("counter_michaelmas", "edge", 4, False, ("save_id",), folder="counter/fixtures", part="michaelmas"),
     CaptureSet("counter_ways", "edge", 3, True, ("save_id",), folder="counter/fixtures", part="ways"),
+    CaptureSet("counter_picking", "edge", 2, True, ("save_id",), folder="counter/fixtures", part="picking"),
     # The front shows saves' times and a transfer code, which the server takes from its clock and a random source.
     CaptureSet("front", "edge", 17, False, ("stamps", "codes")),
     # The back-room sets play the shipped content over the database they are given, which a recapture by hand has written to;
@@ -68,7 +69,7 @@ SETS = (
 # time is about 30 s of setup plus twice its local time, and the legs aim at about half of the 3 minutes.
 SHARDS: tuple[tuple[str, ...], ...] = (
     ("counter_michaelmas", "assessor"),
-    ("counter_lapse", "bottle"),
+    ("counter_lapse", "bottle", "counter_picking"),
     ("counter_ring", "endcard", "forgetting"),
     ("counter", "give_way", "terms"),
     ("counter_ways", "front", "unthreading", "stay"),

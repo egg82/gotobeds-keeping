@@ -4,6 +4,7 @@ that crosses a band adds the shop's line for it (docs/decisions/workings.md, "Pa
 from ... import engine
 from ..line_views import LineView, line_view
 from .lots.cart import bought_line
+from .routes.picking import walked_line
 from .exits import exit_of, fills, handed
 from .ebba.list_line import list_lines_written
 
@@ -14,7 +15,7 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
     on its exit and the door, never on the empty counter (docs/decisions/counter.md, "Every visit ends with the visitor
     going")."""
     said, meets = _said(before, after, command, world)
-    said = [*said, *bought_line(before, after, command, world), *_years_mark(before, after, world), *list_lines_written(before, after, world)]
+    said = [*said, *bought_line(before, after, command, world), *walked_line(before, after, command, world), *_years_mark(before, after, world), *list_lines_written(before, after, world)]
     leaves = exit_of(before, after, command, world)
     return (said if leaves is None else [*said, line_view(world.content, leaves[0], after, leaves[1])]), meets
 
