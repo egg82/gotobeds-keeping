@@ -25,6 +25,7 @@ from .story.pace import pace_failures, step_failures, years_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import Taken, measure
+from .policies.load import load_policies
 from .policies.reach_floor import aimed_counts, exempt_counts
 from .sweep.reach_summary import judge, write as write_reach_summary
 from .sweep.shard import active, owned, parse, use
@@ -59,9 +60,10 @@ def seeded(library: Library, job: tuple[int, int]) -> tuple[tuple[Run, ...], tup
             check_shop(library, seed, target) if owned(seed, SHOP_PLAYER) else ())
 
 
-def named_pace_failures(world: World, paced: tuple[Run, ...], pace: Sequence[Failure]) -> list[Failure]:
-    """The pace, step and years failures of the paced runs, each logged as it is counted."""
-    counted_failures = [*pace, *step_failures(world, paced), *years_failures(world, paced)]
+def named_pace_failures(world: World, paced: tuple[Run, ...], pace: Sequence[Failure], absent: list[Failure] | None = None) -> list[Failure]:
+    """The pace, step and years failures of the paced runs, each logged as it is counted; with `absent` given, the scenes
+    that came in none of this shard's paced runs go there instead."""
+    counted_failures = [*pace, *step_failures(world, paced, absent=absent), *years_failures(world, paced, absent)]
     for failure in counted_failures:
         print_failure(failure)
     return counted_failures
@@ -109,9 +111,9 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
         print_pace(run)
         print_nights(run)
         print_slept(run)
-    failures += named_pace_failures(world, paced, pace)
+    failures += named_pace_failures(world, paced, pace, absent)
     density = measure_density(library, jobs)
-    dense = density_failures(density, load_floor())
+    dense = density_failures(density, load_floor(), {p.name for p in load_policies()})
     print_marks(density, dense)
     failures += dense
     for named in check_names(library, jobs=jobs):
@@ -130,7 +132,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
     failures += wrong
     unwritten = check_history(world, paced)
     print_history(len(shown_entries(world)), len(paced), unwritten)
-    failures += unwritten
+    (failures if absent is None else absent).extend(unwritten)
     climbed = check_assessor(library, jobs)
     print_held(climbed.branches, climbed.failures)
     failures += climbed.failures

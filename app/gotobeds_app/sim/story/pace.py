@@ -9,6 +9,7 @@ policy is played with, unless `pace_held.json` holds them under an issue (`scene
 (the front-door signs only a particular way of playing reaches) must bring that scene itself. So must each scene that
 waits on the years spent (`years_scenes`): the regulars' remarks on the shopkeeper's looks."""
 
+from collections.abc import Sequence
 from dataclasses import replace
 from pathlib import Path
 
@@ -21,8 +22,9 @@ from ..policies.runs import ending_day, policy_player
 from ..branches.check import Branch
 from ..branches.pool import map_forked
 from ..run import Failure, Run, play
-from ..scenes.held import judged, load_held
-from ..violation import EBBA_PACE, Violation
+from ..scenes.held import held_failures, judged, load_held
+from ..sweep.shard import mine, pick
+from ..violation import BRANCH_REACHABLE, EBBA_PACE, Violation
 
 HELD_FILE = Path(__file__).with_name("pace_held.json")
 SEED = 1
@@ -57,9 +59,18 @@ def years_scenes(world: World) -> tuple[str, ...]:
     return tuple(s.id for s in world.content.scenes if s.when is not None and s.when.on_years and s.id not in closing)
 
 
-def years_failures(world: World, runs: tuple[Run, ...]) -> tuple[Failure, ...]:
+def unmet(scenes: Sequence[str], came: set[str], state: str, wanted: str) -> list[Failure]:
+    """A failure for each of `scenes` not in `came`, worded as `Branch` words a scene that did not come."""
+    return [Failure(0, "pace", Violation(BRANCH_REACHABLE, f"{s} did not come with {wanted} {state}"), ()) for s in scenes if s not in came]
+
+
+def years_failures(world: World, runs: tuple[Run, ...], absent: list[Failure] | None = None) -> tuple[Failure, ...]:
     """A failure for each scene that waits on the years (`years_scenes`) that came in none of `runs`: one that rides in
-    no day's `days.riding`, or whose band no run reaches before its regular's visit. Nothing is held."""
+    no day's `days.riding`, or whose band no run reaches before its regular's visit. Nothing is held. With `absent` given,
+    `runs` are one shard's share, so the scenes that came in none of them go there for `tools/check_sweep_summaries.py`."""
+    if absent is not None:
+        absent += unmet(years_scenes(world), {b for r in runs for b, _ in r.state.results}, "in its band", "the years spent")
+        return ()
     if not runs:
         return ()
     came = {b for r in runs for b, _ in r.state.results}
@@ -71,7 +82,8 @@ def years_failures(world: World, runs: tuple[Run, ...]) -> tuple[Failure, ...]:
 def pace_failures(library: Library, policies: tuple[Policy, ...] | None = None, until: int | None = None,
                   seeds: int = BACK_STEP_SEEDS, jobs: int = 1) -> tuple[tuple[Run, ...], tuple[Failure, ...]]:
     """The runs of every policy that names where it leaves her (`policies`, default all on file), played to `until`
-    (default the day after the ending's), each with seeds 1 to `seeds`, across `jobs` processes (`branches/pool.py`); a failure for each that leaves her elsewhere, for each back-step run where her line there never played,
+    (default the day after the ending's), each with seeds 1 to `seeds`, across `jobs` processes (`branches/pool.py`), those
+    the active shard owns (`sweep/shard.py`); a failure for each that leaves her elsewhere, for each back-step run where her line there never played,
     and for each place no policy names."""
     world, runs, failures = library.world(), list[Run](), list[Failure]()
     marked = [p for p in (load_policies() if policies is None else policies) if p.ebba is not None]
@@ -81,6 +93,7 @@ def pace_failures(library: Library, policies: tuple[Policy, ...] | None = None, 
     line = None if world.content.figure is None else world.content.figure.at_step
     plays = [(policy, aim, until, seed) for policy in marked for aim in variants(world, policy)
              for seed in range(SEED, min(seeds, policy.seeds or seeds) + 1)]
+    plays = pick(plays, mine([(seed, f"pace:{policy.name}:{aim}") for policy, aim, _, seed in plays]))
     for (policy, _, _, seed), run in zip(plays, map_forked(library, _played, plays, jobs)):
         post = post_on(run.state, run.state.day)
         runs.append(run)
@@ -97,9 +110,18 @@ def pace_failures(library: Library, policies: tuple[Policy, ...] | None = None, 
     return tuple(runs), tuple(failures)
 
 
-def step_failures(world: World, runs: tuple[Run, ...], held: dict[str, int] | None = None) -> tuple[Failure, ...]:
+def step_failures(world: World, runs: tuple[Run, ...], held: dict[str, int] | None = None,
+                  absent: list[Failure] | None = None) -> tuple[Failure, ...]:
     """A failure for each scene that waits on the back step (`step_scenes`) that came in none of the `runs` that reached
-    it and is not held (`pace_held.json`), and for each held scene that came or is not one of them."""
+    it and is not held (`pace_held.json`), and for each held scene that came or is not one of them. With `absent` given,
+    `runs` are one shard's share: the scenes that came in none of them and are not held go there for
+    `tools/check_sweep_summaries.py`, and the held ones that came or are no such scene stay failures."""
+    if absent is not None:
+        held = load_held(HELD_FILE) if held is None else held
+        scenes = step_scenes(world)
+        came = {b for r in runs if post_on(r.state, r.state.day) == BACK_STEP for b, _ in r.state.results}
+        absent += unmet([s for s in scenes if s not in held], came, "the back step", "Ebba at")
+        return held_failures({s: s in came for s in scenes}, held, "pace")
     reached = [r for r in runs if post_on(r.state, r.state.day) == BACK_STEP]
     if not reached:
         return ()
