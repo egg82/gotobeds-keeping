@@ -3,6 +3,8 @@ the riding scenes that say where she is. The calendar is build.py's with fog eve
 clear mornings; days 5, 9, 12, 19 and 22 are played."""
 from dataclasses import replace
 
+import pytest
+
 from gotobeds_app.content.checks import check_content
 from gotobeds_app.engine import (BACK_STEP, FAR_POST, NO_CONTENT, Days, Figure,
                                  PlayedDay, Riding, Scene, Slot, State, When, World, calendar_from_data, counter,
@@ -105,6 +107,16 @@ def test_at_the_back_step_the_morning_opens_on_her_the_day_she_arrives_and_every
     assert counter(on(6, *step), w) is None, "a day nothing is placed on, after the one she arrived"
     assert counter(on(9, *step, beat=1), w) == "post_0", "the back step is never shown, so reported"
     assert counter(on(9, *step, slot=Slot.AFTERNOON), w) is None
+
+
+@pytest.mark.xfail(strict=True, reason="#948: after her arrival day the back-step line is put ahead of the placed beats")
+def test_after_the_day_she_arrives_her_line_rides_after_the_mornings_own_beats() -> None:
+    w = world(played=(played_day(5, "placed"), played_day(9, "placed")))
+    step = nights(*range(1, 5), 1, 1, 1, 2, 2, 2, 3, 3, 3, 4)
+    assert counter(on(5, *step), w) == "at_step", "the day she arrives it opens the morning"
+    assert counter(on(9, *step), w) == "placed"
+    assert counter(on(9, *step, beat=1), w) == "at_step", "riding along after the placed beat"
+    assert counter(on(9, *step, beat=2), w) == "post_0", "and the back step's report after it"
 
 
 def test_the_gauge_rides_right_after_a_report_once_and_never_alone() -> None:
