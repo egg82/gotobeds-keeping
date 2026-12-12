@@ -40,8 +40,8 @@ before the first command, and a recapture of unchanged code
 writes the same bytes: a fixture moves only when the game's answer for its seed moves. A counter scenario that needs
 another draw passes `seed=` to `play`. Changing `SEED` moves fixtures by design; recapture them all together.
 `tools/check_capture.py` is the check: the `capture` job of `ci.yml` and of the nightly workflow (the nightly's failure
-opens an issue). A set's three captures run side by side. In `ci.yml` the job is a matrix of three legs, one per entry of `SHARDS` in
-`tools/capture_sets.py` (`--shard k/3`; every set is in exactly one, which `app/tests/tools/test_capture_shards.py` holds), so each stays inside its 3-minute timeout; the nightly runs every set in one job.
+opens an issue). A set's three captures run side by side, and the counter's captures are five sets (its `capture.py`'s parts) so no leg waits on the whole of them. In `ci.yml` the job is a matrix of five legs, one per entry of `SHARDS` in
+`tools/capture_sets.py` (`--shard k/5`; every set is in exactly one, which `app/tests/tools/test_capture_shards.py` holds), so each stays inside its 3-minute timeout; the nightly runs every set in one job.
 The file check below then runs in the `ci-ok` job (a job of its own after the legs would lengthen the longest chain past the budget) over the legs' `--seen` lists (`tools/check_capture_orphans.py`). A new set goes in a shard, the lighter one by the times in `capture_sets.py`. For every set in
 `tools/capture_sets.py` it captures twice, each over an empty database, and requires the two and the committed files to be equal once the fields that set lets vary are normalised (save ids; the front's timestamps,
 by rank, and transfer codes), so a content or contract change that moves an answer is recaptured in its own PR, with the

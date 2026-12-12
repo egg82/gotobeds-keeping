@@ -7,7 +7,9 @@ import { chromium } from 'playwright-core';
 import { reach, stub } from '../stage.mjs';
 
 const SCREEN = { name: 'a week with a deadline and two passing days', state: 'counter/fixtures/lapse/state_commission_lapsing', steps: [{ do: 'read' }] };
-const SIZES = [[390, 844], [1280, 720]];
+// [CSS width, CSS height, device pixel ratio]: a phone and a wide screen at 100%, then a phone at 150% browser zoom (390 / 1.5)
+// and the 1080p laptop at 150%, the sizes players meet it at.
+const SIZES = [[390, 844, 1], [1280, 720, 1], [260, 563, 1.5], [1280, 633, 1.5]];
 // The cells given a width of their own: the seven no longer share the column.
 const WIDE_CELLS = '.weekstrip { grid-template-columns: repeat(7, 12em) !important; }';
 // A passing day drawn as a played one: the same board, rule and ink.
@@ -51,8 +53,8 @@ function measure() {
   return { problems, cw: document.documentElement.clientWidth };
 }
 
-async function stripAt(browser, [width, height], plant) {
-  const page = await browser.newPage({ viewport: { width, height } });
+async function stripAt(browser, [width, height, dpr], plant) {
+  const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: dpr });
   await stub(page, SCREEN);
   await reach(page, SCREEN);
   if (plant) { await page.addStyleTag({ content: plant }); await page.waitForTimeout(50); }
@@ -66,7 +68,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME });
 let failed = false;
 for (const size of SIZES) {
   const real = await stripAt(browser, size);
-  console.log(`${size[0]} wide: ${real.length === 0 ? 'ok' : real.join('; ')}`);
+  console.log(`${size[0]} wide at ${size[2] * 100}%: ${real.length === 0 ? 'ok' : real.join('; ')}`);
   if (real.length > 0) failed = true;
 }
 for (const [name, css] of [['cells given widths of their own', WIDE_CELLS], ['a passing day drawn as a played one', ALIKE], ['the cart line clipped', CLIPPED_LINE]]) {
