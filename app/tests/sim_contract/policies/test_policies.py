@@ -4,6 +4,7 @@ import json
 import logging
 import random
 from dataclasses import replace
+from functools import cache
 from pathlib import Path
 
 import pytest
@@ -17,14 +18,16 @@ from gotobeds_app.sim import Run, play
 from gotobeds_app.sim.main import named_pace_failures
 from gotobeds_app.sim.branches.placed import LET_GO
 from gotobeds_app.sim.branches.routes import load_routes
+from gotobeds_app.sim.scenes.held import load_held
 from gotobeds_app.sim.policies import Policy, load_policies, variants
 from gotobeds_app.sim.policies.aims import policy_aims
 from gotobeds_app.sim.policies.runs import ending_day, measure, policy_player
 from gotobeds_app.sim.scenes.workings import working_aims
-from gotobeds_app.sim.story.pace import counted, pace_failures, step_failures, step_scenes, years_failures, years_scenes
+from gotobeds_app.sim.story.pace import HELD_FILE, counted, pace_failures, step_failures, step_scenes, years_failures, years_scenes
 from gotobeds_app.sim.violation import EBBA_PACE
 from tests.content.customers.story_world import story_library
 from tests.guided import unheld
+from tests.sim_contract.lib import stood_at_the_step
 
 WORLD = shipped().world()
 POLICIES = {p.name: p for p in load_policies()}
@@ -159,10 +162,10 @@ def test_the_only_policy_run_for_light_is_the_careful_one():
 
 PACE_DAY = 217
 """The day after the yes-to-every-patron run's walk into the marsh is at its latest; the full run to the ending is the sweep's."""
-STEP_SCENES_DAY = 262
-"""The morning after day 261, the first morning after the step is reached on which Amos has a beat to ride his scene
-on (seed 1's yes run walks into the marsh on day 185, so the test plays seeds 1 and 2): a run stopped at `PACE_DAY` is before the day those scenes ride, so the test that
-asks whether each came runs to here."""
+YEARS_DAY = 80
+"""By here the yes run has brought the three remarks on the years (the first on day 50): they are judged from a run this short."""
+ROUTE_DAY = 190
+"""After the last of the routes has reached the back step (day 185, on the story's customers)."""
 YES = POLICIES["yes_to_everything"]
 
 
@@ -206,10 +209,10 @@ def test_a_policy_that_should_stay_partway_turns_the_pace_check_red_when_it_reac
 
 
 def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_held_one_that_plays_fails():
-    runs, _ = pace_failures(shipped(), (YES,), STEP_SCENES_DAY, seeds=2)
     scenes = step_scenes(WORLD)
     assert {"ebba_at_step", "ebba_post_0", "bryony_comes_by_front", "amos_comes_by_front"} <= set(scenes)
     held = {"bryony_comes_by_front": 405}
+    runs = (stood_at_the_step(tuple(s for s in scenes if s not in held)),)
     assert step_failures(WORLD, runs, held) == ()
     assert {f.violation.detail.split()[0] for f in step_failures(WORLD, runs, {})} >= {"bryony_comes_by_front"}
     came = step_failures(WORLD, runs, {**held, "ebba_post_0": 405})
@@ -217,13 +220,13 @@ def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_hel
 
 
 def test_each_scene_on_the_years_comes_in_the_yes_run_and_a_removed_riding_entry_turns_it_red():
-    runs, _ = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
+    runs, _ = pace_failures(shipped(), (YES,), YEARS_DAY, seeds=1)
     assert {"bryony_grey_hair", "hob_looks_old", "wilf_gone_old"} <= set(years_scenes(WORLD)), "control: the three remarks are looked at"
     assert years_failures(WORLD, runs) == ()
     lib = shipped()
     days = lib.content.days
     cut = replace(lib, content=replace(lib.content, days=replace(days, riding=tuple(r for r in days.riding if r.scene != "wilf_gone_old"))))
-    found = years_failures(cut.world(), pace_failures(cut, (YES,), PACE_DAY, seeds=1)[0])
+    found = years_failures(cut.world(), pace_failures(cut, (YES,), YEARS_DAY, seeds=1)[0])
     assert [f.violation.detail for f in found] == ["wilf_gone_old did not come with the years spent in its band"]
 
 
@@ -241,25 +244,28 @@ def test_every_counted_pace_and_step_failure_is_logged_with_its_seed_and_player(
 ROUTES = {"amos_comes_by_front": "keeps_the_years", "bryony_comes_by_front": "lets_bryony_down"}
 
 
-@pytest.fixture(scope="module")
-def routed() -> tuple[Run, ...]:
+@cache
+def routed(route: str) -> Run:
     # The routes are the story's: without the ordinary customers each year plays in about half the steps.
-    runs, found = pace_failures(story_library(shipped()), (YES, *(POLICIES[r] for r in ROUTES.values())), None, seeds=1)
+    [run], found = pace_failures(story_library(shipped()), (POLICIES[route],), None, seeds=1)
     assert {f.violation.detail for f in found} == {"no policy leaves her partway"}
-    return runs
+    return run
 
 
-def test_each_front_door_scene_comes_in_its_own_route_and_none_is_held(routed: tuple[Run, ...]):
-    for scene, route in ROUTES.items():
-        [run] = [r for r in routed if r.player == route]
-        assert scene in {b for b, _ in run.state.results}
-    assert step_failures(WORLD, routed) == ()
+@pytest.mark.parametrize("scene,route", ROUTES.items())
+def test_each_front_door_scene_comes_in_its_own_route(scene: str, route: str):
+    assert scene in {b for b, _ in routed(route).state.results}
+
+
+def test_no_scene_waiting_on_the_back_step_is_held_and_a_run_that_brought_each_is_clean():
+    assert load_held(HELD_FILE) == {}
+    assert step_failures(WORLD, (stood_at_the_step(step_scenes(WORLD)),)) == ()
 
 
 @pytest.mark.parametrize("route", ROUTES.values())
 def test_a_route_whose_scene_does_not_come_turns_the_pace_check_red(route: str):
     wrong = replace(POLICIES[route], scene="hob_milk_sours")
-    _, found = pace_failures(shipped(), (wrong,), None, seeds=1)
+    _, found = pace_failures(story_library(shipped()), (wrong,), ROUTE_DAY, seeds=1)
     assert [f.violation.detail for f in found if f.player == route] == [
         f"{route} reached the back step and hob_milk_sours never came"]
 
@@ -268,7 +274,11 @@ def test_each_route_names_the_scene_it_brings():
     assert {p.scene: p.name for p in POLICIES.values() if p.scene} == ROUTES
 
 
-def test_the_routes_play_as_they_are_named(routed: tuple[Run, ...]):
-    keeps, lets = (next(r for r in routed if r.player == POLICIES[n].name) for n in ROUTES.values())
-    assert keeps.state.workings and not any(kind == "walk" for _, kind in keeps.state.workings)
-    assert dict(lets.state.trust)["bryony"] < 0 and any(kind == "forgetting" for _, kind in lets.state.workings)
+def test_the_keeping_route_plays_the_years_and_never_walks():
+    run = routed("keeps_the_years")
+    assert run.state.workings and not any(kind == "walk" for _, kind in run.state.workings)
+
+
+def test_the_letting_down_route_lets_bryony_go_to_the_forgetting():
+    run = routed("lets_bryony_down")
+    assert dict(run.state.trust)["bryony"] < 0 and any(kind == "forgetting" for _, kind in run.state.workings)
