@@ -6,6 +6,7 @@ import json
 import typing
 from collections import Counter
 from dataclasses import replace
+from functools import cache
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
@@ -70,15 +71,27 @@ def _all() -> list[pm.SaveTimes]:
             for i, (seed, log) in enumerate(SAVES)]
 
 
-def test_every_command_gets_the_kind_the_readout_prices_and_each_next_is_a_scene_a_visit_let_go_or_closed_terms():
+@cache
+def _kinds() -> Counter[str]:
+    return Counter(k for seed, log in SAVES for k in pm.beat_kinds(seed, log, WORLD))
+
+
+def test_every_command_is_stamped_and_each_next_is_a_scene_a_visit_let_go_or_closed_terms():
     assert all(c.committed_at is not None for _, log in SAVES for c in log)  # control: the API stamped every row
-    wire = Counter(c.kind for _, log in SAVES for c in log)
-    kinds = Counter(k for seed, log in SAVES for k in pm.beat_kinds(seed, log, WORLD))
+    kinds = _kinds()
     assert pm.UNREPLAYED not in kinds
-    assert kinds["scene"] + kinds["let_go"] + kinds["closes_terms"] == wire["next"]
+    assert kinds["scene"] + kinds["let_go"] + kinds["closes_terms"] == sum(c.kind == "next" for _, log in SAVES for c in log)
+
+
+def test_the_terms_the_tool_prices_as_closed_are_the_ones_the_state_closes():
     closed = sum(_terms_closed(seed, log) for seed, log in SAVES)
     assert closed > 0, "no run reaches a terms asking: steer a run in RUNS (fixtures/minutes_runs.py) into one"
-    assert kinds["closes_terms"] == closed
+    assert _kinds()["closes_terms"] == closed
+
+
+def test_the_runs_bring_every_kind_the_readout_prices_the_simulator_sends_and_the_workings_agree_with_the_wire():
+    wire = Counter(c.kind for _, log in SAVES for c in log)
+    kinds = _kinds()
     missing = set(readout.MINUTES) - set(kinds)
     never = {"stay_up", "find_clue", "name", "hand_over", "introduce", "let_it_go"}  # the simulator never sends these
     assert missing == never, f"kinds {sorted(missing ^ never)} missing or unexpected: change RUNS"
