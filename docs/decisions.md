@@ -167,6 +167,8 @@ whose heading is not in that file.
   from the herb bed or the carter, each stating its hours and price.
 - [A made remedy is promised, then called back for](decisions/trade.md): an ordinary customer owed a remedy that must be
   made is promised it within the pool's `promise_days` (8), with the due date said; the call-back scene comes when it is set aside.
+- [Pool remedies come from Ebba's shelf, not the routes](decisions/trade.md): dried herbs keep and the shelf is that
+  stock, so a remedy has one nature across the pool; Wednesday picking routes were tried and rejected (#828).
 - [The cart holds its afternoon](decisions/trade.md): every carter day is played, and while the cart's order can be
   accepted its afternoon waits for the player, with the ledger empty too; day 2 is exempt.
 - [Trade is in kind; there is no coin](decisions/trade.md): nothing counts money; regulars trade goods and patrons pay
