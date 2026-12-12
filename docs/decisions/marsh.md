@@ -142,7 +142,9 @@ not extend; three, the back room is sealed for five nights from his visit's own,
 While the book is away only a recipe known by heart is made: one made until its hours reached the last entry of its
 list. The shop takes no promise the book bars: a serve owing a remedy not known by heart is refused `book_away` when
 the book is away on every day with counter hours before it falls due, one check with `no_counter_time`, and the wall
-note names the day the book is back (design ruling on #828). The grimoire stays, being what the shopkeeper knows. The numbers are placeholders under #64.
+note names the day the book is back (design ruling on #828). A promise already taken is not refused when a later reading puts the
+book away: it lapses like any other, and its wall note says so once no day with the book home fits (docs/decisions/principles.md,
+"Every shown number comes true"). The grimoire stays, being what the shopkeeper knows. The numbers are placeholders under #64.
 
 Everything is seen coming. A visit's stage is certain once the Saturday before is chalked, and the state carries his
 stage, what his last visit did, what the next will do (or what it will do if Saturday's mark sticks or moves), when the

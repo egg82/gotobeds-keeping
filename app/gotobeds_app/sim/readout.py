@@ -108,6 +108,8 @@ class Readout:
     """Bundles burnt at night."""
     lapsed: int = 0
     """Commissions that ran out unserved."""
+    exempt_book: int = 0
+    """Acceptance forks forgiven because a book absence decided after the acceptance left no day to make the work (`guarantee/exempt.py`)."""
     misses: Misses = field(default_factory=Misses)
     """Of the lapses owing a remedy, whose miss each was (`misses.py`)."""
     trades: Trades = field(default_factory=Trades)

@@ -72,3 +72,34 @@ def test_a_book_home_day_that_lacks_the_hours_stays_no_counter_time(hours: int) 
     before, w = _taken_with_the_book_away(BACK)
     short = replace(before, ledger=tuple(replace(o, due=BACK) for o in before.ledger), day=BACK, hours_left=hours)
     assert finish_refusal(short, w, BACK, REMEDY) == "no_counter_time"
+
+
+def _promised(before: State) -> State:
+    """The visit taken: it owes the remedy, the shop holds none."""
+    return replace(before, ledger=tuple(replace(o, owes=REMEDY, outcome="abner_angelica") if o.visit == VISIT else o for o in before.ledger))
+
+
+def test_a_promise_the_book_now_bars_says_so_on_its_wall_note() -> None:
+    before, w = _taken_with_the_book_away(BACK - 1)
+    shown = ledger_entry(_promised(before), w, VISIT, BACK - 1)
+    assert (shown.owes is not None, shown.no_counter_time, shown.book_away is not None and shown.book_away.day) == (True, False, BACK)
+
+
+def test_a_promise_the_book_is_home_in_time_for_or_known_by_heart_says_nothing() -> None:
+    before, w = _taken_with_the_book_away(BACK)
+    assert ledger_entry(_promised(before), w, VISIT, BACK).book_away is None
+    away, w = _taken_with_the_book_away(BACK - 1)
+    assert ledger_entry(_by_heart(_promised(away), w), w, VISIT, BACK - 1).book_away is None
+
+
+def test_a_promise_short_of_hours_on_the_day_the_book_is_home_stays_quiet() -> None:
+    before, w = _taken_with_the_book_away(BACK)
+    short = replace(_promised(before), day=BACK, hours_left=0)
+    shown = ledger_entry(short, w, VISIT, BACK)
+    assert (shown.no_counter_time, shown.book_away) == (False, None)
+
+
+def test_a_promise_already_made_and_set_aside_has_nothing_the_book_bars() -> None:
+    before, w = _taken_with_the_book_away(BACK - 1)
+    aside = replace(_promised(before), ledger=tuple(replace(o, set_aside=True) for o in _promised(before).ledger))
+    assert ledger_entry(aside, w, VISIT, BACK - 1).book_away is None

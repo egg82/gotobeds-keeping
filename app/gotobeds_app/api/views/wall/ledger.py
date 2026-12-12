@@ -96,7 +96,7 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     aside = entry is not None and entry.set_aside
     back = engine.calls_back(state, world, visit_id) if aside else None
     short = owes is not None and not aside and state.held(owes.id) == 0
-    short_of_time = _short_of_time(state, world, visit, due) if entry is not None and not entry.promised else (False, None)
+    short_of_time = _short_of_time(state, world, visit, entry, due) if entry is not None else (False, None)
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_at(state, world, due),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
                       set_aside=aside, needs=inputs_for(state, world, owes.id) if owes is not None and short else [],
@@ -113,21 +113,23 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                       no_counter_time=short_of_time[0], book_away=short_of_time[1])
 
 
-def _refusals(state: engine.State, world: engine.World, visit: engine.Visit, due: int) -> list[str | None]:
-    """Why a `serve` of each remedy `visit` owes is refused for the finish (`finish_refusal`), None where it is not;
-    empty when the shop holds all of them."""
-    owed = [r.hands_over for r in visit.on_outcome.values() if r.hands_over is not None and state.held(r.hands_over) == 0]
-    return [finish_refusal(state, world, due, x) for x in owed]
+def _refusals(state: engine.State, world: engine.World, visit: engine.Visit, entry: engine.Open, due: int) -> list[str | None]:
+    """Why the finish of each remedy the shop lacks is refused (`finish_refusal`), None where it is not; empty when the shop
+    holds all of them. The remedies are those a `serve` of the undiagnosed `visit` may owe, or the one a promise owes."""
+    wanted = [None if entry.set_aside else entry.owes] if entry.promised else [r.hands_over for r in visit.on_outcome.values()]
+    return [finish_refusal(state, world, due, x) for x in wanted if x is not None and state.held(x) == 0]
 
 
-def _short_of_time(state: engine.State, world: engine.World, visit: engine.Visit, due: int) -> tuple[bool, DayView | None]:
+def _short_of_time(state: engine.State, world: engine.World, visit: engine.Visit, entry: engine.Open,
+                   due: int) -> tuple[bool, DayView | None]:
     """(`no_counter_time`, `book_away`) for a note: every owed remedy is refused, for the hours unless all of them are
-    refused for the book, which comes back on the returned day."""
-    reasons = _refusals(state, world, visit, due)
+    refused for the book, which comes back on the returned day. A promise says only the book (docs/decisions/marsh.md,
+    "The Assessor reads the chalk")."""
+    reasons = _refusals(state, world, visit, entry, due)
     if not reasons or None in reasons:
         return False, None
     back = book_return(state, world, due) if all(r == "book_away" for r in reasons) else None
-    return back is None, None if back is None else day_at(state, world, back)
+    return back is None and not entry.promised, None if back is None else day_at(state, world, back)
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:

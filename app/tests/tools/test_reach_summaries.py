@@ -11,7 +11,7 @@ from gotobeds_app.sim.branches.reached import CONTENT_REACHED
 from gotobeds_app.sim.policies.reach_floor import floor_failures
 from gotobeds_app.sim.run import Failure
 from gotobeds_app.sim.sweep import reach_summary
-from gotobeds_app.sim.sweep.reach_summary import Leg, judge, problems, read, total, write
+from gotobeds_app.sim.sweep.reach_summary import Leg, judge, problems, read, total, total_exempt, write
 from gotobeds_app.sim.sweep.shard import Shard
 from gotobeds_app.engine import World
 from gotobeds_app.sim.violation import Violation
@@ -67,3 +67,16 @@ def test_combined_reach_holds_are_judged_only_at_the_floors_seed_count(
     legs = [leg(1, 2, 5, seeds=seeds), leg(2, 6, 5, seeds=seeds)]
     assert len(judge(library().world(), legs[0].seeds, total(legs), frozenset())) == violations
     assert f"event=sim.reach_holds seeds={seeds} floor_seeds=100 checked={checked} violations={violations}" in capsys.readouterr().out
+
+
+def test_the_forks_each_policy_forgave_are_written_read_back_and_summed_over_the_shards(tmp_path: Path, capsys: pytest.CaptureFixture[str]):
+    path = tmp_path / "summary.json"
+    write(path, Shard(0, 2), 100, {ROW: (3, 12)}, frozenset(), {ROW: 2, "careful": 0})
+    first = read(path.read_text())
+    assert first.exempt == {ROW: 2, "careful": 0}
+    legs = [first, Leg("2/2", 100, {ROW: (1, 12)}, frozenset(), {ROW: 1})]
+    assert total_exempt(legs) == {"careful": 0, ROW: 3}
+    logs.setup()
+    judge(library().world(), 7, total(legs), frozenset(), total_exempt(legs))
+    out = capsys.readouterr().out
+    assert f"event=sim.reach_exempt policy={ROW} forks_forgiven=3" in out and "event=sim.reach_exempt policy=careful forks_forgiven=0" in out

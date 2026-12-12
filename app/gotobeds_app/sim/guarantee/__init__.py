@@ -11,11 +11,12 @@ each acceptance the state is forked, and the fork must finish that commission by
   every wait that lands by the due day. A path is found when the commission is set aside or concluded with a result.
 - A fork with no path, its search spent, is a `WORK_GUARANTEED` failure naming what was never held and where its
   sources were refused (`cause.py`); a search that runs past `BUDGET` states fails too, as undecided. A fork cut short
-  by the ending being fixed is not a failure: from then the ledger holds.
+  by the ending being fixed is not a failure: from then the ledger holds. One failure is forgiven and counted
+  (`exempt.py`): a book absence decided after the acceptance overlaps the window and is the only thing in the way.
 
-`check_accepted(before, after, library, world)` is the check; `play(..., forks=True)` runs it on every checked step.
+`accepted(before, after, library, world)` is the check, with its forgiven count (`check_accepted` is its violations); `play(..., forks=True)` runs it on every checked step.
 """
 
-from .check import BUDGET, check_accepted
+from .check import BUDGET, Checked, accepted, check_accepted
 
-__all__ = ["BUDGET", "check_accepted"]
+__all__ = ["BUDGET", "Checked", "accepted", "check_accepted"]

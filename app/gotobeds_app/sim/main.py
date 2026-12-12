@@ -25,7 +25,7 @@ from .story.pace import pace_failures, step_failures, years_failures
 from .scenes import check_assessor, check_ending_scenes
 from .content.weather import check_weather
 from .policies import Taken, measure
-from .policies.reach_floor import aimed_counts
+from .policies.reach_floor import aimed_counts, exempt_counts
 from .sweep.reach_summary import judge, write as write_reach_summary
 from .sweep.shard import active, owned, parse, use
 from .sweep.summary import write as write_summary
@@ -155,9 +155,9 @@ def reach(library: Library, seeds: int, jobs: int = 1, summary: Path | None = No
         failures += measured.failures
     said = reduce(Taken.__or__, (m.taken for m in found), Taken()).said
     if summary is not None:
-        write_reach_summary(summary, active(), seeds, aimed_counts(found), said)
+        write_reach_summary(summary, active(), seeds, aimed_counts(found), said, exempt_counts(found))
         return failures
-    return failures + judge(world, seeds, aimed_counts(found), said)
+    return failures + judge(world, seeds, aimed_counts(found), said, exempt_counts(found))
 
 
 def imperfect(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:

@@ -35,6 +35,12 @@ def aimed_counts(found: list[Measured]) -> dict[str, tuple[int, int]]:
     return {f"{m.policy.name}:{m.aim}": (m.reach.endings[m.aim], m.reach.runs) for m in found if m.aim is not None}
 
 
+def exempt_counts(found: list[Measured]) -> dict[str, int]:
+    """Per policy variant (`policy` or `policy:ending`), the acceptance forks its runs forgave for a book absence decided
+    after the acceptance (`guarantee/exempt.py`)."""
+    return {f"{m.policy.name}:{m.aim}" if m.aim is not None else m.policy.name: m.reach.exempt for m in found}
+
+
 def floor_failures(rows: dict[str, tuple[int, int]], seeds: int, floor: tuple[int, dict[str, float]]) -> list[Failure]:
     """A failure for each aimed row (`aimed_counts`) whose share is below its floor or that has none, and for each floor
     naming no row played; none when `seeds` is not the floor's."""
