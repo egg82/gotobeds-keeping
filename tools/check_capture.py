@@ -60,12 +60,13 @@ def environment(database: str) -> dict[str, str]:
 
 
 def start_api(database: str) -> tuple[subprocess.Popen[bytes], str]:
-    with socket.socket() as probe:
-        probe.bind(("127.0.0.1", 0))
-        port = probe.getsockname()[1]
-    server = subprocess.Popen([sys.executable, "-m", "uvicorn", "gotobeds_app.api.app:create_app", "--factory", "--port", str(port)],
-                              cwd=ROOT / "app", env=environment(database), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    edge = f"http://127.0.0.1:{port}"
+    # The socket is bound here and handed to uvicorn, so no other capture's server can take the port between the choice and the start.
+    with socket.socket() as bound:
+        bound.bind(("127.0.0.1", 0))
+        edge = f"http://127.0.0.1:{bound.getsockname()[1]}"
+        server = subprocess.Popen([sys.executable, "-m", "uvicorn", "gotobeds_app.api.app:create_app", "--factory", "--fd", str(bound.fileno())],
+                                  cwd=ROOT / "app", env=environment(database), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                  pass_fds=[bound.fileno()])
     for _ in range(60):
         try:
             urllib.request.urlopen(edge + "/healthz")
