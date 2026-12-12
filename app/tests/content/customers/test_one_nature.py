@@ -15,7 +15,7 @@ def _natures(content: Content) -> list[tuple[str, tuple[str, ...]]]:
 
 def _owed_winner(content: Content) -> tuple[str, str]:
     """A pool visit and the outcome it owes a made remedy for."""
-    pool = {c.visit for c in content.customers.pool} if content.customers is not None else set()
+    pool = {c.visit for c in content.customers.pool} if content.customers is not None else set[str]()
     return next((v.id, k) for v in content.visits if v.id in pool for k, r in v.on_outcome.items() if r.hands_over is not None)
 
 

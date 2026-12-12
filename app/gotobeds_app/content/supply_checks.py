@@ -46,7 +46,9 @@ def owed_drawable(content: Content, calendar: Calendar, world: World) -> Iterato
         return
     days: dict[str, list[int]] = {}
     for d in (d for d in content.days.played if d.customers):
-        days.setdefault(calendar.facts(d.day).season, []).append(d.day)
+        season = calendar.facts(d.day).season
+        if season is not None:
+            days.setdefault(season, []).append(d.day)
     off = {d: off_on(world, d, None) for ds in days.values() for d in ds}
     for i, c in enumerate(pool.pool):
         visit = content.visit_by_id.get(c.visit)

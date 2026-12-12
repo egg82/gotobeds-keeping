@@ -11,9 +11,11 @@ LIB = shipped()
 POOL = LIB.content.customers.pool if LIB.content.customers is not None else ()
 
 
-def _never(seasons: dict[str, tuple[str, ...]]) -> list[tuple[str, str]]:
-    pool = tuple(replace(c, seasons=seasons.get(c.visit, c.seasons)) for c in POOL)
-    content = replace(LIB.content, customers=replace(LIB.content.customers, pool=pool))
+def _never(seasons: dict[str, tuple[str, ...]]) -> list[tuple[str, ...]]:
+    customers = LIB.content.customers
+    assert customers is not None
+    pool = tuple(replace(c, seasons=seasons.get(c.visit, c.seasons)) for c in customers.pool)
+    content = replace(LIB.content, customers=replace(customers, pool=pool))
     return [(POOL[int(p.where.split("[")[1].split("]")[0])].visit, *p.detail)
             for p in owed_drawable(content, LIB.calendar, World(LIB.calendar, content))]
 

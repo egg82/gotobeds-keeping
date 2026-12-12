@@ -255,7 +255,7 @@ from .state import Coming, Hung, Open, State, state_from_wire, state_to_wire
 from .stored.upgrades import FORMAT, Unreadable, state_from_stored
 from .counter.order import counter, slot_beats
 from .counter.news import news_line, request_lines
-from .counter.customers import SERVE_HOURS, after_day, asks_wrong, away_on, coming, holding, is_customer, off_on, placed_day, waiting_on, places_form, serve_hours, wanted
+from .counter.customers import SERVE_HOURS, after_day, asks_wrong, away_on, coming, holding, is_customer, off_on, placed_day, places_form, serve_hours, wanted
 from .counter.visits import TRADE_HOURS, due_of, night_fits, night_open, owe, owed, settle_trade
 from .counter.aside import calls_back, move_source
 from .counter.terms import TERM_KINDS, last_kind, asking as asking_terms, offered as terms_offered, taken as term_taken

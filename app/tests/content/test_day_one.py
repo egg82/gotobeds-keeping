@@ -27,7 +27,7 @@ def raw() -> dict[str, Any]:
 
 def problems(data: dict[str, Any]) -> list[tuple[str, str]]:
     content = engine.content_from_data({k: data[k] for k in (*engine.CONTENT_KINDS, *engine.OPTIONAL_CONTENT_KINDS)})
-    return [(p.where, p.reason) for p in check_content(content, load_calendar(), cases_from_data(data["cases"]))]
+    return [(p.where, p.reason) for p in check_content(content, engine.picking_days(load_calendar(), content), cases_from_data(data["cases"]))]
 
 
 def test_the_shipped_content_has_no_problems() -> None:

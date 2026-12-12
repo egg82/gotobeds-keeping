@@ -11,7 +11,8 @@ LIB = shipped()
 WORLD = LIB.world()
 SNOW_WEEK = (17, 24)
 """The brown hen lays her first egg in the snow week and Ivy reports it at her next visit (`docs/story/village/ivy.md`,
-"The brown hen"): so on a day of her visits from the week's first day to her first visit after it."""
+"The brown hen (her ordinary thread) **[show]**"): so on a day of her visits from the week's first day to her first visit
+after it."""
 
 
 def days_said(seed: int, player: str) -> tuple[dict[str, int], list[int]]:

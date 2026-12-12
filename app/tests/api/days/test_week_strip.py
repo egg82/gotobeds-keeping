@@ -106,9 +106,9 @@ def test_from_the_walks_day_the_strip_shows_no_mark_and_no_deadline(monkeypatch:
     assert all(d.day.events == [] and d.day.feast is None and d.due == [] for d in walked[2:])
 
 
-def morning_of(day: int) -> engine.State:
-    state = new_game(4, WORLD)
-    for command in play(library(), 4, "diligent", day + 2, checked=False).log:
+def morning_of(day: int, seed: int = 4) -> engine.State:
+    state = new_game(seed, WORLD)
+    for command in play(library(), seed, "diligent", day + 2, checked=False).log:
         if state.day == day and state.slot.value == "morning":
             return state
         state = engine.apply(state, command, WORLD)
@@ -116,11 +116,13 @@ def morning_of(day: int) -> engine.State:
 
 
 def test_a_thaw_week_plays_every_day_while_two_commissions_stay_open_and_a_green_week_passes_its_wednesday_and_thursday():
-    def played(day: int) -> list[int]:
-        return [d.day.day for d in week_view(morning_of(day), WORLD) if d.played]
+    def played(state: engine.State) -> list[int]:
+        return [d.day.day for d in week_view(state, WORLD) if d.played]
 
-    assert played(30) == [30, 31, 32, 33, 34, 35, 36]
-    assert played(121) == [121, 124, 125, 126, 127]
+    assert played(morning_of(30)) == [30, 31, 32, 33, 34, 35, 36]
+    green = morning_of(121, seed=1)
+    assert engine.picking_closed(green, WORLD) and not green.ledger, "nothing open, and Bryony's walks have stopped"
+    assert played(green) == [121, 124, 125, 126, 127]
 
 
 def test_a_taken_commission_is_due_on_its_day_and_one_still_being_asked_is_not():
