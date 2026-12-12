@@ -1,4 +1,4 @@
-"""The nightly's `simulate` and `reach` legs are every shard of one split, each plays its own with `--shard` and writes its
+"""The nightly's `simulate`, `reach`, `imperfect` and `endings` legs are every shard of one split, each plays its own with `--shard` and writes its
 summary, and a check job reads them together (tools/check_sweep_summaries.py, tools/check_reach_summaries.py)."""
 from pathlib import Path
 
@@ -14,16 +14,17 @@ def shards(found: list[str]) -> bool:
 
 
 def test_each_sweep_job_is_every_shard_of_one_split_and_runs_its_own():
-    for name, flag in (("simulate", ""), ("reach", "--reach ")):
+    for name, flag in (("simulate", ""), ("reach", "--reach "), ("imperfect", "--imperfect "), ("endings", "--endings ")):
         job = JOBS[name]
         assert shards(job["strategy"]["matrix"]["shard"]) and job["timeout-minutes"] == 30
-        assert any(f"gotobeds_app.sim {flag}--seeds" in step.get("run", "") and "--shard ${{ matrix.shard }} --summary" in step["run"]
+        assert any(f"gotobeds_app.sim {flag}--" in step.get("run", "") and "--shard ${{ matrix.shard }} --summary" in step["run"]
                    for step in job["steps"])
         assert any(step.get("with", {}).get("name", "").startswith(f"{name}-summary-") for step in job["steps"])
 
 
 def test_a_check_job_reads_every_legs_summary_and_the_report_waits_on_it():
-    for name, tool in (("simulate", "check_sweep_summaries.py"), ("reach", "check_reach_summaries.py")):
+    for name, tool in (("simulate", "check_sweep_summaries.py"), ("reach", "check_reach_summaries.py"),
+                       ("imperfect", "check_sweep_summaries.py"), ("endings", "check_sweep_summaries.py")):
         check = JOBS[f"{name}-check"]
         assert check["needs"] == name
         assert any(s.get("with", {}).get("pattern") == f"{name}-summary-*" for s in check["steps"])

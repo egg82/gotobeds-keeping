@@ -32,6 +32,7 @@ from ..branches.routes import HARMFUL, UNSERVED, Route, load_routes
 from ..branches.steer import Aim
 from ..branches.trust import trust_aims
 from ..run import Failure, Run, play
+from ..sweep.shard import mine, pick
 from .alternatives import alternatives
 from .held import judged, load_held
 from .leanings import YEARS, Candidate, Leaning, candidate_player, leanings, unrenewed
@@ -154,10 +155,19 @@ def search(library: Library, target: tuple[str, int, When]) -> Branch:
 
 
 def check_ending_scenes(library: Library, jobs: int = 1, only: frozenset[str] | None = None,
-                        held_file: Path = HELD_FILE) -> Scenes:
+                        held_file: Path = HELD_FILE, absent: list[Failure] | None = None) -> Scenes:
     """Every ending beat's branch (`only` limits it to those beats), searched across `jobs` processes, judged against
-    the held list; with `only`, held lines outside it are not judged stale."""
-    beats = [t for t in ending_beats(library.world()) if only is None or t[0] in only]
+    the held list; with `only`, held lines outside it are not judged stale. With `absent` given, the shard plays only
+    the beats it owns (`sweep/shard.py`), and a held line naming no ending beat at all, which every shard sees alike, goes
+    to `absent` for `tools/check_sweep_summaries.py` to fail once."""
+    every = ending_beats(library.world())
+    beats = [t for t in every if only is None or t[0] in only]
+    if absent is not None:
+        beats = pick(beats, mine([(SEED, f"ending:{t[0]}") for t in beats]))
     branches = tuple(map_forked(library, search, beats, jobs))
     held = {b: n for b, n in load_held(held_file).items() if only is None or b in only}
-    return Scenes(branches, judged(branches, held, "endings"))
+    if absent is None:
+        return Scenes(branches, judged(branches, held, "endings"))
+    named, played = {t[0] for t in every}, {t[0] for t in beats}
+    absent += judged((), {b: n for b, n in held.items() if b not in named}, "endings")
+    return Scenes(branches, judged(branches, {b: n for b, n in held.items() if b in played}, "endings"))
