@@ -68,6 +68,31 @@ def pick(items: Sequence[T], keep: list[int]) -> list[T]:
     return [items[i] for i in keep]
 
 
+_GROUPS: dict[str, list[str]] = {}
+_MISSED: dict[str, str] = {}
+
+
+def grouped(group: str, units: Sequence[str]) -> None:
+    """`group` is one run played in parts, each `units` name a part, that came if any part did; a shard records every group
+    it meets, and the parts it played that did not come through `missed`."""
+    _GROUPS[group] = list(units)
+
+
+def missed(unit: str, detail: str) -> None:
+    _MISSED[unit] = detail
+
+
+def parts() -> tuple[dict[str, list[str]], dict[str, str]]:
+    """Each group's parts this process met, and the parts it played that did not come, each with what it said."""
+    return dict(_GROUPS), dict(_MISSED)
+
+
 def recorded() -> tuple[list[str], list[str]]:
     """Every steered run's name this process met, and those it played."""
     return sorted(_ALL), sorted(_OWNED)
+
+
+def fresh() -> None:
+    """Forget every run, group and miss recorded, as a new process would have none."""
+    for record in (_ALL, _OWNED, _GROUPS, _MISSED):
+        record.clear()
