@@ -21,7 +21,7 @@ from functools import cache
 
 from gotobeds_app.content.callings import BottleCalling
 from gotobeds_app.content.deadline_checks import acting_slots, can_act, ring_window
-from gotobeds_app.engine import Open, Slot, Sourcing, State, World, counter, due_of, is_offer, is_shut
+from gotobeds_app.engine import Open, Slot, Sourcing, State, World, brings_on, counter, due_of, is_offer, is_shut
 from gotobeds_app.minigames import bottle
 
 from .violation import CALLING_STOCK, CHECKED_NIGHTLY, DEADLINE_CLOSED, OFFER_IMPOSSIBLE, SEALED_WORK_TAKEN, Violation
@@ -103,13 +103,13 @@ def _comes_on(world: World, sourcing: Sourcing, day: int) -> bool:
     return any(villagers.get(b) == ref for b in placed)
 
 
-def _reachable(state: State, world: World, item: str, due: int) -> bool:
+def reachable(state: State, world: World, item: str, due: int) -> bool:
     if state.held(item) > 0:
         return True
     by_id = {s.id: s for s in world.content.sourcing}
     if any(c.day <= due and item in dict(by_id[c.sourcing].brings) for c in state.coming):
         return True
-    return any(item in dict(s.brings) and any(_comes_on(world, s, d) for d in range(state.day, due - s.arrives_in_days + 1))
+    return any(any(_comes_on(world, s, d) and item in dict(brings_on(world, s, d)) for d in range(state.day, due - s.arrives_in_days + 1))
                for s in world.content.sourcing)
 
 
@@ -117,4 +117,4 @@ def check_calling_stock(state: State, after: State, world: World) -> list[Violat
     known = {o.visit for o in state.ledger if o.calls is not None}
     return [Violation(CALLING_STOCK, f"{o.visit}: {item} cannot reach stock by day {o.due}")
             for o in after.ledger if o.calls is not None and o.visit not in known
-            for item in calling_needs(world, o.calls) if not _reachable(after, world, item, o.due)]
+            for item in calling_needs(world, o.calls) if not reachable(after, world, item, o.due)]
