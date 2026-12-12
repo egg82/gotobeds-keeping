@@ -6,7 +6,8 @@ from functools import cache
 from gotobeds_app.content import Library
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import SLOT_HOURS, Days, Make, Next, Slot, State, World, apply, new_game
-from gotobeds_app.sim import Run
+from gotobeds_app.engine.marsh.posts import WORKINGS_TO_POST
+from gotobeds_app.sim import Run, play
 from gotobeds_app.sim.run import steps
 
 
@@ -56,3 +57,11 @@ def ordinary_customers_remedies(run: Run) -> tuple[int, int]:
     handed = sum(b in pool.visits and r != "none" and any(o.visit == b and o.owes for o in before.ledger)
                  for before, after in steps(run, world) if after is not None for b, r in after.results[len(before.results):])
     return sum(isinstance(c, Make) and c.recipe in makes for c in run.log), handed
+
+
+def stood_at_the_step(came: tuple[str, ...]) -> Run:
+    """A run cut short on day 2 that reads as having brought Ebba to the back step and as having brought `came`: for a test
+    that judges what a sweep's runs hold, the whole-year play it stands in for being the sweep's own."""
+    run = play(library(), 1, "diligent", 2, checked=False)
+    state = replace(run.state, workings=((1, "walk"),) * WORKINGS_TO_POST[-1], results=(*run.state.results, *((b, "came") for b in came)))
+    return replace(run, state=state)
