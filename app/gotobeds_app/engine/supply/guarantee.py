@@ -79,7 +79,7 @@ def finishable(world: World, remedy: str, first: int, last: int) -> bool:
 
 def routed(world: World, remedy: str) -> bool:
     """An input of the first recipe that makes `remedy` is one only Bryony's routes bring: the draw leaves its owing visits
-    off the days its finish is not guaranteed (`counter/customers.py`, `unfinished_on`)."""
+    off the days its finish is not guaranteed (`counter/draw/unfinished.py`, `unfinished_on`)."""
     recipe = recipe_for(world, remedy)
     return recipe is not None and any(x in {g for s in world.content.sourcing if is_route(world, s) for g, _ in s.brings}
                                       for x, _ in recipe.inputs)

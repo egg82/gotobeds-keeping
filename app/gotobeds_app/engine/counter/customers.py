@@ -25,7 +25,7 @@ has turned nothing is seen but what the season itself drew, so the first season'
 seen. An entry that waits (`events`, or a `when` on beats) is passed over on a day it cannot come (`off_on`), never spent, and the
 season's shuffles hold it all the same, so it changes no draw before the day it opens (the draws are kept per seed and per `holding`)."""
 
-from collections.abc import Callable, Collection
+from collections.abc import Collection
 from dataclasses import dataclass, field
 
 from ..chance import block
@@ -35,6 +35,8 @@ from ..passing.beat_state import holds
 from ..passing.kept import Kept
 from ..state import State
 from ..world import World
+from .draw.rounds import Round
+from .draw.unfinished import unfinished_on
 
 FRONT = (Slot.MORNING, Slot.AFTERNOON)
 
@@ -103,43 +105,6 @@ def _holding_now(state: State, world: World) -> frozenset[int]:
         i for i, c in enumerate(pool.pool) if c.when is not None and holds(state, world, c.when))
 
 
-@dataclass
-class _Guaranteed:
-    """The route-plant remedies of a pool and, for each, the days its finish is guaranteed (worked out once, on asking), for the
-    parts of the content that decide it."""
-    parts: tuple[object, ...]
-    routed: frozenset[str]
-    days: dict[tuple[str, int], bool] = field(default_factory=dict[tuple[str, int], bool])
-
-
-_guaranteed = Kept[None, _Guaranteed]()
-
-
-def unfinished_on(world: World, day: int) -> frozenset[str]:
-    """The pool's visits that owe a made remedy of a route's plant (`routed`) whose finish is not guaranteed by the pool's
-    `promise_days` after `day` (`finishable`): the draw does not bring them that day. Kept for every world that shares the
-    recipes, ingredients, sourcing, lots, picking and calendar, since a draw asks every played day."""
-    pool, content = world.content.customers, world.content
-    if pool is None or pool.promise_days is None:
-        return frozenset()
-    from ..supply.guarantee import finishable, routed  # the guarantee reads making, which reads the counter, which reads this module
-    parts = (content.recipes, content.ingredients, content.lots, content.picking, pool.promise_days)
-    kept = _guaranteed.of(content.sourcing, world.calendar)
-    got = kept.get(None)
-    if got is None or any(a is not b for a, b in zip(got.parts, parts)):
-        owed = {r.hands_over for c in pool.pool if (v := content.visit_by_id.get(c.visit)) is not None
-                for r in v.on_outcome.values() if r.hands_over is not None}
-        got = kept[None] = _Guaranteed(parts, frozenset(r for r in owed if routed(world, r)))
-
-    def assured(remedy: str) -> bool:
-        if (remedy, day) not in got.days:
-            got.days[remedy, day] = finishable(world, remedy, day, day + (pool.promise_days or 0))
-        return got.days[remedy, day]
-
-    return frozenset(c.visit for c in pool.pool if (v := content.visit_by_id.get(c.visit)) is not None
-                     and not all(assured(r.hands_over) for r in v.on_outcome.values() if r.hands_over in got.routed))
-
-
 def waiting_on(world: World, day: int, held: frozenset[int] | None) -> frozenset[str]:
     """The pool's visits that wait on `day`: an entry whose `events` skip the day, or whose `when` has not held yet
     (`held` None: every `when` holds)."""
@@ -184,36 +149,10 @@ def away_on(content: Content, day: int, villagers: tuple[str, ...], problems: di
 
 
 @dataclass
-class _Round:
-    """A season's turns: how many each villager has had, and so who is next."""
-    seed: int
-    season: str
-    villagers: tuple[str, ...]
-    turns: dict[str, int] = field(default_factory=dict[str, int])
-    shuffles: dict[int, list[str]] = field(default_factory=dict[int, list[str]])
-
-    def take(self, can: Callable[[str], bool]) -> str | None:
-        """The villager who `can` come and has had the fewest turns, the earliest in that round's shuffle among them
-        (round `k` is block `k` of the stream, `chance.py`, `nth`); None when no one can. A villager who could not come
-        keeps their turns, so comes first once they can, and never holds the slot."""
-
-        def key(v: str) -> tuple[int, int]:
-            k = self.turns.get(v, 0)
-            if k not in self.shuffles:
-                self.shuffles[k] = block(self.seed, f"customers.{self.season}", k, self.villagers)
-            return k, self.shuffles[k].index(v)
-
-        who = min(filter(can, self.villagers), key=key, default=None)
-        if who is not None:
-            self.turns[who] = self.turns.get(who, 0) + 1
-        return who
-
-
-@dataclass
 class _Bag:
     """A season's draw: its round, each villager's problems in their stream's order, and the problems spent."""
     content: Content
-    round: _Round
+    round: Round
     problems: dict[str, tuple[str, ...]]
     spent: set[str] = field(default_factory=set[str])
 
@@ -244,7 +183,7 @@ def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
     for v in villagers:
         own = tuple(c.visit for c in pool.of(season) if content.visit_by_id[c.visit].villager == v)
         problems[v] = tuple(block(seed, f"customers.{season}.{v}", 0, own))
-    return _Bag(content, _Round(seed, season, villagers), problems)
+    return _Bag(content, Round(seed, season, villagers), problems)
 
 
 def wanted(content: Content, played: PlayedDay, slot: Slot) -> int:
