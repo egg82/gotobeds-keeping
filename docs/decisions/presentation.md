@@ -62,6 +62,10 @@ down, as on any phone (the counter's, the back room's, whose rings wrap onto row
 sideways, and the diagnosis screen's), and the mortar's recipes scroll in their own box under its head; the window sheet
 fits the screen without scrolling. Every line and control still shows whole inside the screen's width. Clips
 that size found are held by name in `app/client/render/fit/held.mjs`, a list that only shrinks (empty now).
+The threading, unthreading and bottle screens are walked there too. Their layer is the phone's column in the same sense (it
+scrolls down on a phone, as the counter does, so a player with a long reading can reach the foot), and what it must not do
+is run wider than the screen: on a phone the ring takes the screen's width, shrinking from its whole-scale size, and a
+crowded ring's captions wrap at a share of the screen's width.
 The bought art never enters git or a public image (`docs/engineering/shipping.md`, "Assets"); screenshots of the game in the
 README may show it (owner, 2026-11-30).
 

@@ -30,8 +30,10 @@ const PREFS = ['normal', 'large', 'larger'].flatMap((size) => ['pixel', 'plain']
 const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
 
 /** What a 390-wide phone at 150% browser zoom (260x563) is walked on: the counter, a cart afternoon's supplies sheet, lot cards and
- * payment prompt, the End sheet, the mortar, the back room, the window and the diagnosis table. */
+ * payment prompt, the End sheet, the mortar, the threading, bottle and unthreading screens, the back room, the window
+ * and the diagnosis table. */
 const PHONE = ['resting, with a commission on the wall', 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'mortar', 'mortar, asking who the tea is for',
+  'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
   'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
 
 /** CI's walk: the 1080p laptop and the smallest art scale (whose type floor makes text the largest share of the screen),

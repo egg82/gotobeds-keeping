@@ -1,9 +1,11 @@
 """The ending scenes' check (`sim/scenes/endings.py`) goes red on a scene waiting on an ending that no route on file
-brings, stays quiet on one a route brings, and judges only the held lines of the beats it checked. A beat a scene waits
+brings, stays quiet on one a route brings, and judges only the held lines of the beats it checked. A sharded sweep steers each scene in one shard, and leaves a held
+line naming no scene to the combine step (`absent`). A beat a scene waits
 on unmet is not steered to come, and The shop's middle colouring has a candidate that stops taking work in its band."""
 
 import json
 import random
+from collections.abc import Callable
 from dataclasses import replace
 from functools import partial
 from pathlib import Path
@@ -14,10 +16,12 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, Decline, Slot, When, new_game, when_of
 from gotobeds_app.engine.endings.colour import SHOP_BANDS
 from gotobeds_app.sim import play
+from gotobeds_app.sim.run import Failure
 from gotobeds_app.sim.scenes import check_ending_scenes, endings
 from gotobeds_app.sim.branches.check import aims
 from gotobeds_app.sim.scenes.endings import candidates, ending_beats
 from gotobeds_app.sim.scenes.leanings import candidate_player
+from gotobeds_app.sim.sweep.shard import Shard, use
 from gotobeds_app.sim.violation import BRANCH_REACHABLE
 from tests.sim_contract.lib import library
 
@@ -89,3 +93,25 @@ def test_some_customers_has_a_candidate_that_declines_work_once_its_band_is_kept
     kept = replace(start, results=(*start.results, *(("bryony_tom_cough", "bryony_told"),) * SHOP_BANDS[0]))
     asked = [candidate_player(world, c)(kept, lib, world, random.Random(1)) for c in candidates(lib, "shop_some", day, when)]
     assert Decline("bryony_gran_tired") in asked
+
+
+@pytest.fixture
+def sharded():
+    yield use
+    use(Shard())
+
+
+def test_each_scene_is_steered_in_one_shard_only(tmp_path: Path, sharded: Callable[[Shard], None]):
+    played: list[str] = []
+    for index in (0, 1):
+        sharded(Shard(index, 2))
+        played += [b.beat for b in check_ending_scenes(_planted(), only=frozenset({REACHED}), held_file=_held(tmp_path, {}), absent=[]).branches]
+    assert played == [REACHED]
+
+
+def test_a_held_line_naming_no_scene_goes_to_absent_not_to_the_leg(tmp_path: Path):
+    absent: list[Failure] = []
+    held = _held(tmp_path, {UNREACHED: 5, "no_such_scene": 9})
+    found = check_ending_scenes(_planted(), only=frozenset({UNREACHED, "no_such_scene"}), held_file=held, absent=absent)
+    assert not found.failures
+    assert [f.violation.detail for f in absent] == ["no_such_scene is held under #9 and is not checked"]
