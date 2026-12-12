@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 340,
+  "commands": 348,
   "day": 149,
   "month": 6,
   "day_of_month": 30,
@@ -25,7 +25,15 @@
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
-    "count": 7,
+    "count": 8,
+    "no_more": false
+   },
+   {
+    "id": "bog_myrtle",
+    "kind": "ingredient",
+    "name": "Bog myrtle",
+    "icon": "myrtle",
+    "count": 1,
     "no_more": false
    },
    {
@@ -57,7 +65,7 @@
     "kind": "ingredient",
     "name": "Comfrey",
     "icon": "comfrey",
-    "count": 7,
+    "count": 8,
     "no_more": false
    },
    {
@@ -77,14 +85,6 @@
     "no_more": false
    },
    {
-    "id": "horse_chestnut",
-    "kind": "ingredient",
-    "name": "Horse chestnuts",
-    "icon": "chestnut",
-    "count": 2,
-    "no_more": false
-   },
-   {
     "id": "salt",
     "kind": "ingredient",
     "name": "Salt",
@@ -97,7 +97,7 @@
     "kind": "ingredient",
     "name": "Sundew",
     "icon": "sundew",
-    "count": 2,
+    "count": 1,
     "no_more": false
    },
    {
@@ -105,7 +105,7 @@
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 6,
+    "count": 7,
     "no_more": false
    }
   ],
@@ -364,8 +364,8 @@
    "room_after_next": 0,
    "mornings_slept": 2,
    "sleep_band": 1,
-   "memories_spent": 4,
-   "next_memory": "Barley water",
+   "memories_spent": 1,
+   "next_memory": "Goose-fat rub",
    "forgot_ebba": false,
    "kept_label": null,
    "blank_line": {
@@ -392,10 +392,6 @@
   "chalk": {
    "readings": [
     {
-     "inches": 41,
-     "stuck": true
-    },
-    {
      "inches": 38,
      "stuck": false
     },
@@ -405,6 +401,10 @@
     },
     {
      "inches": 32,
+     "stuck": false
+    },
+    {
+     "inches": 29,
      "stuck": false
     }
    ],
@@ -423,7 +423,7 @@
    "door.notice": null,
    "window.sill": "sill_green",
    "wall.shelf": "wallshelf_c",
-   "wall.cups": null,
+   "wall.cups": "two_cups",
    "wall.jar": "linctus_jar",
    "counter.cups": null,
    "counter.mid_a": null,
@@ -566,20 +566,28 @@
   "end_lands": {
    "slot": "morning",
    "day": {
-    "day": 150,
+    "day": 152,
     "month": 7,
-    "day_of_month": 1,
-    "weekday": "wednesday",
+    "day_of_month": 3,
+    "weekday": "friday",
     "years_ahead": 0,
     "feast": null,
-    "village_names": [],
+    "village_names": [
+     "Carter"
+    ],
     "moon": "waning_gibbous",
-    "events": [],
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     }
+    ],
     "closed": [],
     "season": "green",
     "weather": "fog"
    },
-   "past_next": false
+   "past_next": true
   },
   "week": [
    {
@@ -623,7 +631,7 @@
      "season": "green",
      "weather": "fog"
     },
-    "played": true,
+    "played": false,
     "due": []
    },
    {
@@ -900,7 +908,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 340,
+  "after": 348,
   "said": [
    {
     "line": {

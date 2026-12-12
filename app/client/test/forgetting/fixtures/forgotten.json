@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 156,
+  "commands": 165,
   "day": 44,
   "month": 3,
   "day_of_month": 17,
@@ -25,7 +25,7 @@
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
-    "count": 5,
+    "count": 6,
     "no_more": false
    },
    {
@@ -65,7 +65,7 @@
     "kind": "ingredient",
     "name": "Comfrey",
     "icon": "comfrey",
-    "count": 5,
+    "count": 6,
     "no_more": false
    },
    {
@@ -101,10 +101,10 @@
     "no_more": false
    },
    {
-    "id": "sundew",
+    "id": "salt",
     "kind": "ingredient",
-    "name": "Sundew",
-    "icon": "sundew",
+    "name": "Salt",
+    "icon": "salt",
     "count": 1,
     "no_more": false
    },
@@ -113,7 +113,7 @@
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 5,
+    "count": 6,
     "no_more": false
    }
   ],
@@ -1033,7 +1033,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 156,
+  "after": 165,
   "said": [
    {
     "line": {

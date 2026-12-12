@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 233,
+ "commands": 240,
  "day": 79,
  "month": 4,
  "day_of_month": 21,
@@ -77,7 +77,15 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 6,
+   "count": 7,
+   "no_more": false
+  },
+  {
+   "id": "bog_myrtle",
+   "kind": "ingredient",
+   "name": "Bog myrtle",
+   "icon": "myrtle",
+   "count": 1,
    "no_more": false
   },
   {
@@ -109,7 +117,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 6,
+   "count": 7,
    "no_more": false
   },
   {
@@ -145,19 +153,11 @@
    "no_more": false
   },
   {
-   "id": "sundew",
-   "kind": "ingredient",
-   "name": "Sundew",
-   "icon": "sundew",
-   "count": 1,
-   "no_more": false
-  },
-  {
    "id": "valerian",
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 5,
+   "count": 6,
    "no_more": false
   }
  ],

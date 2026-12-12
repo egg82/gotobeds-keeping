@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 155,
+ "commands": 164,
  "day": 44,
  "month": 3,
  "day_of_month": 17,
@@ -65,11 +65,11 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "lettice_nothing",
-    "kind": "nothing",
-    "name": "Ask for nothing",
+    "term": "lettice_carters",
+    "kind": "secret",
+    "name": "Ask her to tell you something she has heard",
     "brings": [],
-    "page": null
+    "page": "Horse chestnuts"
    },
    "declinable": false,
    "let_go": {
@@ -88,7 +88,7 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 5,
+   "count": 6,
    "no_more": false
   },
   {
@@ -128,7 +128,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 5,
+   "count": 6,
    "no_more": false
   },
   {
@@ -164,10 +164,10 @@
    "no_more": false
   },
   {
-   "id": "sundew",
+   "id": "salt",
    "kind": "ingredient",
-   "name": "Sundew",
-   "icon": "sundew",
+   "name": "Salt",
+   "icon": "salt",
    "count": 1,
    "no_more": false
   },
@@ -176,7 +176,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 5,
+   "count": 6,
    "no_more": false
   }
  ],

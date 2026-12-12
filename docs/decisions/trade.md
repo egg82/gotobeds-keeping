@@ -76,10 +76,26 @@ and cloves) share the cycle with salt and spirits: an eight-day window always ho
 (four days held two, and six goods did not fit). That is a content check, not a hope: every pool visit that owes a remedy, from every
 day it can come, must have the remedy's goods offered and sourceable a day at a time inside `promise_days` of that day
 (`_pool_promises`, `content/supply_checks.py`); the six goods fill the first two loads of the cycle so a customer who comes on
-day 1 or 2, with only those two carts and day 2's own in their eight days, still has every good. The hot salt bag is a green
-visit's alone. Two promises owing one remedy at once is a squeeze the player settles with the move rule
+day 1 or 2, with only those two carts and day 2's own in their eight days, still has every good. The hot salt bag is owed
+only for Josiah's tooth wind, in thaw and green, and only on a carter day. Two promises owing one remedy at once is a squeeze the player settles with the move rule
 (`docs/decisions/counter.md`, "A promised remedy is set aside, and collected"); the route floor fails a run that is
 offered no move.
+
+## Pool remedies come from Ebba's shelf, not the routes
+
+No pool remedy is made from a plant Bryony would pick on a walk: the remedies the pool's customers are given from the
+shelf are on Ebba's shelf in every season, since herbs are dried and kept and the shelf is that stock (the owner's
+choice, #828). A remedy has one nature across the pool, made or from the shelf, since the case foot says which
+(`two_natures`, `app/gotobeds_app/content/customers/checks.py`), and a pool entry that can owe a made remedy but that the
+draw brings on no played day of a season it is listed for is refused (`never_drawable`,
+`app/gotobeds_app/content/supply_checks.py`).
+
+- **Rejected:** Wednesday picking routes (#828, built on a branch and not merged): on a picking Wednesday the player
+  would choose which of Ebba's routes Bryony walks, each bringing the wild plants in season. Dried herbs keep, and Ebba's
+  shelf is that stock, so no pool remedy needs a fresh plant. Of everything the shop's work needs, the herb bed lacks only
+  sundew, and Bryony already brings that when asked. A weekly stop with no decision in it is a chore (owner, 2026-12-12).
+- **Rejected:** making the pool's coltsfoot and willow-bark teas from what the routes bring. It held those customers off
+  the days the plant was out of season, and cut the visits that then could never come.
 
 ## The cart holds its afternoon
 

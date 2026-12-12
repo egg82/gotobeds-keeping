@@ -13,6 +13,8 @@ played day's count can be met.
   scene the pool gives it), an offer, or a reply that owes night work, hands a remedy over for anything but the real problem, pays, asks terms, credits a patron, sets its own trust or lets go of a keeping.
 - `no_promise_days` at `customers.promise_days` and `no_call_back` at `customers.call_back` for a pool visit that hands a
   remedy over while the pool names none, and `unknown_id` at `customers.call_back` for no line.
+- `two_natures` at `customers.pool[i].visit` for a visit that wins with a remedy from Ebba's shelf (no `hands_over`) when
+  another pool visit wins with the remedy of the same name owed made: one remedy has one nature everywhere.
 - `no_missed_exit` at `customers.pool[i].visit` for a visit with no `missed` exit of its own: a wrong serve of a pool
   visit would otherwise leave with the served one.
 - `meets_not_winner` at `customers.pool[i].visit` for a visit whose `real_problem` outcomes are not exactly the outcomes
@@ -53,6 +55,23 @@ def _plain(v: Visit) -> bool:
 def _verdict(v: Visit, case: Case) -> bool:
     won = {case.remedy(a.remedy).outcome for a in winners(case)}
     return won == {o for o, r in v.on_outcome.items() if r.meets == "real_problem"}
+
+
+def _one_nature(content: Content, pool: Customers, cases: Mapping[str, Case]) -> Iterator[Problem]:
+    """The remedies the pool's visits win with, by the name the case foot shows: one made in some entry (`hands_over`) is made
+    in every entry that wins with it."""
+    winning: list[tuple[int, str, bool]] = []
+    for i, c in enumerate(pool.pool):
+        visit = content.visit_by_id.get(c.visit)
+        case = cases.get(visit.case or "") if visit is not None else None
+        if visit is None or case is None:
+            continue
+        for remedy in case.remedies:
+            reply = visit.on_outcome.get(remedy.outcome)
+            if reply is not None and reply.meets == "real_problem":
+                winning.append((i, remedy.name, reply.hands_over is not None))
+    made = {name for _, name, owed in winning if owed}
+    yield from (Problem(f"customers.pool[{i}].visit", "two_natures", (name,)) for i, name, owed in winning if name in made and not owed)
 
 
 def _when(content: Content, c: Customer, w: str) -> Iterator[Problem]:
@@ -117,6 +136,7 @@ def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Ca
     if pool is not None:
         yield from _pool(content, calendar, pool, cases)
         yield from _owing(content, pool)
+        yield from _one_nature(content, pool, cases)
         yield from _returns(content, pool)
     yield from check_grids(content, cases)
     yield from check_family_rows(content, cases)

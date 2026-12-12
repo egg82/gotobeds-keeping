@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 146,
+  "commands": 147,
   "day": 33,
   "month": 3,
   "day_of_month": 6,
@@ -71,14 +71,6 @@
     "no_more": false
    },
    {
-    "id": "camphor",
-    "kind": "ingredient",
-    "name": "Camphor",
-    "icon": "salt",
-    "count": 1,
-    "no_more": false
-   },
-   {
     "id": "cloves",
     "kind": "ingredient",
     "name": "Cloves",
@@ -119,17 +111,17 @@
     "no_more": false
    },
    {
-    "id": "mustard_seed",
+    "id": "pearl_barley",
     "kind": "ingredient",
-    "name": "Mustard seed",
+    "name": "Pearl barley",
     "icon": "salt",
     "count": 1,
     "no_more": false
    },
    {
-    "id": "pearl_barley",
+    "id": "salt",
     "kind": "ingredient",
-    "name": "Pearl barley",
+    "name": "Salt",
     "icon": "salt",
     "count": 1,
     "no_more": false
@@ -865,7 +857,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 146,
+  "after": 147,
   "said": [
    {
     "line": {

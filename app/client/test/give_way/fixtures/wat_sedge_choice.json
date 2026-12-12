@@ -1,6 +1,6 @@
 {
- "save_id": 3,
- "commands": 135,
+ "save_id": 1,
+ "commands": 147,
  "day": 40,
  "month": 3,
  "day_of_month": 13,
@@ -379,7 +379,7 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 4,
+   "count": 5,
    "no_more": false
   },
   {
@@ -411,7 +411,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 4,
+   "count": 5,
    "no_more": false
   },
   {
@@ -439,6 +439,14 @@
    "no_more": false
   },
   {
+   "id": "salt",
+   "kind": "ingredient",
+   "name": "Salt",
+   "icon": "salt",
+   "count": 1,
+   "no_more": false
+  },
+  {
    "id": "sundew",
    "kind": "ingredient",
    "name": "Sundew",
@@ -451,7 +459,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 4,
+   "count": 5,
    "no_more": false
   }
  ],
@@ -507,41 +515,8 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 2,
-   "refused": "not_in_stock",
-   "missing": [
-    {
-     "ingredient": {
-      "id": "salt",
-      "name": "Salt",
-      "icon": "salt"
-     },
-     "count": 1,
-     "short": 1,
-     "sources": [
-      {
-       "kind": "event",
-       "name": "The carter",
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": [
-        "tuesday",
-        "friday"
-       ]
-      },
-      {
-       "kind": "trade",
-       "name": null,
-       "who": {
-        "id": "josiah",
-        "name": "Josiah Thurlow",
-        "portrait": "josiah"
-       },
-       "slot": null,
-       "weekdays": []
-      }
-     ]
-    }
-   ],
+   "refused": null,
+   "missing": [],
    "owed_to": [],
    "preselected": null
   },
@@ -838,41 +813,8 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 1,
-   "refused": "not_in_stock",
-   "missing": [
-    {
-     "ingredient": {
-      "id": "salt",
-      "name": "Salt",
-      "icon": "salt"
-     },
-     "count": 1,
-     "short": 1,
-     "sources": [
-      {
-       "kind": "event",
-       "name": "The carter",
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": [
-        "tuesday",
-        "friday"
-       ]
-      },
-      {
-       "kind": "trade",
-       "name": null,
-       "who": {
-        "id": "josiah",
-        "name": "Josiah Thurlow",
-        "portrait": "josiah"
-       },
-       "slot": null,
-       "weekdays": []
-      }
-     ]
-    }
-   ],
+   "refused": null,
+   "missing": [],
    "owed_to": [],
    "preselected": null
   }
