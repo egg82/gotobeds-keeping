@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 145,
+ "commands": 146,
  "day": 33,
  "month": 3,
  "day_of_month": 6,
@@ -102,11 +102,11 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "abner_nothing",
-    "kind": "nothing",
-    "name": "Ask for nothing",
+    "term": "abner_salt",
+    "kind": "secret",
+    "name": "Ask him to teach you something he knows",
     "brings": [],
-    "page": null
+    "page": "Salt"
    },
    "declinable": false,
    "let_go": {
@@ -126,14 +126,6 @@
    "name": "Angelica",
    "icon": "angelica",
    "count": 5,
-   "no_more": false
-  },
-  {
-   "id": "camphor",
-   "kind": "ingredient",
-   "name": "Camphor",
-   "icon": "salt",
-   "count": 1,
    "no_more": false
   },
   {
@@ -177,17 +169,17 @@
    "no_more": false
   },
   {
-   "id": "mustard_seed",
+   "id": "pearl_barley",
    "kind": "ingredient",
-   "name": "Mustard seed",
+   "name": "Pearl barley",
    "icon": "salt",
    "count": 1,
    "no_more": false
   },
   {
-   "id": "pearl_barley",
+   "id": "salt",
    "kind": "ingredient",
-   "name": "Pearl barley",
+   "name": "Salt",
    "icon": "salt",
    "count": 1,
    "no_more": false
