@@ -412,8 +412,10 @@ too little stock: the player decides who a scarce jar is for (owner direction on
 - **A set-aside unit moves only by the player's word.** Once set aside, a unit goes to the villager it was set aside for
   unless the player moves it: "Set one aside" takes from the shelf, never from another promise, and nothing moves a unit
   on its own. When two promises owe one remedy and only one holds a unit, the note of the one without it offers to take
-  the one set aside for the other, naming that villager (`MoveAside(visit, source)`, wire `move_aside`,
-  `app/gotobeds_app/engine/counter/aside.py`; the note's `move` field). It re-points the unit and nothing else: no hours,
+  the one set aside for the other, naming that villager: "Use Amos's mustard plaster" (`MoveAside(visit, source)`, wire
+  `move_aside`, `app/gotobeds_app/engine/counter/aside.py`; the note's `move` field), drawn as "Set one aside" is and on
+  its own row. The page offers it only while the shelf holds no unit of the remedy, because then "Set one aside" costs
+  nobody anything and the move would cost another promise (design ruling on #828). It re-points the unit and nothing else: no hours,
   no stock, no echo, and the promise left without one is owed again and lapses on its due day like any other. Refused
   `not_owed` (either promise is not open for a counter remedy), `not_same_remedy`, `already_set_aside` (the target holds
   one) and `nothing_set_aside` (the source holds none). A call-back already due this slot passes to the villager who now

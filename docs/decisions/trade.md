@@ -76,8 +76,9 @@ and cloves) share the cycle with salt and spirits: an eight-day window always ho
 day it can come, must have the remedy's goods offered and sourceable a day at a time inside `promise_days` of that day
 (`_pool_promises`, `content/supply_checks.py`); the six goods fill the first two loads of the cycle so a customer who comes on
 day 1 or 2, with only those two carts and day 2's own in their eight days, still has every good. The hot salt bag is a green
-visit's alone. Two promises owing one remedy at once is the squeeze the route floor reports until a rule for moving a
-set-aside unit exists (`docs/decisions/counter.md`, "A promised remedy is set aside, and collected").
+visit's alone. Two promises owing one remedy at once is a squeeze the player settles with the move rule
+(`docs/decisions/counter.md`, "A promised remedy is set aside, and collected"); the route floor fails a run that is
+offered no move.
 
 ## The cart holds its afternoon
 
