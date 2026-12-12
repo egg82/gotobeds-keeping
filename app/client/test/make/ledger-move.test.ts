@@ -1,11 +1,12 @@
 // The wall note of a promise that lacks a unit offers to take the one set aside for another villager, and draws the cart
 // lines the API composes; both are keyed on the API's fields (`move`, `cart_next`, `cart_missed`).
 import assert from 'node:assert/strict';
-import type { LineView, StateView } from '../../src/api';
+import type { CommandResult, LineView, StateView } from '../../src/api';
 import { labelOf } from '../../src/actions/vocabulary';
 import { drawLedger, noteOf } from '../../src/counter/talk/ledger';
 import { asDoc, asFake, FakeDocument } from '../dom';
 import commissionDue from '../counter/fixtures/state_commission_due_today.json';
+import orderedCart from '../source/fixtures/ordered_cart.json';
 
 const base = (commissionDue as StateView).ledger[0]!;
 const line = (text: string): LineView => ({ id: 'cart_line', speaker: { kind: 'shop', id: null, name: 'The shop' }, mood: 'neutral', spans: [{ text, points_at: [], cue: null }], figures: [] });
@@ -40,3 +41,18 @@ const day = base.due;
 assert.deepEqual(texts({ ...base, cart_next: { ingredient, day, line: line(next) } }), [next]);
 assert.deepEqual(texts({ ...base, cart_missed: { ingredient, day, line: line(missed) } }), [missed]);
 assert.equal(noteOf({ ...base, cart_next: { ingredient, day, line: line(next) } }).cartNext, next);
+
+// An ingredient a dated cart line names gets that line alone: its generic where-line goes, keyed on the ingredient id. The
+// other ingredients keep theirs, and a line for an ingredient the note does not lack replaces nothing.
+const lacking = (orderedCart as CommandResult).state.ledger[0]!;
+const valerian = lacking.needs[0]!;
+const comfrey = { ...valerian, ingredient: { id: 'comfrey', name: 'Comfrey', icon: null } };
+const dated = (id: string) => ({ ingredient: { ...valerian.ingredient, id }, day, line: line(`Needs ${id} · Josiah's cart, Friday 6 February`) });
+const needsOf = (entry: StateView['ledger'][number]) => drawn(entry).all().filter((e) => e.className === 'needs').map((e) => e.text);
+const both = { ...lacking, needs: [valerian, comfrey] };
+assert.deepEqual(needsOf({ ...lacking, cart_next: dated(valerian.ingredient.id) }), ["Needs valerian · Josiah's cart, Friday 6 February"]);
+assert.deepEqual(needsOf({ ...both, cart_next: dated(valerian.ingredient.id) }),
+  ["Needs comfrey · Ebba's herb bed, afternoons", "Needs valerian · Josiah's cart, Friday 6 February"]);
+assert.deepEqual(needsOf({ ...lacking, cart_next: dated('comfrey') }),
+  ["Needs valerian · Ebba's herb bed, afternoons", "Needs comfrey · Josiah's cart, Friday 6 February"]);
+assert.deepEqual(needsOf(lacking), ["Needs valerian · Ebba's herb bed, afternoons"], 'no dated line: the generic line stays');

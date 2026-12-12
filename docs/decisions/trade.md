@@ -53,7 +53,8 @@ Coldhythe without your order."; with some bought, "Josiah's cart goes on to Cold
 good. With every lot bought there is no line. One line under the week
 strip, at the panel's normal text size, names the lots: "Next cart, Friday: salt, spirits." or "Josiah's cart today: salt,
 spirits.". A commission lacking an input a cart lot brings says where and when, in the existing shape: "Needs mustard seed
-· Josiah's cart, Friday" for the soonest cart day on or before its due day (`LedgerView.cart_next`, from `lots.needs`).
+· Josiah's cart, Friday" for the soonest cart day on or before its due day (`LedgerView.cart_next`, from `lots.needs`). That line replaces the ingredient's own where-line on the wall note (the page leaves
+the ingredient out of the generic lines, keyed on its id); the generic line stays where no dated line exists.
 When a pool promise lapses, the End sheet's lapse says the last chance it had, under its own line: "Josiah's cart had mustard seed on
 Friday." for the last cart day inside its window (`promise_days` back from its due day) that carried an input the shop
 lacked (`LedgerView.cart_missed`, from `lots.missed`). Both days are fields from the rotation (`engine.cart_days`), the
