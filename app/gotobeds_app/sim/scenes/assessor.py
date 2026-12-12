@@ -19,6 +19,7 @@ from ..branches.pool import Forked
 from ..branches.steer import Aim
 from .workings import paced, working_aims
 from ..policies.load import load_policies
+from ..sweep.shard import mine, pick
 
 HELD_FILE = Path(__file__).with_name("assessor_held.json")
 SEED = 1
@@ -124,7 +125,11 @@ def climb(library: Library, target: Target) -> Branch:
 
 
 def check_assessor(library: Library, jobs: int = 1, held_file: Path = HELD_FILE) -> Climbed:
-    """Every target's branch, played across `jobs` processes, judged against the held list."""
+    """Every target's branch, played across `jobs` processes, judged against the held list; a sharded sweep plays the
+    targets its shard owns (`sweep/shard.py`), and holds the others' scenes aside."""
+    found = targets(library.world())
+    own = pick(found, mine([(SEED, f"assessor:{t.stage}") for t in found]))
     with Forked(library, jobs) as pool:
-        branches = tuple(_climbed(library, pool, list(targets(library.world())), max(jobs, 1)))
-    return Climbed(branches, judged(branches, load_held(held_file), "assessor"))
+        branches = tuple(_climbed(library, pool, list(own), max(jobs, 1)))
+    others = {t.scene for t in found} - {t.scene for t in own}
+    return Climbed(branches, judged(branches, {b: n for b, n in load_held(held_file).items() if b not in others}, "assessor"))
