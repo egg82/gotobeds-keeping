@@ -17,7 +17,7 @@ from gotobeds_app.sim.scenes import check_ending_scenes, endings
 from gotobeds_app.sim.scenes.endings import candidates, ending_beats
 from gotobeds_app.sim.scenes.parts import Part, load_split
 from gotobeds_app.sim.sweep.shard import Shard, fresh, parts, recorded, use
-from tests.branch_contract.test_ending_scenes import REACHED, held_list, planted
+from tests.branch_contract.test_ending_scenes import REACHED, held_list, planted, stood_run
 from tests.sim_contract.lib import library
 
 COUNT = 3
@@ -33,9 +33,9 @@ def sharded():
 
 @pytest.fixture
 def six_candidates(monkeypatch: pytest.MonkeyPatch) -> Callable[[set[int]], None]:
-    """`REACHED` searched over six candidates, of which only those at the given positions bring it: each is played as the
-    scene's one real candidate (it comes), or as the same player stopped on day 3 (it cannot)."""
-    real_play, real_player = endings.play, endings.candidate_player
+    """`REACHED` searched over six candidates, of which only those at the given positions bring it: each is played as a run
+    that brings the scene (`stood_run`), or as one that brings nothing."""
+    real_player = endings.candidate_player
     lib = planted()
     beat, day, when = next(t for t in ending_beats(lib.world()) if t[0] == REACHED)
     first = next(iter(candidates(lib, beat, day, when)))
@@ -48,7 +48,7 @@ def six_candidates(monkeypatch: pytest.MonkeyPatch) -> Callable[[set[int]], None
             return i, real_player(world, first)
 
         def played(lib: Library, seed: int, name: str, day: int, using: tuple[int, Player], checked: bool = True) -> Run:
-            return real_play(lib, seed, name, day if using[0] in brings else 3, using=using[1], checked=False)
+            return stood_run(REACHED if using[0] in brings else None)
 
         monkeypatch.setattr(endings, "candidates", some)
         monkeypatch.setattr(endings, "candidate_player", player)
