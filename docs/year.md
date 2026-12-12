@@ -8,6 +8,8 @@ its row's beat becomes the visit's id. `app/tests/content/test_year_plan.py` hol
 The story bible's Story tab sets the patrons' visits, their order and deadlines, and the fixed dates; this file only
 puts them on days. Where the bible and this table differ, the bible wins and the table moves.
 
+Picking Wednesdays (`picking` in the calendar, `docs/decisions/trade.md`, "Bryony walks the route you pick"): each Wednesday from day 80 (Wed 22 Apr) to day 234 (Wed 23 Sep) is a played day with no customers, where the afternoon is a route Bryony walks or the herb bed. They have no rows below because nothing happens on them but the choice; the walk-closing tie and her wary morning are in the decisions file.
+
 ## How it is laid out
 
 - **Chapters, with skips between them.** Each chapter is an arc that ends on a day with `ends_arc` and its `skip_line`;

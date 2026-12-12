@@ -1133,17 +1133,23 @@
   "camphor",
   "cloves",
   "cold_eel",
+  "coltsfoot",
   "comfrey",
+  "elderberries",
   "ginger",
   "goose_fat",
+  "horehound",
   "horse_chestnut",
   "mustard_seed",
   "pearl_barley",
+  "peppermint",
   "sage",
   "salt",
   "spirits",
   "sundew",
-  "valerian"
+  "valerian",
+  "willow_bark",
+  "yarrow"
  ],
  "introduction": [
   "back_room",
@@ -1361,6 +1367,7 @@
   "cart_spirits",
   "carter_order",
   "herb_bed",
+  "route_coldhythe",
   "route_drove",
   "route_holt",
   "route_lode"

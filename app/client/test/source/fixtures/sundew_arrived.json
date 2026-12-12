@@ -1,5 +1,5 @@
 {
- "save_id": 49,
+ "save_id": 38,
  "commands": 27,
  "day": 6,
  "month": 2,
@@ -164,13 +164,6 @@
         "portrait": "bryony"
        },
        "slot": null,
-       "weekdays": []
-      },
-      {
-       "kind": "event",
-       "name": "Bryony's picking",
-       "who": null,
-       "slot": "afternoon",
        "weekdays": []
       }
      ]

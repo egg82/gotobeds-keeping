@@ -1,7 +1,7 @@
 """The sim plays Bryony's routes (docs/decisions/trade.md, "Bryony walks the route you pick"): a picking afternoon is
 answered with a route the stock-ahead buyer picks by what the shop is short of (seeded, never fresh random, when nothing
 is), the cart's buyer never takes a route for a lot, and every sim reader of a sourcing's `brings` asks `brings_on`, so a
-plant out of its window is not counted. Day 115 is Wed 27 May (no sundew), 122 Wed 3 Jun, 192 Wed 12 Aug (no valerian)."""
+plant out of its window is not counted. Day 115 is Wed 27 May (no sundew), 122 Wed 3 Jun, 192 Wed 12 Aug (no yarrow on the holt route, no coltsfoot)."""
 from collections import Counter
 from dataclasses import replace
 
@@ -24,12 +24,12 @@ def _afternoon(day: int, seed: int = 1) -> State:
 def test_the_buyer_picks_the_route_bringing_what_it_is_short_of() -> None:
     state = _afternoon(AUGUST)
     assert pick_route(state, WORLD, Counter(sundew=2)) == Source("route_lode")
-    assert pick_route(state, WORLD, Counter(angelica=2)) == Source("route_drove")
-    assert pick_route(state, WORLD, Counter(comfrey=2, valerian=5)) == Source("route_holt")
+    assert pick_route(state, WORLD, Counter(peppermint=2)) == Source("route_drove")
+    assert pick_route(state, WORLD, Counter(willow_bark=2)) == Source("route_holt")
 
 
 def test_a_plant_out_of_its_window_is_not_shortness_the_route_could_fill() -> None:
-    assert pick_route(_afternoon(AUGUST), WORLD, Counter(valerian=9, angelica=1)) == Source("route_drove")
+    assert pick_route(_afternoon(AUGUST), WORLD, Counter(coltsfoot=9, sundew=1)) == Source("route_lode")
 
 
 def test_with_nothing_short_the_pick_is_one_offered_route_and_the_same_for_the_same_state() -> None:
@@ -42,7 +42,7 @@ def test_a_picking_afternoon_is_answered_with_a_route_and_the_cart_buyer_never_t
     state = _afternoon(AUGUST)
     asked = stock_ahead(state, WORLD)
     assert isinstance(asked, Source) and asked.sourcing.startswith("route_")
-    assert buy(state, WORLD, Counter(comfrey=3, sundew=3, angelica=3)) is None
+    assert buy(state, WORLD, Counter(willow_bark=3, sundew=3, peppermint=3)) is None
 
 
 def test_no_route_is_picked_on_a_day_with_no_picking() -> None:
@@ -57,12 +57,12 @@ def test_the_deadline_reach_counts_a_route_plant_only_inside_its_window() -> Non
 
 def test_the_player_never_sources_a_route_for_a_plant_it_does_not_bring_that_day() -> None:
     bedless = replace(WORLD, content=replace(WORLD.content, sourcing=tuple(s for s in WORLD.content.sourcing if s.id != "herb_bed")))
-    assert source_for(_afternoon(AUGUST), bedless, set(), {"valerian"}) is None
-    assert source_for(_afternoon(AUGUST), bedless, set(), {"comfrey"}) == Source("route_holt")
+    assert source_for(_afternoon(AUGUST), bedless, set(), {"coltsfoot"}) is None
+    assert source_for(_afternoon(AUGUST), bedless, set(), {"willow_bark"}) == Source("route_holt")
 
 
 def test_the_guarantee_fork_offers_a_route_only_for_a_plant_it_brings_that_day() -> None:
     entry = Open(visit="x", due=AUGUST + 7)
     bare = replace(_afternoon(AUGUST), stock=())
-    assert Source("route_holt") not in tools(bare, LIBRARY, WORLD, entry, frozenset({"valerian"}))
-    assert Source("route_holt") in tools(bare, LIBRARY, WORLD, entry, frozenset({"comfrey"}))
+    assert Source("route_holt") not in tools(bare, LIBRARY, WORLD, entry, frozenset({"yarrow"}))
+    assert Source("route_holt") in tools(bare, LIBRARY, WORLD, entry, frozenset({"willow_bark"}))

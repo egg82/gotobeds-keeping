@@ -1,5 +1,5 @@
 {
- "save_id": 38,
+ "save_id": 1,
  "commands": 196,
  "day": 47,
  "month": 3,
@@ -139,13 +139,6 @@
        },
        "slot": null,
        "weekdays": []
-      },
-      {
-       "kind": "event",
-       "name": "Bryony's picking",
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": []
       }
      ]
     }
@@ -252,13 +245,6 @@
        "who": null,
        "slot": "afternoon",
        "weekdays": []
-      },
-      {
-       "kind": "event",
-       "name": "Bryony's picking",
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": []
       }
      ]
     },
@@ -274,13 +260,6 @@
       {
        "kind": "herb_bed",
        "name": null,
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": []
-      },
-      {
-       "kind": "event",
-       "name": "Bryony's picking",
        "who": null,
        "slot": "afternoon",
        "weekdays": []

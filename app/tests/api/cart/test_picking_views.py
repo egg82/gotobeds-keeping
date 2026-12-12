@@ -29,8 +29,8 @@ def test_each_route_card_brings_only_what_is_in_season_today() -> None:
     assert sorted(cards) == sorted(s.id for s in WORLD.content.sourcing if engine.is_route(WORLD, s) and engine.brings_on(WORLD, s, 192))
     holt = cards["route_holt"]
     assert [b.ingredient.id for b in holt.brings] == [x for x, _ in engine.brings_on(WORLD, next(s for s in WORLD.content.sourcing if s.id == "route_holt"), 192)]
-    assert [b.ingredient.id for b in holt.brings] == ["comfrey"], "valerian is out of its window in August"
-    assert {h.id for h in holt.holdings if h.kind == "ingredient"} == {"comfrey"}
+    assert [b.ingredient.id for b in holt.brings] == ["willow_bark"], "yarrow is out of its window on the holt route in August"
+    assert {h.id for h in holt.holdings if h.kind == "ingredient"} == {"willow_bark"}
     assert not any(c.route for c in sourcing_view(_at(192, engine.Slot.MORNING), WORLD))
 
 

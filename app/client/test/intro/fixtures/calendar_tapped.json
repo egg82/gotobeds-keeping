@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 52,
+  "save_id": 39,
   "commands": 2,
   "day": 1,
   "month": 2,
@@ -269,13 +269,6 @@
           "portrait": "bryony"
          },
          "slot": null,
-         "weekdays": []
-        },
-        {
-         "kind": "event",
-         "name": "Bryony's picking",
-         "who": null,
-         "slot": "afternoon",
          "weekdays": []
         }
        ]

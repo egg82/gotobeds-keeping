@@ -80,18 +80,18 @@ assert.deepEqual(square.goods.map((g) => g.text), ['Bryony\'s basket: sundew']);
 assert.equal(heldIn(sundewArrived as StateView, 'sundew'), heldIn(asked, 'sundew') + 1);
 assert.deepEqual([countText(1), countText(2)], ['', ' ×2']);
 
-// Wednesday 22 April, the first picking afternoon: each route is a card brought by Bryony's picking, naming only the plants in season
-// that day (valerian and comfrey on the holt, bog myrtle on the drove), not a lot and not the herb bed. The slip's prompt is the
+// Wednesday 3 June, the first picking afternoon with three routes: each is a card brought by Bryony's picking, naming only the plants in season
+// that day (willow bark and yarrow on the holt, coltsfoot, horehound and peppermint on the drove, sundew on the lode), not a lot and not the herb bed. The slip's prompt is the
 // server's line, and once a route is walked the prompt goes and the server's line for it comes back with the command.
 const picking = counterFrom(pickingAfternoon as StateView);
-assert.deepEqual(picking.sourcing.map((s) => [s.id, s.route, s.lot]), [['herb_bed', false, false], ['route_holt', true, false], ['route_drove', true, false]]);
+assert.deepEqual(picking.sourcing.map((s) => [s.id, s.route, s.lot]), [['herb_bed', false, false], ['route_holt', true, false], ['route_drove', true, false], ['route_lode', true, false]]);
 const [holt, drove] = picking.sourcing.filter((s) => s.route);
-assert.deepEqual(holt!.brings.map((b) => b.ingredient.id), ['comfrey', 'valerian']);
-assert.deepEqual(drove!.brings.map((b) => b.ingredient.id), ['bog_myrtle']);
+assert.deepEqual(holt!.brings.map((b) => b.ingredient.id), ['willow_bark', 'yarrow']);
+assert.deepEqual(drove!.brings.map((b) => b.ingredient.id), ['coltsfoot', 'horehound', 'peppermint']);
 assert.deepEqual([sourceRowOf(holt!).when, sourceRowOf(holt!).cost.text, holt!.verb], ["In Bryony's basket today", '4 h', 'Choose']);
 assert.equal(picking.routePrompt, 'Bryony has the basket over her arm. Ebba\'s routes are pencilled inside the drawer. Which one should she walk today?');
 assert.equal(tuesday.routePrompt, null, 'a cart afternoon has no route to pick');
-assert.deepEqual(sheetOrder(picking.sourcing).map((s) => s.id), ['route_holt', 'route_drove', 'herb_bed'], 'the offered routes come first, then the herb bed');
+assert.deepEqual(sheetOrder(picking.sourcing).map((s) => s.id), ['route_holt', 'route_drove', 'route_lode', 'herb_bed'], 'the offered routes come first, then the herb bed');
 assert.deepEqual(sheetOrder(tuesday.sourcing).map((s) => s.id), ['herb_bed', 'carter_order', 'cart_spirits'], 'every other day keeps the API order');
 const walked = pickedRoute as CommandResult;
 assert.equal(counterFrom(walked.state).routePrompt, null, 'nothing left to pick once a route is walked');

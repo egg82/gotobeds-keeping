@@ -34,12 +34,12 @@ check('and not the cart\'s line', !slip.includes('cart is in'));
 await page.locator('[data-action="open_supplies"]').click();
 await settle(page);
 const cards = await page.locator('.source-card').evaluateAll((cs) => cs.map((c) => c.innerText));
-check(`three cards: the herb bed and two routes (${cards.length})`, cards.length === 3);
-const routes = cards.slice(1);
-check('each route card names its plants and its hours', routes.every((c) => /Brings[\s\S]*Takes\s*4 h/.test(c)) && /Comfrey/.test(routes[0]) && /Bog myrtle/.test(routes[1]));
-check('the holt card carries none of the drove plants', !/Bog myrtle/.test(routes[0]));
+check(`four cards: three routes, then the herb bed (${cards.length})`, cards.length === 4);
+const routes = cards.slice(0, 3);
+check('each route card names its plants and its hours', routes.every((c) => /Brings[\s\S]*Takes\s*4 h/.test(c)) && /Willow bark/.test(routes[0]) && /Peppermint/.test(routes[1]) && /Sundew/.test(routes[2]));
+check('the holt card carries none of the drove plants', !/Peppermint/.test(routes[0]));
 const words = await page.locator('[data-action="bring_in"]').allTextContents();
-check(`the herb bed says Do it and each route says Choose: ${JSON.stringify(words)}`, words.length === 3 && words[0] === 'Do it' && words.slice(1).every((w) => w === 'Choose'));
+check(`each route says Choose and the herb bed Do it: ${JSON.stringify(words)}`, words.length === 4 && words[3] === 'Do it' && words.slice(0, 3).every((w) => w === 'Choose'));
 await page.close();
 
 const planted = await open(null);

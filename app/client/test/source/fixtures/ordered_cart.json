@@ -83,13 +83,6 @@
         },
         "slot": null,
         "weekdays": []
-       },
-       {
-        "kind": "event",
-        "name": "Bryony's picking",
-        "who": null,
-        "slot": "afternoon",
-        "weekdays": []
        }
       ]
      }
@@ -225,13 +218,6 @@
          "portrait": "bryony"
         },
         "slot": null,
-        "weekdays": []
-       },
-       {
-        "kind": "event",
-        "name": "Bryony's picking",
-        "who": null,
-        "slot": "afternoon",
         "weekdays": []
        }
       ]
