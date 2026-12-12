@@ -2,7 +2,8 @@
 // let go for the rest of the day in the shop's line, the hours left unspent, and what lapses as the day turns. The page
 // states what the preview says and works nothing out.
 import type { AheadView, EndSlotPreviewView, StayView } from '../../api';
-import { dayText, nightText } from '../facts';
+import { dayText, nightText, type SlotFacts } from '../facts';
+import { listed } from '../needs';
 import { figure, plural, type Part } from '../figure';
 
 function names(beat: AheadView): string {
@@ -14,7 +15,6 @@ function aheadLine(beat: AheadView): string {
   if (beat.effect === 'commission' && beat.due !== null) return `${names(beat)} leaves. The case goes to the wall as a commission, due ${dayText(beat.due)}.`;
   if (beat.effect === 'asks_nothing') return `${names(beat)} leaves, and you have asked nothing for the work.`;
   if (beat.effect === 'settles') return `${names(beat)} leaves, and the trade settles as they go.`;
-  if (beat.effect === 'unseen') return beat.who.length === 0 ? 'The scene goes unread.' : `The scene with ${names(beat)} goes unread.`;
   if (beat.kind === 'trade') return `${names(beat)} leaves without trading.`;
   return beat.kind === 'scene' ? `${names(beat)} leaves.` : `${names(beat)} leaves unserved.`;
 }
@@ -23,10 +23,28 @@ function stayLine(stay: StayView): string {
   return `${stay.villager.name}'s commission lapses. ${stay.ring} stays with you until ${nightText(stay.until)}.`;
 }
 
-export function letGoLines(preview: EndSlotPreviewView): Part[] {
-  const lines: Part[] = preview.ahead.map(aheadLine);
-  if (lines.length === 0 && preview.cart === null) lines.push('No one is at the counter.');
+// A beat whose villager collects something as they go keeps its own line, seen or not.
+const passedUnseen = (beat: AheadView): boolean => beat.effect === 'unseen' && beat.takes.length === 0;
+
+/** One line for every beat the slot's end passes unseen: who each has in it (first names, once each, in queue order) and
+ * whether any has no one. Null when none is passed. */
+function unseenLine(preview: EndSlotPreviewView, slot: SlotFacts): string | null {
+  const unseen = preview.ahead.filter((beat) => passedUnseen(beat));
+  if (unseen.length === 0) return null;
+  const first = [...new Set(unseen.flatMap((beat) => beat.who.map((p) => p.name.split(' ')[0] ?? p.name)))];
+  const shop = unseen.some((beat) => beat.who.length === 0);
+  const when = slot.id === 'night' ? 'tonight' : `this ${slot.label.toLowerCase()}`;
+  const withWho = first.length === 0 ? '' : `with ${listed(first)}`;
+  const where = first.length === 0 ? 'in the shop' : shop ? `${withWho} and in the shop` : withWho;
+  return `There's more to ${when}${first.length > 0 && shop ? ',' : ''} ${where}. Ending now passes it by.`;
+}
+
+export function letGoLines(preview: EndSlotPreviewView, slot: SlotFacts): Part[] {
+  const lines: Part[] = preview.ahead.filter((beat) => !passedUnseen(beat)).map(aheadLine);
+  if (preview.ahead.length === 0 && preview.cart === null) lines.push('No one is at the counter.');
   lines.push(...preview.stays.map(stayLine));
+  const unseen = unseenLine(preview, slot);
+  if (unseen !== null) lines.push(unseen);
   if (preview.cart !== null) lines.push(preview.cart.spans.map((s) => s.text).join(''));
   lines.push(...preview.wants.map((line) => line.spans.map((s) => s.text).join('')));
   const hours = preview.hours_unspent;
