@@ -9,7 +9,8 @@ from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from ..marsh.posts import BACK_STEP, FAR_POST
 from .error import ContentFormatError, source
-from .model import Line, Piece, Rumour, Span, Villager
+from .model import Line, Piece, Span, Villager
+from .model_days import Rumour
 from .kinds.news_data import speaker_news
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 

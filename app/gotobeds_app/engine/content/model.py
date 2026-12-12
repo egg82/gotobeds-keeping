@@ -275,20 +275,6 @@ class Visit:
         return (*self.opening, *self.request, *self.again, *self.again_signs, *(n.line for n in self.news), *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
 
 
-@dataclass(frozen=True)
-class Rumour:
-    """Something customers say about a day ahead: shown on that day only while it lies beyond the certain days, and
-    never as a promise (it may not come true)."""
-    id: str
-    day: int
-    """The game day it is about."""
-    line: str
-    """The line it is told in; any villager may speak it."""
-    icon: str | None
-    """A sprite id among the cut icons, or None."""
-    source: str
-
-
 NEWS_TAGS = ("ordinary", "feast", "thread", "marsh", "premise", "filler")
 """What a villager's news line is: an ordinary line of their work, kin or the village's year, a feast taken as a pleasure,
 a line that sets up or pays off a beat, one that shows the marsh, or a premise line that keeps its hand-set place."""
