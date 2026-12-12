@@ -56,9 +56,11 @@ Every screen fits a desk screen at every text size, in both fonts (owner, on #54
 screen over another, and the page never scrolls. Text wraps or its box grows. On a 4K screen at 100 or 150% scaling nothing scrolls, even inside its own box. Only on a smaller
 screen at a large text size may a box scroll, and only when it holds a long run (the calendar's week), with its
 scrollbar shown and the rest of the screen still in view. `app/client/render/fit/fit.mjs` checks it in a real browser. It
-also walks the counter, a cart afternoon's supplies sheet with its payment prompt, the End sheet and the mortar at 260 by
-563 (a 390-wide phone at 150% browser zoom): there the column scrolls down, as on any phone, and the mortar's recipes
-scroll in their own box under its head, but every line and control still shows whole inside the screen's width. Clips
+also walks the counter, a cart afternoon's supplies sheet with its payment prompt, the End sheet, the mortar, the back
+room, the window and the diagnosis table at 260 by 563 (a 390-wide phone at 150% browser zoom): there the column scrolls
+down, as on any phone (the counter's, the back room's, whose rings wrap onto rows under the beam rather than scroll
+sideways, and the diagnosis screen's), and the mortar's recipes scroll in their own box under its head; the window sheet
+fits the screen without scrolling. Every line and control still shows whole inside the screen's width. Clips
 that size found are held by name in `app/client/render/fit/held.mjs`, a list that only shrinks (empty now).
 The threading, unthreading and bottle screens are walked there too. Their layer is the phone's column in the same sense (it
 scrolls down on a phone, as the counter does, so a player with a long reading can reach the foot), and what it must not do
