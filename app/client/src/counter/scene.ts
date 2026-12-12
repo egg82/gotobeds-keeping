@@ -195,6 +195,7 @@ export function endButton(doc: Document, counter: Counter | null, endSlot: ((con
   const slot = { slot: counter?.slot.label ?? FIRST_SLOT_LABEL, ...landingFill(counter) };
   const button = introducedButton(doc, counter, ['icons', 'taper'], 'end_slot', counter === null ? null : endSlot, introduce, slot);
   button.classList.add('end');
+  if (counter?.endLands != null) button.classList.add('lands');
   if (why !== null) button.setAttribute('aria-label', `${labelOf('end_slot', slot)}, ${why}`);
   return button;
 }
@@ -206,6 +207,7 @@ function endDone(doc: Document, counter: Counter, endSlot: Tap, introduce: Actio
   if (step === null) return endButton(doc, counter, endSlot, introduce);
   const button = shelfButton(doc, 'icons', 'taper', 'end_slot', (b) => introduce(step.id, null, () => endSlot(b)), { slot: counter.slot.label, ...landingFill(counter) });
   button.classList.add('end', 'target');
+  if (counter.endLands !== null) button.classList.add('lands');
   return button;
 }
 

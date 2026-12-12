@@ -78,6 +78,7 @@ export const SCREENS = [
   { name: 'mortar, asking who the tea is for', state: 'make/fixtures/tea_afternoon', steps: [tap('open_mortar')] },
   { name: 'supplies', state: 'source/fixtures/cart_afternoon', steps: [tap('open_supplies')] },
   { name: 'supplies, picking', state: 'source/fixtures/picking_afternoon', steps: [tap('open_supplies')] },
+  { name: 'resting, picking, the longest landing', state: 'source/fixtures/picking_afternoon_longest_landing', steps: [] },
   { name: 'supplies, paying', state: 'source/fixtures/cart_afternoon', steps: [tap('open_supplies'), { ...tap('bring_in'), fill: '"verb":"Buy"' }, { do: 'wait', for: '[data-action="pay_with"]' }] },
   { name: 'grimoire', state: 'counter/fixtures/empty_counter', steps: [tap('open_grimoire')] },
   { name: 'window', state: 'counter/fixtures/empty_counter', steps: [tap('open_window')] },

@@ -33,7 +33,7 @@ const ALL = [...SCREENS, ...SLIPS, ...FRONT, ...OPENING];
  * payment prompt, a picking afternoon's route cards, the End sheet, the mortar, the threading, bottle and unthreading screens, the back room, the window
  * and the diagnosis table. */
 const NOTES = ['wall note, a move offered', 'wall note, the next cart', 'wall note, the cart missed', 'wall note, the book away', 'wall note, two hands', 'wall note, every line at once'];
-const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, picking', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
+const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, picking', 'resting, picking, the longest landing', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
   'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
   'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
 
