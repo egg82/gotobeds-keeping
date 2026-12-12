@@ -11,7 +11,7 @@ from gotobeds_app.sim.branches.floor import check_floor, shard_targets, targets
 from gotobeds_app.sim.branches.routes import load_routes, missing
 from gotobeds_app.sim.sweep.shard import Shard, parse, use
 
-CI = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "ci.yml"
+CI = Path(__file__).resolve().parents[4] / ".github" / "workflows" / "ci.yml"
 WAT_WAY_DAY = 152
 """Two days after Wat's teaching, the day 150 visit that finishes his way."""
 
