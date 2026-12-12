@@ -123,6 +123,7 @@
   "season": "thaw",
   "weather": "fog"
  },
+ "slot": "morning",
  "due": [
   {
    "day": 50,

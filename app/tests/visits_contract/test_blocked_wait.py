@@ -4,8 +4,6 @@ comes first. Wants: `test_wants.py`."""
 from dataclasses import replace
 from typing import Any
 
-import pytest
-
 from gotobeds_app.engine import Next, Serve, Slot, State, WaitFor, World, apply, blocked_wait, content_from_data, counter, slot_done
 
 from tests.visits_contract import build as b
@@ -55,7 +53,6 @@ def friday() -> World:
     return World(b.calendar("2026-02-06"), content_from_data(data), b.cases())
 
 
-@pytest.mark.xfail(strict=True, reason="#958: the wait skips today's afternoon cart")
 def test_owed_work_short_of_this_afternoons_cart_is_offered_the_wait_to_this_afternoon() -> None:
     w = friday()
     state = owing(w)
