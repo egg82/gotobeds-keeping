@@ -16,6 +16,8 @@ field of the state:
   one refused.
 - `night_short`: it is night, staying up is accepted, and some owed working needs more hours than the night has left.
 - `quiet`: the slot holds nothing more (`passing/empty.py`, `is_empty`).
+- `end_needed`: the slot holds nothing more, or only sourcing holds it (`passing/empty.py`, `only_sourcing`): End is the
+  one thing left to do in it, so it is needed now whether or not the slot is quiet.
 - `slot_passes`: the slot holds nothing more; the step points at the pass itself, so it alone does not hold the slot.
 
 `Introduce(intro)`: refused `unknown_intro` for an id the content lacks and `already_introduced` for one done; otherwise
@@ -35,7 +37,7 @@ from ..day import Slot
 from ..endings.after import frozen
 from ..errors import Refused
 from ..make import known_recipes, makeable
-from ..passing.empty import is_empty
+from ..passing.empty import is_empty, only_sourcing
 from ..state import State, replace
 from ..supply.blocked import blocked_wait
 from ..world import World
@@ -79,6 +81,8 @@ def holds(state: State, world: World, when: str) -> bool:
             return night and offer is not None and offer.refused is None and SHORT in refusals(state, world)
         case "quiet" | "slot_passes":
             return is_empty(state, world)
+        case "end_needed":
+            return is_empty(state, world) or only_sourcing(state, world)
         case _:
             return False
 

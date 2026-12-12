@@ -52,16 +52,26 @@ def wanted_now(state: State, world: World) -> frozenset[str]:
     return frozenset(w.recipe for s, w in standing(state, world) if s in held)
 
 
-def is_empty(state: State, world: World) -> bool:
+def _nothing_to_do(state: State, world: World) -> bool:
+    """Nothing is at the counter, on the ledger to act on, to make, or to work: all of `is_empty` but the sourcing."""
     if counter(state, world) is not None:
         return False
     if any((o.owes is not None and not o.set_aside and state.held(o.owes) > 0) or not o.promised for o in state.ledger):
         return False
-    if owed_make(state, world) or holding(state, world) or stops(state, world):
+    if owed_make(state, world) or holding(state, world):
         return False
     work = (*night_work(state, world), *renewals(state, world), *release_work(state, world), *call_work(state, world),
             *forget_work(state, world))
     return all(w.refused is not None for w in work)
+
+
+def is_empty(state: State, world: World) -> bool:
+    return _nothing_to_do(state, world) and not stops(state, world)
+
+
+def only_sourcing(state: State, world: World) -> bool:
+    """The slot is held by sourcing alone: nothing else in it can be done, and an End would leave it."""
+    return _nothing_to_do(state, world) and stops(state, world)
 
 
 def passes(state: State, world: World) -> bool:

@@ -14,6 +14,8 @@ introduce_module = importlib.import_module("gotobeds_app.engine.counter.introduc
 from gotobeds_app.sim.violation import INTRO_GREYED, INTRO_LATE
 from tests.sim_contract.lib import library
 
+SEEDS = 20
+"""The seeds the sim plays (`sim/main.py`, `--seeds`)."""
 SHORT = 5
 """Days enough for the want and the first days' controls, inside a pull request's per-test budget."""
 
@@ -31,8 +33,10 @@ def test_every_step_has_a_need_rule_and_every_rule_a_step():
     assert set(introduced.NEEDS) == {s.id for s in library().content.introductions}
 
 
-def test_the_shipped_steps_come_before_what_needs_them_on_the_first_days():
-    assert check_introductions(library(), 1, SHORT) == ()
+@pytest.mark.parametrize("seed", range(1, SEEDS + 1))
+def test_the_shipped_steps_come_before_what_needs_them_on_the_first_days(seed: int):
+    """Each seed the sim plays: End is introduced before it is first needed, in a quiet slot or not."""
+    assert check_introductions(library(), seed, SHORT) == ()
 
 
 def _new(lib: Library) -> list[str]:

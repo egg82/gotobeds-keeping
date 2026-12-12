@@ -188,8 +188,10 @@ How it is built (#353 part D):
   shelves, the mortar's night line) comes one to a quiet moment, only where no step has been on screen in that slot; a
   greyed control tapped early uses up no moment. The first step in the list whose moment is now comes: the needed ones
   first, the wall's notes before the slot passing (whose End would pass the slot before the note was read), then the
-  ones ahead of need. The grimoire, calendar, window and End have no fixed day: each comes at a free quiet moment or
-  its first tap (design rulings on #413).
+  ones ahead of need. The grimoire, calendar and window have no fixed day: each comes at a free quiet moment or
+  its first tap (design rulings on #413). End comes at a free moment where the slot holds nothing more or only sourcing
+  holds it (`end_needed`), so a slot held by an owed make that waits on the herb bed does not keep End back until after
+  the player has first needed it, with the same line (#949).
 - **Used counts as introduced**, in every save, whatever the switch: as a command applies, each step whose target it
   used is recorded as done, never shown. The slot passing by an `end_slot` from a slot with nothing more in it; End by
   any other `end_slot`; the mortar (both its steps) by a `make` of a want's recipe; the back room by a working, a

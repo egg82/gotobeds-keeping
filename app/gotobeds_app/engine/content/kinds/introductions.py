@@ -22,7 +22,7 @@ from ...fields import Fault, at, faults_as, flag, listed, obj, text, unique
 from ..error import ContentFormatError, source
 
 WHEN = ("note_on_wall", "wait_offered", "want_makeable", "want_at_night", "night_work", "night_short", "quiet",
-        "slot_passes")
+        "end_needed", "slot_passes")
 """The moments a step can wait for, each a field of the save's state (`counter/introduce.py`)."""
 AT_NEED = ("note_on_wall", "wait_offered", "want_makeable", "night_work", "night_short", "slot_passes")
 """The moments when the thing a step points at is needed now: such a step shows even in a quiet moment another step has
