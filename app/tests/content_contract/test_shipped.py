@@ -3,7 +3,7 @@ import pytest
 
 from gotobeds_app.content import Library, check_content, load_calendar
 from gotobeds_app.services import shipped
-from gotobeds_app.engine import Concluded, Slot
+from gotobeds_app.engine import Concluded, Slot, picking_days
 
 SOURCES = ("bible", "design", "draft")
 
@@ -14,7 +14,7 @@ def lib() -> Library:
 
 
 def test_the_shipped_data_loads_and_checks_against_the_shipped_calendar(lib: Library) -> None:
-    assert lib.calendar == load_calendar()
+    assert lib.calendar == picking_days(load_calendar(), lib.content)
     assert check_content(lib.content, lib.calendar, lib.cases) == ()
 
 

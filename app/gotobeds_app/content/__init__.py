@@ -5,7 +5,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
 - `load_calendar(path=calendar.PATH) -> Calendar`: the calendar file.
 - `load_content(data_dir=load.DATA, calendar=None) -> Library`: reads `<kind>.json` (`load.kind_path`: `idle` is `front/idle.json`) for each of `engine.CONTENT_KINDS`
   (a list, or an object for `days`), each of `engine.OPTIONAL_CONTENT_KINDS` whose file is present, `cases.json` (a list of diagnosis cases) and `threadings.json` (a list of ring
-  threading cases) from `data_dir`, and checks them against `calendar` (the shipped calendar when None). `Library`
+  threading cases) from `data_dir`, and checks them against `calendar` (the shipped calendar when None, its picking event kept to the days a route is
+  in season: `engine.picking_days`). `Library`
   holds `content`, `cases` (case id to `Case`, read-only), `calendar` and `threadings` (case id to `ring.Case`,
   read-only; empty when a `Library` is built without them), and `world()` gives the engine's `World` of all three (each case wrapped to the engine's `Diagnosis`:
   `diagnosis.py`; `serve` raises `Refused("fizzled")` for a pairing the grimoire does not list; each threading case
@@ -200,6 +201,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `not_sourced_in_time` at the same path, detail the inputs, when each is offered but no single sourcing a day (the herb bed,
      a lot on the cart that day, or a route of Bryony's in season that day) brings them all in that window; and at `scenes[i].wants` when the want's recipe
      inputs cannot be so sourced in the `WEEK_DAYS` from the scene's played day: the rotation can't leave a player short.
+     `never_drawable` at `customers.pool[i].seasons[j]`, detail the season, for a pool customer whose visit can owe a made
+     remedy and whom the draw keeps off (`off_on`) on every played customer day of that season.
   8. Sourcing (`source_checks.py`), per sourcing in data order: `unknown_id` at `sourcing[i].from` for an event no
      calendar event has or a forager no villager is; `not_forage` at `sourcing[i].arrives_in_days` when a herb-bed or
      event sourcing brings later, `past_certain_days` there when a forager brings later than `CERTAIN_DAYS`; at `sourcing[i].brings.<id>` for no ingredient, at `sourcing[i].wants[j]` for no counter

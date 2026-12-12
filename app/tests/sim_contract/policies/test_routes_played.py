@@ -64,5 +64,5 @@ def test_the_player_never_sources_a_route_for_a_plant_it_does_not_bring_that_day
 def test_the_guarantee_fork_offers_a_route_only_for_a_plant_it_brings_that_day() -> None:
     entry = Open(visit="x", due=AUGUST + 7)
     bare = replace(_afternoon(AUGUST), stock=())
-    assert Source("route_holt") not in tools(bare, LIBRARY, WORLD, entry, frozenset({"elderberries"}))
+    assert Source("route_holt") not in tools(bare, LIBRARY, WORLD, entry, frozenset({"coltsfoot"}))
     assert Source("route_holt") in tools(bare, LIBRARY, WORLD, entry, frozenset({"willow_bark"}))

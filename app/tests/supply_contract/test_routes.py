@@ -16,8 +16,10 @@ from gotobeds_app.services import shipped
 WORLD = shipped().world()
 BY_ID = {s.id: s for s in WORLD.content.sourcing}
 HOLT, LODE = BY_ID["route_holt"], BY_ID["route_lode"]
-TWO_PLANT = replace(HOLT, brings=(*HOLT.brings, ("elderberries", 1)), windows=(*HOLT.windows, ("elderberries", (8, 25), (10, 15))))
-TWO_PLANT_WORLD = replace(WORLD, content=replace(WORLD.content, sourcing=tuple(TWO_PLANT if s is HOLT else s for s in WORLD.content.sourcing)))
+TWO_PLANT = sourcing_from_data({"id": "route_two", "name": "Two", "from": {"kind": "event", "event": "picking"}, "hours": 4,
+                                "brings": {"willow_bark": 1, "coltsfoot": 1}, "source": "draft",
+                                "windows": {"willow_bark": {"from": "04-15", "to": "09-09"}, "coltsfoot": {"from": "05-01", "to": "07-10"}}})
+TWO_PLANT_WORLD = replace(WORLD, content=replace(WORLD.content, sourcing=(*WORLD.content.sourcing, TWO_PLANT)))
 OUT_OF_SEASON, FIRST_SUNDEW, AUGUST = 115, 122, 192
 TIED = (("ring", "bryony"),)
 
@@ -41,7 +43,7 @@ def test_windows_parse_to_month_and_day_spans_and_a_span_ending_before_it_starts
 
 def test_a_route_brings_each_plant_only_inside_its_own_window() -> None:
     assert [x for x, _ in brings_on(TWO_PLANT_WORLD, TWO_PLANT, AUGUST)] == ["willow_bark"]
-    assert [x for x, _ in brings_on(TWO_PLANT_WORLD, TWO_PLANT, AUGUST + 14)] == ["willow_bark", "elderberries"]
+    assert [x for x, _ in brings_on(TWO_PLANT_WORLD, TWO_PLANT, FIRST_SUNDEW)] == ["willow_bark", "coltsfoot"]
     assert brings_on(WORLD, LODE, OUT_OF_SEASON) == ()
     assert brings_on(WORLD, LODE, FIRST_SUNDEW) == (("sundew", 1),)
 
@@ -56,8 +58,8 @@ def test_a_route_with_nothing_in_season_does_not_come_and_cannot_be_taken_and_on
 
 
 def test_a_route_brings_only_what_is_in_season_when_it_is_taken() -> None:
-    after = apply(_afternoon(AUGUST), Source("route_holt"), TWO_PLANT_WORLD)
-    assert (after.held("willow_bark"), after.held("elderberries")) == (1, 0)
+    after = apply(_afternoon(AUGUST), Source("route_two"), TWO_PLANT_WORLD)
+    assert (after.held("willow_bark"), after.held("coltsfoot")) == (1, 0)
 
 
 def test_her_walks_stop_when_she_has_asked_for_a_keeping_and_no_route_comes() -> None:

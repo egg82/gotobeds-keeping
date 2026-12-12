@@ -4,7 +4,7 @@ turn in a fixed order"; the reasons and their `where` paths: `content/__init__.p
 
 from collections.abc import Iterator
 
-from ..engine.counter.customers import waiting_on
+from ..engine.counter.customers import off_on, waiting_on
 from ..engine import WEEK_DAYS, Calendar, Content, World, routed, short_between, unsourced, unsourced_between
 from .problem import Problem
 
@@ -38,9 +38,29 @@ def _pool_promises(content: Content, calendar: Calendar, world: World) -> Iterat
                         yield Problem(f"customers.pool[{i}].visit", reason, (*found, f"day {day.day}"))
 
 
+def owed_drawable(content: Content, calendar: Calendar, world: World) -> Iterator[Problem]:
+    """`never_drawable` at `customers.pool[i].seasons[j]` for a pool visit that can owe a made remedy and that the draw
+    brings on no played day of that season (`off_on`): a season it is listed for where it can never come."""
+    pool = content.customers
+    if pool is None:
+        return
+    days: dict[str, list[int]] = {}
+    for d in (d for d in content.days.played if d.customers):
+        days.setdefault(calendar.facts(d.day).season, []).append(d.day)
+    off = {d: off_on(world, d, None) for ds in days.values() for d in ds}
+    for i, c in enumerate(pool.pool):
+        visit = content.visit_by_id.get(c.visit)
+        if visit is None or not any(r.hands_over is not None for r in visit.on_outcome.values()):
+            continue
+        for j, s in enumerate(c.seasons or ()):
+            if all(c.visit in off[d] for d in days.get(s, ())):
+                yield Problem(f"customers.pool[{i}].seasons[{j}]", "never_drawable", (s,))
+
+
 def check_supply(content: Content, calendar: Calendar) -> Iterator[Problem]:
     world = World(calendar, content)
     yield from _pool_promises(content, calendar, world)
+    yield from owed_drawable(content, calendar, world)
     placed = _placed_days(content)
     for i, v in enumerate(content.visits):
         day = placed.get(v.id)

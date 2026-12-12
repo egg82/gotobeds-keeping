@@ -15,9 +15,9 @@ from typing import TypeGuard
 
 from ..state import State, Wire, state_from_wire
 
-FORMAT = 8
+FORMAT = 9
 """The stored form this build writes. 1 is the form `state_to_wire` gave when checkpoints began; 2 adds `said`; 3 adds `warm`;
-4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`; 6 adds `let_go`; 7 is 6's form with the Gran-tired echo scene retired (#817); 8 adds `bought`."""
+4 is 3's form with Abner's leave-the-ring result renamed (`_keeps_ring`); 5 adds `first_cases`; 6 adds `let_go`; 7 is 6's form with the Gran-tired echo scene retired (#817); 8 adds `bought`; 9 is 8's form with the cut cough visits retired (#828)."""
 OLDEST_FORMAT = 1
 """The oldest format a checkpoint can hold: every format from here below FORMAT has a step."""
 
@@ -59,13 +59,43 @@ def _without_gran_echo(data: Wire) -> Wire:
     return {**data, **lists, "results": [r for r in results if not (_is_list(r) and r[:1] == [gone])]}
 
 
+CUT_COUGHS = frozenset({"hob_cough_dry", "ivy_cough_dry", "wilf_cough_dry", "hob_cough_dry_harvest", "ivy_cough_dry_harvest",
+                        "wilf_cough_dry_harvest", "wilf_cough_nights_harvest"})
+"""The cough visits #828 cut: each owed a remedy made from a route plant that no route brings in its season."""
+
+
+def _without_cut_coughs(data: Wire) -> Wire:
+    """The visits in CUT_COUGHS and their grimoire case facts (`case_<visit>`) are gone: a checkpoint that queued,
+    concluded, diagnosed, owed or learned one no longer names it."""
+    facts = {f"case_{v}" for v in CUT_COUGHS}
+    beats = {k: v for k in ("next_up", "passed", "wants", "wants_passed", "let_go") if _is_list(v := data[k])}
+    keyed = {k: v for k in ("results", "terms", "diagnosed", "first_cases", "learned", "ledger") if _is_list(v := data[k])}
+    if len(beats) != 5 or len(keyed) != 6:
+        raise ValueError("a held list is not a list")
+
+    def holds(row: object, at: int | str, gone: set[str] | frozenset[str]) -> bool:
+        if isinstance(row, list) and isinstance(at, int):
+            return row[at] in gone
+        if isinstance(row, dict) and isinstance(at, str):
+            return row[at] in gone
+        raise ValueError("a held row is not of its shape")
+
+    at: dict[str, tuple[int | str, set[str] | frozenset[str]]] = {
+        "results": (0, CUT_COUGHS), "terms": (0, CUT_COUGHS), "diagnosed": (0, CUT_COUGHS),
+        "first_cases": (2, CUT_COUGHS), "learned": (0, facts), "ledger": ("visit", CUT_COUGHS)}
+    return {**data, **{k: [b for b in v if b not in CUT_COUGHS] for k, v in beats.items()},
+            **{k: [r for r in v if not holds(r, *at[k])] for k, v in keyed.items()}}
+
+
 UPGRADES: dict[int, Step] = {1: Step(lambda data: {**data, "said": []}),
                              2: Step(lambda data: {**data, "warm": {"settled": 0, "first": 0, "later": 0, "rest": False}}),
                              3: Step(_keeps_ring, {"outcome": frozenset({"abner_leave_ring"})}),
                              4: Step(lambda data: {**data, "first_cases": []}),
                              5: Step(lambda data: {**data, "let_go": []}),
                              6: Step(_without_gran_echo, {"beat": frozenset({"echo_bryony_gran_tired"})}),
-                             7: Step(lambda data: {**data, "bought": []})}
+                             7: Step(lambda data: {**data, "bought": []}),
+                             8: Step(_without_cut_coughs, {"beat": CUT_COUGHS,
+                                                           "entry": frozenset(f"case_{v}" for v in CUT_COUGHS)})}
 """UPGRADES[f] carries a state stored at format f to format f + 1."""
 
 

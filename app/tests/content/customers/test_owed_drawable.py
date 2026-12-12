@@ -1,0 +1,24 @@
+"""A pool customer who can owe a made remedy is listed only for seasons the draw can bring them in
+(`content/supply_checks.py`, `never_drawable`): willow bark is picked from mid-April, so Hob's rheumatism, owed a
+willow-bark tea, is drawable on no winter day; his sprain, given from the shelf, is not held to it."""
+from dataclasses import replace
+
+from gotobeds_app.content.supply_checks import owed_drawable
+from gotobeds_app.engine import World
+from gotobeds_app.services import shipped
+
+LIB = shipped()
+POOL = LIB.content.customers.pool if LIB.content.customers is not None else ()
+
+
+def _never(seasons: dict[str, tuple[str, ...]]) -> list[tuple[str, str]]:
+    pool = tuple(replace(c, seasons=seasons.get(c.visit, c.seasons)) for c in POOL)
+    content = replace(LIB.content, customers=replace(LIB.content.customers, pool=pool))
+    return [(POOL[int(p.where.split("[")[1].split("]")[0])].visit, *p.detail)
+            for p in owed_drawable(content, LIB.calendar, World(LIB.calendar, content))]
+
+
+def test_an_owed_visit_listed_for_a_season_it_never_comes_in_is_caught_and_a_shelf_one_is_not():
+    assert _never({}) == []
+    assert _never({"hob_ache_rheumatism": ("winter", "thaw"), "hob_ache_sprain": ("winter", "thaw")}) == [
+        ("hob_ache_rheumatism", "winter")]

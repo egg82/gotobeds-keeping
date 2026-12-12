@@ -7,17 +7,16 @@ from gotobeds_app.engine.content import Content
 from gotobeds_app.services import shipped
 
 LIB = shipped()
-ROUTE_ONLY = ("coltsfoot", "willow_bark", "elderberries")
+ROUTE_ONLY = ("coltsfoot", "willow_bark")
 PICKING = ("event", "picking")
 REAL_MONTHS: dict[str, tuple[int, int]] = {
-    "coltsfoot": (4, 7), "willow_bark": (4, 9), "elderberries": (8, 10), "sundew": (6, 8),
+    "coltsfoot": (4, 7), "willow_bark": (4, 9), "sundew": (6, 8),
 }
 """The first and last month each route plant is real for an East Anglian fen (the fact-checked draft's seasonality table)."""
 ROUTES = {
     "route_holt": ("Holt and churchyard", {"willow_bark": ((4, 15), (9, 9))}),
     "route_drove": ("Drove and wash pasture", {"coltsfoot": ((5, 1), (7, 10))}),
     "route_lode": ("Lode bank and third post", {"sundew": ((6, 1), (8, 31))}),
-    "route_coldhythe": ("Coldhythe road", {"elderberries": ((8, 25), (10, 15))}),
 }
 
 
@@ -47,7 +46,7 @@ def test_the_shipped_route_plants_come_from_the_routes_alone_in_their_months_and
     assert route_faults(LIB.content) == []
 
 
-def test_the_routes_are_the_four_drafted_with_their_windows() -> None:
+def test_the_routes_are_the_three_drafted_with_their_windows() -> None:
     routes = {s.id: (s.name, {x: (a, b) for x, a, b in s.windows}) for s in LIB.content.sourcing if s.supply.ref == "picking"}
     assert routes == ROUTES
     assert all(dict(s.brings) == {x: 1 for x, _, _ in s.windows} for s in LIB.content.sourcing if s.supply.ref == "picking")

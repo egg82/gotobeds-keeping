@@ -16,6 +16,5 @@
   {"id": "pearl_barley", "name": "Pearl barley", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
   {"id": "goose_fat", "name": "Goose fat", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
   {"id": "coltsfoot", "name": "Coltsfoot", "from": [{"kind": "event", "event": "picking"}], "icon": "coltsfoot", "source": "design"},
-  {"id": "willow_bark", "name": "Willow bark", "from": [{"kind": "event", "event": "picking"}], "icon": "willow_bark", "source": "design"},
-  {"id": "elderberries", "name": "Elderberries", "from": [{"kind": "event", "event": "picking"}], "icon": "elderberries", "source": "design"}
+  {"id": "willow_bark", "name": "Willow bark", "from": [{"kind": "event", "event": "picking"}], "icon": "willow_bark", "source": "design"}
 ]

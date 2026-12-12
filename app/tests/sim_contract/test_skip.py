@@ -58,9 +58,9 @@ def test_a_skip_against_the_rules_goes_red() -> None:
 
 def test_the_shipped_content_with_a_later_played_day_skips_with_nothing_broken() -> None:
     lib = library()
-    run = play(lib, 1, "diligent", LATER + 1)
+    run = play(lib, 3, "diligent", LATER + 1)
     assert run.failures == () and LATER in run.readout.played_days
-    state, reached = new_game(1, lib.world()), set[int]()
+    state, reached = new_game(3, lib.world()), set[int]()
     for command in run.log:
         state = apply(state, command, lib.world())
         reached.add(state.day)

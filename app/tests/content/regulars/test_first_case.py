@@ -77,7 +77,7 @@ def test_a_season_is_keyed_on_its_first_day_so_the_december_winter_is_not_januar
 
 def test_a_visit_whose_outcome_cannot_tell_writes_nothing_and_the_control_does() -> None:
     harvest = 200
-    assert first_case(served(replace(at(harvest), stock=(("coltsfoot_tea", 1),)), "hob_cough_dry_harvest", True), W, "hob") == "none"
+    assert first_case(served(replace(at(harvest), stock=(("willow_bark_tea", 1),)), "hob_ache_rheumatism_harvest", True), W, "hob") == "none"
     assert first_case(served(at(harvest), "hob_ache_sprain_harvest", True), W, "hob") == "right"
 
 

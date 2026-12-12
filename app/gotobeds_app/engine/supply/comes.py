@@ -1,9 +1,11 @@
 """Where a sourcing can happen and what it brings there: the one answer `source.py` (`Source`'s `wrong_slot`, `not_today`),
 the supply calendar (`schedule.py`), the guarantee (`guarantee.py`) and the finish check (`finish.py`) all ask."""
 
+from dataclasses import replace
 from datetime import date
 
-from ..content import Sourcing
+from ..calendar import Calendar
+from ..content import Content, Sourcing
 from ..day import Slot
 from ..passing.beat_state import holds
 from ..state import State
@@ -25,6 +27,21 @@ def brings_on(world: World, sourcing: Sourcing, day: int) -> tuple[tuple[str, in
     on = world.calendar.date_of(day)
     spans = {x: (a, b) for x, a, b in sourcing.windows}
     return tuple((x, n) for x, n in sourcing.brings if x not in spans or _in(spans[x], on))
+
+
+def picking_days(calendar: Calendar, content: Content) -> Calendar:
+    """`calendar` with the picking event (`kinds/picking.py`) kept only on the listed dates some route brings something
+    on (`Sourcing.windows`): a picking day with every route out of season is an ordinary day."""
+    picking = content.picking
+    if picking is None:
+        return calendar
+    routes = [s for s in content.sourcing if s.supply.kind == "event" and s.supply.ref == picking.event]
+
+    def walked(on: date) -> bool:
+        return any(not s.windows or any(_in((a, b), on) for _, a, b in s.windows) for s in routes)
+
+    return replace(calendar, events=tuple(replace(e, when=replace(e.when, dates=frozenset(d for d in e.when.dates if walked(d))))
+                                          if e.id == picking.event else e for e in calendar.events))
 
 
 def picking_closed(state: State, world: World) -> bool:

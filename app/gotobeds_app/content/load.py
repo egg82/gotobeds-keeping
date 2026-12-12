@@ -7,7 +7,7 @@ from pathlib import Path
 from types import MappingProxyType
 from typing import Any
 
-from ..engine import CONTENT_KINDS, OPTIONAL_CONTENT_KINDS, Calendar, Content, World, content_from_data
+from ..engine import CONTENT_KINDS, OPTIONAL_CONTENT_KINDS, Calendar, Content, World, content_from_data, picking_days
 from ..engine.passing.kept import Kept
 from ..minigames import forget, ring
 from ..minigames.diagnosis import Case
@@ -117,12 +117,12 @@ def _sizes(data_dir: Path, content: Content, cases: Mapping[str, Case], callings
 
 def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Library:
     """The content in `data_dir` (one `<kind>.json` per kind, an optional kind's file read only when present, plus
-    `cases.json`, `threadings.json`, and `unthreadings.json`, `callings.json`, `workings/forgettings.json` and the size plan `workings/ceilings.json` when present; the `idle` and `shelves` kinds are in `front/`, `endings` in `story/`), checked against `calendar` (the shipped one when None). Raises
+    `cases.json`, `threadings.json`, and `unthreadings.json`, `callings.json`, `workings/forgettings.json` and the size plan `workings/ceilings.json` when present; the `idle` and `shelves` kinds are in `front/`, `endings` in `story/`), checked against `calendar` (the shipped one when None) with its picking days kept to those a route is in season (`engine.picking_days`). Raises
     `ContentFormatError` for malformed data, `ContentCheckError` when checks fail."""
-    cal = calendar if calendar is not None else load_calendar()
     files = {kind: kind_path(data_dir, kind) for kind in (*CONTENT_KINDS, *OPTIONAL_CONTENT_KINDS)}
     content = content_from_data({kind: _read(path) for kind, path in files.items()
                                  if kind in CONTENT_KINDS or path.exists()})
+    cal = picking_days(calendar if calendar is not None else load_calendar(), content)
     cases = cases_from_data(_read(data_dir / "cases.json"))
     threadings_data = _read(data_dir / "threadings.json")
     threadings = threadings_from_data(threadings_data)
