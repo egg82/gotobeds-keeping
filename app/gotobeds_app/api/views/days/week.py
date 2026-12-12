@@ -23,8 +23,10 @@ class WeekDayView(BaseModel):
 
 
 def lots_on(world: engine.World, day: int) -> list[str]:
+    """The cart's goods on `day`: an event's arrivals but Bryony's picking, which no cart brings."""
     names = {i.id: i.name for i in world.content.ingredients}
-    return [names[x] for a in engine.arrivals_on(world, day) if a.by == "event" for x in a.ingredients]
+    picking = None if world.content.picking is None else world.content.picking.event
+    return [names[x] for a in engine.arrivals_on(world, day) if a.by == "event" and a.ref != picking for x in a.ingredients]
 
 
 def cart_line(state: engine.State, world: engine.World) -> str | None:

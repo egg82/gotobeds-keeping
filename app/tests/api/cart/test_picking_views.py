@@ -34,6 +34,12 @@ def test_each_route_card_brings_only_what_is_in_season_today() -> None:
     assert not any(c.route for c in sourcing_view(_at(192, engine.Slot.MORNING), WORLD))
 
 
+def test_the_line_under_the_strip_names_the_carts_goods_never_a_routes() -> None:
+    line = state_view(1, _at(80), WORLD).week_cart
+    assert line is not None and line.startswith("Next cart, Friday: "), line
+    assert "Josiah's cart today" not in line and "Comfrey" not in line
+
+
 def test_a_route_out_of_season_is_not_a_card() -> None:
     assert "route_lode" not in {c.id for c in sourcing_view(_at(115), WORLD)}
     assert "route_lode" in {c.id for c in sourcing_view(_at(122), WORLD)}
