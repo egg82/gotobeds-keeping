@@ -53,9 +53,11 @@ def on_cart(world: World, event: str, day: int) -> tuple[str, ...]:
 
 
 def lots_on(world: World, day: int) -> tuple[Sourcing, ...]:
-    """Every event sourcing on the cart on `day`, the events in calendar order, each load in its order."""
+    """Every event sourcing on the cart on `day`, the events in calendar order, each load in its order; never Bryony's
+    routes (`kinds/picking.py`), which no cart brings."""
     by_id = {s.id: s for s in world.content.sourcing}
-    return tuple(by_id[x] for e in world.calendar.events for x in on_cart(world, e.id, day) if x in by_id)
+    walked = None if world.content.picking is None else world.content.picking.event
+    return tuple(by_id[x] for e in world.calendar.events if e.id != walked for x in on_cart(world, e.id, day) if x in by_id)
 
 
 def cart_days(world: World, ingredient: str, first: int, last: int) -> tuple[int, ...]:

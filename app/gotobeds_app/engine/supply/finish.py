@@ -6,7 +6,7 @@ from collections.abc import Callable
 from ..content import Recipe
 from ..marsh.assessor import book_back, by_heart
 from ..slots import counter_room, counter_slots
-from .comes import comes_in, is_lot
+from .comes import brings_on, comes_in, is_lot
 from ..state import State
 from .schedule import recipe_for
 from ..world import World
@@ -19,8 +19,8 @@ def hours_now(state: State, recipe: Recipe) -> int:
 
 def _plan(state: State, world: World, due: int, recipe: Recipe, barred: Callable[[int], bool]) -> bool:
     """Whether the missing inputs can be sourced and `recipe` made, in order, in the open counter slots through `due`, each
-    sourcing only where `source.comes_in` and `Source` allow it (the slot, a cart day, a lot once a day, `pays` held, the
-    hours) and the make last, in a slot on a day `barred` does not bar. A sourcing goes in the earliest slot that takes it,
+    sourcing only where `comes.comes_in` and `Source` allow it (the slot, a cart day, a route in season and not closed, a
+    lot once a day, `pays` held, the hours), bringing what is in season that day (`comes.brings_on`) and the make last, in a slot on a day `barred` does not bar. A sourcing goes in the earliest slot that takes it,
     which is never worse than a later one (it only brings the make's earliest slot sooner), so only the choice of sourcing
     and of what pays for it is searched (a sourcing that brings what an unpaid one wants counts as a step): a few inputs, a few
     sourcings each."""
@@ -50,7 +50,10 @@ def _plan(state: State, world: World, due: int, recipe: Recipe, barred: Callable
             tried: set[str | None] = set()
             for j in range(at, len(slots)):
                 day, slot, _ = slots[j]
-                if left[j] < s.hours or not comes_in(world, s, day, slot) or (s.id, day) in bought:
+                if left[j] < s.hours or not comes_in(world, s, day, slot, state) or (s.id, day) in bought:
+                    continue
+                brought = brings_on(world, s, day)
+                if not any(x in wanted for x, _ in brought):
                     continue
                 held = {x: n + sum(c for d, y, c in coming if y == x and d <= day) for x, n in stock.items()}
                 for pay in ([None] if not s.wants else [w for w in s.wants if held[w] > 0]):
@@ -61,9 +64,9 @@ def _plan(state: State, world: World, due: int, recipe: Recipe, barred: Callable
                     if pay is not None:
                         after[pay] -= 1
                     later = tuple(c for c in coming if c[0] > day)
-                    arriving = tuple((day + s.arrives_in_days, x, c) for x, c in s.brings)
+                    arriving = tuple((day + s.arrives_in_days, x, c) for x, c in brought)
                     if s.arrives_in_days == 0:
-                        for x, c in s.brings:
+                        for x, c in brought:
                             after[x] = after.get(x, 0) + c
                         arriving = ()
                     spent = left[:j] + (left[j] - s.hours,) + left[j + 1:]

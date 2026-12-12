@@ -1,0 +1,1 @@
+{"event": "picking", "closed": {"asked": "bryony", "is": ["asked"]}, "wary": {"trust": "bryony", "is": ["wary"]}, "prompt": "picking_prompt", "prompt_wary": "picking_prompt_wary", "walked": "picking_walked", "walked_wary": "picking_walked_wary", "source": "design"}

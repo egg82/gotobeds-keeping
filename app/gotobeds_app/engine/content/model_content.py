@@ -15,6 +15,7 @@ from .kinds.introductions import Introduction
 from .kinds.shelves import Shelf
 from .kinds.achievements import Achievement
 from .kinds.lots import Lots
+from .kinds.picking import Picking
 from .model_saltcote import Saltcote
 from .model_endings import Endings
 from .book import EMPTY_BOOK, Book
@@ -68,6 +69,8 @@ class Content:
     """What stands in each of the room's places as the story goes (`kinds/dressing.py`); None: the room is never dressed."""
     lots: Lots | None = None
     """Which of a calendar event's sourcings come on each of its days (`kinds/lots.py`); None: all of them, every time."""
+    picking: Picking | None = None
+    """Bryony's picking: the event whose sourcings are Ebba's routes, and when the walks stop (`kinds/picking.py`)."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:

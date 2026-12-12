@@ -6,7 +6,7 @@ from typing import Any
 
 from ..calendar import WEEKDAYS
 from ..day import ORDER, Slot
-from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
+from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, month_day, obj, text, texts
 from ..marsh.posts import BACK_STEP, FAR_POST
 from .error import ContentFormatError, source
 from .model import Line, Piece, Rumour, Span, Villager
@@ -114,7 +114,7 @@ def recipe_from_data(data: Any, where: str = "") -> Recipe:
 
 @faults_as(ContentFormatError)
 def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
-    o = obj(data, where, ("id", "name", "from", "hours", "brings", "source"), ("wants", "arrives_in_days", "verb"))
+    o = obj(data, where, ("id", "name", "from", "hours", "brings", "source"), ("wants", "arrives_in_days", "verb", "windows"))
     supply = _supply(o["from"], at(where, "from"))
     if supply.kind not in SOURCING_KINDS:
         raise Fault(at(at(where, "from"), "kind"), "bad_value")
@@ -125,7 +125,19 @@ def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
                     wants=wants, source=source(o, where),
                     arrives_in_days=count(o["arrives_in_days"], at(where, "arrives_in_days"), 0)
                     if "arrives_in_days" in o else 0,
-                    verb=text(o["verb"], at(where, "verb")) if "verb" in o else "Do it")
+                    verb=text(o["verb"], at(where, "verb")) if "verb" in o else "Do it",
+                    windows=_windows(o["windows"], at(where, "windows")) if "windows" in o else ())
+
+
+def _windows(data: Any, where: str) -> tuple[tuple[str, tuple[int, int], tuple[int, int]], ...]:
+    out = []
+    for k, v in mapping(data, where).items():
+        w = obj(v, at(where, k), ("from", "to"))
+        start, end = month_day(w["from"], at(at(where, k), "from")), month_day(w["to"], at(at(where, k), "to"))
+        if end < start:
+            raise Fault(at(at(where, k), "to"), "bad_value")
+        out.append((k, start, end))
+    return tuple(out)
 
 
 def _piece(data: Any, where: str) -> Piece:

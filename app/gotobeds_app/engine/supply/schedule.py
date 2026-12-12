@@ -4,11 +4,13 @@ rolled.
 
 - `arrivals_on(world, day)`: what comes to the shop on `day`. First each calendar event that holds that day and that
   some ingredient names as an `event` supply, with those ingredients in content order (events in calendar order), only
-  the goods of that day's lots where content rotates the event's lots (`lots.py`); then
+  the goods its sourcings bring that day, the day's lots where content rotates the event's lots (`lots.py`) and only
+  what is in season (`comes.py`, `brings_on`); then
   each trade visit with no `when` placed on that day, with its `offers`, in slot then beat order. A pure function of the
   world and the day, so a date once shown holds whatever the player does.
 - `arrivals_for(state, world, day)`: `arrivals_on`, with each trade visit placed that day whose `when` holds in `state`
-  in its place in slot then beat order. Decided on a certain day for the reason `expected_on` is.
+  in its place in slot then beat order, and none of Bryony's routes once her walks have stopped (`comes.py`,
+  `walks_closed`). Decided on a certain day for the reason `expected_on` is.
 - `coming_on(state, world, day)`: what sourcings the player asked for bring on `day` (`State.coming`, in the order
   asked), each by its forager (`"forage"`, `ref` the villager). Fixed once asked, so a date once shown holds.
 - `offered(world, ingredient, day)`: the ingredient grows in the herb bed (always to hand) or arrives on `day`
@@ -38,6 +40,7 @@ from ..passing.kept import Kept
 from ..standing.costs import walk_day
 from ..state import Open, State
 from ..world import World
+from .comes import brings_on, walks_closed
 from .lots import on_cart
 
 CERTAIN_DAYS = 2
@@ -89,13 +92,14 @@ def _placed(world: World, day: int) -> tuple[str, ...]:
     return () if played is None else tuple(b for beats in played.beats.values() for b in beats)
 
 
-def _carted(world: World, event: str, day: int) -> frozenset[str] | None:
-    """The goods the event's lots bring on `day` (`lots.py`); None when content has no rotation for the event."""
-    lots = world.content.lots
-    if lots is None or lots.event != event:
+def _carted(world: World, event: str, day: int, state: State | None) -> frozenset[str] | None:
+    """The goods the event's sourcings bring on `day`: its lots that day (`lots.py`), each with what it brings in season
+    (`comes.py`, `brings_on`), none of a route once `state`'s walks have stopped; None when no sourcing comes with the event."""
+    by_id = {s.id: s for s in world.content.sourcing if s.supply.kind == "event" and s.supply.ref == event}
+    if not by_id:
         return None
-    by_id = {s.id: s for s in world.content.sourcing}
-    return frozenset(x for lot in on_cart(world, event, day) for x, _ in by_id[lot].brings)
+    return frozenset(x for lot in on_cart(world, event, day) if lot in by_id
+                     and not (state is not None and walks_closed(state, world, by_id[lot])) for x, _ in brings_on(world, by_id[lot], day))
 
 
 def arrivals_on(world: World, day: int) -> tuple[Arrival, ...]:
@@ -111,7 +115,7 @@ def _arrivals(world: World, day: int, state: State | None) -> tuple[Arrival, ...
     out: list[Arrival] = []
     for event in world.calendar.events:
         if event.id in held:
-            carted = _carted(world, event.id, day)
+            carted = _carted(world, event.id, day, state)
             brings = tuple(i.id for i in world.content.ingredients
                            if any(s.kind == "event" and s.ref == event.id for s in i.supplies) and (carted is None or i.id in carted))
             if brings:

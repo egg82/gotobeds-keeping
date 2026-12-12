@@ -198,7 +198,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      remedy is offered (`engine.offered`) on no day from that played day through its due day: work accepted at the
      counter always has its ingredients offered in time.
      `not_sourced_in_time` at the same path, detail the inputs, when each is offered but no single sourcing a day (the herb bed,
-     or a lot on the cart that day) brings them all in that window; and at `scenes[i].wants` when the want's recipe
+     a lot on the cart that day, or a route of Bryony's in season that day) brings them all in that window; and at `scenes[i].wants` when the want's recipe
      inputs cannot be so sourced in the `WEEK_DAYS` from the scene's played day: the rotation can't leave a player short.
   8. Sourcing (`source_checks.py`), per sourcing in data order: `unknown_id` at `sourcing[i].from` for an event no
      calendar event has or a forager no villager is; `not_forage` at `sourcing[i].arrives_in_days` when a herb-bed or
@@ -210,7 +210,11 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `lots.unbought`, `lots.unbought_some`, `lots.needs` or `lots.missed` for no line, at `lots.seasons.<season>` for no calendar season and at
      `lots.seasons.<season>[i][j]` for no sourcing of the event; `no_loads` at `lots.seasons.<season>` for a calendar
      season with no list; `never_on_cart` at `sourcing[i]` for a sourcing of the event no load names; `unsaid_payment` at
-     `sourcing[i].wants[j]` for a payment of such a sourcing that `lots.said` does not word.
+     `sourcing[i].wants[j]` for a payment of such a sourcing that `lots.said` does not word. Then Bryony's picking
+     (`picking_checks.py`): `not_event` at `sourcing[i].windows` for windows on a sourcing whose supply is no calendar
+     event, `not_brought` at `sourcing[i].windows.<id>` for a window on an ingredient it does not bring; `unknown_id` at
+     `picking.event` for no calendar event and at `picking.prompt`, `picking.prompt_wary`, `picking.walked` or
+     `picking.walked_wary` for no line.
   9. Terms (`checks.py`, `check_terms`), per reply's `terms` in visit order: `terms_without_night_work` at
      `visits[i].on_outcome.<k>.terms` when the reply promises neither a keeping nor a releasing; `not_patron` there
      when the visit's villager is not a patron; `unknown_id` at `.terms[j].line` or `.terms[j].brings.<id>`;

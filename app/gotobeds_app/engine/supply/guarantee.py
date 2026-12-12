@@ -1,6 +1,7 @@
 """The ingredient guarantee with one sourcing a day (docs/decisions/trade.md, "The cart's lots turn in a fixed order"): a
 remedy's inputs are not only offered in a window (`short_between`, `schedule.py`) but can all be sourced in it by a player
-who sources once a day, from the herb bed or a lot on the cart that day. An input no sourcing brings (a trade visit's goods) needs none.
+who sources once a day, from the herb bed, a lot on the cart that day or one of Bryony's routes in season that day
+(`comes.py`, `comes_in`, `brings_on`; a player whose walks have stopped chose that). An input no sourcing brings (a trade visit's goods) needs none.
 
 `unsourced(world, inputs, first, last)`: for a list of (ingredient, count) inputs, the ones that need a sourcing when no
 single sourcing a day from `first` through `last` brings them all (one that no day offers included); empty when they can
@@ -14,6 +15,7 @@ from collections.abc import Iterable
 from ..content import Sourcing
 from ..make import stopped
 from ..world import World
+from .comes import SOURCING_SLOT, brings_on, comes_in, is_route
 from .lots import lots_on
 from .schedule import offered, recipe_for, short_between
 
@@ -54,9 +56,11 @@ def unsourced(world: World, inputs: Iterable[tuple[str, int]], first: int, last:
     memo: dict[str, int | None] = {}
     sourced = {g for s in world.content.sourcing for g, _ in s.brings}
     bed = [s for s in world.content.sourcing if s.supply.kind == "herb_bed"]
-    sources = {d: [*bed, *(s for s in lots_on(world, d) if payable(world, s, d, last, memo))] for d in days}
+    routes = [s for s in world.content.sourcing if is_route(world, s)]
+    sources = {d: [*bed, *(s for s in lots_on(world, d) if payable(world, s, d, last, memo)),
+                   *(s for s in routes if comes_in(world, s, d, SOURCING_SLOT))] for d in days}
     needed = [(x, n) for x, n in inputs if x in sourced]
-    units = [[(d, s.id, x, k) for d in days for s in sources[d] for g, n in s.brings if g == x for k in range(n)]
+    units = [[(d, s.id, x, k) for d in days for s in sources[d] for g, n in brings_on(world, s, d) if g == x for k in range(n)]
              for x, count in needed for _ in range(count)]
     return () if _plan(units, {}, frozenset()) else tuple(x for x, _ in needed)
 

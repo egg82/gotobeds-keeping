@@ -49,9 +49,11 @@ recipe:     {"id", "inputs": {ingredient id: int >= 1, ...} (at least 1), "hours
             hours: a list is the cost by times made, the last entry holding after that
 sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "hours": int >= 1,
              "brings": {ingredient id: int >= 1, ...} (at least 1), "wants"?: [remedy id, ...] (at least 1),
-             "arrives_in_days"?: int >= 0 (default 0), "source"}
+             "arrives_in_days"?: int >= 0 (default 0), "verb"?: str, "windows"?: {ingredient id: {"from": "MM-DD", "to": "MM-DD"}, ...},
+             "source"}
             a way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the shop holds;
-            arrives_in_days: what it brings reaches stock at that many days' dawn
+            arrives_in_days: what it brings reaches stock at that many days' dawn; windows: the span of the year in which
+            it brings that one of its `brings` (a picking route's plant in season), every day it comes for one not named
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", "backdrop"?: "counter" | "window" | "front" | "step" (the picture a scene's page draws behind
              the line), "figures"?: [post, ...] (at least 1; a still figure at each, 1 to 7 on the window, 0, the back

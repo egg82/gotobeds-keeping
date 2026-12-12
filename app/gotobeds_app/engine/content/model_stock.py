@@ -88,6 +88,9 @@ class Sourcing:
     """Days after the asking that what it brings reaches stock, at that day's dawn (`passing/dawn.py`); 0: at once."""
     verb: str = "Do it"
     """The word on its button: what the player does to take it up ("Buy" for a lot on the cart)."""
+    windows: tuple[tuple[str, tuple[int, int], tuple[int, int]], ...] = ()
+    """(ingredient id, from, to): the inclusive (month, day) span in which it brings that ingredient; one it names no window
+    for it brings on every day it comes (`supply/comes.py`, `brings_on`)."""
 
 
 @dataclass(frozen=True)

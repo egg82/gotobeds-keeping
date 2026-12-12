@@ -14,6 +14,7 @@ from .kinds.figure import figure_from_data
 from .kinds.idle import idle_from_data
 from .kinds.introductions import introductions_from_data
 from .kinds.lots import lots_from_data
+from .kinds.picking import picking_from_data
 from .kinds.shelves import shelves_from_data
 from .model_grimoire import EMPTY_GRIMOIRE
 from .parse_grimoire import grimoire_from_data
@@ -31,7 +32,7 @@ from .parse_visits import days_from_data, exits_from_data, scene_from_data, visi
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
 OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle", "shelves",
                   "endings", "achievements", "exits", "introductions", "customers", "days_passed", "years_marks",
-                  "dressing", "lots")
+                  "dressing", "lots", "picking")
 """Kinds a content set may leave out; each reads as empty."""
 
 
@@ -66,6 +67,7 @@ def content_from_data(data: Any) -> Content:
     years_marks = years_marks_from_data(o["years_marks"]) if "years_marks" in o else None
     dressing = dressing_from_data(o["dressing"]) if "dressing" in o else None
     lots = lots_from_data(o["lots"], "lots") if "lots" in o else None
+    picking = picking_from_data(o["picking"], "picking") if "picking" in o else None
     visits, scenes = with_call_backs(customers, visits, scenes)
     for kind, entries in (("villagers", villagers), ("ingredients", ingredients), ("remedies", remedies),
                           ("recipes", recipes), ("lines", lines), ("visits", visits), ("rings", rings),
@@ -84,4 +86,4 @@ def content_from_data(data: Any) -> Content:
         seen.add(s.id)
     return Content(villagers, ingredients, remedies, lines, visits, scenes, days, recipes, rings, rumours, book, sourcing,
                    grimoire, assessor, saltcote, figure, idle, shelves, endings, achievements, exits, introductions, customers,
-                   days_passed, years_marks, dressing, lots)
+                   days_passed, years_marks, dressing, lots, picking)

@@ -13,8 +13,9 @@ guided First offers nothing but its own control.
 - `unknown_sourcing`: no sourcing has that id.
 - `wrong_slot`: a herb-bed or event sourcing outside the afternoon; the morning is the counter's and the night the
   back room's.
-- `not_today`: its supply does not come now: an `"event"` sourcing comes only on a day its calendar event holds and the
-  day's lots name it (`lots.py`), a
+- `not_today`: its supply does not come now: an `"event"` sourcing comes only on a day its calendar event holds, the
+  day's lots name it (`lots.py`) and something it brings is in season, and one of Bryony's routes not once her walks have
+  stopped (`comes.py`), a
   `"herb_bed"` one every day, a `"forage"` one only while its forager's unguided visit is at the counter.
 - `already_bought`: a cart lot (an event sourcing of the lots' event) that `State.bought` already holds for today.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: its `hours` refused as a `Wait` of that many would be.
@@ -22,7 +23,7 @@ guided First offers nothing but its own control.
 - `not_in_stock`: it `wants` a counter remedy and the shop holds none of them, or none of the `pays` it names.
 
 Otherwise it spends `hours`, records a cart lot on `State.bought`, takes one `pays` when it names one, else one of the first `wants` remedy the shop holds
-(none when `wants` is empty), and puts each `brings` (ingredient, count) in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
+(none when `wants` is empty), and puts each of `brings` in season today (`comes.py`, `brings_on`) in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
 `Coming(today + arrives_in_days, sourcing)` on `State.coming`, which the supply calendar shows on that day
 (`schedule.py`) and `arrive` puts in stock as that day is entered.
 
@@ -48,7 +49,7 @@ from ..state import Coming, State, replace
 from ..stock import put, take
 from ..world import World
 from ..endings.after import frozen
-from .comes import SOURCING_SLOT, comes_in, is_lot
+from .comes import SOURCING_SLOT, brings_on, comes_in, is_lot
 from .needs import owed_remedies, unblocks
 
 
@@ -68,7 +69,7 @@ def _comes(state: State, world: World, sourcing: Sourcing) -> bool:
         beat = counter(state, world)
         visit = None if beat is None else visit_of(world, beat)
         return visit is not None and visit.villager == sourcing.supply.ref and not visit.guided
-    return comes_in(world, sourcing, state.day, state.slot)
+    return comes_in(world, sourcing, state.day, state.slot, state)
 
 
 def price(state: State, sourcing: Sourcing, pays: str | None = None) -> str | None:
@@ -100,7 +101,7 @@ def source(state: State, world: World, command: Source) -> State:
     if is_lot(world, sourcing):
         after = replace(after, bought=(*after.bought, (sourcing.id, state.day)))
     if sourcing.arrives_in_days == 0:
-        return put(after, sourcing.brings)
+        return put(after, brings_on(world, sourcing, state.day))
     return replace(after, coming=(*after.coming, Coming(state.day + sourcing.arrives_in_days, sourcing.id)))
 
 
@@ -142,7 +143,7 @@ def feeds_owed(state: State, world: World, sourcing: Sourcing) -> bool:
     """What `sourcing` brings would let a recipe be made whose remedy something open is owed (`needs.py`)."""
     owed = owed_remedies(state, world)
     needed = [r for r in world.content.recipes if r.makes in owed]
-    brings = frozenset(x for x, _ in sourcing.brings)
+    brings = frozenset(x for x, _ in brings_on(world, sourcing, state.day))
     return bool(needed) and unblocks(state, world, needed, brings, state.day)
 
 
