@@ -2918,6 +2918,8 @@ export interface components {
             due: components["schemas"]["PersonView"][];
             /** Last Day */
             last_day: boolean;
+            /** Event */
+            event: string | null;
             /** Rings */
             rings: string[];
         };

@@ -5,12 +5,19 @@ import type { ForgettingView } from '../../api';
 
 const SVG = 'http://www.w3.org/2000/svg';
 
-/** The corner of herb `id`'s tile facing away from the bundle's centre, as `top-right`: a herb dead on the centre line goes right and, on the centre, down. */
+/**
+ * The corner of herb `id`'s tile on the side facing away from the bundle's centre, as `top-right`: a herb dead on the centre
+ * line goes right. A herb in the top half hangs its end down from the tile's top corner, so it never rises over the sheet's
+ * header; if a thread runs along its row towards that side, or it is in the bottom half, the end hangs from the foot corner.
+ */
 export function cornerOf(table: ForgettingView, id: string): string {
   const herb = table.herbs.find((h) => h.id === id);
   const right = (herb?.x ?? 50) >= 50;
-  const below = (herb?.y ?? 0) >= table.height / 2;
-  return `${below ? 'bottom' : 'top'}-${right ? 'right' : 'left'}`;
+  const top = (herb?.y ?? 0) < table.height / 2 && !table.ties.some((t) => t.herbs.includes(id) && t.herbs.some((n) => {
+    const other = table.herbs.find((h) => h.id === n);
+    return other !== undefined && other.id !== id && other.y === herb?.y && other.x > (herb?.x ?? 0) === right;
+  }));
+  return `${top ? 'top' : 'bottom'}-${right ? 'right' : 'left'}`;
 }
 
 /** The end, drawn in code with one slight bend; `data-out` names the corner it leaves from (the stylesheet turns it outward). */

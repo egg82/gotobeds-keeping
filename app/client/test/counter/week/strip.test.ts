@@ -52,6 +52,13 @@ assert.ok(markedCells[4]!.includes('what last:Martinmas'), 'the marked day names
 assert.ok(!markedCells[5]!.some((t) => t.startsWith('what last')), 'a feast on a day not marked is not drawn');
 assert.equal(markedCells.flat().filter((t) => t.startsWith('what last')).length, 1);
 
+// A day holding a story event names its feast, then the event; a day with none names neither.
+const lady = { id: 'lady_day', name: 'Lady Day', hour: null };
+const wedding = counter.week.map((d, i) => (i === 2 ? { ...d, event: "Bryony's wedding", day: { ...d.day, feast: lady } } : { ...d, event: null }));
+const weddingCells = list(wedding, null).kids.filter((k) => typeof k !== 'string').map((c) => asFake(c as never).kids.map((k) => (typeof k === 'string' ? k : k.className + ':' + k.text)));
+assert.deepEqual(weddingCells[2]!.filter((t) => t.startsWith('what:')), ['what:Lady Day', "what:Bryony's wedding"]);
+assert.equal(weddingCells.flat().filter((t) => t.includes('wedding')).length, 1, 'only the day holding it names it');
+
 // The control: a week with no passing day draws none.
 assert.equal(list(counter.week.map((d) => ({ ...d, played: true })), null).kids.filter((k) => typeof k !== 'string' && k.classList.contains('passes')).length, 0);
 

@@ -306,7 +306,7 @@ The First stays callable after its commission lapses (design ruling on #225: Wat
 costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no
 due day, and runs as the guided First. Calling it late records the same result an on-time First does, which is what
 the dog keys on, so there is no new field: the listing is derived from that `"none"` and the reply's `stays_until`
-(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. It stays through the night of day 159, not 161: the calendar
+(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. Its reply is the same one an on-time call says: the said lines look the owed entry up on the ledger and the stays (#1018). A server error on a seal (a 500, or any 5xx but 503) is not a refusal: the surface keeps the plan and says "Something went wrong. Try again in a moment.", with no shake; a 503 `save_unavailable` says the shop is closed for now. The line does not say nothing changed: `post_command` writes the command in one transaction (`SavesService.append`), so a fault before or inside that write leaves the save as it was, but a fault building the response after the commit leaves the command kept (`app/tests/api/bottle/test_command_fault_http.py`), and the retry answers stale and reloads. It stays through the night of day 159, not 161: the calendar
 shows each day for certain two days ahead (`CERTAIN_DAYS`), so a call on day 160 or 161 would change the shown day 162,
 and `check_whens` counts `stays_until` as the last day the First can be open. One who never calls it gets no dog, which
 the wall shows. Once an ending is fixed it is listed no more, as no working is ("Once an ending is fixed, play is its
@@ -383,7 +383,9 @@ compares every pair of calling cases, night and everyday alike, by their winning
 (the laid layers included), and refuses a pair with a bottle in common. The sims met all 55 pairs of the eleven cases
 together in at least one run, so no pair is left out for never meeting. A case may say `repeats: "<case id>"` to keep one
 pair on purpose; it exempts only that pair, and a `repeats` that names an unknown case, or one it no longer shares an
-answer with, is refused (`unknown_id`, `stale_repeats`). The shipped repeats are `wat_browband` after `wilf_step` and `ivy_ring` after
+answer with, is refused (`unknown_id`, `stale_repeats`). It reads clean winners only, as `MAX_WIN_SHARE` does: a side
+winner (below, "A working may win with a side effect") is not the case's answer, so the shape of Mrs Cobb's bottle without
+the pins matching `tom_door`'s clean answer is not a repeat (design ruling on #969). The shipped repeats are `wat_browband` after `wilf_step` and `ivy_ring` after
 `tom_door` (a night calling that is the glass bottle's first use of an idea an everyday bottle already taught, and canon
 that cannot be rewritten truthfully), and `ivy_hens` after `cobb_doorstep` (a deliberate ruling: every
 gentle daylight shape is taken, the lines differ, and it sits beside the `ivy_ring`/`tom_door` and
@@ -402,7 +404,10 @@ checked once (`app/gotobeds_app/content/daylight/checks.py`):
 
 - A daylight form works on a harm, never on a person, an animal or a thing: every subject its case's goal reaches has
   `kind: "harm"` (a bottle subject's `kind`, which is `thing` unless the case says; the ill luck on a dairy is a harm, the
-  dairy cat an animal).
+  dairy cat an animal). A `side` subject may be an animal or thing of the asker's household, caught only by a worse
+  bottle, never a person (design ruling on #969). The goal never reaches it and nobody aims the bottle at it: the loss is
+  an accident the reading shows before the seal. The check reads the goal only, so the side is exempt by its field and
+  nothing else is.
 - A form displaces an ordinary customer (design rulings on #660 and #657). It still spends its serve hour, and the slot
   that places it draws one customer fewer than its `customers` count writes, never fewer than none
   (`app/gotobeds_app/engine/counter/customers.py`, `wanted`, the one home of a slot's count), so no day's data has to remember to lower it. The
@@ -499,17 +504,19 @@ The smoke is Forgetting's daylight form (#658): a forgetting case whose herbs ho
 night forgetting's hold a `memory`, one reading to a case, played through the same rules and solver and bound at the
 counter by a reply's `smoke` daylight form. The household lights it at home, so the keeper only binds it (the commit is
 "Bind the bundle"); it fires on a harm, never a person, so nobody forgets anything and it costs no memory. A smoke spares
-exactly one herb and has no wish (the unwanted effect: the rue that must not catch), it is never owed at night (a reply's
+one herb (the unwanted effect: the rue that must not catch) or names one `wish`, never both and never neither (design
+ruling on #969): a wish is a herb the asker would rather keep from the fire, so a plan that burns it wins worse, with its
+own outcome, reply and echo (`wish_kept`, `wish_lost`). It is never owed at night (a reply's
 `forgets` naming one is `everyday_forgotten`) and records its reply's key
 (`app/gotobeds_app/content/forgettings/cases.py`, `HearthSmoke`). Four ship, each an afternoon ask first in its slot on a
 day with no other afternoon beat: Wilf's sickroom for Susan (the guided First, day 54: sage, rosemary and green rue
 in a triangle, the rue wetted so it will not catch), Lettice's back room for Josiah (unguided, day 247: four herbs, a
 bog myrtle that catches only from the rosemary and passes only to the sage), Amos's own room for his ague (unguided, day
-254: sage, rosemary and angelica to burn and a bog myrtle that catches only from the sage and must not, since he blames
-its smoke for headaches; nine winning plans, any burning herb lit), and Ivy's room for her feverish cough (unguided,
+254: sage, rosemary and angelica to burn and a bog myrtle that catches only from the sage, his `wish`, since he blames
+its smoke for headaches: twelve winning plans of eighty, nine keeping the myrtle and three burning it, any burning herb lit), and Ivy's room for her feverish cough (unguided,
 day 268: sage, rosemary and a dry bog myrtle to burn, and a green sprig of bog myrtle a neighbour pushed in, which
 catches only from the dry myrtle and must not; four winning plans, all lit at the dry myrtle, since nothing but the
-sprig can pass fire to it). The twin rule for smokes reads each winning plan as the kind and role (burn, spare or free)
+sprig can pass fire to it). The twin rule for smokes reads each winning plan as the kind and role (burn, spare, wish or free)
 of the herb lit, the herb wetted and the two herbs at the ends of the thread cut (`smoke_twin`,
 `app/gotobeds_app/content/forgettings/shapes.py`); kind alone would make the shipped Wilf and Bells smokes twins, both
 lighting a reed, wetting a reed and cutting nothing. Under it a spare reed is always used up (wet it, cut nothing, and the
@@ -655,11 +662,26 @@ cottage. One case proves the shape, and a playtest says whether more are wanted.
   spent count it, so the year is derived, never stored. A side effect is not a second working, which would raise every
   later price, and a renewal costs the ordinary price. A releasing has no side effects.
 - **It echoes once,** on a later played day: Bryony finds that the bolt on Gran's door won't go across.
+- **An everyday form has no years** (design ruling on #969). The year above is for forms paid in years. A daylight side
+  winner costs the same serve hour and no stock, and its only price is the consequence: the reply, which names the cause
+  in the asker's voice, and one echo of its own. For a daylight form "no shortcut" means the worse winner gains the
+  player nothing the clean one doesn't: no hour, no stock, no count. Fewer layers is fewer taps, not a gain. #968's loose
+  knot is the precedent: a knot tied loose wins worse for the same hour, with its own reply and echoes.
 
 The case names its side (`side`: the subject and its outcomes) beside its `holds`, as a forgetting names its `wish`. A
 ring whose threading has a side effect is never released by a releasing case, because a cord is written once and the
 ring may have been tied either way. Such a case would need a cord for each way it can be tied, each freeing every
 subject it holds, so that nothing hangs half released.
+
+An everyday bottle names its side the same way, `side: {subject, outcome}` (`app/gotobeds_app/minigames/bottle/parse.py`):
+a bottle that catches the goal and that subject too, in the goal's mood, seals with the side's outcome
+(`rules.with_side`). Josiah's stable names his old horse and Mrs Cobb's doorstep her linnet, each caught only by a bottle
+that forgets the pins; the live line names the extra catch and the goal line still says "and nothing else". It is per
+case, by the field, never global: Hob's dairy names none, so forgetting the pins there stays a miss with Hob's miss line,
+and that is where the pins are taught. On the side route the bottle seems to work at first: the first break-week echo is
+the clean one's (`echo_break_97a`, `echo_break_193a`), and the cost shows in the second (`echo_break_113c`, the horse off
+his feed; `echo_break_209c`, the linnet gone quiet). Amos's smoke names the bog myrtle as its `wish` (the smoke paragraph
+under "Every working has an everyday form at the counter"), and burning it gives him a headache (`echo_amos_smoke_head`).
 
 - **Rejected:** a side effect on Gran's keeping. Her clock collides with lines that hear it strike, and a stopped clock
   means a death. Her geraniums are loved by Bryony only through Gran.

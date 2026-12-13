@@ -3,12 +3,27 @@
 may repeat is never written, except a bag vignette, written so the year's bag can pass over it (`idle.py`). A closer or a
 scene with its own once-limited lines calls `note_said` where it shows one."""
 
+from ..passing.kept import Kept
 from ..state import State, replace
 
 
 def was_said(state: State, line: str) -> bool:
     """`line` was shown by anything that writes the record."""
-    return any(said == line for _, said, _ in state.said)
+    return line in _lines(state.said)
+
+
+_lines_kept = Kept[None, frozenset[str]]()
+
+
+def _lines(said: tuple[tuple[str, str, int], ...]) -> frozenset[str]:
+    """The lines on `said`, worked out once per record (`passing/kept.py`): a state that writes no line keeps the record
+    it came from."""
+    kept = _lines_kept.of(said)
+    found = kept.get(None)
+    if found is None:
+        found = frozenset(line for _, line, _ in said)
+        kept[None] = found
+    return found
 
 
 def said_at(state: State, where: str) -> str | None:

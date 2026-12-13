@@ -7,6 +7,7 @@ from ... import engine
 from ...engine.marsh.written import item_fills, item_lines, written
 from ..day_views import DayView, day_at, unmet_for
 from ..line_views import LineView, line_view
+from .days.jump import jump_days
 
 
 class StageView(BaseModel):
@@ -183,6 +184,7 @@ def assessor_view(state: engine.State, world: engine.World) -> AssessorView | No
         return None
     level, now = engine.level_now(state, world), engine.stage_now(state, world)
     nxt = engine.next_call(state, world)
+    nxt = None if nxt is not None and nxt.day in jump_days(state, world) else nxt
     back = engine.book_back(state, world, state.day)
     reached = {s.id for s in law.stages if level >= s.level}
     unmet = unmet_for(state, world)

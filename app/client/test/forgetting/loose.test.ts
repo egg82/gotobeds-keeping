@@ -19,7 +19,7 @@ function endBox(corner: string): Box {
   const ax = corner.endsWith('left') ? 1 : TILE - 1;
   const ay = corner.startsWith('top') ? 1 : TILE - 1;
   const [x0, x1] = corner.endsWith('left') ? [ax - END.w, ax] : [ax, ax + END.w];
-  const [y0, y1] = corner.startsWith('top') ? [ay - END.h, ay] : [ay, ay + END.h];
+  const [y0, y1] = [ay, ay + END.h];
   return { x0, y0, x1, y1 };
 }
 
@@ -66,7 +66,14 @@ for (const [name, table] of [['wilf', wilfJson], ['bells', bellsJson]] as const)
   }
 }
 
-assert.equal(cornerOf(wilfJson as ForgettingView, 'sage'), 'top-right', 'the apex herb: out of the top-right corner, beside its smoke');
+assert.equal(cornerOf(wilfJson as ForgettingView, 'sage'), 'top-right', 'the apex herb: down from the top-right corner, beside its smoke');
 assert.equal(cornerOf(wilfJson as ForgettingView, 'rosemary'), 'bottom-left');
 assert.equal(cornerOf(bellsJson as ForgettingView, 'sage'), 'top-left');
+assert.equal(cornerOf(bellsJson as ForgettingView, 'myrtle'), 'bottom-right', 'a thread runs along its row to the right: the end hangs from the foot');
+// the header rule sits above the top row's tiles: no end may start above its tile's top edge
+for (const table of [wilfJson, bellsJson] as ForgettingView[]) {
+  for (const herb of table.herbs) assert.ok(endBox(cornerOf(table, herb.id)).y0 >= 0, `${herb.id}'s end stays below its tile's top edge`);
+}
+const RISING: Box = { x0: TILE - 1, y0: 1 - END.h, x1: TILE - 1 + END.w, y1: 1 };
+assert.ok(RISING.y0 < 0, 'the old end rising from a top corner starts above the tile and goes red');
 assert.ok(clashes(wilfJson as ForgettingView, 'sage', OLD, 448).length > 0, 'the old lower-left end on Wilf\'s sage goes red');
