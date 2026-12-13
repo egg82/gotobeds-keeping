@@ -161,6 +161,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   shares Ivy's `sleep_grief_harvest` case, and is drawn only where Moss is not on his step, `hob_moss` declined, left, none or
   unmet (the states his bowl news line uses; the drove-gate line stays off unmet; in an unmet run its `grown` line is the first the player
   hears she is gone). It has its own missed exit, since the shared one has Hob wince.
+  Hob's sprain after the day-149 knot is an ankle (design ruling on #1093): `hob_ache_sprain_ankle_green` and `_harvest` keep
+  the wrist visits' case, clues and replies, with their own lines and learned-case records. Each is drawn once `hob_knot` is
+  anything but unmet, and the wrist visits only while it is unmet, so exactly one of each pair can come in every state. The
+  harvest ankle has its own signs line, since the sim fails a customer whose ask or signs line repeats one a sibling showed.
   The sleep copies add whether they have lost someone lately, the tooth copies whether the mouth tastes foul. Where one mark would
   single out a condition, a green table lets the other condition take that cell either way: wind takes a swollen cheek in the
   tooth tables, and grief takes dozing by day in the three sleep tables. The ague harvest case adds whether they have been sick
