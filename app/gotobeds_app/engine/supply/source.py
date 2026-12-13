@@ -32,8 +32,8 @@ a sourcing accepted now keeps the slot from passing on its own (`passing/empty.p
 comes with a calendar event (a wait for the cart lands where the cart can be used). With nothing open, only the event
 one stops, on a played day not marked `event_hold: false` (docs/decisions/trade.md, "The cart holds its afternoon");
 otherwise an empty ledger never stops (an arc's last afternoon passes on to its chapter skip). On a day
-the story does not fill, the herb bed stops the afternoon only while what it brings would let something owed be made
-(`feeds_owed`): a small thing never earns a day, but a promise keeps its afternoon (docs/decisions/days.md, "Every
+the story does not fill, the herb bed stops the afternoon only while what it brings would give owed work what it is short of, an owed remedy's
+recipe or an owed forgetting's bundle (`feeds_owed`): a small thing never earns a day, but a promise keeps its afternoon (docs/decisions/days.md, "Every
 played day is worth playing"). It keys on the sourcing's `supply.kind` field."""
 
 from dataclasses import dataclass
@@ -50,7 +50,7 @@ from ..world import World
 from ..endings.after import frozen
 from .cap import brought
 from .comes import SOURCING_SLOT, comes_in, is_lot
-from .needs import owed_remedies, unblocks
+from .needs import owed_inputs
 
 
 @dataclass(frozen=True)
@@ -142,11 +142,11 @@ def sourceable(state: State, world: World) -> tuple[Sourcing, ...]:
 
 
 def feeds_owed(state: State, world: World, sourcing: Sourcing) -> bool:
-    """What `sourcing` brings would let a recipe be made whose remedy something open is owed (`needs.py`)."""
-    owed = owed_remedies(state, world)
-    needed = [r for r in world.content.recipes if r.makes in owed]
+    """Some piece of owed work (`needs.py`, `owed_inputs`: an owed remedy's recipe, an owed forgetting's bundle) is short
+    of inputs, and what `sourcing` brings now holds every one of them."""
     brings = frozenset(x for x, n in brought(state, sourcing) if n > 0)
-    return bool(needed) and unblocks(state, world, needed, brings, state.day)
+    shorts = ({x for x, n in inputs if state.held(x) < n} for inputs in owed_inputs(state, world))
+    return any(short and short <= brings for short in shorts)
 
 
 def stops(state: State, world: World) -> bool:

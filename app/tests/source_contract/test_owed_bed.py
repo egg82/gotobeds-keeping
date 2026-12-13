@@ -4,8 +4,6 @@ Wilf's bundle binds two bog myrtle; owed on day 79 and due on 85, with one held 
 beats, and their afternoons are the only way to the second."""
 from dataclasses import replace
 
-import pytest
-
 from gotobeds_app.engine import EndSlot, Open, Slot, State, apply, new_game
 
 from tests.sim_contract.lib import library
@@ -19,8 +17,12 @@ def _owed(myrtle: int) -> State:
     return replace(state, stock=tuple(sorted({**dict(state.stock), "bog_myrtle": myrtle}.items())))
 
 
-@pytest.mark.xfail(strict=True, reason="#991 G1: feeds_owed counts only owed remedies' recipes")
 def test_a_forgetting_short_of_myrtle_keeps_the_afternoon() -> None:
     assert SHIPPED.forgettings["wilf_agnes"].binds == ("bog_myrtle", "bog_myrtle")
     after = apply(_owed(1), EndSlot(), SHIPPED)
     assert (after.day, after.slot) == (83, Slot.AFTERNOON)
+
+
+def test_with_both_held_the_afternoon_passes() -> None:
+    after = apply(_owed(2), EndSlot(), SHIPPED)
+    assert (after.day, after.slot) == (84, Slot.MORNING)
