@@ -83,8 +83,6 @@ def play(*commands, seed=SEED):
     return s
 
 
-
-
 def go(s, state, kind=None):
     """`kind` (by default let the beat go, else end the slot), or her held visit answered when it is what holds the day."""
     if (state['counter'] or {}).get('beat') == 'bryony_gran_tired':
@@ -109,6 +107,11 @@ def slots_ended_until(s, done):
 def to_beat(beat):
     """A new save with slots ended until `beat` is at the counter."""
     return slots_ended_until(Save(), lambda st: (st['counter'] or {}).get('beat') == beat)
+
+
+def to_beat_meeting(beat):
+    """A new save with each beat at the counter let go and each slot's queue met, until `beat` is at the counter."""
+    return ended_until(Save(), lambda st: (st['counter'] or {}).get('beat') == beat)
 
 
 at_walk = lambda st: (st['counter'] or {}).get('beat') == 'walk_to_third_post'
@@ -235,7 +238,7 @@ def part_lapse():
 
 
 def part_ring():
-    s = to_beat('wat_kit_renewal')
+    s = to_beat_meeting('wat_kit_renewal')
     code, asked = s.do('serve', visit='wat_kit_renewal', condition='keeping_slack', remedy='renew')
     assert code == 200
     save('terms/fixtures/wat_terms_asked', asked)
@@ -246,18 +249,18 @@ def part_ring():
     save('backroom/fixtures/night_at_wat', s.get('state'))
     save('threading/fixtures/kit_keeping', B.call('GET', '/api/threadings/kit_keeping')[1])
     save('backroom/fixtures/thread_tied', s.do('thread', visit='wat_kit_renewal', charms=['tooth', 'bit', 'feather', 'grass'])[1])
-    save('ask/fixtures/keep_gran_ask', to_beat('bryony_keep_gran').get('state'))
-    save('ask/fixtures/keep_gran_bryony_asked', to_beat('bryony_keep_gran').do('choose', visit='bryony_keep_gran', pick='bryony_asked')[1])
-    save('ask/fixtures/keep_gran_you_asked', to_beat('bryony_keep_gran').do('choose', visit='bryony_keep_gran', pick='you_asked')[1])
+    save('ask/fixtures/keep_gran_ask', to_beat_meeting('bryony_keep_gran').get('state'))
+    save('ask/fixtures/keep_gran_bryony_asked', to_beat_meeting('bryony_keep_gran').do('choose', visit='bryony_keep_gran', pick='bryony_asked')[1])
+    save('ask/fixtures/keep_gran_you_asked', to_beat_meeting('bryony_keep_gran').do('choose', visit='bryony_keep_gran', pick='you_asked')[1])
     # Wat's second visit asks which of Mother Sedge's three rings to drop, and the almswoman's is released: the night owes
     # her one-tap releasing, on the shipped content.
-    s = to_beat('wat_sedge_rings')
+    s = to_beat_meeting('wat_sedge_rings')
     assert s.do('serve', visit='wat_sedge_rings', condition='alms_wrong', remedy='alms_release')[0] == 200
     s = slots_ended_until(s, lambda st: st['slot'] == 'night' and bool(st['release_work']))
     save('backroom/fixtures/night_alms_release', s.get('state'))
     save('backroom/fixtures/alms_release_table', s.get('unthreadings/sedge_alms_release'))
     save('backroom/fixtures/alms_cord', s.get('rings/sedge_alms/cord'))
-    s = to_beat('wat_kit_renewal')
+    s = to_beat_meeting('wat_kit_renewal')
     assert s.do('serve', visit='wat_kit_renewal', condition='kit_asking', remedy='tell_kit')[0] == 200
     save('grimoire/fixtures/wat_told', s.get('grimoire'))
 

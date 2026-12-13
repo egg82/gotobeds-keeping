@@ -150,7 +150,8 @@ def _winter_visits() -> dict[str, list[str]]:
     assert pool is not None
     out = defaultdict[str, list[str]](list)
     for c in pool.of(ROUND_SEASON):
-        out[world.content.visit_by_id[c.visit].villager].append(c.visit)
+        if c.day is None:
+            out[world.content.visit_by_id[c.visit].villager].append(c.visit)
     assert len(out) >= 3 and any(len(v) >= 2 for v in out.values())
     return out
 

@@ -14,7 +14,8 @@ customer:  {"visit": visit id (a diagnosis visit that nothing else places), "sea
             (at least 1; default: every season), "events"?: [calendar event id, ...] (at least 1; default: every day: the
             entry comes only on days one of them falls), "when"?: a `when` of beat conditions only (the entry comes
             only on days after the latest day those beats are placed, and while they stand so: `engine/counter/customers.py`),
-            "source"}
+            "day"?: int >= 1 (the entry is pinned: it takes that played day's first morning seat and is never drawn
+            on another day in its pinned season), "source"}
 ```
 
 `recur_gap` (optional): the days a villager's case family (their visits that open on the same first request line) waits
@@ -55,6 +56,9 @@ class Customer:
     """None: they may come on any day; else only on days one of these calendar events falls."""
     when: When | None = None
     """None: nothing waits on the save; else beat conditions only, each beat placed on a played day."""
+    day: int | None = None
+    """None: drawn by Chance; else pinned to this played day's first morning seat and never drawn on another day in its
+    pinned season."""
 
 
 @dataclass(frozen=True)
@@ -98,6 +102,15 @@ class Customers:
         """Every visit the pool holds."""
         return frozenset(c.visit for c in self.pool)
 
+    @cached_property
+    def pinned(self) -> Mapping[int, str]:
+        """Each pinned entry's visit by its day; two pins on one day keep the first (`content/customers/pins.py` reports it)."""
+        out = dict[int, str]()
+        for c in self.pool:
+            if c.day is not None:
+                out.setdefault(c.day, c.visit)
+        return out
+
 
 def _story_days(data: Any, where: str) -> StoryDays:
     o = obj(data, where, ("from_day", "customers"))
@@ -112,11 +125,12 @@ def _story_days(data: Any, where: str) -> StoryDays:
 
 
 def _customer(data: Any, where: str) -> Customer:
-    o = obj(data, where, ("visit", "source"), ("seasons", "events", "when"))
+    o = obj(data, where, ("visit", "source"), ("seasons", "events", "when", "day"))
     seasons = texts(o["seasons"], at(where, "seasons"), 1) if "seasons" in o else None
     events = texts(o["events"], at(where, "events"), 1) if "events" in o else None
     when = when_from_data(o["when"], at(where, "when")) if "when" in o else None
-    return Customer(text(o["visit"], at(where, "visit")), seasons, source(o, where), events, when)
+    day = count(o["day"], at(where, "day")) if "day" in o else None
+    return Customer(text(o["visit"], at(where, "visit")), seasons, source(o, where), events, when, day)
 
 
 @faults_as(ContentFormatError)

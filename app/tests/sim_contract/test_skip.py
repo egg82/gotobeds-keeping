@@ -58,7 +58,7 @@ def test_a_skip_against_the_rules_goes_red() -> None:
 
 def test_the_shipped_content_with_a_later_played_day_skips_with_nothing_broken() -> None:
     lib = library()
-    run = play(lib, 1, "diligent", LATER + 1)
+    run = play(lib, 1, "obliging", LATER + 1)  # settles both week-one chilblains by day 7; diligent holds Ivy's open, so plays day 8
     assert run.failures == () and LATER in run.readout.played_days
     state, reached = new_game(1, lib.world()), set[int]()
     for command in run.log:

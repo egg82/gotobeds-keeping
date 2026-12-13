@@ -29,7 +29,8 @@ played day's count can be met.
   `no_asked_wrong` at `days.played[i].customers_ask` for a day asking for customers who ask wrong whose season's pool
   has none (and `too_many_customers` then counts only the villagers who have one).
 
-A pool visit counts as placed (`content/placement/checks.py`). Each villager's echoes (`echoes.py`: `no_echo`). Then every diagnosis visit's grid, first and on a return
+A pool visit counts as placed (`content/placement/checks.py`). Each villager's echoes (`echoes.py`: `no_echo`), and each
+pinned entry's seat (`pins.py`: `pin_shared`, `pin_unplayed`). Then every diagnosis visit's grid, first and on a return
 (`grids.py`: `grid_open`, `again_signs_missing`, `again_signs_span`), and every row naming a case family
 (`family_rows.py`: `unknown_id`, `wrong_family`)."""
 
@@ -41,6 +42,7 @@ from ...engine import Calendar, Content, Customer, Customers, Visit, placed_day
 from ...engine.counter.customers import asks_wrong, family, theirs
 from ...minigames.diagnosis import Case, winners
 from .echoes import check_echoes
+from .pins import check_pins
 from ..problem import Problem
 from .family_rows import check_family_rows
 from .grids import check_grids
@@ -140,6 +142,7 @@ def check_customers(content: Content, calendar: Calendar, cases: Mapping[str, Ca
         yield from _one_nature(content, pool, cases)
         yield from _returns(content, pool)
         yield from check_echoes(content)
+        yield from check_pins(content)
     yield from check_grids(content, cases)
     yield from check_family_rows(content, cases)
     for i, d in enumerate(content.days.played):
