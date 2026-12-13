@@ -334,6 +334,15 @@ whose `when` holds (the "first that applies" of a visit's news), unless the endi
   Everyone else). The almswoman's release plays in Spread thin too: Wat's lines there about Mother Sedge's rings say who
   renews them, never that she was released, so nothing would be said twice.
 
+An epilogue keyed on what a keeping did also keys on every later beat that lets that keeping go (playtest 6 forgot Moss
+and still heard her wait on the step; design session, #992). Moss's two lines play only while Hob's forgetting has not
+been burnt (`hob_forget` unmet, none, declined, left or owed). A content check holds it for every close scene
+(`content/endings/let_go_checks.py`, `let_go_unkeyed`): a condition on an outcome that ties, releases or calls back a
+ring, where a visit's reply or a scene `lets_go` of that ring (a forgetting's reply lets go when burnt), needs a
+condition on that beat too. A later beat whose `when` pins a beat to states the scene, the outcome's visit or the
+outcome cannot stand in is passed over, since it cannot follow: Abner letting Maud go waits on his years beat standing
+where Maud made whole cannot.
+
 Who is in the last scene picks a variant, through fictions on the ending rows: `ebba_home` (Ebba back and knowing you:
 Nine nights, Honest prices, Something new, The broker), `ebba_stranger` (back, and a stranger to you: Sent home, Led
 home), `ebba_away` (not back: The shop, Spread thin, Boots that fit, Everyone else) and `you_stayed` (every ending but
