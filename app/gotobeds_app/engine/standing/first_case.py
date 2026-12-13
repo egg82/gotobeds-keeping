@@ -19,7 +19,7 @@ FIRST_CASE_STATES = ("right", "wrong", "none")
 def tells(case: Diagnosis, visit: Visit) -> bool:
     """Whether `visit`'s outcome id alone says it went right: every outcome whose reply meets the real problem is one only
     single-condition remedies lead to."""
-    return all(case.treats_one(o) for o, r in visit.on_outcome.items() if r.meets == "real_problem")
+    return all(case.treats_one(o) for o, r in visit.on_outcome.items() if r.met)
 
 
 def note_first_case(state: State, world: World, visit: Visit, outcome: str) -> State:
@@ -61,7 +61,7 @@ def first_case(state: State, world: World, villager: str) -> str:
         return "none"
     visit, remedy = found
     reply = visit.on_outcome.get(world.cases[visit.case or ""].outcomes().get(remedy, ""))
-    return "right" if reply is not None and reply.meets == "real_problem" else "wrong"
+    return "right" if reply is not None and reply.met else "wrong"
 
 
 def given(state: State, world: World, villager: str) -> str | None:

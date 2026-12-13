@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
+from .model_days import News
 from .model_when import When
 
 
@@ -99,7 +100,7 @@ class DaylightForm:
 @dataclass(frozen=True)
 class Reply:
     """What serving a diagnosis remedy with this `outcome` id means: `meets` is `"real_problem"`, `"request"` or
-    `"neither"`; `line` is what the villager says."""
+    `"neither"` (`met`: the first); `line` is what the villager says."""
     meets: str
     line: str
     hands_over: str | None = None
@@ -153,6 +154,12 @@ class Reply:
     """`line` shows the visitor go, so no exit follows it. Only beside `concludes`."""
     promises: str | None = None
     """The ending's scene step (`SCENE_STEPS`) a concluding pick promises, paid only if that ending comes; None: nothing."""
+    harms: bool = False
+    """Serving it does harm: a pool visit served it is let down as `"harmed"` (`counter/lapsing/pool_echo.py`)."""
+
+    @property
+    def met(self) -> bool:
+        return self.meets == "real_problem"
 
     @property
     def at_night(self) -> bool:
@@ -188,15 +195,6 @@ class Pick:
     outcome: str
     name: str
     lines: tuple[str, ...]
-
-
-@dataclass(frozen=True)
-class News:
-    """One candidate for a diagnosis visit's village news: the line, said when `when` holds (None: always). A villager's
-    own candidate also carries its `tag` (`NEWS_TAGS`): what the line is for, which the season check counts."""
-    line: str
-    when: When | None = None
-    tag: str | None = None
 
 
 @dataclass(frozen=True)

@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from gotobeds_app.api.views.grimoire import grimoire_view
-from gotobeds_app.content import check_grimoire
+from gotobeds_app.content import cases_from_data, check_grimoire
 from gotobeds_app.content.diagnosis import CaseDiagnosis
 from gotobeds_app.engine import ContentFormatError, Serve, World, apply, content_from_data
 from gotobeds_app.minigames.diagnosis import case_from_data, survivors
@@ -109,10 +109,10 @@ def test_yes_and_no_are_written_as_the_table_cells_show_them() -> None:
 
 
 def test_every_shipped_wrong_answer_names_one_or_two_rows_and_a_right_one_none() -> None:
-    cases = json.loads((Path(gb.__file__).parents[2] / "gotobeds_app/content/data/cases.json").read_text())
+    cases = cases_from_data(json.loads((Path(gb.__file__).parents[2] / "gotobeds_app/content/data/cases.json").read_text()))
     seen = {0: 0, 1: 0, 2: 0}
-    for raw in cases:
-        diagnosis, built = CaseDiagnosis(case_from_data(raw)), case_from_data(raw)
+    for built in cases.values():
+        diagnosis = CaseDiagnosis(built)
         for c in built.conditions:
             rows = diagnosis.misread(c.id)
             standing = c.id in survivors(built, built.truth)

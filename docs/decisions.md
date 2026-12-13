@@ -79,6 +79,9 @@ whose heading is not in that file.
 - [An ordinary customer let down is echoed](decisions/counter.md): a customer turned away, or whose promise is let go
   or lapses, is noticed by a line on a later played morning from day 3, at most one a day and one of a kind per villager
   a season.
+- [A serious case let down is echoed by its ailment](decisions/counter.md): a case that worsens untreated, turned away
+  or missed, is echoed by a line keyed on its ailment; that echo and a harming reply's are protected: own count, never
+  dropped, ahead of an ordinary echo.
 - [Every visit ends with the visitor going](decisions/counter.md): a visit ends on the visitor's last word and an exit
   line keyed on how it ended.
 - [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
