@@ -9,7 +9,8 @@ from itertools import product
 import pytest
 
 from gotobeds_app import engine
-from gotobeds_app.content.when_checks import beat_states
+from gotobeds_app.engine import CERTAIN_DAYS
+from gotobeds_app.content.when_checks import UNSETTLED, beat_states, last_open, placed_days
 from gotobeds_app.engine.passing.beat_state import holds
 from gotobeds_app.services import shipped
 
@@ -31,10 +32,23 @@ def on(when: engine.When | None, keyed: Sequence[str]) -> engine.When | None:
     return replace(found[0], also=tuple(found[1:])) if found else None
 
 
-def combos(keyed: Sequence[str]) -> list[engine.State]:
-    """A state for each combination of the keyed beats' states that the keyed visits' own `when`s allow."""
+def settled(beat: str, state: str, day: int) -> bool:
+    """`state` is an unsettled one that `beat`, a visit, can no longer stand in on `day`: it is open only until its due day,
+    and unmet only if its own `when` can keep it from coming at all."""
+    days = placed_days(CONTENT)
+    visit = CONTENT.visit_by_id.get(beat)
+    if visit is None or beat not in days or state not in UNSETTLED:
+        return False
+    after = days[beat] <= day - CERTAIN_DAYS
+    return after and (state == "open" and last_open(CONTENT, beat, days[beat]) + CERTAIN_DAYS < day
+                      or state == "unmet" and visit.when is None)
+
+
+def combos(keyed: Sequence[str], day: int | None = None) -> list[engine.State]:
+    """A state for each combination of the keyed beats' states that the keyed visits' own `when`s allow; with `day`, not
+    those that stand a beat in a state it has settled out of by that day (`settled`)."""
     out = []
-    for picked in product(*(states(b) for b in keyed)):
+    for picked in product(*([s for s in states(b) if day is None or not settled(b, s, day)] for b in keyed)):
         state = replace(START, results=tuple((b, s) for b, s in zip(keyed, picked) if s != "unmet"))
         if all(s == "unmet" or holds(state, WORLD, on(_own(b), keyed)) for b, s in zip(keyed, picked)):
             out.append(state)
@@ -46,9 +60,9 @@ def _own(beat: str) -> engine.When | None:
     return None if entry is None else entry.when
 
 
-def playing(members: Sequence[Member], keyed: Sequence[str]) -> list[tuple[tuple[tuple[str, str], ...], list[str]]]:
+def playing(members: Sequence[Member], keyed: Sequence[str], day: int | None = None) -> list[tuple[tuple[tuple[str, str], ...], list[str]]]:
     """For each reachable combination, the combination and the members that come in it."""
-    return [(s.results, [m for m, w in members if holds(s, WORLD, on(w, keyed))]) for s in combos(keyed)]
+    return [(s.results, [m for m, w in members if holds(s, WORLD, on(w, keyed))]) for s in combos(keyed, day)]
 
 
 def opening(visit: str, *lines: str) -> list[Member]:
@@ -72,10 +86,14 @@ ONE_OF = {
 }
 
 
+SCENE_DAY = {"tom_lady_day": 54}
+"""The day a group's scenes play, for the groups whose scenes come after the keyed visits have settled."""
+
+
 @pytest.mark.parametrize("group", ONE_OF)
 def test_exactly_one_of_a_base_and_its_variants_comes_in_every_state(group: str) -> None:
     members, keyed = ONE_OF[group]
-    found = playing(members, keyed)
+    found = playing(members, keyed, SCENE_DAY.get(group))
     assert len(found) >= 2 * len(members), "too few states to tell the members apart"
     assert [(where, who) for where, who in found if len(who) != 1] == []
 
