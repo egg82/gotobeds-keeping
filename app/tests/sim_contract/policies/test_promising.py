@@ -1,20 +1,20 @@
 """`yes_to_everything` takes every promise offered: it serves for the real problem, where plain `obliging` hands over what was asked."""
 from gotobeds_app.engine import Serve
 from gotobeds_app.sim import play
+from gotobeds_app.sim.players import PLAYERS, Player
 from gotobeds_app.sim.policies import load_policies
 from gotobeds_app.sim.policies.runs import policy_player
 from gotobeds_app.sim.run import steps
-from gotobeds_app.sim.players import PLAYERS
 from tests.sim_contract.lib import library
 
 OFFER = "bryony_gran_tired"
 POLICIES = {p.name: p for p in load_policies()}
 
 
-def _serve_of_the_offer(player: object) -> tuple[Serve, int, int]:
+def _serve_of_the_offer(player: Player) -> tuple[Serve, int, int]:
     lib = library()
     world = lib.world()
-    run = play(lib, 1, "promising", 2, using=player)  # type: ignore[arg-type]
+    run = play(lib, 1, "promising", 2, using=player)
     for (before, after), command in zip(steps(run, world), run.log, strict=False):
         if isinstance(command, Serve) and command.visit == OFFER and after is not None:
             return command, len(before.ledger), len(after.ledger)
