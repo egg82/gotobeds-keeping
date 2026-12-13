@@ -14,9 +14,9 @@ def cart(state: engine.State):
     return found
 
 
-def test_a_cart_on_a_later_day_is_named_by_its_day() -> None:
+def test_a_cart_on_a_later_day_is_named_by_its_day_and_the_last_one_says_so() -> None:
     assert said(cart(ivy(36)).line) == "Needs camphor · Josiah's cart, Tuesday 10 March"
-    assert cart(ivy(36)).last is None
+    assert said(cart(ivy(36)).last) == "No other cart brings it before this falls due.", "the only cart left in the window, though not today's"
 
 
 def test_the_cart_today_is_this_afternoon_and_the_last_one_says_so() -> None:

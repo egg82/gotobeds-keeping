@@ -84,7 +84,7 @@ function noteNeeds(entry: LedgerView): string[] {
 }
 
 /** The dated cart line, then the squeeze's line when the squeeze is on its ingredient, then the clause saying no other cart
- * brings it when today's is the last in the window. */
+ * brings it when it is the only cart left in the window. */
 function cartNextText(entry: LedgerView): string | null {
   if (entry.cart_next === null) return null;
   const too = entry.squeeze !== null && entry.squeeze.ingredient.id === entry.cart_next.ingredient.id ? ` · ${lineText(entry.squeeze.line)}` : '';

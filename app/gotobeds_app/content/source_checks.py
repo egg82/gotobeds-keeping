@@ -78,6 +78,9 @@ def check_lots(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield from (Problem(f"lots.seasons.{season}[{i}][{j}]", "unknown_id") for j, x in enumerate(load) if x not in carted)
     yield from (Problem(f"lots.seasons.{s.id}", "no_loads") for s in calendar.seasons if s.id not in lots.seasons)
     loaded = {x for loads in lots.seasons.values() for load in loads for x in load} | set(lots.unheld)
+    firsts = {x.id: x.supplies[0] for x in content.ingredients if x.supplies}
+    yield from (Problem(f"recipes[{i}]", "two_cart_first", (r.id,)) for i, r in enumerate(content.recipes)
+                if sum(1 for x, _ in r.inputs if (s := firsts.get(x)) is not None and s.kind == "event" and s.ref == lots.event) > 1)
     for i, s in enumerate(content.sourcing):
         if s.id in carted and s.id not in loaded:
             yield Problem(f"sourcing[{i}]", "never_on_cart")

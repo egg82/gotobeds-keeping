@@ -74,8 +74,8 @@ class OwingView(BaseModel):
     """A `set_aside` command naming `visit` would be accepted now: none is set aside and the shelf holds one. The wall
     note offers it; letting them go without it is the counter's choice."""
     last_chance: bool
-    """The commission falls due today, so this is the last visit of theirs before it lapses: the row says they go without
-    it, not that it is not ready. False while a later visit of theirs could still be for it."""
+    """The commission falls due today; with nothing set aside by tonight it lapses. The row says they go without it, never that
+    it is not ready."""
 
 
 class CounterView(BaseModel):

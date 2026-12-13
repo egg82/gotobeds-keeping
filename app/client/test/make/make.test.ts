@@ -27,7 +27,7 @@ assert.deepEqual(afternoon.recipes.slice(0, 1).map((r) => rowOf(r, afternoon.slo
   makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: [{ label: 'Takes', text: '2 h', say: 'Takes 2 hours' }],
   refused: null, needs: [], short: '', hours: 2, author: 'ebba', forgotten: false,
   command: { kind: 'make', payload: { recipe: 'sleep_tea' } },
-  owedTo: [{ visit: 'bryony_gran_tired', who: 'Bryony' }], preselected: 'bryony_gran_tired',
+  owedTo: [{ visit: 'bryony_gran_tired', who: 'Bryony', needs: [] }], preselected: 'bryony_gran_tired',
 }]);
 const row = rowOf(afternoon.recipes[0]!);
 assert.deepEqual([makePayload(row, 'bryony_gran_tired'), makePayload(row, null)],

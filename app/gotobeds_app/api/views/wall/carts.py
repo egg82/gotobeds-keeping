@@ -25,8 +25,8 @@ class CartDayView(BaseModel):
     """The note's line for it, filled: `good` the ingredient and `due` the day as the ledger names it ("Tuesday 17 February");
     for today's cart, "Needs mustard seed · Josiah's cart, this afternoon"."""
     last: LineView | None
-    """For today's cart when no other brings the ingredient before the promise falls due, the clause the note ends the cart's
-    line with ("No other cart brings it before this falls due."); None otherwise."""
+    """When this is the only cart left that brings the ingredient before the promise falls due (today's or a later one), the clause
+    the note ends the cart's line with ("No other cart brings it before this falls due."); None otherwise."""
 
 
 class NoCartView(BaseModel):
@@ -78,16 +78,16 @@ def _carts_left(state: engine.State, world: engine.World, ingredient: str, due: 
 
 def next_cart(state: engine.State, world: engine.World, remedy: str, due: int) -> CartDayView | None:
     """The soonest cart day left (`_carts_left`), up to `due`, that brings an input of `remedy` the shop lacks: today's cart
-    is named for now ("this afternoon"), and the last one in the window says no other brings it."""
+    is named for now ("this afternoon"), and the only one left in the window says no other brings it."""
     lots = world.content.lots
     found = [(d, one) for one in _short(state, world, remedy) for d in _carts_left(state, world, one.id, due)[:1]]
     if lots is None or not found:
         return None
     day, one = min(found, key=lambda f: f[0])
+    last = lots.last if len(_carts_left(state, world, one.id, due)) == 1 else None
     if day != state.day:
-        return _view(state, world, lots.needs, one, day)
-    lone = len(_carts_left(state, world, one.id, due)) == 1
-    return _view(state, world, lots.needs_today, one, day, {"slot": SOURCING_SLOT.value}, lots.last if lone else None)
+        return _view(state, world, lots.needs, one, day, last=last)
+    return _view(state, world, lots.needs_today, one, day, {"slot": SOURCING_SLOT.value}, last)
 
 
 def no_cart(state: engine.State, world: engine.World, remedy: str, due: int) -> list[NoCartView]:

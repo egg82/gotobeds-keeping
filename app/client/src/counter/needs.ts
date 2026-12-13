@@ -57,7 +57,7 @@ export interface CartAnswer {
   no_cart: LedgerView['no_cart'];
 }
 
-/** The dated cart line, then the clause saying no other cart brings it when today's is the last in the window; `between` is
+/** The dated cart line, then the clause saying no other cart brings it when it is the only cart left in the window; `between` is
  * whatever the note puts between them ("Wilf needs it too"), already led by " · ". */
 export function cartText(cart: NonNullable<LedgerView['cart_next']>, between = ''): string {
   return `${lineText(cart.line)}${between}${cart.last === null ? '' : ` · ${lineText(cart.last)}`}`;

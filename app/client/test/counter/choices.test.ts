@@ -119,6 +119,11 @@ assert.equal(wantUnder({ ...salted, under: null }, 2), null, 'come, with no line
 const unmade = counterFrom(backUnmade as StateView);
 assert.deepEqual(labels(choiceSpecs(unmade.visit!)), ['Say the sleep tea is not ready']);
 assert.equal(goOnSpec(unmade.visit), null);
+// The same day-four visit on the day the promise falls due (`last_chance`, set on the captured state; the server test pins the
+// field): no later visit could be for it, so the row says she goes without it, as it does for one asidable.
+const due = { ...unmade.visit!, owing: { ...unmade.visit!.owing!, last_chance: true } };
+assert.deepEqual(labels(choiceSpecs(due)), ['Let Bryony go without it']);
+assert.equal(choiceSpecs(due)[0]?.quiet, true);
 
 // The ledger note's day: weekday, date and month, no year and no countdown.
 assert.equal(wilf.ledger.length, 1);
