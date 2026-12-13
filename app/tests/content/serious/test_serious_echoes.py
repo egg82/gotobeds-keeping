@@ -7,7 +7,7 @@ from dataclasses import replace
 from gotobeds_app.content.cases import serious_of
 from gotobeds_app.content.customers.serious import HELD_FILE, check_serious_echoes, echo_gaps, shipped_held
 from gotobeds_app.content.load import DATA
-from gotobeds_app.engine import When
+from gotobeds_app.engine import Content, When
 from gotobeds_app.services import shipped
 
 LIB = shipped()
@@ -15,7 +15,7 @@ SERIOUS = serious_of(json.loads((DATA / "cases.json").read_text(encoding="utf-8"
 ECHO = When(None, ("left", "missed"), pool="hob", ailment="festered")
 
 
-def _found(content, held):
+def _found(content: Content, held: frozenset[tuple[str, str, str]]) -> list[tuple[str, tuple[str, ...]]]:
     return [(p.reason, p.detail) for p in check_serious_echoes(content, LIB.cases, SERIOUS, held)]
 
 
@@ -44,8 +44,9 @@ def test_a_held_entry_that_has_its_echo_is_red_until_its_line_goes() -> None:
     assert _found(content, held - {("hob", "festered", "left"), ("hob", "festered", "missed")}) == []
 
 
-def test_a_held_entry_the_content_does_not_reach_is_red() -> None:
-    assert _found(LIB.content, shipped_held() | {("hob", "dropsy", "left")}) == [("held_serious_echo", ("hob", "dropsy", "left"))]
+def test_a_held_entry_the_content_does_not_reach_is_not_checked() -> None:
+    assert _found(LIB.content, shipped_held() | {("hob", "dropsy", "left")}) == []
+    assert _found(replace(LIB.content, customers=None), shipped_held()) == []
 
 
 def test_the_held_file_lists_each_entry_once() -> None:
