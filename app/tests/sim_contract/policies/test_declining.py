@@ -8,7 +8,8 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Choose, Command, Decline, Next, Serve, State, World, apply, counter, guided_open, takes_last_years
 from gotobeds_app.engine.state import replace as state_with
 from gotobeds_app.sim import play
-from gotobeds_app.sim.branches.steer import steered, within_years
+from gotobeds_app.sim.branches.steer import steered
+from gotobeds_app.sim.branches.steering.years import within_years
 from gotobeds_app.sim.guarantee.lapses import Lapses
 from gotobeds_app.sim.guarantee.pays import declined_rows
 from gotobeds_app.sim.players import PLAYERS
