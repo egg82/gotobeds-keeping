@@ -223,13 +223,14 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
     return player
 
 
-def stocking(player: Player) -> Player:
-    """`player`, except that where it would end a day slot it first makes a recipe not yet made, if one can be made or
-    sourced: the forgettings spend memories, and a shop that made little has none."""
+def stocking(player: Player, only: frozenset[str] | None = None) -> Player:
+    """`player`, except that where it would end a day slot it first makes a recipe not yet made (one in `only`, when
+    given), if one can be made or sourced: the forgettings spend memories, and a shop that made little has none."""
     def stocked(state: State, library: Library, world: World, rng: random.Random) -> Command:
         command = player(state, library, world, rng)
         if isinstance(command, EndSlot) and state.slot is not Slot.NIGHT:
-            fresh = [r for r in known_recipes(state, world) if r.id not in dict(state.made) and not stopped(world, r)]
+            fresh = [r for r in known_recipes(state, world) if r.id not in dict(state.made) and not stopped(world, r)
+                     and (only is None or r.id in only)]
             return (_memory(state, world, fresh) if fresh else None) or command
         return command
 

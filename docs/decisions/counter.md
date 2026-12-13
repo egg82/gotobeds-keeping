@@ -511,6 +511,13 @@ only while that holds, each entry decided on its own, in data order (#797), as a
 parser, evaluator and content checks read it (`engine/counter/news.py`, `content/openings/checks.py`). The `when` is read each
 time the counter is drawn, so it should key on state the visit does not itself change.
 
+A diagnosis visit's request line may carry a `when` the same way, from its third line on (#1096): the first two are the ask
+and the signs, which a return says in other words and whose first names the case family. Request lines carry the grid's
+clues, so a gated request line needs a sibling in the same request gated on the same beat for exactly the other states
+that beat can stand in, with the same `points_at`; the content check `unpaired_request_when`
+(`content/openings/requests.py`) refuses one without, and every path through a visit then reads the same grid. Maud's
+ankles on day 275 are the first: better by the angelica if the dropsy visit gave it, by her feet up otherwise.
+
 ## A beat at the counter stays until it goes
 
 A beat whose `when` does not hold is passed over and can still come later in the slot, until a beat after it goes. So
