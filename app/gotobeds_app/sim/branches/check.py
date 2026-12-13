@@ -170,7 +170,8 @@ def left_alone(world: World, beats: Iterable[str], but: str | None = None) -> tu
     """Each second chance (`Visit.second_chance_of`) of `beats`, aimed `left`: a run steered to a first visit missed is
     not also steered through its second offer, which would make the first stand otherwise. `but`, the second chance a
     run is steered to, is aimed at its first pick instead, so the work it offers is taken too (and the run drops the
-    `left` aim the chain's own `left_alone` gives it)."""
+    `left` aim the chain's own `left_alone` gives it); a scene's own condition on such a second chance, aimed otherwise,
+    drops it too (`check_branches`)."""
     return tuple((v.id, v.picks[0].outcome if v.id == but and v.picks else "left") for v in world.content.visits
                  if v.second_chance_of in set(beats))
 
@@ -226,7 +227,9 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 aimed = [(o, raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
                 rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
                 held = {b for b, _ in extra[0]}
-                body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
+                named = {o.beat: s for o, s in aimed if o.beat}
+                body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left")
+                             and not (a[1] == "left" and named.get(a[0], "left") not in ("left", "unmet", "none")))
                 late = after_aims(world, [o.beat for o, s in aimed if s == "unmet" and o.beat])
                 steers.append((seed_after(world, late, SEED), f"{KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
                                (*late, *extra[0], *body, *performed(world, beat), *rest, *extra[1])))
