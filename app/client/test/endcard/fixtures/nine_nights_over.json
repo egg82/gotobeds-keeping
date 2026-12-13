@@ -1,5 +1,5 @@
 {
- "save_id": 61,
+ "save_id": 1,
  "commands": 690,
  "day": 417,
  "month": 3,
@@ -29,7 +29,8 @@
    "name": "Eel",
    "icon": "fish",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "sundew",
@@ -37,7 +38,8 @@
    "name": "Sundew",
    "icon": "sundew",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "valerian",
@@ -45,7 +47,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],

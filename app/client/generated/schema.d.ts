@@ -1354,6 +1354,8 @@ export interface components {
             label: string | null;
             /** No More */
             no_more: boolean;
+            /** Ebba Notes */
+            ebba_notes: string[];
             /** Owed */
             owed: components["schemas"]["OwedView"][];
         };
@@ -2540,6 +2542,8 @@ export interface components {
             count: number;
             /** No More */
             no_more: boolean;
+            /** Ebba Notes */
+            ebba_notes: string[];
         };
         /** SubjectView */
         SubjectView: {

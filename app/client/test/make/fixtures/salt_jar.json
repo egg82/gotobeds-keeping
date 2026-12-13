@@ -178,7 +178,8 @@
     "name": "Bottled remedies for Coldhythe",
     "icon": "water",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "cold_eel",
@@ -186,7 +187,8 @@
     "name": "Eel",
     "icon": "fish",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "valerian",
@@ -194,7 +196,8 @@
     "name": "Valerian",
     "icon": "valerian",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    }
   ],
   "recipes": [],

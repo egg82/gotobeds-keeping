@@ -72,6 +72,9 @@ class HoldingView(BaseModel):
     no_more: bool
     """A counter remedy nothing in the game makes or brings in again, so what the shop holds is all there will be; False
     for an ingredient and for any remedy a recipe, trade, payment, rarity or sourcing can restock."""
+    ebba_notes: list[str]
+    """Ebba's book lines about this remedy, drawn under its `no_more` line, quoted as hers: the lines of the book page whose
+    `remedy` names it. Empty unless `no_more`, and for an ingredient."""
     owed: list[OwedView]
     """For a counter remedy this trade takes: the owed commissions with none set aside, in ledger order, that the shop
     could no longer all set one aside for after it (one set aside is out of stock, spoken for); empty for an
@@ -86,6 +89,14 @@ def unrestockable(content: engine.Content) -> frozenset[str]:
     arrives |= {x for v in content.visits for r in v.on_outcome.values() for x, _ in (*r.pays, *(b for t in r.terms for b in t.brings))}
     arrives |= {x for s in content.sourcing for x, _ in s.brings}
     return frozenset(r.id for r in content.remedies if r.id not in arrives)
+
+
+def ebba_notes(content: engine.Content, remedy: str) -> list[str]:
+    """Ebba's lines on the book page that names `remedy` (its `remedy` field), for the row under a no-more remedy; empty
+    when none names it or something restocks it."""
+    if remedy not in unrestockable(content):
+        return []
+    return [line for p in content.book.pages if p.remedy == remedy for line in p.ebba]
 
 
 def person(content: engine.Content, villager_id: str) -> PersonView:
@@ -113,4 +124,5 @@ def holding_view(state: engine.State, after: engine.State, world: engine.World, 
     label = remedies[item].label if kind == "remedy" else None
     return HoldingView(id=item, name=name, kind=kind, held_now=state.held(item), held_after=after.held(item), used_in=used,
                        label=label,
-                       no_more=kind == "remedy" and item in unrestockable(world.content), owed=_owed_short(state, after, world, item) if kind == "remedy" else [])
+                       no_more=kind == "remedy" and item in unrestockable(world.content),
+                       ebba_notes=ebba_notes(world.content, item) if kind == "remedy" else [], owed=_owed_short(state, after, world, item) if kind == "remedy" else [])

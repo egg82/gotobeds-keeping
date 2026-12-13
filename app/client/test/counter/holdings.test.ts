@@ -37,8 +37,8 @@ assert.equal(eel!.no_more, false, 'an ingredient never says it');
 assert.ok(asFake(itemBlock(doc, salve, null, salve!.name)).text.includes(SAID), 'the trade card says it');
 assert.ok(!asFake(itemBlock(doc, { ...salve!, no_more: false }, null, salve!.name)).text.includes(SAID), 'a remedy that can be restocked does not');
 assert.ok(!asFake(itemBlock(doc, eel, null, eel!.name)).text.includes(SAID));
-const stock = [{ id: 'reed_salve', kind: 'remedy', name: 'Salve for reed cuts', icon: 'honey', count: 1, no_more: true, ebba_notes: [] },
-  { id: 'sleep_tea', kind: 'remedy', name: 'Sleep tea', icon: 'kettle', count: 2, no_more: false, ebba_notes: [] }] as const;
+const stock = [{ id: 'reed_salve', kind: 'remedy', name: 'Salve for reed cuts', icon: 'honey', count: 1, no_more: true, ebba_notes: [] as string[] },
+  { id: 'sleep_tea', kind: 'remedy', name: 'Sleep tea', icon: 'kettle', count: 2, no_more: false, ebba_notes: [] as string[] }] as const;
 const shelf = asFake(drawStock(doc, [...stock]));
 assert.equal(shelf.all().filter((e) => e.text === SAID).length, 1, 'only the remedy with no way back says it on the shelf');
 

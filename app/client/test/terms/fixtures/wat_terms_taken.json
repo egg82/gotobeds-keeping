@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 41,
+  "save_id": 1,
   "commands": 19,
   "day": 9,
   "month": 2,
@@ -273,6 +273,7 @@
        ],
        "label": null,
        "no_more": false,
+       "ebba_notes": [],
        "owed": []
       }
      ],
@@ -296,7 +297,10 @@
     "name": "Salve for reed cuts",
     "icon": "honey",
     "count": 1,
-    "no_more": true
+    "no_more": true,
+    "ebba_notes": [
+     "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+    ]
    },
    {
     "id": "salt",
@@ -304,7 +308,8 @@
     "name": "Salt",
     "icon": "salt",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "valerian",
@@ -312,7 +317,8 @@
     "name": "Valerian",
     "icon": "valerian",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    }
   ],
   "recipes": [
