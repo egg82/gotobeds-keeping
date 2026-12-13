@@ -15,6 +15,7 @@ PICKS: dict[str, tuple[int, int]] = {
     "stocking": (0, 48), "red_wool": (2, 51), "touched_knot": (13, 24), "thorn": (5, 55), "eaves_earth": (4, 59),
     "thistledown": (0, 55), "dairy_cloth": (14, 52), "lead_shot": (14, 57),
     "key": (3, 22), "latch_string": (10, 32),
+    "ditch": (15, 16), "mere": (10, 8), "fen": (14, 13), "braid": (11, 32), "shaving": (13, 59), "thread": (9, 32), "withy": (5, 30),
 }  # fmt: skip
 
 
