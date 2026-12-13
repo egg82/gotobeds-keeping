@@ -167,7 +167,7 @@ PACE_DAY = 217
 EARLY_STEP_DAY = 30
 """With every threshold at one working, the yes run has her at the back step, her line played, by here."""
 YEARS_DAY = 80
-"""By here the yes run has brought the three remarks on the years (the first on day 50): they are judged from a run this short."""
+"""By here the run that lets Bryony down has brought the three remarks on the years (the first on day 50): they are judged from a run this short."""
 ROUTE_DAY = 190
 """After the last of the routes has reached the back step (day 185, on the story's customers)."""
 YES = POLICIES["yes_to_everything"]
@@ -228,14 +228,14 @@ def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_hel
     assert [f.violation.detail for f in came] == ["ebba_post_0 is held under #405 and came"]
 
 
-def test_each_scene_on_the_years_comes_in_the_yes_run_and_a_removed_riding_entry_turns_it_red():
-    runs, _ = pace_failures(shipped(), (YES,), YEARS_DAY, seeds=1)
+def test_each_scene_on_the_years_comes_in_the_run_that_lets_bryony_down_and_a_removed_riding_entry_turns_it_red():
+    runs, _ = pace_failures(shipped(), (POLICIES["lets_bryony_down"],), YEARS_DAY, seeds=1)
     assert {"bryony_grey_hair", "hob_looks_old", "wilf_gone_old"} <= set(years_scenes(WORLD)), "control: the three remarks are looked at"
     assert years_failures(WORLD, runs) == ()
     lib = shipped()
     days = lib.content.days
     cut = replace(lib, content=replace(lib.content, days=replace(days, riding=tuple(r for r in days.riding if r.scene != "wilf_gone_old"))))
-    found = years_failures(cut.world(), pace_failures(cut, (YES,), YEARS_DAY, seeds=1)[0])
+    found = years_failures(cut.world(), pace_failures(cut, (POLICIES["lets_bryony_down"],), YEARS_DAY, seeds=1)[0])
     assert [f.violation.detail for f in found] == ["wilf_gone_old did not come with the years spent in its band"]
 
 
