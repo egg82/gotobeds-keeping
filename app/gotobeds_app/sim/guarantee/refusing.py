@@ -84,7 +84,7 @@ def _held(state: State, world: World) -> int:
     for scene, day in state.pool_echoes:
         who, results = scenes[scene]
         first = next((days[0] for visit, result, since in reversed(state.let_down)
-                      if by_id[visit].villager == who and result in results and day in (days := window(world, since, rule))), day)
+                      if by_id[visit].villager == who and result in results and day in (days := window(world, since, rule, visit))), day)
         held += day > first
     return held
 

@@ -4,10 +4,8 @@ as many played days, while Amos's other visits still echo there."""
 from dataclasses import replace
 from functools import cache
 
-import pytest
-
 from gotobeds_app import engine
-from gotobeds_app.engine.counter.lapsing.pool_echo import QUIET, pool_state
+from gotobeds_app.engine.counter.lapsing.pool_echo import QUIET, held, pool_state
 from gotobeds_app.services import shipped
 
 PAIR = 12
@@ -20,10 +18,12 @@ def _world() -> engine.World:
     return shipped().world()
 
 
+def _down(visit: str, day: int) -> engine.State:
+    return replace(engine.new_game(1, _world()), day=day, let_down=((visit, "left", SINCE),))
+
+
 def _on(visit: str, day: int) -> str:
-    world = _world()
-    state = replace(engine.new_game(1, world), day=day, let_down=((visit, "left", SINCE),))
-    return pool_state(state, world, "amos")
+    return pool_state(_down(visit, day), _world(), "amos")
 
 
 def test_an_echo_of_another_amos_visit_lands_on_the_pair_day() -> None:
@@ -31,6 +31,13 @@ def test_an_echo_of_another_amos_visit_lands_on_the_pair_day() -> None:
     assert [_on("amos_ache_stiff", d) for d in (PAIR, 23, 25)] == ["left", "left", QUIET]
 
 
-@pytest.mark.xfail(strict=True, reason="#1080: the hold is not built")
 def test_a_left_echo_of_the_chilblains_visit_waits_past_the_pair_day_in_a_window_as_long() -> None:
     assert [_on("amos_hands_chilblains", d) for d in (PAIR, 16, 25, 26)] == [QUIET, "left", "left", QUIET]
+
+
+def test_passing_the_pair_day_names_the_echo_held_off_it_and_no_other() -> None:
+    world = _world()
+    chilblains = held(_down("amos_hands_chilblains", SINCE), _down("amos_hands_chilblains", 16), world)
+    assert chilblains == (("amos_hands_chilblains", "left", PAIR),)
+    assert held(_down("amos_hands_chilblains", 16), _down("amos_hands_chilblains", 19), world) == ()
+    assert held(_down("amos_ache_stiff", SINCE), _down("amos_ache_stiff", 16), world) == ()
