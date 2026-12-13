@@ -93,11 +93,11 @@ assert.ok(legend(counterFrom(dueToday as StateView), scheduleThirtyFive as Sched
 assert.ok(legend(owed, one).text.includes('deadline'), 'a deadline past the week, drawn after the gap, shows it too');
 
 // With no wait on offer the panel has no heading either.
-assert.equal(asFake(drawWaits(asDoc(new FakeDocument()), 1, [], [], [], async () => undefined as never)).kids.length, 0);
+assert.equal(asFake(drawWaits(asDoc(new FakeDocument()), 1, [], [], [], 1, async () => undefined as never)).kids.length, 0);
 
 // A row draws its day from the list; opening it asks for the days that pass, and a preview that cannot be had leaves the list.
 const askedFor: string[] = [];
-const panel = asFake(drawWaits(asDoc(new FakeDocument()), 1, options, [], [], async () => undefined as never,
+const panel = asFake(drawWaits(asDoc(new FakeDocument()), 1, options, [], [], 1, async () => undefined as never,
   async (input) => { askedFor.push(String(input)); return new Response(JSON.stringify(previewCarter), { status: 200 }); }));
 assert.deepEqual(askedFor, [], 'listing the rows asks for no preview');
 const row = panel.all().find((e) => e.clickers.length > 0)!;
