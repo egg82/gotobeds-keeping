@@ -8,9 +8,12 @@ days_passed: {"counts": {case: line id, ...} (`COUNT_CASES`: how much time went 
               (`RING_CASES`: once an ending is fixed, the rings that fell due on the days and hold), "when": {case: line id, ...}
               (`WHEN_CASES`: the day a one-day chalk fragment is on), "and": str (what joins the last two
               fragments of a sentence), "then": str (what joins the others), "numbers": [str, ...] (the words for 1 to 19), "tens": [str, ...] (twenty to
-              ninety), "hundred": str, "vignettes"?: [vignette, ...], "passages"?: [passage, ...] (`passages.py`), "winter"?: line id (the
+              ninety), "hundred": str, "vignettes"?: [vignette, ...], "story_events"?: [story event, ...], "passages"?: [passage, ...] (`passages.py`), "winter"?: line id (the
               count in the composed line's place when a passage follows; needed with "passages"), "source"}
 vignette:    {"day": game day, "line": line id} (said beside the feasts when that day is among the days passed)
+story event: {"day": game day, "beat": visit or scene id, "name": str (the strip's name for it), "line": line id (the shop's
+              line for the day passing, which fills the feast the day holds as `feast`)}: a feast day that is also a day in the story,
+              named once the beat has been shown, since what it holds is public by then
 event:       {"event": calendar event id, "met"?: villager id (said only once the player has met them),
               "alone"?: bool (always its own sentence, said in the calendar order of its first day; default false), "outranks"?: [event id, ...] (events left
               unsaid when this one is said), "long"?: [case, ...] (the cases still said
@@ -95,6 +98,15 @@ class Vignette:
 
 
 @dataclass(frozen=True)
+class StoryEvent:
+    day: int
+    beat: str
+    """The beat that makes the day public: the event is named only once it has been shown."""
+    name: str
+    line: str
+
+
+@dataclass(frozen=True)
 class DaysPassed:
     counts: Mapping[str, str]
     feasts: Mapping[str, str]
@@ -108,6 +120,7 @@ class DaysPassed:
     hundred: str
     source: str
     vignettes: tuple[Vignette, ...] = ()
+    story_events: tuple[StoryEvent, ...] = ()
     passages: tuple[Passage, ...] = ()
     winter: str | None = None
     """The line that opens the composed line, in place of the count, when a winter passage follows it."""
@@ -164,7 +177,7 @@ def _event(data: Any, where: str) -> EventLines:
 @faults_as(ContentFormatError)
 def days_passed_from_data(data: Any, where: str = "") -> DaysPassed:
     o = obj(data, where, ("counts", "feasts", "events", "rings", "when", "and", "then", "numbers", "tens", "hundred", "source"),
-            ("vignettes", "passages", "winter"))
+            ("vignettes", "story_events", "passages", "winter"))
     ew = at(where, "events")
     events = tuple(_event(e, f"{ew}[{i}]") for i, e in enumerate(listed(o["events"], ew)))
     unique([e.event for e in events], ew)
@@ -173,6 +186,7 @@ def days_passed_from_data(data: Any, where: str = "") -> DaysPassed:
                       text(o["and"], at(where, "and")), text(o["then"], at(where, "then")),
                       texts(o["numbers"], at(where, "numbers"), 19), texts(o["tens"], at(where, "tens"), 8),
                       text(o["hundred"], at(where, "hundred")), source(o, where), _vignettes(o.get("vignettes", []), at(where, "vignettes")),
+                      _story_events(o.get("story_events", []), at(where, "story_events")),
                       passages_from_data(o.get("passages", []), at(where, "passages")),
                       text(o["winter"], at(where, "winter")) if "winter" in o else None)
 
@@ -183,4 +197,15 @@ def _vignettes(data: Any, where: str) -> tuple[Vignette, ...]:
         w = f"{where}[{i}]"
         o = obj(v, w, ("day", "line"))
         out.append(Vignette(count(o["day"], at(w, "day")), text(o["line"], at(w, "line"))))
+    return tuple(out)
+
+
+def _story_events(data: Any, where: str) -> tuple[StoryEvent, ...]:
+    out: list[StoryEvent] = []
+    for i, v in enumerate(listed(data, where)):
+        w = f"{where}[{i}]"
+        o = obj(v, w, ("day", "beat", "name", "line"))
+        out.append(StoryEvent(count(o["day"], at(w, "day")), text(o["beat"], at(w, "beat")), text(o["name"], at(w, "name")),
+                              text(o["line"], at(w, "line"))))
+    unique([str(e.day) for e in out], where)
     return tuple(out)

@@ -23,6 +23,7 @@
   ],
   "rings": {"one": "days_passed_ring_holds", "many": "days_passed_rings_hold"},
   "when": {"passed": "days_passed_when_passed", "morning": "days_passed_when_morning", "afternoon": "days_passed_when_afternoon", "night": "days_passed_when_night"},
+  "story_events": [{"day": 52, "beat": "bryony_tom_cough", "name": "Bryony's wedding", "line": "days_passed_wedding"}],
   "vignettes": [{"day": 293, "line": "days_passed_winter_pigs"}, {"day": 316, "line": "days_passed_winter_skaters"}],
   "passages": [
     {"ending": "nine_nights", "herald": "nine_herald", "day": 408, "feasts": [], "source": "design",

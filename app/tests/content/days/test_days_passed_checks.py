@@ -44,3 +44,11 @@ def test_each_fault_is_found() -> None:
     assert problems(events=(PASSED.events[0], chalk, *PASSED.events[2:])) == [("days_passed.events[1].lines", "wrong_cases")]
     stray = replace(PASSED.events[0], long=("still",))  # the carter has no chalk case
     assert problems(events=(stray, *PASSED.events[1:])) == [("days_passed.events[0].long", "wrong_cases")]
+
+
+def test_a_story_event_must_name_a_beat_a_line_and_a_feast_day() -> None:
+    wedding = PASSED.story_events[0]
+    assert problems(story_events=(replace(wedding, beat="no_such_beat"),)) == [("days_passed.story_events[0].beat", "unknown_id")]
+    assert problems(story_events=(replace(wedding, line="no_such_line"),)) == [("days_passed.story_events[0].line", "unknown_id")]
+    assert problems(story_events=(replace(wedding, line="josiah_salt_in"),)) == [("days_passed.story_events[0].line", "not_shop")]
+    assert problems(story_events=(replace(wedding, day=53),)) == [("days_passed.story_events[0].day", "no_feast")]

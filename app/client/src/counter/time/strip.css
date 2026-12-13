@@ -9,15 +9,15 @@
 /* Four cells still need about 4em each to hold "Inspector" before the shopkeeper meets him; narrower than that, three. */
 @container (max-width: 16em) { .weekstrip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .weekstrip .day { position: relative; display: grid; align-content: start; gap: .1em; padding: .1em .2em .1em; min-width: 0; grid-template-columns: minmax(0, 1fr);
-  overflow-wrap: anywhere; }
+  overflow-wrap: anywhere; container-type: inline-size; }
 .weekstrip .wd { font-weight: 400; font-size: .78em; letter-spacing: .08em; text-transform: uppercase; }
 .weekstrip .dt { font-size: .85em; }
-.weekstrip .what, .weekstrip .due { font-size: .74em; line-height: 1.15; overflow-wrap: normal; }
+/* Every label shrinks to its cell: .74em where the cell is wide, the cell's own width over ten characters where it is not. */
+.weekstrip .what, .weekstrip .due { font-size: min(.74em, 17cqw); line-height: 1.15; overflow-wrap: normal; }
 .weekstrip .played { background: var(--g2); border-top: calc(var(--u) * .7px) solid var(--g5); color: var(--g8); }
 .weekstrip .played .dt { color: var(--g6); }
 .weekstrip .passes { background: transparent; border-top: calc(var(--u) * .7px) dashed var(--g3); color: var(--g5); }
 .weekstrip .today { background: rgba(17, 23, 21, .72); border-top: 0; box-shadow: inset calc(var(--u) * 1px) 0 0 var(--amb); padding-left: .35em; }
 .weekstrip .today .wd { color: var(--amb); }
 .weekstrip .due, .weekstrip .last { color: var(--amb); }
-.weekstrip .last { font-size: .6em; }
 .weekstrip .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

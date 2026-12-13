@@ -5,7 +5,7 @@ import json
 import pytest
 
 from gotobeds_app import engine
-from tests.snapshot_contract.runs import WALKS, Walk, walk, world
+from tests.snapshot_contract.runs import WALK_CASES, WALKS, Walk, walk, world
 
 IDS = [f"{seed}-{player}-{day}" for seed, player, day in WALKS]
 
@@ -22,14 +22,14 @@ def cut(w: Walk, at: str) -> int:
 
 
 @pytest.mark.parametrize("at", ["start", "half", "end"])
-@pytest.mark.parametrize("spec", WALKS, ids=IDS)
+@pytest.mark.parametrize("spec", WALK_CASES, ids=IDS)
 def test_the_walk_replays_from_its_seed_to_the_states_it_was_played_through(spec: tuple[int, str, int], at: str):
     w = walk(*spec)
     k = cut(w, at)
     assert engine.replay(w.seed, w.log[:k], world()) == w.states[k]
 
 
-@pytest.mark.parametrize("spec", WALKS, ids=IDS)
+@pytest.mark.parametrize("spec", WALK_CASES, ids=IDS)
 def test_from_a_snapshot_at_any_point_the_next_commands_give_the_states_of_the_full_replay(spec: tuple[int, str, int]):
     w = walk(*spec)
     for k in range(0, len(w.log) + 1, 1 + len(w.log) // 20):
@@ -40,14 +40,14 @@ def test_from_a_snapshot_at_any_point_the_next_commands_give_the_states_of_the_f
 
 
 @pytest.mark.parametrize("at", ["start", "first", "third", "half", "last_but_one", "end"])
-@pytest.mark.parametrize("spec", WALKS, ids=IDS)
+@pytest.mark.parametrize("spec", WALK_CASES, ids=IDS)
 def test_from_a_snapshot_the_rest_of_the_log_gives_the_final_state(spec: tuple[int, str, int], at: str):
     w = walk(*spec)
     k = cut(w, at)
     assert engine.replay(w.seed, w.log[k:], world(), snapshot_at(w, k)) == w.states[-1]
 
 
-@pytest.mark.parametrize("spec", WALKS, ids=IDS)
+@pytest.mark.parametrize("spec", WALK_CASES, ids=IDS)
 def test_a_command_the_rules_refuse_is_refused_the_same_from_a_snapshot(spec: tuple[int, str, int]):
     w = walk(*spec)
     for k in range(0, len(w.log), 1 + len(w.log) // 25):

@@ -17,7 +17,7 @@ const stay = { visit: 'v', first: 'Wat', view: { promise_broken: false, ring: "T
 assert.equal(letItGoTitle(stay), "Let the mare's browband go?");
 assert.deepEqual(letItGoLines(stay), ["Wat's commission has already lapsed, so this costs nothing more.", "The mare's browband goes back to Wat, and you can't call it back later.", "Wat won't offer to show you the calling again."]);
 
-assert.equal(labelOf('let_it_go'), 'Let it go');
+assert.equal(labelOf('let_it_go', { who: 'Bryony' }), 'Let Bryony go without it');
 assert.equal(labelOf('let_it_go_sheet'), 'Yes, let it go');
 assert.equal(labelOf('keep_it'), 'Keep it');
 

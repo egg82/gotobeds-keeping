@@ -55,6 +55,16 @@ def handed(before: engine.State, after: engine.State) -> list[engine.Open]:
     return [o for o in before.ledger if o.set_aside and o.visit not in left]
 
 
+def _last_chance_exit(before: engine.State, world: engine.World, scene: engine.Scene) -> tuple[str, dict[str, str]] | None:
+    """A scene with no exit of its own, let go while its villager's commission falls due today with nothing set aside: that
+    commission's `left` exit, the visitor going without it (`OwingView.last_chance`)."""
+    visits = world.content.visit_by_id
+    entry = next((o for o in before.ledger if o.owes is not None and not o.set_aside and o.due <= before.day
+                  and visits[o.visit].villager in scene.cast), None)
+    line = None if entry is None else exit_line(world, visits[entry.visit], "left")
+    return None if entry is None or line is None else (line, fills(before, world, visits[entry.visit]))
+
+
 def exit_of(before: engine.State, after: engine.State, command: engine.Command,
           world: engine.World) -> tuple[str, dict[str, str]] | None:
     """The line showing a visitor go and its fills, when `command` sees one out: the one handed a remedy (they came in
@@ -72,7 +82,7 @@ def exit_of(before: engine.State, after: engine.State, command: engine.Command,
         return None
     scene = next((s for s in world.content.scenes if s.id == here), None)
     if scene is not None:
-        return None if scene.leaves is None else (scene.leaves, {})
+        return _last_chance_exit(before, world, scene) if scene.leaves is None else (scene.leaves, {})
     visit = next(v for v in world.content.visits if v.id == here)
     if _went(after, visit):
         return None

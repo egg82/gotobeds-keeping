@@ -99,7 +99,7 @@ function renewSlip(doc: Document, ring: RingFacts, renew: RenewFacts, actions: R
 function letGoNote(doc: Document, work: CallFacts, actions: RoomActions): HTMLElement[] {
   const ask = work.letGo;
   if (ask === null) return [];
-  const button = actionButton(doc, 'let_it_go', { visit: work.visit }, 'obj hand quiet', (b) => actions.letItGo(ask, b));
+  const button = actionButton(doc, 'let_it_go', { visit: work.visit, who: ask.first }, 'obj hand quiet', (b) => actions.letItGo(ask, b));
   return [decision(region(el(doc, 'div', 'stay-note', button), 'wall'))];
 }
 

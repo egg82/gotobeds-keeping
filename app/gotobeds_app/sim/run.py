@@ -125,7 +125,7 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
             afters.append(after)
         if after is not None and command is not None:
             readout.record(state, after, world, command)
-            missed = readout.misses.record(state, after, world)
+            missed = readout.misses.record(state, after, world, command)
             seen = showings.record(after, world) + collected.record(state, after, world) + missed
             if forks and on:
                 forked = accepted(state, after, library, world)

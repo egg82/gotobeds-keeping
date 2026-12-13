@@ -8,6 +8,7 @@ from pydantic import BaseModel
 from ... import engine
 from ..back_room_views import RingView, ring_view
 from ..counter_views import CounterRemedyView, PersonView, person
+from .wall.carts import unbought_last
 from .wall.ledger import LedgerView, ledger_entry
 from ..day_views import DayView, day_at, day_shown
 from ..line_views import LineView, line_view, passing_lines
@@ -80,6 +81,9 @@ class EndSlotPreviewView(BaseModel):
     more."""
     cart: LineView | None
     """On a cart afternoon with a lot still unbought, the line saying the cart goes on without the shop's order; None otherwise."""
+    cart_last: list[LineView]
+    """Under `cart`, for each open promise whose last cart in its window this is and whose lot is unbought, in ledger order,
+    the line saying no other cart brings what it lacks before it is due; empty otherwise."""
     lets_go: bool
     """Ending the slot lets something go: a beat `ahead`, a want, a lapse, a stay going, a ring giving way or the cart's lots (`cart`). The page asks first only then;
     with nothing to lose it ends the slot as asked."""
@@ -158,4 +162,5 @@ def end_slot_view(state: engine.State, world: engine.World) -> EndSlotPreviewVie
                               skip_line=_skip_line(preview, state, world),
                               passing=passing_lines(world.content, preview.passing, state),
                               wants=_wants(state, world, preview.wants), cart=cart,
+                              cart_last=[] if cart is None else unbought_last(state, world),
                               lets_go=bool(preview.ahead or preview.wants or preview.lapses or preview.stays or cart is not None))

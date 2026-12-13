@@ -282,6 +282,9 @@ data: a sign names the line it stands in for (`instead_of` in `assessor.json`), 
 read from the stage the door stands at, the state the plaque reads, never from the lines' text (`scene_lines`). The
 sign's line is said by the scene alone, once, and the simulator's repeated-line check watches that.
 
+The cup line says "as he always does" (#1026): it plays only once he has called before. Every scene that says it is keyed on his
+introduction being seen (`cobb_introduced`), a field, and `test_assessor_tea.py` reads the placed days to hold that.
+
 ## The weighing writes down a rare item
 
 Design ruling on #755 (cold playtest 4). Nothing is ever booked: no record of how stock came in is kept, so every rare
