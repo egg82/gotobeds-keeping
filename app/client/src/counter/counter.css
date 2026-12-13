@@ -53,6 +53,8 @@
   grid-template-rows: auto auto minmax(min-content, 1fr) calc(var(--u) * 23px);
 }
 [data-layout="tall"] .counter:not(.back) > .shelf { position: sticky; bottom: 0; z-index: 6; }
+/* What scrolls into view stops above the bar, which sticks over the page's foot in both rooms. */
+.counter-layer[data-layout="tall"] { scroll-padding-bottom: calc(var(--u) * 23px); }
 .counter-layer[data-layout="tall"] { --cs: max(1, round(calc(var(--u) * .75), 1)); }
 
 .region { position: relative; min-width: 0; min-height: 0; }

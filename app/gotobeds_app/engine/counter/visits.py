@@ -65,7 +65,7 @@ from ..day import SLOT_HOURS, Slot
 from ..errors import Refused
 from ..slots import is_shut, spend
 from ..supply.finish import finish_refusal
-from ..back_room.wall import hang, let_go
+from ..back_room.wall import choose_lapse, hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
 from ..marsh.written import note_written
@@ -238,9 +238,9 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
 
 def concluded(state: State, world: World, visit: Visit, reply: Reply) -> State:
     """`state` once `visit` concludes with `reply`: the patron's trust moved by what it met, the name earned by a
-    remedy of the player's own recipe, what the villager `pays` put in stock, and the villager letting go of the keeping `reply.lets_go`
-    names (`back_room/wall.py`)."""
-    after = put(earn_name(kept(state, world, visit, reply), world, reply), reply.pays)
+    remedy of the player's own recipe, what the villager `pays` put in stock, the villager letting go of the keeping `reply.lets_go`
+    names, and the ring `reply.lapses` names chosen to give way (`back_room/wall.py`)."""
+    after = choose_lapse(put(earn_name(kept(state, world, visit, reply), world, reply), reply.pays), reply.lapses)
     return after if reply.lets_go is None else let_go(after, reply.lets_go, visit.villager)
 
 

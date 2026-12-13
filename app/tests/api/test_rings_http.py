@@ -54,7 +54,7 @@ def test_a_slack_ring_shows_its_last_day_and_a_renewal_workable_at_night(make_cl
     assert ring["holds_through"]["day"] == ring["due"]["day"] + engine.SLACK_DAYS - 1
     assert ring["renewal"].pop("mark_on")["weekday"] == "saturday"
     assert ring["renewal"] == {"hours": 6, "years": 3, "workable": True,
-                              "refused": None, "sticks_mark": True,
+                              "refused": None, "sticks_mark": True, "night_work": True,
                               "line": "You'll tie the same knots again, in the same places."}
 
 
