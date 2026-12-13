@@ -672,7 +672,7 @@ nothing else is said on those endings. Work owed or promised names its day throu
 do. A visit with no exit of its own for an ending says one of the shared exits for it
 (`app/gotobeds_app/content/data/counter/exits.json`), in the shop's voice: the fallback for anyone else who comes to the counter. Its
 spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
-villager's first name, and the commission's due day from the same calendar function the ledger shows it by), never
+name the villager is called (`called_name`: their `called` when villagers.json sets one, as it does for Cobb, else the first word of `name`; every fill that names a villager reads it), and the commission's due day from the same calendar function the ledger shows it by), never
 written into the line. Each ending has two or three shared exits and the visit's place in the content picks one, so
 neighbouring visits differ and the same visit always says the same one. The content check holds the rule
 (`app/gotobeds_app/content/exits/checks.py`): every ending but a trade has a shared exit, a visit's own exits are for endings it can
