@@ -557,6 +557,419 @@
       "source": "draft"
     },
     {
+      "id": "green_snipe",
+      "line": "idle_green_snipe",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_sage",
+      "line": "idle_green_sage",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_cow",
+      "line": "idle_green_cow",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_osiers",
+      "line": "idle_green_osiers",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_garland",
+      "line": "idle_green_garland",
+      "season": "green",
+      "from_day": 89,
+      "to_day": 90,
+      "source": "draft"
+    },
+    {
+      "id": "green_bounds",
+      "line": "idle_green_bounds",
+      "season": "green",
+      "from_day": 99,
+      "to_day": 99,
+      "source": "draft"
+    },
+    {
+      "id": "green_cold",
+      "line": "idle_green_cold",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_whitsun",
+      "line": "idle_green_whitsun",
+      "season": "green",
+      "from_day": 112,
+      "to_day": 113,
+      "source": "draft"
+    },
+    {
+      "id": "green_oak",
+      "line": "idle_green_oak",
+      "season": "green",
+      "from_day": 117,
+      "to_day": 118,
+      "source": "draft"
+    },
+    {
+      "id": "green_hoeing",
+      "line": "idle_green_hoeing",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_gooseberries",
+      "line": "idle_green_gooseberries",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_hay",
+      "line": "idle_green_hay",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_flags",
+      "line": "idle_green_flags",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_valerian",
+      "line": "idle_green_valerian",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_elder",
+      "line": "idle_green_elder",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_strawberries",
+      "line": "idle_green_strawberries",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_peas",
+      "line": "idle_green_peas",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_sedge",
+      "line": "idle_green_sedge",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_horses",
+      "line": "idle_green_horses",
+      "season": "green",
+      "from_day": 140,
+      "to_day": 145,
+      "source": "draft"
+    },
+    {
+      "id": "green_bathers",
+      "line": "idle_green_bathers",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_meadowsweet",
+      "line": "idle_green_meadowsweet",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_bench",
+      "line": "idle_green_bench",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_butter",
+      "line": "idle_green_butter",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_wheat",
+      "line": "idle_green_wheat",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_dust",
+      "line": "idle_green_dust",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_swithin",
+      "line": "idle_green_swithin",
+      "season": "green",
+      "from_day": 164,
+      "to_day": 164,
+      "source": "draft"
+    },
+    {
+      "id": "green_flies",
+      "line": "idle_green_flies",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_dinner",
+      "line": "idle_green_dinner",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "green_poppies",
+      "line": "idle_green_poppies",
+      "season": "green",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_fires",
+      "line": "idle_thaw_fires",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_osiers",
+      "line": "idle_thaw_osiers",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_oats",
+      "line": "idle_thaw_oats",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_nettles",
+      "line": "idle_thaw_nettles",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_furniture",
+      "line": "idle_thaw_furniture",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_punt",
+      "line": "idle_thaw_punt",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_light",
+      "line": "idle_thaw_light",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_buns",
+      "line": "idle_thaw_buns",
+      "season": "thaw",
+      "from_day": 61,
+      "to_day": 61,
+      "source": "draft"
+    },
+    {
+      "id": "thaw_potatoes",
+      "line": "idle_thaw_potatoes",
+      "season": "thaw",
+      "source": "draft"
+    },
+    {
+      "id": "thaw_dyed",
+      "line": "idle_thaw_dyed",
+      "season": "thaw",
+      "from_day": 63,
+      "to_day": 65,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_lammas",
+      "line": "idle_harvest_lammas",
+      "season": "harvest",
+      "from_day": 181,
+      "to_day": 181,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_ague",
+      "line": "idle_harvest_ague",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_loosestrife",
+      "line": "idle_harvest_loosestrife",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_beer",
+      "line": "idle_harvest_beer",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_ladder",
+      "line": "idle_harvest_ladder",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_angelica",
+      "line": "idle_harvest_angelica",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_hiring",
+      "line": "idle_harvest_hiring",
+      "season": "harvest",
+      "from_day": 238,
+      "to_day": 240,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_gun",
+      "line": "idle_harvest_gun",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_fieldfares",
+      "line": "idle_harvest_fieldfares",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_swans",
+      "line": "idle_harvest_swans",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_lamp",
+      "line": "idle_harvest_lamp",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_reed",
+      "line": "idle_harvest_reed",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_hedge",
+      "line": "idle_harvest_hedge",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_fog",
+      "line": "idle_harvest_fog",
+      "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "cork",
+      "line": "idle_cork",
+      "source": "draft"
+    },
+    {
+      "id": "twists",
+      "line": "idle_twists",
+      "source": "draft"
+    },
+    {
+      "id": "knife",
+      "line": "idle_knife",
+      "source": "draft"
+    },
+    {
+      "id": "note",
+      "line": "idle_note",
+      "source": "draft"
+    },
+    {
+      "id": "mouse",
+      "line": "idle_mouse",
+      "source": "draft"
+    },
+    {
+      "id": "jug",
+      "line": "idle_jug",
+      "source": "draft"
+    },
+    {
+      "id": "baby",
+      "line": "idle_baby",
+      "source": "draft"
+    },
+    {
+      "id": "counter",
+      "line": "idle_counter",
+      "source": "draft"
+    },
+    {
+      "id": "bottles",
+      "line": "idle_bottles",
+      "source": "draft"
+    },
+    {
+      "id": "errand",
+      "line": "idle_errand",
+      "source": "draft"
+    },
+    {
+      "id": "door_bell",
+      "line": "idle_door_bell",
+      "source": "draft"
+    },
+    {
+      "id": "pen",
+      "line": "idle_pen",
+      "source": "draft"
+    },
+    {
+      "id": "reader",
+      "line": "idle_reader",
+      "source": "draft"
+    },
+    {
+      "id": "covers",
+      "line": "idle_covers",
+      "source": "draft"
+    },
+    {
+      "id": "step",
+      "line": "idle_step",
+      "source": "draft"
+    },
+    {
       "id": "list_1",
       "line": "list_written_1",
       "names": 1,
