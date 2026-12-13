@@ -43,7 +43,7 @@ def policy_player(world: World, policy: Policy, aim: str | None, seed: int) -> P
 
 def _unpaid(world: World, policy: Policy, aim: str | None, seed: int) -> Player:
     if policy.player is not None:
-        return exploring(PLAYERS[policy.player], seed) if policy.explores else PLAYERS[policy.player]
+        return exploring(PLAYERS[policy.player], seed, dict(policy.chooses)) if policy.explores else PLAYERS[policy.player]
     aims = policy_aims(world, policy, aim, seed)
     if policy.harmless:
         return route_player(Route(aim or "", policy.name, aims, harmless=True))

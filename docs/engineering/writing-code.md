@@ -70,7 +70,7 @@ and in every subagent, run the tests a change touches plus the gates; CI runs th
 cores (`-n auto`), so no test may depend on another's state or order.
 
 Each `tests` shard's limit is 3 minutes and it aims at about half that, setup included, so new content has room before
-the limit. The shards are dealt by measured time: `app/tests/shards.py` names the directories of the first two, and the
+the limit. The shards are dealt by measured time: `app/tests/shards.py` names the directories of the first three, and the
 last runs everything they don't, so a new test directory lands in it without a list to edit; re-deal when one shard's
 measured time drifts well off the others'. Postgres is pulled and started in the background while Python installs. Each test process reads and checks
 the shipped content once, through `gotobeds_app.services.shipped()`; a test calls `load_content` itself only to load

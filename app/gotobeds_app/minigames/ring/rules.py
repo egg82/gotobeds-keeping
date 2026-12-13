@@ -9,7 +9,8 @@ The reading, the same for every keeping (the same charm always does the same thi
 - A subject is freed when a free reaches it and no root does; otherwise held when a hold reaches it; otherwise unheld.
   It is held asked when every hold on it runs through a namer that asks.
 - A ring that holds the goal and also holds the case's side subject (`Case.side`) wins with the side effect: its
-  outcome is the side's (`with_side`).
+  outcome is the side's (`with_side`). Otherwise a ring that roots the goal records the case's rooted outcome for its
+  verdict where it has one (`Case.rooted`), and the loose one in `holds` where it does not root it.
 """
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass
@@ -174,8 +175,9 @@ def lift(case: Case, plan: Plan, at: int) -> Plan:
 
 def commit(case: Case, plan: Plan) -> Outcome:
     """Tie the ring off. Refused: `incomplete_plan` while any place is empty. `held` when the goal's verdict is in
-    `case.holds`, with the side's outcome when the ring holds the side subject too (`with_side`), else `slack`
-    (nothing paid)."""
+    `case.holds`, with the side's outcome when the ring holds the side subject too (`with_side`), else the rooted
+    outcome when the ring roots the goal and the case splits that verdict (`Case.rooted`); `slack` otherwise (nothing
+    paid)."""
     if None in plan.ring:
         raise Refused("incomplete_plan")
     read = reading(case, plan)
@@ -184,4 +186,6 @@ def commit(case: Case, plan: Plan) -> Outcome:
         return Outcome("slack", verdict, None)
     if case.side is not None and with_side(case, read):
         return Outcome("held", verdict, case.side.holds[verdict], True)
+    if verdict in case.rooted and read.subjects[case.goal].rooted:
+        return Outcome("held", verdict, case.rooted[verdict])
     return Outcome("held", verdict, case.holds[verdict])

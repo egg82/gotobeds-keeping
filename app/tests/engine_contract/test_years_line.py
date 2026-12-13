@@ -67,11 +67,11 @@ def line_of(state: State, world: World) -> str:
     return found.line
 
 
-def test_a_closing_after_a_villager_waits_for_their_visit_and_a_drawn_vignette_is_never_written() -> None:
+def test_a_closing_after_a_villager_waits_for_their_visit_and_a_drawn_vignette_is_written_for_the_years_bag() -> None:
     state = replace(on(10, (1, 2, 3, 4)), slot=Slot.MORNING, hours_left=4)
     assert IDLE.pool(False, None) == (IDLE.vignettes[0],), "a closing is outside the bags"
     assert line_of(state, IDLE_WORLD) == "l_p", "ivy was not played in the slot"
-    assert close(state, IDLE_WORLD).said == ()
+    assert close(state, IDLE_WORLD).said == (("p", "l_p", 10),)
 
 
 def test_a_closing_takes_the_slot_instead_of_a_draw_once_a_save_and_once_a_day() -> None:

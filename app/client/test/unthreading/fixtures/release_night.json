@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 63,
  "commands": 146,
  "day": 33,
  "month": 3,
@@ -98,7 +98,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": {
@@ -115,7 +117,8 @@
     "no_second_chance": null
    },
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "wants": [],
@@ -126,7 +129,8 @@
    "name": "Angelica",
    "icon": "angelica",
    "count": 5,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cloves",
@@ -134,7 +138,8 @@
    "name": "Cloves",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cold_eel",
@@ -142,7 +147,8 @@
    "name": "Eel",
    "icon": "fish",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "comfrey",
@@ -150,7 +156,8 @@
    "name": "Comfrey",
    "icon": "comfrey",
    "count": 5,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "ginger",
@@ -158,7 +165,8 @@
    "name": "Ginger",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "goose_fat",
@@ -166,7 +174,8 @@
    "name": "Goose fat",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "pearl_barley",
@@ -174,7 +183,8 @@
    "name": "Pearl barley",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "salt",
@@ -182,7 +192,8 @@
    "name": "Salt",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "sundew",
@@ -190,7 +201,8 @@
    "name": "Sundew",
    "icon": "sundew",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "valerian",
@@ -198,7 +210,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 6,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],
@@ -387,6 +400,9 @@
    },
    "later": [],
    "workable": true,
+   "refused": null,
+   "spent_by": null,
+   "rules_out_stay_up": false,
    "sticks_mark": false,
    "mark_on": {
     "day": 34,
@@ -417,33 +433,8 @@
  ],
  "call_work": [],
  "forget_work": [],
- "stay_up": {
-  "hours": 6,
-  "sleeps": {
-   "day": 34,
-   "month": 3,
-   "day_of_month": 7,
-   "weekday": "saturday",
-   "years_ahead": 0,
-   "feast": null,
-   "village_names": [
-    "Chalk"
-   ],
-   "moon": "waning_gibbous",
-   "events": [
-    {
-     "id": "chalk",
-     "name": "The chalk",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "rain"
-  },
-  "later": [],
-  "workable": true
- },
+ "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {
@@ -557,6 +548,7 @@
  },
  "figures": [],
  "assessor": {
+  "unmet_name": null,
   "level": 0,
   "stage": null,
   "stages": [

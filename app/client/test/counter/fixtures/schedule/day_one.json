@@ -157,13 +157,13 @@
     "years_ahead": 0,
     "feast": null,
     "village_names": [
-     "Cobb"
+     "Inspector"
     ],
     "moon": "waning_gibbous",
     "events": [
      {
       "id": "cobb",
-      "name": "Cobb",
+      "name": "The inspector",
       "hour": 10
      }
     ],

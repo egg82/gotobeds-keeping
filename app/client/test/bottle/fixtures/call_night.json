@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 136,
  "commands": 360,
  "day": 149,
  "month": 6,
@@ -56,7 +56,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": null,
@@ -71,7 +73,8 @@
     }
    },
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "wants": [],
@@ -82,7 +85,8 @@
    "name": "Angelica",
    "icon": "angelica",
    "count": 8,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "bog_myrtle",
@@ -90,7 +94,8 @@
    "name": "Bog myrtle",
    "icon": "myrtle",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "camphor",
@@ -98,7 +103,8 @@
    "name": "Camphor",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cloves",
@@ -106,7 +112,8 @@
    "name": "Cloves",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cold_eel",
@@ -114,7 +121,8 @@
    "name": "Eel",
    "icon": "fish",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "comfrey",
@@ -122,7 +130,8 @@
    "name": "Comfrey",
    "icon": "comfrey",
    "count": 8,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "ginger",
@@ -130,7 +139,8 @@
    "name": "Ginger",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "goose_fat",
@@ -138,7 +148,8 @@
    "name": "Goose fat",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "horse_chestnut",
@@ -146,7 +157,8 @@
    "name": "Horse chestnuts",
    "icon": "chestnut",
    "count": 2,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "salt",
@@ -154,7 +166,8 @@
    "name": "Salt",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "valerian",
@@ -162,7 +175,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 7,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],
@@ -361,6 +375,7 @@
    "hours": 6,
    "years": 7,
    "workable": true,
+   "refused": null,
    "sticks_mark": true,
    "mark_on": {
     "day": 153,
@@ -405,8 +420,12 @@
    "weather": "fog"
   },
   "later": [],
-  "workable": true
+  "workable": true,
+  "refused": null,
+  "spent_by": null,
+  "rules_out_releasing": false
  },
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {
@@ -520,6 +539,7 @@
  },
  "figures": [],
  "assessor": {
+  "unmet_name": null,
   "level": 0,
   "stage": null,
   "stages": [

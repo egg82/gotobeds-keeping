@@ -13,8 +13,10 @@ reading the ring solves and filling it blindly does not, and whose winners diffe
 1. Solvable: at least one ring wins clean, so a side effect is never forced. Failure: `no_winner`.
 2. No shortcut: the share of rings that win clean is at most `MAX_WIN_SHARE` (docs/decisions/workings.md, "A working
    may win with a side effect": the side effect costs more, so it is no shortcut). Failure: `shortcut_guess`.
-3. Every listed hold can happen: each verdict in `holds` is the reading of some ring. Failure: `unreachable_hold`.
-4. The winners differ in what the player cares about: the holds, and the side's, name different `outcome` ids.
+3. Every listed hold can happen: each verdict in `holds` is the reading of some ring, and a verdict split on rooting
+   (`Case.rooted`) is the reading of a ring that roots the goal and of one that does not. Failure: `unreachable_hold`.
+4. The winners differ in what the player cares about: the holds, the rooted ties' and the side's name different
+   `outcome` ids.
    Failure: `same_outcome`.
 5. A side effect can happen: some ring wins with it. Failure: `unreachable_side`.
 6. A guided First, when the case has one, is sound (`guide.check_guide`; its failure code follows).
@@ -40,11 +42,12 @@ UNREACHABLE_SIDE = "unreachable_side"
 
 @dataclass(frozen=True)
 class Ring:
-    """One class of full rings: its canonical charm order, the goal's verdict and whether it holds the case's side
-    subject (`rules.with_side`)."""
+    """One class of full rings: its canonical charm order, the goal's verdict, whether it holds the case's side
+    subject (`rules.with_side`) and whether it roots the goal (`SubjectReading.rooted`)."""
     charms: tuple[str, ...]
     verdict: Verdict
     side: bool = False
+    rooted: bool = False
 
 
 @dataclass(frozen=True)
@@ -85,7 +88,7 @@ def rings(case: Case) -> tuple[Ring, ...]:
         key = canonical(filling, not case.open)
         if key not in seen:
             read = reading(case, Plan(key))
-            seen[key] = Ring(key, read.verdict, with_side(case, read))
+            seen[key] = Ring(key, read.verdict, with_side(case, read), read.subjects[case.goal].rooted)
     return tuple(seen[k] for k in sorted(seen))
 
 
@@ -100,12 +103,13 @@ def check_case(case: Case) -> Check:
     won = tuple(r for r in every if r.verdict in case.holds)
     clean = [r for r in won if not r.side]
     share = len(clean) / len(every)
-    reached = {r.verdict for r in every}
+    reached = {(r.verdict, r.rooted) for r in every}
     outcomes = list(case.outcomes)
     failures = tuple(code for code, bad in (
         (NO_WINNER, not clean),
         (SHORTCUT_GUESS, share > MAX_WIN_SHARE),
-        (UNREACHABLE_HOLD, any(v not in reached for v in case.holds)),
+        (UNREACHABLE_HOLD, any(not {(v, True), (v, False)} & reached for v in case.holds)
+         or any(not {(v, True), (v, False)} <= reached for v in case.rooted)),
         (SAME_OUTCOME, len(set(outcomes)) < len(outcomes)),
         (UNREACHABLE_SIDE, case.side is not None and len(clean) == len(won)),
     ) if bad)

@@ -48,14 +48,17 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": null,
    "declinable": true,
    "let_go": null,
    "no_counter_time": true,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "stays": [],

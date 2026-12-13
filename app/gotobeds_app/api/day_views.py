@@ -53,9 +53,33 @@ def day_view(facts: engine.DayFacts, years_ahead: int) -> DayView:
                    closed=[s.value for s in facts.closed], season=facts.season, weather=facts.weather)
 
 
+def unmet_for(state: engine.State, world: engine.World) -> engine.Unmet | None:
+    """The names the Assessor's calendar event goes by while the scene that introduces him has not been seen (`assessor.json`,
+    `unmet`); None once it has, or when the content gives none."""
+    law = world.content.assessor
+    return None if law is None or law.unmet is None or (law.unmet.until, "seen") in state.results else law.unmet
+
+
+def event_name(state: engine.State, world: engine.World, event: str, name: str) -> str:
+    """`name`, a calendar event's own, as the page may say it: the Assessor's, before the player has met him, is his `unmet` one."""
+    unmet, law = unmet_for(state, world), world.content.assessor
+    return unmet.name if unmet is not None and law is not None and event == law.visits_on else name
+
+
+def veiled(state: engine.State, world: engine.World, view: DayView) -> DayView:
+    """`view` with the Assessor's event and village name in his `unmet` words, until the player has met him."""
+    unmet, law = unmet_for(state, world), world.content.assessor
+    if unmet is None or law is None:
+        return view
+    village = next((e.village_name for e in world.calendar.events if e.id == law.visits_on), None)
+    return view.model_copy(update={
+        "events": [e.model_copy(update={"name": unmet.name}) if e.id == law.visits_on else e for e in view.events],
+        "village_names": [unmet.village_name if n == village else n for n in view.village_names]})
+
+
 def day_at(state: engine.State, world: engine.World, day: int) -> DayView:
     """Game day `day` as the save plays it (`engine.day_facts`), with how far ahead of the save's today it falls."""
-    return day_view(engine.day_facts(state, world, day), engine.years_ahead(state, world, day))
+    return veiled(state, world, day_view(engine.day_facts(state, world, day), engine.years_ahead(state, world, day)))
 
 
 def mark_day(state: engine.State, world: engine.World) -> DayView | None:
@@ -66,4 +90,4 @@ def mark_day(state: engine.State, world: engine.World) -> DayView | None:
 
 def day_shown(state: engine.State, world: engine.World, facts: engine.DayFacts) -> DayView:
     """Facts a preview already worked out, as the page shows them from `state`."""
-    return day_view(facts, engine.years_ahead(state, world, facts.day))
+    return veiled(state, world, day_view(facts, engine.years_ahead(state, world, facts.day)))

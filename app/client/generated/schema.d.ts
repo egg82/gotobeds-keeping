@@ -562,6 +562,8 @@ export interface components {
          * @description Cobb, the county's inspector of remedies, who reads the church door each week.
          */
         AssessorView: {
+            /** Unmet Name */
+            unmet_name: string | null;
             /** Level */
             level: number;
             /** Stage */
@@ -741,6 +743,8 @@ export interface components {
             years: number;
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
@@ -1198,6 +1202,8 @@ export interface components {
             blanks: string[];
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
             /** Short Of Memories */
             short_of_memories: boolean;
             /** Sticks Mark */
@@ -1356,6 +1362,8 @@ export interface components {
             label: string | null;
             /** No More */
             no_more: boolean;
+            /** Ebba Notes */
+            ebba_notes: string[];
             /** Owed */
             owed: components["schemas"]["OwedView"][];
         };
@@ -1511,7 +1519,10 @@ export interface components {
             asidable: boolean;
             move: components["schemas"]["MoveView"] | null;
             cart_next: components["schemas"]["CartDayView"] | null;
+            /** No Cart */
+            no_cart: components["schemas"]["NoCartView"][];
             cart_missed: components["schemas"]["CartDayView"] | null;
+            squeeze: components["schemas"]["SqueezeView"] | null;
             calls_back: components["schemas"]["CallBackView"] | null;
             /** Terms */
             terms: components["schemas"]["TermView"][];
@@ -1522,6 +1533,8 @@ export interface components {
             /** No Counter Time */
             no_counter_time: boolean;
             book_away: components["schemas"]["DayView"] | null;
+            /** Not Known In Time */
+            not_known_in_time: boolean;
         };
         /**
          * LetGoView
@@ -1731,12 +1744,23 @@ export interface components {
             side: components["schemas"]["SidePriceView"] | null;
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
             holds_till: components["schemas"]["DayView"];
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
             /** First */
             first: boolean;
+        };
+        /**
+         * NoCartView
+         * @description An input the shop lacks for a promise whose first source is the cart, with no cart left to bring it before the
+         *     promise falls due.
+         */
+        NoCartView: {
+            ingredient: components["schemas"]["IngredientView"];
+            line: components["schemas"]["LineView"];
         };
         /**
          * OfferedWaitView
@@ -2045,6 +2069,12 @@ export interface components {
             later: components["schemas"]["PersonView"][];
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
+            /** Spent By */
+            spent_by: ("releasing" | "stay_up") | null;
+            /** Rules Out Stay Up */
+            rules_out_stay_up: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
@@ -2069,6 +2099,7 @@ export interface components {
             kind: "shelf" | "made";
             /** Needs */
             needs: components["schemas"]["NeedView"][];
+            squeeze: components["schemas"]["LineView"] | null;
         };
         /** RemedyView */
         RemedyView: {
@@ -2362,6 +2393,16 @@ export interface components {
             /** Name */
             name: string | null;
         };
+        /**
+         * SqueezeView
+         * @description Another open promise needing an input of this one's recipe, while fewer of it are held and come before the later
+         *     due day than they need between them.
+         */
+        SqueezeView: {
+            ingredient: components["schemas"]["IngredientView"];
+            villager: components["schemas"]["PersonView"];
+            line: components["schemas"]["LineView"];
+        };
         /** StageView */
         StageView: {
             /** Id */
@@ -2428,6 +2469,8 @@ export interface components {
             /** Forget Work */
             forget_work: components["schemas"]["ForgetWorkView"][];
             stay_up: components["schemas"]["StayUpView"] | null;
+            /** Night Taken By */
+            night_taken_by: ("releasing" | "forgetting" | "calling_back" | "keeping") | null;
             /** Trust */
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
@@ -2467,6 +2510,12 @@ export interface components {
             later: components["schemas"]["PersonView"][];
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
+            /** Spent By */
+            spent_by: ("releasing" | "stay_up") | null;
+            /** Rules Out Releasing */
+            rules_out_releasing: boolean;
         };
         /**
          * StayView
@@ -2546,6 +2595,8 @@ export interface components {
             count: number;
             /** No More */
             no_more: boolean;
+            /** Ebba Notes */
+            ebba_notes: string[];
         };
         /** SubjectView */
         SubjectView: {

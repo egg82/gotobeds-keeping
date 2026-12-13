@@ -8,7 +8,7 @@ from collections.abc import Iterator, Mapping
 from dataclasses import replace
 from typing import Any, TypeGuard
 
-from ..engine import Content, ContentFormatError
+from ..engine import Content, ContentFormatError, Visit
 from ..minigames import ring
 from .checks import Problem
 
@@ -107,14 +107,34 @@ def check_threadings(threadings: Mapping[str, ring.Case]) -> tuple[Problem, ...]
 
 def check_knots(content: Content, threadings: Mapping[str, ring.Case], knots: frozenset[str]) -> tuple[Problem, ...]:
     """A daylight knot hangs nothing and ties nobody: `everyday_threaded` at `rings[i].threading` for a ring whose
-    threading is a knot. Per reply whose `daylight` form is a `knot` of a case here: `outcome_mismatch` at
-    `visits[i].on_outcome.<k>.daylight.case` when an outcome the case holds with is not `<k>` (the result the knot
-    records is the reply's key). A knot naming a threading that is not a knot is `daylight/checks.py`'s `unknown_id`."""
+    threading is a knot. Per reply whose `daylight` form is a `knot` of a case here (the result the knot records is a
+    reply's key): `outcome_mismatch` at `visits[i].on_outcome.<k>.daylight.case` when `<k>` is not an outcome the case
+    holds with, and `outcome_unreplied` there, detail the outcome, for an outcome of the case no reply of the visit is
+    keyed on. `one_outcome` at `threadings.<case id>.holds` for an unguided knot that wins both rooted and loose and
+    records one outcome for both (docs/decisions/workings.md, "Every working has an everyday form at the counter"). A
+    knot naming a threading that is not a knot is `daylight/checks.py`'s `unknown_id`."""
     found = [Problem(f"rings[{i}].threading", "everyday_threaded") for i, r in enumerate(content.rings) if r.threading in knots]
     for i, v in enumerate(content.visits):
         for k, reply in v.on_outcome.items():
             form = reply.daylight
             case = threadings.get(form.case) if form is not None and form.kind == "knot" and form.case in knots else None
-            if case is not None and any(o != k for o in case.holds.values()):
-                found.append(Problem(f"visits[{i}].on_outcome.{k}.daylight.case", "outcome_mismatch"))
+            if case is None:
+                continue
+            where = f"visits[{i}].on_outcome.{k}.daylight.case"
+            if k not in case.outcomes:
+                found.append(Problem(where, "outcome_mismatch"))
+            if k == _first_naming(v, case.id):
+                found.extend(Problem(where, "outcome_unreplied", (o,)) for o in case.outcomes if o not in v.on_outcome)
+    found.extend(Problem(f"threadings.{k}.holds", "one_outcome") for k in sorted(knots) if _one_outcome(threadings[k]))
     return tuple(found)
+
+
+def _first_naming(visit: Visit, case_id: str) -> str:
+    return next(k for k, r in visit.on_outcome.items() if r.daylight is not None and r.daylight.kind == "knot" and r.daylight.case == case_id)
+
+
+def _one_outcome(case: ring.Case) -> bool:
+    """An unguided case with a verdict that wins both rooted and loose, recorded as one outcome."""
+    won = ring.winners(case)
+    return case.guide is None and any(v not in case.rooted and len({r.rooted for r in won if r.verdict == v}) == 2
+                                      for v in case.holds)

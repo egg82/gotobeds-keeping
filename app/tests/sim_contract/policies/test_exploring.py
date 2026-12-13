@@ -44,3 +44,11 @@ def test_the_seeds_that_let_the_gating_offers_go_leave_them_unanswered():
     assert dict(let_go.state.results)["bryony_keep_gran"] == "left"
     assert dict(let_go.state.results)["wat_kit_renewal"] == "none"
     assert not any(isinstance(c, Serve) and c.visit == "wat_kit_renewal" for c in let_go.log)
+
+
+def test_an_exploring_policy_takes_the_outcome_its_chooses_name_whatever_its_seed_turns_to():
+    loose = next(p for p in load_policies() if p.name == "ties_the_knots_loose")
+    run = play(LIBRARY, 1, loose.name, 160, using=policy_player(WORLD, loose, None, 1), checked=False)
+    assert dict(run.state.results)["wilf_warts"] == "wilf_warts_loose"
+    assert dict(run.state.results)["hob_knot"] == "hob_sprain_loose"
+    assert not EXPLORER.chooses

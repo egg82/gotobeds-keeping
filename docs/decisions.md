@@ -62,6 +62,8 @@ whose heading is not in that file.
 - [Making at the counter turns stock into a remedy; a kept thing doesn't change](decisions/counter.md): making a known
   recipe is one commitment that turns stock into one counter remedy; one the stock refuses says what it lacks and where
   that comes from.
+- [A recipe is known from a day or from a beat](decisions/counter.md): a recipe is known from a day or from the beat
+  that teaches it, a pool-owed one from its first promise, and a promise it will not be known in time for is refused.
 - [A promised remedy is set aside, and collected](decisions/counter.md): there is no Hand over button; the choice left
   is who a scarce jar is for.
 - [A line plays once per showing](decisions/counter.md): a scene's lines play once each time it comes to the counter,
@@ -137,6 +139,8 @@ whose heading is not in that file.
   Gran was kept, forty otherwise.
 - [Ebba comes up the causeway with the forbidden work](decisions/marsh.md): Ebba's post on the causeway comes nearer
   with each working that is not a releasing, and the simulator holds the pace.
+- [Ebba's back-step line is held back for the day she arrives](decisions/marsh.md): the full line plays when her post
+  changes, and a bag of short lines, walked by the plays recorded, says it on the days between.
 - [A regular's sign rides along when its condition first holds](decisions/marsh.md): a sign whose day the player decides
   rides on the next played morning its condition holds.
 
@@ -180,7 +184,7 @@ whose heading is not in that file.
 - [Patrons pay on terms](decisions/trade.md): promised night work asks the patron what they will pay: a rarity, a secret
   or nothing.
 - [A remedy that cannot be made again says so](decisions/trade.md): the shelf and the trade card say a remedy nothing makes or
-  brings in again is all there will be.
+  brings in again is all there will be, and draw Ebba's note about it.
 
 ## What the shopkeeper knows: [decisions/grimoire.md](decisions/grimoire.md)
 

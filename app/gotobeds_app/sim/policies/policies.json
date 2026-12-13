@@ -25,6 +25,9 @@
    "about": "puts_it_off, but pays the cart with a herb-bed plant before a remedy, so the owed remedy stays in stock"},
   {"name": "puts_it_off_but_keeps_the_owed", "serves": "workings", "miss": 0.1, "delays": true, "pays": "protects_owed",
    "about": "puts_it_off, but pays the cart with a remedy nobody is owed first, and tends the herb bed rather than pay with the only owed unit"},
+  {"name": "ties_the_knots_loose", "pays": "fodder_first", "player": "diligent", "explores": true, "ebba": "back_step", "seeds": 1,
+   "chooses": {"wilf_warts": "wilf_warts_loose", "hob_knot": "hob_sprain_loose"},
+   "about": "plays as the diligent player and ties Wilf's and Hob's knots loose, so the news of each loose tie is said"},
   {"name": "tries_every_answer", "pays": "fodder_first", "player": "diligent", "explores": true,
    "about": "plays as the diligent player but answers each visit with the answer its seed turns to, so across seeds every answer is taken, and sees Ebba's clue on its seed's day"}
 ]}

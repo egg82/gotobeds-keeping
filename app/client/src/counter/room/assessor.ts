@@ -11,6 +11,11 @@ const SHOWN = 3;
 /** A phone's day strip shares its column with the signs, so it keeps this many. */
 const PHONE = 2;
 
+/** What the plaque calls him: Cobb, or the server's `unmet_name` until the shopkeeper has met him. */
+function who(a: AssessorView): string {
+  return a.unmet_name ?? 'Cobb';
+}
+
 function stageName(a: AssessorView, id: string | null): string | null {
   return a.stages.find((s) => s.id === id)?.name ?? null;
 }
@@ -42,7 +47,7 @@ function countText(a: AssessorView, today: number): string | null {
   if (c === null || (c.on.day !== today && !c.news)) return null;
   const said = c.children === c.always ? `${inWords(c.children)}, as it has always been`
     : `${inWords(c.children)}, where it has always been ${inWords(c.always)}`;
-  return `Cobb counted the Saltcote children: ${said}`;
+  return `${who(a)} counted the Saltcote children: ${said}`;
 }
 
 function nextText(a: AssessorView): string | null {
@@ -51,10 +56,10 @@ function nextText(a: AssessorView): string | null {
   const on = shortDayText(next.on);
   if (next.known) {
     const name = stageName(a, next.stage);
-    return name === null ? null : `Cobb, ${on}: ${name}`;
+    return name === null ? null : `${who(a)}, ${on}: ${name}`;
   }
   const stuck = stageName(a, next.if_stuck);
-  return stuck === null || next.if_stuck === next.if_moving ? null : `Cobb, ${on}: ${stuck} if Saturday's mark sticks`;
+  return stuck === null || next.if_stuck === next.if_moving ? null : `${who(a)}, ${on}: ${stuck} if Saturday's mark sticks`;
 }
 
 /** His next visit as the day strip's chalk line says it, "Thu: notice", once every reading before it is chalked and the
@@ -93,8 +98,8 @@ export function assessorLines(a: AssessorView, today: number): LawLine[] {
   return [
     sealText(a, today),
     a.book_back === null ? null : `Recipe book away until ${shortDayText(a.book_back)}`,
-    lastName === null || last === null ? null : `${shortDayText(last.on)}: Cobb ${lastName}`,
-    a.warning.length > 0 && a.next_visit !== null ? `Wat warned you: Cobb comes ${shortDayText(a.next_visit.on)} at ten` : null,
+    lastName === null || last === null ? null : `${shortDayText(last.on)}: ${who(a)} ${lastName}`,
+    a.warning.length > 0 && a.next_visit !== null ? `Wat warned you: ${who(a)} comes ${shortDayText(a.next_visit.on)} at ten` : null,
     countText(a, today),
   ].filter((t): t is string => t !== null).slice(0, next === null ? SHOWN : SHOWN - 1).map((text) => ({ text, next: false }))
     .concat(next === null ? [] : [{ text: next, next: true }]);
