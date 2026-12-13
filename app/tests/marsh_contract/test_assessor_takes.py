@@ -97,6 +97,20 @@ def test_the_notice_stage_names_the_item_once_a_weighing_wrote_it() -> None:
     assert name(_notice(None, ())) == "serves a notice and takes Ebba's recipe book to the county"
 
 
+@pytest.mark.parametrize("before", [(), ("sundew",)], ids=["first weighing", "second weighing"])
+def test_while_the_weighing_is_at_the_counter_the_notice_stage_names_the_item_it_writes(before: tuple[str, ...]) -> None:
+    world = library().world()
+    rows = (("cobb_introduced", "seen"), *((r for x in before for r in ((WEIGH, x), (WEIGH, "seen")))))
+    weighing = _walk(replace(on(11, (2,)), slot=engine.Slot.AFTERNOON, hours_left=4, beat=0, results=rows, met=("cobb",),
+                             stock=(("sundew", 1), ("spirits", 1))), WEIGH)
+    view = assessor_view(weighing, world)
+    assert view is not None
+    item = "spirits" if before else "sundew"
+    assert f" the {item} on his form" in _says(weighing)["cobb_weigh_found"]
+    assert next(s.name for s in view.stages if s.id == "notice") == (
+        f"serves a notice and takes Ebba's recipe book and the {item} to the county")
+
+
 def test_takes_without_cites_and_took_without_takes_are_not_content() -> None:
     stage = {"id": "s", "name": "n", "label": "l", "level": 1, "scene": "x", "source": "design"}
     base: dict[str, Any] = {"visits_on": "cobb", "signs": [], "source": "design"}

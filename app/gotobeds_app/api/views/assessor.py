@@ -109,8 +109,17 @@ def _scene_lines(state: engine.State, world: engine.World, scene_id: str) -> lis
     return [line_view(world.content, ln, state, fills) for ln in item_lines(state, world, scene_id, scene.lines, False)]
 
 
+def _named(state: engine.State, world: engine.World, stage: engine.Stage) -> str | None:
+    """The item a stage that takes would take: while the weighing it cites is at the counter, the one it is writing."""
+    law = world.content.assessor
+    cited = next((s for s in law.stages if s.id == stage.cites), None) if law is not None else None
+    if cited is not None and engine.counter(state, world) == cited.scene:
+        return written(state, world, cited, True)
+    return written(state, world, stage, False)
+
+
 def _name(state: engine.State, world: engine.World, stage: engine.Stage) -> str:
-    item = written(state, world, stage, False) if stage.takes_name is not None else None
+    item = _named(state, world, stage) if stage.takes_name is not None else None
     said = next((i.said for i in world.content.ingredients if i.id == item and i.said), None)
     return stage.name if said is None or stage.takes_name is None else stage.takes_name.replace("{item}", said)
 

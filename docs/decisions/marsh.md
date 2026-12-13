@@ -300,7 +300,9 @@ as a row of its own, `(cobb_notice, <ingredient id>)` ahead of its `"seen"`, and
 the sundew and writes it on the form."). The taking is seen coming: once a weighing writes an item, its closing line says
 the law will have him take it (`found.instead` puts `cobb_weigh_signed_item` in place of `cobb_weigh_signed`), and the
 notice's stage name in the sidebar and plaque names it too (`takes_name`, "serves a notice and takes Ebba's recipe book
-and the sundew to the county"). The short label stays.
+and the sundew to the county"). While a weighing is at the counter, that name already says the item it is writing, on
+every weighing, the first included: it names only the latest item written, the one the notice would take. The short
+label stays.
 
 A taking may close one route as its cost, never a patron's last (owner's amendment: the bar is "a route", not "every
 working"). The floor checks it (`sim/branches/takings/check.py`): for each rare item, every route on file and the
