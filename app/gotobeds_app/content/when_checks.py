@@ -261,7 +261,7 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from pool_when(content, at, c, is_visit)
             if c.lapsed is not None:
                 yield from lapsed_when(content, at, c, is_visit)
-            yield from state_when(at, c, is_visit, {s.id for s in content.shelves})
+            yield from state_when(at, c, is_visit, {s.id for s in content.shelves}, {r.id for r in content.recipes})
             if c.beat is None or c.beat not in beats:
                 continue
             can = beat_states(content, threadings, unthreadings, c.beat, callings, forgettings)

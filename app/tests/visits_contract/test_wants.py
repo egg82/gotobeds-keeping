@@ -5,9 +5,13 @@ of its recipe or turning it down clears it."""
 from dataclasses import replace
 from typing import Any
 
+import pytest
+
+from gotobeds_app.api.views.wall.wants import wants_view
 from gotobeds_app.engine import (Decline, EndSlot, Make, Next, Slot, World, apply, blocked_wait, content_from_data, counter,
                                  preview_end_slot, slot_done)
 from gotobeds_app.engine.counter.wants import arrived, standing
+from gotobeds_app.engine.content.error import ContentFormatError
 from gotobeds_app.engine.passing.empty import holding, passes
 
 from tests.visits_contract import build as b
@@ -88,3 +92,26 @@ def test_making_its_recipe_or_turning_it_down_clears_it() -> None:
     assert apply(seen, Decline("s_one"), w).wants == ()
     assert b.refusal(seen, Decline("s_two"), w) == "not_here"
 
+
+
+def test_a_want_with_no_event_has_come_only_once_the_shop_holds_every_input() -> None:
+    w, plain = world({k: v for k, v in WANT.items() if k != "event"}), world()
+    seen, eel_gone = apply(b.start(w), Next(), w), replace(salted(w), stock=(("salt", 3), ("tea", 9)))
+    assert seen.wants == ("s_one",) and not arrived(seen, w, standing(seen, w)[0][1])
+    assert arrived(salted(w), w, standing(salted(w), w)[0][1])
+    assert not arrived(eel_gone, w, standing(eel_gone, w)[0][1]), "the kept eel short: not come, with no event to wait on"
+    with_event = replace(salted(plain), stock=(("salt", 3), ("tea", 9)))
+    assert arrived(with_event, plain, standing(with_event, plain)[0][1]), "with an event, only the event's goods count"
+    view = wants_view(seen, w)[0]
+    assert (view.come, view.event, view.event_name, view.arrives) == (False, None, None, None)
+
+
+def test_a_want_is_turned_down_by_a_label_or_by_a_name_and_never_both_or_neither() -> None:
+    by_name = {k: v for k, v in WANT.items() if k != "decline"} | {"who": "Nan"}
+    w = world(by_name)
+    assert [(v.decline, v.who) for v in wants_view(apply(b.start(w), Next(), w), w)] == [(None, "Nan")]
+    labelled = world()
+    assert [(v.decline, v.who) for v in wants_view(apply(b.start(labelled), Next(), labelled), labelled)] == [("Leave them", None)]
+    for bad in ({**WANT, "who": "Nan"}, {k: v for k, v in WANT.items() if k != "decline"}):
+        with pytest.raises(ContentFormatError):
+            world(bad)

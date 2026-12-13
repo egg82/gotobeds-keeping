@@ -43,7 +43,7 @@ def test_lettice_is_a_patron_with_a_face_and_a_page_and_her_visits_fall_on_the_p
     assert (lettice.role, lettice.portrait) == ("patron", "lettice")
     assert any(p.villager == "lettice" for p in LIB.content.book.pages)
     days = {d.day: d.beats for d in LIB.content.days.played}
-    assert days[9][engine.Slot.MORNING] == ("wat_kit_renewal",)
+    assert days[9][engine.Slot.MORNING] == ("wat_kit_renewal", "amos_honey_winter")
     assert days[9][engine.Slot.AFTERNOON][1] == "bryony_jory_gossip"
     assert days[16][engine.Slot.MORNING][0] == "lettice_dream" and days[26][engine.Slot.MORNING][-2:] == COATS
     assert (visit("lettice_dream").due_in_days, visit("lettice_coat").due_in_days) == (5, 4)

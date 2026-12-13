@@ -571,7 +571,8 @@ advance button shows. Every option says what it does: when a visitor is owed a r
 aside) or on the day the promise falls due (`owing.last_chance`: with nothing set aside by tonight it lapses, so the
 visit is the last of theirs that could be for it, and "not ready" would be false comfort), or, when none is made and the
 promise has days left, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
-on" sees them take it. A scene never offers a wait: the wait for an
+on" sees them take it. A want that lets a named person go without it (Nan's linctus) words its wall note's button the
+same way, from the one client function (`letGoWithout`), with the name from the want's `who`. A scene never offers a wait: the wait for an
 arrival comes on the settled counter once the visitor has gone (`docs/decisions/days.md, "A slot with nothing more in it closes on a vignette, and the odd one is off"`).
 
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The

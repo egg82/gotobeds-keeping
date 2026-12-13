@@ -37,10 +37,10 @@ def _pool(w: World) -> set[str]:
 def test_the_pool_plays_at_most_four_lines_the_first_groups_that_hold():
     w = shipped_world()
     pool = [s for s in close_chosen(_fixed("the_broker", "mix", EVERY_POOL), w, "the_broker") if s in _pool(w)]
-    assert pool == ["epi_gran_kept_warm", "epi_moss_warm", "epi_lettice_forgot_warm", "epi_ivy_refused_warm"], \
+    assert pool == ["epi_gran_kept_without", "epi_moss_warm", "epi_lettice_forgot_warm", "epi_ivy_refused_warm"], \
         "Kit and Maud are skipped in The broker, which tells both"
     nine = [s for s in close_chosen(_fixed("nine_nights", "patron", EVERY_POOL), w, "nine_nights") if s in _pool(w)]
-    assert nine == ["epi_gran_kept_warm", "epi_kit_kept_warm", "epi_moss_warm", "epi_lettice_forgot_warm"]
+    assert nine == ["epi_gran_kept_without", "epi_kit_kept_warm", "epi_moss_warm", "epi_lettice_forgot_warm"]
 
 
 def test_every_ending_plays_at_most_most_lines_and_more_would_show():

@@ -31,7 +31,7 @@ class When:
     set, `states` name how that villager's first pool case of this season went (`FIRST_CASE_STATES`; `standing/first_case.py`).
     With `pool` set, `states` name the result of that villager's ordinary visit that ended without its remedy and is
     echoed today (`POOL_STATES`; `counter/lapsing/pool_echo.py`).
-    With `made` set, `states` name whether any recipe has been made (`MADE_STATES`; `State.made`).
+    With `made` set, `states` name whether any recipe (`"any"`) or the recipe named has been made (`MADE_STATES`; `State.made`).
     With `lapsed` set, `states` name outcomes of those visits' replies that owe work, or `"never"`: it holds once one of
     them broke the promise of a reply named, or, for `"never"`, while none broke one (`standing/lapsed.py`).
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
@@ -87,7 +87,7 @@ class When:
     """The villager whose ordinary visit ended without its remedy, echoed today, `states` names by its result
     (`POOL_STATES`, `counter/lapsing/pool_echo.py`), or None."""
     made: str | None = None
-    """`"any"` when `states` name whether any recipe has been made (`State.made`; `MADE_STATES`), or None."""
+    """`"any"` or a recipe id when `states` name whether any recipe, or that one, has been made (`State.made`; `MADE_STATES`), or None."""
     lapsed: tuple[str, ...] | None = None
     """The visits whose broken promise `states` names by its reply's outcome, or None."""
     job: str | None = None

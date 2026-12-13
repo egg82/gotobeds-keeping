@@ -150,7 +150,7 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "repeatable"?: bool (default false; true lets the scene come to the counter more than once in a day),
              "echo"?: bool (default false; true marks the scene as an echo of how an earlier visit ended; a day that places
                       only echoes is an anchor day),
-             "wants"?: {"recipe": id, "event": calendar event id, "line", "come", "now", "later", "short", "let_go": line ids,
+             "wants"?: {"recipe": id, "event"?: calendar event id, "line", "come", "now", "later", "short", "let_go": line ids,
                       "decline": the label of the note's turn-down button} (a want put on the ledger as the scene is
                       seen: its note while the event's goods are to come, once they have, under that while the recipe
                       can be made now, while a slot refuses making, or while only the hours refuse it, and the end-of-slot sheet's line),
@@ -181,7 +181,7 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
                "villager"?: villager id (only on a played day that places a visit or scene of theirs)}
   `when` also reads the save as the day goes: {"returned": "today", "is": ["shown" | "none"]} (a return scene was shown),
                {"slept": "today" | "ever", "is": ["slept" | "awake"]} (this day's morning, or any morning so far, is slept through),
-               {"made": "any", "is": ["made" | "unmade"]} (some recipe has been made) and {"clue": shelf id,
+               {"made": "any" | recipe id, "is": ["made" | "unmade"]} (some recipe, or that one, has been made) and {"clue": shelf id,
                "is": ["seen" | "unseen"]} (that shelf's clue has been seen); a scene's only, never a visit's;
                {"lapsed": [visit id, ...] (at least 1), "is": [outcome id | "never", ...]} (one of those visits broke the
                promise of a reply named by its outcome, or, for "never", none broke one: `standing/lapsed.py`), never a visit's

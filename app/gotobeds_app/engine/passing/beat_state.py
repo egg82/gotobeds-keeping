@@ -5,7 +5,7 @@ terms that patron was paid on, or with `job`, that visit was paid on (`counter/t
 (`endings/pick.py`), for one on `fiction`, on the colouring of the ending reached when it carries that fiction, and
 for one on `way`, on how far that patron's way has come (`standing/pages.py`), for one on `ring`, on where that ring
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
-(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning, or any morning so far, is slept through, for one on `made`, on whether any recipe has been made, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`), and for one on
+(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning, or any morning so far, is slept through, for one on `made`, on whether any recipe, or the one named, has been made, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`), and for one on
 `first_case`, on how that villager's first pool case of this season went (`standing/first_case.py`), and for one on
 `pool`, on that villager's ordinary visit let down and echoed today (`counter/lapsing/pool_echo.py`),
 and for one on `lapsed`, on which promise of those visits lapsed (`standing/lapsed.py`). A
@@ -53,7 +53,7 @@ CLUE_STATES = ("seen", "unseen")
 
 
 MADE_STATES = ("made", "unmade")
-"""Where a `when` on `made` stands: some recipe has been made (`State.made`), or none has."""
+"""Where a `when` on `made` stands: some recipe, or the one named, has been made (`State.made`), or not."""
 
 
 SAID_STATES = ("said", "unsaid")
@@ -86,7 +86,7 @@ def _at(state: State, world: World, c: When) -> str:
     if c.years is not None:
         return years_reading(state, world)
     if c.made is not None:
-        return "made" if state.made else "unmade"
+        return "made" if (state.made if c.made == "any" else dict(state.made).get(c.made)) else "unmade"
     if c.slept is not None:
         return "slept" if (state.day in state.slept if c.slept == "today" else state.slept) else "awake"
     if c.clue is not None:

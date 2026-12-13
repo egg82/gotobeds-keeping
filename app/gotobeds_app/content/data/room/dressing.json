@@ -149,6 +149,16 @@
           "reason": "The shop: Mr Cobb's report for the year is pinned inside the door."
         },
         {
+          "prop": "report_paper",
+          "when": {
+            "beat": "shop_last_morning_unmade",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "The shop: Mr Cobb's report for the year is pinned inside the door."
+        },
+        {
           "prop": "notice_board",
           "when": {
             "beat": "cobb_notice",

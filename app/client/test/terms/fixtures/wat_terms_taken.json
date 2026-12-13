@@ -17,8 +17,8 @@
   "slot_closed": false,
   "hours_left": 4,
   "counter": {
-   "beat": "amos_cough_feverish",
-   "kind": "diagnosis",
+   "beat": "amos_honey_winter",
+   "kind": "trade",
    "who": [
     {
      "id": "amos",
@@ -80,31 +80,16 @@
      "winter": null
     },
     {
-     "id": "amos_cough_feverish_ask",
+     "id": "amos_honey_last_year",
      "speaker": {
       "kind": "villager",
       "id": "amos",
       "name": "Amos Rook"
      },
-     "mood": "worried",
+     "mood": "neutral",
      "spans": [
       {
-       "text": "I believe I've ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "a cold gone to my chest",
-       "points_at": [
-        {
-         "kind": "condition",
-         "id": "chest_fever"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": ". I'd like some elderberry syrup, if you'd be so good.",
+       "text": "I kept four jars back from last year's skeps. This one is for the shop, as always.",
        "points_at": [],
        "cue": null
       }
@@ -116,7 +101,7 @@
      "winter": null
     },
     {
-     "id": "amos_cough_feverish_signs",
+     "id": "amos_wants_tea",
      "speaker": {
       "kind": "villager",
       "id": "amos",
@@ -125,53 +110,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "It rattles in my chest",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "rattles"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": " like a loose slate, and ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "these last two days I've sweated through my shirt in a cold church",
-       "points_at": [
-        {
-         "kind": "feature",
-         "id": "feverish"
-        }
-       ],
-       "cue": null
-      },
-      {
-       "text": ".",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null,
-     "hand": null,
-     "winter": null
-    },
-    {
-     "id": "amos_news_clock",
-     "speaker": {
-      "kind": "villager",
-      "id": "amos",
-      "name": "Amos Rook"
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "I've wound the clock and it's lost four minutes since Saturday. I've told it.",
+       "text": "A packet of your sleep tea for it, if you'd be so good.",
        "points_at": [],
        "cue": null
       }
@@ -183,9 +122,52 @@
      "winter": null
     }
    ],
-   "case": "cough_feverish",
-   "guided": false,
-   "trade": null,
+   "case": null,
+   "guided": null,
+   "trade": {
+    "offers": [
+     {
+      "id": "honey",
+      "name": "Honey",
+      "icon": "honey"
+     }
+    ],
+    "wants": [
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea"
+     }
+    ],
+    "hours": 0,
+    "takeable": false,
+    "settles": true,
+    "holdings": [
+     {
+      "id": "honey",
+      "name": "Honey",
+      "kind": "ingredient",
+      "held_now": 0,
+      "held_after": 1,
+      "used_in": [],
+      "label": null,
+      "no_more": false,
+      "ebba_notes": [],
+      "owed": []
+     },
+     {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy",
+      "held_now": 0,
+      "held_after": 0,
+      "used_in": [],
+      "label": "For anyone who can't sleep.",
+      "no_more": false,
+      "ebba_notes": [],
+      "owed": []
+     }
+    ]
+   },
    "picks": null,
    "guides_make": null,
    "terms": null,
@@ -195,29 +177,10 @@
    "deferrable": false,
    "blank_list": null,
    "owing": null,
-   "serve_hours": 1,
+   "serve_hours": 0,
    "serve_refused": null,
    "give_way": null,
-   "remedy_from": [
-    {
-     "remedy": "elder_rob",
-     "kind": "shelf",
-     "needs": [],
-     "squeeze": null
-    },
-    {
-     "remedy": "coltsfoot",
-     "kind": "shelf",
-     "needs": [],
-     "squeeze": null
-    },
-    {
-     "remedy": "horehound",
-     "kind": "shelf",
-     "needs": [],
-     "squeeze": null
-    }
-   ]
+   "remedy_from": []
   },
   "ledger": [
    {

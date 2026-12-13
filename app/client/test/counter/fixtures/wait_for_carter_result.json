@@ -350,6 +350,7 @@
     "make_hours": 2,
     "make_refused": null,
     "decline": "Leave them unsalted",
+    "who": null,
     "event": "carter",
     "event_name": "The carter",
     "arrives": {

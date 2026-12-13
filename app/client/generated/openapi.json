@@ -9414,15 +9414,47 @@
             "title": "Make Refused"
           },
           "decline": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Decline"
           },
+          "who": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Who"
+          },
           "event": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Event"
           },
           "event_name": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Event Name"
           },
           "arrives": {
@@ -9446,12 +9478,13 @@
           "make_hours",
           "make_refused",
           "decline",
+          "who",
           "event",
           "event_name",
           "arrives"
         ],
         "title": "WantView",
-        "description": "Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it\nholds the slot while its recipe can be made now, until the slot is first ended with it open. `decline` naming\n`scene` turns it down; a `make` of `recipe` clears it. The note says `line`, then `under` when set, else the\narrival `arrives` while `come` is false."
+        "description": "Something the shop wants that a calendar event will bring or, with no event, that the shop already has the means\nfor. Never owed: it never lapses and moves no trust, and it\nholds the slot while its recipe can be made now, until the slot is first ended with it open. `decline` naming\n`scene` turns it down; a `make` of `recipe` clears it. The note says `line`, then `under` when set, else the\narrival `arrives` while `come` is false."
       },
       "WayCostView": {
         "properties": {

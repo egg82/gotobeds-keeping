@@ -368,10 +368,10 @@
      "kind": "fact",
      "text": "Amos wanted elderberry syrup for a cold gone to his chest. It rattled, and he had a fever at night.",
      "written": {
-      "day": 9,
+      "day": 12,
       "month": 2,
-      "day_of_month": 10,
-      "weekday": "tuesday",
+      "day_of_month": 13,
+      "weekday": "friday",
       "years_ahead": 0,
       "feast": null,
       "village_names": [
@@ -887,45 +887,6 @@
      "kind": "fact",
      "text": "Hob wanted coltsfoot tea for a tickle that kept him up. It was dry, with no rattle, and he had a fever.",
      "written": {
-      "day": 12,
-      "month": 2,
-      "day_of_month": 13,
-      "weekday": "friday",
-      "years_ahead": 0,
-      "feast": null,
-      "village_names": [
-       "Carter"
-      ],
-      "moon": "waning_crescent",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
-       }
-      ],
-      "closed": [],
-      "season": "winter",
-      "weather": "fog"
-     },
-     "who": {
-      "id": "hob",
-      "name": "Hob Dunnage",
-      "portrait": "hob"
-     },
-     "closed_by": null,
-     "record": {
-      "lines": [
-       "Not seen to."
-      ]
-     }
-    },
-    {
-     "id": "case_hob_stomach_chill",
-     "hand": "mine",
-     "kind": "fact",
-     "text": "Hob wanted peppermint water for his stomach. It was the same whether he ate or not, and he had a little fever.",
-     "written": {
       "day": 19,
       "month": 2,
       "day_of_month": 20,
@@ -960,10 +921,10 @@
      }
     },
     {
-     "id": "case_hob_stomach_indigestion",
+     "id": "case_hob_stomach_chill",
      "hand": "mine",
      "kind": "fact",
-     "text": "Hob wanted ginger for a chill on the stomach. It came on after every meal, and he had no fever.",
+     "text": "Hob wanted peppermint water for his stomach. It was the same whether he ate or not, and he had a little fever.",
      "written": {
       "day": 23,
       "month": 2,

@@ -1,5 +1,5 @@
 """The checks on a `when` that reads the save as the day goes: whether a return scene was shown today
-(`State.returned`), whether this day's morning, or any so far, is slept through (`State.slept`), whether any recipe has been made
+(`State.returned`), whether this day's morning, or any so far, is slept through (`State.slept`), whether any recipe, or one named, has been made
 (`State.made`) and whether a shelf's clue has been seen (`State.clues`), and, in `years_when.py`, whether the years spent have reached a band. A visit may wait on none of them, since the calendar could not show it coming."""
 
 from collections.abc import Collection, Iterator
@@ -25,7 +25,7 @@ def _returned(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
     yield from _states(where, when, RETURNED_STATES, is_visit)
 
 
-def state_when(where: str, when: When, is_visit: bool, shelves: Collection[str]) -> Iterator[Problem]:
+def state_when(where: str, when: When, is_visit: bool, shelves: Collection[str], recipes: Collection[str]) -> Iterator[Problem]:
     """The problems of `when`'s condition on `returned`, `slept`, `made` or `clue`; nothing for any other."""
     yield from _returned(where, when, is_visit)
     yield from years_when(where, when, is_visit)
@@ -34,8 +34,8 @@ def state_when(where: str, when: When, is_visit: bool, shelves: Collection[str])
             yield Problem(f"{where}.slept", "bad_value")
         yield from _states(where, when, SLEPT_STATES, is_visit)
     if when.made is not None:
-        if when.made != "any":
-            yield Problem(f"{where}.made", "bad_value")
+        if when.made != "any" and when.made not in recipes:
+            yield Problem(f"{where}.made", "unknown_id")
         yield from _states(where, when, MADE_STATES, is_visit)
     if when.clue is not None:
         if when.clue not in shelves:

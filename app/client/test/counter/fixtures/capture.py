@@ -69,6 +69,7 @@ SLEEP_TEA = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'bryony_sleepl
 FOR_HER = ('make', {'recipe': 'sleep_tea', 'aside': 'bryony_gran_tired'})  # made for Bryony: set aside, she calls back for it
 FOR_SHELF = ('make', {'recipe': 'sleep_tea'})  # made for the shelf: the wall note can set it aside
 WILF = ('trade', {'visit': 'wilf_eels'})
+SHELF_TEAS = (SLEEP_TEA, FOR_SHELF, END, ('source', {'sourcing': 'herb_bed'}), END, END, FOR_SHELF)  # two sleep teas made for the shelf, the second from the herb bed's valerian: Amos's settling trade on day 9 takes one and the cart still has one on day 47
 TO_WILF = (SLEEP_TEA, END, END)  # Bryony promised her sleep tea, Ebba's label and day one's afternoon ended: Wilf is at the counter that night
 EMPTY = (SLEEP_TEA, NEXT, NEXT, NEXT)  # Bryony promised her sleep tea, Ebba's label read, the morning's ordinary customer let go, Ebba's chair read: the counter is empty, her case still open
 TONIC = ('serve', {'visit': 'bryony_gran_tired', 'condition': 'gran_tired', 'remedy': 'tonic'})
@@ -222,11 +223,11 @@ def part_intro():
 
 
 def part_lapse():
-    s = ended_until(play(SLEEP_TEA, FOR_SHELF), at_47)  # a sleep tea on the shelf is what the cart takes, so the wait for it is offered
+    s = ended_until(play(*SHELF_TEAS), at_47)  # a sleep tea on the shelf is what the cart takes, so the wait for it is offered
     save('counter/fixtures/lapse/state_commission_lapsing', s.get('state'))
     save('counter/fixtures/lapse/waitable_day_forty_seven', s.get('waitable'))
     save('counter/fixtures/lapse/wait_preview_lapse', s.get('wait-preview?target=carter'))
-    save('counter/fixtures/lapse/wait_for_lapse_result', ended_until(play(SLEEP_TEA, FOR_SHELF), at_47).do('wait_for', target='carter')[1])
+    save('counter/fixtures/lapse/wait_for_lapse_result', ended_until(play(*SHELF_TEAS), at_47).do('wait_for', target='carter')[1])
     s = ended_until(play(), at_35)
     s.do('end_slot')
     s.do('end_slot')

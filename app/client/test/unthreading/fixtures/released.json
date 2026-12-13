@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 150,
+  "commands": 143,
   "day": 33,
   "month": 3,
   "day_of_month": 6,
@@ -61,7 +61,42 @@
    "remedy_from": []
   },
   "ledger": [],
-  "wants": [],
+  "wants": [
+   {
+    "scene": "nan_in_for_linctus",
+    "recipe": "linctus",
+    "line": {
+     "id": "want_linctus_for_nan",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "Nan Teale is waiting on her linctus.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null,
+     "winter": null
+    },
+    "come": false,
+    "under": null,
+    "make_hours": 2,
+    "make_refused": null,
+    "decline": null,
+    "who": "Nan",
+    "event": null,
+    "event_name": null,
+    "arrives": null
+   }
+  ],
   "stock": [
    {
     "id": "angelica",
@@ -69,6 +104,15 @@
     "name": "Angelica",
     "icon": "angelica",
     "count": 5,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "camphor",
+    "kind": "ingredient",
+    "name": "Camphor",
+    "icon": "camphor",
+    "count": 1,
     "no_more": false,
     "ebba_notes": []
    },
@@ -113,6 +157,15 @@
     "kind": "ingredient",
     "name": "Goose fat",
     "icon": "goose_fat",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "honey",
+    "kind": "ingredient",
+    "name": "Honey",
+    "icon": "honey",
     "count": 1,
     "no_more": false,
     "ebba_notes": []
@@ -902,7 +955,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 150,
+  "after": 143,
   "said": [
    {
     "line": {

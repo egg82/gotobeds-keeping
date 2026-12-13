@@ -71,7 +71,8 @@ cheated of time:
   their own customers. Where a week needs a mark, its anchor day carries an echo pair (`echo_pair` in `days.json`),
   placed on the nearest anchor day, never one with a heavy beat: one echo before the customer in the shop's voice,
   what you see from the counter or overhear at the door of how a recent visit ended, so the week shows a mark
-  (`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear"). An echo is a scene marked `echo: true` in `scenes.json`, and a day that places only echoes is an anchor day; nothing reads an id's
+  (`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear"). An echo is a scene marked `echo: true` in `scenes.json`, and a day that places only echoes is an anchor day. A visit that carries `settles` is not a beat either (a standing
+  arrangement settles with no tap, `docs/decisions/trade.md`, "A standing arrangement settles on Go on"): a day that places only echoes and settling visits is an anchor day too, and brings one customer. Nothing reads an id's
   words to tell. The echo has no cast, so it
   brings nobody and the day's customer is drawn as on any other day (design ruling on #782). Every outcome an ask visit records for night work (a threading, releasing, calling back or forgetting) has an echo keyed on it, whatever its cast, or a `reaction` on the visit naming the scenes that carry it on later days (each is checked): a news line or an epilogue does not count, and a daylight errand is no night's work (design ruling on #973; `check_asker_echoes`). The pool grew for them (`docs/decisions/counter.md`, "The front room's
   ordinary customers"). The winter after Martinmas stays one pass, since the ending is fixed, and carries two
@@ -235,7 +236,8 @@ step comes before the pass; the one exception is the step about the slot passing
 (`docs/decisions/teaching.md, "Every mechanic is pointed at once, the first time it is needed"`).
 
 A make holds a slot only when something open is owed that remedy: owed commissions with nothing set aside that the
-shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes; or a want on the wall names its recipe, until it is first walked past (below).
+shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes; or a want on the wall names its recipe, until it is first walked past (below). A trade that carries `settles` is owed no make: it takes what the shop holds on Go on, so
+it holds no slot (`docs/decisions/trade.md`, "A standing arrangement settles on Go on").
 Making
 ahead is a choice, so it never holds the day: the mortar stays usable until End passes the slot, and a slot entered
 with only making ahead in it passes on its own, like any empty slot. With broad stock almost every slot has something

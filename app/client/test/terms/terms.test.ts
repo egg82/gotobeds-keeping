@@ -41,7 +41,7 @@ assert.deepEqual(noteOf(wat).terms, [], 'the wall does not offer what the counte
 assert.equal(taken.said[0]?.id, 'wat_pays_chestnuts', 'he answers what was asked');
 assert.ok(taken.said.length === 2 && taken.said[1]!.id === 'wat_kit_renewal_goes_promised', 'then he goes in his own manner, the work left with you');
 assert.notEqual(taken.state.counter?.beat, 'wat_kit_renewal', 'and goes');
-assert.ok(taken.state.counter === null || taken.state.counter.serve_hours > 0, 'only the morning\'s ordinary customers come after him');
+assert.ok(taken.state.counter === null || taken.state.counter.serve_hours > 0 || taken.state.counter.beat === 'amos_honey_winter', 'only Amos\'s settling jar and the morning\'s ordinary customers come after him');
 assert.equal(noteOf(taken.state.ledger.find((e) => e.visit === 'wat_kit_renewal')!).asked,
   'Owes you 2 Horse chestnuts');
 

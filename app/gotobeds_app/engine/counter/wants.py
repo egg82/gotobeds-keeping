@@ -1,5 +1,6 @@
 """Wants on the ledger (docs/decisions/days.md, "A slot with nothing more in it closes on a vignette, and the odd one is
-off"): something the shop wants that a calendar event will bring, put there by a scene's `wants` as it is seen (Wilf's
+off"): something the shop wants that a calendar event will bring or, with no event, that the shop already has the
+means for, put there by a scene's `wants` as it is seen (Wilf's
 eels and the empty salt jar). A want is shown, never owed: it never lapses and moves no trust. While its recipe can be
 made now it holds the slot (`passing/empty.py`, `holding`) until it is made, turned down, or first walked past: an
 `EndSlot` with it open (`walk_past`), after which it stays on the wall and never holds a slot again. A want still
@@ -7,7 +8,8 @@ waiting on its goods holds nothing. It goes when a `Make` of its recipe is commi
 player turns it down (`Decline` naming the scene). The counter's wait reads it (`supply/blocked.py`).
 
 `standing(state, world)`: the standing wants, as (scene id, `Want`), in the order seen. `arrived(state, world, want)`:
-the shop holds enough of every input of the want's recipe that its event brings, so its goods are no longer to come."""
+the shop holds enough of every input of the want's recipe that its event brings, so its goods are no longer to come;
+with no event, enough of every input."""
 
 from ..content.model_days import Want
 from ..state import State, replace
@@ -25,7 +27,7 @@ def standing(state: State, world: World) -> tuple[tuple[str, Want], ...]:
 def arrived(state: State, world: World, want: Want) -> bool:
     recipe = next(r for r in world.content.recipes if r.id == want.recipe)
     brings = {i.id for i in world.content.ingredients if any(s.kind == "event" and s.ref == want.event for s in i.supplies)}
-    return all(state.held(x) >= n for x, n in recipe.inputs if x in brings)
+    return all(state.held(x) >= n for x, n in recipe.inputs if want.event is None or x in brings)
 
 
 def walked_past(state: State, scene: str) -> bool:

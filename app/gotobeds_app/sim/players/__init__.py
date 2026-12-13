@@ -256,7 +256,7 @@ def _planned(state: State, library: Library, world: World, avoid: frozenset[str]
     beat = counter(state, world)
     if beat is not None:
         visit = _visit(world, beat)
-        trade = visit is not None and visit.kind == "trade" and state.hours_left >= TRADE_HOURS
+        trade = visit is not None and visit.kind == "trade" and state.hours_left >= TRADE_HOURS and any(state.held(w) > 0 for w in visit.wants)
         return _Plan(command=Trade(beat) if trade else Next())
     night = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
     if any(w.visit not in avoid for w in night) or renewals(state, world):

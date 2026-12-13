@@ -30,10 +30,12 @@ SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_la
 
 @dataclass(frozen=True)
 class Want:
-    """Something the shop wants that a calendar event will bring: the recipe it is wanted for, the event, and its lines in
-    the shop's voice. It stands from the scene seen until the recipe is made or it is turned down."""
+    """Something the shop wants that a calendar event will bring or, with no event, that the shop already has the means
+    for: the recipe it is wanted for, the event, and its lines in the shop's voice. It stands from the scene seen until the
+    recipe is made or it is turned down."""
     recipe: str
-    event: str
+    event: str | None
+    """The calendar event whose goods it waits on; None when it waits on no arrival, only on the shop holding the inputs."""
     line: str
     """What its wall note says while the event's goods are still to come."""
     come: str
@@ -46,8 +48,12 @@ class Want:
     """What the note says under `come` while only the slot's hours refuse the make (`not_enough_hours`)."""
     let_go: str
     """What the end-of-slot sheet says when ending the slot with it open walks past it, so it holds no slot again."""
-    decline: str
-    """The label of the note's button that turns it down: what the player gives up, not a line in the shop's voice."""
+    decline: str | None
+    """The label of the note's button that turns it down: what the player gives up, not a line in the shop's voice. None
+    when `who` names the person it lets go without it."""
+    who: str | None
+    """The first name of the person the note's button lets go without it; the client words that button, as it does an owed
+    visitor's. None when `decline` labels it."""
 
 
 @dataclass(frozen=True)

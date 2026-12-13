@@ -390,10 +390,10 @@
      "kind": "fact",
      "text": "Amos wanted elderberry syrup for a cold gone to his chest. It rattled, and he had a fever at night.",
      "written": {
-      "day": 9,
+      "day": 12,
       "month": 2,
-      "day_of_month": 10,
-      "weekday": "tuesday",
+      "day_of_month": 13,
+      "weekday": "friday",
       "years_ahead": 0,
       "feast": null,
       "village_names": [
@@ -1114,45 +1114,6 @@
      "kind": "fact",
      "text": "Hob wanted coltsfoot tea for a tickle that kept him up. It was dry, with no rattle, and he had a fever.",
      "written": {
-      "day": 12,
-      "month": 2,
-      "day_of_month": 13,
-      "weekday": "friday",
-      "years_ahead": 0,
-      "feast": null,
-      "village_names": [
-       "Carter"
-      ],
-      "moon": "waning_crescent",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
-       }
-      ],
-      "closed": [],
-      "season": "winter",
-      "weather": "fog"
-     },
-     "who": {
-      "id": "hob",
-      "name": "Hob Dunnage",
-      "portrait": "hob"
-     },
-     "closed_by": null,
-     "record": {
-      "lines": [
-       "Not seen to."
-      ]
-     }
-    },
-    {
-     "id": "case_hob_stomach_chill",
-     "hand": "mine",
-     "kind": "fact",
-     "text": "Hob wanted peppermint water for his stomach. It was the same whether he ate or not, and he had a little fever.",
-     "written": {
       "day": 19,
       "month": 2,
       "day_of_month": 20,
@@ -1187,10 +1148,10 @@
      }
     },
     {
-     "id": "case_hob_stomach_indigestion",
+     "id": "case_hob_stomach_chill",
      "hand": "mine",
      "kind": "fact",
-     "text": "Hob wanted ginger for a chill on the stomach. It came on after every meal, and he had no fever.",
+     "text": "Hob wanted peppermint water for his stomach. It was the same whether he ate or not, and he had a little fever.",
      "written": {
       "day": 23,
       "month": 2,
@@ -1226,10 +1187,10 @@
      }
     },
     {
-     "id": "case_hob_hands_festered",
+     "id": "case_hob_stomach_indigestion",
      "hand": "mine",
      "kind": "fact",
-     "text": "Hob caught his hand on a nail and wanted goose fat on it. The skin was split, and hot and red all round.",
+     "text": "Hob wanted ginger for a chill on the stomach. It came on after every meal, and he had no fever.",
      "written": {
       "day": 26,
       "month": 2,
@@ -1265,10 +1226,10 @@
      }
     },
     {
-     "id": "case_hob_ague_relapse",
+     "id": "case_hob_hands_festered",
      "hand": "mine",
      "kind": "fact",
-     "text": "Hob wanted willow-bark tea for an ague he'd had before. It started with shaking, and he was well the day between.",
+     "text": "Hob caught his hand on a nail and wanted goose fat on it. The skin was split, and hot and red all round.",
      "written": {
       "day": 33,
       "month": 3,
@@ -1304,10 +1265,10 @@
      }
     },
     {
-     "id": "case_hob_hands_chapped",
+     "id": "case_hob_ague_relapse",
      "hand": "mine",
      "kind": "fact",
-     "text": "Hob wanted a goose-fat rub for chapped hands. The skin was split across his knuckles, but it wasn't hot or red.",
+     "text": "Hob wanted willow-bark tea for an ague he'd had before. It started with shaking, and he was well the day between.",
      "written": {
       "day": 37,
       "month": 3,
@@ -1343,10 +1304,10 @@
      }
     },
     {
-     "id": "case_hob_sleep_wrong_hours",
+     "id": "case_hob_hands_chapped",
      "hand": "mine",
      "kind": "fact",
-     "text": "Hob asked for sleep tea. He couldn't get to sleep at night and dropped off on the settle after his dinner, worn out from calving nights.",
+     "text": "Hob wanted a goose-fat rub for chapped hands. The skin was split across his knuckles, but it wasn't hot or red.",
      "written": {
       "day": 40,
       "month": 3,
@@ -1382,10 +1343,10 @@
      }
     },
     {
-     "id": "case_hob_tooth_hollow",
+     "id": "case_hob_sleep_wrong_hours",
      "hand": "mine",
      "kind": "fact",
-     "text": "Hob wanted oil of cloves for a tooth. It hurt when he drank cold water at the pump, and his cheek wasn't swollen.",
+     "text": "Hob asked for sleep tea. He couldn't get to sleep at night and dropped off on the settle after his dinner, worn out from calving nights.",
      "written": {
       "day": 46,
       "month": 3,
@@ -1426,10 +1387,10 @@
      }
     },
     {
-     "id": "case_hob_ache_rheumatism",
+     "id": "case_hob_tooth_hollow",
      "hand": "mine",
      "kind": "fact",
-     "text": "Hob thought he had sprained his knee and wanted a cold compress. It was swollen round the joint, and always worse in damp weather.",
+     "text": "Hob wanted oil of cloves for a tooth. It hurt when he drank cold water at the pump, and his cheek wasn't swollen.",
      "written": {
       "day": 47,
       "month": 3,

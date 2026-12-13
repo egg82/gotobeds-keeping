@@ -75,6 +75,16 @@ def test_a_lapsed_condition_reads_the_none_of_each_visit_with_that_promise() -> 
 def test_a_visit_with_a_single_way_is_exempt_and_a_second_way_ends_it() -> None:
     library = shipped()
     assert ("josiah_cart", "traded") not in tokens(library)
-    visits = tuple(replace(v, leaves={**v.leaves, "left": v.leaves["traded"]}) if v.id == "josiah_cart" else v
+    visits = tuple(replace(v, leaves={**v.leaves, "left": v.leaves["traded"]}, settles=False) if v.id == "josiah_cart" else v
                    for v in library.content.visits)
     assert ("josiah_cart", "traded") in tokens(replace(library, content=replace(library.content, visits=visits)))
+
+
+def test_a_visit_that_settles_is_exempt_and_a_trade_visit_that_does_not_is_covered() -> None:
+    library = shipped()
+    settling = [v for v in library.content.visits if v.settles]
+    assert settling and not {s.id for s in settling} & {v for v, _ in tokens(library)}
+    eels = library.content.visit_by_id["wilf_eels"]
+    assert eels.kind == "trade" and not eels.settles and ("wilf_eels", "left") in tokens(library)
+    unset = tuple(replace(v, settles=False) if v.settles else v for v in library.content.visits)
+    assert {s.id for s in settling} & {v for v, _ in tokens(replace(library, content=replace(library.content, visits=unset)))}

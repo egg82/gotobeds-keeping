@@ -281,6 +281,11 @@
      "portrait": "wat"
     },
     {
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
+    },
+    {
      "id": "wilf",
      "name": "Wilf Saberton",
      "portrait": "wilf"

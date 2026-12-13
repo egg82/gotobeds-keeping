@@ -85,7 +85,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         if s.guides_make is not None and s.guides_make not in {r.id for r in content.recipes}:
             yield Problem(f"scenes[{i}].guides_make", "unknown_id")
         yield from (Problem(f"scenes[{i}].wants.{k}", "unknown_id") for k, x, known in (() if s.wants is None else (
-            ("recipe", s.wants.recipe, {r.id for r in content.recipes}), ("event", s.wants.event, events),
+            ("recipe", s.wants.recipe, {r.id for r in content.recipes}), *((("event", s.wants.event, events),) if s.wants.event is not None else ()),
             *((k, getattr(s.wants, k), lines) for k in ("line", "come", "now", "later", "short", "let_go")))) if x not in known)
     for i, r in enumerate(content.recipes):
         w = f"recipes[{i}]"
@@ -274,5 +274,5 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
             *_recipes(content), *_cases(content, cases), *check_placement(content), *check_days(content, calendar), *check_stages(content, calendar), *_figure(content), *check_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_lots(content, calendar),
             *check_terms(content),
-            *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content),
+            *check_exits(content, calendar), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content),
             *check_years_marks(content), *check_weekday_lines(content, calendar))

@@ -4,6 +4,7 @@ import pytest
 
 from gotobeds_app.content import check_whens
 from tests.content_contract.build import Data, content, data, put
+from tests.content_contract.test_recipes import with_recipe
 
 
 def listing(d: Data) -> list[tuple[str, str]]:
@@ -25,9 +26,13 @@ def test_a_scene_may_wait_on_any_morning_slept_through_or_on_a_recipe_made() -> 
     assert listing(put(data(), SCENE, MADE)) == []
 
 
+def test_a_scene_may_wait_on_one_recipe_made() -> None:
+    assert listing(put(with_recipe(), SCENE, {**MADE, "made": "balm"})) == []
+
+
 CHECKS: list[tuple[str, Data, list[tuple[str, str]]]] = [
     ("not today or ever", put(data(), SCENE, {**SLEPT, "slept": "yesterday"}), [("scenes[0].when.slept", "bad_value")]),
-    ("made not any", put(data(), SCENE, {**MADE, "made": "salt_eel"}), [("scenes[0].when.made", "bad_value")]),
+    ("made an unknown recipe", put(with_recipe(), SCENE, {**MADE, "made": "salt_eel"}), [("scenes[0].when.made", "unknown_id")]),
     ("made unknown state", put(data(), SCENE, {**MADE, "is": ["brewed"]}), [("scenes[0].when.is[0]", "unknown_state")]),
     ("a visit on made", put(data(), VISIT, MADE), [("visits[1].when.is[0]", "unsettled_state"), ("visits[1].when.is[1]", "unsettled_state")]),
     ("unknown state", put(data(), SCENE, {**SLEPT, "is": ["dozing"]}), [("scenes[0].when.is[0]", "unknown_state")]),

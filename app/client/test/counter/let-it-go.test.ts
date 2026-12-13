@@ -22,6 +22,7 @@ assert.equal(letItGoTitle(pool), 'Let Amos go without it?');
 assert.deepEqual(letItGoLines(pool), ["Amos will have to do without it. That's the only cost."]);
 
 assert.equal(labelOf('let_it_go', { who: 'Bryony' }), 'Let Bryony go without it');
+for (const action of ['let_it_go', 'let_go_without', 'let_want_go'] as const) assert.equal(labelOf(action, { who: 'Nan' }), 'Let Nan go without it', `${action} words the let-go from the one function`);
 assert.equal(labelOf('let_it_go_sheet'), 'Yes, let it go');
 assert.equal(labelOf('keep_it'), 'Keep it');
 
