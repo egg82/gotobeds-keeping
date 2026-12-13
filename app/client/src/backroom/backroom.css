@@ -57,7 +57,7 @@
 /* A phone's wall holds the rings at their own width beside the window and scrolls sideways, and the strip grows to the
    tallest frame, so nothing sits over a frame's Renew (#304). */
 [data-layout="tall"] .counter.back { min-height: 100%; height: max-content; overflow: clip;
-  grid-template-rows: auto auto minmax(min-content, 1fr) calc(var(--u) * 23px); }
+  grid-template-rows: auto auto minmax(min-content, 1fr) var(--bar-h); }
 [data-layout="tall"] .counter.back > .shelf { position: sticky; bottom: 0; z-index: 6; }
 /* The night's End label names where the night lands, so it gets a wider button on a narrow phone to stay inside the bar. */
 [data-layout="tall"] .counter.back .shelf .obj.end { flex: 2.2; }

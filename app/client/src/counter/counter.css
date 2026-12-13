@@ -50,11 +50,11 @@
    page's scrollport); the bar stays in view at every scroll position. */
 [data-layout="tall"] .counter:not(.back) {
   min-height: 100%; height: max-content; overflow: clip;
-  grid-template-rows: auto auto minmax(min-content, 1fr) calc(var(--u) * 23px);
+  grid-template-rows: auto auto minmax(min-content, 1fr) var(--bar-h);
 }
 [data-layout="tall"] .counter:not(.back) > .shelf { position: sticky; bottom: 0; z-index: 6; }
 /* What scrolls into view stops above the bar, which sticks over the page's foot in both rooms. */
-.counter-layer[data-layout="tall"] { scroll-padding-bottom: calc(var(--u) * 23px); }
+.counter-layer[data-layout="tall"] { --bar-h: calc(var(--u) * 23px); scroll-padding-bottom: var(--bar-h); }
 .counter-layer[data-layout="tall"] { --cs: max(1, round(calc(var(--u) * .75), 1)); }
 
 .region { position: relative; min-width: 0; min-height: 0; }
@@ -86,7 +86,7 @@
 .win-slot { grid-area: win; display: grid; justify-items: center; }
 /* The ledger column: a dark board at the room's right edge on a wide screen, the wall itself on a phone. Text grows down
    it: the customer's face in its hatch beside the day's label, the talk under them, the notes under the talk. On a wide
-   screen it clips rather than spill over the bar, so render/fit/fit.mjs reads any spill as cut off. */
+   screen it scrolls rather than spill over the bar, the board painted on the column itself so it stays under what scrolls. */
 .ledger-col {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -97,8 +97,8 @@
   padding: calc(var(--u) * 2px);
 }
 .ledger-col > .ledger { padding-top: 0; }
-[data-layout="wide"] .ledger-col { overflow: hidden; }
-[data-layout="wide"] .ledger-col::before { background: var(--g0); border-left: calc(var(--u) * 1px) solid var(--g3); }
+[data-layout="wide"] .ledger-col { overflow: hidden auto; background: var(--g0); box-shadow: inset calc(var(--u) * 1px) 0 0 var(--g3); }
+[data-layout="wide"] .ledger-col::before { display: none; }
 .plaque { grid-area: plaque; align-self: start; display: grid; gap: .2em; padding: .35em .6em; justify-items: start; min-height: 2.4em;
   background: rgba(17, 23, 21, .72); border: 0; border-left: calc(var(--u) * 1px) solid var(--amb); box-shadow: none; }
 .plaque .when { font-weight: 400; color: var(--g8); }
@@ -254,11 +254,19 @@
 [data-layout="tall"] .counter:not(.back) .surface { row-gap: calc(.024 * (max(14em, 42dvh) - var(--u) * 6px)); }
 [data-layout="tall"] .shelf { padding: 0 calc(var(--u) * 2px); gap: calc(var(--u) * 1px); }
 [data-layout="tall"] .shelf .spacer { display: none; }
-[data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 0 1px; font-size: calc(.66em / var(--ts, 1)); line-height: 1.05; min-width: 0; height: calc(100% - 8px); }
+[data-layout="tall"] .shelf .obj { flex: 1; flex-direction: column; gap: 0; padding: 0 1px; font-size: calc(.66em / var(--ts, 1)); line-height: 1.05; min-width: min-content; height: calc(100% - 8px); }
 [data-layout="tall"] .shelf .obj.end { flex: 2; }
+/* At 300 and under the six labels need every pixel: the bar is taller, its padding and gaps and the labels step down, so no
+   two labels touch and the long End label has the lines it wraps to. */
+@media (max-width: 300px) {
+  .counter-layer[data-layout="tall"] { --bar-h: calc(var(--u) * 30px); }
+  [data-layout="tall"] .shelf { padding: 0 1px; gap: 1px; }
+  [data-layout="tall"] .shelf .obj { font-size: calc(.58em / var(--ts, 1)); }
+}
 /* Eight labels share a phone's width under their icons: they keep their size at every text size, or the words clip. */
 [data-layout="tall"] .portrait.empty { display: none; }
-[data-layout="tall"] .ledger-col:has(.portrait.empty) { grid-template-areas: "strip strip" "plaque plaque" "talk talk" "notes notes"; }
+.ledger-col:has(> .portrait.empty) { grid-template-areas: "strip strip" "plaque plaque" "talk talk" "notes notes"; }
+.ledger-col > .portrait.empty { display: none; }
 [data-layout="tall"] .notice, [data-layout="tall"] .open-shop { top: 35%; }
 
 :root[data-motion="off"] :is(.view .fog, .candle, .glow, .stove) { animation: none; }
