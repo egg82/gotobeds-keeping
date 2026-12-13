@@ -32,8 +32,10 @@ def holds(state: State, world: World, when: When | None) -> bool:
     """`when` holds now; None always does."""
     if when is None:
         return True
-    return all(fate_holds(state, world, c.fate, c.states) if c.fate is not None else _at(state, world, c) in c.states
-               for c in when.conditions)
+    for c in when.conditions:
+        if not (fate_holds(state, world, c.fate, c.states) if c.fate is not None else _at(state, world, c) in c.states):
+            return False
+    return True
 
 
 RETURNED_STATES = ("shown", "none")
@@ -53,6 +55,10 @@ CALENDAR_STATES = ("in", "out")
 
 
 def _at(state: State, world: World, c: When) -> str:
+    """Where condition `c` stands. A condition on a beat, most of them, is read first: it sets no other kind
+    (`content/kinds/when_data.py` refuses a condition naming two)."""
+    if c.beat is not None:
+        return stands(state, world, c.beat)
     if c.season is not None:
         return world.calendar.facts(state.day).season or "none"
     if c.weather is not None:
