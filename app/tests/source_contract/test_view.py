@@ -62,12 +62,12 @@ def test_a_refused_one_shows_nothing_moving() -> None:
     assert cart.takeable is False and _held(cart)["salt"] == (0, 0)
 
 
-def test_taking_an_owed_remedy_warns() -> None:
+def test_an_owed_remedy_is_held_back_and_names_who_waits() -> None:
     w = sb.world({"bottle": 0, "tea": 1})
     state = replace(vb.place(w, 2, "afternoon"), ledger=(Open("d_owe", 7, owes="tea", outcome="cured_a"),))
-    tea = next(h for h in _by_id(sourcing_view(state, w))["cart"].holdings if h.id == "tea")
-    assert (tea.held_now, tea.held_after) == (1, 0)
-    assert [(o.villager.id, o.left_after) for o in tea.owed] == [("wilf", 0)]
+    cart = _by_id(sourcing_view(state, w))["cart"]
+    assert cart.held_back and not cart.takeable
+    assert [(h.item.id, h.villager.id, h.work) for h in cart.held_for] == [("tea", "wilf", "waiting")]
 
 
 def test_an_ingredient_wanted_is_shown_as_one() -> None:

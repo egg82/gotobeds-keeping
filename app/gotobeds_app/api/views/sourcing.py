@@ -36,10 +36,11 @@ class HeldForView(BaseModel):
     item: PriceView
     villager: PersonView
     """Whose promise it is."""
-    work: Literal["remedy", "forgetting"]
-    """What is promised: a remedy whose recipe takes `item`, or a forgetting whose bundle binds it."""
+    work: Literal["remedy", "forgetting", "waiting"]
+    """What is promised: a remedy whose recipe takes `item`, a forgetting whose bundle binds it, or (`waiting`) `item`
+    itself, a made remedy the villager is owed."""
     remedy: PriceView | None
-    """The remedy promised, for `work` "remedy"; None for a forgetting."""
+    """The remedy promised, for `work` "remedy" and "waiting"; None for a forgetting."""
 
 
 class SourcingView(BaseModel):
@@ -109,7 +110,8 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
 def _held_for(world: engine.World, item: PriceView, promise: engine.Open) -> HeldForView:
     villager = person(world.content, world.content.visit_by_id[promise.visit].villager)
     remedy = None if promise.owes is None else price_view(world, promise.owes)
-    return HeldForView(item=item, villager=villager, work="forgetting" if promise.forgets is not None else "remedy", remedy=remedy)
+    work = "forgetting" if promise.forgets is not None else "waiting" if promise.owes == item.id else "remedy"
+    return HeldForView(item=item, villager=villager, work=work, remedy=remedy)
 
 
 def sourcing_view(state: engine.State, world: engine.World) -> list[SourcingView]:

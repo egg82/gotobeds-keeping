@@ -1341,7 +1341,7 @@ export interface components {
              * Work
              * @enum {string}
              */
-            work: "remedy" | "forgetting";
+            work: "remedy" | "forgetting" | "waiting";
             remedy: components["schemas"]["PriceView"] | null;
         };
         /** HerbView */

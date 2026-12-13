@@ -47,3 +47,29 @@ def test_with_nothing_held_it_is_still_not_in_stock() -> None:
     with pytest.raises(Refused) as refused:
         apply(state, Source("cart_ginger"), SHIPPED)
     assert refused.value.reason == "not_in_stock"
+
+
+def _tea_owed(held: int, *stock: tuple[str, int]) -> State:
+    ledger = (Open("bryony_gran_tired", 51, owes="sleep_tea", outcome="bryony_sleep_tea"),)
+    state = replace(new_game(1, SHIPPED), day=47, slot=Slot.AFTERNOON, hours_left=4, ledger=ledger)
+    return replace(state, stock=(("sleep_tea", held), *stock))
+
+
+def test_the_default_payment_refuses_rather_than_take_the_last_sleep_tea_a_commission_owes() -> None:
+    with pytest.raises(Refused) as refused:
+        apply(_tea_owed(1), Source("cart_ginger"), SHIPPED)
+    assert refused.value.reason == "held_for_promise"
+
+
+def test_it_passes_over_the_owed_tea_for_a_spare_sage() -> None:
+    after = apply(_tea_owed(1, ("sage", 1)), Source("cart_ginger"), SHIPPED)
+    assert (after.held("sleep_tea"), after.held("sage")) == (1, 0)
+
+
+def test_a_second_sleep_tea_is_not_held() -> None:
+    assert apply(_tea_owed(2), Source("cart_ginger"), SHIPPED).held("sleep_tea") == 1
+
+
+def test_the_player_may_name_the_owed_tea() -> None:
+    after = apply(_tea_owed(1), Source("cart_ginger", pays="sleep_tea"), SHIPPED)
+    assert after.held("sleep_tea") == 0 and after.held("ginger") == 1

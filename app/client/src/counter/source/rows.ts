@@ -57,13 +57,17 @@ function lower(name: string): string {
 }
 
 /** Whose promise needs a thing a sourcing takes, from the API's `held_for` for it: "Wilf's forgetting needs it." under a
- * pay choice, "Wilf's forgetting needs the valerian." on a card that cannot take it, with `item` its name. Null when no
+ * pay choice, "Wilf's forgetting needs the valerian." on a card that cannot take it, with `item` its name. A villager
+ * owed the thing itself, made, reads "Nan Teale is waiting on it." / "Nan Teale is waiting on the linctus.". Null when no
  * promise holds it. */
 export function heldForText(held: HeldForView[], item: string | null = null): string | null {
   if (held.length === 0) return null;
-  const works = held.map((h) => `${firstName(h.villager.name)}'s ${h.remedy === null ? 'forgetting' : lower(h.remedy.name)}`);
+  const it = item === null ? 'it' : `the ${lower(item)}`;
+  const waiting = held.filter((h) => h.work === 'waiting').map((h) => `${h.villager.name} is waiting on ${it}.`);
+  const works = held.filter((h) => h.work !== 'waiting').map((h) => `${firstName(h.villager.name)}'s ${h.remedy === null ? 'forgetting' : lower(h.remedy.name)}`);
+  if (works.length === 0) return waiting.join(' ');
   const who = works.length === 1 ? works[0] : `${works.slice(0, -1).join(', ')} and ${works[works.length - 1]}`;
-  return `${who} ${works.length === 1 ? 'needs' : 'need'} ${item === null ? 'it' : `the ${lower(item)}`}.`;
+  return [`${who} ${works.length === 1 ? 'needs' : 'need'} ${it}.`, ...waiting].join(' ');
 }
 
 /** Under a brought thing the cap leaves out entirely. */

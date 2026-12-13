@@ -1,7 +1,7 @@
 """What the shop needs stock for: the remedies something open is owed (`owed_remedies`), and whether goods coming would
 unblock a recipe something needs (`unblocks`). The wait for an arrival (`blocked.py`) and the empty slot
 (`passing/empty.py`) both read them. `owed_inputs` is the stock each piece of owed work needs, which the herb bed keeps an
-afternoon for (`source.py`, `feeds_owed`); `promised` and `held_for` are what the open promises need of one thing, which
+afternoon for (`source.py`, `feeds_owed`); `promised`, `waiting_on` and `held_for` are what the open promises need of one thing, which
 the squeeze (`squeeze.py`) and a payment named by no one (`source.py`, `price`) read."""
 
 from ..content import Recipe
@@ -60,9 +60,15 @@ def promised(state: State, world: World, ingredient: str) -> tuple[tuple[Open, i
     return tuple((o, k) for o in open_ if (k := _needs(world, o, ingredient)) > 0)
 
 
+def waiting_on(state: State, ingredient: str) -> tuple[Open, ...]:
+    """The open promises owed `ingredient` itself as a made remedy, with none set aside for them, in ledger order."""
+    return tuple(o for o in state.ledger if o.owes == ingredient and not o.set_aside)
+
+
 def held_for(state: State, world: World, ingredient: str) -> tuple[Open, ...]:
-    """The open promises `ingredient` is held for: those that need it (`promised`), while the shop holds some and no more
-    of it than they need between them. Empty otherwise."""
+    """The open promises `ingredient` is held for: those that need it (`promised`) and those waiting on it as a made
+    remedy (`waiting_on`), while the shop holds some and no more of it than they need between them. Empty otherwise."""
     needing = promised(state, world, ingredient)
+    waiting = waiting_on(state, ingredient)
     held = state.held(ingredient)
-    return tuple(o for o, _ in needing) if 0 < held <= sum(k for _, k in needing) else ()
+    return (*(o for o, _ in needing), *waiting) if 0 < held <= sum(k for _, k in needing) + len(waiting) else ()

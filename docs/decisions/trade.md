@@ -19,6 +19,18 @@ no carter sourcing would be accepted on its arrival afternoon (`no_sourcing_on_a
 On a day the story does not
 fill the herb bed stops the afternoon only while what it brings would let something owed be made, and with nothing open
 only the cart stops (`docs/decisions/days.md, "Every played day is worth playing"`; "The cart holds its afternoon", below).
+The work that counts as owed is a remedy a commission is owed and the plants an owed forgetting's bundle binds
+(`engine/supply/needs.py`, `owed_inputs`; `feeds_owed` in `engine/supply/source.py`), so an afternoon stays open for the
+bed while a burning is short of a plant it can bring (#991).
+
+A cart lot bought with no payment named never takes what an open promise needs (`held_for_promise`, `engine/supply/source.py`,
+`price`): the engine does not break a promise for the player. What is held for a promise is a herb a promised remedy's
+recipe or an owed forgetting's bundle uses, while the shop holds no more of it than they need between them, and a made
+remedy a commission is owed with none set aside (`engine/supply/needs.py`, `held_for`). When every want the shop holds is
+held, the lot is refused and keeps its Buy, which opens the pay picker, where the player may still name the held thing as the
+payment. The picker says whose it is before the commit, from the view's `held_for` fields (`HeldForView`:
+`work` is `forgetting`, `remedy` or `waiting`): "Lettice's forgetting needs it.", "Nan's chest linctus needs it.",
+"Nan Teale is waiting on it."; on the card that can take nothing, the same with the item's name.
 
 ## The cart's lots turn in a fixed order
 
@@ -88,8 +100,10 @@ total let plants the player never used fill the shelf, so a burning that binds t
 room the unused angelica and comfrey held; ranking the room by what is held least could not fix that, since nothing
 outranks a plant the player is not using. The cap is at least the most any one working, recipe or burning binds of a
 single plant (Tom's three bog myrtle), and a load-time check holds every binding to it
-(`check_capped`, `content/source_checks.py`). 3 is that floor; a measure of
-the number is to come.
+(`check_capped`, `content/source_checks.py`). K = 3 is that floor, the largest single binding, and it is the rule: the
+cap limits what the bed brings, not what trades take. A measure over 630 played runs (480 policy runs, 150 sweep runs)
+kept the median pile of each plant within K + 1 under K = 3; an uncapped bed piled valerian, comfrey and angelica past
+twenty in the 90th percentile.
 
 What the shop spends the bed's plants on: a remedy's inputs, a smoke's and a burning's binds (#991). A memory forgetting spends
 one dry sage and the bog myrtle its bundle binds (#1128), so sage is no longer the bed's unused plant; the most one burning
