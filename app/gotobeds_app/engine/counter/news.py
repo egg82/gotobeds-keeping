@@ -6,7 +6,7 @@ visit comes to the counter, `with_news_said`, as `said.py` records). A visit wit
 A return's `again` and `again_signs` lines are picked the same way, first unsaid wins, and written when it arrives.
 No chance is involved."""
 
-from ..content import News, Visit
+from ..content import News, Visit, When
 from ..passing.beat_state import holds
 from ..state import State
 from ..world import World
@@ -43,21 +43,26 @@ def news_line(state: State, world: World, visit: Visit) -> str | None:
     return next((n.line for n in options if not was_said(state, n.line) and (n.when is None or holds(state, world, n.when))), None)
 
 
+def _gated(state: State, world: World, ids: tuple[str, ...], whens: tuple[When | None, ...],
+           before: tuple[tuple[int, ...], ...]) -> tuple[str, ...]:
+    """The lines of `ids` said now, in data order: each whose `when` holds (one with none always does) while no earlier
+    member of its variant group's does, as `passing/beat_state.py` `comes` gates a scene."""
+    held = [holds(state, world, w) for w in (whens or (None,) * len(ids))]
+    return tuple(x for j, x in enumerate(ids) if held[j] and not any(held[k] for k in (before[j] if before else ())))
+
+
 def opening_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
-    """The line ids of `visit`'s opening said now: each entry whose `when` holds (one with none always does), in data order,
-    as a scene's own `when` gates the scene."""
-    whens = visit.opening_when or (None,) * len(visit.opening)
-    return tuple(x for x, when in zip(visit.opening, whens, strict=True) if holds(state, world, when))
+    """The line ids of `visit`'s opening said now (`_gated`)."""
+    return _gated(state, world, visit.opening, visit.opening_when, visit.opening_before)
 
 
 def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
     """The lines a diagnosis visit says after its opening. A customer whose case family has come before says an `again`
     line and then an `again_signs` line in place of the first two request lines, so the ask and the signs are never said
-    twice and the grid can still be read. A request line with a `when` is said only while it holds, as an opening line is."""
+    twice and the grid can still be read. A request line is said as an opening line is (`_gated`)."""
     line = news_line(state, world, visit)
     back = bool(visit.again) and has_come(state, world, visit.id)
-    whens = visit.request_when or (None,) * len(visit.request)
-    said = tuple(x for x, when in zip(visit.request, whens, strict=True) if holds(state, world, when))
+    said = _gated(state, world, visit.request, visit.request_when, visit.request_before)
     signs = (_return_line(state, visit, AGAIN_SIGNS, visit.again_signs),) if visit.again_signs else ()
     request = (_return_line(state, visit, AGAIN, visit.again), *signs, *said[2:]) if back else said
     return request if line is None else (*request, line)

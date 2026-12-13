@@ -264,6 +264,10 @@ class Visit:
     """The `when` each request line carries, or () when none does: a line is said only while its `when` holds
     (`counter/news.py`, `request_lines`), and each has a sibling for the other states carrying the same clues
     (`content/openings/requests.py`). The first two lines carry none."""
+    opening_before: tuple[tuple[int, ...], ...] = ()
+    request_before: tuple[tuple[int, ...], ...] = ()
+    """For each opening or request line, the positions of the earlier members of its variant group: it is said only
+    while none of their `when`s holds (`kinds/gated_lines.py`); () when no line has variants."""
     reaction: Mapping[str, tuple[str, ...]] = MappingProxyType({})
 
     def __post_init__(self) -> None:

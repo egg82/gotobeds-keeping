@@ -116,6 +116,16 @@ class Content:
         return frozenset(b.id for b in (*self.scenes, *self.visits) if b.heavy)
 
     @cached_property
+    def earlier(self) -> dict[str, tuple[str, ...]]:
+        """For each member of a scene's variant group, the members before it: its base's variants in order, the base
+        last (`Scene.variants`); the first group in data order."""
+        out: dict[str, tuple[str, ...]] = {}
+        for s in self.scenes:
+            for k, member in enumerate((*s.variants, s.id) if s.variants else ()):
+                out.setdefault(member, (*s.variants, s.id)[:k])
+        return out
+
+    @cached_property
     def scene_by_id(self) -> dict[str, Scene]:
         return {s.id: s for s in self.scenes}
 

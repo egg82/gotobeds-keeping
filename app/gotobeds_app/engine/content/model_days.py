@@ -93,6 +93,9 @@ class Scene:
     warm line (`counter/idle.py`)."""
     echo: bool = False
     """The scene echoes how an earlier visit ended; a played day that places only echoes is an anchor day."""
+    variants: tuple[str, ...] = ()
+    """The scenes that come in this one's place, in order: each member of the group comes only while its own `when`
+    holds and no earlier member's does, this base last (`passing/beat_state.py`, `comes`)."""
 
 
 @dataclass(frozen=True)

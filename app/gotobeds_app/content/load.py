@@ -43,6 +43,7 @@ from .news.calendar_when import check_calendar_whens
 from .dressing.checks import check_dressing
 from .openings.checks import check_openings
 from .openings.requests import check_requests
+from .variants.reads import with_reads
 
 DATA = Path(__file__).with_name("data")
 IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelves.json"), "endings": Path("story", "endings.json"),
@@ -140,6 +141,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     callings = callings_from_data(_read(callings_file)) if callings_file.exists() else {}
     forgettings_file = data_dir / "workings" / "forgettings.json"
     forgettings = forgettings_from_data(_read(forgettings_file)) if forgettings_file.exists() else {}
+    content = with_reads(content, threadings, unthreadings, callings, forgettings)
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_tied_released(content, threadings, unthreadings)
                 + check_book(content, cal)
