@@ -9,7 +9,7 @@ import { asDom, FakeDocument, type FakeElement } from '../dom';
 import teaAfternoon from './fixtures/tea_afternoon.json';
 
 const ASK = "Choose who it's for.";
-const base = teaAfternoon as unknown as StateView;
+const base = teaAfternoon as unknown as StateView; // the capture's own shape -- the fixture's JSON types are narrower
 const tea = base.recipes[0]!;
 const other = { ...tea.owed_to[0]!, visit: 'nan_gran_tired' };
 
@@ -17,7 +17,7 @@ function card(recipe: Partial<typeof tea>): { make: FakeElement; li: FakeElement
   const doc = new FakeDocument();
   const layer = doc.createElement('div');
   const counter = counterFrom({ ...base, recipes: [{ ...tea, ...recipe }] });
-  new MakeSheet({ kept: () => undefined } as unknown as StateStack, counter, () => undefined).enter(asDom(layer));
+  new MakeSheet({ kept: () => undefined } as unknown as StateStack, counter, () => undefined).enter(asDom(layer)); // a stack that only keeps -- the sheet pops nothing here
   const li = layer.all().find((e) => e.tag === 'li' && e.className.startsWith('recipe'))!;
   return { make: li.querySelector<FakeElement>('[data-action="make"]')!, li, text: li.text };
 }
