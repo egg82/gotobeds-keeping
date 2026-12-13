@@ -68,7 +68,7 @@ assert.equal(counterFrom(made).stock.some((s) => s.id === 'sleep_tea'), false, '
 
 // When a villager calls back, from the slot the API names and today's day number.
 const back = made.ledger[0]!.calls_back!;
-assert.equal(callBackWhen(back, back.day.day), `this ${back.slot}`);
+assert.equal(callBackWhen(back, back.day.day), 'this afternoon');
 assert.equal(callBackWhen({ ...back, slot: 'morning' }, back.day.day - 1), 'tomorrow morning');
 assert.equal(callBackWhen({ ...back, slot: 'morning' }, back.day.day - 3), `on ${back.day.weekday.charAt(0).toUpperCase()}${back.day.weekday.slice(1)} morning`);
 

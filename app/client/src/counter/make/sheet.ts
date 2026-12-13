@@ -107,7 +107,7 @@ export class MakeSheet implements PageState {
     const lit = (id: string): boolean | null => (guide === null ? null : id === guide.recipe);
     const chose = (recipe: string) => (aside: string | null): void => { this.aside[recipe] = aside; this.stack.kept(); };
     const cards = this.counter.recipes.map((recipe) =>
-      card(doc, rowOf(recipe, this.counter.slot), this.send, lit(recipe.id), this.aside[recipe.id], chose(recipe.id), this.counter.slot.label));
+      card(doc, rowOf(recipe, this.counter.slot), this.send, lit(recipe.id), this.aside[recipe.id], chose(recipe.id), this.counter.slot.id));
     const list = el(doc, 'ul', 'recipes', ...cards);
     list.setAttribute('aria-label', 'Recipes');
     const sheet = sheetOf(el(doc, 'div', 'sheet make-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Mortar'), close)));
