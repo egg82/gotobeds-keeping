@@ -31,7 +31,7 @@ def test_a_villager_let_go_on_their_first_visit_arrives_on_the_next() -> None:
     w = shipped().world()
     afternoon = replace(new_game(1, w), day=9, slot=Slot.AFTERNOON, hours_left=4)
     after = apply(afternoon, EndSlot(), w)
-    assert counter(afternoon, w) == "bryony_jory_gossip" and arriving(after, w.content, ("nan",)) == ("nan_arrives", "nan_greets")
+    assert counter(afternoon, w) == "bryony_jory_gossip" and arriving(after, w.content, ("nan",), ()) == ("nan_arrives", "nan_greets")
 
 
 def test_a_beat_the_player_lets_go_by_next_was_at_the_counter() -> None:
