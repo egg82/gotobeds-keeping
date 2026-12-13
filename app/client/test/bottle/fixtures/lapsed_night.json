@@ -1,6 +1,6 @@
 {
- "save_id": 2,
- "commands": 439,
+ "save_id": 115,
+ "commands": 449,
  "day": 156,
  "month": 7,
  "day_of_month": 7,
@@ -17,49 +17,23 @@
  "hours_left": 6,
  "counter": null,
  "ledger": [],
- "wants": [
-  {
-   "scene": "nan_in_for_linctus",
-   "recipe": "linctus",
-   "line": {
-    "id": "want_linctus_for_nan",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "Nan Teale is waiting on her linctus.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null,
-    "hand": null,
-    "winter": null
-   },
-   "come": false,
-   "under": null,
-   "make_hours": 2,
-   "make_refused": null,
-   "decline": null,
-   "who": "Nan",
-   "event": null,
-   "event_name": null,
-   "arrives": null
-  }
- ],
+ "wants": [],
  "stock": [
   {
    "id": "angelica",
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 2,
+   "count": 3,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "camphor",
+   "kind": "ingredient",
+   "name": "Camphor",
+   "icon": "camphor",
+   "count": 1,
    "no_more": false,
    "ebba_notes": []
   },
@@ -86,7 +60,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 2,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -113,7 +87,16 @@
    "kind": "ingredient",
    "name": "Honey",
    "icon": "honey",
-   "count": 2,
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "linctus",
+   "kind": "remedy",
+   "name": "Chest linctus",
+   "icon": "linctus",
+   "count": 1,
    "no_more": false,
    "ebba_notes": []
   },
@@ -122,6 +105,15 @@
    "kind": "ingredient",
    "name": "Mustard seed",
    "icon": "mustard_seed",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "pearl_barley",
+   "kind": "ingredient",
+   "name": "Pearl barley",
+   "icon": "pearl_barley",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -149,7 +141,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 2,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   }
@@ -511,7 +503,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book and the sundew to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the camphor to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,
