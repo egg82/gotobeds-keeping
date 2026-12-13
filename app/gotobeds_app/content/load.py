@@ -21,6 +21,7 @@ from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingKnot, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
+from .known_checks import check_known
 from .forgettings import HearthForgetting, HearthSmoke, check_affordable, check_forgettings, forgettings_from_data
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
@@ -141,7 +142,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_affordable(content, cal, forgettings)
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_calendar_whens(content, cal) + tuple(check_news_seasons(content, cal))
                 + tuple(check_news_order(content, cal)) + tuple(check_first_cases(content, cases, cal))
-                + check_deadlines(content, cal)
+                + check_deadlines(content, cal) + tuple(check_known(content, cal))
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
                 + check_term_readers(content) + check_second_chances(content)
