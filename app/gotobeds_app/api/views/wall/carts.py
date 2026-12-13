@@ -1,12 +1,14 @@
 """What a promise's wall note says of the cart and of the unit set aside for another promise (docs/decisions/trade.md,
 "The cart's lots turn in a fixed order"; docs/decisions/counter.md, "A promised remedy is set aside, and collected"): the
-next cart that brings an input the shop lacks, the last one that did before the promise lapsed, and the move of a unit set
-aside for someone else. Each is a field, with the words from the content's lines."""
+next cart that brings an input the shop lacks, the inputs no cart brings before the promise falls due, the last cart that
+did before the promise lapsed, and the move of a unit set aside for someone else. Each is a field, with the words from
+the content's lines. A cart lot bought today is no longer on the cart."""
 
 from pydantic import BaseModel
 
 from .... import engine
 from ....engine.content.date_text import day_text
+from ....engine.supply.lots import lots_on
 from ...day_views import DayView, day_at
 from ...line_views import LineView, line_view
 from ..items import CounterRemedyView, IngredientView, PersonView, person
@@ -19,6 +21,15 @@ class CartDayView(BaseModel):
     day: DayView
     line: LineView
     """The note's line for it, filled: `good` the ingredient and `due` the day as the ledger names it ("Tuesday 17 February")."""
+
+
+class NoCartView(BaseModel):
+    """An input the shop lacks for a promise whose first source is the cart, with no cart left to bring it before the
+    promise falls due."""
+
+    ingredient: IngredientView
+    line: LineView
+    """The note's line for it, in place of the cart's days: "No cart brings camphor before this falls due."."""
 
 
 class MoveView(BaseModel):
@@ -43,15 +54,35 @@ def _view(state: engine.State, world: engine.World, line: str, one: IngredientVi
     return CartDayView(ingredient=one, day=shown, line=line_view(world.content, line, state, {"good": one.name[0].lower() + one.name[1:], "due": day_text(engine.day_facts(state, world, day), engine.years_ahead(state, world, day))}))
 
 
-def next_cart(state: engine.State, world: engine.World, remedy: str, due: int) -> CartDayView | None:
-    """The soonest cart day, today's included until the night, up to `due`, that brings an input of `remedy` the shop lacks."""
-    lots = world.content.lots
+def _carts_left(state: engine.State, world: engine.World, ingredient: str, due: int) -> tuple[int, ...]:
+    """The cart days from today (tomorrow at night) through `due` that bring `ingredient`, less today's when the lots that
+    bring it were bought today."""
     first = state.day + (state.slot is engine.Slot.NIGHT)
-    found = [(d, one) for one in _short(state, world, remedy) for d in engine.cart_days(world, one.id, first, due)[:1]]
+    bought = {s for s, d in state.bought if d == state.day}
+    return tuple(d for d in engine.cart_days(world, ingredient, first, due)
+                 if d != state.day or any(s.id not in bought and ingredient in (x for x, _ in s.brings) for s in lots_on(world, d)))
+
+
+def next_cart(state: engine.State, world: engine.World, remedy: str, due: int) -> CartDayView | None:
+    """The soonest cart day left (`_carts_left`), up to `due`, that brings an input of `remedy` the shop lacks."""
+    lots = world.content.lots
+    found = [(d, one) for one in _short(state, world, remedy) for d in _carts_left(state, world, one.id, due)[:1]]
     if lots is None or not found:
         return None
     day, one = min(found, key=lambda f: f[0])
     return _view(state, world, lots.needs, one, day)
+
+
+def no_cart(state: engine.State, world: engine.World, remedy: str, due: int) -> list[NoCartView]:
+    """Each input of `remedy` the shop lacks whose content lists the cart's event first, when no cart is left to bring it
+    up to `due` (`_carts_left`), in the recipe's order."""
+    lots = world.content.lots
+    if lots is None:
+        return []
+    firsts = {i.id: i.supplies[0] for i in world.content.ingredients if i.supplies}
+    return [NoCartView(ingredient=one, line=line_view(world.content, lots.none_left, state, {"good": one.name[0].lower() + one.name[1:]}))
+            for one in _short(state, world, remedy)
+            if (s := firsts.get(one.id)) is not None and s.kind == "event" and s.ref == lots.event and not _carts_left(state, world, one.id, due)]
 
 
 def missed_cart(state: engine.State, world: engine.World, visit: str, remedy: str, due: int) -> CartDayView | None:

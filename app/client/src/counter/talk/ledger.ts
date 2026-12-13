@@ -76,13 +76,15 @@ function owesText(entry: LedgerView, first: string): string | null {
 
 /** What an owed note says of the remedy's make: what it lacks and where that comes from, or what it uses when the stock
  * covers it. The ingredient of the dated cart line (`cart_next`) is left out: that line says where it comes from. While
- * the API's `squeeze` stands, the line for its ingredient ends with its line ("· Wilf's needs it too"), on a line of its own. */
-function noteNeeds(needs: LedgerView['needs'], dated: LedgerView['cart_next'], squeeze: LedgerView['squeeze']): string[] {
+ * the API's `squeeze` stands, the line for its ingredient ends with its line ("· Wilf's needs it too"), on a line of its own.
+ * An ingredient in `no_cart` gets the API's line in place of its needs line ("No cart brings camphor before this falls due."). */
+function noteNeeds(entry: LedgerView): string[] {
+  const { needs, cart_next: dated, squeeze, no_cart: none } = entry;
   const too = squeeze === null ? '' : ` · ${lineText(squeeze.line)}`;
   if (!needs.some((n) => n.short > 0)) return needs.length === 0 ? [] : [`Uses ${namesText(needs)}${too}`];
-  const rest = needs.filter((n) => n.ingredient.id !== dated?.ingredient.id);
+  const rest = needs.filter((n) => n.ingredient.id !== dated?.ingredient.id && !none.some((c) => c.ingredient.id === n.ingredient.id));
   const own = rest.filter((n) => n.short > 0 && n.ingredient.id === squeeze?.ingredient.id);
-  return [...needsLines(rest.filter((n) => !own.includes(n))), ...needsLines(own).map((line) => `${line}${too}`)];
+  return [...needsLines(rest.filter((n) => !own.includes(n))), ...needsLines(own).map((line) => `${line}${too}`), ...none.map((c) => lineText(c.line))];
 }
 
 /** The dated cart line, ending with the squeeze's line when the squeeze is on its ingredient. */
@@ -103,7 +105,7 @@ export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
     visit: entry.visit,
     who: entry.villager.name,
     owes: owesText(entry, first),
-    needs: noteNeeds(entry.needs, entry.cart_next, entry.squeeze),
+    needs: noteNeeds(entry),
     due: entry.calls_back !== null ? `${first} calls back for it ${callBackWhen(entry.calls_back, today)}.` : `By ${dayText(entry.due)}`,
     aside: entry.asidable ? { kind: 'set_aside', payload: { visit: entry.visit } } : null,
     move: entry.move !== null && !entry.asidable

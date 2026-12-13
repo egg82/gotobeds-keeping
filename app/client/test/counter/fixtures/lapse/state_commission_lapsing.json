@@ -54,6 +54,7 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
    "squeeze": null,
    "calls_back": null,

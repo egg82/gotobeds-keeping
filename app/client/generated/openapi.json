@@ -5081,6 +5081,13 @@
               }
             ]
           },
+          "no_cart": {
+            "items": {
+              "$ref": "#/components/schemas/NoCartView"
+            },
+            "type": "array",
+            "title": "No Cart"
+          },
           "cart_missed": {
             "anyOf": [
               {
@@ -5172,6 +5179,7 @@
           "asidable",
           "move",
           "cart_next",
+          "no_cart",
           "cart_missed",
           "squeeze",
           "calls_back",
@@ -5845,6 +5853,23 @@
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
+      },
+      "NoCartView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "line"
+        ],
+        "title": "NoCartView",
+        "description": "An input the shop lacks for a promise whose first source is the cart, with no cart left to bring it before the\npromise falls due."
       },
       "OfferedWaitView": {
         "properties": {

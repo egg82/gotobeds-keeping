@@ -1509,6 +1509,8 @@ export interface components {
             asidable: boolean;
             move: components["schemas"]["MoveView"] | null;
             cart_next: components["schemas"]["CartDayView"] | null;
+            /** No Cart */
+            no_cart: components["schemas"]["NoCartView"][];
             cart_missed: components["schemas"]["CartDayView"] | null;
             squeeze: components["schemas"]["SqueezeView"] | null;
             calls_back: components["schemas"]["CallBackView"] | null;
@@ -1736,6 +1738,15 @@ export interface components {
             mark_on: components["schemas"]["DayView"] | null;
             /** First */
             first: boolean;
+        };
+        /**
+         * NoCartView
+         * @description An input the shop lacks for a promise whose first source is the cart, with no cart left to bring it before the
+         *     promise falls due.
+         */
+        NoCartView: {
+            ingredient: components["schemas"]["IngredientView"];
+            line: components["schemas"]["LineView"];
         };
         /**
          * OfferedWaitView

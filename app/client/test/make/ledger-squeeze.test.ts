@@ -25,3 +25,8 @@ assert.deepEqual(needsOf({ ...lacking, cart_next: dated, squeeze: squeeze(valeri
   ["Needs valerian · Josiah's cart, Tuesday 10 March · Wilf's needs it too"]);
 // The stock holds it, but not enough for both: the uses line carries it.
 assert.deepEqual(needsOf({ ...lacking, needs: [{ ...valerian, short: 0 }], squeeze: squeeze(valerian.ingredient.id) }), ["Uses valerian · Wilf's needs it too"]);
+// Once no cart is left (`no_cart`), the API's line replaces that ingredient's needs line; the others keep theirs.
+const none = { ingredient: valerian.ingredient, line: line('No cart brings valerian before this falls due.') };
+assert.deepEqual(needsOf({ ...lacking, needs: [valerian, comfrey], squeeze: null, no_cart: [none] }),
+  ["Needs comfrey · Ebba's herb bed, afternoons", 'No cart brings valerian before this falls due.']);
+assert.deepEqual(needsOf({ ...lacking, squeeze: null, no_cart: [] }), ["Needs valerian · Ebba's herb bed, afternoons"], 'a cart left, no line');
