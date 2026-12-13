@@ -667,10 +667,12 @@ echo says what happened next, so it is keyed on the ailment, never left to the "
   echo has its own count, one of a kind per villager, ailment and result, kept against the season of the visit, so an
   ordinary turn-away earlier in the season cannot swallow it and one due in the next season still plays. It is never
   dropped after `hold`. In the one-a-day slot it goes first while a scene of it is yet to show; an ordinary one due
-  that day waits under its normal hold (`app/gotobeds_app/engine/counter/lapsing/pool_echo.py`).
+  that day waits under its normal hold (`app/gotobeds_app/engine/counter/lapsing/pool_echo.py`). A protected ending with no scene
+  left to show reads as quiet and blocks nothing, so content with no lines placed yet leaves the ordinary echoes as they were.
 - **Who has them.** A content check (`app/gotobeds_app/content/customers/serious.py`) wants, for every villager and
   ailment among the serious pool visits, an echo naming `left` and one naming `missed`, and a `harmed` echo for every
-  villager with a `harms` reply. Until the lines are placed the missing ones are a held list that only shrinks.
+  villager with a `harms` reply. Until the lines are placed the missing ones (19 today) are a held list, `serious_held.json`, that only
+  shrinks: a gap beyond it is red, and so is an entry that has its echo.
 - **Rejected:** echo scenes per visit (Wilf's thumb aside, which gets beat-keyed siblings of its own); a permanent loss,
   a death or a new person in a line: worse stays temporary and local (swelling, a sling, the smith's pliers).
 

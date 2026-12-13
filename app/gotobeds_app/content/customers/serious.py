@@ -4,9 +4,16 @@ villager can be let down with.
 
 - `not_pool` at `cases.<case id>.serious` for a serious case no pool visit has.
 - `unknown_id` at `scenes[i].when.ailment` (`when[j]` in a list) for an ailment no serious pool visit of that villager's
-  leaves standing."""
+  leaves standing.
+- `no_serious_echo` at `customers.serious_echoes`, detail `(villager, ailment, result)` for each serious pool visit's
+  ailment missing an echo naming `left` or `missed` keyed on it, and `(villager, "", "harmed")` for a villager with a
+  `harms` reply and no `harmed` echo; and `held_serious_echo` there for a held entry (`serious_held.json`) that has its
+  echo now, or names a pair the content does not reach. The held list only shrinks, until the lines are placed."""
 
+import json
 from collections.abc import Iterator, Mapping
+from functools import cache
+from pathlib import Path
 
 from ...engine import Content
 from ...minigames.diagnosis import Case, survivors
@@ -27,3 +34,35 @@ def check_serious(content: Content, cases: Mapping[str, Case], serious: frozense
         for at, c in conditions(s.when, f"scenes[{i}].when"):
             if c.pool is not None and c.ailment is not None and (c.pool, c.ailment) not in ailing:
                 yield Problem(f"{at}.ailment", "unknown_id")
+
+
+HELD_FILE = Path(__file__).with_name("serious_held.json")
+WHERE = "customers.serious_echoes"
+
+
+@cache
+def shipped_held() -> frozenset[tuple[str, str, str]]:
+    return frozenset((h["villager"], h["ailment"], h["result"]) for h in json.loads(HELD_FILE.read_text(encoding="utf-8"))["held"])
+
+
+def echo_gaps(content: Content, cases: Mapping[str, Case], serious: frozenset[str]) -> frozenset[tuple[str, str, str]]:
+    """The `(villager, ailment, result)` a serious or harming pool visit can end with and no scene echoes."""
+    pool = content.customers
+    if pool is None or pool.echoes is None:
+        return frozenset()
+    visits = [content.visit_by_id[v] for v in pool.visits]
+    wanted = {(v.villager, survivors(cases[v.case], cases[v.case].truth)[0], r) for v in visits
+              if v.case is not None and v.case in serious and v.case in cases for r in ("left", "missed")}
+    wanted |= {(v.villager, "", "harmed") for v in visits if any(r.harms for r in v.on_outcome.values())}
+    named = {(c.pool, c.ailment or "", x) for s in content.scenes if s.when is not None for c in s.when.conditions
+             if c.pool is not None for x in c.states}
+    return frozenset(wanted - named)
+
+
+def check_serious_echoes(content: Content, cases: Mapping[str, Case], serious: frozenset[str],
+                         held: frozenset[tuple[str, str, str]]) -> Iterator[Problem]:
+    gaps = echo_gaps(content, cases, serious)
+    for gap in sorted(gaps - held):
+        yield Problem(WHERE, "no_serious_echo", gap)
+    for gap in sorted(held - gaps):
+        yield Problem(WHERE, "held_serious_echo", gap)
