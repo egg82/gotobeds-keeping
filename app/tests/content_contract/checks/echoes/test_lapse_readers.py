@@ -84,8 +84,24 @@ def test_a_read_lapse_goes_red_once_its_reader_also_takes_declined(unread: Calla
 
 
 def test_each_promise_of_a_visit_needs_its_own_reader(unread: Callable[..., set[tuple[str, str]]]) -> None:
-    found = unread()
-    assert ("bryony_keep_gran", "you_asked") in found and ("bryony_keep_gran", "bryony_asked") not in found
+    gone = unread(_rewhen("echo_sedge_girl_promised", {"lapsed": ["wat_sedge_rings"], "is": ["never"]}))
+    assert {k for v, k in gone if v == "wat_sedge_rings"} == {"girl_release"}
+
+
+GRAN = ("bryony_keep_gran", "bryony_asked")
+
+
+def _own_line(data: dict[str, Any]) -> None:
+    scene = next(s for s in data["scenes"] if s["id"] == "echo_gran_lapsed")
+    scene["lines"] = [*scene["lines"], "echo_gran_lapsed_own"]
+
+
+def test_a_lapse_reader_playing_only_the_lines_of_a_refusal_reader_does_not_count(unread: Callable[..., set[tuple[str, str]]]) -> None:
+    assert GRAN in unread()
+
+
+def test_a_lapse_reader_with_a_line_of_its_own_counts(unread: Callable[..., set[tuple[str, str]]]) -> None:
+    assert GRAN not in unread(_own_line)
 
 
 def test_a_held_lapse_that_is_now_read_is_stale(shipped_data: Mapping[str, Any]) -> None:

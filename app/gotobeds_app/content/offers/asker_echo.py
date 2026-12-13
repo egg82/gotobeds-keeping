@@ -58,17 +58,25 @@ def _promises(content: Content) -> Iterator[tuple[int, Visit, str]]:
             yield from ((i, v, k) for k, r in v.on_outcome.items() if r.owes_work)
 
 
+def _is_read(content: Content, visit: Visit, outcome: str) -> bool:
+    mine = [s for s in content.scenes if s.echo or visit.villager in s.cast]
+    refusals = [set(s.lines) for s in mine if s.when is not None and any(_holds(s.when, visit, e) for e in UNPROMISED)]
+    return any(_reads_lapse(s.when, visit, outcome) and not any(set(s.lines) <= r for r in refusals) for s in mine)
+
+
 def check_lapse_echoes(content: Content, data: Mapping[str, Any] | None = None) -> Iterator[Problem]:
     """`no_lapse_echo` at `visits[i].on_outcome.<pick>` for each reply that owes work (a promise that can lapse) on a visit
     outside the pool, with no scene reading that lapse: one whose `when` holds when that promise lapsed and not when the visit
-    was let go or turned down, and that is an `echo` or has the visit's villager in its `cast`; unless held in
-    `lapse_held.json` (`data` stands in for it), and `held_lapse_echo` at `lapse_held.<visit>.<outcome>` for a held reply that
+    was let go or turned down, and that is an `echo` or has the visit's villager in its `cast`, and that plays a line id
+    no scene reading the visit let go or turned down also plays (line ids are compared, never text). A diagnosis let go
+    is never served and reads as `left` here, so a never-served reader is written as beat `none` plus `lapsed` `never`;
+    unless held in `lapse_held.json` (`data` stands in for it), and `held_lapse_echo` at `lapse_held.<visit>.<outcome>` for a held reply that
     is now read. A held line naming a reply this content does not have is not checked. Pool visits are checked by
     `check_echoes`."""
     law = shipped_held() if data is None else data
     held = {(h["visit"], h["outcome"]) for h in law["held"]}
     for i, v, k in _promises(content):
-        read = any(_reads_lapse(s.when, v, k) and (s.echo or v.villager in s.cast) for s in content.scenes)
+        read = _is_read(content, v, k)
         if not read and (v.id, k) not in held:
             yield Problem(f"visits[{i}].on_outcome.{k}", "no_lapse_echo")
         elif read and (v.id, k) in held:

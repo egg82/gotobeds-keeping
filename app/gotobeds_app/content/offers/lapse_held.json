@@ -3,6 +3,7 @@
   "held": [
     {"visit": "bryony_gran_tired", "outcome": "bryony_sleep_tea", "issue": 1085},
     {"visit": "bryony_keep_gran", "outcome": "you_asked", "issue": 1085},
+    {"visit": "bryony_keep_gran", "outcome": "bryony_asked", "issue": 1085},
     {"visit": "nan_undo_gran", "outcome": "nan_undone", "issue": 1085},
     {"visit": "bryony_keep_cottage", "outcome": "bryony_asked_cottage", "issue": 1085},
     {"visit": "abner_maud_yesterday", "outcome": "abner_release_yesterday", "issue": 1085},

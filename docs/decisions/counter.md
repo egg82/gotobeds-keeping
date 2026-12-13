@@ -842,6 +842,8 @@ reading goes back to the reply, and nothing new is stored: every save already ho
   an `echo` or has the visit's villager in its `cast`; content that lacks one fails to load (`no_lapse_echo`). Each reply
   that owes work is its own promise and needs its own reader. A scene reads the lapse only when its `when` holds on that
   lapse and not on the same visit let go or turned down (#1085): a lapse is neglect, so a line shared with `left` or
-  `declined` reads like a refusal. `lapsed` naming the outcome reads it; a visit standing `none` does for an ask visit,
-  never for a diagnosis, which also stands `none` when it was never served. Promises without such a reader yet are held in
+  `declined` reads like a refusal, so a reader that plays only line ids a `left` or `declined` reader of the same visit also
+  plays does not count (ids are compared, never text). `lapsed` naming the outcome reads it; a visit standing `none` does for an ask visit,
+  never for a diagnosis, which also stands `none` when it was never served: for the check that diagnosis reads as `left`, and
+  a never-served reader is written as beat `none` plus `lapsed` `never`. Promises without such a reader yet are held in
   `app/gotobeds_app/content/offers/lapse_held.json`, a list that may only shrink.
