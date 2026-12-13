@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 362,
+ "commands": 360,
  "day": 149,
  "month": 6,
  "day_of_month": 30,
@@ -141,6 +141,14 @@
    "no_more": false
   },
   {
+   "id": "horse_chestnut",
+   "kind": "ingredient",
+   "name": "Horse chestnuts",
+   "icon": "chestnut",
+   "count": 2,
+   "no_more": false
+  },
+  {
    "id": "salt",
    "kind": "ingredient",
    "name": "Salt",
@@ -172,47 +180,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
-  },
-  {
-   "ring": "sedge_ferry",
-   "name": "The ferryman's keeping",
-   "asked_by": {
-    "id": "wat",
-    "name": "Wat Fenner",
-    "portrait": "wat"
-   },
-   "kept": null,
-   "due": {
-    "day": 407,
-    "month": 3,
-    "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "first_quarter",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "is_due": false,
-   "holds_through": {
-    "day": 407,
-    "month": 3,
-    "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "first_quarter",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_alms",
@@ -278,7 +247,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "bryony",
@@ -347,7 +317,8 @@
     "season": "green",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -388,7 +359,7 @@
    "stays_until": null,
    "let_go": null,
    "hours": 6,
-   "years": 8,
+   "years": 7,
    "workable": true,
    "sticks_mark": true,
    "mark_on": {
@@ -471,12 +442,12 @@
   }
  ],
  "costs": {
-  "years_spent": 25,
-  "next_keeping_years": 8,
+  "years_spent": 18,
+  "next_keeping_years": 7,
   "years_limit": 45,
   "takes_last_years": false,
-  "years_after_next": 33,
-  "room_after_next": 1,
+  "years_after_next": 25,
+  "room_after_next": 2,
   "mornings_slept": 2,
   "sleep_band": 1,
   "memories_spent": 4,
@@ -721,7 +692,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -739,7 +711,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -765,7 +738,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -797,7 +771,8 @@
      "name": "Wat Fenner",
      "portrait": "wat"
     }
-   ]
+   ],
+   "rings": []
   },
   {
    "day": {
@@ -823,7 +798,8 @@
     "weather": null
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -841,7 +817,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -859,7 +836,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: salt, spirits, ginger.",
