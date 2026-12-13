@@ -4,8 +4,6 @@ a stiff ache, owed a mustard plaster when served."""
 from dataclasses import replace
 from functools import cache
 
-import pytest
-
 from gotobeds_app import engine
 from gotobeds_app.engine.content import PoolEchoes
 from gotobeds_app.engine.counter.order import slot_beats
@@ -85,7 +83,6 @@ def test_an_echo_let_go_unreached_as_its_slot_ends_stays_due() -> None:
     assert "echo_amos_left_1" not in ended.passed and pool_state(replace(ended, day=5), world, "amos") == "left"
 
 
-@pytest.mark.xfail(strict=True, reason="the preview lists an unreached pool echo as going unseen")
 def test_the_end_of_slot_preview_lists_no_pool_echo_it_will_not_show() -> None:
     world = _world()
     morning = _to_day(_refused(world), world, 4)
