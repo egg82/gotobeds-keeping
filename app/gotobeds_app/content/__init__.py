@@ -86,7 +86,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   in `engine.ASKED_STATES`, and for a visit `unsettled_state` for each. A `when` on `way` likewise: `unknown_id` at
   `<entry>.when.way` for a patron with no way's page, `unknown_state` for a state not in `engine.WAY_STATES`, and for a
   visit `unsettled_state` for each. A `when` on `ring` likewise: `unknown_id` at `<entry>.when.ring` for no content
-  ring, `unknown_state` for a state not in `engine.RING_STATES`, and `unsettled_state` for a visit. A `when` on `ending`, and the endings content
+  ring, `unknown_state` for a state not in `engine.RING_STATES`, and `unsettled_state` for a visit. A `when` on `lapsed`
+  likewise (`lapsed_checks.py`): `unknown_id` at `<entry>.when.lapsed[k]` for no visit, `unknown_state` for a state that
+  is neither `"never"` nor the outcome of a reply of those visits that owes work, and `unsettled_state` for a visit. A `when` on `ending`, and the endings content
   itself (`check_endings`), are checked as `endings/checks.py` says. A `when` that is a list is checked condition by
   condition, each at `<entry>.when[j]` in place of `<entry>.when`.
   `check_deadlines(content, calendar)` (`deadline_checks.py`): `visit_due_closed` at `visits[i].due_in_days` for a

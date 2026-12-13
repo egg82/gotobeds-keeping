@@ -28,8 +28,10 @@ class When:
     whether today falls in `within` days of that feast or event's start (`CALENDAR_STATES`; the calendar's facts, never a date in the data).
     With `years` set, `states` name bands of the years spent (`YEARS_BANDS`; `standing/years_line.py`). With `first_case`
     set, `states` name how that villager's first pool case of this season went (`FIRST_CASE_STATES`; `standing/first_case.py`).
+    With `lapsed` set, `states` name outcomes of those visits' replies that owe work, or `"never"`: it holds once one of
+    them broke the promise of a reply named, or, for `"never"`, while none broke one (`standing/lapsed.py`).
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar` and `first_case` is set; `also` holds further conditions, all of which must hold too."""
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case` and `lapsed` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -77,6 +79,8 @@ class When:
     the years left are at the edge the workings-to-spare figure shows (`standing/costs.py`, `at_edge`); or None."""
     first_case: str | None = None
     """The villager whose first pool case of this season `states` names as right, wrong or none, or None."""
+    lapsed: tuple[str, ...] | None = None
+    """The visits whose broken promise `states` names by its reply's outcome, or None."""
 
     @property
     def on_years(self) -> bool:
