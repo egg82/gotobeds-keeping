@@ -53,7 +53,14 @@ def test_a_bad_name_is_refused(name: str) -> None:
     assert vb.refusal(new_game(1, w), Name(name, "she"), w) == "bad_name"
 
 
-@pytest.mark.parametrize("gender", ["", "She", "xe", "other", "she "])
+@pytest.mark.xfail(strict=True, reason="#1100: a name may end on a joiner")
+@pytest.mark.parametrize("name", ["Ab'", "Ann-", "Ann.", "Ab’"])
+def test_a_name_ending_on_a_joiner_is_refused(name: str) -> None:
+    w = b.world()
+    assert vb.refusal(new_game(1, w), Name(name, "she"), w) == "bad_name"
+
+
+@pytest.mark.parametrize("gender",["", "She", "xe", "other", "she "])
 def test_a_gender_outside_the_set_is_refused(gender: str) -> None:
     w = b.world()
     assert vb.refusal(new_game(1, w), Name("Ysolde", gender), w) == "bad_gender"
