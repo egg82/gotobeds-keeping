@@ -326,6 +326,201 @@
      },
      "closed_by": null,
      "record": null
+    },
+    {
+     "id": "case_amos_ache_sprain",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Amos pulled his wrist winding the church clock and wanted a mustard plaster. It was swollen, but the damp made no difference to it.",
+     "written": {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "years_ahead": 0,
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_amos_cough_feverish",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Amos wanted elderberry syrup for a cold gone to his chest. It rattled, and he had a fever at night.",
+     "written": {
+      "day": 9,
+      "month": 2,
+      "day_of_month": 10,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_amos_ache_stiff",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Amos wanted willow-bark tea for rheumatism in his shoulders. There was no swelling, but they ached whenever the weather turned damp.",
+     "written": {
+      "day": 16,
+      "month": 2,
+      "day_of_month": 17,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": {
+       "id": "shrove_tuesday",
+       "name": "Shrove Tuesday",
+       "hour": null
+      },
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_amos_hands_festered",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Amos got a splinter mending the lych-gate and wanted camphor ointment. The skin was split, and hot and red all round.",
+     "written": {
+      "day": 19,
+      "month": 2,
+      "day_of_month": 20,
+      "weekday": "friday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waxing_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "snow"
+     },
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_amos_stomach_indigestion",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Amos wanted peppermint water for indigestion. It came on after every meal, and there was no fever.",
+     "written": {
+      "day": 23,
+      "month": 2,
+      "day_of_month": 24,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "first_quarter",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "snow"
+     },
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     }
    ]
   },
@@ -607,6 +802,201 @@
      },
      "closed_by": null,
      "record": null
+    },
+    {
+     "id": "case_hob_cough_chesty",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Hob wanted elderberry syrup for a cold going to his chest. It rattled of a morning, and there was no fever.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_hob_ache_sprain",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Hob did his wrist in lifting a churn and wanted a cold compress for a sprain. It was swollen, but the weather made no difference to it.",
+     "written": {
+      "day": 9,
+      "month": 2,
+      "day_of_month": 10,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_hob_cough_dry",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Hob wanted coltsfoot tea for a tickle that kept him up. It was dry, with no rattle, and he had a fever.",
+     "written": {
+      "day": 12,
+      "month": 2,
+      "day_of_month": 13,
+      "weekday": "friday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_hob_stomach_chill",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Hob wanted peppermint water for his stomach. It was the same whether he ate or not, and he had a little fever.",
+     "written": {
+      "day": 19,
+      "month": 2,
+      "day_of_month": 20,
+      "weekday": "friday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waxing_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "snow"
+     },
+     "who": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_hob_stomach_indigestion",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Hob wanted ginger for a chill on the stomach. It came on after every meal, and he had no fever.",
+     "written": {
+      "day": 23,
+      "month": 2,
+      "day_of_month": 24,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "first_quarter",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "snow"
+     },
+     "who": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     }
    ]
   },
@@ -660,6 +1050,166 @@
      },
      "closed_by": null,
      "record": null
+    },
+    {
+     "id": "case_ivy_stomach_bad",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ivy wanted warm ginger for a chill on her stomach. It came on after a supper of mutton she'd kept too long, and she had a fever.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_ivy_ache_sprain",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ivy wanted willow-bark tea for her ankle. She had turned it on a step and it was swollen, but the damp made it no worse.",
+     "written": {
+      "day": 9,
+      "month": 2,
+      "day_of_month": 10,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_ivy_ache_rheumatism",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ivy wanted willow-bark tea for rheumatism in her knuckles. They had swollen, and they were worse whenever it was damp.",
+     "written": {
+      "day": 16,
+      "month": 2,
+      "day_of_month": 17,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": {
+       "id": "shrove_tuesday",
+       "name": "Shrove Tuesday",
+       "hour": null
+      },
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_ivy_sleep_grief",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ivy asked for sleep tea. She fell asleep quickly and never dozed by day, but lay awake on Thursday nights.",
+     "written": {
+      "day": 19,
+      "month": 2,
+      "day_of_month": 20,
+      "weekday": "friday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waxing_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "snow"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     }
    ]
   },
@@ -785,6 +1335,49 @@
      },
      "closed_by": null,
      "record": null
+    },
+    {
+     "id": "case_josiah_tooth_wind",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Josiah wanted a hot salt bag for his face. It ached down one side and came on with the wind, with no swelling, and cold water changed nothing.",
+     "written": {
+      "day": 16,
+      "month": 2,
+      "day_of_month": 17,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": {
+       "id": "shrove_tuesday",
+       "name": "Shrove Tuesday",
+       "hour": null
+      },
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "josiah",
+      "name": "Josiah Thurlow",
+      "portrait": "josiah"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     }
    ]
   },
@@ -1023,6 +1616,45 @@
     ]
    },
    "entries": [
+    {
+     "id": "case_nan_cough_chesty",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Nan wanted horehound for her chesty cough. It rattled, and there was no fever.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "nan",
+      "name": "Nan Teale",
+      "portrait": "nan"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
     {
      "id": "nan_bryony_gran",
      "hand": "mine",
@@ -1395,6 +2027,162 @@
      },
      "closed_by": null,
      "record": null
+    },
+    {
+     "id": "case_wilf_cough_chesty",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Wilf's mother sent him for coltsfoot. His cough rattled, and he had no fever.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_wilf_stomach_chill",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Wilf's mother sent him for peppermint water for his belly. It hurt the same whether he'd eaten or not, and he had a fever.",
+     "written": {
+      "day": 5,
+      "month": 2,
+      "day_of_month": 6,
+      "weekday": "friday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_wilf_cough_dry",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Wilf's mother sent him for elderberry syrup for a cold. The cough was dry, with no rattle, and he had a fever.",
+     "written": {
+      "day": 23,
+      "month": 2,
+      "day_of_month": 24,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "first_quarter",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "snow"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_wilf_hands_chilblains",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Wilf asked for goose fat for his toes. They were red, hot and itchy from the trap rounds, with the skin unbroken.",
+     "written": {
+      "day": 25,
+      "month": 2,
+      "day_of_month": 26,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waxing_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     }
    ]
   }

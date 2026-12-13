@@ -928,6 +928,45 @@
      },
      "closed_by": null,
      "record": null
+    },
+    {
+     "id": "case_wilf_stomach_chill",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Wilf's mother sent him for peppermint water for his belly. It hurt the same whether he'd eaten or not, and he had a fever.",
+     "written": {
+      "day": 5,
+      "month": 2,
+      "day_of_month": 6,
+      "weekday": "friday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "wilf",
+      "name": "Wilf Saberton",
+      "portrait": "wilf"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     }
    ]
   }
