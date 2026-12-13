@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import (
-    Coming, Next, Offer, Slot, Source, State, WaitFor, World, apply, lots_on, new_game, offers, schedule,
+    Coming, Next, Offer, Open, Slot, Source, State, WaitFor, World, apply, lots_on, new_game, offers, schedule,
 )
 from gotobeds_app.sim import play
 from gotobeds_app.sim.sourcing import attempt_source
@@ -177,3 +177,19 @@ def test_the_days_the_walk_takes_are_not_held_to_what_was_shown_before_it() -> N
     assert check_supply_dates(walking, after, w) == []
     planted = (*walking[:2], replace(walking[2], arrivals=shown[2].arrivals))
     assert check_supply_dates(planted, after, w)  # planted: goods shown after the walk was announced
+
+
+def _only_the_owed_tea() -> tuple[State, World]:
+    world = library().world()
+    state = replace(new_game(1, world), day=47, slot=Slot.AFTERNOON, hours_left=4)
+    ledger = (Open("bryony_gran_tired", 51, owes="sleep_tea", outcome="bryony_sleep_tea"),)
+    return replace(state, ledger=ledger, stock=(("sleep_tea", 1),)), world
+
+
+def test_a_lot_held_back_from_the_default_payment_is_accepted_for_a_named_one_and_refused_for_none() -> None:
+    state, world = _only_the_owed_tea()
+    cart = next(o for o in offers(state, world) if o.sourcing.id == "cart_ginger")
+    assert cart.refused == "held_for_promise"
+    after, found = attempt_source(state, Source("cart_ginger", "sleep_tea"), world)
+    assert after is not None and found == []
+    assert attempt_source(state, Source("cart_ginger"), world) == (None, [])
