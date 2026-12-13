@@ -125,7 +125,7 @@
   {"id": "echo_wat_teaches_again", "cast": ["josiah"], "lines": ["echo_teaches_again_no"], "when": {"beat": "wat_teaches_again", "is": ["declined"]}, "echo": true, "source": "draft"},
   {"id": "echo_hob_moss", "cast": ["hob"], "lines": ["echo_hob_butter", "echo_moss_no"], "when": {"beat": "hob_moss", "is": ["declined"]}, "echo": true, "source": "draft"},
   {"id": "echo_hob_moss_left", "cast": ["hob"], "lines": ["echo_hob_butter", "echo_moss_left_said"], "when": {"beat": "hob_moss", "is": ["left"]}, "echo": true, "source": "draft"},
-  {"id": "echo_hob_moss_unasked", "cast": ["hob"], "lines": ["echo_hob_butter", "echo_moss_unasked_said"], "when": [{"beat": "wat_teaches_calling", "is": ["declined", "left", "none"]}, {"beat": "hob_moss", "is": ["unmet"]}], "echo": true, "source": "draft"},
+  {"id": "echo_hob_moss_unasked", "cast": ["hob"], "lines": ["echo_hob_butter", "echo_moss_unasked_said"], "when": [{"beat": "wat_teaches_calling", "is": ["declined", "left", "none", "unmet"]}, {"beat": "hob_moss", "is": ["unmet"]}], "echo": true, "source": "draft"},
   {"id": "echo_hob_moss_called", "cast": [], "lines": ["echo_moss_called_said"], "when": {"beat": "hob_moss", "is": ["moss_called"]}, "echo": true, "source": "draft"},
   {"id": "echo_ivy_ring", "cast": ["ivy"], "lines": ["echo_ivy_wrist", "echo_ring_no"], "when": {"beat": "ivy_ring", "is": ["declined"]}, "echo": true, "source": "draft"},
   {"id": "echo_amos_bell", "cast": ["amos"], "lines": ["echo_amos_candles", "echo_bell_no"], "when": {"beat": "amos_bell", "is": ["declined"]}, "echo": true, "source": "draft"},
