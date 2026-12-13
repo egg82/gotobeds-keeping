@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 161,
+  "commands": 162,
   "day": 44,
   "month": 3,
   "day_of_month": 17,
@@ -60,7 +60,7 @@
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
-    "count": 5,
+    "count": 2,
     "no_more": false,
     "ebba_notes": []
    },
@@ -96,7 +96,7 @@
     "kind": "ingredient",
     "name": "Comfrey",
     "icon": "comfrey",
-    "count": 5,
+    "count": 2,
     "no_more": false,
     "ebba_notes": []
    },
@@ -159,7 +159,7 @@
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 5,
+    "count": 2,
     "no_more": false,
     "ebba_notes": []
    }
@@ -1076,7 +1076,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 161,
+  "after": 162,
   "said": [
    {
     "line": {

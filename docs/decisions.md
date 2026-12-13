@@ -182,6 +182,8 @@ whose heading is not in that file.
 
 - [Sourcing is an afternoon's commitment, paid in hours and in kind](decisions/trade.md): the afternoon brings stock in
   from the herb bed or the carter, each stating its hours and price.
+- [The herb shelf holds eight](decisions/trade.md): tending brings only what keeps the bed's plants on the shelf at 8 or
+  fewer, the room going to the plants held least, and the card says how many stay in the ground.
 - [A made remedy is promised, then called back for](decisions/trade.md): an ordinary customer owed a remedy that must be
   made is promised it within the pool's `promise_days` (8), with the due date said; the call-back scene comes when it is set aside.
 - [Letting someone go is expected](decisions/trade.md): letting an ordinary customer go with their complaint is a choice, not a

@@ -67,6 +67,9 @@ class Case:
     def name(self, remedy: str) -> str | None:
         return remedy.capitalize() if remedy in self.TABLE else None
 
+    def has_dose(self, remedy: str) -> bool:
+        return True
+
     def treats_one(self, outcome: str) -> bool:
         return True
 

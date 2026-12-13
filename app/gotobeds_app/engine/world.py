@@ -42,6 +42,10 @@ class Diagnosis(Protocol):
         """`remedy`'s name in this case, as its table shows it; None for a remedy the case lacks."""
         ...
 
+    def has_dose(self, remedy: str) -> bool:
+        """Whether `remedy` is measured out when given; False for one the case marks as having no dose."""
+        ...
+
     def treats_one(self, outcome: str) -> bool:
         """Every remedy leading to `outcome` treats exactly one condition, so the outcome id alone says which condition
         the remedy was given for."""

@@ -35,6 +35,9 @@ class CaseDiagnosis:
     def name(self, remedy: str) -> str | None:
         return next((r.name for r in self.case.remedies if r.id == remedy), None)
 
+    def has_dose(self, remedy: str) -> bool:
+        return not any(r.no_dose for r in self.case.remedies if r.id == remedy)
+
     def treats_one(self, outcome: str) -> bool:
         return all(sum(r.id in ids for ids in self.case.treats.values()) == 1
                    for r in self.case.remedies if r.outcome == outcome)

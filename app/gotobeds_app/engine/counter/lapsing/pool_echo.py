@@ -23,7 +23,7 @@ from collections.abc import Iterator
 
 from ...content import PoolEchoes, Reply, Visit
 from ...passing.kept import Kept
-from ...standing.first_case import season_start
+from ...standing.season import season_start
 from ...state import State, replace
 from ...world import World
 
@@ -38,7 +38,8 @@ def _customer(world: World, visit: str) -> bool:
     return pool is not None and visit in pool.visits
 
 
-_windows = Kept[tuple[int, PoolEchoes, bool], tuple[int, ...]]()
+_windows = Kept[tuple[int, PoolEchoes, str, bool], tuple[int, ...]]()
+_reads = Kept[None, dict[str, frozenset[int]]]()
 _scenes = Kept[None, dict[str, tuple[str, tuple[str, ...], str | None]]]()
 _ailments = Kept[str, str | None]()
 
@@ -81,16 +82,33 @@ def unshown(before: State, after: State, scene: str) -> State:
                    passed=tuple(b for b in after.passed if b != scene))
 
 
-def window(world: World, since: int, rule: PoolEchoes, held: bool = True) -> tuple[int, ...]:
-    """The played days, in order, an ending echoed from `since` may show on: the first after `since`, on or after
-    `rule.from_day`, that is not quiet, and the `rule.hold` such days after it (every such day after it when not
-    `held`); empty when there is none."""
+def window(world: World, since: int, rule: PoolEchoes, visit: str, held: bool = True) -> tuple[int, ...]:
+    """The played days, in order, an ending of `visit` echoed from `since` may show on: the first after `since`, on or
+    after `rule.from_day`, that is not quiet and not `held_off` for `visit`, and the `rule.hold` such days after it
+    (every such day after it when not `held`); empty when there is none."""
     kept = _windows.of(world.content)
-    key = (since, rule, held)
+    key = (since, rule, visit, held)
     if key not in kept:
-        days = (d.day for d in world.content.days.played if d.day > since and d.day >= rule.from_day and not d.quiet)
+        off = held_off(world, visit)
+        days = (d.day for d in world.content.days.played
+                if d.day > since and d.day >= rule.from_day and not d.quiet and d.day not in off)
         kept[key] = tuple(d for _, d in zip(range(rule.hold + 1), days)) if held else tuple(days)
     return kept[key]
+
+
+def held_off(world: World, visit: str) -> frozenset[int]:
+    """The echo-pair days whose echo scenes read `visit` through a `beat` condition: its pool echoes are held off them, so
+    they never contradict the pair."""
+    kept = _reads.of(world.content)
+    if None not in kept:
+        content, reads = world.content, dict[str, frozenset[int]]()
+        for d in (d for d in content.days.played if d.echo_pair):
+            scenes = (content.scene_by_id.get(b) for beats in d.beats.values() for b in beats)
+            for c in (c for s in scenes if s is not None and s.echo and s.when for c in s.when.conditions):
+                if c.beat is not None and c.beat in content.visit_by_id:
+                    reads[c.beat] = reads.get(c.beat, frozenset()) | {d.day}
+        kept[None] = reads
+    return kept[None].get(visit, frozenset())
 
 
 def pool_scenes(world: World) -> dict[str, tuple[str, tuple[str, ...], str | None]]:
@@ -135,10 +153,10 @@ def _count_from(state: State, world: World, rule: PoolEchoes, ending: tuple[str,
     its villager, ailment and result whose visit fell in the same season."""
     by_id, (visit, result, since) = world.content.visit_by_id, ending
     key, season = (by_id[visit].villager, ailment(world, visit)), season_start(world, since)
-    first = next(s for v, r, s in state.let_down if r == result and (by_id[v].villager, ailment(world, v)) == key
-                 and season_start(world, s) == season)
-    days = window(world, first, rule)
-    return days[0] if days else first
+    first, start = next((v, s) for v, r, s in state.let_down if r == result
+                        and (by_id[v].villager, ailment(world, v)) == key and season_start(world, s) == season)
+    days = window(world, start, rule, first)
+    return days[0] if days else start
 
 
 def _due(state: State, world: World, rule: PoolEchoes) -> Iterator[tuple[tuple[str, str | None], str, str]]:
@@ -147,7 +165,7 @@ def _due(state: State, world: World, rule: PoolEchoes) -> Iterator[tuple[tuple[s
     by_id, start = world.content.visit_by_id, season_start(world, state.day) or state.day
     for visit, result, since in reversed(state.let_down):
         key, safe = (by_id[visit].villager, ailment(world, visit)), protected(world, visit, result)
-        days = window(world, since, rule, not safe)
+        days = window(world, since, rule, visit, not safe)
         if state.day not in days or _echoed(state, world, key, result, days):
             continue
         counted = _count_from(state, world, rule, (visit, result, since)) if safe else start
@@ -180,15 +198,31 @@ def _read(state: State, world: World, rule: PoolEchoes) -> dict[tuple[str, str |
     return kept[None]
 
 
+def _today(state: State, world: World) -> dict[tuple[str, str | None], str]:
+    """Today's readings (`_read`), or none when the pool has no echoes, an ending is fixed or today already showed
+    `per_day` pool echoes."""
+    pool = world.content.customers
+    rule = None if pool is None else pool.echoes
+    if rule is None or state.ending is not None or sum(1 for _, day in state.pool_echoes if day == state.day) >= rule.per_day:
+        return {}
+    return _read(state, world, rule)
+
+
 def pool_state(state: State, world: World, villager: str, of: str | None = None) -> str:
     """Where a `when` on `pool` for `villager` stands today, one of `POOL_STATES` or `QUIET`: read over their endings
     of ailment `of`, or their ordinary ones when None. A protected ending due with a scene yet to show reads first; an
     ordinary one reads only while no such ending, of anyone's, is due."""
-    pool = world.content.customers
-    rule = None if pool is None else pool.echoes
-    if rule is None or state.ending is not None or sum(1 for _, day in state.pool_echoes if day == state.day) >= rule.per_day:
-        return QUIET
-    return _read(state, world, rule).get((villager, of), QUIET)
+    return _today(state, world).get((villager, of), QUIET)
+
+
+def echoing(state: State, world: World, villager: str) -> bool:
+    """Whether an echo of `villager`'s, of any ailment or none, is due this morning or has shown today. Their first case
+    of the season is held then (`standing/first_case.py`): its line plays before the echo, and says the shop did well by
+    them where the echo says it let them down. A line held on a villager's last visit of a season is lost: it answers how
+    the season's first remedy went, and the case served already had its leave line."""
+    scenes = pool_scenes(world)
+    return (any(who == villager for who, _ in _today(state, world))
+            or any(day == state.day and scenes.get(scene, ("", ()))[0] == villager for scene, day in state.pool_echoes))
 
 
 def note_echo(state: State, world: World, scene: str) -> State:
@@ -210,8 +244,23 @@ def dropped(before: State, after: State, world: World) -> tuple[tuple[str, str, 
     for visit, result, since in after.let_down:
         if protected(world, visit, result):
             continue
-        days = window(world, since, rule)
+        days = window(world, since, rule, visit)
         key = (by_id[visit].villager, ailment(world, visit))
         if days and before.day <= days[-1] < after.day and not _echoed(after, world, key, result, days):
             out.append((visit, result, len(days)))
     return tuple(out)
+
+
+def held(before: State, after: State, world: World) -> tuple[tuple[str, str, int], ...]:
+    """The endings on `after.let_down` whose echo was due on an echo-pair day `held_off` for its visit that passed between
+    `before` and `after`, not yet shown, each as (visit id, result, that day)."""
+    pool = world.content.customers
+    rule = None if pool is None else pool.echoes
+    if rule is None or after.day == before.day:
+        return ()
+    by_id = world.content.visit_by_id
+    return tuple((visit, result, d) for visit, result, since in after.let_down
+                 if (days := window(world, since, rule, visit, not protected(world, visit, result)))
+                 and not _echoed(before, world, (by_id[visit].villager, ailment(world, visit)), result, days)
+                 for d in sorted(held_off(world, visit))
+                 if since < d < days[-1] and d >= rule.from_day and before.day <= d < after.day)

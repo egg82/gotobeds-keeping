@@ -37,7 +37,7 @@ SURE = replace(AIMS_ONE, miss=0.0, neglect=1.0)
 
 
 def test_the_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
-    assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "drifts", "works_hard", "keeps_the_years",
+    assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "waits_for_the_green", "drifts", "works_hard", "keeps_the_years",
                             "lets_the_wedding_stand", "lets_the_wedding_go", "lets_bryony_down", "works_to_the_seal", "puts_it_off", "puts_it_off_and_pays_in_herbs",
                             "puts_it_off_but_keeps_the_owed", "ties_the_knots_loose", "takes_the_side_winners",
                             "misreads_the_symptom", "tries_every_answer"]
@@ -167,10 +167,12 @@ PACE_DAY = 217
 EARLY_STEP_DAY = 30
 """With every threshold at one working, the yes run has her at the back step, her line played, by here."""
 YEARS_DAY = 80
-"""By here the yes run has brought the three remarks on the years (the first on day 50): they are judged from a run this short."""
+"""By here the run that lets Bryony down has brought the remarks on the years it can (the first on day 37): they are judged from a run this short.
+It spends years before Gran's funeral, so Bryony's Gran-gone-first remark is the run that waits for the green's (`test_holding.py`)."""
 ROUTE_DAY = 190
 """After the last of the routes has reached the back step (day 185, on the story's customers)."""
 YES = POLICIES["yes_to_everything"]
+GRAN_GONE_UNMET = "bryony_grey_hair_gran_gone did not come with the years spent in its band"
 
 
 def test_the_thresholds_name_every_post_from_the_one_below_the_far_post_to_the_back_step_in_order():
@@ -228,15 +230,15 @@ def test_a_scene_on_the_back_step_no_run_plays_fails_unless_it_is_held_and_a_hel
     assert [f.violation.detail for f in came] == ["ebba_post_0 is held under #405 and came"]
 
 
-def test_each_scene_on_the_years_comes_in_the_yes_run_and_a_removed_riding_entry_turns_it_red():
-    runs, _ = pace_failures(shipped(), (YES,), YEARS_DAY, seeds=1)
+def test_each_scene_on_the_years_but_gran_gone_first_comes_in_the_run_that_lets_bryony_down_and_a_removed_riding_entry_turns_it_red():
+    runs, _ = pace_failures(shipped(), (POLICIES["lets_bryony_down"],), YEARS_DAY, seeds=1)
     assert {"bryony_grey_hair", "hob_looks_old", "wilf_gone_old"} <= set(years_scenes(WORLD)), "control: the three remarks are looked at"
-    assert years_failures(WORLD, runs) == ()
+    assert [f.violation.detail for f in years_failures(WORLD, runs)] == [GRAN_GONE_UNMET]
     lib = shipped()
     days = lib.content.days
     cut = replace(lib, content=replace(lib.content, days=replace(days, riding=tuple(r for r in days.riding if r.scene != "wilf_gone_old"))))
-    found = years_failures(cut.world(), pace_failures(cut, (YES,), YEARS_DAY, seeds=1)[0])
-    assert [f.violation.detail for f in found] == ["wilf_gone_old did not come with the years spent in its band"]
+    found = years_failures(cut.world(), pace_failures(cut, (POLICIES["lets_bryony_down"],), YEARS_DAY, seeds=1)[0])
+    assert [f.violation.detail for f in found] == [GRAN_GONE_UNMET, "wilf_gone_old did not come with the years spent in its band"]
 
 
 def test_every_counted_pace_and_step_failure_is_logged_with_its_seed_and_player(caplog: pytest.LogCaptureFixture):

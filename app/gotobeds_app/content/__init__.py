@@ -67,8 +67,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   an unannounced visit may carry `waits_until`, the last day it waits to come, `unknown_field` otherwise); an
   unannounced visit's `when` is then checked as a scene's. Then per visit and per scene whose `when` names a known beat:
   `unknown_state` at `visits[i].when.is[j]` or `scenes[i].when.is[j]` for a state that beat can never stand in
-  (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `left`
-  when it has no due day and `declined` when it has one; an ask visit `unmet`, `left`, `none`, `owed`, `declined`; a trade `unmet`, `traded`, `left`; a scene
+  (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `let_go`
+  when it also stands in the customers pool, `left` when it has no due day and `declined` when it has one; an ask visit `unmet`, `left`, `none`, `owed`, `declined`; a trade `unmet`, `traded`, `left`; a scene
   `unmet`, `seen`; and a diagnosis or ask visit each outcome it can record: a reply's own key, or for a reply owing a
   keeping each `holds` outcome of its ring's threading case). For a visit's `when` also: `unsettled_state` at
   `visits[i].when.is[j]` for a state the beat can stand in but leaves again (`unmet`, `open`, `owed`); `when_too_soon`
@@ -110,7 +110,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_asker_echoes(content, threadings, unthreadings, callings, forgettings)` (`offers/asker_echo.py`): `no_asker_echo` at `visits[i].on_outcome.<pick>`
   (detail: the outcome) for each outcome an ask visit records when a pick meets the request and owes night work (`outcomes_of` over that reply) with no
   `echo` scene whose `when` has that visit standing in the outcome, whatever its cast, unless the visit's `reaction`
-  maps that outcome to visits or scenes; `no_lapse_echo` at `visits[i].on_outcome.<pick>` for a non-pool visit whose reply owes work and no scene reads its lapse (`lapsed` naming it, or it standing `none`) that is an `echo` or casts its villager; `unknown_id` at `visits[i].reaction.<outcome>` for a name that is neither;
+  maps that outcome to visits or scenes; `no_lapse_echo` at `visits[i].on_outcome.<pick>` for each reply of a non-pool visit that owes work and no scene reads its lapse (its `when` holds on that lapse and not on the visit `left` or `declined`) that is an `echo` or casts its villager, unless held in `offers/lapse_held.json`, and `held_lapse_echo` at `lapse_held.<visit>.<outcome>` for a held one now read; `unknown_id` at `visits[i].reaction.<outcome>` for a name that is neither;
   `reaction_not_keyed` there for each named one whose `when` does not have the visit in that outcome.
   `check_second_chances(content)` (`offers/second_chance.py`): `unknown_id` at `visits[i].second_chance_of`; `not_a_second_chance`
   there for a visit that is not an ask visit, or a first that is not an ask or diagnosis visit of the same villager, is itself a second chance, or has another;

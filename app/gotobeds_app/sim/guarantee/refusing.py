@@ -82,7 +82,7 @@ def _ending(state: State, world: World, scene: str, day: int) -> tuple[str, str,
     holding the day, protected first, then latest (the one `pool_state` answers); None when there is none."""
     rule, (who, results, of), by_id = _rule(world), pool_scenes(world)[scene], world.content.visit_by_id
     found = [(v, r, s) for v, r, s in reversed(state.let_down) if by_id[v].villager == who and ailment(world, v) == of
-             and r in results and day in window(world, s, rule, not protected(world, v, r))]
+             and r in results and day in window(world, s, rule, v, not protected(world, v, r))]
     return next(iter(sorted(found, key=lambda e: not protected(world, e[0], e[1]))), None)
 
 
@@ -97,7 +97,7 @@ def _held(state: State, world: World) -> int:
     held = 0
     for scene, day in state.pool_echoes:
         ending = _ending(state, world, scene, day)
-        held += ending is not None and day > window(world, ending[2], _rule(world))[0]
+        held += ending is not None and day > window(world, ending[2], _rule(world), ending[0])[0]
     return held
 
 

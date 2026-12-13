@@ -38,7 +38,7 @@ def _days(since: int) -> tuple[int, ...]:
     pool = _shipped().content.customers
     assert pool is not None and pool.echoes is not None
     rule = pool.echoes
-    return window(_shipped(), since, rule)
+    return window(_shipped(), since, rule, CHAPPED)
 
 
 def _at(day: int, *let_down: tuple[str, str, int], shown: tuple[tuple[str, int], ...] = ()) -> engine.State:

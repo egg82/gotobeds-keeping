@@ -29,7 +29,7 @@ def _due(*let_down: tuple[str, str, int], echoes: tuple[tuple[str, int], ...] = 
     """A state on the first day (or day `at` of) the window of an ending from day 1, holding `let_down`."""
     world = _world()
     assert world.content.customers is not None and world.content.customers.echoes is not None
-    days = window(world, 1, world.content.customers.echoes)
+    days = window(world, 1, world.content.customers.echoes, CHAPPED)
     return replace(engine.new_game(6, world), day=days[at], let_down=let_down, pool_echoes=echoes)
 
 

@@ -8,6 +8,7 @@ from ..day import ORDER, Slot
 from ..marsh.assessor import book_back, by_heart
 from ..slots import counter_room, counter_slots
 from ..standing.recipes import pool_owes, recipe_known
+from .cap import clip
 from .comes import comes_in, is_lot
 from ..state import State
 from .schedule import recipe_for
@@ -22,7 +23,7 @@ def hours_now(state: State, recipe: Recipe) -> int:
 def _plan(state: State, world: World, due: int, recipe: Recipe, barred: Callable[[int, Slot], bool]) -> bool:
     """Whether the missing inputs can be sourced and `recipe` made, in order, in the open counter slots through `due`, each
     sourcing only where `source.comes_in` and `Source` allow it (the slot, a cart day, a lot once a day, `pays` held, the
-    hours) and the make last, in a slot `barred` does not bar. A sourcing goes in the earliest slot that takes it,
+    hours, what a `cap` lets in: `cap.py`) and the make last, in a slot `barred` does not bar. A sourcing goes in the earliest slot that takes it,
     which is never worse than a later one (it only brings the make's earliest slot sooner), so only the choice of sourcing
     and of what pays for it is searched (a sourcing that brings what an unpaid one wants counts as a step): a few inputs, a few
     sourcings each."""
@@ -65,7 +66,7 @@ def _plan(state: State, world: World, due: int, recipe: Recipe, barred: Callable
                     later = tuple(c for c in coming if c[0] > day)
                     arriving = tuple((day + s.arrives_in_days, x, c) for x, c in s.brings)
                     if s.arrives_in_days == 0:
-                        for x, c in s.brings:
+                        for x, c in clip(s, lambda y: after.get(y, 0)):
                             after[x] = after.get(x, 0) + c
                         arriving = ()
                     spent = left[:j] + (left[j] - s.hours,) + left[j + 1:]

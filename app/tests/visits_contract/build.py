@@ -135,6 +135,9 @@ class FakeCase:
     def name(self, remedy: str) -> str | None:
         return remedy.upper() if remedy in self.REMEDIES else None
 
+    def has_dose(self, remedy: str) -> bool:
+        return True
+
     def treats_one(self, outcome: str) -> bool:
         return sum(o == outcome for o in self.table.values()) == 1
 
