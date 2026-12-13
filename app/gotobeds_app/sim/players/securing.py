@@ -113,7 +113,7 @@ def wayless(state: State, world: World) -> frozenset[str]:
                      if c.lacks and finish_refusal(c.view, world, c.entry.due, c.entry.owes or "") is not None)
 
 
-def _withheld(state: State, world: World, command: Command) -> Command | None:
+def withheld(state: State, world: World, command: Command) -> Command | None:
     """In place of `command` when it would make a promise that leaves a promise without a way (`wayless`): a decline of
     the offer, or for an ordinary customer at the counter, letting them go; None to let `command` stand."""
     if not isinstance(command, PROMISING):
@@ -150,7 +150,7 @@ def _due_today(state: State, world: World, command: Make) -> bool:
 
 
 def securing[L](player: Callable[[State, L, World, random.Random], Command]) -> Callable[[State, L, World, random.Random], Command]:
-    """`player`, except that it does not make a promise that leaves a promise without a way (`_withheld`), and the
+    """`player`, except that it does not make a promise that leaves a promise without a way (`withheld`), and the
     promises' path step (`path_step`) and then the stock-ahead buyer have their turn before anything but a setting aside
     or a make for a promise due today; the path step comes before any other make. Asked once per state, as the run asks
     again for each retry: `player` is the steered player, whose answer for a state never changes."""
@@ -162,7 +162,7 @@ def securing[L](player: Callable[[State, L, World, random.Random], Command]) -> 
             return command
         if isinstance(command, Make):
             return path_step(state, world) or command
-        return _withheld(state, world, command) or path_step(state, world) or stock_ahead(state, world) or command
+        return withheld(state, world, command) or path_step(state, world) or stock_ahead(state, world) or command
 
     @functools.wraps(player)
     def secured(state: State, library: L, world: World, rng: random.Random) -> Command:

@@ -142,8 +142,7 @@ def route_player(route: Route) -> Player:
 
     def held(state: State, library: Library, world: World, rng: random.Random) -> Command:
         command = player(state, library, world, rng)
-        kind = night_work_kind(state, world, command) if route.harmless and isinstance(command, Serve | Choose) else None
-        if kind is not None:
+        if route.harmless and isinstance(command, Serve | Choose) and (kind := night_work_kind(state, world, command)):
             return Declined(command.visit, Why.NIGHT_WORK, kind)
         if route.harmless and isinstance(command, HARMFUL):
             return EndSlot()

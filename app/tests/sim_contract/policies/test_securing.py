@@ -13,7 +13,7 @@ from gotobeds_app.engine.state import replace as state_with
 from gotobeds_app.engine.supply.finish import finish_refusal
 from gotobeds_app.sim import play
 from gotobeds_app.sim.players.declining import Declined, PassedBy, Why, promised_kind
-from gotobeds_app.sim.players.securing import _withheld, path_step, wayless
+from gotobeds_app.sim.players.securing import withheld, path_step, wayless
 from gotobeds_app.sim.policies import load_policies, variants
 from gotobeds_app.sim.policies.runs import policy_player
 from gotobeds_app.sim.run import steps
@@ -115,7 +115,8 @@ def test_a_night_work_ask_at_the_counter_is_declined() -> None:
 def _one_lot_serve() -> tuple[State, Serve, str, int]:
     """A morning with an ordinary customer at the counter, a serve of theirs that owes a remedy made from one cart good,
     the good, and the one cart day bringing it before the promise falls due."""
-    days = WORLD.content.customers.promise_days if WORLD.content.customers is not None else 0
+    days = WORLD.content.customers.promise_days if WORLD.content.customers is not None else None
+    assert days is not None
     for state in (b for b in STEPS if b.slot is Slot.MORNING and counter(b, WORLD) in CUSTOMERS):
         visit = WORLD.content.visit_by_id[counter(state, WORLD) or ""]
         case = LIB.cases[visit.case or ""]
@@ -136,6 +137,6 @@ def test_a_promise_that_takes_the_way_another_promise_needs_is_not_made() -> Non
     other = next(v for v in sorted(CUSTOMERS) if v != serve.visit)
     alone = state_with(state, ledger=(), stock=(), coming=(), bought=())
     ahead = state_with(alone, ledger=(Open(other, day, owes=remedy),))
-    assert _withheld(alone, WORLD, serve) is None
+    assert withheld(alone, WORLD, serve) is None
     assert wayless(ahead, WORLD) == frozenset() and wayless(apply(ahead, serve, WORLD), WORLD) == {serve.visit}
-    assert _withheld(ahead, WORLD, serve) == PassedBy(serve.visit, Why.CAPACITY, "owes")
+    assert withheld(ahead, WORLD, serve) == PassedBy(serve.visit, Why.CAPACITY, "owes")

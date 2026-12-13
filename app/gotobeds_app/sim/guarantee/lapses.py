@@ -27,7 +27,7 @@ class Lapses:
     first_let_go: int | None = None
     """The first day the run let one go; None when it never did."""
 
-    def decline(self, before: State, world: World, chosen: Command) -> None:
+    def decline(self, before: State, world: World, chosen: Command | None) -> None:
         if isinstance(chosen, Declined | PassedBy):
             self.declined[chosen.why.value, (before.day - 1) // 7 + 1, chosen.kind] += 1
 
