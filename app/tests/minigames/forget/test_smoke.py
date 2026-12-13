@@ -11,6 +11,8 @@ from gotobeds_app.content.forgettings import HearthSmoke, check_forgettings
 from gotobeds_app.engine import MISS, SERVE_HOURS, Daylight, Refused, Slot, World, apply, content_from_data, counter, forget_work
 from gotobeds_app.minigames import forget
 from tests.back_room_contract.build import Case
+from gotobeds_app.engine.endings.fixed import fixed_everything
+from tests.ending_contract.shipped_walk import fates_met, shipped_world
 from tests.minigames.bottle.test_counter_bottle import bottle_content, here
 from tests.minigames.forget.sample import RULE, tie
 from tests.sim_contract.lib import library
@@ -76,6 +78,14 @@ def test_it_is_bound_at_the_counter_for_the_serve_hour_and_costs_no_memory() -> 
     assert after.hours_left == before.hours_left - SERVE_HOURS
     assert after.results[-1] == ("v_wil", "bound") and counter(after, w) is None
     assert after.forgotten == before.forgotten and after.ledger == () and forget_work(after, w) == ()
+
+
+def test_a_smoke_records_no_forgetting_and_leaves_everyone_else_all_right_open() -> None:
+    w = world()
+    before = fates_met(here(w))
+    assert fixed_everything(before, shipped_world())
+    after = apply(before, Daylight("v_wil", ("sage", "rue", "")), w)
+    assert after.workings == before.workings and fixed_everything(after, shipped_world())
 
 
 def test_a_bundle_that_does_not_do_it_is_refused_for_nothing_as_a_miss() -> None:
