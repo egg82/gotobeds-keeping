@@ -433,7 +433,7 @@ it opens that morning with a herald, before anything else, naming the date its n
 keyed on it, in the voice of someone already met (Bryony, Wat, Lettice, Amos for Spread thin, the shop's narration for
 Everyone else is all right); the broker's is Abner's date line closing `broker_calling`. The pass from the ending day then
 says the ending's winter passage after the composed line: three to five full sentences in the shop's voice, the last
-naming the herald's date (`docs/decisions/days.md`, "Every played day is worth playing"). The scenes on the landing day
+naming the herald's date (`docs/decisions/days.md`, "Every played day is worth playing"). The composed line opens "The winter passes." and reads as the overview, the passage's pager breaks before the ending's first scene, and a feast the passage does not tell stays in the composed line (Everyone else keeps Christmas). The scenes on the landing day
 no longer repeat that date. A content check fails an ending that jumps with no passage, a passage whose `day` is not where
 the jump lands or whose `herald` is not a scene keyed on it on the ending day (`content/days_passed/passage_checks.py`),
 and the simulator fails a herald whose speaker was not met before it (`herald_unmet`, `sim/showings.py`).

@@ -83,7 +83,7 @@ cheated of time:
   the pass from the ending day goes on with that ending's winter passage (`passages` in the same data, #994): its lines
   follow the composed line, one full sentence each, the last naming the date its herald gave. The feasts the passage
   tells are left out of the composed line by the passage's `feasts` field, and each of them must have a line marked with
-  it (`feast`), so a line cut never drops a feast unsaid; the End sheet keeps the composed line alone. With a passage
+  it (`feast`), so a line cut never drops a feast unsaid (Everyone else is all right tells only Plough Monday, so its composed line keeps Christmas); the End sheet keeps the composed line alone. With a passage
   following, the composed line opens "The winter passes." (the passage's `winter` line, in the count's place) and reads as
   the overview, and the passage lines walk from November to the landing date after it. The composed line and the passage
   lines carry `winter` on the line, and the page counts a pager's dots over those lines alone: the ending's first scene
