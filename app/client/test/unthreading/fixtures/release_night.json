@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 63,
  "commands": 146,
  "day": 33,
  "month": 3,
@@ -98,7 +98,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": {
@@ -398,6 +400,9 @@
    },
    "later": [],
    "workable": true,
+   "refused": null,
+   "spent_by": null,
+   "rules_out_stay_up": false,
    "sticks_mark": false,
    "mark_on": {
     "day": 34,
@@ -428,33 +433,8 @@
  ],
  "call_work": [],
  "forget_work": [],
- "stay_up": {
-  "hours": 6,
-  "sleeps": {
-   "day": 34,
-   "month": 3,
-   "day_of_month": 7,
-   "weekday": "saturday",
-   "years_ahead": 0,
-   "feast": null,
-   "village_names": [
-    "Chalk"
-   ],
-   "moon": "waning_gibbous",
-   "events": [
-    {
-     "id": "chalk",
-     "name": "The chalk",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "rain"
-  },
-  "later": [],
-  "workable": true
- },
+ "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {
@@ -568,6 +548,7 @@
  },
  "figures": [],
  "assessor": {
+  "unmet_name": null,
   "level": 0,
   "stage": null,
   "stages": [

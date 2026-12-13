@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 41,
+  "save_id": 51,
   "commands": 18,
   "day": 9,
   "month": 2,
@@ -145,7 +145,9 @@
     "asidable": false,
     "move": null,
     "cart_next": null,
+    "no_cart": [],
     "cart_missed": null,
+    "squeeze": null,
     "calls_back": null,
     "terms": [],
     "taken": null,
@@ -740,6 +742,7 @@
     "years": 3,
     "side": null,
     "workable": false,
+    "refused": "not_night",
     "holds_till": {
      "day": 240,
      "month": 9,
@@ -796,6 +799,7 @@
   "call_work": [],
   "forget_work": [],
   "stay_up": null,
+  "night_taken_by": null,
   "trust": [
    {
     "patron": {
@@ -909,6 +913,7 @@
   },
   "figures": [],
   "assessor": {
+   "unmet_name": null,
    "level": 0,
    "stage": null,
    "stages": [

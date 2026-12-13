@@ -3,7 +3,8 @@ effect"): the listing shows that price beside the clean one, tying it off pays i
 outcome on `State.results`, so it is paid once: a renewal later costs the ordinary price, and the year stays paid."""
 from dataclasses import replace
 
-from gotobeds_app.api.back_room_views import costs_view, night_work_view
+from gotobeds_app.api.back_room_views import night_work_view
+from gotobeds_app.api.views.costs.costs import costs_view
 from gotobeds_app.engine import (SIDE_YEARS, YEARS_LIMIT, Open, Renew, Serve, Slot, State, Thread, World, apply, keeping_price,
                                  new_game, night_work, takes_last_years, walk_day, years_after_next, years_more, years_spent)
 from tests.back_room_contract.build import Keeping, RING_DUE_DAY, world

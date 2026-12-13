@@ -55,7 +55,7 @@ def test_a_committed_wait_passes_the_previewed_days(make_client: Maker):
     result = done.json()
     assert result["passed"] == preview["days"] and [d["day"] for d in result["passed"]] == [2, 3]
     state = result["state"]
-    assert (state["day"], state["weekday"], state["slot"], state["village_names"], state["commands"]) == (4, "thursday", "morning", ["Cobb"], 3)
+    assert (state["day"], state["weekday"], state["slot"], state["village_names"], state["commands"]) == (4, "thursday", "morning", ["Inspector"], 3)
     assert client.get(f"/api/saves/{save_id}/state").json() == state
 
 

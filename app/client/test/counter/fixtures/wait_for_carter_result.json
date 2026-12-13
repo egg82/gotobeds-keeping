@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 17,
+  "save_id": 21,
   "commands": 6,
   "day": 2,
   "month": 2,
@@ -207,7 +207,7 @@
       "held_now": 1,
       "held_after": 0,
       "used_in": [],
-      "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+      "label": "Josiah takes these in trade at the cart.",
       "no_more": false,
       "ebba_notes": [],
       "owed": []
@@ -301,7 +301,9 @@
     "asidable": false,
     "move": null,
     "cart_next": null,
+    "no_cart": [],
     "cart_missed": null,
+    "squeeze": null,
     "calls_back": null,
     "terms": [],
     "taken": null,
@@ -601,6 +603,7 @@
   "call_work": [],
   "forget_work": [],
   "stay_up": null,
+  "night_taken_by": null,
   "trust": [
    {
     "patron": {
@@ -714,6 +717,7 @@
   },
   "figures": [],
   "assessor": {
+   "unmet_name": "The inspector",
    "level": 0,
    "stage": null,
    "stages": [
@@ -752,13 +756,13 @@
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Inspector"
      ],
      "moon": "waning_gibbous",
      "events": [
       {
        "id": "cobb",
-       "name": "Cobb",
+       "name": "The inspector",
        "hour": 10
       }
      ],
@@ -873,13 +877,13 @@
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Inspector"
      ],
      "moon": "waning_gibbous",
      "events": [
       {
        "id": "cobb",
-       "name": "Cobb",
+       "name": "The inspector",
        "hour": 10
       }
      ],

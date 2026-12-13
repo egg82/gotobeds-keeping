@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 62,
  "commands": 162,
  "day": 44,
  "month": 3,
@@ -61,7 +61,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": {
@@ -502,6 +504,7 @@
     "Sleep tea"
    ],
    "workable": true,
+   "refused": null,
    "short_of_memories": false,
    "sticks_mark": true,
    "mark_on": {
@@ -557,8 +560,12 @@
    "weather": "fog"
   },
   "later": [],
-  "workable": true
+  "workable": true,
+  "refused": null,
+  "spent_by": null,
+  "rules_out_releasing": false
  },
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {
@@ -672,6 +679,7 @@
  },
  "figures": [],
  "assessor": {
+  "unmet_name": null,
   "level": 0,
   "stage": null,
   "stages": [

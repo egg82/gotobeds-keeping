@@ -421,7 +421,9 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   no one else can be given it: no trade, and none of the ordinary customers to come. There are two ways a remedy
   reaches a promise. At making, when one or more owed commissions with nothing set aside want the remedy, the make
   sheet asks who it is for: each of them, or the shelf (`make` with `aside`). With exactly one, that one is chosen and
-  can be changed; with two or more nothing is chosen until the player picks. And a commission owing a remedy the shelf
+  can be changed; with two or more nothing is chosen until the player picks, and the card says "Choose who it's for." while Make waits
+  on that (the page's own state from `owed_to` and `preselected`: the server accepts a `make` with no `aside`, so it has no
+  refusal for it). And a commission owing a remedy the shelf
   holds shows "Set one aside" on its wall note, free (`set_aside`). When two want one jar the player picks, and the
   other shows short and lapses on its due day as usual. The trade sheet's warnings count only what is on the shelf, so a
   unit set aside is already spoken for.
@@ -457,6 +459,17 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   nothing set aside lapses as before. The simulator fails a set-aside remedy that lapses or whose return never comes
   (`app/gotobeds_app/sim/collected.py`), and the floor prints how many of its runs met two promises owing one remedy at once (any is a
   failure, above).
+- **The squeeze is shown, never refused.** The guarantee stays per promise, so a promise is never refused because
+  another leans on the same input; the squeeze is shown instead (design ruling on #965). When another open promise owing
+  a remedy with nothing set aside needs an input of the recipe, and the shop holds and the supply calendar brings fewer
+  of it before the later due day than they need between them, but at least one (`app/gotobeds_app/engine/supply/squeeze.py`):
+  the case's foot says so before the commit, "Wilf is waiting on camphor too, and only one comes before Tuesday 17
+  March." (the first rival in ledger order, "Wilf and others" for several; the count in words, "only two come" past one,
+  digits above twelve; the later due day). While it stands, each note's needs line for that input ends with the others:
+  "· Wilf needs it too", "· Wilf and Ivy need it too", "· Wilf and two others need it too"
+  (`LedgerView.squeeze`). A unit bought from today's cart is already held, not coming. When the unit went into another
+  promise's make, the End sheet's cart line for the one that lapsed says so (docs/decisions/trade.md, "The cart's lots
+  turn in a fixed order").
 - **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
   Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
 - `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the
@@ -506,6 +519,12 @@ it writes comes in the same `Next()` (#471). The beats after the first go unreac
 comes is read as that run reads it, with the once-limited line each would have said on reaching the counter counted
 (`going`, `app/gotobeds_app/engine/counter/let_go.py`): when Hob's years line would have been said, Bryony's remark on
 the same morning stays away, as it does under `Next()`, and is kept for a later visit of hers.
+
+Every sentence that names the slot the player is in says it through one phrase keyed on the slot's id (`slotPhrase`,
+`app/client/src/counter/facts.ts`): "this morning", "this afternoon", "tonight". The End preview's unseen line, a stood-down
+Make's name ("the shop is shut tonight"), a wait's landing and a villager's call-back time all read it, so no template
+builds "this night" from the slot's label (#989). The week strip lays out three days to a row in a column under 16em, where
+four cannot hold the unmet inspector's "Inspector" (#981).
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.

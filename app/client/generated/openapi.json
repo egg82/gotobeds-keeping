@@ -2024,6 +2024,17 @@
       },
       "AssessorView": {
         "properties": {
+          "unmet_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unmet Name"
+          },
           "level": {
             "type": "integer",
             "title": "Level"
@@ -2113,6 +2124,7 @@
         },
         "type": "object",
         "required": [
+          "unmet_name",
           "level",
           "stage",
           "stages",
@@ -2575,6 +2587,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -2614,6 +2637,7 @@
           "hours",
           "years",
           "workable",
+          "refused",
           "sticks_mark",
           "mark_on",
           "first"
@@ -4027,6 +4051,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "short_of_memories": {
             "type": "boolean",
             "title": "Short Of Memories"
@@ -4066,6 +4101,7 @@
           "fewest",
           "blanks",
           "workable",
+          "refused",
           "short_of_memories",
           "sticks_mark",
           "mark_on",
@@ -5097,10 +5133,27 @@
               }
             ]
           },
+          "no_cart": {
+            "items": {
+              "$ref": "#/components/schemas/NoCartView"
+            },
+            "type": "array",
+            "title": "No Cart"
+          },
           "cart_missed": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/CartDayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "squeeze": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SqueezeView"
               },
               {
                 "type": "null"
@@ -5182,7 +5235,9 @@
           "asidable",
           "move",
           "cart_next",
+          "no_cart",
           "cart_missed",
+          "squeeze",
           "calls_back",
           "terms",
           "taken",
@@ -5809,6 +5864,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "holds_till": {
             "$ref": "#/components/schemas/DayView"
           },
@@ -5848,6 +5914,7 @@
           "years",
           "side",
           "workable",
+          "refused",
           "holds_till",
           "sticks_mark",
           "mark_on",
@@ -5855,6 +5922,23 @@
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
+      },
+      "NoCartView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "line"
+        ],
+        "title": "NoCartView",
+        "description": "An input the shop lacks for a promise whose first source is the cart, with no cart left to bring it before the\npromise falls due."
       },
       "OfferedWaitView": {
         "properties": {
@@ -6742,6 +6826,36 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
+          "spent_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "releasing",
+                  "stay_up"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spent By"
+          },
+          "rules_out_stay_up": {
+            "type": "boolean",
+            "title": "Rules Out Stay Up"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -6793,6 +6907,9 @@
           "sleeps",
           "later",
           "workable",
+          "refused",
+          "spent_by",
+          "rules_out_stay_up",
           "sticks_mark",
           "mark_on",
           "one_tap",
@@ -6822,13 +6939,24 @@
             },
             "type": "array",
             "title": "Needs"
+          },
+          "squeeze": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "remedy",
           "kind",
-          "needs"
+          "needs",
+          "squeeze"
         ],
         "title": "RemedyFromView",
         "description": "Where one remedy of a diagnosis visit's case comes from."
@@ -7707,6 +7835,27 @@
         "title": "SpeakerView",
         "description": "Who says a line: a villager, or the shop's own voice."
       },
+      "SqueezeView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "villager",
+          "line"
+        ],
+        "title": "SqueezeView",
+        "description": "Another open promise needing an input of this one's recipe, while fewer of it are held and come before the later\ndue day than they need between them."
+      },
       "StageView": {
         "properties": {
           "id": {
@@ -7923,6 +8072,23 @@
               }
             ]
           },
+          "night_taken_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "releasing",
+                  "forgetting",
+                  "calling_back",
+                  "keeping"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Night Taken By"
+          },
           "trust": {
             "items": {
               "$ref": "#/components/schemas/TrustView"
@@ -8081,6 +8247,7 @@
           "call_work",
           "forget_work",
           "stay_up",
+          "night_taken_by",
           "trust",
           "costs",
           "chalk",
@@ -8120,6 +8287,36 @@
           "workable": {
             "type": "boolean",
             "title": "Workable"
+          },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
+          "spent_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "releasing",
+                  "stay_up"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spent By"
+          },
+          "rules_out_releasing": {
+            "type": "boolean",
+            "title": "Rules Out Releasing"
           }
         },
         "type": "object",
@@ -8127,7 +8324,10 @@
           "hours",
           "sleeps",
           "later",
-          "workable"
+          "workable",
+          "refused",
+          "spent_by",
+          "rules_out_releasing"
         ],
         "title": "StayUpView",
         "description": "Staying up the night, done in the back room by the `stay_up` command: its commit preview."

@@ -1,5 +1,5 @@
 {
- "save_id": 49,
+ "save_id": 42,
  "commands": 27,
  "day": 6,
  "month": 2,
@@ -48,7 +48,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": null,
@@ -621,6 +623,7 @@
  "call_work": [],
  "forget_work": [],
  "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {
@@ -734,6 +737,7 @@
  },
  "figures": [],
  "assessor": {
+  "unmet_name": null,
   "level": 0,
   "stage": null,
   "stages": [

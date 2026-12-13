@@ -1,5 +1,5 @@
 {
- "save_id": 10,
+ "save_id": 14,
  "commands": 4,
  "day": 1,
  "month": 2,
@@ -198,17 +198,20 @@
    {
     "remedy": "willow",
     "kind": "shelf",
-    "needs": []
+    "needs": [],
+    "squeeze": null
    },
    {
     "remedy": "mustard",
     "kind": "shelf",
-    "needs": []
+    "needs": [],
+    "squeeze": null
    },
    {
     "remedy": "witch_hazel",
     "kind": "shelf",
-    "needs": []
+    "needs": [],
+    "squeeze": null
    }
   ]
  },
@@ -255,7 +258,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": {
     "day": {
      "day": 1,
@@ -372,6 +377,7 @@
  "call_work": [],
  "forget_work": [],
  "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {
@@ -485,6 +491,7 @@
  },
  "figures": [],
  "assessor": {
+  "unmet_name": "The inspector",
   "level": 0,
   "stage": null,
   "stages": [
@@ -523,13 +530,13 @@
     "years_ahead": 0,
     "feast": null,
     "village_names": [
-     "Cobb"
+     "Inspector"
     ],
     "moon": "waning_gibbous",
     "events": [
      {
       "id": "cobb",
-      "name": "Cobb",
+      "name": "The inspector",
       "hour": 10
      }
     ],
@@ -663,13 +670,13 @@
     "years_ahead": 0,
     "feast": null,
     "village_names": [
-     "Cobb"
+     "Inspector"
     ],
     "moon": "waning_gibbous",
     "events": [
      {
       "id": "cobb",
-      "name": "Cobb",
+      "name": "The inspector",
       "hour": 10
      }
     ],

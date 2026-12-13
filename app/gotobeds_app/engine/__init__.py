@@ -206,7 +206,7 @@ from .commands import (
     Unthread, Wait, WaitFor)
 from .beat import KINDS as BEAT_KINDS, beat_kind
 from .commands.wire import from_wire, to_wire
-from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS, EARNED_BY, Achievement, Assessor, Book, Child, Customer, Customers, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
+from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS, EARNED_BY, Achievement, Assessor, Book, Child, Customer, Customers, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, Unmet, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
 from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
@@ -220,7 +220,7 @@ from .supply.schedule import (
 from .supply.guarantee import unsourced, unsourced_between
 from .supply.lots import cart_days, lots_on, on_cart
 from .supply.source import SOURCING_SLOT, Offer, feeds_owed, offers, sourceable
-from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
+from .back_room.night import NIGHT_WORK_HOURS, NightWork, NIGHT_TAKERS, NightTaker, morning_spent_by, night_taken_by, night_work
 from .back_room.call import CallWork, call_work, stay_ring, stayed, stays_until
 from .back_room.release import ReleaseWork, board_shown, release_work
 from .back_room.forgetting import ForgetWork, forget_work
@@ -286,13 +286,13 @@ __all__ = [
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "releasing_wrote", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "in_week", "night_renewals", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
-    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "board_shown", "release_work", "StayUp", "StayUpOffer",
+    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "morning_spent_by", "night_taken_by", "NightTaker", "NIGHT_TAKERS", "board_shown", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS", "years_band", "years_crossed", "YEARS_BANDS",
     "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Shown", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "next_reading", "readings", "spread", "sticks_next",
-    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Call", "book_back", "by_heart", "calls", "eve_of", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
+    "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Unmet", "Call", "book_back", "by_heart", "calls", "eve_of", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "first_daylight", "first_working", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_ring", "stayed", "stays_until",

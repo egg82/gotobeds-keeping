@@ -8,7 +8,9 @@ assessor: {"visits_on": calendar event id, "stages": [stage, ...] (at least 1, `
            who warns), "warning_from"?: stage id (default the first stage),
            "call"?: scene id (comes first on the afternoon a visit reaches a stage that no played morning carries, and
            then the stage's scene),
-           "signs": [sign, ...], "source"}
+           "unmet"?: unmet (what the page calls him until the player has met him), "signs": [sign, ...], "source"}
+unmet:    {"until": scene id (his introduction: once its result `seen` is recorded the page names him),
+           "name": str (his calendar event's name, until then), "village_name": str (its village name, until then)}
 stage:    {"id", "name": str (what a visit at this stage does, as the page says it after "Cobb"),
            "label": str (one or two plain words for it, where the page has no room for the name),
            "level": int >= 1 (the fewest stages up the ladder he must stand), "scene": scene id (his visit,
@@ -117,6 +119,14 @@ class Sign:
 
 
 @dataclass(frozen=True)
+class Unmet:
+    """What the page calls the Assessor's calendar event until the scene `until` has been seen: display text only."""
+    until: str
+    name: str
+    village_name: str
+
+
+@dataclass(frozen=True)
 class Assessor:
     visits_on: str
     stages: tuple[Stage, ...]
@@ -127,6 +137,7 @@ class Assessor:
     """The lowest `level` whose visit Wat warns of: the `warning_from` stage's."""
     call: str | None = None
     """The scene that opens a visit played on its own afternoon, ahead of the stage's scene."""
+    unmet: Unmet | None = None
 
 
 def _instead(data: Any, where: str) -> tuple[tuple[str, str], ...]:
@@ -181,6 +192,11 @@ def _stage(data: Any, where: str) -> Stage:
                  count(o.get("seal_nights", 0), at(where, "seal_nights"), 0), writes, cites, found, takes, takes_name, again)
 
 
+def _unmet(data: Any, where: str) -> Unmet:
+    o = obj(data, where, ("until", "name", "village_name"))
+    return Unmet(text(o["until"], at(where, "until")), text(o["name"], at(where, "name")), text(o["village_name"], at(where, "village_name")))
+
+
 def _sign(data: Any, where: str) -> Sign:
     o = obj(data, where, ("id", "from", "line", "label", "source"), ("instead_of",))
     return Sign(text(o["id"], at(where, "id")), text(o["from"], at(where, "from")), text(o["line"], at(where, "line")),
@@ -190,7 +206,7 @@ def _sign(data: Any, where: str) -> Sign:
 
 @faults_as(ContentFormatError)
 def assessor_from_data(data: Any, where: str = "") -> Assessor:
-    o = obj(data, where, ("visits_on", "stages", "signs", "source"), ("warning", "warning_from", "call"))
+    o = obj(data, where, ("visits_on", "stages", "signs", "source"), ("warning", "warning_from", "call", "unmet"))
     sw, gw = at(where, "stages"), at(where, "signs")
     stages = tuple(_stage(s, f"{sw}[{i}]") for i, s in enumerate(listed(o["stages"], sw, 1)))
     signs = tuple(_sign(s, f"{gw}[{i}]") for i, s in enumerate(listed(o["signs"], gw)))
@@ -209,4 +225,5 @@ def assessor_from_data(data: Any, where: str = "") -> Assessor:
     if level is None:
         raise Fault(fw, "unknown_id")
     call = text(o["call"], at(where, "call")) if "call" in o else None
-    return Assessor(text(o["visits_on"], at(where, "visits_on")), stages, signs, source(o, where), warning, level, call)
+    unmet = _unmet(o["unmet"], at(where, "unmet")) if "unmet" in o else None
+    return Assessor(text(o["visits_on"], at(where, "visits_on")), stages, signs, source(o, where), warning, level, call, unmet)

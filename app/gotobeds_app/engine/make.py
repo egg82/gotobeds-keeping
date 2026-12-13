@@ -22,7 +22,8 @@ Otherwise it spends those hours and takes every input from stock, recording each
 first time and the recipe on `State.tried` (`standing/known.py`), then puts one `makes` remedy in stock, except when any
 input is a `kept` ingredient (front-counter work does nothing to a kept thing): then the kept inputs stay in stock as
 they were, the other inputs are still used up, nothing is made, and the recipe's `unchanged` line is what the shop
-says (`stopped` is true). With `aside`, the remedy made is set aside for that commission at once. A make that makes a remedy counts in `State.made` and relearns a forgotten recipe (`standing/costs.py`): it costs
+says (`stopped` is true). With `aside`, the remedy made is set aside for that commission at once, and `State.made_for`
+records the commission, the recipe and the day. A make that makes a remedy counts in `State.made` and relearns a forgotten recipe (`standing/costs.py`): it costs
 the first-make hours, since forgetting reset the count. Whether it is stopped keys on the `kept` field alone. Either way
 a want for the recipe leaves the ledger (`counter/wants.py`).
 """
@@ -85,7 +86,9 @@ def make(state: State, world: World, command: Make) -> State:
     if stopped(world, recipe):
         return put(after, tuple((x, n) for x, n in recipe.inputs if x in kept))
     after = put(_mastered(after, recipe), ((recipe.makes, 1),))
-    return after if entry is None else aside(after, entry)
+    if entry is None:
+        return after
+    return aside(replace(after, made_for=(*after.made_for, (entry.visit, recipe.id, state.day))), entry)
 
 
 def makeable(state: State, world: World) -> tuple[Recipe, ...]:

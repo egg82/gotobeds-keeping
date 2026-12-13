@@ -122,6 +122,8 @@ class ForgetWorkView(BaseModel):
     workable: bool
     """`burn` would be accepted now with a plan that forgets for no more memories than `blanks` holds: it is night, the
     night has the hours, and there are memories enough for the fewest."""
+    refused: str | None
+    """Why `burn` would be refused before the bundle is lit, the engine's code; None when workable."""
     short_of_memories: bool
     """Even the fewest memories it can be done for are more than the recipes the shopkeeper has made: refused, said
     before the bundle is opened."""
@@ -142,7 +144,7 @@ def _remedy_name(world: engine.World, recipe: str) -> str:
 
 def forget_work_view(state: engine.State, world: engine.World) -> list[ForgetWorkView]:
     return [ForgetWorkView(visit=w.visit, forgetting=w.forgetting, due=day_at(state, world, w.due), hours=w.hours,
-                           fewest=w.fewest, blanks=[_remedy_name(world, r) for r in w.blanks], workable=w.refused is None,
+                           fewest=w.fewest, blanks=[_remedy_name(world, r) for r in w.blanks], workable=w.refused is None, refused=w.refused,
                            short_of_memories=w.refused == "too_few_memories", sticks_mark=engine.sticks_next(state, world, 1),
                            mark_on=mark_day(state, world), first=engine.first_working(state, "forgetting"))
             for w in engine.forget_work(state, world)]

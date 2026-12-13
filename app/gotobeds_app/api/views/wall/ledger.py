@@ -11,7 +11,8 @@ from ...counter_views import accepted
 from ...day_views import DayView, day_at
 from ..items import CounterRemedyView, PersonView, person
 from ..sources import NeedView, inputs_for
-from .carts import CartDayView, MoveView, missed_cart, move_offer, next_cart
+from .carts import CartDayView, MoveView, NoCartView, missed_cart, move_offer, next_cart, no_cart
+from .squeeze import SqueezeView, squeeze_view
 from ..terms import TermView, offered_terms, taken_term
 from .let_go import LetGoView, let_go_view
 
@@ -57,9 +58,19 @@ class LedgerView(BaseModel):
     """While `needs` is listed (nothing set aside, none on the shelf) and a cart lot brings an input the shop lacks before
     the promise is due: the soonest cart day that does, with the note's line ("Needs mustard seed · Josiah's cart,
     Friday"). None otherwise."""
+    no_cart: list[NoCartView]
+    """While `needs` is listed: each input the shop lacks whose first source is the cart, when no cart is left to bring it
+    before the promise is due, with the line the note says in place of the cart's days ("No cart brings camphor before
+    this falls due."). Empty otherwise."""
     cart_missed: CartDayView | None
     """On a pool promise that lapses (`lapsing`, the End sheet's lapses): the last cart day inside its window that carried an
-    input the shop lacked, with the note's line ("Josiah's cart had mustard seed on Friday."). None otherwise."""
+    input the shop lacked, with the note's line ("Josiah's cart had mustard seed on Friday."). When that cart's lot was
+    bought and went into another promise's make (`State.made_for`), the line says so: "..., and the camphor went into Wilf's
+    ointment." None otherwise."""
+    squeeze: SqueezeView | None
+    """While `needs` is listed and another open promise needs an input of the recipe, with fewer of it held and coming
+    before the later due day than they need between them (`engine/supply/squeeze.py`): that input and the first such
+    promise's villager, whose line ends the note's line for it ("· Wilf needs it too"). None otherwise."""
     calls_back: CallBackView | None
     """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
     return in); None unless `set_aside`."""
@@ -107,7 +118,9 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                       asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),
                       move=move_offer(state, world, visit_id),
                       cart_next=next_cart(state, world, owes.id, due) if owes is not None and short else None,
+                      no_cart=no_cart(state, world, owes.id, due) if owes is not None and short else [],
                       cart_missed=missed_cart(state, world, visit_id, owes.id, due) if owes is not None and short and lapsing else None,
+                      squeeze=squeeze_view(state, world, owes.id, due, visit_id) if owes is not None and short else None,
                       calls_back=None if back is None else CallBackView(day=day_at(state, world, back[0]),
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],

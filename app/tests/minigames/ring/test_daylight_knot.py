@@ -5,6 +5,7 @@ from typing import Any
 
 import pytest
 
+from gotobeds_app.api.views.said import said_lines
 from gotobeds_app.content import Problem, threadings_from_data
 from gotobeds_app.content.daylight import check_daylight
 from gotobeds_app.content.keeping import RingKnot
@@ -19,7 +20,7 @@ HELD = ("wool", "knot", "rowan")
 
 
 def knot_data(goal_kind: str = "harm", outcome: str = "tied") -> dict[str, Any]:
-    return {"id": "k1", "everyday": True, "places": 3, "goal": "sprain", "holds": {"fast": outcome},
+    return {"id": "k1", "everyday": True, "places": 3, "goal": "sprain", "holds": {"fast": {"loose": outcome, "rooted": "rooted"}},
             "subjects": [{"id": "sprain", "name": "the sprain", "kind": goal_kind}],
             "charms": [{"id": "wool", "name": "Wool", "kind": "name", "names": "sprain", "rule": "r"},
                        {"id": "knot", "name": "Knot", "kind": "hold", "rule": "r"},
@@ -35,7 +36,9 @@ def content() -> dict[str, Any]:
     data = bottle_content()
     reply = data["visits"][0]["on_outcome"].pop("band_called")
     data["visits"][0]["on_outcome"]["tied"] = {**reply, "daylight": {"kind": "knot", "case": "k1", "miss": "l"}}
+    data["visits"][0]["on_outcome"]["rooted"] = {**reply, "line": "r", "daylight": {"kind": "knot", "case": "k1", "miss": "l"}}
     data["visits"][0]["picks"][0]["outcome"] = "tied"
+    data["lines"].append({"id": "r", "speaker": "wil", "mood": "neutral", "text": "r", "source": "draft"})
     return data
 
 
@@ -73,8 +76,9 @@ def test_a_knot_that_does_not_hold_is_refused_for_nothing_as_a_miss() -> None:
 def test_its_goal_must_be_a_harm() -> None:
     w = world()
     assert check_daylight(w.content, {"knot": {"k1": knot()}}) == ()
-    [bad] = check_daylight(w.content, {"knot": {"k1": knot("villager")}})
-    assert (bad.where, bad.reason, bad.detail) == ("visits[0].on_outcome.tied.daylight.case", "not_harm", ("villager",))
+    bad = check_daylight(w.content, {"knot": {"k1": knot("villager")}})
+    assert [(p.where, p.reason, p.detail) for p in bad] == [
+        (f"visits[0].on_outcome.{k}.daylight.case", "not_harm", ("villager",)) for k in ("tied", "rooted")]
     assert knot("animal").reaches == ("animal",) and knot().reaches == ("harm",)
 
 
@@ -84,7 +88,8 @@ def test_it_hangs_no_ring_and_records_its_replys_key() -> None:
     assert check_knots(w.content, cases, frozenset({"k1"})) == ()
     mismatched = threadings_from_data([knot_data(outcome="other")])
     assert check_knots(w.content, mismatched, frozenset({"k1"})) == (
-        Problem("visits[0].on_outcome.tied.daylight.case", "outcome_mismatch"),)
+        Problem("visits[0].on_outcome.tied.daylight.case", "outcome_mismatch"),
+        Problem("visits[0].on_outcome.tied.daylight.case", "outcome_unreplied", ("other",)))
     data = content() | {"rings": [{"id": "r1", "name": "Ring", "subject": "Ring", "strip": "Ring", "villager": "wil", "kept": None, "threading": "k1", "holders": ["wil"],
                                 "source": "draft"}]}
     hung = check_knots(content_from_data(data), cases, frozenset({"k1"}))
@@ -112,3 +117,35 @@ def test_a_knots_thread_colour_is_a_hex_colour_or_absent() -> None:
         with pytest.raises(ring.CaseFormatError) as err:
             ring.case_from_data({k: v for k, v in knot_data().items() if k != "everyday"} | {"thread": bad})
         assert (err.value.where, err.value.reason) == ("thread", reason)
+
+
+def test_a_rooted_tie_records_and_says_the_rooted_reply_and_a_loose_one_the_loose_reply() -> None:
+    w = world()
+    rooted = apply(here(w), Daylight("v_wil", ("rowan", "wool", "knot")), w)
+    assert rooted.results[-1] == ("v_wil", "rooted")
+    said, _ = said_lines(here(w), rooted, Daylight("v_wil", ("rowan", "wool", "knot")), w)
+    assert [x.id for x in said][-1] == "r"
+    loose = apply(here(w), Daylight("v_wil", HELD), w)
+    assert loose.results[-1] == ("v_wil", "tied")
+    assert [x.id for x in said_lines(here(w), loose, Daylight("v_wil", HELD), w)[0]][-1] == "l"
+
+
+def test_an_unguided_knot_winning_rooted_and_loose_must_split_its_hold() -> None:
+    w = world()
+    one = threadings_from_data([knot_data() | {"holds": {"fast": "tied"}}])
+    assert Problem("threadings.k1.holds", "one_outcome") in check_knots(w.content, one, frozenset({"k1"}))
+    unreplied = content()
+    del unreplied["visits"][0]["on_outcome"]["rooted"]
+    assert check_knots(content_from_data(unreplied), threadings_from_data([knot_data()]), frozenset({"k1"})) == (
+        Problem("visits[0].on_outcome.tied.daylight.case", "outcome_unreplied", ("rooted",)),)
+
+
+def test_a_split_hold_names_two_outcomes_and_both_ties_must_be_reachable() -> None:
+    plain = {k: v for k, v in knot_data().items() if k != "everyday"}
+    case = ring.case_from_data(plain)
+    assert (dict(case.holds), dict(case.rooted)) == ({"fast": "tied"}, {"fast": "rooted"})
+    with pytest.raises(ring.CaseFormatError) as same:
+        ring.case_from_data(plain | {"holds": {"fast": {"loose": "x", "rooted": "x"}}})
+    assert (same.value.where, same.value.reason) == ("holds.fast.rooted", "same_outcome")
+    short = threadings_from_data([knot_data() | {"places": 2}])["k1"]
+    assert "unreachable_hold" in ring.check_case(short).failures, "two places never root the goal and hold it"
