@@ -8,7 +8,8 @@ lots: {"event": calendar event id, "name": str (who brings them, mid-sentence: "
        afternoon left with nothing bought), "unbought_some": line id (the same with some bought: `good` fills it with the
        unbought lot's good), "needs": line id (a promise's note, when a cart lot brings what it lacks: `good` and `weekday`
        fill it), "missed": line id (a lapsing promise's note, naming the last cart that carried what it lacked: `good` and
-       `weekday` fill it), "none_left": line id (a promise's note, in place of the cart's days, for an input no cart
+       `weekday` fill it), "missed_into": line id (the same, when that cart's lot was bought and went into
+       another promise's make: `good`, `due`, `who` and `remedy` fill it), "none_left": line id (a promise's note, in place of the cart's days, for an input no cart
        brings before it falls due: `good` fills it), "squeeze", "squeeze_many", "squeeze_others", "squeeze_others_many": line ids (a case's foot, when
        other open promises need an input too and fewer come than they all need: `who`, `good`, `count` and `due` fill
        them; one rival or more, one unit or more), "needed_too", "needed_too_two", "needed_too_others": line ids (what a wall
@@ -38,6 +39,7 @@ class Lots:
     unbought_some: str
     needs: str
     missed: str
+    missed_into: str
     none_left: str
     squeeze: str
     squeeze_many: str
@@ -61,7 +63,7 @@ def _loads(data: Any, where: str) -> tuple[tuple[str, ...], ...]:
 
 @faults_as(ContentFormatError)
 def lots_from_data(data: Any, where: str = "lots") -> Lots:
-    o = obj(data, where, ("event", "name", "bought", "unbought", "unbought_some", "needs", "missed", "none_left", "squeeze", "squeeze_many", "squeeze_others",
+    o = obj(data, where, ("event", "name", "bought", "unbought", "unbought_some", "needs", "missed", "missed_into", "none_left", "squeeze", "squeeze_many", "squeeze_others",
                                 "squeeze_others_many", "needed_too", "needed_too_two",
                                 "needed_too_others", "said", "seasons", "source"), ("unheld",))
     said = {k: text(v, at(at(where, "said"), k)) for k, v in mapping(o["said"], at(where, "said")).items()}
@@ -69,7 +71,8 @@ def lots_from_data(data: Any, where: str = "lots") -> Lots:
     seasons = {k: _loads(v, at(sw, k)) for k, v in mapping(o["seasons"], sw).items()}
     return Lots(text(o["event"], at(where, "event")), text(o["name"], at(where, "name")), text(o["bought"], at(where, "bought")),
                 text(o["unbought"], at(where, "unbought")), text(o["unbought_some"], at(where, "unbought_some")),
-                text(o["needs"], at(where, "needs")), text(o["missed"], at(where, "missed")), text(o["none_left"], at(where, "none_left")),
+                text(o["needs"], at(where, "needs")), text(o["missed"], at(where, "missed")), text(o["missed_into"], at(where, "missed_into")),
+                text(o["none_left"], at(where, "none_left")),
                 text(o["squeeze"], at(where, "squeeze")), text(o["squeeze_many"], at(where, "squeeze_many")),
                 text(o["squeeze_others"], at(where, "squeeze_others")), text(o["squeeze_others_many"], at(where, "squeeze_others_many")),
                 text(o["needed_too"], at(where, "needed_too")),

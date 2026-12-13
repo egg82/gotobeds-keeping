@@ -155,6 +155,9 @@ class State:
     input stopped it, in that order (`standing/known.py`)."""
     bought: tuple[tuple[str, int], ...] = ()
     """(sourcing id, day) for each cart lot a `Source` took, in that order (`supply/source.py`): a lot is bought once a day."""
+    made_for: tuple[tuple[str, str, int], ...] = ()
+    """(visit id, recipe id, day) for each `Make` with `aside` that set its remedy aside, in that order (`make.py`):
+    which promise a make went into. Saves from before FORMAT 9 hold none."""
     clues: tuple[tuple[str, int], ...] = ()
     """(shelf id, day) for each shelf's clue the first time the player saw it, in that order (`counter/clue.py`)."""
     diagnosed: tuple[tuple[str, str, str], ...] = ()

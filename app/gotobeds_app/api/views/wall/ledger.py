@@ -64,7 +64,9 @@ class LedgerView(BaseModel):
     this falls due."). Empty otherwise."""
     cart_missed: CartDayView | None
     """On a pool promise that lapses (`lapsing`, the End sheet's lapses): the last cart day inside its window that carried an
-    input the shop lacked, with the note's line ("Josiah's cart had mustard seed on Friday."). None otherwise."""
+    input the shop lacked, with the note's line ("Josiah's cart had mustard seed on Friday."). When that cart's lot was
+    bought and went into another promise's make (`State.made_for`), the line says so: "..., and it went into Wilf's
+    camphor ointment." None otherwise."""
     squeeze: SqueezeView | None
     """While `needs` is listed and another open promise needs an input of the recipe, with fewer of it held and coming
     before the later due day than they need between them (`engine/supply/squeeze.py`): that input and the first such
