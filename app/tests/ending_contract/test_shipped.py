@@ -41,7 +41,7 @@ def test_wat_comes_to_the_window_when_kit_went_to_saltcote():
 
 
 def test_a_save_that_worked_a_night_never_sees_the_shop():
-    assert _beats(_unfixed(replace(_martinmas(), workings=((40, "keeping"),)))) == ["spread_notes", "spread_kept", "cobb_call_forty"]
+    assert _beats(_unfixed(replace(_martinmas(), workings=((40, "keeping"),)))) == ["spread_herald", "spread_notes", "spread_kept", "cobb_call_forty"]
 
 
 def test_abner_s_last_offer_turned_down_is_echoed_on_the_ending_morning():

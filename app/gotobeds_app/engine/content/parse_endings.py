@@ -4,8 +4,8 @@ from typing import Any
 
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, obj, text, texts, unique
 from .error import ContentFormatError, source
-from .model_endings import (ENDING_KINDS, FICTIONS, FIGURES, MOST_EPILOGUE, PATRONS_OF_KIND, POOL_KINDS, Close, CloseGroup, EndingType,
-                            Endings, Fate, Stand)
+from .model_endings import (ENDING_KINDS, FICTIONS, FIGURES, MOST_EPILOGUE, PATRONS_OF_KIND, POOL_KINDS, Close, CloseGroup, Coming,
+                            EndingType, Endings, Fate, Stand)
 from .model_when import When
 from .kinds.when_data import when_from_data
 from .kinds.news_data import news_candidates
@@ -101,12 +101,18 @@ def _close(data: Any, where: str) -> Close:
                  _groups(o["pool"], at(where, "pool"), True))
 
 
+def _coming(data: Any, where: str) -> Coming:
+    o = obj(data, where, ("line", "days"))
+    return Coming(text(o["line"], at(where, "line")), count(o["days"], at(where, "days")))
+
+
 @faults_as(ContentFormatError)
 def endings_from_data(data: Any, where: str = "") -> Endings:
-    o = obj(data, where, ("day", "endings", "source"), ("light_reach", "close"))
+    o = obj(data, where, ("day", "endings", "source"), ("light_reach", "close", "coming"))
     ew = at(where, "endings")
     endings = tuple(_ending(e, f"{ew}[{i}]") for i, e in enumerate(listed(o["endings"], ew)))
     unique([e.id for e in endings], ew)
     return Endings(count(o["day"], at(where, "day")), endings, source(o, where),
                    _percent(o.get("light_reach"), at(where, "light_reach")),
-                   _close(o["close"], at(where, "close")) if "close" in o else None)
+                   _close(o["close"], at(where, "close")) if "close" in o else None,
+                   _coming(o["coming"], at(where, "coming")) if "coming" in o else None)

@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { DOWN_LINE, FULL_DAY_LINE, play } from '../../src/counter/talk/play';
+import { DOWN_LINE, FAILED_LINE, FULL_DAY_LINE, play } from '../../src/counter/talk/play';
 import bryonyState from './fixtures/bryony_state.json';
 import servedTonic from './fixtures/served_tonic.json';
 import wilfAfterNext from './fixtures/wilf_after_next.json';
@@ -69,5 +69,9 @@ assert.deepEqual(await play(wilf, 'next', {}, serving(json({ error: 'rate_limite
 // Unreachable, or an answer that is none of the above: the page stays as it is and says the shop is closed.
 const offline: typeof fetch = async () => { throw new TypeError('offline'); };
 assert.deepEqual(await play(wilf, 'next', {}, offline), { kind: 'held', message: DOWN_LINE });
+// a 500 is the server failing the command: said as a fault, never as the calm closed state or a refusal; a 503
+// `save_unavailable` is the shop being closed for now
+assert.deepEqual(await play(wilf, 'next', {}, serving(json({ error: 'server_error' }, 500)).fetcher), { kind: 'held', message: FAILED_LINE });
+assert.equal(FAILED_LINE, "Something went wrong. Try again in a moment.");
 assert.deepEqual(await play(wilf, 'next', {}, serving(json({ error: 'save_unavailable' }, 503)).fetcher), { kind: 'held', message: DOWN_LINE });
 assert.deepEqual(await play(wilf, 'next', {}, serving(json({ error: 'not_found' }, 404)).fetcher), { kind: 'held', message: DOWN_LINE });
