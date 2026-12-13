@@ -159,7 +159,8 @@ What counts as a mark, and how it is checked:
   week (`echo_pair` in `days.json`) shows a mark whatever the floor (design ruling on #782): each places a pair of echo
   scenes in the shop's voice with no cast, so nobody is drawn away from the counter, one for each half of how a recent visit every run finishes ended, so exactly one plays, and every checked
   simulator run, the reach sweep's included, fails an echo-pair day played in a week with no mark (`echo_week_unmarked`,
-  `app/gotobeds_app/sim/story/echo_weeks.py`). Each policy's
+  `app/gotobeds_app/sim/story/echo_weeks.py`). The echo plays ahead of a call-back return scene in the same slot
+  (`docs/decisions/counter.md`, "A promised remedy is set aside, and collected", the call-back bullet; `app/gotobeds_app/engine/counter/order.py`, `_echo_first`). Each policy's
   story weeks with no mark may not rise above its floor in `marks_floor.json`, and one under its floor fails until the
   floor is lowered: the floor started at what was measured after the first batch of echoes (#760) and only tightens,
   toward none.
