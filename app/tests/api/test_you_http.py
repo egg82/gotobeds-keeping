@@ -7,6 +7,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from gotobeds_app import logs
+from gotobeds_app.engine.standing import you
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
@@ -44,10 +45,26 @@ def test_naming_is_a_command_that_replays(make_client: Maker):
 def test_a_bad_name_is_refused_and_nothing_is_stored(make_client: Maker, who: str, gender: str, code: str):
     client, save_id = start(make_client)
     refused = name(client, save_id, 0, who, gender)
-    assert (refused.status_code, refused.json()) == (422, {"error": code})
+    assert (refused.status_code, refused.json()["error"]) == (422, code)
     state = client.get(f"/api/saves/{save_id}/state").json()
     assert (state["commands"], state["you"]["name"]) == (0, None)
     assert name(client, save_id, 0, "Ysolde").status_code == 200  # the save is still free to be named
+
+
+def test_a_refused_name_says_what_a_name_may_have(make_client: Maker, monkeypatch: pytest.MonkeyPatch):
+    client, save_id = start(make_client)
+    refused = name(client, save_id, 0, "Ebba & Co")
+    assert refused.json() == {"error": "bad_name", "line": None, "allows": ["spaces", "apostrophes", "hyphens", "full stops"]}
+    monkeypatch.setattr(you, "JOINERS", {" ": "spaces", "_": "underscores"})  # the answer is read from the rule itself
+    assert name(client, save_id, 0, "Ebba & Co").json()["allows"] == ["spaces", "underscores"]
+    assert name(client, save_id, 0, "Ebba_Co").status_code == 200
+    assert client.post(f"/api/saves/{save_id}/commands", headers=W,
+                       json={"after": 1, "kind": "name", "payload": {"name": "x", "gender": "she"}}).json() == {"error": "not_at_start"}
+
+
+def test_only_a_bad_name_carries_the_allowed_marks(make_client: Maker):
+    client, save_id = start(make_client)
+    assert "allows" not in name(client, save_id, 0, "Ysolde", "xe").json()
 
 
 def test_a_save_is_named_once(make_client: Maker):

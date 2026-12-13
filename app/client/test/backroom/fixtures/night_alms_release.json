@@ -1,5 +1,5 @@
 {
- "save_id": 7,
+ "save_id": 5,
  "commands": 98,
  "day": 40,
  "month": 3,
@@ -566,7 +566,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -781,6 +782,7 @@
      "portrait": "bryony"
     }
    ],
+   "last_day": false,
    "rings": []
   },
   {
@@ -808,6 +810,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -827,6 +830,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": [
     "Ferry"
    ]
@@ -860,6 +864,7 @@
      "portrait": "wat"
     }
    ],
+   "last_day": false,
    "rings": []
   },
   {
@@ -892,6 +897,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -917,6 +923,7 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -949,6 +956,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": [
     "Alms",
     "Girl"
@@ -956,6 +964,7 @@
   }
  ],
  "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -1055,7 +1064,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1075,7 +1085,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

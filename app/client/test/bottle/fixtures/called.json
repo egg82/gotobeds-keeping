@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 136,
+  "save_id": 1,
   "commands": 361,
   "day": 149,
   "month": 6,
@@ -362,7 +362,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   },
   "chalk": {
@@ -592,6 +593,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -611,6 +613,7 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -638,6 +641,7 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -665,6 +669,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -692,6 +697,7 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -711,6 +717,7 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -730,10 +737,12 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: salt, spirits, ginger.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",
@@ -833,7 +842,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -853,7 +863,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      }
     ],
     "found": false
@@ -887,7 +898,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  ],
  "place": {
@@ -913,7 +925,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": []
    }

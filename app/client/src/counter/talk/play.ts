@@ -19,8 +19,9 @@ export type Step =
   /** The counter changed: draw `counter`, reading from `place` (what the command said, any days it passed). */
   | { kind: 'moved'; counter: Counter; place: PlaceView }
   /** Nothing changed: keep what is drawn. A refusal by the rules has no `message` (the control that sent it shakes);
-   * `DOWN_LINE` and `FULL_DAY_LINE` are the only messages. */
-  | { kind: 'held'; message: string | null };
+   * `DOWN_LINE` and `FULL_DAY_LINE` are the only messages. `refusal` is the rules' code and what they allow, when the
+   * refusal named what it allows (a bad name). */
+  | { kind: 'held'; message: string | null; refusal?: { code: string; allows: string[] } };
 
 async function reload(current: Counter, fetcher: typeof fetch): Promise<Step> {
   const [state, place] = await Promise.all([getState(current.saveId, fetcher), getPlace(current.saveId, fetcher)]);
@@ -42,7 +43,8 @@ export async function settle(current: Counter, outcome: Outcome, fetcher: typeof
     case 'stale':
       return reload(current, fetcher);
     case 'refused':
-      return { kind: 'held', message: null };
+      return outcome.allows === undefined ? { kind: 'held', message: null }
+        : { kind: 'held', message: null, refusal: { code: outcome.code, allows: outcome.allows } };
     case 'limited':
       return { kind: 'held', message: FULL_DAY_LINE };
     case 'down':
