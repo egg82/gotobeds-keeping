@@ -14,6 +14,7 @@ from gotobeds_app.services import shipped
 from gotobeds_app.sim import play
 from gotobeds_app.sim.branches.steer import Aim, steered
 from gotobeds_app.sim.run import Run
+from tests.content.test_wat_later_visits import morning
 
 LIB = shipped()
 WORLD = LIB.world()
@@ -77,6 +78,15 @@ def test_with_no_cough_tom_passes_on_lady_day_and_his_cough_news_never_comes() -
     assert done.failures == () and results.get("tom_lady_day") == "seen"
     assert results.get("bryony_married_none") == "seen", "the plea let go on day 46 still gets its wedding scene"
     assert news_days(done.state, "tom", "tom_news_cough_gone", range(55, 120)) == []
+
+
+def test_the_stiff_door_news_leans_on_the_lady_day_passing_so_never_plays_when_that_scene_did_not() -> None:
+    entry = next(n for n in CONTENT.visit_by_id["tom_ache_stiff"].news if n.line == "tom_ache_stiff_news")
+    def plays(results: tuple[tuple[str, str], ...]) -> bool:
+        return holds(morning(60, results=results), WORLD, entry.when)
+
+    assert plays((("tom_lady_day", "seen"),))
+    assert not plays(()) and not plays((("tom_lady_day_cough", "seen"),))
 
 
 def test_on_day_23_bryony_speaks_of_church_only_while_a_wedding_is_on() -> None:
