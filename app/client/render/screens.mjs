@@ -82,6 +82,7 @@ export const SCREENS = [
   { name: 'window', state: 'counter/fixtures/empty_counter', steps: [tap('open_window')] },
   { name: 'shelves', state: 'counter/fixtures/empty_counter', steps: [tap('open_shelves')] },
   { name: 'back room', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room')] },
+  { name: 'back room, a lapsed calling that stays', state: 'bottle/fixtures/lapsed_night', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="let_it_go_slip"]' }] },
   { name: 'back room, a slack ring', state: 'backroom/fixtures/night_slack_kit', pastWeek: true, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
   { name: 'back room, six slack rings', state: 'backroom/fixtures/night_slack_kit', rings: 6, pastWeek: true, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
   { name: 'back room, a ring due this week on the night list', state: 'backroom/fixtures/night_slack_kit', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew_slip"]' }] },

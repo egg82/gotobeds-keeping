@@ -44,7 +44,9 @@ def _chalk(days: list[engine.DayFacts], state: engine.State, world: engine.World
     on = {d.day for d in days}
     seen = [r for r in engine.readings(state, world) or () if r.day in on]
     stuck = [r.stuck for r in seen]
-    fill = {"weekday": _day(days[0])}
+    passed = world.content.days_passed
+    assert passed is not None
+    fill = {"weekday": _day(days[0]), "when": _said(world, state, passed.when["passed"], {"weekday": _day(days[0])})}
     if not any(stuck):
         if any(r.named for r in seen):
             return "named", fill
@@ -178,6 +180,25 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     sentences = _sentences(passed, start, joined, alone, said_stories)
     if not sentences:
         return None
-    text = " ".join(_sentence(s) for s in sentences)
+    return _line(world, " ".join(_sentence(s) for s in sentences), passage is not None)
+
+
+def chalk_landed(state: engine.State, world: engine.World) -> LineView | None:
+    """The chalk's fact for a reading on `state.day`, the day play lands on, said as a pass says it (#977) but on the day
+    being played: its `when` is the slot play lands in ("This morning"), never the weekday. None on a day with no
+    reading, or once an ending is fixed (the wall holds, and the chalk bears on nothing)."""
+    passed, water = world.content.days_passed, world.calendar.water
+    if passed is None or water is None or state.ending is not None:
+        return None
+    chalk = next((e for e in passed.events if e.event == water.read_on), None)
+    found = None if chalk is None else _event(chalk, [engine.day_facts(state, world, state.day)], 1, state, world)
+    if found is None:
+        return None
+    line, fills = found[0]
+    today = _said(world, state, passed.when[state.slot.value], {})
+    return _line(world, _sentence(_said(world, state, line, {**fills, "when": today})), False)
+
+
+def _line(world: engine.World, text: str, winter: bool) -> LineView:
     return LineView(id=LINE_ID, speaker=speaker_view(world.content, "shop"), mood="neutral",
-                    spans=[SpanView(text=text, points_at=[], cue=None)], winter=True if passage is not None else None)
+                    spans=[SpanView(text=text, points_at=[], cue=None)], winter=True if winter else None)

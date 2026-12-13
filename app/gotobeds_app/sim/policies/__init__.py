@@ -30,11 +30,15 @@ policy: {"name": text,
          "delays"?: true (it sets a held remedy aside for a commission only on its due day),
          "lets_go"?: true (it lets an ordinary customer's promise go when a squeeze leaves it unable to finish it by its
                      due day, `players/letting_go.py`),
+         "secures"?: true (it buys from the cart as the seeded players do and pays for the way each promised remedy's
+                     missing inputs arrive before its due day, `players/securing.py`),
          "explores"?: true (with `player`: it answers each visit with the answer its seed turns to and finds each shelf's
                      clue, `players/exploring.py`),
          "misreads"?: chance 0..1 (a diagnosis it does not aim at, whose replies meet a real problem, is served one of the
                       outcomes that do not meet it; `serves` real_problems may leave out `aims_at`, so it has no target and
-                      no reach floor, `aims.py`)}
+                      no reach floor, `aims.py`),
+         "coverage"?: true (a named walker that brings a scene or route, not a player model: left out of the squeeze
+                     readouts)}
 ```
 
 An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every

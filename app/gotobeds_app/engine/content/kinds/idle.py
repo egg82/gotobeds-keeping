@@ -14,7 +14,8 @@ vignette:  {"id", "line": line id (what the slot closes on), "off"?: bool (defau
             `once` one: the slot it is said in; `from_day` there is the first day it may be said), "calm"?: bool (only a `once`
             one: never straight after a heavy beat), "when"?: a `when` (a closing: outside the bags, said once a save while it
             holds), "after"?: villager id (a closing: only after that villager's visit in the slot),
-            "names"?: int >= 1 (a closing: says the name written on that line of Ebba's list; with `when`), "moves"?: line id
+            "names"?: int >= 1 (the line saying the name written on that line of Ebba's list, said by the
+            command that writes it, never at a closing; with `when`), "moves"?: line id
             (with `names`: a sentence read on after the line while `hold` `forecast` is `ahead`), "source"}
 ```
 
@@ -54,11 +55,12 @@ class Vignette:
     after: str | None = None
     """A closing: the villager whose visit the slot must have played, or None."""
     names: int | None = None
-    """A closing on Ebba's list: it says the name on that line, the `names`th written (`standing/blank_list.py`), its full name
-    filling the line's `name` span. A name a releasing wrote is said by that working instead."""
+    """A line on Ebba's list: it says the name on that line, the `names`th written (`standing/blank_list.py`), its full name
+    filling the line's `name` span. No slot closes on it: the command that writes the name says it
+    (`api/views/ebba/list_line.py`)."""
     moves: str | None = None
-    """A list closing: the line, one sentence, read on after the writing line while the coming Saturday moves only because of
-    that name (`hold` `forecast`, `ahead`)."""
+    """A line on Ebba's list: the line, one sentence, read on after the writing line while the coming Saturday moves only
+    because of that name (`hold` `forecast`, `ahead`)."""
 
 
 @dataclass(frozen=True)

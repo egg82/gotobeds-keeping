@@ -17,6 +17,7 @@ from .dressing.checks import dressing_whens
 from .openings.checks import opening_whens
 from .callings import BottleCalling
 from .unthreadings import Unthreading
+from .lapsed.checks import lapsed_when
 
 NO_FORGETTINGS: Mapping[str, forget.Case] = {}
 
@@ -242,6 +243,8 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from way_when(content, at, c, is_visit)
             if c.ring is not None:
                 yield from ring_when(content, at, c, is_visit)
+            if c.lapsed is not None:
+                yield from lapsed_when(content, at, c, is_visit)
             yield from state_when(at, c, is_visit, {s.id for s in content.shelves})
             if c.beat is None or c.beat not in beats:
                 continue

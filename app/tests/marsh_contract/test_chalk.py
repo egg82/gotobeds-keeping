@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import Calendar, State, World, chalk, hold_band, sticks_next
+from gotobeds_app.engine import Calendar, State, World, chalk, flips_next, hold_band, sticks_next
 from tests.marsh_contract.build import calendar, on
 
 CAL = calendar()
@@ -102,10 +102,19 @@ def test_what_the_preview_says_is_what_the_next_reading_shows(before: tuple[int,
     assert mark is not None and mark.shown[-1].stuck is sticks_next(tonight, W, working)
 
 
+@pytest.mark.parametrize(("state", "working", "expected"), [
+    (on(2, keepings=(1,)), -1, True), (on(2, keepings=(1,)), 1, False),
+    (on(2), -1, False), (on(2, keepings=(1, 2)), -1, False), (on(2, keepings=(1,), released=(2,)), -1, False),
+])
+def test_a_working_that_turns_a_still_week_to_moving_is_flagged(state: State, working: int, expected: bool) -> None:
+    assert flips_next(state, W, working) is expected
+
+
 def test_with_no_water_nothing_is_chalked_or_previewed() -> None:
     bare = World(Calendar(CAL.first_day, events=CAL.events))
     assert chalk(on(13, keepings=(3,)), bare) is None
     assert sticks_next(on(3), bare, 1) is None
+    assert flips_next(on(3), bare, -1) is False
     assert hold_band(on(13, keepings=(3,)), bare, "stuck") == "moving"
 
 

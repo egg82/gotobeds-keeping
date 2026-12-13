@@ -19,9 +19,10 @@ from .picks import picks, take
 
 FIRST_CLUE_DAY = 2
 CLUE_SPREAD = 60
-LETS_GO = ("bryony_keep_gran", "wat_kit_renewal", "abner_years_again")
+LETS_GO = ("bryony_keep_gran", "wat_kit_renewal", "wat_kit_again", "abner_years_again")
 """The offers whose being let go opens a visit the base player never reaches: Agnes's aches (Gran not kept), Wat's supper
-(the renewal lapsed) and Abner's water (the second chance of Maud's years let go)."""
+(the renewal lapsed), the cough visit Wat's second chance of undoing Kit's keeping would close (Kit not undone) and
+Abner's water (the second chance of Maud's years let go)."""
 
 
 def _accepted(state: State, world: World, command: Command) -> bool:

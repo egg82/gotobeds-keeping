@@ -97,6 +97,9 @@ class CallWorkView(BaseModel):
     """The ring a calling back hangs on the wall, with no due date: the water holds it."""
     name: str
     """That ring's name: what the calling is called on its slip and on the wall."""
+    left_with_you: str | None
+    """For a lapsed working that stays, what the patron left with the shop, with its article ("the mare's browband"):
+    what the slip's let-go sends back; None otherwise."""
     due: DayView | None
     """The last day it may be done; None when the commission lapsed and the working stays on the listing."""
     stays_until: DayView | None
@@ -116,6 +119,8 @@ class CallWorkView(BaseModel):
     None when no reading comes."""
     mark_on: DayView | None
     """The day of that reading, the one `sticks_mark` is about; None with it."""
+    flips_mark: bool
+    """As `RenewalView.flips_mark` (back_room_views.py)."""
     first: bool
     """The first case of this working the save has met: its guided First plays on this case, whichever it is
     (`engine.first_working`)."""
@@ -128,8 +133,10 @@ def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkVie
         return None if n is None else day_at(state, world, n)
     return [CallWorkView(visit=w.visit, calling=w.calling, villager=person(world.content, patrons[w.visit]), ring=w.ring,
                          name=names[w.ring], due=day(w.due), stays_until=day(w.stays_until),
+                         left_with_you=None if w.stays_until is None else engine.stay_left_with_you(world, w.visit, w.stays_until),
                          let_go=None if w.stays_until is None else let_go_view(state, world, w.visit, promised_only=False), hours=w.hours, years=w.years,
                          workable=w.refused is None, refused=w.refused,
                          sticks_mark=engine.sticks_next(state, world, 1), mark_on=mark_day(state, world),
+                         flips_mark=engine.flips_next(state, world, 1),
                          first=engine.first_working(state, "calling_back"))
             for w in engine.call_work(state, world)]

@@ -86,6 +86,9 @@ whose heading is not in that file.
   and on what day, from the server; the first time, a line says what the two cost.
 - [A dilemma leaves two standing, and the page says so](decisions/counter.md): a case marked `dilemma` has two true
   conditions, both cure, and the page says no mark chooses between them.
+- [A promise that lapsed is read from what was promised](decisions/counter.md): a visit that stands `none` after work was
+  promised is read back to the reply that owed it, so a scene can answer that promise, and a diagnosis opened and never
+  served promised nothing.
 - [A person-reading offers two humane responses](decisions/counter.md): a person-reading's one condition takes two
   responses that differ in values, both meeting it at the same trust, each with its own mark.
 
@@ -122,7 +125,7 @@ whose heading is not in that file.
 - [A name on Ebba's list is written once, and the water mark moves](decisions/marsh.md): a patron who lets go without
   forgetting gets their name on Ebba's list, once.
 - [The keeper is shown writing the name](decisions/marsh.md): each name written on Ebba's list comes with a shop line saying it,
-  at the slot's closing, or at a releasing's reply at night, and the forecast sentence only while it is true.
+  said by the command that writes it, and the forecast sentence only while it is true.
 - [Workings stick the water mark, week by week](decisions/marsh.md): a week with more workings than releasings and no
   name written sticks Saturday's chalk reading.
 - [The Assessor reads the chalk](decisions/marsh.md): Cobb's stage rises with each stuck reading and falls with each
