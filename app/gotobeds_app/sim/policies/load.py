@@ -72,9 +72,16 @@ class Policy:
     secures: bool = False
     """It buys from the cart as the seeded players do and pays for the way each promised remedy's missing inputs arrive
     before its due day (`players/securing.py`)."""
+    promises: bool = False
+    """It plays as `obliging` but serves for the real problem, taking every promise offered (`players.promising_player`), where
+    `obliging` hands over what was asked."""
     coverage: bool = False
     """A named walker that brings a scene or route, not a player model: it is left out of the squeeze readouts
     (`sim.pays`, `sim.pays_settled`, `sim.pays_declined`)."""
+    misreads: float = 0.0
+    """The chance a diagnosis it does not aim at, whose replies meet a real problem, is served an outcome that does not meet
+    it: the wrong remedy a surface symptom points at (`aims.py`). Only a coverage policy sets it, so the careful player's
+    runs stay as they are."""
 
 
 def _chance(data: dict[str, Any], key: str) -> float:
@@ -87,7 +94,7 @@ def _chance(data: dict[str, Any], key: str) -> float:
 def _policy(data: dict[str, Any]) -> Policy:
     if data.get("serves") is not None and data["serves"] not in SERVES:
         raise ValueError(f"policy {data['name']}: serves {data['serves']} is not one of {SERVES}")
-    if (data.get("serves") in AIMED) != (data.get("aims_at") is not None):
+    if (data.get("serves") in AIMED) != (data.get("aims_at") is not None) and data.get("serves") != "real_problems":
         raise ValueError(f"policy {data['name']}: aims_at and serves {' or '.join(AIMED)} come together")
     if data.get("player") is not None and data["player"] not in PLAYERS:
         raise ValueError(f"policy {data['name']}: no player {data['player']}")
@@ -101,7 +108,8 @@ def _policy(data: dict[str, Any]) -> Policy:
                   bool(data.get("walks", True)), bool(data.get("stocks", False)), data.get("lets_down"), data.get("seeds"),
                   data.get("scene"), data.get("about"), tuple((str(v), str(o)) for v, o in data.get("chooses", {}).items()),
                   data.get("stage"), data.get("pays"), bool(data.get("delays", False)), bool(data.get("explores", False)),
-                  bool(data.get("lets_go", False)), bool(data.get("secures", False)), bool(data.get("coverage", False)))
+                  bool(data.get("lets_go", False)), bool(data.get("secures", False)), bool(data.get("promises", False)),
+                  bool(data.get("coverage", False)), _chance(data, "misreads"))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

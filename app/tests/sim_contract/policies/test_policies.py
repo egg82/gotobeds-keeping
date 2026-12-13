@@ -40,7 +40,7 @@ def test_the_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
     assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "drifts", "works_hard", "keeps_the_years",
                             "lets_the_wedding_stand", "lets_the_wedding_go", "lets_bryony_down", "works_to_the_seal", "puts_it_off", "puts_it_off_and_pays_in_herbs",
                             "puts_it_off_but_keeps_the_owed", "ties_the_knots_loose", "takes_the_side_winners",
-                            "tries_every_answer"]
+                            "misreads_the_symptom", "tries_every_answer"]
     assert variants(WORLD, AIMS_ONE) == ("nine_nights", "honest_prices", "something_new", "sent_home")
     assert variants(WORLD, POLICIES["aims_two"]) == ("the_broker", "led_home", "boots_that_fit")
     assert variants(WORLD, POLICIES["careful"]) == ("everyone_else",)
@@ -111,8 +111,8 @@ def test_the_careful_player_serves_a_plausible_wrong_outcome_at_its_diagnosis_er
     assert all(wrong[b] == right[b] for b in right.keys() - diagnoses)  # an ask visit is a choice, never a diagnosis
 
 
-def test_a_yes_to_everything_player_is_the_obliging_one_and_the_others_are_steered():
-    assert policy_player(WORLD, POLICIES["yes_to_everything"], None, 1).__name__ == "obliging_player"
+def test_a_yes_to_everything_player_is_the_promising_one_and_the_others_are_steered():
+    assert policy_player(WORLD, POLICIES["yes_to_everything"], None, 1).__name__ == "promising_player"
     assert policy_player(WORLD, AIMS_ONE, "nine_nights", 1).__name__ == "asked"
 
 
@@ -183,7 +183,8 @@ def test_saying_yes_to_every_patron_brings_ebba_to_the_back_step_on_the_last_thr
 
 
 def test_a_back_step_the_yes_policy_cannot_reach_turns_the_pace_check_red(monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setattr(figure, "WORKINGS_TO_POST", (*WORKINGS_TO_POST[:-1], WORKINGS_TO_POST[-1] + 2))
+    [run], _ = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
+    monkeypatch.setattr(figure, "WORKINGS_TO_POST", (*WORKINGS_TO_POST[:-1], counted(run) + 1))
     _, found = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
     assert [f.violation.invariant for f in found if f.player == YES.name] == [EBBA_PACE]
 

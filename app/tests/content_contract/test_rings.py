@@ -8,7 +8,7 @@ import pytest
 
 from gotobeds_app.content import Problem, check_rings, load_content, threadings_from_data
 from gotobeds_app.engine import ContentFormatError, Refused
-from tests.content_contract.build import calendar, content, data, entry, listing, put, write
+from tests.content_contract.build import calendar, content, data, entry, lapse_echo, listing, put, write
 
 
 def ring(**extra: Any) -> dict[str, Any]:
@@ -172,7 +172,7 @@ def test_a_reply_cannot_let_a_ring_give_way_and_owe_work() -> None:
 
 def test_the_loader_reads_rings_only_when_the_file_is_there(tmp_path: Path) -> None:
     assert load_content(write(data(), tmp_path / "without"), calendar()).content.rings == ()
-    d = with_ring(works="rg", asker="ann", promised=["ann_tonic"])
+    d = lapse_echo(with_ring(works="rg", asker="ann", promised=["ann_tonic"]))
     directory = write(d, tmp_path / "with")
     (directory / "rings.json").write_text(json.dumps(d["rings"]))
     assert [r.id for r in load_content(directory, calendar()).content.rings] == ["rg"]

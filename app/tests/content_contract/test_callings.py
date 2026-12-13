@@ -12,7 +12,7 @@ from gotobeds_app.services import shipped
 from gotobeds_app.content.callings import callings_from_data, check_callings
 from gotobeds_app.engine import ContentFormatError
 from gotobeds_app.minigames import bottle
-from tests.content_contract.build import GONE, calendar, content, data, put, write
+from tests.content_contract.build import GONE, calendar, content, data, lapse_echo, put, write
 from tests.minigames.bottle.sample import first_data, lettice_data
 
 RING = {"id": "r", "name": "R", "subject": "R", "strip": "R", "villager": "ann", "kept": None, "calling_back": True, "holders": ["ann"], "source": "draft"}
@@ -29,7 +29,7 @@ def calling(d: dict[str, Any], key: str = "o_tea", case: str = "first") -> dict[
 
 def test_the_loader_reads_calling_cases_only_when_the_file_is_there(tmp_path: Path) -> None:
     assert load_content(write(data(), tmp_path / "none"), calendar()).callings == {}
-    d = calling(data())
+    d = lapse_echo(calling(data()))
     directory = write(d, tmp_path / "some")
     (directory / "rings.json").write_text(json.dumps(d["rings"]))
     (directory / "callings.json").write_text(json.dumps([entry()]))

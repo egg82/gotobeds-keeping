@@ -5316,6 +5316,10 @@
             "type": "boolean",
             "title": "Promise Broken"
           },
+          "ordinary_customer": {
+            "type": "boolean",
+            "title": "Ordinary Customer"
+          },
           "ring": {
             "anyOf": [
               {
@@ -5341,6 +5345,7 @@
         "type": "object",
         "required": [
           "promise_broken",
+          "ordinary_customer",
           "ring",
           "no_second_chance"
         ],

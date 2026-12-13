@@ -74,11 +74,11 @@ def every_command(state: State, library: Library, world: World) -> Iterator[Comm
     yield EndSlot()
 
 
-def _guided(state: State, library: Library, world: World, rng: random.Random, obliging: bool) -> Serve | None:
+def _guided(state: State, library: Library, world: World, rng: random.Random, obliging: bool, promising: bool = False) -> Serve | None:
     """The answer to the guided First's visit while it is at the counter: the page offers nothing else there (the engine
     refuses the rest, `counter/guided/__init__.py`)."""
     visit = _visit(world, guided_open(state, world))
-    return None if visit is None or visit.case not in library.cases else _serve(library, visit, rng, obliging)
+    return None if visit is None or visit.case not in library.cases else _serve(library, visit, rng, obliging, promising)
 
 
 @asking_first
@@ -194,8 +194,8 @@ def _asked(library: Library, visit: Visit) -> Serve | None:
                  if (reply := visit.on_outcome.get(case.remedy(r).outcome)) is not None and reply.meets == meets), None)
 
 
-def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool) -> Serve:
-    asked = _asked(library, visit) if obliging else None
+def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool, promising: bool = False) -> Serve:
+    asked = _asked(library, visit) if obliging and not promising else None
     if asked is not None:
         return asked
     answer = rng.choice(winners(library.cases[visit.case or ""]))
@@ -267,16 +267,16 @@ def _planned(state: State, library: Library, world: World, avoid: frozenset[str]
 
 
 def working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool,
-                   avoid: frozenset[str] = frozenset(), delays: bool = False) -> Command:
+                   avoid: frozenset[str] = frozenset(), delays: bool = False, promising: bool = False) -> Command:
     """The `diligent` (or `obliging`) player's choice, leaving alone every visit in `avoid`: never served, handed over
     or threaded, and let go when it is at the counter."""
-    if (guided := _guided(state, library, world, rng, obliging)) is not None:
+    if (guided := _guided(state, library, world, rng, obliging, promising)) is not None:
         return guided
     plan = _plan(state, library, world, avoid, obliging, delays)
     if plan.command is not None:
         return plan.command
     if plan.serve is not None:
-        return _serve(library, plan.serve, rng, obliging)
+        return _serve(library, plan.serve, rng, obliging, promising)
     if plan.choices:
         return rng.choice(plan.choices)
     if not (plan.later and rng.random() < 0.25):

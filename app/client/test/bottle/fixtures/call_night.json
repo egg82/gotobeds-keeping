@@ -65,6 +65,7 @@
    "declinable": false,
    "let_go": {
     "promise_broken": true,
+    "ordinary_customer": false,
     "ring": "The mare's browband",
     "no_second_chance": {
      "id": "wat",

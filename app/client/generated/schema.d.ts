@@ -1555,6 +1555,8 @@ export interface components {
         LetGoView: {
             /** Promise Broken */
             promise_broken: boolean;
+            /** Ordinary Customer */
+            ordinary_customer: boolean;
             /** Ring */
             ring: string | null;
             no_second_chance: components["schemas"]["PersonView"] | null;
