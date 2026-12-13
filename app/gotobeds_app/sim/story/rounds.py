@@ -3,8 +3,9 @@ villager comes twice while another with visits left who could have come that slo
 again while the season's pool holds one not yet seen. `Rounds` takes each slot's customers in the order they come, counts
 a draw that jumped the round and a visit that came again too soon, and reads out how far apart the villagers with visits
 left stand. While the season holds a visit not yet seen, a villager whose visits left have all been seen has none left,
-as the draw has it (`engine/counter/customers.py`). A pinned visit is no draw: it takes no turn and is never a visit left,
-and its villager is in the slot it comes in."""
+as the draw has it (`engine/counter/customers.py`). A pinned visit on its day is no draw: it takes no turn, is not seen,
+and its villager is in the slot it comes in; in its pinned season it is never a visit left, and in another it is an
+ordinary one."""
 
 from collections import Counter
 from collections.abc import Sequence
@@ -40,7 +41,8 @@ class Rounds:
         if pool is None:
             return
         problems: dict[str, tuple[str, ...]] = {}
-        off, pinned = off_on(world, day, held), set(pool.pinned.values())
+        off = off_on(world, day, held)
+        pinned = {v for d, v in pool.pinned.items() if world.calendar.facts(d).season == season}
         for c in (c for c in pool.of(season) if c.visit not in off and c.visit not in pinned):
             problems[content.visit_by_id[c.visit].villager] = (*problems.get(content.visit_by_id[c.visit].villager, ()), c.visit)
         played = content.played_by_day.get(day)
@@ -51,9 +53,8 @@ class Rounds:
         here = set[str]()
         for visit in visits:
             who = content.visit_by_id[visit].villager
-            if visit in pinned:
+            if visit == pool.pinned.get(day):
                 here.add(who)
-                self.seen.add(visit)
                 continue
             left = self._left(problems, used)
             self.repeated += visit in self.seen and any(left[u] - self.seen for u in left)

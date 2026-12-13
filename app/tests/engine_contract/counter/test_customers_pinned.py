@@ -65,7 +65,6 @@ def test_draws_before_the_pinned_day_are_those_of_the_unpinned_pool_where_it_was
     assert 0 < moved < 40, "both kinds of seed were seen"
 
 
-@pytest.mark.xfail(strict=True, reason="#1079: a pin is spent and seen in every season")
 def test_a_pinned_visit_comes_as_an_ordinary_one_in_another_season() -> None:
     warm = [d for d in DAYS if d >= WARM_FROM]
     came = sum(any(PINNED in coming(PINNED_W, seed, d, s) for d in warm for s in SLOTS) for seed in range(40))

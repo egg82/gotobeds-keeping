@@ -1,14 +1,11 @@
 """The rounds checker (`sim/story/rounds.py`) reads a pin as the draw has it: on its pin day it is no draw and is not
 seen, and in another season it is an ordinary visit that takes its villager's turn."""
-import pytest
-
 from gotobeds_app.sim.story.rounds import Rounds
 from tests.sim_contract.lib import library
 
 PIN_DAY, PINNED, OTHER = 5, "ivy_hands_chilblains", "ivy_stomach_chill"
 
 
-@pytest.mark.xfail(strict=True, reason="#1079: a pin is spent and seen in every season")
 def test_the_pin_is_not_seen_on_its_day_and_takes_a_turn_in_another_season() -> None:
     world = library().world()
     rounds = Rounds()

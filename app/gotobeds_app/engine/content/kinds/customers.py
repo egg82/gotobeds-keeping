@@ -14,8 +14,8 @@ customer:  {"visit": visit id (a diagnosis visit that nothing else places), "sea
             (at least 1; default: every season), "events"?: [calendar event id, ...] (at least 1; default: every day: the
             entry comes only on days one of them falls), "when"?: a `when` of beat conditions only (the entry comes
             only on days after the latest day those beats are placed, and while they stand so: `engine/counter/customers.py`),
-            "day"?: int >= 1 (the entry is pinned: it takes that played day's first morning seat and is drawn on no
-            other day), "source"}
+            "day"?: int >= 1 (the entry is pinned: it takes that played day's first morning seat and is never drawn
+            on another day in its pinned season), "source"}
 ```
 
 `recur_gap` (optional): the days a villager's case family (their visits that open on the same first request line) waits
@@ -57,7 +57,8 @@ class Customer:
     when: When | None = None
     """None: nothing waits on the save; else beat conditions only, each beat placed on a played day."""
     day: int | None = None
-    """None: drawn by Chance; else pinned to this played day's first morning seat and drawn on no other."""
+    """None: drawn by Chance; else pinned to this played day's first morning seat and never drawn on another day in its
+    pinned season."""
 
 
 @dataclass(frozen=True)
