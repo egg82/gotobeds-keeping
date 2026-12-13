@@ -8,13 +8,13 @@ import pytest
 
 from gotobeds_app.content.known import checks as known_checks
 from gotobeds_app.content.known.checks import check_known, pool_known
-from gotobeds_app.engine import Slot
+from gotobeds_app.engine import Content, Recipe, Slot, World
 from gotobeds_app.services import shipped
 
 LIB = shipped()
 
 
-def _flagged(content=LIB.content) -> list[tuple[str, tuple[str, ...]]]:
+def _flagged(content: Content = LIB.content) -> list[tuple[str, tuple[str, ...]]]:
     return [(content.visits[int(p.where.split("[")[1].split("]")[0])].id, p.detail) for p in check_known(content, LIB.calendar)]
 
 
@@ -35,6 +35,8 @@ def test_a_recipe_a_scene_teaches_in_the_visits_slot_counts_as_known():
 
 def test_no_pool_visit_comes_before_the_recipe_it_can_owe_is_known(monkeypatch: pytest.MonkeyPatch):
     assert list(pool_known(LIB.content, LIB.calendar)) == []
-    monkeypatch.setattr(known_checks, "pool_owes", lambda world, recipe: False)
+    def never(_world: World, _recipe: Recipe) -> bool:
+        return False
+    monkeypatch.setattr(known_checks, "pool_owes", never)
     early = {p.detail[0] for p in pool_known(LIB.content, LIB.calendar)}
     assert early == {"goose_fat_rub", "warm_ginger", "barley_water", "camphor_ointment", "mustard_plaster", "oil_of_cloves"}

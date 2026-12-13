@@ -7,7 +7,7 @@ from dataclasses import replace
 from gotobeds_app.api.views.wall.ledger import ledger_entry
 from gotobeds_app.engine import SLOT_HOURS, EndSlot, Refused, Serve, Slot, State, World, apply, new_game
 from gotobeds_app.engine.supply.finish import finish_refusal
-from tests.guarantee_contract.test_slot_finish import _morning, _world
+from tests.guarantee_contract.test_slot_finish import morning_on, shut_world
 from tests.sim_contract.lib import library
 from tests.visits_contract.build import to_counter
 
@@ -51,8 +51,8 @@ def test_not_known_in_time_wins_over_no_counter_time():
     """The herb bed's angelica comes only in an afternoon: with the afternoon shut, a same-day promise has no counter time
     on day 184 and on day 180 is not known in time as well."""
     for day, reason in ((KNOWN, "no_counter_time"), (KNOWN - 4, "not_known_in_time")):
-        w = _world((day,))
-        assert finish_refusal(_morning(day, w), w, day, "angelica_draught") == reason
+        w = shut_world((day,))
+        assert finish_refusal(morning_on(day, w), w, day, "angelica_draught") == reason
 
 
 def test_a_recipe_the_pool_can_owe_is_never_refused_for_its_known_day():
