@@ -21,6 +21,7 @@
   justify-items: start; min-width: 0; max-width: none; padding: calc(var(--iu) * 1px) calc(var(--iu) * 2px); text-align: left; }
 [data-layout="wide"] .held > .sprite { grid-row: span 2; align-self: center; }
 [data-layout="wide"] .held .no-more { grid-column: 1 / -1; }
+[data-layout="wide"] .held-list:has(.noted) { grid-template-columns: minmax(0, 1fr); }
 [data-layout="wide"] .held .name { overflow-wrap: break-word; }
 
 /* The mortar's sheet: one card per recipe, what it uses and its hours before its button. */

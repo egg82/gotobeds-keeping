@@ -1,6 +1,7 @@
 """The record of once-limited lines that were shown (`State.said`): a line limited to once a save, such as a news line
 (`news.py`), is written when it is rendered, and the rest of the game reads it as `was_said`. A line that
-may repeat is never written. A closer or a scene with its own once-limited lines calls `note_said` where it shows one."""
+may repeat is never written, except a bag vignette, written so the year's bag can pass over it (`idle.py`). A closer or a
+scene with its own once-limited lines calls `note_said` where it shows one."""
 
 from ..state import State, replace
 

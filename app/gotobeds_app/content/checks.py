@@ -14,6 +14,7 @@ from .when_checks import conditions
 from .placement.checks import check_days, check_placement
 from .customers.checks import check_customers
 from .exits.checks import check_exits
+from .idle.checks import check_idle
 from .years_marks.checks import check_years_marks, marks_lines
 from .endings.close_checks import end_card_lines
 from .days_passed.checks import check_days_passed, fragments
@@ -220,26 +221,6 @@ def _figure(content: Content) -> Iterator[Problem]:
         yield from (Problem(f"figure.{field}", "unknown_id") for field in ("passing", "jar") if getattr(figure, field) not in lines)
 
 
-def _idle(content: Content, calendar: Calendar) -> Iterator[Problem]:
-    idle = content.idle
-    if idle is None:
-        return
-    lines, seasons = {x.id for x in content.lines}, {s.id for s in calendar.seasons}
-    for i, v in enumerate(idle.vignettes):
-        if v.line not in lines:
-            yield Problem(f"idle.vignettes[{i}].line", "unknown_id")
-        if v.season is not None and v.season not in seasons:
-            yield Problem(f"idle.vignettes[{i}].season", "unknown_id")
-    for kind, vignettes in (("warm", idle.warm), ("once", idle.once)):
-        yield from (Problem(f"idle.{kind}[{i}].line", "unknown_id") for i, v in enumerate(vignettes) if v.line not in lines)
-    for season in sorted(seasons) if seasons else [None]:
-        yield from (Problem(f"idle.{'off' if off else 'plain'}.{season}", "empty_pool") for off in (False, True)
-                    if not idle.pool(off, season))
-        first = idle.held(season, 1)
-        yield from (Problem(f"idle.plain.{season}.before{first}", "empty_pool")
-                    for _ in (0,) if first is not None and not idle.pool(False, season, 1))
-
-
 def _shelves(content: Content) -> Iterator[Problem]:
     lines = {x.id for x in content.lines}
     yield from (Problem(f"shelves[{i}].clue[{k}]", "unknown_id") for i, s in enumerate(content.shelves)
@@ -284,7 +265,7 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
     Assessor, Ebba's figure, idle, customers, shelves, riding, supply, sourcing, terms, exits, returns, arrivals, the days-passed fragments); empty
     means sound."""
     return (*_refs(content, calendar, cases), *_speech(content), *_visits(content, cases),
-            *_recipes(content), *_cases(content, cases), *check_placement(content), *check_days(content, calendar), *check_stages(content, calendar), *_figure(content), *_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
+            *_recipes(content), *_cases(content, cases), *check_placement(content), *check_days(content, calendar), *check_stages(content, calendar), *_figure(content), *check_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_lots(content, calendar),
             *check_terms(content),
             *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content),

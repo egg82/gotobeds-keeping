@@ -9,7 +9,7 @@ route: {"to": ending id (the ending it is a route to), "name": text (says what s
         "best"?: [patron, ...] (each of their visits before the ending day served for the most trust, `trust.py`), "let_go"?: [patron, ...] (each of their visits let go),
         "let_go_every_visit"?: true (every visit of anyone let go), "harmless"?: true (no keeping, renewal, calling back
         or forgetting is ever worked), "works_late"?: true (each ring renewed only on the last night it holds, and each
-        forgetting burnt only on its due night)}
+        forgetting burnt only on its due night), "asks"?: [sourcing id, ...] (each asked for whenever it comes, `asking`)}
 ```
 
 Aims come first, then `best`, then the let-go aims, and a visit takes the first aim naming it. A route reaching no
@@ -26,7 +26,7 @@ from gotobeds_app.engine import Burn, CallBack, Command, EndSlot, Renew, State, 
 
 from ..players import Player
 from .placed import LET_GO, placed_days
-from .steer import Aim, once_per_state, steered
+from .steer import Aim, asking, once_per_state, steered
 from .trust import trust_aims
 
 ROUTES_FILE = Path(__file__).with_name("routes.json")
@@ -48,6 +48,8 @@ class Route:
     """The patrons whose visits it serves for the most trust."""
     late: bool = False
     """It renews each ring only on the last night it holds, and burns each forgetting only on its due night."""
+    asks: tuple[str, ...] = ()
+    """The sourcings it asks for whenever they come."""
 
 
 def _patron_visits(world: World, patrons: list[str], every: bool) -> tuple[Aim, ...]:
@@ -73,23 +75,26 @@ def _aims(world: World, data: dict[str, Any]) -> tuple[Aim, ...]:
 
 
 def bad_aims(world: World, route: Route) -> list[str]:
-    """Each aim of `route` naming a visit the content lacks, or a state that visit cannot stand in."""
-    visits = {v.id: v for v in world.content.visits}
+    """Each aim of `route` naming a visit the content lacks, or a state that visit cannot stand in, and each sourcing it
+    asks for that the content lacks."""
+    visits, sourcing = {v.id: v for v in world.content.visits}, {s.id for s in world.content.sourcing}
     return [f"{b}:{s}" for b, s in route.aims
-            if b not in visits or (s not in visits[b].on_outcome and s not in (*UNSERVED, OWED))]
+            if b not in visits or (s not in visits[b].on_outcome and s not in (*UNSERVED, OWED))] + \
+        [f"asks:{s}" for s in route.asks if s not in sourcing]
 
 
 def load_routes(world: World, path: Path = ROUTES_FILE) -> tuple[Route, ...]:
     data = json.loads(path.read_text())
     return tuple(Route(str(r["to"]), str(r["name"]), _aims(world, r), bool(r.get("harmless", False)),
-                       tuple(str(p) for p in r.get("best", ())), bool(r.get("works_late", False)))
+                       tuple(str(p) for p in r.get("best", ())), bool(r.get("works_late", False)),
+                       tuple(str(s) for s in r.get("asks", ())))
                  for r in data["routes"])
 
 
 def missing(route: Route, beat: str, kind: str) -> Route:
     """`route` with `beat` let go, whatever it aimed it at."""
     aims = ((beat, LET_GO[kind]), *(a for a in route.aims if a[0] != beat))
-    return Route(route.to, route.name, aims, route.harmless, route.best, route.late)
+    return Route(route.to, route.name, aims, route.harmless, route.best, route.late, route.asks)
 
 
 def early(state: State, world: World, command: Command) -> bool:
@@ -111,8 +116,11 @@ def on_its_last_night(state: State, world: World, command: Command) -> Command:
 
 def route_player(route: Route) -> Player:
     """The steered player for `route`'s aims; it ends the slot in place of a harmful working on a harmless route, and
-    of a renewal before the ring's last night or a forgetting before its due night on a route that works late."""
+    of a renewal before the ring's last night or a forgetting before its due night on a route that works late, and asks
+    for each sourcing the route `asks` whenever it comes."""
     player = steered(route.aims)
+    for sourcing in route.asks:
+        player = asking(player, sourcing)
     if not (route.harmless or route.late):
         return once_per_state(player)
 

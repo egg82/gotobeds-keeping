@@ -1,4 +1,5 @@
-"""The account book's load-time checks: `unknown_id` at `book.pages[i].villager` for a page naming no villager, then,
+"""The account book's load-time checks: `unknown_id` at `book.pages[i].villager` for a page naming no villager, `unknown_id` at
+`book.pages[i].remedy` for a page naming no counter remedy, then,
 when the book has any page, `missing_page` at `villagers[i]` for each villager without one; with an opening, `missing_backdrop`
 at `book.opening.lines[i]` for a line of its scene that names no backdrop, `unknown_id` at `book.opening.news` for a line not in its scene, `after_went`
 at `book.opening.ebba[i].on` for an entry of Ebba's dated after the day she walked out (`book.opening.went`, compared
@@ -19,10 +20,13 @@ def check_book(content: Content, calendar: Calendar) -> tuple[Problem, ...]:
 
 def _book(content: Content, calendar: Calendar) -> Iterator[Problem]:
     villagers = {v.id for v in content.villagers}
+    remedies = {r.id for r in content.remedies}
     pages = {p.villager for p in content.book.pages}
     for i, page in enumerate(content.book.pages):
         if page.villager not in villagers:
             yield Problem(f"book.pages[{i}].villager", "unknown_id")
+        if page.remedy is not None and page.remedy not in remedies:
+            yield Problem(f"book.pages[{i}].remedy", "unknown_id")
     if pages:
         yield from (Problem(f"villagers[{i}]", "missing_page") for i, v in enumerate(content.villagers) if v.id not in pages)
     opening = content.book.opening

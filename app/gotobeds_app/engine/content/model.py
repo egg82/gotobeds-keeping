@@ -47,7 +47,7 @@ class Span:
     their commission falls due (`"due"`), from the same calendar function the ledger shows it by; or, in a days-passed
     fragment (`kinds/days_passed.py`), the count in words (`"count"`), a weekday (`"weekday"`, `"first"`,
     `"last"`) or a feast's name (`"feast"`); or, in a news line, the name of what was given at the speaker's first case
-    of the season (`"given"`, `standing/first_case.py`); or, in a line saying a name written on Ebba's list, that patron's full name (`"name"`, `standing/blank_list.py`); or, in a line a stage's `found` adds, the rare ingredient the visit names, by its `said` (`"item"`, `marsh/written.py`); or, in a cart lot's bought line, what paid and the good (`"pays"`, `"good"`, `kinds/lots.py`); or, in a pool visit's promise line and call-back scene, the name of the remedy the commission owes (`"remedy"`); or, in a cart line on a squeeze, another promise's villager's first name (`"who"`, and a second's, `"other"`, `api/views/wall/squeeze.py`); `text` stands in where there is nothing to fill it from."""
+    of the season (`"given"`, `standing/first_case.py`); or, in a line saying a name written on Ebba's list, that patron's full name (`"name"`, `standing/blank_list.py`); or, in a line a stage's `found` adds, the rare ingredient the visit names, by its `said` (`"item"`, `marsh/written.py`), and the one the stage's previous showing recorded (`"item_before"`); or, in a cart lot's bought line, what paid and the good (`"pays"`, `"good"`, `kinds/lots.py`); or, in a pool visit's promise line and call-back scene, the name of the remedy the commission owes (`"remedy"`); or, in a cart line on a squeeze, another promise's villager's first name (`"who"`, and a second's, `"other"`, `api/views/wall/squeeze.py`); `text` stands in where there is nothing to fill it from."""
 
 
 @dataclass(frozen=True)
@@ -230,8 +230,7 @@ class Visit:
     ending while they are in the shop (`api/counter_views.py`, `said_lines`). A way of ending with no key shows no exit:
     a scene of the same villager that follows carries it (`Scene.leaves`)."""
     second_chance_of: str | None = None
-    """The ask visit this one offers again: while that one stands unmet or left, its standing reads as this one's once this
-    has one (`passing/stood.py`), so what waits on the first visit's result also holds for this one's. Ask visits only."""
+    """The ask visit this one offers again: once this has a standing, that visit stands as it does (`passing/stood.py`). Ask visits only."""
     returns: str | None = None
     """The scene of the villager calling back for a remedy set aside for this visit (`counter/aside.py`): placed by the
     engine at the start of the next front-room slot entered, never by the days. Required of a visit whose reply hands
@@ -257,6 +256,7 @@ class Visit:
     the second request line, so a return's grid can be read from what it says."""
     opening_when: tuple[When | None, ...] = ()
     """The `when` each opening line carries (`counter/news.py`), or () when none does."""
+    reaction: Mapping[str, tuple[str, ...]] = MappingProxyType({})
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))

@@ -98,7 +98,8 @@
    "declinable": false,
    "let_go": null,
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "wants": [
@@ -161,7 +162,8 @@
    "name": "Eel",
    "icon": "fish",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "salt",
@@ -169,7 +171,8 @@
    "name": "Salt",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "valerian",
@@ -177,7 +180,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [
@@ -416,6 +420,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -427,6 +432,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -438,6 +444,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -449,6 +456,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -460,6 +468,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     }
    ]
@@ -564,6 +573,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -575,6 +585,7 @@
      "used_in": [],
      "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -586,6 +597,7 @@
      "used_in": [],
      "label": "For anyone who can't sleep.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -597,6 +609,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -608,6 +621,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -619,6 +633,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     }
    ]
@@ -723,6 +738,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -734,6 +750,7 @@
      "used_in": [],
      "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -745,6 +762,7 @@
      "used_in": [],
      "label": "For anyone who can't sleep.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -756,6 +774,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -767,6 +786,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -778,6 +798,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     }
    ]

@@ -6,7 +6,8 @@ stock into one counter remedy.
 
 - `unknown_recipe`: no recipe has that id, or it is not known yet: a recipe is known from its `known_day`'s
   `known_slot` onward (later slots that day, and every later day), or from the moment a scene whose `guides_make` names
-  it is at the counter (Ebba's label teaches the sleep tea straight after Bryony's visit), and after it is seen.
+  it is at the counter (Ebba's label teaches the sleep tea straight after Bryony's visit), and after it is seen, or,
+  for a recipe whose remedy a pool visit can owe, from the first accepted promise owing it (`standing/recipes.py`).
 - `wrong_slot`: the night is the back room's; only the morning and afternoon are front-counter slots.
 - `book_away`: the Assessor has Ebba's recipe book (`marsh/assessor.py`, `book_back`) and the recipe is not known by
   heart (`by_heart`: made until its hours reached the last entry of its list).
@@ -32,14 +33,14 @@ from typing import Literal
 from .commands import Make
 from .counter.aside import aside, asidable
 from .supply.finish import hours_now
-from .counter.visits import counter
 from .counter.wants import made
 from .content import Recipe
-from .day import ORDER, Slot
+from .day import Slot
 from .errors import Refused
 from .marsh.assessor import book_back, by_heart
 from .slots import spend
 from .standing.known import tried, use
+from .standing.recipes import recipe_known
 from .state import State, replace
 from .stock import put, take
 from .world import World
@@ -48,16 +49,9 @@ from .endings.after import frozen
 COUNTER_SLOTS = (Slot.MORNING, Slot.AFTERNOON)
 
 
-def _known(state: State, world: World, recipe: Recipe) -> bool:
-    if (state.day, ORDER.index(state.slot)) >= (recipe.known_day, ORDER.index(recipe.known_slot)):
-        return True
-    guides = {s.id for s in world.content.scenes if s.guides_make == recipe.id}
-    return counter(state, world) in guides or any(b in guides and r == "seen" for b, r in state.results)
-
-
 def known_recipes(state: State, world: World) -> tuple[Recipe, ...]:
     """The recipes the shopkeeper knows at `state`'s day and slot, in data order, makeable now or not."""
-    return tuple(r for r in world.content.recipes if _known(state, world, r))
+    return tuple(r for r in world.content.recipes if recipe_known(state, world, r))
 
 
 def _mastered(state: State, recipe: Recipe) -> State:
@@ -77,7 +71,7 @@ def stopped(world: World, recipe: Recipe) -> bool:
 
 def make(state: State, world: World, command: Make) -> State:
     recipe = next((r for r in world.content.recipes if r.id == command.recipe), None)
-    if recipe is None or not _known(state, world, recipe):
+    if recipe is None or not recipe_known(state, world, recipe):
         raise Refused("unknown_recipe")
     if state.slot not in COUNTER_SLOTS:
         raise Refused("wrong_slot")

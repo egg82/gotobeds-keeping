@@ -17,7 +17,8 @@ and `reason` one of:
   except in an enum field, where it is `bad_value`); a bool is not an int.
 - `bad_value`: right type, value not allowed: an enum outside its list, an int below its minimum, a list shorter than
   its minimum, an empty `on_outcome` or recipe `inputs`, played days not in strictly ascending `day` order (after
-  `after` is resolved), a played day's `after.beat` that no earlier played day places, two of an
+  `after` is resolved), a played day's `after.beat` that no earlier played day places, a recipe's `known_from.beat` that
+  no played day places, two of an
   ask visit's `picks` naming one `outcome` (reported at `picks`).
 - `duplicate_id`: an id repeated within villagers, ingredients, remedies, recipes, lines, visits, rings, rumours or sourcing, a scene id equal to a
   visit id or an earlier scene id (visits and scenes share one namespace, the beats), or a remedy id equal to an
@@ -37,8 +38,9 @@ villager:   {"id", "name", "role": "patron" | "regular" | "keeper", "portrait"?:
 ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false),
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
              "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`),
-             "rare"?: bool (the Assessor's weighing writes it down when the shelves hold it; default false), "said"?: str (lower
-             case, as a line says it mid-sentence: exactly when `rare`, else `missing_field` or `unknown_field` there), "source"}
+             "rare"?: int >= 1 (its place in the Assessor's weighing order, 1 first, ties in data order: the weighing writes it
+             down when the shelves hold it; absent: not rare), "said"?: str (lower case, as a line says it mid-sentence:
+             exactly when `rare`, else `missing_field` or `unknown_field` there), "source"}
   supply:   {"kind": "herb_bed"} | {"kind": "event", "event": calendar event id}
           | {"kind": "trade", "villager": id} | {"kind": "forage", "villager": id}
 remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
@@ -46,8 +48,10 @@ remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day 
              "noun"?: str (lower case, without the ingredient's name: "ointment"; a line naming whose remedy it is), "source"}
             a counter remedy: a trade's price, or what a diagnosis remedy's serve hands over
 recipe:     {"id", "inputs": {ingredient id: int >= 1, ...} (at least 1), "hours": int >= 1 | [int >= 1, ...] (never rising), "makes": remedy id,
-             "known_from": {"day": int >= 1, "slot": "morning" | "afternoon" | "night"}, "unchanged"?: line id,
+             "known_from": {"day": int >= 1, "slot": "morning" | "afternoon" | "night"} | {"beat": beat id}, "unchanged"?: line id,
              "author"?: "ebba" (default) | "you", "source"}   unchanged: the shop's line when an input is kept, so nothing is made;
+            known_from by beat: the day and slot the played day placing that beat puts it in, so the recipe moves with the
+            visit that owes it; resolved at parse, `Recipe.known_day` and `known_slot` are the result;
             hours: a list is the cost by times made, the last entry holding after that
 sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "hours": int >= 1,
              "brings": {ingredient id: int >= 1, ...} (at least 1), "wants"?: [remedy id, ...] (at least 1),
@@ -120,7 +124,8 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
                       "picks": [{"outcome": id, "name": str, "lines": [line id, ...] (at least 1)}, ...] (at least
                                1; lines: said when it is chosen), "on_outcome": as a diagnosis's, keyed by pick
                                `outcome` (each promising a keeping or a releasing), "due_in_days": int >= 1, "hangs"?: as a diagnosis's, "when"?: as a
-                               diagnosis's
+                               diagnosis's, "reaction"?: {outcome id: [scene or visit id, ...], ...} (the beats that carry
+                               the reaction to an outcome no echo scene answers: `check_asker_echoes`)
 scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's voice alone), "lines": [line id, ...], "source",
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
                       that beat stands in one of these: `When`), or {"trust": patron id, "is": [trust band, ...]

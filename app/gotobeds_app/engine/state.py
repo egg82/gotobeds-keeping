@@ -195,7 +195,7 @@ class State:
     said: tuple[tuple[str, str, int], ...] = ()
     """(where, line id, day) for each once-limited line that was shown, in order: `where` is what showed it (a visit id for a
     news candidate with a `when`), `day` the day it was shown, and the record is what a later once-limited line and a `when` on `said` read
-    (`counter/said.py`). A line that may repeat is never written. Added at format 2."""
+    (`counter/said.py`). A line that may repeat is never written, except a bag vignette, written for the year's bag (`counter/idle.py`). Added at format 2."""
 
     warm: Warm = Warm()
     """The warm lines heavy beats are still owed (`counter/warm.py`). Added at format 3."""
