@@ -91,6 +91,10 @@ single plant (Tom's three bog myrtle), and a load-time check holds every binding
 (`check_capped`, `content/source_checks.py`). 3 is that floor; a measure of
 the number is to come.
 
+What the shop spends the bed's plants on: a remedy's inputs, a smoke's and a burning's binds (#991). A memory forgetting spends
+one dry sage and the bog myrtle its bundle binds (#1128), so sage is no longer the bed's unused plant; the most one burning
+binds of a single plant is still Tom's three bog myrtle.
+
 The card says what the cap cut: each plant `count` is what comes in now and `clipped` how many stay in the bed
 (`BringView`), with `cap` on the card (`SourcingView`), and the page adds "The shelf holds 3 sage at most, so 1 isn't
 picked." for each plant cut ("so 2 aren't picked." for more than one) and "Not picked" under a plant that does not come.

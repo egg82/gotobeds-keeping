@@ -550,7 +550,9 @@ costs nothing, and each later case teaches its own new idea.
 
 A forgetting is fire spreading through a bound bundle at the hearth (design doc, the minigames paragraph; the mock-up's
 "Burning Lettice's bundle"), burnt at night for a commission whose reply `forgets` a forgetting case. Each herb holds
-one of the asker's memories. Dry reed burns and passes fire along every thread tied to it; bog myrtle burns one way,
+one of the asker's memories. A memory bundle binds one dry sage (#1128): one reed piece that every solution burns is sage, so the
+burn spends one sage whichever way the bundle is solved. Sage was the bed's only unused plant and the herbals hold it good for the
+memory. The mechanic is reed's, so no puzzle changes. Dry reed burns and passes fire along every thread tied to it; bog myrtle burns one way,
 catching only from the herb behind it and passing only to the herb ahead; damp moss never burns. Before lighting, the
 player may wet one herb, which will not catch, and cut one thread, which fire cannot cross. Every herb that burns is
 forgotten. The case says which memories must go, which must stay and, if there is one, which the asker would rather
