@@ -1,6 +1,6 @@
 {
  "save_id": 36,
- "commands": 135,
+ "commands": 145,
  "day": 35,
  "month": 3,
  "day_of_month": 8,
@@ -422,7 +422,7 @@
      "ingredient": {
       "id": "pearl_barley",
       "name": "Pearl barley",
-      "icon": "salt"
+      "icon": "pearl_barley"
      },
      "count": 1
     }
@@ -436,7 +436,7 @@
      "ingredient": {
       "id": "pearl_barley",
       "name": "Pearl barley",
-      "icon": "salt"
+      "icon": "pearl_barley"
      },
      "count": 1,
      "short": 1,
@@ -468,7 +468,7 @@
      "ingredient": {
       "id": "cloves",
       "name": "Cloves",
-      "icon": "salt"
+      "icon": "cloves"
      },
      "count": 1
     }
@@ -482,7 +482,7 @@
      "ingredient": {
       "id": "cloves",
       "name": "Cloves",
-      "icon": "salt"
+      "icon": "cloves"
      },
      "count": 1,
      "short": 1,
@@ -514,7 +514,7 @@
      "ingredient": {
       "id": "camphor",
       "name": "Camphor",
-      "icon": "salt"
+      "icon": "camphor"
      },
      "count": 1
     }
@@ -528,7 +528,7 @@
      "ingredient": {
       "id": "camphor",
       "name": "Camphor",
-      "icon": "salt"
+      "icon": "camphor"
      },
      "count": 1,
      "short": 1,
@@ -560,7 +560,7 @@
      "ingredient": {
       "id": "ginger",
       "name": "Ginger",
-      "icon": "salt"
+      "icon": "ginger"
      },
      "count": 1
     }
@@ -574,7 +574,7 @@
      "ingredient": {
       "id": "ginger",
       "name": "Ginger",
-      "icon": "salt"
+      "icon": "ginger"
      },
      "count": 1,
      "short": 1,
@@ -606,7 +606,7 @@
      "ingredient": {
       "id": "goose_fat",
       "name": "Goose fat",
-      "icon": "salt"
+      "icon": "goose_fat"
      },
      "count": 1
     }
@@ -620,7 +620,7 @@
      "ingredient": {
       "id": "goose_fat",
       "name": "Goose fat",
-      "icon": "salt"
+      "icon": "goose_fat"
      },
      "count": 1,
      "short": 1,
@@ -652,7 +652,7 @@
      "ingredient": {
       "id": "mustard_seed",
       "name": "Mustard seed",
-      "icon": "salt"
+      "icon": "mustard_seed"
      },
      "count": 1
     }
@@ -666,7 +666,7 @@
      "ingredient": {
       "id": "mustard_seed",
       "name": "Mustard seed",
-      "icon": "salt"
+      "icon": "mustard_seed"
      },
      "count": 1,
      "short": 1,

@@ -39,7 +39,9 @@ puts them on days. Where the bible and this table differ, the bible wins and the
   "Every played day is worth playing").
 - **Ordinary customers have no rows.** Each played morning before the ending day writes how many come after its beats
   (`customers` in `days.json`): one on days 1 and 2 and on every anchor day the story does not fill (day 61 has two, so Ivy's Easter line can be said), else three, fewer on a day whose own beats bring most of the regulars they are drawn from. Who comes is the seed's (`docs/decisions/counter.md`, "The front room's ordinary
-  customers").
+  customers"). One turned away, or whose promise is let go or lapses, is noticed on a later played
+  morning from day 3, after the day's beats, at most one such line a day (`docs/decisions/counter.md`, "An ordinary
+  customer let down is echoed").
 - **The nine nights are ordinary nights in this year.** They close the back room only in the "Nine nights" ending,
   which plays at the next year's nine nights (the table's last section); once an ending is fixed nothing falls due
   (`docs/decisions/endings.md`, "Once an ending is fixed, play is its own scenes"), so the loader's check of deadlines leaves that

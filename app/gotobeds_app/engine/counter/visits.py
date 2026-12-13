@@ -6,8 +6,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
 - `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
   visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
   `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"` (an ordinary
-  customer, `customers.py`, records nothing: nothing of theirs is kept, so nothing echoes, and their villager goes on
-  `State.met`); a trade or ask
+  customer, `customers.py`, also goes on `State.let_down`, `lapsing/pool_echo.py`, unless it goes before reaching the counter:
+  then it records nothing); a trade or ask
   visit records `"left"`, unless it `settles` (it makes its trade at no hours: `settle_trade`); a scene records `"seen"`
   and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
@@ -70,8 +70,9 @@ from ..content import Reply, Visit
 from ..endings.after import scene_step
 from ..marsh.written import note_written
 from .lapsing.lapse import lapse
+from .lapsing.pool_echo import note_echo, note_let_down
 from .wants import put_up
-from .customers import is_customer, serve_hours
+from .customers import serve_hours
 from ..standing.first_case import note_first_case
 from .order import behind, counter, gone, showing
 from ..standing.patrons import kept, record_asker
@@ -97,7 +98,7 @@ def _record(state: State, beat: str, result: str) -> State:
 def _seen(state: State, world: World, beat: str) -> State:
     """The scene `beat` recorded `"seen"`, its cast letting go of the ring its `lets_go` names, and what its `step` writes."""
     scene = next((s for s in world.content.scenes if s.id == beat), None)
-    after = _record(note_written(state, world, beat), beat, "seen")
+    after = note_echo(_record(note_written(state, world, beat), beat, "seen"), world, beat)
     ring = scene.lets_go if scene is not None else None
     for holder in scene.cast if scene is not None and ring is not None else ():
         after = let_go(after, ring or "", holder)
@@ -154,7 +155,7 @@ def _go(state: State, world: World, beat: str) -> State:
     state = hang(state, world, visit)
     if visit.kind == "diagnosis" and visit.due_in_days is not None:
         return replace(state, ledger=(*state.ledger, Open(beat, state.day + visit.due_in_days)))
-    return state if is_customer(world, beat) else _record(state, beat, "left")
+    return note_let_down(_record(state, beat, "left"), world, beat, "left", state.day)
 
 
 def let_go_one(state: State, world: World) -> tuple[str, State] | None:

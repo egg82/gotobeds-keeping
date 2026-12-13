@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 693,
+ "commands": 705,
  "day": 417,
  "month": 3,
  "day_of_month": 25,
@@ -28,24 +28,6 @@
    "kind": "ingredient",
    "name": "Eel",
    "icon": "fish",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "honey",
-   "kind": "ingredient",
-   "name": "Honey",
-   "icon": "honey",
-   "count": 2,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "linctus",
-   "kind": "remedy",
-   "name": "Chest linctus",
-   "icon": "linctus",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -183,7 +165,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Warm ginger",
+  "next_memory": "Mustard plaster",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {

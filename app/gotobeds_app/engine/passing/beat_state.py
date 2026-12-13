@@ -7,11 +7,13 @@ for one on `way`, on how far that patron's way has come (`standing/pages.py`), f
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
 (`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning, or any morning so far, is slept through, for one on `made`, on whether any recipe, or the one named, has been made, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`), and for one on
 `first_case`, on how that villager's first pool case of this season went (`standing/first_case.py`), and for one on
-`lapsed`, on which promise of those visits lapsed (`standing/lapsed.py`). A
+`pool`, on that villager's ordinary visit let down and echoed today (`counter/lapsing/pool_echo.py`),
+and for one on `lapsed`, on which promise of those visits lapsed (`standing/lapsed.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
 from ..content import When
+from ..counter.lapsing.pool_echo import pool_state
 from ..counter.said import was_said
 from ..standing.first_case import first_case
 from ..standing.lapsed import lapse_holds
@@ -75,6 +77,8 @@ def _at(state: State, world: World, c: When) -> str:
         return "in" if world.calendar.within(state.day, c.calendar, *c.within) else "out"
     if c.first_case is not None:
         return first_case(state, world, c.first_case)
+    if c.pool is not None:
+        return pool_state(state, world, c.pool)
     if c.said is not None:
         return "said" if was_said(state, c.said) else "unsaid"
     if c.years == "left":

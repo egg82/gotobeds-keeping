@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 195,
+ "commands": 207,
  "day": 47,
  "month": 3,
  "day_of_month": 20,
@@ -67,99 +67,8 @@
    "not_known_in_time": false
   }
  ],
- "wants": [
-  {
-   "scene": "nan_in_for_linctus",
-   "recipe": "linctus",
-   "line": {
-    "id": "want_linctus_come",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "You have the honey and sage for Nan's linctus.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null,
-    "hand": null,
-    "winter": null
-   },
-   "come": true,
-   "under": {
-    "id": "want_linctus_now",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "You can make Nan's linctus now.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null,
-    "hand": null,
-    "winter": null
-   },
-   "make_hours": 2,
-   "make_refused": null,
-   "decline": null,
-   "who": "Nan",
-   "event": null,
-   "event_name": null,
-   "arrives": null
-  }
- ],
+ "wants": [],
  "stock": [
-  {
-   "id": "angelica",
-   "kind": "ingredient",
-   "name": "Angelica",
-   "icon": "angelica",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "bog_myrtle",
-   "kind": "ingredient",
-   "name": "Bog myrtle",
-   "icon": "myrtle",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "comfrey",
-   "kind": "ingredient",
-   "name": "Comfrey",
-   "icon": "comfrey",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "honey",
-   "kind": "ingredient",
-   "name": "Honey",
-   "icon": "honey",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
   {
    "id": "reed_salve",
    "kind": "remedy",
@@ -170,15 +79,6 @@
    "ebba_notes": [
     "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
    ]
-  },
-  {
-   "id": "sage",
-   "kind": "ingredient",
-   "name": "Sage",
-   "icon": "sage",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
   },
   {
    "id": "salt",
@@ -336,8 +236,45 @@
    "author": "you",
    "forgotten": false,
    "hours": 2,
-   "refused": null,
-   "missing": [],
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "angelica",
+      "name": "Angelica",
+      "icon": "angelica"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      }
+     ]
+    },
+    {
+     "ingredient": {
+      "id": "comfrey",
+      "name": "Comfrey",
+      "icon": "comfrey"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      }
+     ]
+    }
+   ],
    "owed_to": [],
    "preselected": null
   },
@@ -428,7 +365,7 @@
      "ingredient": {
       "id": "pearl_barley",
       "name": "Pearl barley",
-      "icon": "salt"
+      "icon": "pearl_barley"
      },
      "count": 1
     }
@@ -442,7 +379,7 @@
      "ingredient": {
       "id": "pearl_barley",
       "name": "Pearl barley",
-      "icon": "salt"
+      "icon": "pearl_barley"
      },
      "count": 1,
      "short": 1,
@@ -474,7 +411,7 @@
      "ingredient": {
       "id": "cloves",
       "name": "Cloves",
-      "icon": "salt"
+      "icon": "cloves"
      },
      "count": 1
     }
@@ -488,7 +425,7 @@
      "ingredient": {
       "id": "cloves",
       "name": "Cloves",
-      "icon": "salt"
+      "icon": "cloves"
      },
      "count": 1,
      "short": 1,
@@ -520,7 +457,7 @@
      "ingredient": {
       "id": "camphor",
       "name": "Camphor",
-      "icon": "salt"
+      "icon": "camphor"
      },
      "count": 1
     }
@@ -534,7 +471,7 @@
      "ingredient": {
       "id": "camphor",
       "name": "Camphor",
-      "icon": "salt"
+      "icon": "camphor"
      },
      "count": 1,
      "short": 1,
@@ -566,7 +503,7 @@
      "ingredient": {
       "id": "ginger",
       "name": "Ginger",
-      "icon": "salt"
+      "icon": "ginger"
      },
      "count": 1
     }
@@ -580,7 +517,7 @@
      "ingredient": {
       "id": "ginger",
       "name": "Ginger",
-      "icon": "salt"
+      "icon": "ginger"
      },
      "count": 1,
      "short": 1,
@@ -612,7 +549,7 @@
      "ingredient": {
       "id": "goose_fat",
       "name": "Goose fat",
-      "icon": "salt"
+      "icon": "goose_fat"
      },
      "count": 1
     }
@@ -626,7 +563,7 @@
      "ingredient": {
       "id": "goose_fat",
       "name": "Goose fat",
-      "icon": "salt"
+      "icon": "goose_fat"
      },
      "count": 1,
      "short": 1,
@@ -658,7 +595,7 @@
      "ingredient": {
       "id": "mustard_seed",
       "name": "Mustard seed",
-      "icon": "salt"
+      "icon": "mustard_seed"
      },
      "count": 1
     }
@@ -672,7 +609,7 @@
      "ingredient": {
       "id": "mustard_seed",
       "name": "Mustard seed",
-      "icon": "salt"
+      "icon": "mustard_seed"
      },
      "count": 1,
      "short": 1,
@@ -712,38 +649,6 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 1,
-   "refused": null,
-   "missing": [],
-   "owed_to": [],
-   "preselected": null
-  },
-  {
-   "id": "linctus",
-   "makes": {
-    "id": "linctus",
-    "name": "Chest linctus"
-   },
-   "inputs": [
-    {
-     "ingredient": {
-      "id": "honey",
-      "name": "Honey",
-      "icon": "honey"
-     },
-     "count": 1
-    },
-    {
-     "ingredient": {
-      "id": "sage",
-      "name": "Sage",
-      "icon": "sage"
-     },
-     "count": 1
-    }
-   ],
-   "author": "ebba",
-   "forgotten": false,
-   "hours": 2,
    "refused": null,
    "missing": [],
    "owed_to": [],
@@ -828,14 +733,9 @@
      "id": "sage",
      "name": "Sage",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
-     "used_in": [
-      {
-       "id": "linctus",
-       "name": "Chest linctus"
-      }
-     ],
+     "held_now": 0,
+     "held_after": 1,
+     "used_in": [],
      "label": null,
      "no_more": false,
      "ebba_notes": [],
@@ -845,8 +745,8 @@
      "id": "comfrey",
      "name": "Comfrey",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
+     "held_now": 0,
+     "held_after": 1,
      "used_in": [
       {
        "id": "fog_syrup",
@@ -862,8 +762,8 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
+     "held_now": 0,
+     "held_after": 1,
      "used_in": [],
      "label": null,
      "no_more": false,
@@ -874,8 +774,8 @@
      "id": "angelica",
      "name": "Angelica",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 2,
+     "held_now": 0,
+     "held_after": 1,
      "used_in": [
       {
        "id": "fog_syrup",
@@ -902,7 +802,7 @@
      "ingredient": {
       "id": "ginger",
       "name": "Ginger",
-      "icon": "salt"
+      "icon": "ginger"
      },
      "count": 1
     }
@@ -963,14 +863,14 @@
      "name": "Sage",
      "kind": "ingredient",
      "said": "sage",
-     "held": 1
+     "held": 0
     },
     {
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
      "said": "bog myrtle",
-     "held": 1
+     "held": 0
     }
    ],
    "takeable": true,
@@ -1032,14 +932,9 @@
      "id": "sage",
      "name": "Sage",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
-     "used_in": [
-      {
-       "id": "linctus",
-       "name": "Chest linctus"
-      }
-     ],
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
      "label": null,
      "no_more": false,
      "ebba_notes": [],
@@ -1049,8 +944,8 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
+     "held_now": 0,
+     "held_after": 0,
      "used_in": [],
      "label": null,
      "no_more": false,
@@ -1072,7 +967,7 @@
      "ingredient": {
       "id": "mustard_seed",
       "name": "Mustard seed",
-      "icon": "salt"
+      "icon": "mustard_seed"
      },
      "count": 1
     }
@@ -1133,14 +1028,14 @@
      "name": "Sage",
      "kind": "ingredient",
      "said": "sage",
-     "held": 1
+     "held": 0
     },
     {
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
      "said": "bog myrtle",
-     "held": 1
+     "held": 0
     }
    ],
    "takeable": true,
@@ -1202,14 +1097,9 @@
      "id": "sage",
      "name": "Sage",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
-     "used_in": [
-      {
-       "id": "linctus",
-       "name": "Chest linctus"
-      }
-     ],
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
      "label": null,
      "no_more": false,
      "ebba_notes": [],
@@ -1219,8 +1109,8 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
+     "held_now": 0,
+     "held_after": 0,
      "used_in": [],
      "label": null,
      "no_more": false,
@@ -1242,7 +1132,7 @@
      "ingredient": {
       "id": "camphor",
       "name": "Camphor",
-      "icon": "salt"
+      "icon": "camphor"
      },
      "count": 1
     }
@@ -1303,14 +1193,14 @@
      "name": "Sage",
      "kind": "ingredient",
      "said": "sage",
-     "held": 1
+     "held": 0
     },
     {
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
      "said": "bog myrtle",
-     "held": 1
+     "held": 0
     }
    ],
    "takeable": true,
@@ -1372,14 +1262,9 @@
      "id": "sage",
      "name": "Sage",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
-     "used_in": [
-      {
-       "id": "linctus",
-       "name": "Chest linctus"
-      }
-     ],
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
      "label": null,
      "no_more": false,
      "ebba_notes": [],
@@ -1389,8 +1274,8 @@
      "id": "bog_myrtle",
      "name": "Bog myrtle",
      "kind": "ingredient",
-     "held_now": 1,
-     "held_after": 1,
+     "held_now": 0,
+     "held_after": 0,
      "used_in": [],
      "label": null,
      "no_more": false,

@@ -112,13 +112,15 @@ def test_day_one_brings_one_customer_after_bryony_and_the_label_and_day_two_one_
     assert counter(state, WORLD) == one[0], "the first unguided practice comes once the guided First is done"
 
 
-def test_letting_a_customer_go_records_nothing_and_serving_one_records_only_its_outcome() -> None:
+def test_letting_a_customer_go_records_only_left_and_serving_one_records_only_its_outcome() -> None:
+    """A customer turned away records `"left"` (docs/decisions/counter.md, "An ordinary customer let down is echoed")."""
     state = new_game(1, WORLD)
     for command in DAY_ONE:
         state = apply(state, command, WORLD)
     visit = WORLD.content.visit_by_id[counter(state, WORLD) or ""]
     gone = apply(state, Next(), WORLD)
-    assert (gone.results, gone.ledger, gone.stock, gone.trust) == (state.results, state.ledger, state.stock, state.trust)
+    assert gone.results == (*state.results, (visit.id, "left")) and gone.let_down == ((visit.id, "left", state.day),)
+    assert (gone.ledger, gone.stock, gone.trust) == (state.ledger, state.stock, state.trust)
     assert counter(gone, WORLD) != visit.id
     answer = winners(LIB.cases[visit.case or ""])[0]
     served = apply(state, Serve(visit.id, answer.condition, answer.remedy), WORLD)

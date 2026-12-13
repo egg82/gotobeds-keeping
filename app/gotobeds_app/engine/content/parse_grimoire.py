@@ -3,7 +3,7 @@ Ebba writes about an ingredient, a villager or a patron's way back to Ebba. Whic
 (`standing/known.py`). Format, in `grimoire.json` (an optional content kind, empty when absent):
 
 ```
-grimoire: {"tags": [tag, ...], "entries": [entry, ...], "record"?: {"found", "real_trouble", "not_seen_to", "yes", "no", "misread_one", "misread_two", "misread_ring"}}
+grimoire: {"tags": [tag, ...], "entries": [entry, ...], "record"?: {"found", "real_trouble", "not_seen_to", "let_go", "yes", "no", "misread_one", "misread_two", "misread_ring"}}
 tag:      {"id", "name"}   an ingredient's `tags` name these ids; `name` is display text
 entry:    {"id", "about": {"ingredient": id} | {"villager": id} | {"way": patron id} | {"list": patron id or "you"} (exactly one key),
            "hand": "mine" | "ebba" (whose writing it is), "kind": "fact" | "guess" | "gap", "text",
@@ -114,7 +114,7 @@ def grimoire_from_data(data: Any, where: str = "") -> Grimoire:
 
 
 def _record(data: Any, where: str) -> RecordWords:
-    o = obj(data, where, ("found", "real_trouble", "not_seen_to", "yes", "no", *MISREAD_FIELDS))
+    o = obj(data, where, ("found", "real_trouble", "not_seen_to", "let_go", "yes", "no", *MISREAD_FIELDS))
     words = {k: text(v, at(where, k)) for k, v in o.items()}
     for k, fields in MISREAD_FIELDS.items():
         if _template_fields(words[k]) != fields:

@@ -14,6 +14,7 @@ from .story.measured import MIN_N, SAMPLE_LIMIT
 from .policies import Measured, Taken, unfound, unpicked
 from .guarantee.pays import declined_rows, policy_rows, run_fields, settled_rows
 from .readout import REPEAT_TARGET, RUN_HOURS
+from .guarantee.refusing import Echoes
 from .run import Failure, Run
 from .story.close import tally
 from .story.marks import Density
@@ -48,6 +49,13 @@ def print_guaranteed(run: Run) -> None:
               violations=len(run.failures))
     for failure in run.failures:
         print_failure(failure)
+
+
+def print_refusing(run: Run, echoes: Echoes) -> None:
+    """One refuse-everything run's echo numbers (`refusing.py`)."""
+    logs.info(LOG, "sim.refusing", seed=run.seed, final_day=run.state.day, commands=len(run.log), shown=echoes.shown,
+              most_in_a_day=echoes.most_in_a_day, most_per_season=echoes.most_per_season, repeated=echoes.repeated,
+              held=echoes.held, dropped=echoes.dropped, violations=len(echoes.problems))
 
 
 def print_branch(branch: Branch) -> None:
@@ -245,16 +253,6 @@ def print_slept(run: Run) -> None:
     slept = run.readout.slept
     logs.info(LOG, "sim.slept_mornings", seed=run.seed, player=run.player, slept=slept.total, unplayed=len(slept.unplayed),
               nights=",".join(f"{s.night}:{s.day}" for s in slept.unplayed) or "-")
-
-
-def print_cobb_again(run: Run, world: World) -> None:
-    """How often the run's Cobb visits went past the end of a stage's again-list (`story/cobb/again.py`): per stage with a
-    list, its showings and the ones past the end, which say the last again-scene again. A readout, never a failure."""
-    law = world.content.assessor
-    out = run.readout.cobb_again
-    stages = [s.id for s in law.stages if s.again] if law is not None else []
-    logs.info(LOG, "sim.cobb_again", seed=run.seed, player=run.player,
-              **{f"{k}_{n}": getattr(out, n)[k] for k in stages for n in ("shown", "repeated")})
 
 
 def print_taking(taking: Taking) -> None:
