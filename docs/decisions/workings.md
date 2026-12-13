@@ -546,7 +546,8 @@ player may wet one herb, which will not catch, and cut one thread, which fire ca
 forgotten. The case says which memories must go, which must stay and, if there is one, which the asker would rather
 keep. The reading says what the fire would do after every pencilled choice, so trying costs nothing; a plan that does
 not forget (lit on moss or the wetted herb, burning a memory that must stay, or leaving one that must go) is never
-offered and costs nothing. It gets its own soot-black ground, herbs laid loose and bound in black thread, so it never
+offered and costs nothing. One thread is cut at a time: cutting a second ties the first again, and that is not silent (a refused or
+undone action is shown): the closing thread's knot shakes as a refusal does, and the rules panel says so (#978). It gets its own soot-black ground, herbs laid loose and bound in black thread, so it never
 reads as a cord.
 
 Each herb has an authored place on the hearth (`at`: across as a percentage of the bundle's width, down in em), so a
