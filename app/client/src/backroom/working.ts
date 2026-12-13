@@ -8,6 +8,7 @@ import '../counter/counter.css';
 import '../counter/talk/talk.css';
 import { postCommand, type Outcome, type Screen, type UnthreadingView } from '../api';
 import { refuse } from '../counter/dom';
+import { sayFailed } from '../counter/failed';
 import { applyScale, scaleFor } from '../counter/scale';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 
@@ -109,7 +110,7 @@ export abstract class WorkingState implements PageState {
     this.stack.kept();
   }
 
-  /** Sends the working's one command. Refused or unreachable: the control shakes and the plan stays for another try. */
+  /** Sends the working's one command. Refused or unreachable: the control shakes and the plan stays for another try; a server error says so and keeps the plan. */
   protected async commit(control: HTMLElement, save: { saveId: number; commands: number }, kind: string,
     payload: Record<string, string | readonly string[] | null>): Promise<void> {
     if (this.sending) return;
@@ -117,6 +118,10 @@ export abstract class WorkingState implements PageState {
     const outcome = await postCommand(save.saveId, save.commands, kind, payload);
     this.sending = false;
     if (outcome.kind === 'refused') return this.refused(control, outcome);
+    if (outcome.kind === 'failed') {
+      if (this.layer !== undefined) sayFailed(this.layer);
+      return;
+    }
     if (outcome.kind === 'down') {
       refuse(control);
       return;

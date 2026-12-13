@@ -53,9 +53,10 @@ export function comesOf(table: BottleView, reading: Reading): string {
   return `${capital(names(table, reading.comes))} ${verb}, ${mood(reading.gentle)}.${stay}`;
 }
 
-/** The goal line over the bottle: "Jory comes alone, gentle." or "Jory and Lettice come, angry, and no one else." */
+/** The goal line over the bottle: "Jory comes alone, gentle." or "Jory and Lettice come, angry, and no one else." An
+ * everyday bottle's: "Catch band and nothing else, gentle." or "Catch band and the fever air, and nothing else, gentle." */
 export function goalOf(table: BottleView): string {
-  if (table.everyday) return `Catch ${names(table, table.comes)} and nothing else, ${mood(table.gentle)}.`;
+  if (table.everyday) return `Catch ${names(table, table.comes)}${table.comes.length > 1 ? ',' : ''} and nothing else, ${mood(table.gentle)}.`;
   const who = capital(names(table, table.comes));
   return table.comes.length === 1 ? `${who} comes alone, ${mood(table.gentle)}.` : `${who} come, ${mood(table.gentle)}, and no one else.`;
 }

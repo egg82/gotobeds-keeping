@@ -12,7 +12,7 @@ import { refuse } from '../counter/dom';
 import type { Hearing, StateStack } from '../shell/stack';
 import type { Ui } from './draw/control';
 import { drawSurface } from './draw/surface';
-import { after, currentStep, type Action, type Hand } from './guide';
+import { after, currentStep, retiedBy, type Action, type Hand } from './guide';
 import { readingOf, type Plan } from './reading';
 import { traceStep } from '../telemetry';
 
@@ -101,10 +101,18 @@ export class ForgettingState extends WorkingState {
       else void this.commit(control, this.work, 'burn', { visit, light: light ?? '', wet, cut });
       return;
     }
+    const retied = retiedBy(this.pencil, action);
     this.pencil = after(this.pencil, action);
     this.miss = null;
     traceStep(control, action.kind === 'clear');
     this.draw(control.dataset['key'] ?? '');
+    if (retied !== null) this.pulse(`tie-${retied}`);
+  }
+
+  /** Shakes the control `key` as the refusal does, for a tie the cut just closed: nothing was refused, so nothing is traced. */
+  private pulse(key: string): void {
+    const knot = this.layer?.querySelector<HTMLElement>(`[data-key="${key}"]`);
+    if (knot) knot.classList.add('refused');
   }
 
   /** A smoke that misses is refused with the asker's line, shown until the plan changes; any other refusal shakes. */

@@ -122,7 +122,7 @@
             {"line": "josiah_news_green_17", "when": {"season": "today", "is": ["green"]}, "tag": "ordinary"},
             {"line": "josiah_news_green_19", "when": {"season": "today", "is": ["green"]}, "tag": "ordinary"},
             {"line": "josiah_news_green_21", "when": {"season": "today", "is": ["green"]}, "tag": "ordinary"},
-            {"line": "josiah_news_green_22", "when": {"season": "today", "is": ["green"]}, "tag": "ordinary"}]},
+            {"line": "josiah_news_green_22", "when": [{"season": "today", "is": ["green"]}, {"made": "any", "is": ["made"]}], "tag": "ordinary"}]},
   {"id": "wat", "name": "Wat Fenner", "role": "patron", "portrait": "wat", "arrival": ["wat_arrives", "wat_greets"], "source": "bible"},
   {"id": "lettice", "name": "Lettice Crane", "role": "patron", "portrait": "lettice", "arrival": ["lettice_arrives", "lettice_greets"], "source": "bible"},
   {"id": "abner", "name": "Abner Thew", "role": "patron", "portrait": "abner", "arrival": ["abner_arrives", "abner_greets"], "source": "bible"},
