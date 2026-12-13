@@ -13,7 +13,7 @@ A secret is a grimoire entry keyed `{"paid": term id}`, written once the term is
 only while the patron's trust stands in one of those bands, so a wary patron drives a harder bargain. The term taken is
 recorded by id, so what it showed is what is paid, wherever trust goes before the work is done. `last_kind` is what a
 `when` on `terms` reads: the kind of the last terms a patron paid on, so a line keyed on it can say what was handed
-over."""
+over; with a `job` named, `job_kind` reads that one visit's instead, for a line about that job."""
 
 from ..content import Paid, Term
 from ..content.parse_visits import TERM_KINDS
@@ -22,7 +22,7 @@ from ..state import Open, State, replace
 from ..stock import put
 from ..world import World
 
-__all__ = ["TERM_KINDS", "asking", "close", "last_kind", "offered", "paid", "pay", "take", "taken", "terms_for"]
+__all__ = ["TERM_KINDS", "asking", "close", "job_kind", "last_kind", "offered", "paid", "pay", "take", "taken", "terms_for"]
 
 
 def terms_for(world: World, entry: Open) -> tuple[Term, ...]:
@@ -92,9 +92,14 @@ def paid(state: State, term: str) -> bool:
     return any(t == term and _concluded(state, v) for v, t in state.terms)
 
 
+def job_kind(state: State, world: World, visit: str) -> str:
+    """The kind of the terms `visit`'s job was paid on; `""` when it has not concluded or closed on none."""
+    term = taken(state, world, visit) if _concluded(state, visit) else None
+    return "" if term is None else term.kind
+
+
 def last_kind(state: State, world: World, patron: str) -> str:
     """The kind of the last terms `patron` paid on (a lapsed job paid nothing); `""` when they have paid none."""
     villager = {v.id: v.villager for v in world.content.visits}
     last = next((v for v, _ in reversed(state.terms) if villager.get(v) == patron and _concluded(state, v)), None)
-    term = None if last is None else taken(state, world, last)
-    return "" if term is None else term.kind
+    return "" if last is None else job_kind(state, world, last)

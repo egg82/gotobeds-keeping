@@ -59,3 +59,19 @@ def test_a_patrons_last_job_is_left_to_the_endings() -> None:
     d = data()
     unplace(d, *LETTICE, "jory_knocks", "lettice_smoke", "lettice_offers_cups", "lettice_cups_again")
     assert problems(d) == []
+
+
+def test_a_reader_naming_the_job_counts_after_the_next_job_too() -> None:
+    d = data()
+    for scene in (s for s in d["scenes"] if s["id"] in SEDGE):
+        scene["when"][0]["job"] = "wat_sedge_rings"
+    unplace(d, *SEDGE)
+    place(d, 89, *SEDGE)
+    assert problems(d) == []
+
+
+def test_a_reader_naming_another_job_does_not_read_this_one() -> None:
+    d = data()
+    scene = next(s for s in d["scenes"] if s["id"] == "abner_yesterday_salt")
+    scene["when"][0]["job"] = "abner_maud_sleep"
+    assert problems(d) == [("abner_maud_yesterday", "term_without_reader", ("secret",))]

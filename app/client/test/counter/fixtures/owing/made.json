@@ -68,7 +68,8 @@
     "name": "Sleep tea"
    },
    "set_aside": true,
-   "asidable": false
+   "asidable": false,
+   "last_chance": false
   },
   "serve_hours": 0,
   "serve_refused": null,
@@ -675,6 +676,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -703,6 +705,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -723,6 +726,7 @@
    "played": false,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -751,6 +755,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -779,6 +784,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -807,6 +813,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -827,6 +834,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   }
  ],

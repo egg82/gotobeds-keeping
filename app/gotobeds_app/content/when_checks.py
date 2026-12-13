@@ -196,9 +196,13 @@ def hold_when(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
 
 
 def terms_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
-    """A `when` on a patron's last terms. Terms are still to be taken, so a visit may not wait on them (as on trust)."""
+    """A `when` on a patron's last terms, or one job's. Terms are still to be taken, so a visit may not wait on them (as
+    on trust)."""
     if all(v.id != when.terms or v.role != "patron" for v in content.villagers):
         yield Problem(f"{where}.terms", "unknown_id")
+    if when.job is not None and all(v.id != when.job or v.villager != when.terms
+                                    or not any(r.terms for r in v.on_outcome.values()) for v in content.visits):
+        yield Problem(f"{where}.job", "unknown_id")
     for j, x in enumerate(when.states):
         if x not in TERM_KINDS:
             yield Problem(f"{where}.is[{j}]", "unknown_state")

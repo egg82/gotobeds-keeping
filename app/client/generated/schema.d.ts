@@ -734,6 +734,8 @@ export interface components {
             ring: string;
             /** Name */
             name: string;
+            /** Left With You */
+            left_with_you: string | null;
             due: components["schemas"]["DayView"] | null;
             stays_until: components["schemas"]["DayView"] | null;
             let_go: components["schemas"]["LetGoView"] | null;
@@ -759,6 +761,7 @@ export interface components {
             ingredient: components["schemas"]["IngredientView"];
             day: components["schemas"]["DayView"];
             line: components["schemas"]["LineView"];
+            last: components["schemas"]["LineView"] | null;
         };
         /**
          * CaseRecordView
@@ -1106,6 +1109,8 @@ export interface components {
             /** Wants */
             wants: components["schemas"]["LineView"][];
             cart: components["schemas"]["LineView"] | null;
+            /** Cart Last */
+            cart_last: components["schemas"]["LineView"][];
             /** Lets Go */
             lets_go: boolean;
         };
@@ -1183,6 +1188,9 @@ export interface components {
             visit: string;
             villager: components["schemas"]["PersonView"];
             due: components["schemas"]["DayView"];
+            cart_next: components["schemas"]["CartDayView"] | null;
+            /** No Cart */
+            no_cart: components["schemas"]["NoCartView"][];
         };
         /**
          * ForgetWorkView
@@ -1829,6 +1837,8 @@ export interface components {
             set_aside: boolean;
             /** Asidable */
             asidable: boolean;
+            /** Last Chance */
+            last_chance: boolean;
         };
         /**
          * PageView
@@ -2915,6 +2925,8 @@ export interface components {
             due: components["schemas"]["PersonView"][];
             /** Last Day */
             last_day: boolean;
+            /** Event */
+            event: string | null;
             /** Rings */
             rings: string[];
         };
