@@ -17,4 +17,5 @@ def passage_of(state: engine.State, world: engine.World, days: list[engine.DayFa
 
 def passage_lines(state: engine.State, world: engine.World, days: list[engine.DayFacts]) -> list[LineView]:
     passage = passage_of(state, world, days)
-    return [] if passage is None else [line_view(world.content, x.line, state) for x in passage.lines]
+    return [] if passage is None else [line_view(world.content, x.line, state).model_copy(update={"winter": True})
+                                       for x in passage.lines]

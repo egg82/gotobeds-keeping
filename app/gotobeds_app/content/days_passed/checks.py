@@ -5,7 +5,8 @@
   `days_passed.events[i].lines.<case>[j]` (no
   such line), `days_passed.events[i].event` (no such calendar event), `days_passed.events[i].met` (no such villager)
   or `days_passed.events[i].outranks` (no such event among the fragments).
-- `unknown_id` at `days_passed.vignettes[i].line` and `days_passed.passages[i].lines[j]` (no such line).
+- `unknown_id` at `days_passed.vignettes[i].line`, `days_passed.passages[i].lines[j]` and `days_passed.winter` (no such line).
+- `missing_winter` at `days_passed`: passages without the `winter` line that opens their composed line.
 - `not_shop` at a fragment's path: every fragment is said in the shop's voice.
 - `wrong_cases` at `days_passed.counts`, `days_passed.feasts`, `days_passed.rings` or `days_passed.events[i].lines`:
   the cases named are not exactly the ones needed (`COUNT_CASES`, `COUNTED_CASES`, `RING_CASES`, or the event's kind by `cases_of`), so no fact can go
@@ -30,6 +31,7 @@ def fragments(content: Content) -> list[tuple[str, str]]:
     out += [(f"days_passed.rings.{k}", x) for k, x in passed.rings.items()]
     out += [(f"days_passed.vignettes[{i}].line", v.line) for i, v in enumerate(passed.vignettes)]
     out += [(f"days_passed.passages[{i}].lines[{j}]", x.line) for i, p in enumerate(passed.passages) for j, x in enumerate(p.lines)]
+    out += [] if passed.winter is None else [("days_passed.winter", passed.winter)]
     return out + [(f"days_passed.events[{i}].lines.{k}[{j}]", x) for i, e in enumerate(passed.events)
                   for k, bag in e.lines.items() for j, x in enumerate(bag)]
 
@@ -39,6 +41,8 @@ def check_days_passed(content: Content, calendar: Calendar) -> Iterator[Problem]
     passed = content.days_passed
     if passed is None:
         return
+    if passed.passages and passed.winter is None:
+        yield Problem("days_passed", "missing_winter")
     speakers = {x.id: x.speaker for x in content.lines}
     for where, line in fragments(content):
         if line not in speakers:

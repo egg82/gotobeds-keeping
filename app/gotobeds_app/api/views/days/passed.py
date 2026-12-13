@@ -170,10 +170,10 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     if rings is not None:
         joined.append(("", _said(world, state, *rings)))
     joined += [("", _said(world, state, line, {})) for line in vignettes]
-    start = _said(world, state, *_opener(passed, days, later)) if opener else None
+    start = None if not opener else _said(world, state, passed.winter, {}) if passage is not None and passed.winter else _said(world, state, *_opener(passed, days, later))
     sentences = _sentences(passed, start, joined, alone)
     if not sentences:
         return None
     text = " ".join(_sentence(s) for s in sentences)
     return LineView(id=LINE_ID, speaker=speaker_view(world.content, "shop"), mood="neutral",
-                    spans=[SpanView(text=text, points_at=[], cue=None)])
+                    spans=[SpanView(text=text, points_at=[], cue=None)], winter=True if passage is not None else None)

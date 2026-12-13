@@ -38,9 +38,10 @@
      "lines": [{"line": "winter_boots_1"}, {"line": "winter_boots_2"}, {"line": "winter_boots_3"}, {"line": "winter_boots_4"}]},
     {"ending": "spread_thin", "herald": "spread_herald", "day": 417, "feasts": [], "source": "design",
      "lines": [{"line": "winter_spread_1"}, {"line": "winter_spread_2"}, {"line": "winter_spread_3"}, {"line": "winter_spread_4"}, {"line": "winter_spread_5"}]},
-    {"ending": "everyone_else", "herald": "allright_herald", "day": 401, "feasts": ["plough_monday", "christmas"], "source": "design",
-     "lines": [{"line": "winter_allright_1", "feast": "christmas"}, {"line": "winter_allright_2"}, {"line": "winter_allright_3", "feast": "plough_monday"}, {"line": "winter_allright_4"}, {"line": "winter_allright_5"}]}
+    {"ending": "everyone_else", "herald": "allright_herald", "day": 401, "feasts": ["plough_monday"], "source": "design",
+     "lines": [{"line": "winter_allright_1"}, {"line": "winter_allright_2"}, {"line": "winter_allright_3", "feast": "plough_monday"}, {"line": "winter_allright_4"}, {"line": "winter_allright_5"}]}
   ],
+  "winter": "days_passed_the_winter",
   "and": ", and ",
   "then": ", ",
   "numbers": ["one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",

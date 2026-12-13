@@ -83,7 +83,11 @@ cheated of time:
   the pass from the ending day goes on with that ending's winter passage (`passages` in the same data, #994): its lines
   follow the composed line, one full sentence each, the last naming the date its herald gave. The feasts the passage
   tells are left out of the composed line by the passage's `feasts` field, and each of them must have a line marked with
-  it (`feast`), so a line cut never drops a feast unsaid; the End sheet keeps the composed line alone.
+  it (`feast`), so a line cut never drops a feast unsaid; the End sheet keeps the composed line alone. With a passage
+  following, the composed line opens "The winter passes." (the passage's `winter` line, in the count's place) and reads as
+  the overview, and the passage lines walk from November to the landing date after it. The composed line and the passage
+  lines carry `winter` on the line, and the page counts a pager's dots over those lines alone: the ending's first scene
+  after the passage starts a pager of its own.
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
   nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless
