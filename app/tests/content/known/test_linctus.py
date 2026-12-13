@@ -3,6 +3,7 @@ his three settling visits, and the shop's endings told apart by whether any was 
 from dataclasses import replace
 
 from gotobeds_app.engine import WEEK_DAYS, Make, Slot, apply, holds, new_game, offered, settle_trade, unsourced
+from gotobeds_app.engine.passing.empty import passes
 from gotobeds_app.engine.standing.recipes import recipe_known
 from gotobeds_app.services import shipped
 
@@ -72,3 +73,13 @@ def test_nans_want_is_sourced_in_time_and_the_load_check_would_fire_on_an_input_
     assert want is not None and want.recipe == "linctus"
     assert unsourced(WORLD, LINCTUS.inputs, 9, 9 + WEEK_DAYS - 1) == ()
     assert unsourced(WORLD, (("honey", 1), ("camphor", 1)), 9, 9 + WEEK_DAYS - 1) == ("camphor",)
+
+
+def test_day_seven_afternoon_passes_for_a_save_holding_valerian_with_amoss_settling_trade_two_days_ahead() -> None:
+    assert "amos_honey_winter" in next(d for d in CONTENT.days.played if d.day == 9).beats[Slot.MORNING]
+    assert passes(_on(7, Slot.AFTERNOON, (("valerian", 1),)), WORLD)
+
+
+def test_day_nine_morning_is_wat_then_amoss_trade_then_two_pool_customers() -> None:
+    day = next(d for d in CONTENT.days.played if d.day == 9)
+    assert day.beats[Slot.MORNING] == ("wat_kit_renewal", "amos_honey_winter") and day.customers[Slot.MORNING] == 2

@@ -12,12 +12,13 @@ from .schedule import CERTAIN_DAYS, placed_on
 def owed_remedies(state: State, world: World) -> frozenset[str]:
     """The remedies something open is owed: those more commissions on the ledger owe, with none set aside for them, than
     the shop holds, and those a trade the calendar shows coming for certain (placed today or in the `CERTAIN_DAYS` after, its `when` holding, not yet
-    gone) takes while the shop holds nothing it takes."""
+    gone) takes while the shop holds nothing it takes. A trade that `settles` makes itself at the counter, so it is
+    owed nothing made ahead."""
     waiting = [o.owes for o in state.ledger if o.owes is not None and not o.set_aside]
     owed = {r for r in waiting if waiting.count(r) > state.held(r)}
     gone = {b for b, _ in state.results} | set(state.passed)
     traded = {r for d in range(state.day, state.day + CERTAIN_DAYS + 1) for v in placed_on(state, world, d)
-              if v.kind == "trade" and v.id not in gone and not any(state.held(x) for x in v.wants) for r in v.wants}
+              if v.kind == "trade" and not v.settles and v.id not in gone and not any(state.held(x) for x in v.wants) for r in v.wants}
     return frozenset(owed | traded)
 
 
