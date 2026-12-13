@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 437,
+ "commands": 438,
  "day": 156,
  "month": 7,
  "day_of_month": 7,
@@ -127,15 +127,6 @@
    "ebba_notes": []
   },
   {
-   "id": "pearl_barley",
-   "kind": "ingredient",
-   "name": "Pearl barley",
-   "icon": "pearl_barley",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
    "id": "salt",
    "kind": "ingredient",
    "name": "Salt",
@@ -149,7 +140,7 @@
    "kind": "ingredient",
    "name": "Sundew",
    "icon": "sundew",
-   "count": 3,
+   "count": 2,
    "no_more": false,
    "ebba_notes": []
   },
@@ -436,7 +427,7 @@
   "mornings_slept": 4,
   "sleep_band": 2,
   "memories_spent": 1,
-  "next_memory": "Mustard plaster",
+  "next_memory": "Warm ginger",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
@@ -495,7 +486,7 @@
   "door.notice": null,
   "window.sill": "sill_green",
   "wall.shelf": "wallshelf_c",
-  "wall.cups": "two_cups",
+  "wall.cups": null,
   "wall.jar": "linctus_jar",
   "counter.cups": null,
   "counter.mid_a": null,

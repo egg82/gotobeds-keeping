@@ -92,7 +92,7 @@ ROUTE = [
     ('end_slot', {}), ('next', {}), ('next', {}),
     ('serve', {'visit': 'abner_maud_sleep', 'condition': 'maud_restless', 'remedy': 'sleep_tea_maud'}),
     ('next', {}),
-    ('serve', {'visit': 'ivy_cough_feverish', 'condition': 'dry_cough', 'remedy': 'coltsfoot'}), ('next', {}),
+    ('serve', {'visit': 'ivy_hands_chilblains', 'condition': 'chapped', 'remedy': 'goose_fat'}), ('next', {}),
     ('end_slot', {}), ('source', {'sourcing': 'carter_order'}), ('next', {}), ('end_slot', {}), ('next', {}),
     ('end_slot', {}), ('next', {}),
     ('serve', {'visit': 'amos_cough_feverish', 'condition': 'chest_fever', 'remedy': 'elder_rob'}),
@@ -100,7 +100,7 @@ ROUTE = [
     ('serve', {'visit': 'bryony_friend_awake', 'condition': 'bryony_run_down', 'remedy': 'build_up_tonic'}),
     ('next', {}), ('serve', {'visit': 'hob_ague_relapse', 'condition': 'ague', 'remedy': 'willow_ague'}),
     ('serve', {'visit': 'wilf_hands_festered', 'condition': 'festered', 'remedy': 'yarrow'}),
-    ('serve', {'visit': 'ivy_cough_dry', 'condition': 'dry_cough', 'remedy': 'coltsfoot'}), ('end_slot', {}),
+    ('serve', {'visit': 'ivy_cough_feverish', 'condition': 'dry_cough', 'remedy': 'coltsfoot'}), ('end_slot', {}),
     ('next', {}),
 ]
 

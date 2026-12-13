@@ -1590,45 +1590,6 @@
      "kind": "fact",
      "text": "Ivy wanted coltsfoot for a cough. It rattled in her chest when she lay down, and she had a fever.",
      "written": {
-      "day": 33,
-      "month": 3,
-      "day_of_month": 6,
-      "weekday": "friday",
-      "years_ahead": 0,
-      "feast": null,
-      "village_names": [
-       "Carter"
-      ],
-      "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
-       }
-      ],
-      "closed": [],
-      "season": "thaw",
-      "weather": "rain"
-     },
-     "who": {
-      "id": "ivy",
-      "name": "Ivy Pask",
-      "portrait": "ivy"
-     },
-     "closed_by": null,
-     "record": {
-      "lines": [
-       "Not seen to."
-      ]
-     }
-    },
-    {
-     "id": "case_ivy_cough_dry",
-     "hand": "mine",
-     "kind": "fact",
-     "text": "Ivy wanted horehound for a cough. It was dry, with no rattle, and she was feverish at night.",
-     "written": {
       "day": 37,
       "month": 3,
       "day_of_month": 10,
