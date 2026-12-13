@@ -14,5 +14,6 @@
   {"id": "camphor", "name": "Camphor", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "rare": 4, "said": "camphor", "source": "draft"},
   {"id": "cloves", "name": "Cloves", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
   {"id": "pearl_barley", "name": "Pearl barley", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
-  {"id": "goose_fat", "name": "Goose fat", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"}
+  {"id": "goose_fat", "name": "Goose fat", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
+  {"id": "honey", "name": "Honey", "from": [{"kind": "trade", "villager": "amos"}], "icon": "honey", "source": "bible"}
 ]

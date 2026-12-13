@@ -79,10 +79,18 @@ def test_an_exit_at_the_back_step_carries_the_back_door_cue_instead() -> None:
     assert [r for _, r in found(d)] == ["exit_without_door"], "control: an exit with no cue still fails"
 
 
-def test_a_settling_trade_can_only_end_traded_so_it_needs_and_may_have_no_left_exit() -> None:
-    assert found(put(put(with_rule(), ("visits", 1, "settles"), True), ("visits", 1, "leaves"), {"traded": "bo_out"})) == []
-    assert found(put(with_rule(), ("visits", 1, "settles"), True)) == [("visits[1].leaves.left", "unreachable_exit")]
+def test_a_settling_trade_for_a_remedy_the_shop_starts_with_can_only_end_traded_so_it_may_have_no_left_exit() -> None:
+    def held() -> Data:
+        return put(put(with_rule(), ("remedies", 0, "on_hand"), 1), ("visits", 1, "settles"), True)
+    assert found(put(held(), ("visits", 1, "leaves"), {"traded": "bo_out"})) == []
+    assert found(held()) == [("visits[1].leaves.left", "unreachable_exit")]
     assert found(put(with_rule(), ("visits", 1, "leaves"), {"traded": "bo_out"})) == [("visits[1].leaves.left", "missing_own_exit")]
+
+
+def test_a_settling_trade_for_a_remedy_the_shop_may_not_hold_can_end_left_so_it_needs_its_own_left_exit() -> None:
+    settling = put(with_rule(), ("visits", 1, "settles"), True)
+    assert found(settling) == [], "nothing to start with: it can settle with none held"
+    assert found(put(settling, ("visits", 1, "leaves"), {"traded": "bo_out"})) == [("visits[1].leaves.left", "missing_own_exit")]
 
 
 def test_a_named_villager_missing_an_exit_of_their_own_is_red_and_anyone_else_takes_a_shared_one() -> None:

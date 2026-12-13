@@ -14,5 +14,6 @@
   {"id": "warm_ginger", "inputs": {"ginger": 1}, "hours": [1, 1], "makes": "warm_ginger", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
   {"id": "goose_fat_rub", "inputs": {"goose_fat": 1}, "hours": [1, 1], "makes": "goose_fat_rub", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
   {"id": "mustard_plaster", "inputs": {"mustard_seed": 1}, "hours": [1, 1], "makes": "mustard_plaster", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
-  {"id": "hot_salt_bag", "inputs": {"salt": 1}, "hours": [1, 1], "makes": "hot_salt_bag", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"}
+  {"id": "hot_salt_bag", "inputs": {"salt": 1}, "hours": [1, 1], "makes": "hot_salt_bag", "known_from": {"day": 4, "slot": "morning"}, "source": "draft"},
+  {"id": "linctus", "inputs": {"honey": 1, "sage": 1}, "hours": [2, 1], "makes": "linctus", "known_from": {"beat": "nan_in_for_linctus"}, "source": "bible"}
 ]

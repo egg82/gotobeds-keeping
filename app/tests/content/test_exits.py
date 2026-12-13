@@ -3,7 +3,7 @@ ends with the visitor going"): each reachable ending resolves to an exit line wi
 fills in who is going and when their work is promised."""
 from gotobeds_app import engine
 from gotobeds_app.api.views.exits import exit_line
-from gotobeds_app.content.exits.checks import reachable
+from gotobeds_app.content.exits.checks import reachable, stocked
 from gotobeds_app.services import shipped
 
 LIB = shipped()
@@ -20,7 +20,7 @@ def test_every_way_every_visit_can_end_has_an_exit_with_the_door():
     follows = {s.when.beat for s in LIB.content.scenes if s.leaves is not None and s.when is not None}
     missing: list[tuple[str, str]] = []
     for v in LIB.content.visits:
-        for kind in sorted(reachable(v)):
+        for kind in sorted(reachable(v, stocked(LIB.content))):
             line = v.leaves.get(kind) if kind == "traded" else exit_line(WORLD, v, kind)
             if line is None and not (kind == "traded" and v.id in follows):
                 missing.append((v.id, kind))
