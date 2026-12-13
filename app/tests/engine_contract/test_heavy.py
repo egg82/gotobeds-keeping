@@ -1,7 +1,7 @@
 """A heavy beat's warm line and the `once` vignettes (`engine/counter/idle.py`): a slot that played a `heavy` beat with no
 `aftermath` closes on a warm line, so does the next slot of the day, a later day goes back to the bags, and a warm line fills
 an `aftermath`, never replaces it. A `once` vignette is said at the first closing it can, then never again; a vignette held
-back from early days draws from streams of its own."""
+back from early days comes into the bag on its day."""
 from dataclasses import replace
 
 from gotobeds_app.engine import (NO_CONTENT, Command, Days, EndSlot, Idle, Next, PlayedDay, Scene, Slot, State, Vignette,
@@ -140,7 +140,6 @@ def test_a_held_back_vignette_comes_in_on_its_day() -> None:
     assert held.pool(False, "cold", 2) == held.pool(False, "cold", None)[:-1]
     assert held.pool(False, "cold", 3) == held.pool(False, "cold", None)
     assert closing_line(early, w) != "l_held"
-    assert held.held("cold", 3) is None and held.held("cold", 2) == 3
 
 
 def test_replay_says_the_same_with_warm_and_once_lines() -> None:

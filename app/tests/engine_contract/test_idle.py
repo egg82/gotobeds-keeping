@@ -145,6 +145,25 @@ def test_the_format_reads_defaults_and_refuses_what_it_cannot_honour() -> None:
         assert (e.value.where, e.value.reason) == (where, reason)
 
 
+def test_a_window_holds_a_bag_vignette_from_its_from_day_to_its_to_day_and_the_format_checks_its_order() -> None:
+    idle = idle_from_data({"off_one_in": 2, "source": "draft", "vignettes": [
+        {"id": "a", "line": "la", "source": "draft"}, {"id": "w", "line": "lw", "from_day": 3, "to_day": 5, "source": "draft"},
+        {"id": "t", "line": "lt", "to_day": 1, "source": "draft"}]})
+    assert [[v.id for v in idle.pool(False, None, d)] for d in (1, 2, 3, 5, 6)] == [["a", "t"], ["a"], ["a", "w"], ["a", "w"], ["a"]]
+    assert [v.id for v in idle.pool(False, None)] == ["a", "w", "t"], "with no day, every vignette of the season"
+    for window in ({"from_day": 5, "to_day": 4}, {"to_day": 0}):
+        with pytest.raises(ContentFormatError) as e:
+            idle_from_data({"off_one_in": 2, "source": "draft", "vignettes": [{"id": "w", "line": "lw", "source": "draft", **window}]})
+        assert (e.value.where, e.value.reason) == ("vignettes[0].to_day", "bad_value")
+
+
+def test_the_checks_name_the_first_day_whose_windows_leave_a_season_without_a_plain_vignette() -> None:
+    idle = Idle(4, (Vignette("c", "l_c", False, "cold", "draft", from_day=3, to_day=40), Vignette("w", "l_w", False, "warm", "draft"),
+                    Vignette("o", "l_o", True, None, "draft")), "draft")
+    found = {(p.where, p.reason) for p in check_content(replace(NO_CONTENT, idle=idle), _calendar(), {})}
+    assert {w for w, r in found if r == "empty_pool"} == {"idle.plain.cold.day1", "idle.plain.cold.day41"}
+
+
 def test_the_checks_name_unknown_ids_and_every_season_left_without_a_kind() -> None:
     idle =Idle(4, (Vignette("x", "nope", False, "spring", "draft"), Vignette("o", "nope", True, None, "draft")), "draft")
     found = Counter((p.where, p.reason) for p in check_content(replace(NO_CONTENT, idle=idle), _calendar(), {}))

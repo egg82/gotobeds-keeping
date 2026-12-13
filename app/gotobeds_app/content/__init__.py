@@ -48,7 +48,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `figure.passing` or `figure.jar` for no line.
   Idle, after the figure: `unknown_id` at `idle.vignettes[i].line` for no line and at `idle.vignettes[i].season` for no
   calendar season; `empty_pool` at `idle.<plain|off>.<season>` for a season with no vignette of that kind (a calendar
-  with no seasons is checked as season `None`). A vignette's line counts as heard, said in the shop's voice or any villager's.
+  with no seasons is checked as season `None`), and at `idle.plain.<season>.day<d>` for the first day of each run, over a
+  year from day 1, whose `from_day`/`to_day` windows leave that season's plain pool empty. A vignette's line counts as heard, said in the shop's voice or any villager's.
   The ordinary customers, after idle: as `customers/checks.py` says (`unknown_id`, `not_plain`, `not_a_beat_condition`, `not_placed`, `no_customers`,
   `too_many_customers`); a pool visit counts as placed.
   `check_achievements(content)` (`grimoire_checks.py`): `unknown_id` at `achievements[i].earned_by.<kind>` for a `way`

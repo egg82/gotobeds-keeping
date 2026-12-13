@@ -217,6 +217,8 @@
       "id": "thaw_lent",
       "line": "idle_thaw_lent",
       "season": "thaw",
+      "from_day": 17,
+      "to_day": 62,
       "source": "draft"
     },
     {
@@ -253,6 +255,8 @@
       "id": "thaw_pancake",
       "line": "idle_thaw_pancake",
       "season": "thaw",
+      "from_day": 16,
+      "to_day": 19,
       "source": "draft"
     },
     {
@@ -301,6 +305,8 @@
       "id": "green_may",
       "line": "idle_green_may",
       "season": "green",
+      "from_day": 89,
+      "to_day": 91,
       "source": "draft"
     },
     {
@@ -349,6 +355,8 @@
       "id": "harvest_barley",
       "line": "idle_harvest_barley",
       "season": "harvest",
+      "from_day": 183,
+      "to_day": 215,
       "source": "draft"
     },
     {
@@ -361,30 +369,39 @@
       "id": "harvest_scythe",
       "line": "idle_harvest_scythe",
       "season": "harvest",
+      "from_day": 183,
+      "to_day": 215,
       "source": "draft"
     },
     {
       "id": "harvest_gleaners",
       "line": "idle_harvest_gleaners",
       "season": "harvest",
+      "from_day": 183,
+      "to_day": 215,
       "source": "draft"
     },
     {
       "id": "harvest_brambles",
       "line": "idle_harvest_brambles",
       "season": "harvest",
+      "to_day": 251,
       "source": "draft"
     },
     {
       "id": "harvest_goose",
       "line": "idle_harvest_goose",
       "season": "harvest",
+      "from_day": 240,
+      "to_day": 243,
       "source": "draft"
     },
     {
       "id": "harvest_pig",
       "line": "idle_harvest_pig",
       "season": "harvest",
+      "from_day": 278,
+      "to_day": 285,
       "source": "draft"
     },
     {
@@ -403,6 +420,8 @@
       "id": "harvest_eels",
       "line": "idle_harvest_eels",
       "season": "harvest",
+      "from_day": 222,
+      "to_day": 254,
       "source": "draft"
     },
     {

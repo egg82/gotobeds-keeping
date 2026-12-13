@@ -3,7 +3,7 @@
 from collections import Counter
 from collections.abc import Iterator, Mapping
 
-from ..engine import BANDS, Calendar, Content, Paid, Term, Visit
+from ..engine import BANDS, Calendar, Content, Idle, Paid, Term, Visit
 from ..minigames.diagnosis import Case, check_case
 from .arrivals.checks import check_arrivals
 from .assessor.checks import check_stages, item_speakers
@@ -235,9 +235,19 @@ def _idle(content: Content, calendar: Calendar) -> Iterator[Problem]:
     for season in sorted(seasons) if seasons else [None]:
         yield from (Problem(f"idle.{'off' if off else 'plain'}.{season}", "empty_pool") for off in (False, True)
                     if not idle.pool(off, season))
-        first = idle.held(season, 1)
-        yield from (Problem(f"idle.plain.{season}.before{first}", "empty_pool")
-                    for _ in (0,) if first is not None and not idle.pool(False, season, 1))
+    yield from _idle_windows(idle, calendar)
+
+
+def _idle_windows(idle: Idle, calendar: Calendar) -> Iterator[Problem]:
+    """`empty_pool` at `idle.plain.<season>.day<d>` for the first day of each run of days, over a year from day 1, whose
+    windows leave the season's plain pool empty, when the season has plain vignettes at all."""
+    before: tuple[str | None, bool] = (None, False)
+    for day in range(1, 366):
+        season = calendar.facts(day).season
+        now = (season, bool(idle.pool(False, season)) and not idle.pool(False, season, day))
+        if now[1] and now != before:
+            yield Problem(f"idle.plain.{season}.day{day}", "empty_pool")
+        before = now
 
 
 def _shelves(content: Content) -> Iterator[Problem]:
