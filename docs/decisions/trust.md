@@ -209,6 +209,11 @@ blend the invariant runs. It plays named policies, each with seeded noise
   person does, not perfectly: with the policy's `diagnosis_error` chance (0.2, a placeholder like the let-go rate
   `miss`, both for a cold playtest to calibrate) a diagnosis it aims at is served a plausible wrong outcome of its case,
   seeded.
+- **misreads the symptom** (`misreads_the_symptom`, a coverage policy like `ties_the_knots_loose`: no target, no floor): plays
+  as the careful player and, with its `misreads` chance (0.2), serves a diagnosis it does not aim at, one whose replies meet a
+  real problem, an outcome that does not meet it: the remedy a surface symptom points at. The visit's replies say which
+  meet it, never its id. A visit the careful player never aims at (one drawn in a season) has its wrong-remedy replies
+  walked this way.
 - **works hard, writes nothing** (`works_hard`): takes every keeping, calling back and forgetting it is offered and
   writes no name (`docs/decisions/marsh.md, "The Assessor reads the chalk"`). No target. Its sibling **works to the seal** (`works_to_the_seal`)
   works the same, except that it tells Bryony to refuse Tom herself and turns down keeping Gran, the route to Cobb's

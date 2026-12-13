@@ -31,6 +31,8 @@
   {"name": "takes_the_side_winners", "pays": "fodder_first", "player": "diligent", "explores": true, "ebba": "back_step", "seeds": 1,
    "chooses": {"josiah_bottle": "josiah_stable_horse", "cobb_bottle": "cobb_doorstep_linnet", "amos_smoke": "amos_sickroom_head"},
    "about": "plays as the diligent player and takes the worse winner wherever a case offers one: Josiah's and Mrs Cobb's bottles without the pins, and Amos's smoke with the myrtle burning, so each side outcome's reply and echo come"},
+  {"name": "misreads_the_symptom", "pays": "protects_owed", "serves": "real_problems", "misreads": 0.2, "harmless": true, "coverage": true,
+   "about": "plays as the careful player but, one diagnosis in five, serves the remedy the surface symptom points at in place of the real problem's, so those wrong answers and their replies are walked; no target"},
   {"name": "tries_every_answer", "pays": "fodder_first", "player": "diligent", "explores": true,
    "about": "plays as the diligent player but answers each visit with the answer its seed turns to, so across seeds every answer is taken, and sees Ebba's clue on its seed's day"}
 ]}
