@@ -249,7 +249,7 @@ class Readout:
 
     @property
     def lapsed(self) -> int:
-        """Commissions that ran out unserved, the run not having let them go."""
+        """Promises that ran out unserved, the run not having let them go (`guarantee/lapses.py`)."""
         return sum(self.lapses.lapsed.values())
 
     def repeats(self) -> dict[str, tuple[int, int]]:
