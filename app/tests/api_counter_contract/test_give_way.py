@@ -43,6 +43,22 @@ def test_a_release_is_due_where_its_commission_says_and_a_lapse_where_its_ring_d
     assert later["ferry_release"][1] == 45 and later["ferry_lapse"][1] == 43
 
 
+def _rings(state: engine.State) -> list[tuple[str, str, int, str, int]]:
+    view = give_way_view(state, world(), _visit())
+    assert view is not None
+    return [(r.ring, r.subject, r.by.day, r.by.weekday, r.by.day_of_month) for r in view.rings]
+
+
+def test_the_foot_names_each_ring_due_this_week_by_its_last_renewable_night_in_the_order_the_costs_name_them() -> None:
+    assert _rings(_on_day(40)) == [
+        ("sedge_ferry", "the ferryman's keeping", 42, "sunday", 15), ("sedge_alms", "the almswoman's keeping", 46, "thursday", 19),
+        ("sedge_girl", "the miller's girl's keeping", 46, "thursday", 19)]
+
+
+def test_a_ring_whose_last_renewable_night_is_past_the_week_is_left_off_the_foot() -> None:
+    assert [r[0] for r in _rings(_on_day(39))] == ["sedge_ferry"]
+
+
 def test_the_choice_is_first_until_a_visit_that_offers_it_is_served() -> None:
     state = _on_day(40)
     first = give_way_view(state, world(), _visit())

@@ -27,6 +27,8 @@ export interface RenewFacts {
   refused: string | null;
   /** The shop's line under the ring on its screen, from the API. */
   line: string;
+  /** The night's work lists it: it is renewed from its night slip, and the wall's bar offers no Renew for it. */
+  night: boolean;
 }
 
 export interface RingFacts {
@@ -60,6 +62,7 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     workable: renewal.workable,
     refused: renewal.refused,
     line: renewal.line,
+    night: renewal.night_work,
   };
 }
 
@@ -78,7 +81,7 @@ const TOOK_THE_NIGHT: Record<NonNullable<StateView['night_taken_by']>, string> =
   releasing: UNTHREADING_COST,
   forgetting: 'Not tonight. The forgetting has already taken the night.',
   calling_back: 'Not tonight. The calling back has already taken the night.',
-  keeping: 'Not tonight. Tying off a keeping has already taken the night.',
+  keeping: 'Not tonight. Tying a keeping has already taken the night.',
 };
 
 /** The line on a greyed back-room card, keyed on the server's refusal code and on what spent the morning (`already_asleep`)
@@ -87,14 +90,16 @@ export function nightWhy(refused: string | null, spentBy: 'releasing' | 'stay_up
   if (refused === 'already_asleep' && spentBy !== null) {
     return spentBy === 'releasing' ? UNTHREADING_COST : "Not tonight. Staying up has already cost tomorrow morning's sleep.";
   }
-  if (refused === 'not_enough_hours') return took === null ? 'Not tonight. There is not enough of the night left.' : TOOK_THE_NIGHT[took];
+  if (refused === 'not_enough_hours') return took === null ? "Not tonight. There isn't enough of the night left." : TOOK_THE_NIGHT[took];
   if (refused === 'slot_closed') return 'Nothing more can be done tonight.';
   return null;
 }
 
-/** What the wall says of a ring: its slack days, its due day, or, for a calling back, that it has no due date. */
+/** What the wall says of a ring: its slack days, its due day, the day it gives way when the shopkeeper chose to let it, or,
+ * for a calling back, that it has no due date. */
 function ringState(ring: RingView): string {
   if (ring.due === null || ring.holds_through === null) return 'no due date';
+  if (ring.let_lapse) return `gives way after ${dayName(ring.holds_through)}`;
   return ring.is_due ? `slack till ${dayName(ring.holds_through)}` : `tight till ${dayName(ring.due)}`;
 }
 

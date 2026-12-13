@@ -32,6 +32,9 @@ class RenewalView(BaseModel):
     None when no reading comes."""
     mark_on: DayView | None
     """The day of that reading, the one `sticks_mark` is about; None with it."""
+    night_work: bool
+    """The night's work lists it too, its last renewable night falling in the week strip's week: it is renewed from its
+    night slip, and the wall's bar offers no renew of its own."""
 
 
 class RingView(BaseModel):
@@ -53,6 +56,8 @@ class RingView(BaseModel):
     """The last day it holds unrenewed: it gives way as the next day begins. Slack from `due` until then. None with `due`."""
     renewal: RenewalView | None
     """What renewing it costs, while it hangs slack; None while it is tight, when there is nothing to renew."""
+    let_lapse: bool
+    """The shopkeeper chose to let it give way: it never offers a renewal, and gives way after `holds_through`."""
 
 
 class SidePriceView(BaseModel):
@@ -208,7 +213,7 @@ class CostsView(BaseModel):
 
 def _renewal(r: engine.Renewal, sticks: bool | None, mark_on: DayView | None) -> RenewalView:
     return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, refused=r.refused, sticks_mark=sticks,
-                       mark_on=mark_on, line=RENEWAL_LINE)
+                       mark_on=mark_on, line=RENEWAL_LINE, night_work=r.night_work)
 
 
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewable: bool = True) -> RingView:
@@ -220,7 +225,8 @@ def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewabl
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
                     kept=None if ring.kept is None else person(world.content, ring.kept),
                     due=None if due is None else day_at(state, world, due), is_due=due is not None and engine.is_due(state, h),
-                    holds_through=None if through is None else day_at(state, world, through), renewal=renewal)
+                    holds_through=None if through is None else day_at(state, world, through), renewal=renewal,
+                    let_lapse=h.let_lapse)
 
 
 def wall_view(state: engine.State, world: engine.World) -> list[RingView]:

@@ -26,6 +26,8 @@ policy: {"name": text,
          scene on the back step the pace check holds it to bringing, "about"?: how it plays, in words,
          "chooses"?: {visit: outcome} (served so, in place of what `serves` gives them), "stage"?: a stage of Cobb's
          ladder (the Assessor check climbs to it with this policy's `chooses`, `scenes/assessor.py`),
+         "pays"?: what it pays a cart lot with, "fodder_first", "remedy_first" or "protects_owed" (`players/paying.py`),
+         "delays"?: true (it sets a held remedy aside for a commission only on its due day),
          "explores"?: true (with `player`: it answers each visit with the answer its seed turns to and finds each shelf's
                      clue, `players/exploring.py`)}
 ```
