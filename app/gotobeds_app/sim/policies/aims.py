@@ -87,12 +87,12 @@ def _served(policy: Policy, visit: Visit, outcome: str, slips: random.Random) ->
 
 
 def _misread(policy: Policy, visit: Visit, misreads: random.Random) -> str | None:
-    """With the policy's `diagnosis_error` chance, an outcome of the diagnosis `visit` that does not meet its real problem,
+    """With the policy's `misreads` chance, an outcome of the diagnosis `visit` that does not meet its real problem,
     the plausible wrong remedy a surface symptom points at; None for another kind of visit, a visit whose replies meet no
     real problem (there is none to misread) and the rolls that read it right."""
     wrong = sorted(o for o, r in visit.on_outcome.items() if r.meets != "real_problem")
     real = any(r.meets == "real_problem" for r in visit.on_outcome.values())
-    if visit.kind != "diagnosis" or not real or not wrong or misreads.random() >= policy.diagnosis_error:
+    if visit.kind != "diagnosis" or not real or not wrong or misreads.random() >= policy.misreads:
         return None
     return misreads.choice(wrong)
 

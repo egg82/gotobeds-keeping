@@ -40,7 +40,7 @@ def test_the_policies_are_on_file_with_a_variant_per_ending_row_each_aims_at():
     assert list(POLICIES) == ["aims_one", "aims_two", "careful", "yes_to_everything", "drifts", "works_hard", "keeps_the_years",
                             "lets_the_wedding_stand", "lets_the_wedding_go", "lets_bryony_down", "works_to_the_seal", "puts_it_off", "puts_it_off_and_pays_in_herbs",
                             "puts_it_off_but_keeps_the_owed", "ties_the_knots_loose", "takes_the_side_winners",
-                            "tries_every_answer"]
+                            "misreads_the_symptom", "tries_every_answer"]
     assert variants(WORLD, AIMS_ONE) == ("nine_nights", "honest_prices", "something_new", "sent_home")
     assert variants(WORLD, POLICIES["aims_two"]) == ("the_broker", "led_home", "boots_that_fit")
     assert variants(WORLD, POLICIES["careful"]) == ("everyone_else",)
@@ -104,7 +104,7 @@ def test_the_careful_player_serves_a_plausible_wrong_outcome_at_its_diagnosis_er
     visits = {v.id: v for v in WORLD.content.visits}
     right = dict(policy_aims(WORLD, replace(careful, diagnosis_error=0.0), "everyone_else", 1))
     wrong = dict(policy_aims(WORLD, replace(careful, diagnosis_error=1.0), "everyone_else", 1))
-    assert wrong.keys() >= right.keys() and policy_aims(WORLD, careful, "everyone_else", 1) == policy_aims(
+    assert wrong.keys() == right.keys() and policy_aims(WORLD, careful, "everyone_else", 1) == policy_aims(
         WORLD, careful, "everyone_else", 1)
     diagnoses = {b for b in right if visits[b].kind == "diagnosis" and right[b] not in LET_GO.values()}
     assert diagnoses and all(wrong[b] != right[b] and wrong[b] in visits[b].on_outcome for b in diagnoses)

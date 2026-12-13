@@ -14,8 +14,7 @@ policy: {"name": text,
                     or "workings", with none (every visit served by an outcome that owes a keeping, calling back or
                     forgetting and writes no name on Ebba's list, `branches/workings.py`),
          "miss"?: chance 0..1 (an aimed visit slips and is let go), "neglect"?: chance 0..1 (a visit it does not aim at is
-         let go), "diagnosis_error"?: chance 0..1 (an aimed diagnosis is served a plausible wrong outcome of its case, and any other diagnosis
-                  whose replies meet a real problem is served one that does not meet it, `aims.py`),
+         let go), "diagnosis_error"?: chance 0..1 (an aimed diagnosis is served a plausible wrong outcome of its case),
          "harmless"?: true (it never threads, renews, calls back or burns), "waits"?: true (it lets days go by
          waiting), "light"?: true (the endings' `light_reach` is held against its runs),
          "player"?: a seeded player of `players.PLAYERS`, which plays it with no aims,
@@ -30,7 +29,10 @@ policy: {"name": text,
          "pays"?: what it pays a cart lot with, "fodder_first", "remedy_first" or "protects_owed" (`players/paying.py`),
          "delays"?: true (it sets a held remedy aside for a commission only on its due day),
          "explores"?: true (with `player`: it answers each visit with the answer its seed turns to and finds each shelf's
-                     clue, `players/exploring.py`)}
+                     clue, `players/exploring.py`),
+         "misreads"?: chance 0..1 (a diagnosis it does not aim at, whose replies meet a real problem, is served one of the
+                      outcomes that do not meet it; `serves` real_problems may leave out `aims_at`, so it has no target and
+                      no reach floor, `aims.py`)}
 ```
 
 An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every

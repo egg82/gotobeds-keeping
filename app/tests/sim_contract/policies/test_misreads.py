@@ -1,6 +1,6 @@
-"""The careful player's misreads (`sim/policies/aims.py`, `_misread`): at a diagnosis whose replies meet a real problem, with
-its `diagnosis_error` chance it serves an outcome that does not, read from the visit's replies and never by visit id; a visit
-whose replies meet no real problem is never misread."""
+"""The misreading coverage policy (`sim/policies/aims.py`, `_misread`): at a diagnosis whose replies meet a real problem, with
+its `misreads` chance it serves an outcome that does not, read from the visit's replies and never by visit id; a visit
+whose replies meet no real problem is never misread, and the careful player never misreads an unaimed visit."""
 from dataclasses import replace
 
 from gotobeds_app.services import shipped
@@ -8,8 +8,9 @@ from gotobeds_app.sim.policies import load_policies
 from gotobeds_app.sim.policies.aims import policy_aims
 
 WORLD = shipped().world()
-CAREFUL = next(p for p in load_policies() if p.name == "careful")
-SURE = replace(CAREFUL, serves=None, aims_at=None, miss=0.0, neglect=0.0, diagnosis_error=1.0)
+POLICIES = {p.name: p for p in load_policies()}
+MISREADS = POLICIES["misreads_the_symptom"]
+SURE = replace(MISREADS, serves=None, miss=0.0, neglect=0.0, misreads=1.0)
 GRIEF = ("hob_sleep_grief_harvest", "ivy_sleep_grief_green", "ivy_sleep_grief_harvest")
 NO_REAL_PROBLEM = "jory_knocks"
 
@@ -31,11 +32,12 @@ def test_a_visit_whose_replies_meet_no_real_problem_is_never_misread():
     assert all(v != NO_REAL_PROBLEM for v, _ in policy_aims(WORLD, SURE, None, 1))
 
 
-def test_a_player_who_never_errs_misreads_nothing():
-    assert policy_aims(WORLD, replace(SURE, diagnosis_error=0.0), None, 1) == ()
+def test_a_player_who_never_misreads_misreads_nothing_and_the_careful_player_is_one():
+    assert policy_aims(WORLD, replace(SURE, misreads=0.0), None, 1) == ()
+    assert POLICIES["careful"].misreads == 0.0 and MISREADS.aims_at is None and MISREADS.diagnosis_error == 0.0
 
 
-def test_the_careful_player_s_seeds_between_them_serve_each_wrong_remedy_of_the_grief_visits():
-    served = {(v, o) for seed in range(1, 101) for v, o in policy_aims(WORLD, CAREFUL, "everyone_else", seed) if v in GRIEF}
+def test_the_misreading_player_s_seeds_between_them_serve_each_wrong_remedy_of_the_grief_visits():
+    served = {(v, o) for seed in range(1, 101) for v, o in policy_aims(WORLD, MISREADS, None, seed) if v in GRIEF}
     wrong = {(v, o) for v in GRIEF for o in WORLD.content.visit_by_id[v].on_outcome if o not in _real(v)}
     assert wrong <= served
