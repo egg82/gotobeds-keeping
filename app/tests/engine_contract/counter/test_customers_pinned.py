@@ -1,6 +1,7 @@
 """A pinned pool entry (`engine/counter/customers.py`): it takes its day's first morning seat with the day's count
-unchanged, its villager comes in no other slot of that day, and it is drawn on no other day. The fixture's pool is small,
-so a later slot, the pin day's afternoon among them, may run a customer short."""
+unchanged, its villager comes in no other slot of that day, and it is drawn on no other day in its pinned season (cold),
+though it may come as an ordinary visit in another (warm). The fixture's pool is small, so a later slot, the pin day's
+afternoon among them, may run a customer short."""
 from typing import Any
 
 import pytest
@@ -9,6 +10,7 @@ from gotobeds_app.engine import Slot, World, calendar_from_data, coming, content
 from tests.engine_contract.test_customers import DAYS, PROBLEMS, SEASONS, WHO, day_row, visit_row
 
 PIN_DAY, PINNED = 3, "b2"
+WARM_FROM = 200
 
 
 def world(pins: dict[str, int]) -> World:
@@ -33,7 +35,7 @@ SLOTS = (Slot.MORNING, Slot.AFTERNOON)
 
 
 @pytest.mark.parametrize("seed", range(12))
-def test_a_pinned_visit_takes_its_days_first_morning_seat_and_comes_on_no_other_day(seed: int) -> None:
+def test_a_pinned_visit_takes_its_days_first_morning_seat_and_comes_on_no_other_day_of_its_season(seed: int) -> None:
     for d in DAYS:
         for slot in SLOTS:
             got, free = coming(PINNED_W, seed, d, slot), coming(FREE, seed, d, slot)
@@ -42,7 +44,7 @@ def test_a_pinned_visit_takes_its_days_first_morning_seat_and_comes_on_no_other_
             assert len(who) == len(set(who)), "nobody twice in a slot"
             if (d, slot) == (PIN_DAY, Slot.MORNING):
                 assert got[0] == PINNED
-            else:
+            elif d < WARM_FROM:
                 assert PINNED not in got
 
 
@@ -61,3 +63,10 @@ def test_draws_before_the_pinned_day_are_those_of_the_unpinned_pool_where_it_was
             continue
         assert all(coming(PINNED_W, seed, d, s) == coming(FREE, seed, d, s) for d, s in early)
     assert 0 < moved < 40, "both kinds of seed were seen"
+
+
+@pytest.mark.xfail(strict=True, reason="#1079: a pin is spent and seen in every season")
+def test_a_pinned_visit_comes_as_an_ordinary_one_in_another_season() -> None:
+    warm = [d for d in DAYS if d >= WARM_FROM]
+    came = sum(any(PINNED in coming(PINNED_W, seed, d, s) for d in warm for s in SLOTS) for seed in range(40))
+    assert came > 10, "the warm bag holds the pin like any other visit"
