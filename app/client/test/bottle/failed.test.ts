@@ -12,7 +12,7 @@ import bottleJson from './fixtures/first.json';
 
 const status = (code: number): typeof fetch => async () => new Response('{}', { status: code });
 assert.deepEqual(await postCommand(7, 0, 'call_back', {}, status(500)), { kind: 'failed' });
-assert.deepEqual(await postCommand(7, 0, 'call_back', {}, status(503)), { kind: 'failed' });
+assert.deepEqual(await postCommand(7, 0, 'call_back', {}, status(503)), { kind: 'down' });
 assert.deepEqual(await postCommand(7, 0, 'call_back', {}, async () => { throw new TypeError('offline'); }), { kind: 'down' });
 const step = await settle({ saveId: 7, commands: 0 } as never, { kind: 'failed' });
 assert.equal(step.kind, 'held');

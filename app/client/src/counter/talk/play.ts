@@ -17,7 +17,7 @@ export const FULL_DAY_LINE = "The shop can't take any more today. Your game is s
 
 /** What the shop says when the api answered a command with a server error: not a refusal by the rules, and nothing the
  * player did wrong. The plan stays on the table for another try. */
-export const FAILED_LINE = 'The shop hit a fault and could not take that. Try again in a moment.';
+export const FAILED_LINE = "That didn't go through. Try again in a moment.";
 
 export type Step =
   /** The counter changed: draw `counter`, reading from `place` (what the command said, any days it passed). */
