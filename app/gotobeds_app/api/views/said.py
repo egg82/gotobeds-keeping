@@ -26,6 +26,12 @@ def _years_mark(before: engine.State, after: engine.State, world: engine.World) 
     return [] if line is None else [line_view(world.content, line, after)]
 
 
+def _written(before: engine.State, after: engine.State, visit: str) -> str | None:
+    """The result `visit` got from the command that took `before` to `after`; None when the command wrote none, however
+    many results an earlier episode of a recurring visit left."""
+    return dict(after.results[len(before.results):]).get(visit)
+
+
 def _said(before: engine.State, after: engine.State, command: engine.Command,
           world: engine.World) -> tuple[list[LineView], str | None]:
     """What a successful command makes someone say, and what it meets: the outcome reply of a `serve` that concludes
@@ -64,7 +70,7 @@ the visit, its pick's lines then its reply's, meeting what the reply meets; a `t
     if not isinstance(command, engine.Serve | engine.HandOver):
         return [], None
     visit = next(v for v in world.content.visits if v.id == command.visit)
-    concluded = dict(after.results).get(visit.id)
+    concluded = _written(before, after, visit.id)
     if concluded is not None:
         reply = visit.on_outcome[concluded]
         return [line_view(world.content, reply.line, after)], reply.meets
