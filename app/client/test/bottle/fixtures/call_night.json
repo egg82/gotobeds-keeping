@@ -399,6 +399,7 @@
     "season": "green",
     "weather": null
    },
+   "flips_mark": false,
    "first": true
   }
  ],
