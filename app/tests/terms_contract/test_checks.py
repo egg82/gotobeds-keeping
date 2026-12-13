@@ -102,3 +102,14 @@ def test_a_visit_may_not_wait_on_terms_and_a_when_names_a_patron_and_a_kind() ->
     assert any(r == "unsettled_state" and w.endswith("when.is[0]") for w, r in found)
     assert any(r == "unknown_id" and w.endswith("when.terms") for w, r in found)
     assert any(r == "unknown_state" for _, r in found)
+
+
+@pytest.mark.parametrize("job", ["wat_kit_renewal", "bryony_gran_tired", "nobody"])
+def test_a_job_on_terms_is_a_job_of_that_patron_offering_terms(job: str) -> None:
+    d = data()
+    next(s for s in d["scenes"] if s["id"] == "bryony_terms_sundew")["when"]["job"] = job
+    found = [(p.where, p.reason) for p in check_whens(content_from_data(d), LIB.threadings, LIB.unthreadings)]
+    assert [r for w, r in found if w.endswith("when.job")] == ["unknown_id"]
+    next(s for s in d["scenes"] if s["id"] == "bryony_terms_sundew")["when"]["job"] = "bryony_keep_cottage"
+    found = [(p.where, p.reason) for p in check_whens(content_from_data(d), LIB.threadings, LIB.unthreadings)]
+    assert [r for w, r in found if w.endswith("when.job")] == []

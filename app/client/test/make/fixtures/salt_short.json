@@ -237,7 +237,9 @@
       "closed": [],
       "season": "winter",
       "weather": "fog"
-     }
+     },
+     "cart_next": null,
+     "no_cart": []
     }
    ],
    "preselected": "bryony_gran_tired"
@@ -624,6 +626,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -644,6 +647,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -672,6 +676,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -700,6 +705,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -728,6 +734,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -748,6 +755,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -768,6 +776,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   }
  ],

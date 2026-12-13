@@ -3,7 +3,7 @@
 // lists what it is given and works nothing out.
 import type { RecipeView, StockView } from '../../api';
 import { costFigures, type MakeRefusal, type SlotFacts } from '../facts';
-import { needsLines, namesText } from '../needs';
+import { needsLines, namesText, promiseNeedsLines } from '../needs';
 import type { Figure } from '../figure';
 
 export interface Use {
@@ -31,8 +31,9 @@ export interface Row {
   forgotten: boolean;
   command: { kind: 'make'; payload: { recipe: string } };
   /** Who it may be made for: each owed commission wanting it (`aside`, their first name), the shelf being the other
-   * answer; empty when nobody is owed it. */
-  owedTo: { visit: string; who: string }[];
+   * answer; empty when nobody is owed it. `needs` is what the card says of what the stock lacks while that one is chosen:
+   * their promise's own cart line in place of the generic source. */
+  owedTo: { visit: string; who: string; needs: string[] }[];
   /** The commission chosen until the player changes it: the one owed, when only one is; null otherwise. */
   preselected: string | null;
 }
@@ -59,7 +60,8 @@ export function rowOf(recipe: RecipeView, slot: SlotFacts | null = null): Row {
     author: recipe.author,
     forgotten: recipe.forgotten,
     command: { kind: 'make', payload: { recipe: recipe.id } },
-    owedTo: recipe.owed_to.map((o) => ({ visit: o.visit, who: o.villager.name.split(' ')[0] ?? o.villager.name })),
+    owedTo: recipe.owed_to.map((o) => ({ visit: o.visit, who: o.villager.name.split(' ')[0] ?? o.villager.name,
+      needs: promiseNeedsLines(recipe.missing, o) })),
     preselected: recipe.preselected,
   };
 }

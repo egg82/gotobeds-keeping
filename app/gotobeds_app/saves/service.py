@@ -76,10 +76,14 @@ class PgSaves:
         if snap is not None and snap.position > record.commands:
             record, commands, snap, place = self._read(account_id, save_id, None, cached)
         if record.release > self._release:
-            raise Unavailable("newer_build")
+            raise self._newer(save_id, record.release)
         return Stored(info=_info(record), seed=record.seed, tail=tuple(Command(c.kind, c.payload) for c in commands),
                       snapshot=None if snap is None else Snapshot(snap.position, snap.state, snap.format),
                       place=None if place is None else Place(place.position, place.showing, place.place))
+
+    def _newer(self, save_id: int, stored: int) -> Unavailable:
+        logs.warning(log, "save.refused", save=save_id, stored_release=stored, release=self._release, reason="newer_build")
+        return Unavailable("newer_build")
 
     def _read(self, account_id: int, save_id: int, rules: str | None, cached: bool) -> rows.Loaded:
         """The save, where it starts under `rules` (its snapshot unless not `cached`, else its checkpoint; none when
@@ -113,7 +117,7 @@ class PgSaves:
                 raise NotFound()
             held = locked.record
             if held.release > self._release:
-                raise Unavailable("newer_build")
+                raise self._newer(save_id, held.release)
             if held.commands != after:
                 raise Stale(held.commands)
             if held.commands + len(commands) > MAX_COMMANDS:

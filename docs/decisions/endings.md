@@ -77,7 +77,9 @@ conditions, so each thing the endings must react to is already readable:
 
 - what was asked of each patron, through a `when` on `terms` (design ruling on #96). It reads the last job that paid,
   so a scene answering one job names that job's result beside it: Abner's day-276 releasing, his last, is
-  `abner_maud_changing` standing `maud_changing`;
+  `abner_maud_changing` standing `maud_changing`. A line about a job that need not be the patron's last names it as the
+  `when`'s `job`, so it reads what that job was paid with (#1050): Bryony's Nine nights dusk lines about what Nan's
+  keeping cost name `bryony_keep_gran`, which a later keeping of hers can follow;
 - Kit sent to Saltcote, the later April count's plus one, through `wat_kit_cough` standing `kit_to_saltcote` (ruling on
   #98). No ending plays after the next April's count, so none shows the number;
 - Nan living into the second winter, for her scarf, through `bryony_keep_gran` standing `gran_kept`, exactly while the
@@ -333,6 +335,21 @@ whose `when` holds (the "first that applies" of a visit's news), unless the endi
   and Everyone else; Lettice's forgetting in Sent home, Led home and Spread thin; Bryony's wedding in Spread thin and
   Everyone else). The almswoman's release plays in Spread thin too: Wat's lines there about Mother Sedge's rings say who
   renews them, never that she was released, so nothing would be said twice.
+
+An epilogue keyed on what a keeping did also keys on every later beat that lets that keeping go (playtest 6 forgot Moss
+and still heard her wait on the step; design session, #992). Moss's two lines play only while Hob's forgetting has not
+been burnt (`hob_forget` unmet, none, declined, left or owed). Once it is, Hob's own line plays in her place: with
+the pup kept, a basket put down by his stove; with it lost, narrated, him whistling down the drove and not waiting to
+see what comes. A content check holds it for every close scene
+(`content/endings/let_go_checks.py`, `let_go_unkeyed`): a condition on an outcome that ties, releases or calls back a
+ring, where a visit's reply or a scene `lets_go` of that ring (a forgetting's reply lets go when burnt), needs a
+condition on that beat too. A later beat whose `when` pins a beat to states the scene, the outcome's visit or the
+outcome cannot stand in is passed over, since it cannot follow: Abner letting Maud go waits on his years beat standing
+where Maud made whole cannot.
+
+The same check holds the other way for a pool group: for each variant of its scenes (the same conditions on anything
+but a beat), every outcome the forgetting that lets the ring go can burn to has a scene keyed on it
+(`let_go_unplayed`), so a new burn outcome cannot leave the group silent.
 
 Who is in the last scene picks a variant, through fictions on the ending rows: `ebba_home` (Ebba back and knowing you:
 Nine nights, Honest prices, Something new, The broker), `ebba_stranger` (back, and a stranger to you: Sent home, Led

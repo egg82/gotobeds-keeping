@@ -2667,13 +2667,24 @@
           },
           "line": {
             "$ref": "#/components/schemas/LineView"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "ingredient",
           "day",
-          "line"
+          "line",
+          "last"
         ],
         "title": "CartDayView",
         "description": "A cart day carrying an input the shop lacks for a promise."
@@ -3753,6 +3764,13 @@
               }
             ]
           },
+          "cart_last": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Cart Last"
+          },
           "lets_go": {
             "type": "boolean",
             "title": "Lets Go"
@@ -3773,6 +3791,7 @@
           "passing",
           "wants",
           "cart",
+          "cart_last",
           "lets_go"
         ],
         "title": "EndSlotPreviewView",
@@ -4020,13 +4039,32 @@
           },
           "due": {
             "$ref": "#/components/schemas/DayView"
+          },
+          "cart_next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CartDayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "no_cart": {
+            "items": {
+              "$ref": "#/components/schemas/NoCartView"
+            },
+            "type": "array",
+            "title": "No Cart"
           }
         },
         "type": "object",
         "required": [
           "visit",
           "villager",
-          "due"
+          "due",
+          "cart_next",
+          "no_cart"
         ],
         "title": "ForView",
         "description": "An owed commission a remedy being made can be set aside for: what `make` names as `aside`."
@@ -6097,6 +6135,10 @@
           "asidable": {
             "type": "boolean",
             "title": "Asidable"
+          },
+          "last_chance": {
+            "type": "boolean",
+            "title": "Last Chance"
           }
         },
         "type": "object",
@@ -6104,7 +6146,8 @@
           "visit",
           "remedy",
           "set_aside",
-          "asidable"
+          "asidable",
+          "last_chance"
         ],
         "title": "OwingView",
         "description": "What the shop owes someone at the counter, and where it stands."
@@ -9490,6 +9533,17 @@
             "type": "boolean",
             "title": "Last Day"
           },
+          "event": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event"
+          },
           "rings": {
             "items": {
               "type": "string"
@@ -9504,6 +9558,7 @@
           "played",
           "due",
           "last_day",
+          "event",
           "rings"
         ],
         "title": "WeekDayView",
