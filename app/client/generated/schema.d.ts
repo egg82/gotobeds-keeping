@@ -1590,6 +1590,8 @@ export interface components {
             light?: ("dawn" | "four_am" | "dusk" | "lamp") | null;
             /** Hand */
             hand?: "ebba" | null;
+            /** Winter */
+            winter?: true | null;
         };
         /** ListLineView */
         ListLineView: {
@@ -2495,6 +2497,8 @@ export interface components {
             week: components["schemas"]["WeekDayView"][];
             /** Week Cart */
             week_cart: string | null;
+            /** Week Coming */
+            week_coming: string | null;
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
             introductions: components["schemas"]["IntroductionsView"];
@@ -2910,6 +2914,8 @@ export interface components {
             played: boolean;
             /** Due */
             due: components["schemas"]["PersonView"][];
+            /** Last Day */
+            last_day: boolean;
             /** Rings */
             rings: string[];
         };

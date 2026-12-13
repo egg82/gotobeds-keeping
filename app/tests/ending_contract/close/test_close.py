@@ -15,7 +15,7 @@ from tests.ending_contract.shipped_walk import overriding, shipped_world, walk
 from tests.ending_contract.test_walk import crossing
 
 COLOUR = {"shop": "few", "everyone_else": "light", "marsh": "years"}
-EVERY_POOL = (("bryony_keep_gran", "gran_kept"), ("nan_undo_gran", "left"), ("wat_kit_grow", "wat_tonic"),
+EVERY_POOL = (("bryony_keep_gran", "gran_kept"), ("nan_undo_gran", "left"), ("wat_kit_renewal", "kit_kept"), ("wat_kit_grow", "wat_tonic"),
               ("wat_kit_cough", "wat_linctus"), ("hob_moss", "moss_called"), ("lettice_forget", "brother_burnt"),
               ("ivy_ring", "declined"), ("abner_maud_changing", "maud_changing"), ("wat_almswoman_chest", "wat_fetches_nephew"),
               ("wat_teaches_calling", "browband_called"))

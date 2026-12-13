@@ -63,7 +63,7 @@ def test_only_a_patron_whose_way_was_started_comes_in():
 def test_the_ending_day_reads_the_kept_rings_and_the_stuck_chalk_from_the_marsh_s_hold():
     w, state = shipped_world(), _in()
     on_day = _on(state, ENDING_DAY)
-    assert on_day[0] == "spread_notes"
+    assert on_day[:2] == ["spread_herald", "spread_notes"]
     assert ("spread_kept" in on_day) is (hold_band(state, w, "spread") != "none")
     assert "spread_stuck" not in on_day and hold_band(state, w, "longest_stuck") in ("moving", "one")
 

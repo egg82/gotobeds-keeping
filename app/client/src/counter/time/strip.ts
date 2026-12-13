@@ -1,6 +1,7 @@
 // The week strip: the seven days from today as the API's `week` has them. A day play lands on is a raised board, a day
-// that passes is flat and dim, today carries the plaque's amber rule, and a deadline is amber on its day. The page names
-// what the API says (the village's names, who and which ring is due, the cart line under it) and works nothing out.
+// that passes is flat and dim, today carries the plaque's amber rule, and a deadline is amber on its day, as is the last day
+// for work (`last_day`, named by its feast). The page names what the API says (the village's names, who and which ring is
+// due, the cart line under it) and works nothing out.
 import type { WeekDayView } from '../../api';
 import { capitalise, dayNumber } from '../facts';
 import { el } from '../dom';
@@ -11,6 +12,7 @@ function cell(doc: Document, d: WeekDayView, today: boolean): HTMLElement {
   const classes = ['day', d.played ? 'played' : 'passes', today ? 'today' : ''].filter((c) => c !== '').join(' ');
   const li = el(doc, 'li', classes, el(doc, 'b', 'wd', capitalise(d.day.weekday).slice(0, 3)), el(doc, 'span', 'dt', dayNumber(d.day)));
   for (const name of d.day.village_names) li.append(el(doc, 'span', 'what', name));
+  if (d.last_day && d.day.feast !== null) li.append(el(doc, 'span', 'what last', d.day.feast.name));
   for (const who of d.due) li.append(el(doc, 'span', 'due', `${firstName(who.name)} due`));
   for (const ring of d.rings) li.append(el(doc, 'span', 'due', `${ring} due`));
   const said = [today ? 'today' : '', d.played ? '' : 'passes by'].filter((t) => t !== '');

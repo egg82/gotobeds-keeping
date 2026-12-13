@@ -2,6 +2,7 @@
 shape is refused (engine/__init__.py docstrings)."""
 import functools
 import json
+import os
 from dataclasses import fields
 from typing import Any
 
@@ -9,7 +10,8 @@ import pytest
 
 from gotobeds_app import engine
 from tests.engine_contract.gen import SEEDS, play_live, random_commands
-from tests.snapshot_contract.runs import WALKS, filled, reached, walk
+from tests.nightly import ENV
+from tests.snapshot_contract.runs import WALK_CASES, WALKS, filled, reached, walk
 
 
 def through_json(state: engine.State) -> engine.State:
@@ -19,7 +21,7 @@ def through_json(state: engine.State) -> engine.State:
 WALK_IDS = [f"{seed}-{player}-{day}" for seed, player, day in WALKS]
 
 
-@pytest.mark.parametrize("spec", WALKS, ids=WALK_IDS)
+@pytest.mark.parametrize("spec", WALK_CASES, ids=WALK_IDS)
 def test_every_state_of_a_walk_survives_json_and_comes_back_equal(spec: tuple[int, str, int]):
     w = walk(*spec)
     assert len(w.states) > 40
@@ -27,6 +29,7 @@ def test_every_state_of_a_walk_survives_json_and_comes_back_equal(spec: tuple[in
         assert through_json(state) == state
 
 
+@pytest.mark.nightly
 def test_states_with_the_fields_no_walk_reaches_survive_too_and_the_walks_leave_only_those():
     w = walk(*WALKS[-1])
     by_hand = {"coming", "clues", "kept_label", "forgot_ebba", "wants_passed", "let_go", "passed"}
@@ -42,6 +45,7 @@ def test_a_walk_that_draws_from_the_bags_survives_too():
     assert all(through_json(state) == state for state in w.states)
 
 
+@pytest.mark.nightly
 def test_a_walk_to_an_ending_survives_too():
     w = walk(*WALKS[-1])
     assert {"ending", "name", "gender"} <= reached(w)
@@ -62,10 +66,11 @@ def test_the_wire_is_the_same_for_equal_states_and_differs_for_different_ones():
 
 
 def test_the_wire_is_json_data_a_database_can_store():
-    wire = engine.state_to_wire(walk(*WALKS[-1]).states[-1])
+    last = walk(*WALKS[1]).states[-1]
+    wire = engine.state_to_wire(last)
     assert isinstance(wire, dict)
     assert json.loads(json.dumps(wire)) == wire
-    assert json.dumps(wire) == json.dumps(engine.state_to_wire(through_json(walk(*WALKS[-1]).states[-1])))
+    assert json.dumps(wire) == json.dumps(engine.state_to_wire(through_json(last)))
 
 
 @pytest.mark.parametrize("bad", [None, [], "state", 3, True, [("seed", 1)]])
@@ -106,7 +111,8 @@ def wrong_for(value: Any) -> list[Any]:
 
 @functools.cache
 def rich_wire_text() -> str:
-    wire = engine.state_to_wire(filled(walk(*WALKS[-1]).states[-1]))
+    """A late state's wire with the by-hand fields filled: the day-100 walk's in a pull request, the walk to an ending's nightly."""
+    wire = engine.state_to_wire(filled(walk(*(WALKS[-1] if os.environ.get(ENV) else WALKS[1])).states[-1]))
     assert isinstance(wire, dict)
     return json.dumps(wire)
 

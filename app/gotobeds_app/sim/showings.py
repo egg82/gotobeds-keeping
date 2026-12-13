@@ -4,7 +4,8 @@ the counter moves to another. No line id is shown twice in one day, unless the s
 villager's arrival lines play once in a game, whatever day it comes round to, and so do an ordinary customer's ask and
 signs: a case family that comes back opens on its `again` line. A
 showing that is someone's first meeting opens on their arrival, with a line in their own voice, before the beat's own
-lines: never on the beat's ask alone."""
+lines: never on the beat's ask alone. An ending's herald (a winter passage's `herald`) is spoken by people already met:
+it is never a first meeting."""
 
 from dataclasses import dataclass, field
 
@@ -12,7 +13,7 @@ from gotobeds_app.engine import Slot, State, World, arriving, counter, met, requ
 from gotobeds_app.engine.counter.news import opening_lines
 from gotobeds_app.engine.marsh.written import item_lines
 
-from .violation import ARRIVAL, LINE_TWICE, Violation
+from .violation import ARRIVAL, HERALD_UNMET, LINE_TWICE, Violation
 
 
 def cast_of(world: World, beat: str) -> tuple[str, ...]:
@@ -64,6 +65,16 @@ def arrivals(state: State, world: World, beat: str, ids: tuple[str, ...]) -> lis
     return found
 
 
+def herald_unmet(state: State, world: World, beat: str) -> list[Violation]:
+    """A violation for each of the people in `beat`, an ending's herald, not met before it comes."""
+    passed = world.content.days_passed
+    if passed is None or all(p.herald != beat for p in passed.passages):
+        return []
+    known = met(state)
+    return [Violation(HERALD_UNMET, f"day {state.day}: {who} not met before the herald {beat}")
+            for who in cast_of(world, beat) if who not in known]
+
+
 @dataclass
 class Showings:
     """What one run has shown: the beat at the counter now, and the line ids each beat showed on the day it is on."""
@@ -109,4 +120,5 @@ class Showings:
                   for line in arrival if line in self.arrived and line not in self.shown]
         self.shown.update({line: beat for line in ids})
         self.arrived.update({line: beat for line in arrival})
-        return [*found, *self.returns(beat, ids, world, after.day), *arrivals(after, world, beat, ids)]
+        return [*found, *self.returns(beat, ids, world, after.day), *arrivals(after, world, beat, ids),
+                *herald_unmet(after, world, beat)]

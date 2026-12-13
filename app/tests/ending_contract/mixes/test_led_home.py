@@ -24,8 +24,9 @@ def _ours(state: State) -> list[tuple[int, Slot, str]]:
 
 def test_the_cups_come_at_closing_on_the_ending_day_and_the_next_scene_is_the_first_night():
     ours = _ours(_in())
-    assert ours[:3] == [(ENDING_DAY, Slot.AFTERNOON, b) for b in ("led_cups_remembers", "led_lettice_remembers", "led_drink")]
-    assert ours[3] == (FIRST_NIGHT, Slot.AFTERNOON, "led_dusk")
+    assert ours[0] == (ENDING_DAY, Slot.MORNING, "led_herald")
+    assert ours[1:4] == [(ENDING_DAY, Slot.AFTERNOON, b) for b in ("led_cups_remembers", "led_lettice_remembers", "led_drink")]
+    assert ours[4] == (FIRST_NIGHT, Slot.AFTERNOON, "led_dusk")
 
 
 def test_drinking_forgets_ebba_and_blanks_every_label_and_she_writes_them_back_in():

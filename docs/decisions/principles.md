@@ -179,3 +179,7 @@ a match on words (`docs/decisions/principles.md`, "Behaviour keys on fields, nev
 
 - **Rejected:** marks only in the ending. They come too late to steer play, and a week with no echo of what the player
   chose reads as a game running on rails.
+
+## Endings call back the player's choices
+
+**Endings call back the player's choices.** An ending, epilogue or card line states only what this save did, keyed on the field that records it, and wherever a choice can reasonably be named, it is (owner, 2026-12-13: 'callbacks everywhere'). A line that would be true of any save says nothing about the player. #1020 is the audit that enforces it.
