@@ -1,7 +1,7 @@
 """The front room's ordinary customers as shipped (#344): one on day one, after Bryony and making's First, one on day two,
 after Josiah's cart, written per played day and none in an afternoon; each brings a reading from one of four shared
 families, of two features in winter and thaw, three in green and four in harvest (#520); from day 4 every played morning before the ending brings three, keeping or not, or as many as the
-day's own beats leave free, and one on an anchor day with no beat of its own or only an echo pair. Letting one go is free and leaves no record at all;
+day's own beats leave free, and one on an anchor day with no beat of its own, or only an echo pair or a visit that settles. Letting one go is free and leaves no record at all;
 serving one takes an hour and records its outcome: no ledger, no trust, no stock, and no promise kept for the shop's
 colouring."""
 from dataclasses import replace
@@ -27,8 +27,9 @@ DAY_ONE = (Serve("bryony_gran_tired", "bryony_sleepless", "sleep_tea"), Make("sl
 
 
 def echo_only_days(content: Content) -> set[int]:
-    """The played days whose placed beats are all scenes marked `echo`, a day with no beat at all among them."""
-    echoes = {s.id for s in content.scenes if s.echo}
+    """The played days whose placed beats are all scenes marked `echo` or visits that `settle` (a standing arrangement
+    is no beat of the day's own), a day with no beat at all among them."""
+    echoes = {s.id for s in content.scenes if s.echo} | {v.id for v in content.visits if v.settles}
     return {d.day for d in content.days.played if all(b in echoes for beats in d.beats.values() for b in beats)}
 
 
@@ -44,6 +45,16 @@ def test_a_day_is_an_anchor_day_by_its_scenes_echo_field_not_by_their_ids() -> N
     ids = {b for bs in placed.beats.values() for b in bs}
     marked = replace(content, scenes=tuple(replace(s, echo=True) if s.id in ids else s for s in content.scenes))
     assert echo_only_days(content) < echo_only_days(marked), "a scene with any id, marked echo, counts as one"
+
+
+def test_a_settling_visit_leaves_an_anchor_day_one_by_its_settles_field() -> None:
+    content = LIB.content
+    day = next(d for d in content.days.played if d.day in echo_only_days(content) and
+               any(content.visit_by_id[b].settles for bs in d.beats.values() for b in bs if b in content.visit_by_id))
+    assert dict(day.customers) == {Slot.MORNING: 1}
+    settling = {b for bs in day.beats.values() for b in bs if b in content.visit_by_id}
+    unmarked = replace(content, visits=tuple(replace(v, settles=False) if v.id in settling else v for v in content.visits))
+    assert day.day not in echo_only_days(unmarked), "a trade visit that does not settle is a beat of the day's own"
 
 
 def test_every_morning_from_day_four_to_the_ending_brings_three_or_every_villager_left_free_but_the_walk_home_and_anchor_days() -> None:
