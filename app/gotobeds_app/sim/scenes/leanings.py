@@ -27,7 +27,7 @@ from gotobeds_app.engine.endings.colour import SHOP_BANDS
 
 from ..branches.routes import on_its_last_night
 from ..branches.shop import BACK_ROOM
-from ..branches.steer import Aim, once_per_state, steered
+from ..branches.steer import Aim, once_per_state, steered, stocking
 from ..players import Player
 
 YEARS = (Thread, Renew, CallBack)
@@ -52,6 +52,8 @@ class Candidate:
     """Its player renews each ring only on the last night it holds, as its route says."""
     keeps: int | None = None
     """Promises kept at the counter from which its player declines any new work there, or no limit."""
+    makes: frozenset[str] = frozenset()
+    """The recipes (or `"any"`) its player makes where it would end a day slot, until made (`steer.stocking`)."""
 
 
 @dataclass(frozen=True)
@@ -94,6 +96,11 @@ def unrenewed(when: When) -> frozenset[str]:
     return frozenset(c.ring for c in when.conditions if c.ring is not None and set(c.states) == {"lapsed"})
 
 
+def to_make(when: When) -> frozenset[str]:
+    """The recipes (or `"any"`) `when` waits on made and nothing else."""
+    return frozenset(c.made for c in when.conditions if c.made is not None and set(c.states) == {"made"})
+
+
 def _stays(state: State, world: World, stays: str | None) -> bool:
     if stays is None:
         return False
@@ -122,6 +129,8 @@ def _capped(state: State, world: World, command: Command, keeps: int) -> Command
 def candidate_player(world: World, candidate: Candidate) -> Player:
     """The player of `candidate`."""
     player = steered(candidate.aims, walks=False)
+    if candidate.makes:
+        player = stocking(player, None if "any" in candidate.makes else candidate.makes)
 
     def chooser(state: State, library: Library, world: World, rng: random.Random) -> Command:
         if _stays(state, world, candidate.stays):
