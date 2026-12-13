@@ -62,6 +62,8 @@ whose heading is not in that file.
 - [Making at the counter turns stock into a remedy; a kept thing doesn't change](decisions/counter.md): making a known
   recipe is one commitment that turns stock into one counter remedy; one the stock refuses says what it lacks and where
   that comes from.
+- [A recipe is known from a day or from a beat](decisions/counter.md): a recipe is known from a day or from the beat
+  that teaches it, a pool-owed one from its first promise, and a promise it will not be known in time for is refused.
 - [A promised remedy is set aside, and collected](decisions/counter.md): there is no Hand over button; the choice left
   is who a scarce jar is for.
 - [A line plays once per showing](decisions/counter.md): a scene's lines play once each time it comes to the counter,

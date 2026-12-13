@@ -24,6 +24,9 @@ assert.equal(noteOf(lateEntry).short, 'No counter time is left before this falls
 const bookEntry = { ...lateEntry, no_counter_time: false, book_away: lateEntry.due };
 assert.equal(noteOf(bookEntry).short, "The county has Ebba's recipe book until Sunday 8 March. You don't know this one by heart.");
 assert.equal(noteOf(bookEntry, 0, true).short, "The county has the recipe book until Sunday 8 March. You don't know this one by heart.");
+// With the recipe not known before the due day, it says so, keyed on the API's field.
+const unknownEntry = { ...(commissionDue as StateView).ledger[0]!, not_known_in_time: true };
+assert.equal(noteOf(unknownEntry).short, "You won't know how to make this before it's due, so you can't promise it.");
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);

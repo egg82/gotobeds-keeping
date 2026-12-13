@@ -282,7 +282,8 @@
    "declinable": false,
    "let_go": null,
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "wants": [],
