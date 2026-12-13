@@ -29,11 +29,12 @@ def _needs(world: World, remedy: str | None) -> list[str]:
     return [] if recipe is None else [x for x, _ in recipe.inputs if x in cart_goods(world)]
 
 
-def lacking(state: State, world: World) -> Counter[str]:
-    """Per good, the open promises owing a remedy it makes that the shop holds none of and has not set aside."""
+def lacking(state: State, world: World, only: frozenset[tuple[str, str]] | None = None) -> Counter[str]:
+    """Per good, the open promises owing a remedy it makes that the shop holds none of and has not set aside; with `only`,
+    just those whose (visit, outcome) it names."""
     out: Counter[str] = Counter()
     for o in state.ledger:
-        if o.owes is not None and not o.set_aside and state.held(o.owes) == 0:
+        if o.owes is not None and not o.set_aside and state.held(o.owes) == 0 and (only is None or (o.visit, o.outcome or "") in only):
             out.update(_needs(world, o.owes))
     return out
 
