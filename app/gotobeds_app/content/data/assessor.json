@@ -55,7 +55,7 @@
       "source": "bible"
     }
   ],
-  "call": "cobb_calls",
+  "call": "cobb_calls", "unmet": {"until": "cobb_introduced", "name": "The inspector", "village_name": "Inspector"},
   "warning": "wat_warns_cobb",
   "warning_from": "notice",
   "signs": [

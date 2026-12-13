@@ -5,7 +5,7 @@ from pydantic import BaseModel
 
 from ... import engine
 from ...engine.marsh.written import item_fills, item_lines, written
-from ..day_views import DayView, day_at
+from ..day_views import DayView, day_at, unmet_for
 from ..line_views import LineView, line_view
 
 
@@ -77,6 +77,9 @@ class CountView(BaseModel):
 class AssessorView(BaseModel):
     """Cobb, the county's inspector of remedies, who reads the church door each week."""
 
+    unmet_name: str | None
+    """What the page calls him in its lines until the shopkeeper has met him (the scene that introduces him is seen); None once it
+    has, when it says Cobb."""
     level: int
     """Steps up his ladder as the door stands today: each stuck reading one up, each moving one one down."""
     stage: str | None
@@ -182,8 +185,9 @@ def assessor_view(state: engine.State, world: engine.World) -> AssessorView | No
     nxt = engine.next_call(state, world)
     back = engine.book_back(state, world, state.day)
     reached = {s.id for s in law.stages if level >= s.level}
+    unmet = unmet_for(state, world)
     return AssessorView(
-        level=level, stage=None if now is None else now.id,
+        unmet_name=None if unmet is None else unmet.name, level=level, stage=None if now is None else now.id,
         stages=[StageView(id=s.id, name=_name(state, world, s), label=s.label, level=s.level, book_away_days=s.book_away_days, seal_nights=s.seal_nights)
                 for s in law.stages],
         last_visit=_last(state, world), next_visit=_next(state, world, nxt),

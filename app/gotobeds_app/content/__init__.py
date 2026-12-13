@@ -41,11 +41,11 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and
   `not_went_day` at `endings.endings[i].figures[j].day` for an Everyone else ending whose figure does not move on that date.
   The Assessor, in `check_content` after placement: `unknown_id` at `assessor.visits_on` for no calendar event,
-  at `assessor.stages[i].scene`, `assessor.call` or `assessor.warning` for no scene, at `assessor.signs[i].from` for no stage and at
+  at `assessor.stages[i].scene`, `assessor.call`, `assessor.warning` or `assessor.unmet.until` for no scene, at `assessor.signs[i].from` for no stage and at
   `assessor.signs[i].line` or `assessor.signs[i].instead_of` for no line, at `assessor.stages[i].found.after` for a line its scene lacks and at `assessor.stages[i].found.lines[j]` for no line. A stage's scene and the warning count as placed (`placed_twice` if a day also
   places them).
   Ebba's figure, after the Assessor: its `at_step` counts as placed (`unknown_id` there for no scene); `unknown_id` at
-  `figure.passing` or `figure.jar` for no line.
+  `figure.passing`, `figure.jar` or `figure.again[i]` for no line.
   Idle, after the figure: `unknown_id` at `idle.vignettes[i].line` for no line and at `idle.vignettes[i].season` for no
   calendar season; `empty_pool` at `idle.<plain|off>.<season>` for a season with no vignette of that kind (a calendar
   with no seasons is checked as season `None`), and at `idle.plain.<season>.day<d>` for the first day of each run, over a
