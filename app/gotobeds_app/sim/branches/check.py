@@ -6,7 +6,7 @@ and every invariant holds on the way. A `when` on a patron's trust gets one stee
 (`trust.py`). A condition on the marsh's hold is steered by nothing of its own: its run plays the other conditions'
 first states, and the gated beat must come while the hold stands in the band named. A condition on a patron's fate is
 steered to each list entry it names through that entry's `learned` (`engine/endings/fixed.py`); unmet has no aims of
-its own. A condition on a promise lapsed is steered by making that promise and leaving it undone (`steering/lapsed.py`);
+its own. A visit aimed unmet is held out by its own `when` (`steering/held_out.py`). A condition on a promise lapsed is steered by making that promise and leaving it undone (`steering/lapsed.py`);
 `"never"` has no aims of its own. A condition on the season, the weather or a feast or event is steered by nothing either: the day a beat is
 placed on fixes it, so a run plays the other conditions' aims and the beat comes on that day or not."""
 
@@ -27,6 +27,7 @@ from .pool import Steer, play_judged
 from .rivals import rivals
 from .steer import Aim
 from .asked import asked_aims, performed
+from .steering.held_out import held_out
 from .steering.lapsed import LAPSE, lapse_visit
 from .steering.conditions import KIND, WANTED, anchor, condition_kind, placed, raw, wanted
 from .trust import short_aims, trust_aims
@@ -101,10 +102,12 @@ def _unmet_first(world: World, beat: str, c: When, state: str) -> bool:
 
 def _ahead(library: Library, world: World, beat: str, c: When, state: str, day: int) -> tuple[tuple[Aim, ...], tuple[Aim, ...]] | None:
     """The aims a run steered to `c` in `state` takes beside its conditions' own, ahead of them and after them: a first
-    offer unmet held short of its band (`trust.short_aims`), which the conditions' aims on the same visits give way to,
+    offer unmet held short of its band (`trust.short_aims`), or another visit unmet held out by its own `when`
+    (`steering/held_out.py`), which the conditions' aims on the same visits give way to,
     since the steered player falls through to a later aim on a visit an earlier one leaves alone; and a forgetting paid
     with a patron's rarity (`memories.py`). None, naming it in `NOT_CHECKED`, when no run can be steered so."""
-    short = short_aims(world, c.beat or "") if _unmet_first(world, beat, c, state) else ()
+    short = short_aims(world, c.beat or "") if _unmet_first(world, beat, c, state) else (
+        held_out(world, c.beat or "") if state == "unmet" else ())
     paid = memory_aims(library, world, c, state, day)
     if short is None:
         NOT_CHECKED[SECOND_CHANCE_UNSTEERED] = "no steered run holds a first offer's when short but on trust"
