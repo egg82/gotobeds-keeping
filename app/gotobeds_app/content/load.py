@@ -43,6 +43,7 @@ from .news.calendar_when import check_calendar_whens
 from .dressing.checks import check_dressing
 from .openings.checks import check_openings
 from .openings.requests import check_requests
+from .variants.checks import check_variants
 from .variants.reads import with_reads
 
 DATA = Path(__file__).with_name("data")
@@ -159,7 +160,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_term_readers(content) + check_second_chances(content)
                 + tuple(check_let_go(content, threadings, unthreadings, callings, forgettings))
                 + check_endings(content, cal) + check_achievements(content) + tuple(check_dressing(content)) + tuple(check_openings(content))
-                + tuple(check_requests(content, threadings, unthreadings, callings, forgettings))
+                + tuple(check_requests(content, threadings, unthreadings, callings, forgettings)) + tuple(check_variants(content))
                 + _sizes(data_dir, content, cases, callings, threadings, unthreadings, forgettings))
     if problems:
         raise ContentCheckError(problems)

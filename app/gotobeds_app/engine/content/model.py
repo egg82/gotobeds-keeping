@@ -262,8 +262,8 @@ class Visit:
     """The `when` each opening line carries (`counter/news.py`), or () when none does."""
     request_when: tuple[When | None, ...] = ()
     """The `when` each request line carries, or () when none does: a line is said only while its `when` holds
-    (`counter/news.py`, `request_lines`), and each has a sibling for the other states carrying the same clues
-    (`content/openings/requests.py`). The first two lines carry none."""
+    (`counter/news.py`, `request_lines`), and the same clues are said in every state (`content/openings/requests.py`,
+    `content/variants/checks.py`). The first two lines carry none."""
     opening_before: tuple[tuple[int, ...], ...] = ()
     request_before: tuple[tuple[int, ...], ...] = ()
     """For each opening or request line, the positions of the earlier members of its variant group: it is said only
