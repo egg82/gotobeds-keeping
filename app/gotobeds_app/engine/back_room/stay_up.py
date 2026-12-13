@@ -3,7 +3,7 @@ buys another night's hours, paid by tomorrow's morning, slept through as a relea
 
 `StayUp()`: refusals, in order: `not_night`, `slot_closed` (the night is shut), `already_asleep` (tomorrow's morning is
 already slept through: one stay-up a night, and none after a releasing, nor a releasing after a stay-up), `no_work_tonight`
-(nothing owed or slack can be done tonight, even with the hours it buys: `doable.py`). Otherwise the night gains `NIGHT_WORK_HOURS`
+(nothing owed but a releasing, and no slack, can be done tonight, even with the hours it buys: `doable.py`). Otherwise the night gains `NIGHT_WORK_HOURS`
 hours, so a second working fits, and tomorrow's morning is shut, passing on its own with its beats coming in the
 afternoon.
 

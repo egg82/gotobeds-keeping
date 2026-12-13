@@ -118,4 +118,4 @@
 [data-layout="tall"] .dx-foot { flex-wrap: wrap; }
 [data-layout="tall"] .dx-foot .dx-cost { order: -1; flex-basis: 100%; justify-content: center; }
 /* What a greyed Settle on it still wants: a line under the foot's controls, as the counter's shop line reads. */
-.dx-foot .missing { flex: 1 0 100%; box-sizing: border-box; order: 2; }
+.dx-foot .missing, .dx-foot .squeeze { flex: 1 0 100%; box-sizing: border-box; order: 2; }

@@ -1,5 +1,5 @@
 {
- "save_id": 47,
+ "save_id": 5,
  "commands": 98,
  "day": 40,
  "month": 3,
@@ -56,14 +56,17 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": null,
    "declinable": true,
    "let_go": null,
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   },
   {
    "visit": "wat_sedge_rings",
@@ -102,7 +105,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": {
@@ -119,7 +124,8 @@
     "no_second_chance": null
    },
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "wants": [],
@@ -130,7 +136,10 @@
    "name": "Salve for reed cuts",
    "icon": "honey",
    "count": 1,
-   "no_more": true
+   "no_more": true,
+   "ebba_notes": [
+    "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+   ]
   },
   {
    "id": "salt",
@@ -138,7 +147,8 @@
    "name": "Salt",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "valerian",
@@ -146,7 +156,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],
@@ -455,6 +466,9 @@
    },
    "later": [],
    "workable": true,
+   "refused": null,
+   "spent_by": null,
+   "rules_out_stay_up": false,
    "sticks_mark": false,
    "mark_on": {
     "day": 41,
@@ -485,33 +499,8 @@
  ],
  "call_work": [],
  "forget_work": [],
- "stay_up": {
-  "hours": 6,
-  "sleeps": {
-   "day": 41,
-   "month": 3,
-   "day_of_month": 14,
-   "weekday": "saturday",
-   "years_ahead": 0,
-   "feast": null,
-   "village_names": [
-    "Chalk"
-   ],
-   "moon": "waning_crescent",
-   "events": [
-    {
-     "id": "chalk",
-     "name": "The chalk",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "thaw",
-   "weather": "rain"
-  },
-  "later": [],
-  "workable": true
- },
+ "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

@@ -57,7 +57,13 @@ spirits.". A commission lacking an input a cart lot brings says where and when, 
 the ingredient out of the generic lines, keyed on its id); the generic line stays where no dated line exists.
 When a pool promise lapses, the End sheet's lapse says the last chance it had, under its own line: "Josiah's cart had mustard seed on
 Friday." for the last cart day inside its window (`promise_days` back from its due day) that carried an input the shop
-lacked (`LedgerView.cart_missed`, from `lots.missed`). Both days are fields from the rotation (`engine.cart_days`), the
+lacked (`LedgerView.cart_missed`, from `lots.missed`). When that day's lot was bought and a later make set aside for
+another promise takes the input (`State.made_for`, written by each `make` with `aside`; a save from before FORMAT 9 holds
+none), the line says where it went: "Josiah's cart had camphor on Tuesday 10 March, and the camphor went into Wilf's ointment."
+(`lots.missed_into`; the good is named again because ingredients carry no number to agree a pronoun with; the remedy goes by its `noun` where a name is long and its last word would do alone, the lower-cased name otherwise: `noun` is kept only on camphor ointment, mustard plaster and goose-fat rub; design ruling on #965). Once no cart is left to bring an input before the promise falls
+due, its note says "No cart brings camphor before this falls due." in place of the cart's days, for an input whose first
+source is the cart (`LedgerView.no_cart`, from `lots.none_left`). A lot bought today is no longer on the cart for either
+line, nor for the dated line. The days are fields from the rotation (`engine.cart_days`), the
 words content lines with fills, never parsed.
 
 ## A made remedy is promised, then called back for
@@ -203,4 +209,13 @@ from the content (`no_more`: nothing in the content brings the remedy in), never
 `on_hand`, so any remedy in that state reads the same way and one that can be restocked some other way never does.
 Today only the salve for reed cuts qualifies: Wilf's day-1 trade, Bryony's reed cuts and her fen edge each want the one pot.
 
+Under that line, the card and the shelf draw Ebba's note about the remedy, quoted as hers (`Ebba's note: “…”`), so the
+planning hint stands at the moment of choice (design ruling on #971, after playtest 6: a tester traded the one salve to
+Wilf on day one, and Bryony's note, which sat only in the book, had named her cuts as "bramble" and promised a basket
+the game does not have). The note is the lines of the account book page whose `remedy` field names the remedy
+(`book.json`, checked against the remedies at load); it is drawn only while the remedy is `no_more`, never matched on
+text, and any later such remedy whose page carries the field gets the same row. It states a known fact and predicts
+nothing: the squeeze (one pot, three trades that want it) stays, and there is no gift or basket.
+
 - **Rejected:** keying the line on the salve's id. A second such remedy would read differently from the first.
+- **Rejected:** a gift or basket for the note to promise (favours were rejected on #96).

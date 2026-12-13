@@ -128,6 +128,8 @@ class Readout:
     """The commands applied whose kind real play has not measured, by kind: their time is in no `measured_minutes`."""
     closed: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
     """Per season, the vignettes done front-room slots closed on, in the order said."""
+    repeated: dict[str, int] = field(default_factory=dict[str, int])
+    """Per season, the closings that said a vignette the run had already said, in that season or an earlier one."""
     martinmas_post: int | None = None
     """The causeway post Ebba's figure stood at on Martinmas (`marsh/figure.py`), the gauge's tuning readout; None when
     the run never reached it."""
@@ -238,13 +240,15 @@ class Readout:
         self.forgettings += isinstance(command, Burn)
         said = closing(before, world) if isinstance(command, EndSlot) else None
         if said is not None:
-            self.closed.setdefault(world.calendar.facts(before.day).season or "-", []).append(said.id)
+            season = world.calendar.facts(before.day).season or "-"
+            self.repeated[season] = self.repeated.get(season, 0) + any(said.id in ids for ids in self.closed.values())
+            self.closed.setdefault(season, []).append(said.id)
         if after.day != before.day:
             self.assessor_level = max(self.assessor_level, level_now(after, world))
 
     def repeats(self) -> dict[str, tuple[int, int]]:
-        """Per season, (slots closed on a vignette, closings that said a vignette already said that season)."""
-        return {season: (len(said), len(said) - len(set(said))) for season, said in sorted(self.closed.items())}
+        """Per season, (slots closed on a vignette, closings that said a vignette the run had already said, that season or before)."""
+        return {season: (len(said), self.repeated.get(season, 0)) for season, said in sorted(self.closed.items())}
 
     def customer_repeats(self) -> dict[str, tuple[int, int]]:
         """Per season, (ordinary customers who came, those who brought a villager-and-problem pair already seen that season)."""

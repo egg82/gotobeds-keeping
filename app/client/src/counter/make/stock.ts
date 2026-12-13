@@ -3,14 +3,17 @@
 import type { StockView } from '../../api';
 import { sprite } from '../art';
 import { el } from '../dom';
-import { NO_MORE_TEXT } from '../talk/holdings';
+import { ebbaNoteText, NO_MORE_TEXT } from '../talk/holdings';
 import { traysOf, type Held } from './rows';
 
 function tile(doc: Document, held: Held): HTMLElement {
   const li = el(doc, 'li', 'held');
   if (held.icon !== null) li.append(sprite(doc, 'icons', held.icon, 'icon grade', 'var(--iu)'));
   li.append(el(doc, 'span', 'name', held.name), el(doc, 'span', 'count', held.count));
-  if (held.noMore) li.append(el(doc, 'span', 'no-more', NO_MORE_TEXT));
+  if (held.noMore) {
+    li.append(el(doc, 'span', 'no-more', NO_MORE_TEXT), ...held.ebbaNotes.map((n) => el(doc, 'span', 'no-more', ebbaNoteText(n))));
+    if (held.ebbaNotes.length > 0) li.classList.add('noted');
+  }
   li.dataset['id'] = held.id;
   return li;
 }

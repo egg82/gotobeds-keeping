@@ -272,7 +272,8 @@
        }
       ]
      }
-    ]
+    ],
+    "squeeze": null
    }
   ]
  },
@@ -285,7 +286,8 @@
    "name": "Bottled remedies for Coldhythe",
    "icon": "water",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "reed_salve",
@@ -293,7 +295,10 @@
    "name": "Salve for reed cuts",
    "icon": "honey",
    "count": 1,
-   "no_more": true
+   "no_more": true,
+   "ebba_notes": [
+    "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+   ]
   },
   {
    "id": "valerian",
@@ -301,7 +306,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],
@@ -312,6 +318,7 @@
  "call_work": [],
  "forget_work": [],
  "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

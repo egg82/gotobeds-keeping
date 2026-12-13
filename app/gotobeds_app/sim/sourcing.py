@@ -34,7 +34,7 @@ def attempt_source(state: State, command: Source, world: World) -> tuple[State |
         return None, []
     if shown is None or not listed:
         return after, [Violation(SOURCE_SHOWN, f"{command.sourcing}: not listed as accepted, accepted")]
-    found = [Violation(SOURCE_SHOWN, f"{command.sourcing}: {w}") for w in _moved(state, after, shown.takes, shown.sourcing)]
+    found = [Violation(SOURCE_SHOWN, f"{command.sourcing}: {w}") for w in _moved(state, after, command.pays or shown.takes, shown.sourcing)]
     spent = state.hours_left - after.hours_left
     if spent != shown.sourcing.hours:
         found.append(Violation(SOURCE_SHOWN, f"{command.sourcing}: {shown.sourcing.hours} hours shown, {spent} spent"))

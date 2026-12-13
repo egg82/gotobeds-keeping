@@ -4,7 +4,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.api.back_room_views import costs_view
+from gotobeds_app.api.views.costs.costs import costs_view
 from gotobeds_app.engine import EndSlot, Next, Reached, State, apply, counter
 from gotobeds_app.engine.content.error import ContentFormatError
 from gotobeds_app.engine.content.parse_visits import scene_from_data
