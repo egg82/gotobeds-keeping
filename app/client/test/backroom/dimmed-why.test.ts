@@ -71,4 +71,6 @@ for (const spent of ['releasing', 'stay_up'] as const) {
 }
 assert.equal(said(drawn(greyed(view, 'slot_closed', null, null)), readable(nightWhy('slot_closed', null, null))), count);
 assert.equal(new Set(takers.map((t) => nightWhy('not_enough_hours', null, t))).size, takers.length, 'each working has a line of its own');
+assert.equal(nightWhy('not_enough_hours', null, 'keeping'), 'Not tonight. Tying a keeping has already taken the night.');
+assert.equal(nightWhy('not_enough_hours', null, null), "Not tonight. There isn't enough of the night left.");
 assert.equal(nightWhy('too_few_memories', null, null), null, 'the forgetting says its own line for want of memories');

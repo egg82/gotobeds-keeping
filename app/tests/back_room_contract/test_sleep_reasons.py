@@ -83,7 +83,7 @@ def _after(state: State, taker: str, stayed_up: bool) -> State:
     return replace(state, hours_left=0, slept=slept, workings=(*state.workings, (state.day, taker)))
 
 
-def _cards(state: State, world: World) -> list[tuple[str, str | None, object]]:
+def _cards(state: State, world: World) -> list[tuple[str, str | None, str | None]]:
     views = [("threading", w.refused, None) for w in night_work_view(state, world)]
     views += [("release", w.refused, w.spent_by) for w in release_work_view(state, world)]
     views += [("call", w.refused, None) for w in call_work_view(state, world)]

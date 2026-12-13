@@ -23,4 +23,4 @@ def doable_tonight(state: State, world: World) -> bool:
     """Some owed working or slack ring can be done tonight: now, or once staying up has bought the hours. A releasing is
     not counted: a stay-up rules it out (#974)."""
     return any(w.refused is None or w.refused == SHORT for w in (*night_work(state, world), *call_work(state, world),
-                                                                *forget_work(state, world), *renewals(state, world)))
+                                                                *forget_work(state, world), *night_renewals(state, world)))
