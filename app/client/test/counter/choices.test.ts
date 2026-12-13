@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom, dayText } from '../../src/counter/facts';
 import { choiceSpecs, drawChoices, drawWork, goOnSpec, lookOffer, nightShortText } from '../../src/counter/talk/choices';
+import { shelfBar } from '../../src/counter/scene';
 import { asDoc, asFake, FakeDocument, type FakeElement } from '../dom';
 import customerHere from './fixtures/customer/at_counter.json';
 import customerNoHours from './fixtures/customer/no_hours.json';
@@ -149,13 +150,21 @@ const figures = (node: HTMLElement): string[] => asFake(node).all().filter((e: F
 assert.deepEqual(figures(drawWork(asDoc(new FakeDocument()), here.visit, true, here.slot)), ['Takes 1 hour']);
 assert.deepEqual(figures(drawWork(asDoc(new FakeDocument()), short.visit, true, short.slot)), ['Takes 1 hour', '0 hours left']);
 const actions = (node: HTMLElement): FakeElement[] => asFake(node).all().filter((e: FakeElement) => e.dataset['action'] !== undefined);
-const live = actions(drawChoices(asDoc(new FakeDocument()), here.visit, true, null, () => undefined));
+const live = actions(drawChoices(asDoc(new FakeDocument()), here.visit, true, null, () => undefined, here.slot.label));
 assert.deepEqual(live.map((b) => [b.dataset['action'], b.dataset['stoodDown']]), [['look_into_it', undefined], ['let_go', undefined]]);
 const doc = new FakeDocument();
-const down = actions(drawChoices(asDoc(doc), short.visit, true, null, () => undefined));
+const down = actions(drawChoices(asDoc(doc), short.visit, true, null, () => undefined, short.slot.label));
 assert.deepEqual(down.map((b) => [b.dataset['action'], b.dataset['stoodDown'], b.attrs['aria-disabled']]),
   [['look_into_it', '', 'true'], ['let_go', undefined, undefined]], 'the serve stands down; letting them go stays');
 assert.equal(down[0]?.attrs['aria-label'], 'Look into it: takes 1 hour, more than are left');
+// A slot the calendar shut says so with the slot's own label, whichever slot it is.
+const shutLook = (slot: string): string | undefined =>
+  actions(drawChoices(asDoc(new FakeDocument()), { ...short.visit!, serve_refused: 'slot_closed' }, true, null, () => undefined, slot))[0]?.attrs['aria-label'];
+assert.deepEqual(['Morning', 'Afternoon', 'Night'].map(shutLook),
+  ['Morning', 'Afternoon', 'Night'].map((s) => `Look into it: takes 1 hour, the shop is shut this ${s.toLowerCase()}`));
+
+// The bar that holds the room's controls is named for what is on it, not as a shelf beside the Shelves button.
+assert.equal(asFake(shelfBar(asDoc(new FakeDocument()))).attrs['aria-label'], 'Around the shop');
 
 // The card says whose serve it costs, from the visit's `who` (never its lines), in its text and its accessible name; with
 // the hours gone the hours left follow on their own row.
@@ -171,9 +180,10 @@ assert.equal(renamed.attrs['aria-label'], 'Serving Agnes', 'the name follows the
 // carries (as the seal's line does).
 const askHere = (keepGranAsk as StateView).counter;
 assert.ok(askHere !== null && askHere.kind === 'ask');
+const askSlot = counterFrom(keepGranAsk as StateView).slot.label;
 const tooShort = { ...askHere, picks: [], night_short: { need: 6, left: 2 } };
 assert.equal(nightShortText(tooShort.night_short), 'This working needs 6 hours. Only 2 are left before it falls due.');
-const said = asFake(drawChoices(asDoc(new FakeDocument()), tooShort, true, null, () => undefined)).all()
+const said = asFake(drawChoices(asDoc(new FakeDocument()), tooShort, true, null, () => undefined, askSlot)).all()
   .filter((e: FakeElement) => e.classList.contains('shop-line')).map((e) => e.text);
 assert.deepEqual(said, ['This working needs 6 hours. Only 2 are left before it falls due.']);
 assert.deepEqual(choiceSpecs(tooShort).map((s) => s.command.kind), ['next', 'decline'], 'it can still be let go or turned down');

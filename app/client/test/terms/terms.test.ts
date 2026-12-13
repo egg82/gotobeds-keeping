@@ -56,7 +56,7 @@ const asking = wall.ledger.find((e) => e.terms.length > 0)!;
 assert.equal(wall.counter, null, 'nobody is at the counter');
 const rows = (card: FakeElement | null): string[] => (card?.all() ?? []).filter((e) => e.classList.contains('pair')).map((e) => e.text);
 const onWall = asFake(drawLedger(asDoc(new FakeDocument()), wall.ledger, () => {}));
-const choices = asFake(drawChoices(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true, null, () => {}));
+const choices = asFake(drawChoices(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true, null, () => {}, counterFrom(asked.state).slot.label));
 const atCounter = choices.querySelector<FakeElement>('.terms-card');
 assert.ok(atCounter !== null && choices.kids.at(-1) === atCounter, 'at the counter the card is the last thing in the choices, under every one');
 const onTop = asFake(drawWork(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true));

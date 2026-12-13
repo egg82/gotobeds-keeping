@@ -1,4 +1,4 @@
-{"event": "carter", "name": "Josiah's cart", "bought": "cart_bought", "unbought": "cart_unbought", "unbought_some": "cart_unbought_some",
+{"event": "carter", "name": "Josiah's cart", "bought": "cart_bought", "unbought_some": "cart_unbought_some",
  "needs": "cart_needs", "missed": "cart_missed",
  "said": {"bottled_stock": "bottle", "sleep_tea": "sleep tea", "salted_eel": "salted eel", "sage": "sage", "bog_myrtle": "bog myrtle"},
  "seasons": {
