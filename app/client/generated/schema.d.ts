@@ -2736,6 +2736,11 @@ export interface components {
             /** Days */
             days: components["schemas"]["DayView"][];
             arrives: components["schemas"]["DayView"];
+            /**
+             * Slot
+             * @enum {string}
+             */
+            slot: "morning" | "afternoon" | "night";
             /** Due */
             due: components["schemas"]["DueView"][];
             /** Passing */
@@ -2756,6 +2761,8 @@ export interface components {
              */
             kind: "feast" | "event";
             arrives: components["schemas"]["DayView"] | null;
+            /** Slot */
+            slot: ("morning" | "afternoon" | "night") | null;
             /** Refused */
             refused: string | null;
         };

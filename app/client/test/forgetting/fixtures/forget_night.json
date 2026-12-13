@@ -65,11 +65,11 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "lettice_carters",
-    "kind": "secret",
-    "name": "Ask her to tell you something she has heard",
+    "term": "lettice_nothing",
+    "kind": "nothing",
+    "name": "Ask for nothing",
     "brings": [],
-    "page": "Horse chestnuts"
+    "page": null
    },
    "declinable": false,
    "let_go": {

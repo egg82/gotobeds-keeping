@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 348,
+ "commands": 361,
  "day": 149,
  "month": 6,
  "day_of_month": 30,
@@ -145,14 +145,6 @@
    "kind": "ingredient",
    "name": "Salt",
    "icon": "salt",
-   "count": 1,
-   "no_more": false
-  },
-  {
-   "id": "sundew",
-   "kind": "ingredient",
-   "name": "Sundew",
-   "icon": "sundew",
    "count": 1,
    "no_more": false
   },
@@ -487,8 +479,8 @@
   "room_after_next": 1,
   "mornings_slept": 2,
   "sleep_band": 1,
-  "memories_spent": 1,
-  "next_memory": "Goose-fat rub",
+  "memories_spent": 4,
+  "next_memory": "Barley water",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
@@ -515,6 +507,10 @@
  "chalk": {
   "readings": [
    {
+    "inches": 41,
+    "stuck": true
+   },
+   {
     "inches": 38,
     "stuck": false
    },
@@ -524,10 +520,6 @@
    },
    {
     "inches": 32,
-    "stuck": false
-   },
-   {
-    "inches": 29,
     "stuck": false
    }
   ],
@@ -546,7 +538,7 @@
   "door.notice": null,
   "window.sill": "sill_green",
   "wall.shelf": "wallshelf_c",
-  "wall.cups": "two_cups",
+  "wall.cups": null,
   "wall.jar": "linctus_jar",
   "counter.cups": null,
   "counter.mid_a": "calling_jug",

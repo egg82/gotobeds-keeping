@@ -25,7 +25,6 @@ from .commands import (Burn, CallBack, Choose, Command, Daylight, Decline, EndSl
 from .day import Slot
 from .end_slot import run_end_slot, settle
 from .make import make
-from .passing.dawn import dawn
 from .errors import Refused
 from .slots import enter
 from .standing.known import write
@@ -35,7 +34,7 @@ from .standing.you import name_player
 from .state import State, replace
 from .supply.source import source
 from .stock import opening
-from .wait import preview_wait
+from .wait import run_wait
 from .world import World
 
 __all__ = ["Refused", "apply", "new_game", "replay"]
@@ -44,11 +43,6 @@ __all__ = ["Refused", "apply", "new_game", "replay"]
 def new_game(seed: int, world: World) -> State:
     start = State(seed=seed, day=1, slot=Slot.MORNING, hours_left=0, turn=0, stock=opening(world.content))
     return with_news_said(fix(write(settle(enter(start, world, 1, Slot.MORNING), world), world), world), world)
-
-
-def _wait_for(state: State, world: World, target: str) -> State:
-    arrival = preview_wait(state, world, target).arrives.day
-    return dawn(enter(let_go.let_go_day(state, world), world, arrival, Slot.MORNING), world)
 
 
 def apply(state: State, command: Command, world: World) -> State:
@@ -65,7 +59,7 @@ def apply(state: State, command: Command, world: World) -> State:
         case EndSlot():
             after = run_end_slot(close(state, world), world)[1]
         case WaitFor(target=target):
-            after = _wait_for(state, world, target)
+            after = run_wait(state, world, target)[1]
         case Next():
             after = visits.next_beat(state, world)
         case Decline():

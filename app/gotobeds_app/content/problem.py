@@ -9,4 +9,5 @@ class Problem:
     reason: str
     detail: tuple[str, ...] = ()
     """For `case_fails`, the `check_case` failure codes; for `not_offered_in_time`, the ingredient ids short; for
-    `event_day_unplayed`, the day; for `same_answer` and `stale_repeats`, the other case's id; otherwise empty."""
+    `event_day_unplayed`, the day; for `arrival_entrances`, how many lines of the arrival `enters`; for `same_answer` and
+    `stale_repeats`, the other case's id; otherwise empty."""

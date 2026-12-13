@@ -101,7 +101,10 @@ cheated of time:
   passes on its own is refused too, and so is a wait for the carter when no carter sourcing would be accepted on its
   arrival afternoon (`no_sourcing_on_arrival`: the shop holds nothing he takes). So is a wait that would carry a promise past its day (`owed_between`): work promised
   and not set aside whose due day is today or a day the wait passes, keyed on the due day alone. A ring's slack does
-  not count (letting a ring give way is a choice the game offers), nor does a commission not yet diagnosed. End still
+  not count (letting a ring give way is a choice the game offers), nor does a commission not yet diagnosed. On a morning the cart comes that afternoon and one of his
+  sourcings would be accepted then, the wait for the carter lands on this afternoon: only the morning is given up and
+  no day passes ("Wait for the carter: this afternoon", the slot named by its own label; `app/gotobeds_app/engine/wait.py`,
+  `_later_today`). End still
   moves a day at a time, so the player is never trapped. Ending a slot shows the same way what it
   lets go and what lapses, and the calendar offers only the waits the rules allow now; both come from engine previews
   that the committed command takes its result from.
@@ -252,7 +255,7 @@ The wait for an arrival is offered on the settled counter, never in a visit: in 
 gone, quieter than any primary, whenever something on the ledger is blocked on an arrival, later today or on a later day
 ("Every played day is worth playing", "A wait"). Something on the ledger is an owed remedy, an owed hand-over, a trade
 coming, or a want. It is one of the calendar's own waits, from the same engine preview, labelled with the day it lands
-on ("Wait for the carter: Tuesday 3 February"). An event's goods unblock it when the recipe it needs cannot be made
+on ("Wait for the carter: Tuesday 3 February"), or "this afternoon" when the arrival that unblocks it is today's cart. An event's goods unblock it when the recipe it needs cannot be made
 now, is known by then, and lacks only what the event brings (`app/gotobeds_app/engine/supply/blocked.py`). With nothing on the ledger
 blocked there is no wait button, however much stock the shop holds.
 

@@ -70,6 +70,8 @@ class Line:
     hand: str | None = None
     """Whose hand the page writes the line in, one of `HANDS` (Ebba's, with no portrait); None: as its speaker's."""
     names_weekday: tuple[str, ...] = ()  # weekdays named as one particular day, never a habit (`content/weekday_lines`)
+    enters: bool = False
+    """The line brings its villager in: a first meeting whose beat opens on one skips the arrival (`standing/met.py`)."""
 
     @property
     def text(self) -> str:
@@ -273,20 +275,6 @@ class Visit:
         replies = (x for r in self.on_outcome.values() for x in (r.line, *r.promised, *(t.line for t in r.terms),
                                                                  *((r.daylight.miss,) if r.daylight and r.daylight.miss else ())))
         return (*self.opening, *self.request, *self.again, *self.again_signs, *(n.line for n in self.news), *(x for p in self.picks for x in p.lines), *replies, *self.leaves.values())
-
-
-@dataclass(frozen=True)
-class Rumour:
-    """Something customers say about a day ahead: shown on that day only while it lies beyond the certain days, and
-    never as a promise (it may not come true)."""
-    id: str
-    day: int
-    """The game day it is about."""
-    line: str
-    """The line it is told in; any villager may speak it."""
-    icon: str | None
-    """A sprite id among the cut icons, or None."""
-    source: str
 
 
 NEWS_TAGS = ("ordinary", "feast", "thread", "marsh", "premise", "filler")
