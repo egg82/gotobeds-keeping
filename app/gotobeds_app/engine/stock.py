@@ -17,6 +17,11 @@ def opening(content: Content) -> Stock:
     return _pack({x.id: x.on_hand for x in (*content.ingredients, *content.remedies)})
 
 
+def counted(items: tuple[str, ...]) -> tuple[tuple[str, int], ...]:
+    """Each id of `items` with how many times it appears, in the order each first appears."""
+    return tuple((x, items.count(x)) for x in dict.fromkeys(items))
+
+
 def take(state: State, items: tuple[tuple[str, int], ...]) -> State:
     """`state` with each (id, count) taken from stock; Refused("not_in_stock") when any is held fewer times."""
     counts = dict(state.stock)

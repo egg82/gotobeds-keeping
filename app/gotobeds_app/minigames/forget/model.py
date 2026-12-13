@@ -121,6 +121,11 @@ class Case:
         return any(h.effect is not None for h in self.herbs)
 
     @property
+    def binds(self) -> tuple[str, ...]:
+        """The `ingredient` of each herb that names one, in herb order: what binding the bundle spends."""
+        return tuple(h.ingredient for h in self.herbs if h.ingredient is not None)
+
+    @property
     def height(self) -> float:
         """The bundle's height in em on the hearth: down to the lowest card's bottom."""
         return layout.height([h.at for h in self.herbs])

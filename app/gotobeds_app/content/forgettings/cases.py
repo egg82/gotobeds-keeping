@@ -107,6 +107,10 @@ class HearthForgetting:
     def herbs(self) -> int:
         return len(self.case.herbs)
 
+    @property
+    def binds(self) -> tuple[str, ...]:
+        return self.case.binds
+
     def burn(self, light: str, wet: str | None, cut: str | None) -> Forgotten:
         """The forgetting done: its `outcome` id and the memories it costs. The minigame's refusal codes pass through as
         the engine's; a plan that does not forget is refused `unforgotten`, so it costs nothing."""
@@ -134,9 +138,14 @@ class HearthSmoke:
     def guided(self) -> bool:
         return self.case.guide is not None
 
+    @property
+    def binds(self) -> tuple[str, ...]:
+        return self.case.binds
+
     def seal(self, plan: tuple[str, ...], /) -> Called:
         """The bundle of `plan` (the herb to light, the herb to wet and the tie to cut, an empty string for none) bound: its
-        `outcome` id, or the minigame's refusals; a bundle that does not do it is `MISS`."""
+        `outcome` id and the herb-bed plants binding it uses up, or the minigame's refusals; a bundle that does not do it is
+        `MISS`."""
         light, wet, cut = (plan + ("", "", ""))[:3]
         try:
             result = forget.commit(self.case, forget.Plan(light, wet or None, cut or None))
@@ -144,4 +153,4 @@ class HearthSmoke:
             raise Refused(refused.reason) from None
         if result.outcome is None:
             raise Refused(MISS)
-        return Called(result.outcome)
+        return Called(result.outcome, self.case.binds)

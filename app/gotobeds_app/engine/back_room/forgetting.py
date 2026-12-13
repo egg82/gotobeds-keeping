@@ -6,9 +6,9 @@ rule (`standing/costs.py`, `memories_at_stake`).
 `Burn(visit, light, wet, cut)`: refusals, in order: `no_forgetting` (no commission for `visit` is owed a forgetting),
 then as `Thread` is refused before the ring is read (`not_night`, `slot_closed`, `not_enough_hours`),
 `too_few_memories` (even the fewest memories the case can be done for are more than the recipes the shopkeeper has
-made), then the case's own codes (`world.World`'s `Forgetting.burn`; `unforgotten` when the plan does not forget, so
+made), `not_in_stock` (a herb-bed plant bound into the bundle is not held: `Forgetting.binds`), then the case's own codes (`world.World`'s `Forgetting.burn`; `unforgotten` when the plan does not forget, so
 the player tries again for nothing), then `too_few_memories` for a plan burning more herbs than there are memories to
-pay with. When it forgets: the night's hours are spent; a memory is spent for each herb burnt, the forgetting recorded
+pay with. When it forgets: the night's hours are spent; one of each plant the bundle binds leaves stock; a memory is spent for each herb burnt, the forgetting recorded
 once on `State.workings`; the commission leaves the ledger recording the case's `outcome` id as the visit's result; the
 visit concludes as a threading's does (`counter/visits.py`, `concluded`); and the term taken for it is paid
 (`counter/terms.py`). A forgetting writes no name on Ebba's list: the list is for letting go without forgetting, and
@@ -27,6 +27,7 @@ from ..counter.visits import concluded, visit_of
 from ..errors import Refused
 from ..standing.costs import forget, memories_at_stake, too_few_memories
 from ..state import Open, State, replace
+from ..stock import counted, take
 from ..world import World
 from .night import NIGHT_WORK_HOURS, spend_night
 from ..endings.after import frozen
@@ -57,9 +58,10 @@ def _start(state: State, world: World, visit: str) -> tuple[Open, State]:
     if entry is None:
         raise Refused("no_forgetting")
     after = spend_night(state, world)
-    if too_few_memories(state, world.forgettings[entry.forgets or ""].fewest):
+    case = world.forgettings[entry.forgets or ""]
+    if too_few_memories(state, case.fewest):
         raise Refused("too_few_memories")
-    return entry, after
+    return entry, take(after, counted(case.binds))
 
 
 def _refusal(state: State, world: World, visit: str) -> str | None:

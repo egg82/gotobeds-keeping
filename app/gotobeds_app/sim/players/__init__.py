@@ -17,8 +17,8 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     TRADE_HOURS, Choose, Command, Decline, EndSlot, Make, Next, Open, Renew, Serve, SetAside, Source, State,
     Terms, Trade, Visit, terms_offered,
-    Wait, WaitFor, Waitable, World, call_work, counter, forget_work, guided_open, holds_through, makeable, memories_at_stake, night_work, offers,
-    recipe_for, release_work, renewals, sourceable,
+    Wait, WaitFor, Waitable, World, call_work, counted, counter, forget_work, guided_open, holds_through, makeable, memories_at_stake, night_work, offers,
+    recipe_for, release_work, renewals, short_of, sourceable,
 )
 from gotobeds_app.engine.passing.empty import wanted_now
 from gotobeds_app.minigames.diagnosis import winners
@@ -168,6 +168,8 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
     recipe = next((r for r in makeable(state, world) if r.makes in lacking or r.id in wanted_now(state, world)), None)
     needed = {x for o in state.ledger if o.calls is not None and o.visit not in avoid
               for x in calling_needs(world, o.calls) if state.held(x) == 0}
+    needed |= {x for o in state.ledger if o.forgets is not None and o.visit not in avoid
+               for x, _ in short_of(state, counted(world.forgettings[o.forgets].binds))}
     if recipe is None:
         return source_for(state, world, lacking, needed)
     promised = [o for o in owing if o.owes == recipe.makes]
@@ -176,7 +178,7 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
 
 def source_for(state: State, world: World, lacking: set[str | None], needed: set[str]) -> Source | None:
     """A sourcing `source` would accept now that brings an input of a recipe making a remedy in `lacking`, or an
-    ingredient in `needed` (one an owed calling back's bottle uses up)."""
+    ingredient in `needed` (one an owed calling back's bottle uses up, or an owed forgetting's bundle binds)."""
     wanted = needed | {x for m in lacking if m is not None and (r := recipe_for(world, m)) is not None for x, _ in r.inputs}
     found = next((s for s in sourceable(state, world) if any(x in wanted for x, _ in s.brings)), None)
     return Source(found.id) if found is not None else None

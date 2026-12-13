@@ -40,6 +40,10 @@ class BottleCalling:
         return self.case.guide is not None
 
     @property
+    def binds(self) -> tuple[str, ...]:
+        return ()
+
+    @property
     def reaches(self) -> tuple[str, ...]:
         """The kind of each subject the case's goal comes to."""
         return tuple(self.case.subject(s).kind for s in self.case.goal.comes)
