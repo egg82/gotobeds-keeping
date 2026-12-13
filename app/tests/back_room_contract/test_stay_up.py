@@ -3,15 +3,18 @@ night buys another night's hours and costs tomorrow's morning, stated before the
 
 from dataclasses import replace
 
+import pytest
+
 from gotobeds_app.engine import (
-    NIGHT_WORK_HOURS, Next, Slot, StayUp, Unthread, apply, counter, from_wire, is_shut,
+    NIGHT_WORK_HOURS, Next, Serve, Slot, StayUp, Unthread, apply, counter, from_wire, is_shut,
     mornings_slept, new_game, release_work, sleep_band, stay_up_offer, to_wire,
 )
 from gotobeds_app.engine.state import Open
 from tests.back_room_contract import test_release
 from tests.back_room_contract.build import Keeping
+from tests.back_room_contract.build import world as threading_world
 from tests.back_room_contract.test_release import WHOLE
-from tests.visits_contract.build import refusal
+from tests.visits_contract.build import refusal, to_slot
 
 
 def world():
@@ -87,3 +90,24 @@ def test_the_sleep_spent_shows_in_bands() -> None:
     w = world()
     s = new_game(1, w)
     assert [sleep_band(replace(s, slept=tuple(range(n)))) for n in (0, 1, 2, 3, 5, 6, 9)] == [0, 1, 1, 2, 2, 3, 3]
+
+
+def _releasing_only(hours: int):
+    w = test_release.world()
+    return w, replace(test_release.owed(w), hours_left=hours)
+
+
+@pytest.mark.parametrize("hours", [0, NIGHT_WORK_HOURS - 1, NIGHT_WORK_HOURS])
+def test_a_night_with_only_a_releasing_left_refuses_staying_up(hours: int) -> None:
+    w, night = _releasing_only(hours)
+    assert refusal(night, StayUp(), w) == "no_work_tonight"
+    assert stay_up_offer(night, w) is None
+
+
+@pytest.mark.parametrize("hours", [0, NIGHT_WORK_HOURS - 1, NIGHT_WORK_HOURS])
+def test_a_night_with_a_threading_left_offers_staying_up(hours: int) -> None:
+    w = threading_world()
+    night = replace(to_slot(apply(new_game(1, w), Serve("v_pat", "c1", "renew"), w), w, 1, "night"), hours_left=hours)
+    offer = stay_up_offer(night, w)
+    assert offer is not None and offer.refused is None
+    assert apply(night, StayUp(), w).hours_left == hours + NIGHT_WORK_HOURS
