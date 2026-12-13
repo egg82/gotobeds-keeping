@@ -623,7 +623,7 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
 - **Held, bounded.** An echo that finds its day full waits for the next played day with room, at most `hold` (3) played
   days past its first; then it is dropped, and the command route logs `pool_echo.dropped` with ids and counts.
 - **Counted when shown.** Echoes ride after the morning's beats. One that never reaches the counter because the slot
-  ended is as if it never came: not said, not counted, and still due.
+  ended is as if it never came: not said, not counted, still due, and not listed in the end-of-slot preview.
 - **Who has them.** A content check (`no_echo`, `app/gotobeds_app/content/customers/echoes.py`) wants a decline echo for
   every villager with a pool visit, and let-go and lapse echoes for every villager with an owed pool visit, read from the
   fields: Cobb has no pool visit and Nan no owed one, so neither has the kinds they cannot reach. Nan's decline echoes
