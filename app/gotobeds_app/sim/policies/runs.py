@@ -8,7 +8,8 @@ from gotobeds_app.engine import World
 from ..branches.routes import Route, route_player
 from ..branches.steer import once_per_state, steered, stocking
 from ..branches.steering.years import within_years
-from ..players import PLAYERS, Player, promising_player
+from ..players import PLAYERS, Player
+from ..players.promising import promising_player
 from ..players.exploring import exploring
 from ..players.letting_go import letting_go
 from ..players.paying import paying

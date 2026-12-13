@@ -297,10 +297,4 @@ def obliging_player(state: State, library: Library, world: World, rng: random.Ra
     return working_player(state, library, world, rng, obliging=True)
 
 
-@asking_first
-def promising_player(state: State, library: Library, world: World, rng: random.Random) -> Command:
-    """`obliging`, but serving each visit for its real problem, so it says yes to every promise offered."""
-    return working_player(state, library, world, rng, obliging=True, promising=True)
-
-
 PLAYERS: dict[str, Player] = {"random": random_player, "diligent": diligent_player, "obliging": obliging_player}
