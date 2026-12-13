@@ -425,7 +425,7 @@ scenes count as still to come, so Ebba's notes never show a way open that nothin
 **Martinmas is seen coming, and an ending that jumps says where it lands** (#994, design rulings 2026-12-13). From four
 weeks before the last day for work, Martinmas, the day before `endings.day`, through that day, the day label under the
 week strip ends on one line: "Martinmas, Wednesday 11 November: the year's grazing ends, and what you've begun by then
-decides the winter." (`endings.coming` in `story/endings.json`: the line and how many days ahead; the state's
+decides the winter." (`endings.coming` in `app/gotobeds_app/content/data/story/endings.json`: the line and how many days ahead; the state's
 `week_coming`, gone once an ending is fixed or the walk is certain). It is true on every route, the endings that do not
 jump included. The strip names Martinmas in amber on its cell (`WeekDayView.last_day`, keyed on `endings.day` minus one,
 never on the feast's name). The cart line stays under the strip. On the ending day, every ending whose scenes jump past
