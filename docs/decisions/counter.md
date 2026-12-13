@@ -389,6 +389,28 @@ that is said. This keys on the ingredient's `kept` field, never on words.
   book-home day exists but the hours do not fit, it stays `no_counter_time` (design ruling on #828).
 - **Rejected:** hiding a make the stock refuses. The Mortar went dead with Fog syrup owed and nothing said why (#576).
 
+## A recipe is known from a day or from a beat
+
+A recipe's `known_from` is either a day and slot or a `beat`: the day and slot the played days place that beat in,
+resolved when the content loads, so a recipe taught by a visit moves with the visit. The angelica draught is known from
+Abner's dropsy visit (`abner_maud_dropsy`), which is day 184's morning: #860 moved that visit to day 184 and left the
+recipe on day 185, so the visit owed a draught the shop could not yet make. Keying the recipe on the beat leaves one
+place to move. A scene that guides a make still counts as teaching it, from the moment it is at the counter.
+
+A recipe the customer pool can owe is also known from the first accepted promise that owes its remedy, read from what
+the save already records (`State.diagnosed`; a diagnosis that ends in no promise teaches nothing). The six day-4
+recipes the pool can owe early (goose fat rub, warm ginger, barley water, camphor ointment, mustard plaster, oil of
+cloves) are therefore known the moment one is owed, and on day 4 otherwise. No draw moves.
+
+Two checks hold this. At load, `owed_before_known` names a placed visit that owes a remedy before its recipe is known,
+and a pool visit the draw can bring before then (a pool-owed recipe is exempt, being known once owed). At serve, a
+promise whose recipe is not known in any counter slot left before its due day is refused `not_known_in_time`
+("You won't know how to make this before it's due, so you can't promise it."). A recipe the pool can owe counts as known
+in every slot for that check, since the promise itself teaches it. The wall note of an unmade promise says the same.
+
+- **Rejected:** moving the angelica recipe to day 184 by number. The next move of the visit would break it again.
+- **Rejected:** moving the pool draw so no day-1 visit owes a day-4 recipe. It moves draws and touches days 1 and 2.
+
 ## A promised remedy is set aside, and collected
 
 There is no Hand over button: a button with no real choice behind it isn't a decision, since the diagnosis fixes what is
