@@ -8,7 +8,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Choose, Command, Decline, Next, Serve, State, World, apply, counter, guided_open, takes_last_years
 from gotobeds_app.engine.state import replace as state_with
 from gotobeds_app.sim import play
-from gotobeds_app.sim.branches.steer import steered
+from gotobeds_app.sim.branches.steer import steered, within_years
 from gotobeds_app.sim.guarantee.lapses import Lapses
 from gotobeds_app.sim.guarantee.pays import declined_rows
 from gotobeds_app.sim.players import PLAYERS
@@ -69,8 +69,9 @@ def test_a_policy_that_never_walks_declines_a_keeping_it_could_not_pay_for() -> 
     assert isinstance(walks, Choose | Serve)
     kind = promised_kind(state, apply(state, walks, WORLD), beat)
     assert kind in ("works", "calls")
-    assert steered((), walks=False)(state, LIB, WORLD, random.Random(1)) == Declined(beat, Why.YEARS, kind)
-    assert steered((), walks=False)(fresh, LIB, WORLD, random.Random(1)) == chosen
+    assert within_years(steered((), walks=False))(state, LIB, WORLD, random.Random(1)) == Declined(beat, Why.YEARS, kind)
+    assert within_years(steered((), walks=False))(fresh, LIB, WORLD, random.Random(1)) == chosen
+    assert steered((), walks=False)(state, LIB, WORLD, random.Random(1)) == walks
 
 
 def test_the_declined_rows_sum_each_reason_week_and_kind_over_the_runs() -> None:

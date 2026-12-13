@@ -6,7 +6,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import World
 
 from ..branches.routes import Route, route_player
-from ..branches.steer import once_per_state, steered, stocking
+from ..branches.steer import once_per_state, steered, stocking, within_years
 from ..players import PLAYERS, Player
 from ..players.exploring import exploring
 from ..players.letting_go import letting_go
@@ -50,6 +50,7 @@ def _unpaid(world: World, policy: Policy, aim: str | None, seed: int) -> Player:
     if policy.harmless:
         return route_player(Route(aim or "", policy.name, aims, harmless=True))
     steer = steered(aims, waits=policy.waits, walks=policy.walks, delays=policy.delays)
+    steer = steer if policy.walks else within_years(steer)
     return once_per_state(stocking(once_per_state(steer)) if policy.stocks else steer)
 
 
