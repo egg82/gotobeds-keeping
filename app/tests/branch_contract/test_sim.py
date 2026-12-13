@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When, close_scenes
+from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When, close_scenes, read_when
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
 from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, condition_kind, save_state_beats, unsteered
@@ -40,8 +40,8 @@ def _on_save() -> set[str]:
 
 def _named() -> set[tuple[str, str]]:
     beats = (*library().content.scenes, *library().content.visits)
-    return {(b.id, x) for b in beats if b.when is not None and b.id not in _riders() | _on_ending()
-            for c in b.when.conditions for x in c.states if not unsteered(library().world(), b.id, c, x)}
+    return {(b.id, x) for b in beats if (w := read_when(library().content, b)) is not None and b.id not in _riders() | _on_ending()
+            for c in w.conditions for x in c.states if not unsteered(library().world(), b.id, c, x)}
 
 
 GATED = sorted({beat for beat, _, _ in gated(library().world())})
@@ -92,7 +92,7 @@ def _class(beat: str, state: str) -> tuple[str, ...]:
     visitor of the beat it waits on; the patron a trust, asking or terms `when` names; or the marsh), and whether other
     conditions are steered beside it (`check.together`)."""
     content = library().content
-    when = next(b.when for b in (*content.scenes, *content.visits) if b.id == beat)
+    when = next(read_when(content, b) for b in (*content.scenes, *content.visits) if b.id == beat)
     assert when is not None and not any(c.on_ending for c in when.conditions), "a beat on an ending is never steered"
     if state == "declined":
         return ("declined",)

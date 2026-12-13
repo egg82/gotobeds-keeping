@@ -3,7 +3,7 @@ goes red on a break week with no mark, stays quiet when the week has one or the 
 break days are the eighteen placed for the week cap, each with its week's echo."""
 from dataclasses import replace
 
-from gotobeds_app.engine import Slot, new_game
+from gotobeds_app.engine import Slot, new_game, read_when
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.readout import Readout
 from gotobeds_app.sim.story.echo_weeks import bare_echoes, echo_pairs, check_echo_weeks
@@ -40,5 +40,5 @@ def test_the_shipped_echo_pairs_each_place_their_echo_pair() -> None:
         if d.day in days:
             first, second = list(d.beats.values())[0][:2]
             scenes = lib.content.scene_by_id
-            when_first, when_second = scenes[first].when, scenes[second].when
+            when_first, when_second = read_when(lib.content, scenes[first]), read_when(lib.content, scenes[second])
             assert scenes[first].echo and scenes[second].echo and when_first and when_second and when_first.beat == when_second.beat
