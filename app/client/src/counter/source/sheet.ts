@@ -10,21 +10,27 @@ import { figureEl } from '../figure';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { itemBlock, pair, type Send } from '../talk/choices';
-import { countText, sourceRowOf } from './rows';
+import { clippedText, countText, sourceRowOf, NOT_PICKED_TEXT } from './rows';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
 import { lotCard, payPrompt } from './lot';
 
 function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
   const row = sourceRowOf(view);
   const held = (id: string): HoldingView | undefined => view.holdings.find((h) => h.id === id);
-  const brings = view.brings.map((b) => itemBlock(doc, held(b.ingredient.id),
-    b.ingredient.icon === null ? null : sprite(doc, 'icons', b.ingredient.icon, 'icon grade', 'var(--su)'),
-    `${b.ingredient.name}${countText(b.count)}`));
+  const brings = view.brings.map((b) => {
+    const block = itemBlock(doc, held(b.ingredient.id),
+      b.ingredient.icon === null ? null : sprite(doc, 'icons', b.ingredient.icon, 'icon grade', 'var(--su)'),
+      `${b.ingredient.name}${b.count === 0 ? '' : countText(b.count)}`);
+    if (b.count === 0) block.append(el(doc, 'span', 'used', NOT_PICKED_TEXT));
+    return block;
+  });
+  const clipped = clippedText(view);
   const go = actionButton(doc, 'bring_in', { sourcing: row.command.payload.sourcing, verb: view.verb }, 'obj make-go', row.takeable ? (b) => send(row.command.kind, row.command.payload, b) : null);
   go.setAttribute('aria-label', `${view.verb}: ${row.name}`);
   const box = el(doc, 'li', 'recipe source-card', el(doc, 'b', 'makes', row.name));
   if (row.when !== null) box.append(el(doc, 'span', 'when', row.when));
   box.append(pair(doc, 'Brings', ...brings));
+  if (clipped !== null) box.append(el(doc, 'span', 'when', clipped));
   if (view.wants.length > 0) box.append(pair(doc, 'Takes one', ...view.wants.map((w) => itemBlock(doc, held(w.id), null, w.name))));
   box.append(figureEl(doc, row.cost, 'cost'), go);
   return box;

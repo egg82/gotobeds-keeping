@@ -80,9 +80,29 @@ def test_another_price_than_shown_goes_red(monkeypatch: pytest.MonkeyPatch) -> N
 
 def test_other_stock_than_shown_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
     state, world = _cart_day()
-    cart = next(o.sourcing for o in offers(state, world) if o.sourcing.id == "carter_order")
-    _lie(monkeypatch, {"sourcing": replace(cart, brings=(("salt", 3),))})
+    _lie(monkeypatch, {"brings": (("salt", 3),)})
     assert attempt_source(state, Source("carter_order"), world)[1]
+
+
+def _full_shelf() -> tuple[State, World]:
+    """The cart day with the herb shelf one short of its cap, sage and bog myrtle held most."""
+    state, world = _cart_day()
+    return replace(state, stock=tuple(sorted({**dict(state.stock), "valerian": 1, "sage": 3, "bog_myrtle": 3}.items()))), world
+
+
+def test_a_bed_cut_by_its_cap_as_shown_is_quiet() -> None:
+    state, world = _full_shelf()
+    after, found = attempt_source(state, Source("herb_bed"), world)
+    assert after is not None and found == [] and after.held("comfrey") == 1 and after.held("angelica") == 0
+
+
+def test_a_bed_shown_whole_when_its_cap_cuts_it_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
+    state, world = _full_shelf()
+    bed = next(o.sourcing for o in offers(state, world) if o.sourcing.id == "herb_bed")
+    def whole(s: State, w: World) -> tuple[Offer, ...]:
+        return tuple(replace(o, brings=bed.brings) if o.sourcing.id == "herb_bed" else o for o in offers(s, w))
+    monkeypatch.setattr("gotobeds_app.sim.sourcing.offers", whole)
+    assert attempt_source(state, Source("herb_bed"), world)[1]
 
 
 def test_a_listed_refusal_the_engine_does_not_give_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:

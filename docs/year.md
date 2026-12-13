@@ -260,6 +260,10 @@ Offers already overlap where the bible dates them, and every one of them can be 
 
 No offer was moved for this: the bible fixes the dates above, and nothing in it or the design doc places another.
 
+Stock binds as well as nights. The herb shelf holds 8 plants from the bed (`docs/decisions/trade.md`, "The herb shelf
+holds eight"), so a shop that tends every afternoon still pays the cart from a short shelf, and a sleep tea the cart
+takes may still be the one Bryony is owed.
+
 ## Each decline's echo
 
 Each offer has an echo: a scene that comes only when the offer was turned down, placed on a played day after its due
