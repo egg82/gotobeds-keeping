@@ -66,7 +66,7 @@ export class EndSheet implements PageState {
   private async say(doc: Document, into: HTMLElement): Promise<void> {
     const got = this.preview === null ? await getEndSlotPreview(this.counter.saveId, this.fetcher) : { ok: true as const, value: this.preview };
     if (!this.open || !got.ok) return;
-    into.append(list(doc, 'let-go-ahead', letGoLines(got.value)));
+    into.append(list(doc, 'let-go-ahead', letGoLines(got.value, this.counter.slot)));
     if (got.value.skip_line !== null) into.append(el(doc, 'p', 'skip-line', ...passingText([got.value.skip_line])));
     const passing = passingText(got.value.passing);
     if (passing.length > 0) into.append(list(doc, 'wait-list', passing, 'Passing'));

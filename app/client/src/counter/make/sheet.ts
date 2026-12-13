@@ -47,7 +47,7 @@ function opening(row: Row, lit: boolean | null, kept: string | null | undefined)
 /** `lit`: true for the guided recipe, false for any other while a guide runs (inert), null with no guide. `kept` and
  * `chose`: who it is for as a reload found it, and where a pick is told. */
 function card(doc: Document, row: Row, send: Send, lit: boolean | null, kept: string | null | undefined,
-  chose: (aside: string | null) => void): HTMLElement {
+  chose: (aside: string | null) => void, slot: string): HTMLElement {
   const uses = row.uses.map((use) =>
     el(doc, 'span', 'item', use.icon === null ? '' : sprite(doc, 'icons', use.icon, 'icon grade', 'var(--su)'), use.text));
   const asks = row.owedTo.length > 0;
@@ -56,7 +56,7 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null, kept: st
   const make = actionButton(doc, 'make', { recipe: row.command.payload.recipe }, lit === true ? 'obj make-go target' : 'obj make-go',
     lit === false ? null : row.refused !== null ? toClose : go);
   const label = row.forgotten ? 'Make the remedy on the blank label' : `Make ${row.makes.toLowerCase()}`;
-  make.setAttribute('aria-label', row.refused === null ? label : refusedName(label, row.hours, row.refused, row.short));
+  make.setAttribute('aria-label', row.refused === null ? label : refusedName(label, row.hours, row.refused, slot, row.short));
   if (row.refused !== null) standDown(make);
   else make.disabled = aside === undefined;
   const pair = el(doc, 'div', 'pair', el(doc, 'span', 'k', 'Uses'), el(doc, 'span', 'v', ...uses));
@@ -105,7 +105,7 @@ export class MakeSheet implements PageState {
     const lit = (id: string): boolean | null => (guide === null ? null : id === guide.recipe);
     const chose = (recipe: string) => (aside: string | null): void => { this.aside[recipe] = aside; this.stack.kept(); };
     const cards = this.counter.recipes.map((recipe) =>
-      card(doc, rowOf(recipe, this.counter.slot), this.send, lit(recipe.id), this.aside[recipe.id], chose(recipe.id)));
+      card(doc, rowOf(recipe, this.counter.slot), this.send, lit(recipe.id), this.aside[recipe.id], chose(recipe.id), this.counter.slot.label));
     const list = el(doc, 'ul', 'recipes', ...cards);
     list.setAttribute('aria-label', 'Recipes');
     const sheet = sheetOf(el(doc, 'div', 'sheet make-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Mortar'), close)));

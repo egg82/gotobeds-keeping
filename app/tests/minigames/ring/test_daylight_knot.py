@@ -90,7 +90,7 @@ def test_it_hangs_no_ring_and_records_its_replys_key() -> None:
     assert check_knots(w.content, mismatched, frozenset({"k1"})) == (
         Problem("visits[0].on_outcome.tied.daylight.case", "outcome_mismatch"),
         Problem("visits[0].on_outcome.tied.daylight.case", "outcome_unreplied", ("other",)))
-    data = content() | {"rings": [{"id": "r1", "name": "Ring", "villager": "wil", "kept": None, "threading": "k1", "holders": ["wil"],
+    data = content() | {"rings": [{"id": "r1", "name": "Ring", "subject": "Ring", "strip": "Ring", "villager": "wil", "kept": None, "threading": "k1", "holders": ["wil"],
                                 "source": "draft"}]}
     hung = check_knots(content_from_data(data), cases, frozenset({"k1"}))
     assert hung == (Problem("rings[0].threading", "everyday_threaded"),)

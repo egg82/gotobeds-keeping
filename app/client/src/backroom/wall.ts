@@ -10,6 +10,8 @@ import { renewWhy, type RenewFacts, type RingFacts } from './facts';
 
 /** Opens a slack ring's screen, where it is renewed. */
 export type OnRenew = (renew: RenewFacts, control: HTMLElement) => void;
+/** Chooses the night slip of a ring the night's work lists, or none. */
+export type OnSlip = (ring: string | null) => void;
 
 export function face(doc: Document, ring: RingFacts): HTMLElement[] {
   if (ring.face === null) return [];
@@ -32,7 +34,8 @@ function peg(doc: Document): HTMLElement {
   return beam;
 }
 
-/** A ring's frame; with `pick` a slack ring's art and words are a button that chooses it for the wall's one Renew. */
+/** A ring's frame; with `pick` a slack ring's art and words are a button that chooses it: for the wall's one Renew, or its
+ * night slip when the night's work lists it. */
 function hung(doc: Document, ring: RingFacts, pick: ((li: HTMLElement) => void) | null = null, pegged = true): HTMLElement {
   const art = sprite(doc, 'rings', ring.slack ? 'slack' : 'tight', 'ring-art', 'var(--rk)');
   const body = [el(doc, 'span', 'hang', art, ...face(doc, ring)), el(doc, 'b', 'kl', ring.name), el(doc, 'span', 'ks', ring.state)];
@@ -59,8 +62,10 @@ export function drawRing(doc: Document, ring: RingFacts): HTMLElement {
 }
 
 /** The wall: the rings on the beam, and under them the one Renew for the chosen slack ring (the first until another is
- * tapped), so the cost is said once however many rings are slack. */
-export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): HTMLElement {
+ * tapped), so the cost is said once however many rings are slack. A ring the night's work lists is renewed from its night
+ * slip, so the bar offers it no Renew (docs/decisions/principles.md, "One action, one word, one place"), and tapping it
+ * chooses that slip. */
+export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew, onSlip: OnSlip = () => {}): HTMLElement {
   const beam = el(doc, 'ul', 'keepings pegged');
   beam.setAttribute('aria-label', 'Keepings');
   if (rings.length === 0) beam.append(el(doc, 'li', 'bare', 'Nothing hangs here yet.'));
@@ -72,14 +77,17 @@ export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): H
       li.querySelector('.pick')?.setAttribute('aria-pressed', String(id === ring.ring));
     }
     frames.get(ring.ring)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-    bar.replaceChildren(...(ring.renew === null ? [] : renewButton(doc, ring, ring.renew, onRenew)));
+    const night = ring.renew?.night === true;
+    bar.replaceChildren(...(ring.renew === null || night ? [] : renewButton(doc, ring, ring.renew, onRenew)));
+    onSlip(night ? ring.ring : null);
   };
   const slack = rings.filter((r) => r.renew !== null);
   for (const ring of rings) {
-    const li = hung(doc, ring, slack.length > 1 ? () => choose(ring) : null);
+    const li = hung(doc, ring, () => choose(ring));
     frames.set(ring.ring, li);
     beam.append(li);
   }
-  if (slack.length > 0) choose(slack[0]!);
+  const first = slack.find((r) => r.renew?.night === false);
+  if (first !== undefined) choose(first);
   return decision(region(el(doc, 'div', 'wall-hang', beam, bar), 'wall'));
 }

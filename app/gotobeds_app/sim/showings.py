@@ -21,34 +21,46 @@ def cast_of(world: World, beat: str) -> tuple[str, ...]:
     return (visit.villager,) if visit is not None else world.content.scene_by_id[beat].cast
 
 
+def own_lines(world: World, beat: str, state: State) -> tuple[str, ...]:
+    """The line ids of `beat` itself as it arrives at `state`, after any arrival."""
+    scene = world.content.scene_by_id.get(beat)
+    if scene is not None:
+        return item_lines(state, world, beat, scene_lines(state, world, scene.lines), True)
+    visit = world.content.visit_by_id[beat]
+    return (*opening_lines(state, world, visit), *request_lines(state, world, visit))
+
+
 def lines_of(world: World, beat: str, state: State) -> tuple[tuple[str, ...], bool]:
     """The line ids the page reads for `beat` as it arrives at `state`, and whether the beat may come round again in a
     day."""
-    content = world.content
-    arrival = arriving(state, content, cast_of(world, beat))
-    scene = content.scene_by_id.get(beat)
-    if scene is not None:
-        return (*arrival, *item_lines(state, world, beat, scene_lines(state, world, scene.lines), True)), scene.repeatable
-    visit = content.visit_by_id[beat]
-    return (*arrival, *opening_lines(state, world, visit), *request_lines(state, world, visit)), False
+    own = own_lines(world, beat, state)
+    scene = world.content.scene_by_id.get(beat)
+    return (*arriving(state, world.content, cast_of(world, beat), own), *own), scene is not None and scene.repeatable
 
 
 def arrivals(state: State, world: World, beat: str, ids: tuple[str, ...]) -> list[Violation]:
     """A violation for each of `beat`'s people met here for the first time whose arrival `ids` do not open on, or whose
-    arrival has no line in their own voice; the keeper, whose page is open from the start, has none."""
+    arrival has no line in their own voice, unless the beat opens on its own entrance (a line that `enters`), which plays in
+    place of the arrival; the keeper, whose page is open from the start, has none. A first meeting plays at most one line
+    that `enters`."""
     content, found = world.content, list[Violation]()
     known, lines = met(state), content.line_by_id
-    at = 0
+    entering = bool(ids) and lines[ids[0]].enters
+    at, first = 0, False
     for who in cast_of(world, beat):
         villager = next(v for v in content.villagers if v.id == who)
         if who in known or villager.role == "keeper":
             continue
-        own = ids[at:at + len(villager.arrival)]
-        if not villager.arrival or own != villager.arrival:
+        first, own = True, ids[at:at + len(villager.arrival)]
+        if villager.arrival and own == villager.arrival:
+            if all(lines[x].speaker != who for x in own):
+                found.append(Violation(ARRIVAL, f"day {state.day}: {who}'s arrival at {beat} has no line of theirs"))
+            at += len(villager.arrival)
+        elif not (entering and at == 0):
             found.append(Violation(ARRIVAL, f"day {state.day}: {who} first met at {beat} with no arrival"))
-        elif all(lines[x].speaker != who for x in own):
-            found.append(Violation(ARRIVAL, f"day {state.day}: {who}'s arrival at {beat} has no line of theirs"))
-        at += len(villager.arrival)
+    entrances = [x for x in ids if lines[x].enters]
+    if first and len(entrances) > 1:
+        found.append(Violation(ARRIVAL, f"day {state.day}: {beat} plays {len(entrances)} entrances at a first meeting: {', '.join(entrances)}"))
     return found
 
 
@@ -92,7 +104,7 @@ class Showings:
         ids, repeatable = lines_of(world, beat, after)
         found = [Violation(LINE_TWICE, f"day {after.day}: {line} shown by {beat} and by {self.shown[line]}")
                  for line in ids if line in self.shown and not repeatable]
-        arrival = arriving(after, world.content, cast_of(world, beat))
+        arrival = arriving(after, world.content, cast_of(world, beat), own_lines(world, beat, after))
         found += [Violation(LINE_TWICE, f"day {after.day}: arrival {line} shown by {beat} and again, after {self.arrived[line]}")
                   for line in arrival if line in self.arrived and line not in self.shown]
         self.shown.update({line: beat for line in ids})

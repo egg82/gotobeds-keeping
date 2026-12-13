@@ -16,10 +16,11 @@ from gotobeds_app.sim.run import steps
 WALKS = ((1, "diligent", 40), (2, "obliging", 100), (3, "random", 80), (5, "obliging", 200))
 """Seed, player and the day to play to. The last walk is named first (`Name` is only accepted as a save's first command)
 and reaches an ending; every walk draws from the shuffle bags, as each done slot it ends closes on a vignette."""
-TO_THE_MARSH = (("bryony_keep_gran", "bryony_asked"),)
-"""The last walk's story pick: Bryony asked for Gran's keeping, so she asks again at seventeen and the keeping the obliging
-player takes then brings the years to the walk into the marsh. Named, not left to the seed's random stream, which moves
-with any change in the commands before."""
+TO_THE_MARSH = (("bryony_keep_gran", "bryony_asked"), ("wat_sedge_rings", "alms_lapse"))
+"""The last walk's story picks: Bryony asked for Gran's keeping, so she asks again at seventeen and the keeping the obliging
+player takes then brings the years to the walk into the marsh; and Wat's three rings give way at the almswoman's, so the
+ferryman's and the girl's are renewed and add their years too (letting the ferryman's go leaves the walk short of the
+marsh). Named, not left to the seed's random stream, which moves with any change in the commands before."""
 
 
 @dataclass(frozen=True)

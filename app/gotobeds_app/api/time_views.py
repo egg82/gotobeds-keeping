@@ -23,6 +23,8 @@ class WaitableView(BaseModel):
     arrives: DayView | None
     """The day `wait_for` this id would land on; None when the rules refuse it, and `refused` says why. The days it
     passes are `wait-preview`'s, asked for the one row opened."""
+    slot: Literal["morning", "afternoon", "night"] | None
+    """The slot it lands on, on `arrives` (`WaitPreviewView.slot`); None with `arrives`."""
     refused: str | None
     """The refusal code (`no_such_day`, `past_the_walk`, `played_day_between`, `owed_between`, `lands_empty`, `no_sourcing_on_arrival`); None when `arrives` is there."""
 
@@ -52,5 +54,6 @@ def passing(before: engine.State, after: engine.State, command: engine.Command,
 
 def waitables_view(state: engine.State, world: engine.World) -> WaitablesView:
     return WaitablesView(items=[WaitableView(id=w.id, name=w.name, kind=w.kind, refused=w.refused,
-                                             arrives=None if w.preview is None else day_shown(state, world, w.preview.arrives))
+                                             arrives=None if w.preview is None else day_shown(state, world, w.preview.arrives),
+                                             slot=None if w.preview is None else w.preview.slot.value)
                                 for w in engine.waitable(state, world)])

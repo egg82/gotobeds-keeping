@@ -477,7 +477,9 @@ is never lost: it comes next, after the beat at the counter if that stays. A bea
 when a later beat goes stays behind for the rest of the slot.
 Every command ends in one function (`followed`, `app/gotobeds_app/engine/counter/let_go.py`): grimoire written, ending fixed, then the beats
 the command brought held for next. Ending a slot lets each beat go by the same step as `Next()`, so it lets go exactly the
-beats a run of `Next()` would, and the sheet previews that step (#462); a beat that waits on the entry the beat before
+beats a run of `Next()` would, and the sheet previews that step (#462), saying the beats it passes unseen once for the
+slot, from each one's cast and whether any has none ("There's more to this morning with Hob and Ivy", "...in the shop",
+"...with Hob, and something in the shop", "tonight" at night), never one line per beat (#961); a beat that waits on the entry the beat before
 it writes comes in the same `Next()` (#471). The beats after the first go unreached and write nothing, yet which of them
 comes is read as that run reads it, with the once-limited line each would have said on reaching the counter counted
 (`going`, `app/gotobeds_app/engine/counter/let_go.py`): when Hob's years line would have been said, Bryony's remark on
@@ -661,6 +663,15 @@ at `visits[i].on_outcome.<k>.lapses`). The counter view's `give_way` then says, 
 and on what day: a lapse is the day the ring gives way as the day begins, a release the last day the releasing may be done
 (the commission's). The page words the day under the remedy and does no date arithmetic. `give_way.first` is true until a
 visit with such a choice has been served in the save, and the page then says in a line under the remedies what the two cost.
+
+The grid read as "the others are safe": a playtester chose one ring's way and never learned the other two still needed tying
+again (#963). So the grid's foot shows every time, before any row is chosen, one line naming each ring the choice is about
+whose last renewable night falls in the week strip's week: "Any ring you don't let go still needs tying again: the
+ferryman's keeping by Sunday 15 March, the almswoman's keeping by Thursday 19 March, and the miller's girl's keeping by
+Thursday 19 March." It says "ring", not "keeping", since a calling back's ring could be in the list. The view's
+`give_way.rings` carries each ring's `subject` (the whole phrase, `docs/decisions/workings.md`) and its last renewable night;
+the page joins them with "and" before the last ("A by X and B by Y" for two, a comma before the "and" only with three or
+more) and none for one, and draws no foot for none (design ruling, #963).
 
 The line says nothing of the endings: that a lapse is what Spread thin reads stays unspoken.
 
