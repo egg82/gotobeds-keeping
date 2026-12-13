@@ -16,13 +16,31 @@ def _keys(entry: object, visit: str, outcome: str) -> bool:
     return when is not None and any(c.beat == visit and outcome in c.states for c in when.conditions)
 
 
+def _reads_lapse(entry: object, visit: str) -> bool:
+    when = getattr(entry, "when", None)
+    return when is not None and any(visit in (c.lapsed or ()) or (c.beat == visit and "none" in c.states) for c in when.conditions)
+
+
+def _lapse_echoes(content: Content) -> Iterator[Problem]:
+    """`no_lapse_echo` at `visits[i].on_outcome.<pick>` for a visit outside the pool with a reply that owes work (its promise
+    can lapse) and no scene that reads the lapse (`when` has `lapsed` naming it, or the visit standing `none`) and is either an
+    `echo` or has the visit's villager in its `cast`. Pool visits are checked by `check_echoes`."""
+    pooled = {c.visit for c in content.customers.pool} if content.customers is not None else frozenset[str]()
+    for i, v in enumerate(content.visits):
+        owing = [k for k, r in v.on_outcome.items() if r.owes_work]
+        if owing and v.id not in pooled and not any(_reads_lapse(s, v.id) and (s.echo or v.villager in s.cast) for s in content.scenes):
+            yield Problem(f"visits[{i}].on_outcome.{owing[0]}", "no_lapse_echo")
+
+
 def check_asker_echoes(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
                        callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case]) -> Iterator[Problem]:
     """`no_asker_echo` at `visits[i].on_outcome.<pick>` (detail: the outcome) for each outcome an ask visit records when a pick
     meets the request and owes night work (a threading, releasing, calling back or forgetting; a daylight errand is no night's
     work), with no `echo` scene whose `when` has that visit standing in the outcome,
     unless the visit's `reaction` names visits or scenes for that outcome; `unknown_id` at `visits[i].reaction.<outcome>` for a
-    name that is neither, and `reaction_not_keyed` there for each one whose `when` does not have the visit in that outcome."""
+    name that is neither, and `reaction_not_keyed` there for each one whose `when` does not have the visit in that outcome;
+    and `no_lapse_echo` (`_lapse_echoes`) for a promise that can lapse and has no scene reading its lapse."""
+    yield from _lapse_echoes(content)
     beats = {e.id: e for e in (*content.visits, *content.scenes)}
     echoes = [s for s in content.scenes if s.echo]
     for i, v in enumerate(content.visits):

@@ -834,3 +834,6 @@ reading goes back to the reply, and nothing new is stored: every save already ho
   promise.
 - A `when` on `lapsed` names visits and the outcomes it waits on. It holds when one of those visits broke the promise of
   a listed outcome, and `never` holds while none did.
+- A promise that can lapse (a reply that owes work, outside the pool) has a scene that reads its lapse, by `lapsed` naming the
+  visit or by the visit standing `none`, and that scene is an `echo` or has the visit's villager in its `cast`; content that
+  lacks one fails to load (`no_lapse_echo`).

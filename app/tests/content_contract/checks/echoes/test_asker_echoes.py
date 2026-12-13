@@ -112,3 +112,46 @@ def test_a_daylight_errand_with_no_echo_is_not_held(found: Callable[..., list[tu
     assert errand["on_outcome"]["wilf_step_made"]["meets"] == "request" and not any(
         s.get("when", {}).get("beat") == "wilf_bottle" for s in raw["scenes"] if isinstance(s.get("when"), dict) and s.get("echo"))
     assert found() == []
+
+
+def _scene(data: dict[str, Any], scene_id: str) -> dict[str, Any]:
+    return next(s for s in data["scenes"] if s["id"] == scene_id)
+
+
+def _recast(scene_id: str, cast: list[str], echo: bool) -> Change:
+    def change(data: dict[str, Any]) -> None:
+        scene = _scene(data, scene_id)
+        scene["cast"], scene["echo"] = cast, echo
+        if not echo:
+            del scene["echo"]
+    return change
+
+
+RENEWAL, RENEWAL_ECHO = "wat_kit_renewal", "echo_wat_kit_renewal_lapsed"
+
+
+def _lapse_fault(data: Mapping[str, Any]) -> tuple[str, str]:
+    index = next(i for i, v in enumerate(data["visits"]) if v["id"] == RENEWAL)
+    return f"visits[{index}].on_outcome.wat_renew", "no_lapse_echo"
+
+
+def test_a_promise_that_can_lapse_with_its_lapse_echo_removed_is_flagged(found: Callable[..., list[tuple[str, str]]], shipped_data: Any) -> None:
+    assert found(_drop_scene(RENEWAL_ECHO)) == [_lapse_fault(shipped_data[0])]
+
+
+def test_a_scene_reading_the_lapse_without_the_asker_in_its_cast_does_not_cover_it(found: Callable[..., list[tuple[str, str]]], shipped_data: Any) -> None:
+    assert found(_recast(RENEWAL_ECHO, ["ivy"], False)) == [_lapse_fault(shipped_data[0])]
+
+
+def test_an_echo_scene_with_no_cast_covers_the_lapse(found: Callable[..., list[tuple[str, str]]]) -> None:
+    assert found(_recast(RENEWAL_ECHO, [], True)) == []
+
+
+def test_a_scene_with_the_asker_in_its_cast_covers_the_lapse_without_being_an_echo(found: Callable[..., list[tuple[str, str]]]) -> None:
+    assert found(_recast(RENEWAL_ECHO, ["wat"], False)) == []
+
+
+def test_a_lapse_keyed_on_the_beat_standing_none_covers_it(found: Callable[..., list[tuple[str, str]]]) -> None:
+    def change(data: dict[str, Any]) -> None:
+        _scene(data, "echo_wat_kit_renewal_lapsed")["when"] = {"beat": RENEWAL, "is": ["none"]}
+    assert found(change) == []

@@ -34,6 +34,9 @@ policy: {"name": text,
                      missing inputs arrive before its due day, `players/securing.py`),
          "explores"?: true (with `player`: it answers each visit with the answer its seed turns to and finds each shelf's
                      clue, `players/exploring.py`),
+         "misreads"?: chance 0..1 (a diagnosis it does not aim at, whose replies meet a real problem, is served one of the
+                      outcomes that do not meet it; `serves` real_problems may leave out `aims_at`, so it has no target and
+                      no reach floor, `aims.py`),
          "coverage"?: true (a named walker that brings a scene or route, not a player model: left out of the squeeze
                      readouts)}
 ```
