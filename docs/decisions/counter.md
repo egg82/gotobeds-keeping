@@ -608,7 +608,7 @@ An ask let go unanswered is echoed like one turned down (#1093): Hob's Moss (`ec
 
 A `when` has no negation, so a scene that steps aside for its variants is their "otherwise": it is placed after them in the same slot and keys on each of them standing `"unmet"`, so it plays exactly when none of them did. Listing the other states of the variants' beats by hand does not work for a scene: the branch check steers every condition but the one it aims at to its first listed state, and a hand-listed AND of two beats leaves a state it cannot reach. `tests/content/regulars/test_stepping_aside.py` holds that exactly one of a base and its variants plays in every state its beats can stand in, playing them in slot order. A line inside a visit's opening still lists the states by hand, since its siblings are not beats. Tom's Lady Day passing (`tom_lady_day`) steps aside for his two coughing scenes this way. Tom's pool entries that waited on it seen also take it unmet (design ruling on #1090: the cough routes leave it unmet), except his stiff-door news, which leans on the passing and keeps `seen`.
 
-Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_gran_refused`, keyed on `bryony_keep_gran` standing `"declined"` or `"left"`, plays on the funeral day after the cottage echo's "Bryony comes in still dressed in black": a castless line (Bryony does not mention the morning, and neither do you), then Bryony's (Gran never knew she asked). `echo_gran_lapsed` is the same two lines for the promise that lapsed, and is that promise's lapse echo: `"none"` alone cannot say who asked (a `none` after "Ask for it yourself" is a keeping you asked for), so it also holds only while Bryony has asked for a keeping (`State.asked`, a `when` on `asked`). That reads any keeping she asked for, so a Gran keeping the shop offered itself that lapsed, beside a cottage keeping she asked for, still plays it (a ring-level asker would close that; the branch sim cannot steer a cottage left unasked beside it). A keeping never reached stands `"unmet"`, not `"none"`, and has neither echo. The lines blame nobody.
+Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_gran_refused`, keyed on `bryony_keep_gran` standing `"declined"` or `"left"`, plays on the funeral day after the cottage echo's "Bryony comes in still dressed in black": a castless line (Bryony does not mention the morning, and neither do you), then Bryony's (Gran never knew she asked). A promise that lapsed has its own line, one per promise, read from `lapsed` (#1085; "A promise that lapsed is read from what was promised", below): `echo_gran_lapsed` when Bryony asked and `echo_gran_lapsed_offered` when the shop offered, each Bryony saying plainly that you said yes and it wasn't done, with no castless line before it (she does mention it) and no second "dressed in black". Where the cottage was kept, her word at the funeral (`bryony_after_funeral`) follows and says Gran was buried, so those two lines end on the undone promise; on every other cottage ending nothing else says it, so `echo_gran_lapsed_buried` and `echo_gran_lapsed_offered_buried` add that Gran is buried (design ruling on #1085). The castless line stays on the refusal, where she truly doesn't mention the ask. A keeping never reached stands `"unmet"`, not `"none"`, and has neither echo. The lines blame nobody, which means no accusation: a refusal line says nothing about the asking, and a lapse line states plainly that the shop said yes and it wasn't done, which is a fact, not blame.
 
 - **Rejected:** a trust cost for declining. The design doc asks for an echo, and a decline that hurt trust would push
   the player to take every job, which is the opposite of "the real decision is which to accept".
@@ -866,6 +866,23 @@ reading goes back to the reply, and nothing new is stored: every save already ho
   promise.
 - A `when` on `lapsed` names visits and the outcomes it waits on. It holds when one of those visits broke the promise of
   a listed outcome, and `never` holds while none did.
-- A promise that can lapse (a reply that owes work, outside the pool) has a scene that reads its lapse, by `lapsed` naming the
-  visit or by the visit standing `none`, and that scene is an `echo` or has the visit's villager in its `cast`; content that
-  lacks one fails to load (`no_lapse_echo`).
+- A promise that can lapse (a reply that owes work, outside the pool) has a scene that reads its lapse, and that scene is
+  an `echo` or has the visit's villager in its `cast`; content that lacks one fails to load (`no_lapse_echo`). Each reply
+  that owes work is its own promise and needs its own reader. A scene reads the lapse only when its `when` holds on that
+  lapse and not on the same visit let go or turned down (#1085): a lapse is neglect, so a line shared with `left` or
+  `declined` reads like a refusal, so a reader that plays only line ids a `left` or `declined` reader of the same visit also
+  plays does not count (ids are compared, never text). `lapsed` naming the outcome reads it; a visit standing `none` does for an ask visit,
+  never for a diagnosis, which also stands `none` when it was never served: for the check that diagnosis reads as `left`, and
+  a never-served reader is written as beat `none` plus `lapsed` `never`. Promises without such a reader yet are held in
+  `app/gotobeds_app/content/offers/lapse_held.json`, a list that may only shrink; it is empty since #1085.
+- The lapse's own line comes beside the shared one, not in its place. Where a `left`-and-`none` echo already tells what
+  happened (Ivy's bare finger, Amos's handbell, the cottage's neighbours), it still plays on the lapse, and the lapse's
+  scene follows it in the same slot with the villager's line that you said yes and it wasn't done, in words the shared
+  line doesn't use. Lettice's Lady Day echo is the exception: on the lapse her own line says the birthday, so the shared
+  one reads `left` only. A diagnosis's `none` echo that fits only the visitor never served (Abner's "Nothing came for
+  Maud's ankles", Lettice still sitting up) adds `lapsed` `never`, and the lapse has its own.
+- A later beat that reads a `none` stops reading it where the lapse changes what is true: Abner's one-grey-hair
+  endings add `lapsed` `never` on his whole release, since its lapse echo has Maud pulling white hairs from her comb, and
+  his Lammas visit opens on the promise when her years lapsed (an opening line's `when`), not on "I'm sorry to ask so late".
+- A let-go exit promises nothing the content does not bring: Nan's undoing let go ends "I'm not standing on your step a
+  second time", since no second ask follows.
