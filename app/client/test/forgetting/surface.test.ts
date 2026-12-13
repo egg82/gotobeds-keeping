@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import type { CommandResult, ForgettingView, StateView } from '../../src/api';
 import { backRoomFrom } from '../../src/backroom/facts';
 import { oneWay } from '../../src/forgetting/draw/bundle';
-import { after, allows, currentStep, isTarget, type Hand } from '../../src/forgetting/guide';
+import { after, allows, currentStep, isTarget, retiedBy, type Hand } from '../../src/forgetting/guide';
 import { readingOf, type Plan } from '../../src/forgetting/reading';
 import { captionOf, goalOf, priceOf, statusOf } from '../../src/forgetting/words';
 import { drawSurface } from '../../src/forgetting/draw/surface';
@@ -84,6 +84,19 @@ const [doorSon] = table.ties;
 assert.ok(doorSon !== undefined);
 assert.deepEqual(oneWay(table, doorSon), ['door', 'son']);
 assert.equal(oneWay(table, { id: 'x', herbs: ['door', 'wed'] }), null);
+
+// A second cut closes the first tie again, and says so: the rules panel names the one cut, and the tie closed is the one pulsed.
+assert.equal(retiedBy({ ...NONE, cut: 'door_son' }, { kind: 'cut', tie: 'door_wed' }), 'door_son');
+assert.equal(retiedBy({ ...NONE, cut: 'door_son' }, { kind: 'cut', tie: 'door_son' }), null);
+assert.equal(retiedBy(NONE, { kind: 'cut', tie: 'door_son' }), null);
+assert.equal(retiedBy({ ...NONE, cut: 'door_son' }, { kind: 'clear' }), null);
+{
+  const job = { visit: 'v', forgetting: 'first', title: 't', who: 'w', due: '', price: [], blanks: [], first: false };
+  const lines = (t: ForgettingView): string[] => asFake(drawSurface(asDoc(new FakeDocument()), { table: t, hand: hand(NONE, false), act: () => undefined }, job, false,
+    { back: () => undefined, done: () => undefined, firstRuns: false }, 'back room')).querySelector<FakeElement>('details.rules')!.all().filter((e) => e.tag === 'li').map((li) => li.text);
+  assert.ok(lines(table).some((l) => l.includes('One cut at a time')));
+  assert.ok(!lines({ ...table, ties: table.ties.slice(0, 1) }).some((l) => l.includes('One cut at a time')));
+}
 
 // Burnt, the First ends on its one line and the one control back to the room.
 {

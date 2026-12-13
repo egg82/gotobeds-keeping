@@ -87,8 +87,14 @@ def cart_afternoon(state: State, world: World) -> bool:
     return state.slot is Slot.AFTERNOON and (played is None or played.event_hold)
 
 
+_ahead_of: list[tuple[State, World, Source | None]] = []
+
+
 def stock_ahead(state: State, world: World) -> Source | None:
-    return buy(state, world, goal(state, world)) if cart_afternoon(state, world) else None
+    """The lot bought ahead, kept for the state asked about last: a step asks the same state once per retry."""
+    if not _ahead_of or _ahead_of[0][0] is not state or _ahead_of[0][1] is not world:
+        _ahead_of[:] = [(state, world, buy(state, world, goal(state, world)) if cart_afternoon(state, world) else None)]
+    return _ahead_of[0][2]
 
 
 def asking_first[L](player: Callable[[State, L, World, random.Random], Command]) -> Callable[[State, L, World, random.Random], Command]:

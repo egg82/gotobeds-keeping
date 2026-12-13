@@ -13,16 +13,18 @@ level, with the ring cases' field checks (`..ring.fields`).
  "layers":   int,                                   # the bottle's ceiling: 1 (more than `laid`) to the number of items
  "outcome":  str,
  "laid":     [item id, ...],                        # optional: layers already in the bottle, bottom first
+ "side":     {"subject": subject id, "outcome": str},   # optional: a worse bottle catching the goal and the subject too
  "guide":    {...}}                                 # optional: the guided First (`guide.py`)
 ```
 `laid` names items of the case, each once; the player cannot take them out and they count toward `layers`, which must
-leave room for at least one more. Ids are non-empty strings, unique within their list; a case offers from 1 to `MAX_ITEMS` items. Whether an
+leave room for at least one more. A `side`'s subject is not in the goal (`side.subject`, `bad_value`) and its outcome is
+not the case's (`side.outcome`, `same_outcome`). Ids are non-empty strings, unique within their list; a case offers from 1 to `MAX_ITEMS` items. Whether an
 `ingredient` names a real one is the content checks' question, not the format's."""
 from typing import Any
 
 from ..ring.fields import CaseFormatError, choice, count, obj, rows, text, unique
 from .guide import guide_from_data
-from .model import KINDS, NAMING, SUBJECT_KINDS, Case, Goal, Item, Kind, Subject
+from .model import KINDS, NAMING, SUBJECT_KINDS, Case, Goal, Item, Kind, Side, Subject
 
 MAX_ITEMS = 7
 """Every bottle of every size is read by the solver: 7 items is 13,699 bottles."""
@@ -80,9 +82,22 @@ def _subjects(data: Any) -> tuple[Subject, ...]:
     return tuple(out)
 
 
+def _side(data: Any, sids: list[str], goal: Goal, outcome: str) -> Side:
+    r = obj(data, "side", ("subject", "outcome"))
+    subject = text(r["subject"], "side.subject")
+    if subject not in sids:
+        raise CaseFormatError("side.subject", "unknown_id")
+    if subject in goal.comes:
+        raise CaseFormatError("side.subject", "bad_value")
+    side = text(r["outcome"], "side.outcome")
+    if side == outcome:
+        raise CaseFormatError("side.outcome", "same_outcome")
+    return Side(subject, side)
+
+
 def case_from_data(data: Any) -> Case:
     """The `Case` that `data` describes, or `CaseFormatError`."""
-    top = obj(data, "", TOP, ("guide", "laid"))
+    top = obj(data, "", TOP, ("guide", "laid", "side"))
     subjects = _subjects(top["subjects"])
     sids = [s.id for s in subjects]
     given = rows(top["items"], "items")
@@ -97,4 +112,6 @@ def case_from_data(data: Any) -> Case:
     laid = _ids(top["laid"], "laid", [i.id for i in items]) if "laid" in top else ()
     layers = count(top["layers"], "layers", len(laid) + 1, len(items))
     guide = guide_from_data(top["guide"], [i.id for i in items], sids) if "guide" in top else None
-    return Case(text(top["id"], "id"), items, subjects, goal, layers, text(top["outcome"], "outcome"), guide, laid)
+    outcome = text(top["outcome"], "outcome")
+    side = _side(top["side"], sids, goal, outcome) if "side" in top else None
+    return Case(text(top["id"], "id"), items, subjects, goal, layers, outcome, guide, laid, side)

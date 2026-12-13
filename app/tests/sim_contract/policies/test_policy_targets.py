@@ -16,7 +16,6 @@ POLICIES = {p.name: p for p in load_policies()}
 NEEDS_MORE_THAN_TRUST = (
     ("aims_two", "led_home"),  # Lettice's way is finished only by keeping the cups, which earns no trust
     ("aims_two", "boots_that_fit"),  # Bryony's way left unfinished, and Kit still kept
-    ("aims_one", "sent_home"),  # the cups again
     ("careful", "everyone_else"),  # every fate met, which no trust earns
 )
 

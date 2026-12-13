@@ -14,6 +14,7 @@ from ....engine.content.kinds.days_passed import (
 )
 from ...line_views import LineView, SpanView, line_view, speaker_view
 from .passage import passage_of
+from .story import story_events
 
 LINE_ID = "days_passed"
 """The id the composed line is sent under: it is made of fragments, so it is no line of the content's own."""
@@ -112,9 +113,9 @@ def _opener(passed: DaysPassed, days: list[engine.DayFacts], later: int) -> Said
     return passed.counts[case], {"count": passed.number(whole)}
 
 
-def _feasts(passed: DaysPassed, days: list[engine.DayFacts], told: tuple[str, ...]) -> list[Said]:
-    """The feasts among `days`, less those a winter passage `told`."""
-    feasts = [d for d in days if d.feast is not None and d.feast.id not in told]
+def _feasts(passed: DaysPassed, days: list[engine.DayFacts], told: tuple[str, ...], stories: set[int]) -> list[Said]:
+    """The feasts among `days`, less those a winter passage `told` and those on a day a story event says."""
+    feasts = [d for d in days if d.feast is not None and d.feast.id not in told and d.day not in stories]
     if not feasts:
         return []
     case, fills = _counted(feasts, _feast)
@@ -130,14 +131,14 @@ def _sentence(text: str) -> str:
 
 
 def _sentences(passed: DaysPassed, opener: str | None, joined: list[tuple[str, str]],
-               alone: list[tuple[EventLines, int, str]]) -> list[str]:
+               alone: list[tuple[EventLines, int, str]], stories: list[str]) -> list[str]:
     """The opener on its own (when there is one), then the facts: the fragments that are not `alone` in one sentence
     (less any an `alone` event `outranks`), then each `alone` event's own, in the calendar order of the day it first
     fell on, so a Thursday said after a Saturday never reads as the Thursday that follows."""
     outranked = {x for event, _, _ in alone for x in event.outranks}
     facts = [text for of, text in joined if of not in outranked]
     own = [text for event, _, text in sorted(alone, key=lambda a: a[1]) if event.event not in outranked]
-    sentences = [*([passed.listed(facts)] if facts else []), *own]
+    sentences = [*([passed.listed(facts)] if facts else []), *stories, *own]
     return sentences if opener is None else [opener, *sentences]
 
 
@@ -151,7 +152,10 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     if passed is None or not days:
         return None
     passage = passage_of(state, world, days)
-    joined = [("", _said(world, state, *f)) for f in _feasts(passed, days, () if passage is None else passage.feasts)]
+    named = story_events(state, world)
+    stories = {d.day: d for d in days if d.day in named and d.feast is not None}
+    joined = [("", _said(world, state, *f)) for f in _feasts(passed, days, () if passage is None else passage.feasts, set(stories))]
+    said_stories = [_said(world, state, named[day].line, {"feast": _feast(facts)}) for day, facts in stories.items()]
     alone: list[tuple[EventLines, int, str]] = []
     rings = _rings(passed, days, state)
     on = {d.day for d in days}
@@ -171,7 +175,7 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
         joined.append(("", _said(world, state, *rings)))
     joined += [("", _said(world, state, line, {})) for line in vignettes]
     start = None if not opener else _said(world, state, passed.winter, {}) if passage is not None and passed.winter else _said(world, state, *_opener(passed, days, later))
-    sentences = _sentences(passed, start, joined, alone)
+    sentences = _sentences(passed, start, joined, alone, said_stories)
     if not sentences:
         return None
     text = " ".join(_sentence(s) for s in sentences)
