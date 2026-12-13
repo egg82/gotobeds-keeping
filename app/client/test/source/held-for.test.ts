@@ -21,6 +21,11 @@ assert.equal(heldForText([]), null);
 assert.equal(heldForText([forgetting]), "Lettice's forgetting needs it.");
 assert.equal(heldForText([forgetting], 'Bog myrtle'), "Lettice's forgetting needs the bog myrtle.");
 assert.equal(heldForText([forgetting, linctus]), "Lettice's forgetting and Nan's chest linctus need it.");
+const tea: HeldForView = { item: { id: 'sleep_tea', name: 'Sleep tea', kind: 'remedy' }, villager: { id: 'bryony', name: 'Bryony Gran', portrait: null }, work: 'waiting',
+  remedy: { id: 'sleep_tea', name: 'Sleep tea', kind: 'remedy' } };
+assert.equal(heldForText([tea]), 'Bryony Gran is waiting on it.');
+assert.equal(heldForText([tea], 'Sleep tea'), 'Bryony Gran is waiting on the sleep tea.');
+assert.equal(heldForText([forgetting, tea]), "Lettice's forgetting needs it. Bryony Gran is waiting on it.");
 
 const held: SourcingView = { ...lot, takeable: false, held_back: true, held_for: [forgetting],
   pays: lot.pays.map((p) => ({ ...p, held: p.id === 'bog_myrtle' || p.id === 'sage' ? 1 : 0 })) };

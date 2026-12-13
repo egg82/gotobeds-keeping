@@ -4470,7 +4470,8 @@
             "type": "string",
             "enum": [
               "remedy",
-              "forgetting"
+              "forgetting",
+              "waiting"
             ],
             "title": "Work"
           },
