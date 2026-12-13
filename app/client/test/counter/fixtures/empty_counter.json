@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 11,
+  "save_id": 7,
   "commands": 4,
   "day": 1,
   "month": 2,
@@ -269,7 +269,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   },
   "chalk": {
@@ -439,6 +440,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -466,6 +468,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -485,6 +488,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -512,6 +516,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -539,6 +544,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -566,6 +572,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -585,10 +592,12 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    }
   ],
   "week_cart": "Next cart, Tuesday: salt, spirits.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",
@@ -688,7 +697,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -708,7 +718,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      }
     ],
     "found": false

@@ -53,6 +53,8 @@ def _frames(tb: TracebackType | None) -> str:
         name = f.filename.replace("\\", "/")
         name = name.split("gotobeds_app/", 1)[1] if "gotobeds_app/" in name else name.rsplit("/", 1)[-1]
         out.append(f"{name}:{f.lineno}:{f.name}")
+    while len(out) > 1 and len(">".join(out)) > _MAX:
+        out.pop(0)
     return ">".join(out)
 
 

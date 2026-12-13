@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 51,
+  "save_id": 1,
   "commands": 19,
   "day": 9,
   "month": 2,
@@ -55,7 +55,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "amos_greets",
@@ -75,7 +76,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "amos_cough_feverish_ask",
@@ -110,7 +112,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "amos_cough_feverish_signs",
@@ -155,7 +158,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "amos_news_clock",
@@ -175,7 +179,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "case": "cough_feverish",
@@ -1002,7 +1007,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   },
   "chalk": {
@@ -1206,6 +1212,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1225,6 +1232,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1252,6 +1260,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1279,6 +1288,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1312,6 +1322,7 @@
       "portrait": "wat"
      }
     ],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1331,6 +1342,7 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1350,10 +1362,12 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",
@@ -1453,7 +1467,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -1473,7 +1488,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      }
     ],
     "found": false
@@ -1507,7 +1523,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   },
   {
    "id": "wat_kit_renewal_goes_promised",
@@ -1547,7 +1564,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  ],
  "place": {
@@ -1573,7 +1591,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {
@@ -1627,7 +1646,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {

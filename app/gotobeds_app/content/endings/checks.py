@@ -1,6 +1,7 @@
 """The checks on the endings (`engine/content/model_endings.py`) across kinds, and on a `when` that keys on an ending.
 
-`check_endings(content, calendar)`, with endings content: `not_played_day` at `endings.day` for a day no played day is on; `unknown_id` at
+`check_endings(content, calendar)`, with endings content: `not_played_day` at `endings.day` for a day no played day is on;
+`unknown_id` at `endings.coming.line` for no such line; `unknown_id` at
 `calendar.events.<id>.closes_in_ending` for a calendar closure keyed to no ending; per ending, `missing_card` at `endings.endings[i]` for an ending with no scenes (`has_scenes`) and no `card`, and at `.card`
 `card_not_needed` for one that has scenes yet still ships a card (so the card goes as the scenes land), `unknown_id` for
 a card that is no scene and `card_has_when` for a card with a `when`, which could hold it back; per ending, `unknown_id` at
@@ -50,6 +51,8 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield Problem(f"calendar.events.{event.id}.closes_in_ending", "unknown_id")
     if all(d.day != endings.day for d in content.days.played):
         yield Problem("endings.day", "not_played_day")
+    if endings.coming is not None and endings.coming.line not in {x.id for x in content.lines}:
+        yield Problem("endings.coming.line", "unknown_id")
     roles = {v.id: v.role for v in content.villagers}
     seen: set[tuple[str, frozenset[str]]] = set()
     for i, e in enumerate(endings.endings):
