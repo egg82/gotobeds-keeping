@@ -114,7 +114,7 @@ _FIELDS = {
                    "news", "again", "again_signs")),
     "trade": ((*_COMMON, "opening", "offers", "wants"), ("when", "leaves", "settles", "aftermath", "heavy")),
     "ask": ((*_COMMON, "opening", "picks", "on_outcome"), ("due_in_days", "hangs", "when", "unannounced", "waits_until", "second_chance_of", "fixed_by_date", "leaves",
-                                                            "aftermath", "heavy")),
+                                                            "aftermath", "heavy", "reaction")),
 }
 
 
@@ -150,7 +150,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
     head = obj(data, where, _COMMON, ("opening", "case", "request", "on_outcome", "guided", "due_in_days", "offers", "wants",
                                       "hangs", "picks", "when", "unannounced", "waits_until", "second_chance_of", "fixed_by_date", "leaves",
                                       "returns", "settles", "aftermath", "heavy", "news", "again",
-                                      "again_signs"))
+                                      "again_signs", "reaction"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening, opening_when = opening_from_data(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
@@ -184,6 +184,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         news=news_candidates(o["news"], at(where, "news"), last_holds=False) if "news" in o else (),
         again=texts(o["again"], at(where, "again"), 1) if "again" in o else (),
         again_signs=texts(o["again_signs"], at(where, "again_signs"), 1) if "again_signs" in o else (),
+        reaction=text(o["reaction"], at(where, "reaction")) if "reaction" in o else None,
     )
 
 

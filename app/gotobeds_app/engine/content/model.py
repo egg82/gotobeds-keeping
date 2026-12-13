@@ -255,6 +255,9 @@ class Visit:
     the second request line, so a return's grid can be read from what it says."""
     opening_when: tuple[When | None, ...] = ()
     """The `when` each opening line carries (`counter/news.py`), or () when none does."""
+    reaction: str | None = None
+    """An ask visit's exception to the asker-echo check (`content/asker_echo.py`): the beat or scene that carries the asker's
+    reaction to an outcome no echo scene of theirs answers. Ask visits only."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))
