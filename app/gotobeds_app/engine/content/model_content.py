@@ -20,8 +20,8 @@ from .model_endings import Endings
 from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
 from .model_stock import CounterRemedy, Ingredient, Recipe, Ring, Sourcing
-from .model import Line, Rumour, Villager, Visit
-from .model_days import Days, PlayedDay, Riding, Scene
+from .model import Line, Villager, Visit
+from .model_days import Days, PlayedDay, Riding, Rumour, Scene
 
 
 @dataclass(frozen=True)

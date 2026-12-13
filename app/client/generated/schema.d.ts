@@ -1267,6 +1267,8 @@ export interface components {
             first: boolean;
             /** Costs */
             costs: components["schemas"]["WayCostView"][];
+            /** Rings */
+            rings: components["schemas"]["WayRingView"][];
         };
         /** GrimoireScreen */
         GrimoireScreen: {
@@ -2095,6 +2097,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Night Work */
+            night_work: boolean;
         };
         /**
          * RingView
@@ -2112,6 +2116,8 @@ export interface components {
             is_due: boolean;
             holds_through: components["schemas"]["DayView"] | null;
             renewal: components["schemas"]["RenewalView"] | null;
+            /** Let Lapse */
+            let_lapse: boolean;
         };
         /** RulesOpenEvent */
         RulesOpenEvent: {
@@ -2830,6 +2836,17 @@ export interface components {
             reach: components["schemas"]["ReachView"] | null;
         };
         /**
+         * WayRingView
+         * @description A ring the choice is about whose last renewable night falls in the week strip's week.
+         */
+        WayRingView: {
+            /** Ring */
+            ring: string;
+            /** Subject */
+            subject: string;
+            by: components["schemas"]["DayView"];
+        };
+        /**
          * WeekDayView
          * @description One day of the strip.
          */
@@ -2839,6 +2856,8 @@ export interface components {
             played: boolean;
             /** Due */
             due: components["schemas"]["PersonView"][];
+            /** Rings */
+            rings: string[];
         };
         /**
          * YouView

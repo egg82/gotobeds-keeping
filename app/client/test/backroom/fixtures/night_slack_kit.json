@@ -137,8 +137,10 @@
      "closed": [],
      "season": "harvest",
      "weather": "rain"
-    }
-   }
+    },
+    "night_work": true
+   },
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -152,7 +154,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -467,7 +470,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -485,7 +489,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -511,7 +516,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -537,7 +543,10 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": [
+    "Kit"
+   ]
   },
   {
    "day": {
@@ -563,7 +572,8 @@
     "weather": "rain"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -581,7 +591,8 @@
     "weather": "rain"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -599,7 +610,8 @@
     "weather": "rain"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",

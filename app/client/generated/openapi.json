@@ -4237,12 +4237,20 @@
             },
             "type": "array",
             "title": "Costs"
+          },
+          "rings": {
+            "items": {
+              "$ref": "#/components/schemas/WayRingView"
+            },
+            "type": "array",
+            "title": "Rings"
           }
         },
         "type": "object",
         "required": [
           "first",
-          "costs"
+          "costs",
+          "rings"
         ],
         "title": "GiveWayView",
         "description": "A diagnosis visit whose remedies let a ring give way or release it."
@@ -6887,6 +6895,10 @@
                 "type": "null"
               }
             ]
+          },
+          "night_work": {
+            "type": "boolean",
+            "title": "Night Work"
           }
         },
         "type": "object",
@@ -6897,7 +6909,8 @@
           "refused",
           "line",
           "sticks_mark",
-          "mark_on"
+          "mark_on",
+          "night_work"
         ],
         "title": "RenewalView",
         "description": "Renewing a slack ring from the wall, done at night by the `renew` command."
@@ -6958,6 +6971,10 @@
                 "type": "null"
               }
             ]
+          },
+          "let_lapse": {
+            "type": "boolean",
+            "title": "Let Lapse"
           }
         },
         "type": "object",
@@ -6969,7 +6986,8 @@
           "due",
           "is_due",
           "holds_through",
-          "renewal"
+          "renewal",
+          "let_lapse"
         ],
         "title": "RingView",
         "description": "A keeping in place, hanging on the back-room wall."
@@ -9158,6 +9176,29 @@
         ],
         "title": "WayPageView"
       },
+      "WayRingView": {
+        "properties": {
+          "ring": {
+            "type": "string",
+            "title": "Ring"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "by": {
+            "$ref": "#/components/schemas/DayView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ring",
+          "subject",
+          "by"
+        ],
+        "title": "WayRingView",
+        "description": "A ring the choice is about whose last renewable night falls in the week strip's week."
+      },
       "WeekDayView": {
         "properties": {
           "day": {
@@ -9173,13 +9214,21 @@
             },
             "type": "array",
             "title": "Due"
+          },
+          "rings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rings"
           }
         },
         "type": "object",
         "required": [
           "day",
           "played",
-          "due"
+          "due",
+          "rings"
         ],
         "title": "WeekDayView",
         "description": "One day of the strip."

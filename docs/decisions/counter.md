@@ -664,6 +664,15 @@ and on what day: a lapse is the day the ring gives way as the day begins, a rele
 (the commission's). The page words the day under the remedy and does no date arithmetic. `give_way.first` is true until a
 visit with such a choice has been served in the save, and the page then says in a line under the remedies what the two cost.
 
+The grid read as "the others are safe": a playtester chose one ring's way and never learned the other two still needed tying
+again (#963). So the grid's foot shows every time, before any row is chosen, one line naming each ring the choice is about
+whose last renewable night falls in the week strip's week: "Any ring you don't let go still needs tying again: the
+ferryman's keeping by Sunday 15 March, the almswoman's keeping by Thursday 19 March, and the miller's girl's keeping by
+Thursday 19 March." It says "ring", not "keeping", since a calling back's ring could be in the list. The view's
+`give_way.rings` carries each ring's `subject` (the whole phrase, `docs/decisions/workings.md`) and its last renewable night;
+the page joins them with "and" before the last ("A by X and B by Y" for two, a comma before the "and" only with three or
+more) and none for one, and draws no foot for none (design ruling, #963).
+
 The line says nothing of the endings: that a lapse is what Spread thin reads stays unspoken.
 
 - **Rejected:** a counter of "first time" in the page. The save is the only record that survives a reload, and it is the

@@ -70,3 +70,15 @@ def test_the_simulator_reds_a_skip_that_passes_the_first_day_of_a_slack_window()
     crossing = replace(night, wall=(Hung("r", RING_DUE_DAY, HOLDERS),))
     [found] = check_skip(crossing, after, preview, far)
     assert found.invariant == "chapter_skip" and "slack" in found.detail
+
+
+def test_a_skip_may_pass_the_slack_window_of_a_ring_chosen_to_give_way_and_says_it_gives_way() -> None:
+    w = world()
+    night = night_of(hung_and_clear(w), 1)
+    chosen = replace(night, wall=tuple(replace(h, let_lapse=True) for h in night.wall))
+    preview, after = preview_end_slot(chosen, w), end_night(chosen, w)
+    assert after.day == LATER and after.released == (("r", "lapsed"),)
+    assert Due(LAST, "ring", "r") in preview.lapses
+    assert check_skip(chosen, after, preview, w) == []
+    [found] = check_skip(night, after, preview, w)
+    assert found.invariant == "chapter_skip" and "slack" in found.detail

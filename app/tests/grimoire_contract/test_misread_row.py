@@ -44,7 +44,7 @@ def lines(serve: tuple[str, str], ring: str | None = None) -> list[str]:
     data = gb.content_data([entry])
     data["grimoire"]["record"] = WORDS
     if ring:
-        data["rings"] = [{"id": ring, "name": "Kit's keeping", "villager": "wilf", "kept": None, "threading": "k", "due": "02-05",
+        data["rings"] = [{"id": ring, "name": "Kit's keeping", "subject": "Kit's keeping", "strip": "Kit's keeping", "villager": "wilf", "kept": None, "threading": "k", "due": "02-05",
                           "holders": ["wilf"], "source": "draft"}]
     w = World(vb.calendar(), content_from_data(data), {**vb.cases(), "case_a": CaseDiagnosis(case_from_data(case(ring)))})
     after = apply(vb.to_counter(vb.start(w), w, "d_plain"), Serve("d_plain", *serve), w)
