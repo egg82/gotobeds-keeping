@@ -2,7 +2,7 @@
 // of the section's pages, then the leaves. The shopkeeper's hand is upright ink with a small note under each entry;
 // Ebba's is the account book's slanted violet hand, set in the margin.
 import { sprite } from '../counter/art';
-import { el } from '../counter/dom';
+import { el, hidden } from '../counter/dom';
 import { pagesLabel, settle, spreadAt, turned, type At, type Leaf, type Line, type ListLeaf, type PageLeaf, type Section } from './model';
 
 export interface Turns {
@@ -10,7 +10,7 @@ export interface Turns {
 }
 
 function navButton(doc: Document, label: string, to: At | null, turns: Turns, aria?: string): HTMLElement {
-  const button = el(doc, 'button', 'obj pb', label);
+  const button = el(doc, 'button', 'obj pb', aria === undefined ? label : hidden(doc, '', label));
   button.type = 'button';
   button.dataset['control'] = 'turn';
   if (aria !== undefined) button.setAttribute('aria-label', aria);
