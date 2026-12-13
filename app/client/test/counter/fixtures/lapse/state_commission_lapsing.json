@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 204,
+ "commands": 205,
  "day": 47,
  "month": 3,
  "day_of_month": 20,
@@ -767,7 +767,8 @@
       "name": "Valerian",
       "icon": "valerian"
      },
-     "count": 1
+     "count": 1,
+     "clipped": 0
     },
     {
      "ingredient": {
@@ -775,7 +776,8 @@
       "name": "Sage",
       "icon": "sage"
      },
-     "count": 1
+     "count": 1,
+     "clipped": 0
     },
     {
      "ingredient": {
@@ -783,7 +785,8 @@
       "name": "Comfrey",
       "icon": "comfrey"
      },
-     "count": 1
+     "count": 1,
+     "clipped": 0
     },
     {
      "ingredient": {
@@ -791,7 +794,8 @@
       "name": "Bog myrtle",
       "icon": "myrtle"
      },
-     "count": 1
+     "count": 1,
+     "clipped": 0
     },
     {
      "ingredient": {
@@ -799,9 +803,11 @@
       "name": "Angelica",
       "icon": "angelica"
      },
-     "count": 1
+     "count": 0,
+     "clipped": 1
     }
    ],
+   "cap": 8,
    "wants": [],
    "lot": false,
    "bought": false,
@@ -876,7 +882,7 @@
      "name": "Angelica",
      "kind": "ingredient",
      "held_now": 1,
-     "held_after": 2,
+     "held_after": 1,
      "used_in": [
       {
        "id": "fog_syrup",
@@ -905,9 +911,11 @@
       "name": "Ginger",
       "icon": "ginger"
      },
-     "count": 1
+     "count": 1,
+     "clipped": 0
     }
    ],
+   "cap": null,
    "wants": [
     {
      "id": "bottled_stock",
@@ -1075,9 +1083,11 @@
       "name": "Mustard seed",
       "icon": "mustard_seed"
      },
-     "count": 1
+     "count": 1,
+     "clipped": 0
     }
    ],
+   "cap": null,
    "wants": [
     {
      "id": "bottled_stock",
@@ -1245,9 +1255,11 @@
       "name": "Camphor",
       "icon": "camphor"
      },
-     "count": 1
+     "count": 1,
+     "clipped": 0
     }
    ],
+   "cap": null,
    "wants": [
     {
      "id": "bottled_stock",

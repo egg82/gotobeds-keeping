@@ -11,6 +11,7 @@ from ..branches.steering.years import within_years
 from ..players import PLAYERS, Player
 from ..players.promising import promising_player
 from ..players.exploring import exploring
+from ..players.holding import holding_years
 from ..players.letting_go import letting_go
 from ..players.paying import paying
 from ..players.securing import securing
@@ -42,7 +43,8 @@ def policy_player(world: World, policy: Policy, aim: str | None, seed: int) -> P
     player = _unpaid(world, policy, aim, seed)
     player = securing(player) if policy.secures else player
     player = letting_go(player, obliging=policy.player == "obliging") if policy.lets_go else player
-    return player if policy.pays is None else paying(player, policy.pays)
+    player = player if policy.pays is None else paying(player, policy.pays)
+    return player if policy.spends_from is None else holding_years(player, policy.spends_from)
 
 
 def _unpaid(world: World, policy: Policy, aim: str | None, seed: int) -> Player:

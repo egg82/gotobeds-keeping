@@ -247,3 +247,21 @@ def test_turned_down_it_is_echoed_in_the_next_chapter():
     assert "echo_wat_kit_again" in seen
     assert "echo_wat_kit_again" not in beats_at_counter(morning(121, results=((GROW, "none"), (GROW_AGAIN, "left"))))
 
+
+
+RELEASE_LAPSED = (("wat_kit_grow", "kit_wants_asking", "release_kit"),)
+"""Wat 3's release, promised at the diagnosis and let go by."""
+
+
+def _day_107_beats(release_at_the_fair: bool) -> list[str]:
+    state = morning(FAIR, results=((GROW, "none"),), diagnosed=RELEASE_LAPSED)
+    if release_at_the_fair:
+        while counter(state, WORLD) != GROW_AGAIN:
+            state = apply(state, Next(), WORLD)
+        state = apply(apply(state, Choose(GROW_AGAIN, GROW_AGAIN), WORLD), Terms(GROW_AGAIN, "wat_nothing"), WORLD)
+    return beats_at_counter(replace(state, day=107, slot=Slot.MORNING, hours_left=SLOT_HOURS[Slot.MORNING], turn=0, beat=0))
+
+
+def test_the_lapsed_release_is_not_said_after_kit_was_released_at_the_fair() -> None:
+    assert "echo_kit_release_lapsed" in _day_107_beats(release_at_the_fair=False)
+    assert "echo_kit_release_lapsed" not in _day_107_beats(release_at_the_fair=True)

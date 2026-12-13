@@ -6,7 +6,8 @@ and every invariant holds on the way. A `when` on a patron's trust gets one stee
 (`trust.py`). A condition on the marsh's hold is steered by nothing of its own: its run plays the other conditions'
 first states, and the gated beat must come while the hold stands in the band named. A condition on a patron's fate is
 steered to each list entry it names through that entry's `learned` (`engine/endings/fixed.py`); unmet has no aims of
-its own. A visit aimed unmet is held out by its own `when` (`steering/held_out.py`). A condition on a promise lapsed is steered by making that promise and leaving it undone (`steering/lapsed.py`);
+its own. A visit aimed unmet, or a scene, is held out by its own `when` (`steering/held_out.py`), unless that lets go a
+visit another condition names in other states. A condition on a promise lapsed is steered by making that promise and leaving it undone (`steering/lapsed.py`);
 `"never"` has no aims of its own. A condition on the season, the weather or a feast or event is steered by nothing either: the day a beat is
 placed on fixes it, so a run plays the other conditions' aims and the beat comes on that day or not."""
 
@@ -27,7 +28,7 @@ from .pool import Steer, play_judged
 from .rivals import rivals
 from .steer import Aim
 from .asked import asked_aims, performed
-from .steering.held_out import held_out
+from .steering.held_out import held_apart
 from .steering.lapsed import LAPSE, lapse_visit
 from .steering.conditions import KIND, WANTED, anchor, condition_kind, placed, raw, wanted
 from .trust import short_aims, trust_aims
@@ -78,10 +79,12 @@ class Branch:
 
 def unsteered(world: World, beat: str, c: When, state: str) -> bool:
     """Condition `c` of `beat`, or another condition of its `when`, reads the save (`reads_save`), or `c` names a first
-    offer or scene `unmet` that no run can hold short (`trust.short_aims`): no run is steered to it."""
+    offer or scene `unmet` that no run can hold short (`trust.short_aims`) nor hold out by its own `when`
+    (`steering/held_out.py`): no run is steered to it."""
     when = when_of(world, beat)
     return (reads_save(c) or when is not None and any(reads_save(o) for o in when.conditions)
-            or _unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None)
+            or unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None
+            and not held_apart(world, beat, c.beat or ""))
 
 
 def reads_save(c: When) -> bool:
@@ -90,24 +93,29 @@ def reads_save(c: When) -> bool:
     return c.slept is not None or c.made is not None or c.clue is not None or c.ring is not None or c.said is not None
 
 
-def _unmet_first(world: World, beat: str, c: When, state: str) -> bool:
+def unmet_first(world: World, beat: str, c: When, state: str) -> bool:
     """`beat` waits on `c.beat` unmet: it is the second chance of that offer, or that beat is another scene, or an
-    unannounced visit, which comes as a scene does, and stays unseen while the trust it waits on is held short."""
+    unannounced visit, which comes as a scene does, or a visit whose `when` is on trust alone; each stays unseen while
+    the trust it waits on is held short."""
     if state != "unmet":
         return False
     other = world.content.visit_by_id.get(c.beat or "")
     return any(v.id == beat and v.second_chance_of == c.beat for v in world.content.visits) or (
-        c.beat is not None and c.beat != beat and (c.beat in world.content.scene_by_id or (other is not None and other.unannounced)))
+        c.beat is not None and c.beat != beat and (c.beat in world.content.scene_by_id or (
+            other is not None and (other.unannounced or short_aims(world, other.id) is not None))))
 
 
 def _ahead(library: Library, world: World, beat: str, c: When, state: str, day: int) -> tuple[tuple[Aim, ...], tuple[Aim, ...]] | None:
     """The aims a run steered to `c` in `state` takes beside its conditions' own, ahead of them and after them: a first
-    offer unmet held short of its band (`trust.short_aims`), or another visit unmet held out by its own `when`
+    offer unmet held short of its band (`trust.short_aims`), or another visit or scene unmet held out by its own `when`
     (`steering/held_out.py`), which the conditions' aims on the same visits give way to,
     since the steered player falls through to a later aim on a visit an earlier one leaves alone; and a forgetting paid
     with a patron's rarity (`memories.py`). None, naming it in `NOT_CHECKED`, when no run can be steered so."""
-    short = short_aims(world, c.beat or "") if _unmet_first(world, beat, c, state) else (
-        held_out(world, c.beat or "") if state == "unmet" else ())
+    if unmet_first(world, beat, c, state):
+        short = short_aims(world, c.beat or "")
+        short = held_apart(world, beat, c.beat or "") or None if short is None else short
+    else:
+        short = held_apart(world, beat, c.beat or "") if state == "unmet" else ()
     paid = memory_aims(library, world, c, state, day)
     if short is None:
         NOT_CHECKED[SECOND_CHANCE_UNSTEERED] = "no steered run holds a first offer's when short but on trust"
@@ -162,7 +170,8 @@ def left_alone(world: World, beats: Iterable[str], but: str | None = None) -> tu
     """Each second chance (`Visit.second_chance_of`) of `beats`, aimed `left`: a run steered to a first visit missed is
     not also steered through its second offer, which would make the first stand otherwise. `but`, the second chance a
     run is steered to, is aimed at its first pick instead, so the work it offers is taken too (and the run drops the
-    `left` aim the chain's own `left_alone` gives it)."""
+    `left` aim the chain's own `left_alone` gives it); a scene's own condition on such a second chance, aimed otherwise,
+    drops it too (`check_branches`)."""
     return tuple((v.id, v.picks[0].outcome if v.id == but and v.picks else "left") for v in world.content.visits
                  if v.second_chance_of in set(beats))
 
@@ -218,7 +227,9 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 aimed = [(o, raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
                 rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
                 held = {b for b, _ in extra[0]}
-                body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
+                named = {o.beat: s for o, s in aimed if o.beat}
+                body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left")
+                             and not (a[1] == "left" and named.get(a[0], "left") not in ("left", "unmet", "none")))
                 late = after_aims(world, [o.beat for o, s in aimed if s == "unmet" and o.beat])
                 steers.append((seed_after(world, late, SEED), f"{KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
                                (*late, *extra[0], *body, *performed(world, beat), *rest, *extra[1])))

@@ -29,12 +29,17 @@ def test_tom_waits_for_lady_day_josiah_for_the_carter_and_agnes_for_her_walk() -
     assert {c.seasons for c in by["agnes"]} == {("green",), ("harvest",)}
 
 
-def test_the_lady_day_scene_shows_on_every_route_and_shares_its_slot_with_no_scene_of_bryonys() -> None:
-    scene = WORLD.content.scene_by_id["tom_lady_day"]
-    assert scene.when is None and scene.cast == ("tom",)
+LADY_DAY = ("tom_lady_day", "tom_lady_day_cough", "tom_lady_day_cough_late")
+"""Tom's Lady Day scene and its two coughing variants; exactly one shows on every route
+(tests/content/regulars/test_stepping_aside.py)."""
+
+
+def test_the_lady_day_scenes_are_toms_alone_and_share_their_slot_with_no_scene_of_bryonys() -> None:
+    assert all(WORLD.content.scene_by_id[s].cast == ("tom",) for s in LADY_DAY)
     slots = WORLD.content.played_by_day[54].beats
     here = next(bs for bs in slots.values() if "tom_lady_day" in bs)
-    assert [b for b in here if b != "tom_lady_day"] == ["wilf_smoke"], "beside Wilf's smoke, never a scene about Tom and Bryony"
+    assert [b for b in here if b not in LADY_DAY] == ["wilf_smoke"], "beside Wilf's smoke, never a scene about Tom and Bryony"
+    assert set(LADY_DAY) <= set(here)
 
 
 def test_foxglove_is_an_ankles_shelf_remedy_in_harvest_and_never_an_answer_for_maud() -> None:
