@@ -1,7 +1,7 @@
 """An ask visit's picks as the commands that take them: a `Choose`, or for a pick that performs a daylight form, a
-`Daylight` with the form's first winning plan for the outcome taken: an everyday bottle's layers, a knot's charms (a
-knot's rooted and loose ties record different outcomes) or a smoke's herb to light, wet and tie to cut (a smoke with a
-wish keeps or loses it) (`engine/counter/daylight.py`)."""
+`Daylight` with the form's first winning plan for the outcome taken: an everyday bottle's layers (a side winner's for
+its side outcome), a knot's charms (a knot's rooted and loose ties record different outcomes) or a smoke's herb to
+light, wet and tie to cut (a smoke with a wish keeps or loses it) (`engine/counter/daylight.py`)."""
 
 from collections.abc import Callable
 
@@ -12,7 +12,9 @@ from gotobeds_app.minigames import bottle, forget, ring
 
 
 def _bottle(library: Library, case: str, outcome: str) -> tuple[str, ...]:
-    return tuple(bottle.winners(library.callings[case].case)[0])
+    calling = library.callings[case].case
+    side = calling.side is not None and outcome == calling.side.outcome
+    return tuple((bottle.side_winners(calling) if side else bottle.winners(calling))[0])
 
 
 def _knot(library: Library, case: str, outcome: str) -> tuple[str, ...]:

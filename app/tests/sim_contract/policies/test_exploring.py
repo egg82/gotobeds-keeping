@@ -2,9 +2,11 @@
 and a clue is seen from its seed's day; played, a seed that turns to the sleep tea serves Josiah's fog cough with it."""
 from dataclasses import replace
 
-from gotobeds_app.engine import FindClue, Serve, new_game
+from gotobeds_app.engine import Daylight, FindClue, Serve, new_game
+from gotobeds_app.minigames import bottle, forget
 from gotobeds_app.sim import play
 from gotobeds_app.sim.players.exploring import CLUE_SPREAD, FIRST_CLUE_DAY, answer, clue
+from gotobeds_app.sim.players.picks import take
 from gotobeds_app.sim.policies import load_policies
 from gotobeds_app.sim.policies.runs import policy_player
 from tests.sim_contract.lib import library
@@ -52,3 +54,17 @@ def test_an_exploring_policy_takes_the_outcome_its_chooses_name_whatever_its_see
     assert dict(run.state.results)["wilf_warts"] == "wilf_warts_loose"
     assert dict(run.state.results)["hob_knot"] == "hob_sprain_loose"
     assert not EXPLORER.chooses
+
+
+def test_the_side_policy_takes_each_worse_winner_its_chooses_name():
+    side = next(p for p in load_policies() if p.name == "takes_the_side_winners")
+    for visit, outcome in side.chooses:
+        reply = WORLD.content.visit_by_id[visit].on_outcome[outcome].daylight
+        command = take(LIBRARY, WORLD.content.visit_by_id[visit], outcome)
+        assert reply is not None and isinstance(command, Daylight)
+        if reply.kind == "bottle":
+            sealed = bottle.seal(LIBRARY.callings[reply.case].case, bottle.Plan(command.plan))
+        else:
+            light, wet, cut = (x or None for x in command.plan)
+            sealed = forget.commit(LIBRARY.forgettings[reply.case], forget.Plan(light, wet, cut))
+        assert sealed.outcome == outcome, visit
