@@ -23,7 +23,7 @@ puts them on days. Where the bible and this table differ, the bible wins and the
   Cobb's visit is the one exception that is not on a row: a Thursday he reaches a stage on is played that afternoon,
   wherever it falls (`docs/decisions/marsh.md`, "A stage's day is played").
   Ebba's figure has no rows either: Bryony's report of her post rides along on any played day, the first she gives followed by her saying it is your holding on that brings Ebba nearer (`ebba_gauge`), and her line at the back
-  step opens the morning she arrives there and after that rides along after the morning's own beats (`docs/decisions/marsh.md`, "Ebba comes up the causeway with the forbidden work"). Two signs have no
+  step opens the morning she arrives there and after that rides along after the morning's own beats, a bag of 37 short lines in place of the full one (`docs/decisions/marsh.md`, "Ebba comes up the causeway with the forbidden work" and "Ebba's back-step line is held back for the day she arrives"). Two signs have no
   row because they come when their condition first holds, whichever played day that is: Hob's milk going sour on the
   first name on Ebba's list (`hob_milk_sours`) and Bryony, Hob and Amos each coming in by the front once Ebba stands at
   the back step (`bryony_comes_by_front`, `hob_comes_by_front`, `amos_comes_by_front`, on their first visit after). Three more ride on the
