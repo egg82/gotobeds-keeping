@@ -63,7 +63,8 @@ def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadi
     if visit.kind == "ask":
         return {"unmet", "left", "none", "owed", DECLINED, *results, *again}
     owes = any(r.owes_work for r in visit.on_outcome.values())
-    return {"unmet", "open", "none", *results, *(["owed"] if owes else []),
+    pooled = owes and content.customers is not None and visit.id in content.customers.visits
+    return {"unmet", "open", "none", *results, *(["owed"] if owes else []), *(["let_go"] if pooled else []),
             *(["left"] if visit.due_in_days is None else [DECLINED]), *again}
 
 
