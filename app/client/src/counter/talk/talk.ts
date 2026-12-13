@@ -44,6 +44,17 @@ export function atEnd(talk: Talk, index: number): boolean {
   return index >= talk.items.length - 1;
 }
 
+/** Where the pager stands at item `index`: its place and size among the items that share the item's `winter` field, so
+ * the passage (the composed line and its lines) counts apart from the scenes after it. */
+export function pagerOf(talk: Talk, index: number): { at: number; total: number } {
+  const winter = (talk.items[index] as Item).line.winter ?? null;
+  let start = index;
+  let end = index;
+  while (start > 0 && ((talk.items[start - 1] as Item).line.winter ?? null) === winter) start--;
+  while (end < talk.items.length - 1 && ((talk.items[end + 1] as Item).line.winter ?? null) === winter) end++;
+  return { at: index - start, total: end - start + 1 };
+}
+
 /** What a span links to as `kind:id` pairs, or null for plain text. Keyed on the span's `points_at` field alone. */
 export function pointsOf(span: Span): string | null {
   return span.points_at.length === 0 ? null : span.points_at.map((p) => `${p.kind}:${p.id}`).join(' ');

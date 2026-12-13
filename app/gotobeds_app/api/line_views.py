@@ -61,6 +61,9 @@ class LineView(BaseModel):
     hand: Literal["ebba"] | None = None
     """Whose hand the line is written in: `"ebba"`, her notes' slanted face and violet ink, drawn with no portrait; None
     for the speaker's own way."""
+    winter: Literal[True] | None = None
+    """True for the composed line and the lines of a winter passage (`views/days/passage.py`): the page counts a pager's
+    dots over these lines alone, so what plays after the passage is a pager of its own; None for any other line."""
 
 
 def speaker_view(content: engine.Content, speaker: str) -> SpeakerView:
