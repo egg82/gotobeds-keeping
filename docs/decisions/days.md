@@ -230,7 +230,8 @@ step comes before the pass; the one exception is the step about the slot passing
 (`docs/decisions/teaching.md, "Every mechanic is pointed at once, the first time it is needed"`).
 
 A make holds a slot only when something open is owed that remedy: owed commissions with nothing set aside that the
-shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes; or a want on the wall names its recipe, until it is first walked past (below).
+shop holds too few for, or a trade the calendar shows coming for certain that takes it while the shop holds nothing it takes; or a want on the wall names its recipe, until it is first walked past (below). A trade that carries `settles` is owed no make: it takes what the shop holds on Go on, so
+it holds no slot (`docs/decisions/trade.md`, "A standing arrangement settles on Go on").
 Making
 ahead is a choice, so it never holds the day: the mortar stays usable until End passes the slot, and a slot entered
 with only making ahead in it passes on its own, like any empty slot. With broad stock almost every slot has something
