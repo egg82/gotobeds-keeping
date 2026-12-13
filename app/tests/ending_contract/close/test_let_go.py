@@ -11,7 +11,7 @@ from tests.ending_contract.test_walk import crossing
 
 def _problems(content: Content) -> list[tuple[str, str, tuple[str, ...]]]:
     lib = shipped()
-    return [(p.where, p.reason, p.detail) for p in check_let_go(content, lib.threadings, lib.unthreadings, lib.callings)]
+    return [(p.where, p.reason, p.detail) for p in check_let_go(content, lib.threadings, lib.unthreadings, lib.callings, lib.forgettings)]
 
 
 def _at(content: Content, scene: str) -> int:
@@ -39,6 +39,23 @@ def test_moss_without_hob_forgetting_her_is_refused():
             (f"scenes[{_at(content, scene)}].when[1]", "let_go_unkeyed", ("hob_forget",))]
 
 
+def _without_scenes(content: Content, *scenes: str) -> Content:
+    """`content` with `scenes` dropped from the close pool's groups."""
+    close = content.endings.close
+    pool = tuple(replace(g, scenes=tuple(s for s in g.scenes if s not in scenes)) for g in close.pool)
+    return replace(content, endings=replace(content.endings, close=replace(close, pool=pool)))
+
+
+def test_every_outcome_a_forgetting_burns_has_a_scene_in_the_group_that_keeps_its_ring():
+    content = shipped().content
+    group = next(g for g, x in enumerate(content.endings.close.pool) if "epi_moss_warm" in x.scenes)
+    where = f"endings.close.pool[{group}]"
+    lost = {"warm": "epi_moss_lost_warm", "marsh": "epi_moss_lost_marsh"}
+    for variant, scene in lost.items():
+        assert _problems(_without_scenes(content, scene)) == [(where, "let_go_unplayed", ("hob_forget", "hob_pup_lost"))], variant
+    assert _problems(_without_scenes(content, *lost.values())) == [(where, "let_go_unplayed", ("hob_forget", "hob_pup_lost"))]
+
+
 def test_a_later_letting_go_that_cannot_follow_the_outcome_is_passed_over():
     content = shipped().content
     k = next(i for i, v in enumerate(content.visits) if v.id == "abner_maud_changing")
@@ -59,3 +76,13 @@ def test_moss_waits_on_the_step_only_while_hob_has_not_forgotten_her():
         assert ("epi_moss_warm" in close_chosen(warm, w, "spread_thin")) is plays, forget
         marsh = apply(replace(crossing(), results=(*called, *forget)), EndSlot(), w)
         assert ("epi_moss_marsh" in close_chosen(marsh, w, "into_the_marsh")) is plays, forget
+
+
+def test_once_hob_keeps_the_pup_his_own_line_plays_in_moss_place():
+    w = shipped_world()
+    state = walk()
+    kept = (("hob_moss", "moss_called"), ("hob_forget", "hob_pup_kept"))
+    warm = replace(state, ending=Reached("spread_thin", "spread_thin", "light", None), results=overriding(state, kept))
+    assert "epi_moss_forgot_warm" in close_chosen(warm, w, "spread_thin")
+    marsh = apply(replace(crossing(), results=kept), EndSlot(), w)
+    assert "epi_moss_forgot_marsh" in close_chosen(marsh, w, "into_the_marsh")

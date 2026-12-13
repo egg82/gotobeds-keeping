@@ -3,19 +3,23 @@
 whose condition `j` names an outcome a visit records by tying, releasing or calling back a ring, when a visit's reply or
 a scene `lets_go` of that ring (a forgetting's reply too: it lets go once burnt) and the scene's `when` has no condition
 on that beat. A later beat is passed over when its `when` cannot hold beside the outcome: it keys on a beat the scene, the outcome's visit or the
-outcome itself already pins to states it does not share."""
+outcome itself already pins to states it does not share. A pool group whose scenes key on such an outcome also plays, for
+each variant of those scenes (the same conditions on anything but a beat), a scene keyed on every outcome the forgetting
+that lets the ring go can burn: `let_go_unplayed` at `endings.close.pool[g]`, detail the forgetting's beat and the outcome."""
 
 from collections.abc import Iterator, Mapping
+from dataclasses import replace
 
 from ...engine import Content, Visit, When, close_scenes
-from ...minigames import ring
+from ...minigames import forget, ring
 from ..callings import BottleCalling
 from ..problem import Problem
+from ..when_checks import outcomes_of
 from ..unthreadings import Unthreading
 
 
 def check_let_go(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
-                 callings: Mapping[str, BottleCalling]) -> Iterator[Problem]:
+                 callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case]) -> Iterator[Problem]:
     letters = _letters(content)
     named = close_scenes(content)
     for k, scene in enumerate(content.scenes):
@@ -26,6 +30,44 @@ def check_let_go(content: Content, threadings: Mapping[str, ring.Case], unthread
             where = f"scenes[{k}].when" if len(conditions) == 1 else f"scenes[{k}].when[{j}]"
             for later in sorted(_unkeyed(content, threadings, unthreadings, callings, letters, conditions, c)):
                 yield Problem(where, "let_go_unkeyed", (later,))
+    yield from _unplayed(content, threadings, unthreadings, callings, forgettings, letters)
+
+
+def _unplayed(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
+              callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case],
+              letters: Mapping[str, set[str]]) -> Iterator[Problem]:
+    pool = () if content.endings is None else content.endings.close.pool
+    for g, group in enumerate(pool):
+        variants: dict[tuple[str, ...], list[tuple[When, ...]]] = {}
+        for s in map(content.scene_by_id.__getitem__, group.scenes):
+            conditions = () if s.when is None else s.when.conditions
+            variants.setdefault(tuple(repr(c) for c in conditions if c.beat is None), []).append(conditions)
+        missing: set[tuple[str, str]] = set()
+        for scenes in variants.values():
+            keyed = {(c.beat, o) for conditions in scenes for c in conditions for o in c.states}
+            for conditions in scenes:
+                for c in conditions:
+                    missing |= _burns(content, threadings, unthreadings, callings, forgettings, letters, c) - keyed
+        for beat, outcome in sorted(missing):
+            yield Problem(f"endings.close.pool[{g}]", "let_go_unplayed", (beat, outcome))
+
+
+def _burns(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
+           callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case], letters: Mapping[str, set[str]],
+           c: When) -> set[tuple[str, str]]:
+    """Each (forgetting visit, outcome it burns to) that lets go a ring the outcome `c` names keeps."""
+    visit = content.visit_by_id.get(c.beat or "")
+    if visit is None:
+        return set()
+    subjects = _subjects(content, threadings, unthreadings, callings, visit)
+    out: set[tuple[str, str]] = set()
+    for outcome in c.states:
+        for r in subjects.get(outcome, ()):
+            for b in letters.get(r, ()):
+                if (v := content.visit_by_id.get(b)) is not None:
+                    burning = replace(v, on_outcome={k: x for k, x in v.on_outcome.items() if x.forgets is not None})
+                    out |= {(b, o) for o in outcomes_of(content, threadings, unthreadings, burning, callings, forgettings)}
+    return out
 
 
 def _unkeyed(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
