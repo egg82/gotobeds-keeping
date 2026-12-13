@@ -1,6 +1,6 @@
 {
  "save_id": 3,
- "commands": 264,
+ "commands": 265,
  "day": 88,
  "month": 4,
  "day_of_month": 30,
@@ -518,6 +518,7 @@
     "season": "green",
     "weather": "fog"
    },
+   "flips_mark": false,
    "one_tap": true,
    "line": "There's only the one way to take this cord down.",
    "first": true

@@ -536,6 +536,7 @@
     "season": "thaw",
     "weather": "rain"
    },
+   "flips_mark": false,
    "one_tap": true,
    "line": "There's only the one way to take this cord down.",
    "first": true

@@ -28,7 +28,8 @@ from .policies import Taken, measure
 from .policies.load import load_policies
 from .policies.reach_floor import aimed_counts, exempt_counts
 from .sweep.reach_summary import judge, write as write_reach_summary
-from .sweep.shard import active, owned, parse, use
+from .sweep.shard import active, owned, parse, sliced, use
+from .sweep.slice import FLOOR_CAP, SWEEP_CAP, Slice, read as read_touched
 from .sweep.summary import write as write_summary
 from .branches.pool import Forked
 from .branches.floor import shard_targets
@@ -214,6 +215,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="run only the imperfect players, seeds 1..N each, for their acceptances' forks (the nightly runs it on its own)")
     parser.add_argument("--shard", default="1/1", metavar="I/N",
                         help="play shard I of N of the steered runs: the N jobs together play each once (`sweep/shard.py`)")
+    parser.add_argument("--slice", type=Path, default=None, metavar="FILE",
+                        help="play a pull request's slice of the steered runs, given what it touched (`sweep/slice.py`)")
     parser.add_argument("--summary", type=Path, default=None, metavar="FILE",
                         help="write what this shard played and did not reach, for `tools/check_sweep_summaries.py` (required with a sharded sweep)")
     parser.add_argument("--jobs", type=int, default=1,
@@ -223,14 +226,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     if shard.count > 1 and args.summary is None:
         parser.error("a sharded run needs --summary")
     use(shard)
+    picked = None if args.slice is None else Slice(read_touched(args.slice), FLOOR_CAP if args.floor else SWEEP_CAP)
+    sliced(None if picked is None else picked.keep)
     logs.setup()
     library = load_content()
-    absent: list[Failure] | None = [] if args.summary is not None else None
+    absent: list[Failure] | None = [] if args.summary is not None or picked is not None else None
     failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs, args.summary) if args.reach else \
         endings(library, args.jobs, absent) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
         simulate(library, args.seeds, args.days, args.jobs, absent)
     if args.summary is not None and not args.reach:
-        write_summary(args.summary, shard, absent or [])
+        write_summary(args.summary, shard, absent or [] if picked is None else [])
+    if picked is not None:
+        for left, runs in sorted(picked.left.items()):
+            logs.info(LOG, "sim.slice_left", kind=left, runs=runs, checked="nightly")
+        logs.info(LOG, "sim.slice", played=picked.kept, runs=picked.met, touched=picked.added, left=picked.left.total(),
+                  unjudged=len(absent or []))
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
               shard=args.shard, floor=args.floor, reach=args.reach, endings=args.endings, imperfect=args.imperfect,
               violations=len(failures))

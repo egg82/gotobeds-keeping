@@ -1,7 +1,7 @@
 """The fragments the shop's line for days passed is made of (`engine/content/kinds/days_passed.py`; composed by
 `api/views/days/passed.py`):
 
-- `unknown_id` at `days_passed.counts.<case>`, `days_passed.feasts.<case>`, `days_passed.rings.<case>`,
+- `unknown_id` at `days_passed.counts.<case>`, `days_passed.feasts.<case>`, `days_passed.rings.<case>`, `days_passed.when.<case>`,
   `days_passed.events[i].lines.<case>[j]` (no
   such line), `days_passed.events[i].event` (no such calendar event), `days_passed.events[i].met` (no such villager)
   or `days_passed.events[i].outranks` (no such event among the fragments).
@@ -10,15 +10,15 @@
 - `unknown_id` at `days_passed.vignettes[i].line`, `days_passed.passages[i].lines[j]` and `days_passed.winter` (no such line).
 - `missing_winter` at `days_passed`: passages without the `winter` line that opens their composed line.
 - `not_shop` at a fragment's path: every fragment is said in the shop's voice.
-- `wrong_cases` at `days_passed.counts`, `days_passed.feasts`, `days_passed.rings` or `days_passed.events[i].lines`:
-  the cases named are not exactly the ones needed (`COUNT_CASES`, `COUNTED_CASES`, `RING_CASES`, or the event's kind by `cases_of`), so no fact can go
+- `wrong_cases` at `days_passed.counts`, `days_passed.feasts`, `days_passed.rings`, `days_passed.when` or `days_passed.events[i].lines`:
+  the cases named are not exactly the ones needed (`COUNT_CASES`, `COUNTED_CASES`, `RING_CASES`, `WHEN_CASES`, or the event's kind by `cases_of`), so no fact can go
   unsaid and no fragment go unused; at `days_passed.events[i].long`: a case the event's kind has not.
 - The winter passages' own checks (`passage_checks.py`)."""
 
 from collections.abc import Iterator
 
 from ...engine import Calendar, Content
-from ...engine.content.kinds.days_passed import COUNT_CASES, COUNTED_CASES, RING_CASES, cases_of
+from ...engine.content.kinds.days_passed import COUNT_CASES, COUNTED_CASES, RING_CASES, WHEN_CASES, cases_of
 from ..problem import Problem
 from .passage_checks import check_passages
 
@@ -31,6 +31,7 @@ def fragments(content: Content) -> list[tuple[str, str]]:
     out = [(f"days_passed.counts.{k}", x) for k, x in passed.counts.items()]
     out += [(f"days_passed.feasts.{k}", x) for k, x in passed.feasts.items()]
     out += [(f"days_passed.rings.{k}", x) for k, x in passed.rings.items()]
+    out += [(f"days_passed.when.{k}", x) for k, x in passed.when.items()]
     out += [(f"days_passed.vignettes[{i}].line", v.line) for i, v in enumerate(passed.vignettes)]
     out += [(f"days_passed.story_events[{i}].line", e.line) for i, e in enumerate(passed.story_events)]
     out += [(f"days_passed.passages[{i}].lines[{j}]", x.line) for i, p in enumerate(passed.passages) for j, x in enumerate(p.lines)]
@@ -63,7 +64,7 @@ def check_days_passed(content: Content, calendar: Calendar) -> Iterator[Problem]
     chalked_on = None if calendar.water is None else calendar.water.read_on
     assessed_on = None if content.assessor is None else content.assessor.visits_on
     for where, named, needed in (("counts", passed.counts, COUNT_CASES), ("feasts", passed.feasts, COUNTED_CASES),
-                                 ("rings", passed.rings, RING_CASES)):
+                                 ("rings", passed.rings, RING_CASES), ("when", passed.when, WHEN_CASES)):
         if set(named) != set(needed):
             yield Problem(f"days_passed.{where}", "wrong_cases")
     for i, e in enumerate(passed.events):

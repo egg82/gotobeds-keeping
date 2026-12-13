@@ -973,6 +973,7 @@
      "season": "thaw",
      "weather": "fog"
     },
+    "flips_mark": false,
     "first": true
    }
   ],

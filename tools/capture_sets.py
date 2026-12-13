@@ -26,6 +26,7 @@ class CaptureSet:
     kind: str
     fewest: int  # a capture writing fewer files than this failed part-way
     seeded: bool  # whether any answer it captures reads the save's seed (the check holds this both ways)
+    seconds: float  # a local run of the set alone, its three captures side by side: what the pull request's slice budgets
     varies: tuple[str, ...] = ()  # "save_id", "stamps", "codes": what a recapture of unchanged code may change
     fixed_route: bool = False  # its recorded route is valid only for its SEED, so the control (another SEED) cannot play it
     folder: str = ""  # where its capture.py lives under the test directory, when not <name>/fixtures
@@ -39,61 +40,50 @@ class CaptureSet:
 SETS = (
     # The counter capture plays its saves on one account, deleting each before the next, so its ids are the database's.
     # Its parts are sets of their own, each walking its own long days, so no shard waits on the whole of it.
-    CaptureSet("counter", "edge", 50, True, ("save_id",), folder="counter/fixtures", part="counter"),
-    CaptureSet("counter_lapse", "edge", 5, True, ("save_id",), folder="counter/fixtures", part="lapse"),
-    CaptureSet("counter_ring", "edge", 12, True, ("save_id",), folder="counter/fixtures", part="ring"),
-    CaptureSet("counter_michaelmas", "edge", 4, False, ("save_id",), folder="counter/fixtures", part="michaelmas"),
-    CaptureSet("counter_ways", "edge", 3, True, ("save_id",), folder="counter/fixtures", part="ways"),
+    CaptureSet("counter", "edge", 50, True, 14, ("save_id",), folder="counter/fixtures", part="counter"),
+    CaptureSet("counter_lapse", "edge", 5, True, 18, ("save_id",), folder="counter/fixtures", part="lapse"),
+    CaptureSet("counter_ring", "edge", 12, True, 14, ("save_id",), folder="counter/fixtures", part="ring"),
+    CaptureSet("counter_michaelmas", "edge", 4, False, 21, ("save_id",), folder="counter/fixtures", part="michaelmas"),
+    CaptureSet("counter_ways", "edge", 3, True, 13, ("save_id",), folder="counter/fixtures", part="ways"),
     # The front shows saves' times and a transfer code, which the server takes from its clock and a random source.
-    CaptureSet("front", "edge", 17, False, ("stamps", "codes")),
+    CaptureSet("front", "edge", 17, False, 4.5, ("stamps", "codes")),
     # The back-room sets play the shipped content over the database they are given, which a recapture by hand has written to;
     # the player's choices and what the shipped content deals both read the save's seed.
-    CaptureSet("bottle", "process", 4, True, ("save_id",)),
-    CaptureSet("forgetting", "process", 3, True, ("save_id",)),
-    CaptureSet("unthreading", "process", 3, True, ("save_id",)),
-    CaptureSet("assessor", "engine", 4, False),
-    CaptureSet("terms", "edge", 1, False, ("save_id",), fixed_route=True),
-    CaptureSet("give_way", "edge", 1, False, ("save_id",), fixed_route=True),
+    CaptureSet("bottle", "process", 4, True, 4.5, ("save_id",)),
+    CaptureSet("forgetting", "process", 3, True, 4, ("save_id",)),
+    CaptureSet("unthreading", "process", 3, True, 5, ("save_id",)),
+    CaptureSet("assessor", "engine", 4, False, 3),
+    CaptureSet("terms", "edge", 1, False, 4, ("save_id",), fixed_route=True),
+    CaptureSet("give_way", "edge", 1, False, 5, ("save_id",), fixed_route=True),
     # The end card's state: a route on file played in process to Nine nights' end card, appended to one save.
-    CaptureSet("endcard", "edge", 1, False, ("save_id",), fixed_route=True),
+    CaptureSet("endcard", "edge", 1, False, 8, ("save_id",), fixed_route=True),
     # The End sheet's preview while a lapsed commission's object stays: seed 8's obliging player to Wat's First, in process.
-    CaptureSet("stay", "process", 2, False, fixed_route=True, folder="counter/fixtures/stay"),
+    CaptureSet("stay", "process", 2, False, 4.5, fixed_route=True, folder="counter/fixtures/stay"),
 )
 
-# The shards the CI `capture` job splits the sets into (`check_capture.py --shard k/n`, n being the length of this): a shard
-# per leg, so each stays well inside the job's timeout. Every set is named in exactly one; partition_problems says
-# otherwise, and tests/tools/test_capture_shards.py holds it. Balanced by a local run of each set alone (seconds, with
-# three captures side by side): counter 14, counter_lapse 18, counter_ring 14, counter_michaelmas 21, counter_ways 13;
-# front 4.5, bottle 4.5, forgetting 4, unthreading 5, assessor 3, terms 4, give_way 5, endcard 8, stay 4.5. Each leg's CI
-# time is about 30 s of setup plus twice its local time, and the legs aim at about half of the 3 minutes.
-SHARDS: tuple[tuple[str, ...], ...] = (
-    ("counter_michaelmas", "assessor"),
-    ("counter_lapse", "bottle"),
-    ("counter_ring", "endcard", "forgetting"),
-    ("counter", "give_way", "terms"),
-    ("counter_ways", "front", "unthreading", "stay"),
-)
+# A pull request's `capture` job plays a slice of the sets (`check_capture.py --slice FILE`, the file tools/touched.py
+# writes): the cheapest set of each kind, plus each set whose capture folder the change touched, cheapest first while the
+# slice's `seconds` stay within SLICE_SECONDS. The job's CI time is about 30 s of setup plus twice the local time, and it
+# aims at about half of its 3 minutes. The nightly captures every set.
+SLICE_SECONDS = 30
 
 
-def partition_problems(sets: tuple[CaptureSet, ...], shards: tuple[tuple[str, ...], ...]) -> list[str]:
-    """What keeps `shards` from being a partition of `sets`: a set in none, a set in two, a name that is no set."""
-    names = [c.name for c in sets]
-    placed = [name for shard in shards for name in shard]
-    problems = [f"{name}: in no shard" for name in names if name not in placed]
-    problems += [f"{name}: in {placed.count(name)} shards" for name in dict.fromkeys(placed) if placed.count(name) > 1]
-    problems += [f"{name}: named in a shard but no capture set" for name in dict.fromkeys(placed) if name not in names]
-    problems += [f"{name}: two capture sets of that name" for name in dict.fromkeys(names) if names.count(name) > 1]
-    return problems
+def folder(cset: CaptureSet) -> str:
+    return str(cset.script.parent.relative_to(TEST.parents[2])) + "/"
 
 
-def shard_sets(sets: tuple[CaptureSet, ...], shards: tuple[tuple[str, ...], ...], k: int, n: int) -> tuple[CaptureSet, ...]:
-    """The sets of shard `k` of `n` (1-based), once `shards` is a partition of `sets` and has n members."""
-    problems = partition_problems(sets, shards)
-    if problems:
-        raise ValueError("the shards are not a partition of the capture sets: " + "; ".join(problems))
-    if n != len(shards) or not 1 <= k <= n:
-        raise ValueError(f"--shard {k}/{n}: SHARDS in tools/capture_sets.py has {len(shards)} shards")
-    return tuple(c for c in sets if c.name in shards[k - 1])
+def slice_sets(sets: tuple[CaptureSet, ...], paths: list[str]) -> tuple[tuple[CaptureSet, ...], tuple[CaptureSet, ...]]:
+    """The sets a change touching `paths` captures, and the touched sets the budget leaves to the nightly."""
+    picked = {min((c for c in sets if c.kind == kind), key=lambda c: c.seconds).name for kind in {c.kind for c in sets}}
+    left: list[CaptureSet] = []
+    for cset in sorted(sets, key=lambda c: c.seconds):
+        if cset.name in picked or not any(p.startswith(folder(cset)) for p in paths):
+            continue
+        if sum(c.seconds for c in sets if c.name in picked) + cset.seconds <= SLICE_SECONDS:
+            picked.add(cset.name)
+        else:
+            left.append(cset)
+    return tuple(c for c in sets if c.name in picked), tuple(left)
 
 
 def uncaptured(captured: set[str]) -> list[str]:

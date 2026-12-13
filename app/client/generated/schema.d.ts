@@ -750,6 +750,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** First */
             first: boolean;
         };
@@ -1217,6 +1219,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** First */
             first: boolean;
         };
@@ -1760,6 +1764,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** First */
             first: boolean;
         };
@@ -2092,6 +2098,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** One Tap */
             one_tap: boolean;
             /** Line */
@@ -2142,6 +2150,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** Night Work */
             night_work: boolean;
         };

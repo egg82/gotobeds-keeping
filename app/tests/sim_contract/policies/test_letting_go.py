@@ -1,7 +1,8 @@
 """Letting a pool promise go when a squeeze forces it (`players/letting_go.py`): the obliging and careful policies issue
 `LetItGo` on an ordinary customer's promise the engine says can no longer be finished by its due day, never on a patron's
 or on one it can still finish; the let-go is the run's choice, so it is no miss, while a lapse it did not choose still is
-(`guarantee/misses.py`); the readout counts let-gos and lapses apart, per season (`guarantee/lapses.py`)."""
+(`guarantee/misses.py`); the readout counts let-gos and lapses apart, per season, and apart from both the commissions
+never diagnosed and the rings that gave way (`guarantee/lapses.py`)."""
 
 import random
 
@@ -111,8 +112,21 @@ def test_the_readout_counts_let_gos_and_lapses_apart_per_season() -> None:
     lapses.record(before, apply(before, EndSlot(), WORLD), WORLD, EndSlot())
     assert dict(lapses.let_go) == {season: 1} and dict(lapses.lapsed) == {season: 2} and lapses.first_let_go == NIGHT.day
     rows = settled_rows([lapses, Lapses()])
-    assert rows[0] == {"season": season, "runs": 2, "let_go": 1, "lapsed": 2}
+    assert rows[0] == {"season": season, "runs": 2, "let_go": 1, "lapsed": 2, "undiagnosed": 0, "gave_way": 0}
     assert rows[-1]["first_week_runs"] == (1 if NIGHT.day <= 7 else 0)
+
+
+def test_the_readout_counts_undiagnosed_commissions_and_rings_given_way_apart_from_lapses() -> None:
+    before = _owing(NIGHT, Open(POOL, NIGHT.day), Open(OTHER, NIGHT.day, owes=REMEDY))
+    season = WORLD.calendar.facts(NIGHT.day).season or "-"
+    lapses = Lapses()
+    after = apply(before, EndSlot(), WORLD)
+    assert dict(after.results)[POOL] == dict(after.results)[OTHER] == "none"
+    lapses.record(before, state_with(after, released=(*after.released, ("a_ring", "lapsed"), ("b_ring", "released"))),
+                  WORLD, EndSlot())
+    assert dict(lapses.lapsed) == {season: 1} and dict(lapses.undiagnosed) == {season: 1}
+    assert dict(lapses.gave_way) == {season: 1} and not lapses.let_go
+    assert settled_rows([lapses])[0] == {"season": season, "runs": 1, "let_go": 0, "lapsed": 1, "undiagnosed": 1, "gave_way": 1}
 
 
 def test_the_policy_players_carry_the_rule() -> None:

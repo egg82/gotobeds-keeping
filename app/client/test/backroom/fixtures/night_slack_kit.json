@@ -187,6 +187,7 @@
      "season": "harvest",
      "weather": "rain"
     },
+    "flips_mark": false,
     "night_work": true
    },
    "let_lapse": false

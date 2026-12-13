@@ -1,7 +1,7 @@
 {"policies": [
   {"name": "aims_one", "pays": "fodder_first", "aims_at": "patron", "serves": "trust", "miss": 0.1, "neglect": 0.9, "ebba": "partway"},
   {"name": "aims_two", "pays": "fodder_first", "aims_at": "mix", "serves": "trust", "miss": 0.1, "neglect": 0.9},
-  {"name": "careful", "pays": "protects_owed", "aims_at": "everyone_else", "serves": "real_problems", "miss": 0.1, "diagnosis_error": 0.2, "harmless": true, "light": true, "lets_go": true},
+  {"name": "careful", "pays": "protects_owed", "aims_at": "everyone_else", "serves": "real_problems", "miss": 0.1, "diagnosis_error": 0.2, "harmless": true, "light": true, "lets_go": true, "secures": true},
   {"name": "yes_to_everything", "pays": "fodder_first", "player": "obliging", "ebba": "back_step", "lets_go": true},
   {"name": "drifts", "pays": "remedy_first", "neglect": 0.5, "waits": true},
   {"name": "works_hard", "pays": "protects_owed", "serves": "workings", "miss": 0.1},
@@ -13,7 +13,7 @@
   {"name": "lets_the_wedding_go", "pays": "fodder_first", "serves": "workings", "walks": false, "ebba": "back_step", "seeds": 2,
    "chooses": {"bryony_tom_cough": "bryony_told"},
    "about": "tells Bryony to say no to Tom herself, so the wedding is off, and works the back room: Tom's called-off news comes before the May fair"},
-  {"name": "lets_bryony_down", "pays": "remedy_first", "serves": "workings", "lets_down": "bryony", "stocks": true, "walks": false, "ebba": "back_step", "seeds": 1,
+  {"name": "lets_bryony_down", "pays": "remedy_first", "serves": "workings", "lets_down": "bryony", "stocks": true, "walks": false, "coverage": true, "ebba": "back_step", "seeds": 1,
    "scene": "bryony_comes_by_front", "chooses": {"wat_sedge_rings": "alms_lapse"},
    "about": "promises Bryony and lets her down, works the back room, lets the almswoman's ring give way so the ferryman's is renewed, forgets to stay ahead of the years"},
   {"name": "works_to_the_seal", "pays": "protects_owed", "serves": "workings", "miss": 0.1, "stage": "seal",
