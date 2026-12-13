@@ -1,4 +1,4 @@
-"""Which runs the branch check (`check.py`) steers for a gated beat. A base with variants (`Scene.variants`) gets one,
+"""Which runs the branch check (`branches/check.py`) steers for a gated beat. A base with variants (`Scene.variants`) gets one,
 "otherwise": every condition of what it reads (`read_of`) in its first state, so each beat its variants key stands in
 the plainest state none of them names (`content/variants/reads.py`), judged on the first condition on such a beat. The
 variants are gated beats of their own, so their states get their runs there, and no cross product of the group's

@@ -10,7 +10,7 @@ its own. A visit aimed unmet, or a scene, is held out by its own `when` (`steeri
 visit another condition names in other states. A condition on a promise lapsed is steered by making that promise and leaving it undone (`steering/lapsed.py`);
 `"never"` has no aims of its own. A condition on the season, the weather or a feast or event is steered by nothing either: the day a beat is
 placed on fixes it, so a run plays the other conditions' aims and the beat comes on that day or not. A base with
-variants reads its `when` narrowed by them and gets one "otherwise" run, not one per state (`otherwise.py`)."""
+variants reads its `when` narrowed by them and gets one "otherwise" run, not one per state (`steering/otherwise.py`)."""
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
@@ -25,7 +25,7 @@ from ..sweep.shard import mine, pick
 from .holds.guided import LAPSED, is_guided
 from .holds.late import after_aims, seed_after
 from .memories import memory_aims
-from .otherwise import runs
+from .steering.otherwise import runs
 from .pool import Steer, play_judged
 from .rivals import rivals
 from .steer import Aim

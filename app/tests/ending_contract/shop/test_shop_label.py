@@ -5,9 +5,8 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.api.views.costs.costs import costs_view
-from gotobeds_app.engine import EndSlot, Next, Reached, State, apply, counter
+from gotobeds_app.engine import EndSlot, Next, Reached, State, apply, counter, scene_from_data
 from gotobeds_app.engine.content.error import ContentFormatError
-from gotobeds_app.engine.content.parse_visits import scene_from_data
 from tests.ending_contract.shipped_walk import shipped_world, walk
 
 LABEL = "shop_new_label_unmade"
