@@ -22,18 +22,18 @@ modules.
   done slot it counts the draws of its closing vignette (`counter/idle.py`).
 - `WaitFor(target)` gives up the rest of the current day, whatever the slot (a closed one too, and with hours left
   or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
-  which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
+  which it holds and did not hold the day before. The new day is that day, its morning slot entered as above; from a morning whose afternoon accepts one of `target`'s sourcings, today's afternoon instead (`wait.py`).
   Refusal codes, in order: `unknown_target` (no feast or event has the id), `no_such_day` (it does not begin within the
   next 400 days), then `past_the_walk` (the last years are paid and it begins on the walk's day or after), then `played_day_between` (`counter/visits.py`), then `lands_empty` (the arrival morning would pass
   on its own: `wait.py`), then `no_sourcing_on_arrival` (the carter's: none of his sourcings would be accepted that afternoon).
   Nothing but the day, slot, hours and turn changes, except what `counter/visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
 - `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes
   (`played_day_between` included) and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
-  arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
+  arrival (in order, each day once; empty only for a wait to this afternoon). `arrives` is the `DayFacts` of the arrival day, `slot` the slot it lands on, `target` the id asked
   for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the commissions falling due, those today's let-go beats open included: `counter/visits.py`, and the rings giving way: `back_room/wall.py`).
   Invariant: when `apply(state, WaitFor(t), calendar)` succeeds, `preview_wait(state, calendar, t)` succeeds, the
   resulting state's day is `arrives.day`, `days` are exactly the days from `state.day` up to it, and the result is
-  `state` with that day's morning entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `counter/visits.py`
+  `state` with that day's `slot` entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `counter/visits.py`
   gives; with no content they never change). When `apply` refuses, `preview_wait` refuses with the same code.
 - `preview_end_slot(state, world) -> EndSlotPreview` says what `EndSlot()` would do and changes nothing (`end_slot.py`):
   `ahead` is every beat still ahead in the slot as an `Ahead(beat, kind, effect, due)` (a diagnosis visit with a
@@ -224,7 +224,7 @@ from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.call import CallWork, call_work, stay_ring, stayed, stays_until
 from .back_room.release import ReleaseWork, board_shown, release_work
 from .back_room.forgetting import ForgetWork, forget_work
-from .back_room.renewal import Renewal, renewals
+from .back_room.renewal import Renewal, in_week, night_renewals, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import RING_STATES, SLACK_DAYS, hanging, holds_through, is_due, ring_state
 from .standing.costs import first_working, SIDE_YEARS, WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, years_band, years_crossed, YEARS_BANDS, takes_last_years, walk_day, years_spent, years_more, years_after_next, room_after_next, room_shown, ROOM_SHOWN, YEARS_LEFT, at_edge
@@ -284,7 +284,7 @@ __all__ = [
     "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between", "unsourced", "unsourced_between", "cart_days", "lots_on", "on_cart",
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "releasing_wrote", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
-    "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
+    "Renew", "Renewal", "in_week", "night_renewals", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "board_shown", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS", "years_band", "years_crossed", "YEARS_BANDS",

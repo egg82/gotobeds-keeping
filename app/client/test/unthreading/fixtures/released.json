@@ -204,7 +204,8 @@
      "season": "harvest",
      "weather": "rain"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    },
    {
     "ring": "gran",
@@ -256,7 +257,8 @@
      "season": "thaw",
      "weather": "fog"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    },
    {
     "ring": "maud",
@@ -270,7 +272,8 @@
     "due": null,
     "is_due": false,
     "holds_through": null,
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    }
   ],
   "night_work": [],
@@ -563,7 +566,8 @@
      "weather": "rain"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -589,7 +593,8 @@
      "weather": "rain"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -607,7 +612,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -625,7 +631,8 @@
      "weather": null
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -651,7 +658,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -669,7 +677,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -695,7 +704,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: salt, spirits, ginger.",

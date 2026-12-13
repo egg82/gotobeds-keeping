@@ -1,6 +1,6 @@
 {
  "save_id": 38,
- "commands": 196,
+ "commands": 197,
  "day": 47,
  "month": 3,
  "day_of_month": 20,
@@ -12,7 +12,7 @@
  "moon": "waxing_crescent",
  "season": "thaw",
  "weather": "fog",
- "slot": "morning",
+ "slot": "afternoon",
  "slot_closed": false,
  "hours_left": 4,
  "counter": null,
@@ -649,7 +649,613 @@
    "preselected": null
   }
  ],
- "sourcing": [],
+ "sourcing": [
+  {
+   "id": "herb_bed",
+   "name": "Tend Ebba's herb bed",
+   "verb": "Do it",
+   "comes_with": null,
+   "brought_by": null,
+   "arrives": null,
+   "hours": 2,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "valerian",
+      "name": "Valerian",
+      "icon": "valerian"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "sage",
+      "name": "Sage",
+      "icon": "sage"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "comfrey",
+      "name": "Comfrey",
+      "icon": "comfrey"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "icon": "myrtle"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "angelica",
+      "name": "Angelica",
+      "icon": "angelica"
+     },
+     "count": 1
+    }
+   ],
+   "wants": [],
+   "lot": false,
+   "bought": false,
+   "pays": [],
+   "takeable": true,
+   "holdings": [
+    {
+     "id": "valerian",
+     "name": "Valerian",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 1,
+     "used_in": [
+      {
+       "id": "sleep_tea",
+       "name": "Sleep tea"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 1,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "comfrey",
+     "name": "Comfrey",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 1,
+     "used_in": [
+      {
+       "id": "fog_syrup",
+       "name": "Fog syrup"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 1,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "angelica",
+     "name": "Angelica",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 1,
+     "used_in": [
+      {
+       "id": "fog_syrup",
+       "name": "Fog syrup"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    }
+   ]
+  },
+  {
+   "id": "cart_ginger",
+   "name": "Ginger, one root",
+   "verb": "Buy",
+   "comes_with": "The carter",
+   "brought_by": null,
+   "arrives": null,
+   "hours": 1,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "ginger",
+      "name": "Ginger",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "wants": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy"
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
+    }
+   ],
+   "lot": true,
+   "bought": false,
+   "pays": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "said": "bottle",
+     "held": 0
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "said": "sleep tea",
+     "held": 1
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "said": "salted eel",
+     "held": 0
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "said": "sage",
+     "held": 0
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "said": "bog myrtle",
+     "held": 0
+    }
+   ],
+   "takeable": true,
+   "holdings": [
+    {
+     "id": "ginger",
+     "name": "Ginger",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 1,
+     "used_in": [
+      {
+       "id": "warm_ginger",
+       "name": "Warm ginger"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "held_now": 1,
+     "held_after": 0,
+     "used_in": [],
+     "label": "For anyone who can't sleep.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    }
+   ]
+  },
+  {
+   "id": "cart_mustard_seed",
+   "name": "Mustard seed, one twist",
+   "verb": "Buy",
+   "comes_with": "The carter",
+   "brought_by": null,
+   "arrives": null,
+   "hours": 1,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "mustard_seed",
+      "name": "Mustard seed",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "wants": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy"
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
+    }
+   ],
+   "lot": true,
+   "bought": false,
+   "pays": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "said": "bottle",
+     "held": 0
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "said": "sleep tea",
+     "held": 1
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "said": "salted eel",
+     "held": 0
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "said": "sage",
+     "held": 0
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "said": "bog myrtle",
+     "held": 0
+    }
+   ],
+   "takeable": true,
+   "holdings": [
+    {
+     "id": "mustard_seed",
+     "name": "Mustard seed",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 1,
+     "used_in": [
+      {
+       "id": "mustard_plaster",
+       "name": "Mustard plaster"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "held_now": 1,
+     "held_after": 0,
+     "used_in": [],
+     "label": "For anyone who can't sleep.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    }
+   ]
+  },
+  {
+   "id": "cart_camphor",
+   "name": "Camphor, one lump",
+   "verb": "Buy",
+   "comes_with": "The carter",
+   "brought_by": null,
+   "arrives": null,
+   "hours": 1,
+   "brings": [
+    {
+     "ingredient": {
+      "id": "camphor",
+      "name": "Camphor",
+      "icon": "salt"
+     },
+     "count": 1
+    }
+   ],
+   "wants": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy"
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy"
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy"
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient"
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient"
+    }
+   ],
+   "lot": true,
+   "bought": false,
+   "pays": [
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "said": "bottle",
+     "held": 0
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "said": "sleep tea",
+     "held": 1
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "said": "salted eel",
+     "held": 0
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "said": "sage",
+     "held": 0
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "said": "bog myrtle",
+     "held": 0
+    }
+   ],
+   "takeable": true,
+   "holdings": [
+    {
+     "id": "camphor",
+     "name": "Camphor",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 1,
+     "used_in": [
+      {
+       "id": "camphor_ointment",
+       "name": "Camphor ointment"
+      }
+     ],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bottled_stock",
+     "name": "Bottled remedies for Coldhythe",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sleep_tea",
+     "name": "Sleep tea",
+     "kind": "remedy",
+     "held_now": 1,
+     "held_after": 0,
+     "used_in": [],
+     "label": "For anyone who can't sleep.",
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "salted_eel",
+     "name": "Salted eel",
+     "kind": "remedy",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "sage",
+     "name": "Sage",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    },
+    {
+     "id": "bog_myrtle",
+     "name": "Bog myrtle",
+     "kind": "ingredient",
+     "held_now": 0,
+     "held_after": 0,
+     "used_in": [],
+     "label": null,
+     "no_more": false,
+     "owed": []
+    }
+   ]
+  }
+ ],
  "wall": [
   {
    "ring": "kit",
@@ -709,7 +1315,8 @@
     "season": "harvest",
     "weather": "rain"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -723,7 +1330,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -953,7 +1561,7 @@
  "closing": null,
  "offered_wait": null,
  "end_lands": {
-  "slot": "afternoon",
+  "slot": "night",
   "day": {
    "day": 47,
    "month": 3,
@@ -1013,7 +1621,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1044,7 +1653,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1068,7 +1678,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1098,7 +1709,8 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
-   ]
+   ],
+   "rings": []
   },
   {
    "day": {
@@ -1129,7 +1741,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1151,7 +1764,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1177,7 +1791,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: ginger, mustard seed, camphor.",

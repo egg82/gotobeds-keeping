@@ -53,7 +53,7 @@ def lots_lines(content: Content) -> list[tuple[str, tuple[str, ...], set[str]]]:
 def _lines(content: Content) -> tuple[tuple[str, str], ...]:
     """Each line field of the lots, by key, with its line id; none without lots."""
     lots = content.lots
-    return () if lots is None else (("bought", lots.bought), ("unbought", lots.unbought), ("unbought_some", lots.unbought_some),
+    return () if lots is None else (("bought", lots.bought), ("unbought_some", lots.unbought_some),
                                     ("needs", lots.needs), ("missed", lots.missed), ("missed_into", lots.missed_into), ("none_left", lots.none_left), ("squeeze", lots.squeeze),
                                     ("squeeze_many", lots.squeeze_many), ("squeeze_others", lots.squeeze_others),
                                     ("squeeze_others_many", lots.squeeze_others_many), ("needed_too", lots.needed_too),

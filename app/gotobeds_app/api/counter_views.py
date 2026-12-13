@@ -210,8 +210,9 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     if visit is None:
         scene = next(s for s in content.scenes if s.id == beat)
         fills = {**(_returned_fills(state, world) or {}), **_call_back_fills(state, world, beat), **item_fills(state, world, scene.id, True)}
+        own = item_lines(state, world, scene.id, engine.scene_lines(state, world, scene.lines), True)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
-                           lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast), *item_lines(state, world, scene.id, engine.scene_lines(state, world, scene.lines), True))],
+                           lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast, own), *own)],
                            case=None, guided=None, trade=None,
                            picks=None, guides_make=scene.guides_make, terms=None, sealed_until=None, night_short=None, declinable=False, deferrable=False, serve_hours=0, serve_refused=None,
                            give_way=None, remedy_from=[],
@@ -220,7 +221,8 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     diagnosis = visit.kind == "diagnosis"
     guided = diagnosis and visit.guided
     asking = engine.asking_terms(state, visit.id)
-    ids = (*engine.arriving(state, content, (visit.villager,)), *opening_lines(state, world, visit), *(engine.request_lines(state, world, visit) if diagnosis else ()))
+    own = (*opening_lines(state, world, visit), *(engine.request_lines(state, world, visit) if diagnosis else ()))
+    ids = (*engine.arriving(state, content, (visit.villager,), own), *own)
     shut = _sealed_until(state, world, visit)
     if asking is not None:
         ids = _promising(visit, asking.outcome or "")

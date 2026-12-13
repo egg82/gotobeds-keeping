@@ -7,7 +7,9 @@ from gotobeds_app.engine import (
     NIGHT_WORK_HOURS, SLACK_DAYS, Hung, Refused, Renew, Slot, apply, from_wire, keeping_price, renewals,
     to_wire, years_spent,
 )
+from gotobeds_app.engine.endings.fixed import fixed_everything
 from tests.back_room_contract.build import RING_DUE_DAY
+from tests.ending_contract.shipped_walk import fates_met, shipped_world
 from tests.rings_contract.build import HOLDERS, end_night, hung_and_clear, night_of, world
 from tests.visits_contract.build import refusal
 
@@ -22,6 +24,13 @@ def test_renewing_a_slack_ring_pays_a_keeping_spends_the_night_and_moves_it_a_ye
         assert after.wall == (Hung("r", NEXT_YEAR, HOLDERS),) and after.workings == (*night.workings, (night.day, "keeping"))
         assert years_spent(after, w) - years_spent(night, w) == keeping_price(night)
         assert after.hours_left == night.hours_left - NIGHT_WORK_HOURS and after.ledger == night.ledger
+
+
+def test_a_renewal_counts_as_a_keeping_and_rules_out_everyone_else_all_right() -> None:
+    w = world()
+    night = fates_met(night_of(hung_and_clear(w), RING_DUE_DAY))
+    assert fixed_everything(night, shipped_world())
+    assert not fixed_everything(apply(night, Renew("r"), w), shipped_world())
 
 
 def test_a_renewed_ring_does_not_give_way_at_its_old_last_day() -> None:

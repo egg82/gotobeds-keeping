@@ -63,7 +63,7 @@ export const SCREENS = [
   { name: 'resting, with a commission on the wall', state: 'counter/fixtures/empty_counter', steps: [] },
   { name: 'resting, the fullest stock', state: 'counter/fixtures/walked_day150_full_stock', steps: [] },
   { name: 'resting, the fullest stock, every place dressed', state: 'counter/fixtures/walked_day150_full_stock', dressed: true, steps: [] },
-  { name: 'back room, every place dressed', state: 'backroom/fixtures/night_slack_kit', dressed: true, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
+  { name: 'back room, every place dressed', state: 'backroom/fixtures/night_slack_kit', dressed: true, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew_slip"]' }] },
   { name: 'resting, a wait offered', state: 'counter/fixtures/settled/after_wilf', steps: [] },
   { name: 'resting, the slot done', state: 'counter/fixtures/settled/slot_done', steps: [] },
   { name: 'resting, a commission due today', state: 'counter/fixtures/state_commission_due_today', steps: [] },
@@ -82,8 +82,9 @@ export const SCREENS = [
   { name: 'window', state: 'counter/fixtures/empty_counter', steps: [tap('open_window')] },
   { name: 'shelves', state: 'counter/fixtures/empty_counter', steps: [tap('open_shelves')] },
   { name: 'back room', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room')] },
-  { name: 'back room, a slack ring', state: 'backroom/fixtures/night_slack_kit', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
-  { name: 'back room, six slack rings', state: 'backroom/fixtures/night_slack_kit', rings: 6, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
+  { name: 'back room, a slack ring', state: 'backroom/fixtures/night_slack_kit', pastWeek: true, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
+  { name: 'back room, six slack rings', state: 'backroom/fixtures/night_slack_kit', rings: 6, pastWeek: true, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
+  { name: 'back room, a ring due this week on the night list', state: 'backroom/fixtures/night_slack_kit', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew_slip"]' }] },
   { name: 'back room, a one-tap releasing', state: 'unthreading/fixtures/one_tap_night', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="unthread_now"]' }] },
   { name: 'threading', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room'), tap('open_work')] },
   { name: 'diagnosis', state: 'counter/fixtures/bryony_state', steps: [read, tap('look_into_it')] },
@@ -112,10 +113,12 @@ const DRESSED = Object.fromEntries(JSON.parse(readFileSync('../gotobeds_app/cont
 
 /** The state a screen opens on: named, so the page goes straight to the counter rather than the opening. A screen with
  * `rings` hangs that many copies of its captured state's first ring, each under its own id (the fourth named "The ferryman's keeping", to show a name with an article): the most the wall holds. One
- * marked `dressed` has every place of the room dressed (DRESSED). */
+ * marked `dressed` has every place of the room dressed (DRESSED). One marked `pastWeek` has every slack ring's last night past
+ * the week strip's week, so the night's work lists none of them and the wall's bar renews them. */
 export function startState(screen) {
   const state = stateOf(screen.state);
-  const wall = screen.rings === undefined ? state.wall : Array.from({ length: screen.rings }, (_, i) => ({ ...state.wall[0], ring: `${state.wall[0].ring}_${i}`, name: i === 3 ? "The ferryman's keeping" : state.wall[0].name }));
+  const hung = screen.rings === undefined ? state.wall : Array.from({ length: screen.rings }, (_, i) => ({ ...state.wall[0], ring: `${state.wall[0].ring}_${i}`, name: i === 3 ? "The ferryman's keeping" : state.wall[0].name }));
+  const wall = screen.pastWeek === true ? hung.map((r) => (r.renewal === null ? r : { ...r, renewal: { ...r.renewal, night_work: false } })) : hung;
   const dressing = screen.dressed === true ? DRESSED : state.dressing;
   const ledger = screen.note === undefined ? state.ledger : [{ ...state.ledger[0], ...screen.note }, ...state.ledger.slice(1)];
   return { ...state, ledger, wall, dressing, you: { ...state.you, name: 'Ysolde', gender: 'she' }, opening: null };

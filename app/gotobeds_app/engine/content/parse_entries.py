@@ -9,7 +9,8 @@ from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from ..marsh.posts import BACK_STEP, FAR_POST
 from .error import ContentFormatError, source
-from .model import Line, Piece, Rumour, Span, Villager
+from .model import Line, Piece, Span, Villager
+from .model_days import Rumour
 from .kinds.news_data import speaker_news
 from .model_stock import CounterRemedy, Ingredient, Recipe, Sourcing, Supply
 
@@ -172,7 +173,7 @@ def _weekdays(o: Mapping[str, Any], where: str) -> tuple[str, ...]:
 
 @faults_as(ContentFormatError)
 def line_from_data(data: Any, where: str = "") -> Line:
-    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop", "figures", "light", "hand", "names_weekday"))
+    o = obj(data, where, ("id", "speaker", "mood", "source"), ("text", "spans", "backdrop", "figures", "light", "hand", "names_weekday", "enters"))
     if "text" in o and "spans" in o:
         raise Fault(where, "conflicting_fields")
     if "spans" in o:
@@ -185,7 +186,8 @@ def line_from_data(data: Any, where: str = "") -> Line:
     backdrop, figures, light = _picture(o, where)
     return Line(text(o["id"], at(where, "id")), text(o["speaker"], at(where, "speaker")),
                 choice(o["mood"], at(where, "mood"), MOODS), spans, source(o, where), backdrop, figures, light,
-                choice(o["hand"], at(where, "hand"), HANDS) if "hand" in o else None, _weekdays(o, where))
+                choice(o["hand"], at(where, "hand"), HANDS) if "hand" in o else None, _weekdays(o, where),
+                flag(o["enters"], at(where, "enters")) if "enters" in o else False)
 
 
 @faults_as(ContentFormatError)

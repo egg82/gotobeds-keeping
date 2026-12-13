@@ -48,9 +48,9 @@ used in; Costs one, the payments with the stock held; "Takes 1 h" in the footer)
 Buy asks "What goes up to Coldhythe for it?" and lists each payment the shop holds, one choice each, nothing committed until
 one is picked; closing the prompt loses nothing. The pick says what happened ("Josiah takes your sage and hands down the
 salt.") and the card turns to "Bought today." with no Buy. A lot is bought once a day. On ending the slot with a lot
-unbought, the End sheet asks first and says so, built by the server: with nothing bought "Josiah's cart goes on to
-Coldhythe without your order."; with some bought, "Josiah's cart goes on to Coldhythe with the spirits." naming the unbought
-good. With every lot bought there is no line. One line under the week
+unbought, the End sheet asks first and says so, built by the server and naming every good still unbought, in the order the cart offers them, joined plainly: "Josiah's cart
+goes on to Coldhythe with the salt and spirits." with nothing bought, "...with the spirits." with the salt bought, and for three
+"...with the cloves, pearl barley and goose fat." (never "without your order": the player may never have placed one). With every lot bought there is no line. One line under the week
 strip, at the panel's normal text size, names the lots: "Next cart, Friday: salt, spirits." or "Josiah's cart today: salt,
 spirits.". A commission lacking an input a cart lot brings says where and when, in the existing shape: "Needs mustard seed
 · Josiah's cart, Friday" for the soonest cart day on or before its due day (`LedgerView.cart_next`, from `lots.needs`). That line replaces the ingredient's own where-line on the wall note (the page leaves
