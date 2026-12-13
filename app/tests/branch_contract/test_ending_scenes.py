@@ -117,7 +117,6 @@ def test_some_customers_has_a_candidate_that_declines_work_once_its_band_is_kept
     assert Decline("bryony_gran_tired") in asked
 
 
-@pytest.mark.xfail(strict=True, reason="#1105: no ending-scene candidate makes a recipe the scene waits on made")
 def test_a_scene_waiting_on_a_recipe_made_has_a_candidate_that_makes_it():
     lib = library()
     world = lib.world()
