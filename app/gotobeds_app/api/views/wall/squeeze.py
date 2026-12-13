@@ -21,8 +21,8 @@ def count_text(n: int) -> str:
 
 
 def first_name(world: engine.World, visit: str) -> str:
-    """The first name of the villager whose visit `visit` is."""
-    return person(world.content, world.content.visit_by_id[visit].villager).name.split(" ")[0]
+    """The name the villager whose visit `visit` is goes by."""
+    return engine.called_name(world.content, world.content.visit_by_id[visit].villager)
 
 
 def good_name(world: engine.World, ingredient: str) -> str:

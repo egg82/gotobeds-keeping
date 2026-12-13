@@ -24,6 +24,9 @@ class Villager:
     news: tuple["News", ...] = ()
     """News candidates for every one of this villager's diagnosis visits, checked before the visit's own list: each has a
     `when` and is said once a save, like a visit's own (`counter/news.py`)."""
+    called: str | None = None
+    """What the narration calls them where a name fills a span, when that is not the first word of `name`
+    (`called_name`)."""
 
 
 @dataclass(frozen=True)
@@ -43,11 +46,11 @@ class Span:
     """How this span refers to the player (`"address"`, `"subject"`, `"object"` or `"possessive"`), or None for plain
     text; `text` is what it says until the player has a name and gender to say instead (`standing/you.py`)."""
     fills: str | None = None
-    """What fills this span where the line is said, one of `FILLS`: the visitor's first name (`"visitor"`) or the day
+    """What fills this span where the line is said, one of `FILLS`: the name the visitor is called (`"visitor"`, `called_name`) or the day
     their commission falls due (`"due"`), from the same calendar function the ledger shows it by; or, in a days-passed
     fragment (`kinds/days_passed.py`), the count in words (`"count"`), a weekday (`"weekday"`, `"first"`,
     `"last"`), a feast's name (`"feast"`) or the day a one-day chalk fragment is on (`"when"`); or, in a news line, the name of what was given at the speaker's first case
-    of the season (`"given"`, `standing/first_case.py`); or, in a line saying a name written on Ebba's list, that patron's full name (`"name"`, `standing/blank_list.py`); or, in a line a stage's `found` adds, the rare ingredient the visit names, by its `said` (`"item"`, `marsh/written.py`), and the one the stage's previous showing recorded (`"item_before"`); or, in a cart lot's bought line, what paid and the good (`"pays"`, `"good"`, `kinds/lots.py`); or, in a pool visit's promise line and call-back scene, the name of the remedy the commission owes (`"remedy"`); or, in a cart line on a squeeze, another promise's villager's first name (`"who"`, and a second's, `"other"`, `api/views/wall/squeeze.py`); or, in the note's line for today's cart, the slot it comes in (`"slot"`, `api/views/wall/carts.py`); `text` stands in where there is nothing to fill it from."""
+    of the season (`"given"`, `standing/first_case.py`); or, in a line saying a name written on Ebba's list, that patron's full name (`"name"`, `standing/blank_list.py`); or, in a line a stage's `found` adds, the rare ingredient the visit names, by its `said` (`"item"`, `marsh/written.py`), and the one the stage's previous showing recorded (`"item_before"`); or, in a cart lot's bought line, what paid and the good (`"pays"`, `"good"`, `kinds/lots.py`); or, in a pool visit's promise line and call-back scene, the name of the remedy the commission owes (`"remedy"`); or, in a cart line on a squeeze, another promise's villager's called name (`"who"`, and a second's, `"other"`, `api/views/wall/squeeze.py`); or, in the note's line for today's cart, the slot it comes in (`"slot"`, `api/views/wall/carts.py`); `text` stands in where there is nothing to fill it from."""
 
 
 @dataclass(frozen=True)
