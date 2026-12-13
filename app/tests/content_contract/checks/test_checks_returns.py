@@ -11,6 +11,15 @@ def owing() -> Data:
     return put(returning(data()), OWES, "balm")
 
 
+def collecting() -> Data:
+    return put(owing(), ("scenes", 0, "collects"), "balm")
+
+
+def test_a_scene_collects_what_its_cast_is_owed() -> None:
+    assert content(collecting()).scenes[0].collects == "balm"
+    assert listing(collecting()) == []
+
+
 def test_a_return_scene_parses_and_counts_as_placed() -> None:
     assert content(owing()).visits[0].returns == "ann_back"
     assert listing(owing()) == []
@@ -23,6 +32,8 @@ CHECKS: list[tuple[str, Data, list[tuple[str, str]]]] = [
      [("visits[0].returns", "unknown_id"), ("scenes[1]", "unplaced"), ("visits[0].returns", "unknown_id")]),
     ("not in cast", put(owing(), ("scenes", 1, "cast"), ["bo"]), [("visits[0].returns", "not_in_cast")]),
     ("with a when", put(owing(), ("scenes", 1, "when"), {"beat": "ann_visit", "is": ["owed"]}), [("scenes[1].when", "return_with_when")]),
+    ("collects nothing real", put(collecting(), ("scenes", 0, "collects"), "nobody"), [("scenes[0].collects", "unknown_id")]),
+    ("collected by a stranger", put(collecting(), ("scenes", 0, "cast"), ["bo"]), [("scenes[0].collects", "not_a_collector")]),
 ]
 
 

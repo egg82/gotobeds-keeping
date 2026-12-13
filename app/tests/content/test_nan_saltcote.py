@@ -26,14 +26,14 @@ def test_kept_nan_comes_to_the_back_step_agnes_stays_and_the_count_is_forty_one(
     done = run((("bryony_keep_gran", "you_asked"),))
     results = dict(done.state.results)
     assert done.failures == () and results["nan_in_for_linctus"] == "seen"
-    assert results["nan_back_step_knees"] == "seen" and "nan_in_sitting" not in results
+    assert results["nan_back_step_knees"] == "handed" and "nan_in_sitting" not in results
     assert "agnes_walks_home" not in results and saltcote_counted(done.state, WORLD) == 41
 
 
 def test_nan_not_kept_dies_agnes_walks_home_and_the_count_is_forty() -> None:
     done = run((("bryony_keep_gran", "left"),))
     results = dict(done.state.results)
-    assert done.failures == () and results["nan_in_sitting"] == "seen" and "nan_back_step_knees" not in results
+    assert done.failures == () and results["nan_in_sitting"] == "handed" and "nan_back_step_knees" not in results
     assert results["agnes_walks_home"] == "seen" and saltcote_counted(done.state, WORLD) == 40
 
 

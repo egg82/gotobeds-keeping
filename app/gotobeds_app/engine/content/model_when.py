@@ -8,7 +8,7 @@ from functools import cached_property
 class When:
     """A beat comes only while beat `beat` stands in one of `states`: `"open"` (on the ledger, undiagnosed), `"owed"`
     (on the ledger, owed work), `"unmet"` (neither on the ledger nor concluded), or the last result it recorded (an
-    outcome id, `"traded"`, `"left"`, `"seen"`, `"none"`). With `trust` set instead, `beat` is None and `states` are
+    outcome id, `"traded"`, `"left"`, `"seen"`, `"handed"` (a scene that `collects` took one), `"none"`). With `trust` set instead, `beat` is None and `states` are
     bands: the beat comes only while that patron's trust stands in one of them (`standing/patrons.py`, `BANDS`). With
     `hold` set, `beat` is None and `states` are bands of that reading of the marsh's hold (`marsh/hold.py`). With
     `asked` set, `states` say whether that villager has asked for a keeping (`standing/patrons.py`, `ASKED_STATES`).
