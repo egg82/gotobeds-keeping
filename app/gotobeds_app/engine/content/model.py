@@ -99,7 +99,7 @@ class DaylightForm:
 @dataclass(frozen=True)
 class Reply:
     """What serving a diagnosis remedy with this `outcome` id means: `meets` is `"real_problem"`, `"request"` or
-    `"neither"`; `line` is what the villager says."""
+    `"neither"` (`met`: the first); `line` is what the villager says."""
     meets: str
     line: str
     hands_over: str | None = None
@@ -153,10 +153,11 @@ class Reply:
     """`line` shows the visitor go, so no exit follows it. Only beside `concludes`."""
     promises: str | None = None
     """The ending's scene step (`SCENE_STEPS`) a concluding pick promises, paid only if that ending comes; None: nothing."""
+    harms: bool = False
+    """Serving it does harm: a pool visit served it is let down as `"harmed"` (`counter/lapsing/pool_echo.py`)."""
 
     @property
     def met(self) -> bool:
-        """Serving this outcome meets the visitor's real problem; one that gives only what they asked for does not."""
         return self.meets == "real_problem"
 
     @property

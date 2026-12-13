@@ -14,7 +14,7 @@ from ..minigames.diagnosis import Case
 from .calendar import load_calendar
 from .callings import BottleCalling, callings_from_data, check_callings
 from .daylight import check_daylight
-from .cases import cases_from_data
+from .cases import cases_from_data, serious_of
 from .ceilings import check_ceilings
 from .checks import Problem, check_content
 from .diagnosis import CaseDiagnosis
@@ -34,6 +34,7 @@ from .terms.readers import check_term_readers
 from .offers.second_chance import check_second_chances
 from .saltcote.checks import check_saltcote
 from .offers.asker_echo import check_asker_echoes
+from .customers.serious import check_serious
 from .when_checks import check_echoes, check_whens
 from .news.by_season import check_news_seasons
 from .news.order import check_news_order
@@ -76,6 +77,8 @@ class Library:
     forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS
     knots: frozenset[str] = frozenset()
     """The threading cases marked `everyday`: daylight knots, tied at the counter."""
+    serious: frozenset[str] = frozenset()
+    """The diagnosis cases marked `serious`: they worsen untreated, and their echoes name the ailment."""
 
     def world(self) -> World:
         """What a save is played against: the calendar, the content, each diagnosis case as the engine's `Diagnosis`,
@@ -89,7 +92,7 @@ class Library:
         return kept[None]
 
     def _built(self) -> World:
-        return World(self.calendar, self.content, {id: CaseDiagnosis(case) for id, case in self.cases.items()},
+        return World(self.calendar, self.content, {id: CaseDiagnosis(case, id in self.serious) for id, case in self.cases.items()},
                      {id: RingKeeping(case) for id, case in self.threadings.items()},
                      {id: RingRelease(u.ring, u.case) for id, u in self.unthreadings.items()}, self.callings,
                      {id: HearthForgetting(case) for id, case in self.forgettings.items() if not case.smoke},
@@ -125,7 +128,8 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     files = {kind: kind_path(data_dir, kind) for kind in (*CONTENT_KINDS, *OPTIONAL_CONTENT_KINDS)}
     content = content_from_data({kind: _read(path) for kind, path in files.items()
                                  if kind in CONTENT_KINDS or path.exists()})
-    cases = cases_from_data(_read(data_dir / "cases.json"))
+    cases_data = _read(data_dir / "cases.json")
+    cases, serious = cases_from_data(cases_data), serious_of(cases_data)
     threadings_data = _read(data_dir / "threadings.json")
     threadings = threadings_from_data(threadings_data)
     knots = knots_of(threadings_data)
@@ -146,7 +150,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + tuple(check_news_order(content, cal)) + tuple(check_first_cases(content, cases, cal))
                 + check_deadlines(content, cal) + tuple(check_known(content, cal))
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
-                + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
+                + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content) + tuple(check_serious(content, cases, serious))
                 + tuple(check_asker_echoes(content, threadings, unthreadings, callings, forgettings))
                 + check_term_readers(content) + check_second_chances(content)
                 + tuple(check_let_go(content, threadings, unthreadings, callings, forgettings))
@@ -155,4 +159,4 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     if problems:
         raise ContentCheckError(problems)
     return Library(content, MappingProxyType(cases), cal, MappingProxyType(threadings), MappingProxyType(unthreadings),
-                   MappingProxyType(callings), MappingProxyType(forgettings), knots)
+                   MappingProxyType(callings), MappingProxyType(forgettings), knots, serious)

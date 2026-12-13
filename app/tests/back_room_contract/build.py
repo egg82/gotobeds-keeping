@@ -52,6 +52,7 @@ def content_data() -> dict[str, Any]:
 
 class Case:
     TABLE = {"renew": "o_renew", "real": "o_real", "odd": "o_odd", "tea": "o_tea"}
+    ailment: str | None = None
 
     def serve(self, condition: str, remedy: str) -> str:
         if condition != "c1":

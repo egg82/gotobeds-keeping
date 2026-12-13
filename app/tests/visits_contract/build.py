@@ -112,6 +112,7 @@ class FakeCase:
     """A case with a fixed table of (condition, remedy) -> outcome id, following the documented `serve` protocol."""
 
     CONDITIONS = ("c1", "c2")
+    ailment: str | None = None
     REMEDIES = ("r1", "r2", "r3")
 
     def __init__(self, table: dict[tuple[str, str], str]) -> None:

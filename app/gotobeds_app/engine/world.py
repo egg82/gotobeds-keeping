@@ -52,6 +52,12 @@ class Diagnosis(Protocol):
         condition the truth leaves standing and for one the case lacks."""
         ...
 
+    @property
+    def ailment(self) -> str | None:
+        """For a serious case (one that worsens untreated), the id of the condition its truth leaves standing, which a
+        `when` on `pool` names as `ailment`; None for an ordinary case."""
+        ...
+
 
 class Keeping(Protocol):
     def tie(self, charms: tuple[str, ...]) -> str:

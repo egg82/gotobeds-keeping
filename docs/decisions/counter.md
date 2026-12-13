@@ -640,6 +640,31 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
   it was ("this week", "the morning after" and spans of days were reworded by design).
 - **Rejected:** a scene per visit and result (48 scenes per token); one shape keyed on the villager covers every visit.
 
+## A serious case let down is echoed by its ailment
+
+Some cases worsen untreated: a cut gone bad, a cold gone to the chest, an abscess, dropsy (design ruling on #1086). Their
+echo says what happened next, so it is keyed on the ailment, never left to the "mending on its own" lines.
+
+- **Fields.** `serious: true` on the case in `cases.json` (twelve cases); the ailment is the id of the condition the
+  case's truth leaves standing (`festered`, `chest_fever`, `abscess`, `dropsy`), shared by its seasonal copies. A
+  serious case is one a pool visit comes with (`not_pool` otherwise). `harms: true` on a reply
+  (`on_outcome.<outcome>.harms`), never beside `"real_problem"`: foxglove for Ivy's standing ankles, which is right for
+  Amos's dropsy. Ague and the tight chest are not serious: untreated, they recur rather than worsen.
+- **Two more endings.** A serious pool visit served a reply that does not meet the real problem (giving what was asked
+  for counts) is let down as `"missed"`; a pool visit served a `harms` reply as `"harmed"`, serious or not. Both count
+  from the visit's day. No serious visit can be owed, so a serious case ends only `left` or `missed`.
+- **Keyed on the ailment.** A `pool` condition with `ailment` matches only serious endings of that ailment; one without
+  matches ordinary endings only, so a generic line never plays after a serious case.
+- **Caps.** A serious ending has its own count, one of a kind per villager and ailment, kept against the season of the
+  visit, so an ordinary turn-away earlier in the season cannot swallow it and one due in the next season still plays.
+  It is never dropped after `hold`. In the one-a-day slot a serious echo goes first; an ordinary one due that day waits
+  under its normal hold.
+- **Who has them.** A content check (`app/gotobeds_app/content/customers/serious.py`) wants, for every villager and
+  ailment among the serious pool visits, an echo naming `left` and one naming `missed`, and a `harmed` echo for every
+  villager with a `harms` reply. Until the lines are placed the missing ones are a held list that only shrinks.
+- **Rejected:** echo scenes per visit (Wilf's thumb aside, which gets beat-keyed siblings of its own); a permanent loss,
+  a death or a new person in a line: worse stays temporary and local (swelling, a sling, the smith's pliers).
+
 ## Every visit ends with the visitor going
 
 A visit never ends with the visitor vanishing and the empty counter in their place (owner, on #343). Whichever way it
