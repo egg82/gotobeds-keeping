@@ -45,6 +45,17 @@ def test_a_smoke_short_of_a_bed_plant_is_refused_and_spends_nothing() -> None:
     assert dict(before.stock) == {"sage": 1}
 
 
+def test_a_smoke_whose_asker_brings_the_herbs_spends_none_and_is_not_refused_short() -> None:
+    w = _world({"sage": 0, "rue": 0})
+    data = smoke_data()
+    for h in data["herbs"]:
+        if h["id"] in ("sage", "rue"):
+            h["ingredient"] = h["id"]
+    brought = World(w.calendar, w.content, w.cases, smokes={"s1": HearthSmoke(forget.case_from_data({**data, "herbs_from": "asker"}))})
+    after = apply(here(brought), Daylight("v_wil", BOUND), brought)
+    assert after.results[-1] == ("v_wil", "bound") and dict(after.stock) == {}
+
+
 def test_a_smoke_with_no_bed_plants_spends_nothing() -> None:
     w = _world({"sage": 1})
     free = World(w.calendar, w.content, w.cases, smokes={"s1": HearthSmoke(forget.case_from_data(smoke_data()))})

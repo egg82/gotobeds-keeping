@@ -192,6 +192,7 @@
   },
   {
     "id": "ivy_sickroom",
+    "herbs_from": "asker",
     "herbs": [
       {"id": "rosemary", "short": "Rosemary", "kind": "reed", "at": {"x": 16, "y": 4}, "effect": "clears a thick head", "icon": "rosemary", "rule": "Dry rosemary. It burns, and passes fire to every herb tied to it. Folk say its smoke clears a thick head."},
       {"id": "sage", "short": "Sage", "kind": "reed", "at": {"x": 50, "y": 4}, "effect": "sweetens the air", "icon": "sage", "ingredient": "sage", "rule": "Dry sage. It burns, and passes fire to every herb tied to it. Folk say its smoke sweetens the air."},

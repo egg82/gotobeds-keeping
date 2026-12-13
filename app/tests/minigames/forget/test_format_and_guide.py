@@ -79,6 +79,16 @@ def test_outcomes_follow_the_wish() -> None:
     assert refused(data)[1] == "missing_field"
 
 
+def test_herbs_from_is_the_shop_or_the_asker_and_the_askers_bundle_binds_nothing() -> None:
+    data = first_data()
+    data["herbs"][2]["ingredient"] = "leaf"
+    assert case_from_data(data).herbs_from == "shop" and case_from_data(data).binds == ("leaf",)
+    data["herbs_from"] = "asker"
+    assert case_from_data(data).herbs_from == "asker" and case_from_data(data).binds == ()
+    data["herbs_from"] = "garden"
+    assert refused(data) == ("herbs_from", "bad_value")
+
+
 def test_a_bundle_needs_two_herbs_and_a_tie() -> None:
     data = first_data()
     data["herbs"] = [herb("door", "reed", 0)]

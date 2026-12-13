@@ -1,19 +1,18 @@
 """`forgettings/bound.py`: each burning's herb-bed plants are checked at load to be sourceable with one sourcing a day by
 the time it is burnt, a forgetting through its due day and a smoke on the day it is asked. A reply short of them is refused
 unless held in `bound_held.json`; a held line must come off the moment its reply is sourced, and a guided First is never
-held."""
+held. A bundle its asker brings (`herbs_from`) binds nothing of the shop's, so it is never short."""
 from dataclasses import replace
 from typing import Any
 
 from gotobeds_app.content import load_content
 from gotobeds_app.content.forgettings import bound, check_bound
 from gotobeds_app.content.load import Library
-from gotobeds_app.minigames.forget.model import Herb
 
 LIB = load_content()
 IVY = ("ivy_smoke", "ivy_sickroom_bound")
 IVY_WHERE = next(f"visits[{i}].on_outcome.{IVY[1]}.daylight" for i, v in enumerate(LIB.content.visits) if v.id == IVY[0])
-HELD_IVY = {"held": [{"visit": IVY[0], "outcome": IVY[1], "finding": "planted"}]}
+NONE_HELD: dict[str, Any] = {"held": []}
 
 
 def check(lib: Library = LIB, data: dict[str, Any] | None = None) -> list[tuple[str, str, tuple[str, ...]]]:
@@ -23,7 +22,7 @@ def check(lib: Library = LIB, data: dict[str, Any] | None = None) -> list[tuple[
 def _binding(case_id: str, plant: str) -> Library:
     """`LIB` with every herb of `case_id` binding `plant`."""
     case = LIB.forgettings[case_id]
-    herbs = tuple(Herb(**{**h.__dict__, "ingredient": plant}) for h in case.herbs)
+    herbs = tuple(replace(h, ingredient=plant) for h in case.herbs)
     return replace(LIB, forgettings={**LIB.forgettings, case_id: replace(case, herbs=herbs)})
 
 
@@ -39,22 +38,25 @@ def test_every_held_line_names_a_shipped_reply_and_its_finding() -> None:
     assert all(h["outcome"] in visits[h["visit"]].on_outcome and h["finding"] for h in bound.shipped_held()["held"])
 
 
-def test_ivys_sickroom_smoke_binds_more_bog_myrtle_than_its_day_brings() -> None:
-    assert check(LIB, {"held": []}) == [(IVY_WHERE, "not_sourced_in_time", ("sage", "bog_myrtle"))]
+def test_ivy_brings_her_sickroom_bundle_and_from_the_shop_it_would_be_short_on_its_day() -> None:
+    ivy = LIB.forgettings["ivy_sickroom"]
+    assert ivy.herbs_from == "asker" and check(LIB, NONE_HELD) == []
+    shop = replace(LIB, forgettings={**LIB.forgettings, "ivy_sickroom": replace(ivy, herbs_from="shop")})
+    assert check(shop, NONE_HELD) == [(IVY_WHERE, "not_sourced_in_time", ("sage", "bog_myrtle"))]
 
 
 def test_a_smoke_binding_two_of_one_plant_on_its_day_is_refused_and_a_forgetting_with_days_to_source_is_not() -> None:
     wilf = next(f"visits[{i}].on_outcome.wilf_sickroom_bound.daylight" for i, v in enumerate(LIB.content.visits) if v.id == "wilf_smoke")
-    assert LIB.forgettings["wilf_sickroom"].binds == ("sage",) and check(LIB, HELD_IVY) == []  # control: one sage, one tending
-    assert check(_binding("wilf_sickroom", "sage"), HELD_IVY) == [(wilf, "not_sourced_in_time", ("sage",))]
+    assert LIB.forgettings["wilf_sickroom"].binds == ("sage",) and check(LIB, NONE_HELD) == []  # control: one sage, one tending
+    assert check(_binding("wilf_sickroom", "sage"), NONE_HELD) == [(wilf, "not_sourced_in_time", ("sage",))]
     assert len(_binding("lettice_brother", "bog_myrtle").forgettings["lettice_brother"].binds) > 1
-    assert check(_binding("lettice_brother", "bog_myrtle"), HELD_IVY) == [], "a bog myrtle a day for the week she gives"
+    assert check(_binding("lettice_brother", "bog_myrtle"), NONE_HELD) == [], "a bog myrtle a day for the week she gives"
 
 
 def test_a_held_reply_now_sourced_fails_until_its_line_goes() -> None:
     lettice = {"held": [{"visit": "lettice_forget", "outcome": "lettice_forget_owed", "finding": "planted"}]}
     where = next(f"visits[{i}].on_outcome.lettice_forget_owed.forgets" for i, v in enumerate(LIB.content.visits) if v.id == "lettice_forget")
-    assert check(LIB, {"held": [*lettice["held"], *HELD_IVY["held"]]}) == [(where, "guided_held", ("lettice_brother",))]
-    wilf = {"held": [{"visit": "wilf_forget", "outcome": "wilf_forget_owed", "finding": "planted"}, *HELD_IVY["held"]]}
+    assert check(LIB, lettice) == [(where, "guided_held", ("lettice_brother",))]
+    wilf = {"held": [{"visit": "wilf_forget", "outcome": "wilf_forget_owed", "finding": "planted"}]}
     at = next(f"visits[{i}].on_outcome.wilf_forget_owed.forgets" for i, v in enumerate(LIB.content.visits) if v.id == "wilf_forget")
     assert check(LIB, wilf) == [(at, "held_sourced", ("wilf_agnes",))]

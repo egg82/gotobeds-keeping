@@ -5,16 +5,18 @@ from dataclasses import replace
 
 from gotobeds_app.content.forgettings import HearthForgetting
 from gotobeds_app.engine import Burn, State, World, apply, forget_work
+from gotobeds_app.minigames.forget.model import HerbsFrom
 from tests.back_room_contract.test_forgetting import GUIDED, owed, world
 from tests.minigames.forget.sample import bundle, first
 from tests.visits_contract.build import refusal
 
 
-def _bound_world() -> World:
+def _bound_world(herbs_from: HerbsFrom = "shop") -> World:
     case = first()
     herbs = tuple(replace(h, ingredient="leaf") if h.id == "son" else h for h in case.herbs)
     w = world()
-    return replace(w, forgettings={"first": HearthForgetting(replace(case, herbs=herbs)), "bundle": HearthForgetting(bundle())})
+    bound = HearthForgetting(replace(case, herbs=herbs, herbs_from=herbs_from))
+    return replace(w, forgettings={"first": bound, "bundle": HearthForgetting(bundle())})
 
 
 def _holding(state: State, leaf: int) -> State:
@@ -35,6 +37,13 @@ def test_a_forgetting_short_of_a_bed_plant_is_refused_and_greyed_and_pays_nothin
     [work] = forget_work(night, w)
     assert work.refused == "not_in_stock"
     assert [x.refused for x in forget_work(_holding(owed(w), 1), w)] == [None], "the control: one held, nothing greyed"
+
+
+def test_a_bundle_the_asker_brings_spends_no_bed_plant_and_is_not_refused_short() -> None:
+    brought = _bound_world("asker")
+    night = _holding(owed(brought), 0)
+    assert [x.refused for x in forget_work(night, brought)] == [None]
+    assert dict(apply(night, Burn("v_pat", *GUIDED), brought).stock).get("leaf") is None
 
 
 def test_a_bundle_with_no_bed_plants_spends_nothing() -> None:

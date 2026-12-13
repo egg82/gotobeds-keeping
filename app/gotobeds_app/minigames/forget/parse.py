@@ -16,7 +16,8 @@ level.
  "spare":    [herb id, ...],                        # not in burn
  "wish":     herb id,                               # optional: not moss, not in burn or spare
  "outcomes": {"done": outcome id} | {"wish_kept": outcome id, "wish_lost": outcome id},
- "guide":    {...}}                                 # optional: the guided First (`guide.py`)
+ "guide":    {...},                                 # optional: the guided First (`guide.py`)
+ "herbs_from": "shop" | "asker"}                    # optional, default "shop": who supplies the herbs (`Case.binds`)
 ```
 Ids are non-empty strings, unique within their list; a bundle holds 2 to `MAX_HERBS` herbs. Besides the shared codes
 (`..ring.fields.CaseFormatError`): `not_a_memory` for a herb that can burn with neither `memory` nor `effect` (each herb
@@ -36,7 +37,7 @@ from typing import Any
 from ..ring.fields import CaseFormatError, choice, mapping, obj, rows, text, unique
 from . import layout
 from .guide import guide_from_data
-from .model import KINDS, Case, Herb, Kind, Tie
+from .model import HERBS_FROM, KINDS, Case, Herb, HerbsFrom, Kind, Tie
 
 MAX_HERBS = 9
 TOP = ("id", "herbs", "ties", "burn", "spare", "outcomes")
@@ -164,7 +165,7 @@ def _outcomes(data: Any, wish: str | None) -> dict[str, str]:
 
 def case_from_data(data: Any) -> Case:
     """The `Case` that `data` describes, or `CaseFormatError`."""
-    top = obj(data, "", TOP, ("wish", "guide"))
+    top = obj(data, "", TOP, ("wish", "guide", "herbs_from"))
     given = rows(top["herbs"], "herbs")
     if len(given) < 2:
         raise CaseFormatError("herbs", "too_few")
@@ -188,4 +189,5 @@ def case_from_data(data: Any) -> Case:
     wish = _wish(top, herbs, burn, spare)
     _check_readings(herbs, spare, wish)
     guide = guide_from_data(top["guide"], ids, [t.id for t in ties]) if "guide" in top else None
-    return Case(text(top["id"], "id"), herbs, ties, burn, spare, wish, _outcomes(top["outcomes"], wish), guide)
+    herbs_from: HerbsFrom = "asker" if "herbs_from" in top and choice(top["herbs_from"], "herbs_from", HERBS_FROM) == "asker" else "shop"
+    return Case(text(top["id"], "id"), herbs, ties, burn, spare, wish, _outcomes(top["outcomes"], wish), guide, herbs_from)
