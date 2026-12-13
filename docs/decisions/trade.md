@@ -81,7 +81,9 @@ The herb bed's plants together are capped at 8 on the shelf (`"cap": 8` on the `
 and steps around the squeezes above. A tending that would carry the shelf past 8 brings only what fits, the room going
 to the plants held least first, ties in the bed's own order. Clipping in the bed's order was rejected: it gave the room to
 valerian and sage every time and starved angelica, which no lot takes (a planted-shelf test holds this, with the
-content-order control going red). A shelf already over 8 gets nothing from the bed and loses nothing.
+content-order control going red). A shelf already over 8 gets nothing from the bed and loses nothing. The squeeze
+counts the bed's coming herbs through the same cap, day by day (`engine/supply/squeeze.py`), so a full shelf whose bed
+brings no more of an input shows the squeeze the player will meet.
 
 The number was ruled by the fallback set before the sweep: the most a shop holds at a cart afternoon by the median,
 about 3, plus one full tending of 5. A sweep of caps 6 to 20 on the week-1 camphor build (100 seeds each of the obliging,
