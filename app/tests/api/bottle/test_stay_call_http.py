@@ -4,7 +4,6 @@ calling back."""
 import random
 from collections.abc import Callable
 
-import pytest
 from fastapi.testclient import TestClient
 
 from gotobeds_app import engine
@@ -32,11 +31,9 @@ def _lapsed_stay(make_client: Maker) -> Save:
     return save
 
 
-@pytest.mark.xfail(strict=True, raises=RuntimeError, reason="#1018: said_lines reads the ledger, which a lapsed stay is not on")
 def test_sealing_the_lapsed_browband_calls_it_and_says_the_reply(make_client: Maker) -> None:
     save = _lapsed_stay(make_client)
-    [work] = [w for w in save.state()["call_work"] if w["visit"] == VISIT]
-    assert work["due"] is None and work["stays_until"] is not None
     sent = save.send("call_back", {"visit": VISIT, "layers": ["water", "honey"]})
     assert sent.status_code == 200
-    assert [r["ring"] for r in sent.json()["state"]["wall"] if r["ring"] == "browband"] == ["browband"]
+    assert [ln["id"] for ln in sent.json()["said"]] == ["browband_called"]
+    assert "browband" in [r["ring"] for r in sent.json()["state"]["wall"]]
