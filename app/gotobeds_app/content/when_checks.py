@@ -150,9 +150,13 @@ def conditions(when: When | None, where: str) -> Iterator[tuple[str, When]]:
 
 
 def asked_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
-    """A `when` on a villager's asking. Asking can still happen, so a visit may not wait on it (as on trust)."""
+    """A `when` on a villager's asking, or their asking for one keeping, which some reply must let them ask for. Asking
+    can still happen, so a visit may not wait on it (as on trust)."""
     if all(v.id != when.asked for v in content.villagers):
         yield Problem(f"{where}.asked", "unknown_id")
+    if when.keeping is not None and all(r.works != when.keeping or r.asker != when.asked
+                                        for v in content.visits for r in v.on_outcome.values()):
+        yield Problem(f"{where}.keeping", "unknown_id")
     for j, x in enumerate(when.states):
         if x not in ASKED_STATES:
             yield Problem(f"{where}.is[{j}]", "unknown_state")

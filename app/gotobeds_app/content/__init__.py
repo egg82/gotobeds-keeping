@@ -82,7 +82,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   band not in `engine.YEARS_BANDS`, and for a visit `unsettled_state`; an idle vignette's `when` must be on `years` (`not_years`).
   A `when` on `hold` likewise: `unknown_id` at `<entry>.when.hold` for a reading not in `engine.HOLD_BANDS`,
   `unknown_state` at `<entry>.when.is[j]` for a band that reading does not have, and for a visit `unsettled_state` there.
-  A `when` on `asked` likewise: `unknown_id` at `<entry>.when.asked` for no villager, `unknown_state` for a state not
+  A `when` on `asked` likewise: `unknown_id` at `<entry>.when.asked` for no villager, and at `.keeping` for a ring no
+  reply lets that villager ask for (`asker` with `works` that ring), `unknown_state` for a state not
   in `engine.ASKED_STATES`, and for a visit `unsettled_state` for each. A `when` on `way` likewise: `unknown_id` at
   `<entry>.when.way` for a patron with no way's page, `unknown_state` for a state not in `engine.WAY_STATES`, and for a
   visit `unsettled_state` for each. A `when` on `ring` likewise: `unknown_id` at `<entry>.when.ring` for no content

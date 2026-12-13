@@ -77,9 +77,10 @@ ASKED_STATES = ("never", "asked")
 """Where a villager stands for a `when` on `asked`: `"never"` while `never_asked`, else `"asked"`."""
 
 
-def asking(state: State, villager: str) -> str:
-    """`villager`'s state among `ASKED_STATES`."""
-    return "never" if never_asked(state, villager) else "asked"
+def asking(state: State, villager: str, ring: str | None = None) -> str:
+    """`villager`'s state among `ASKED_STATES`; with `ring`, whether they asked for that keeping alone."""
+    asked = any(asker == villager and ring in (None, r) for r, asker in state.asked)
+    return "asked" if asked else "never"
 
 
 def broken(state: State, world: World, visit: Visit) -> State:

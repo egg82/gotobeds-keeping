@@ -11,7 +11,8 @@ class When:
     outcome id, `"traded"`, `"left"`, `"seen"`, `"none"`). With `trust` set instead, `beat` is None and `states` are
     bands: the beat comes only while that patron's trust stands in one of them (`standing/patrons.py`, `BANDS`). With
     `hold` set, `beat` is None and `states` are bands of that reading of the marsh's hold (`marsh/hold.py`). With
-    `asked` set, `states` say whether that villager has asked for a keeping (`standing/patrons.py`, `ASKED_STATES`).
+    `asked` set, `states` say whether that villager has asked for a keeping (`standing/patrons.py`, `ASKED_STATES`), or
+    with `keeping` set too, for that ring's keeping.
     With `terms` set, `states` name the kind of terms that patron was last paid on (`counter/terms.py`). With `ending`
     set, `states` name colourings of that ending: the beat comes only once it is the ending reached, coloured so
     (`endings/pick.py`). With `door` set, `states` name patrons: the beat comes only once that ending is the one reached
@@ -77,6 +78,8 @@ class When:
     the years left are at the edge the workings-to-spare figure shows (`standing/costs.py`, `at_edge`); or None."""
     first_case: str | None = None
     """The villager whose first pool case of this season `states` names as right, wrong or none, or None."""
+    keeping: str | None = None
+    """With `asked`: the ring whose keeping `states` says that villager asked for or not, in place of any, or None."""
 
     @property
     def on_years(self) -> bool:

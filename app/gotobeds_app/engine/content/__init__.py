@@ -131,9 +131,10 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       that beat stands in one of these: `When`), or {"trust": patron id, "is": [trust band, ...]
                       (at least 1)} (only while that patron's trust stands in one of these bands), or {"hold":
                       a key of `HOLD_BANDS`, "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
-                      stands in one of these bands: `marsh/hold.py`), or {"asked": villager id, "is": ["never" |
-                      "asked", ...]} (only while that villager has, or has not, asked for a keeping the shop
-                      promised), or {"terms": patron id, "is": ["rarity" | "secret" | "nothing", ...]} (only while
+                      stands in one of these bands: `marsh/hold.py`), or {"asked": villager id, "keeping"?: ring id,
+                      "is": ["never" | "asked", ...]} (only while that villager has, or has not, asked for a keeping
+                      the shop promised, or with `keeping` for that ring's; `keeping` on any other kind is
+                      `conflicting_fields` at `.keeping`), or {"terms": patron id, "is": ["rarity" | "secret" | "nothing", ...]} (only while
                       the last terms that patron was paid on are of one of these kinds), or {"ending": ending id,
                       "is": [colouring, ...]} (only once that ending is reached, so coloured), or {"door": ending id,
                       "is": [patron id | "none", ...]} (only once that ending is reached with one of them at its

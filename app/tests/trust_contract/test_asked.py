@@ -44,6 +44,15 @@ def test_asked_reads_the_villagers_own_asking_only() -> None:
     assert counter(replace(base, asked=(("r", "pat"),)), w) == "s_close"
 
 
+def test_asked_with_a_keeping_reads_who_asked_for_that_ring_alone() -> None:
+    d = data()
+    d["scenes"][0]["when"] = {"asked": "pat", "keeping": "r", "is": ["asked"]}
+    w = world(d)
+    base = place(w, 1, "afternoon")
+    assert counter(replace(base, asked=(("r", "pat"),)), w) == "s_close"
+    assert counter(replace(base, asked=(("r", "shop"), ("q", "pat"))), w) is None, "her asking for another ring is not this one"
+
+
 def test_a_list_parses_into_its_first_condition_and_the_rest() -> None:
     assert scene_from_data(_scene(BOTH)).when == When(None, ("close",), trust="pat",
                                                       also=(When(None, ("never",), asked="pat"),))
@@ -59,6 +68,7 @@ MALFORMED: list[tuple[Any, str]] = [
     ([{"asked": "pat", "trust": "pat", "is": ["never"]}], "when[0]"),
     ([{"trust": "pat", "is": ["close"]}, {"asked": "pat", "is": []}], "when[1].is"),
     ([{"trust": "pat", "is": ["close"]}, [{"asked": "pat", "is": ["never"]}]], "when[1]"),
+    ([{"trust": "pat", "keeping": "r", "is": ["close"]}], "when[0].keeping"),
 ]
 
 
@@ -87,6 +97,19 @@ def test_a_sound_list_passes_the_checks() -> None:
 def test_each_condition_is_checked_at_its_own_path(second: dict[str, Any], found: list[tuple[str, str]]) -> None:
     d = data()
     d["scenes"][0]["when"] = [BOTH[0], second]
+    assert _checked(d) == found
+
+
+@pytest.mark.parametrize(("asker", "keeping", "found"), [
+    ("pat", "r", []), ("pat", "nope", [("scenes[0].when.keeping", "unknown_id")]),
+    ("shop", "r", [("scenes[0].when.keeping", "unknown_id")]),
+])
+def test_a_keeping_must_be_one_some_reply_lets_the_villager_ask_for(asker: str, keeping: str,
+                                                                      found: list[tuple[str, str]]) -> None:
+    d = data()
+    for v in d["visits"]:
+        v["on_outcome"]["o_renew"]["asker"] = asker
+    d["scenes"][0]["when"] = {"asked": "pat", "keeping": keeping, "is": ["asked"]}
     assert _checked(d) == found
 
 

@@ -281,7 +281,7 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     if c.trust is not None:
         return trust_aims(world, c.trust, state, day)
     if c.asked is not None:
-        return asked_aims(world, c.asked, state, day)
+        return asked_aims(world, c.asked, state, day, c.keeping)
     if c.terms is not None:
         return terms_aims(world, c.terms, state, day)
     if c.fate is not None:

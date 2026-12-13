@@ -1,6 +1,6 @@
 """Where a beat stands, for a scene's or visit's `when` (`content.When`): keyed on the ledger and the recorded results,
 never on text; for a `when` on `trust`, on the patron's trust band; for one on `asked`, on whether that villager has
-asked for a keeping (`standing/patrons.py`); for one on `hold`, on a band of the marsh's hold (`marsh/hold.py`); for one on `terms`, on the kind of the last
+asked for a keeping, or with `keeping`, for that one (`standing/patrons.py`); for one on `hold`, on a band of the marsh's hold (`marsh/hold.py`); for one on `terms`, on the kind of the last
 terms that patron was paid on (`counter/terms.py`); for one on `ending`, on the ending reached and its colouring, and for one on `door`, on the patron at that ending's door
 (`endings/pick.py`), for one on `fiction`, on the colouring of the ending reached when it carries that fiction, and
 for one on `way`, on how far that patron's way has come (`standing/pages.py`), for one on `ring`, on where that ring
@@ -91,7 +91,7 @@ def _at(state: State, world: World, c: When) -> str:
         return band(state, c.trust)
     if c.terms is not None:
         return last_kind(state, world, c.terms)
-    return asking(state, c.asked) if c.asked is not None else stands(state, world, c.beat or "")
+    return asking(state, c.asked, c.keeping) if c.asked is not None else stands(state, world, c.beat or "")
 
 
 def when_of(world: World, beat: str) -> When | None:
