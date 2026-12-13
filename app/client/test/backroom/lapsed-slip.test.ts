@@ -15,7 +15,7 @@ import { FakeDocument, FakeElement, asDoc, asDom, asFake, tap } from '../dom';
 const lapsed = lapsedJson as StateView;
 const [calling] = backRoomFrom(lapsed).callings;
 assert.ok(calling !== undefined && calling.letGo !== null, 'the captured night lists a lapsed calling that stays, with its let-go');
-assert.equal(calling.subject, "the mare's browband");
+assert.equal(calling.leftWithYou, "the mare's browband");
 
 const asked: LetGoAsk[] = [];
 const noop = (): void => {};

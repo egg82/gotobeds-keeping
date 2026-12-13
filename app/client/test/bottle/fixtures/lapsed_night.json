@@ -320,7 +320,7 @@
    },
    "ring": "browband",
    "name": "The mare's browband",
-   "subject": "the mare's browband",
+   "left_with_you": "the mare's browband",
    "due": null,
    "stays_until": {
     "day": 159,

@@ -97,8 +97,9 @@ class CallWorkView(BaseModel):
     """The ring a calling back hangs on the wall, with no due date: the water holds it."""
     name: str
     """That ring's name: what the calling is called on its slip and on the wall."""
-    subject: str
-    """What that ring is, as a sentence names it, with its article: "the mare's browband", "Moss"."""
+    left_with_you: str | None
+    """For a lapsed working that stays, what the patron left with the shop, with its article ("the mare's browband"):
+    what the slip's let-go sends back; None otherwise."""
     due: DayView | None
     """The last day it may be done; None when the commission lapsed and the working stays on the listing."""
     stays_until: DayView | None
@@ -125,12 +126,12 @@ class CallWorkView(BaseModel):
 
 def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkView]:
     names = {r.id: r.name for r in world.content.rings}
-    subjects = {r.id: r.subject for r in world.content.rings}
     patrons = {v.id: v.villager for v in world.content.visits}
     def day(n: int | None) -> DayView | None:
         return None if n is None else day_at(state, world, n)
     return [CallWorkView(visit=w.visit, calling=w.calling, villager=person(world.content, patrons[w.visit]), ring=w.ring,
-                         name=names[w.ring], subject=subjects[w.ring], due=day(w.due), stays_until=day(w.stays_until),
+                         name=names[w.ring], due=day(w.due), stays_until=day(w.stays_until),
+                         left_with_you=None if w.stays_until is None else engine.stay_left_with_you(world, w.visit, w.stays_until),
                          let_go=None if w.stays_until is None else let_go_view(state, world, w.visit, promised_only=False), hours=w.hours, years=w.years,
                          workable=w.refused is None, refused=w.refused,
                          sticks_mark=engine.sticks_next(state, world, 1), mark_on=mark_day(state, world),

@@ -98,8 +98,8 @@ function renewSlip(doc: Document, ring: RingFacts, renew: RenewFacts, actions: R
 /** The button under a lapsed calling's slip that lets it go, which ends its stay; nothing for a working still owed. */
 function letGoNote(doc: Document, work: CallFacts, actions: RoomActions): HTMLElement[] {
   const ask = work.letGo;
-  if (ask === null) return [];
-  const button = actionButton(doc, 'let_it_go_slip', { visit: work.visit, who: ask.first, subject: work.subject }, 'obj hand quiet', (b) => actions.letItGo(ask, b));
+  if (ask === null || work.leftWithYou === null) return [];
+  const button = actionButton(doc, 'let_it_go_slip', { visit: work.visit, who: ask.first, left: work.leftWithYou }, 'obj hand quiet', (b) => actions.letItGo(ask, b));
   return [decision(region(el(doc, 'div', 'stay-note', button), 'wall'))];
 }
 

@@ -117,7 +117,7 @@ assert.equal(ringFacts({ ...kit, let_lapse: true, renewal: null }, before.costs)
 
 // A lapsed calling that stays has no due day (the API sends `due` null and `stays_until` its last day, with the
 // calendar's weekday): the slip names Wat and the last night, not a deadline.
-const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', subject: 'the band', villager: { id: 'wat', name: 'Wat Fenner', portrait: null },
+const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', left_with_you: 'the band', villager: { id: 'wat', name: 'Wat Fenner', portrait: null },
   due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' },
   let_go: { promise_broken: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true, refused: null, sticks_mark: null, mark_on: null, first: true };
 const staysSlip = callFacts(stays, [], before.costs, null);

@@ -23,7 +23,7 @@ def _lapsed_stay(make_client: Maker) -> Save:
 def test_sealing_the_lapsed_browband_calls_it_and_says_the_reply(make_client: Maker) -> None:
     save = _lapsed_stay(make_client)
     work = [w for w in save.state()["call_work"] if w["visit"] == VISIT]
-    assert [(w["name"], w["subject"], w["let_go"] is not None) for w in work] == [("The mare's browband", "the mare's browband", True)]
+    assert [(w["name"], w["left_with_you"], w["let_go"] is not None) for w in work] == [("The mare's browband", "the mare's browband", True)]
     sent = save.send("call_back", {"visit": VISIT, "layers": ["water", "honey"]})
     assert sent.status_code == 200
     assert sent.json()["said"][0]["id"] == "browband_called"
