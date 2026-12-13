@@ -65,14 +65,15 @@ export function callBackWhen(back: NonNullable<LedgerView['calls_back']>, today:
   return `on ${dayFactsOf(back.day).weekday} ${back.slot}`;
 }
 
-/** The note's title: what is owed, or "Not answered yet" for a commission not yet diagnosed (the API's five owed fields
- * all null). A calling back owed has none yet. */
+/** The note's title: what is owed, "Not answered yet" for a commission not yet diagnosed (the API's five owed fields
+ * all null), or for a calling back what the patron left with the shop ("The mare's browband to call back"). */
 function owesText(entry: LedgerView, first: string): string | null {
   if (entry.owes !== null) return entry.set_aside ? `${entry.owes.name}, made for ${first}` : `${entry.owes.name} owed`;
   if (entry.works !== null) return 'Keeping owed';
   if (entry.releases !== null) return 'Release owed';
   if (entry.forgets !== null) return 'Forgetting owed';
-  return entry.calls === null ? 'Not answered yet' : null;
+  if (entry.calls === null) return 'Not answered yet';
+  return entry.left_with_you === null ? null : `${entry.left_with_you.charAt(0).toUpperCase()}${entry.left_with_you.slice(1)} to call back`;
 }
 
 /** What an owed note says of the remedy's make: what it lacks and where that comes from, or what it uses when the stock

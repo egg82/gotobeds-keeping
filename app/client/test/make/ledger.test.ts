@@ -11,6 +11,7 @@ import madeForShelf from './fixtures/made_for_shelf.json';
 import madeTea from './fixtures/made_tea.json';
 import teaAfternoon from './fixtures/tea_afternoon.json';
 import orderedCart from '../source/fixtures/ordered_cart.json';
+import callNight from '../bottle/fixtures/call_night.json';
 import releaseNight from '../unthreading/fixtures/release_night.json';
 
 // Put off undiagnosed: the villager, not answered yet, and the date; nothing to set aside, and it can still be turned down.
@@ -31,6 +32,8 @@ assert.equal(noteOf(unknownEntry).short, "You won't know how to make this before
 
 // A releasing promised at its diagnosis is owed like a keeping (#1100).
 assert.equal(noteOf((releaseNight as StateView).ledger[0]!).owes, 'Release owed');
+// A calling back owed is titled by what the patron left with the shop, keyed on the API's `left_with_you` (#1100).
+assert.equal(noteOf((callNight as StateView).ledger[0]!).owes, "The mare's browband to call back");
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);
