@@ -32,7 +32,7 @@ def _customer(world: World, visit: str) -> bool:
 
 
 _windows = Kept[tuple[int, PoolEchoes], tuple[int, ...]]()
-_scenes = Kept[None, dict[str, tuple[str, tuple[str, ...]]]]()
+_scenes = Kept[None, dict[str, tuple[str, tuple[str, ...], str | None]]]()
 
 
 def note_let_down(state: State, world: World, visit: str, result: str, since: int) -> State:
@@ -84,41 +84,50 @@ def window(world: World, since: int, rule: PoolEchoes) -> tuple[int, ...]:
     return kept[key]
 
 
-def pool_scenes(world: World) -> dict[str, tuple[str, tuple[str, ...]]]:
-    """Each pool echo's scene id, with the villager and the results its `pool` condition names."""
+def pool_scenes(world: World) -> dict[str, tuple[str, tuple[str, ...], str | None]]:
+    """Each pool echo's scene id, with the villager, the results and the ailment (None: ordinary) its `pool` condition
+    names."""
     kept = _scenes.of(world.content)
     if None not in kept:
-        kept[None] = {s.id: (c.pool, c.states) for s in world.content.scenes if s.when is not None
+        kept[None] = {s.id: (c.pool, c.states, c.ailment) for s in world.content.scenes if s.when is not None
                       for c in s.when.conditions if c.pool is not None}
     return kept[None]
 
 
-def _shown_since(state: State, world: World, villager: str, result: str, start: int) -> int:
-    """How many pool echoes of `villager`'s naming `result` were shown on day `start` or later."""
+def ailment(world: World, visit: str) -> str | None:
+    """The ailment of pool visit `visit`'s case (`Diagnosis.ailment`); None for an ordinary one."""
+    case = world.content.visit_by_id[visit].case
+    return None if case is None else world.cases[case].ailment
+
+
+def _shown_since(state: State, world: World, key: tuple[str, str | None], result: str, start: int) -> int:
+    """How many pool echoes of `key`'s villager and ailment naming `result` were shown on day `start` or later."""
     scenes = pool_scenes(world)
-    return sum(1 for scene, day in state.pool_echoes if day >= start
-               and scenes.get(scene, ("", ()))[0] == villager and result in scenes.get(scene, ("", ()))[1])
+    return sum(1 for scene, day in state.pool_echoes if day >= start and scene in scenes
+               and (scenes[scene][0], scenes[scene][2]) == key and result in scenes[scene][1])
 
 
-def _echoed(state: State, world: World, villager: str, result: str, days: tuple[int, ...]) -> bool:
-    """Whether an ending of `villager`'s on `result` whose window is `days` has had its echo shown."""
-    return bool(days) and _shown_since(state, world, villager, result, days[0]) > 0
+def _echoed(state: State, world: World, key: tuple[str, str | None], result: str, days: tuple[int, ...]) -> bool:
+    """Whether an ending of `key`'s villager and ailment on `result` whose window is `days` has had its echo shown."""
+    return bool(days) and _shown_since(state, world, key, result, days[0]) > 0
 
 
-def pool_state(state: State, world: World, villager: str) -> str:
-    """Where a `when` on `pool` for `villager` stands today, one of `POOL_STATES` or `QUIET`."""
+def pool_state(state: State, world: World, villager: str, of: str | None = None) -> str:
+    """Where a `when` on `pool` for `villager` stands today, one of `POOL_STATES` or `QUIET`: read over their endings
+    of ailment `of`, or their ordinary ones when None."""
     pool = world.content.customers
     rule = None if pool is None else pool.echoes
     if rule is None or state.ending is not None or sum(1 for _, day in state.pool_echoes if day == state.day) >= rule.per_day:
         return QUIET
     by_id = world.content.visit_by_id
     start = season_start(world, state.day) or state.day
+    key = (villager, of)
     for visit, result, since in reversed(state.let_down):
-        if by_id[visit].villager != villager:
+        if by_id[visit].villager != villager or ailment(world, visit) != of:
             continue
         days = window(world, since, rule)
-        if (state.day in days and not _echoed(state, world, villager, result, days)
-                and _shown_since(state, world, villager, result, start) < rule.per_season):
+        if (state.day in days and not _echoed(state, world, key, result, days)
+                and _shown_since(state, world, key, result, start) < rule.per_season):
             return result
     return QUIET
 
@@ -141,6 +150,7 @@ def dropped(before: State, after: State, world: World) -> tuple[tuple[str, str, 
     out: list[tuple[str, str, int]] = []
     for visit, result, since in after.let_down:
         days = window(world, since, rule)
-        if days and before.day <= days[-1] < after.day and not _echoed(after, world, by_id[visit].villager, result, days):
+        key = (by_id[visit].villager, ailment(world, visit))
+        if days and before.day <= days[-1] < after.day and not _echoed(after, world, key, result, days):
             out.append((visit, result, len(days)))
     return tuple(out)

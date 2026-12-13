@@ -7,7 +7,7 @@ from functools import cache
 from gotobeds_app import engine
 from gotobeds_app.engine.content import PoolEchoes
 from gotobeds_app.engine.counter.order import slot_beats
-from gotobeds_app.engine.counter.lapsing.pool_echo import QUIET, dropped, pool_state, window
+from gotobeds_app.engine.counter.lapsing.pool_echo import QUIET, ailment, dropped, pool_state, window
 from gotobeds_app.services import shipped
 
 AMOS = "amos_ache_stiff"
@@ -114,8 +114,8 @@ def test_a_lapsed_promise_records_none_and_a_later_let_go_neither_echoes_nor_hid
 
 
 def _hob_left(world: engine.World) -> str:
-    return next(v for v in world.content.customers.visits if world.content.visit_by_id[v].villager == "hob") \
-        if world.content.customers is not None else ""
+    return next(v for v in world.content.customers.visits if world.content.visit_by_id[v].villager == "hob"
+                and ailment(world, v) is None) if world.content.customers is not None else ""
 
 
 def test_one_pool_echo_a_day() -> None:

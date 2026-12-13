@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Command, Next, State, World, counter
 from gotobeds_app.engine.content import PoolEchoes
-from gotobeds_app.engine.counter.lapsing.pool_echo import dropped, pool_scenes, window
+from gotobeds_app.engine.counter.lapsing.pool_echo import ailment, dropped, pool_scenes, window
 from gotobeds_app.engine.standing.first_case import season_start
 
 from ..players import PLAYERS, Player
@@ -68,9 +68,9 @@ def read(run: Run, world: World, gone: int) -> Echoes:
     repeated = sum(n - 1 for n in ids.values()) + sum(n - 1 for n in said.values() if n > 1)
     problems += [f"{scene} shown {n} times" for scene, n in ids.items() if n > 1]
     problems += [f"a line of an echo shown {n} times" for n in said.values() if n > 1]
-    seasons = Counter((scenes[scene][0], result, season_start(world, day))
+    seasons = Counter((scenes[scene][0], scenes[scene][2], result, season_start(world, day))
                       for scene, day in final.pool_echoes for result in scenes[scene][1])
-    problems += [f"{who} {result} shown {n} times in the season from day {start}" for (who, result, start), n in seasons.items()
+    problems += [f"{who} {result} shown {n} times in the season from day {start}" for (who, _, result, start), n in seasons.items()
                  if n > rule.per_season]
     return Echoes(len(final.pool_echoes), max(days.values(), default=0),
                   max(seasons.values(), default=0), repeated, _held(final, world), gone, tuple(problems))
@@ -82,9 +82,10 @@ def _held(state: State, world: World) -> int:
     rule, scenes, by_id = _rule(world), pool_scenes(world), world.content.visit_by_id
     held = 0
     for scene, day in state.pool_echoes:
-        who, results = scenes[scene]
+        who, results, of = scenes[scene]
         first = next((days[0] for visit, result, since in reversed(state.let_down)
-                      if by_id[visit].villager == who and result in results and day in (days := window(world, since, rule))), day)
+                      if by_id[visit].villager == who and ailment(world, visit) == of and result in results
+                      and day in (days := window(world, since, rule))), day)
         held += day > first
     return held
 
