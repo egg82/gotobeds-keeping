@@ -37,7 +37,8 @@ def test_where_hob_was_never_asked_about_moss_he_says_she_is_gone_on_day_177() -
     assert "echo_hob_moss_unasked" in beats and "echo_hob_moss_left" not in beats
     gate = next(n for p in WORLD.content.villagers if p.id == "hob" for n in p.news if n.line == "hob_news_drove_gate")
     harvest = next(d for d in range(178, 300) if WORLD.calendar.facts(d).season == "harvest")
-    assert holds(morning(harvest, results=results), WORLD, gate.when), "the drove-gate news follows on this route too"
+    assert not holds(morning(harvest, results=results), WORLD, gate.when), "the Lammas window is left to his feast line"
+    assert holds(morning(harvest + 30, results=results), WORLD, gate.when), "the drove-gate news follows on this route too"
 
 
 def test_ivys_forgetting_left_unanswered_is_echoed_on_day_149() -> None:
