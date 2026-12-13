@@ -86,7 +86,7 @@ def unsteered(world: World, beat: str, c: When, state: str) -> bool:
 def reads_save(c: When) -> bool:
     """Condition `c` reads a morning slept through, a shelf's clue seen, a ring let lapse or a news line said, which a
     steered run never aims at."""
-    return c.slept is not None or c.clue is not None or c.ring is not None or c.said is not None
+    return c.slept is not None or c.made is not None or c.clue is not None or c.ring is not None or c.said is not None
 
 
 def _unmet_first(world: World, beat: str, c: When, state: str) -> bool:
