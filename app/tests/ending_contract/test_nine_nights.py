@@ -96,7 +96,6 @@ def test_nan_s_scarf_and_bryony_s_terms_go_out_with_her_at_dusk():
 GRAN_KEPT, SEVENTEEN_KEPT = ("bryony_keep_gran", "gran_kept"), ("bryony_asks_seventeen", "bryony_kept")
 
 
-@pytest.mark.xfail(strict=True, reason="#1050: the dusk lines read Bryony's last paid job, not Gran's")
 @pytest.mark.parametrize(("results", "terms", "shown"), [
     ((GRAN_KEPT, SEVENTEEN_KEPT), (("bryony_keep_gran", "bryony_sundew"), ("bryony_asks_seventeen", "bryony_nothing")),
      "nine_sundew_paid"),
