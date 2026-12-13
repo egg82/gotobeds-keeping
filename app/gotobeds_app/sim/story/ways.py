@@ -12,7 +12,7 @@ from the state this one ended in, so the last readings are kept with the state a
 builds its `World` afresh each step)."""
 
 from gotobeds_app.engine import (
-    Content, Reach, State, When, World, counter, finishing_piece, holds, on_calendar, reach, standing, way_patrons,
+    Content, Reach, State, When, World, counter, finishing_piece, holds, is_customer, on_calendar, reach, standing, way_patrons,
 )
 from gotobeds_app.engine import COUNTER_SLOTS
 from gotobeds_app.engine.day import ORDER
@@ -34,9 +34,10 @@ def _read(state: State, world: World) -> dict[str, Reach | None]:
 
 
 def _settled(state: State, after: State, world: World) -> list[str]:
-    """Visits that stood unsettled before the command and settled in it."""
-    return [v.id for v in world.content.visits
-            if standing(state, v.id) in _UNSETTLED and standing(after, v.id) not in _UNSETTLED]
+    """Visits that stood unsettled before the command and settled in it, but for ordinary customers: one turned away
+    records `"left"`, yet is never on the calendar and never a way's last chance."""
+    return [v.id for v in world.content.visits if not is_customer(world, v.id)
+            and standing(state, v.id) in _UNSETTLED and standing(after, v.id) not in _UNSETTLED]
 
 
 def finisher_at_counter(state: State, world: World, patron: str) -> str | None:
@@ -76,10 +77,13 @@ def check_ways(state: State, after: State, world: World) -> list[Violation]:
     return found
 
 
-def _time_alone(state: State, after: State) -> bool:
-    """The command moved only the clock: no visit's standing, trust or asking changed, and no working was done."""
-    return ((state.ledger, state.results, state.trust, state.asked, state.workings)
-            == (after.ledger, after.results, after.trust, after.asked, after.workings))
+def _time_alone(state: State, after: State, world: World) -> bool:
+    """The command moved only the clock: no visit's standing but an ordinary customer's, trust or asking changed, and no
+    working was done."""
+    def own(s: State) -> tuple[tuple[str, str], ...]:
+        return tuple(r for r in s.results if not is_customer(world, r[0]))
+    return ((state.ledger, own(state), state.trust, state.asked, state.workings)
+            == (after.ledger, own(after), after.trust, after.asked, after.workings))
 
 
 def _place(state: State) -> tuple[int, int]:
@@ -90,7 +94,7 @@ def _last_day(state: State, after: State, world: World, patron: str, still_open:
     """The last chance's end is the last place that keeps the way open: its day's last slot, or the slot `slot` names.
     Once a slot past it begins with that visit unserved, the way reads closed; and until it, time passing alone never
     closes it. Read only when a slot passes or the way closes, the two cases the check needs."""
-    if not (_place(after) > _place(state) and still_open or not still_open and _time_alone(state, after)):
+    if not (_place(after) > _place(state) and still_open or not still_open and _time_alone(state, after, world)):
         return []
     shown = reach(state, world, patron)
     if shown is None or shown.risk is None or shown.by is None or standing(after, shown.risk) not in _UNSETTLED:
