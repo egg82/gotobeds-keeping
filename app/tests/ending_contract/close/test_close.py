@@ -11,7 +11,7 @@ from gotobeds_app.engine import (ContentFormatError, EndingType, EndSlot, Next, 
 from gotobeds_app.engine.passing.beat_state import holds
 from gotobeds_app.engine.content.model_endings import MOST_EPILOGUE
 from gotobeds_app.engine.content.model_when import When
-from tests.ending_contract.shipped_walk import overriding, shipped_world, walk
+from tests.ending_contract.shipped_walk import kit_ring, overriding, shipped_world, walk
 from tests.ending_contract.test_walk import crossing
 
 COLOUR = {"shop": "few", "everyone_else": "light", "marsh": "years"}
@@ -22,8 +22,9 @@ EVERY_POOL = (("bryony_keep_gran", "gran_kept"), ("nan_undo_gran", "left"), ("wa
 """Results that make many pool groups hold at once."""
 
 
-def _fixed(ending: str, kind: str, results: tuple[tuple[str, str], ...] = (), colouring: str | None = None) -> State:
-    state = walk()
+def _fixed(ending: str, kind: str, results: tuple[tuple[str, str], ...] = (), colouring: str | None = None,
+           hung: bool = True) -> State:
+    state = kit_ring(walk(), hung)
     return replace(state, ending=Reached(ending, kind, colouring or COLOUR.get(kind, "light"), None),
                    results=overriding(state, results))
 
@@ -41,6 +42,20 @@ def test_the_pool_plays_at_most_four_lines_the_first_groups_that_hold():
         "Kit and Maud are skipped in The broker, which tells both"
     nine = [s for s in close_chosen(_fixed("nine_nights", "patron", EVERY_POOL), w, "nine_nights") if s in _pool(w)]
     assert nine == ["epi_gran_kept_without", "epi_kit_kept_warm", "epi_moss_warm", "epi_lettice_forgot_warm"]
+
+
+def test_kit_s_pool_line_follows_where_his_ring_stands_and_what_was_done_for_him():
+    w = shipped_world()
+    def kit(results: tuple[tuple[str, str], ...], hung: bool, ending: str = "nine_nights", kind: str = "patron") -> list[str]:
+        return [s for s in close_chosen(_fixed(ending, kind, results, hung=hung), w, ending) if s.startswith("epi_kit_")]
+    linctus, declined = (("wat_kit_grow", "wat_tonic"), ("wat_kit_cough", "wat_linctus")), (("wat_kit_grow", "wat_tonic"), ("wat_kit_cough", "declined"))
+    easy, saltcote = (("wat_kit_cough", "wat_easy_end"),), (("wat_kit_cough", "kit_to_saltcote"),)
+    assert kit((("wat_kit_renewal", "kit_kept"), *linctus), True) == ["epi_kit_kept_warm"]
+    assert kit((("wat_kit_renewal", "kit_kept"), *declined), True) == ["epi_kit_cold_warm"]
+    assert kit((("wat_kit_renewal", "kit_kept"), *linctus), False) == ["epi_kit_gave_warm"]
+    assert kit(declined, False) == ["epi_kit_gave_warm"]
+    assert kit(easy, False) == ["epi_kit_ended_warm"] and kit(saltcote, False) == ["epi_kit_saltcote_warm"]
+    assert kit(saltcote, True) == ["epi_kit_saltcote_warm"]
 
 
 def test_every_ending_plays_at_most_most_lines_and_more_would_show():

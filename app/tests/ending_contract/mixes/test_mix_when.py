@@ -7,7 +7,7 @@ from typing import Any
 import pytest
 
 from gotobeds_app.content.endings.checks import check_endings
-from gotobeds_app.engine import ContentFormatError, calendar_from_data, ending, endings_from_data
+from gotobeds_app.engine import ContentFormatError, Hung, calendar_from_data, ending, endings_from_data
 from tests.ending_contract.build import DAY, ENDINGS, calendar_data, on, world
 from tests.ending_contract.test_content import placed_on
 
@@ -30,6 +30,15 @@ def test_the_mix_plays_while_its_row_s_when_holds_and_otherwise_the_top_patron_s
     assert _picked({"beat": "a_ill", "is": ["cured"]}, "cured") == ("ab_mix", None)
     assert _picked({"beat": "a_ill", "is": ["cured"]}, "asked") == ("a_own", "b")
     assert _picked([{"beat": "a_ill", "is": ["cured", "asked"]}, {"beat": "r_cold", "is": ["unmet"]}], "asked") == ("ab_mix", None)
+
+
+def test_a_mix_row_may_wait_on_where_a_ring_stands():
+    when = [{"beat": "a_ill", "is": ["cured"]}, {"ring": "r", "is": ["hung"]}]
+    rows = [{**e, "when": when} if e["id"] == "ab_mix" else e for e in ENDINGS["endings"]]
+    w = world({**ENDINGS, "endings": rows})
+    state = on(trust={"a": 4, "b": 4}, finished={"a": 1, "b": 2}, results=(("a_ill", "cured"),))
+    reached = [ending(replace(state, wall=wall), w) for wall in ((Hung("r", 400),), ())]
+    assert [r.id for r in reached if r is not None] == ["ab_mix", "a_own"]
 
 
 @pytest.mark.parametrize(("when", "kind"), [({"beat": "a_ill", "is": ["cured"]}, "patron"),
