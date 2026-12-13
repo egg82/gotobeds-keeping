@@ -399,7 +399,9 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   no one else can be given it: no trade, and none of the ordinary customers to come. There are two ways a remedy
   reaches a promise. At making, when one or more owed commissions with nothing set aside want the remedy, the make
   sheet asks who it is for: each of them, or the shelf (`make` with `aside`). With exactly one, that one is chosen and
-  can be changed; with two or more nothing is chosen until the player picks. And a commission owing a remedy the shelf
+  can be changed; with two or more nothing is chosen until the player picks, and the card says "Choose who it's for." while Make waits
+  on that (the page's own state from `owed_to` and `preselected`: the server accepts a `make` with no `aside`, so it has no
+  refusal for it). And a commission owing a remedy the shelf
   holds shows "Set one aside" on its wall note, free (`set_aside`). When two want one jar the player picks, and the
   other shows short and lapses on its due day as usual. The trade sheet's warnings count only what is on the shelf, so a
   unit set aside is already spoken for.

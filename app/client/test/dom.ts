@@ -27,6 +27,7 @@ export class FakeElement {
   readonly style = { props: {} as Record<string, string>, setProperty(k: string, v: string) { this.props[k] = v; } };
   readonly kids: Kid[] = [];
   readonly clickers: Listener[] = [];
+  readonly changers: Listener[] = [];
   parent: FakeElement | null = null;
   clientWidth = 1000;
   clientHeight = 700;
@@ -42,7 +43,10 @@ export class FakeElement {
 
   private classes(): string[] { return this.className.split(' ').filter((c) => c !== ''); }
   setAttribute(k: string, v: string): void { this.attrs[k] = v; }
-  addEventListener(type: string, fn: Listener): void { if (type === 'click') this.clickers.push(fn); }
+  addEventListener(type: string, fn: Listener): void {
+    if (type === 'click') this.clickers.push(fn);
+    if (type === 'change') this.changers.push(fn);
+  }
   append(...kids: Kid[]): void {
     for (const k of kids) {
       if (typeof k !== 'string') k.parent = this;
@@ -53,6 +57,7 @@ export class FakeElement {
   prepend(...kids: Kid[]): void { const rest = this.kids.splice(0); this.append(...kids, ...rest); }
   remove(): void { this.parent?.kids.splice(this.parent.kids.indexOf(this), 1); }
   focus(): void { this.ownerDocument.focused = this; }
+  change(): void { for (const c of this.changers) c({}); }
   click(): void { for (const c of this.clickers) c({}); }
   get text(): string { return this.kids.map((k) => (typeof k === 'string' ? k : k.text)).join(''); }
 
