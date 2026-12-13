@@ -109,6 +109,7 @@
     {"scene": "amos_comes_by_front", "villager": "amos"},
     {"scene": "bryony_grey_hair", "villager": "bryony"},
     {"scene": "bryony_grey_hair_gran_gone", "villager": "bryony"},
+    {"scene": "bryony_grey_hair_more", "villager": "bryony"},
     {"scene": "hob_looks_old", "villager": "hob"},
     {"scene": "wilf_gone_old", "villager": "wilf"},
     {"scene": "echo_hob_let_go_1"},
