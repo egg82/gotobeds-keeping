@@ -7,13 +7,14 @@ from gotobeds_app.engine import State, When, World, hold_band, standing
 from gotobeds_app.engine.content.kinds.when_data import CONDITION_KEYS
 from gotobeds_app.engine.endings.fixed import fate_holds
 from gotobeds_app.engine.passing.stood import stands
+from gotobeds_app.engine.standing.lapsed import lapse_holds
 
-KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms", "hold": "hold", "fate": "fate"}
+KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms", "hold": "hold", "fate": "fate", "lapsed": "lapsed"}
 WANTED = {"trust": "{}'s trust", "asked": "{}'s asking", "terms": "{}'s last terms"}
 
 
 def condition_kind(c: When) -> str:
-    """Which steering condition `c` takes: "terms", "trust", "asked", "hold", "fate", "beat", or "placed" for one the
+    """Which steering condition `c` takes: "terms", "trust", "asked", "hold", "fate", "lapsed", "beat", or "placed" for one the
     day fixes (season, weather, calendar). Any other kind is a `ValueError` naming it."""
     if placed(c):
         return "placed"
@@ -21,6 +22,8 @@ def condition_kind(c: When) -> str:
         return "terms"
     if c.fate is not None:
         return "fate"
+    if c.lapsed is not None:
+        return "lapsed"
     return "trust" if c.trust is not None else "asked" if c.asked is not None else "hold" if c.hold else beat_kind(c)
 
 
@@ -42,13 +45,16 @@ def raw(world: World, c: When, state: str) -> str:
 
 
 def anchor(world: World, c: When, state: str) -> Callable[[State], str]:
-    """Where condition `c`, on a beat, the marsh's hold or a patron's fate, stands in a state."""
+    """Where condition `c`, on a beat, the marsh's hold, a patron's fate or a promise lapsed, stands in a state."""
     if c.hold is not None:
         reading = c.hold
         return lambda s: hold_band(s, world, reading)
     if c.fate is not None:
         patron = c.fate
         return lambda s: state if fate_holds(s, world, patron, (state,)) else ""
+    if c.lapsed is not None:
+        visits = c.lapsed
+        return lambda s: state if lapse_holds(s, world, visits, (state,)) else ""
     on = c.beat or ""
     if raw(world, c, state) != state:
         return lambda s: stands(s, world, on)
@@ -58,4 +64,6 @@ def anchor(world: World, c: When, state: str) -> Callable[[State], str]:
 def wanted(c: When) -> str:
     if c.fate is not None:
         return f"{c.fate}'s fate"
+    if c.lapsed is not None:
+        return f"the promise of {', '.join(c.lapsed)} lapsed as"
     return f"the marsh's {c.hold}" if c.hold is not None else "its when beat standing"
