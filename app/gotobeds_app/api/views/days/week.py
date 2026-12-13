@@ -9,6 +9,7 @@ from .... import engine
 from ...counter_views import PersonView, person
 from ...day_views import DayView, day_shown
 from ...line_views import line_view
+from .jump import jump_days
 
 
 class WeekDayView(BaseModel):
@@ -38,11 +39,11 @@ def cart_line(state: engine.State, world: engine.World) -> str | None:
     """The line under the strip: today's cart and its goods, else the next cart day in the strip's certain days and its
     goods; None when the cart is not coming in them or the world has no lots."""
     lots = world.content.lots
-    walk = engine.walk_day(state, world)
+    walk, jump = engine.walk_day(state, world), jump_days(state, world)
     if lots is None:
         return None
     for one in engine.week(state, world)[: engine.CERTAIN_DAYS + 1]:
-        goods = [] if walk is not None and one.facts.day >= walk else lots_on(world, one.facts.day)
+        goods = [] if walk is not None and one.facts.day >= walk or one.facts.day in jump else lots_on(world, one.facts.day)
         if goods:
             said = ", ".join(g.lower() for g in goods)
             return f"{lots.name} today: {said}." if one.facts.day == state.day else f"Next cart, {one.facts.weekday.capitalize()}: {said}."
@@ -62,7 +63,7 @@ def coming_line(state: engine.State, world: engine.World) -> str | None:
 
 
 def week_view(state: engine.State, world: engine.World) -> list[WeekDayView]:
-    walk = engine.walk_day(state, world)
+    walk, jump = engine.walk_day(state, world), jump_days(state, world)
     owing = [] if engine.frozen(state) else list(state.ledger)
     hung = [] if engine.frozen(state) else [h for h in state.wall if not h.let_lapse]
     strips = {r.id: r.strip for r in world.content.rings}
@@ -71,7 +72,7 @@ def week_view(state: engine.State, world: engine.World) -> list[WeekDayView]:
     out: list[WeekDayView] = []
     for one in engine.week(state, world):
         walked = walk is not None and one.facts.day >= walk
-        facts = replace(one.facts, events=(), feast=None, village_names=()) if walked else one.facts
+        facts = replace(one.facts, events=(), feast=None, village_names=()) if walked or one.facts.day in jump else one.facts
         due = [] if walked else [person(world.content, villagers[o.visit]) for o in owing if o.due == one.facts.day]
         rings = [] if walked else [strips[h.ring] for h in hung if engine.holds_through(world, h) == one.facts.day]
         out.append(WeekDayView(day=day_shown(state, world, facts), played=one.played, due=due, rings=rings,
