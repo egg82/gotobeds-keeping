@@ -56,6 +56,9 @@ def test_kit_s_pool_line_follows_where_his_ring_stands_and_what_was_done_for_him
     assert kit(declined, False) == ["epi_kit_gave_warm"]
     assert kit(easy, False) == ["epi_kit_ended_warm"] and kit(saltcote, False) == ["epi_kit_saltcote_warm"]
     assert kit(saltcote, True) == ["epi_kit_saltcote_warm"]
+    assert kit((("wat_kit_renewal", "wat_not_due"), *linctus), True) == ["epi_kit_kept_warm_first"]
+    assert kit((("wat_kit_renewal", "wat_not_due"), *declined), True) == ["epi_kit_cold_warm"]
+    assert kit(linctus, True) == ["epi_kit_kept_warm_first"]
 
 
 def test_every_ending_plays_at_most_most_lines_and_more_would_show():
@@ -85,6 +88,20 @@ def test_the_marsh_plays_the_marsh_lines_and_the_warm_endings_the_warm_ones():
     after = apply(marsh, EndSlot(), w)
     assert "epi_moss_marsh" in close_chosen(after, w, "into_the_marsh")
     assert "epi_moss_warm" in close_chosen(_fixed("spread_thin", "spread_thin", (("hob_moss", "moss_called"),)), w, "spread_thin")
+
+
+def test_the_marsh_says_what_became_of_kit_by_where_his_ring_stands_and_what_was_done_for_him():
+    w = shipped_world()
+    def kit(results: tuple[tuple[str, str], ...], hung: bool) -> list[str]:
+        base = kit_ring(crossing(), hung)
+        base = base if hung else replace(base, released=(("kit", "lapsed"),))
+        after = apply(replace(base, results=overriding(base, results)), EndSlot(), w)
+        return [s for s in close_chosen(after, w, "into_the_marsh") if s.startswith("epi_kit_")]
+    grown = ("wat_kit_grow", "wat_tonic")
+    assert kit((grown, ("wat_kit_cough", "wat_linctus")), True) == ["epi_kit_kept_marsh"]
+    assert kit((grown, ("wat_kit_cough", "wat_linctus")), False) == ["epi_kit_gave_marsh"]
+    assert kit((("wat_kit_cough", "wat_easy_end"),), True) == ["epi_kit_ended_marsh"]
+    assert kit((("wat_kit_cough", "wat_awake_end"),), False) == ["epi_kit_ended_marsh"]
 
 
 def test_the_years_beat_stays_quiet_when_the_years_colour_the_ending():

@@ -1242,6 +1242,7 @@
   {"id": "epi_gran_kept_without", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Bryony comes down for Nan Teale's linctus and goes home without it. Nan sends word back with her that she's no worse and no better, and that she knows whose doing that is."},
   {"id": "epi_gran_kept_marsh", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Nan Teale's ring hangs on its peg in the empty back room, and nobody is left to renew it."},
   {"id": "epi_kit_kept_warm", "speaker": "wat", "mood": "neutral", "source": "design", "text": "When his ring comes due, I'll bring him round to your step, same as last time."},
+  {"id": "epi_kit_kept_warm_first", "speaker": "wat", "mood": "neutral", "source": "design", "text": "When his ring comes due, I'll bring him round to your step."},
   {"id": "epi_kit_cold_warm", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Wat Fenner still crosses the street rather than pass your door. Kit hangs back long enough to wave, still nine, in the boots he wore to the May fair."},
   {"id": "epi_kit_gave_warm", "speaker": "wat", "mood": "worried", "source": "draft", "text": "His ring gave way at Michaelmas, and nobody tied it again. He's grown an inch since, and he coughs every night. I've taken the new boots off the dresser for him."},
   {"id": "epi_kit_kept_marsh", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Wat Fenner chalks the day Kit's ring comes due on his stable door, and looks at it every morning."},
