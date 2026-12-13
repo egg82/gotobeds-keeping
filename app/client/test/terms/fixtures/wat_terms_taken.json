@@ -197,17 +197,20 @@
     {
      "remedy": "elder_rob",
      "kind": "shelf",
-     "needs": []
+     "needs": [],
+     "squeeze": null
     },
     {
      "remedy": "coltsfoot",
      "kind": "shelf",
-     "needs": []
+     "needs": [],
+     "squeeze": null
     },
     {
      "remedy": "horehound",
      "kind": "shelf",
-     "needs": []
+     "needs": [],
+     "squeeze": null
     }
    ]
   },
@@ -251,7 +254,9 @@
     "asidable": false,
     "move": null,
     "cart_next": null,
+    "no_cart": [],
     "cart_missed": null,
+    "squeeze": null,
     "calls_back": null,
     "terms": [],
     "taken": {

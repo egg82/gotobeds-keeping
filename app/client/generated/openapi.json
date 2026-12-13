@@ -5097,10 +5097,27 @@
               }
             ]
           },
+          "no_cart": {
+            "items": {
+              "$ref": "#/components/schemas/NoCartView"
+            },
+            "type": "array",
+            "title": "No Cart"
+          },
           "cart_missed": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/CartDayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "squeeze": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SqueezeView"
               },
               {
                 "type": "null"
@@ -5182,7 +5199,9 @@
           "asidable",
           "move",
           "cart_next",
+          "no_cart",
           "cart_missed",
+          "squeeze",
           "calls_back",
           "terms",
           "taken",
@@ -5855,6 +5874,23 @@
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
+      },
+      "NoCartView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "line"
+        ],
+        "title": "NoCartView",
+        "description": "An input the shop lacks for a promise whose first source is the cart, with no cart left to bring it before the\npromise falls due."
       },
       "OfferedWaitView": {
         "properties": {
@@ -6822,13 +6858,24 @@
             },
             "type": "array",
             "title": "Needs"
+          },
+          "squeeze": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "remedy",
           "kind",
-          "needs"
+          "needs",
+          "squeeze"
         ],
         "title": "RemedyFromView",
         "description": "Where one remedy of a diagnosis visit's case comes from."
@@ -7706,6 +7753,27 @@
         ],
         "title": "SpeakerView",
         "description": "Who says a line: a villager, or the shop's own voice."
+      },
+      "SqueezeView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "villager",
+          "line"
+        ],
+        "title": "SqueezeView",
+        "description": "Another open promise needing an input of this one's recipe, while fewer of it are held and come before the later\ndue day than they need between them."
       },
       "StageView": {
         "properties": {

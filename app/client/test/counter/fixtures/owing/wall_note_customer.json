@@ -198,17 +198,20 @@
    {
     "remedy": "willow",
     "kind": "shelf",
-    "needs": []
+    "needs": [],
+    "squeeze": null
    },
    {
     "remedy": "mustard",
     "kind": "shelf",
-    "needs": []
+    "needs": [],
+    "squeeze": null
    },
    {
     "remedy": "witch_hazel",
     "kind": "shelf",
-    "needs": []
+    "needs": [],
+    "squeeze": null
    }
   ]
  },
@@ -285,7 +288,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": null,
