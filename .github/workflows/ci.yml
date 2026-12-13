@@ -75,7 +75,7 @@ jobs:
           tests/gates/test_docs_job.py tests/gates/test_dir_width.py tests/gates/test_file_size.py tests/gates/test_function_size.py tests/gates/test_api_one_world.py
           tests/gates/test_suppressions.py
 
-  # The whole suite, the structural gates in it (app/tests/gates/), in three shards dealt by measured time
+  # The whole suite, the structural gates in it (app/tests/gates/), in four shards dealt by measured time
   # (app/tests/shards.py); the last runs everything the others don't. `tests-cover` proves they add up to the suite.
   tests:
     needs: changes
@@ -85,7 +85,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [sim, branch, rest]
+        shard: [sim, content, branch, rest]
     env:
       # app/tests/gates/test_household_names.py: the names, held only as this secret; unset (forks), it skips.
       GOTOBEDS_HOUSEHOLD_NAMES: ${{ secrets.GOTOBEDS_HOUSEHOLD_NAMES }}

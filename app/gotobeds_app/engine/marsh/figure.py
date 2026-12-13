@@ -15,7 +15,7 @@ to the workings' post, since an ending fixes nothing until its own scenes say so
 
 When she is at the back step, the content's `at_step` scene comes first on the morning of the day she arrives there
 (`arrival_day`), which is a beat and so stops a skip or a wait; on every played day's morning after it rides along after
-the morning's own beats (`at_step`), and on days that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). The
+the morning's own beats (`at_step`), saying the figure's `again` line in place of the scene's on a day she has not just moved (`step_lines`), and on days that pass unplayed it rides along unseen, and the skip and wait previews list the figure's short `passing` line (`passed`). The
 reports are riding scenes (`days.riding`): a report's `when` names the post on `hold`'s `report` reading, which is her
 post on a played day unless the window shows her there today or did on a played clear day since she reached it
 (`report_due`; it never shows the back step, so that post's report is always due). The scene's own `when` says the rest:
@@ -87,6 +87,21 @@ def seen_posts(state: State, world: World) -> tuple[int, ...]:
         return ()
     posts = (stands_at(state, world, state.day), shopkeeper_at(state, world, state.day))
     return tuple(p for p in posts if p is not None and p != BACK_STEP)
+
+
+def moved(state: State, day: int) -> bool:
+    """Her post on `day` is not the one she stood at the day before: where she has just come to."""
+    return post_on(state, day) != post_on(state, day - 1)
+
+
+def step_lines(state: State, world: World, scene: str, lines: tuple[str, ...]) -> tuple[str, ...]:
+    """`lines` for her back-step scene on the day she has just moved to her post; on every other day the figure's `again`
+    line for the scene played n times before (counted from `State.results`), the last one past the end."""
+    figure = world.content.figure
+    if figure is None or not figure.again or scene != figure.at_step or moved(state, state.day):
+        return lines
+    played = sum(1 for beat, _ in state.results if beat == scene)
+    return (figure.again[min(max(played - 1, 0), len(figure.again) - 1)],)
 
 
 def at_dawn(state: State, world: World, day: int) -> tuple[str, ...]:
