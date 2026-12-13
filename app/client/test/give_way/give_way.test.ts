@@ -35,6 +35,7 @@ assert.deepEqual(way.costs.map(wayCostText), [
 const FOOT = "Any ring you don't let go still needs tying again: the ferryman's keeping by Sunday 15 March, the almswoman's keeping by Thursday 19 March, and the miller's girl's keeping by Thursday 19 March.";
 assert.equal(wayRingsText(way.rings), FOOT);
 assert.equal(wayRingsText(way.rings.slice(0, 1)), "Any ring you don't let go still needs tying again: the ferryman's keeping by Sunday 15 March.", 'one ring: no "and"');
+assert.equal(wayRingsText(way.rings.slice(0, 2)), "Any ring you don't let go still needs tying again: the ferryman's keeping by Sunday 15 March and the almswoman's keeping by Thursday 19 March.", 'two rings: "and" with no comma');
 assert.equal(wayRingsText([]), null);
 
 const first = texts(visit);

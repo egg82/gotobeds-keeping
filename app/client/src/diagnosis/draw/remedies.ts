@@ -15,12 +15,14 @@ export function wayCostText(cost: Way['costs'][number]): string {
 }
 
 /** The grid's foot, before any row is chosen: each ring the choice is about that falls due this week, by its last renewable
- * night ("..., the almswoman's keeping by Thursday 19 March, and the miller's girl's keeping by Thursday 19 March."). Null for none. */
+ * night ("..., the almswoman's keeping by Thursday 19 March, and the miller's girl's keeping by Thursday 19 March."; the comma
+ * before "and" only with three or more). Null for none. */
 export function wayRingsText(rings: Way['rings']): string | null {
   const items = rings.map((r) => `${r.subject} by ${dayText(r.by)}`);
   const last = items.pop();
   if (last === undefined) return null;
-  return `Any ring you don't let go still needs tying again: ${items.length === 0 ? last : `${items.join(', ')}, and ${last}`}.`;
+  const head = items.length === 0 ? '' : `${items.join(', ')}${items.length > 1 ? ',' : ''} and `;
+  return `Any ring you don't let go still needs tying again: ${head}${last}.`;
 }
 
 export function drawWayRings(doc: Document, visit: CounterView): HTMLElement | null {

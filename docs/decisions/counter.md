@@ -668,7 +668,8 @@ whose last renewable night falls in the week strip's week: "Any ring you don't l
 ferryman's keeping by Sunday 15 March, the almswoman's keeping by Thursday 19 March, and the miller's girl's keeping by
 Thursday 19 March." It says "ring", not "keeping", since a calling back's ring could be in the list. The view's
 `give_way.rings` carries each ring's `subject` (the whole phrase, `docs/decisions/workings.md`) and its last renewable night;
-the page joins them with "and" before the last and none for one, and draws no foot for none (design ruling, #963).
+the page joins them with "and" before the last ("A by X and B by Y" for two, a comma before the "and" only with three or
+more) and none for one, and draws no foot for none (design ruling, #963).
 
 The line says nothing of the endings: that a lapse is what Spread thin reads stays unspoken.
 
