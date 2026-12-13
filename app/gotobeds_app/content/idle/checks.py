@@ -6,9 +6,6 @@ from collections.abc import Iterator
 from ...engine import Calendar, Content, Idle
 from ..problem import Problem
 
-HELD_UNPLAYED = ("green_swithin",)
-"""Vignettes whose window holds no played day of their season, held until their day is moved (#966): St Swithin's day, 164, is skipped."""
-
 
 def check_idle(content: Content, calendar: Calendar) -> Iterator[Problem]:
     idle = content.idle
@@ -28,7 +25,7 @@ def check_idle(content: Content, calendar: Calendar) -> Iterator[Problem]:
     yield from _idle_windows(idle, calendar)
     played = {d.day for d in content.days.played}
     for i, v in enumerate(idle.vignettes):
-        if v.id not in HELD_UNPLAYED and (v.from_day is not None or v.to_day is not None) and not any(
+        if (v.from_day is not None or v.to_day is not None) and not any(
                 (v.from_day or 1) <= d <= (v.to_day or d) and v.season in (None, calendar.facts(d).season) for d in played):
             yield Problem(f"idle.vignettes[{i}].window", "no_played_day")
 

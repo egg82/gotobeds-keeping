@@ -814,7 +814,7 @@
   {"id": "idle_green_butter", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Everyone is paying in butter this week. There is nowhere left in the shop cool enough to keep it."},
   {"id": "idle_green_wheat", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The wheat up on the rise has started to turn at the top."},
   {"id": "idle_green_dust", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The street has gone to dust. When a cart goes by, you shut the door until it settles."},
-  {"id": "idle_green_swithin", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "An old man stands in the street on St Swithin's day with his face turned up to the sky."},
+  {"id": "idle_green_swithin", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "An old man in the street keeps his face turned up to the sky, counting off St Swithin's forty days."},
   {"id": "idle_green_flies", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The flies are bad. You keep a cloth over anything on the counter without a stopper."},
   {"id": "idle_green_dinner", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A girl carries her father's dinner out to the field, bread and cold bacon tied up in a cloth."},
   {"id": "idle_green_poppies", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The white poppies in the garden opposite have dropped their petals overnight. Only the heads are left."},

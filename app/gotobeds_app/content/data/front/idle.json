@@ -732,8 +732,8 @@
       "id": "green_swithin",
       "line": "idle_green_swithin",
       "season": "green",
-      "from_day": 164,
-      "to_day": 164,
+      "from_day": 165,
+      "to_day": 172,
       "source": "draft"
     },
     {

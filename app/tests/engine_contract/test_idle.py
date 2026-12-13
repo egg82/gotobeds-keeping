@@ -7,9 +7,7 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.content import load_content
 from gotobeds_app.content.checks import check_content
-from gotobeds_app.content.idle.checks import HELD_UNPLAYED
 from gotobeds_app.engine import (NO_CONTENT, ContentFormatError, Days, EndSlot, Idle, PlayedDay, Refused, Scene, Slot,
                                  State, Vignette, Wait, World, apply, calendar_from_data, closing, counter, new_game, replay,
                                  slot_done)
@@ -184,16 +182,6 @@ def test_the_checks_name_a_window_that_holds_no_played_day_of_the_vignettes_seas
     days = Days(played=tuple(PlayedDay(d, {s: () for s in Slot}, False, "draft") for d in (5, 10, 15, 205)), unplaced=(), riding=())
     found = {(p.where, p.reason) for p in check_content(replace(NO_CONTENT, idle=idle, days=days), _calendar(), {})}
     assert {w for w, r in found if r == "no_played_day"} == {"idle.vignettes[2].window", "idle.vignettes[3].window"}
-
-
-def test_every_held_unplayed_window_is_still_unplayed() -> None:
-    library = load_content()
-    idle = library.content.idle
-    assert idle is not None and HELD_UNPLAYED
-    played = {d.day for d in library.content.days.played}
-    for v in (v for v in idle.vignettes if v.id in HELD_UNPLAYED):
-        assert v.from_day is not None and v.to_day is not None
-        assert not any(v.from_day <= d <= v.to_day and v.season == library.calendar.facts(d).season for d in played), v.id
 
 
 def test_the_checks_name_unknown_ids_and_every_season_left_without_a_kind() -> None:
