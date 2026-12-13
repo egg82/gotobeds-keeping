@@ -5091,6 +5091,16 @@
               }
             ]
           },
+          "squeeze": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SqueezeView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "calls_back": {
             "anyOf": [
               {
@@ -5163,6 +5173,7 @@
           "move",
           "cart_next",
           "cart_missed",
+          "squeeze",
           "calls_back",
           "terms",
           "taken",
@@ -7686,6 +7697,27 @@
         ],
         "title": "SpeakerView",
         "description": "Who says a line: a villager, or the shop's own voice."
+      },
+      "SqueezeView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "villager",
+          "line"
+        ],
+        "title": "SqueezeView",
+        "description": "Another open promise needing an input of this one's recipe, while fewer of it are held and come before the later\ndue day than they need between them."
       },
       "StageView": {
         "properties": {

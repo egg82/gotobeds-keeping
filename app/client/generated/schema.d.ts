@@ -1510,6 +1510,7 @@ export interface components {
             move: components["schemas"]["MoveView"] | null;
             cart_next: components["schemas"]["CartDayView"] | null;
             cart_missed: components["schemas"]["CartDayView"] | null;
+            squeeze: components["schemas"]["SqueezeView"] | null;
             calls_back: components["schemas"]["CallBackView"] | null;
             /** Terms */
             terms: components["schemas"]["TermView"][];
@@ -2356,6 +2357,16 @@ export interface components {
             id: string | null;
             /** Name */
             name: string | null;
+        };
+        /**
+         * SqueezeView
+         * @description Another open promise needing an input of this one's recipe, while fewer of it are held and come before the later
+         *     due day than they need between them.
+         */
+        SqueezeView: {
+            ingredient: components["schemas"]["IngredientView"];
+            villager: components["schemas"]["PersonView"];
+            line: components["schemas"]["LineView"];
         };
         /** StageView */
         StageView: {

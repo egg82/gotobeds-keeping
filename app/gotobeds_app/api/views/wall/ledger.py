@@ -12,6 +12,7 @@ from ...day_views import DayView, day_at
 from ..items import CounterRemedyView, PersonView, person
 from ..sources import NeedView, inputs_for
 from .carts import CartDayView, MoveView, missed_cart, move_offer, next_cart
+from .squeeze import SqueezeView, squeeze_view
 from ..terms import TermView, offered_terms, taken_term
 from .let_go import LetGoView, let_go_view
 
@@ -60,6 +61,10 @@ class LedgerView(BaseModel):
     cart_missed: CartDayView | None
     """On a pool promise that lapses (`lapsing`, the End sheet's lapses): the last cart day inside its window that carried an
     input the shop lacked, with the note's line ("Josiah's cart had mustard seed on Friday."). None otherwise."""
+    squeeze: SqueezeView | None
+    """While `needs` is listed and another open promise needs an input of the recipe, with fewer of it held and coming
+    before the later due day than they need between them (`engine/supply/squeeze.py`): that input and the first such
+    promise's villager, whose line ends the note's line for it ("· Wilf's needs it too"). None otherwise."""
     calls_back: CallBackView | None
     """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
     return in); None unless `set_aside`."""
@@ -104,6 +109,7 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
                       move=move_offer(state, world, visit_id),
                       cart_next=next_cart(state, world, owes.id, due) if owes is not None and short else None,
                       cart_missed=missed_cart(state, world, visit_id, owes.id, due) if owes is not None and short and lapsing else None,
+                      squeeze=squeeze_view(state, world, owes.id, due, visit_id) if owes is not None and short else None,
                       calls_back=None if back is None else CallBackView(day=day_at(state, world, back[0]),
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],

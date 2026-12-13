@@ -56,7 +56,8 @@ def _lines(content: Content) -> tuple[tuple[str, str], ...]:
     return () if lots is None else (("bought", lots.bought), ("unbought", lots.unbought), ("unbought_some", lots.unbought_some),
                                     ("needs", lots.needs), ("missed", lots.missed), ("squeeze", lots.squeeze),
                                     ("squeeze_many", lots.squeeze_many), ("squeeze_others", lots.squeeze_others),
-                                    ("squeeze_others_many", lots.squeeze_others_many))
+                                    ("squeeze_others_many", lots.squeeze_others_many), ("needed_too", lots.needed_too),
+                                    ("needed_too_two", lots.needed_too_two), ("needed_too_others", lots.needed_too_others))
 
 
 def check_lots(content: Content, calendar: Calendar) -> Iterator[Problem]:

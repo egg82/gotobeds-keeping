@@ -289,6 +289,7 @@
    "move": null,
    "cart_next": null,
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": null,

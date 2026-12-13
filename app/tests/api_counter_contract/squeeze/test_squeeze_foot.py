@@ -6,6 +6,8 @@ from dataclasses import replace
 from gotobeds_app import engine
 from gotobeds_app.api.line_views import LineView
 from gotobeds_app.api.views.wall.remedy_from import remedy_from
+from gotobeds_app.api.views.wall.squeeze import foot_line
+from gotobeds_app.engine.supply.squeeze import Squeeze
 from gotobeds_app.services import shipped
 
 WORLD = shipped().world()
@@ -51,6 +53,16 @@ def test_several_rivals_name_the_first_in_ledger_order() -> None:
     assert foot(day36(owed(WILF, 38), hob)) == "Wilf and others are waiting on camphor too, and only one comes before Tuesday 17 March."
     assert foot(day36(owed(WILF, 38), hob, stock=(("camphor", 1),))) == (
         "Wilf and others are waiting on camphor too, and only two come before Tuesday 17 March.")
+
+
+def test_each_form_has_its_line() -> None:
+    """Shipped recipes take one unit each, so one rival with two coming is not reachable from a state yet."""
+    lots = WORLD.content.lots
+    assert lots is not None
+    forms = {(rivals, units): foot_line(lots, Squeeze("camphor", (WILF, HOB)[:rivals], units, 44)) for rivals in (1, 2) for units in (1, 2)}
+    assert forms == {(1, 1): "cart_squeeze", (1, 2): "cart_squeeze_many", (2, 1): "cart_squeeze_others", (2, 2): "cart_squeeze_others_many"}
+    many = next(line for line in WORLD.content.lines if line.id == "cart_squeeze_many")
+    assert "".join(span.text for span in many.spans) == "Wilf is waiting on camphor too, and only two come before Tuesday 17 March."
 
 
 def test_no_squeeze_says_nothing() -> None:
