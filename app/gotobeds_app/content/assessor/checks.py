@@ -14,6 +14,8 @@ def check_stages(content: Content, calendar: Calendar) -> Iterator[Problem]:
     if not any(e.id == law.visits_on for e in calendar.events):
         yield Problem("assessor.visits_on", "unknown_id")
     scenes, stages, lines = {s.id: s for s in content.scenes}, {s.id for s in law.stages}, {x.id for x in content.lines}
+    if law.unmet is not None and law.unmet.until not in scenes:
+        yield Problem("assessor.unmet.until", "unknown_id")
     named = [(f"assessor.stages[{i}].scene", s.scene) for i, s in enumerate(law.stages)]
     yield from (Problem(where, "unknown_id") for where, scene in [*named, ("assessor.warning", law.warning), ("assessor.call", law.call)]
                 if scene is not None and scene not in scenes)

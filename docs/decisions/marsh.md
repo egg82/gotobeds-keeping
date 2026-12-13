@@ -218,6 +218,12 @@ and writing it in the notebook he kept for the door (`cobb_back_door`, ruling on
 routine, not a stage. His stages end with the freeze after a fixed ending (#217), which keeps only that ending's own
 scenes; a test pins that none of his comes after the ending day.
 
+Until the shopkeeper has met him (his introduction, `cobb_introduced`, has recorded `seen`), no day the page shows names
+him: his calendar event reads "The inspector" (village name "Inspector") on the strip, the wall calendar, the saves list,
+the waitable list and every preview (design ruling on #981). The words and the scene are the content's, `unmet` in
+`assessor.json`; `api/day_views.py` swaps them in at the one place every shown day passes (`day_at`, `day_shown`), keyed
+on that result and never on text. The calendar's own names stay Cobb's.
+
 ## A regular's sign points at one patron's work, and only once the shop has done it
 
 A regular comes in for something ordinary and mentions a bit of luck that is really a sign of the magic (story bible,
