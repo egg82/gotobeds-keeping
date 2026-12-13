@@ -12,7 +12,8 @@ class When:
     bands: the beat comes only while that patron's trust stands in one of them (`standing/patrons.py`, `BANDS`). With
     `hold` set, `beat` is None and `states` are bands of that reading of the marsh's hold (`marsh/hold.py`). With
     `asked` set, `states` say whether that villager has asked for a keeping (`standing/patrons.py`, `ASKED_STATES`).
-    With `terms` set, `states` name the kind of terms that patron was last paid on (`counter/terms.py`). With `ending`
+    With `terms` set, `states` name the kind of terms that patron was last paid on (`counter/terms.py`), or with `job` set
+    too, the kind that one visit of theirs was paid on. With `ending`
     set, `states` name colourings of that ending: the beat comes only once it is the ending reached, coloured so
     (`endings/pick.py`). With `door` set, `states` name patrons: the beat comes only once that ending is the one reached
     with one of them at the door in its last scene. With `fiction` set, `states` name colourings: the beat comes only once
@@ -80,6 +81,8 @@ class When:
     """The villager whose first pool case of this season `states` names as right, wrong or none, or None."""
     made: str | None = None
     """`"any"` when `states` name whether any recipe has been made (`State.made`; `MADE_STATES`), or None."""
+    job: str | None = None
+    """With `terms`: the visit of that patron whose paid terms `states` names, in place of their last, or None."""
 
     @property
     def on_years(self) -> bool:
