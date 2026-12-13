@@ -13,8 +13,8 @@ beat's day until one brings it. The candidates, in order:
 - then, only when one of these has something to add, the same routes, patrons and leans again, with the scene's
   conditions steered by each of their other ways (`alternatives.py`), any ring it waits on lapsed never renewed, any
   recipe it waits on made where the day slot would end (`steer.stocking`), and the leaning toward the one colouring it
-  waits on, if any (`leanings.py`), which for The shop plays every route on file, declining new work at the counter once
-  a colouring short of the top has its promises kept.
+  waits on, if any (`leanings.py`), which for The shop plays every route on file with the back room shut, declining new
+  promises at the counter once those broken and owed reach the most its record band allows.
 
 The first run that brings the beat is played again with every invariant checked. A beat no candidate brings fails,
 unless `endings_held.json` holds it (`held.py`)."""
@@ -135,7 +135,7 @@ def _further(library: Library, when: When, day: int, routes: list[Route], conds:
                         _routed(route, (*prefix, *ahead))
                     for refuse in leaning.refusals:
                         yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays,
-                                        route.late, leaning.keeps, make)
+                                        route.late, leaning.breaks, make)
 
 
 def _came(run: Run, beat: str) -> bool:

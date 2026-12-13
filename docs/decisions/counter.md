@@ -310,9 +310,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   go or acted on, a serve, a trade, a decline; a beat let go unreached writes nothing). A customer let go is met, so
   their arrival plays once in the game, even when a repeating scene of theirs is passed over again, and a story beat
   of theirs later opens with no second arrival (#482). The simulator fails an arrival that plays twice in a game, not
-  only in a day. Its case counts toward the diagnosis ramp and the recipe floor, but never
-  toward the promises kept that colour the shop's last morning: a walk-in served on the spot was never promised anything
-  (design ruling on #428; `docs/decisions/endings.md, "The patron who trusts you most picks the ending"`, Colouring).
+  only in a day. Its case counts toward the diagnosis ramp, the recipe floor
+  and the counter's record that colours the shop's last morning, as a serve right or wrong and, when promised and let
+  go or lapsed, a promise broken (design ruling on #1089, replacing #428's; `docs/decisions/endings.md, "The counter's
+  record"`).
 - **No draw is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the
   draw is a pure function of the seed (`chance.py`, `nth`): the same seed brings the same customers to the same slot, and no command records a draw.
 

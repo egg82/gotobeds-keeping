@@ -5,6 +5,7 @@ waits on, and the player that plays a candidate staying up and refusing as it sa
 import random
 
 from gotobeds_app.engine import Renew, StayUp, Thread, When, apply
+from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN
 from gotobeds_app.sim.branches.check import together
 from gotobeds_app.sim.branches.shop import BACK_ROOM
 from gotobeds_app.sim.branches.terms import PREFIX
@@ -28,7 +29,9 @@ def test_a_scene_on_one_colouring_leans_toward_it_and_one_on_several_does_not():
     assert (sleep.stays, sleep.refusals, sleep.lean) == (FREE, ((),), {})
     assert (memories.stays, memories.refusals, memories.lean) == (TOPUP, (YEARS, (Renew,)), forgettings(lib))
     assert (light.stays, light.refusals) == (None, ((Renew,),))
-    assert (shop.every_route, shop.refusals) == (True, (BACK_ROOM,))
+    assert (shop.every_route, shop.refusals, shop.breaks) == (True, (BACK_ROOM,), POOR_BROKEN - 1)
+    assert [leanings(lib, _ending(*c, ending="the_shop"))[0].breaks for c in (("few",), ("many",), ("some", "many"))] == \
+        [None, KEPT_BROKEN, KEPT_BROKEN], "each shop band's most broken promises; several colourings lean to the best"
     assert leanings(lib, _ending("memories", "sleep", "years", "light")) == ()
 
 

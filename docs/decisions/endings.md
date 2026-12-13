@@ -65,10 +65,11 @@ years alone are more payments than `LIGHT_MOST`): years (each keeping or calling
 forgetting burns several memories at once. At most `LIGHT_MOST` payments in all gives the light version. Everyone else
 is all right can only be sleep or light, since no keeping, calling back or forgetting is worked in it, so a scene keyed
 on another of its colourings is refused by the content check (story bible: "two versions"). The shop is
-coloured by promises kept at the counter, the diagnosis and ask visits concluded there with one of their outcomes: few,
-some or many customers on the last morning. The front room's ordinary customers are not among them, since a walk-in
-served on the spot was never promised anything; they count toward the diagnosis ramp and the recipe floor only
-(design ruling on #428). Every threshold is a placeholder the simulator reads out.
+coloured by the counter's record (below, "The counter's record"): few customers on the last morning for a poor record,
+some for a mixed one, many for a kept one (design ruling on #1089, replacing #428's promises kept, which left the
+ordinary customers out). The simulator reaches each by playing every route with the back room shut, declining new
+promises at the counter once those broken and still owed reach the band's most (`sim/scenes/leanings.py`). Every
+threshold is a placeholder the simulator reads out.
 
 **One scene mechanism.** A scene keys on the ending through a `when` on `ending` naming colourings
 (`{"ending": "the_shop", "is": ["few"]}`), and on the patron at its door through a `when` on `door`

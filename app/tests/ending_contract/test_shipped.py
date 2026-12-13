@@ -1,15 +1,15 @@
 """The shipped endings: a save that never opens the back room reaches The shop the day after Martinmas, its scenes come in
-order, coloured by the promises kept at the counter; the ending stays fixed whatever is done after; Abner's last offers,
+order, coloured by the counter's record; the ending stays fixed whatever is done after; Abner's last offers,
 turned down, are echoed that morning; and the simulator's ending check goes red on a moved ending or a broken rule."""
 from dataclasses import replace
 
 from gotobeds_app.engine import Reached, State, WaitFor, apply, ending, fix
+from gotobeds_app.engine.standing.record import KEPT_BROKEN
+from gotobeds_app.minigames.diagnosis import winners
+from gotobeds_app.services import shipped
 from gotobeds_app.sim.story.endings import broken_rule, check_ending
 from tests.ending_contract.build import on, world
 from tests.ending_contract.shipped_walk import beats as _beats, shipped_world as _world, walk as _walk
-
-KEPT = ("bryony_gran_tired", "bryony_sleep_tea")
-"""A promise kept at the counter."""
 
 
 def _martinmas() -> State:
@@ -34,10 +34,17 @@ def test_a_save_that_made_linctus_hears_the_shop_known_for_it_and_its_new_label_
     assert _beats(made) == ["shop_last_morning", "shop_few", "shop_new_label", "cobb_call_forty"]
 
 
-def test_the_more_promises_kept_the_fuller_the_last_morning():
+def test_the_better_the_counters_record_the_fuller_the_last_morning():
     state = _martinmas()
-    assert _beats(_unfixed(replace(state, results=(*state.results, *(KEPT,) * 6))))[1] == "shop_some"
-    assert _beats(_unfixed(replace(state, results=(*state.results, *(KEPT,) * 12))))[1] == "shop_many"
+    (visit, _, _), = state.diagnosed
+    answer = winners(shipped().cases[_world().content.visit_by_id[visit].case or ""])[0]
+
+    def morning(right: int, broken: int = 0) -> str:
+        served = replace(state, diagnosed=(*state.diagnosed, *((visit, answer.condition, answer.remedy),) * right),
+                         let_down=(*state.let_down, *((visit, "none", 5),) * broken))
+        return _beats(_unfixed(served))[1]
+    assert [morning(2), morning(3), morning(3, KEPT_BROKEN + 1)] == ["shop_some", "shop_many", "shop_some"], \
+        "the walk's one wrong serve beside two right is 66%, beside three 75%; a promise past the kept edge thins it"
 
 
 def test_wat_comes_to_the_window_when_kit_went_to_saltcote():

@@ -1,8 +1,8 @@
 """The ending scenes' check (`sim/scenes/endings.py`) goes red on a scene waiting on an ending that no route on file
 brings, stays quiet on one a route brings, and judges only the held lines of the beats it checked. A sharded sweep steers each scene in one shard, and leaves a held
 line naming no scene to the combine step (`absent`). A beat a scene waits
-on unmet is not steered to come, The shop's middle colouring has a candidate that stops taking work in its band, and a
-scene waiting on a recipe made has a candidate that makes it."""
+on unmet is not steered to come, The shop's middle colouring has a candidate that stops making promises at its band's
+most broken, and a scene waiting on a recipe made has a candidate that makes it."""
 
 import json
 import random
@@ -15,7 +15,7 @@ import pytest
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, Decline, Make, Slot, When, new_game, when_of
-from gotobeds_app.engine.endings.colour import SHOP_BANDS
+from gotobeds_app.engine.standing.record import POOR_BROKEN
 from gotobeds_app.sim import play
 from gotobeds_app.sim.run import Failure, Run
 from gotobeds_app.sim.scenes import check_ending_scenes, endings
@@ -107,13 +107,13 @@ def test_a_beat_aimed_unmet_is_not_steered_to_come():
     assert waits and not [a for a in aims(world, "lettice_cups_again", "unmet") if a[0] in waits]
 
 
-def test_some_customers_has_a_candidate_that_declines_work_once_its_band_is_kept():
+def test_some_customers_has_a_candidate_that_declines_promises_once_its_band_is_broken():
     lib = library()
     world = lib.world()
     _, day, when = next(t for t in ending_beats(world) if t[0] == "shop_some")
     start = new_game(1, world)
-    kept = replace(start, results=(*start.results, *(("bryony_tom_cough", "bryony_told"),) * SHOP_BANDS[0]))
-    asked = [candidate_player(world, c)(kept, lib, world, random.Random(1)) for c in candidates(lib, "shop_some", day, when)]
+    broken = replace(start, let_down=(("bryony_tom_cough", "none", 1),) * (POOR_BROKEN - 1))
+    asked = [candidate_player(world, c)(broken, lib, world, random.Random(1)) for c in candidates(lib, "shop_some", day, when)]
     assert Decline("bryony_gran_tired") in asked
 
 
