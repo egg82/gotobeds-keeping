@@ -562,6 +562,8 @@ export interface components {
          * @description Cobb, the county's inspector of remedies, who reads the church door each week.
          */
         AssessorView: {
+            /** Unmet Name */
+            unmet_name: string | null;
             /** Level */
             level: number;
             /** Stage */
