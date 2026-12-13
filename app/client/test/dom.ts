@@ -22,6 +22,7 @@ export class FakeElement {
   className = '';
   type = '';
   open = false;
+  disabled = false;
   readonly dataset: Record<string, string> = {};
   readonly attrs: Record<string, string> = {};
   readonly style = { props: {} as Record<string, string>, setProperty(k: string, v: string) { this.props[k] = v; } };

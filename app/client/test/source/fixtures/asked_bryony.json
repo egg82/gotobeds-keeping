@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 49,
+  "save_id": 42,
   "commands": 15,
   "day": 4,
   "month": 2,
@@ -8,7 +8,7 @@
   "weekday": "thursday",
   "feast": null,
   "village_names": [
-   "Cobb"
+   "Inspector"
   ],
   "moon": "waning_gibbous",
   "season": "winter",
@@ -938,6 +938,7 @@
   },
   "figures": [],
   "assessor": {
+   "unmet_name": "The inspector",
    "level": 0,
    "stage": null,
    "stages": [
@@ -975,13 +976,13 @@
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Inspector"
      ],
      "moon": "waning_gibbous",
      "events": [
       {
        "id": "cobb",
-       "name": "Cobb",
+       "name": "The inspector",
        "hour": 10
       }
      ],
@@ -1002,13 +1003,13 @@
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Inspector"
      ],
      "moon": "waning_crescent",
      "events": [
       {
        "id": "cobb",
-       "name": "Cobb",
+       "name": "The inspector",
        "hour": 10
       }
      ],
@@ -1051,13 +1052,13 @@
     "years_ahead": 0,
     "feast": null,
     "village_names": [
-     "Cobb"
+     "Inspector"
     ],
     "moon": "waning_gibbous",
     "events": [
      {
       "id": "cobb",
-      "name": "Cobb",
+      "name": "The inspector",
       "hour": 10
      }
     ],
@@ -1077,13 +1078,13 @@
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Inspector"
      ],
      "moon": "waning_gibbous",
      "events": [
       {
        "id": "cobb",
-       "name": "Cobb",
+       "name": "The inspector",
        "hour": 10
       }
      ],

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 5,
+  "save_id": 9,
   "commands": 1,
   "day": 1,
   "month": 2,
@@ -426,6 +426,7 @@
   },
   "figures": [],
   "assessor": {
+   "unmet_name": "The inspector",
    "level": 0,
    "stage": null,
    "stages": [
@@ -464,13 +465,13 @@
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Inspector"
      ],
      "moon": "waning_gibbous",
      "events": [
       {
        "id": "cobb",
-       "name": "Cobb",
+       "name": "The inspector",
        "hour": 10
       }
      ],
@@ -719,13 +720,13 @@
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Inspector"
      ],
      "moon": "waning_gibbous",
      "events": [
       {
        "id": "cobb",
-       "name": "Cobb",
+       "name": "The inspector",
        "hour": 10
       }
      ],
