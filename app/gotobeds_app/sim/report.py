@@ -14,6 +14,7 @@ from .story.measured import MIN_N, SAMPLE_LIMIT
 from .policies import Measured, Taken, unfound, unpicked
 from .guarantee.pays import policy_rows, run_fields
 from .readout import REPEAT_TARGET, RUN_HOURS
+from .guarantee.refusing import Echoes
 from .run import Failure, Run
 from .story.close import tally
 from .story.marks import Density
@@ -48,6 +49,13 @@ def print_guaranteed(run: Run) -> None:
               violations=len(run.failures))
     for failure in run.failures:
         print_failure(failure)
+
+
+def print_refusing(run: Run, echoes: Echoes) -> None:
+    """One refuse-everything run's echo numbers (`refusing.py`)."""
+    logs.info(LOG, "sim.refusing", seed=run.seed, final_day=run.state.day, commands=len(run.log), shown=echoes.shown,
+              most_in_a_day=echoes.most_in_a_day, most_per_season=echoes.most_per_season, repeated=echoes.repeated,
+              held=echoes.held, dropped=echoes.dropped, violations=len(echoes.problems))
 
 
 def print_branch(branch: Branch) -> None:
