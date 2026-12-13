@@ -750,7 +750,6 @@
   {"id": "idle_green_garland", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Two children come to the door with a garland on a stick. They lift the cloth to show you the doll inside it."},
   {"id": "idle_green_bounds", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The parish goes by walking the bounds. The boys at the back are hitting the hedges with sticks."},
   {"id": "idle_green_cold", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A small boy with a summer cold wipes his nose on his sleeve all the way along the counter."},
-  {"id": "idle_green_whitsun", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A girl comes out of her door in a new ribbon and walks to church with her head held very still."},
   {"id": "idle_green_oak", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A man passes with an oak sprig in his hat. Behind him, a boy with a fistful of nettles checks every hat that passes."},
   {"id": "idle_green_hoeing", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Up on the rise a row of women are hoeing the beans, moving up the field together."},
   {"id": "idle_green_gooseberries", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A woman sits on her step topping and tailing gooseberries into her apron."},

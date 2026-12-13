@@ -623,14 +623,6 @@
       "source": "draft"
     },
     {
-      "id": "green_whitsun",
-      "line": "idle_green_whitsun",
-      "season": "green",
-      "from_day": 112,
-      "to_day": 113,
-      "source": "draft"
-    },
-    {
       "id": "green_oak",
       "line": "idle_green_oak",
       "season": "green",
