@@ -31,7 +31,8 @@ what it rejected are in its `docs/decisions/saves.md`<!--external-->, and the co
 
 During a deploy the old and new builds answer at once and the gateway balances per request. So every response names
 its build in a header, the page loads only its own build's bundle, a save is written by one request at a time and only
-forward, and a pod asked for a save last written by a newer build answers `save_unavailable` and writes nothing.
+forward, and a pod asked for a save last written by a newer build answers `save_unavailable` and writes nothing, logging one `save.refused` line with the save id, its
+stored release, its own release and the reason.
 
 Test fixtures name sites `site-a` and `site-b`, never a real one. The client's API fixtures are JSON captured from
 the running API (each set's `capture.py` under `app/client/test/*/fixtures/`), never shapes written by hand. The API
