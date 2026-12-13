@@ -12,7 +12,7 @@ from gotobeds_app.content.forgettings import check_forgettings, forgettings_from
 from gotobeds_app.content.forgettings.shapes import answers, twins
 from gotobeds_app.engine import ContentFormatError
 from gotobeds_app.minigames import forget
-from tests.content_contract.build import GONE, calendar, content, data, put, write
+from tests.content_contract.build import GONE, calendar, content, data, lapse_echo, put, write
 from tests.minigames.forget.sample import first_data, herb
 from tests.sim_contract.lib import library
 
@@ -25,7 +25,7 @@ def test_the_loader_reads_forgetting_cases_only_when_the_file_is_there(tmp_path:
     assert load_content(write(data(), tmp_path / "none"), calendar()).forgettings == {}
     balm = {"id": "balm", "inputs": {"mint": 1}, "hours": [1], "makes": "balm", "known_from": {"day": 1, "slot": "morning"},
             "source": "draft"}
-    directory = write(put(forgetting(data()), ("recipes",), [balm]), tmp_path / "some")
+    directory = write(lapse_echo(put(forgetting(data()), ("recipes",), [balm])), tmp_path / "some")
     (directory / "workings").mkdir()
     (directory / "workings" / "forgettings.json").write_text(json.dumps([first_data()]))
     lib = load_content(directory, calendar())

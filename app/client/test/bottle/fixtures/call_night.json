@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 361,
+ "commands": 362,
  "day": 149,
  "month": 6,
  "day_of_month": 30,
@@ -65,6 +65,7 @@
    "declinable": false,
    "let_go": {
     "promise_broken": true,
+    "ordinary_customer": false,
     "ring": "The mare's browband",
     "no_second_chance": {
      "id": "wat",
@@ -101,7 +102,7 @@
    "id": "camphor",
    "kind": "ingredient",
    "name": "Camphor",
-   "icon": "salt",
+   "icon": "camphor",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -110,7 +111,7 @@
    "id": "cloves",
    "kind": "ingredient",
    "name": "Cloves",
-   "icon": "salt",
+   "icon": "cloves",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -137,7 +138,7 @@
    "id": "ginger",
    "kind": "ingredient",
    "name": "Ginger",
-   "icon": "salt",
+   "icon": "ginger",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -146,7 +147,7 @@
    "id": "goose_fat",
    "kind": "ingredient",
    "name": "Goose fat",
-   "icon": "salt",
+   "icon": "goose_fat",
    "count": 1,
    "no_more": false,
    "ebba_notes": []

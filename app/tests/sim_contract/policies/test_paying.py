@@ -221,7 +221,7 @@ def test_a_policy_s_rows_count_the_runs_each_squeeze_bound_in() -> None:
 
 
 def test_a_coverage_walker_is_left_out_of_the_squeeze_readouts(caplog: pytest.LogCaptureFixture) -> None:
-    assert [p.name for p in load_policies() if p.coverage] == ["lets_bryony_down"]
+    assert [p.name for p in load_policies() if p.coverage] == ["lets_bryony_down", "misreads_the_symptom"]
     reach = Reach()
     reach.trades.append(Trades())
     for policy in (POLICIES["lets_bryony_down"], POLICIES["careful"]):

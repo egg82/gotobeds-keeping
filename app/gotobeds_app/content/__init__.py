@@ -51,7 +51,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   with no seasons is checked as season `None`), and at `idle.plain.<season>.day<d>` for the first day of each run, over a
   year from day 1, whose `from_day`/`to_day` windows leave that season's plain pool empty. A vignette's line counts as heard, said in the shop's voice or any villager's.
   The ordinary customers, after idle: as `customers/checks.py` says (`unknown_id`, `not_plain`, `not_a_beat_condition`, `not_placed`, `no_customers`,
-  `too_many_customers`); a pool visit counts as placed.
+  `too_many_customers`, `no_echo`); a pool visit counts as placed.
   `check_achievements(content)` (`grimoire_checks.py`): `unknown_id` at `achievements[i].earned_by.<kind>` for a `way`
   patron whose page has no finishing piece, a `named` patron with no line on Ebba's list (other than `"any"`), a
   `saltcote` other than `"changed"` or with no count, a `working` that is no kind of working, or a `met` no reply meets.
@@ -109,7 +109,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_asker_echoes(content, threadings, unthreadings, callings, forgettings)` (`offers/asker_echo.py`): `no_asker_echo` at `visits[i].on_outcome.<pick>`
   (detail: the outcome) for each outcome an ask visit records when a pick meets the request and owes night work (`outcomes_of` over that reply) with no
   `echo` scene whose `when` has that visit standing in the outcome, whatever its cast, unless the visit's `reaction`
-  maps that outcome to visits or scenes; `unknown_id` at `visits[i].reaction.<outcome>` for a name that is neither;
+  maps that outcome to visits or scenes; `no_lapse_echo` at `visits[i].on_outcome.<pick>` for a non-pool visit whose reply owes work and no scene reads its lapse (`lapsed` naming it, or it standing `none`) that is an `echo` or casts its villager; `unknown_id` at `visits[i].reaction.<outcome>` for a name that is neither;
   `reaction_not_keyed` there for each named one whose `when` does not have the visit in that outcome.
   `check_second_chances(content)` (`offers/second_chance.py`): `unknown_id` at `visits[i].second_chance_of`; `not_a_second_chance`
   there for a visit that is not an ask visit, or a first that is not an ask or diagnosis visit of the same villager, is itself a second chance, or has another;

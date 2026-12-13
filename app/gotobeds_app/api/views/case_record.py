@@ -32,7 +32,9 @@ def case_record(state: engine.State, world: engine.World, named: Named, entry: e
     result = next((r for b, r in reversed(state.results) if b == visit_id), None)
     visit = next((v for v in world.content.visits if v.id == visit_id), None)
     served = next(((c, r) for v, c, r in reversed(state.diagnosed) if v == visit_id), None)
-    if result is None or result == "none" or served is None or visit is None or visit.case is None:
+    if result == "let_go":
+        return CaseRecordView(lines=[words.let_go])
+    if result is None or result in _UNSEEN or served is None or visit is None or visit.case is None:
         return CaseRecordView(lines=[words.not_seen_to])
     reply = visit.on_outcome.get(result)
     found, did = named(visit.case, *served)
@@ -40,6 +42,20 @@ def case_record(state: engine.State, world: engine.World, named: Named, entry: e
              dict(entry.went).get(result),
              words.real_trouble if reply is not None and reply.meets == "real_problem" else None]
     return CaseRecordView(lines=[x for x in lines if x is not None])
+
+
+_UNSEEN = ("none", "let_go", "left")
+"""The results a visit ends on without a remedy given: lapsed, let go or turned away."""
+
+
+def _evidenced(state: engine.State, world: engine.World, entry: engine.Entry) -> bool:
+    """`entry`'s visit was seen to: its last result is a remedy's outcome given (not lapsed, let go or turned away) and
+    what was named and given is on `State.diagnosed`."""
+    if not isinstance(entry.learned, engine.Concluded):
+        return False
+    visit = entry.learned.visit
+    result = next((r for b, r in reversed(state.results) if b == visit), None)
+    return result is not None and result not in _UNSEEN and any(v == visit for v, _, _ in state.diagnosed)
 
 
 def misread_line(world: engine.World, case_id: str, condition: str, found: str | None) -> str | None:
@@ -72,12 +88,13 @@ class FamilyRecordView(BaseModel):
 
 
 def family_record(state: engine.State, world: engine.World, named: Named, family: str) -> FamilyRecordView:
-    """The record of the visit of `family` (the line its requests open on) written last on this save, or an empty view
-    while there is none."""
+    """The record of the visit of `family` (the line its requests open on) written last on this save that was seen to
+    (`_evidenced`), else the one written last, or an empty view while there is none."""
     visits = {v.id for v in world.content.visits if v.kind == "diagnosis" and v.request[0] == family}
     entries = {e.id: e for e in world.content.grimoire.entries
                if isinstance(e.learned, engine.Concluded) and e.learned.visit in visits}
-    last = next(((e, day) for e, day in reversed(state.learned) if e in entries), None)
+    written = [(e, day) for e, day in reversed(state.learned) if e in entries]
+    last = next((w for w in written if _evidenced(state, world, entries[w[0]])), written[0] if written else None)
     if last is None:
         return FamilyRecordView(asked=None, written=None, record=None)
     entry = entries[last[0]]

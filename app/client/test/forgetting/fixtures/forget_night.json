@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 163,
+ "commands": 164,
  "day": 44,
  "month": 3,
  "day_of_month": 17,
@@ -76,6 +76,7 @@
    "declinable": false,
    "let_go": {
     "promise_broken": true,
+    "ordinary_customer": false,
     "ring": null,
     "no_second_chance": null
    },
@@ -108,7 +109,7 @@
    "id": "camphor",
    "kind": "ingredient",
    "name": "Camphor",
-   "icon": "salt",
+   "icon": "camphor",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -117,7 +118,7 @@
    "id": "cloves",
    "kind": "ingredient",
    "name": "Cloves",
-   "icon": "salt",
+   "icon": "cloves",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -144,7 +145,7 @@
    "id": "ginger",
    "kind": "ingredient",
    "name": "Ginger",
-   "icon": "salt",
+   "icon": "ginger",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -153,7 +154,7 @@
    "id": "goose_fat",
    "kind": "ingredient",
    "name": "Goose fat",
-   "icon": "salt",
+   "icon": "goose_fat",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -162,7 +163,7 @@
    "id": "mustard_seed",
    "kind": "ingredient",
    "name": "Mustard seed",
-   "icon": "salt",
+   "icon": "mustard_seed",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -171,7 +172,7 @@
    "id": "pearl_barley",
    "kind": "ingredient",
    "name": "Pearl barley",
-   "icon": "salt",
+   "icon": "pearl_barley",
    "count": 1,
    "no_more": false,
    "ebba_notes": []

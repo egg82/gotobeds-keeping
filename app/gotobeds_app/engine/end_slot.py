@@ -11,6 +11,7 @@ from typing import Literal
 from .back_room.call import staying, stays_until
 from .back_room.wall import giving_way
 from .counter import let_go, visits
+from .counter.lapsing.pool_echo import pool_scenes
 from .calendar import DayFacts
 from .day import ORDER, Slot
 from .errors import Refused
@@ -168,9 +169,10 @@ def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
     wants = holding(state, world)
     state = walk_past(state, wants)
     ahead: list[Ahead] = []
-    gone = state
-    for beat, after in let_go.going(state, world):
-        ahead.append(_ahead(gone, after, world, beat))
+    gone, echoes = state, pool_scenes(world)
+    for i, (beat, after) in enumerate(let_go.going(state, world)):
+        if i == 0 or beat not in echoes:
+            ahead.append(_ahead(gone, after, world, beat))
         gone = after
     entered, lapses, stays, skip = _cross(state, world)
     line = None if skip is None else skip.line
@@ -186,7 +188,8 @@ def run_end_slot(state: State, world: World) -> tuple[EndSlotPreview, State]:
 def preview_end_slot(state: State, world: World) -> EndSlotPreview:
     """What `EndSlot()` would do from `state`; it is never refused. Changes nothing.
     Invariant: `apply(state, EndSlot(), world)` enters `next_slot` of day `arrives.day` with its full hours (none in a
-    slot the calendar closes) and no beat behind; each beat of `ahead` has gone as `effect` says, the `Open` entries
+    slot the calendar closes) and no beat behind; each beat of `ahead` has gone as `effect` says (a pool echo behind the
+    counter is not among them: it goes as if it never came, `counter/lapsing/pool_echo.py`), the `Open` entries
     appended to the ledger in order; and exactly the commissions of `lapses` are gone from the ledger, recording
     `"none"` in that order. When `skipped` is not empty the ledger it lands with is empty: a skip never passes open
     work."""

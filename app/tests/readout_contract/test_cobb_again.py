@@ -9,7 +9,7 @@ import pytest
 from gotobeds_app.engine import Next, Slot, State
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.readout import Readout
-from gotobeds_app.sim.report import print_cobb_again
+from gotobeds_app.sim.story.cobb.report import print_cobb_again
 from gotobeds_app.sim.run import Run
 
 WORLD = shipped().world()

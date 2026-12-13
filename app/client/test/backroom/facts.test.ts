@@ -121,8 +121,8 @@ assert.equal(ringFacts({ ...kit, let_lapse: true, renewal: null }, before.costs)
 // calendar's weekday): the slip names Wat and the last night, not a deadline.
 const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', left_with_you: 'the band', villager: { id: 'wat', name: 'Wat Fenner', portrait: null },
   due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' },
-  let_go: { promise_broken: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true, refused: null, sticks_mark: null, mark_on: null, flips_mark: false,
+  let_go: { promise_broken: false, ordinary_customer: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true, refused: null, sticks_mark: null, mark_on: null, flips_mark: false,
   first: true };
 const staysSlip = callFacts(stays, [], before.costs, null);
 assert.deepEqual([staysSlip.who, staysSlip.due], ['Wat Fenner', 'Lapsed · can still be called back until Friday night']);
-assert.deepEqual(staysSlip.letGo, { visit: 'v', first: 'Wat', view: { promise_broken: false, ring: 'The band', no_second_chance: null } });
+assert.deepEqual(staysSlip.letGo, { visit: 'v', first: 'Wat', view: { promise_broken: false, ordinary_customer: false, ring: 'The band', no_second_chance: null } });

@@ -452,6 +452,45 @@
      },
      "closed_by": null,
      "record": null
+    },
+    {
+     "id": "case_ivy_stomach_bad",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ivy wanted warm ginger for a chill on her stomach. It came on after a supper of mutton she'd kept too long, and she had a fever.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     }
    ]
   },

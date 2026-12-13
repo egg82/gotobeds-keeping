@@ -155,6 +155,14 @@ def put(d: Data, path: tuple[str | int, ...], value: Any) -> Data:
     return d
 
 
+def lapse_echo(d: Data) -> Data:
+    """Add a castless echo scene reading the first visit standing `none`, and return `d` (a promise that can lapse has one)."""
+    d["scenes"].append({"id": "lapse_echo", "cast": ["bo", "ann"], "lines": ["scene_line", "shop_says"],
+                        "when": {"beat": d["visits"][0]["id"], "is": ["none"]}, "echo": True, "source": "design"})
+    d["days"]["unplaced"].append({"beat": "lapse_echo", "week": 1, "source": "draft"})
+    return d
+
+
 def entry(d: Data, kind: str, ident: str) -> Data:
     """The entry of `kind` with this id, inside `d` (mutate it in place)."""
     return next(e for e in d[kind] if e["id"] == ident)

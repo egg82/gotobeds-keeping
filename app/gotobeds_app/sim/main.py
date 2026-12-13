@@ -1,5 +1,5 @@
 """The command line: `python -m gotobeds_app.sim [--seeds N] [--days D] [--jobs J] [--floor | --reach | --endings |
---imperfect]`."""
+--imperfect | --refusing]`."""
 
 import argparse
 import logging
@@ -15,9 +15,11 @@ from .branches.shop import PLAYER as SHOP_PLAYER
 from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_held_lines, check_names, check_news_lines, check_reached, said_by, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_answers, print_asked, print_branch, print_cobb_again, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
-                     print_guaranteed, print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze, print_taking, print_pays)
+from .story.cobb.report import print_cobb_again
+from .report import (LOG, print_answers, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
+                     print_guaranteed, print_refusing, print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze, print_taking, print_pays)
 from .run import Failure, Run, play
+from .guarantee.refusing import failures as refusing_failures, refuse_everything
 from .guarantee.runs import imperfect_runs
 from .story.history import check_history, shown_entries
 from .story.marks import density_failures, load_floor, measure_density
@@ -177,6 +179,16 @@ def imperfect(library: Library, seeds: int, jobs: int = 1) -> list[Failure]:
     return failures
 
 
+def refusing(library: Library, seeds: int) -> list[Failure]:
+    """The refuse-everything player's runs, seeds 1..N each (`refusing.py`), printing each run's echo numbers and failures."""
+    found = list[Failure]()
+    for seed in range(1, seeds + 1):
+        run, echoes = refuse_everything(library, seed, target_day(library))
+        print_refusing(run, echoes)
+        found += refusing_failures(run, echoes)
+    return found
+
+
 def endings(library: Library, jobs: int, absent: list[Failure] | None = None) -> list[Failure]:
     """Every scene that waits on an ending, steered to it (`scenes/endings.py`), printing each and every failure; a sharded
     sweep plays the scenes its shard owns."""
@@ -213,6 +225,8 @@ def main(argv: Sequence[str] | None = None) -> int:
                         help="run only the scenes that wait on an ending, each steered to it (the nightly runs it on its own)")
     parser.add_argument("--imperfect", action="store_true",
                         help="run only the imperfect players, seeds 1..N each, for their acceptances' forks (the nightly runs it on its own)")
+    parser.add_argument("--refusing", action="store_true",
+                        help="run only the player who refuses every pool customer, seeds 1..N, for the echoes' rules (a named one-off, in no sweep)")
     parser.add_argument("--shard", default="1/1", metavar="I/N",
                         help="play shard I of N of the steered runs: the N jobs together play each once (`sweep/shard.py`)")
     parser.add_argument("--slice", type=Path, default=None, metavar="FILE",
@@ -233,6 +247,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     absent: list[Failure] | None = [] if args.summary is not None or picked is not None else None
     failures = floor(library, args.jobs) if args.floor else reach(library, args.seeds, args.jobs, args.summary) if args.reach else \
         endings(library, args.jobs, absent) if args.endings else imperfect(library, args.seeds, args.jobs) if args.imperfect else \
+        refusing(library, args.seeds) if args.refusing else \
         simulate(library, args.seeds, args.days, args.jobs, absent)
     if args.summary is not None and not args.reach:
         write_summary(args.summary, shard, absent or [] if picked is None else [])
@@ -242,6 +257,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         logs.info(LOG, "sim.slice", played=picked.kept, runs=picked.met, touched=picked.added, left=picked.left.total(),
                   unjudged=len(absent or []))
     logs.emit(LOG, logging.INFO if not failures else logging.ERROR, "sim.done", seeds=0 if args.floor or args.endings else args.seeds,
-              shard=args.shard, floor=args.floor, reach=args.reach, endings=args.endings, imperfect=args.imperfect,
+              shard=args.shard, floor=args.floor, reach=args.reach, endings=args.endings, imperfect=args.imperfect, refusing=args.refusing,
               violations=len(failures))
     return 1 if failures else 0

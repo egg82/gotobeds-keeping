@@ -9,7 +9,7 @@ import random
 from gotobeds_app.engine import EndSlot, LetItGo, Open, Slot, State, apply, recipe_for, short_between, unsourced_between
 from gotobeds_app.engine.state import replace as state_with
 from gotobeds_app.engine.supply.finish import finish_refusal
-from gotobeds_app.sim import play
+from gotobeds_app.sim import Readout, play
 from gotobeds_app.sim.guarantee.lapses import Lapses
 from gotobeds_app.sim.guarantee.misses import Misses
 from gotobeds_app.sim.guarantee.pays import settled_rows
@@ -83,7 +83,7 @@ def _owed_since_a_week(entry: Open) -> tuple[Misses, State]:
 def test_a_let_go_the_run_chose_is_no_miss() -> None:
     misses, before = _owed_since_a_week(Open(POOL, NIGHT.day, owes=REMEDY))
     after = apply(before, LetItGo(POOL), WORLD)
-    assert dict(after.results)[POOL] == "none"
+    assert dict(after.results)[POOL] == "let_go"
     assert misses.record(before, after, WORLD, LetItGo(POOL)) == []
     assert (misses.offered, misses.none_offered, misses.let_go) == (0, 0, 1)
 
@@ -114,6 +114,13 @@ def test_the_readout_counts_let_gos_and_lapses_apart_per_season() -> None:
     rows = settled_rows([lapses, Lapses()])
     assert rows[0] == {"season": season, "runs": 2, "let_go": 1, "lapsed": 2, "undiagnosed": 0, "gave_way": 0}
     assert rows[-1]["first_week_runs"] == (1 if NIGHT.day <= 7 else 0)
+
+
+def test_a_let_go_is_no_hand_over() -> None:
+    before = _owing(NIGHT, Open(POOL, NIGHT.day, owes=REMEDY))
+    readout = Readout()
+    readout.record(before, apply(before, LetItGo(POOL), WORLD), WORLD, LetItGo(POOL))
+    assert readout.hand_overs == 0 and dict(readout.lapses.let_go) == {WORLD.calendar.facts(NIGHT.day).season or "-": 1}
 
 
 def test_the_readout_counts_undiagnosed_commissions_and_rings_given_way_apart_from_lapses() -> None:

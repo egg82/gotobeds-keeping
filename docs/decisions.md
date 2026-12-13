@@ -76,12 +76,15 @@ whose heading is not in that file.
   promised (not a guided First's visit at the counter), and costs nothing.
 - [Open work can be let go now](decisions/counter.md): a commission with work promised, or a lapsed stay, can be let go
   at once, settling as its lapse would, behind a confirm that shows the cost.
+- [An ordinary customer let down is echoed](decisions/counter.md): a customer turned away, or whose promise is let go
+  or lapses, is noticed by a line on a later played morning from day 3, at most one a day and one of a kind per villager
+  a season.
 - [Every visit ends with the visitor going](decisions/counter.md): a visit ends on the visitor's last word and an exit
   line keyed on how it ended.
 - [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
   case view shows that ring read-only beside the feature.
 - [A row can be answered from the book](decisions/counter.md): a feature naming a case family shows that family's last
-  grimoire record under the grid as evidence only, never marked; Amos's green aches teach it.
+  grimoire record that was seen to under the grid as evidence only, never marked; Amos's green aches teach it.
 - [A choice shows what each way costs](decisions/counter.md): a remedy that lets a ring give way or releases it says which,
   and on what day, from the server; the first time, a line says what the two cost.
 - [A dilemma leaves two standing, and the page says so](decisions/counter.md): a case marked `dilemma` has two true
@@ -178,6 +181,8 @@ whose heading is not in that file.
   from the herb bed or the carter, each stating its hours and price.
 - [A made remedy is promised, then called back for](decisions/trade.md): an ordinary customer owed a remedy that must be
   made is promised it within the pool's `promise_days` (8), with the due date said; the call-back scene comes when it is set aside.
+- [Letting someone go is expected](decisions/trade.md): letting an ordinary customer go with their complaint is a choice, not a
+  failure; they are disappointed, and nothing else is taken from you.
 - [Pool remedies come from Ebba's shelf, not the routes](decisions/trade.md): dried herbs keep and the shelf is that
   stock, so a remedy has one nature across the pool; Wednesday picking routes were tried and rejected (#828).
 - [The cart holds its afternoon](decisions/trade.md): every carter day is played, and while the cart's order can be

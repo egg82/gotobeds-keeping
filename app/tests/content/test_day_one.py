@@ -116,6 +116,8 @@ def shared_cells(tables: dict[str, list[str]], picks: dict[str, tuple[int, int]]
 def test_no_two_items_shown_together_share_an_icon() -> None:
     tables = {f"calling {k}": [i.id for i in c.case.items] for k, c in LIB.callings.items()}
     tables |= {f"threading {k}": [ch.id for ch in t.charms] for k, t in LIB.threadings.items()}
+    tables["ingredients"] = [i.icon for i in LIB.content.ingredients if i.icon]
+    tables["remedies"] = [r.icon for r in LIB.content.remedies if r.icon]
     assert len(tables) > 15 and shared_cells(tables, PICKS) == []
 
 
