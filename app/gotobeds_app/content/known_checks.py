@@ -8,6 +8,7 @@ from collections.abc import Iterator
 from ..engine.counter.customers import off_on
 from ..engine.day import ORDER
 from ..engine import Calendar, Content, Recipe, Slot, Visit, World, recipe_for
+from ..engine.standing.recipes import pool_owes
 from .problem import Problem
 
 
@@ -21,10 +22,11 @@ def _known_at(content: Content, recipe: Recipe) -> tuple[int, Slot]:
 
 def _early(world: World, visit: Visit, day: int, slot: Slot) -> Iterator[tuple[str, tuple[str, ...]]]:
     """(outcome key, detail) for each reply of `visit` that owes a remedy whose recipe is not known yet at `day`'s `slot`:
-    the recipe, the day and slot it is known from, and the day and slot the visit comes."""
+    the recipe, the day and slot it is known from, and the day and slot the visit comes. A recipe whose remedy a pool visit
+    can owe is known once that remedy is owed (`standing/recipes.py`), so it is never early."""
     for k, r in visit.on_outcome.items():
         recipe = None if r.hands_over is None else recipe_for(world, r.hands_over)
-        if recipe is None:
+        if recipe is None or pool_owes(world, recipe):
             continue
         known_day, known_slot = _known_at(world.content, recipe)
         if (day, ORDER.index(slot)) < (known_day, ORDER.index(known_slot)):
@@ -44,8 +46,7 @@ def check_known(content: Content, calendar: Calendar) -> Iterator[Problem]:
 
 def pool_known(content: Content, calendar: Calendar) -> Iterator[Problem]:
     """`owed_before_known` at `customers.pool[i].visit` for a pool visit the draw can bring (`off_on`) on a played customer
-    day before the recipe of a remedy it can owe is known, the first such day named. Not yet among the load checks: the
-    shipped pool brings such visits on days 1 to 3, which waits on a design ruling (#984)."""
+    day before the recipe of a remedy it can owe is known, the first such day named."""
     world = World(calendar, content)
     pool = content.customers
     for i, c in enumerate(() if pool is None else pool.pool):

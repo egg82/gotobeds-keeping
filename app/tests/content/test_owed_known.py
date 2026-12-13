@@ -1,11 +1,12 @@
 """A remedy owed at the counter has a recipe known by then (`content/known_checks.py`, `owed_before_known`): the angelica
 draught keyed back on day 185 is caught for Maud's dropsy, placed on day 184 since #860 moved her years; keyed on her
-dropsy beat it moves with the visit. The pool half (`pool_known`) waits on a ruling: the shipped pool brings visits owing
-the day-4 recipes on days 1 to 3."""
+dropsy beat it moves with the visit. The pool brings visits owing the day-4 recipes on days 1 to 3 (`pool_known`); those
+recipes are known from the first promise owing their remedy, so none comes early."""
 from dataclasses import replace
 
 import pytest
 
+from gotobeds_app.content import known_checks
 from gotobeds_app.content.known_checks import check_known, pool_known
 from gotobeds_app.engine import Slot
 from gotobeds_app.services import shipped
@@ -32,6 +33,8 @@ def test_a_recipe_a_scene_teaches_in_the_visits_slot_counts_as_known():
     assert [v for v, _ in _flagged(replace(LIB.content, scenes=unguided))] == ["bryony_gran_tired"]
 
 
-@pytest.mark.xfail(strict=True, reason="#984: pool visits owing day-4 recipes come on days 1 to 3; waits on a ruling")
-def test_no_pool_visit_comes_before_the_recipe_it_can_owe_is_known():
+def test_no_pool_visit_comes_before_the_recipe_it_can_owe_is_known(monkeypatch: pytest.MonkeyPatch):
     assert list(pool_known(LIB.content, LIB.calendar)) == []
+    monkeypatch.setattr(known_checks, "pool_owes", lambda world, recipe: False)
+    early = {p.detail[0] for p in pool_known(LIB.content, LIB.calendar)}
+    assert early == {"goose_fat_rub", "warm_ginger", "barley_water", "camphor_ointment", "mustard_plaster", "oil_of_cloves"}

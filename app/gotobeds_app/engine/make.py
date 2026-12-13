@@ -6,7 +6,8 @@ stock into one counter remedy.
 
 - `unknown_recipe`: no recipe has that id, or it is not known yet: a recipe is known from its `known_day`'s
   `known_slot` onward (later slots that day, and every later day), or from the moment a scene whose `guides_make` names
-  it is at the counter (Ebba's label teaches the sleep tea straight after Bryony's visit), and after it is seen.
+  it is at the counter (Ebba's label teaches the sleep tea straight after Bryony's visit), and after it is seen, or,
+  for a recipe whose remedy a pool visit can owe, from the first accepted promise owing it (`standing/recipes.py`).
 - `wrong_slot`: the night is the back room's; only the morning and afternoon are front-counter slots.
 - `book_away`: the Assessor has Ebba's recipe book (`marsh/assessor.py`, `book_back`) and the recipe is not known by
   heart (`by_heart`: made until its hours reached the last entry of its list).
