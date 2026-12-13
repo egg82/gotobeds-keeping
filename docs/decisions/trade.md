@@ -74,28 +74,28 @@ source is the cart (`LedgerView.no_cart`, from `lots.none_left`). A lot bought t
 line, nor for the dated line. The days are fields from the rotation (`engine.cart_days`), the
 words content lines with fills, never parsed.
 
-## The herb shelf holds eight
+## The herb shelf holds a few of each plant
 
-The herb bed's plants together are capped at 8 on the shelf (`"cap": 8` on the `herb_bed` sourcing,
-`engine/supply/cap.py`), so tending with every spare hour cannot pile up herb fodder that pays the cart's lots for free
-and steps around the squeezes above. A tending that would carry the shelf past 8 brings only what fits, the room going
-to the plants held least first, ties in the bed's own order. Clipping in the bed's order was rejected: it gave the room to
-valerian and sage every time and starved angelica, which no lot takes (a planted-shelf test holds this, with the
-content-order control going red). A shelf already over 8 gets nothing from the bed and loses nothing. The squeeze
-counts the bed's coming herbs through the same cap, day by day (`engine/supply/squeeze.py`), so a full shelf whose bed
-brings no more of an input shows the squeeze the player will meet.
+Each of the herb bed's plants is capped on the shelf (`"cap": 3` on the `herb_bed` sourcing, `engine/supply/cap.py`),
+so tending with every spare hour cannot pile up herb fodder that pays the cart's lots for free and steps around the
+squeezes above. A tending brings each plant only up to the cap less what is held of it; what one plant holds never
+takes room from another. A plant already over the cap gets nothing from the bed and loses nothing. The squeeze counts
+the bed's coming herbs through the same cap, day by day (`engine/supply/squeeze.py`), so a plant at its cap whose bed
+brings no more shows the squeeze the player will meet.
 
-The number was ruled by the fallback set before the sweep: the most a shop holds at a cart afternoon by the median,
-about 3, plus one full tending of 5. A sweep of caps 6 to 20 on the week-1 camphor build (100 seeds each of the obliging,
-careful and two delaying players) found no violation, no herb promise left unkeepable and no lapse moved for the obliging
-and careful players at 8, and the held total never above it.
+The cap is per plant by design ruling on #991, replacing a total of 8 across the bed's plants (#1115). The
+total let plants the player never used fill the shelf, so a burning that binds three bog myrtle was refused for want of
+room the unused angelica and comfrey held; ranking the room by what is held least could not fix that, since nothing
+outranks a plant the player is not using. The cap is at least the most any one working, recipe or burning binds of a
+single plant (Tom's three bog myrtle), and the content check holds every binding to it. 3 is that floor; a measure of
+the number is to come.
 
 The card says what the cap cut: each plant `count` is what comes in now and `clipped` how many stay in the bed
-(`BringView`), with `cap` on the card (`SourcingView`), and the page adds "The shelf holds 8 of the bed's herbs, so 3
-aren't picked." ("so 1 isn't picked.") and "Not picked" under a plant that does not come. A cut plant is not kept for a
-later tending: each tending is clipped afresh. The offer's `brings` is the cut
+(`BringView`), with `cap` on the card (`SourcingView`), and the page adds "The shelf holds 3 sage at most, so 1 isn't
+picked." for each plant cut ("so 2 aren't picked." for more than one) and "Not picked" under a plant that does not come.
+A cut plant is not kept for a later tending: each tending is clipped afresh. The offer's `brings` is the cut
 one, and the simulator holds the engine to it (`source_shown`). The finish check at serve cuts the bed the same way
-(`engine/supply/finish.py`), so a promise whose plant cannot come in time from a full shelf is not shown as keepable.
+(`engine/supply/finish.py`), so a promise whose plant cannot come in time is not shown as keepable.
 
 ## A made remedy is promised, then called back for
 

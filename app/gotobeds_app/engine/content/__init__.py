@@ -57,8 +57,8 @@ sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "ho
              "brings": {ingredient id: int >= 1, ...} (at least 1), "wants"?: [remedy id, ...] (at least 1),
              "arrives_in_days"?: int >= 0 (default 0), "cap"?: int >= 1 (only where arrives_in_days is 0), "source"}
             a way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the shop holds;
-            arrives_in_days: what it brings reaches stock at that many days' dawn; cap: the most of its brings, together,
-            the shop holds after it, the room going to what is held least (`engine/supply/cap.py`)
+            arrives_in_days: what it brings reaches stock at that many days' dawn; cap: the most of each thing it brings
+            the shop holds after it (`engine/supply/cap.py`)
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", "backdrop"?: "counter" | "window" | "front" | "step" (the picture a scene's page draws behind
              the line), "figures"?: [post, ...] (at least 1; a still figure at each, 1 to 7 on the window, 0, the back

@@ -93,7 +93,7 @@ class Sourcing:
     verb: str = "Do it"
     """The word on its button: what the player does to take it up ("Buy" for a lot on the cart)."""
     cap: int | None = None
-    """The most of everything it brings, together, that the shop may hold after it (`supply/cap.py`); None: no cap."""
+    """The most of each thing it brings that the shop may hold after it (`supply/cap.py`); None: no cap."""
 
 
 @dataclass(frozen=True)

@@ -46,7 +46,7 @@ class SourcingView(BaseModel):
     brings: list[BringView]
     """In content order."""
     cap: int | None
-    """The most of everything it brings, together, the shop may hold (the herb shelf's eight); None when it has no cap."""
+    """The most of each thing it brings the shop may hold (the herb shelf's three of each plant); None when it has no cap."""
     wants: list[PriceView]
     """What it takes one of, counter remedies or ingredients, the first the shop holds; empty when it takes nothing."""
     lot: bool
