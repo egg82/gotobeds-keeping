@@ -79,6 +79,9 @@ whose heading is not in that file.
 - [An ordinary customer let down is echoed](decisions/counter.md): a customer turned away, or whose promise is let go
   or lapses, is noticed by a line on a later played morning from day 3, at most one a day and one of a kind per villager
   a season.
+- [A serious case let down is echoed by its ailment](decisions/counter.md): a case that worsens untreated, turned away
+  or missed, is echoed by a line keyed on its ailment; that echo and a harming reply's are protected: own count, never
+  dropped, ahead of an ordinary echo.
 - [Every visit ends with the visitor going](decisions/counter.md): a visit ends on the visitor's last word and an exit
   line keyed on how it ended.
 - [A case shows the evidence it asks about](decisions/counter.md): a feature whose evidence is a ring names it, and the
@@ -179,6 +182,8 @@ whose heading is not in that file.
 
 - [Sourcing is an afternoon's commitment, paid in hours and in kind](decisions/trade.md): the afternoon brings stock in
   from the herb bed or the carter, each stating its hours and price.
+- [The herb shelf holds eight](decisions/trade.md): tending brings only what keeps the bed's plants on the shelf at 8 or
+  fewer, the room going to the plants held least, and the card says how many stay in the ground.
 - [A made remedy is promised, then called back for](decisions/trade.md): an ordinary customer owed a remedy that must be
   made is promised it within the pool's `promise_days` (8), with the due date said; the call-back scene comes when it is set aside.
 - [Letting someone go is expected](decisions/trade.md): letting an ordinary customer go with their complaint is a choice, not a

@@ -12,7 +12,9 @@ from .items import HoldingView, IngredientView, PriceView, holding_view, price_v
 class BringView(BaseModel):
     ingredient: IngredientView
     count: int
-    """How many of it a `source` puts in stock."""
+    """How many of it a `source` puts in stock now, after the sourcing's `cap`."""
+    clipped: int
+    """How many more it would bring but for the `cap`: they stay where they are. 0 when nothing is cut."""
 
 
 class PayView(PriceView):
@@ -43,6 +45,8 @@ class SourcingView(BaseModel):
     """Hours of the slot a `source` spends: stated before the player commits, and exactly what it costs."""
     brings: list[BringView]
     """In content order."""
+    cap: int | None
+    """The most of everything it brings, together, the shop may hold (the herb shelf's eight); None when it has no cap."""
     wants: list[PriceView]
     """What it takes one of, counter remedies or ingredients, the first the shop holds; empty when it takes nothing."""
     lot: bool
@@ -70,9 +74,9 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
     arrives = day_at(state, world, state.day + s.arrives_in_days) if s.arrives_in_days > 0 else None
     return SourcingView(
         id=s.id, name=s.name, verb=s.verb, comes_with=event, brought_by=forager, arrives=arrives, hours=s.hours,
-        takeable=offer.refused is None, lot=said is not None, bought=(s.id, state.day) in state.bought, pays=pays,
-        brings=[BringView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n)
-                for x, n in s.brings],
+        takeable=offer.refused is None, lot=said is not None, bought=(s.id, state.day) in state.bought, pays=pays, cap=s.cap,
+        brings=[BringView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon), count=n, clipped=whole - n)
+                for (x, n), (_, whole) in zip(offer.brings, s.brings, strict=True)],
         wants=(wants := [price_view(world, r) for r in s.wants]),
         holdings=[*(holding_view(state, after, world, x, "ingredient") for x, _ in s.brings if arrives is None),
                   *(holding_view(state, after, world, r.id, r.kind) for r in wants)])

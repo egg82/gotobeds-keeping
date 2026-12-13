@@ -161,6 +161,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   shares Ivy's `sleep_grief_harvest` case, and is drawn only where Moss is not on his step, `hob_moss` declined, left, none or
   unmet (the states his bowl news line uses; the drove-gate line stays off unmet; in an unmet run its `grown` line is the first the player
   hears she is gone). It has its own missed exit, since the shared one has Hob wince.
+  Hob's sprain after the day-149 knot is an ankle (design ruling on #1093): `hob_ache_sprain_ankle_green` and `_harvest` keep
+  the wrist visits' case, clues and replies, with their own lines and learned-case records. Each is drawn once `hob_knot` is
+  anything but unmet, and the wrist visits only while it is unmet, so exactly one of each pair can come in every state. The
+  harvest ankle has its own signs line, since the sim fails a customer whose ask or signs line repeats one a sibling showed.
   The sleep copies add whether they have lost someone lately, the tooth copies whether the mouth tastes foul. Where one mark would
   single out a condition, a green table lets the other condition take that cell either way: wind takes a swollen cheek in the
   tooth tables, and grief takes dozing by day in the three sleep tables. The ague harvest case adds whether they have been sick
@@ -224,7 +228,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   with no chance in it (`engine/standing/first_case.py`). The row is keyed on the season's first day, never its name, so
   the winter that starts in December is not read as January's. A let-go visit writes no result and is never it, nor is a visit whose
   winning remedy also treats a second condition (the ten harvest dry coughs, stomach chills and stiff backs): its outcome
-  id cannot tell. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
+  id cannot tell. A remedy marked `no_dose` in its case (rest, and heartsease with company: nothing is measured out) is
+  never it either, so the season's reckoning falls to the next case: "took every dose as written" is not said of a
+  remedy with no dose. The line is also held, read as `none`, on a morning an echo of that villager's is due or has
+  shown (`echoing`, `engine/counter/lapsing/pool_echo.py`): it plays before the echo, and says the shop did well by them
+  where the echo says it let them down (#1087). A line held on a villager's last visit of a season is lost, since it
+  answers how the season's first remedy went and the case served already had its leave line. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
   say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark
   the player can see or hear"). A `given` span names what was given from the case remedy's `name`, quoted as the
   keeper said it, since lower-casing breaks names such as "Nothing, and sleep when they can". They come after the
@@ -596,7 +605,11 @@ with the coat she never confessed about. An echo of a lapse is the exception: it
 a turn-down brings its own echo and not that one as well (`docs/decisions/principles.md`, "Every choice leaves a mark
 the player can see or hear").
 
-Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_gran_refused`, keyed on `bryony_keep_gran` standing `"declined"` or `"left"`, plays on the funeral day after the cottage echo's "Bryony comes in still dressed in black": a castless line (Bryony does not mention the morning, and neither do you), then Bryony's (Gran never knew she asked). `echo_gran_lapsed` is the same two lines for the promise that lapsed, and is that promise's lapse echo: `"none"` alone cannot say who asked (a `none` after "Ask for it yourself" is a keeping you asked for), so it also holds only while Bryony has asked for a keeping (`State.asked`, a `when` on `asked`). That reads any keeping she asked for, so a Gran keeping the shop offered itself that lapsed, beside a cottage keeping she asked for, still plays it (a ring-level asker would close that; the branch sim cannot steer a cottage left unasked beside it). A keeping never reached stands `"unmet"`, not `"none"`, and has neither echo. The lines blame nobody.
+An ask let go unanswered is echoed like one turned down (#1093): Hob's Moss (`echo_hob_moss_left`), his forgetting (`echo_hob_forget_left`) and Ivy's forgetting (`echo_ivy_forget_left`) each have a scene on the day their declined echo stands, keyed on `"left"`. Where Hob was never brought to ask about Moss (Wat's offer declined, let go, never answered, or never made because Wat was not brought close by day 149), `echo_hob_moss_unasked` has him say she is gone; it names those states of Wat's offer as well as `hob_moss` standing `"unmet"`, since the branch check steers each condition it does not aim at to its first listed state. The branch check reaches Wat's offer unmet by holding his trust short on its day.
+
+A `when` has no negation, so a scene that steps aside for its variants is their "otherwise": it is placed after them in the same slot and keys on each of them standing `"unmet"`, so it plays exactly when none of them did. Listing the other states of the variants' beats by hand does not work for a scene: the branch check steers every condition but the one it aims at to its first listed state, and a hand-listed AND of two beats leaves a state it cannot reach. `tests/content/regulars/test_stepping_aside.py` holds that exactly one of a base and its variants plays in every state its beats can stand in, playing them in slot order. A line inside a visit's opening still lists the states by hand, since its siblings are not beats. Tom's Lady Day passing (`tom_lady_day`) steps aside for his two coughing scenes this way. Tom's pool entries that waited on it seen also take it unmet (design ruling on #1090: the cough routes leave it unmet), except his stiff-door news, which leans on the passing and keeps `seen`.
+
+Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_gran_refused`, keyed on `bryony_keep_gran` standing `"declined"` or `"left"`, plays on the funeral day after the cottage echo's "Bryony comes in still dressed in black": a castless line (Bryony does not mention the morning, and neither do you), then Bryony's (Gran never knew she asked). A promise that lapsed has its own line, one per promise, read from `lapsed` (#1085; "A promise that lapsed is read from what was promised", below): `echo_gran_lapsed` when Bryony asked and `echo_gran_lapsed_offered` when the shop offered, each Bryony saying plainly that you said yes and it wasn't done, with no castless line before it (she does mention it) and no second "dressed in black". Where the cottage was kept, her word at the funeral (`bryony_after_funeral`) follows and says Gran was buried, so those two lines end on the undone promise; on every other cottage ending nothing else says it, so `echo_gran_lapsed_buried` and `echo_gran_lapsed_offered_buried` add that Gran is buried (design ruling on #1085). The castless line stays on the refusal, where she truly doesn't mention the ask. A keeping never reached stands `"unmet"`, not `"none"`, and has neither echo. The lines blame nobody, which means no accusation: a refusal line says nothing about the asking, and a lapse line states plainly that the shop said yes and it wasn't done, which is a fact, not blame.
 
 - **Rejected:** a trust cost for declining. The design doc asks for an echo, and a decline that hurt trust would push
   the player to take every job, which is the opposite of "the real decision is which to accept".
@@ -651,6 +664,35 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
 - **Lines stay true when late.** An echo can show days after the ending, so its line makes no claim about how long ago
   it was ("this week", "the morning after" and spans of days were reworded by design).
 - **Rejected:** a scene per visit and result (48 scenes per token); one shape keyed on the villager covers every visit.
+
+## A serious case let down is echoed by its ailment
+
+Some cases worsen untreated: a cut gone bad, a cold gone to the chest, an abscess, dropsy (design ruling on #1086). Their
+echo says what happened next, so it is keyed on the ailment, never left to the "mending on its own" lines.
+
+- **Fields.** `serious: true` on the case in `cases.json` (twelve cases); the ailment is the id of the condition the
+  case's truth leaves standing (`festered`, `chest_fever`, `abscess`, `dropsy`), shared by its seasonal copies. A
+  serious case is one a pool visit comes with (`not_pool` otherwise). `harms: true` on a reply
+  (`on_outcome.<outcome>.harms`), never beside `"real_problem"`: foxglove for Ivy's standing ankles, which is right for
+  Amos's dropsy. Ague and the tight chest are not serious: untreated, they recur rather than worsen.
+- **Two more endings.** A serious pool visit served a reply that does not meet the real problem (giving what was asked
+  for counts) is let down as `"missed"`; a pool visit served a `harms` reply as `"harmed"`, serious or not. Both count
+  from the visit's day. No serious visit can be owed, so a serious case ends only `left` or `missed`.
+- **Keyed on the ailment.** A `pool` condition with `ailment` matches only serious endings of that ailment; one without
+  matches ordinary endings only, so a generic line never plays after a serious case.
+- **Protected echoes.** An ending's echo is protected when its case is `serious` or its outcome carries `harms` (design
+  ruling): one rule keyed on those two fields, never on the case's class, and no separate path for harm. A protected
+  echo has its own count, one of a kind per villager, ailment and result, kept against the season of the visit, so an
+  ordinary turn-away earlier in the season cannot swallow it and one due in the next season still plays. It is never
+  dropped after `hold`. In the one-a-day slot it goes first while a scene of it is yet to show; an ordinary one due
+  that day waits under its normal hold (`app/gotobeds_app/engine/counter/lapsing/pool_echo.py`). A protected ending with no scene
+  left to show reads as quiet and blocks nothing, so content with no lines placed yet leaves the ordinary echoes as they were.
+- **Who has them.** A content check (`app/gotobeds_app/content/customers/serious.py`) wants, for every villager and
+  ailment among the serious pool visits, an echo naming `left` and one naming `missed`, and a `harmed` echo for every
+  villager with a `harms` reply. Until the lines are placed the missing ones (19 today) are a held list, `serious_held.json`, that only
+  shrinks: a gap beyond it is red, and so is an entry that has its echo.
+- **Rejected:** echo scenes per visit (Wilf's thumb aside, which gets beat-keyed siblings of its own); a permanent loss,
+  a death or a new person in a line: worse stays temporary and local (swelling, a sling, the smith's pliers).
 
 ## Every visit ends with the visitor going
 
@@ -854,6 +896,23 @@ reading goes back to the reply, and nothing new is stored: every save already ho
   promise.
 - A `when` on `lapsed` names visits and the outcomes it waits on. It holds when one of those visits broke the promise of
   a listed outcome, and `never` holds while none did.
-- A promise that can lapse (a reply that owes work, outside the pool) has a scene that reads its lapse, by `lapsed` naming the
-  visit or by the visit standing `none`, and that scene is an `echo` or has the visit's villager in its `cast`; content that
-  lacks one fails to load (`no_lapse_echo`).
+- A promise that can lapse (a reply that owes work, outside the pool) has a scene that reads its lapse, and that scene is
+  an `echo` or has the visit's villager in its `cast`; content that lacks one fails to load (`no_lapse_echo`). Each reply
+  that owes work is its own promise and needs its own reader. A scene reads the lapse only when its `when` holds on that
+  lapse and not on the same visit let go or turned down (#1085): a lapse is neglect, so a line shared with `left` or
+  `declined` reads like a refusal, so a reader that plays only line ids a `left` or `declined` reader of the same visit also
+  plays does not count (ids are compared, never text). `lapsed` naming the outcome reads it; a visit standing `none` does for an ask visit,
+  never for a diagnosis, which also stands `none` when it was never served: for the check that diagnosis reads as `left`, and
+  a never-served reader is written as beat `none` plus `lapsed` `never`. Promises without such a reader yet are held in
+  `app/gotobeds_app/content/offers/lapse_held.json`, a list that may only shrink; it is empty since #1085.
+- The lapse's own line comes beside the shared one, not in its place. Where a `left`-and-`none` echo already tells what
+  happened (Ivy's bare finger, Amos's handbell, the cottage's neighbours), it still plays on the lapse, and the lapse's
+  scene follows it in the same slot with the villager's line that you said yes and it wasn't done, in words the shared
+  line doesn't use. Lettice's Lady Day echo is the exception: on the lapse her own line says the birthday, so the shared
+  one reads `left` only. A diagnosis's `none` echo that fits only the visitor never served (Abner's "Nothing came for
+  Maud's ankles", Lettice still sitting up) adds `lapsed` `never`, and the lapse has its own.
+- A later beat that reads a `none` stops reading it where the lapse changes what is true: Abner's one-grey-hair
+  endings add `lapsed` `never` on his whole release, since its lapse echo has Maud pulling white hairs from her comb, and
+  his Lammas visit opens on the promise when her years lapsed (an opening line's `when`), not on "I'm sorry to ask so late".
+- A let-go exit promises nothing the content does not bring: Nan's undoing let go ends "I'm not standing on your step a
+  second time", since no second ask follows.

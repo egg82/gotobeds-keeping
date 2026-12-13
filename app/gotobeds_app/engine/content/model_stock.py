@@ -92,6 +92,8 @@ class Sourcing:
     """Days after the asking that what it brings reaches stock, at that day's dawn (`passing/dawn.py`); 0: at once."""
     verb: str = "Do it"
     """The word on its button: what the player does to take it up ("Buy" for a lot on the cart)."""
+    cap: int | None = None
+    """The most of everything it brings, together, that the shop may hold after it (`supply/cap.py`); None: no cap."""
 
 
 @dataclass(frozen=True)

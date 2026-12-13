@@ -1,0 +1,100 @@
+{
+  "note": "Every serious pool visit's ailment wants an echo naming left and one naming missed, and every villager with a harms reply a harmed echo (serious.py). The lines are placed by the #1086 finish pass; a held entry has no echo yet. The list may only shrink, and an entry that now has its echo fails until its line goes.",
+  "held": [
+    {
+      "villager": "amos",
+      "ailment": "abscess",
+      "result": "left"
+    },
+    {
+      "villager": "amos",
+      "ailment": "abscess",
+      "result": "missed"
+    },
+    {
+      "villager": "amos",
+      "ailment": "chest_fever",
+      "result": "left"
+    },
+    {
+      "villager": "amos",
+      "ailment": "chest_fever",
+      "result": "missed"
+    },
+    {
+      "villager": "amos",
+      "ailment": "dropsy",
+      "result": "left"
+    },
+    {
+      "villager": "amos",
+      "ailment": "dropsy",
+      "result": "missed"
+    },
+    {
+      "villager": "amos",
+      "ailment": "festered",
+      "result": "left"
+    },
+    {
+      "villager": "amos",
+      "ailment": "festered",
+      "result": "missed"
+    },
+    {
+      "villager": "hob",
+      "ailment": "festered",
+      "result": "left"
+    },
+    {
+      "villager": "hob",
+      "ailment": "festered",
+      "result": "missed"
+    },
+    {
+      "villager": "ivy",
+      "ailment": "",
+      "result": "harmed"
+    },
+    {
+      "villager": "ivy",
+      "ailment": "chest_fever",
+      "result": "left"
+    },
+    {
+      "villager": "ivy",
+      "ailment": "chest_fever",
+      "result": "missed"
+    },
+    {
+      "villager": "ivy",
+      "ailment": "festered",
+      "result": "left"
+    },
+    {
+      "villager": "ivy",
+      "ailment": "festered",
+      "result": "missed"
+    },
+    {
+      "villager": "wilf",
+      "ailment": "chest_fever",
+      "result": "left"
+    },
+    {
+      "villager": "wilf",
+      "ailment": "chest_fever",
+      "result": "missed"
+    },
+    {
+      "villager": "wilf",
+      "ailment": "festered",
+      "result": "left"
+    },
+    {
+      "villager": "wilf",
+      "ailment": "festered",
+      "result": "missed"
+    }
+  ]
+}

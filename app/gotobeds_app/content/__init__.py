@@ -22,7 +22,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   never in it.
 - `cases_from_data(data) -> dict[str, Case]`: the list of cases by id. Errors are `ContentFormatError`: `bad_type` at
   `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with
-  the case format's own reason; `duplicate_id` at `cases[i].id`.
+  the case format's own reason; `duplicate_id` at `cases[i].id`. A case's optional `serious` (`true` only, else
+  `bad_value` at `cases[i].serious`) is read apart by `serious_of(data) -> frozenset[str]` (`cases.py`).
 - `threadings_from_data(data) -> dict[str, ring.Case]` (`threadings.py`): the same for ring threading cases, under
   `threadings`, knots included (`knots_of(data)`: the ids marked `everyday`; `check_knots`: a knot hangs no ring and
   records its reply's key). `check_threadings(threadings) -> tuple[Problem, ...]`: `case_fails` at `threadings.<case id>` for each
@@ -51,7 +52,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   with no seasons is checked as season `None`), and at `idle.plain.<season>.day<d>` for the first day of each run, over a
   year from day 1, whose `from_day`/`to_day` windows leave that season's plain pool empty. A vignette's line counts as heard, said in the shop's voice or any villager's.
   The ordinary customers, after idle: as `customers/checks.py` says (`unknown_id`, `not_plain`, `not_a_beat_condition`, `not_placed`, `no_customers`,
-  `too_many_customers`, `no_echo`); a pool visit counts as placed.
+  `too_many_customers`, `no_echo`); a pool visit counts as placed. A serious case: as `customers/serious.py` says (`not_pool`, `unknown_id`).
   `check_achievements(content)` (`grimoire_checks.py`): `unknown_id` at `achievements[i].earned_by.<kind>` for a `way`
   patron whose page has no finishing piece, a `named` patron with no line on Ebba's list (other than `"any"`), a
   `saltcote` other than `"changed"` or with no count, a `working` that is no kind of working, or a `met` no reply meets.
@@ -109,7 +110,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_asker_echoes(content, threadings, unthreadings, callings, forgettings)` (`offers/asker_echo.py`): `no_asker_echo` at `visits[i].on_outcome.<pick>`
   (detail: the outcome) for each outcome an ask visit records when a pick meets the request and owes night work (`outcomes_of` over that reply) with no
   `echo` scene whose `when` has that visit standing in the outcome, whatever its cast, unless the visit's `reaction`
-  maps that outcome to visits or scenes; `no_lapse_echo` at `visits[i].on_outcome.<pick>` for a non-pool visit whose reply owes work and no scene reads its lapse (`lapsed` naming it, or it standing `none`) that is an `echo` or casts its villager; `unknown_id` at `visits[i].reaction.<outcome>` for a name that is neither;
+  maps that outcome to visits or scenes; `no_lapse_echo` at `visits[i].on_outcome.<pick>` for each reply of a non-pool visit that owes work and no scene reads its lapse (its `when` holds on that lapse and not on the visit `left` or `declined`) that is an `echo` or casts its villager, unless held in `offers/lapse_held.json`, and `held_lapse_echo` at `lapse_held.<visit>.<outcome>` for a held one now read; `unknown_id` at `visits[i].reaction.<outcome>` for a name that is neither;
   `reaction_not_keyed` there for each named one whose `when` does not have the visit in that outcome.
   `check_second_chances(content)` (`offers/second_chance.py`): `unknown_id` at `visits[i].second_chance_of`; `not_a_second_chance`
   there for a visit that is not an ask visit, or a first that is not an ask or diagnosis visit of the same villager, is itself a second chance, or has another;

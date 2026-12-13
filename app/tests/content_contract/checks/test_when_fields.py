@@ -20,7 +20,7 @@ SAMPLES: dict[str, str | list[str]] = {
 def test_every_condition_kind_has_a_sample_and_a_field() -> None:
     assert set(SAMPLES) == set(CONDITION_KEYS), "a new kind of `when` needs a sample here"
     assert set(CONDITION_KEYS) <= {f.name for f in fields(When)}
-    assert {f.name for f in fields(When)} - set(CONDITION_KEYS) == {"states", "also", "within", "job"}
+    assert {f.name for f in fields(When)} - set(CONDITION_KEYS) == {"states", "also", "within", "job", "ailment"}
 
 
 def test_a_job_rides_only_on_terms() -> None:

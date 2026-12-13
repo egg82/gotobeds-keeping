@@ -52,6 +52,7 @@ def content_data() -> dict[str, Any]:
 
 class Case:
     TABLE = {"renew": "o_renew", "real": "o_real", "odd": "o_odd", "tea": "o_tea"}
+    ailment: str | None = None
 
     def serve(self, condition: str, remedy: str) -> str:
         if condition != "c1":
@@ -65,6 +66,9 @@ class Case:
 
     def name(self, remedy: str) -> str | None:
         return remedy.capitalize() if remedy in self.TABLE else None
+
+    def has_dose(self, remedy: str) -> bool:
+        return True
 
     def treats_one(self, outcome: str) -> bool:
         return True
