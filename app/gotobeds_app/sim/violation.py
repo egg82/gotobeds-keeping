@@ -48,6 +48,7 @@ REACH_FLOOR = "reach_floor"
 PASS_OVER_WEEK = "pass_over_week"
 ECHO_WEEK_UNMARKED = "echo_week_unmarked"
 WORK_GUARANTEED = "work_guaranteed"
+POOL_ECHOES = "pool_echoes"
 
 NOT_CHECKED: dict[str, str] = {}
 """Invariants the simulator cannot check yet, each with why; printed on every run, never silently passed."""
