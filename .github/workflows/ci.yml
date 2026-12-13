@@ -27,11 +27,14 @@ env:
 
 jobs:
   # `code` is false only for a pull request whose every changed file is under docs/, a top-level Markdown file or LICENSE.
+  # `touched` is what the change touches (tools/touched.py), from the pull request's base or the push's previous head, for
+  # the slices `sim-sweep`, `sim-floor` and `capture` play; a manual run touches nothing.
   changes:
     runs-on: ubuntu-latest
     timeout-minutes: 1
     outputs:
       code: ${{ steps.diff.outputs.code }}
+      touched: ${{ steps.touched.outputs.touched }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,6 +55,19 @@ jobs:
             code=false
           fi
           echo "code=$code" >> "$GITHUB_OUTPUT"; echo "code=$code"
+      - id: touched
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE_REF: ${{ github.base_ref }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          case "$EVENT" in
+            pull_request) base=$(git merge-base "origin/$BASE_REF" HEAD) ;;
+            push) base=$BEFORE; git cat-file -e "$base^{commit}" 2> /dev/null || base= ;;
+            *) base= ;;
+          esac
+          touched=$(python3 tools/touched.py $base)
+          echo "touched=$touched" >> "$GITHUB_OUTPUT"; echo "base=${base:-none} touched=$touched"
 
   # A docs-only pull request: every test that reads docs/, the tracked tree included (app/tests/gates/test_docs_job.py).
   docs:
@@ -114,8 +130,15 @@ jobs:
           cat "$RUNNER_TEMP/pg-run.log"
           docker logs pg
           exit 1
+      # Every test's time, kept so a shard's growth can be put down to its tests next time (`junit-<shard>`).
       - working-directory: app
-        run: python -m pytest -q -rs -n auto --durations=30 $(python -m tests.shards args ${{ matrix.shard }})
+        run: python -m pytest -q -rs -n auto --durations=30 --junitxml="$RUNNER_TEMP/junit.xml" $(python -m tests.shards args ${{ matrix.shard }})
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-${{ matrix.shard }}
+          path: ${{ runner.temp }}/junit.xml
+          retention-days: 14
 
   # Every test id collected by exactly one shard: a gap or an overlap fails here, not as a test that never ran.
   tests-cover:
@@ -216,24 +239,16 @@ jobs:
         run: npx playwright-core install chromium-headless-shell
       - run: npm run test:render:${{ matrix.part }}
 
-  # The simulator's checks the nightly runs in full, at their cheapest form (docs/engineering/simulator.md,
-  # "Simulator"): every steered branch and name, and the route floor. Two jobs, since the two together would not fit the
-  # pull-request budget; the branch runs are independent, so sim-sweep plays them across the runner's cores. Its eight
-  # legs each play their own eighth of the steered, pace, mark-density and Assessor runs (`--shard`), since every leg
-  # playing every run took 1:34 to 3:12 and one was cancelled at the 3 minutes; each leg's sim step aims at about half
-  # the limit. Each writes a summary (`--summary`), and ci-ok checks them together
-  # (tools/check_sweep_summaries.py): every run played once, and what no leg's runs reached fails. The job fails,
-  # or is cancelled, unless every leg passes, so ci-ok still waits on the one name; tests/gates/test_sweep_shards.py
-  # holds that the legs are every shard of one split.
+  # The simulator's checks at their cheapest form, as a slice (docs/engineering/simulator.md, "Simulator"): the first run of
+  # each kind of steered run (`sim-sweep`, `--seeds 0`) and of each kind of floor target (`sim-floor`, `--floor`), plus the
+  # runs the change touches up to a cap (`--slice`, app/gotobeds_app/sim/sweep/slice.py, given `changes`' `touched`); the
+  # nightly plays every run and a red nightly holds `release`. Each job's sim step aims at about half its timeout; the slice
+  # leaves the checks that ask whether any run reached something to the nightly and counts them on its `sim.slice` line.
   sim-sweep:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ["1/8", "2/8", "3/8", "4/8", "5/8", "6/8", "7/8", "8/8"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -243,28 +258,17 @@ jobs:
           cache-dependency-path: app/requirements*.txt
       - run: pip install -r app/requirements.txt
       - working-directory: app
+        env:
+          TOUCHED: ${{ needs.changes.outputs.touched }}
         run: |
-          echo "nproc=$(nproc)"
-          time python -m gotobeds_app.sim --seeds 0 --jobs "$(nproc)" --shard ${{ matrix.shard }} --summary "$RUNNER_TEMP/summary.json"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: sweep-summary-${{ strategy.job-index }}
-          path: ${{ runner.temp }}/summary.json
+          echo "$TOUCHED" > "$RUNNER_TEMP/touched.json"
+          time python -m gotobeds_app.sim --seeds 0 --jobs "$(nproc)" --slice "$RUNNER_TEMP/touched.json"
 
-  # The route floor, one leg per shard of its targets (`--shard`): the whole floor took 99 to 173 s here and was cancelled at
-  # the 3 minutes once. A target's floors read only its own routes' runs, so each leg judges its targets alone (the squeeze
-  # check fails in the leg whose runs squeeze), and each leg's summary lets ci-ok check that every target was judged once
-  # (tools/check_sweep_summaries.py). Each leg's script aims at about half its timeout; tests/gates/test_sweep_shards.py holds
-  # that the legs are every shard of one split.
   sim-floor:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: ["1/6", "2/6", "3/6", "4/6", "5/6", "6/6"]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -274,27 +278,20 @@ jobs:
           cache-dependency-path: app/requirements*.txt
       - run: pip install -r app/requirements.txt
       - working-directory: app
+        env:
+          TOUCHED: ${{ needs.changes.outputs.touched }}
         run: |
-          time python -m gotobeds_app.sim --floor --jobs "$(nproc)" --shard ${{ matrix.shard }} --summary "$RUNNER_TEMP/summary.json"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: floor-summary-${{ strategy.job-index }}
-          path: ${{ runner.temp }}/summary.json
+          echo "$TOUCHED" > "$RUNNER_TEMP/touched.json"
+          time python -m gotobeds_app.sim --floor --jobs "$(nproc)" --slice "$RUNNER_TEMP/touched.json"
 
-  # The committed client fixtures against a fresh capture of every capture set (tools/check_capture.py), so a content or
-  # contract change that moves an answer is recaptured in its own pull request, not found by the nightly. One leg per
-  # shard of SHARDS in tools/capture_sets.py (one leg of the whole took past the 3 minutes): a set's three captures each
-  # run side by side, so a leg's script time stays under about half of its timeout. The matrix names the shards; the
-  # script refuses a count that is not len(SHARDS), and tests/tools/test_capture_shards.py holds that every set is in one.
+  # The committed client fixtures against a fresh capture (tools/check_capture.py), as a slice (`--slice`, `slice_sets` in
+  # tools/capture_sets.py): the cheapest set of each kind, plus each set whose capture folder the change touched while the
+  # slice stays near half the timeout. The nightly captures every set and checks for fixtures no set writes.
   capture:
     needs: changes
     if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 3
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4, 5]
     env:
       GOTOBEDS_TEST_PG: postgresql://postgres@127.0.0.1/postgres
     steps:
@@ -320,11 +317,11 @@ jobs:
           docker logs pg
           exit 1
       - working-directory: app
-        run: time python ../tools/check_capture.py --shard ${{ matrix.shard }}/5 --seen "$RUNNER_TEMP/seen.json"
-      - uses: actions/upload-artifact@v4
-        with:
-          name: capture-seen-${{ matrix.shard }}
-          path: ${{ runner.temp }}/seen.json
+        env:
+          TOUCHED: ${{ needs.changes.outputs.touched }}
+        run: |
+          echo "$TOUCHED" > "$RUNNER_TEMP/touched.json"
+          time python ../tools/check_capture.py --slice "$RUNNER_TEMP/touched.json"
 
   # The app image, built beside the tests. On main it is pushed by digest alone, a name Flux never sees; `release` names
   # it once everything is green.
@@ -383,38 +380,11 @@ jobs:
             | ($code == "true" or $code == "false")
               and all(to_entries[]; if (.key | IN($wanted[])) then .value.result == "success"
                                     else .value.result == "skipped" end)' > /dev/null
-      # The fixtures no capture writes (tools/check_capture_orphans.py): each capture leg names the files it wrote, and a
-      # committed fixture none of them wrote fails here. Here, not a job of its own, because a job after `capture` would
-      # lengthen the longest chain (tests/gates/test_ci_budget.py); it needs no database and about ten seconds.
-      - if: needs.changes.outputs.code == 'true'
-        uses: actions/checkout@v4
-      - if: needs.changes.outputs.code == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          pattern: capture-seen-*
-          path: seen
-      - if: needs.changes.outputs.code == 'true'
-        run: python3 tools/check_capture_orphans.py seen/*/seen.json
-      # The steered runs each sweep leg played (tools/check_sweep_summaries.py): every run once, and no visit, case or
-      # feast line that no leg's runs reached. Here for the same reason; it reads the summaries alone.
-      - if: needs.changes.outputs.code == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          pattern: sweep-summary-*
-          path: summaries
-      - if: needs.changes.outputs.code == 'true'
-        run: python3 tools/check_sweep_summaries.py summaries/*/summary.json
-      # The floor's targets each leg judged (the same check): every target once.
-      - if: needs.changes.outputs.code == 'true'
-        uses: actions/download-artifact@v4
-        with:
-          pattern: floor-summary-*
-          path: floor-summaries
-      - if: needs.changes.outputs.code == 'true'
-        run: python3 tools/check_sweep_summaries.py floor-summaries/*/summary.json
 
   # The pushed digest under its deployable name: a manifest copy, so no layer moves. always(), then the two results by
-  # name, since the implicit success() would also require the skipped `docs`.
+  # name, since the implicit success() would also require the skipped `docs`. A pull request plays only a slice of the
+  # simulator and the captures, so the nightly is the full check before a release: while the last completed nightly on main
+  # did not succeed, `release` holds. Once the fix is on main, dispatch the nightly, then re-run the held release.
   release:
     if: >-
       always() && github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -423,12 +393,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
+      actions: read
       contents: read
       packages: write
     concurrency:
       group: release
       cancel-in-progress: false
     steps:
+      - name: Hold while the last nightly is red
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          last=$(gh run list --workflow nightly-sim.yml --branch main --status completed --limit 1 \
+            --json databaseId,conclusion,headSha --jq '.[] | "\(.databaseId) \(.conclusion) \(.headSha[0:8])"')
+          echo "last completed nightly: ${last:-none}"
+          case "$last" in
+            *" success "*) ;;
+            *) echo "HOLDING: the last completed nightly on main is not green; fix main, dispatch the nightly, then re-run this job." >&2
+               exit 1 ;;
+          esac
       - uses: actions/checkout@v4
         with:
           fetch-depth: 2

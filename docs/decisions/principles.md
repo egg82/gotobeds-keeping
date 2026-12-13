@@ -74,7 +74,9 @@ Every visit in `visits.json` comes, and every case it carries (its diagnosis cas
 the ring, releasing, calling back or forgetting each reply owes) is taken on, in at least one steered run of the
 simulator's `--seeds 0` sweep, or the build fails (owner, 2026-12-01, #318: content added where no player can reach it is
 wasted). The list comes from the content, never a hand list, so a visit added with nothing that reaches it, or waiting
-on a fate entry nobody can write before its day, fails `sim-sweep` naming it; there is no separate too-soon gate. The
+on a fate entry nobody can write before its day, fails the nightly's sweep naming it, and a red nightly holds the next
+release (a pull request's `sim-sweep` plays a slice of the steered runs and cannot judge this, #1030); there is no
+separate too-soon gate. The
 steered runs are the branch, term-band and name runs, so a gated visit is reached through the branch run its `when`
 already gets.
 An ordinary customer's day is chance by design and never decides progress, so a pool visit is also reached when the

@@ -40,23 +40,22 @@ before the first command, and a recapture of unchanged code
 writes the same bytes: a fixture moves only when the game's answer for its seed moves. A counter scenario that needs
 another draw passes `seed=` to `play`. Changing `SEED` moves fixtures by design; recapture them all together.
 `tools/check_capture.py` is the check: the `capture` job of `ci.yml` and of the nightly workflow (the nightly's failure
-opens an issue). A set's three captures run side by side, and the counter's captures are five sets (its `capture.py`'s parts) so no leg waits on the whole of them. In `ci.yml` the job is a matrix of five legs, one per entry of `SHARDS` in
-`tools/capture_sets.py` (`--shard k/5`; every set is in exactly one, which `app/tests/tools/test_capture_shards.py` holds), so each stays inside its 3-minute timeout; the nightly runs every set in one job.
-The file check below then runs in the `ci-ok` job (a job of its own after the legs would lengthen the longest chain past the budget) over the legs' `--seen` lists (`tools/check_capture_orphans.py`). A new set goes in a shard, the lighter one by the times in `capture_sets.py`. For every set in
+opens an issue, and a red nightly holds the next release). A set's three captures run side by side, and the counter's captures are five sets (its `capture.py`'s parts). In `ci.yml` the job is one leg that plays a slice (`--slice`, `slice_sets` in
+`tools/capture_sets.py`, which `app/tests/tools/test_capture_slice.py` holds): the cheapest set of each kind (edge, process, engine), plus each set whose capture folder the change touched, cheapest first while the slice's measured `seconds` stay within `SLICE_SECONDS`, so the leg aims at about half its 3-minute timeout; it names the touched sets it leaves to the nightly. The nightly runs every set in one job, and only it runs the check for committed files no set writes. A new set gives its measured `seconds`. For every set in
 `tools/capture_sets.py` it captures twice, each over an empty database, and requires the two and the committed files to be equal once the fields that set lets vary are normalised (save ids; the front's timestamps,
-by rank, and transfer codes), so a content or contract change that moves an answer is recaptured in its own PR, with the
-client expectations it moves. A JSON file committed anywhere under `app/client/test` that no set's capture writes fails too, named; one that
+by rank, and transfer codes), so a content or contract change that moves an answer in a set the slice plays is recaptured in its own PR, with the
+client expectations it moves, and one in any other set is found by the nightly. A JSON file committed anywhere under `app/client/test` that no set's capture writes fails too, named; one that
 is generated elsewhere and held there goes in `BY_HAND` in `tools/capture_sets.py` with its reason. The sound set is outside it: it reads a cut asset set, which CI does not hold.
 
 ## The pipeline
 
 Every change reaches `main` through a pull request, and branch protection requires a `ci-ok` job that fails unless
 every job the run was meant to run passed. `.github/workflows/ci.yml` runs tests (on a `postgres:18`
-service, production's version) in four shards, with a `tests-cover` job that proves the shards collect every test exactly once, strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`, three legs), the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs), the capture check (`capture`, every set), the structural gates and an image build.
+service, production's version) in four shards, with a `tests-cover` job that proves the shards collect every test exactly once, strict pyright, the client's build and tests, the counter's phone layout and every screen's controls against the action vocabulary in a headless browser (`app/client/render/`, three legs), a slice of the simulator's `--seeds 0` sweep and `--floor` check (two parallel jobs, `--slice`; docs/engineering/simulator.md, "Simulator"), a slice of the capture check (`capture`), the structural gates and an image build.
 A pull request that touches only `docs/` or top-level Markdown runs the doc gates alone.
 
 On `main` the image is pushed by digest, and once `ci-ok` is green `release` tags it `main-<sha8>-<commit ts>` in
-`ghcr.io/egg82/gotobeds-keeping`. Flux image automation in the cluster repo picks the newest `main-` tag and rolls
+`ghcr.io/egg82/gotobeds-keeping`, unless the last completed nightly on `main` (`.github/workflows/nightly-sim.yml`, every simulator run and capture set) did not succeed: then `release` holds. Once the fix is on `main`, dispatch the nightly, and re-run the held `release` when it is green. Flux image automation in the cluster repo picks the newest `main-` tag and rolls
 both sites. Secrets live in the cluster's secret store, read by External Secrets, never in either repo; the workflow
 names them, never their values.
 

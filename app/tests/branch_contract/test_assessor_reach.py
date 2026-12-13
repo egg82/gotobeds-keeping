@@ -28,7 +28,7 @@ WEIGHS = Target("cobb_weighs", "weighs", 1, ((25, 26),))
 
 @pytest.fixture(autouse=True)
 def unchecked(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The branches' runs are read here, not their invariants, which the sweep checks (`sim-sweep`)."""
+    """The branches' runs are read here, not their invariants, which the sweep checks (the nightly's `simulate`)."""
     def unchecked_play(lib: Library, seed: int, player: str, day: int, max_steps: int = MAX_STEPS,
                        using: Player | None = None, checked: bool | range = True, forks: bool = False) -> Run:
         return play(lib, seed, player, day, max_steps, using, False, forks)  # the search plays a found run again checked: that play is skipped too

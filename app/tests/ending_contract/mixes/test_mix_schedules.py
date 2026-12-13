@@ -4,7 +4,7 @@ For each, two distinct routes on file (`sim/branches/routes.json`), played by th
 game, finish both ways and reach the mix. A content change that leaves either mix with fewer than two
 such routes fails here; the answer is content, never a looser rule (owner ruling on #104 and #111). The rule covers every
 ending, so Boots that fit, which needs Bryony's way left unfinished, has two as well. Each route is played unchecked
-here: the route floor (`sim/branches/floor.py`, the `sim-floor` job) plays every route on file with every invariant
+here: the route floor (`sim/branches/floor.py`, the nightly's `floor` job) plays every route on file with every invariant
 checked, and with each visit let go in turn."""
 import pytest
 
