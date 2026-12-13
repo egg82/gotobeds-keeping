@@ -20,9 +20,12 @@ guided First offers nothing but its own control.
 - `bad_hours`, `slot_closed`, `not_enough_hours`: its `hours` refused as a `Wait` of that many would be.
 - `not_wanted`: it names a `pays` that is not among its `wants`.
 - `not_in_stock`: it `wants` a counter remedy and the shop holds none of them, or none of the `pays` it names.
+- `held_for_promise`: it names no `pays`, and every one of its `wants` the shop holds is held for an open promise
+  (`needs.py`, `held_for`): the engine never breaks a promise on the player's behalf. Naming it as `pays` is the
+  player's own choice, which the pay picker shows before it is made.
 
-Otherwise it spends `hours`, records a cart lot on `State.bought`, takes one `pays` when it names one, else one of the first `wants` remedy the shop holds
-(none when `wants` is empty), and puts each `brings` (ingredient, count), cut by its `cap` (`cap.py`), in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
+Otherwise it spends `hours`, records a cart lot on `State.bought`, takes one `pays` when it names one, else the first of
+its `wants` the shop holds that is held for no open promise (none when `wants` is empty), and puts each `brings` (ingredient, count), cut by its `cap` (`cap.py`), in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
 `Coming(today + arrives_in_days, sourcing)` on `State.coming`, which the supply calendar shows on that day
 (`schedule.py`) and `arrive` puts in stock as that day is entered.
 
@@ -50,7 +53,7 @@ from ..world import World
 from ..endings.after import frozen
 from .cap import brought
 from .comes import SOURCING_SLOT, comes_in, is_lot
-from .needs import owed_inputs
+from .needs import held_for, owed_inputs
 
 
 @dataclass(frozen=True)
@@ -58,8 +61,8 @@ class Offer:
     """A sourcing whose supply comes now, and what `Source` naming it would do."""
     sourcing: Sourcing
     takes: str | None
-    """The counter remedy it would take from stock: the first of `wants` the shop holds; None when it wants nothing or
-    the shop holds none of them."""
+    """What it would take from stock with no `pays` named: the first of `wants` the shop holds that is held for no open
+    promise (`price`); None when it wants nothing or there is no such one."""
     refused: str | None
     """The refusal code `Source` would give now, or None when it would be accepted."""
     brings: tuple[tuple[str, int], ...]
@@ -74,12 +77,12 @@ def _comes(state: State, world: World, sourcing: Sourcing) -> bool:
     return comes_in(world, sourcing, state.day, state.slot)
 
 
-def price(state: State, sourcing: Sourcing, pays: str | None = None) -> str | None:
+def price(state: State, world: World, sourcing: Sourcing, pays: str | None = None) -> str | None:
     """`pays` when it is one of `sourcing.wants` and the shop holds it; with no `pays`, the first of `sourcing.wants` the
-    shop holds; else None."""
+    shop holds that is held for no open promise (`held_for`); else None."""
     if pays is not None:
         return pays if pays in sourcing.wants and state.held(pays) > 0 else None
-    return next((r for r in sourcing.wants if state.held(r) > 0), None)
+    return next((r for r in sourcing.wants if state.held(r) > 0 and not held_for(state, world, r)), None)
 
 
 def source(state: State, world: World, command: Source) -> State:
@@ -95,9 +98,10 @@ def source(state: State, world: World, command: Source) -> State:
     after = spend(state, world, sourcing.hours)
     if command.pays is not None and command.pays not in sourcing.wants:
         raise Refused("not_wanted")
-    paid = price(state, sourcing, command.pays)
+    paid = price(state, world, sourcing, command.pays)
     if sourcing.wants and paid is None:
-        raise Refused("not_in_stock")
+        held = command.pays is None and any(state.held(r) > 0 for r in sourcing.wants)
+        raise Refused("held_for_promise" if held else "not_in_stock")
     if paid is not None:
         after = take(after, ((paid, 1),))
     if is_lot(world, sourcing):
@@ -132,7 +136,7 @@ def offers(state: State, world: World) -> tuple[Offer, ...]:
     """Every sourcing whose supply comes now, in content order."""
     if frozen(state):
         return ()
-    return tuple(Offer(s, price(state, s), _refusal(state, world, s), brought(state, s))
+    return tuple(Offer(s, price(state, world, s), _refusal(state, world, s), brought(state, s))
                  for s in world.content.sourcing if _comes(state, world, s))
 
 

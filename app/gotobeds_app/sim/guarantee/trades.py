@@ -58,7 +58,7 @@ class Trades:
         if isinstance(command, Source) and before.day in self.carter_days and command.sourcing in lots:
             self.bought += 1
             self.traded_days.add(before.day)
-            paid = price(before, lots[command.sourcing], command.pays)
+            paid = price(before, world, lots[command.sourcing], command.pays)
             self.paid.append(("-" if paid is None else paid, command.sourcing))
             for key, item in contested(before, world):
                 if item == paid:
