@@ -1,6 +1,7 @@
 """An ask visit's picks as the commands that take them: a `Choose`, or for a pick that performs a daylight form, a
-`Daylight` with the form's first winning plan: an everyday bottle's layers, a knot's charms (its first rooted winner, the
-better tie its goal line asks for, where it has one) or a smoke's herb to light, wet and tie to cut (`engine/counter/daylight.py`)."""
+`Daylight` with the form's first winning plan for the outcome taken: an everyday bottle's layers, a knot's charms (a
+knot's rooted and loose ties record different outcomes) or a smoke's herb to light, wet and tie to cut
+(`engine/counter/daylight.py`)."""
 
 from collections.abc import Callable
 
@@ -10,32 +11,32 @@ from gotobeds_app.engine.passing.kept import Kept
 from gotobeds_app.minigames import bottle, forget, ring
 
 
-def _bottle(library: Library, case: str) -> tuple[str, ...]:
+def _bottle(library: Library, case: str, outcome: str) -> tuple[str, ...]:
     return tuple(bottle.winners(library.callings[case].case)[0])
 
 
-def _knot(library: Library, case: str) -> tuple[str, ...]:
-    won = ring.winners(library.threadings[case])
-    return next((r for r in won if r.rooted), won[0]).charms
+def _knot(library: Library, case: str, outcome: str) -> tuple[str, ...]:
+    knot = library.threadings[case]
+    return next(r.charms for r in ring.winners(knot) if ring.commit(knot, ring.Plan(r.charms)).outcome == outcome)
 
 
-def _smoke(library: Library, case: str) -> tuple[str, ...]:
+def _smoke(library: Library, case: str, outcome: str) -> tuple[str, ...]:
     win = forget.winners(library.forgettings[case])[0]
     return (win.light or "", win.wet or "", win.cut or "")
 
 
-WINNING: dict[str, Callable[[Library, str], tuple[str, ...]]] = {"bottle": _bottle, "knot": _knot, "smoke": _smoke}
-"""Each daylight form kind's first winning plan for a case."""
+WINNING: dict[str, Callable[[Library, str, str], tuple[str, ...]]] = {"bottle": _bottle, "knot": _knot, "smoke": _smoke}
+"""Each daylight form kind's first winning plan for a case that records an outcome."""
 
-_won = Kept[tuple[str, str], tuple[str, ...]]()
+_won = Kept[tuple[str, str, str], tuple[str, ...]]()
 """The plans `WINNING` gave, per library: a pure reading of the case, asked again at every step an ask visit stands."""
 
 
-def _plan(library: Library, kind: str, case: str) -> tuple[str, ...]:
+def _plan(library: Library, kind: str, case: str, outcome: str) -> tuple[str, ...]:
     kept = _won.of(library)
-    if (kind, case) not in kept:
-        kept[kind, case] = WINNING[kind](library, case)
-    return kept[kind, case]
+    if (kind, case, outcome) not in kept:
+        kept[kind, case, outcome] = WINNING[kind](library, case, outcome)
+    return kept[kind, case, outcome]
 
 
 def take(library: Library, visit: Visit, outcome: str) -> Choose | Daylight:
@@ -43,7 +44,7 @@ def take(library: Library, visit: Visit, outcome: str) -> Choose | Daylight:
     reply = visit.on_outcome.get(outcome)
     if reply is None or reply.daylight is None:
         return Choose(visit.id, outcome)
-    return Daylight(visit.id, _plan(library, reply.daylight.kind, reply.daylight.case))
+    return Daylight(visit.id, _plan(library, reply.daylight.kind, reply.daylight.case, outcome))
 
 
 def picks(state: State, library: Library, world: World) -> list[Choose | Daylight]:
