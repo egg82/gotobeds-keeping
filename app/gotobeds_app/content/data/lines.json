@@ -3670,7 +3670,7 @@
   {"id": "echo_coat_peg_said", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "There's a peg free in the back bar. The new girl hangs her shawl on it, and I let her."},
   {"id": "echo_coat_home_said", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "It burned on my kitchen fire, the same fire it lay cold on at Christmas. I sat up till it was out and raked the buttons out of the ash."},
   {"id": "echo_ribbon_down_said", "speaker": "lettice", "mood": "neutral", "source": "draft", "text": "I took the black ribbon down off the sign. The carters asked who'd died. I told them nobody new."},
-  {"id": "echo_ribbon_gone_said", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The black ribbon is gone from the door of the Five Bells."},
+  {"id": "echo_ribbon_gone_said", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The black ribbon is gone from the sign of the Five Bells."},
   {"id": "echo_boy_asked_said", "speaker": "lettice", "mood": "worried", "source": "draft", "text": "I asked my boy where he goes. He says there's a man by the second post who listens to him talk about school and never says a word back. I've told him he's to wear his coat if he's going."},
   {"id": "echo_abner_bed_said", "speaker": "abner", "mood": "glad", "source": "draft", "text": "I've moved our bed downstairs, so she won't have the stairs when her breath gets short. She says I've put it in the wrong corner. That's a new opinion, so I've left it there."},
   {"id": "echo_abner_gate_oil", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner goes past the window with an oil can and a rag, on his way to see to his gate."},
