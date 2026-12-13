@@ -164,6 +164,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
     opening, opening_when = gated_lines_from_data(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
+    request, request_when = gated_lines_from_data(o["request"], at(where, "request"), 1, 2) if "request" in o else ((), ())
     on_outcome = _replies(o["on_outcome"], at(where, "on_outcome")) if "on_outcome" in o else {}
     picks = _picks(o["picks"], at(where, "picks")) if "picks" in o else ()
     for i, p in enumerate(picks):
@@ -172,7 +173,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
     return Visit(
         id=text(o["id"], at(where, "id")), villager=text(o["villager"], at(where, "villager")), kind=kind, opening=opening, opening_when=opening_when,
         case=text(o["case"], at(where, "case")) if "case" in o else None,
-        request=texts(o["request"], at(where, "request"), 1) if "request" in o else (),
+        request=request, request_when=request_when,
         on_outcome=on_outcome,
         guided=flag(o["guided"], at(where, "guided")) if "guided" in o else False,
         due_in_days=count(o["due_in_days"], at(where, "due_in_days")) if "due_in_days" in o else None,

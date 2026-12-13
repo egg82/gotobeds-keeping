@@ -259,6 +259,10 @@ class Visit:
     the second request line, so a return's grid can be read from what it says."""
     opening_when: tuple[When | None, ...] = ()
     """The `when` each opening line carries (`counter/news.py`), or () when none does."""
+    request_when: tuple[When | None, ...] = ()
+    """The `when` each request line carries, or () when none does: a line is said only while its `when` holds
+    (`counter/news.py`, `request_lines`), and each has a sibling for the other states carrying the same clues
+    (`content/openings/requests.py`). The first two lines carry none."""
     reaction: Mapping[str, tuple[str, ...]] = MappingProxyType({})
 
     def __post_init__(self) -> None:

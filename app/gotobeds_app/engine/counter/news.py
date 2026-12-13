@@ -53,11 +53,13 @@ def opening_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
 def request_lines(state: State, world: World, visit: Visit) -> tuple[str, ...]:
     """The lines a diagnosis visit says after its opening. A customer whose case family has come before says an `again`
     line and then an `again_signs` line in place of the first two request lines, so the ask and the signs are never said
-    twice and the grid can still be read."""
+    twice and the grid can still be read. A request line with a `when` is said only while it holds, as an opening line is."""
     line = news_line(state, world, visit)
     back = bool(visit.again) and has_come(state, world, visit.id)
+    whens = visit.request_when or (None,) * len(visit.request)
+    said = tuple(x for x, when in zip(visit.request, whens, strict=True) if holds(state, world, when))
     signs = (_return_line(state, visit, AGAIN_SIGNS, visit.again_signs),) if visit.again_signs else ()
-    request = (_return_line(state, visit, AGAIN, visit.again), *signs, *visit.request[2:]) if back else visit.request
+    request = (_return_line(state, visit, AGAIN, visit.again), *signs, *said[2:]) if back else said
     return request if line is None else (*request, line)
 
 
