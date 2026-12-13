@@ -1,6 +1,6 @@
 """A steered player: the `diligent` player, except that each aimed beat is played into the state it aims at (an outcome
 id, `"none"`, `"left"`, `"declined"`, `"traded"`, `"seen"`, `"open"`, `"owed"` or `"lapsed"`; `engine.standing`; or
-`lapsed:<outcome>`, `lapsed.py`), and it never waits."""
+`lapsed:<outcome>`, `steering/lapsed.py`), and it never waits."""
 
 import random
 from collections.abc import Iterator
@@ -17,7 +17,7 @@ from ..players import Player, source_for, working_player
 from ..players.picks import take
 from .holds.guided import LAPSED, leaves_alone
 from .holds.late import AFTER
-from .lapsed import LAPSE
+from .steering.lapsed import LAPSE
 from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]

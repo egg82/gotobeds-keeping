@@ -17,7 +17,7 @@ from .dressing.checks import dressing_whens
 from .openings.checks import opening_whens
 from .callings import BottleCalling
 from .unthreadings import Unthreading
-from .lapsed_checks import lapsed_when
+from .lapsed.checks import lapsed_when
 
 NO_FORGETTINGS: Mapping[str, forget.Case] = {}
 

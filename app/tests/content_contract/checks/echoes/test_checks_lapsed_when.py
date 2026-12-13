@@ -1,4 +1,4 @@
-"""A `when` on `lapsed` (`content/lapsed_checks.py`): a scene may wait on a visit's promise lapsing, a visit may not, and
+"""A `when` on `lapsed` (`content/lapsed/checks.py`): a scene may wait on a visit's promise lapsing, a visit may not, and
 each state must be `"never"` or the outcome of a reply of those visits that owes work."""
 import pytest
 

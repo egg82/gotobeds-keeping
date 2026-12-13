@@ -4,9 +4,9 @@ reply of one of those visits that owes work, and for a visit `unsettled_state` f
 
 from collections.abc import Iterator
 
-from ..engine import Content, When
-from ..engine.standing.lapsed import NEVER
-from .problem import Problem
+from ...engine import Content, When
+from ...engine.standing.lapsed import NEVER
+from ..problem import Problem
 
 
 def lapsed_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:

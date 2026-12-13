@@ -6,7 +6,7 @@ and every invariant holds on the way. A `when` on a patron's trust gets one stee
 (`trust.py`). A condition on the marsh's hold is steered by nothing of its own: its run plays the other conditions'
 first states, and the gated beat must come while the hold stands in the band named. A condition on a patron's fate is
 steered to each list entry it names through that entry's `learned` (`engine/endings/fixed.py`); unmet has no aims of
-its own. A condition on a promise lapsed is steered by making that promise and leaving it undone (`lapsed.py`);
+its own. A condition on a promise lapsed is steered by making that promise and leaving it undone (`steering/lapsed.py`);
 `"never"` has no aims of its own. A condition on the season, the weather or a feast or event is steered by nothing either: the day a beat is
 placed on fixes it, so a run plays the other conditions' aims and the beat comes on that day or not."""
 
@@ -27,8 +27,8 @@ from .pool import Steer, play_judged
 from .rivals import rivals
 from .steer import Aim
 from .asked import asked_aims, performed
-from .lapsed import LAPSE, lapse_visit
-from .conditions import KIND, WANTED, anchor, condition_kind, placed, raw, wanted
+from .steering.lapsed import LAPSE, lapse_visit
+from .steering.conditions import KIND, WANTED, anchor, condition_kind, placed, raw, wanted
 from .trust import short_aims, trust_aims
 from .terms import terms_aims
 
@@ -47,7 +47,7 @@ recipes a patron's rarities make (`memories.py`)."""
 SAVE_STATE_UNSTEERED = "branch_reachable_save_state"
 """Named in `NOT_CHECKED` when a beat waits on a morning slept through, a shelf's clue seen, a ring let lapse or a news line
 said, alone or beside other conditions: the player's own choice or the draw's, which no steered run aims at
-(`tests/content/throughline/test_throughline.py` plays them; `tests/branch_contract/test_coldhythe_promised.py` the
+(`tests/content/throughline/test_throughline.py` plays them; `tests/branch_contract/lapsed/test_coldhythe_promised.py` the
 Coldhythe deaths after a promised release that lapsed)."""
 ENDING_UNSTEERED = "branch_reachable_ending"
 """Named in `CHECKED_NIGHTLY` when a beat waits on an ending: those beats are skipped here and steered per scene by the
