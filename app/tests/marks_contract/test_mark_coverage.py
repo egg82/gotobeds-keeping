@@ -66,6 +66,12 @@ def test_a_ring_lapsed_condition_reads_the_reply_that_lapses_that_ring() -> None
     assert ("wat_sedge_rings", "ferry_lapse") in unread(_without(library, "echo_sedge_ferry_gone"))
 
 
+def test_a_lapsed_condition_reads_the_none_of_each_visit_with_that_promise() -> None:
+    library = shipped()
+    assert named(library, When(None, ("hob_forget_owed",), lapsed=("hob_forget", "ivy_forget"))) == {("hob_forget", "none")}
+    assert named(library, When(None, ("never",), lapsed=("hob_forget",))) == frozenset()
+
+
 def test_a_visit_with_a_single_way_is_exempt_and_a_second_way_ends_it() -> None:
     library = shipped()
     assert ("josiah_cart", "traded") not in tokens(library)
