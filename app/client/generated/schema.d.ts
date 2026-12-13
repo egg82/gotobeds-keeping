@@ -1267,6 +1267,8 @@ export interface components {
             first: boolean;
             /** Costs */
             costs: components["schemas"]["WayCostView"][];
+            /** Rings */
+            rings: components["schemas"]["WayRingView"][];
         };
         /** GrimoireScreen */
         GrimoireScreen: {
@@ -2825,6 +2827,17 @@ export interface components {
             /** Total */
             total: number;
             reach: components["schemas"]["ReachView"] | null;
+        };
+        /**
+         * WayRingView
+         * @description A ring the choice is about whose last renewable night falls in the week strip's week.
+         */
+        WayRingView: {
+            /** Ring */
+            ring: string;
+            /** Subject */
+            subject: string;
+            by: components["schemas"]["DayView"];
         };
         /**
          * WeekDayView

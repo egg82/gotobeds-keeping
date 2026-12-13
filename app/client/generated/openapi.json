@@ -4237,12 +4237,20 @@
             },
             "type": "array",
             "title": "Costs"
+          },
+          "rings": {
+            "items": {
+              "$ref": "#/components/schemas/WayRingView"
+            },
+            "type": "array",
+            "title": "Rings"
           }
         },
         "type": "object",
         "required": [
           "first",
-          "costs"
+          "costs",
+          "rings"
         ],
         "title": "GiveWayView",
         "description": "A diagnosis visit whose remedies let a ring give way or release it."
@@ -9140,6 +9148,29 @@
           "reach"
         ],
         "title": "WayPageView"
+      },
+      "WayRingView": {
+        "properties": {
+          "ring": {
+            "type": "string",
+            "title": "Ring"
+          },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
+          "by": {
+            "$ref": "#/components/schemas/DayView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ring",
+          "subject",
+          "by"
+        ],
+        "title": "WayRingView",
+        "description": "A ring the choice is about whose last renewable night falls in the week strip's week."
       },
       "WeekDayView": {
         "properties": {

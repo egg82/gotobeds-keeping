@@ -54,7 +54,8 @@ def _refusal(state: State, world: World, ring_id: str) -> str | None:
     return None
 
 
-def _in_week(state: State, world: World, ring: Hung) -> bool:
+def in_week(state: State, world: World, ring: Hung) -> bool:
+    """The ring's last renewable night (`holds_through`) falls in the week strip's `WEEK_DAYS` from today."""
     through = holds_through(world, ring)
     return through is not None and through <= state.day + WEEK_DAYS - 1
 
@@ -62,7 +63,7 @@ def _in_week(state: State, world: World, ring: Hung) -> bool:
 def renewals(state: State, world: World) -> tuple[Renewal, ...]:
     if frozen(state):
         return ()
-    return tuple(Renewal(h.ring, NIGHT_WORK_HOURS, keeping_price(state), _refusal(state, world, h.ring), _in_week(state, world, h))
+    return tuple(Renewal(h.ring, NIGHT_WORK_HOURS, keeping_price(state), _refusal(state, world, h.ring), in_week(state, world, h))
                  for h in state.wall if is_due(state, h) and not h.let_lapse)
 
 
