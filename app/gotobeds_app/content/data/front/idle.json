@@ -8,6 +8,26 @@
       "source": "draft"
     },
     {
+      "id": "drawer",
+      "line": "idle_drawer",
+      "source": "draft"
+    },
+    {
+      "id": "bonnet",
+      "line": "idle_bonnet",
+      "source": "draft"
+    },
+    {
+      "id": "basket",
+      "line": "idle_basket",
+      "source": "draft"
+    },
+    {
+      "id": "hoop",
+      "line": "idle_hoop",
+      "source": "draft"
+    },
+    {
       "id": "eel_boys",
       "line": "idle_eel_boys",
       "season": "green",
@@ -743,6 +763,62 @@
       "source": "draft"
     },
     {
+      "id": "green_clapper",
+      "line": "idle_green_clapper",
+      "season": "green",
+      "from_day": 73,
+      "to_day": 100,
+      "source": "draft"
+    },
+    {
+      "id": "green_ducklings",
+      "line": "idle_green_ducklings",
+      "season": "green",
+      "from_day": 73,
+      "to_day": 120,
+      "source": "draft"
+    },
+    {
+      "id": "green_lark",
+      "line": "idle_green_lark",
+      "season": "green",
+      "from_day": 73,
+      "to_day": 150,
+      "source": "draft"
+    },
+    {
+      "id": "green_chairs",
+      "line": "idle_green_chairs",
+      "season": "green",
+      "from_day": 100,
+      "to_day": 180,
+      "source": "draft"
+    },
+    {
+      "id": "green_honeysuckle",
+      "line": "idle_green_honeysuckle",
+      "season": "green",
+      "from_day": 120,
+      "to_day": 180,
+      "source": "draft"
+    },
+    {
+      "id": "green_moth",
+      "line": "idle_green_moth",
+      "season": "green",
+      "from_day": 120,
+      "to_day": 180,
+      "source": "draft"
+    },
+    {
+      "id": "green_cartwheels",
+      "line": "idle_green_cartwheels",
+      "season": "green",
+      "from_day": 150,
+      "to_day": 180,
+      "source": "draft"
+    },
+    {
       "id": "thaw_fires",
       "line": "idle_thaw_fires",
       "season": "thaw",
@@ -892,6 +968,118 @@
       "id": "harvest_fog",
       "line": "idle_harvest_fog",
       "season": "harvest",
+      "source": "draft"
+    },
+    {
+      "id": "harvest_stooks",
+      "line": "idle_harvest_stooks",
+      "season": "harvest",
+      "from_day": 181,
+      "to_day": 215,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_stack",
+      "line": "idle_harvest_stack",
+      "season": "harvest",
+      "from_day": 190,
+      "to_day": 241,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_horkey",
+      "line": "idle_harvest_horkey",
+      "season": "harvest",
+      "from_day": 200,
+      "to_day": 225,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_sacks",
+      "line": "idle_harvest_sacks",
+      "season": "harvest",
+      "from_day": 190,
+      "to_day": 241,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_hare",
+      "line": "idle_harvest_hare",
+      "season": "harvest",
+      "from_day": 185,
+      "to_day": 241,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_swallows",
+      "line": "idle_harvest_swallows",
+      "season": "harvest",
+      "from_day": 215,
+      "to_day": 250,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_elderberries",
+      "line": "idle_harvest_elderberries",
+      "season": "harvest",
+      "from_day": 211,
+      "to_day": 250,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_craneflies",
+      "line": "idle_harvest_craneflies",
+      "season": "harvest",
+      "from_day": 211,
+      "to_day": 250,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_potatoes",
+      "line": "idle_harvest_potatoes",
+      "season": "harvest",
+      "from_day": 220,
+      "to_day": 265,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_sweep",
+      "line": "idle_harvest_sweep",
+      "season": "harvest",
+      "from_day": 242,
+      "to_day": 280,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_seedcorn",
+      "line": "idle_harvest_seedcorn",
+      "season": "harvest",
+      "from_day": 242,
+      "to_day": 280,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_saw",
+      "line": "idle_harvest_saw",
+      "season": "harvest",
+      "from_day": 242,
+      "to_day": 302,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_rushlights",
+      "line": "idle_harvest_rushlights",
+      "season": "harvest",
+      "from_day": 242,
+      "to_day": 302,
+      "source": "draft"
+    },
+    {
+      "id": "harvest_coats",
+      "line": "idle_harvest_coats",
+      "season": "harvest",
+      "from_day": 262,
+      "to_day": 302,
       "source": "draft"
     },
     {
