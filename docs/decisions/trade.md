@@ -176,14 +176,17 @@ night), under the patron's picks at the counter on a phone, and on the counter t
 (`docs/decisions/principles.md`, "One action, one word, one place").
 
 Terms move no trust. Each job's term is recorded on the save (`State.terms`) for the endings, and a scene may key on
-the kind a patron was last paid in, through a `when` on `terms`. Only scenes wait on terms, as on trust.
+the kind a patron was last paid in, through a `when` on `terms`. A line about one particular job names that job as the
+`when`'s `job` and reads what that job was paid in, whatever the patron paid later (#1050). Only scenes wait on terms, as
+on trust.
 
 Every patron night job offers terms, not only each patron's first: asked once and then gone, terms would be a mechanic
 introduced and dropped (design ruling on #96, follow-up). A choice nothing reacts to doesn't ship, so every kind of term
 a job offers is answered by a scene at that patron's next visit, keyed on the kind. After the patron's first terms job,
 the scene also keys on that job's own result: when the job lapses, the last terms paid are an earlier job's, and the
 line would answer the wrong job. A patron's last job, with no visit of theirs after it (Abner's day-276 releasing), is
-answered by the endings, which read `State.terms` through the same `when`. The loader checks that every term has one
+answered by the endings, which read `State.terms` through the same `when`. A scene that names the job (`job`) answers it
+wherever it is placed after the job settles. The loader checks that every term has one
 of these readers (`app/gotobeds_app/content/terms/readers.py`).
 
 Which patron offers what is content, from the rulings: Bryony a sundew or nothing (her routes are the May fair's

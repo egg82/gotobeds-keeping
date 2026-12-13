@@ -4,9 +4,9 @@ ending-scene search (`endings.py`). A condition's options, in order:
 - on a beat: each state it names, a result a reply leaves behind (a threading's hold, a releasing's) through each reply
   that can leave it, since the first such reply can rule out the rest of the route (a keeping Bryony asks for keeps her
   sundew offer away, one the shop asks for in her place does not);
-- on a patron's terms: each of their visits before the scene that offers a term of that kind, latest first, through
-  each reply offering it, the term then taken there, and for a secret (offered only while unwritten) nothing taken on
-  their earlier terms jobs;
+- on a patron's terms: each of their visits before the scene that offers a term of that kind (only the `job` named, when
+  one is), latest first, through each reply offering it, the term then taken there, and for a secret (offered only
+  while unwritten) nothing taken on their earlier terms jobs;
 - on anything else steerable: its first state alone.
 
 The k-th alternative takes each condition's k-th option, or its last when it has fewer, so the alternatives grow with
@@ -40,7 +40,7 @@ def _terms_options(world: World, c: When, day: int) -> list[tuple[Aim, ...]]:
     kind = c.states[0]
     jobs = [v for v in placed_before(world, c.terms or "", day - 1) if any(r.terms for r in v.on_outcome.values())]
     return [((v.id, o), (v.id, PREFIX + kind), *((e.id, PREFIX + SPARE) for e in jobs[:i] if kind == "secret"))
-            for i, v in reversed(list(enumerate(jobs)))
+            for i, v in reversed(list(enumerate(jobs))) if c.job in (None, v.id)
             for o, r in v.on_outcome.items() if any(t.kind == kind for t in r.terms)]
 
 

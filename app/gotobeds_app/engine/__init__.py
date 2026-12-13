@@ -149,8 +149,8 @@ is recorded on `State.asked`, and `never_asked(state, villager)` reads it (`stan
 Night work whose promising reply has `terms` asks them as it is promised: `Terms(visit, term)` takes one, a rarity, a
 secret or nothing, and ending the asking untaken takes nothing (`counter/terms.py`). `terms_offered(state, world,
 entry)` is what may be taken now, `asking_terms(state, visit)` the commission asking them, `term_taken(state, world,
-visit)` what a job closed on (`State.terms`), and `last_kind` what a `when` on `terms` reads. The term is paid when the
-work concludes. Wire form: `("terms", {"visit": str, "term": str})`.
+visit)` what a job closed on (`State.terms`), and `last_kind` what a `when` on `terms` reads (one with a `job` reads
+that visit's paid terms instead). The term is paid when the work concludes. Wire form: `("terms", {"visit": str, "term": str})`.
 
 # The supply schedule
 

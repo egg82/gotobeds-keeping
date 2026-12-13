@@ -16,11 +16,13 @@ SPAN = 400
 
 
 def _condition(data: Any, here: str) -> When:
-    w = obj(data, here, (), ("is", "within", *CONDITION_KEYS))
+    w = obj(data, here, (), ("is", "within", "job", *CONDITION_KEYS))
     named = [k for k in CONDITION_KEYS if k in w]
     if len(named) != 1:
         raise Fault(here, "conflicting_fields")
     kind = named[0]
+    if "job" in w and kind != "terms":
+        raise Fault(at(here, "job"), "conflicting_fields")
     if "is" not in w and kind not in DEFAULT_STATES:
         raise Fault(at(here, "is"), "missing_field")
     if ("within" in w) != (kind == "calendar"):
@@ -37,7 +39,7 @@ def _condition(data: Any, here: str) -> When:
     if kind == "heavier":
         return When(None, states, heavier=texts(w["heavier"], at(here, "heavier")))
     on = text(w[kind], at(here, kind))
-    filled: dict[str, Any] = {kind: on}
+    filled: dict[str, Any] = {kind: on, **({"job": text(w["job"], at(here, "job"))} if "job" in w else {})}
     return When(on, states) if kind == "beat" else When(None, states, **filled)
 
 

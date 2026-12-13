@@ -1,7 +1,7 @@
 """Where a beat stands, for a scene's or visit's `when` (`content.When`): keyed on the ledger and the recorded results,
 never on text; for a `when` on `trust`, on the patron's trust band; for one on `asked`, on whether that villager has
 asked for a keeping (`standing/patrons.py`); for one on `hold`, on a band of the marsh's hold (`marsh/hold.py`); for one on `terms`, on the kind of the last
-terms that patron was paid on (`counter/terms.py`); for one on `ending`, on the ending reached and its colouring, and for one on `door`, on the patron at that ending's door
+terms that patron was paid on, or with `job`, that visit was paid on (`counter/terms.py`); for one on `ending`, on the ending reached and its colouring, and for one on `door`, on the patron at that ending's door
 (`endings/pick.py`), for one on `fiction`, on the colouring of the ending reached when it carries that fiction, and
 for one on `way`, on how far that patron's way has come (`standing/pages.py`), for one on `ring`, on where that ring
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
@@ -14,7 +14,7 @@ from ..content import When
 from ..counter.said import was_said
 from ..standing.first_case import first_case
 from ..counter.clue import seen as clue_seen
-from ..counter.terms import last_kind
+from ..counter.terms import job_kind, last_kind
 from ..endings.colour import heavier
 from ..endings.fixed import fate_holds
 from ..endings.pick import door_state, ending_state, fiction_state
@@ -90,7 +90,7 @@ def _at(state: State, world: World, c: When) -> str:
     if c.trust is not None:
         return band(state, c.trust)
     if c.terms is not None:
-        return last_kind(state, world, c.terms)
+        return job_kind(state, world, c.job) if c.job is not None else last_kind(state, world, c.terms)
     return asking(state, c.asked) if c.asked is not None else stands(state, world, c.beat or "")
 
 

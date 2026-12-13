@@ -232,7 +232,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      secret no single grimoire entry is `learned` `{"paid": id}` on; `unknown_state` at `.terms[j].trust[n]` for a band
      not in `engine.BANDS`, and `bad_value` at `.terms[j].trust` on a "nothing" term (it is always offered). Then `unknown_id` (no term) or `not_secret` at
      `grimoire.entries[i].learned.paid`. A `when` on `terms` (with the `when` checks): `unknown_id` at `.terms` for no
-     patron, `unknown_state` at `.is[j]` for no term kind, `unsettled_state` there for a visit.
+     patron, `unknown_id` at `.job` for a visit that is not a job of that patron offering terms, `unknown_state` at
+     `.is[j]` for no term kind, `unsettled_state` there for a visit.
   10. Releasing cases (`unthreadings.py`, read from `unthreadings.json` when present; checked by `unthread_checks.py`):
      an unknown ring, a case the solver fails from any start its ring's earlier cases can leave, and a reply naming an
      unknown releasing case or owing one with no due day.

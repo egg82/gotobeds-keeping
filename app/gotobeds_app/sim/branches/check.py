@@ -283,7 +283,7 @@ def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     if c.asked is not None:
         return asked_aims(world, c.asked, state, day)
     if c.terms is not None:
-        return terms_aims(world, c.terms, state, day)
+        return terms_aims(world, c.terms, state, day, c.job)
     if c.fate is not None:
         meets = {e.id: e.learned for e in fate_entries(world, c.fate)}
         learned = meets.get(state)
