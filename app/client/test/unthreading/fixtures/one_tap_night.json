@@ -442,6 +442,8 @@
    },
    "later": [],
    "workable": true,
+   "refused": null,
+   "spent_by": null,
    "sticks_mark": false,
    "mark_on": {
     "day": 83,
@@ -472,25 +474,7 @@
  ],
  "call_work": [],
  "forget_work": [],
- "stay_up": {
-  "hours": 6,
-  "sleeps": {
-   "day": 80,
-   "month": 4,
-   "day_of_month": 22,
-   "weekday": "wednesday",
-   "years_ahead": 0,
-   "feast": null,
-   "village_names": [],
-   "moon": "waxing_crescent",
-   "events": [],
-   "closed": [],
-   "season": "green",
-   "weather": "rain"
-  },
-  "later": [],
-  "workable": true
- },
+ "stay_up": null,
  "trust": [
   {
    "patron": {

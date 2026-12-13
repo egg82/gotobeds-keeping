@@ -6721,6 +6721,32 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
+          "spent_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "releasing",
+                  "stay_up"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spent By"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -6772,6 +6798,8 @@
           "sleeps",
           "later",
           "workable",
+          "refused",
+          "spent_by",
           "sticks_mark",
           "mark_on",
           "one_tap",
@@ -8089,6 +8117,32 @@
           "workable": {
             "type": "boolean",
             "title": "Workable"
+          },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
+          "spent_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "releasing",
+                  "stay_up"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spent By"
           }
         },
         "type": "object",
@@ -8096,7 +8150,9 @@
           "hours",
           "sleeps",
           "later",
-          "workable"
+          "workable",
+          "refused",
+          "spent_by"
         ],
         "title": "StayUpView",
         "description": "Staying up the night, done in the back room by the `stay_up` command: its commit preview."

@@ -71,6 +71,15 @@ export function renewWhy(refused: string | null): string | null {
   return null;
 }
 
+/** The line on a greyed releasing or stay-up card once tomorrow morning is spent, keyed on the server's refusal code and
+ * on what spent it; none for any other code. */
+export function sleepWhy(refused: string | null, spentBy: 'releasing' | 'stay_up' | null): string | null {
+  if (refused !== 'already_asleep' || spentBy === null) return null;
+  return spentBy === 'releasing'
+    ? "Not tonight. Unthreading has already cost tomorrow morning's sleep."
+    : "Not tonight. Staying up has already cost tomorrow morning's sleep.";
+}
+
 /** What the wall says of a ring: its slack days, its due day, or, for a calling back, that it has no due date. */
 function ringState(ring: RingView): string {
   if (ring.due === null || ring.holds_through === null) return 'no due date';
@@ -130,6 +139,8 @@ export interface ReleaseFacts extends ReleaseJob {
   /** The wall ring it releases from, whose screen a one-tap releasing opens. */
   ring: string;
   workable: boolean;
+  /** Why the slip is greyed, when tomorrow morning is already spent; null otherwise. */
+  why: string | null;
   /** It has one winning charm set and no guided First, so its slip unthreads it in one tap, with no surface. */
   oneTap: boolean;
   /** The shop's line under the ring on a one-tap releasing's screen, from the API; null when the releasing has a choice. */
@@ -151,6 +162,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     price: priced(['Takes the night', "You'll sleep through tomorrow morning", markText(work.sticks_mark, true, work.mark_on)]),
     later: laterText(work.later.map((p) => p.name)),
     workable: work.workable,
+    why: sleepWhy(work.refused, work.spent_by),
     oneTap: work.one_tap,
     line: work.line,
   };
@@ -216,6 +228,8 @@ export interface StayUpFacts {
   price: Part[];
   later: string;
   workable: boolean;
+  /** Why the card is greyed, when tomorrow morning is already spent; null otherwise. */
+  why: string | null;
 }
 
 export function stayUpFacts(offer: StayUpView): StayUpFacts {
@@ -223,6 +237,7 @@ export function stayUpFacts(offer: StayUpView): StayUpFacts {
     price: [figure(`+${offer.hours} h`, `Buys ${offer.hours} more hours`), "You'll sleep through tomorrow morning"],
     later: laterText(offer.later.map((p) => p.name)),
     workable: offer.workable,
+    why: sleepWhy(offer.refused, offer.spent_by),
   };
 }
 

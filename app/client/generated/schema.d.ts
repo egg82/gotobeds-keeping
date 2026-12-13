@@ -2043,6 +2043,10 @@ export interface components {
             later: components["schemas"]["PersonView"][];
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
+            /** Spent By */
+            spent_by: ("releasing" | "stay_up") | null;
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
@@ -2461,6 +2465,10 @@ export interface components {
             later: components["schemas"]["PersonView"][];
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
+            /** Spent By */
+            spent_by: ("releasing" | "stay_up") | null;
         };
         /**
          * StayView

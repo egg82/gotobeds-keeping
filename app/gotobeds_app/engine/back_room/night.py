@@ -18,6 +18,7 @@ cost and why `Thread` would be refused before the ring is read (None when it wou
 holds). It is the listing the page offers, and what it shows is what `Thread` does."""
 
 from dataclasses import dataclass
+from typing import Literal
 
 from ..commands import Thread
 from ..day import SLOT_HOURS, Slot
@@ -33,6 +34,13 @@ from ..endings.after import frozen
 
 NIGHT_WORK_HOURS = SLOT_HOURS[Slot.NIGHT]
 """A threading takes the whole night: one working a night."""
+
+
+def morning_spent_by(state: State) -> Literal["releasing", "stay_up"] | None:
+    """What paid tomorrow morning's sleep tonight, or None while it is unspent: a night spends at most one morning."""
+    if state.day + 1 not in state.slept:
+        return None
+    return "releasing" if (state.day, "releasing") in state.workings else "stay_up"
 
 
 @dataclass(frozen=True)

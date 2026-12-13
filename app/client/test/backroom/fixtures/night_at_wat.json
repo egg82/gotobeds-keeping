@@ -1,5 +1,5 @@
 {
- "save_id": 41,
+ "save_id": 1,
  "commands": 21,
  "day": 9,
  "month": 2,
@@ -287,7 +287,9 @@
    "weather": "fog"
   },
   "later": [],
-  "workable": true
+  "workable": true,
+  "refused": null,
+  "spent_by": null
  },
  "trust": [
   {

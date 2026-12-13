@@ -1,5 +1,7 @@
 """The back room, the shopkeeper's costs and each patron's trust, as the play routes show them."""
 
+from typing import Literal
+
 from pydantic import BaseModel
 
 from .. import engine
@@ -116,6 +118,11 @@ class ReleaseWorkView(BaseModel):
     """Who that morning would bring, in order: they come in its afternoon instead, so nothing is lost unannounced."""
     workable: bool
     """`unthread` would be accepted now with a plan that releases: it is night and the night has the hours."""
+    refused: str | None
+    """Why `unthread` would be refused before the ring is read, the engine's code (`already_asleep`, `not_enough_hours`,
+    `slot_closed`, `not_night`); None when workable."""
+    spent_by: Literal["releasing", "stay_up"] | None
+    """What has already paid tomorrow morning's sleep tonight, which is why `refused` says `already_asleep`; None while it is unspent."""
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
@@ -143,6 +150,10 @@ class StayUpView(BaseModel):
     """Who that morning would bring, in order: they come in its afternoon instead, so nothing is lost unannounced."""
     workable: bool
     """`stay_up` would be accepted now."""
+    refused: str | None
+    """Why `stay_up` would be refused now, the engine's code (`already_asleep`, `slot_closed`); None when workable."""
+    spent_by: Literal["releasing", "stay_up"] | None
+    """What has already paid tomorrow morning's sleep tonight, which is why `refused` says `already_asleep`; None while it is unspent."""
 
 
 class TrustView(BaseModel):
@@ -239,6 +250,7 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
     return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_at(state, world, w.due),
                             hours=w.hours, sleeps=day_at(state, world, w.sleeps),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
+                            refused=w.refused, spent_by=engine.morning_spent_by(state),
                             sticks_mark=engine.sticks_next(state, world, -1), mark_on=mark_day(state, world), one_tap=w.one_tap,
                             line=ONE_TAP_RELEASE_LINE if w.one_tap else None,
                             first=not engine.board_shown(state, world))
@@ -250,7 +262,8 @@ def stay_up_view(state: engine.State, world: engine.World) -> StayUpView | None:
     if offer is None:
         return None
     return StayUpView(hours=offer.hours, sleeps=day_at(state, world, offer.sleeps),
-                      later=[p for b in offer.later if (p := _who(world, b)) is not None], workable=offer.refused is None)
+                      later=[p for b in offer.later if (p := _who(world, b)) is not None], workable=offer.refused is None,
+                      refused=offer.refused, spent_by=engine.morning_spent_by(state))
 
 
 def trust_view(state: engine.State, world: engine.World) -> list[TrustView]:

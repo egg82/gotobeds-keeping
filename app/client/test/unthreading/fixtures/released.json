@@ -302,7 +302,9 @@
     "weather": "rain"
    },
    "later": [],
-   "workable": false
+   "workable": false,
+   "refused": "already_asleep",
+   "spent_by": "releasing"
   },
   "trust": [
    {

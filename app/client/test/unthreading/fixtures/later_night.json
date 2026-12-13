@@ -470,6 +470,8 @@
     }
    ],
    "workable": true,
+   "refused": null,
+   "spent_by": null,
    "sticks_mark": false,
    "mark_on": {
     "day": 90,
@@ -500,53 +502,7 @@
  ],
  "call_work": [],
  "forget_work": [],
- "stay_up": {
-  "hours": 6,
-  "sleeps": {
-   "day": 89,
-   "month": 5,
-   "day_of_month": 1,
-   "weekday": "friday",
-   "years_ahead": 0,
-   "feast": {
-    "id": "may_day",
-    "name": "May Day",
-    "hour": null
-   },
-   "village_names": [
-    "Carter"
-   ],
-   "moon": "full",
-   "events": [
-    {
-     "id": "carter",
-     "name": "The carter",
-     "hour": null
-    },
-    {
-     "id": "may_fair",
-     "name": "The May fair",
-     "hour": null
-    }
-   ],
-   "closed": [],
-   "season": "green",
-   "weather": null
-  },
-  "later": [
-   {
-    "id": "wat",
-    "name": "Wat Fenner",
-    "portrait": "wat"
-   },
-   {
-    "id": "bryony",
-    "name": "Bryony Teale",
-    "portrait": "bryony"
-   }
-  ],
-  "workable": true
- },
+ "stay_up": null,
  "trust": [
   {
    "patron": {

@@ -220,7 +220,7 @@ from .supply.schedule import (
 from .supply.guarantee import unsourced, unsourced_between
 from .supply.lots import cart_days, lots_on, on_cart
 from .supply.source import SOURCING_SLOT, Offer, feeds_owed, offers, sourceable
-from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
+from .back_room.night import NIGHT_WORK_HOURS, NightWork, morning_spent_by, night_work
 from .back_room.call import CallWork, call_work, stay_ring, stayed, stays_until
 from .back_room.release import ReleaseWork, board_shown, release_work
 from .back_room.forgetting import ForgetWork, forget_work

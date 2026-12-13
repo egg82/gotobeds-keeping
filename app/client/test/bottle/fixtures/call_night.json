@@ -434,7 +434,9 @@
    "weather": "fog"
   },
   "later": [],
-  "workable": true
+  "workable": true,
+  "refused": null,
+  "spent_by": null
  },
  "trust": [
   {

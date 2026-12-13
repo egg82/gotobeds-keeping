@@ -58,10 +58,16 @@ function ledgerColumn(doc: Document, counter: Counter, room: BackRoom, lines: Li
     choices(doc, counter, room, actions));
 }
 
+/** The reason a greyed card gives, on the card; nothing when there is none. */
+function whyNote(doc: Document, why: string | null): HTMLElement[] {
+  return why === null ? [] : [el(doc, 'span', 'k why', why)];
+}
+
 /** One piece of night work as a slip on the table, with what it costs; it opens its surface while the rules allow. */
 function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, actions: RoomActions): HTMLElement {
   const note = !('kind' in work) ? '' : work.kind === 'release' ? work.later : work.kind === 'forget' ? work.short : '';
-  const later = note !== '' ? [el(doc, 'span', 'k', note)] : [];
+  const why = 'kind' in work && work.kind === 'release' ? work.why : null;
+  const later = [...(note !== '' ? [el(doc, 'span', 'k', note)] : []), ...whyNote(doc, why)];
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price), ...later];
   const fill = { name: work.title, visit: work.visit };
   if (!work.workable) return actionButton(doc, 'open_work', fill, 'obj case-slot work-slip', null, ...parts);
@@ -81,7 +87,7 @@ function letGoNote(doc: Document, work: CallFacts, actions: RoomActions): HTMLEl
 /** A releasing with nothing to decide, opened from the choices row on its ring's screen, with the slip's price and note. */
 function unthreadNow(doc: Document, work: ReleaseFacts, actions: RoomActions): HTMLElement {
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price),
-    ...(work.later === '' ? [] : [el(doc, 'span', 'k', work.later)])];
+    ...(work.later === '' ? [] : [el(doc, 'span', 'k', work.later)]), ...whyNote(doc, work.why)];
   const button = actionButton(doc, 'unthread_now', { name: work.title, visit: work.visit }, 'obj choice unthread-now',
     work.workable ? (b) => actions.unthreadNow(work, b) : null, ...parts);
   button.dataset['visit'] = work.visit;
@@ -98,7 +104,7 @@ function choices(doc: Document, counter: Counter, room: BackRoom, actions: RoomA
   row.append(...room.releases.filter((r) => r.oneTap).map((r) => unthreadNow(doc, r, actions)));
   const stay = room.stayUp;
   if (stay === null) return row;
-  const parts = [priceEl(doc, stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)])];
+  const parts = [priceEl(doc, stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)]), ...whyNote(doc, stay.why)];
   const tap = viaIntro(intros, 'stay_up', stay.workable ? (b) => actions.stayUp(b) : null, actions.introduce);
   row.append(mark(actionButton(doc, 'stay_up', {}, 'obj choice stay-up', tap, ...parts), intros, 'stay_up'));
   return row;
