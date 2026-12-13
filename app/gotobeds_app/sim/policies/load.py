@@ -82,6 +82,8 @@ class Policy:
     """The chance a diagnosis it does not aim at, whose replies meet a real problem, is served an outcome that does not meet
     it: the wrong remedy a surface symptom points at (`aims.py`). Only a coverage policy sets it, so the careful player's
     runs stay as they are."""
+    spends_from: str | None = None
+    """A season: it pays no years before that season's first day, then plays as it would (`players/holding.py`)."""
 
 
 def _chance(data: dict[str, Any], key: str) -> float:
@@ -109,7 +111,7 @@ def _policy(data: dict[str, Any]) -> Policy:
                   data.get("scene"), data.get("about"), tuple((str(v), str(o)) for v, o in data.get("chooses", {}).items()),
                   data.get("stage"), data.get("pays"), bool(data.get("delays", False)), bool(data.get("explores", False)),
                   bool(data.get("lets_go", False)), bool(data.get("secures", False)), bool(data.get("promises", False)),
-                  bool(data.get("coverage", False)), _chance(data, "misreads"))
+                  bool(data.get("coverage", False)), _chance(data, "misreads"), data.get("spends_from"))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

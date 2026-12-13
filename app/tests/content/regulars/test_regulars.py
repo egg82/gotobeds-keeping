@@ -116,7 +116,7 @@ def test_a_regular_rides_only_on_a_day_where_a_visit_of_theirs_comes() -> None:
     assert "amos_comes_by_front" in slot_beats(declined, WORLD, 247, engine.Slot.MORNING), "his echo is his visit"
     assert {r.scene: r.villager for r in LIB.content.days.riding if r.villager} == {
         "bryony_comes_by_front": "bryony", "hob_comes_by_front": "hob", "amos_comes_by_front": "amos", "lettice_hook": "lettice",
-        "bryony_grey_hair": "bryony", "hob_looks_old": "hob", "wilf_gone_old": "wilf"}
+        "bryony_grey_hair": "bryony", "bryony_grey_hair_gran_gone": "bryony", "bryony_grey_hair_more": "bryony", "hob_looks_old": "hob", "wilf_gone_old": "wilf"}
 
 
 def hob_ride_problems(when: engine.When | None, also: tuple[engine.When, ...]) -> set[tuple[str, str]]:
