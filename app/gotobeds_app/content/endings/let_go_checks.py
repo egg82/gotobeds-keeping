@@ -36,7 +36,8 @@ def check_let_go(content: Content, threadings: Mapping[str, ring.Case], unthread
 def _unplayed(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
               callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case],
               letters: Mapping[str, set[str]]) -> Iterator[Problem]:
-    pool = () if content.endings is None else content.endings.close.pool
+    close = None if content.endings is None else content.endings.close
+    pool = () if close is None else close.pool
     for g, group in enumerate(pool):
         variants: dict[tuple[str, ...], list[tuple[When, ...]]] = {}
         for s in map(content.scene_by_id.__getitem__, group.scenes):

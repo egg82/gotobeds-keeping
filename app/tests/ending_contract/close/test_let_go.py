@@ -41,6 +41,7 @@ def test_moss_without_hob_forgetting_her_is_refused():
 
 def _without_scenes(content: Content, *scenes: str) -> Content:
     """`content` with `scenes` dropped from the close pool's groups."""
+    assert content.endings is not None and content.endings.close is not None
     close = content.endings.close
     pool = tuple(replace(g, scenes=tuple(s for s in g.scenes if s not in scenes)) for g in close.pool)
     return replace(content, endings=replace(content.endings, close=replace(close, pool=pool)))
@@ -48,6 +49,7 @@ def _without_scenes(content: Content, *scenes: str) -> Content:
 
 def test_every_outcome_a_forgetting_burns_has_a_scene_in_the_group_that_keeps_its_ring():
     content = shipped().content
+    assert content.endings is not None and content.endings.close is not None
     group = next(g for g, x in enumerate(content.endings.close.pool) if "epi_moss_warm" in x.scenes)
     where = f"endings.close.pool[{group}]"
     lost = {"warm": "epi_moss_lost_warm", "marsh": "epi_moss_lost_marsh"}
@@ -78,11 +80,12 @@ def test_moss_waits_on_the_step_only_while_hob_has_not_forgotten_her():
         assert ("epi_moss_marsh" in close_chosen(marsh, w, "into_the_marsh")) is plays, forget
 
 
-def test_once_hob_keeps_the_pup_his_own_line_plays_in_moss_place():
+def test_once_hob_has_forgotten_her_his_own_line_plays_in_moss_place():
     w = shipped_world()
     state = walk()
-    kept = (("hob_moss", "moss_called"), ("hob_forget", "hob_pup_kept"))
-    warm = replace(state, ending=Reached("spread_thin", "spread_thin", "light", None), results=overriding(state, kept))
-    assert "epi_moss_forgot_warm" in close_chosen(warm, w, "spread_thin")
-    marsh = apply(replace(crossing(), results=kept), EndSlot(), w)
-    assert "epi_moss_forgot_marsh" in close_chosen(marsh, w, "into_the_marsh")
+    for result, which in (("hob_pup_kept", "forgot"), ("hob_pup_lost", "lost")):
+        burnt = (("hob_moss", "moss_called"), ("hob_forget", result))
+        warm = replace(state, ending=Reached("spread_thin", "spread_thin", "light", None), results=overriding(state, burnt))
+        assert f"epi_moss_{which}_warm" in close_chosen(warm, w, "spread_thin")
+        marsh = apply(replace(crossing(), results=burnt), EndSlot(), w)
+        assert f"epi_moss_{which}_marsh" in close_chosen(marsh, w, "into_the_marsh")
