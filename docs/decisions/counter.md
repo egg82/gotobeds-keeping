@@ -522,8 +522,8 @@ time the counter is drawn, so it should key on state the visit does not itself c
 
 A diagnosis visit's request line may carry a `when` the same way, from its third line on (#1096): the first two are the ask
 and the signs, which a return says in other words and whose first names the case family. Request lines carry the grid's
-clues, so a gated request line needs a sibling in the same request gated on the same beat for exactly the other states
-that beat can stand in, with the same `points_at`; the content check `unpaired_request_when`
+clues, so a gated request line needs a sibling in the same request gated on the same beat, or the same ring's state
+(`engine.RING_STATES`, #1088), for exactly the other states that beat or ring can stand in, with the same `points_at`; the content check `unpaired_request_when`
 (`content/openings/requests.py`) refuses one without, and every path through a visit then reads the same grid. Maud's
 ankles on day 275 are the first: better by the angelica if the dropsy visit gave it, by her feet up otherwise.
 

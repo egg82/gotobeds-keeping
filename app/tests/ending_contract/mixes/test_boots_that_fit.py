@@ -7,7 +7,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import Slot, State, ending
+from gotobeds_app.engine import Hung, Slot, State, ending
 from tests.ending_contract.shipped_walk import fixed, kit_fate, result_sets, seen, shipped_world, walk
 
 FIRST_NIGHT = 408
@@ -31,15 +31,16 @@ def test_the_first_night_passes_with_no_lamp_and_bryony_has_kit_s_keeping(colour
     assert _ours(_in(colouring)) == [(FIRST_NIGHT, Slot.AFTERNOON, b) for b in ("boots_dusk", *after, closing)]
 
 
-def test_the_mix_plays_only_while_kit_is_still_kept_and_otherwise_wat_s_ending_has_bryony_at_the_door():
+def test_the_mix_plays_only_while_kit_is_still_kept_and_his_ring_is_hung_and_otherwise_wat_s_ending_has_bryony_at_the_door():
     w = shipped_world()
     base = replace(walk(), trust=(("bryony", 5), ("wat", 6)), learned=(*walk().learned, ("wat_way_taught", 150)),
                    workings=((100, "calling_back"),), ending=None)
-    for results in result_sets("wat_kit_grow", "wat_kit_cough"):
-        reached = ending(replace(base, results=(*base.results, *results.items())), w)
-        assert reached is not None
-        wanted = ("boots_that_fit", None) if kit_fate(results) == "kept" else ("honest_prices", "bryony")
-        assert (reached.id, reached.door) == wanted, results
+    for wall in ((Hung("kit", 605),), ()):
+        for results in result_sets("wat_kit_grow", "wat_kit_cough"):
+            reached = ending(replace(base, wall=wall, results=(*base.results, *results.items())), w)
+            assert reached is not None
+            wanted = ("boots_that_fit", None) if kit_fate(results) == "kept" and wall else ("honest_prices", "bryony")
+            assert (reached.id, reached.door) == wanted, (results, wall)
 
 
 def test_another_ending_shows_none_of_it():
