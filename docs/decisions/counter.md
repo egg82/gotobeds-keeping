@@ -637,6 +637,11 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
   kind are said in turn, once each, then that kind is silent for the save.
 - **Held, bounded.** An echo that finds its day full waits for the next played day with room, at most `hold` (3) played
   days past its first; then it is dropped, and the command route logs `pool_echo.dropped` with ids and counts.
+- **Held off an echo pair that reads its visit** (design ruling on #1080). An echo-pair day whose echo scenes read a
+  visit through a `beat` condition is not in that visit's window, as a quiet day is not, so its echoes never contradict
+  the pair: day 12's pair reads Amos's and Ivy's chilblains visits, and their echoes wait past it. The window keeps its
+  `hold` + 1 played days, then drops as above; the command route logs `pool_echo.held` with the visit, the result and
+  the day (`held`, `held_off` in `pool_echo.py`).
 - **Counted when shown.** Echoes ride after the morning's beats. One that never reaches the counter because the slot
   ended is as if it never came: not said, not counted, still due, and not listed in the end-of-slot preview.
 - **Who has them.** A content check (`no_echo`, `app/gotobeds_app/content/customers/echoes.py`) wants a decline echo for

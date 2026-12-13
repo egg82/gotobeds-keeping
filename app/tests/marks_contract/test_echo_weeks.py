@@ -1,6 +1,6 @@
 """Every break day's week shows a mark in every checked run (`sim/story/echo_weeks.py`, design ruling on #782): the check
 goes red on a break week with no mark, stays quiet when the week has one or the run never played the day, and the shipped
-break days are the seventeen placed for the week cap, each with its week's echo."""
+break days are the eighteen placed for the week cap, each with its week's echo."""
 from dataclasses import replace
 
 from gotobeds_app.engine import Slot, new_game
@@ -35,7 +35,7 @@ def test_a_run_past_a_echo_pair_with_no_mark_fails_and_one_with_its_echo_does_no
 def test_the_shipped_echo_pairs_each_place_their_echo_pair() -> None:
     lib = shipped()
     days = echo_pairs(lib)
-    assert len(days) == 17 and min(days) == BREAK and max(days) == 268
+    assert len(days) == 18 and min(days) == 12 and max(days) == 268
     for d in lib.content.days.played:
         if d.day in days:
             first, second = list(d.beats.values())[0][:2]
