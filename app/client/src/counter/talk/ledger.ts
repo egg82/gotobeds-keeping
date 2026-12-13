@@ -154,7 +154,7 @@ function drawNote(doc: Document, note: Note, offered: TermView[], send: Send, le
   }
   if (note.letGo !== null) {
     const ask = note.letGo;
-    li.append(actionButton(doc, 'let_it_go', { visit }, 'obj hand quiet', (b) => letGo(ask, b)));
+    li.append(actionButton(doc, 'let_it_go', { visit, who: ask.first }, 'obj hand quiet under', (b) => letGo(ask, b)));
   }
   return li;
 }
