@@ -76,7 +76,10 @@ last runs everything they don't, so a new test directory lands in it without a l
 measured time drifts well off the others'. Postgres is pulled and started in the background while Python installs. Each test process reads and checks
 the shipped content once, through `gotobeds_app.services.shipped()`; a test calls `load_content` itself only to load
 data of its own. Work that grows with the content (a whole game played per branch) runs per pull request for one
-representative of each class and nightly for all ("Simulator").
+representative of each class and nightly for all ("Simulator"): a test, or a parameter, that plays a whole game once per case of
+one class carries `pytest.mark.nightly` on every case after the first of its class (`per_class` in `app/tests/nightly.py` marks
+them from a list), and `GOTOBEDS_NIGHTLY`, which the nightly's `tests` job sets, runs them. Without it they are deselected, in
+the shards and in a local run alike; `-m nightly` with it is the nightly's own selection.
 
 **Keep each test under about 0.5 s locally** (`pytest -n 6 --durations=40`): CI runs about four times slower against the
 4 s ceiling. A test that reads a played run's state (a route's end, a branch's reach, a walk to snapshot) plays it with
@@ -115,3 +118,4 @@ Test depth follows risk:
   and the seconds since the save's previous command (left out when that one's time is unknown), never its payload. The same time is kept on
   the command's row, for as long as the save, since measuring play needs whole saves and log retention drops them.
   The page's playthrough reports are `page.event` lines the api writes, never stored ("Tracing a playthrough").
+  A failure's `tb` is its innermost frames, joined outer to inner: when they do not fit the value cap the outer ones are dropped, never the raising frame.

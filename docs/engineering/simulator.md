@@ -25,7 +25,7 @@ pass the runner's cores, since played one by one they ran past their timeouts. A
 | Check | Pull request | Nightly (`.github/workflows/nightly-sim.yml`) |
 |---|---|---|
 | the cases, every steered branch and every name (`--seeds 0`), and the route floor (`--floor`) | each as its own job in `ci.yml` (`sim-sweep`, `sim-floor`), failing on any violation | the same two, beside the seeded players and as its own job |
-| seeded players | seeds 1 to 3, to the morning after the ending day (`app/tests/sim_contract/test_shipped.py`, `per_pr_day`) | seeds 1 to 300, over every played day, the year after the ending included |
+| seeded players | seed 1, to the morning after the ending day (`app/tests/sim_contract/test_shipped.py`, `per_pr_day`) | seeds 1 to 300, over every played day, the year after the ending included |
 | steered branches (`check_branches`) | one per class, the one whose gated beat comes earliest (`app/tests/branch_contract/test_sim.py`, `_class`): every `"declined"` is one class; any other state is classed by the kind of condition steered, the patron it hangs on, and whether other conditions are steered beside it | every branch: `simulate` calls `check_branches(library)` with no filter |
 | the steering itself: each ending of an ask, each trust band, a hold band, a branch out of reach going red | all (`app/tests/branch_contract/test_sim.py`) | by the full sweep |
 | a customer's visit held past a day (`app/gotobeds_app/sim/branches/holds/late.py`): the draw is the seed's, so the run is played on the first seed whose draw brings it late, and the visit is served after the day; the first seed serving it early is the control | all (`app/tests/branch_contract/test_late.py`) | by the full sweep |

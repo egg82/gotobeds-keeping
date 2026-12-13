@@ -7,7 +7,8 @@ days_passed: {"counts": {case: line id, ...} (`COUNT_CASES`: how much time went 
               (`COUNTED_CASES`, for the feasts among them), "events": [event, ...], "rings": {case: line id, ...}
               (`RING_CASES`: once an ending is fixed, the rings that fell due on the days and hold), "and": str (what joins the last two
               fragments of a sentence), "then": str (what joins the others), "numbers": [str, ...] (the words for 1 to 19), "tens": [str, ...] (twenty to
-              ninety), "hundred": str, "vignettes"?: [vignette, ...], "source"}
+              ninety), "hundred": str, "vignettes"?: [vignette, ...], "passages"?: [passage, ...] (`passages.py`), "winter"?: line id (the
+              count in the composed line's place when a passage follows; needed with "passages"), "source"}
 vignette:    {"day": game day, "line": line id} (said beside the feasts when that day is among the days passed)
 event:       {"event": calendar event id, "met"?: villager id (said only once the player has met them),
               "alone"?: bool (always its own sentence, said in the calendar order of its first day; default false), "outranks"?: [event id, ...] (events left
@@ -32,6 +33,7 @@ from typing import Any
 
 from ...fields import at, count, faults_as, flag, listed, mapping, obj, text, texts, unique
 from ..error import ContentFormatError, source
+from .passages import Passage, passages_from_data
 
 LONG_PASS = 14
 """Days later past which a pass is long: only the feasts and each event's `long` cases are said."""
@@ -100,6 +102,9 @@ class DaysPassed:
     hundred: str
     source: str
     vignettes: tuple[Vignette, ...] = ()
+    passages: tuple[Passage, ...] = ()
+    winter: str | None = None
+    """The line that opens the composed line, in place of the count, when a winter passage follows it."""
 
     @staticmethod
     def months(days: int) -> tuple[int, str]:
@@ -153,7 +158,7 @@ def _event(data: Any, where: str) -> EventLines:
 @faults_as(ContentFormatError)
 def days_passed_from_data(data: Any, where: str = "") -> DaysPassed:
     o = obj(data, where, ("counts", "feasts", "events", "rings", "and", "then", "numbers", "tens", "hundred", "source"),
-            ("vignettes",))
+            ("vignettes", "passages", "winter"))
     ew = at(where, "events")
     events = tuple(_event(e, f"{ew}[{i}]") for i, e in enumerate(listed(o["events"], ew)))
     unique([e.event for e in events], ew)
@@ -161,7 +166,9 @@ def days_passed_from_data(data: Any, where: str = "") -> DaysPassed:
                       _lines(o["rings"], at(where, "rings")),
                       text(o["and"], at(where, "and")), text(o["then"], at(where, "then")),
                       texts(o["numbers"], at(where, "numbers"), 19), texts(o["tens"], at(where, "tens"), 8),
-                      text(o["hundred"], at(where, "hundred")), source(o, where), _vignettes(o.get("vignettes", []), at(where, "vignettes")))
+                      text(o["hundred"], at(where, "hundred")), source(o, where), _vignettes(o.get("vignettes", []), at(where, "vignettes")),
+                      passages_from_data(o.get("passages", []), at(where, "passages")),
+                      text(o["winter"], at(where, "winter")) if "winter" in o else None)
 
 
 def _vignettes(data: Any, where: str) -> tuple[Vignette, ...]:
