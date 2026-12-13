@@ -84,6 +84,28 @@ def test_the_loader_raises_what_the_check_finds(tmp_path: Path) -> None:
     assert Problem("visits[0].on_outcome.o_tea.forgets", "unknown_id") in e.value.problems
 
 
+def test_a_herb_spends_only_an_ingredient_the_herb_bed_grows() -> None:
+    def bound(ingredient: str) -> dict[str, object]:
+        herbs = [herb("wed", "moss", 0), herb("door", "reed", 1, ingredient=ingredient), herb("son", "myrtle", 2, catches_from="door")]
+        return {**first_data(), "herbs": herbs}
+    sound = forgetting(data())
+    assert check_forgettings(content(sound), forgettings_from_data([bound("fern")])) == ()
+    assert check_forgettings(content(sound), forgettings_from_data([bound("mint")])) == (
+        Problem("forgettings.first.herbs[1].ingredient", "not_herb_bed"),)
+    assert check_forgettings(content(sound), forgettings_from_data([bound("nettle")])) == (
+        Problem("forgettings.first.herbs[1].ingredient", "unknown_id"),)
+
+
+def test_the_shipped_bundles_spend_the_herb_bed_plants_they_hold() -> None:
+    spent = {k: {h.id: h.ingredient for h in c.herbs if h.ingredient is not None} for k, c in library().forgettings.items()}
+    assert spent["wilf_sickroom"] == {"sage": "sage"}
+    assert spent["amos_sickroom"] == {"sage": "sage", "angelica": "angelica", "myrtle": "bog_myrtle"}
+    assert spent["ivy_sickroom"] == {"sage": "sage", "myrtle": "bog_myrtle", "green": "bog_myrtle"}
+    assert spent["lettice_brother"] == {"son": "bog_myrtle"}
+    kinds = {h.kind for c in library().forgettings.values() for h in c.herbs if h.ingredient is not None}
+    assert kinds == {"reed", "myrtle"}, "reed-kind sage and angelica spend too; only the bed's plants are named"
+
+
 def test_a_reply_forgetting_and_releasing_is_refused_as_conflicting() -> None:
     d = put(forgetting(data()), ("visits", 0, "on_outcome", "o_tea", "releases"), "x")
     with pytest.raises(ContentFormatError) as e:

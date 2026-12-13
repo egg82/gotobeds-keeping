@@ -8,6 +8,7 @@ level.
                "memory": str,                       # a forgetting's herb: what the herb holds
                "effect": str,                       # a smoke's herb: what its smoke does
                "icon": str,                         # optional: the icon it is drawn with, else its kind's
+               "ingredient": str,                   # optional: the herb-bed ingredient binding it spends
                "catches_from": herb id,             # required for myrtle, refused otherwise
                "passes_to": herb id}, ...],         # optional, myrtle only
  "ties":     [{"id": str, "herbs": [herb id, herb id]}, ...],
@@ -27,7 +28,8 @@ spares a herb and names a wish too (a smoke spares one herb or names one wish), 
 `layout.SHORT_MOST` letters, `out_of_range` for a herb whose card does not sit wholly inside the bundle, `overlap` for
 two cards sharing ground at the narrowest width, `never_burns` for moss in `burn` or as the `wish`, `not_tied` for a
 myrtle's `catches_from` or `passes_to` with no tie to it, `self_tie` for a tie binding a herb to itself, and `bad_value`
-for a herb in both `burn` and `spare`, or a wish in either.
+for a herb in both `burn` and `spare`, or a wish in either. Whether `ingredient` names a herb-bed ingredient is the content
+checks' question, not the format's.
 """
 from typing import Any
 
@@ -62,7 +64,7 @@ def _spot(data: Any, w: str) -> tuple[float, float]:
 
 
 def _herb(row: Any, w: str, ids: list[str]) -> Herb:
-    r = obj(row, w, ("id", "short", "kind", "rule", "at"), ("memory", "effect", "icon", "catches_from", "passes_to"))
+    r = obj(row, w, ("id", "short", "kind", "rule", "at"), ("memory", "effect", "icon", "catches_from", "passes_to", "ingredient"))
     kind = _kind(choice(r["kind"], w + ".kind", KINDS))
     if kind != "moss" and "memory" not in r and "effect" not in r:
         raise CaseFormatError(w + ".memory", "not_a_memory")
@@ -81,11 +83,12 @@ def _herb(row: Any, w: str, ids: list[str]) -> Herb:
     memory = text(r["memory"], w + ".memory") if "memory" in r else None
     effect = text(r["effect"], w + ".effect") if "effect" in r else None
     icon = text(r["icon"], w + ".icon") if "icon" in r else None
+    ingredient = text(r["ingredient"], w + ".ingredient") if "ingredient" in r else None
     short = text(r["short"], w + ".short")
     if len(short) > layout.SHORT_MOST:
         raise CaseFormatError(w + ".short", "too_long")
     return Herb(text(r["id"], w + ".id"), short, memory, effect, icon, kind, ends["catches_from"],
-                ends["passes_to"], text(r["rule"], w + ".rule"), _spot(r["at"], w + ".at"))
+                ends["passes_to"], text(r["rule"], w + ".rule"), _spot(r["at"], w + ".at"), ingredient)
 
 
 def _check_readings(herbs: tuple[Herb, ...], spare: tuple[str, ...], wish: str | None) -> None:

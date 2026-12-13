@@ -25,7 +25,8 @@ class Herb:
     door"), set on every herb that can burn in a forgetting, since each one burnt costs the worker a memory of their own;
     `effect` what its smoke does, as it reads after "smoke" ("sweetens the air"), set instead of `memory` on every herb that
     can burn in a smoke (`Case.smoke`); `icon` the id of the icon sheet's picture it is drawn with, None for its kind's; `rule` is its one shown line; `at` where its card sits on the hearth (`layout.py`: `x` a percentage of the bundle's width, `y`
-    in em from its top)."""
+    in em from its top); `ingredient` the herb-bed ingredient binding it into the bundle spends (None: a herb nothing in stock
+    pays for, such as reed or rue)."""
     id: str
     short: str
     memory: str | None
@@ -36,6 +37,7 @@ class Herb:
     passes_to: str | None
     rule: str
     at: tuple[float, float]
+    ingredient: str | None
 
 
 @dataclass(frozen=True)

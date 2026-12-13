@@ -4,7 +4,8 @@ their checks, and each case as the engine's `Forgetting`: the only place the two
 `check_forgettings(content, forgettings)`: `case_fails` at `forgettings.<case id>` for a case `forget.check_case` does
 not pass, detail its failure codes; `thread_crosses_card` at the same path for a case whose thread runs through a
 card it does not tie or whose knot lands on one, at the phone's width or the desktop's, detail each as
-`<width>:<tie id>:<herb id>`; `smoke_twin` at the same path for a smoke that shares an answer shape with an earlier one
+`<width>:<tie id>:<herb id>`; `unknown_id` at `forgettings.<case id>.herbs[j].ingredient` for an ingredient content
+does not have and `not_herb_bed` there for one the herb bed does not grow (binding the herb spends it); `smoke_twin` at the same path for a smoke that shares an answer shape with an earlier one
 (`shapes.py`), detail that smoke's id then the shapes; then per visit reply naming `forgets`, `unknown_id` at
 `visits[i].on_outcome.<k>.forgets` for a case not here, `everyday_forgotten` there for a smoke (a smoke is burnt at the counter,
 never at night) and `owes_without_due` there when the visit has no `due_in_days`; per reply whose `daylight` form is a
@@ -44,8 +45,17 @@ def forgettings_from_data(data: Any) -> dict[str, forget.Case]:
     return out
 
 
+def _ingredients(content: Content, case: forget.Case) -> Iterator[Problem]:
+    bed = {x.id for x in content.ingredients if any(s.kind == "herb_bed" for s in x.supplies)}
+    known = {x.id for x in content.ingredients}
+    for j, h in enumerate(case.herbs):
+        if h.ingredient is not None and h.ingredient not in bed:
+            yield Problem(f"forgettings.{case.id}.herbs[{j}].ingredient", "not_herb_bed" if h.ingredient in known else "unknown_id")
+
+
 def _problems(content: Content, forgettings: Mapping[str, forget.Case]) -> Iterator[Problem]:
     for case_id, case in forgettings.items():
+        yield from _ingredients(content, case)
         if not (verdict := forget.check_case(case)).ok:
             yield Problem(f"forgettings.{case_id}", "case_fails", verdict.failures)
         if found := forget.layout.crossings({h.id: h.at for h in case.herbs}, [(t.id, *t.herbs) for t in case.ties]):
