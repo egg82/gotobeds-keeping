@@ -4,6 +4,7 @@ from `model.py` or its kind's own module."""
 from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import cached_property
+from types import MappingProxyType
 
 from .assessor import Assessor
 from .kinds.customers import Customers
@@ -21,6 +22,7 @@ from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
 from .model_stock import CounterRemedy, Ingredient, Recipe, Ring, Sourcing
 from .model import Line, Villager, Visit
+from .model_when import When
 from .model_days import Days, PlayedDay, Riding, Rumour, Scene
 
 
@@ -68,6 +70,10 @@ class Content:
     """What stands in each of the room's places as the story goes (`kinds/dressing.py`); None: the room is never dressed."""
     lots: Lots | None = None
     """Which of a calendar event's sourcings come on each of its days (`kinds/lots.py`); None: all of them, every time."""
+    reads: Mapping[str, When] = MappingProxyType({})
+    """What each base scene reads, set by the loader: its own `when` with, for each beat a
+    variant keys, a condition on the states of that beat no variant names. A scene not here reads its own `when`
+    (`passing/beat_state.py`, `read_when`)."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:

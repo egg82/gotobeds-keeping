@@ -12,7 +12,7 @@ and for one on `lapsed`, on which promise of those visits lapsed (`standing/laps
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
-from ..content import When
+from ..content import Content, Scene, Visit, When
 from ..counter.lapsing.pool_echo import pool_state
 from ..counter.said import was_said
 from ..standing.first_case import first_case
@@ -118,6 +118,19 @@ def when_of(world: World, beat: str) -> When | None:
     """The `when` of the visit or scene `beat`, or None."""
     entry = world.content.visit_by_id.get(beat) or world.content.scene_by_id.get(beat)
     return None if entry is None else entry.when
+
+
+def read_when(content: Content, entry: Scene | Visit) -> When | None:
+    """What `entry` reads: its own `when`, or for a base scene with variants that `when` with the states of each beat its
+    variants key that none of them names (`Content.reads`). A check asking which states of a beat an entry reads asks
+    this, never `entry.when`; a check of the data as written reads `entry.when`."""
+    return content.reads.get(entry.id, entry.when)
+
+
+def read_of(world: World, beat: str) -> When | None:
+    """`read_when` of the visit or scene `beat`, or None."""
+    entry = world.content.visit_by_id.get(beat) or world.content.scene_by_id.get(beat)
+    return None if entry is None else read_when(world.content, entry)
 
 
 def comes(state: State, world: World, beat: str) -> bool:
