@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 348,
+  "commands": 354,
   "day": 149,
   "month": 6,
   "day_of_month": 30,
@@ -93,14 +93,6 @@
     "no_more": false
    },
    {
-    "id": "sundew",
-    "kind": "ingredient",
-    "name": "Sundew",
-    "icon": "sundew",
-    "count": 1,
-    "no_more": false
-   },
-   {
     "id": "valerian",
     "kind": "ingredient",
     "name": "Valerian",
@@ -124,47 +116,8 @@
     "due": null,
     "is_due": false,
     "holds_through": null,
-    "renewal": null
-   },
-   {
-    "ring": "sedge_ferry",
-    "name": "The ferryman's keeping",
-    "asked_by": {
-     "id": "wat",
-     "name": "Wat Fenner",
-     "portrait": "wat"
-    },
-    "kept": null,
-    "due": {
-     "day": 407,
-     "month": 3,
-     "day_of_month": 15,
-     "weekday": "monday",
-     "years_ahead": 1,
-     "feast": null,
-     "village_names": [],
-     "moon": "first_quarter",
-     "events": [],
-     "closed": [],
-     "season": "thaw",
-     "weather": "rain"
-    },
-    "is_due": false,
-    "holds_through": {
-     "day": 407,
-     "month": 3,
-     "day_of_month": 15,
-     "weekday": "monday",
-     "years_ahead": 1,
-     "feast": null,
-     "village_names": [],
-     "moon": "first_quarter",
-     "events": [],
-     "closed": [],
-     "season": "thaw",
-     "weather": "rain"
-    },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    },
    {
     "ring": "sedge_alms",
@@ -230,7 +183,8 @@
      "season": "thaw",
      "weather": "fog"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    },
    {
     "ring": "bryony",
@@ -299,7 +253,8 @@
      "season": "green",
      "weather": "fog"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    },
    {
     "ring": "browband",
@@ -313,7 +268,8 @@
     "due": null,
     "is_due": false,
     "holds_through": null,
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    }
   ],
   "night_work": [],
@@ -356,16 +312,16 @@
    }
   ],
   "costs": {
-   "years_spent": 33,
-   "next_keeping_years": 9,
+   "years_spent": 25,
+   "next_keeping_years": 8,
    "years_limit": 45,
    "takes_last_years": false,
-   "years_after_next": 42,
-   "room_after_next": 0,
+   "years_after_next": 33,
+   "room_after_next": 1,
    "mornings_slept": 2,
    "sleep_band": 1,
-   "memories_spent": 1,
-   "next_memory": "Goose-fat rub",
+   "memories_spent": 4,
+   "next_memory": "Barley water",
    "forgot_ebba": false,
    "kept_label": null,
    "blank_line": {
@@ -392,6 +348,10 @@
   "chalk": {
    "readings": [
     {
+     "inches": 41,
+     "stuck": true
+    },
+    {
      "inches": 38,
      "stuck": false
     },
@@ -401,10 +361,6 @@
     },
     {
      "inches": 32,
-     "stuck": false
-    },
-    {
-     "inches": 29,
      "stuck": false
     }
    ],
@@ -908,7 +864,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 348,
+  "after": 354,
   "said": [
    {
     "line": {

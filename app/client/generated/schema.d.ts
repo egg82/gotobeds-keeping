@@ -2112,6 +2112,8 @@ export interface components {
             is_due: boolean;
             holds_through: components["schemas"]["DayView"] | null;
             renewal: components["schemas"]["RenewalView"] | null;
+            /** Let Lapse */
+            let_lapse: boolean;
         };
         /** RulesOpenEvent */
         RulesOpenEvent: {

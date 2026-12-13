@@ -97,7 +97,10 @@ night it is threaded: it falls due on that date a year on, whatever it was asked
 Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. The
 threading's card says the term before the night is spent ("Holds till «date»", the API's `holds_till`, the day `renew`
 hangs the ring for), since a player who asked for a wedding would otherwise learn the real end only after paying the years. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
-tight one offers nothing to renew. Renewing is one action on the ring's own screen, with no threading to play: the wall's
+tight one offers nothing to renew. A ring the shopkeeper chose to let give way, serving a reply whose `lapses` names it
+(docs/decisions/counter.md, "A choice shows what each way costs"), is never renewed: the save records the choice on the ring
+(`Hung.let_lapse`), the wall says the day it gives way and offers no renewal, and `Renew` refuses it `no_renewal` (design
+ruling, #963: that is the choice the player made). Renewing is one action on the ring's own screen, with no threading to play: the wall's
 "Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
 (design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that
 plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unthread it"

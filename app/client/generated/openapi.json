@@ -6958,6 +6958,10 @@
                 "type": "null"
               }
             ]
+          },
+          "let_lapse": {
+            "type": "boolean",
+            "title": "Let Lapse"
           }
         },
         "type": "object",
@@ -6969,7 +6973,8 @@
           "due",
           "is_due",
           "holds_through",
-          "renewal"
+          "renewal",
+          "let_lapse"
         ],
         "title": "RingView",
         "description": "A keeping in place, hanging on the back-room wall."

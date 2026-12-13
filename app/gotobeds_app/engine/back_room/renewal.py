@@ -3,12 +3,12 @@ each year, at the same price): a ring hanging slack is tied again at night, one 
 next year is paid (docs/decisions/workings.md, "A keeping slackens, then gives way"). The worker who tied it first need
 not be the one who renews it.
 
-`Renew(ring)`: refusals, in order: `no_renewal` (`ring` is not on the wall, or hangs tight: before its due day nothing
-needs renewing), then as `Thread` is refused before the ring is read (`not_night`, `slot_closed`, `not_enough_hours`).
+`Renew(ring)`: refusals, in order: `no_renewal` (`ring` is not on the wall, hangs tight: before its due day nothing
+needs renewing, or the shopkeeper chose to let it give way, `Hung.let_lapse`), then as `Thread` is refused before the ring is read (`not_night`, `slot_closed`, `not_enough_hours`).
 Accepted: the night's hours are spent, one keeping is paid for at `keeping_price` (`standing/costs.py`) and the ring is
 due when its date next comes round (`wall.py`). No commission is involved, so no trust moves.
 
-`renewals(state, world)` lists every slack ring on the wall, in wall order, with what renewing it costs and why `Renew`
+`renewals(state, world)` lists every slack ring on the wall not chosen to give way, in wall order, with what renewing it costs and why `Renew`
 would be refused (None when it would be accepted). It is the listing the wall offers, and what it shows is what `Renew`
 does."""
 
@@ -37,7 +37,7 @@ class Renewal:
 def _start(state: State, world: World, ring_id: str) -> State:
     """`state` with the night's hours spent, or Refused."""
     current = hung(state, ring_id)
-    if current is None or not is_due(state, current):
+    if current is None or not is_due(state, current) or current.let_lapse:
         raise Refused("no_renewal")
     return spend_night(state, world)
 
@@ -54,7 +54,7 @@ def renewals(state: State, world: World) -> tuple[Renewal, ...]:
     if frozen(state):
         return ()
     return tuple(Renewal(h.ring, NIGHT_WORK_HOURS, keeping_price(state), _refusal(state, world, h.ring))
-                 for h in state.wall if is_due(state, h))
+                 for h in state.wall if is_due(state, h) and not h.let_lapse)
 
 
 def renew_ring(state: State, world: World, command: Renew) -> State:

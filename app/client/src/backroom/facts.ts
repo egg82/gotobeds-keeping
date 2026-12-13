@@ -71,9 +71,11 @@ export function renewWhy(refused: string | null): string | null {
   return null;
 }
 
-/** What the wall says of a ring: its slack days, its due day, or, for a calling back, that it has no due date. */
+/** What the wall says of a ring: its slack days, its due day, the day it gives way when the shopkeeper chose to let it, or,
+ * for a calling back, that it has no due date. */
 function ringState(ring: RingView): string {
   if (ring.due === null || ring.holds_through === null) return 'no due date';
+  if (ring.let_lapse) return `gives way after ${dayName(ring.holds_through)}`;
   return ring.is_due ? `slack till ${dayName(ring.holds_through)}` : `tight till ${dayName(ring.due)}`;
 }
 

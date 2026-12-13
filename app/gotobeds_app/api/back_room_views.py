@@ -51,6 +51,8 @@ class RingView(BaseModel):
     """The last day it holds unrenewed: it gives way as the next day begins. Slack from `due` until then. None with `due`."""
     renewal: RenewalView | None
     """What renewing it costs, while it hangs slack; None while it is tight, when there is nothing to renew."""
+    let_lapse: bool
+    """The shopkeeper chose to let it give way: it never offers a renewal, and gives way after `holds_through`."""
 
 
 class SidePriceView(BaseModel):
@@ -206,7 +208,8 @@ def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewabl
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
                     kept=None if ring.kept is None else person(world.content, ring.kept),
                     due=None if due is None else day_at(state, world, due), is_due=due is not None and engine.is_due(state, h),
-                    holds_through=None if through is None else day_at(state, world, through), renewal=renewal)
+                    holds_through=None if through is None else day_at(state, world, through), renewal=renewal,
+                    let_lapse=h.let_lapse)
 
 
 def wall_view(state: engine.State, world: engine.World) -> list[RingView]:

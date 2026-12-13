@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 164,
+ "commands": 162,
  "day": 44,
  "month": 3,
  "day_of_month": 17,
@@ -241,7 +241,8 @@
     "season": "harvest",
     "weather": "rain"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "gran",
@@ -293,7 +294,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -307,47 +309,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
-  },
-  {
-   "ring": "sedge_ferry",
-   "name": "The ferryman's keeping",
-   "asked_by": {
-    "id": "wat",
-    "name": "Wat Fenner",
-    "portrait": "wat"
-   },
-   "kept": null,
-   "due": {
-    "day": 407,
-    "month": 3,
-    "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "first_quarter",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "is_due": false,
-   "holds_through": {
-    "day": 407,
-    "month": 3,
-    "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "first_quarter",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_alms",
@@ -413,7 +376,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_girl",
@@ -479,7 +443,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -616,11 +581,11 @@
   }
  ],
  "costs": {
-  "years_spent": 12,
-  "next_keeping_years": 6,
+  "years_spent": 7,
+  "next_keeping_years": 5,
   "years_limit": 45,
   "takes_last_years": false,
-  "years_after_next": 18,
+  "years_after_next": 12,
   "room_after_next": null,
   "mornings_slept": 0,
   "sleep_band": 0,

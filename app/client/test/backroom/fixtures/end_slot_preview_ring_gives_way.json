@@ -115,7 +115,8 @@
      "season": "harvest",
      "weather": "rain"
     }
-   }
+   },
+   "let_lapse": false
   }
  ],
  "skipped": [
