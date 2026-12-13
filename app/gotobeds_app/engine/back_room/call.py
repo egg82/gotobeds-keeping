@@ -93,6 +93,13 @@ def stay_ring(world: World, visit: str, until: int) -> str | None:
     return None if calling is None else world.callings[calling].ring
 
 
+def stay_left_with_you(world: World, visit: str, until: int) -> str | None:
+    """What the patron left with the shop in the stay of `visit` ending on night `until`, with its article; None when no
+    reply says so."""
+    return next((r.left_with_you for v in world.content.visits if v.id == visit for r in v.on_outcome.values()
+                 if r.stays_until == until), None)
+
+
 def stayed(state: State, world: World) -> tuple[Open, ...]:
     return staying(state, world, state.day)
 

@@ -348,6 +348,7 @@
    },
    "ring": "browband",
    "name": "The mare's browband",
+   "left_with_you": null,
    "due": {
     "day": 152,
     "month": 7,

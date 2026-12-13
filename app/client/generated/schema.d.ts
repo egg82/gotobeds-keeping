@@ -734,6 +734,8 @@ export interface components {
             ring: string;
             /** Name */
             name: string;
+            /** Left With You */
+            left_with_you: string | null;
             due: components["schemas"]["DayView"] | null;
             stays_until: components["schemas"]["DayView"] | null;
             let_go: components["schemas"]["LetGoView"] | null;
