@@ -2,9 +2,9 @@
 `counter/hand_over.py`)."""
 
 from ..back_room.wall import choose_lapse, let_go
-from ..content import Reply, Visit
+from ..content import Reply, Scene, Visit
 from ..state import Open, State, replace
-from ..stock import put
+from ..stock import put, take
 from ..world import World
 from .patrons import kept
 from .you import earn_name
@@ -30,3 +30,12 @@ def give(state: State, world: World, entry: Open) -> State:
                     ledger=tuple(o for o in state.ledger if o is not entry))
     visit = visit_of(world, entry.visit)
     return after if visit is None else concluded(after, world, visit, visit.on_outcome[entry.outcome or ""])
+
+
+def collect(state: State, world: World, scene: Scene) -> State:
+    """`state` with the unit of what `scene` `collects` handed over to its cast, by `give` as a commission's hand-over
+    is: one taken from stock, the scene's result `"handed"`. Unchanged when it collects nothing or the shop holds none."""
+    remedy = scene.collects
+    if remedy is None or state.held(remedy) == 0:
+        return state
+    return give(take(state, ((remedy, 1),)), world, Open(scene.id, state.day, owes=remedy, outcome="handed"))

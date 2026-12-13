@@ -254,7 +254,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      (`grimoire_checks.py`) `forgetting_lets_go` at `grimoire.entries[i].learned.is[j]` for a list entry keyed on a
      forgetting's outcome.
   13. Returns (`returns/checks.py`): a visit that hands over a remedy names a return scene of its own with its villager
-     in the cast and no `when`, and only such a visit names one.
+     in the cast and no `when`, and only such a visit names one; a scene's `collects` names a remedy that exists
+     (`unknown_id`) and a scene whose cast holds one who comes for it (`not_a_collector`).
   14. Arrivals (`arrivals/checks.py`): `unknown_id`, `arrival_unvoiced` and `arrival_entrances`, as it says; an arrival's
      lines count as heard, said in the shop's voice or the villager's own.
   15. Days passed (`days_passed/checks.py`, `days_passed/passage_checks.py`): `unknown_id`, `not_shop` and
