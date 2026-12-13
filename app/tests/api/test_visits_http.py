@@ -98,4 +98,4 @@ def test_with_the_tea_made_for_the_shelf_the_wall_sets_one_aside_and_bryony_call
         morning = client.get(f"/api/saves/{save_id}/state").json()
     assert morning["counter"]["beat"] == "bryony_back_for_tea"
     assert morning["counter"]["owing"] == {"visit": "bryony_gran_tired", "remedy": {"id": "sleep_tea", "name": "Sleep tea"},
-                                           "set_aside": True, "asidable": False}
+                                           "set_aside": True, "asidable": False, "last_chance": False}
