@@ -5,6 +5,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
 
+from .model_days import News
 from .model_when import When
 
 
@@ -194,15 +195,6 @@ class Pick:
     outcome: str
     name: str
     lines: tuple[str, ...]
-
-
-@dataclass(frozen=True)
-class News:
-    """One candidate for a diagnosis visit's village news: the line, said when `when` holds (None: always). A villager's
-    own candidate also carries its `tag` (`NEWS_TAGS`): what the line is for, which the season check counts."""
-    line: str
-    when: When | None = None
-    tag: str | None = None
 
 
 @dataclass(frozen=True)

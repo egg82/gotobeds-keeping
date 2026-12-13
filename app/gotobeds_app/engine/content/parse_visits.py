@@ -48,9 +48,9 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         if left_with_you is not None and stays_until is None:
             raise Fault(at(w, "left_with_you"), "unknown_field")
         meets = choice(r["meets"], at(w, "meets"), MEETS)
-        misplaced = [k for k in ("trust", "harms") if k in r and (k == "trust") != (meets == "real_problem")]
-        if misplaced:
-            raise Fault(at(w, misplaced[0]), "unknown_field")
+        for k in ("trust", "harms"):
+            if k in r and (k == "trust") != (meets == "real_problem"):
+                raise Fault(at(w, k), "unknown_field")
         if "harms" in r and r["harms"] is not True:
             raise Fault(at(w, "harms"), "bad_value")
         concludes = flag(r["concludes"], at(w, "concludes")) if "concludes" in r else False
@@ -65,8 +65,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
                                   terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes,
-                                  goes=flag(r["goes"], at(w, "goes")) if "goes" in r else False, promises=promises,
-                                  harms="harms" in r)
+                                  goes=flag(r["goes"], at(w, "goes")) if "goes" in r else False, promises=promises, harms="harms" in r)
     return out
 
 

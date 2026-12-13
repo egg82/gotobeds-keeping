@@ -1,5 +1,5 @@
-"""The played days, the scenes they place and the rumours about days ahead, as frozen values (`model.py` holds the other
-content entries)."""
+"""The played days, the scenes they place, the rumours about days ahead and a visit's village news candidates, as frozen
+values (`model.py` holds the other content entries)."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -153,3 +153,12 @@ class Days:
     played: tuple[PlayedDay, ...]
     unplaced: tuple[Unplaced, ...]
     riding: tuple[Riding, ...] = ()
+
+
+@dataclass(frozen=True)
+class News:
+    """One candidate for a diagnosis visit's village news: the line, said when `when` holds (None: always). A villager's
+    own candidate also carries its `tag` (`NEWS_TAGS`): what the line is for, which the season check counts."""
+    line: str
+    when: When | None = None
+    tag: str | None = None
