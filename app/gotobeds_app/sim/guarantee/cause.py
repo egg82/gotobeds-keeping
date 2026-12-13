@@ -8,7 +8,7 @@ from gotobeds_app.engine import (
 from ..deadlines import work_needs
 
 
-def _short(world: World, entry: Open) -> list[tuple[str, int]]:
+def uses(world: World, entry: Open) -> list[tuple[str, int]]:
     """What the work uses up, with how many: the owed remedy's recipe's inputs, or its night work's stock (`work_needs`)."""
     recipe = recipe_for(world, entry.owes) if entry.owes is not None else None
     stock = list(recipe.inputs) if recipe is not None else []
@@ -36,7 +36,7 @@ def cause(world: World, entry: Open, seen: tuple[State, ...]) -> str:
     parts: list[str] = []
     if recipe is not None and recipe.known_day > entry.due:
         parts.append(f"{recipe.id} known from day {recipe.known_day}")
-    for item, n in _short(world, entry):
+    for item, n in uses(world, entry):
         if max((st.held(item) for st in seen), default=0) < n:
             parts.append(f"{item} never held ({_sources(world, seen, item)})")
     if entry.at_night:
