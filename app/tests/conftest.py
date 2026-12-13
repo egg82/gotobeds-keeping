@@ -1,4 +1,4 @@
-pytest_plugins = ["tests.time_gate", "pytester"]
+pytest_plugins = ["tests.time_gate", "tests.nightly", "pytester"]
 from collections.abc import Callable, Iterator
 
 import pytest
