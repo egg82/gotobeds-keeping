@@ -8,7 +8,7 @@ from tests.make_contract import build as mb
 from tests.visits_contract import build as vb
 
 SRC = {"source": "draft"}
-WORDS = {"found": "Found:", "real_trouble": "What was wrong.", "not_seen_to": "Not seen to.", "yes": "Yes", "no": "No",
+WORDS = {"found": "Found:", "real_trouble": "What was wrong.", "not_seen_to": "Not seen to.", "let_go": "Had to let it go.", "yes": "Yes", "no": "No",
          "misread_one": '"{row}" was {truth}. {condition} needs {has}.',
          "misread_two": '"{row1}" was {truth1}, and "{row2}" was {truth2}. {condition} needs both the other way.',
          "misread_ring": '"{row}" was {truth}, and {ring} shows it. {condition} needs {has}.'}

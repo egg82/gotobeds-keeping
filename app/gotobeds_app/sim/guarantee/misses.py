@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 from gotobeds_app.engine import Command, LetItGo, State, World, short_between, unsourced_between
 
 from ..violation import NONE_OFFERED, Violation
+from .lapses import NOTHING
 
 
 @dataclass
@@ -29,7 +30,7 @@ class Misses:
         found: list[Violation] = []
         for beat, result in after.results[len(before.results):]:
             window = self.windows.pop(beat, None)
-            if result != "none" or window is None:
+            if result not in NOTHING or window is None:
                 continue
             first, due, remedy = window
             if short_between(world, remedy, first, due) or unsourced_between(world, remedy, first, due):

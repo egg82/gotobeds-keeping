@@ -209,6 +209,13 @@ class State:
     """The visits the keeper let go while their stay was open (`LetItGo`, `back_room/call.py`): the stay is over, and the
     visit's `"none"` stands for a lapse alone. Added at format 6."""
 
+    let_down: tuple[tuple[str, str, int], ...] = ()
+    """(visit id, result, day) for each ordinary customer's visit that ended without its remedy, in order: turned away
+    (`"left"`, the day it came), its promise let go (`"let_go"`) or lapsed (`"none"`), both its due day; the day is the
+    one its echo counts from (`counter/lapsing/pool_echo.py`). Added at format 11."""
+    pool_echoes: tuple[tuple[str, int], ...] = ()
+    """(scene id, day) for each pool echo shown, in order (`counter/lapsing/pool_echo.py`). Added at format 11."""
+
     def drawn(self, stream: str) -> int:
         return dict(self.draws).get(stream, 0)
 

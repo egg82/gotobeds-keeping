@@ -6,6 +6,7 @@ from dataclasses import replace
 from gotobeds_app.engine import (SLOT_HOURS, Due, EndSlotPreview, Next, Open, Slot, State, WaitPreview, World, apply, counter,
                                  holds_through, is_customer, is_shut)
 from gotobeds_app.engine.marsh.written import note_written
+from gotobeds_app.engine.counter.lapsing.pool_echo import pool_scenes
 
 from .violation import END_SLOT_PREVIEW, WAIT_PREVIEW, Violation
 
@@ -52,13 +53,14 @@ def _settled(before: State, world: World, beat: str) -> str:
 
 
 def _expected_results(before: State, preview: EndSlotPreview, world: World) -> list[tuple[str, str]]:
-    """Each beat's own result, then the outcome of each remedy set aside its villager took (`Ahead.takes`)."""
+    """Each beat's own result, then the outcome of each remedy set aside its villager took (`Ahead.takes`). An ordinary
+    customer records `"left"` only when turned away at the counter, the first beat ahead; one behind it records nothing."""
     outcomes = {o.visit: o.outcome or "" for o in before.ledger}
     out: list[tuple[str, str]] = []
-    for a in preview.ahead:
+    for i, a in enumerate(preview.ahead):
         if a.effect == "unseen":
             out += note_written(before, world, a.beat).results[len(before.results):]
-        if a.effect not in ("commission", "asks_nothing") and not (a.effect == "leaves" and is_customer(world, a.beat)):
+        if a.effect not in ("commission", "asks_nothing") and not (a.effect == "leaves" and i > 0 and is_customer(world, a.beat)):
             out.append((a.beat, "seen" if a.effect == "unseen" else _settled(before, world, a.beat) if a.effect == "settles" else "left"))
         out += [(v, outcomes[v]) for v in a.takes]
     return out
@@ -66,10 +68,11 @@ def _expected_results(before: State, preview: EndSlotPreview, world: World) -> l
 
 def _walked(before: State, world: World) -> list[str]:
     """The beats ahead in `before`, found by letting each go with `Next` in turn, as `EndSlot` lets them go: an ordinary
-    customer let go leaves no result, so the results alone cannot show one missing from the preview."""
-    out, state = list[str](), before
+    customer let go unreached leaves no result, so the results alone cannot show one missing from the preview. A pool echo
+    behind the counter is left out, as `EndSlot` lets it go as if it never came."""
+    out, state, echoes = list[str](), before, pool_scenes(world)
     while (beat := counter(state, world)) is not None and len(out) < 64:
-        out.append(beat)
+        out += [beat] if not out or beat not in echoes else []
         state = apply(state, Next(), world)
     return out
 
