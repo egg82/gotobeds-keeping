@@ -42,11 +42,12 @@ def content_from_data(data: Any) -> Content:
     villagers = tuple(villager_from_data(v, f"villagers[{i}]") for i, v in enumerate(listed(o["villagers"], "villagers")))
     ingredients = tuple(ingredient_from_data(v, f"ingredients[{i}]") for i, v in enumerate(listed(o["ingredients"], "ingredients")))
     remedies = tuple(remedy_from_data(v, f"remedies[{i}]") for i, v in enumerate(listed(o["remedies"], "remedies")))
-    recipes = tuple(recipe_from_data(v, f"recipes[{i}]") for i, v in enumerate(listed(o["recipes"], "recipes")))
     lines = tuple(line_from_data(v, f"lines[{i}]") for i, v in enumerate(listed(o["lines"], "lines")))
     visits = tuple(visit_from_data(v, f"visits[{i}]") for i, v in enumerate(listed(o["visits"], "visits")))
     scenes = tuple(scene_from_data(v, f"scenes[{i}]") for i, v in enumerate(listed(o["scenes"], "scenes")))
     days = days_from_data(o["days"], "days")
+    placed = {b: (d.day, slot) for d in days.played for slot, beats in d.beats.items() for b in beats}
+    recipes = tuple(recipe_from_data(v, f"recipes[{i}]", placed) for i, v in enumerate(listed(o["recipes"], "recipes")))
     rings = tuple(ring_from_data(v, f"rings[{i}]") for i, v in enumerate(listed(o.get("rings", []), "rings")))
     rumours = tuple(rumour_from_data(v, f"rumours[{i}]") for i, v in enumerate(listed(o.get("rumours", []), "rumours")))
     book = book_from_data(o["book"], "book") if "book" in o else EMPTY_BOOK

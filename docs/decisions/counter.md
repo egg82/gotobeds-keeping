@@ -389,6 +389,28 @@ that is said. This keys on the ingredient's `kept` field, never on words.
   book-home day exists but the hours do not fit, it stays `no_counter_time` (design ruling on #828).
 - **Rejected:** hiding a make the stock refuses. The Mortar went dead with Fog syrup owed and nothing said why (#576).
 
+## A recipe is known from a day or from a beat
+
+A recipe's `known_from` is either a day and slot or a `beat`: the day and slot the played days place that beat in,
+resolved when the content loads, so a recipe taught by a visit moves with the visit. The angelica draught is known from
+Abner's dropsy visit (`abner_maud_dropsy`), which is day 184's morning: #860 moved that visit to day 184 and left the
+recipe on day 185, so the visit owed a draught the shop could not yet make. Keying the recipe on the beat leaves one
+place to move. A scene that guides a make still counts as teaching it, from the moment it is at the counter.
+
+A recipe the customer pool can owe is also known from the first accepted promise that owes its remedy, read from what
+the save already records (`State.diagnosed`; a diagnosis that ends in no promise teaches nothing). The six day-4
+recipes the pool can owe early (goose fat rub, warm ginger, barley water, camphor ointment, mustard plaster, oil of
+cloves) are therefore known the moment one is owed, and on day 4 otherwise. No draw moves.
+
+Two checks hold this. At load, `owed_before_known` names a placed visit that owes a remedy before its recipe is known,
+and a pool visit the draw can bring before then (a pool-owed recipe is exempt, being known once owed). At serve, a
+promise whose recipe is not known in any counter slot left before its due day is refused `not_known_in_time`
+("You won't know how to make this before it's due, so you can't promise it."). A recipe the pool can owe counts as known
+in every slot for that check, since the promise itself teaches it. The wall note of an unmade promise says the same.
+
+- **Rejected:** moving the angelica recipe to day 184 by number. The next move of the visit would break it again.
+- **Rejected:** moving the pool draw so no day-1 visit owes a day-4 recipe. It moves draws and touches days 1 and 2.
+
 ## A promised remedy is set aside, and collected
 
 There is no Hand over button: a button with no real choice behind it isn't a decision, since the diagnosis fixes what is
@@ -437,6 +459,17 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   nothing set aside lapses as before. The simulator fails a set-aside remedy that lapses or whose return never comes
   (`app/gotobeds_app/sim/collected.py`), and the floor prints how many of its runs met two promises owing one remedy at once (any is a
   failure, above).
+- **The squeeze is shown, never refused.** The guarantee stays per promise, so a promise is never refused because
+  another leans on the same input; the squeeze is shown instead (design ruling on #965). When another open promise owing
+  a remedy with nothing set aside needs an input of the recipe, and the shop holds and the supply calendar brings fewer
+  of it before the later due day than they need between them, but at least one (`app/gotobeds_app/engine/supply/squeeze.py`):
+  the case's foot says so before the commit, "Wilf is waiting on camphor too, and only one comes before Tuesday 17
+  March." (the first rival in ledger order, "Wilf and others" for several; the count in words, "only two come" past one,
+  digits above twelve; the later due day). While it stands, each note's needs line for that input ends with the others:
+  "· Wilf needs it too", "· Wilf and Ivy need it too", "· Wilf and two others need it too"
+  (`LedgerView.squeeze`). A unit bought from today's cart is already held, not coming. When the unit went into another
+  promise's make, the End sheet's cart line for the one that lapsed says so (docs/decisions/trade.md, "The cart's lots
+  turn in a fixed order").
 - **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
   Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
 - `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the

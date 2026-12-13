@@ -75,15 +75,31 @@ function owesText(entry: LedgerView, first: string): string | null {
 }
 
 /** What an owed note says of the remedy's make: what it lacks and where that comes from, or what it uses when the stock
- * covers it. The ingredient of the dated cart line (`cart_next`) is left out: that line says where it comes from. */
-function noteNeeds(needs: LedgerView['needs'], dated: LedgerView['cart_next']): string[] {
-  if (needs.some((n) => n.short > 0)) return needsLines(needs.filter((n) => n.ingredient.id !== dated?.ingredient.id));
-  return needs.length === 0 ? [] : [`Uses ${namesText(needs)}`];
+ * covers it. The ingredient of the dated cart line (`cart_next`) is left out: that line says where it comes from. While
+ * the API's `squeeze` stands, the line for its ingredient ends with its line ("· Wilf needs it too"), on a line of its own.
+ * An ingredient in `no_cart` gets the API's line in place of its needs line ("No cart brings camphor before this falls due."). */
+function noteNeeds(entry: LedgerView): string[] {
+  const { needs, cart_next: dated, squeeze, no_cart: none } = entry;
+  const too = squeeze === null ? '' : ` · ${lineText(squeeze.line)}`;
+  if (!needs.some((n) => n.short > 0)) return needs.length === 0 ? [] : [`Uses ${namesText(needs)}${too}`];
+  const rest = needs.filter((n) => n.ingredient.id !== dated?.ingredient.id && !none.some((c) => c.ingredient.id === n.ingredient.id));
+  const own = rest.filter((n) => n.short > 0 && n.ingredient.id === squeeze?.ingredient.id);
+  return [...needsLines(rest.filter((n) => !own.includes(n))), ...needsLines(own).map((line) => `${line}${too}`), ...none.map((c) => lineText(c.line))];
+}
+
+/** The dated cart line, ending with the squeeze's line when the squeeze is on its ingredient. */
+function cartNextText(entry: LedgerView): string | null {
+  if (entry.cart_next === null) return null;
+  const too = entry.squeeze !== null && entry.squeeze.ingredient.id === entry.cart_next.ingredient.id ? ` · ${lineText(entry.squeeze.line)}` : '';
+  return `${lineText(entry.cart_next.line)}${too}`;
 }
 
 /** What a note says when the API's `no_counter_time` is set, as the counter says a night too short; with `book_away` set
  * it says when the book comes back instead. */
 export const NO_COUNTER_TIME = 'No counter time is left before this falls due.';
+
+/** What a note says when the API's `not_known_in_time` is set: the recipe won't be known before the due day. */
+export const NOT_KNOWN_IN_TIME = "You won't know how to make this before it's due, so you can't promise it.";
 
 /** `today`: the day number the note is read on, for when a villager calls back; `forgotEbba`: the book is no longer hers. */
 export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
@@ -92,19 +108,20 @@ export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
     visit: entry.visit,
     who: entry.villager.name,
     owes: owesText(entry, first),
-    needs: noteNeeds(entry.needs, entry.cart_next),
+    needs: noteNeeds(entry),
     due: entry.calls_back !== null ? `${first} calls back for it ${callBackWhen(entry.calls_back, today)}.` : `By ${dayText(entry.due)}`,
     aside: entry.asidable ? { kind: 'set_aside', payload: { visit: entry.visit } } : null,
     move: entry.move !== null && !entry.asidable
       ? { kind: 'move_aside', payload: { visit: entry.visit, source: entry.move.source }, remedy: entry.move.remedy.name, who: entry.move.villager.name.split(' ')[0] ?? entry.move.villager.name }
       : null,
-    cartNext: entry.cart_next === null ? null : lineText(entry.cart_next.line),
+    cartNext: cartNextText(entry),
     cartMissed: entry.cart_missed === null ? null : lineText(entry.cart_missed.line),
     decline: entry.declinable ? { kind: 'decline', payload: { visit: entry.visit } } : null,
     letGo: entry.let_go === null ? null : { visit: entry.visit, first, view: entry.let_go },
     asked: entry.taken === null ? null : askedText(entry.taken),
     terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
-    short: entry.book_away !== null ? bookAwayNote(entry.book_away, forgotEbba) : entry.no_counter_time ? NO_COUNTER_TIME : null,
+    short: entry.book_away !== null ? bookAwayNote(entry.book_away, forgotEbba)
+      : entry.not_known_in_time ? NOT_KNOWN_IN_TIME : entry.no_counter_time ? NO_COUNTER_TIME : null,
   };
 }
 

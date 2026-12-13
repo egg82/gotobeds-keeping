@@ -8,8 +8,8 @@ names a daylight form), `wrong_slot` (only the morning and afternoon are the cou
 `World.callings`' `seal`: `uncalled` (`MISS`) when the bottle catches the wrong thing, so the player tries again for
 nothing, and the refusal carries the reply's `daylight.miss` line for the asker to say),
 then `not_in_stock` for an ingredient the form uses up that is not held. When it works: the serve hour is spent, what the
-form uses leaves stock, the case's `outcome` (the reply's key, which the content checks hold it to) is the visit's result,
-the visit concludes on that reply (`visits.py`, `concluded`) and its beat goes behind the player. It costs no years and no
+form uses leaves stock, the case's `outcome` (a reply's key, which the content checks hold it to) is the visit's result,
+the visit concludes on the reply of that key (a knot's rooted and loose ties are two replies, `Case.rooted`) (`visits.py`, `concluded`) and its beat goes behind the player. It costs no years and no
 night, hangs no ring, opens no commission and records no asker: nobody is tied by it.
 
 `FORMS` is the rules entry of each form kind: where the world keeps its cases, each a `Daylit` that performs a `plan`. A
@@ -58,7 +58,8 @@ def perform(state: State, world: World, command: Daylight) -> State:
     except Refused as refused:
         raise Refused(refused.reason, form.miss if refused.reason == MISS else None) from None
     after = hang(take(after, tuple((i, 1) for i in done.uses)), world, visit)
-    after = concluded(replace(after, results=(*after.results, (visit.id, done.outcome))), world, visit, reply)
+    after = concluded(replace(after, results=(*after.results, (visit.id, done.outcome))), world, visit,
+                      visit.on_outcome[done.outcome])
     return behind(after, state, world)
 
 

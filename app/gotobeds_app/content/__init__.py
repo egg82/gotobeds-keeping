@@ -36,7 +36,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_tied_released(content, threadings, unthreadings)` (`rings/tied_released.py`): `released_not_tied` at
   `unthreadings.<case id>` when a ring a commission threads is released from a cord that is not one of its threading's
   holding rings.
-  `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
+  `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager, `unknown_id` at `book.pages[i].remedy` for a page naming no counter remedy,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `missing_backdrop` at `book.opening.lines[i]` for a line of the opening's scene with no `backdrop`, `unknown_id` at `book.opening.news` for a line not in that scene; `after_went` at
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and
   `not_went_day` at `endings.endings[i].figures[j].day` for an Everyone else ending whose figure does not move on that date.
@@ -48,7 +48,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `figure.passing` or `figure.jar` for no line.
   Idle, after the figure: `unknown_id` at `idle.vignettes[i].line` for no line and at `idle.vignettes[i].season` for no
   calendar season; `empty_pool` at `idle.<plain|off>.<season>` for a season with no vignette of that kind (a calendar
-  with no seasons is checked as season `None`). A vignette's line counts as heard, said in the shop's voice or any villager's.
+  with no seasons is checked as season `None`), and at `idle.plain.<season>.day<d>` for the first day of each run, over a
+  year from day 1, whose `from_day`/`to_day` windows leave that season's plain pool empty. A vignette's line counts as heard, said in the shop's voice or any villager's.
   The ordinary customers, after idle: as `customers/checks.py` says (`unknown_id`, `not_plain`, `not_a_beat_condition`, `not_placed`, `no_customers`,
   `too_many_customers`); a pool visit counts as placed.
   `check_achievements(content)` (`grimoire_checks.py`): `unknown_id` at `achievements[i].earned_by.<kind>` for a `way`
@@ -95,6 +96,10 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   kind), and `ring_no_open_night` at `rings[i].due` for a
   ring with a due date and no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
   `detail` is the due day.
+  `check_known(content, calendar)` (`known/checks.py`): `owed_before_known` at `visits[i].on_outcome.<k>.hands_over` for
+  a placed visit that comes before the day and slot the first recipe making that remedy is known from (its `known_from`,
+  or the slot a scene that guides its make is placed in; never for a recipe whose remedy a pool visit can owe, known once
+  owed); `detail` is the recipe, when it is known and when the visit comes.
   `check_echoes(content)` (`when_checks.py`): `decline_without_echo` at `visits[i]` for a placed offer (`Visit.is_offer`, not a guided First: that one is never turned down)
   with a played day after the last day it can be turned down (its played day plus `due_in_days`) and no echo placed
   after that day: a visit or scene whose `when` is that offer standing `"declined"` and nothing else.
@@ -172,7 +177,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      line has a `points_at`. For a trade visit: `not_offered_by` at `visits[i].offers[j]` when the ingredient exists
      but has no `trade` supply naming the visit's villager. For an ask visit: `missing_outcome` at
      `visits[i].on_outcome`, detail `(outcome id,)`, for each pick's `outcome` with no entry (in pick order);
-     `unknown_outcome` at `visits[i].on_outcome.<k>` for an entry no pick names; `ask_without_work` at
+     `unknown_outcome` at `visits[i].on_outcome.<k>` for an entry no pick names, unless it performs the same daylight
+     form as a picked entry (a knot's rooted and loose ties, `content/threadings.py`, `check_knots`); `ask_without_work` at
      `visits[i].on_outcome.<k>.works` for an entry that owes no night work, makes up no everyday bottle and is not marked
      `concludes`. Then, per `on_outcome` entry in data order:
      `owes_without_due` at `visits[i].on_outcome.<k>.hands_over` or `.works` when it names that but the visit has no
@@ -214,7 +220,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed`, `event`
      or `forage` supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
      Then the cart's lots (`source_checks.py`): `unknown_id` at `lots.event` for no calendar event, at `lots.bought`,
-     `lots.unbought_some`, `lots.needs` or `lots.missed` for no line, at `lots.seasons.<season>` for no calendar season and at
+     `lots.unbought_some`, `lots.needs`, `lots.missed`, `lots.missed_into`, `lots.none_left`, a `lots.squeeze*` or `lots.needed_too*` line for no line, at `lots.seasons.<season>` for no calendar season and at
      `lots.seasons.<season>[i][j]` for no sourcing of the event; `no_loads` at `lots.seasons.<season>` for a calendar
      season with no list; `never_on_cart` at `sourcing[i]` for a sourcing of the event no load names; `unsaid_payment` at
      `sourcing[i].wants[j]` for a payment of such a sourcing that `lots.said` does not word.

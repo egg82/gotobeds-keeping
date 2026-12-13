@@ -1,5 +1,5 @@
 """The vignettes' repeat readout (`Readout.repeats`): a run counts per season the slots that closed on a vignette and
-the ones that said a vignette already said that season; the ordinary customers' (`Readout.customer_shares`), which
+the ones that said a vignette the run had already said, in that season or an earlier one; the ordinary customers' (`Readout.customer_shares`), which
 prints each season's share of repeats beside `REPEAT_TARGET` and whether it is over, never failing (#429); and the check that a line plays once a day (`sim/showings.py`) goes red on a planted
 repeat, and stays quiet on the shipped day one; and the customers' rounds (`sim/story/rounds.py`): a planted draw that jumps a round goes red, and the shipped draw holds it (#475)."""
 import logging
@@ -47,6 +47,21 @@ def test_the_readout_counts_a_vignette_said_twice_in_one_season_as_a_repeat():
     for _ in range(3):
         readout.record(state, replace(state, slot=Slot.NIGHT), one, EndSlot())
     assert readout.repeats() == {"winter": (3, 2)}
+
+
+def test_the_readout_counts_a_line_said_in_one_season_and_again_in_a_later_one_as_a_repeat():
+    world = library().world()
+    idle = world.content.idle
+    assert idle is not None
+    tiny = Idle(idle.off_one_in, (idle.pool(False, None)[0], idle.pool(True, None)[0]), "draft")
+    one = replace(world, content=replace(world.content, idle=tiny))
+    green, harvest = (next(d for d in range(1, 400) if world.calendar.facts(d).season == s) for s in ("green", "harvest"))
+    readout = Readout()
+    for day in (green, harvest):
+        state = State(seed=1, day=day, slot=Slot.AFTERNOON, hours_left=4, turn=0)
+        assert closing(state, one) is not None
+        readout.record(state, replace(state, slot=Slot.NIGHT), one, EndSlot())
+    assert readout.repeats() == {"green": (1, 0), "harvest": (1, 1)}
 
 
 def test_the_pools_printed_beside_it_count_the_season_s_own_and_the_all_year_vignettes():

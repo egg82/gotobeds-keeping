@@ -61,7 +61,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": {
     "day": {
      "day": 1,
@@ -88,7 +90,8 @@
    "declinable": false,
    "let_go": null,
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "wants": [],
@@ -99,7 +102,8 @@
    "name": "Bottled remedies for Coldhythe",
    "icon": "water",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "reed_salve",
@@ -107,7 +111,10 @@
    "name": "Salve for reed cuts",
    "icon": "honey",
    "count": 1,
-   "no_more": true
+   "no_more": true,
+   "ebba_notes": [
+    "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+   ]
   }
  ],
  "recipes": [
@@ -173,6 +180,7 @@
  "call_work": [],
  "forget_work": [],
  "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

@@ -57,13 +57,43 @@ def test_each_run_of_off_one_in_closings_holds_exactly_one_off_vignette(seed: in
     assert [sum(v.off for v in b) for b in blocks] == [1] * 6
 
 
+def told(state: State, w: World, n: int) -> tuple[list[Vignette], State]:
+    """As `said`, carrying `State.said` on as well as the draws."""
+    out: list[Vignette] = []
+    for _ in range(n):
+        v = closing(state, w)
+        assert v is not None
+        out.append(v)
+        after = apply(state, EndSlot(), w)
+        state = replace(state, draws=after.draws, said=after.said)
+    return out, state
+
+
 def test_a_pool_comes_round_before_a_vignette_repeats_and_keeps_to_its_season() -> None:
-    cold, _ = said(at(), world(), 40)
+    cold, _ = told(at(), world(), 40)
     plain = [v.id for v in cold if not v.off]
     assert set(plain) == {"p1", "p2", "c1"}, "a cold day never says a warm vignette"
     assert all(len(set(plain[i:i + 3])) == 3 for i in range(0, len(plain) - 2, 3))
-    warm, _ = said(at(day=WARM_DAY), world(), 20)
+    warm, _ = told(at(day=WARM_DAY), world(), 20)
     assert {v.id for v in warm if not v.off} == {"p1", "p2", "w1"}
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_a_vignette_said_this_year_is_not_drawn_again_until_every_one_the_day_can_say_has_been(seed: int) -> None:
+    cold, state = told(at(seed=seed), world(), 8)
+    assert {v.id for v in cold if not v.off}.issuperset({"p1", "p2", "c1"})
+    warm, _ = told(replace(state, day=WARM_DAY), world(), 4)
+    assert [v.id for v in warm if not v.off][0] == "w1", "an any-season line said in the cold waits for the warm one"
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_the_draw_takes_the_seasons_own_unsaid_vignettes_before_any_unsaid_any_season_one(seed: int) -> None:
+    got, state = told(at(seed=seed), world(), 8)
+    plain = [v.id for v in got if not v.off]
+    assert plain[0] == "c1", "the cold's own line comes before p1 and p2"
+    assert set(plain[1:3]) == {"p1", "p2"}
+    warm, _ = told(replace(state, day=WARM_DAY), world(), 4)
+    assert [v.id for v in warm if not v.off][0] == "w1"
 
 
 def test_ending_a_done_slot_says_what_closing_named_and_replay_says_it_again() -> None:
@@ -80,11 +110,13 @@ def test_ending_a_done_slot_says_what_closing_named_and_replay_says_it_again() -
     assert len(orders) > 5, "the seed decides the order"
 
 
-def test_ending_a_done_slot_changes_nothing_a_plain_end_does_not_but_the_draw_counts() -> None:
+def test_ending_a_done_slot_changes_nothing_a_plain_end_does_not_but_the_draw_counts_and_what_was_said() -> None:
     before = at(hours=2)
     drawn, plain = apply(before, EndSlot(), world()), apply(before, EndSlot(), world(None))
-    assert replace(drawn, draws=()) == plain
+    assert replace(drawn, draws=(), said=()) == plain
     assert dict(drawn.draws)["idle.off"] == 1
+    v = closing(before, world())
+    assert v is not None and drawn.said == ((v.id, v.line, 1),)
 
 
 def test_a_slot_is_done_only_with_nobody_at_the_counter_and_closes_on_a_vignette_only_in_the_front_room() -> None:
@@ -121,6 +153,25 @@ def test_the_format_reads_defaults_and_refuses_what_it_cannot_honour() -> None:
         with pytest.raises(ContentFormatError) as e:
             idle_from_data(data)
         assert (e.value.where, e.value.reason) == (where, reason)
+
+
+def test_a_window_holds_a_bag_vignette_from_its_from_day_to_its_to_day_and_the_format_checks_its_order() -> None:
+    idle = idle_from_data({"off_one_in": 2, "source": "draft", "vignettes": [
+        {"id": "a", "line": "la", "source": "draft"}, {"id": "w", "line": "lw", "from_day": 3, "to_day": 5, "source": "draft"},
+        {"id": "t", "line": "lt", "to_day": 1, "source": "draft"}]})
+    assert [[v.id for v in idle.pool(False, None, d)] for d in (1, 2, 3, 5, 6)] == [["a", "t"], ["a"], ["a", "w"], ["a", "w"], ["a"]]
+    assert [v.id for v in idle.pool(False, None)] == ["a", "w", "t"], "with no day, every vignette of the season"
+    for window in ({"from_day": 5, "to_day": 4}, {"to_day": 0}):
+        with pytest.raises(ContentFormatError) as e:
+            idle_from_data({"off_one_in": 2, "source": "draft", "vignettes": [{"id": "w", "line": "lw", "source": "draft", **window}]})
+        assert (e.value.where, e.value.reason) == ("vignettes[0].to_day", "bad_value")
+
+
+def test_the_checks_name_the_first_day_whose_windows_leave_a_season_without_a_plain_vignette() -> None:
+    idle = Idle(4, (Vignette("c", "l_c", False, "cold", "draft", from_day=3, to_day=40), Vignette("w", "l_w", False, "warm", "draft"),
+                    Vignette("o", "l_o", True, None, "draft")), "draft")
+    found = {(p.where, p.reason) for p in check_content(replace(NO_CONTENT, idle=idle), _calendar(), {})}
+    assert {w for w, r in found if r == "empty_pool"} == {"idle.plain.cold.day1", "idle.plain.cold.day41"}
 
 
 def test_the_checks_name_unknown_ids_and_every_season_left_without_a_kind() -> None:

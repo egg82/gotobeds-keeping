@@ -81,7 +81,8 @@
    "name": "Bottled remedies for Coldhythe",
    "icon": "water",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cold_eel",
@@ -89,7 +90,8 @@
    "name": "Eel",
    "icon": "fish",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "sundew",
@@ -97,7 +99,8 @@
    "name": "Sundew",
    "icon": "sundew",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],
@@ -108,6 +111,7 @@
  "call_work": [],
  "forget_work": [],
  "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

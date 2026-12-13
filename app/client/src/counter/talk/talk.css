@@ -68,7 +68,7 @@
 .note .obj.quiet { --fr: var(--f-pb); color: var(--g1); }
 .shop-line { margin: 0; padding: .35em .6em; background: rgba(17, 23, 21, .8); border-left: calc(var(--u) * 1px) solid var(--amb); color: var(--g8); }
 .case-slot, .choices .terms-card { color: var(--g1); }
-.trade-card, .diagnosis-slot { height: auto; min-height: 4em; padding: .45em .7em; display: grid; gap: .2em; align-content: center; text-align: left; font: inherit; }
+.trade-card, .diagnosis-slot, .work-slip { height: auto; min-height: 4em; padding: .45em .7em; display: grid; gap: .2em; align-content: center; text-align: left; font: inherit; }
 .diagnosis-slot { cursor: pointer; color: var(--g1); }
 .diagnosis-slot:focus-visible { outline: calc(var(--u) * 2px) solid var(--amb); outline-offset: 2px; }
 .trade-card .pair { display: grid; grid-template-columns: 4.4em minmax(0, 1fr); gap: .4em; align-items: center; }

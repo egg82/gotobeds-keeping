@@ -106,7 +106,7 @@ def test_a_trusted_shop_has_his_offer_and_treats_her_dropsy_at_the_counter() -> 
     run = play(lib(), 1, "diligent", 216, checked=False)
     results = dict(run.state.results)
     assert results["abner_maud_dropsy"] == "abner_angelica" and results["abner_offer"] in ("abner_carried", "left")
-    assert "ebba_route" in dict(run.state.learned) and dict(run.state.tried)["angelica_draught"] == 185
+    assert "ebba_route" in dict(run.state.learned) and dict(run.state.tried)["angelica_draught"] == 184
 
 
 

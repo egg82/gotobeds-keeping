@@ -63,7 +63,7 @@
     {"day": 187, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
     {"day": 191, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
     {"day": 194, "morning": ["echo_break_193a", "echo_break_193b"], "afternoon": [], "night": [], "customers": {"morning": 1}, "echo_pair": true, "source": "design"},
-    {"day": 198, "morning": ["echo_agnes_wart_tied", "echo_agnes_wart_left"], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
+    {"day": 198, "morning": ["echo_agnes_wart_tied", "echo_agnes_wart_loose", "echo_agnes_wart_left"], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
     {"day": 201, "morning": ["echo_break_201a", "echo_break_201b"], "afternoon": [], "night": [], "customers": {"morning": 1}, "echo_pair": true, "source": "design"},
     {"day": 205, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
     {"day": 208, "morning": ["echo_break_209a", "echo_break_209b"], "afternoon": [], "night": [], "customers": {"morning": 1}, "echo_pair": true, "source": "design"},

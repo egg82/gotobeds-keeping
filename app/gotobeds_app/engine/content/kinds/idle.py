@@ -9,7 +9,8 @@ idle:      {"off_one_in": int >= 2 (one closing in every this many, in each run 
             heavy beat with no `aftermath`), "once"?: [vignette, ...] (each said once, at the first closing it can)}
 vignette:  {"id", "line": line id (what the slot closes on), "off"?: bool (default false: an ordinary one),
             "season"?: calendar season id (default: any season),
-            "from_day"?: int >= 2 (the bag holds it back before this game day), "slot"?: "morning" | "afternoon" (only a
+            "from_day"?: int >= 2 (the bag holds it back before this game day),
+            "to_day"?: int >= its `from_day`, else 1 (the bag drops it after this game day), "slot"?: "morning" | "afternoon" (only a
             `once` one: the slot it is said in; `from_day` there is the first day it may be said), "calm"?: bool (only a `once`
             one: never straight after a heavy beat), "when"?: a `when` (a closing: outside the bags, said once a save while it
             holds), "after"?: villager id (a closing: only after that villager's visit in the slot),
@@ -42,6 +43,8 @@ class Vignette:
     source: str
     from_day: int | None = None
     """A bag vignette: held back before this game day. A `once` one: the first day it may be said."""
+    to_day: int | None = None
+    """A bag vignette: dropped after this game day."""
     slot: str | None = None
     """A `once` vignette: the front-room slot it is said in; None for either."""
     calm: bool = False
@@ -68,27 +71,23 @@ class Idle:
 
     def pool(self, off: bool, season: str | None, day: int | None = None) -> tuple[Vignette, ...]:
         """The bag vignettes of that kind that can be said in `season` (None: a day no season covers), in content order;
-        with a `day`, without those held back until a later one."""
+        with a `day`, only those whose window holds it."""
         return tuple(v for v in self.vignettes if v.when is None and v.off == off and v.season in (None, season)
-                     and (day is None or v.from_day is None or day >= v.from_day))
+                     and (day is None or ((v.from_day is None or day >= v.from_day) and (v.to_day is None or day <= v.to_day))))
 
     @property
     def closings(self) -> tuple[Vignette, ...]:
         """The vignettes with a `when`, in content order: the closings that come in place of a draw."""
         return tuple(v for v in self.vignettes if v.when is not None)
 
-    def held(self, season: str | None, day: int) -> int | None:
-        """The first day a bag vignette of `season` that `day` holds back comes into the bag; None when `day` holds none back."""
-        later = [v.from_day for v in self.vignettes if v.when is None and v.from_day is not None and day < v.from_day and v.season in (None, season)]
-        return min(later) if later else None
-
 
 def _vignette(data: Any, where: str) -> Vignette:
-    o = obj(data, where, ("id", "line", "source"), ("off", "season", "from_day", "slot", "calm", "when", "after", "names", "moves"))
+    o = obj(data, where, ("id", "line", "source"), ("off", "season", "from_day", "to_day", "slot", "calm", "when", "after", "names", "moves"))
     off = flag(o["off"], at(where, "off")) if "off" in o else False
     season = text(o["season"], at(where, "season")) if "season" in o else None
-    return Vignette(text(o["id"], at(where, "id")), text(o["line"], at(where, "line")), off, season, source(o, where),
-                    count(o["from_day"], at(where, "from_day"), 2) if "from_day" in o else None,
+    from_day = count(o["from_day"], at(where, "from_day"), 2) if "from_day" in o else None
+    return Vignette(text(o["id"], at(where, "id")), text(o["line"], at(where, "line")), off, season, source(o, where), from_day,
+                    count(o["to_day"], at(where, "to_day"), from_day or 1) if "to_day" in o else None,
                     choice(o["slot"], at(where, "slot"), ("morning", "afternoon")) if "slot" in o else None,
                     flag(o["calm"], at(where, "calm")) if "calm" in o else False,
                     when_from_data(o["when"], at(where, "when")) if "when" in o else None,

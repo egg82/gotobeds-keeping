@@ -50,6 +50,9 @@ class CounterRemedy:
     source: str
     label: str | None = None
     """Ebba's label for it: what it treats and for whom, shown wherever the remedy is offered; None when she left none."""
+    noun: str | None = None
+    """What it is, in one lower-case word or two without the ingredient's name ("ointment"), for a line that names whose it
+    is; None when the lower-cased name will do."""
 
 
 @dataclass(frozen=True)

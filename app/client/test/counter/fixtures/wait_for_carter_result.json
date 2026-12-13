@@ -197,6 +197,7 @@
       ],
       "label": null,
       "no_more": false,
+      "ebba_notes": [],
       "owed": []
      },
      {
@@ -208,6 +209,7 @@
       "used_in": [],
       "label": "Josiah takes these in trade at the cart.",
       "no_more": false,
+      "ebba_notes": [],
       "owed": []
      }
     ]
@@ -299,14 +301,17 @@
     "asidable": false,
     "move": null,
     "cart_next": null,
+    "no_cart": [],
     "cart_missed": null,
+    "squeeze": null,
     "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": false,
     "let_go": null,
     "no_counter_time": false,
-    "book_away": null
+    "book_away": null,
+    "not_known_in_time": false
    }
   ],
   "wants": [
@@ -371,7 +376,8 @@
     "name": "Bottled remedies for Coldhythe",
     "icon": "water",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "cold_eel",
@@ -379,7 +385,8 @@
     "name": "Eel",
     "icon": "fish",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "valerian",
@@ -387,7 +394,8 @@
     "name": "Valerian",
     "icon": "valerian",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    }
   ],
   "recipes": [
@@ -595,6 +603,7 @@
   "call_work": [],
   "forget_work": [],
   "stay_up": null,
+  "night_taken_by": null,
   "trust": [
    {
     "patron": {

@@ -37,6 +37,14 @@ export function sourceLine(visit: CounterView, remedy: string | null): string | 
   return from.kind === 'shelf' ? "From Ebba's shelf, not your stock" : `Must be made · ${usesNeedsText(from.needs)}`;
 }
 
+/** The squeeze on the picked remedy, by the API's `squeeze` for it: another open promise waiting on the same input, with
+ * too few coming for both ("Wilf is waiting on camphor too, and only one comes before Tuesday 17 March."). Null before a
+ * remedy is picked and when there is none. */
+export function squeezeLine(visit: CounterView, remedy: string | null): string | null {
+  const line = visit.remedy_from.find((f) => f.remedy === remedy)?.squeeze;
+  return line === undefined || line === null ? null : line.spans.map((s) => s.text).join('');
+}
+
 /** What a greyed "Settle on it" still wants, from which of the two picks is absent: the condition is picked on its column
  * head, the remedy on its card. Null once both are picked, and on a guided puzzle, whose own words say what to do. */
 export function missingLine(plan: Plan, guided: boolean): string | null {
@@ -46,7 +54,7 @@ export function missingLine(plan: Plan, guided: boolean): string | null {
 }
 
 /** The way back and the commit; before an ordinary customer's commit, what serving takes ("Takes 1 h"), and once a remedy
- * is picked, where it comes from ahead of it. */
+ * is picked, where it comes from ahead of it, with any squeeze on it under the controls. */
 function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave: Leave): HTMLElement {
   const commit = commitControl('settle_on_it', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
   const leaving = !ui.guided && !ui.locked;
@@ -57,7 +65,8 @@ function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave
   const where = source === null ? [] : [el(doc, 'span', 'source', source), ...(cost.length > 0 ? [' · '] : [])];
   const middle = where.length + cost.length === 0 ? [] : [el(doc, 'span', 'dx-cost', ...where, ...cost)];
   const missing = missingLine(ui.plan, ui.guided);
-  const why = missing === null ? [] : [el(doc, 'p', 'shop-line missing', missing)];
+  const squeeze = squeezeLine(visit, ui.plan.remedy);
+  const why = [...(squeeze === null ? [] : [el(doc, 'p', 'shop-line squeeze', squeeze)]), ...(missing === null ? [] : [el(doc, 'p', 'shop-line missing', missing)])];
   why.forEach((p) => p.setAttribute('role', 'status'));
   return workingRegion(el(doc, 'div', 'dx-foot', back, ...middle, commit, ...why));
 }
