@@ -34,7 +34,7 @@ assert.equal(usesNeedsText([{ ...valerian, short: 1 }]), 'needs valerian');
 assert.equal(usesNeedsText([{ ...comfrey, count: 2, short: 2 }, valerian]), 'uses valerian, needs comfrey ×2');
 
 // Drawn: the foot carries the line only once the remedy is picked, and no remedy button says where it comes from.
-const uiFor = (plan: Plan): Ui => ({ table, plan, reading: readingOf(table, plan.marks), step: null, guided: false, locked: false, act: () => undefined });
+const uiFor = (plan: Plan): Ui => ({ table, plan, reading: readingOf(table, plan.marks), step: null, guided: false, locked: false, fizzled: null, act: () => undefined });
 const foot = (plan: Plan): string | undefined => asFake(drawSurface(asDoc(new FakeDocument()), uiFor(plan), bryony, null, false,
   { back: () => undefined, done: () => undefined })).querySelector<FakeElement>('.source')?.text;
 assert.equal(foot(EMPTY_PLAN), undefined);
