@@ -16,7 +16,7 @@ import { WindowSheet } from '../counter/window/window-sheet';
 import { GrimoireSheet } from '../grimoire/sheet';
 import { JarSheet } from '../jars/sheet';
 import type { Send } from '../counter/talk/choices';
-import { DOWN_LINE, FULL_DAY_LINE } from '../counter/talk/play';
+import { DOWN_LINE, FAILED_LINE, FULL_DAY_LINE } from '../counter/talk/play';
 import { EndSheet, endSlot } from '../counter/time/end';
 import { LetItGoSheet } from '../counter/time/let-it-go';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
@@ -217,7 +217,7 @@ export class BackRoomState implements PageState {
       return false;
     }
     this.settle(outcome);
-    return true;
+    return outcome.kind !== 'failed';
   }
 
   /** What the threading came to: a tied ring redraws the room from the state it returned; a stale log reloads. */
@@ -231,8 +231,8 @@ export class BackRoomState implements PageState {
       void this.readGlint().then(() => this.draw());
     } else if (outcome?.kind === 'stale') {
       void this.load();
-    } else if (outcome?.kind === 'limited') {
-      this.lines = [shopLine('limited', FULL_DAY_LINE)];
+    } else if (outcome?.kind === 'limited' || outcome?.kind === 'failed') {
+      this.lines = [shopLine(outcome.kind, outcome.kind === 'limited' ? FULL_DAY_LINE : FAILED_LINE)];
       this.draw();
     } else {
       this.draw();

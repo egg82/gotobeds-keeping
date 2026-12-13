@@ -117,3 +117,4 @@ Test depth follows risk:
   and the seconds since the save's previous command (left out when that one's time is unknown), never its payload. The same time is kept on
   the command's row, for as long as the save, since measuring play needs whole saves and log retention drops them.
   The page's playthrough reports are `page.event` lines the api writes, never stored ("Tracing a playthrough").
+  A failure's `tb` is its innermost frames, joined outer to inner: when they do not fit the value cap the outer ones are dropped, never the raising frame.
