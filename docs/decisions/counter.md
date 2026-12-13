@@ -487,6 +487,12 @@ comes is read as that run reads it, with the once-limited line each would have s
 (`going`, `app/gotobeds_app/engine/counter/let_go.py`): when Hob's years line would have been said, Bryony's remark on
 the same morning stays away, as it does under `Next()`, and is kept for a later visit of hers.
 
+Every sentence that names the slot the player is in says it through one phrase keyed on the slot's id (`slotPhrase`,
+`app/client/src/counter/facts.ts`): "this morning", "this afternoon", "tonight". The End preview's unseen line, a stood-down
+Make's name ("the shop is shut tonight"), a wait's landing and a villager's call-back time all read it, so no template
+builds "this night" from the slot's label (#989). The week strip lays out three days to a row in a column under 16em, where
+four cannot hold the unmet inspector's "Inspector" (#981).
+
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
 - **Rejected:** putting every beat passed over behind the player once another reaches the counter. That would lose a
