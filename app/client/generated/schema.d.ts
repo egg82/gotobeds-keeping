@@ -741,6 +741,8 @@ export interface components {
             years: number;
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
@@ -1204,6 +1206,8 @@ export interface components {
             blanks: string[];
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
             /** Short Of Memories */
             short_of_memories: boolean;
             /** Sticks Mark */
@@ -1744,6 +1748,8 @@ export interface components {
             side: components["schemas"]["SidePriceView"] | null;
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
             holds_till: components["schemas"]["DayView"];
             /** Sticks Mark */
             sticks_mark: boolean | null;
@@ -2069,6 +2075,12 @@ export interface components {
             later: components["schemas"]["PersonView"][];
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
+            /** Spent By */
+            spent_by: ("releasing" | "stay_up") | null;
+            /** Rules Out Stay Up */
+            rules_out_stay_up: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
@@ -2463,6 +2475,8 @@ export interface components {
             /** Forget Work */
             forget_work: components["schemas"]["ForgetWorkView"][];
             stay_up: components["schemas"]["StayUpView"] | null;
+            /** Night Taken By */
+            night_taken_by: ("releasing" | "forgetting" | "calling_back" | "keeping") | null;
             /** Trust */
             trust: components["schemas"]["TrustView"][];
             costs: components["schemas"]["CostsView"];
@@ -2502,6 +2516,12 @@ export interface components {
             later: components["schemas"]["PersonView"][];
             /** Workable */
             workable: boolean;
+            /** Refused */
+            refused: string | null;
+            /** Spent By */
+            spent_by: ("releasing" | "stay_up") | null;
+            /** Rules Out Releasing */
+            rules_out_releasing: boolean;
         };
         /**
          * StayView

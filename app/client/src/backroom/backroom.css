@@ -47,6 +47,10 @@
 /* The night's work in the ledger: each piece as a slip with its price, and what the last working said. */
 .work-slip { width: 100%; min-width: 0; justify-content: start; justify-items: start; }
 .work-slip .price { font-size: .85em; color: #7a4d0b; }
+/* A greyed card keeps the idle frame on the dark panel, like Stay up's, and its words go light and dim so every line stays
+   readable: the idle frame's half-opacity would sink them (the slip's own words are dark, for paper). */
+.counter.back :is(.work-slip, .stay-up, .unthread-now)[aria-disabled="true"] { opacity: 1; color: var(--g6); }
+.counter.back :is(.work-slip, .stay-up, .unthread-now)[aria-disabled="true"] :is(.k, .price, .why) { color: var(--g6); }
 .back .said { width: 100%; box-sizing: border-box; }
 .back .said .line { font-size: 1em; }
 

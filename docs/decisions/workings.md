@@ -26,8 +26,15 @@ Nights are the scarce thing; each working's price lands where the player can't i
   2026-11-30) is a sleepless night buying an extra night of work; it is offered at night, once a night, buying a night
   slot's 6 hours, and excludes a releasing in both orders: a night spends at most one morning, or one slept-through
   morning would pay twice. The morning then passes as a releasing's does. It is offered only on a night with work that
-  can be done tonight, now or once its hours are bought (refused `no_work_tonight` otherwise): a morning is never lost
-  for nothing (#746).
+  can be done tonight, now or once its hours are bought, and a releasing is not that work, since the stay-up rules it out
+  (refused `no_work_tonight` otherwise): a morning is never lost for nothing (#746, #974). A back-room card greyed because tomorrow morning is already spent says so on the card, keyed on the refusal code and
+  on what spent it (a releasing or a stay-up): "Not tonight. Unthreading has already cost tomorrow morning's sleep." or
+  "Not tonight. Staying up has already cost tomorrow morning's sleep." (#974). Every other greyed night-taking card says
+  why too, keyed on the refusal code and on `night_taken_by`, the working that took the night's hours: a card left over
+  after an unthreading says the unthreading line, after a forgetting, a calling back or a tied-off keeping (a threading or
+  a renewal) its own "has already taken the night", and when no night is left at all, "Nothing more can be done tonight."
+  A greyed card keeps its ordinary layout and title, and a forgetting short of memories keeps its own line (#974). It draws as Stay up's does, the idle frame on the dark panel at full opacity with light words, never on pale paper, and its reason reads at 4.5:1 or better (pinned by `app/client/render/room/greyed-slip.mjs`). Before the player commits, while a releasing is still owed, Stay up's own line adds "No unthreading tonight after
+  this", and an unthreading's adds "No staying up tonight after this" while Stay up is still open (#974).
 - **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
   forgetting's preview. A price you pick becomes "the jar I never use". Forgetting resets that recipe's mastery count,
@@ -441,6 +448,23 @@ that does not hold is the knot's miss: refused `uncalled`, and the asker says th
 three unguided knots carry one each; Susan's guided First can only be tied right, so, like Wilf's guided bottle, it has
 none. Like the folk bottle, an unguided knot shows no live verdict and its Tie off is never greyed.
 
+Each unguided knot records two accepted outcomes, a rooted tie and a loose one (#968; design ruling after playtest 6,
+where every unguided knot had several winning ties that all recorded one outcome). **Rooted** means the earth's charm
+sits beside the name, so the goal's reading is `SubjectReading.rooted`; **loose** means the knot holds with no root
+touching the name. Neither is a miss: rooted is the better tie, loose the worse, and the outcome follows from the tie,
+never from a roll or from text. It is `holds` split on that field, `{"fast": {"loose": id, "rooted": id}}`, parsed into
+`Case.holds` (the loose or only outcome) and `Case.rooted` (`app/gotobeds_app/minigames/ring/parse.py`, `model.py`), with
+no second system and not `Case.side`, which is for a second subject. The two ids must differ (`holds.fast.rooted`,
+`same_outcome`); the solver needs a rooted and a loose winner for each split verdict (`unreachable_hold`); and
+`check_knots` refuses an unguided knot whose rooted and loose winners would record one outcome (`one_outcome`), a reply
+keyed on anything but a case outcome (`outcome_mismatch`) and an outcome with no reply in its visit (`outcome_unreplied`).
+The counter says the reply of the outcome recorded, not of the pick. Rooted plays the lines the knot had; loose keeps
+the tying narration and has the asker notice in their own voice, never saying "wrong", and a later echo where the ill
+partly comes back; echoes that don't care key on either outcome. The goal line states the better tie, so nothing is
+sprung later ("Hold Wilf's warts in the thread, and root them so they stay buried with it."). The guided First
+(`wilf_sprain`) keeps one outcome: it allows one tie per step. Recounted with the solver, winners rooted/loose:
+`wilf_warts` 6/6, `hob_sprain` 2/8, `agnes_wart` 10/30.
+
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the
 back room's planks. A household's own water is the item `own_water`, drawn as a stoppered clay jar, so it never shares
@@ -458,7 +482,10 @@ above the end places and alternates down the line, so none touches the thread or
 1280 and 390, `app/client/render/knot/look.mjs`). It is in the asker's own thread colour only where the case's own charm is the asker's thread (`thread` on the
 case, `#rrggbb`; Wilf's stocking wool, and not Hob's, whose dairy cloth is the page's default colour), otherwise the page's
 own. A charm sits in a tied knot on it with its icon hanging from the knot, never in a round medallion. The keeping's
-closed white circle and the amber held glow are the night keeping's alone, so a knot draws no amber stretches. The places
+closed white circle and the amber held glow are the night keeping's alone, so a knot draws no amber stretches. It draws
+the root in the picture instead (#968): where a root acts on the name beside it, the stretch between the two knots is
+whipped round in the earth's colour, as the keeping lays an amber stretch over an act, with no verdict text and no status
+line, so a rooted and a loose tie look different on the thread and say nothing. The places
 stay positional for the rules. It is drawn in code by the counter variant (`app/client/src/threading/draw/knot.ts`); the
 keeping's drawing is unchanged.
 

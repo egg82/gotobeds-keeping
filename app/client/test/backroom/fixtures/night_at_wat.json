@@ -1,5 +1,5 @@
 {
- "save_id": 41,
+ "save_id": 1,
  "commands": 21,
  "day": 9,
  "month": 2,
@@ -225,6 +225,7 @@
    "years": 3,
    "side": null,
    "workable": true,
+   "refused": null,
    "holds_till": {
     "day": 240,
     "month": 9,
@@ -297,8 +298,12 @@
    "weather": "fog"
   },
   "later": [],
-  "workable": true
+  "workable": true,
+  "refused": null,
+  "spent_by": null,
+  "rules_out_releasing": false
  },
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

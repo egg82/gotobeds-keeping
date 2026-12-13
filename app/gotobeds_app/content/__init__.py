@@ -177,7 +177,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      line has a `points_at`. For a trade visit: `not_offered_by` at `visits[i].offers[j]` when the ingredient exists
      but has no `trade` supply naming the visit's villager. For an ask visit: `missing_outcome` at
      `visits[i].on_outcome`, detail `(outcome id,)`, for each pick's `outcome` with no entry (in pick order);
-     `unknown_outcome` at `visits[i].on_outcome.<k>` for an entry no pick names; `ask_without_work` at
+     `unknown_outcome` at `visits[i].on_outcome.<k>` for an entry no pick names, unless it performs the same daylight
+     form as a picked entry (a knot's rooted and loose ties, `content/threadings.py`, `check_knots`); `ask_without_work` at
      `visits[i].on_outcome.<k>.works` for an entry that owes no night work, makes up no everyday bottle and is not marked
      `concludes`. Then, per `on_outcome` entry in data order:
      `owes_without_due` at `visits[i].on_outcome.<k>.hands_over` or `.works` when it names that but the visit has no

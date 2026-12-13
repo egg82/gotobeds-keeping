@@ -9,7 +9,8 @@
  "subjects": [{"id": str, "name": str,
                "kind": "harm" | "villager" | "animal" | "thing"}, ...],   # kind optional, "thing" when absent
  "goal":     subject id,
- "holds":    {"fast" | "asked": outcome id},        # at least one
+ "holds":    {"fast" | "asked": outcome id           # at least one
+              | {"loose": outcome id, "rooted": outcome id}},   # or split on whether the goal is rooted too
  "guide":    {...},                                 # optional: the guided First (`guide.py`)
  "thread":   "#rrggbb",                             # optional: the colour a daylight knot's thread is drawn in
  "goal_line": str,                                  # optional: the goal line over the ring, where the built one misleads
@@ -17,7 +18,8 @@
               "holds": {"fast" | "asked": outcome id}}}   # the same keys as `holds`, every outcome id new
 ```
 Ids are non-empty strings, unique within their list; a case offers at least as many charms as places and at most
-`MAX_CHARMS`. A side's subject is not the goal (`side.subject`, `bad_value`), its holds have `holds`' keys
+`MAX_CHARMS`. A split hold's two ids differ (`holds.<verdict>.rooted`, `same_outcome`); a side's holds are never split
+(`side.holds.<verdict>`, `bad_type`). A side's subject is not the goal (`side.subject`, `bad_value`), its holds have `holds`' keys
 (`side.holds`, `bad_value`) and none of its outcome ids is one of `holds`' (`side.holds`, `same_outcome`)."""
 import re
 from collections.abc import Mapping
@@ -84,13 +86,24 @@ def subjects_from(data: Any) -> tuple[Subject, ...]:
     return tuple(out)
 
 
-def _holds(data: Any, where: str = "holds") -> dict[str, str]:
+def _holds(data: Any, where: str = "holds", split: bool = False) -> tuple[dict[str, str], dict[str, str]]:
+    """The loose (or only) outcome per verdict, and the rooted one where `split` allows and the data splits it."""
     given = mapping(data, where)
     if not given:
         raise CaseFormatError(where, "too_few")
-    for verdict in given:
-        choice(verdict, f"{where}.{verdict}", HOLDING)
-    return {v: text(given[v], f"{where}.{v}") for v in given}
+    holds: dict[str, str] = {}
+    rooted: dict[str, str] = {}
+    for v in given:
+        w = f"{where}.{v}"
+        choice(v, w, HOLDING)
+        if not split or isinstance(given[v], str):
+            holds[v] = text(given[v], w)
+            continue
+        r = obj(given[v], w, ("loose", "rooted"))
+        holds[v], rooted[v] = text(r["loose"], w + ".loose"), text(r["rooted"], w + ".rooted")
+        if holds[v] == rooted[v]:
+            raise CaseFormatError(w + ".rooted", "same_outcome")
+    return holds, rooted
 
 
 def _side(top: Mapping[str, Any], sids: list[str], goal: str, holds: dict[str, str]) -> Side | None:
@@ -102,7 +115,7 @@ def _side(top: Mapping[str, Any], sids: list[str], goal: str, holds: dict[str, s
         raise CaseFormatError("side.subject", "unknown_id")
     if subject == goal:
         raise CaseFormatError("side.subject", "bad_value")
-    side = _holds(r["holds"], "side.holds")
+    side, _ = _holds(r["holds"], "side.holds")
     if set(side) != set(holds):
         raise CaseFormatError("side.holds", "bad_value")
     if set(side.values()) & set(holds.values()):
@@ -130,6 +143,7 @@ def case_from_data(data: Any) -> Case:
     if goal not in sids:
         raise CaseFormatError("goal", "unknown_id")
     guide = guide_from_data(top["guide"], [c.id for c in charms], sids) if "guide" in top else None
-    holds = _holds(top["holds"])
+    holds, rooted = _holds(top["holds"], split=True)
     return Case(text(top["id"], "id"), places, charms, subjects, goal, holds, guide, _thread(top),
-                side=_side(top, sids, goal, holds), goal_line=text(top["goal_line"], "goal_line") if "goal_line" in top else None)
+                side=_side(top, sids, goal, holds), goal_line=text(top["goal_line"], "goal_line") if "goal_line" in top else None,
+                rooted=rooted)

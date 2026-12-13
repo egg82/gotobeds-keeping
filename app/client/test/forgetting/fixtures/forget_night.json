@@ -504,6 +504,7 @@
     "Sleep tea"
    ],
    "workable": true,
+   "refused": null,
    "short_of_memories": false,
    "sticks_mark": true,
    "mark_on": {
@@ -559,8 +560,12 @@
    "weather": "fog"
   },
   "later": [],
-  "workable": true
+  "workable": true,
+  "refused": null,
+  "spent_by": null,
+  "rules_out_releasing": false
  },
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

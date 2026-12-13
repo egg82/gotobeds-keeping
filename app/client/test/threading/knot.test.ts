@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { ThreadingView } from '../../src/api';
 import { StateStack } from '../../src/shell/stack';
 import { ThreadingState, type Job } from '../../src/threading/state';
-import { captionUp, HEIGHT, pointOf, threadPath, WIDTH } from '../../src/threading/draw/knot';
+import { captionUp, HEIGHT, pointOf, stretchPath, threadPath, WIDTH } from '../../src/threading/draw/knot';
 import { FakeDocument, FakeElement, asDom, stubObserver, tap } from '../dom';
 import kitJson from './fixtures/kit_keeping.json';
 
@@ -52,6 +52,26 @@ const svg = (layer: FakeElement, cls: string): boolean => layer.all().some((e) =
   tap(layer, '[data-key="charm-feather"]');
   tap(layer, '[data-key="place-3"]');
   assert.equal(layer.querySelector<FakeElement>('.missing'), null, 'a full knot has no line');
+}
+{
+  // The root is drawn in the picture: a root beside the name binds the stretch between them, and the open thread puts
+  // nothing beyond its ends, so fen grass at the far end binds nothing. No words say which tie it is.
+  const tie = (ring: readonly string[]): FakeElement => {
+    const layer = layerOf({ ...kit, everyday: true });
+    ring.forEach((charm, at) => {
+      tap(layer, `[data-key="charm-${charm}"]`);
+      tap(layer, `[data-key="place-${at}"]`);
+    });
+    return layer;
+  };
+  const bound = (layer: FakeElement): string[] => layer.all().filter((e) => e.attrs['class'] === 'knot-root').map((e) => e.attrs['d'] ?? '');
+  const rooted = tie(['tooth', 'grass', 'bit', 'feather']);
+  assert.equal(bound(rooted).length, 1, 'a rooted tie draws one binding');
+  assert.deepEqual(bound(rooted), [stretchPath(0, 4, 'kit_keeping')], 'the root binds the stretch from the name to it');
+  assert.ok(threadPath(4, 'kit_keeping').includes(stretchPath(0, 4, 'kit_keeping').slice(stretchPath(0, 4, 'kit_keeping').indexOf('Q'))), 'over the thread as drawn');
+  const loose = tie(['tooth', 'bit', 'feather', 'grass']);
+  assert.deepEqual(bound(loose), [], 'a root at the far end binds nothing');
+  for (const layer of [rooted, loose]) assert.equal(layer.querySelector<FakeElement>('.th-reading'), null, 'no verdict and no status line');
 }
 {
   const layer = layerOf({ ...kit, everyday: true, thread: null });
