@@ -91,6 +91,15 @@ outcome takes that calling's winning bottle, and passes by any other keeping or 
 for the calling-backs aimed and not yet made (`room_after_next`), since the one at day 261 would otherwise take the last
 years and the walk would come first (`app/gotobeds_app/sim/branches/steer.py`).
 
+A run aimed at a visit's outcome whose promised remedy lacks a good the cart brings buys that lot on a cart afternoon, as
+the stock-ahead buyer buys one, tending the herb bed first when nothing the shop holds pays for it. A run aimed `let_go` at
+an ordinary customer makes the promise and lets it go once the visit has left the counter. A run aimed `unmet` at a visit
+still to come in its slot ends the slot while another beat is at the counter, so the visit goes by unreached and records
+nothing. While such a visit is still to come on the day content places or the customer pool pins it to, the run holds
+back the first promise whose visit has a return scene and is due no sooner (so it never lapses): it makes the remedy but does not set it aside, until the next front-room slot would
+open with the aimed visit first. Then it sets the remedy aside, the villager's call-back comes ahead of the visit, and
+the slot ends on it (`app/gotobeds_app/sim/branches/steering/unfinished.py`).
+
 Every run reads out its estimated `minutes`: every command it plays priced by its kind (`beat_kind` in
 `app/gotobeds_app/engine/beat.py`, the one classifier the `save.command` log line names too), one `MINUTES_<KIND>` constant per kind. The kinds are the ones the play time tool
 measures, in the same unit, a command: serve, make, hand-over, each kind of night working, renew, wait, a Next that saw

@@ -224,7 +224,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   with no chance in it (`engine/standing/first_case.py`). The row is keyed on the season's first day, never its name, so
   the winter that starts in December is not read as January's. A let-go visit writes no result and is never it, nor is a visit whose
   winning remedy also treats a second condition (the ten harvest dry coughs, stomach chills and stiff backs): its outcome
-  id cannot tell. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
+  id cannot tell. A remedy marked `no_dose` in its case (rest, and heartsease with company: nothing is measured out) is
+  never it either, so the season's reckoning falls to the next case: "took every dose as written" is not said of a
+  remedy with no dose. The line is also held, read as `none`, on a morning an echo of that villager's is due or has
+  shown (`echoing`, `engine/counter/lapsing/pool_echo.py`): it plays before the echo, and says the shop did well by them
+  where the echo says it let them down (#1087). A line held on a villager's last visit of a season is lost, since it
+  answers how the season's first remedy went and the case served already had its leave line. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
   say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark
   the player can see or hear"). A `given` span names what was given from the case remedy's `name`, quoted as the
   keeper said it, since lower-casing breaks names such as "Nothing, and sleep when they can". They come after the
@@ -641,6 +646,11 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
   kind are said in turn, once each, then that kind is silent for the save.
 - **Held, bounded.** An echo that finds its day full waits for the next played day with room, at most `hold` (3) played
   days past its first; then it is dropped, and the command route logs `pool_echo.dropped` with ids and counts.
+- **Held off an echo pair that reads its visit** (design ruling on #1080). An echo-pair day whose echo scenes read a
+  visit through a `beat` condition is not in that visit's window, as a quiet day is not, so its echoes never contradict
+  the pair: day 12's pair reads Amos's and Ivy's chilblains visits, and their echoes wait past it. The window keeps its
+  `hold` + 1 played days, then drops as above; the command route logs `pool_echo.held` with the visit, the result and
+  the day (`held`, `held_off` in `pool_echo.py`).
 - **Counted when shown.** Echoes ride after the morning's beats. One that never reaches the counter because the slot
   ended is as if it never came: not said, not counted, still due, and not listed in the end-of-slot preview.
 - **Who has them.** A content check (`no_echo`, `app/gotobeds_app/content/customers/echoes.py`) wants a decline echo for

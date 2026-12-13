@@ -14,7 +14,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, JsonValue
 
 from .. import engine, logs
-from ..engine.counter.lapsing.pool_echo import dropped
+from ..engine.counter.lapsing.pool_echo import dropped, held
 from ..saves.interface import Command, NotFound, Stale
 from .errors import COMMANDS_LIMITED, ErrorBody, RefusedBody
 from .line_views import line_view
@@ -159,8 +159,10 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
     svc.saves.append(account, save_id, body.after, [Command(kind, payload, engine.beat_kind(command, before, state))], snapshot=engine.state_to_wire(state),
                      count=svc.accounts.command_count(client_address(request)), place=place)
     keep_earned(svc, account, state)
-    for visit, result, held in dropped(before, state, svc.world):
-        logs.info(log, "pool_echo.dropped", save=save_id, visit=visit, result=result, days=held)
+    for visit, result, days in dropped(before, state, svc.world):
+        logs.info(log, "pool_echo.dropped", save=save_id, visit=visit, result=result, days=days)
+    for visit, result, day in held(before, state, svc.world):
+        logs.info(log, "pool_echo.held", save=save_id, visit=visit, result=result, day=day)
     view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
     return CommandResult(state=view, passed=passed, said=said + skip_said, meets=meets,
                          place=place_view(save_id, place, state, svc.world))
