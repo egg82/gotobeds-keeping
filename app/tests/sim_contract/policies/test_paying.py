@@ -1,0 +1,210 @@
+"""What a policy pays a lot with (`players/paying.py`): each stocking policy names a strategy, and a Source it issues carries
+the `pays` the strategy picks; the policy that delays sets no owed remedy aside before its due day; the cart readout says
+for each designed squeeze whether it bound (`guarantee/trades.py`)."""
+import json
+import random
+from pathlib import Path
+from dataclasses import replace
+
+import pytest
+
+from gotobeds_app.content import Library
+from gotobeds_app.engine import Command, Open, Source, State, World, apply, lots_on
+from gotobeds_app.engine.state import replace as state_with
+from gotobeds_app.sim import play
+from gotobeds_app.sim.guarantee.pays import policy_rows, run_fields
+from gotobeds_app.sim.guarantee.trades import Trades
+from gotobeds_app.sim.players import working_player
+from gotobeds_app.sim.players.paying import STRATEGIES, paying, pays_with
+from gotobeds_app.sim.players.stocking import cart_afternoon
+from gotobeds_app.sim.policies import load_policies
+from gotobeds_app.sim.policies.runs import policy_player
+from gotobeds_app.sim.run import steps
+from tests.sim_contract.lib import library
+
+LIB = library()
+WORLD = LIB.world()
+POLICIES = {p.name: p for p in load_policies()}
+RUN = play(LIB, 1, "diligent", 120, checked=False)
+CART = next(b for b, a in steps(RUN, WORLD) if a is not None and cart_afternoon(b, WORLD) and lots_on(WORLD, b.day))
+LOT = next(s for s in lots_on(WORLD, CART.day) if s.wants)
+
+
+def _issuing(command: Command):
+    def player(state: State, library: Library, world: World, rng: random.Random) -> Command:
+        return command
+    return player
+
+
+def _holding(state: State, **items: int) -> State:
+    return state_with(state, stock=tuple(sorted(items.items())), ledger=(), bought=())
+
+
+def _owing(state: State, remedy: str, aside: bool = False) -> State:
+    return state_with(state, ledger=(Open("owing_visit", state.day + 3, owes=remedy, set_aside=aside),))
+
+
+def test_the_strategies_are_named() -> None:
+    assert STRATEGIES == ("fodder_first", "remedy_first", "protects_owed")
+
+
+def test_fodder_first_pays_with_the_herb_even_when_a_remedy_is_held() -> None:
+    state = _holding(CART, sage=1, sleep_tea=1)
+    assert pays_with(state, WORLD, LOT, "fodder_first") == "sage"
+
+
+def test_remedy_first_keeps_the_herb_and_pays_with_a_remedy() -> None:
+    state = _holding(CART, sage=1, sleep_tea=1)
+    assert pays_with(state, WORLD, LOT, "remedy_first") == "sleep_tea"
+
+
+def test_remedy_first_pays_with_the_herb_when_it_holds_no_remedy() -> None:
+    assert pays_with(_holding(CART, sage=1), WORLD, LOT, "remedy_first") == "sage"
+
+
+def test_protects_owed_pays_with_a_remedy_nobody_is_owed() -> None:
+    state = _owing(_holding(CART, sage=1, sleep_tea=1, bottled_stock=1), "sleep_tea")
+    assert pays_with(state, WORLD, LOT, "protects_owed") == "bottled_stock"
+
+
+def test_protects_owed_gives_up_the_herb_before_the_owed_remedy() -> None:
+    state = _owing(_holding(CART, sage=1, sleep_tea=1), "sleep_tea")
+    assert pays_with(state, WORLD, LOT, "protects_owed") == "sage"
+    assert pays_with(state, WORLD, LOT, "remedy_first") == "sleep_tea"
+
+
+def test_a_remedy_already_set_aside_is_not_held_so_nothing_is_protected_for_it() -> None:
+    state = _owing(_holding(CART, sleep_tea=2), "sleep_tea")
+    assert pays_with(state, WORLD, LOT, "protects_owed") == "sleep_tea"
+
+
+def test_a_unit_beyond_what_is_owed_is_free_to_pay_with() -> None:
+    state = _owing(_holding(CART, sleep_tea=2, sage=1), "sleep_tea")
+    assert pays_with(state, WORLD, LOT, "protects_owed") == "sleep_tea"
+
+
+def test_with_nothing_to_choose_between_it_names_no_pays() -> None:
+    assert pays_with(_holding(CART), WORLD, LOT, "fodder_first") is None
+
+
+def test_the_wrapper_sets_pays_on_the_source_its_player_issues_and_the_engine_takes_it() -> None:
+    state = _holding(CART, sage=1, sleep_tea=1)
+    for strategy, paid in (("fodder_first", "sage"), ("remedy_first", "sleep_tea")):
+        command = paying(_issuing(Source(LOT.id)), strategy)(state, LIB, WORLD, random.Random(1))
+        assert command == Source(LOT.id, paid)
+        assert apply(state, command, WORLD).held(paid) == 0
+
+
+def test_the_wrapper_leaves_every_other_command_and_a_sourcing_that_wants_nothing_alone() -> None:
+    bed = next(s for s in WORLD.content.sourcing if s.supply.kind == "herb_bed")
+    state = _holding(CART, sage=1)
+    assert paying(_issuing(Source(bed.id)), "fodder_first")(state, LIB, WORLD, random.Random(1)) == Source(bed.id)
+
+
+def test_a_policy_names_its_strategy_in_data_and_an_unknown_one_is_refused(tmp_path: Path) -> None:
+    assert POLICIES["works_hard"].pays in STRATEGIES
+    path = tmp_path / "policies.json"
+    path.write_text(json.dumps({"policies": [{"name": "x", "pays": "whatever"}]}))
+    with pytest.raises(ValueError, match="pays"):
+        load_policies(path)
+
+
+def test_every_strategy_is_taken_by_some_policy_and_every_stocking_player_names_one() -> None:
+    named = {p.pays for p in POLICIES.values()}
+    assert set(STRATEGIES) <= named
+    assert all(p.pays in STRATEGIES for p in POLICIES.values() if p.player is not None or p.stocks)
+
+
+def test_a_policy_that_pays_by_strategy_issues_sources_that_carry_it() -> None:
+    policy = replace(POLICIES["yes_to_everything"], pays="remedy_first")
+    run = play(LIB, 1, "paid", 60, using=policy_player(WORLD, policy, None, 1), checked=False)
+    paid = [c for c in run.log if isinstance(c, Source) and next(s for s in WORLD.content.sourcing if s.id == c.sourcing).wants]
+    assert paid and all(c.pays is not None for c in paid)
+
+
+def _delayer(state: State, player_delays: bool) -> object:
+    return working_player(state, LIB, WORLD, random.Random(1), obliging=False, delays=player_delays)
+
+
+def test_the_policy_that_delays_sets_nothing_aside_before_the_due_day() -> None:
+    held = state_with(CART, stock=(("sleep_tea", 1),), ledger=(Open("owing_visit", CART.day + 3, owes="sleep_tea"),))
+    assert _delayer(held, False).__class__.__name__ == "SetAside"
+    assert _delayer(held, True).__class__.__name__ != "SetAside"
+    due = state_with(held, ledger=(Open("owing_visit", CART.day, owes="sleep_tea"),))
+    assert _delayer(due, True).__class__.__name__ == "SetAside"
+
+
+def test_one_policy_delays_and_its_player_is_the_delaying_one() -> None:
+    delayers = [p for p in POLICIES.values() if p.delays]
+    assert len(delayers) == 1 and delayers[0].pays in STRATEGIES
+
+
+def _bought(trades: Trades, before: State, pays: str | None) -> None:
+    trades.reach(before, WORLD)
+    trades.record(before, Source(LOT.id, pays), WORLD)
+
+
+def test_the_readout_says_never_met_when_no_lot_was_bought_with_an_owed_remedy_in_stock() -> None:
+    trades = Trades()
+    _bought(trades, _holding(CART, sage=1), "sage")
+    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "never"
+
+
+def test_the_readout_says_paid_around_when_the_owed_remedy_was_kept() -> None:
+    trades = Trades()
+    _bought(trades, _owing(_holding(CART, sage=1, sleep_tea=1), "sleep_tea"), "sage")
+    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "around"
+
+
+def test_the_readout_says_bound_when_the_owed_remedy_paid_the_lot() -> None:
+    trades = Trades()
+    _bought(trades, _owing(_holding(CART, sage=1, sleep_tea=1), "sleep_tea"), "sleep_tea")
+    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "bound"
+
+
+def test_the_readout_counts_what_paid_each_lot() -> None:
+    trades = Trades()
+    _bought(trades, _holding(CART, sage=1), "sage")
+    _bought(trades, _holding(CART, sleep_tea=1), None)
+    assert trades.paid == [("sage", LOT.id), ("sleep_tea", LOT.id)]
+
+
+def test_the_squeezes_are_read_from_the_content_not_named_in_the_readout() -> None:
+    keys = set(Trades().squeezes(WORLD))
+    assert "owed:sleep_tea" in keys and "trade:josiah_cart" in keys
+    assert not any(k.startswith("owed:") and k.split(":")[1] in {h for s in WORLD.content.sourcing
+                                                                 if s.supply.kind == "herb_bed" for h, _ in s.brings} for k in keys)
+
+
+PUTS_IT_OFF = play(LIB, 1, "puts_it_off", 60, using=policy_player(WORLD, POLICIES["puts_it_off"], None, 1), checked=False)
+SAME_BUT_PROTECTED = play(LIB, 1, "protected", 60, using=policy_player(WORLD, replace(POLICIES["puts_it_off"], pays="protects_owed"), None, 1),
+                          checked=False)
+
+
+def test_the_delaying_policy_meets_the_owed_tea_and_pays_the_cart_with_it() -> None:
+    trades = PUTS_IT_OFF.readout.trades
+    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "bound"
+    assert any(paid == "sleep_tea" for paid, _ in trades.paid)
+
+
+def test_a_protecting_policy_tends_the_bed_rather_than_pay_with_the_only_owed_unit() -> None:
+    state = _owing(_holding(CART, sleep_tea=1), "sleep_tea")
+    bed = next(s for s in WORLD.content.sourcing if s.supply.kind == "herb_bed")
+    assert paying(_issuing(Source(LOT.id)), "protects_owed")(state, LIB, WORLD, random.Random(1)) == Source(bed.id)
+    assert paying(_issuing(Source(LOT.id)), "remedy_first")(state, LIB, WORLD, random.Random(1)) == Source(LOT.id, "sleep_tea")
+
+
+def test_the_same_run_paid_around_when_it_protects_the_owed_tea() -> None:
+    assert SAME_BUT_PROTECTED.readout.trades.squeezes(WORLD)["owed:sleep_tea"] == "around"
+
+
+def test_a_run_s_fields_name_its_lots_and_each_squeeze() -> None:
+    fields = run_fields(PUTS_IT_OFF.readout.trades, WORLD)
+    assert fields["lots"] == PUTS_IT_OFF.readout.trades.bought and fields["squeeze_owed_sleep_tea"] == "bound"
+    assert fields["squeeze_trade_josiah_cart"] in {"bound", "around", "never"}
+
+
+def test_a_policy_s_rows_count_the_runs_each_squeeze_bound_in() -> None:
+    rows = policy_rows([PUTS_IT_OFF.readout.trades, Trades()], WORLD)
+    tea = next(r for r in rows if r.get("squeeze") == "owed:sleep_tea")
+    assert (tea["bound"], tea["around"], tea["never"]) == (1, 0, 1) and rows[0]["runs"] == 2
