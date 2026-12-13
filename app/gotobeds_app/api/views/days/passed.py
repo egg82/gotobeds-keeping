@@ -174,6 +174,21 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     sentences = _sentences(passed, start, joined, alone)
     if not sentences:
         return None
-    text = " ".join(_sentence(s) for s in sentences)
+    return _line(world, " ".join(_sentence(s) for s in sentences), passage is not None)
+
+
+def chalk_landed(state: engine.State, world: engine.World) -> LineView | None:
+    """The chalk's fact for a reading on `state.day`, the day play lands on, said as a pass says it (#977), so a played
+    Saturday tells what the water mark did; None on a day with no reading, or once an ending is fixed (the wall holds,
+    and the chalk bears on nothing)."""
+    passed, water = world.content.days_passed, world.calendar.water
+    if passed is None or water is None or state.ending is not None:
+        return None
+    chalk = next((e for e in passed.events if e.event == water.read_on), None)
+    found = None if chalk is None else _event(chalk, [engine.day_facts(state, world, state.day)], 1, state, world)
+    return None if found is None else _line(world, _sentence(_said(world, state, *found[0])), False)
+
+
+def _line(world: engine.World, text: str, winter: bool) -> LineView:
     return LineView(id=LINE_ID, speaker=speaker_view(world.content, "shop"), mood="neutral",
-                    spans=[SpanView(text=text, points_at=[], cue=None)], winter=True if passage is not None else None)
+                    spans=[SpanView(text=text, points_at=[], cue=None)], winter=True if winter else None)
