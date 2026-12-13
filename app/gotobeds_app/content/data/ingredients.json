@@ -9,10 +9,10 @@
   {"id": "valerian", "name": "Valerian", "from": [{"kind": "herb_bed"}, {"kind": "trade", "villager": "bryony"}], "on_hand": 1, "icon": "valerian", "tags": ["sleep"], "source": "design"},
   {"id": "sundew", "name": "Sundew", "from": [{"kind": "forage", "villager": "bryony"}], "icon": "sundew", "rare": 1, "said": "sundew", "source": "bible"},
   {"id": "horse_chestnut", "name": "Horse chestnuts", "from": [{"kind": "trade", "villager": "wat"}], "icon": "chestnut", "tags": ["binding"], "rare": 2, "said": "horse chestnuts", "source": "design"},
-  {"id": "ginger", "name": "Ginger", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
-  {"id": "mustard_seed", "name": "Mustard seed", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
-  {"id": "camphor", "name": "Camphor", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "rare": 4, "said": "camphor", "source": "draft"},
-  {"id": "cloves", "name": "Cloves", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
-  {"id": "pearl_barley", "name": "Pearl barley", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"},
-  {"id": "goose_fat", "name": "Goose fat", "from": [{"kind": "event", "event": "carter"}], "icon": "salt", "tags": ["binding"], "source": "draft"}
+  {"id": "ginger", "name": "Ginger", "from": [{"kind": "event", "event": "carter"}], "icon": "ginger", "tags": ["binding"], "source": "draft"},
+  {"id": "mustard_seed", "name": "Mustard seed", "from": [{"kind": "event", "event": "carter"}], "icon": "mustard_seed", "tags": ["binding"], "source": "draft"},
+  {"id": "camphor", "name": "Camphor", "from": [{"kind": "event", "event": "carter"}], "icon": "camphor", "tags": ["binding"], "rare": 4, "said": "camphor", "source": "draft"},
+  {"id": "cloves", "name": "Cloves", "from": [{"kind": "event", "event": "carter"}], "icon": "cloves", "tags": ["binding"], "source": "draft"},
+  {"id": "pearl_barley", "name": "Pearl barley", "from": [{"kind": "event", "event": "carter"}], "icon": "pearl_barley", "tags": ["binding"], "source": "draft"},
+  {"id": "goose_fat", "name": "Goose fat", "from": [{"kind": "event", "event": "carter"}], "icon": "goose_fat", "tags": ["binding"], "source": "draft"}
 ]

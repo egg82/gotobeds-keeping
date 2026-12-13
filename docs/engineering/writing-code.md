@@ -58,7 +58,7 @@ with a planted violation proving it can fail.
 | test shards | every test id is collected by exactly one shard of `tests` (`app/tests/shards.py`; the `tests-cover` job) |
 | render legs | every browser check in `app/client/render/` runs in exactly one `test:render:<leg>` script, and ci.yml's legs are those scripts (`app/tests/gates/test_render_legs.py`) |
 | docs job | the `docs` job runs every test that reads a file under `docs/`, a gate that lists the tracked tree included (`app/tests/gates/test_docs_job.py`) |
-| CI budget | the longest chain of pull-request jobs' `timeout-minutes` is at most 5 |
+| CI budget | the longest chain of pull-request jobs' `timeout-minutes` is at most 5, and the pull-request jobs, each matrix leg counted, are at most `PULL_REQUEST_JOBS` (22), a held count that fails over it and fails stale under it (`app/tests/gates/test_ci_budget.py`) |
 | counted work | on a pull request, the Python calls of the content load, of a played command and of a replayed command are at most 2 times the merge base's (`tools/work_ab.py`, in the `pyright` job; counted, not timed, so a busy runner cannot move it). The limit's measured basis is in the tool. |
 
 **Never raise a limit or loosen a check to get a change through; split, reduce or report.**
@@ -76,10 +76,16 @@ last runs everything they don't, so a new test directory lands in it without a l
 measured time drifts well off the others'. Postgres is pulled and started in the background while Python installs. Each test process reads and checks
 the shipped content once, through `gotobeds_app.services.shipped()`; a test calls `load_content` itself only to load
 data of its own. Work that grows with the content (a whole game played per branch) runs per pull request for one
-representative of each class and nightly for all ("Simulator"): a test, or a parameter, that plays a whole game once per case of
+representative of each class, plus what the change touches where `changes` can tell, and nightly for all: `sim-sweep`,
+`sim-floor` and `capture` are one job each that play a slice (docs/engineering/simulator.md, "Simulator";
+docs/engineering/shipping.md, "Two sites, one database"), and a red nightly holds the next release. A test, or a parameter, that plays a whole game once per case of
 one class carries `pytest.mark.nightly` on every case after the first of its class (`per_class` in `app/tests/nightly.py` marks
 them from a list), and `GOTOBEDS_NIGHTLY`, which the nightly's `tests` job sets, runs them. Without it they are deselected, in
-the shards and in a local run alike; `-m nightly` with it is the nightly's own selection.
+the shards and in a local run alike; `-m nightly` with it is the nightly's own selection. Splitting never fits more into the
+budget: each leg pays its own minute of setup and queues against the account's concurrent-job cap, so the count of
+pull-request jobs is held and only shrinks. A new job or leg is paid for by cutting one; if none can go, report it.
+Each `tests` shard uploads its JUnit report (`junit-<shard>`, every test's time), so a shard's growth can be put down
+to its tests.
 
 **Keep each test under about 0.5 s locally** (`pytest -n 6 --durations=40`): CI runs about four times slower against the
 4 s ceiling. A test that reads a played run's state (a route's end, a branch's reach, a walk to snapshot) plays it with

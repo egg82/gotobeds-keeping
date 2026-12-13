@@ -15,6 +15,9 @@ PICKS: dict[str, tuple[int, int]] = {
     "stocking": (0, 48), "red_wool": (2, 51), "touched_knot": (13, 24), "thorn": (5, 55), "eaves_earth": (4, 59),
     "thistledown": (0, 55), "dairy_cloth": (14, 52), "lead_shot": (14, 57),
     "key": (3, 22), "latch_string": (10, 32),
+    "ginger": (0, 21), "mustard_seed": (10, 22), "camphor": (12, 22), "cloves": (4, 55), "pearl_barley": (14, 19), "goose_fat": (0, 17),
+    "fog_syrup": (7, 17), "barley_water": (10, 16), "oil_of_cloves": (3, 17), "camphor_ointment": (15, 16), "warm_ginger": (10, 21),
+    "goose_fat_rub": (1, 17), "angelica_draught": (6, 17), "mustard_plaster": (7, 59), "hot_salt_bag": (0, 16),
     "ditch": (14, 17), "mere": (13, 17), "fen": (7, 21), "braid": (10, 32), "shaving": (13, 59), "thread": (13, 24), "withy": (5, 30),
 }  # fmt: skip
 

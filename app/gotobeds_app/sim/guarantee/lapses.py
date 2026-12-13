@@ -11,6 +11,10 @@ from gotobeds_app.engine import Command, LetItGo, State, World
 
 from ..players.declining import Declined, PassedBy
 
+NOTHING = ("none", "let_go")
+"""The results of a commission settled with nothing: lapsed, or an ordinary customer's promise let go (docs/decisions/counter.md,
+"An ordinary customer let down is echoed"); a patron's let go records `"none"`."""
+
 
 @dataclass
 class Lapses:
@@ -37,7 +41,7 @@ class Lapses:
         promised = {o.visit for o in before.ledger if o.promised}
         self.gave_way[season] += sum(how == "lapsed" for _, how in after.released[len(before.released):])
         for beat, result in after.results[len(before.results):]:
-            if result != "none":
+            if result not in NOTHING:
                 continue
             if beat not in promised:
                 self.undiagnosed[season] += 1
