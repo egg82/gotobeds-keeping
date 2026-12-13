@@ -105,6 +105,7 @@
    "declinable": false,
    "let_go": {
     "promise_broken": true,
+    "ordinary_customer": false,
     "ring": null,
     "no_second_chance": null
    },
