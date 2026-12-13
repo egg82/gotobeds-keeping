@@ -86,6 +86,17 @@ def _served(policy: Policy, visit: Visit, outcome: str, slips: random.Random) ->
     return _wrong(visit, outcome, slips)
 
 
+def _misread(policy: Policy, visit: Visit, misreads: random.Random) -> str | None:
+    """With the policy's `diagnosis_error` chance, an outcome of the diagnosis `visit` that does not meet its real problem,
+    the plausible wrong remedy a surface symptom points at; None for another kind of visit, a visit whose replies meet no
+    real problem (there is none to misread) and the rolls that read it right."""
+    wrong = sorted(o for o, r in visit.on_outcome.items() if r.meets != "real_problem")
+    real = any(r.meets == "real_problem" for r in visit.on_outcome.values())
+    if visit.kind != "diagnosis" or not real or not wrong or misreads.random() >= policy.diagnosis_error:
+        return None
+    return misreads.choice(wrong)
+
+
 def policy_aims(world: World, policy: Policy, aim: str | None, seed: int) -> tuple[Aim, ...]:
     """The aims of `policy`, aimed at ending `aim`, for the run of `seed`: for each counter visit placed before the
     ending day, in content order, the aimed outcome or the let-go state, or no aim at all (the visit is played as the
@@ -94,6 +105,7 @@ def policy_aims(world: World, policy: Policy, aim: str | None, seed: int) -> tup
     assert endings is not None, "policies need endings content"
     rng = random.Random(f"{seed}:{policy.name}:{aim}")
     slips = random.Random(f"{seed}:{policy.name}:{aim}:diagnosis")
+    misreads = random.Random(f"{seed}:{policy.name}:{aim}:misread")
     aimed, days = {**_aimed(world, policy, aim, endings.day), **dict(policy.chooses)}, placed_days(world)
     out: list[Aim] = []
     for visit in world.content.visits:
@@ -104,4 +116,5 @@ def policy_aims(world: World, policy: Policy, aim: str | None, seed: int) -> tup
             out.append((visit.id, LET_GO[visit.kind] if roll < policy.miss else _served(policy, visit, aimed[visit.id], slips)))
         elif roll < policy.neglect:
             out.append((visit.id, LET_GO[visit.kind]))
-    return tuple(out)
+    left = {v for v, _ in out}
+    return (*out, *((v.id, o) for v in world.content.visits if v.id not in left and (o := _misread(policy, v, misreads)) is not None))

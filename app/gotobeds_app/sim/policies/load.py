@@ -30,7 +30,8 @@ class Policy:
     neglect: float = 0.0
     """The chance a visit it does not aim at is let go."""
     diagnosis_error: float = 0.0
-    """The chance an aimed diagnosis is served a plausible wrong outcome from its case's options, in place of the aimed one."""
+    """The chance an aimed diagnosis is served a plausible wrong outcome from its case's options, in place of the aimed one, and
+    a diagnosis with a real problem to miss that it does not aim at is served one of the outcomes that do not meet it."""
     harmless: bool = False
     """It never threads, renews, calls back or burns."""
     waits: bool = False

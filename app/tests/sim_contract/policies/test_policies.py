@@ -104,7 +104,7 @@ def test_the_careful_player_serves_a_plausible_wrong_outcome_at_its_diagnosis_er
     visits = {v.id: v for v in WORLD.content.visits}
     right = dict(policy_aims(WORLD, replace(careful, diagnosis_error=0.0), "everyone_else", 1))
     wrong = dict(policy_aims(WORLD, replace(careful, diagnosis_error=1.0), "everyone_else", 1))
-    assert wrong.keys() == right.keys() and policy_aims(WORLD, careful, "everyone_else", 1) == policy_aims(
+    assert wrong.keys() >= right.keys() and policy_aims(WORLD, careful, "everyone_else", 1) == policy_aims(
         WORLD, careful, "everyone_else", 1)
     diagnoses = {b for b in right if visits[b].kind == "diagnosis" and right[b] not in LET_GO.values()}
     assert diagnoses and all(wrong[b] != right[b] and wrong[b] in visits[b].on_outcome for b in diagnoses)

@@ -208,7 +208,9 @@ blend the invariant runs. It plays named policies, each with seeded noise
   calling back or a forgetting. Its target is Everyone else is all right, and the light version's. It diagnoses as a
   person does, not perfectly: with the policy's `diagnosis_error` chance (0.2, a placeholder like the let-go rate
   `miss`, both for a cold playtest to calibrate) a diagnosis it aims at is served a plausible wrong outcome of its case,
-  seeded.
+  seeded. The same chance reads any other diagnosis whose replies meet a real problem wrong, a surface symptom's remedy
+  in place of the real one (a visit's replies say which meet it, never its id), so a visit the careful player does not
+  aim at, one drawn in a season, has its wrong-remedy replies walked too.
 - **works hard, writes nothing** (`works_hard`): takes every keeping, calling back and forgetting it is offered and
   writes no name (`docs/decisions/marsh.md, "The Assessor reads the chalk"`). No target. Its sibling **works to the seal** (`works_to_the_seal`)
   works the same, except that it tells Bryony to refuse Tom herself and turns down keeping Gran, the route to Cobb's

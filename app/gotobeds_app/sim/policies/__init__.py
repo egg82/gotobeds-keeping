@@ -14,7 +14,8 @@ policy: {"name": text,
                     or "workings", with none (every visit served by an outcome that owes a keeping, calling back or
                     forgetting and writes no name on Ebba's list, `branches/workings.py`),
          "miss"?: chance 0..1 (an aimed visit slips and is let go), "neglect"?: chance 0..1 (a visit it does not aim at is
-         let go), "diagnosis_error"?: chance 0..1 (an aimed diagnosis is served a plausible wrong outcome of its case),
+         let go), "diagnosis_error"?: chance 0..1 (an aimed diagnosis is served a plausible wrong outcome of its case, and any other diagnosis
+                  whose replies meet a real problem is served one that does not meet it, `aims.py`),
          "harmless"?: true (it never threads, renews, calls back or burns), "waits"?: true (it lets days go by
          waiting), "light"?: true (the endings' `light_reach` is held against its runs),
          "player"?: a seeded player of `players.PLAYERS`, which plays it with no aims,
