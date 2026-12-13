@@ -1,6 +1,12 @@
 """The kept and lapsed promises' echoes (#760): each comes on a played day after the visit it answers and before the
 ending day, and the three whose lines lean on another beat come after it at the counter: Wilf's cut hands before he
 asks for the step charm, Kit's cart ride after Josiah's shawl, and the boy's double knots after Lettice first says them."""
+from dataclasses import replace
+
+import pytest
+
+from gotobeds_app import engine
+from gotobeds_app.api.counter_views import counter_view
 from gotobeds_app.content.when_checks import placed_days
 from gotobeds_app.services import shipped
 
@@ -47,3 +53,27 @@ def test_the_double_knots_are_said_first_at_lettices_visit() -> None:
     content, days = shipped().content, placed_days(shipped().content)
     assert "lettice_boy_boots" in content.visit_by_id["lettice_son_walks"].request
     assert days["lettice_son_walks"] < days["echo_boy_myrtle"]
+
+
+def _echo_day(gran: str) -> list[str]:
+    """The lines Bryony's first visit says on the day after the funeral (day 75, morning) when her keeping of Gran
+    ended as `gran`."""
+    world = shipped().world()
+    state = replace(engine.State(seed=0, day=75, slot=engine.Slot.MORNING, hours_left=4, turn=0), beat=0,
+                    results=(("bryony_keep_gran", gran), ("bryony_keep_cottage", "left")))
+    view = counter_view(state, world)
+    assert view is not None
+    return [x.id for x in view.lines]
+
+
+@pytest.mark.xfail(strict=True, reason="#1025")
+@pytest.mark.parametrize("gran", ["declined", "left"])
+def test_the_funeral_day_remembers_a_keeping_she_asked_for_and_was_not_given(gran: str) -> None:
+    ids = _echo_day(gran)
+    assert "echo_gran_refused" in ids and "echo_gran_never_knew" in ids
+    assert ids.index("echo_gran_refused") < ids.index("echo_bryony_in_black")
+
+
+@pytest.mark.parametrize("gran", ["gran_kept", "none"])
+def test_a_kept_or_unheard_keeping_has_no_such_line(gran: str) -> None:
+    assert not {"echo_gran_refused", "echo_gran_never_knew"} & set(_echo_day(gran))
