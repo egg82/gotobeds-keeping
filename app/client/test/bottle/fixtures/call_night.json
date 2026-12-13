@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 359,
+ "commands": 360,
  "day": 149,
  "month": 6,
  "day_of_month": 30,
@@ -83,7 +83,8 @@
    "name": "Angelica",
    "icon": "angelica",
    "count": 8,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "bog_myrtle",
@@ -91,7 +92,8 @@
    "name": "Bog myrtle",
    "icon": "myrtle",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "camphor",
@@ -99,7 +101,8 @@
    "name": "Camphor",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cloves",
@@ -107,7 +110,8 @@
    "name": "Cloves",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cold_eel",
@@ -115,7 +119,8 @@
    "name": "Eel",
    "icon": "fish",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "comfrey",
@@ -123,7 +128,8 @@
    "name": "Comfrey",
    "icon": "comfrey",
    "count": 8,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "ginger",
@@ -131,7 +137,8 @@
    "name": "Ginger",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "goose_fat",
@@ -139,7 +146,8 @@
    "name": "Goose fat",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "horse_chestnut",
@@ -147,7 +155,8 @@
    "name": "Horse chestnuts",
    "icon": "chestnut",
    "count": 2,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "salt",
@@ -155,7 +164,8 @@
    "name": "Salt",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "valerian",
@@ -163,7 +173,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 7,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],
@@ -534,7 +545,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the horse chestnuts to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,

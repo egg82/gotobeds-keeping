@@ -156,7 +156,8 @@
    "name": "Bottled remedies for Coldhythe",
    "icon": "water",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "reed_salve",
@@ -164,7 +165,10 @@
    "name": "Salve for reed cuts",
    "icon": "honey",
    "count": 1,
-   "no_more": true
+   "no_more": true,
+   "ebba_notes": [
+    "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+   ]
   }
  ],
  "recipes": [
@@ -370,6 +374,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -381,6 +386,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -392,6 +398,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -403,6 +410,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -414,6 +422,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     }
    ]

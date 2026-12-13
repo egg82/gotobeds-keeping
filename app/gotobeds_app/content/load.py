@@ -32,6 +32,7 @@ from .unthreadings import Unthreading, unthreadings_from_data
 from .terms.readers import check_term_readers
 from .offers.second_chance import check_second_chances
 from .saltcote.checks import check_saltcote
+from .offers.asker_echo import check_asker_echoes
 from .when_checks import check_echoes, check_whens
 from .news.by_season import check_news_seasons
 from .news.order import check_news_order
@@ -145,6 +146,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_deadlines(content, cal) + tuple(check_known(content, cal))
                 + check_grimoire(content, threadings, unthreadings, callings, forgettings, cases)
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
+                + tuple(check_asker_echoes(content, threadings, unthreadings, callings, forgettings))
                 + check_term_readers(content) + check_second_chances(content)
                 + check_endings(content, cal) + check_achievements(content) + tuple(check_dressing(content)) + tuple(check_openings(content))
                 + _sizes(data_dir, content, cases, callings, threadings, unthreadings, forgettings))

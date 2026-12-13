@@ -24,6 +24,11 @@ export function labelText(h: HoldingView): string | null {
 /** The line under a remedy nothing makes or brings in again, drawn when the server says `no_more`. */
 export const NO_MORE_TEXT = "You can't make more of this. Once it's gone, it's gone.";
 
+/** One of Ebba's book lines about a remedy that cannot be made again, quoted as hers. */
+export function ebbaNoteText(line: string): string {
+  return `Ebba's note: \u201c${line}\u201d`;
+}
+
 /** One mark for each owed commission the trade would leave short: the villager's name and the stock it falls to ("1 → 0"). */
 export function owedFigures(h: HoldingView): { who: string; figure: Figure }[] {
   return h.owed.map((o) => ({ who: o.villager.name,

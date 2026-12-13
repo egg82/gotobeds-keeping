@@ -15,7 +15,8 @@ opening:  {"scene": scene id (its lines are the opening's, read after the player
                     beside them: the ledger shows the news),
            "label": str (one of her jar labels, shown with the opening's last line), "source"}
 page:     {"villager": id, "trades": str (what they trade in kind), "ebba": [str, ...] (Ebba's labels for them, in her
-           hand), "source"}
+           hand), "remedy"?: counter remedy id (the remedy her labels here are about: when nothing brings it in again, the
+           trade card and the shelf draw them under its no-more line), "source"}
 ```
 
 A second page for one villager is `duplicate_id` at `pages[i].villager`. Every string is display text only."""
@@ -72,6 +73,7 @@ class Page:
     ebba: tuple[str, ...]
     """Ebba's labels for this villager, in her hand; may be empty."""
     source: str
+    remedy: str | None = None
 
 
 @dataclass(frozen=True)
@@ -97,9 +99,10 @@ def _entry(data: Any, where: str) -> tuple[MonthDay, str]:
 
 
 def _page(data: Any, where: str) -> Page:
-    o = obj(data, where, ("villager", "trades", "ebba", "source"))
+    o = obj(data, where, ("villager", "trades", "ebba", "source"), ("remedy",))
     return Page(text(o["villager"], at(where, "villager")), text(o["trades"], at(where, "trades")),
-                texts(o["ebba"], at(where, "ebba")), source(o, where))
+                texts(o["ebba"], at(where, "ebba")), source(o, where),
+                text(o["remedy"], at(where, "remedy")) if "remedy" in o else None)
 
 
 @faults_as(ContentFormatError)
