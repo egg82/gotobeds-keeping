@@ -122,7 +122,7 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"days.played[{i}]", (d.skip_line,), set[str]()) for i, d in enumerate(content.days.played) if d.skip_line]
     speakers += [(f"{w}.aftermath", (line,), set[str]()) for w, line in _aftermaths(content)]
     speakers += [(f"rumours[{i}]", (r.line,), {v.id for v in content.villagers}) for i, r in enumerate(content.rumours)]
-    speakers += [("figure", (content.figure.passing, content.figure.jar), set[str]())] if content.figure is not None else []
+    speakers += [("figure", (content.figure.passing, content.figure.jar, *content.figure.again), set[str]())] if content.figure is not None else []
     speakers += [(f"assessor.signs[{i}]", (g.line,), set[str]()) for i, g in enumerate(content.assessor.signs if content.assessor else ())]
     speakers += item_speakers(content) + lots_lines(content)
     vignettes = (*content.idle.vignettes, *content.idle.warm, *content.idle.once) if content.idle is not None else ()
@@ -219,6 +219,7 @@ def _figure(content: Content) -> Iterator[Problem]:
     if figure is not None:
         lines = {x.id for x in content.lines}
         yield from (Problem(f"figure.{field}", "unknown_id") for field in ("passing", "jar") if getattr(figure, field) not in lines)
+        yield from (Problem(f"figure.again[{i}]", "unknown_id") for i, x in enumerate(figure.again) if x not in lines)
 
 
 def _shelves(content: Content) -> Iterator[Problem]:
