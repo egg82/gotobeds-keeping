@@ -37,6 +37,8 @@ export interface PageState {
 interface Entry {
   state: PageState;
   layer: HTMLElement;
+  /** The scroll offsets of the layer's scrolling elements, kept while a covering state has the layer out of the page. */
+  scrolled: Map<HTMLElement, number>;
 }
 
 export class StateStack {
@@ -58,7 +60,7 @@ export class StateStack {
     const layer = this.root.ownerDocument.createElement('section');
     layer.className = 'layer';
     this.root.append(layer);
-    this.entries.push({ state, layer });
+    this.entries.push({ state, layer, scrolled: new Map() });
     state.enter(layer);
     const spot = state.trace?.();
     if (spot !== undefined) traceOpened(spot);
@@ -131,18 +133,41 @@ export class StateStack {
   }
 
   /** A layer under a covering state is taken out of the page whole, and put back in its place when it shows again, so no
-   * control is in the page twice with one copy out of sight (#995). */
+   * control is in the page twice with one copy out of sight (#995), keeping the scroll of what scrolls inside it. */
   private showTopmost(): void {
     let covered = false;
     let above: HTMLElement | null = null;
     for (let i = this.entries.length - 1; i >= 0; i--) {
       const entry = this.entries[i]!;
-      if (covered) entry.layer.remove();
-      else {
-        if (!entry.layer.isConnected) this.root.insertBefore(entry.layer, above);
+      if (covered) {
+        if (entry.layer.isConnected) this.takeOut(entry);
+      } else {
+        if (!entry.layer.isConnected) {
+          this.root.insertBefore(entry.layer, above);
+          this.scrollBack(entry);
+        }
         above = entry.layer;
       }
       covered ||= entry.state.covers;
     }
+  }
+
+  private takeOut(entry: Entry): void {
+    for (const el of [entry.layer, ...entry.layer.querySelectorAll<HTMLElement>('*')]) {
+      if (el.scrollTop > 0) entry.scrolled.set(el, el.scrollTop);
+    }
+    entry.layer.remove();
+  }
+
+  /** A state sizes its room to its layer, which measured nothing while out of the page: the scroll goes back once the layer
+   * has its size again, when the room is as tall as it was. */
+  private scrollBack(entry: Entry): void {
+    if (entry.scrolled.size === 0) return;
+    const sizes = new ResizeObserver(() => {
+      sizes.disconnect();
+      for (const [el, top] of entry.scrolled) el.scrollTop = top;
+      entry.scrolled.clear();
+    });
+    sizes.observe(entry.layer);
   }
 }

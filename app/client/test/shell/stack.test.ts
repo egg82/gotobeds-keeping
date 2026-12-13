@@ -6,6 +6,8 @@ class FakeElement {
   className = '';
   children: FakeElement[] = [];
   parent: FakeElement | null = null;
+  scrollTop = 0;
+  inner: { scrollTop: number }[] = [];
   readonly ownerDocument = { createElement: () => new FakeElement() };
   append(child: FakeElement): void {
     child.parent = this;
@@ -19,7 +21,11 @@ class FakeElement {
   get isConnected(): boolean {
     return this.parent !== null;
   }
+  querySelectorAll(): { scrollTop: number }[] {
+    return this.inner;
+  }
   remove(): void {
+    for (const el of [this, ...this.inner]) el.scrollTop = 0; // a browser resets a scroller taken out of the page
     if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this);
     this.parent = null;
   }
@@ -51,13 +57,31 @@ stack.pop();
 assert.equal(stack.top(), counter);
 assert.equal(root.children.length, 1);
 
+// A layer taken out under a covering state comes back scrolled where it was left.
+// (node has no ResizeObserver: this one reports a size as soon as it is asked to watch)
+(globalThis as { ResizeObserver?: unknown }).ResizeObserver = class {
+  constructor(private readonly report: () => void) {}
+  observe(): void { this.report(); }
+  disconnect(): void {}
+};
+const scroller = { scrollTop: 180 };
+const counterLayer = root.children[0] as FakeElement;
+counterLayer.inner = [scroller, { scrollTop: 0 }];
+counterLayer.scrollTop = 90; // the layer itself scrolls on a phone
+stack.push(state('surface', true, log));
+assert.equal(scroller.scrollTop, 0, 'control: taking the layer out of the page resets its scroller');
+stack.pop();
+assert.equal(counterLayer.scrollTop, 90, 'popping the covering state restores a scrolling layer too');
+assert.equal(scroller.scrollTop, 180, 'popping the covering state restores the covered layer\'s scroll');
+delete (globalThis as { ResizeObserver?: unknown }).ResizeObserver;
 stack.replace(state('backroom', true, log));
 assert.equal(stack.depth, 1);
 assert.match(root.children[0]!.className, /backroom/);
 assert.equal(stack.pop()?.covers, true);
 assert.equal(stack.pop(), undefined, 'popping an empty stack does nothing');
 assert.deepEqual(log, [
-  'enter counter', 'enter sheet', 'enter surface', 'exit surface', 'exit sheet', 'exit counter', 'enter backroom',
+  'enter counter', 'enter sheet', 'enter surface', 'exit surface', 'exit sheet', 'enter surface', 'exit surface',
+  'exit counter', 'enter backroom',
   'exit backroom',
 ]);
 
