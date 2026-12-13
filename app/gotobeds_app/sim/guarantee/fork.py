@@ -8,7 +8,7 @@ from gotobeds_app.engine import (
     apply, counter, makeable, offers, recipe_for, slot_beats, terms_offered, waitable,
 )
 
-from ..deadlines import calling_needs
+from ..deadlines import work_needs
 from ..players.workings import threads
 from .prune import hopeless
 
@@ -19,13 +19,13 @@ def fork_at(after: State, visit: str) -> State:
 
 
 def needed(world: World, entry: Open) -> frozenset[str]:
-    """What the work could use: the owed remedy and its recipe's inputs, a calling back's bottle stock, every recipe for
-    a forgetting's memories, and what a sourcing or trade bringing one of those wants in payment, closed over."""
+    """What the work could use: the owed remedy and its recipe's inputs, the stock its night work uses up (`work_needs`:
+    a calling back's bottle stock, a forgetting's herb-bed plants), every recipe for a forgetting's memories, and what a
+    sourcing or trade bringing one of those wants in payment, closed over."""
     want: set[str] = set()
     if entry.owes is not None:
         want.add(entry.owes)
-    if entry.calls is not None:
-        want |= set(calling_needs(world, entry.calls))
+    want |= set(work_needs(world, entry))
     if entry.forgets is not None:
         want |= {x for r in world.content.recipes for x, _ in (*r.inputs, (r.makes, 1))}
     pays = [(set(x for x, _ in s.brings), s.wants) for s in world.content.sourcing]

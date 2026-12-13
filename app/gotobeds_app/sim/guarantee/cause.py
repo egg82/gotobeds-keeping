@@ -1,16 +1,18 @@
 """Why a fork could not finish: for each thing the work needs that the search never held, where its sources were accepted
 or refused, and for night work, each night's refusal. Ids, days and codes only."""
 
-from gotobeds_app.engine import Open, Slot, State, World, call_work, forget_work, night_work, offers, recipe_for, release_work
+from gotobeds_app.engine import (
+    Open, Slot, State, World, call_work, counted, forget_work, night_work, offers, recipe_for, release_work,
+)
 
-from ..deadlines import calling_needs
+from ..deadlines import work_needs
 
 
 def _short(world: World, entry: Open) -> list[tuple[str, int]]:
-    """What the work uses up, with how many: the owed remedy's recipe's inputs, or a calling back's bottle stock."""
+    """What the work uses up, with how many: the owed remedy's recipe's inputs, or its night work's stock (`work_needs`)."""
     recipe = recipe_for(world, entry.owes) if entry.owes is not None else None
     stock = list(recipe.inputs) if recipe is not None else []
-    return stock + [(x, 1) for x in (calling_needs(world, entry.calls) if entry.calls is not None else ())]
+    return stock + list(counted(work_needs(world, entry)))
 
 
 def _sources(world: World, seen: tuple[State, ...], item: str) -> str:
