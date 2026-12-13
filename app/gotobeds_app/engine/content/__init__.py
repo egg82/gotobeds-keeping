@@ -107,6 +107,8 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
                                     credits: the patron whose trust the work moves when it concludes, in place of
                                     the visit's villager; trust: what the reply earns that patron, in place of the 2
                                     a real problem is worth (`standing/patrons.py`, `worth`);
+                                    harms: true only, never beside "real_problem" (`unknown_field`): the outcome does
+                                    the visitor harm (`counter/lapsing/pool_echo.py`, "harmed");
                                     pays: put in stock when the visit concludes with that outcome; terms: what may be
                                     asked in return for the night work it promises, ids distinct and exactly one of
                                     kind "nothing", else `bad_value` at `terms`),
