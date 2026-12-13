@@ -164,6 +164,8 @@ def test_the_only_policy_run_for_light_is_the_careful_one():
 
 PACE_DAY = 217
 """The day after the yes-to-every-patron run's walk into the marsh is at its latest; the full run to the ending is the sweep's."""
+EARLY_STEP_DAY = 30
+"""With every threshold at one working, the yes run has her at the back step, her line played, by here."""
 YEARS_DAY = 80
 """By here the yes run has brought the three remarks on the years (the first on day 50): they are judged from a run this short."""
 ROUTE_DAY = 190
@@ -183,10 +185,13 @@ def test_saying_yes_to_every_patron_brings_ebba_to_the_back_step_on_the_last_thr
 
 
 def test_a_back_step_the_yes_policy_cannot_reach_turns_the_pace_check_red(monkeypatch: pytest.MonkeyPatch):
-    [run], _ = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
-    monkeypatch.setattr(figure, "WORKINGS_TO_POST", (*WORKINGS_TO_POST[:-1], counted(run) + 1))
-    _, found = pace_failures(shipped(), (YES,), PACE_DAY, seeds=1)
-    assert [f.violation.invariant for f in found if f.player == YES.name] == [EBBA_PACE]
+    def yes_pace_failures(last: int) -> list[str]:
+        monkeypatch.setattr(figure, "WORKINGS_TO_POST", (*(1,) * (len(WORKINGS_TO_POST) - 1), last))
+        _, found = pace_failures(shipped(), (YES,), EARLY_STEP_DAY, seeds=1)
+        return [f.violation.invariant for f in found if f.player == YES.name]
+
+    assert yes_pace_failures(1) == []
+    assert yes_pace_failures(100) == [EBBA_PACE]
 
 
 def test_a_back_step_whose_line_never_plays_turns_the_pace_check_red(monkeypatch: pytest.MonkeyPatch):
