@@ -72,7 +72,7 @@ def test_a_threading_case_is_served_for_the_page_without_its_answer(make_client:
     assert warts["thread"] is None and "wilf_warts_tied" not in str(warts) and "wilf_warts_loose" not in str(warts)
     lines = {c: client.get(f"/api/threadings/{c}").json()["goal_line"] for c in ("kit_keeping", "wilf_sprain", "hob_sprain", "agnes_wart", "wilf_warts")}
     assert lines == {"kit_keeping": None, "wilf_sprain": None,
-                     "hob_sprain": "Hold the sprain in Hob's wrist in the thread, and root it so it stays held through the haysel.",
+                     "hob_sprain": "Hold Hob's sprain in the thread, and root it so it stays put through the haysel.",
                      "agnes_wart": "Hold Agnes's wart in the thread, and root it so it stays buried with it.",
                      "wilf_warts": "Hold Wilf's warts in the thread, and root them so they stay buried with it."}, \
         "each unguided knot's goal line names the better, rooted tie"
