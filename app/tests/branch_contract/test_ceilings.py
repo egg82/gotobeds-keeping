@@ -2,7 +2,7 @@
 (docs/decisions/trust.md, "Every way and ending has two routes"): each mix has a best-play route on file, the floor
 plays it, and a mix whose two patrons served for the most trust fall outside the three-quarters rule is a failure of the
 floor. The misses (each visit of the pair let go in turn) are the nightly floor's; here each test plays one route,
-unchecked: the floor (the `sim-floor` job) plays every route and every let-go run with every invariant checked."""
+unchecked: the floor (the nightly's `floor` job) plays every route and every let-go run with every invariant checked."""
 from dataclasses import replace
 
 import pytest

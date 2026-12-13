@@ -3,8 +3,9 @@ and those bytes are the committed fixtures.
 
     cd app && GOTOBEDS_TEST_PG=postgresql://postgres@127.0.0.1/postgres python ../tools/check_capture.py
 
-`--shard k/n` runs only the sets of shard k (SHARDS in capture_sets.py, n of them) and leaves the check for committed
-fixtures no set writes to tools/check_capture_orphans.py, which takes each shard's `--seen <file>`.
+`--slice FILE` runs only a pull request's slice of the sets (`slice_sets` in capture_sets.py; FILE is what tools/touched.py
+writes), names the touched sets it leaves to the nightly, and leaves the check for committed fixtures no set writes to the
+nightly, which runs every set.
 For every capture set it runs the capture twice into empty directories, each over its own empty database (and its own
 API, for a set that talks to one), and compares every file once the fields the set lets vary are normalised. Then the
 first capture is compared with the files committed under app/client/test, so a content or contract change that moves
@@ -33,7 +34,7 @@ from pathlib import Path
 import psycopg
 from psycopg import sql
 
-from capture_sets import SETS, SHARDS, TEST, CaptureSet, normalise, orphan_message, partition_problems, shard_sets, uncaptured
+from capture_sets import SETS, TEST, CaptureSet, normalise, orphan_message, slice_sets, uncaptured
 
 ROOT = Path(__file__).resolve().parents[1]
 SEED_LINE = re.compile(r"^SEED = (\d+)", re.M)
@@ -161,27 +162,13 @@ def check(cset: CaptureSet, admin: str, seen: set[str]) -> tuple[bool, str]:
                   f"the control moved {len(shifted)}" + ("" if cset.seeded else ", as a set whose answers do not read the seed"))
 
 
-def shard_argument(text: str) -> tuple[int, int]:
-    k, _, n = text.partition("/")
-    if not (k.isdigit() and n.isdigit()):
-        raise SystemExit(f"--shard takes k/n, got {text!r}")
-    return int(k), int(n)
-
-
 def main(argv: list[str]) -> int:
-    problems = partition_problems(SETS, SHARDS)
-    if problems:
-        print("the shards in tools/capture_sets.py are not a partition of the capture sets: " + "; ".join(problems), flush=True)
-        return 1
-    sets, seen_out = SETS, None
-    if "--shard" in argv:
-        k, n = shard_argument(argv[argv.index("--shard") + 1])
-        if n != len(SHARDS) or not 1 <= k <= n:
-            print(f"--shard {k}/{n}: SHARDS in tools/capture_sets.py has {len(SHARDS)} shards", flush=True)
-            return 1
-        sets = shard_sets(SETS, SHARDS, k, n)
-    if "--seen" in argv:
-        seen_out = Path(argv[argv.index("--seen") + 1])
+    sets = SETS
+    if "--slice" in argv:
+        touched = json.loads(Path(argv[argv.index("--slice") + 1]).read_text())
+        sets, left = slice_sets(SETS, touched["paths"])
+        print(f"capture slice: {', '.join(c.name for c in sets)}; touched and left to the nightly: "
+              f"{', '.join(c.name for c in left) or 'none'}", flush=True)
     admin = os.environ["GOTOBEDS_TEST_PG"]
     failed = 0
     seen: set[str] = set()
@@ -192,9 +179,7 @@ def main(argv: list[str]) -> int:
             ok, line = False, str(ex)
         print(("capture check ok: " if ok else "") + line, flush=True)
         failed += not ok
-    if seen_out:
-        seen_out.write_text(json.dumps(sorted(seen)))
-    orphans = [] if "--shard" in argv else uncaptured(seen)
+    orphans = [] if "--slice" in argv else uncaptured(seen)
     if orphans:
         print(orphan_message(orphans), flush=True)
     return 1 if failed or orphans else 0
