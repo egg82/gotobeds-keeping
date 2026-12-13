@@ -1,14 +1,15 @@
-"""Cobb's taking keeps every patron a route (#967; docs/decisions/marsh.md, "The notice takes what the weighing wrote"):
-the notice takes every unit of the rare item the last weighing wrote, so for each rare item the weighing can write, every
-patron's way that a route reaches (`floor.py`) must still be reached by some route played with that item never on the
-shelves. Never holding it at all is more than any taking can do (a taking empties the shelves of it on one Thursday,
-and stock comes in again after), so a way kept here is kept under every taking. The routes played are those on file
-(`routes.json`) and this check's own (`takings/routes.json`), which hold each rare item at a weighing.
+"""Cobb's taking keeps every patron and every ending a route (#967; docs/decisions/marsh.md, "The notice takes what the
+weighing wrote"): the notice takes every unit of the rare item the last weighing wrote, so for each rare item the weighing
+can write, every patron's way and every ending that a route reaches (`floor.py`'s targets) must still be reached by some
+route played with that item never on the shelves. Never holding it at all is more than any taking can do (a taking
+empties the shelves of it on one Thursday, and stock comes in again after), so a target kept here is kept under every
+taking. The routes played are those on file (`routes.json`) and this check's own (`takings/routes.json`), which hold each
+rare item at a weighing.
 
 Each item's report names every route it closes: the targets, ways or endings, the route reached as shipped and not with
-the item struck, and the aims (visit and state) it met as shipped and not struck. It fails when a way is left with no
-route; when no route's weighing writes the item down, so the check never saw it held; and when a route marked `control`
-for the item is not closed by it, so the check cannot see a closing at all.
+the item struck, and the aims (visit and state) it met as shipped and not struck. It fails when a way or an ending is
+left with no route; when no route's weighing writes the item down, so the check never saw it held; and when a route marked
+`control` for the item is not closed by it, so the check cannot see a closing at all.
 
 The item is kept off the shelves by playing the routes against the content with every way it comes in struck out: none on
 hand on day one, none in what a sourcing brings, a trade offers, a reply pays or a term brings. Those runs check no
@@ -23,7 +24,7 @@ from gotobeds_app.engine import Content, World
 
 from ...run import Failure, play
 from ...violation import ROUTE_FLOOR, Violation
-from ..floor import LEG_SEED, WAY, reached, targets
+from ..floor import LEG_SEED, reached, targets
 from ..pool import Forked
 from ..routes import Route, bad_aims, load_routes, route_player
 from ..terms import PREFIX
@@ -59,8 +60,9 @@ class Closed:
 @dataclass(frozen=True)
 class Taking:
     item: str
-    ways: tuple[tuple[str, int], ...]
-    """Each patron's way some route reaches as shipped, and how many routes still reach it with the item struck."""
+    kept: tuple[tuple[str, int], ...]
+    """Each target (a patron's way or an ending) some route reaches as shipped, and how many routes still reach it with the
+    item struck."""
     closed: tuple[Closed, ...]
     written_by: tuple[str, ...]
     """The routes whose weighing wrote the item down as shipped."""
@@ -69,8 +71,8 @@ class Taking:
 
     @property
     def failures(self) -> tuple[Failure, ...]:
-        out = [f"{way} reached by no route with {self.item} never held, so Cobb's notice could take its last route"
-               for way, kept in self.ways if kept == 0]
+        out = [f"{target} reached by no route with {self.item} never held, so Cobb's notice could take its last route"
+               for target, kept in self.kept if kept == 0]
         if not self.written_by:
             out.append(f"no route's weighing writes {self.item} down, so the check never sees what taking it closes")
         out += [f"control route {r} is not closed with {self.item} struck, so the check cannot see a closing" for r in self.blind]
@@ -143,11 +145,11 @@ def _played(library: Library, job: tuple[Route, str | None, int]) -> Played:
 
 
 def judged(item: str, routes: tuple[Route, ...], shipped: list[Played], gone: list[Played], controls: dict[str, str]) -> Taking:
-    ways = sorted({t for p in shipped for t in p.reached if t.startswith(WAY)})
+    kept = sorted({t for p in shipped for t in p.reached})
     closed = tuple(Closed(r.name, tuple(sorted(s.reached - g.reached)), tuple(f"{b}:{a}" for b, a in r.aims if (b, a) in s.met - g.met))
                    for r, s, g in zip(routes, shipped, gone, strict=True) if s.reached - g.reached or s.met - g.met)
     shut = {c.route for c in closed}
-    return Taking(item, tuple((w, sum(1 for p in gone if w in p.reached)) for w in ways), closed,
+    return Taking(item, tuple((t, sum(1 for p in gone if t in p.reached)) for t in kept), closed,
                   tuple(r.name for r, s in zip(routes, shipped, strict=True) if item in s.wrote),
                   tuple(n for n, x in controls.items() if x == item and n not in shut))
 

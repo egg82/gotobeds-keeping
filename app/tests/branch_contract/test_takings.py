@@ -44,11 +44,21 @@ def test_a_way_whose_only_route_needs_the_item_fails_and_the_route_shows_closed(
     assert taking.written_by == (MOSS,)
 
 
+def test_an_ending_whose_only_route_needs_the_item_fails_and_one_kept_by_another_route_passes() -> None:
+    world = shipped().world()
+    first, second = own_routes(world)[0][:2]
+    both = Played(frozenset({"spread_thin", "nine_nights"}), frozenset(), frozenset({"sundew"}))
+    other = Played(frozenset({"nine_nights"}), frozenset(), frozenset())
+    taking = check.judged("sundew", (first, second), [both, other], [other, other], {})
+    assert taking.kept == (("nine_nights", 2), ("spread_thin", 0))
+    assert _details(taking) == ["spread_thin reached by no route with sundew never held, so Cobb's notice could take its last route"]
+
+
 def test_an_item_no_weighing_wrote_and_a_control_it_leaves_open_both_fail() -> None:
     world = shipped().world()
     route = own_routes(world)[0][0]
     seen = Played(frozenset({"way:wat"}), frozenset(), frozenset({"sundew"}))
     taking = check.judged("camphor", (route,), [seen], [seen], {route.name: "camphor"})
-    assert taking.closed == () and taking.ways == (("way:wat", 1),)
+    assert taking.closed == () and taking.kept == (("way:wat", 1),)
     assert _details(taking) == ["no route's weighing writes camphor down, so the check never sees what taking it closes",
                                 f"control route {route.name} is not closed with camphor struck, so the check cannot see a closing"]

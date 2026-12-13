@@ -297,9 +297,15 @@ and the sundew to the county"). The short label stays.
 A taking may close one route as its cost, never a patron's last (owner's amendment: the bar is "a route", not "every
 working"). The floor checks it (`sim/branches/takings/check.py`): for each rare item, every route on file and the
 check's own routes, which hold each rare item at a weighing, are played with the item never on the shelves; every
-patron's way a route reaches must still be reached by one. It reports, per item, each route it closes (the targets and
-the aims lost), and fails when a way has none left, when no route's weighing ever wrote the item, and when a control route
-(the calling backs of Hob's dog and Josiah's shawl, which need sundew) is not reported closed with sundew struck.
+patron's way and every ending a route reaches must still be reached by one (design's ruling on the closure table: the
+same bar for endings as for patrons). It reports, per item, each route it closes (the targets and the aims lost), and
+fails when a way or an ending has none left, when no route's weighing ever wrote the item, and when a control route (the
+calling backs of Hob's dog and Josiah's shawl, which need sundew) is not reported closed with sundew struck. A closed
+route is a consequence the weighing announces, never exempted: sundew closes Lettice's `spread_thin` route and the two
+calling backs, spirits the same `spread_thin` route. If an item ever closes an ending's only route, the check goes red,
+and the ruling is that the notice must then not take that item while that route is open, keyed on the route's state;
+no item does today, so nothing of that is built. Camphor stays rare for the variety
+in what he writes for players who buy from the cart, though only a steered route writes it.
 
 - **Rejected:** salt as a rare item: Wilf's eel trade and Josiah need it, and it would be held at most weighings.
 

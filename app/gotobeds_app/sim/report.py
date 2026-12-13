@@ -235,14 +235,14 @@ def print_slept(run: Run) -> None:
 
 def print_taking(taking: Taking) -> None:
     """What Cobb's notice taking one rare item closes (`branches/takings/check.py`): a line for the item, then one per route
-    it closes and one per patron's way with the routes that still reach it."""
+    it closes and one per target (a patron's way or an ending) with the routes that still reach it."""
     logs.info(LOG, "sim.taking", item=taking.item, written_by=len(taking.written_by), closed=len(taking.closed),
               blind=len(taking.blind), violations=len(taking.failures))
     for c in taking.closed:
         logs.info(LOG, "sim.taking.closed", item=taking.item, route=c.route, targets=",".join(c.targets) or "-",
                   aims=",".join(c.aims) or "-")
-    for way, kept in taking.ways:
-        logs.info(LOG, "sim.taking.way", item=taking.item, way=way, kept=kept)
+    for target, kept in taking.kept:
+        logs.info(LOG, "sim.taking.kept", item=taking.item, target=target, kept=kept)
 
 
 def print_squeeze(runs: int, squeezed: int) -> None:
