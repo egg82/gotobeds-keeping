@@ -77,6 +77,15 @@ def test_an_owed_make_comes_before_buying_from_the_cart() -> None:
     assert isinstance(chosen, Make) and chosen.recipe == next(r.id for r in WORLD.content.recipes if r.makes == REMEDY)
 
 
+def test_a_make_for_a_promise_due_later_waits_on_the_path_step_of_one_due_sooner() -> None:
+    later = next(r for r in WORLD.content.recipes if len(r.inputs) == 1 and r.inputs[0][1] == 1 and r.makes != REMEDY
+                 and r.inputs[0][0] not in (GOOD, *LOT.wants) and r.known_day <= CART.day)
+    other = next(v for v in sorted(CUSTOMERS) if v != POOL)
+    state = state_with(_owing(CART, CART.day + 2, **{later.inputs[0][0]: 1}),
+                       ledger=(Open(POOL, CART.day + 2, owes=REMEDY), Open(other, CART.day + 5, owes=later.makes)))
+    assert path_step(state, WORLD) == _careful(state) == Source("herb_bed")
+
+
 def test_no_path_step_outside_the_afternoon() -> None:
     morning = next(b for b in STEPS if b.slot is Slot.MORNING and b.day >= CART.day - 3)
     assert path_step(_owing(morning, morning.day + 3), WORLD) is None

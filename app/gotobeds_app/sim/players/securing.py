@@ -14,8 +14,9 @@ that brings the input, with a price from the shelf for it. On that view:
   input when `Source` accepts it now;
 - then it buys from the cart as the seeded players do (`stocking.py`'s stock-ahead buyer).
 
-An owed make or setting aside comes before any buying, whose hours it would otherwise spend. It reads only what the shop
-shows: the ledger, stock, what is coming, the cart's days and what `offers` lists."""
+An owed setting aside comes before any buying, whose hours it would otherwise spend, and so does an owed make for a
+promise due today; a make for a promise due later waits on the path step, whose lot a promise due sooner needs. It
+reads only what the shop shows: the ledger, stock, what is coming, the cart's days and what `offers` lists."""
 
 import functools
 import random
@@ -140,14 +141,21 @@ def path_step(state: State, world: World) -> Source | None:
     return None if found is None else Source(found.id)
 
 
+def _due_today(state: State, world: World, command: Make) -> bool:
+    makes = next((r.makes for r in world.content.recipes if r.id == command.recipe), None)
+    return any(o.due <= state.day and o.owes == makes for o in state.ledger)
+
+
 def securing[L](player: Callable[[State, L, World, random.Random], Command]) -> Callable[[State, L, World, random.Random], Command]:
     """`player`, except that it does not make a promise that leaves a promise without a way (`_withheld`), and the
-    promises' path step (`path_step`) and then the stock-ahead buyer have their turn before anything but a make or a
-    setting aside."""
+    promises' path step (`path_step`) and then the stock-ahead buyer have their turn before anything but a setting aside
+    or a make for a promise due today; the path step comes before any other make."""
     @functools.wraps(player)
     def secured(state: State, library: L, world: World, rng: random.Random) -> Command:
         command = player(state, library, world, rng)
-        if isinstance(command, Make | SetAside):
+        if isinstance(command, SetAside) or isinstance(command, Make) and _due_today(state, world, command):
             return command
+        if isinstance(command, Make):
+            return path_step(state, world) or command
         return _withheld(state, world, command) or path_step(state, world) or stock_ahead(state, world) or command
     return secured
