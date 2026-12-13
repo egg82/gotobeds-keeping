@@ -212,7 +212,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   `marsh` or `filler` (said only when the visit has no unsaid news of its own). From the first season a villager's lines name to the last, each season keeps at least two `ordinary` lines
   and no more `marsh` lines than `ordinary` (`content/news/by_season.py`); a line that names no season counts toward
   none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
-  Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event).
+  Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event). A line
+  that refers back to the vestry waits on the line that introduces it (`{"said": "hob_news_vestry_mark"}`), so whichever
+  of Hob and Ivy reaches the counter first, nobody names a vestry the player has not heard of (#987).
 - **A regular remembers their first case of the season** (#769). The first pool visit of a regular's served in a season
   whose outcome id alone says right or wrong is written as it is served to `State.first_cases` (villager, the first day of
   that season, visit), and a later serve that season never replaces it, so each regular echoes at most once a season,
