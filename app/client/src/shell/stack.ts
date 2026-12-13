@@ -1,6 +1,7 @@
 // The page shell's pushdown state stack (docs/systems/app.md, "Page shell"): the counter, the back room, a minigame's work
 // surface, a sheet. Each state draws into its own layer; pushing one lays a layer on top and popping removes it, so
-// what lay beneath comes back as it was. A state that `covers` takes the surface alone and hides the layers beneath.
+// what lay beneath comes back as it was. A state that `covers` takes the surface alone: the layers beneath leave the page
+// until it pops.
 // The stack also says what the page should sound like: the place the topmost states stand in and the day's weather,
 // and tells the trace each state it shows and removes (telemetry.ts). It gathers what each open state keeps of itself
 // (`keep`), bottom first, for the save's place, so a reload opens the same screens again.
@@ -17,7 +18,8 @@ export interface Hearing {
 }
 
 export interface PageState {
-  /** Hide the layers beneath while this state is on top (a minigame's work surface); a sheet leaves them showing. */
+  /** Take the layers beneath out of the page while this state is on top (a minigame's work surface); a sheet leaves them
+   * showing. */
   readonly covers: boolean;
   /** Draws the state into its own empty layer. */
   enter(layer: HTMLElement): void;
@@ -128,12 +130,19 @@ export class StateStack {
     this.listener?.(this.hearing());
   }
 
+  /** A layer under a covering state is taken out of the page whole, and put back in its place when it shows again, so no
+   * control is in the page twice with one copy out of sight (#995). */
   private showTopmost(): void {
-    let hidden = false;
+    let covered = false;
+    let above: HTMLElement | null = null;
     for (let i = this.entries.length - 1; i >= 0; i--) {
       const entry = this.entries[i]!;
-      entry.layer.hidden = hidden;
-      hidden ||= entry.state.covers;
+      if (covered) entry.layer.remove();
+      else {
+        if (!entry.layer.isConnected) this.root.insertBefore(entry.layer, above);
+        above = entry.layer;
+      }
+      covered ||= entry.state.covers;
     }
   }
 }
