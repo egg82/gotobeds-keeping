@@ -6,6 +6,7 @@ import './diagnosis.css';
 import '../counter/counter.css';
 import { postCommand, type CaseView, type CounterView, type Outcome, type Screen } from '../api';
 import { refuse } from '../counter/dom';
+import { sayFailed } from '../counter/failed';
 import { applyScale, scaleFor } from '../counter/scale';
 import type { Hearing, PageState, StateStack } from '../shell/stack';
 import type { Ui } from './draw/control';
@@ -124,7 +125,9 @@ export class DiagnosisState implements PageState {
     const { saveId, commands, visit } = this.work;
     const outcome = await postCommand(saveId, commands, 'serve', { visit: visit.beat, condition, remedy });
     this.sending = false;
-    if (outcome.kind === 'refused' || outcome.kind === 'down') {
+    if (outcome.kind === 'failed') {
+      if (this.layer !== undefined) sayFailed(this.layer);
+    } else if (outcome.kind === 'refused' || outcome.kind === 'down') {
       refuse(control); // a fizzle, or a shop that cannot be reached: the commit shakes, and the plan stays for another try
     } else if (outcome.kind === 'played' && this.work.script !== null) {
       this.held = outcome;

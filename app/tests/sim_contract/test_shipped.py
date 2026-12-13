@@ -26,7 +26,8 @@ from tests.marsh_contract.build import on
 from tests.sim_contract.lib import library, ordinary_customers_remedies
 from tests.sim_contract.pinned.test_pinned_picks import ALMSWOMAN_FREED
 
-SEEDS = (1,)
+SEEDS = (1, pytest.param(2, marks=pytest.mark.nightly), pytest.param(3, marks=pytest.mark.nightly))
+"""A seed is another draw of the same player, so a pull request plays the first and the nightly the rest."""
 MAUD_RELEASED = ("abner_maud_changing", "abner_release_whole")
 """Day 276's winning answer that releases Maud whole rather than leaving Abner her ring (both meet her real problem):
 named, since which of the two the seed's draws land on moves with every pick added before it."""
