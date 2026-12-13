@@ -1,0 +1,44 @@
+"""Every path through a visit's request keeps the same clue spans: a request line with a `when` is said on some paths
+only, so it needs a sibling in the same request, said on every other path, carrying the same `points_at`.
+
+`unpaired_request_when` at `visits[i].request[j].when` for a request line whose `when` is not one condition on a beat's
+state (no `also`), or which has no other request line in the visit whose `when` is one condition on the same beat naming
+exactly the states that beat can stand in (`when_checks.beat_states`) that this one does not, with the same set of
+`points_at` over its spans."""
+
+from collections.abc import Iterator, Mapping
+
+from ...engine import Content, Line, Visit, When
+from ...minigames import forget, ring
+from ..callings import BottleCalling
+from ..problem import Problem
+from ..unthreadings import Unthreading
+from ..when_checks import NO_FORGETTINGS, beat_states
+
+
+def check_requests(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
+                   callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS) -> Iterator[Problem]:
+    by_id = {x.id: x for x in content.lines}
+    for i, v in enumerate(content.visits):
+        for j, when in enumerate(v.request_when):
+            if when is None:
+                continue
+            can = beat_states(content, threadings, unthreadings, when.beat, callings, forgettings) if when.beat is not None else set[str]()
+            if not _paired(v, j, when, can, by_id):
+                yield Problem(f"visits[{i}].request[{j}].when", "unpaired_request_when")
+
+
+def _on_beat(when: When | None) -> bool:
+    return when is not None and when.beat is not None and not when.also
+
+
+def _points(line: Line | None) -> frozenset[tuple[str, str]]:
+    return frozenset((p.kind, p.id) for s in (line.spans if line else ()) for p in s.points_at)
+
+
+def _paired(v: Visit, j: int, when: When, can: set[str], by_id: Mapping[str, Line]) -> bool:
+    rest = can - set(when.states)
+    clues = _points(by_id.get(v.request[j]))
+    return _on_beat(when) and any(
+        k != j and other is not None and _on_beat(other) and other.beat == when.beat and set(other.states) == rest
+        and _points(by_id.get(x)) == clues for k, (x, other) in enumerate(zip(v.request, v.request_when, strict=True)))
