@@ -9,6 +9,7 @@ from dataclasses import dataclass, field
 
 from gotobeds_app.engine import World
 
+from ..guarantee.trades import Trades
 from ..run import Run
 from .measured import MEASURED
 from .pacing import CUSTOMER, Pacing
@@ -35,6 +36,9 @@ class Reach:
     pacing: list[Pacing] = field(default_factory=list[Pacing])
     """Each run's minutes by season and kind of command, for the pacing readout."""
 
+    trades: list[Trades] = field(default_factory=list[Trades])
+    """Each run's cart readout: the lots bought, what paid them and the squeezes that bound (`guarantee/pays.py`)."""
+
     seasons: dict[str, list[tuple[int, int, int, int, int, int, int]]] = field(
         default_factory=dict[str, list[tuple[int, int, int, int, int, int, int]]])
     """Per season, each run's (ordinary customers drawn, written, slots short of the written count, repeats, villagers who
@@ -47,6 +51,7 @@ class Reach:
             self.seasons.setdefault(season, []).append(
                 (came, run.readout.written.get(season, 0), run.readout.short.get(season, 0), repeats,
                  len(run.readout.rounds.came.get(season, ())), run.readout.rounds.spread.get(season, 0), run.readout.rounds.spread_clear.get(season, 0)))
+        self.trades.append(run.readout.trades)
         self.minutes.append(run.readout.minutes)
         self.pacing.append(run.readout.pacing)
         self.measured_minutes.append(run.readout.measured_minutes)

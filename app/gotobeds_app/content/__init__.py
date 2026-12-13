@@ -98,6 +98,11 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_echoes(content)` (`when_checks.py`): `decline_without_echo` at `visits[i]` for a placed offer (`Visit.is_offer`, not a guided First: that one is never turned down)
   with a played day after the last day it can be turned down (its played day plus `due_in_days`) and no echo placed
   after that day: a visit or scene whose `when` is that offer standing `"declined"` and nothing else.
+  `check_asker_echoes(content, threadings, unthreadings, callings, forgettings)` (`offers/asker_echo.py`): `no_asker_echo` at `visits[i].on_outcome.<pick>`
+  (detail: the outcome) for each outcome an ask visit records when a pick meets the request and owes night work (`outcomes_of` over that reply) with no
+  `echo` scene whose `when` has that visit standing in the outcome, whatever its cast, unless the visit's `reaction`
+  maps that outcome to visits or scenes; `unknown_id` at `visits[i].reaction.<outcome>` for a name that is neither;
+  `reaction_not_keyed` there for each named one whose `when` does not have the visit in that outcome.
   `check_second_chances(content)` (`offers/second_chance.py`): `unknown_id` at `visits[i].second_chance_of`; `not_a_second_chance`
   there for a visit that is not an ask visit, or a first that is not an ask or diagnosis visit of the same villager, is itself a second chance, or has another;
   `second_chance_too_soon` at `visits[i]` unless it is placed after the first's last open day; `second_chance_unannounced`

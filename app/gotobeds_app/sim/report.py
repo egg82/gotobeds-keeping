@@ -12,6 +12,7 @@ from .branches.reached import carried
 from .branches.takings.check import Taking
 from .story.measured import MIN_N, SAMPLE_LIMIT
 from .policies import Measured, Taken, unfound, unpicked
+from .guarantee.pays import policy_rows, run_fields
 from .readout import REPEAT_TARGET, RUN_HOURS
 from .run import Failure, Run
 from .story.close import tally
@@ -139,6 +140,8 @@ def print_reach(measured: Measured, world: World) -> None:
     for ending, target, share in reach.rows(world, measured.aim, policy.light):
         logs.info(LOG, "sim.reach", policy=policy.name, aim=measured.aim or "-", ending=ending,
                   target="-" if target is None else target, measured=share, runs=reach.runs)
+    for row in policy_rows(reach.trades, world):
+        logs.info(LOG, "sim.pays", policy=policy.name, aim=measured.aim or "-", **row)
     hours = reach.hours()
     if hours is not None:
         logs.info(LOG, "sim.hours", policy=policy.name, aim=measured.aim or "-", least=hours[0], mean=hours[1],
@@ -184,6 +187,12 @@ def print_repeats(run: Run, pools: dict[str, int]) -> None:
     for season, (closed, repeats) in run.readout.repeats().items():
         logs.info(LOG, "sim.vignettes", seed=run.seed, player=run.player, season=season, closed=closed, repeats=repeats,
                   repeat_rate=round(repeats / closed, 2), plain_pool=pools.get(season, 0))
+
+
+def print_pays(run: Run, world: World) -> None:
+    """One run's lots and what paid each, and each designed squeeze as bound, paid around or never met
+    (`guarantee/pays.py`). A readout, never a failure."""
+    logs.info(LOG, "sim.pays_run", seed=run.seed, player=run.player, **run_fields(run.readout.trades, world))
 
 
 def print_customers(run: Run, pools: dict[str, int]) -> None:
