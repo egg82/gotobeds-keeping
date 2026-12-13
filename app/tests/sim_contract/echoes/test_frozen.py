@@ -6,7 +6,7 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.engine import Next, Reached, Slot, counter, new_game
+from gotobeds_app.engine import EndSlot, Reached, Slot, counter, new_game
 from gotobeds_app.engine.slots import enter
 from gotobeds_app.sim.step import attempt
 from tests.sim_contract.lib import library
@@ -28,13 +28,12 @@ def _morning(let_down: tuple[str, str] | None):
 def test_a_morning_with_nothing_let_down_passes_the_freeze():
     state, world = _morning(None)
     assert counter(state, world) is None
-    assert attempt(state, Next(), world)[1] == []
+    assert attempt(state, EndSlot(), world)[1] == []
 
 
-@pytest.mark.xfail(strict=True, reason="#1083: pool_state ignores the fixed ending")
 @pytest.mark.parametrize("let_down", LET_DOWNS)
-def test_no_pool_echo_comes_after_the_ending_is_fixed(let_down):
+def test_no_pool_echo_comes_after_the_ending_is_fixed(let_down: tuple[str, str]):
     state, world = _morning(let_down)
     assert counter(state, world) is None
-    after, found = attempt(state, Next(), world)
+    after, found = attempt(state, EndSlot(), world)
     assert found == [] and after is not None and after.pool_echoes == ()
