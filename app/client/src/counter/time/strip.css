@@ -17,4 +17,5 @@
 .weekstrip .today { background: rgba(17, 23, 21, .72); border-top: 0; box-shadow: inset calc(var(--u) * 1px) 0 0 var(--amb); padding-left: .35em; }
 .weekstrip .today .wd { color: var(--amb); }
 .weekstrip .due, .weekstrip .last { color: var(--amb); }
+.weekstrip .last { font-size: .6em; }
 .weekstrip .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
