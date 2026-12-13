@@ -31,7 +31,7 @@ def test_tom_waits_for_lady_day_josiah_for_the_carter_and_agnes_for_her_walk() -
 
 LADY_DAY = ("tom_lady_day", "tom_lady_day_cough", "tom_lady_day_cough_late")
 """Tom's Lady Day scene and its two coughing variants; exactly one shows on every route
-(tests/content/test_stepping_aside.py)."""
+(tests/content/regulars/test_stepping_aside.py)."""
 
 
 def test_the_lady_day_scenes_are_toms_alone_and_share_their_slot_with_no_scene_of_bryonys() -> None:
