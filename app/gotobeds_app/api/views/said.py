@@ -14,7 +14,7 @@ def said_lines(before: engine.State, after: engine.State, command: engine.Comman
     on its exit and the door, never on the empty counter (docs/decisions/counter.md, "Every visit ends with the visitor
     going")."""
     said, meets = _said(before, after, command, world)
-    said = [*said, *bought_line(before, after, command, world), *_years_mark(before, after, world), *list_lines_written(before, after, world)]
+    said = [*said, *bought_line(before, after, command, world), *_years_mark(before, after, world), *list_lines_written(before, after, command, world)]
     leaves = exit_of(before, after, command, world)
     return (said if leaves is None else [*said, line_view(world.content, leaves[0], after, leaves[1])]), meets
 
@@ -36,7 +36,7 @@ def _said(before: engine.State, after: engine.State, command: engine.Command,
 the visit, its pick's lines then its reply's, meeting what the reply meets; a `terms` says the patron's
     answer to what was asked, meeting nothing; any other says nothing."""
     if isinstance(command, engine.Thread | engine.Unthread | engine.CallBack | engine.Burn):
-        entry = next(o for o in before.ledger if o.visit == command.visit)
+        entry = next(o for o in (*before.ledger, *engine.stayed(before, world)) if o.visit == command.visit)
         reply = next(v for v in world.content.visits if v.id == command.visit).on_outcome[entry.outcome or ""]
         return [line_view(world.content, reply.line, after)], reply.meets
     if isinstance(command, engine.Daylight):

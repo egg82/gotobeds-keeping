@@ -1,5 +1,5 @@
 {
- "save_id": 38,
+ "save_id": 34,
  "commands": 18,
  "day": 4,
  "month": 2,
@@ -44,7 +44,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   ],
   "case": null,
@@ -65,7 +66,8 @@
     "name": "Sleep tea"
    },
    "set_aside": false,
-   "asidable": true
+   "asidable": true,
+   "last_chance": false
   },
   "serve_hours": 0,
   "serve_refused": null,
@@ -241,7 +243,9 @@
       "closed": [],
       "season": "winter",
       "weather": "fog"
-     }
+     },
+     "cart_next": null,
+     "no_cart": []
     }
    ],
    "preselected": "bryony_gran_tired"
@@ -751,7 +755,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -955,6 +960,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -982,6 +989,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1009,6 +1018,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1028,6 +1039,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1047,6 +1060,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1074,6 +1089,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1093,10 +1110,13 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   }
  ],
  "week_cart": "Next cart, Friday: ginger, mustard seed, camphor.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -1196,7 +1216,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1216,7 +1237,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

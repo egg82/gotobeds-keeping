@@ -57,7 +57,7 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     title: ring.name,
     who: ring.asked_by.name,
     due: `Gives way after ${dayText(ring.holds_through)}`,
-    price: priced([takesFigure(renewal.hours), costFigure(renewal.years), markText(renewal.sticks_mark, false, renewal.mark_on),
+    price: priced([takesFigure(renewal.hours), costFigure(renewal.years), markText(renewal.sticks_mark, false, renewal.mark_on, renewal.flips_mark),
       yearsAfterParts(costs), lastYearsText(costs)]),
     workable: renewal.workable,
     refused: renewal.refused,
@@ -145,7 +145,7 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
     price: priced([takesFigure(work.hours), costFigure(work.years), holdsText(work),
-      markText(work.sticks_mark, false, work.mark_on), yearsAfterParts(costs), lastYearsText(costs)]),
+      markText(work.sticks_mark, false, work.mark_on, work.flips_mark), yearsAfterParts(costs), lastYearsText(costs)]),
     sidePrice: sidePriceOf(work, costs),
     years: work.years,
     workable: work.workable,
@@ -180,7 +180,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
     price: priced(['Takes the night', "You'll sleep through tomorrow morning",
-      work.rules_out_stay_up ? 'No staying up tonight after this' : null, markText(work.sticks_mark, true, work.mark_on)]),
+      work.rules_out_stay_up ? 'No staying up tonight after this' : null, markText(work.sticks_mark, true, work.mark_on, work.flips_mark)]),
     later: laterText(work.later.map((p) => p.name)),
     workable: work.workable,
     why: nightWhy(work.refused, work.spent_by, took),
@@ -195,6 +195,7 @@ export interface CallFacts extends CallJob {
   workable: boolean;
   /** Why the slip is greyed; null while it is workable. */
   why: string | null;
+  leftWithYou: string | null;
   /** Letting a lapsed working go, which ends the stay: what the confirm says; null for a working still owed. */
   letGo: LetGoAsk | null;
 }
@@ -208,13 +209,14 @@ export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: 
     title: work.name,
     who: work.villager.name,
     due: work.due !== null ? `By ${dayText(work.due)}` : work.stays_until !== null ? lapsedNightText(work.stays_until) : '',
-    price: priced([takesFigure(work.hours), costFigure(work.years), markText(work.sticks_mark, false, work.mark_on),
+    price: priced([takesFigure(work.hours), costFigure(work.years), markText(work.sticks_mark, false, work.mark_on, work.flips_mark),
       yearsAfterParts(costs), lastYearsText(costs)]),
     years: figure(`−${plural(work.years, 'year')}`, `Sealing it costs ${plural(work.years, 'year')}`, 'Sealing'),
     held: Object.fromEntries(stock.map((s) => [s.id, s.count])),
     first: work.first,
     workable: work.workable,
     why: nightWhy(work.refused, null, took),
+    leftWithYou: work.left_with_you,
     letGo: work.let_go === null ? null : { visit: work.visit, first: work.villager.name.split(' ')[0] ?? work.villager.name, view: work.let_go },
   };
 }
@@ -241,7 +243,7 @@ export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[], took: St
     who,
     due: `By ${dayText(work.due)}`,
     price: priced(['Takes the night', figure(plural(work.fewest, 'memory', 'memories'),
-      `Costs at least ${plural(work.fewest, 'memory', 'memories')}`, 'At least'), markText(work.sticks_mark, false, work.mark_on)]),
+      `Costs at least ${plural(work.fewest, 'memory', 'memories')}`, 'At least'), markText(work.sticks_mark, false, work.mark_on, work.flips_mark)]),
     blanks: work.blanks,
     first: work.first,
     short: work.short_of_memories ? 'You have too few memories to give for it.' : '',

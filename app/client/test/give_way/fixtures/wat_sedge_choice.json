@@ -1,5 +1,5 @@
 {
- "save_id": 68,
+ "save_id": 1,
  "commands": 147,
  "day": 40,
  "month": 3,
@@ -44,7 +44,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "wat_sedge_three",
@@ -64,7 +65,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "wat_sedge_ferryman",
@@ -99,7 +101,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "wat_sedge_almswoman",
@@ -134,7 +137,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "wat_sedge_girl",
@@ -169,7 +173,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "wat_sedge_pick",
@@ -189,7 +194,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   ],
   "case": "wat_sedge_rings",
@@ -1115,7 +1121,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -1324,6 +1331,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1351,6 +1360,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1370,6 +1381,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1395,6 +1408,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1427,6 +1442,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1452,6 +1469,8 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1484,10 +1503,13 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -1587,7 +1609,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1607,7 +1630,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

@@ -25,6 +25,7 @@ from .known.checks import check_known
 from .forgettings import HearthForgetting, HearthSmoke, check_affordable, check_forgettings, forgettings_from_data
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
+from .endings.let_go_checks import check_let_go
 from .threadings import check_knots, check_rings, check_threadings, knots_of, threadings_from_data
 from .rings.tied_released import check_tied_released
 from .unthread_checks import check_unthreadings
@@ -148,6 +149,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_saltcote(content, cal, threadings, unthreadings) + check_echoes(content)
                 + tuple(check_asker_echoes(content, threadings, unthreadings, callings, forgettings))
                 + check_term_readers(content) + check_second_chances(content)
+                + tuple(check_let_go(content, threadings, unthreadings, callings, forgettings))
                 + check_endings(content, cal) + check_achievements(content) + tuple(check_dressing(content)) + tuple(check_openings(content))
                 + _sizes(data_dir, content, cases, callings, threadings, unthreadings, forgettings))
     if problems:

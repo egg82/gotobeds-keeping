@@ -8,7 +8,8 @@ import pytest
 from gotobeds_app.content import Problem
 from gotobeds_app.content.daylight import check_daylight
 from gotobeds_app.content.forgettings import HearthSmoke, check_forgettings
-from gotobeds_app.engine import MISS, SERVE_HOURS, Daylight, Refused, Slot, World, apply, content_from_data, counter, forget_work
+from gotobeds_app.engine import MISS, SERVE_HOURS, Daylight, Refused, Slot, World, apply, content_from_data, counter, forget_work, new_game
+from gotobeds_app.engine.counter.news import opening_lines
 from gotobeds_app.minigames import forget
 from tests.back_room_contract.build import Case
 from gotobeds_app.engine.endings.fixed import fixed_everything
@@ -105,8 +106,9 @@ def test_a_smoke_works_on_no_one_and_records_its_replys_key() -> None:
     w = world()
     assert check_daylight(w.content, {"smoke": {"s1": HearthSmoke(smoke())}}) == ()
     assert check_forgettings(w.content, {"s1": smoke()}) == ()
-    [mismatch] = check_forgettings(w.content, {"s1": smoke("other")})
-    assert mismatch == Problem("visits[0].on_outcome.bound.daylight.case", "outcome_mismatch")
+    assert check_forgettings(w.content, {"s1": smoke("other")}) == (
+        Problem("visits[0].on_outcome.bound.daylight.case", "outcome_mismatch"),
+        Problem("visits[0].on_outcome.bound.daylight.case", "outcome_unreplied", ("other",)))
 
 
 def test_a_smoke_is_never_owed_at_night_and_a_forgetting_is_never_smoked() -> None:
@@ -126,11 +128,14 @@ def test_a_smoke_is_never_owed_at_night_and_a_forgetting_is_never_smoked() -> No
 def test_the_shipped_smokes_are_solved_on_the_real_content() -> None:
     cases = library().forgettings
     spared = {"wilf_sickroom": (6, 48, "rue", "sets off a cough"), "bells_sickroom": (9, 100, "rue", "sets off a cough"),
-              "amos_sickroom": (9, 80, "myrtle", "gives Amos a headache"), "ivy_sickroom": (4, 80, "green", "sets off a cough")}
+              "amos_sickroom": (12, 80, "myrtle", "gives Amos a headache"), "ivy_sickroom": (4, 80, "green", "sets off a cough")}
     for case_id, (winners, plans, herb, effect) in spared.items():
         check = forget.check_case(cases[case_id])
         assert (len(check.winners), len(check.plans), check.failures) == (winners, plans, ()), case_id
-        assert cases[case_id].smoke and cases[case_id].spare == (herb,) and cases[case_id].herb(herb).effect == effect
+        named = (cases[case_id].wish,) if case_id == "amos_sickroom" else cases[case_id].spare
+        assert cases[case_id].smoke and named == (herb,) and cases[case_id].herb(herb).effect == effect
+    assert (cases["amos_sickroom"].spare, cases["amos_sickroom"].wish) == ((), "myrtle")
+    assert all(cases[c].wish is None for c in spared if c != "amos_sickroom")
     assert cases["wilf_sickroom"].guide is not None and all(cases[c].guide is None for c in list(spared)[1:])
     assert set(library().world().smokes) == set(spared)
     assert not set(library().world().forgettings) & set(spared)
@@ -141,3 +146,9 @@ def test_each_smoke_is_the_first_beat_of_an_afternoon_that_writes_no_customers()
     for day, visit in ((54, "wilf_smoke"), (247, "lettice_smoke"), (254, "amos_smoke"), (268, "ivy_smoke")):
         assert played[day].beats[Slot.AFTERNOON][0] == visit
         assert played[day].customers.get(Slot.AFTERNOON, 0) == 0
+
+
+def test_amos_names_the_myrtle_on_a_page_of_his_offer_before_the_pick() -> None:
+    world = library().world()
+    lines = opening_lines(new_game(1, world), world, world.content.visit_by_id["amos_smoke"])
+    assert lines.index("amos_smoke_myrtle") < lines.index("amos_smoke_beer")

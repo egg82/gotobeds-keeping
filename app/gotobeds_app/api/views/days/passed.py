@@ -13,6 +13,8 @@ from ....engine.content.kinds.days_passed import (
     ASSESSOR_CASES, CHALK_CASES, LONG_PASS, MONTHS_PAST, DaysPassed, EventLines, cases_of,
 )
 from ...line_views import LineView, SpanView, line_view, speaker_view
+from .passage import passage_of
+from .story import story_events
 
 LINE_ID = "days_passed"
 """The id the composed line is sent under: it is made of fragments, so it is no line of the content's own."""
@@ -42,7 +44,9 @@ def _chalk(days: list[engine.DayFacts], state: engine.State, world: engine.World
     on = {d.day for d in days}
     seen = [r for r in engine.readings(state, world) or () if r.day in on]
     stuck = [r.stuck for r in seen]
-    fill = {"weekday": _day(days[0])}
+    passed = world.content.days_passed
+    assert passed is not None
+    fill = {"weekday": _day(days[0]), "when": _said(world, state, passed.when["passed"], {"weekday": _day(days[0])})}
     if not any(stuck):
         if any(r.named for r in seen):
             return "named", fill
@@ -111,8 +115,9 @@ def _opener(passed: DaysPassed, days: list[engine.DayFacts], later: int) -> Said
     return passed.counts[case], {"count": passed.number(whole)}
 
 
-def _feasts(passed: DaysPassed, days: list[engine.DayFacts]) -> list[Said]:
-    feasts = [d for d in days if d.feast is not None]
+def _feasts(passed: DaysPassed, days: list[engine.DayFacts], told: tuple[str, ...], stories: set[int]) -> list[Said]:
+    """The feasts among `days`, less those a winter passage `told` and those on a day a story event says."""
+    feasts = [d for d in days if d.feast is not None and d.feast.id not in told and d.day not in stories]
     if not feasts:
         return []
     case, fills = _counted(feasts, _feast)
@@ -128,14 +133,14 @@ def _sentence(text: str) -> str:
 
 
 def _sentences(passed: DaysPassed, opener: str | None, joined: list[tuple[str, str]],
-               alone: list[tuple[EventLines, int, str]]) -> list[str]:
+               alone: list[tuple[EventLines, int, str]], stories: list[str]) -> list[str]:
     """The opener on its own (when there is one), then the facts: the fragments that are not `alone` in one sentence
     (less any an `alone` event `outranks`), then each `alone` event's own, in the calendar order of the day it first
     fell on, so a Thursday said after a Saturday never reads as the Thursday that follows."""
     outranked = {x for event, _, _ in alone for x in event.outranks}
     facts = [text for of, text in joined if of not in outranked]
     own = [text for event, _, text in sorted(alone, key=lambda a: a[1]) if event.event not in outranked]
-    sentences = [*([passed.listed(facts)] if facts else []), *own]
+    sentences = [*([passed.listed(facts)] if facts else []), *stories, *own]
     return sentences if opener is None else [opener, *sentences]
 
 
@@ -144,11 +149,15 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     """The line for `days` passed, as `state` (after the command) reads them, `later` days before the day play lands
     on (the date difference, so one more than the days between for a skip); None when no day passed or the content has
     no fragments. Without the `opener` ("Three days later.") it is the facts alone, None when the days carry none: the
-    End sheet's button already says where play lands."""
+    End sheet's button already says where play lands. The feasts a winter passage tells are left out (`passage.py`)."""
     passed = world.content.days_passed
     if passed is None or not days:
         return None
-    joined = [("", _said(world, state, *f)) for f in _feasts(passed, days)]
+    passage = passage_of(state, world, days)
+    named = story_events(state, world)
+    stories = {d.day: d for d in days if d.day in named and d.feast is not None}
+    joined = [("", _said(world, state, *f)) for f in _feasts(passed, days, () if passage is None else passage.feasts, set(stories))]
+    said_stories = [_said(world, state, named[day].line, {"feast": _feast(facts)}) for day, facts in stories.items()]
     alone: list[tuple[EventLines, int, str]] = []
     rings = _rings(passed, days, state)
     on = {d.day for d in days}
@@ -167,10 +176,29 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     if rings is not None:
         joined.append(("", _said(world, state, *rings)))
     joined += [("", _said(world, state, line, {})) for line in vignettes]
-    start = _said(world, state, *_opener(passed, days, later)) if opener else None
-    sentences = _sentences(passed, start, joined, alone)
+    start = None if not opener else _said(world, state, passed.winter, {}) if passage is not None and passed.winter else _said(world, state, *_opener(passed, days, later))
+    sentences = _sentences(passed, start, joined, alone, said_stories)
     if not sentences:
         return None
-    text = " ".join(_sentence(s) for s in sentences)
+    return _line(world, " ".join(_sentence(s) for s in sentences), passage is not None)
+
+
+def chalk_landed(state: engine.State, world: engine.World) -> LineView | None:
+    """The chalk's fact for a reading on `state.day`, the day play lands on, said as a pass says it (#977) but on the day
+    being played: its `when` is the slot play lands in ("This morning"), never the weekday. None on a day with no
+    reading, or once an ending is fixed (the wall holds, and the chalk bears on nothing)."""
+    passed, water = world.content.days_passed, world.calendar.water
+    if passed is None or water is None or state.ending is not None:
+        return None
+    chalk = next((e for e in passed.events if e.event == water.read_on), None)
+    found = None if chalk is None else _event(chalk, [engine.day_facts(state, world, state.day)], 1, state, world)
+    if found is None:
+        return None
+    line, fills = found[0]
+    today = _said(world, state, passed.when[state.slot.value], {})
+    return _line(world, _sentence(_said(world, state, line, {**fills, "when": today})), False)
+
+
+def _line(world: engine.World, text: str, winter: bool) -> LineView:
     return LineView(id=LINE_ID, speaker=speaker_view(world.content, "shop"), mood="neutral",
-                    spans=[SpanView(text=text, points_at=[], cue=None)])
+                    spans=[SpanView(text=text, points_at=[], cue=None)], winter=True if winter else None)

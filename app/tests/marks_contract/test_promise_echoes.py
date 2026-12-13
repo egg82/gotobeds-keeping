@@ -1,6 +1,12 @@
 """The kept and lapsed promises' echoes (#760): each comes on a played day after the visit it answers and before the
 ending day, and the three whose lines lean on another beat come after it at the counter: Wilf's cut hands before he
 asks for the step charm, Kit's cart ride after Josiah's shawl, and the boy's double knots after Lettice first says them."""
+from dataclasses import replace
+
+import pytest
+
+from gotobeds_app import engine
+from gotobeds_app.api.counter_views import counter_view
 from gotobeds_app.content.when_checks import placed_days
 from gotobeds_app.services import shipped
 
@@ -47,3 +53,39 @@ def test_the_double_knots_are_said_first_at_lettices_visit() -> None:
     content, days = shipped().content, placed_days(shipped().content)
     assert "lettice_boy_boots" in content.visit_by_id["lettice_son_walks"].request
     assert days["lettice_son_walks"] < days["echo_boy_myrtle"]
+
+
+def _echo_day(gran: str, asked: tuple[tuple[str, str], ...] = (), cottage: str = "left") -> list[str]:
+    """The lines of the first beats of Bryony's visit on the day after the funeral (day 75, morning), in the order
+    they come, when her keeping of Gran ended as `gran` ("unmet" when it never came), `asked` is who asked for what, and
+    the cottage's keeping ended as `cottage`."""
+    world = shipped().world()
+    state = replace(engine.State(seed=0, day=75, slot=engine.Slot.MORNING, hours_left=4, turn=0), beat=0, asked=asked,
+                    results=(("bryony_keep_gran", gran), ("bryony_keep_cottage", cottage)))
+    seen: list[str] = []
+    for _ in range(4):
+        view = counter_view(state, world)
+        assert view is not None
+        seen += [x.id for x in view.lines if x.id not in seen]
+        state = engine.apply(state, engine.Next(), world)
+    return seen
+
+
+GRAN_ECHO = ["echo_gran_refused_unsaid", "echo_gran_never_knew"]
+
+
+@pytest.mark.parametrize("gran,asked", [("declined", ()), ("left", ()), ("none", (("gran", "bryony"),))])
+def test_the_funeral_day_remembers_a_keeping_she_asked_for_and_was_not_given(gran: str, asked: tuple[tuple[str, str], ...]) -> None:
+    ids = _echo_day(gran, asked)
+    assert ids.index("echo_bryony_in_black") < ids.index(GRAN_ECHO[0]) and ids.index(GRAN_ECHO[0]) + 1 == ids.index(GRAN_ECHO[1])
+
+
+@pytest.mark.parametrize("gran,asked", [("gran_kept", (("gran", "bryony"),)), ("unmet", ()), ("none", (("gran", "shop"),))])
+def test_a_kept_unreached_or_unasked_keeping_has_no_such_line(gran: str, asked: tuple[tuple[str, str], ...]) -> None:
+    assert not set(GRAN_ECHO) & set(_echo_day(gran, asked))
+
+
+def test_a_lapsed_keeping_the_shop_asked_for_has_no_such_line_beside_a_cottage_she_asked_for() -> None:
+    asked = (("gran", "shop"), ("cottage", "bryony"))
+    assert not set(GRAN_ECHO) & set(_echo_day("none", asked, "cottage_kept"))
+    assert set(GRAN_ECHO) <= set(_echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "cottage_kept"))

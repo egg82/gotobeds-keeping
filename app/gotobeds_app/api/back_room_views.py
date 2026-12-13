@@ -31,6 +31,9 @@ class RenewalView(BaseModel):
     None when no reading comes."""
     mark_on: DayView | None
     """The day of that reading, the one `sticks_mark` is about; None with it."""
+    flips_mark: bool
+    """Done tonight, it turns that reading from one that stands still, as the week's workings and releasings stand (what an
+    earlier working's preview said), to one that moves: the price says the mark will move "after all"."""
     night_work: bool
     """The night's work lists it too, its last renewable night falling in the week strip's week: it is renewed from its
     night slip, and the wall's bar offers no renew of its own."""
@@ -98,6 +101,8 @@ class NightWorkView(BaseModel):
     """As `RenewalView.sticks_mark`."""
     mark_on: DayView | None
     """As `RenewalView.mark_on`."""
+    flips_mark: bool
+    """As `RenewalView.flips_mark`."""
     first: bool
     """The first case of this working the save has met: its guided First plays on this case, whichever it is
     (`engine.first_working`)."""
@@ -133,6 +138,8 @@ class ReleaseWorkView(BaseModel):
     """As `RenewalView.sticks_mark`."""
     mark_on: DayView | None
     """As `RenewalView.mark_on`."""
+    flips_mark: bool
+    """As `RenewalView.flips_mark`."""
     one_tap: bool
     """It plays in one tap, with no releasing surface: it has one winning charm set and no guided First. `unthread`
     with `charms` empty does it."""
@@ -163,16 +170,16 @@ class StayUpView(BaseModel):
     """A releasing is still owed tonight and staying up rules it out: a night spends at most one morning."""
 
 
-def _renewal(r: engine.Renewal, sticks: bool | None, mark_on: DayView | None) -> RenewalView:
+def _renewal(r: engine.Renewal, sticks: bool | None, mark_on: DayView | None, flips: bool) -> RenewalView:
     return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, refused=r.refused, sticks_mark=sticks,
-                       mark_on=mark_on, line=RENEWAL_LINE, night_work=r.night_work)
+                       mark_on=mark_on, flips_mark=flips, line=RENEWAL_LINE, night_work=r.night_work)
 
 
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewable: bool = True) -> RingView:
     """`h` as the wall draws it; `renewable` False leaves out the renewal, for a ring shown read-only."""
     ring = next(r for r in world.content.rings if r.id == h.ring)
     sticks = engine.sticks_next(state, world, 1)
-    renewal = next((_renewal(r, sticks, mark_day(state, world)) for r in engine.renewals(state, world) if r.ring == h.ring), None) if renewable else None
+    renewal = next((_renewal(r, sticks, mark_day(state, world), engine.flips_next(state, world, 1)) for r in engine.renewals(state, world) if r.ring == h.ring), None) if renewable else None
     through, due = (None, None) if engine.frozen(state) else (engine.holds_through(world, h), h.due)
     return RingView(ring=h.ring, name=ring.name, asked_by=person(world.content, ring.villager),
                     kept=None if ring.kept is None else person(world.content, ring.kept),
@@ -189,7 +196,8 @@ def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkV
     return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_at(state, world, w.due),
                           hours=w.hours, years=w.years, side=_side_price(state, world, w.years_side),
                           workable=w.refused is None, refused=w.refused,
-                          sticks_mark=engine.sticks_next(state, world, 1), mark_on=mark_day(state, world), holds_till=day_at(state, world, w.holds_till),
+                          sticks_mark=engine.sticks_next(state, world, 1), mark_on=mark_day(state, world),
+                          flips_mark=engine.flips_next(state, world, 1), holds_till=day_at(state, world, w.holds_till),
                           first=engine.first_working(state, "keeping"))
             for w in engine.night_work(state, world)]
 
@@ -213,7 +221,8 @@ def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseW
                             hours=w.hours, sleeps=day_at(state, world, w.sleeps),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
                             refused=w.refused, spent_by=engine.morning_spent_by(state), rules_out_stay_up=stay_open,
-                            sticks_mark=engine.sticks_next(state, world, -1), mark_on=mark_day(state, world), one_tap=w.one_tap,
+                            sticks_mark=engine.sticks_next(state, world, -1), mark_on=mark_day(state, world),
+                            flips_mark=engine.flips_next(state, world, -1), one_tap=w.one_tap,
                             line=ONE_TAP_RELEASE_LINE if w.one_tap else None,
                             first=not engine.board_shown(state, world))
             for w in engine.release_work(state, world)]

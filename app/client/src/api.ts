@@ -151,18 +151,20 @@ export function getForgetting(caseId: string, fetcher: typeof fetch = fetch): Pr
 }
 
 /** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, refused
- * because this client has sent the most commands a day allows (`too_many_commands`), or unreachable. */
+ * because this client has sent the most commands a day allows (`too_many_commands`), failed on the server (a 5xx but 503:
+ * not a refusal, and the working did not lapse), or unreachable (a 503 `save_unavailable` is the shop closed for now). */
 export type Outcome =
   | { kind: 'played'; result: CommandResult }
   | { kind: 'stale' }
-  | { kind: 'refused'; code: string; line: LineView | null }
+  | { kind: 'refused'; code: string; line: LineView | null; allows?: string[] }
   | { kind: 'limited' }
+  | { kind: 'failed' }
   | { kind: 'down' };
 
 async function errorBody(response: Response): Promise<components['schemas']['RefusedBody']> {
   try {
     const body = (await response.json()) as Partial<components['schemas']['RefusedBody']>;
-    return { error: typeof body.error === 'string' ? body.error : 'bad_request', line: body.line ?? null };
+    return { error: typeof body.error === 'string' ? body.error : 'bad_request', line: body.line ?? null, allows: body.allows };
   } catch {
     return { error: 'bad_request', line: null };
   }
@@ -196,9 +198,10 @@ export async function postCommand(
     if (response.status === 409) return { kind: 'stale' };
     if (response.status === 422) {
       const body = await errorBody(response);
-      return { kind: 'refused', code: body.error, line: body.line ?? null };
+      return { kind: 'refused', code: body.error, line: body.line ?? null, ...(body.allows ? { allows: body.allows } : {}) };
     }
     if (response.status === 429 && (await errorCode(response)) === 'too_many_commands') return { kind: 'limited' };
+    if (response.status >= 500 && response.status !== 503) return { kind: 'failed' };
     return { kind: 'down' };
   } catch {
     return { kind: 'down' };

@@ -15,12 +15,17 @@ export const REFUSED_LINE = "This game can't be opened just now. Nothing in it i
  * at midnight UTC, when the count starts again. No player at play's pace reaches it, so it names no time. */
 export const FULL_DAY_LINE = "The shop can't take any more today. Your game is saved. Come back tomorrow.";
 
+/** What the shop says when the api answered a command with a server error: not a refusal by the rules, and nothing the
+ * player did wrong. The plan stays on the table for another try. */
+export const FAILED_LINE = 'Something went wrong. Try again in a moment.';
+
 export type Step =
   /** The counter changed: draw `counter`, reading from `place` (what the command said, any days it passed). */
   | { kind: 'moved'; counter: Counter; place: PlaceView }
   /** Nothing changed: keep what is drawn. A refusal by the rules has no `message` (the control that sent it shakes);
-   * `DOWN_LINE` and `FULL_DAY_LINE` are the only messages. */
-  | { kind: 'held'; message: string | null };
+   * `DOWN_LINE`, `FULL_DAY_LINE` and `FAILED_LINE` are the only messages. `refusal` is the rules' code and what they
+   * allow, when the refusal named what it allows (a bad name). */
+  | { kind: 'held'; message: string | null; refusal?: { code: string; allows: string[] } };
 
 async function reload(current: Counter, fetcher: typeof fetch): Promise<Step> {
   const [state, place] = await Promise.all([getState(current.saveId, fetcher), getPlace(current.saveId, fetcher)]);
@@ -42,9 +47,12 @@ export async function settle(current: Counter, outcome: Outcome, fetcher: typeof
     case 'stale':
       return reload(current, fetcher);
     case 'refused':
-      return { kind: 'held', message: null };
+      return outcome.allows === undefined ? { kind: 'held', message: null }
+        : { kind: 'held', message: null, refusal: { code: outcome.code, allows: outcome.allows } };
     case 'limited':
       return { kind: 'held', message: FULL_DAY_LINE };
+    case 'failed':
+      return { kind: 'held', message: FAILED_LINE };
     case 'down':
       return { kind: 'held', message: DOWN_LINE };
   }

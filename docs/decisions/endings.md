@@ -77,7 +77,9 @@ conditions, so each thing the endings must react to is already readable:
 
 - what was asked of each patron, through a `when` on `terms` (design ruling on #96). It reads the last job that paid,
   so a scene answering one job names that job's result beside it: Abner's day-276 releasing, his last, is
-  `abner_maud_changing` standing `maud_changing`;
+  `abner_maud_changing` standing `maud_changing`. A line about a job that need not be the patron's last names it as the
+  `when`'s `job`, so it reads what that job was paid with (#1050): Bryony's Nine nights dusk lines about what Nan's
+  keeping cost name `bryony_keep_gran`, which a later keeping of hers can follow;
 - Kit sent to Saltcote, the later April count's plus one, through `wat_kit_cough` standing `kit_to_saltcote` (ruling on
   #98). No ending plays after the next April's count, so none shows the number;
 - Nan living into the second winter, for her scarf, through `bryony_keep_gran` standing `gran_kept`, exactly while the
@@ -334,6 +336,21 @@ whose `when` holds (the "first that applies" of a visit's news), unless the endi
   Everyone else). The almswoman's release plays in Spread thin too: Wat's lines there about Mother Sedge's rings say who
   renews them, never that she was released, so nothing would be said twice.
 
+An epilogue keyed on what a keeping did also keys on every later beat that lets that keeping go (playtest 6 forgot Moss
+and still heard her wait on the step; design session, #992). Moss's two lines play only while Hob's forgetting has not
+been burnt (`hob_forget` unmet, none, declined, left or owed). Once it is, Hob's own line plays in her place: with
+the pup kept, a basket put down by his stove; with it lost, narrated, him whistling down the drove and not waiting to
+see what comes. A content check holds it for every close scene
+(`content/endings/let_go_checks.py`, `let_go_unkeyed`): a condition on an outcome that ties, releases or calls back a
+ring, where a visit's reply or a scene `lets_go` of that ring (a forgetting's reply lets go when burnt), needs a
+condition on that beat too. A later beat whose `when` pins a beat to states the scene, the outcome's visit or the
+outcome cannot stand in is passed over, since it cannot follow: Abner letting Maud go waits on his years beat standing
+where Maud made whole cannot.
+
+The same check holds the other way for a pool group: for each variant of its scenes (the same conditions on anything
+but a beat), every outcome the forgetting that lets the ring go can burn to has a scene keyed on it
+(`let_go_unplayed`), so a new burn outcome cannot leave the group silent.
+
 Who is in the last scene picks a variant, through fictions on the ending rows: `ebba_home` (Ebba back and knowing you:
 Nine nights, Honest prices, Something new, The broker), `ebba_stranger` (back, and a stranger to you: Sent home, Led
 home), `ebba_away` (not back: The shop, Spread thin, Boots that fit, Everyone else) and `you_stayed` (every ending but
@@ -407,7 +424,7 @@ every shipped ending now has its scenes, and none ships a card.
 The wall and the ledger freeze as they stood: a dawn lapses no commission, gives no ring way and brings no sourcing, so
 nothing falls due and the previews list nothing due. With nothing open, the chapter skip waits on neither, retiring for
 the skip after the ending only the rule that it stops on a ring's slack window (#91); before the ending day it holds. A
-skip or wait from the ending day to day 408 shows nothing passing but the dates, and an empty morning with work frozen
+skip or wait from the ending day to day 408 shows nothing passing but the dates and the ending's winter passage (below), and an empty morning with work frozen
 on the ledger passes on its own. The simulator fails any command, once an ending is fixed, that changes the save beyond
 the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
 grimoire entries learned on them (the shopkeeper's line on Ebba's list), by their being shown, or by meeting someone in
@@ -422,3 +439,19 @@ in order once an ending is fixed, and the wall's rings with no due day, so no de
 clue is offered that could not be recorded. Whether a way can still be finished collapses to what is recorded
 (`app/gotobeds_app/engine/passing/reach.py`): trust, asking and a commission still on the ledger stand as they are, and only the ending's own
 scenes count as still to come, so Ebba's notes never show a way open that nothing could finish.
+
+**Martinmas is seen coming, and an ending that jumps says where it lands** (#994, design rulings 2026-12-13). From four
+weeks before the last day for work, Martinmas, the day before `endings.day`, through that day, the day label under the
+week strip ends on one line: "Martinmas, Wednesday 11 November: the year's grazing ends, and what you've begun by then
+decides the winter." (`endings.coming` in `app/gotobeds_app/content/data/story/endings.json`: the line and how many days ahead; the state's
+`week_coming`, gone once an ending is fixed or the walk is certain). It is true on every route, the endings that do not
+jump included. The strip names Martinmas in amber on its cell (`WeekDayView.last_day`, keyed on `endings.day` minus one,
+never on the feast's name). The cart line stays under the strip. On the ending day, every ending whose scenes jump past
+it opens that morning with a herald, before anything else, naming the date its next scene falls on: one scene per ending
+keyed on it, in the voice of someone already met (Bryony, Wat, Lettice, Amos for Spread thin, the shop's narration for
+Everyone else is all right); the broker's is Abner's date line closing `broker_calling`. The pass from the ending day then
+says the ending's winter passage after the composed line: three to five full sentences in the shop's voice, the last
+naming the herald's date (`docs/decisions/days.md`, "Every played day is worth playing"). The composed line opens "The winter passes." and reads as the overview, the passage's pager breaks before the ending's first scene, and a feast the passage does not tell stays in the composed line (Everyone else keeps Christmas). The scenes on the landing day
+no longer repeat that date. A content check fails an ending that jumps with no passage, a passage whose `day` is not where
+the jump lands or whose `herald` is not a scene keyed on it on the ending day (`content/days_passed/passage_checks.py`),
+and the simulator fails a herald whose speaker was not met before it (`herald_unmet`, `sim/showings.py`).

@@ -1,5 +1,5 @@
 {
- "save_id": 66,
+ "save_id": 1,
  "commands": 37,
  "day": 9,
  "month": 2,
@@ -792,6 +792,7 @@
     "season": "winter",
     "weather": "fog"
    },
+   "flips_mark": false,
    "first": true
   }
  ],
@@ -865,7 +866,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -1033,7 +1035,8 @@
   "backdrop": null,
   "figures": [],
   "light": null,
-  "hand": null
+  "hand": null,
+  "winter": null
  },
  "offered_wait": null,
  "end_lands": {
@@ -1088,6 +1091,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1107,6 +1112,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1134,6 +1141,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1161,6 +1170,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1194,6 +1205,8 @@
      "portrait": "wat"
     }
    ],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1213,6 +1226,8 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1232,10 +1247,13 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -1335,7 +1353,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1355,7 +1374,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

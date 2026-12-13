@@ -27,3 +27,9 @@ def test_a_season_line_is_said_by_a_customer_in_its_season_and_not_after() -> No
     visit = next(v for v in WORLD.content.visits if v.villager == "amos" and v.news and v.kind == "diagnosis")
     assert request_lines(at(4), WORLD, visit)[-1] in {"amos_news_clock", "amos_news_old_hundredth"}
     assert request_lines(at(100), WORLD, visit)[-1] not in {"amos_news_clock", "amos_news_old_hundredth"}
+
+
+def test_hobs_flooded_drove_is_said_in_winter_and_thaw_and_not_in_a_dry_season() -> None:
+    flood = next(n for n in WORLD.content.visit_by_id["hob_stomach_chill"].news if n.line == "hob_stomach_chill_news")
+    assert [holds(at(d), WORLD, flood.when) for d in (5, 40, 330)] == [True, True, True]
+    assert [holds(at(d), WORLD, flood.when) for d in (150, 250)] == [False, False]

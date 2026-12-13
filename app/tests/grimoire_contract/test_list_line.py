@@ -1,12 +1,13 @@
-"""The line that shows a name written on Ebba's list (docs/decisions/marsh.md, "The keeper is shown writing the name"): a
-front-room closing says it once per name, in the order written, and adds the forecast's sentence only while the coming
-Saturday moves because of that name; a name a releasing wrote is said by the working instead."""
+"""The line that shows a name written on Ebba's list (docs/decisions/marsh.md, "The keeper is shown writing the name"): the
+command that writes the name says it, and adds the forecast's sentence only while the coming Saturday moves because of
+that name and the command is no releasing, whose preview already said the mark moves (#977). No slot's closing says a
+name."""
 from dataclasses import replace
 
 from gotobeds_app.api.views.ebba.list_line import list_line, list_lines_written
 from gotobeds_app.content import load_content
-from gotobeds_app.engine import (NO_CONTENT, Days, EndSlot, Entry, Grimoire, Idle, PlayedDay, Scene, Slot, State, Vignette, Villager,
-                                 When, World, apply, hold_band, new_game)
+from gotobeds_app.engine import (NO_CONTENT, Days, EndSlot, Entry, Grimoire, Idle, Next, PlayedDay, Scene, Slot, State, Unthread,
+                                 Vignette, Villager, When, World, apply, hold_band, new_game)
 from gotobeds_app.engine.counter.idle import closing_line
 
 from tests.engine_contract.test_idle import VIGNETTES
@@ -36,20 +37,15 @@ def at(*written: str) -> State:
     return State(seed=3, day=1, slot=Slot.MORNING, hours_left=4, turn=0, learned=tuple((f"list_{p}", 1) for p in written))
 
 
-def test_each_name_is_said_once_in_the_order_written() -> None:
+def test_no_closing_says_a_name() -> None:
     w, state = world(), at("abner", "lettice")
     heard: list[str | None] = []
     for _ in range(3):
         heard.append(closing_line(state, w))
         state = apply(state, EndSlot(), w)
         state = replace(state, slot=Slot.MORNING, day=1, hours_left=4)
-    assert heard[:2] == ["l_list_1", "l_list_2"]
-    assert heard[2] not in ("l_list_1", "l_list_2", "l_list_3"), "a third closing waits for a third name"
-
-
-def test_no_name_no_list_closing() -> None:
-    w = world()
-    assert closing_line(at(), w) not in ("l_list_1", "l_list_2", "l_list_3")
+    assert all(h is not None for h in heard), "control: the slots close on something"
+    assert [h for h in heard if h in ("l_list_1", "l_list_2", "l_list_3")] == []
 
 
 FORECAST = (  # (workings, a name written on day, state day, the band): the name's Saturday is day 6
@@ -68,13 +64,27 @@ def test_the_forecast_reading_names_the_week_a_name_unsticks() -> None:
         assert hold_band(state, w, "forecast") == band, label
 
 
-def test_a_releasing_writes_its_own_line_and_the_closings_leave_that_name_alone() -> None:
+WRITE = 'You take out Ebba\'s sheet, the one headed "If nobody minded", and write {} on the first line.'
+MOVES = " The church door's water mark will move on Saturday after all."
+
+
+def test_the_command_that_writes_a_name_says_it_and_the_forecast_it_turns() -> None:
+    real = load_content().world()
+    before = replace(new_game(1, real), day=26)
+    after = replace(before, learned=(("list_lettice", 26),))
+    assert hold_band(after, real, "forecast") == "ahead"
+    [line] = list_lines_written(before, after, Next(), real)
+    assert "".join(s.text for s in line.spans) == WRITE.format("Lettice Crane") + MOVES
+    assert list_lines_written(before, before, Next(), real) == []
+
+
+def test_a_releasing_says_the_name_without_the_forecast_its_preview_gave() -> None:
     real = load_content().world()
     before = new_game(1, real)
     after = replace(before, learned=(("list_wat_grows", 2),))
-    [line] = list_lines_written(before, after, real)
-    assert "".join(s.text for s in line.spans) == 'You take out Ebba\'s sheet, the one headed "If nobody minded", and write Wat Fenner on the first line.'
-    assert list_lines_written(before, replace(before, learned=(("list_lettice", 2),)), real) == []
+    assert hold_band(after, real, "forecast") == "ahead"
+    [line] = list_lines_written(before, after, Unthread("wat_kit_renewal", ()), real)
+    assert "".join(s.text for s in line.spans) == WRITE.format("Wat Fenner")
 
 
 def test_the_moves_sentence_prints_only_when_the_forecast_says_so() -> None:

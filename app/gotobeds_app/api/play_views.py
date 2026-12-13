@@ -16,11 +16,10 @@ from .counter_views import CounterView, counter_view
 from .views.wall.ledger import LedgerView, ledger_view
 from .day_views import DayView, MarkView, day_at, day_shown
 from .line_views import LineView, line_view, passing_lines
-from .views.ebba.list_line import list_line
 from .place.views import PlaceView
 from .views.assessor import AssessorView, assessor_view
 from .views.end_slot import EndLandsView, end_lands_view
-from .views.days.week import WeekDayView, cart_line, week_view
+from .views.days.week import WeekDayView, cart_line, coming_line, week_view
 from .views.front import ShelfView, shelves_view
 from .views.introductions import IntroductionsView, introductions_view
 from .views.wall.wants import WantView, wants_view
@@ -188,6 +187,10 @@ class StateView(BaseModel):
     week_cart: str | None
     """The line under the strip: "Next cart, Friday: salt, spirits." or, on a cart day, "Josiah's cart today: salt, spirits.";
     None when no cart comes in the days the calendar shows. Not shown on the plaque."""
+    week_coming: str | None
+    """The day label's last line, under the Assessor's news, that sees the last day for work coming ("Martinmas, Wednesday
+    11 November: ..."), from the content's `endings.coming.days` before that day through it; None at any other time, once
+    an ending is fixed, or once the walk is certain."""
     shelves: list[ShelfView]
     """The front room's arranging shelves, in content order; none once an ending is fixed."""
     introductions: IntroductionsView
@@ -251,16 +254,13 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      you=YouView(name=state.name, gender=state.gender, genders=list(engine.GENDERS), name_max=engine.NAME_MAX),
                      opening=opening_view(state, world.content, later_save),
                      slot_done=engine.slot_done(state, world) and card is None, closing=None if card else closing_line(state, world),
-                     offered_wait=offered_wait(state, world), end_lands=end_lands_view(state, world), week=week_view(state, world), week_cart=cart_line(state, world), shelves=shelves_view(state, world.content),
+                     offered_wait=offered_wait(state, world), end_lands=end_lands_view(state, world), week=week_view(state, world), week_cart=cart_line(state, world), week_coming=coming_line(state, world), shelves=shelves_view(state, world.content),
                      introductions=introductions_view(state, world), end_card=card)
 
 
 def closing_line(state: engine.State, world: engine.World) -> LineView | None:
     line = engine.closing_line(state, world)
-    if line is None:
-        return None
-    vignette = engine.closing(state, world)
-    return line_view(world.content, line, state) if vignette is None or vignette.names is None else list_line(state, world, vignette, True)
+    return None if line is None else line_view(world.content, line, state)
 
 
 def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | None:

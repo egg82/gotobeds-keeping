@@ -1,6 +1,6 @@
 {
- "save_id": 140,
- "commands": 264,
+ "save_id": 3,
+ "commands": 265,
  "day": 88,
  "month": 4,
  "day_of_month": 30,
@@ -474,6 +474,7 @@
     "season": "green",
     "weather": "fog"
    },
+   "flips_mark": false,
    "one_tap": true,
    "line": "There's only the one way to take this cord down.",
    "first": true
@@ -548,7 +549,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -793,6 +795,8 @@
      "portrait": "nan"
     }
    ],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -829,6 +833,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -856,6 +862,8 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -875,6 +883,8 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -894,6 +904,8 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -921,6 +933,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -940,10 +954,13 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   }
  ],
  "week_cart": "Next cart, Friday: ginger, mustard seed, camphor.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -1043,7 +1060,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1063,7 +1081,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

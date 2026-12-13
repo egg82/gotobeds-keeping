@@ -9,7 +9,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Days, PlayedDay, Scene, Slot, When, close_scenes
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import gated
-from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, condition_kind, unsteered
+from gotobeds_app.sim.branches.check import aims, ENDING_UNSTEERED, RIDING_UNSTEERED, SAVE_STATE_UNSTEERED, condition_kind, save_state_beats, unsteered
 from gotobeds_app.sim.branches.memories import memory_aims
 from gotobeds_app.sim.violation import CHECKED_NIGHTLY, NOT_CHECKED
 from gotobeds_app.sim.branches.trust import trust_aims
@@ -35,7 +35,7 @@ def _on_save() -> set[str]:
     """Beats waiting on a morning slept through, a shelf's clue seen, a ring let lapse or a news line said, which no steered
     run aims at."""
     return {s.id for s in library().content.scenes if s.when is not None and s.id not in _riders()
-            and any(c.slept or c.clue or c.ring or c.said for c in s.when.conditions)}
+            and any(c.slept or c.made or c.clue or c.ring or c.said for c in s.when.conditions)}
 
 
 def _named() -> set[tuple[str, str]]:
@@ -66,6 +66,17 @@ def test_a_beat_on_the_save_s_slept_morning_or_clue_is_named_not_checked():
     assert "amos_street_knew_58s" in _on_save()
     check_branches(library(), frozenset({"amos_street_knew_58s"}))
     assert SAVE_STATE_UNSTEERED in NOT_CHECKED
+
+
+SAVE_STATE_BEATS = ("amos_street_knew_58s", "echo_alms_promise_lapsed", "echo_amos_honey_pot", "echo_sedge_ferry_gone",
+                    "echo_sedge_ferry_promised", "echo_sedge_girl_gone", "echo_sedge_girl_promised")
+
+
+def test_the_unsteered_save_state_beats_are_exactly_these_and_named() -> None:
+    """A beat whose `when` reads the save joins this set or leaves it only by a change here, beside where it is played."""
+    assert save_state_beats(library().world()) == SAVE_STATE_BEATS
+    check_branches(library(), frozenset({"amos_street_knew_58s"}))
+    assert all(b in NOT_CHECKED[SAVE_STATE_UNSTEERED] for b in SAVE_STATE_BEATS)
 
 
 def test_the_riding_scenes_are_named_not_checked():

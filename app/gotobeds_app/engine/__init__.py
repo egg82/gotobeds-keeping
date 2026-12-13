@@ -134,7 +134,7 @@ the world's `Forgetting` (`back_room/forgetting.py`, `forget_work`), each herb b
 # The player's name
 
 `Name(name, gender)`, the save's first command, sets `State.name` and `State.gender` (`standing/you.py`: its refusals
-`not_at_start`, `bad_name`, `bad_gender`). A reply that concludes by handing over a remedy whose recipe has author `"you"` sets `State.earned_name`; `said(state,
+`not_at_start`, `bad_name` (carrying `allows`, what a name may hold besides letters, for the page to name), `bad_gender`). A reply that concludes by handing over a remedy whose recipe has author `"you"` sets `State.earned_name`; `said(state,
 span)` is what a line's span says for this player. Wire form: `("name", {"name": str, "gender": str})`.
 
 # Asking for a keeping
@@ -149,8 +149,8 @@ is recorded on `State.asked`, and `never_asked(state, villager)` reads it (`stan
 Night work whose promising reply has `terms` asks them as it is promised: `Terms(visit, term)` takes one, a rarity, a
 secret or nothing, and ending the asking untaken takes nothing (`counter/terms.py`). `terms_offered(state, world,
 entry)` is what may be taken now, `asking_terms(state, visit)` the commission asking them, `term_taken(state, world,
-visit)` what a job closed on (`State.terms`), and `last_kind` what a `when` on `terms` reads. The term is paid when the
-work concludes. Wire form: `("terms", {"visit": str, "term": str})`.
+visit)` what a job closed on (`State.terms`), and `last_kind` what a `when` on `terms` reads (one with a `job` reads
+that visit's paid terms instead). The term is paid when the work concludes. Wire form: `("terms", {"visit": str, "term": str})`.
 
 # The supply schedule
 
@@ -187,7 +187,7 @@ Derived from the save, never stored (`marsh/hold.py`). `chalk(state, world) -> C
 last `SHOWN` readings (`readings(state, world)` is every one up to the day) chalked on the church door (`Reading(day, inches, stuck, named)`, `named` when the workings alone would have stuck it but a name written that week moved it) and `weeks_stuck`; a reading is stuck
 when the week before it held more workings than releasings and no name was written on Ebba's list, and the calendar's `water` (`Water`, `water.py`) says on
 which event's days the post is read and how far a moving mark moves. `sticks_next(state, world, working)` previews
-whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `spread(state)` is the rings on
+whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `flips_next` whether it turns a reading that would stand still to one that moves. `spread(state)` is the rings on
 the wall. A `when` on `hold` keys on `hold_band(state, world, reading)`, a band of `HOLD_BANDS`.
 `saltcote_count(state, world)` is how many Saltcote children stand in the shallows, `children_standing` which listed
 ones, and `saltcote_counted` the count once Cobb has taken it (`marsh/saltcote.py`). `post_on(state, day)` is the post
@@ -221,7 +221,7 @@ from .supply.guarantee import unsourced, unsourced_between
 from .supply.lots import cart_days, lots_on, on_cart
 from .supply.source import SOURCING_SLOT, Offer, feeds_owed, offers, sourceable
 from .back_room.night import NIGHT_WORK_HOURS, NightWork, NIGHT_TAKERS, NightTaker, morning_spent_by, night_taken_by, night_work
-from .back_room.call import CallWork, call_work, stay_ring, stayed, stays_until
+from .back_room.call import CallWork, call_work, stay_left_with_you, stay_ring, stayed, stays_until
 from .back_room.release import ReleaseWork, board_shown, release_work
 from .back_room.forgetting import ForgetWork, forget_work
 from .back_room.renewal import Renewal, in_week, night_renewals, renewals
@@ -234,9 +234,9 @@ from .standing.met import arriving, met, shown
 from .standing.known import tags_known
 from .standing.pages import WAY_STATES, finishing_piece, pieces, progress, way_patrons, way_state
 from .standing.ways import Reach, on_calendar, reach
-from .standing.blank_list import ListName, full_name_of, list_lines, list_names, releasing_wrote, yours_written
+from .standing.blank_list import ListName, full_name_of, list_lines, list_names, yours_written
 from .standing.achievements import earned
-from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, hold_band, next_reading, readings, spread, sticks_next
+from .marsh.hold import HOLD_BANDS, SHOWN, Chalk, Reading, chalk, flips_next, hold_band, next_reading, readings, spread, sticks_next
 from .marsh.assessor import (Call, Upcoming, book_back, by_heart, calls, eve_of, last_call, level_now, next_call, scene_lines, sealed_nights,
                               sealed_until, stage_now, warns_of)
 from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
@@ -246,7 +246,7 @@ from .endings.close import card_line, chosen as close_chosen, close_scenes, last
 from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
-from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, standing, when_of
+from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, MADE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, short_of, stood_down, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
@@ -283,18 +283,18 @@ __all__ = [
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "YEARS_LEFT", "at_edge", "about_ending", "frozen", "GAME_OVER", "card_line", "close_chosen", "close_scenes", "last_slot", "over", "has_scenes", "scene_step",
     "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between", "unsourced", "unsourced_between", "cart_days", "lots_on", "on_cart",
-    "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "releasing_wrote", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
-    "Renew", "Renewal", "in_week", "night_renewals", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
+    "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
+    "Renew", "Renewal", "in_week", "night_renewals", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "MADE_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "morning_spent_by", "night_taken_by", "NightTaker", "NIGHT_TAKERS", "board_shown", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS", "years_band", "years_crossed", "YEARS_BANDS",
     "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Shown", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
-    "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "next_reading", "readings", "spread", "sticks_next",
+    "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "next_reading", "readings", "spread", "sticks_next", "flips_next",
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Unmet", "Call", "book_back", "by_heart", "calls", "eve_of", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "first_daylight", "first_working", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
-    "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_ring", "stayed", "stays_until",
+    "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_left_with_you", "stay_ring", "stayed", "stays_until",
     "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "tidy_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "LetItGo", "GUIDED_OPEN", "guided_open", "DECLINED", "is_offer",
 ]

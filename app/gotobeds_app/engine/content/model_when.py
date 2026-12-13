@@ -12,7 +12,8 @@ class When:
     bands: the beat comes only while that patron's trust stands in one of them (`standing/patrons.py`, `BANDS`). With
     `hold` set, `beat` is None and `states` are bands of that reading of the marsh's hold (`marsh/hold.py`). With
     `asked` set, `states` say whether that villager has asked for a keeping (`standing/patrons.py`, `ASKED_STATES`).
-    With `terms` set, `states` name the kind of terms that patron was last paid on (`counter/terms.py`). With `ending`
+    With `terms` set, `states` name the kind of terms that patron was last paid on (`counter/terms.py`), or with `job` set
+    too, the kind that one visit of theirs was paid on. With `ending`
     set, `states` name colourings of that ending: the beat comes only once it is the ending reached, coloured so
     (`endings/pick.py`). With `door` set, `states` name patrons: the beat comes only once that ending is the one reached
     with one of them at the door in its last scene. With `fiction` set, `states` name colourings: the beat comes only once
@@ -22,14 +23,17 @@ class When:
     more often (`endings/colour.py`, `heavier`). With `fate` set, `states` name list entries that meet that patron's
     fate in Everyone else is all right, or `"unmet"`: it holds once one named is written, or, for `"unmet"`, while none
     is (`endings/fixed.py`, `fate_holds`): which way they let go. With `returned` set, `states` name whether a return scene
-    was shown this day (`RETURNED_STATES`). With `slept` set, `states` name whether this day's morning is slept through
+    was shown this day (`RETURNED_STATES`). With `slept` set, `states` name whether this day's morning (`"today"`) or any morning so far (`"ever"`) is slept through
     (`SLEPT_STATES`); with `clue` set, whether that shelf's clue has been seen (`CLUE_STATES`); with `said` set, whether that once-limited line was shown (`SAID_STATES`, `State.said`).
     With `season` or `weather` set, `states` name today's calendar season or weather (`"none"` for ordinary weather), and with `calendar` set,
     whether today falls in `within` days of that feast or event's start (`CALENDAR_STATES`; the calendar's facts, never a date in the data).
     With `years` set, `states` name bands of the years spent (`YEARS_BANDS`; `standing/years_line.py`). With `first_case`
     set, `states` name how that villager's first pool case of this season went (`FIRST_CASE_STATES`; `standing/first_case.py`).
+    With `made` set, `states` name whether any recipe has been made (`MADE_STATES`; `State.made`).
+    With `lapsed` set, `states` name outcomes of those visits' replies that owe work, or `"never"`: it holds once one of
+    them broke the promise of a reply named, or, for `"never"`, while none broke one (`standing/lapsed.py`).
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar` and `first_case` is set; `also` holds further conditions, all of which must hold too."""
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case`, `made` and `lapsed` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -59,7 +63,7 @@ class When:
     returned: str | None = None
     """`"today"` when `states` name whether a return scene was shown this day (`RETURNED_STATES`), or None."""
     slept: str | None = None
-    """`"today"` when `states` name whether this day's morning is slept through (`State.slept`; `SLEPT_STATES`), or None."""
+    """`"today"` when `states` name whether this day's morning is slept through, `"ever"` whether any morning has been (`State.slept`; `SLEPT_STATES`), or None."""
     clue: str | None = None
     """The shelf whose clue `states` name as seen or not (`State.clues`; `CLUE_STATES`), or None."""
     said: str | None = None
@@ -77,6 +81,12 @@ class When:
     the years left are at the edge the workings-to-spare figure shows (`standing/costs.py`, `at_edge`); or None."""
     first_case: str | None = None
     """The villager whose first pool case of this season `states` names as right, wrong or none, or None."""
+    made: str | None = None
+    """`"any"` when `states` name whether any recipe has been made (`State.made`; `MADE_STATES`), or None."""
+    lapsed: tuple[str, ...] | None = None
+    """The visits whose broken promise `states` names by its reply's outcome, or None."""
+    job: str | None = None
+    """With `terms`: the visit of that patron whose paid terms `states` names, in place of their last, or None."""
 
     @property
     def on_years(self) -> bool:
