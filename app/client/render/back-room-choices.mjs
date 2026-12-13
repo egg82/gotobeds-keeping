@@ -11,7 +11,9 @@ const SIZES = [[390, 844], [1024, 768], [1280, 720], [1440, 900]];
 const state = JSON.parse(readFileSync('test/unthreading/fixtures/one_tap_night.json', 'utf8'));
 const callers = ['Wat Fenner', 'Lettice Crane', 'Nan Teale', 'Abner Thew'].map((name, i) => ({ id: `c${i}`, name, portrait: null }));
 state.release_work[0].later = callers;
-state.stay_up.later = callers;
+state.release_work[0].rules_out_stay_up = true;
+// Stay up is open beside a releasing only on a night with other work too (#974): its card, with the warning, from such a night.
+state.stay_up = { ...JSON.parse(readFileSync('test/backroom/fixtures/night_at_wat.json', 'utf8')).stay_up, later: callers, rules_out_releasing: true };
 state.wall = ['Kit', 'Gran', 'Maud', 'The ferryman', 'The almswoman'].map((name, i) => ({ ...structuredClone(state.wall[0]), ring: `r${i}`, name: `${name}'s keeping` }));
 const SAVE = { save_id: 1, number: 1, created_at: '2026-01-01T00:00:00Z', updated_at: '2026-01-01T00:00:00Z', commands: 0, summary: null };
 const bodies = { '/api/saves': { saves: [SAVE], max_saves: 3 }, '/api/saves/1/state': state, '/api/me': { account: true } };
