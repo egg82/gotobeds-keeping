@@ -18,7 +18,7 @@ from gotobeds_app.engine import (
     TRADE_HOURS, Choose, Command, Decline, EndSlot, Make, Next, Open, Renew, Serve, SetAside, Source, State,
     Terms, Trade, Visit, terms_offered,
     Wait, WaitFor, Waitable, World, call_work, counted, counter, forget_work, guided_open, holds_through, makeable, memories_at_stake, night_work, offers,
-    recipe_for, release_work, renewals, short_of, sourceable,
+    recipe_for, release_work, renewals, short_of,
 )
 from gotobeds_app.engine.passing.empty import wanted_now
 from gotobeds_app.minigames.diagnosis import winners
@@ -26,7 +26,7 @@ from gotobeds_app.minigames.diagnosis import winners
 from ..deadlines import work_needs
 from .picks import picks
 from .price import heeding_price
-from .stocking import asking_first
+from .stocking import asking_first, reachable
 from .waiting import arrival, wait_targets, waits
 from .workings import threads
 
@@ -177,7 +177,7 @@ def source_for(state: State, world: World, lacking: set[str | None], needed: set
     """A sourcing `source` would accept now that brings an input of a recipe making a remedy in `lacking`, or an
     ingredient in `needed` (one an owed calling back's bottle uses up, or an owed forgetting's bundle binds)."""
     wanted = needed | {x for m in lacking if m is not None and (r := recipe_for(world, m)) is not None for x, _ in r.inputs}
-    found = next((s for s in sourceable(state, world) if any(x in wanted for x, _ in s.brings)), None)
+    found = next((s for s in reachable(state, world) if any(x in wanted for x, _ in s.brings)), None)
     return Source(found.id) if found is not None else None
 
 
