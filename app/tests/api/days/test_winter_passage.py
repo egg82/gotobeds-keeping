@@ -34,7 +34,8 @@ def test_the_broker_pass_tells_its_feasts_in_the_passage_and_not_in_the_composed
 
 def test_a_feast_the_passage_does_not_tell_is_still_listed() -> None:
     text = said(range(WINTER, 401), met=MET, ending=ALLRIGHT)
-    assert frag(PASSED.feasts["many"], first="Christmas", last="Shrove Tuesday").lower() in text.lower()
+    assert frag(PASSED.feasts["two"], first="Candlemas", last="Shrove Tuesday").lower() in text.lower()
+    assert "Christmas" not in text and "Plough Monday" not in text
     told = said(range(WINTER, 401), met=MET, ending=replace(ALLRIGHT, id="the_broker"))
     assert frag(PASSED.feasts["two"], first="Candlemas", last="Shrove Tuesday").lower() in told.lower()
 
