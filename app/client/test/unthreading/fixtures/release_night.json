@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 142,
+ "commands": 149,
  "day": 33,
  "month": 3,
  "day_of_month": 6,
@@ -105,11 +105,11 @@
    "calls_back": null,
    "terms": [],
    "taken": {
-    "term": "abner_nothing",
-    "kind": "nothing",
-    "name": "Ask for nothing",
+    "term": "abner_salt",
+    "kind": "secret",
+    "name": "Ask him to teach you something he knows",
     "brings": [],
-    "page": null
+    "page": "Salt"
    },
    "declinable": false,
    "let_go": {
@@ -233,6 +233,15 @@
    "ebba_notes": []
   },
   {
+   "id": "mustard_seed",
+   "kind": "ingredient",
+   "name": "Mustard seed",
+   "icon": "mustard_seed",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
    "id": "pearl_barley",
    "kind": "ingredient",
    "name": "Pearl barley",
@@ -255,7 +264,7 @@
    "kind": "ingredient",
    "name": "Sundew",
    "icon": "sundew",
-   "count": 1,
+   "count": 2,
    "no_more": false,
    "ebba_notes": []
   },
@@ -535,7 +544,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Mustard plaster",
+  "next_memory": "Barley water",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
