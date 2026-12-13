@@ -96,7 +96,11 @@ The card says what the cap cut: each plant `count` is what comes in now and `cli
 picked." for each plant cut ("so 2 aren't picked." for more than one) and "Not picked" under a plant that does not come.
 A cut plant is not kept for a later tending: each tending is clipped afresh. The offer's `brings` is the cut
 one, and the simulator holds the engine to it (`source_shown`). The finish check at serve cuts the bed the same way
-(`engine/supply/finish.py`), so a promise whose plant cannot come in time is not shown as keepable.
+(`engine/supply/finish.py`), so a promise whose plant cannot come in time is not shown as keepable. A binding past the
+cap is never sourceable: the load-time sourcing check (`engine/supply/guarantee.py`, `unsourced`, which the burnings'
+check in `content/forgettings/bound.py` reads) refuses it whatever its window, and the simulator's acceptance fork
+stops searching a commission that binds more than the shop can hold (`sim/guarantee/prune.py`), its cause naming the
+cap (`cap.past_cap`).
 
 ## A made remedy is promised, then called back for
 

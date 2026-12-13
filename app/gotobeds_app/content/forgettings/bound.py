@@ -1,7 +1,7 @@
 """The load-time check that every burning's herb-bed plants can be sourced in time (`bound_held.json` beside it holds the
 replies that cannot yet, each with the finding that names it). A bundle spends one of each plant it binds whatever it lights
-(`forget.Case.binds`), so a burning taken on needs them by the time it is burnt, with one sourcing a day
-(`engine.unsourced`): a forgetting from the day it is asked through its due day, a smoke on the day it is asked, since it is
+(`forget.Case.binds`), so a burning taken on needs them by the time it is burnt, with one sourcing a day and never
+more of a plant than the shelf's cap lets it hold (`engine.unsourced`): a forgetting from the day it is asked through its due day, a smoke on the day it is asked, since it is
 bound there and then at the counter.
 
 `check_bound(content, calendar, forgettings)`, per visit reply naming a forgetting (`forgets`) or performing a smoke

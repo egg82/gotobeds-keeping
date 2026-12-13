@@ -1,9 +1,10 @@
 """Why a fork could not finish: for each thing the work needs that the search never held, where its sources were accepted
-or refused, and for night work, each night's refusal. Ids, days and codes only."""
+or refused, or the cap it asks past (`cap.past_cap`), and for night work, each night's refusal. Ids, days and codes only."""
 
 from gotobeds_app.engine import (
     Open, Slot, State, World, call_work, counted, forget_work, night_work, offers, recipe_for, release_work,
 )
+from gotobeds_app.engine.supply.cap import past_cap
 
 from ..deadlines import work_needs
 
@@ -36,9 +37,11 @@ def cause(world: World, entry: Open, seen: tuple[State, ...]) -> str:
     parts: list[str] = []
     if recipe is not None and recipe.known_day > entry.due:
         parts.append(f"{recipe.id} known from day {recipe.known_day}")
-    for item, n in uses(world, entry):
-        if max((st.held(item) for st in seen), default=0) < n:
-            parts.append(f"{item} never held ({_sources(world, seen, item)})")
+    short = [(item, n) for item, n in uses(world, entry) if max((st.held(item) for st in seen), default=0) < n]
+    capped = {x: most for x, _, most in past_cap(world.content, short)}
+    for item, n in short:
+        parts.append(f"{item} {n} past the cap of {capped[item]}" if item in capped
+                     else f"{item} never held ({_sources(world, seen, item)})")
     if entry.at_night:
         parts.append(f"nights {_nights(world, seen, entry.visit)}")
     return "; ".join(parts) or "everything held, no path made and gave it in time"

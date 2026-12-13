@@ -61,3 +61,12 @@ def test_a_held_reply_now_sourced_fails_until_its_line_goes() -> None:
     wilf = {"held": [{"visit": "wilf_forget", "outcome": "wilf_forget_owed", "finding": "planted"}]}
     at = next(f"visits[{i}].on_outcome.wilf_forget_owed.forgets" for i, v in enumerate(LIB.content.visits) if v.id == "wilf_forget")
     assert check(LIB, wilf) == [(at, "held_sourced", ("wilf_agnes",))]
+
+
+def test_a_bundle_binding_more_of_a_plant_than_the_shelf_holds_is_never_sourced() -> None:
+    tom = next(f"visits[{i}].on_outcome.{k}.forgets" for i, v in enumerate(LIB.content.visits)
+               for k, r in v.on_outcome.items() if r.forgets == "tom_bryony")
+    five = _binding("tom_bryony", "bog_myrtle")
+    assert five.forgettings["tom_bryony"].binds.count("bog_myrtle") == 5 > 3
+    assert check(LIB, NONE_HELD) == [], "control: the shipped three bog myrtle are sourced in Tom's window"
+    assert check(five, NONE_HELD) == [(tom, "not_sourced_in_time", ("bog_myrtle",))]
