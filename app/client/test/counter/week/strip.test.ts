@@ -6,7 +6,7 @@ import type { StateView } from '../../../src/api';
 import { counterFrom } from '../../../src/counter/facts';
 import { plaque } from '../../../src/counter/scene';
 import { drawStrip } from '../../../src/counter/time/strip';
-import { FakeDocument, asDoc, asFake } from '../../dom';
+import { FakeDocument, asDoc, asFake, type FakeElement } from '../../dom';
 import lapsing from '../fixtures/lapse/state_commission_lapsing.json';
 
 const doc = asDoc(new FakeDocument());
@@ -26,7 +26,9 @@ const ringed = list(counter.week.map((d, i) => (i === 2 ? { ...d, rings: ['Ferry
 assert.deepEqual(asFake(ringed[2] as never).kids.map((k) => (typeof k === 'string' ? k : k.className + ':' + k.text)).filter((t) => t.startsWith('due:')),
   ['due:Ferry due', 'due:Girl due'], 'a ring falling due shows as "<strip> due" on its day');
 assert.ok(said(6).includes('what:Cobb'), 'Cobb shows on a day that passes');
-assert.ok(said(5).includes('sr:no play'), 'a passing day says so to a screen reader');
+assert.ok(said(5).includes('sr:passes by'), 'a passing day says so to a screen reader');
+const todayPasses = asFake(drawStrip(doc, counter.week.map((d, i) => (i === 0 ? { ...d, played: false } : d)), null)).querySelector<FakeElement>('.sr');
+assert.equal(todayPasses?.text, 'today, passes by', 'today and passing say both');
 assert.ok(said(0).includes('sr:today'), 'today says so to a screen reader');
 
 // The cart line sits under the strip as one paragraph, and is not drawn when the server sends none.
