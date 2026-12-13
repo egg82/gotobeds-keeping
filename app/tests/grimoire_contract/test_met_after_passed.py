@@ -15,12 +15,12 @@ def test_a_scene_passed_over_and_later_shown_meets_its_cast() -> None:
     assert "cobb" not in met(passed)
     shown = go(passed, w, "cobb_weighs")
     assert "cobb" in met(shown)
-    assert arriving(shown, w.content, ("cobb",)) == ()
+    assert arriving(shown, w.content, ("cobb",), ()) == ()
 
 
 def test_a_scene_shown_and_then_passed_over_again_leaves_its_cast_met() -> None:
     w = shipped().world()
     shown = go(new_game(1, w), w, "cobb_weighs")
     again = replace(shown, passed=("cobb_weighs",), results=(*shown.results, ("cobb_weighs", "seen")))
-    assert "cobb" in met(again) and arriving(again, w.content, ("cobb",)) == ()
+    assert "cobb" in met(again) and arriving(again, w.content, ("cobb",), ()) == ()
 

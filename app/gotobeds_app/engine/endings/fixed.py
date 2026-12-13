@@ -12,6 +12,7 @@ from ..content.model_when import When
 from ..state import State
 from ..world import World
 
+# A renewal pays as a keeping on purpose: docs/decisions/endings.md, "The patron who trusts you most picks the ending".
 NOT_REMEDIES = ("keeping", "calling_back", "forgetting")
 """Kinds of working that cause harm rather than undo it: any one of them rules the ending out."""
 

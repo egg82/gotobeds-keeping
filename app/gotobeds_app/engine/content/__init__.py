@@ -32,7 +32,8 @@ Keys, with optional ones marked `?`:
 
 ```
 villager:   {"id", "name", "role": "patron" | "regular" | "keeper", "portrait"?: sprite id, "arrival"?: [line id, ...] (at
-             least 1; read before the first beat that brings them to the counter), "source"}
+             least 1; read before the first beat that brings them to the counter, unless that beat's first line
+             `enters`), "source"}
 ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false),
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
              "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`),
@@ -58,6 +59,8 @@ line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" |
              step, to 7 on the step, none on the counter or the front), "light"?: "dawn" | "four_am" | "dusk" | "lamp"
              (figures and light only with a backdrop), "names_weekday"?: [weekday, ...] (at least 1; the weekdays the
              text names as one particular day, never a habit; the pool check keeps the line off the days it can play on),
+             "enters"?: bool (default false; the line brings its villager in: an arrival's narration, or a beat's first
+             line, which a first meeting then plays in place of the arrival, `standing/met.py`),
              and exactly one of "text": str | "spans": [span, ...] (at least 1)}
   span:     {"text", "points_at"?: [piece, ...] (at least 1), "cue"?: "yawn" | "door" | "back_door",
              "you"?: "address" | "subject" | "object" | "possessive"}   cue: a portrait beat ("yawn"), the shop door's
@@ -146,7 +149,7 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "aftermath"?: line id in the shop's voice (a done slot that played the scene closes on it, no vignette drawn),
              "heavy"?: bool (default false; a heavy beat's slot closes on its `aftermath`, else a warm line, and the next
                       slot of the day on a warm line)}
-ring:       {"id", "name", "villager": id (the patron whose keeping it is), "kept": villager id | null (who the ring keeps, whose face it shows; null for someone with no portrait or a thing), "threading": ring threading case id, "due": "MM-DD" (the day
+ring:       {"id", "name", "subject" (the whole phrase a line names it by mid-sentence: "the ferryman's keeping"; nothing is added to it), "strip" (its short label with no article for the week strip: "Ferry"), "villager": id (the patron whose keeping it is), "kept": villager id | null (who the ring keeps, whose face it shows; null for someone with no portrait or a thing), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}
 rumour:     {"id", "day": int >= 1 (the game day it is about), "line": line id (any villager may speak it),
@@ -187,8 +190,8 @@ from .error import SOURCES, ContentFormatError
 from .model_grimoire import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Used
 from .parse_grimoire import grimoire_from_data
 from .model_content import Content
-from .model import DaylightForm, Line, News, Pick, Piece, Reply, Rumour, Span, Term, Villager, Visit, When
-from .model_days import Days, PlayedDay, Riding, Scene, Unplaced, Want
+from .model import DaylightForm, Line, News, Pick, Piece, Reply, Span, Term, Villager, Visit, When
+from .model_days import Days, PlayedDay, Riding, Rumour, Scene, Unplaced, Want
 from .model_stock import CounterRemedy, Ingredient, Recipe, Ring, Sourcing, Supply
 from .assessor import Assessor, Sign, Stage, assessor_from_data
 from .model_saltcote import Child, Saltcote

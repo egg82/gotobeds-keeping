@@ -10,7 +10,7 @@ from tests.content_contract.build import content, data, entry, listing
 
 def with_ring(holders: tuple[str, ...] = ("ann",), **reply: Any) -> dict[str, Any]:
     d = data()
-    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "kept": None, "threading": "ring_a", "due": "09-29",
+    d["rings"] = [{"id": "rg", "name": "Ann's keeping", "subject": "Ann's keeping", "strip": "Ann", "villager": "ann", "kept": None, "threading": "ring_a", "due": "09-29",
                    "holders": list(holders), "source": "draft"}]
     entry(d, "visits", "ann_visit")["on_outcome"]["o_tonic"] |= reply
     return d
@@ -30,6 +30,20 @@ def test_a_ring_without_holders_is_refused(holders: Any) -> None:
         del d["rings"][0]["holders"]
     else:
         d["rings"][0]["holders"] = holders
+    with pytest.raises(ContentFormatError) as error:
+        content(d)
+    assert error.value.where.startswith("rings[0]")
+
+
+def test_a_ring_names_its_subject_for_prose_and_its_short_label_for_the_strip() -> None:
+    ring = content(with_ring()).rings[0]
+    assert (ring.subject, ring.strip) == ("Ann's keeping", "Ann")
+
+
+@pytest.mark.parametrize("field", ["subject", "strip"])
+def test_a_ring_without_its_subject_or_strip_is_refused(field: str) -> None:
+    d = with_ring()
+    del d["rings"][0][field]
     with pytest.raises(ContentFormatError) as error:
         content(d)
     assert error.value.where.startswith("rings[0]")

@@ -147,11 +147,11 @@ def for_whom(owing: list[Open], obliging: bool) -> Open:
     return owing[0] if obliging else min(owing, key=lambda o: o.due)
 
 
-def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool) -> Command | None:
+def _owed_work(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool, delays: bool) -> Command | None:
     """A holding threading or renewal the night allows now, else a remedy on the shelf set aside for a promise (`for_whom`),
     else a make `make` would accept now of a remedy owed and not held, set aside for its promise, or of a want
     holding the slot; none of them for a
-    visit in `avoid`."""
+    visit in `avoid`. With `delays`, a remedy held or made for a commission is set aside only on its due day (till then not lacking)."""
     listed = (*night_work(state, world), *release_work(state, world), *call_work(state, world), *forget_work(state, world))
     ready = {w.visit for w in listed if w.refused is None} - avoid
     ready |= {r.ring for r in renewals(state, world) if r.refused is None}
@@ -161,16 +161,17 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
         return thread
     owing = [o for o in state.ledger if o.owes is not None and not o.set_aside and o.visit not in avoid]
     held = [o for o in owing if state.held(o.owes or "") > 0]
-    if held:
-        return SetAside(for_whom(held, obliging).visit)
-    lacking = {o.owes for o in owing}
+    due = [o for o in held if not delays or o.due <= state.day]
+    if due:
+        return SetAside(for_whom(due, obliging).visit)
+    lacking = {o.owes for o in owing if o not in held}
     recipe = next((r for r in makeable(state, world) if r.makes in lacking or r.id in wanted_now(state, world)), None)
     needed = {x for o in state.ledger if o.calls is not None and o.visit not in avoid
               for x in calling_needs(world, o.calls) if state.held(x) == 0}
     if recipe is None:
         return source_for(state, world, lacking, needed)
     promised = [o for o in owing if o.owes == recipe.makes]
-    return Make(recipe.id, for_whom(promised, obliging).visit if promised else None)
+    return Make(recipe.id, for_whom(promised, obliging).visit if promised and not delays else None)
 
 
 def source_for(state: State, world: World, lacking: set[str | None], needed: set[str]) -> Source | None:
@@ -228,22 +229,22 @@ class _Plan:
     lacking: bool = False
 
 
-_plans_of: list[tuple[State, World, Library, dict[tuple[frozenset[str], bool], _Plan]]] = []
+_plans_of: list[tuple[State, World, Library, dict[tuple[frozenset[str], bool, bool], _Plan]]] = []
 
 
-def _plan(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool) -> _Plan:
+def _plan(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool, delays: bool) -> _Plan:
     """`_planned`, kept for the state asked about last: a step asks the same state once per retry, and only the draws
     differ between them."""
     if not _plans_of or _plans_of[0][0] is not state or _plans_of[0][1] is not world or _plans_of[0][2] is not library:
         _plans_of[:] = [(state, world, library, {})]
     kept = _plans_of[0][3]
-    if (avoid, obliging) not in kept:
-        kept[avoid, obliging] = _planned(state, library, world, avoid, obliging)
-    return kept[avoid, obliging]
+    if (avoid, obliging, delays) not in kept:
+        kept[avoid, obliging, delays] = _planned(state, library, world, avoid, obliging, delays)
+    return kept[avoid, obliging, delays]
 
 
-def _planned(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool) -> _Plan:
-    work = _owed_work(state, library, world, avoid, obliging)
+def _planned(state: State, library: Library, world: World, avoid: frozenset[str], obliging: bool, delays: bool) -> _Plan:
+    work = _owed_work(state, library, world, avoid, obliging, delays)
     if work is not None:
         return _Plan(command=work)
     targets = [v for v in serve_targets(state, library, world) if v.id not in avoid]
@@ -266,12 +267,12 @@ def _planned(state: State, library: Library, world: World, avoid: frozenset[str]
 
 
 def working_player(state: State, library: Library, world: World, rng: random.Random, obliging: bool,
-                   avoid: frozenset[str] = frozenset()) -> Command:
+                   avoid: frozenset[str] = frozenset(), delays: bool = False) -> Command:
     """The `diligent` (or `obliging`) player's choice, leaving alone every visit in `avoid`: never served, handed over
     or threaded, and let go when it is at the counter."""
     if (guided := _guided(state, library, world, rng, obliging)) is not None:
         return guided
-    plan = _plan(state, library, world, avoid, obliging)
+    plan = _plan(state, library, world, avoid, obliging, delays)
     if plan.command is not None:
         return plan.command
     if plan.serve is not None:

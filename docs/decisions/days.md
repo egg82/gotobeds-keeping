@@ -101,7 +101,10 @@ cheated of time:
   passes on its own is refused too, and so is a wait for the carter when no carter sourcing would be accepted on its
   arrival afternoon (`no_sourcing_on_arrival`: the shop holds nothing he takes). So is a wait that would carry a promise past its day (`owed_between`): work promised
   and not set aside whose due day is today or a day the wait passes, keyed on the due day alone. A ring's slack does
-  not count (letting a ring give way is a choice the game offers), nor does a commission not yet diagnosed. End still
+  not count (letting a ring give way is a choice the game offers), nor does a commission not yet diagnosed. On a morning the cart comes that afternoon and one of his
+  sourcings would be accepted then, the wait for the carter lands on this afternoon: only the morning is given up and
+  no day passes ("Wait for the carter: this afternoon", the slot named by its own label; `app/gotobeds_app/engine/wait.py`,
+  `_later_today`). End still
   moves a day at a time, so the player is never trapped. Ending a slot shows the same way what it
   lets go and what lapses, and the calendar offers only the waits the rules allow now; both come from engine previews
   that the committed command takes its result from.
@@ -238,7 +241,9 @@ unless it is the morning. The server says it (the state's `end_lands`, from the 
 vocabulary entry). When it lands on the next slot the label is "End morning" as ever.
 The counter shows the week ahead as a strip of seven days at the head of the ledger column, today first (the state's `week`, from the same run as
 `end_lands`): a day play lands on is a raised board and a day that passes is flat and dim, so the greyed cell says it and the label does not.
-A day carries the village's name for it ("Carter", "Cobb", "Chalk") and "<first name> due" where a commission is last servable. Today's cell
+A day carries the village's name for it ("Carter", "Cobb", "Chalk") and "<first name> due" where a commission is last servable,
+and "<strip> due" on a ring's last renewable day, the ring's own short label ("Ferry due"; a ring chosen to give way shows on
+no day; design ruling, #963). Today's cell
 carries the weekday and the village's name, so the plaque under it keeps the hours and the law, and the back room's plaque keeps its own date. The
 End sheet says what the skipped days pass in the same composed line the page shows after them (`skip_line`), not a second composer, without the count ("Three days later."): its button already says where play lands. A pass that has only the count to say leaves `skip_line` empty, and the sheet keeps "The day ends and the next begins."; when `skip_line` is said, it stands where that line would. The page does no
 date arithmetic, and the strip changes no state.
@@ -252,7 +257,7 @@ The wait for an arrival is offered on the settled counter, never in a visit: in 
 gone, quieter than any primary, whenever something on the ledger is blocked on an arrival, later today or on a later day
 ("Every played day is worth playing", "A wait"). Something on the ledger is an owed remedy, an owed hand-over, a trade
 coming, or a want. It is one of the calendar's own waits, from the same engine preview, labelled with the day it lands
-on ("Wait for the carter: Tuesday 3 February"). An event's goods unblock it when the recipe it needs cannot be made
+on ("Wait for the carter: Tuesday 3 February"), or "this afternoon" when the arrival that unblocks it is today's cart. An event's goods unblock it when the recipe it needs cannot be made
 now, is known by then, and lacks only what the event brings (`app/gotobeds_app/engine/supply/blocked.py`). With nothing on the ledger
 blocked there is no wait button, however much stock the shop holds.
 
