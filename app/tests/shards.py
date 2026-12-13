@@ -13,7 +13,8 @@ from collections import Counter
 from collections.abc import Callable, Mapping
 
 NAMED: dict[str, list[str]] = {
-    "sim": ["sim_contract", "snapshot_contract", "content", "limits_contract"],
+    "sim": ["sim_contract", "limits_contract"],
+    "content": ["snapshot_contract", "content"],
     "branch": ["branch_contract", "api_counter_contract", "ending_contract", "db", "tools"],
 }
 REST = "rest"

@@ -218,6 +218,12 @@ and writing it in the notebook he kept for the door (`cobb_back_door`, ruling on
 routine, not a stage. His stages end with the freeze after a fixed ending (#217), which keeps only that ending's own
 scenes; a test pins that none of his comes after the ending day.
 
+Until the shopkeeper has met him (his introduction, `cobb_introduced`, has recorded `seen`), no day the page shows names
+him: his calendar event reads "The inspector" (village name "Inspector") on the strip, the wall calendar, the saves list,
+the waitable list and every preview (design ruling on #981). The words and the scene are the content's, `unmet` in
+`assessor.json`; `api/day_views.py` swaps them in at the one place every shown day passes (`day_at`, `day_shown`), keyed
+on that result and never on text. The calendar's own names stay Cobb's.
+
 ## A regular's sign points at one patron's work, and only once the shop has done it
 
 A regular comes in for something ordinary and mentions a bit of luck that is really a sign of the magic (story bible,
@@ -440,6 +446,27 @@ the difference between dawn and dusk on day 284.
 - **Rejected:** keying the back step on Ebba's list staying empty. The names on the list are the patrons letting go, not
   the shopkeeper, and the bible makes the back step the end of the gauge.
 - **Built:** the regulars no longer using the back door once she stands there (the next section).
+
+## Ebba's back-step line is held back for the day she arrives
+
+Ebba's line at the back step ("Ebba is standing at the back step, a yard from the door. She doesn't knock, and she doesn't
+come in.") played word for word on every played morning after she reached the step, up to 40 times in a run (a playtest's
+finish run; design ruling on #976, 2026-12-12). The scene's own line now plays in full on the day her post changes
+(`app/gotobeds_app/engine/marsh/figure.py`, `moved`: her post on the day is not the one the day before, a reading of her position and never of text),
+which in today's content is the day she arrives, since she stays at the step. On every other day she rides along, the
+figure's `again` list says one line in its place, the nth for the scene recorded n times before in `State.results`, never a
+roll and never stored. A second full line, if her place ever changes again, counts as a play, so the bag goes on from there
+and never repeats. The last line may repeat only past the end.
+
+The bag is sized from the sim: the worst run plays the line on 40 played days (the policy that tries every answer, `--reach`
+with 30 seeds), the pooled p95 over the route and play policies (the coverage policies left out) is 36, and the bag is 37
+lines (`app/tests/marsh_contract/figure/test_figure_bag.py`). The lines are the shop's, addressing the keeper as "you", each a small
+detail of her standing there and never a new fact about where she is, and none claims weather, season or light, since the
+line plays in any.
+
+- **Rejected:** a roll or a day-of-year pick: the count of recorded plays is the same on a replay and on a save loaded later.
+- **Rejected:** a per-play record of her post to find a place change: the day her post changes already follows from the
+  workings, and nothing new is stored, so `FORMAT` stays.
 
 ## A regular's sign rides along when its condition first holds
 

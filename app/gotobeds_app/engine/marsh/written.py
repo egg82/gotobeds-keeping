@@ -12,6 +12,7 @@ from ..content.assessor import ItemLines
 from ..state import State, replace
 from ..stock import take
 from ..world import World
+from .figure import step_lines
 
 
 def stage_of(world: World, scene: str) -> Stage | None:
@@ -95,10 +96,10 @@ def item_lines(state: State, world: World, scene: str, lines: tuple[str, ...], a
     """`lines`, or on a stage played n times before its nth again-scene's lines (the last one past the end), with the
     stage's `found` lines (`_found_lines`) added after the line named by `found.after` or the again-scene's `after` when
     the visit names an item, its `took` lines after those when it takes it, and the `instead` lines in place of the ones
-    they name."""
+    they name. A scene that is no stage's is Ebba's back-step scene or nothing (`marsh/figure.py`, `step_lines`)."""
     stage = stage_of(world, scene)
     if stage is None:
-        return lines
+        return step_lines(state, world, scene, lines)
     before = _before(state, stage, at_counter)
     again = stage.again[min(len(before), len(stage.again)) - 1] if stage.again and before else None
     lines = lines if again is None else again.lines

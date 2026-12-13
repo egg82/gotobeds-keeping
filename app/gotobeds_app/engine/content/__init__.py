@@ -199,7 +199,7 @@ from .model_content import Content
 from .model import DaylightForm, Line, News, Pick, Piece, Reply, Span, Term, Villager, Visit, When
 from .model_days import Days, PlayedDay, Riding, Rumour, Scene, Unplaced, Want
 from .model_stock import CounterRemedy, Ingredient, Recipe, Ring, Sourcing, Supply
-from .assessor import Assessor, Sign, Stage, assessor_from_data
+from .assessor import Assessor, Sign, Stage, Unmet, assessor_from_data
 from .model_saltcote import Child, Saltcote
 from .model_endings import ENDING_KINDS, EndingType, Endings, Stand
 from .parse_endings import endings_from_data
@@ -218,7 +218,7 @@ from .parse_entries import (
 from .parse_visits import days_from_data, scene_from_data, visit_from_data
 
 __all__ = [
-    "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Customer", "Customers", "customers_from_data", "Figure", "figure_from_data", "Idle", "Vignette", "idle_from_data", "AT_NEED", "INTRODUCED_WHEN", "Introduction", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Paid", "Shown", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
+    "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "Unmet", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Customer", "Customers", "customers_from_data", "Figure", "figure_from_data", "Idle", "Vignette", "idle_from_data", "AT_NEED", "INTRODUCED_WHEN", "Introduction", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Paid", "Shown", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "DaylightForm", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Want", "Villager", "Visit", "News", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
     "villager_from_data", "visit_from_data", "When",

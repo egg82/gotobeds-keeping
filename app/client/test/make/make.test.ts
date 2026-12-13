@@ -100,8 +100,8 @@ assert.deepEqual([fog.refused, fog.needs, fog.short, fog.cost.map((f) => f.say)]
   ['not_in_stock', ["Needs angelica and comfrey · Ebba's herb bed, afternoons"], 'angelica and comfrey', ['Takes 2 hours']]);
 const bottle = rowOf(due.recipes.find((r) => r.id === 'chestnut_bottle')!, due.slot);
 assert.deepEqual(bottle.needs, ['Needs horse chestnuts · Traded by Wat', 'Needs spirits · The carter, Tuesday and Friday afternoons']);
-assert.equal(refusedName('Make fog syrup', fog.hours, 'not_in_stock', 'Morning', fog.short), 'Make fog syrup: takes 2 hours, needs angelica and comfrey');
-assert.equal(refusedName('Make tea', 2, 'not_enough_hours', 'Morning', 'valerian'), 'Make tea: takes 2 hours, more than are left, needs valerian');
-assert.equal(refusedName('Make tea', 2, 'slot_closed', 'Night'), 'Make tea: takes 2 hours, the shop is shut this night');
-assert.equal(refusedName('Make tea', 2, 'slot_closed', 'Afternoon', 'valerian'), 'Make tea: takes 2 hours, the shop is shut this afternoon, needs valerian');
+assert.equal(refusedName('Make fog syrup', fog.hours, 'not_in_stock', 'morning', fog.short), 'Make fog syrup: takes 2 hours, needs angelica and comfrey');
+assert.equal(refusedName('Make tea', 2, 'not_enough_hours', 'morning', 'valerian'), 'Make tea: takes 2 hours, more than are left, needs valerian');
+assert.equal(refusedName('Make tea', 2, 'slot_closed', 'night'), 'Make tea: takes 2 hours, the shop is shut tonight');
+assert.equal(refusedName('Make tea', 2, 'slot_closed', 'afternoon', 'valerian'), 'Make tea: takes 2 hours, the shop is shut this afternoon, needs valerian');
 assert.deepEqual(rowOf(due.recipes.find((r) => r.id === 'sleep_tea')!).needs, [], 'a make the stock covers says nothing of it');

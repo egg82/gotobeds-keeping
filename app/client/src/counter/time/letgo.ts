@@ -2,7 +2,7 @@
 // let go for the rest of the day in the shop's line, the hours left unspent, and what lapses as the day turns. The page
 // states what the preview says and works nothing out.
 import type { AheadView, EndSlotPreviewView, StayView } from '../../api';
-import { dayText, nightText, type SlotFacts } from '../facts';
+import { dayText, nightText, slotPhrase, type SlotFacts } from '../facts';
 import { listed } from '../needs';
 import { figure, plural, type Part } from '../figure';
 
@@ -33,7 +33,7 @@ function unseenLine(preview: EndSlotPreviewView, slot: SlotFacts): string | null
   if (unseen.length === 0) return null;
   const first = [...new Set(unseen.flatMap((beat) => beat.who.map((p) => p.name.split(' ')[0] ?? p.name)))];
   const shop = unseen.some((beat) => beat.who.length === 0);
-  const when = slot.id === 'night' ? 'tonight' : `this ${slot.label.toLowerCase()}`;
+  const when = slotPhrase(slot.id);
   const withWho = first.length === 0 ? '' : `with ${listed(first)}`;
   const where = first.length === 0 ? 'in the shop' : shop ? `${withWho}, and something in the shop` : withWho;
   return `There's more to ${when}${first.length > 0 && shop ? ',' : ''} ${where}. Ending now passes it by.`;

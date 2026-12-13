@@ -4,7 +4,7 @@
 // when they refuse it and a line for what the stock lacks and where it comes from (`missing`, #576), and its Make stood
 // down as End is (#413): greyed, its name saying why, a tap only moving the focus to the sheet's close.
 // A recipe someone is owed asks who it is for: each owed commission the API lists, or the shelf. The one owed is chosen
-// when there is only one (and can be changed); with two or more nothing is, and Make waits until the player picks.
+// when there is only one (and can be changed); with two or more nothing is, and Make waits until the player picks, its card saying "Choose who it's for." till then.
 // During making's guided First only the guided recipe's button acts, lit, with the step's words above the cards, and
 // who it is for stays as the API chose. Who each card is for, once picked, is kept in the save's place.
 import './make.css';
@@ -69,15 +69,17 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null, kept: st
   const name = row.forgotten ? blankLabel(doc) : el(doc, 'b', row.author === 'ebba' ? 'makes ebba' : 'makes', row.makes);
   const needs = el(doc, 'div', 'needs-lines');
   const drawNeeds = (): void => needs.replaceChildren(...needsFor(row, aside).map((line) => el(doc, 'p', 'needs', line)));
+  const ask = row.refused === null && aside === undefined ? el(doc, 'p', 'needs', "Choose who it's for.") : null;
   const picked = (chosen: string | null): void => {
     aside = chosen;
+    ask?.remove();
     if (row.refused === null) make.disabled = false;
     drawNeeds();
     chose(chosen);
   };
   drawNeeds();
   const who = asks ? [forWhom(doc, row, lit !== null, aside, picked)] : [];
-  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, priceEl(doc, row.cost, 'cost'), needs, make);
+  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, ...(ask === null ? [] : [ask]), priceEl(doc, row.cost, 'cost'), needs, make);
 }
 
 /** A stood-down Make's tap: the focus moves to the sheet's close, the way back to the counter. */
@@ -114,7 +116,7 @@ export class MakeSheet implements PageState {
     const lit = (id: string): boolean | null => (guide === null ? null : id === guide.recipe);
     const chose = (recipe: string) => (aside: string | null): void => { this.aside[recipe] = aside; this.stack.kept(); };
     const cards = this.counter.recipes.map((recipe) =>
-      card(doc, rowOf(recipe, this.counter.slot), this.send, lit(recipe.id), this.aside[recipe.id], chose(recipe.id), this.counter.slot.label));
+      card(doc, rowOf(recipe, this.counter.slot), this.send, lit(recipe.id), this.aside[recipe.id], chose(recipe.id), this.counter.slot.id));
     const list = el(doc, 'ul', 'recipes', ...cards);
     list.setAttribute('aria-label', 'Recipes');
     const sheet = sheetOf(el(doc, 'div', 'sheet make-sheet', el(doc, 'div', 'sheet-head', el(doc, 'b', '', 'Mortar'), close)));
