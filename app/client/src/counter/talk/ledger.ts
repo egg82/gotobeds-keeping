@@ -9,7 +9,7 @@
 import type { LedgerView, LineView, RecipeView, TermView, WantView } from '../../api';
 import type { LetGoAsk } from '../time/let-it-go';
 import { el } from '../dom';
-import { costFigures, dayFactsOf, dayText, type SlotFacts } from '../facts';
+import { costFigures, dayFactsOf, dayText, slotPhrase, type SlotFacts } from '../facts';
 import { namesText, needsLines } from '../needs';
 import { priceEl } from '../figure';
 import { bookAwayNote } from '../room/assessor';
@@ -60,7 +60,7 @@ export function askedText(term: TermView): string {
 /** When a villager calls back, from the slot the API gives and today's day number: "this afternoon", "tomorrow
  * morning", or "on Tuesday morning". */
 export function callBackWhen(back: NonNullable<LedgerView['calls_back']>, today: number): string {
-  if (back.day.day === today) return `this ${back.slot}`;
+  if (back.day.day === today) return slotPhrase(back.slot);
   if (back.day.day === today + 1) return `tomorrow ${back.slot}`;
   return `on ${dayFactsOf(back.day).weekday} ${back.slot}`;
 }

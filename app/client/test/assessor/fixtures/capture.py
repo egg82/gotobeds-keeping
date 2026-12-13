@@ -17,7 +17,8 @@ def main(out: Path) -> None:
     from gotobeds_app.content import load_content
 
     world = load_content().world()
-    start = engine.State(seed=SEED, day=1, slot=engine.Slot.MORNING, hours_left=4, turn=0)
+    # Played past day 4, where Cobb is introduced: his name is shown, not "The inspector".
+    start = engine.State(seed=SEED, day=1, slot=engine.Slot.MORNING, hours_left=4, turn=0, results=(("cobb_introduced", "seen"),))
     three = replace(start, workings=tuple((d, "keeping") for d in (8, 15, 22)))
     states = {
         # Friday after the seal: sealed till Tuesday, the book away, next Thursday hanging on Saturday's chalk.
@@ -27,7 +28,7 @@ def main(out: Path) -> None:
         # A week worked, before its Saturday: nothing yet, and what a stuck mark would bring.
         "climbing": replace(start, day=12, workings=((8, "keeping"),)),
         # Cobb's April count day, which Wat's third visit makes a played day, with Gran not kept: the count on the plaque.
-        "counted": replace(start, day=81, results=(("bryony_keep_gran", "left"), ("agnes_walks_home", "seen"))),
+        "counted": replace(start, day=81, results=(("cobb_introduced", "seen"), ("bryony_keep_gran", "left"), ("agnes_walks_home", "seen"))),
     }
     for name, state in states.items():
         view = assessor_view(state, world)
