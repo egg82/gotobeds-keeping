@@ -10,4 +10,4 @@ class Problem:
     detail: tuple[str, ...] = ()
     """For `case_fails`, the `check_case` failure codes; for `not_offered_in_time`, the ingredient ids short; for
     `event_day_unplayed`, the day; for `arrival_entrances`, how many lines of the arrival `enters`; for `same_answer` and
-    `stale_repeats`, the other case's id; otherwise empty."""
+    `stale_repeats`, the other case's id; for `let_go_unkeyed`, the beat that lets go; otherwise empty."""
