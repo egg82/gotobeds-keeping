@@ -60,7 +60,7 @@ def test_the_notice_on_thursday_60_is_warned_of_on_the_last_played_day_before_it
     branch = climb(library(), warning)
     acted = {c.day: c.stage.id for c in calls(branch.run.state, world) if c.stage is not None}
     assert branch.came and acted.get(60) == "notice" and not any(s != "weighs" for d, s in acted.items() if d != 60)
-    seen = [b for b, _ in branch.run.state.results if b in ("wat_warns_cobb", "cobb_notice")]
+    seen = [b for b, x in branch.run.state.results if b in ("wat_warns_cobb", "cobb_notice") and x == "seen"]
     assert seen == ["wat_warns_cobb", "cobb_notice"], "warned of on the last played day before, told on Thursday 60 itself"
 
 

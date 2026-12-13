@@ -30,7 +30,10 @@
     "name": "Salve for reed cuts",
     "icon": "honey",
     "count": 1,
-    "no_more": true
+    "no_more": true,
+    "ebba_notes": [
+     "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+    ]
    },
    {
     "id": "salt",
@@ -38,7 +41,8 @@
     "name": "Salt",
     "icon": "salt",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "valerian",
@@ -46,7 +50,8 @@
     "name": "Valerian",
     "icon": "valerian",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    }
   ],
   "recipes": [],
@@ -102,7 +107,8 @@
      "season": "harvest",
      "weather": "rain"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    },
    {
     "ring": "maud",
@@ -116,7 +122,8 @@
     "due": null,
     "is_due": false,
     "holds_through": null,
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    }
   ],
   "night_work": [],
@@ -124,6 +131,7 @@
   "call_work": [],
   "forget_work": [],
   "stay_up": null,
+  "night_taken_by": "keeping",
   "trust": [
    {
     "patron": {
@@ -238,6 +246,7 @@
   },
   "figures": [],
   "assessor": {
+   "unmet_name": null,
    "level": 0,
    "stage": null,
    "stages": [
@@ -423,7 +432,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -442,7 +452,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -469,7 +480,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -496,7 +508,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -523,7 +536,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -542,7 +556,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -561,7 +576,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",

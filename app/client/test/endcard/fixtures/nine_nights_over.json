@@ -29,7 +29,8 @@
    "name": "Eel",
    "icon": "fish",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "sundew",
@@ -37,7 +38,8 @@
    "name": "Sundew",
    "icon": "sundew",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "valerian",
@@ -45,7 +47,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],
@@ -63,7 +66,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -77,7 +81,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_ferry",
@@ -91,7 +96,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_alms",
@@ -105,7 +111,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -113,6 +120,7 @@
  "call_work": [],
  "forget_work": [],
  "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {
@@ -227,6 +235,7 @@
  },
  "figures": [],
  "assessor": {
+  "unmet_name": null,
   "level": 0,
   "stage": null,
   "stages": [
@@ -240,7 +249,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the sundew to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,
@@ -408,7 +417,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -435,7 +445,8 @@
    },
    "played": false,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -462,7 +473,8 @@
    },
    "played": false,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -485,7 +497,8 @@
    },
    "played": false,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -504,7 +517,8 @@
    },
    "played": false,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -531,7 +545,8 @@
    },
    "played": false,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -550,7 +565,8 @@
    },
    "played": false,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   }
  ],
  "week_cart": "Next cart, Friday: cloves, pearl barley, goose fat.",

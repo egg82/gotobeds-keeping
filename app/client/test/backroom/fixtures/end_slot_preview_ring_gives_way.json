@@ -114,8 +114,10 @@
      "closed": [],
      "season": "harvest",
      "weather": "rain"
-    }
-   }
+    },
+    "night_work": true
+   },
+   "let_lapse": false
   }
  ],
  "skipped": [

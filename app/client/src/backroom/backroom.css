@@ -47,6 +47,10 @@
 /* The night's work in the ledger: each piece as a slip with its price, and what the last working said. */
 .work-slip { width: 100%; min-width: 0; justify-content: start; justify-items: start; }
 .work-slip .price { font-size: .85em; color: #7a4d0b; }
+/* A greyed card keeps the idle frame on the dark panel, like Stay up's, and its words go light and dim so every line stays
+   readable: the idle frame's half-opacity would sink them (the slip's own words are dark, for paper). */
+.counter.back :is(.work-slip, .stay-up, .unthread-now)[aria-disabled="true"] { opacity: 1; color: var(--g6); }
+.counter.back :is(.work-slip, .stay-up, .unthread-now)[aria-disabled="true"] :is(.k, .price, .why) { color: var(--g6); }
 .back .said { width: 100%; box-sizing: border-box; }
 .back .said .line { font-size: 1em; }
 
@@ -73,10 +77,13 @@
 .wall-hang { display: flex; flex-direction: column; min-width: 0; min-height: 0; gap: calc(var(--u) * 2px); }
 .wall-hang > .keepings { flex: 0 1 auto; }
 .renew-bar { flex: none; display: flex; flex-direction: column; align-items: stretch; min-width: 0; padding-bottom: .3em; }
-/* With several slack rings a frame's art and words are the button that chooses it; the chosen one is outlined in amber. */
+/* A slack ring's art and words are the button that chooses it, lit on hover like the wall's other controls; the chosen one
+   is outlined in amber, and so is the night slip it chooses when the night's work lists it. */
 .keep .pick { display: flex; flex-direction: column; align-items: center; gap: .15em; padding: 0; border: 0; background: none;
   color: inherit; font: inherit; cursor: pointer; }
-.keep.chosen { outline: var(--fw) solid var(--amb); outline-offset: calc(var(--fw) * -1); }
+.keep.slack:has(> .pick:hover) { --fr: var(--f-live_hi); }
+.keep .pick:focus-visible { outline: calc(var(--u) * 2px) solid var(--amb); outline-offset: 2px; }
+.keep.chosen, .work-slip.chosen { outline: var(--fw) solid var(--amb); outline-offset: calc(var(--fw) * -1); }
 
 /* A slack ring's renewal, under the wall: the counter's .obj button, with the price under the word (new for #76), said once. */
 .renew-bar .renew { flex-direction: column; align-items: flex-start; gap: .15em; padding: .35em .9em; font-size: 1em; text-align: left;

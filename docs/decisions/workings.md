@@ -26,8 +26,15 @@ Nights are the scarce thing; each working's price lands where the player can't i
   2026-11-30) is a sleepless night buying an extra night of work; it is offered at night, once a night, buying a night
   slot's 6 hours, and excludes a releasing in both orders: a night spends at most one morning, or one slept-through
   morning would pay twice. The morning then passes as a releasing's does. It is offered only on a night with work that
-  can be done tonight, now or once its hours are bought (refused `no_work_tonight` otherwise): a morning is never lost
-  for nothing (#746).
+  can be done tonight, now or once its hours are bought, and a releasing is not that work, since the stay-up rules it out
+  (refused `no_work_tonight` otherwise): a morning is never lost for nothing (#746, #974). A back-room card greyed because tomorrow morning is already spent says so on the card, keyed on the refusal code and
+  on what spent it (a releasing or a stay-up): "Not tonight. Unthreading has already cost tomorrow morning's sleep." or
+  "Not tonight. Staying up has already cost tomorrow morning's sleep." (#974). Every other greyed night-taking card says
+  why too, keyed on the refusal code and on `night_taken_by`, the working that took the night's hours: a card left over
+  after an unthreading says the unthreading line, after a forgetting, a calling back or a tied-off keeping (a threading or
+  a renewal) its own "has already taken the night", and when no night is left at all, "Nothing more can be done tonight."
+  A greyed card keeps its ordinary layout and title, and a forgetting short of memories keeps its own line (#974). It draws as Stay up's does, the idle frame on the dark panel at full opacity with light words, never on pale paper, and its reason reads at 4.5:1 or better (pinned by `app/client/render/room/greyed-slip.mjs`). Before the player commits, while a releasing is still owed, Stay up's own line adds "No unthreading tonight after
+  this", and an unthreading's adds "No staying up tonight after this" while Stay up is still open (#974).
 - **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
   forgetting's preview. A price you pick becomes "the jar I never use". Forgetting resets that recipe's mastery count,
@@ -97,7 +104,17 @@ night it is threaded: it falls due on that date a year on, whatever it was asked
 Bryony asks, not a term the magic knows (owner, 2026-12-01). So Gran, kept in February, is still kept in April. The
 threading's card says the term before the night is spent ("Holds till «date»", the API's `holds_till`, the day `renew`
 hangs the ring for), since a player who asked for a wedding would otherwise learn the real end only after paying the years. A slack ring is renewed from the wall at night as a working of its own, at the next keeping's price; a
-tight one offers nothing to renew. Renewing is one action on the ring's own screen, with no threading to play: the wall's
+tight one offers nothing to renew. A ring the shopkeeper chose to let give way, serving a reply whose `lapses` names it
+(docs/decisions/counter.md, "A choice shows what each way costs"), is never renewed: the save records the choice on the ring
+(`Hung.let_lapse`), the wall says the day it gives way and offers no renewal, and `Renew` refuses it `no_renewal` (design
+ruling, #963: that is the choice the player made). A slack ring whose last renewable night (`holds_through`) falls in the
+week strip's week is night work too: the night's list carries it as a slip with the wall's Renew label and price, it is
+renewed from that slip, and the wall's bar offers it no Renew of its own, since one action has one place
+(docs/decisions/principles.md, "One action, one word, one place"); the back room's "work waiting" step counts that same
+set and no other ring (design ruling, #963: renewing is night work, so it belongs where the player chooses night work).
+Every slack ring on the wall is a control, lit on hover like the wall's others: tapping it chooses it for the bar's one
+Renew, or, for a ring the night's work lists, outlines and brings into view its night slip, wholly clear of the bar that sticks over a phone's page (design ruling, #963: a
+playtester found renewing only by tapping a ring by accident; checked in a browser by `app/client/render/room/chosen-slip.mjs`). Renewing is one action on the ring's own screen, with no threading to play: the wall's
 "Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
 (design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that
 plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unthread it"
@@ -127,7 +144,12 @@ real problem, and dropping any ring of the pair leaves the others finishable. Ho
 How often a slept-through morning falls on a day nobody plays is a readout too, never a threshold: the simulator prints it
 per run (`docs/engineering/simulator.md`, "Simulator"), and the design session takes the numbers to the owner.
 
-A ring shows the face of the person it keeps, which is its `kept` field in `rings.json`, never the patron whose keeping it is (`villager`), a holder or anything read from its name (owner, 2026-12-05, #574). Gran's ring keeps Nan, Bryony's keeps Bryony; a ring that keeps someone with no portrait (Kit, Maud, Mother Sedge's three) or a thing (the cottage, a calling back's browband, bell, shawl, ring or dog) has `kept: null` and shows no face. Every ring must say, so a ring without the field fails to load.
+A ring shows the face of the person it keeps, which is its `kept` field in `rings.json`, never the patron whose keeping it is (`villager`), a holder or anything read from its name (owner, 2026-12-05, #574). Gran's ring keeps Nan, Bryony's keeps Bryony; a ring that keeps someone with no portrait (Kit, Maud, Mother Sedge's three) or a thing (the cottage, a calling back's browband, bell, shawl, ring or dog) has `kept: null` and shows no face. Every ring must say, so a ring without the field fails to load. In the same way a
+ring names, as authored fields and never read from its `name`, its `subject`, who or what it keeps as a line says it
+mid-sentence as a whole phrase ("the ferryman's keeping", "the mare's browband", "Moss"; no line adds "'s" or
+"'s keeping" to it, since a calling back's ring is no keeping), and its `strip`, a short label with no article for the
+week strip ("Ferry", "Alms", "House"), which shows "<strip> due" on a ring's last renewable day as it shows a commission's; a ring
+without either fails to load (design ruling, #963).
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of
@@ -137,7 +159,7 @@ the save, so later beats can key on them.
 
 Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips
 days over a ring that would hang slack on one of them: a skip stops on the first day of the slack window, since a
-renewal is a decision and that day is worth playing (owner, 2026-12-01). It matters most for a ring dated a year out
+renewal is a decision and that day is worth playing (owner, 2026-12-01); a ring chosen to give way doesn't hold a skip (#963). It matters most for a ring dated a year out
 that falls due inside the long skip before the Nine nights ending; the simulator's chapter-skip check holds it.
 
 - **Rejected:** a ring sagging by degrees over the year. The art has two states, tight and slack, and so does the rule:
@@ -426,6 +448,23 @@ that does not hold is the knot's miss: refused `uncalled`, and the asker says th
 three unguided knots carry one each; Susan's guided First can only be tied right, so, like Wilf's guided bottle, it has
 none. Like the folk bottle, an unguided knot shows no live verdict and its Tie off is never greyed.
 
+Each unguided knot records two accepted outcomes, a rooted tie and a loose one (#968; design ruling after playtest 6,
+where every unguided knot had several winning ties that all recorded one outcome). **Rooted** means the earth's charm
+sits beside the name, so the goal's reading is `SubjectReading.rooted`; **loose** means the knot holds with no root
+touching the name. Neither is a miss: rooted is the better tie, loose the worse, and the outcome follows from the tie,
+never from a roll or from text. It is `holds` split on that field, `{"fast": {"loose": id, "rooted": id}}`, parsed into
+`Case.holds` (the loose or only outcome) and `Case.rooted` (`app/gotobeds_app/minigames/ring/parse.py`, `model.py`), with
+no second system and not `Case.side`, which is for a second subject. The two ids must differ (`holds.fast.rooted`,
+`same_outcome`); the solver needs a rooted and a loose winner for each split verdict (`unreachable_hold`); and
+`check_knots` refuses an unguided knot whose rooted and loose winners would record one outcome (`one_outcome`), a reply
+keyed on anything but a case outcome (`outcome_mismatch`) and an outcome with no reply in its visit (`outcome_unreplied`).
+The counter says the reply of the outcome recorded, not of the pick. Rooted plays the lines the knot had; loose keeps
+the tying narration and has the asker notice in their own voice, never saying "wrong", and a later echo where the ill
+partly comes back; echoes that don't care key on either outcome. The goal line states the better tie, so nothing is
+sprung later ("Hold Wilf's warts in the thread, and root them so they stay buried with it."). The guided First
+(`wilf_sprain`) keeps one outcome: it allows one tie per step. Recounted with the solver, winners rooted/loose:
+`wilf_warts` 6/6, `hob_sprain` 2/8, `agnes_wart` 10/30.
+
 The page tells the two kinds apart without being told. The everyday bottle is the tall brown crock (Hometown's town
 sheet, cut by `tools/assets/specs/props.py`) on the front counter by day; the calling back is the glass bottle on the
 back room's planks. A household's own water is the item `own_water`, drawn as a stoppered clay jar, so it never shares
@@ -443,7 +482,10 @@ above the end places and alternates down the line, so none touches the thread or
 1280 and 390, `app/client/render/knot/look.mjs`). It is in the asker's own thread colour only where the case's own charm is the asker's thread (`thread` on the
 case, `#rrggbb`; Wilf's stocking wool, and not Hob's, whose dairy cloth is the page's default colour), otherwise the page's
 own. A charm sits in a tied knot on it with its icon hanging from the knot, never in a round medallion. The keeping's
-closed white circle and the amber held glow are the night keeping's alone, so a knot draws no amber stretches. The places
+closed white circle and the amber held glow are the night keeping's alone, so a knot draws no amber stretches. It draws
+the root in the picture instead (#968): where a root acts on the name beside it, the stretch between the two knots is
+whipped round in the earth's colour, as the keeping lays an amber stretch over an act, with no verdict text and no status
+line, so a rooted and a loose tie look different on the thread and say nothing. The places
 stay positional for the rules. It is drawn in code by the counter variant (`app/client/src/threading/draw/knot.ts`); the
 keeping's drawing is unchanged.
 

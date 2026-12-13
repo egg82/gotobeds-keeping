@@ -9,6 +9,7 @@ from ..branches.routes import Route, route_player
 from ..branches.steer import once_per_state, steered, stocking
 from ..players import PLAYERS, Player
 from ..players.exploring import exploring
+from ..players.paying import paying
 from ..branches.pool import Forked
 from ..run import Failure, Run, play
 from ..sweep.shard import owned
@@ -34,12 +35,17 @@ class Measured:
 
 def policy_player(world: World, policy: Policy, aim: str | None, seed: int) -> Player:
     """The player for the run of `seed`: a seeded player of the content, or the steered player of the policy's aims."""
+    player = _unpaid(world, policy, aim, seed)
+    return player if policy.pays is None else paying(player, policy.pays)
+
+
+def _unpaid(world: World, policy: Policy, aim: str | None, seed: int) -> Player:
     if policy.player is not None:
-        return exploring(PLAYERS[policy.player], seed) if policy.explores else PLAYERS[policy.player]
+        return exploring(PLAYERS[policy.player], seed, dict(policy.chooses)) if policy.explores else PLAYERS[policy.player]
     aims = policy_aims(world, policy, aim, seed)
     if policy.harmless:
         return route_player(Route(aim or "", policy.name, aims, harmless=True))
-    steer = steered(aims, waits=policy.waits, walks=policy.walks)
+    steer = steered(aims, waits=policy.waits, walks=policy.walks, delays=policy.delays)
     return once_per_state(stocking(once_per_state(steer)) if policy.stocks else steer)
 
 

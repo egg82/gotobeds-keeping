@@ -218,6 +218,12 @@ and writing it in the notebook he kept for the door (`cobb_back_door`, ruling on
 routine, not a stage. His stages end with the freeze after a fixed ending (#217), which keeps only that ending's own
 scenes; a test pins that none of his comes after the ending day.
 
+Until the shopkeeper has met him (his introduction, `cobb_introduced`, has recorded `seen`), no day the page shows names
+him: his calendar event reads "The inspector" (village name "Inspector") on the strip, the wall calendar, the saves list,
+the waitable list and every preview (design ruling on #981). The words and the scene are the content's, `unmet` in
+`assessor.json`; `api/day_views.py` swaps them in at the one place every shown day passes (`day_at`, `day_shown`), keyed
+on that result and never on text. The calendar's own names stay Cobb's.
+
 ## A regular's sign points at one patron's work, and only once the shop has done it
 
 A regular comes in for something ordinary and mentions a bit of luck that is really a sign of the magic (story bible,
@@ -268,18 +274,61 @@ sign's line is said by the scene alone, once, and the simulator's repeated-line 
 
 Design ruling on #755 (cold playtest 4). Nothing is ever booked: no record of how stock came in is kept, so every rare
 item the shelves hold is one the ledger cannot account for, whatever its source (village bible, "Mr Pellam Cobb", "Ties").
-At the weighing Cobb writes the first rare ingredient the shelves hold, in data order, and the stage-2 notice cites that
-item. Rare is a field on the ingredient (`rare`, with `said`, its lower-case name for mid-sentence; sundew and horse
-chestnut, never the eel, which is kept), and the stages carry the rest as data in `assessor.json`: `writes` on the
+At the weighing Cobb writes the first rare ingredient the shelves hold, in the weighing's order, that no earlier weighing
+wrote; when every one held was written before, the one he wrote most recently (#970, read from his recorded rows). The
+stage-2 notice cites that item. Rare is a field on the ingredient (`rare`, its place in the weighing's order: sundew,
+horse chestnuts, spirits, camphor; with `said`, its lower-case name for mid-sentence; never the eel, which is kept, nor
+salt), and the stages carry the rest as data in `assessor.json`: `writes` on the
 weighing, `cites` on the notice, and for each a `found` object naming the line the new lines follow. The new lines
 play only when there is an item: no rare item held, and the weighing plays its three lines as before, with the notice
 citing nothing. The item is recorded in the weighing's own result, as a row `(cobb_weighs, <ingredient id>)` ahead of its
 `"seen"`, so the notice cites the same item though it was sold since, and no stored form moved. A line says the item with
 an `item` span, filled from `said` (`written.py`). Wat's "check what's on your shelves" stays, since the weighing now reads
-them.
+them. The found lines are item-neutral, in design's exact words (#970: "One jar has no page..." did not fit spirits in a
+bottle), so no container field is needed.
+
+A stage played before plays an again-scene (#970): its `again` list, walked in order by how many times its scene was
+seen before (counted from his recorded rows, never a roll), the last one again past the end. An again-scene's lines
+stand in for the scene's, with its own `after` and `instead` for the found lines. The found lines key on what the
+stage's previous showing recorded, a field comparison: the same item says `found.same`, another says `found.new`, whose
+`item_before` span names the earlier one ("Last time, the sundew. Today, ..."); a first showing, or one after a showing
+that recorded nothing, says `found.lines`. The scene id, its result rows and the beat order do not change.
+
+Shipped: nine weighing again-scenes, two notice and one seal, sized from a 30-seed survey of how many showings the longest
+runs reach (p95 plus one). The weighing's last scene closes with lines true at every repeat, since the longest runs say it
+again; the sim prints how often a run passes the end of a list (`sim.cobb_again`), a readout and never a gate. Each
+found pair is one showing's lines, not alternatives.
 
 - **Rejected:** a record of how each rare item came in (gift, trade, bought). Nothing is booked, so there is nothing to
   tell the weighing apart from.
+
+## The notice takes what the weighing wrote
+
+Owner's ruling on #967 (2026-12-12), with design's rulings after the first build. The notice stage takes, along with the
+recipe book, every unit held of the rare item the last weighing wrote, into the county's keeping for good. Nothing written,
+or none held, and it takes nothing. It is a field on the stage (`takes`, beside `cites`): the notice records what it took
+as a row of its own, `(cobb_notice, <ingredient id>)` ahead of its `"seen"`, and its `found.took` line says it ("He boxes
+the sundew and writes it on the form."). The taking is seen coming: once a weighing writes an item, its closing line says
+the law will have him take it (`found.instead` puts `cobb_weigh_signed_item` in place of `cobb_weigh_signed`), and the
+notice's stage name in the sidebar and plaque names it too (`takes_name`, "serves a notice and takes Ebba's recipe book
+and the sundew to the county"). While a weighing is at the counter, that name already says the item it is writing, on
+every weighing, the first included: it names only the latest item written, the one the notice would take. The short
+label stays.
+
+A taking may close one route as its cost, never a patron's last (owner's amendment: the bar is "a route", not "every
+working"). The floor checks it (`sim/branches/takings/check.py`): for each rare item, every route on file and the
+check's own routes, which hold each rare item at a weighing, are played with the item never on the shelves; every
+patron's way and every ending a route reaches must still be reached by one (design's ruling on the closure table: the
+same bar for endings as for patrons). It reports, per item, each route it closes (the targets and the aims lost), and
+fails when a way or an ending has none left, when no route's weighing ever wrote the item, and when a control route (the
+calling backs of Hob's dog and Josiah's shawl, which need sundew) is not reported closed with sundew struck. A closed
+route is a consequence the weighing announces, never exempted: sundew closes Lettice's `spread_thin` route and the two
+calling backs, spirits the same `spread_thin` route. If an item ever closes an ending's only route, the check goes red,
+and the ruling is that the notice must then not take that item while that route is open, keyed on the route's state;
+no item does today, so nothing of that is built. Camphor stays rare for the variety
+in what he writes for players who buy from the cart, though only a steered route writes it.
+
+- **Rejected:** salt as a rare item: Wilf's eel trade and Josiah need it, and it would be held at most weighings.
 
 ## Cobb counts the Saltcote children
 
@@ -334,9 +383,9 @@ played days before the walk. The simulator holds the target: the policies that n
 retuned; the scenes that wait on the step must come in some run that reaches it (the yes policy's seeds 1 to 6, and the
 two routes below) or be held under an issue (`app/gotobeds_app/sim/story/pace_held.json`, empty). Two front-door signs come only to a
 particular way of playing, so each has a named route, played with one seed, that must bring its own scene (`scene` in
-`policies.json`): `keeps_the_years` ("works the back room but never pays the last years") reaches the step on day 125
-and Amos's sign on day 215, and `lets_bryony_down` ("promises Bryony and lets her down, works the back room, forgets
-to stay ahead of the years") reaches the step on day 150 and Bryony's sign on her day-162 visit. The step is the eighth
+`policies.json`): `keeps_the_years` ("works the back room but never pays the last years") reaches the step on day 164
+and Amos's sign on day 215, and `lets_bryony_down` ("promises Bryony and lets her down, works the back room, lets the
+almswoman's ring give way so the ferryman's is renewed, forgets to stay ahead of the years") reaches the step on day 185 and Bryony's sign on day 261. The step is the eighth
 counted working and only seven can be paid in years before the walk (42 of the 45), so a route that outlasts the walk
 needs a forgetting, which spends memories; the second route makes each recipe once (`stocks`) so there are memories to
 spend. Bryony is wary only through a promise that lapses, since a visit let go moves no trust, so that route promises

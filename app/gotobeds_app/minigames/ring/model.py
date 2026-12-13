@@ -117,14 +117,19 @@ class Case:
     """The side effect a ring may also win with; None for a case with none."""
     goal_line: str | None = None
     """The goal line the page shows over the ring, where the line it builds from `goal` would mislead; None otherwise."""
+    rooted: Mapping[str, str] = freeze({})
+    """`rooted[verdict]` is the authored `outcome` id of a ring that holds the goal with that verdict and roots it too
+    (`SubjectReading.rooted`); `holds[verdict]` is then the loose tie's. Its keys are some of `holds`' keys; a verdict
+    not here records `holds`' one outcome however the goal is rooted."""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "holds", freeze(self.holds))
+        object.__setattr__(self, "rooted", freeze(self.rooted))
 
     @property
     def outcomes(self) -> tuple[str, ...]:
-        """Every `outcome` id a held ring can give: `holds`', then the side's."""
-        return (*self.holds.values(), *(() if self.side is None else self.side.holds.values()))
+        """Every `outcome` id a held ring can give: `holds`', the rooted ties', then the side's."""
+        return (*self.holds.values(), *self.rooted.values(), *(() if self.side is None else self.side.holds.values()))
 
     def charm(self, charm_id: str) -> Charm:
         return next(c for c in self.charms if c.id == charm_id)

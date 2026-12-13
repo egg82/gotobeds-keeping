@@ -6,7 +6,7 @@ import type { CaseView, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { usesNeedsText } from '../../src/counter/needs';
 import type { Ui } from '../../src/diagnosis/draw/control';
-import { drawSurface, sourceLine } from '../../src/diagnosis/draw/surface';
+import { drawSurface, sourceLine, squeezeLine } from '../../src/diagnosis/draw/surface';
 import { EMPTY_PLAN, pickRemedy, readingOf, type Plan } from '../../src/diagnosis/reading';
 import { FakeDocument, asDoc, asFake, type FakeElement } from '../dom';
 import bryonyState from '../counter/fixtures/bryony_state.json';
@@ -44,3 +44,13 @@ const surface = asFake(drawSurface(asDoc(new FakeDocument()), uiFor(pickRemedy(E
   { back: () => undefined, done: () => undefined }));
 assert.ok(surface.all().filter((e: FakeElement) => e.className.includes('remedy')).every((e) => !e.text.includes('made')),
   'the options stay unmarked');
+
+// The squeeze on a picked remedy (#965) is the API's line, under the controls, and only for the picked remedy.
+const line = { id: 'cart_squeeze', speaker: { kind: 'shop' as const, id: null, name: null }, mood: 'neutral', spans: [{ text: 'Wilf is waiting on camphor too, and only one comes before Tuesday 17 March.', cue: null, points_at: [] }], backdrop: null, figures: [], light: null, hand: null };
+const squeezed = { ...bryony, remedy_from: bryony.remedy_from.map((f) => ({ ...f, squeeze: line })) };
+assert.equal(squeezeLine(bryony, 'sleep_tea'), null, 'no squeeze, no line');
+assert.equal(squeezeLine(squeezed, null), null, 'nothing before a remedy is picked');
+assert.equal(squeezeLine(squeezed, 'sleep_tea'), 'Wilf is waiting on camphor too, and only one comes before Tuesday 17 March.');
+const squeezeFoot = asFake(drawSurface(asDoc(new FakeDocument()), uiFor(pickRemedy(EMPTY_PLAN, 'sleep_tea')), squeezed, null, false,
+  { back: () => undefined, done: () => undefined })).querySelector<FakeElement>('.squeeze')?.text;
+assert.equal(squeezeFoot, 'Wilf is waiting on camphor too, and only one comes before Tuesday 17 March.');

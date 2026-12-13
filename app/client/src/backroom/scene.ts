@@ -11,7 +11,7 @@ import { candle, endButton, introducedButton, plaque, shelfBar, shelfButton, win
 import { mark, stepBox, stepOn, viaIntro, type Introducer } from '../intro/intro';
 import { actionButton, decision, region, type ActionId } from '../actions/vocabulary';
 import type { Kind } from '../counter/art';
-import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, WorkFacts } from './facts';
+import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, RingFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
 import type { LetGoAsk } from '../counter/time/let-it-go';
 import { drawBackFurniture, drawTableThings } from './furniture';
@@ -43,10 +43,20 @@ export interface RoomActions {
 /** What an introduction's step can light in the back room. */
 const ON_BACK = ['stay_up', 'open_grimoire', 'open_calendar', 'open_window', 'end_slot'];
 
-/** The room's wall: the window, and the rings on the beam with nothing over them. */
-function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions): HTMLElement {
+/** The room's wall: the window, and the rings on the beam with nothing over them; a ring the night's work lists chooses
+ * its slip in `ledger`. */
+function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions, ledger: HTMLElement): HTMLElement {
   return el(doc, 'div', 'band-top region wall', drawBackFurniture(doc, counter.dressing), winSlot(doc, counter),
-    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)));
+    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control), (ring) => chooseSlip(ledger, ring)));
+}
+
+/** Outlines the night slip of `ring` among the ledger's slips, and brings it into view; null clears the outline. */
+function chooseSlip(ledger: HTMLElement, ring: string | null): void {
+  for (const slip of ledger.querySelectorAll<HTMLElement>('.work-slip')) {
+    const chosen = ring !== null && slip.dataset['ring'] === ring;
+    slip.classList.toggle('chosen', chosen);
+    if (chosen) slip.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }
 }
 
 /** The ledger column: the day's label, the years spent, the night's work as slips with what the last working said, and
@@ -58,15 +68,30 @@ function ledgerColumn(doc: Document, counter: Counter, room: BackRoom, lines: Li
     choices(doc, counter, room, actions));
 }
 
+/** The reason a greyed card gives, on the card; nothing when there is none. */
+function whyNote(doc: Document, why: string | null): HTMLElement[] {
+  return why === null ? [] : [el(doc, 'span', 'k why', why)];
+}
+
 /** One piece of night work as a slip on the table, with what it costs; it opens its surface while the rules allow. */
 function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, actions: RoomActions): HTMLElement {
   const note = !('kind' in work) ? '' : work.kind === 'release' ? work.later : work.kind === 'forget' ? work.short : '';
-  const later = note !== '' ? [el(doc, 'span', 'k', note)] : [];
+  const later = [...(note !== '' ? [el(doc, 'span', 'k', note)] : []), ...whyNote(doc, work.why)];
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price), ...later];
   const fill = { name: work.title, visit: work.visit };
   if (!work.workable) return actionButton(doc, 'open_work', fill, 'obj case-slot work-slip', null, ...parts);
   const slip = actionButton(doc, 'open_work', fill, 'obj case-slot diagnosis-slot work-slip', (b) => actions.openWork(work, b), ...parts);
   slip.dataset['visit'] = work.visit;
+  return slip;
+}
+
+/** A slack ring the night's work lists, as a slip with the wall's Renew label and price; it opens the ring's screen. */
+function renewSlip(doc: Document, ring: RingFacts, renew: RenewFacts, actions: RoomActions): HTMLElement {
+  const parts = [el(doc, 'span', 'k', `${renew.who} · ${renew.due}`), priceEl(doc, renew.price)];
+  const tap = renew.workable ? (b: HTMLElement) => actions.renew(renew, b) : null;
+  const look = renew.workable ? 'obj case-slot diagnosis-slot work-slip' : 'obj case-slot work-slip';
+  const slip = actionButton(doc, 'renew_slip', { ring: renew.ring, name: ring.name }, look, tap, ...parts);
+  slip.dataset['ring'] = renew.ring;
   return slip;
 }
 
@@ -81,7 +106,7 @@ function letGoNote(doc: Document, work: CallFacts, actions: RoomActions): HTMLEl
 /** A releasing with nothing to decide, opened from the choices row on its ring's screen, with the slip's price and note. */
 function unthreadNow(doc: Document, work: ReleaseFacts, actions: RoomActions): HTMLElement {
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price),
-    ...(work.later === '' ? [] : [el(doc, 'span', 'k', work.later)])];
+    ...(work.later === '' ? [] : [el(doc, 'span', 'k', work.later)]), ...whyNote(doc, work.why)];
   const button = actionButton(doc, 'unthread_now', { name: work.title, visit: work.visit }, 'obj choice unthread-now',
     work.workable ? (b) => actions.unthreadNow(work, b) : null, ...parts);
   button.dataset['visit'] = work.visit;
@@ -98,7 +123,7 @@ function choices(doc: Document, counter: Counter, room: BackRoom, actions: RoomA
   row.append(...room.releases.filter((r) => r.oneTap).map((r) => unthreadNow(doc, r, actions)));
   const stay = room.stayUp;
   if (stay === null) return row;
-  const parts = [priceEl(doc, stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)])];
+  const parts = [priceEl(doc, stay.price), ...(stay.later === '' ? [] : [el(doc, 'span', 'k', stay.later)]), ...whyNote(doc, stay.why)];
   const tap = viaIntro(intros, 'stay_up', stay.workable ? (b) => actions.stayUp(b) : null, actions.introduce);
   row.append(mark(actionButton(doc, 'stay_up', {}, 'obj choice stay-up', tap, ...parts), intros, 'stay_up'));
   return row;
@@ -122,6 +147,7 @@ function slips(doc: Document, room: BackRoom, lines: LineView[], actions: RoomAc
     ...[...room.work, ...releases].map((w) => workSlip(doc, w, actions)),
     ...room.callings.flatMap((w) => [workSlip(doc, w, actions), ...letGoNote(doc, w, actions)]),
     ...room.forgettings.map((w) => workSlip(doc, w, actions)),
+    ...room.rings.flatMap((r) => (r.renew?.night === true ? [renewSlip(doc, r, r.renew, actions)] : [])),
     ...said(doc, lines)), 'surface');
 }
 
@@ -161,7 +187,7 @@ export function drawBackRoom(doc: Document, counter: Counter, room: BackRoom, li
   glint = false): HTMLElement {
   const scene = el(doc, 'div', 'counter back');
   scene.dataset['slot'] = counter.slot.id;
-  scene.append(topBand(doc, counter, room, actions), surface(doc, counter), ledgerColumn(doc, counter, room, lines, actions),
-    shelf(doc, counter, actions, glint));
+  const ledger = ledgerColumn(doc, counter, room, lines, actions);
+  scene.append(topBand(doc, counter, room, actions, ledger), surface(doc, counter), ledger, shelf(doc, counter, actions, glint));
   return scene;
 }

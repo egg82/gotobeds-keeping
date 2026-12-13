@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 164,
+ "commands": 162,
  "day": 44,
  "month": 3,
  "day_of_month": 17,
@@ -61,7 +61,9 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": {
@@ -78,7 +80,8 @@
     "no_second_chance": null
    },
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "wants": [],
@@ -89,7 +92,8 @@
    "name": "Angelica",
    "icon": "angelica",
    "count": 6,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "bog_myrtle",
@@ -97,7 +101,8 @@
    "name": "Bog myrtle",
    "icon": "myrtle",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "camphor",
@@ -105,7 +110,8 @@
    "name": "Camphor",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cloves",
@@ -113,7 +119,8 @@
    "name": "Cloves",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cold_eel",
@@ -121,7 +128,8 @@
    "name": "Eel",
    "icon": "fish",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "comfrey",
@@ -129,7 +137,8 @@
    "name": "Comfrey",
    "icon": "comfrey",
    "count": 6,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "ginger",
@@ -137,7 +146,8 @@
    "name": "Ginger",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "goose_fat",
@@ -145,7 +155,8 @@
    "name": "Goose fat",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "mustard_seed",
@@ -153,7 +164,8 @@
    "name": "Mustard seed",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "pearl_barley",
@@ -161,7 +173,8 @@
    "name": "Pearl barley",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "salt",
@@ -169,7 +182,8 @@
    "name": "Salt",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "valerian",
@@ -177,7 +191,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 6,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],
@@ -241,7 +256,8 @@
     "season": "harvest",
     "weather": "rain"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "gran",
@@ -293,7 +309,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -307,47 +324,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
-  },
-  {
-   "ring": "sedge_ferry",
-   "name": "The ferryman's keeping",
-   "asked_by": {
-    "id": "wat",
-    "name": "Wat Fenner",
-    "portrait": "wat"
-   },
-   "kept": null,
-   "due": {
-    "day": 407,
-    "month": 3,
-    "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "first_quarter",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "is_due": false,
-   "holds_through": {
-    "day": 407,
-    "month": 3,
-    "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "first_quarter",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_alms",
@@ -413,7 +391,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_girl",
@@ -479,7 +458,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -524,6 +504,7 @@
     "Sleep tea"
    ],
    "workable": true,
+   "refused": null,
    "short_of_memories": false,
    "sticks_mark": true,
    "mark_on": {
@@ -579,8 +560,12 @@
    "weather": "fog"
   },
   "later": [],
-  "workable": true
+  "workable": true,
+  "refused": null,
+  "spent_by": null,
+  "rules_out_releasing": false
  },
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {
@@ -616,11 +601,11 @@
   }
  ],
  "costs": {
-  "years_spent": 12,
-  "next_keeping_years": 6,
+  "years_spent": 7,
+  "next_keeping_years": 5,
   "years_limit": 45,
   "takes_last_years": false,
-  "years_after_next": 18,
+  "years_after_next": 12,
   "room_after_next": null,
   "mornings_slept": 0,
   "sleep_band": 0,
@@ -695,6 +680,7 @@
  },
  "figures": [],
  "assessor": {
+  "unmet_name": null,
   "level": 0,
   "stage": null,
   "stages": [
@@ -708,7 +694,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the camphor to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,
@@ -858,7 +844,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -883,7 +870,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -915,7 +903,11 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": [
+    "Alms",
+    "Girl"
+   ]
   },
   {
    "day": {
@@ -947,7 +939,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -979,7 +972,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -1004,7 +998,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -1029,7 +1024,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: salt, spirits, ginger.",

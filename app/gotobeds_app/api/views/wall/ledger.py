@@ -11,7 +11,8 @@ from ...counter_views import accepted
 from ...day_views import DayView, day_at
 from ..items import CounterRemedyView, PersonView, person
 from ..sources import NeedView, inputs_for
-from .carts import CartDayView, MoveView, missed_cart, move_offer, next_cart
+from .carts import CartDayView, MoveView, NoCartView, missed_cart, move_offer, next_cart, no_cart
+from .squeeze import SqueezeView, squeeze_view
 from ..terms import TermView, offered_terms, taken_term
 from .let_go import LetGoView, let_go_view
 
@@ -57,9 +58,19 @@ class LedgerView(BaseModel):
     """While `needs` is listed (nothing set aside, none on the shelf) and a cart lot brings an input the shop lacks before
     the promise is due: the soonest cart day that does, with the note's line ("Needs mustard seed · Josiah's cart,
     Friday"). None otherwise."""
+    no_cart: list[NoCartView]
+    """While `needs` is listed: each input the shop lacks whose first source is the cart, when no cart is left to bring it
+    before the promise is due, with the line the note says in place of the cart's days ("No cart brings camphor before
+    this falls due."). Empty otherwise."""
     cart_missed: CartDayView | None
     """On a pool promise that lapses (`lapsing`, the End sheet's lapses): the last cart day inside its window that carried an
-    input the shop lacked, with the note's line ("Josiah's cart had mustard seed on Friday."). None otherwise."""
+    input the shop lacked, with the note's line ("Josiah's cart had mustard seed on Friday."). When that cart's lot was
+    bought and went into another promise's make (`State.made_for`), the line says so: "..., and the camphor went into Wilf's
+    ointment." None otherwise."""
+    squeeze: SqueezeView | None
+    """While `needs` is listed and another open promise needs an input of the recipe, with fewer of it held and coming
+    before the later due day than they need between them (`engine/supply/squeeze.py`): that input and the first such
+    promise's villager, whose line ends the note's line for it ("· Wilf needs it too"). None otherwise."""
     calls_back: CallBackView | None
     """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
     return in); None unless `set_aside`."""
@@ -81,6 +92,10 @@ class LedgerView(BaseModel):
     """It is not yet diagnosed, and the county has the recipe book on every day with counter hours before it falls due, with
     no outcome's remedy known by heart: a `serve` owing it is refused `book_away`, and the note says the day the book
     comes back. None when `no_counter_time` is set or nothing refuses."""
+    not_known_in_time: bool
+    """It is not yet diagnosed, every remedy its outcomes owe that is not on the shelf is refused, and one of them because
+    its recipe is not known in any counter slot left before it falls due: a `serve` owing it is refused
+    `not_known_in_time`, and the page says so on its note. `no_counter_time` and `book_away` are then unset."""
 
 
 def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: int, lapsing: bool = False) -> LedgerView:
@@ -96,21 +111,23 @@ def ledger_entry(state: engine.State, world: engine.World, visit_id: str, due: i
     aside = entry is not None and entry.set_aside
     back = engine.calls_back(state, world, visit_id) if aside else None
     short = owes is not None and not aside and state.held(owes.id) == 0
-    short_of_time = _short_of_time(state, world, visit, entry, due) if entry is not None else (False, None)
+    short_of_time = _short_of_time(state, world, visit, entry, due) if entry is not None else (False, None, False)
     return LedgerView(visit=visit_id, villager=person(world.content, visit.villager), due=day_at(state, world, due),
                       owes=owes, works=works, releases=releases, calls=calls, forgets=forgets,
                       set_aside=aside, needs=inputs_for(state, world, owes.id) if owes is not None and short else [],
                       asidable=owes is not None and accepted(state, engine.SetAside(visit_id), world),
                       move=move_offer(state, world, visit_id),
                       cart_next=next_cart(state, world, owes.id, due) if owes is not None and short else None,
+                      no_cart=no_cart(state, world, owes.id, due) if owes is not None and short else [],
                       cart_missed=missed_cart(state, world, visit_id, owes.id, due) if owes is not None and short and lapsing else None,
+                      squeeze=squeeze_view(state, world, owes.id, due, visit_id) if owes is not None and short else None,
                       calls_back=None if back is None else CallBackView(day=day_at(state, world, back[0]),
                                                                         slot="morning" if back[1] is engine.Slot.MORNING else "afternoon"),
                       terms=(offered_terms(state, world, visit_id) or []) if engine.counter(state, world) != visit_id else [],
                       taken=taken_term(state, world, visit_id),
                       declinable=accepted(state, engine.Decline(visit_id), world),
                       let_go=let_go_view(state, world, visit_id, promised_only=True),
-                      no_counter_time=short_of_time[0], book_away=short_of_time[1])
+                      no_counter_time=short_of_time[0], book_away=short_of_time[1], not_known_in_time=short_of_time[2])
 
 
 def _refusals(state: engine.State, world: engine.World, visit: engine.Visit, entry: engine.Open, due: int) -> list[str | None]:
@@ -121,15 +138,18 @@ def _refusals(state: engine.State, world: engine.World, visit: engine.Visit, ent
 
 
 def _short_of_time(state: engine.State, world: engine.World, visit: engine.Visit, entry: engine.Open,
-                   due: int) -> tuple[bool, DayView | None]:
-    """(`no_counter_time`, `book_away`) for a note: every owed remedy is refused, for the hours unless all of them are
-    refused for the book, which comes back on the returned day. A promise says only the book (docs/decisions/marsh.md,
-    "The Assessor reads the chalk")."""
+                   due: int) -> tuple[bool, DayView | None, bool]:
+    """(`no_counter_time`, `book_away`, `not_known_in_time`) for a note: every owed remedy is refused, for the book when
+    all of them are (it comes back on the returned day), else for not being known in time when one of them is, else for
+    the hours. A promise says only the book (docs/decisions/marsh.md, "The Assessor reads the chalk")."""
     reasons = _refusals(state, world, visit, entry, due)
     if not reasons or None in reasons:
-        return False, None
+        return False, None, False
     back = book_return(state, world, due) if all(r == "book_away" for r in reasons) else None
-    return back is None and not entry.promised, None if back is None else day_at(state, world, back)
+    if back is not None:
+        return False, day_at(state, world, back), False
+    unknown = "not_known_in_time" in reasons and not entry.promised
+    return not unknown and not entry.promised, None, unknown
 
 
 def ledger_view(state: engine.State, world: engine.World) -> list[LedgerView]:

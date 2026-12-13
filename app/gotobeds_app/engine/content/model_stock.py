@@ -31,8 +31,9 @@ class Ingredient:
     tags: tuple[str, ...] = ()
     """Its properties, as grimoire tag ids (`grimoire.py`): known from the start for a herb-bed plant, otherwise once
     making something has used it up (`standing/known.py`)."""
-    rare: bool = False
-    """The Assessor's weighing writes it down when the shelves hold it (`marsh/written.py`); the ledger never accounts for it."""
+    rare: int | None = None
+    """Its place in the Assessor's weighing order, 1 first (ties in data order): the weighing writes it down when the
+    shelves hold it (`marsh/written.py`); the ledger never accounts for it. None: not rare."""
     said: str | None = None
     """What a line says mid-sentence for it, lower case ("horse chestnut"); set exactly when `rare`."""
 
@@ -49,6 +50,9 @@ class CounterRemedy:
     source: str
     label: str | None = None
     """Ebba's label for it: what it treats and for whom, shown wherever the remedy is offered; None when she left none."""
+    noun: str | None = None
+    """What it is, in one lower-case word or two without the ingredient's name ("ointment"), for a line that names whose it
+    is; None when the lower-cased name will do."""
 
 
 @dataclass(frozen=True)
@@ -98,6 +102,11 @@ class Ring:
     slackens, lapses or offers a renewal. Every other ring has both (`content.check_rings`)."""
     id: str
     name: str
+    subject: str
+    """The whole phrase a line names the ring by mid-sentence ("the ferryman's keeping", "the mare's browband", "Moss"):
+    a line uses it as it stands and never adds to it."""
+    strip: str
+    """The ring's short label with no article ("Ferry"), as the week strip names it."""
     villager: str
     """The patron whose keeping it is. Who asked for it outright, once that happens in play, is `State.asked`."""
     kept: str | None

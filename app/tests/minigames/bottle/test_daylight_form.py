@@ -9,7 +9,10 @@ import pytest
 from gotobeds_app.content.daylight import check_daylight
 from gotobeds_app.engine import FORMS, SERVE_HOURS, Called, Choose, Daylight, Refused, World, apply, content_from_data, counter
 from tests.back_room_contract.build import Case
-from tests.minigames.bottle.test_counter_bottle import bottle_content, here
+from gotobeds_app.engine.endings.fixed import fixed_everything
+from tests.ending_contract.shipped_walk import fates_met, shipped_world
+from tests.minigames.bottle.test_counter_bottle import BAND, bottle_content, here
+from tests.minigames.bottle.test_counter_bottle import world as bottle_world
 from tests.visits_contract.build import calendar, refusal
 
 
@@ -70,3 +73,11 @@ def test_a_kind_with_no_rules_entry_is_unknown(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.delitem(FORMS, "stub")
     assert [(p.where, p.reason) for p in check_daylight(world().content, {"stub": {"s1": Stub()}})] == [
         ("visits[0].on_outcome.stub_done.daylight.kind", "unknown_form")]
+
+
+def test_an_everyday_bottle_works_nothing_that_rules_out_everyone_else_all_right() -> None:
+    w = bottle_world()
+    before = fates_met(here(w))
+    assert fixed_everything(before, shipped_world())
+    after = apply(before, Daylight("v_wil", BAND), w)
+    assert after.workings == before.workings and fixed_everything(after, shipped_world())

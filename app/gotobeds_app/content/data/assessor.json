@@ -8,7 +8,21 @@
       "level": 1,
       "scene": "cobb_weighs",
       "writes": true,
-      "found": {"after": "cobb_weigh_form", "lines": ["cobb_weigh_found", "cobb_weigh_found_said"]},
+      "found": {"after": "cobb_weigh_form", "lines": ["cobb_weigh_found", "cobb_weigh_found_said"],
+                "instead": {"cobb_weigh_signed": "cobb_weigh_signed_item"},
+                "same": ["cobb_weigh_same", "cobb_weigh_same_said"],
+                "new": ["cobb_weigh_new", "cobb_weigh_new_said"]},
+      "again": [
+        {"lines": ["cobb_again_weigh_1_open", "cobb_again_weigh_1_signed"], "after": "cobb_again_weigh_1_open", "instead": {"cobb_again_weigh_1_signed": "cobb_again_weigh_1_signed_item"}},
+        {"lines": ["cobb_again_weigh_2_open", "cobb_again_weigh_2_signed"], "after": "cobb_again_weigh_2_open", "instead": {"cobb_again_weigh_2_signed": "cobb_again_weigh_2_signed_item"}},
+        {"lines": ["cobb_again_weigh_3_open", "cobb_again_weigh_3_signed"], "after": "cobb_again_weigh_3_open", "instead": {"cobb_again_weigh_3_signed": "cobb_again_weigh_3_signed_item"}},
+        {"lines": ["cobb_again_weigh_4_open", "cobb_again_weigh_4_signed"], "after": "cobb_again_weigh_4_open", "instead": {"cobb_again_weigh_4_signed": "cobb_again_weigh_4_signed_item"}},
+        {"lines": ["cobb_again_weigh_5_open", "cobb_again_weigh_5_signed"], "after": "cobb_again_weigh_5_open", "instead": {"cobb_again_weigh_5_signed": "cobb_again_weigh_5_signed_item"}},
+        {"lines": ["cobb_again_weigh_6_open", "cobb_again_weigh_6_signed"], "after": "cobb_again_weigh_6_open", "instead": {"cobb_again_weigh_6_signed": "cobb_again_weigh_6_signed_item"}},
+        {"lines": ["cobb_again_weigh_7_open", "cobb_again_weigh_7_signed"], "after": "cobb_again_weigh_7_open", "instead": {"cobb_again_weigh_7_signed": "cobb_again_weigh_7_signed_item"}},
+        {"lines": ["cobb_again_weigh_8_open", "cobb_again_weigh_8_signed"], "after": "cobb_again_weigh_8_open", "instead": {"cobb_again_weigh_8_signed": "cobb_again_weigh_8_signed_item"}},
+        {"lines": ["cobb_again_weigh_9_open", "cobb_again_weigh_9_signed"], "after": "cobb_again_weigh_9_open", "instead": {"cobb_again_weigh_9_signed": "cobb_again_weigh_9_signed_item"}}
+      ],
       "source": "bible"
     },
     {
@@ -18,7 +32,13 @@
       "level": 2,
       "scene": "cobb_notice",
       "cites": "weighs",
-      "found": {"after": "cobb_notice_door", "lines": ["cobb_notice_cited"]},
+      "takes": true,
+      "takes_name": "serves a notice and takes Ebba's recipe book and the {item} to the county",
+      "found": {"after": "cobb_notice_door", "lines": ["cobb_notice_cited"], "took": ["cobb_notice_took"]},
+      "again": [
+        {"lines": ["cobb_again_notice_1_door", "cobb_again_notice_1_text"], "after": "cobb_again_notice_1_door"},
+        {"lines": ["cobb_again_notice_2_door", "cobb_again_notice_2_text"], "after": "cobb_again_notice_2_door"}
+      ],
       "book_away_days": 14,
       "source": "bible"
     },
@@ -29,10 +49,13 @@
       "level": 3,
       "scene": "cobb_seals",
       "seal_nights": 5,
+      "again": [
+        {"lines": ["cobb_again_seal_1_wax", "cobb_again_seal_1_order"]}
+      ],
       "source": "bible"
     }
   ],
-  "call": "cobb_calls",
+  "call": "cobb_calls", "unmet": {"until": "cobb_introduced", "name": "The inspector", "village_name": "Inspector"},
   "warning": "wat_warns_cobb",
   "warning_from": "notice",
   "signs": [

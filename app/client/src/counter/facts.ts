@@ -12,6 +12,10 @@ import type { Dressing } from './room/dressing';
 /** The slot a save opens on, for a page drawn before there is a counter (the opening). */
 export const FIRST_SLOT_LABEL = 'Morning';
 const SLOTS: Record<string, string> = { morning: FIRST_SLOT_LABEL, afternoon: 'Afternoon', night: 'Night' };
+const SLOT_PHRASES: Record<string, string> = { morning: 'this morning', afternoon: 'this afternoon', night: 'tonight' };
+
+/** How a sentence names the slot it is in, from the slot's id: "this morning", "this afternoon", "tonight". */
+export const slotPhrase = (slot: string): string => SLOT_PHRASES[slot] ?? `this ${slot}`;
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 
@@ -191,7 +195,7 @@ export function dayText(day: Pick<DayView, 'weekday' | 'day_of_month' | 'month' 
 /** Where a wait lands, from its `arrives` and `slot`: "this afternoon", the slot's own label, when it lands later today;
  * else the day. */
 export function landsText(arrives: Pick<DayView, 'day' | 'weekday' | 'day_of_month' | 'month' | 'years_ahead'>, slot: string, today: number): string {
-  return arrives.day === today ? `this ${(SLOTS[slot] ?? capitalise(slot)).toLowerCase()}` : dayText(arrives);
+  return arrives.day === today ? slotPhrase(slot) : dayText(arrives);
 }
 
 /** The day's number in its month, for a cell that names the weekday beside it. */
@@ -251,9 +255,9 @@ export function costFigures(hours: number, refused: HoursRefusal | null, slot: S
 /** Why a make is refused for the hours or the stock, as the API's recipe `refused` says it. */
 export type MakeRefusal = HoursRefusal | 'not_in_stock';
 
-/** A stood-down control's accessible name: what it is, what it takes and why the hours refuse it (`slot`, the slot's own
- * label: "the shop is shut this night"), then what the stock lacks (`short`, "angelica and comfrey") when it lacks anything. */
+/** A stood-down control's accessible name: what it is, what it takes and why the hours refuse it (`slot`, the slot's id:
+ * "the shop is shut tonight"), then what the stock lacks (`short`, "angelica and comfrey") when it lacks anything. */
 export function refusedName(label: string, hours: number, refused: MakeRefusal, slot: string, short = ''): string {
-  const hoursWhy = refused === 'slot_closed' ? `, the shop is shut this ${slot.toLowerCase()}` : refused === 'not_enough_hours' ? ', more than are left' : '';
+  const hoursWhy = refused === 'slot_closed' ? `, the shop is shut ${slotPhrase(slot)}` : refused === 'not_enough_hours' ? ', more than are left' : '';
   return `${label}: takes ${plural(hours, 'hour')}${hoursWhy}${short === '' ? '' : `, needs ${short}`}`;
 }

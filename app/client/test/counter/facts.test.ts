@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { labelOf } from '../../src/actions/vocabulary';
-import { counterFrom, dayFactsOf, dayText, hoursFigure, landsText, shortDayText, takesFigure } from '../../src/counter/facts';
+import { counterFrom, dayFactsOf, dayText, hoursFigure, landsText, shortDayText, slotPhrase, takesFigure } from '../../src/counter/facts';
 
 const base: StateView = {
   save_id: 3, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday',
   feast: { id: 'candlemas', name: 'Candlemas', hour: null }, village_names: ['Carter'], moon: 'waning_gibbous', season: 'winter', weather: null,
   slot: 'morning', slot_closed: false, hours_left: 4, counter: null, ledger: [], stock: [], recipes: [], sourcing: [],
-  wall: [], night_work: [], release_work: [], call_work: [], forget_work: [], stay_up: null, trust: [],
+  wall: [], night_work: [], release_work: [], call_work: [], forget_work: [], stay_up: null, night_taken_by: null, trust: [],
   costs: { years_spent: 0, next_keeping_years: 3, years_limit: 45, takes_last_years: false, years_after_next: 3, room_after_next: null, mornings_slept: 0, sleep_band: 0, memories_spent: 0, next_memory: null, forgot_ebba: false, kept_label: null,
     blank_line: { id: 'blank_jar_tap', speaker: { kind: 'shop', id: null, name: null }, mood: 'neutral', backdrop: null, light: null, figures: [], spans: [{ text: 'The label is blank.', cue: null, points_at: [] }] } },
   chalk: null, dressing: {}, figures: [], assessor: null,
@@ -57,6 +57,9 @@ assert.equal(counterFrom(base).day.date, '2 February');
 const today = counterFrom(base).day.number;
 const thisAfternoon = landsText({ ...feb23, day: today, years_ahead: 0 }, 'afternoon', today);
 assert.equal(labelOf('wait_offer', { event: 'The carter', day: thisAfternoon }), 'Wait for the carter: this afternoon');
+// Every template that names the current slot reads it from one mapping on the slot's id.
+assert.deepEqual(['morning', 'afternoon', 'night'].map(slotPhrase), ['this morning', 'this afternoon', 'tonight']);
+assert.equal(landsText({ ...feb23, day: today, years_ahead: 0 }, 'night', today), 'tonight');
 assert.equal(landsText({ ...feb23, day: today + 4, years_ahead: 0 }, 'morning', today), 'Tuesday 23 February');
 
 const lands = (slot: 'morning' | 'afternoon' | 'night', past_next: boolean, day: Partial<StateView['end_lands']['day']>) =>

@@ -92,14 +92,17 @@
     "asidable": false,
     "move": null,
     "cart_next": null,
+    "no_cart": [],
     "cart_missed": null,
+    "squeeze": null,
     "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": false,
     "let_go": null,
     "no_counter_time": false,
-    "book_away": null
+    "book_away": null,
+    "not_known_in_time": false
    }
   ],
   "wants": [],
@@ -110,7 +113,8 @@
     "name": "Bottled remedies for Coldhythe",
     "icon": "water",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "reed_salve",
@@ -118,7 +122,10 @@
     "name": "Salve for reed cuts",
     "icon": "honey",
     "count": 1,
-    "no_more": true
+    "no_more": true,
+    "ebba_notes": [
+     "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+    ]
    },
    {
     "id": "valerian",
@@ -126,7 +133,8 @@
     "name": "Valerian",
     "icon": "valerian",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    }
   ],
   "recipes": [
@@ -333,6 +341,7 @@
       ],
       "label": null,
       "no_more": false,
+      "ebba_notes": [],
       "owed": []
      },
      {
@@ -344,6 +353,7 @@
       "used_in": [],
       "label": null,
       "no_more": false,
+      "ebba_notes": [],
       "owed": []
      },
      {
@@ -355,6 +365,7 @@
       "used_in": [],
       "label": null,
       "no_more": false,
+      "ebba_notes": [],
       "owed": []
      },
      {
@@ -366,6 +377,7 @@
       "used_in": [],
       "label": null,
       "no_more": false,
+      "ebba_notes": [],
       "owed": []
      },
      {
@@ -377,6 +389,7 @@
       "used_in": [],
       "label": null,
       "no_more": false,
+      "ebba_notes": [],
       "owed": []
      }
     ]
@@ -388,6 +401,7 @@
   "call_work": [],
   "forget_work": [],
   "stay_up": null,
+  "night_taken_by": null,
   "trust": [
    {
     "patron": {
@@ -502,6 +516,7 @@
   },
   "figures": [],
   "assessor": {
+   "unmet_name": "The inspector",
    "level": 0,
    "stage": null,
    "stages": [
@@ -540,13 +555,13 @@
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Inspector"
      ],
      "moon": "waning_gibbous",
      "events": [
       {
        "id": "cobb",
-       "name": "Cobb",
+       "name": "The inspector",
        "hour": 10
       }
      ],
@@ -623,7 +638,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -650,7 +666,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -669,7 +686,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -680,13 +698,13 @@
      "years_ahead": 0,
      "feast": null,
      "village_names": [
-      "Cobb"
+      "Inspector"
      ],
      "moon": "waning_gibbous",
      "events": [
       {
        "id": "cobb",
-       "name": "Cobb",
+       "name": "The inspector",
        "hour": 10
       }
      ],
@@ -696,7 +714,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -723,7 +742,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -750,7 +770,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -769,7 +790,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    }
   ],
   "week_cart": "Next cart, Tuesday: salt, spirits.",

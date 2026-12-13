@@ -202,17 +202,20 @@
     {
      "remedy": "elder_rob",
      "kind": "shelf",
-     "needs": []
+     "needs": [],
+     "squeeze": null
     },
     {
      "remedy": "coltsfoot",
      "kind": "shelf",
-     "needs": []
+     "needs": [],
+     "squeeze": null
     },
     {
      "remedy": "horehound",
      "kind": "shelf",
-     "needs": []
+     "needs": [],
+     "squeeze": null
     }
    ]
   },
@@ -256,7 +259,9 @@
     "asidable": false,
     "move": null,
     "cart_next": null,
+    "no_cart": [],
     "cart_missed": null,
+    "squeeze": null,
     "calls_back": null,
     "terms": [],
     "taken": {
@@ -278,6 +283,7 @@
        ],
        "label": null,
        "no_more": false,
+       "ebba_notes": [],
        "owed": []
       }
      ],
@@ -290,7 +296,8 @@
      "no_second_chance": null
     },
     "no_counter_time": false,
-    "book_away": null
+    "book_away": null,
+    "not_known_in_time": false
    }
   ],
   "wants": [],
@@ -301,7 +308,10 @@
     "name": "Salve for reed cuts",
     "icon": "honey",
     "count": 1,
-    "no_more": true
+    "no_more": true,
+    "ebba_notes": [
+     "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+    ]
    },
    {
     "id": "salt",
@@ -309,7 +319,8 @@
     "name": "Salt",
     "icon": "salt",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "valerian",
@@ -317,7 +328,8 @@
     "name": "Valerian",
     "icon": "valerian",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    }
   ],
   "recipes": [
@@ -837,7 +849,8 @@
      "season": "harvest",
      "weather": "rain"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    }
   ],
   "night_work": [
@@ -871,6 +884,7 @@
     "years": 3,
     "side": null,
     "workable": false,
+    "refused": "not_night",
     "holds_till": {
      "day": 240,
      "month": 9,
@@ -927,6 +941,7 @@
   "call_work": [],
   "forget_work": [],
   "stay_up": null,
+  "night_taken_by": null,
   "trust": [
    {
     "patron": {
@@ -1041,6 +1056,7 @@
   },
   "figures": [],
   "assessor": {
+   "unmet_name": null,
    "level": 0,
    "stage": null,
    "stages": [
@@ -1196,7 +1212,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1215,7 +1232,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1242,7 +1260,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1269,7 +1288,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1302,7 +1322,8 @@
       "portrait": "wat"
      }
     ],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1321,7 +1342,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1340,7 +1362,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",

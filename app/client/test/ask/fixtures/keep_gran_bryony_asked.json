@@ -90,6 +90,7 @@
        "used_in": [],
        "label": null,
        "no_more": false,
+       "ebba_notes": [],
        "owed": []
       }
      ],
@@ -154,14 +155,17 @@
     "asidable": false,
     "move": null,
     "cart_next": null,
+    "no_cart": [],
     "cart_missed": null,
+    "squeeze": null,
     "calls_back": null,
     "terms": [],
     "taken": null,
     "declinable": false,
     "let_go": null,
     "no_counter_time": false,
-    "book_away": null
+    "book_away": null,
+    "not_known_in_time": false
    }
   ],
   "wants": [],
@@ -172,7 +176,10 @@
     "name": "Salve for reed cuts",
     "icon": "honey",
     "count": 1,
-    "no_more": true
+    "no_more": true,
+    "ebba_notes": [
+     "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+    ]
    },
    {
     "id": "salt",
@@ -180,7 +187,8 @@
     "name": "Salt",
     "icon": "salt",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "valerian",
@@ -188,7 +196,8 @@
     "name": "Valerian",
     "icon": "valerian",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    }
   ],
   "recipes": [
@@ -714,6 +723,7 @@
       "used_in": [],
       "label": "For anyone who can't sleep.",
       "no_more": false,
+      "ebba_notes": [],
       "owed": []
      },
      {
@@ -730,6 +740,7 @@
       ],
       "label": null,
       "no_more": false,
+      "ebba_notes": [],
       "owed": []
      }
     ]
@@ -794,7 +805,8 @@
      "season": "harvest",
      "weather": "rain"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    }
   ],
   "night_work": [
@@ -828,6 +840,7 @@
     "years": 3,
     "side": null,
     "workable": false,
+    "refused": "not_night",
     "holds_till": {
      "day": 388,
      "month": 2,
@@ -872,6 +885,7 @@
   "call_work": [],
   "forget_work": [],
   "stay_up": null,
+  "night_taken_by": null,
   "trust": [
    {
     "patron": {
@@ -986,6 +1000,7 @@
   },
   "figures": [],
   "assessor": {
+   "unmet_name": null,
    "level": 0,
    "stage": null,
    "stages": [
@@ -1141,7 +1156,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1160,7 +1176,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1187,7 +1204,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1214,7 +1232,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1241,7 +1260,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1260,7 +1280,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -1279,7 +1300,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: salt, spirits, ginger.",

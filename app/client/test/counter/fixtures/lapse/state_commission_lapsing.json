@@ -54,14 +54,17 @@
    "asidable": false,
    "move": null,
    "cart_next": null,
+   "no_cart": [],
    "cart_missed": null,
+   "squeeze": null,
    "calls_back": null,
    "terms": [],
    "taken": null,
    "declinable": true,
    "let_go": null,
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "wants": [],
@@ -72,7 +75,10 @@
    "name": "Salve for reed cuts",
    "icon": "honey",
    "count": 1,
-   "no_more": true
+   "no_more": true,
+   "ebba_notes": [
+    "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
+   ]
   },
   {
    "id": "salt",
@@ -80,7 +86,8 @@
    "name": "Salt",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "sleep_tea",
@@ -88,7 +95,8 @@
    "name": "Sleep tea",
    "icon": "kettle",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [
@@ -718,6 +726,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -729,6 +738,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -745,6 +755,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -756,6 +767,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -772,6 +784,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     }
    ]
@@ -876,6 +889,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -885,8 +899,9 @@
      "held_now": 0,
      "held_after": 0,
      "used_in": [],
-     "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+     "label": "Josiah takes these in trade at the cart.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -898,6 +913,7 @@
      "used_in": [],
      "label": "For anyone who can't sleep.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -909,6 +925,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -920,6 +937,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -931,6 +949,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     }
    ]
@@ -1035,6 +1054,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1044,8 +1064,9 @@
      "held_now": 0,
      "held_after": 0,
      "used_in": [],
-     "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+     "label": "Josiah takes these in trade at the cart.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1057,6 +1078,7 @@
      "used_in": [],
      "label": "For anyone who can't sleep.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1068,6 +1090,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1079,6 +1102,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1090,6 +1114,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     }
    ]
@@ -1194,6 +1219,7 @@
      ],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1203,8 +1229,9 @@
      "held_now": 0,
      "held_after": 0,
      "used_in": [],
-     "label": "Whatever is bottled, for Josiah's cart to Coldhythe.",
+     "label": "Josiah takes these in trade at the cart.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1216,6 +1243,7 @@
      "used_in": [],
      "label": "For anyone who can't sleep.",
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1227,6 +1255,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1238,6 +1267,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     },
     {
@@ -1249,6 +1279,7 @@
      "used_in": [],
      "label": null,
      "no_more": false,
+     "ebba_notes": [],
      "owed": []
     }
    ]
@@ -1313,7 +1344,8 @@
     "season": "harvest",
     "weather": "rain"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -1327,7 +1359,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -1335,6 +1368,7 @@
  "call_work": [],
  "forget_work": [],
  "stay_up": null,
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {
@@ -1449,6 +1483,7 @@
  },
  "figures": [],
  "assessor": {
+  "unmet_name": null,
   "level": 0,
   "stage": null,
   "stages": [
@@ -1619,7 +1654,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -1651,7 +1687,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -1676,7 +1713,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -1707,7 +1745,8 @@
      "portrait": "bryony"
     }
    ],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -1739,7 +1778,8 @@
    },
    "played": true,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -1762,7 +1802,8 @@
    },
    "played": false,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   },
   {
    "day": {
@@ -1789,7 +1830,8 @@
    },
    "played": false,
    "due": [],
-   "last_day": false
+   "last_day": false,
+   "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: ginger, mustard seed, camphor.",

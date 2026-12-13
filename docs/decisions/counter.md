@@ -389,6 +389,28 @@ that is said. This keys on the ingredient's `kept` field, never on words.
   book-home day exists but the hours do not fit, it stays `no_counter_time` (design ruling on #828).
 - **Rejected:** hiding a make the stock refuses. The Mortar went dead with Fog syrup owed and nothing said why (#576).
 
+## A recipe is known from a day or from a beat
+
+A recipe's `known_from` is either a day and slot or a `beat`: the day and slot the played days place that beat in,
+resolved when the content loads, so a recipe taught by a visit moves with the visit. The angelica draught is known from
+Abner's dropsy visit (`abner_maud_dropsy`), which is day 184's morning: #860 moved that visit to day 184 and left the
+recipe on day 185, so the visit owed a draught the shop could not yet make. Keying the recipe on the beat leaves one
+place to move. A scene that guides a make still counts as teaching it, from the moment it is at the counter.
+
+A recipe the customer pool can owe is also known from the first accepted promise that owes its remedy, read from what
+the save already records (`State.diagnosed`; a diagnosis that ends in no promise teaches nothing). The six day-4
+recipes the pool can owe early (goose fat rub, warm ginger, barley water, camphor ointment, mustard plaster, oil of
+cloves) are therefore known the moment one is owed, and on day 4 otherwise. No draw moves.
+
+Two checks hold this. At load, `owed_before_known` names a placed visit that owes a remedy before its recipe is known,
+and a pool visit the draw can bring before then (a pool-owed recipe is exempt, being known once owed). At serve, a
+promise whose recipe is not known in any counter slot left before its due day is refused `not_known_in_time`
+("You won't know how to make this before it's due, so you can't promise it."). A recipe the pool can owe counts as known
+in every slot for that check, since the promise itself teaches it. The wall note of an unmade promise says the same.
+
+- **Rejected:** moving the angelica recipe to day 184 by number. The next move of the visit would break it again.
+- **Rejected:** moving the pool draw so no day-1 visit owes a day-4 recipe. It moves draws and touches days 1 and 2.
+
 ## A promised remedy is set aside, and collected
 
 There is no Hand over button: a button with no real choice behind it isn't a decision, since the diagnosis fixes what is
@@ -399,7 +421,9 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   no one else can be given it: no trade, and none of the ordinary customers to come. There are two ways a remedy
   reaches a promise. At making, when one or more owed commissions with nothing set aside want the remedy, the make
   sheet asks who it is for: each of them, or the shelf (`make` with `aside`). With exactly one, that one is chosen and
-  can be changed; with two or more nothing is chosen until the player picks. And a commission owing a remedy the shelf
+  can be changed; with two or more nothing is chosen until the player picks, and the card says "Choose who it's for." while Make waits
+  on that (the page's own state from `owed_to` and `preselected`: the server accepts a `make` with no `aside`, so it has no
+  refusal for it). And a commission owing a remedy the shelf
   holds shows "Set one aside" on its wall note, free (`set_aside`). When two want one jar the player picks, and the
   other shows short and lapses on its due day as usual. The trade sheet's warnings count only what is on the shelf, so a
   unit set aside is already spoken for.
@@ -435,6 +459,17 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   nothing set aside lapses as before. The simulator fails a set-aside remedy that lapses or whose return never comes
   (`app/gotobeds_app/sim/collected.py`), and the floor prints how many of its runs met two promises owing one remedy at once (any is a
   failure, above).
+- **The squeeze is shown, never refused.** The guarantee stays per promise, so a promise is never refused because
+  another leans on the same input; the squeeze is shown instead (design ruling on #965). When another open promise owing
+  a remedy with nothing set aside needs an input of the recipe, and the shop holds and the supply calendar brings fewer
+  of it before the later due day than they need between them, but at least one (`app/gotobeds_app/engine/supply/squeeze.py`):
+  the case's foot says so before the commit, "Wilf is waiting on camphor too, and only one comes before Tuesday 17
+  March." (the first rival in ledger order, "Wilf and others" for several; the count in words, "only two come" past one,
+  digits above twelve; the later due day). While it stands, each note's needs line for that input ends with the others:
+  "· Wilf needs it too", "· Wilf and Ivy need it too", "· Wilf and two others need it too"
+  (`LedgerView.squeeze`). A unit bought from today's cart is already held, not coming. When the unit went into another
+  promise's make, the End sheet's cart line for the one that lapsed says so (docs/decisions/trade.md, "The cart's lots
+  turn in a fixed order").
 - **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
   Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
 - `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the
@@ -484,6 +519,12 @@ it writes comes in the same `Next()` (#471). The beats after the first go unreac
 comes is read as that run reads it, with the once-limited line each would have said on reaching the counter counted
 (`going`, `app/gotobeds_app/engine/counter/let_go.py`): when Hob's years line would have been said, Bryony's remark on
 the same morning stays away, as it does under `Next()`, and is kept for a later visit of hers.
+
+Every sentence that names the slot the player is in says it through one phrase keyed on the slot's id (`slotPhrase`,
+`app/client/src/counter/facts.ts`): "this morning", "this afternoon", "tonight". The End preview's unseen line, a stood-down
+Make's name ("the shop is shut tonight"), a wait's landing and a villager's call-back time all read it, so no template
+builds "this night" from the slot's label (#989). The week strip lays out three days to a row in a column under 16em, where
+four cannot hold the unmet inspector's "Inspector" (#981).
 
 - **Rejected:** recording the beat at the counter as seen once something displaces it. That fixes scenes only. A
   displaced visit would have to go unasked, so a trade or ask visit would be lost to the order the player did things in.
@@ -663,6 +704,15 @@ at `visits[i].on_outcome.<k>.lapses`). The counter view's `give_way` then says, 
 and on what day: a lapse is the day the ring gives way as the day begins, a release the last day the releasing may be done
 (the commission's). The page words the day under the remedy and does no date arithmetic. `give_way.first` is true until a
 visit with such a choice has been served in the save, and the page then says in a line under the remedies what the two cost.
+
+The grid read as "the others are safe": a playtester chose one ring's way and never learned the other two still needed tying
+again (#963). So the grid's foot shows every time, before any row is chosen, one line naming each ring the choice is about
+whose last renewable night falls in the week strip's week: "Any ring you don't let go still needs tying again: the
+ferryman's keeping by Sunday 15 March, the almswoman's keeping by Thursday 19 March, and the miller's girl's keeping by
+Thursday 19 March." It says "ring", not "keeping", since a calling back's ring could be in the list. The view's
+`give_way.rings` carries each ring's `subject` (the whole phrase, `docs/decisions/workings.md`) and its last renewable night;
+the page joins them with "and" before the last ("A by X and B by Y" for two, a comma before the "and" only with three or
+more) and none for one, and draws no foot for none (design ruling, #963).
 
 The line says nothing of the endings: that a lapse is what Spread thin reads stays unspoken.
 

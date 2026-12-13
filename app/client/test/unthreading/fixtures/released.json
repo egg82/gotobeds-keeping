@@ -69,7 +69,8 @@
     "name": "Angelica",
     "icon": "angelica",
     "count": 5,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "cloves",
@@ -77,7 +78,8 @@
     "name": "Cloves",
     "icon": "salt",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "cold_eel",
@@ -85,7 +87,8 @@
     "name": "Eel",
     "icon": "fish",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "comfrey",
@@ -93,7 +96,8 @@
     "name": "Comfrey",
     "icon": "comfrey",
     "count": 5,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "ginger",
@@ -101,7 +105,8 @@
     "name": "Ginger",
     "icon": "salt",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "goose_fat",
@@ -109,7 +114,8 @@
     "name": "Goose fat",
     "icon": "salt",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "pearl_barley",
@@ -117,7 +123,8 @@
     "name": "Pearl barley",
     "icon": "salt",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "salt",
@@ -125,7 +132,8 @@
     "name": "Salt",
     "icon": "salt",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "sundew",
@@ -133,7 +141,8 @@
     "name": "Sundew",
     "icon": "sundew",
     "count": 1,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "valerian",
@@ -141,7 +150,8 @@
     "name": "Valerian",
     "icon": "valerian",
     "count": 6,
-    "no_more": false
+    "no_more": false,
+    "ebba_notes": []
    }
   ],
   "recipes": [],
@@ -205,7 +215,8 @@
      "season": "harvest",
      "weather": "rain"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    },
    {
     "ring": "gran",
@@ -257,7 +268,8 @@
      "season": "thaw",
      "weather": "fog"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    },
    {
     "ring": "maud",
@@ -271,7 +283,8 @@
     "due": null,
     "is_due": false,
     "holds_through": null,
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    }
   ],
   "night_work": [],
@@ -303,8 +316,12 @@
     "weather": "rain"
    },
    "later": [],
-   "workable": false
+   "workable": false,
+   "refused": "already_asleep",
+   "spent_by": "releasing",
+   "rules_out_releasing": false
   },
+  "night_taken_by": "releasing",
   "trust": [
    {
     "patron": {
@@ -419,6 +436,7 @@
   },
   "figures": [],
   "assessor": {
+   "unmet_name": null,
    "level": 0,
    "stage": null,
    "stages": [
@@ -566,7 +584,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -593,7 +612,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -612,7 +632,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -631,7 +652,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -658,7 +680,8 @@
     },
     "played": true,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -677,7 +700,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    },
    {
     "day": {
@@ -704,7 +728,8 @@
     },
     "played": false,
     "due": [],
-    "last_day": false
+    "last_day": false,
+    "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: salt, spirits, ginger.",

@@ -4,8 +4,8 @@ the next will do, and what that means for the recipe book and the back room, so 
 from pydantic import BaseModel
 
 from ... import engine
-from ...engine.marsh.written import item_fills, item_lines
-from ..day_views import DayView, day_at
+from ...engine.marsh.written import item_fills, item_lines, written
+from ..day_views import DayView, day_at, unmet_for
 from ..line_views import LineView, line_view
 
 
@@ -13,7 +13,8 @@ class StageView(BaseModel):
     id: str
     """The stage's content id: what the page keys on."""
     name: str
-    """What a visit at this stage does, said after "Cobb": display text only."""
+    """What a visit at this stage does, said after "Cobb", naming the item it would take once the weighing wrote one:
+    display text only."""
     label: str
     """One or two plain words for the stage, for the day strip's chalk line: display text only."""
     level: int
@@ -76,6 +77,9 @@ class CountView(BaseModel):
 class AssessorView(BaseModel):
     """Cobb, the county's inspector of remedies, who reads the church door each week."""
 
+    unmet_name: str | None
+    """What the page calls him in its lines until the shopkeeper has met him (the scene that introduces him is seen); None once it
+    has, when it says Cobb."""
     level: int
     """Steps up his ladder as the door stands today: each stuck reading one up, each moving one one down."""
     stage: str | None
@@ -106,6 +110,21 @@ def _scene_lines(state: engine.State, world: engine.World, scene_id: str) -> lis
     scene = next(s for s in world.content.scenes if s.id == scene_id)
     fills = item_fills(state, world, scene_id, False)
     return [line_view(world.content, ln, state, fills) for ln in item_lines(state, world, scene_id, scene.lines, False)]
+
+
+def _named(state: engine.State, world: engine.World, stage: engine.Stage) -> str | None:
+    """The item a stage that takes would take: while the weighing it cites is at the counter, the one it is writing."""
+    law = world.content.assessor
+    cited = next((s for s in law.stages if s.id == stage.cites), None) if law is not None else None
+    if cited is not None and engine.counter(state, world) == cited.scene:
+        return written(state, world, cited, True)
+    return written(state, world, stage, False)
+
+
+def _name(state: engine.State, world: engine.World, stage: engine.Stage) -> str:
+    item = _named(state, world, stage) if stage.takes_name is not None else None
+    said = next((i.said for i in world.content.ingredients if i.id == item and i.said), None)
+    return stage.name if said is None or stage.takes_name is None else stage.takes_name.replace("{item}", said)
 
 
 def _played(world: engine.World, day: int) -> bool:
@@ -166,9 +185,10 @@ def assessor_view(state: engine.State, world: engine.World) -> AssessorView | No
     nxt = engine.next_call(state, world)
     back = engine.book_back(state, world, state.day)
     reached = {s.id for s in law.stages if level >= s.level}
+    unmet = unmet_for(state, world)
     return AssessorView(
-        level=level, stage=None if now is None else now.id,
-        stages=[StageView(id=s.id, name=s.name, label=s.label, level=s.level, book_away_days=s.book_away_days, seal_nights=s.seal_nights)
+        unmet_name=None if unmet is None else unmet.name, level=level, stage=None if now is None else now.id,
+        stages=[StageView(id=s.id, name=_name(state, world, s), label=s.label, level=s.level, book_away_days=s.book_away_days, seal_nights=s.seal_nights)
                 for s in law.stages],
         last_visit=_last(state, world), next_visit=_next(state, world, nxt),
         book_back=None if back is None else _day(state, world, back), sealed=_seal(state, world),

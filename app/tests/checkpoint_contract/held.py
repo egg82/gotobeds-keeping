@@ -52,7 +52,7 @@ HELD: dict[str, tuple[str, ...]] = {
     "trust[].0": ("villager",), "wall[].holders[]": ("villager",), "met[]": ("villager",), "returned.1": ("villager",),
     "asked[].1": ("villager",), "ending.door": ("villager",), "first_cases[].0": ("villager",),
     "first_cases[].2": ("beat",), "let_go[]": ("beat",),
-    "coming[].sourcing": ("sourcing",), "bought[].0": ("sourcing",), "learned[].0": ("entry",), "clues[].0": ("shelf",),
+    "coming[].sourcing": ("sourcing",), "bought[].0": ("sourcing",), "made_for[].0": ("beat",), "made_for[].1": ("recipe",), "learned[].0": ("entry",), "clues[].0": ("shelf",),
     "introduced[].0": ("introduction",), "ending.id": ("ending",),
     "ledger[].releases": ("unthreading",), "ledger[].calls": ("calling",), "wall[].called.0": ("calling",),
     "ledger[].forgets": ("forgetting",), 

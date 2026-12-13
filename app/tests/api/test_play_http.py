@@ -41,6 +41,7 @@ def test_a_new_save_starts_on_monday_the_second_of_february_in_the_morning(make_
         assert state.pop(back_room) is not None
     assert state.pop("forget_work") == []  # test_forget_http.py
     assert state.pop("stay_up") is None  # test_back_room_http.py
+    assert state.pop("night_taken_by") is None  # no working has taken the night: tests/back_room_contract/test_sleep_reasons.py
     assert state.pop("you") is not None  # test_you_http.py
     assert state.pop("opening") is not None  # test_opening_http.py
     assert state.pop("offered_wait") is None  # the wait for the cart after Wilf goes: test_counter_day_one.py

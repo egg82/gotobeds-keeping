@@ -123,7 +123,7 @@ def test_cases_come_back_by_id_in_a_dict_and_the_empty_list_is_an_empty_dict() -
 
 def test_a_feature_names_a_ring_content_has_and_one_it_lacks_is_unknown_id_at_that_feature() -> None:
     d = data()
-    d["rings"] = [{"id": "rg", "name": "Ring", "villager": "ann", "kept": None, "calling_back": True, "holders": ["ann"],
+    d["rings"] = [{"id": "rg", "name": "Ring", "subject": "Ring", "strip": "Ring", "villager": "ann", "kept": None, "calling_back": True, "holders": ["ann"],
                    "source": "draft"}]
     put(d, ("cases", 0, "features", 0, "ring"), "rg")
     assert [p for p in listing(d) if p[0].startswith("cases.")] == []

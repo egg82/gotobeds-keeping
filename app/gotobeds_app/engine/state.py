@@ -58,6 +58,9 @@ class Hung:
     settled: tuple[str, ...] = ()
     called: tuple[str, int] | None = None
     """(calling case, night) for a ring the shopkeeper called back (`back_room/call.py`); None for any other."""
+    let_lapse: bool = False
+    """The shopkeeper chose to let it give way, serving a reply whose `lapses` names it: it is never renewed, and gives
+    way on its own day."""
 
 
 @dataclass(frozen=True)
@@ -155,6 +158,9 @@ class State:
     input stopped it, in that order (`standing/known.py`)."""
     bought: tuple[tuple[str, int], ...] = ()
     """(sourcing id, day) for each cart lot a `Source` took, in that order (`supply/source.py`): a lot is bought once a day."""
+    made_for: tuple[tuple[str, str, int], ...] = ()
+    """(visit id, recipe id, day) for each `Make` with `aside` that set its remedy aside, in that order (`make.py`):
+    which promise a make went into. Saves from before FORMAT 9 hold none."""
     clues: tuple[tuple[str, int], ...] = ()
     """(shelf id, day) for each shelf's clue the first time the player saw it, in that order (`counter/clue.py`)."""
     diagnosed: tuple[tuple[str, str, str], ...] = ()
@@ -189,7 +195,7 @@ class State:
     said: tuple[tuple[str, str, int], ...] = ()
     """(where, line id, day) for each once-limited line that was shown, in order: `where` is what showed it (a visit id for a
     news candidate with a `when`), `day` the day it was shown, and the record is what a later once-limited line and a `when` on `said` read
-    (`counter/said.py`). A line that may repeat is never written. Added at format 2."""
+    (`counter/said.py`). A line that may repeat is never written, except a bag vignette, written for the year's bag (`counter/idle.py`). Added at format 2."""
 
     warm: Warm = Warm()
     """The warm lines heavy beats are still owed (`counter/warm.py`). Added at format 3."""
