@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import type { CommandResult, HoldingView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
-import { holdsFigure, labelText, NO_MORE_TEXT, owedFigures, usedText } from '../../src/counter/talk/holdings';
+import { ebbaNoteText, holdsFigure, labelText, NO_MORE_TEXT, owedFigures, usedText } from '../../src/counter/talk/holdings';
 import { itemBlock } from '../../src/counter/talk/choices';
 import { drawStock } from '../../src/counter/make/stock';
 import { FakeDocument, asDoc, asFake } from '../dom';
@@ -37,7 +37,20 @@ assert.equal(eel!.no_more, false, 'an ingredient never says it');
 assert.ok(asFake(itemBlock(doc, salve, null, salve!.name)).text.includes(SAID), 'the trade card says it');
 assert.ok(!asFake(itemBlock(doc, { ...salve!, no_more: false }, null, salve!.name)).text.includes(SAID), 'a remedy that can be restocked does not');
 assert.ok(!asFake(itemBlock(doc, eel, null, eel!.name)).text.includes(SAID));
-const stock = [{ id: 'reed_salve', kind: 'remedy', name: 'Salve for reed cuts', icon: 'honey', count: 1, no_more: true },
-  { id: 'sleep_tea', kind: 'remedy', name: 'Sleep tea', icon: 'kettle', count: 2, no_more: false }] as const;
+const stock = [{ id: 'reed_salve', kind: 'remedy', name: 'Salve for reed cuts', icon: 'honey', count: 1, no_more: true, ebba_notes: [] },
+  { id: 'sleep_tea', kind: 'remedy', name: 'Sleep tea', icon: 'kettle', count: 2, no_more: false, ebba_notes: [] }] as const;
 const shelf = asFake(drawStock(doc, [...stock]));
 assert.equal(shelf.all().filter((e) => e.text === SAID).length, 1, 'only the remedy with no way back says it on the shelf');
+
+// Ebba's note about that remedy rides under the line, quoted as hers, on the card and on the shelf: the server's `ebba_notes`
+// decide, and a remedy that can be restocked draws none.
+const NOTE = "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it.";
+assert.deepEqual(salve!.ebba_notes, [NOTE], 'the captured salve carries the note');
+assert.deepEqual(eel!.ebba_notes, [], 'an ingredient carries none');
+assert.equal(ebbaNoteText(NOTE), `Ebba's note: “${NOTE}”`);
+const card = asFake(itemBlock(doc, salve, null, salve!.name)).all().map((e) => e.text);
+assert.ok(card.includes(ebbaNoteText(NOTE)), 'the trade card draws the note');
+assert.ok(card.indexOf(ebbaNoteText(NOTE)) > card.indexOf(SAID), 'under the no-more line');
+assert.ok(!asFake(itemBlock(doc, { ...salve!, no_more: false }, null, salve!.name)).text.includes('Ebba\'s note'), 'no note on a remedy that can be restocked');
+const noted = asFake(drawStock(doc, [{ ...stock[0], ebba_notes: [NOTE] }, { ...stock[1], ebba_notes: [] }]));
+assert.equal(noted.all().filter((e) => e.text === ebbaNoteText(NOTE)).length, 1, 'the shelf draws it once, under the salve');
