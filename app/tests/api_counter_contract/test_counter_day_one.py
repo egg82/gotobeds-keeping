@@ -8,6 +8,7 @@ from .play import CASE, SERVE, Maker, Play, customer_visits, start
 
 BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
 WILF = {"id": "wilf", "name": "Wilf Saberton", "portrait": "wilf"}
+BRYONY_NOTE = "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
 
 
 def test_a_new_save_opens_on_bryonys_guided_diagnosis(make_client: Maker):
@@ -63,9 +64,10 @@ def test_the_night_brings_wilfs_trade_with_what_he_offers_wants_and_costs(make_c
                                 "hours": engine.TRADE_HOURS, "takeable": True, "settles": False,
                                 "holdings": [
                                     {"id": "cold_eel", "name": "Eel", "kind": "ingredient", "held_now": 0, "held_after": 1, "used_in": [],
-                                     "label": None, "no_more": False, "owed": []},
+                                     "label": None, "no_more": False, "ebba_notes": [], "owed": []},
                                     {"id": "reed_salve", "name": "Salve for reed cuts", "kind": "remedy", "held_now": 1, "held_after": 0,
-                                     "used_in": [], "label": "For reed cuts on the hands.", "no_more": True, "owed": []}]}
+                                     "used_in": [], "label": "For reed cuts on the hands.", "no_more": True,
+                                     "ebba_notes": [BRYONY_NOTE], "owed": []}]}
     assert state["offered_wait"] is None
 
 

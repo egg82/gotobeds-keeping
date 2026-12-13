@@ -1,0 +1,16 @@
+{
+  "routes": [
+    {"to": "something_new", "name": "Camphor bought whenever the cart brings it, every patron served for the most trust",
+     "asks": ["cart_camphor"], "best": ["bryony", "wat", "lettice", "abner"]},
+    {"to": "into_the_marsh", "name": "Kit's keeping renewed for Wat's horse chestnuts, every patron served for the most trust",
+     "aims": [["wat_kit_renewal", "terms:rarity"]], "best": ["bryony", "wat", "lettice", "abner"]},
+    {"to": "something_new", "name": "Spirits bought whenever the cart brings them, every patron served for the most trust",
+     "asks": ["cart_spirits"], "best": ["bryony", "wat", "lettice", "abner"]},
+    {"to": "something_new", "name": "Hob's dog called back from the fen, every patron served for the most trust",
+     "aims": [["wat_teaches_calling", "wat_teaches"], ["hob_moss", "moss_called"]], "best": ["bryony", "wat", "lettice", "abner"],
+     "control": "sundew"},
+    {"to": "something_new", "name": "Josiah's wife's shawl called back from the fen, every patron served for the most trust",
+     "aims": [["wat_teaches_calling", "wat_teaches"], ["josiah_shawl", "shawl_called"]], "best": ["bryony", "wat", "lettice", "abner"],
+     "control": "sundew"}
+  ]
+}

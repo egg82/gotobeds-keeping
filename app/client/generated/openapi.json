@@ -4519,6 +4519,13 @@
             "type": "boolean",
             "title": "No More"
           },
+          "ebba_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ebba Notes"
+          },
           "owed": {
             "items": {
               "$ref": "#/components/schemas/OwedView"
@@ -4537,6 +4544,7 @@
           "used_in",
           "label",
           "no_more",
+          "ebba_notes",
           "owed"
         ],
         "title": "HoldingView",
@@ -5113,10 +5121,27 @@
               }
             ]
           },
+          "no_cart": {
+            "items": {
+              "$ref": "#/components/schemas/NoCartView"
+            },
+            "type": "array",
+            "title": "No Cart"
+          },
           "cart_missed": {
             "anyOf": [
               {
                 "$ref": "#/components/schemas/CartDayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "squeeze": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SqueezeView"
               },
               {
                 "type": "null"
@@ -5177,6 +5202,10 @@
                 "type": "null"
               }
             ]
+          },
+          "not_known_in_time": {
+            "type": "boolean",
+            "title": "Not Known In Time"
           }
         },
         "type": "object",
@@ -5194,14 +5223,17 @@
           "asidable",
           "move",
           "cart_next",
+          "no_cart",
           "cart_missed",
+          "squeeze",
           "calls_back",
           "terms",
           "taken",
           "declinable",
           "let_go",
           "no_counter_time",
-          "book_away"
+          "book_away",
+          "not_known_in_time"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."
@@ -5878,6 +5910,23 @@
         ],
         "title": "NightWorkView",
         "description": "A commission owed a threading, done in the back room at night by the `thread` command."
+      },
+      "NoCartView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "line"
+        ],
+        "title": "NoCartView",
+        "description": "An input the shop lacks for a promise whose first source is the cart, with no cart left to bring it before the\npromise falls due."
       },
       "OfferedWaitView": {
         "properties": {
@@ -6878,13 +6927,24 @@
             },
             "type": "array",
             "title": "Needs"
+          },
+          "squeeze": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "remedy",
           "kind",
-          "needs"
+          "needs",
+          "squeeze"
         ],
         "title": "RemedyFromView",
         "description": "Where one remedy of a diagnosis visit's case comes from."
@@ -7763,6 +7823,27 @@
         "title": "SpeakerView",
         "description": "Who says a line: a villager, or the shop's own voice."
       },
+      "SqueezeView": {
+        "properties": {
+          "ingredient": {
+            "$ref": "#/components/schemas/IngredientView"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "line": {
+            "$ref": "#/components/schemas/LineView"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ingredient",
+          "villager",
+          "line"
+        ],
+        "title": "SqueezeView",
+        "description": "Another open promise needing an input of this one's recipe, while fewer of it are held and come before the later\ndue day than they need between them."
+      },
       "StageView": {
         "properties": {
           "id": {
@@ -8450,6 +8531,13 @@
           "no_more": {
             "type": "boolean",
             "title": "No More"
+          },
+          "ebba_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ebba Notes"
           }
         },
         "type": "object",
@@ -8459,7 +8547,8 @@
           "name",
           "icon",
           "count",
-          "no_more"
+          "no_more",
+          "ebba_notes"
         ],
         "title": "StockView",
         "description": "Something the shop holds."

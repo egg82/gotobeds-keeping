@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from .. import engine
 from .counter_views import CounterRemedyView, IngredientView
 from .day_views import DayView, day_at
-from .views.items import PersonView, person, unrestockable
+from .views.items import PersonView, ebba_notes, person, unrestockable
 from .views.sources import NeedView, need_views
 
 
@@ -24,6 +24,8 @@ class StockView(BaseModel):
     """How many the shop holds; at least 1 (nothing held is not listed)."""
     no_more: bool
     """As `HoldingView.no_more`: nothing makes or brings this remedy in again."""
+    ebba_notes: list[str]
+    """As `HoldingView.ebba_notes`."""
 
 
 class InputView(BaseModel):
@@ -81,9 +83,10 @@ def stock_view(state: engine.State, content: engine.Content) -> list[StockView]:
     for item, n in state.stock:
         if item in ingredients:
             i = ingredients[item]
-            out.append(StockView(id=item, kind="ingredient", name=i.name, icon=i.icon, count=n, no_more=False))
+            out.append(StockView(id=item, kind="ingredient", name=i.name, icon=i.icon, count=n, no_more=False, ebba_notes=[]))
         else:
-            out.append(StockView(id=item, kind="remedy", name=remedies[item].name, icon=remedies[item].icon, count=n, no_more=item in last))
+            out.append(StockView(id=item, kind="remedy", name=remedies[item].name, icon=remedies[item].icon, count=n, no_more=item in last,
+                                  ebba_notes=ebba_notes(content, item)))
     return out
 
 

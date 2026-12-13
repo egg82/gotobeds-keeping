@@ -73,7 +73,7 @@ cheated of time:
   what you see from the counter or overhear at the door of how a recent visit ended, so the week shows a mark
   (`docs/decisions/principles.md`, "Every choice leaves a mark the player can see or hear"). An echo is a scene marked `echo: true` in `scenes.json`, and a day that places only echoes is an anchor day; nothing reads an id's
   words to tell. The echo has no cast, so it
-  brings nobody and the day's customer is drawn as on any other day (design ruling on #782). The pool grew for them (`docs/decisions/counter.md`, "The front room's
+  brings nobody and the day's customer is drawn as on any other day (design ruling on #782). Every outcome an ask visit records for night work (a threading, releasing, calling back or forgetting) has an echo keyed on it, whatever its cast, or a `reaction` on the visit naming the scenes that carry it on later days (each is checked): a news line or an epilogue does not count, and a daylight errand is no night's work (design ruling on #973; `check_asker_echoes`). The pool grew for them (`docs/decisions/counter.md`, "The front room's
   ordinary customers"). The winter after Martinmas stays one pass, since the ending is fixed, and carries two
   vignettes at fixed days in the fragments' data (`vignettes`): the cattle off the washes and the pigs salted on day
   293, inside the shortest winter skip, and the first skaters on day 316. Each is said beside the feasts only when its
@@ -296,19 +296,27 @@ that morning (design rulings on #397, `app/gotobeds_app/engine/counter/wants.py`
 Most vignettes are ordinary village life. One in every `off_one_in` closings (content data, `app/gotobeds_app/content/data/front/idle.json`) is an
 off customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is
 a shuffle bag drawn through Chance as a done front-room slot ends, so every run of that many closings holds one off
-draw, and the seed decides which. A second bag per season picks the vignette, so a winter day never says a harvest line,
-and no vignette repeats before its season's pool has come round. An off vignette plays once a save (#822): it is written
-to `State.said` as it closes a slot, and an off draw that lands on one already said closes on an ordinary vignette
+draw, and the seed decides which. A second draw picks the vignette from the day's pool: the season's lines and the
+any-season ones, so a winter day never says a harvest line. That draw is the year's bag (#966): every vignette it says is
+written to `State.said`, and it picks among the pool's lines not yet said, so a line said this year is not said again
+until every line the day's pool holds has been. The pick takes the season's own unsaid lines before any unsaid any-season line, so the any-season lines last into the harvest. A vignette that belongs to a date keeps to it: `from_day` and `to_day`
+(content data) open and close its window, so Shrove Tuesday's pancakes are not said in April. A feast that falls on a
+day the story does not play opens its line over the played days of the feast's week, so Rogation's bounds walk can be
+said at all. An off vignette plays once a
+save (#822) on the same record: an off draw whose pool holds only ones already said closes on an ordinary vignette
 instead, so an uncanny one-off is never told twice and, once every off vignette is said, every closing is ordinary. A
 night closes on nothing, and once an ending is fixed nothing is drawn.
 
 The vignettes are read again and again across a year, so each season's bag is sized for the closings a run passes.
-The simulator prints, for every run, per season, the slots closed on a vignette, the repeats and the pool
-(`sim.vignettes`), a readout and never a failure. When content grows the year, that readout says which bag to grow. A
-line read that often leans on no tic: no twist ending on every line, no appended beat after the sentence is done.
+The simulator prints, for every run, per season, the slots closed on a vignette, the repeats (a line the run had
+already said, that season or an earlier one) and the pool (`sim.vignettes`), a readout and never a failure. When
+content grows the year, that readout says which bag to grow. A line read that often leans on no tic: no twist ending
+on every line, no appended beat after the sentence is done.
 
 - **Rejected:** a rate as an independent roll per closing. It allows long droughts and streaks; a bag keeps the off
   customer rare and evenly spaced.
+- **Rejected:** a bag per season. An any-season line sat in every season's bag, so it came back each season (a playtest
+  tester saw the sieve line four times in one run, #966).
 - **Rejected:** a vignette keyed on the save's state (a `when`). A pool that changes with the state breaks the bag's
   guarantee, so a hint that keys on the player's work rides on a played day as a regular's sign instead.
 
@@ -340,8 +348,7 @@ heavy beat waits one closing. A warm line fills an `aftermath`, never replaces i
 results against `State.warm` (what was settled, the days it may be paid on, whether the last closing was warm), written
 only by `engine/counter/warm.py` and added at stored format 3. A vignette may also be said once (`once` in the same file: the first closing from its `from_day`, in its `slot`
 if it names one, written to `State.said`; `calm` keeps it from following a heavy beat straight on), and
-a bag vignette with a `from_day` is out of the pool until that day, the days that hold one back drawing from streams of
-their own so the bag still comes round whole. Priority at a closing: aftermath, warm, a years closing (`docs/decisions/workings.md`, "The street sees the years spent"), once, bag.
+a bag vignette is out of the pool before its `from_day` and after its `to_day`. Priority at a closing: aftermath, warm, a years closing (`docs/decisions/workings.md`, "The street sees the years spent"), once, bag.
 
 A skipped draw lowers the vignette streams' counts in `State.draws` from that slot on. Under the rules a log was played
 under, nothing changes; across this change a save carries its counts in its checkpoint, so only a whole-log replay of

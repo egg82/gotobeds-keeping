@@ -14,6 +14,7 @@ from .story.said.news import News
 from .story.nights import Nights
 from .story.pacing import Pacing
 from .story.empty import EmptyNights
+from .story.cobb.again import CobbAgain
 from .story.slept import SleptMornings
 from .story.rounds import Rounds
 from .guarantee.trades import Trades
@@ -127,6 +128,8 @@ class Readout:
     """The commands applied whose kind real play has not measured, by kind: their time is in no `measured_minutes`."""
     closed: dict[str, list[str]] = field(default_factory=dict[str, list[str]])
     """Per season, the vignettes done front-room slots closed on, in the order said."""
+    repeated: dict[str, int] = field(default_factory=dict[str, int])
+    """Per season, the closings that said a vignette the run had already said, in that season or an earlier one."""
     martinmas_post: int | None = None
     """The causeway post Ebba's figure stood at on Martinmas (`marsh/figure.py`), the gauge's tuning readout; None when
     the run never reached it."""
@@ -158,6 +161,8 @@ class Readout:
     """The news the ordinary customers said and the silences, per season (`story/said/news.py`)."""
     slept: SleptMornings = field(default_factory=SleptMornings)
     """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
+    cobb_again: CobbAgain = field(default_factory=CobbAgain)
+    """Cobb's showings per stage and those past the end of the stage's again-list (`story/cobb/again.py`)."""
     empty: EmptyNights = field(default_factory=EmptyNights)
     """The longest run of nights reached with an empty ledger (`story/empty.py`)."""
     pacing: Pacing = field(default_factory=Pacing)
@@ -209,6 +214,7 @@ class Readout:
         self.trades.record(before, command, world)
         self.nights.record(before, command)
         self.slept.record(before, after, world)
+        self.cobb_again.record(before, after, world)
         kind = beat_kind(command, before, after)
         self.minutes += MINUTES[kind]
         real = MEASURED.get(kind)
@@ -234,13 +240,15 @@ class Readout:
         self.forgettings += isinstance(command, Burn)
         said = closing(before, world) if isinstance(command, EndSlot) else None
         if said is not None:
-            self.closed.setdefault(world.calendar.facts(before.day).season or "-", []).append(said.id)
+            season = world.calendar.facts(before.day).season or "-"
+            self.repeated[season] = self.repeated.get(season, 0) + any(said.id in ids for ids in self.closed.values())
+            self.closed.setdefault(season, []).append(said.id)
         if after.day != before.day:
             self.assessor_level = max(self.assessor_level, level_now(after, world))
 
     def repeats(self) -> dict[str, tuple[int, int]]:
-        """Per season, (slots closed on a vignette, closings that said a vignette already said that season)."""
-        return {season: (len(said), len(said) - len(set(said))) for season, said in sorted(self.closed.items())}
+        """Per season, (slots closed on a vignette, closings that said a vignette the run had already said, that season or before)."""
+        return {season: (len(said), self.repeated.get(season, 0)) for season, said in sorted(self.closed.items())}
 
     def customer_repeats(self) -> dict[str, tuple[int, int]]:
         """Per season, (ordinary customers who came, those who brought a villager-and-problem pair already seen that season)."""

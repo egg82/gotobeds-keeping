@@ -31,7 +31,7 @@ HANDS = ("ebba",)
 """Whose hand a line may be written in: Ebba's, the slanted face and violet ink of her notes (owner, on #758)."""
 PIECE_KINDS = ("feature", "condition", "remedy")
 CUES = ("yawn", "door", "back_door")
-FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast", "given", "name", "item", "pays", "good", "remedy")
+FILLS = ("visitor", "due", "count", "weekday", "first", "last", "feast", "given", "name", "item", "item_before", "pays", "good", "remedy", "who", "other")
 AUTHORS = ("ebba", "you")
 YOU = ("address", "subject", "object", "possessive")
 
@@ -57,9 +57,9 @@ def _supply(data: Any, where: str) -> Supply:
 @faults_as(ContentFormatError)
 def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
     o = obj(data, where, ("id", "name", "from", "source"), ("kept", "on_hand", "icon", "tags", "rare", "said"))
-    rare = flag(o["rare"], at(where, "rare")) if "rare" in o else False
-    if rare != ("said" in o):
-        raise Fault(at(where, "said"), "missing_field" if rare else "unknown_field")
+    rare = count(o["rare"], at(where, "rare")) if "rare" in o else None
+    if (rare is not None) != ("said" in o):
+        raise Fault(at(where, "said"), "missing_field" if rare is not None else "unknown_field")
     supplies = tuple(_supply(s, f"{at(where, 'from')}[{i}]") for i, s in enumerate(listed(o["from"], at(where, "from"), 1)))
     return Ingredient(
         id=text(o["id"], at(where, "id")), name=text(o["name"], at(where, "name")), supplies=supplies,
@@ -73,11 +73,12 @@ def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
 
 @faults_as(ContentFormatError)
 def remedy_from_data(data: Any, where: str = "") -> CounterRemedy:
-    o = obj(data, where, ("id", "name", "source"), ("on_hand", "icon", "label"))
+    o = obj(data, where, ("id", "name", "source"), ("on_hand", "icon", "label", "noun"))
     on_hand = count(o["on_hand"], at(where, "on_hand"), 0) if "on_hand" in o else 0
     icon = text(o["icon"], at(where, "icon")) if "icon" in o else None
     label = text(o["label"], at(where, "label")) if "label" in o else None
-    return CounterRemedy(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), on_hand, icon, source(o, where), label)
+    noun = text(o["noun"], at(where, "noun")) if "noun" in o else None
+    return CounterRemedy(text(o["id"], at(where, "id")), text(o["name"], at(where, "name")), on_hand, icon, source(o, where), label, noun)
 
 
 def _inputs(data: Any, where: str) -> tuple[tuple[str, int], ...]:
@@ -98,17 +99,27 @@ def _hours(data: Any, where: str) -> tuple[int, ...]:
     return (count(data, where),)
 
 
+def _known_from(data: Any, where: str, placed: Mapping[str, tuple[int, Slot]]) -> tuple[int, Slot]:
+    """A recipe's `known_from`: its day and slot, or the day and slot a played day places its `beat` in."""
+    if isinstance(data, Mapping) and "beat" in data:
+        beat = text(obj(data, where, ("beat",))["beat"], at(where, "beat"))
+        if beat not in placed:
+            raise Fault(at(where, "beat"), "bad_value")
+        return placed[beat]
+    known = obj(data, where, ("day", "slot"))
+    return count(known["day"], at(where, "day")), Slot(choice(known["slot"], at(where, "slot"), tuple(s.value for s in ORDER)))
+
+
 @faults_as(ContentFormatError)
-def recipe_from_data(data: Any, where: str = "") -> Recipe:
+def recipe_from_data(data: Any, where: str = "", placed: Mapping[str, tuple[int, Slot]] | None = None) -> Recipe:
+    """`placed`: the day and slot each beat on a played day is placed in, for a `known_from` keyed on a beat."""
     o = obj(data, where, ("id", "inputs", "hours", "makes", "known_from", "source"), ("unchanged", "author"))
-    kw = at(where, "known_from")
-    known = obj(o["known_from"], kw, ("day", "slot"))
-    slot = choice(known["slot"], at(kw, "slot"), tuple(s.value for s in ORDER))
+    known_day, known_slot = _known_from(o["known_from"], at(where, "known_from"), placed or {})
     return Recipe(
         id=text(o["id"], at(where, "id")), inputs=_inputs(o["inputs"], at(where, "inputs")),
         hours=_hours(o["hours"], at(where, "hours")), makes=text(o["makes"], at(where, "makes")),
         unchanged=text(o["unchanged"], at(where, "unchanged")) if "unchanged" in o else None,
-        known_day=count(known["day"], at(kw, "day")), known_slot=Slot(slot), source=source(o, where),
+        known_day=known_day, known_slot=known_slot, source=source(o, where),
         author=choice(o["author"], at(where, "author"), AUTHORS) if "author" in o else "ebba",
     )
 

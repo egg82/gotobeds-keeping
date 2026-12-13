@@ -9,6 +9,7 @@ from gotobeds_app.engine import Command, World, post_on, stands_at, to_wire, yea
 
 from .branches import Branch, Floor, Named
 from .branches.reached import carried
+from .branches.takings.check import Taking
 from .story.measured import MIN_N, SAMPLE_LIMIT
 from .policies import Measured, Taken, unfound, unpicked
 from .guarantee.pays import policy_rows, run_fields
@@ -181,8 +182,8 @@ def print_sizes(spreads: list[Spread]) -> None:
 
 
 def print_repeats(run: Run, pools: dict[str, int]) -> None:
-    """The vignettes' repeat readout: per season, the slots closed on a vignette, how many said a vignette already said
-    that season, and the season's pool of ordinary vignettes. A readout, never a failure."""
+    """The vignettes' repeat readout: per season, the slots closed on a vignette, how many said a vignette the run had
+    already said, that season or an earlier one, and the season's pool of ordinary vignettes. A readout, never a failure."""
     for season, (closed, repeats) in run.readout.repeats().items():
         logs.info(LOG, "sim.vignettes", seed=run.seed, player=run.player, season=season, closed=closed, repeats=repeats,
                   repeat_rate=round(repeats / closed, 2), plain_pool=pools.get(season, 0))
@@ -239,6 +240,28 @@ def print_slept(run: Run) -> None:
     slept = run.readout.slept
     logs.info(LOG, "sim.slept_mornings", seed=run.seed, player=run.player, slept=slept.total, unplayed=len(slept.unplayed),
               nights=",".join(f"{s.night}:{s.day}" for s in slept.unplayed) or "-")
+
+
+def print_cobb_again(run: Run, world: World) -> None:
+    """How often the run's Cobb visits went past the end of a stage's again-list (`story/cobb/again.py`): per stage with a
+    list, its showings and the ones past the end, which say the last again-scene again. A readout, never a failure."""
+    law = world.content.assessor
+    out = run.readout.cobb_again
+    stages = [s.id for s in law.stages if s.again] if law is not None else []
+    logs.info(LOG, "sim.cobb_again", seed=run.seed, player=run.player,
+              **{f"{k}_{n}": getattr(out, n)[k] for k in stages for n in ("shown", "repeated")})
+
+
+def print_taking(taking: Taking) -> None:
+    """What Cobb's notice taking one rare item closes (`branches/takings/check.py`): a line for the item, then one per route
+    it closes and one per target (a patron's way or an ending) with the routes that still reach it."""
+    logs.info(LOG, "sim.taking", item=taking.item, written_by=len(taking.written_by), closed=len(taking.closed),
+              blind=len(taking.blind), violations=len(taking.failures))
+    for c in taking.closed:
+        logs.info(LOG, "sim.taking.closed", item=taking.item, route=c.route, targets=",".join(c.targets) or "-",
+                  aims=",".join(c.aims) or "-")
+    for target, kept in taking.kept:
+        logs.info(LOG, "sim.taking.kept", item=taking.item, target=target, kept=kept)
 
 
 def print_squeeze(runs: int, squeezed: int) -> None:
