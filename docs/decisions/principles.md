@@ -37,7 +37,10 @@ as a visitor's exit. A gate fails any other source that words a date inline.
 ## Every option works as worded, and none is offered twice
 
 Duplicate and impossible options were a recurring bug in Ostmere. An option the rules can't honour is never shown; a
-refused action pulses visually and never explains itself in text.
+refused action pulses visually and never explains itself in text. A refused name is an exception: the rules'
+answer carries what a name may hold (`allows`, built from the one table in `engine/standing/you.py`), and the page puts one
+line under the field naming it, which the next edit takes away, because nothing else on the page tells the player what
+a name may be.
 
 ## A night action the server would refuse at no cost is greyed
 
