@@ -184,12 +184,11 @@ def _owing(state: engine.State, world: engine.World, beat: str, who: tuple[str, 
     return None
 
 
-def _returned_fills(state: engine.State, world: engine.World) -> dict[str, str] | None:
-    """What a scene's spans are filled with once a return scene was shown (`State.returned`): that villager's first name."""
+def returned_fills(state: engine.State, world: engine.World) -> dict[str, str] | None:
+    """What a scene's spans are filled with once a return scene was shown (`State.returned`): the name that villager is called."""
     if state.returned is None:
         return None
-    name = next(v.name for v in world.content.villagers if v.id == state.returned[1])
-    return {"visitor": name.split(" ")[0]}
+    return {"visitor": engine.called_name(world.content, state.returned[1])}
 
 
 def _call_back_fills(state: engine.State, world: engine.World, beat: str) -> dict[str, str]:
@@ -212,7 +211,7 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
         scene = next(s for s in content.scenes if s.id == beat)
-        fills = {**(_returned_fills(state, world) or {}), **_call_back_fills(state, world, beat), **item_fills(state, world, scene.id, True)}
+        fills = {**(returned_fills(state, world) or {}), **_call_back_fills(state, world, beat), **item_fills(state, world, scene.id, True)}
         own = item_lines(state, world, scene.id, engine.scene_lines(state, world, scene.lines), True)
         return CounterView(beat=beat, kind="scene", who=[person(content, c) for c in scene.cast],
                            lines=[line_view(content, ln, state, fills) for ln in (*engine.arriving(state, content, scene.cast, own), *own)],

@@ -22,8 +22,10 @@ left in the bag is seen, the seen ones come back. A slot with nobody who can com
 count of every stream at any slot is fixed by the calendar and the content, and so is what was seen, so no draw is kept
 on the state: the same seed brings the same customers to the same slot, and replay never sees a draw. Before any season
 has turned nothing is seen but what the season itself drew, so the first season's draws are those of the rule without
-seen. An entry that waits (`events`, or a `when` on beats) is passed over on a day it cannot come (`off_on`), never spent, and the
-season's shuffles hold it all the same, so it changes no draw before the day it opens (the draws are kept per seed and per `holding`)."""
+seen. A pinned entry (`day`) is no draw and never seen: it takes its day's first morning seat, the count unchanged; its
+season never draws it, though another may; its villager comes in no other slot that day. An entry that waits (`events`,
+or a `when` on beats) is passed over on a day it cannot come (`off_on`), never spent, and the season's shuffles hold it
+all the same, so it changes no draw before the day it opens (the draws are kept per seed and per `holding`)."""
 
 from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
@@ -195,13 +197,13 @@ class _Bag:
         return None
 
 
-def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
+def _bag(content: Content, pool: Customers, seed: int, season: str, pins: set[str]) -> _Bag:
     villagers = tuple(dict.fromkeys(content.visit_by_id[c.visit].villager for c in pool.of(season)))
     problems = dict[str, tuple[str, ...]]()
     for v in villagers:
         own = tuple(c.visit for c in pool.of(season) if content.visit_by_id[c.visit].villager == v)
         problems[v] = tuple(block(seed, f"customers.{season}.{v}", 0, own))
-    return _Bag(content, _Round(seed, season, villagers), problems)
+    return _Bag(content, _Round(seed, season, villagers), problems, pins)
 
 
 def wanted(content: Content, played: PlayedDay, slot: Slot) -> int:
@@ -233,17 +235,19 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
         season = world.calendar.facts(played.day).season
         if season is None:
             continue
-        bag = bags[season] if season in bags else bags.setdefault(season, _bag(content, pool, seed, season))
+        pins = {v for d, v in pool.pinned.items() if world.calendar.facts(d).season == season}
+        bag = bags[season] if season in bags else bags.setdefault(season, _bag(content, pool, seed, season, pins))
         wrong = played.customers_ask == "wrong"
         away = away_on(content, played.day, bag.round.villagers, bag.problems, wrong)
         off = off_on(world, played.day, held)
+        pinned_by = {content.visit_by_id[v].villager for v in (pool.pinned.get(played.day),) if v is not None}
         for slot in FRONT:
-            came: list[str] = []
             count = wanted(content, played, slot)
+            came = [pool.pinned[played.day]] if slot is Slot.MORNING and count > 0 and played.day in pool.pinned else []
             waiting = _waiting(pool, families, last, played.day)
             while len(came) < count:
                 skip = bag.skips(seen, off | waiting)
-                here = {content.visit_by_id[c].villager for c in came}
+                here = {content.visit_by_id[c].villager for c in came} | pinned_by
                 who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v, skip))
                 if who is None:
                     break

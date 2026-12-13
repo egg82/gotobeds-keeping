@@ -37,10 +37,9 @@ def exit_line(world: engine.World, visit: engine.Visit, kind: str) -> str | None
 
 
 def fills(state: engine.State, world: engine.World, visit: engine.Visit) -> dict[str, str]:
-    """What an exit's spans are filled with: the visitor's first name, the day their commission falls due, as the
+    """What an exit's spans are filled with: the name the visitor is called, the day their commission falls due, as the
     ledger names it ("Saturday 14 February"), and the remedy it owes."""
-    name = next(v.name for v in world.content.villagers if v.id == visit.villager)
-    out = {"visitor": name.split(" ")[0]}
+    out = {"visitor": engine.called_name(world.content, visit.villager)}
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     if opened is not None:
         out["due"] = day_text(engine.day_facts(state, world, opened.due), engine.years_ahead(state, world, opened.due))

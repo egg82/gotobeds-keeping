@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 446,
+ "commands": 438,
  "day": 156,
  "month": 7,
  "day_of_month": 7,
@@ -59,16 +59,7 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 17,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "camphor",
-   "kind": "ingredient",
-   "name": "Camphor",
-   "icon": "camphor",
-   "count": 1,
+   "count": 15,
    "no_more": false,
    "ebba_notes": []
   },
@@ -95,7 +86,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 17,
+   "count": 15,
    "no_more": false,
    "ebba_notes": []
   },
@@ -136,15 +127,6 @@
    "ebba_notes": []
   },
   {
-   "id": "pearl_barley",
-   "kind": "ingredient",
-   "name": "Pearl barley",
-   "icon": "pearl_barley",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
    "id": "salt",
    "kind": "ingredient",
    "name": "Salt",
@@ -167,7 +149,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 17,
+   "count": 15,
    "no_more": false,
    "ebba_notes": []
   }
@@ -445,7 +427,7 @@
   "mornings_slept": 4,
   "sleep_band": 2,
   "memories_spent": 1,
-  "next_memory": "Mustard plaster",
+  "next_memory": "Warm ginger",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
@@ -529,7 +511,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book and the camphor to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the sundew to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,
