@@ -44,7 +44,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   lines are all said opens on its first again. Each `again` line carries the ask's own span with the same `points_at`: the
   customer's guess is a clue, so a return keeps it and the `asked` reply stays true (`again_span`, and `again_missing`
   for a size with no return line, `app/gotobeds_app/content/customers/checks.py`). The `again` line says nothing a grid row
-  turns on: no fever, sweat, phlegm, wet, rain, damp, water or fog, and no weekday name. **The `again_signs` line says the
+  turns on: no fever, sweat, phlegm, wet, rain, damp, water or fog, and no weekday name. **An `again` line may say the
+  complaint is back but never that the shop handed something over before** (design ruling on #1074): a return reads
+  `has_come`, which holds whether or not the earlier visit was served, and no field says how it ended, so "again" never
+  goes on a remedy, and "same as before" and "this time" go. **The `again_signs` line says the
   signs again in new words** (design ruling on #745, reading #712's rule as the `again` line's alone): a clue is always in
   the text (`docs/decisions/teaching.md`, "Minigames teach by trying, not by text"), and a return that said only its
   `again` line left two or three conditions standing on every return. One list serves every size of a family, so no
