@@ -28,7 +28,7 @@ JOINERS = {" ": "spaces", "'": "apostrophes", "-": "hyphens", ".": "full stops"}
 def valid_name(name: str) -> bool:
     if not 0 < len(name) <= NAME_MAX or not unicodedata.category(name[0]).startswith("L"):
         return False
-    if "  " in name or name[-1] == " ":
+    if "  " in name or unicodedata.category(name[-1])[0] not in "LM":
         return False
     return all(ch.replace("’", "'") in JOINERS or unicodedata.category(ch)[0] in "LM" for ch in name)
 

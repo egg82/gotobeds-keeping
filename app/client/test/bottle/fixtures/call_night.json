@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 358,
+ "commands": 359,
  "day": 149,
  "month": 6,
  "day_of_month": 30,
@@ -50,6 +50,7 @@
    "works": null,
    "releases": null,
    "calls": "wat_browband",
+   "left_with_you": "the mare's browband",
    "forgets": null,
    "set_aside": false,
    "needs": [],

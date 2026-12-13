@@ -57,7 +57,7 @@ def test_a_day_one_refusal_echoes_on_the_first_played_day_from_three() -> None:
     state = _refused(world)
     assert state.let_down == ((AMOS, "left", 1),)
     assert 2 in {d.day for d in world.content.days.played}, "control: day 2 is played, so only from_day keeps it quiet"
-    assert window(world, 1, _rule(world))[0] == 4 and pool_state(replace(state, day=2), world, "amos") == QUIET
+    assert window(world, 1, _rule(world), AMOS)[0] == 4 and pool_state(replace(state, day=2), world, "amos") == QUIET
     morning = _to_day(state, world, 4)
     seen: list[str] = []
     while morning.day == 4 and (beat := engine.counter(morning, world)) is not None:
@@ -109,7 +109,7 @@ def test_a_lapsed_promise_records_none_and_a_later_let_go_neither_echoes_nor_hid
     except engine.Refused:
         after = lapsed
     assert after.let_down == lapsed.let_down
-    first = window(world, due, _rule(world))[0]
+    first = window(world, due, _rule(world), AMOS)[0]
     assert pool_state(replace(after, day=first), world, "amos") == "none"
 
 
@@ -131,19 +131,19 @@ def test_one_echo_of_a_kind_per_villager_a_season() -> None:
     world = _world()
     state = replace(_refused(world), pool_echoes=(("echo_amos_left_1", 4),),
                     let_down=((AMOS, "left", 1), (AMOS, "left", 5), (AMOS, "let_go", 5)))
-    assert window(world, 5, _rule(world))[0] == 7
+    assert window(world, 5, _rule(world), AMOS)[0] == 7
     assert pool_state(replace(state, day=7), world, "amos") == "let_go", "another kind still has room this season"
     second = replace(state, let_down=state.let_down[:2])
     assert pool_state(replace(second, day=7), world, "amos") == QUIET
     later = replace(second, let_down=((AMOS, "left", 1), (AMOS, "left", 13)))
-    assert window(world, 13, _rule(world))[0] >= 14
-    assert pool_state(replace(later, day=window(world, 13, _rule(world))[0]), world, "amos") == "left", "a new season"
+    assert window(world, 13, _rule(world), AMOS)[0] >= 14
+    assert pool_state(replace(later, day=window(world, 13, _rule(world), AMOS)[0]), world, "amos") == "left", "a new season"
 
 
 def test_a_full_day_holds_an_echo_for_the_next_played_day_with_room_up_to_the_bound_then_drops_it() -> None:
     world = _world()
     rule = _rule(world)
-    days = window(world, 1, rule)
+    days = window(world, 1, rule, AMOS)
     assert len(days) == rule.hold + 1 and days[0] == 4
     state = replace(_refused(world), pool_echoes=(("echo_hob_left_1", 4),))
     assert pool_state(replace(state, day=4), world, "amos") == QUIET
@@ -161,7 +161,7 @@ def test_a_shown_echo_is_not_due_again_even_with_room_in_the_season() -> None:
     pool = world.content.customers
     assert pool is not None and pool.echoes is not None
     roomy = replace(world, content=replace(world.content, customers=replace(pool, echoes=replace(pool.echoes, per_season=9))))
-    days = window(roomy, 1, _rule(roomy))
+    days = window(roomy, 1, _rule(roomy), AMOS)
     state = replace(_refused(roomy), pool_echoes=(("echo_amos_left_1", days[0]),))
     assert pool_state(replace(state, day=days[1], pool_echoes=()), roomy, "amos") == "left", "control: due unshown"
     assert pool_state(replace(state, day=days[1]), roomy, "amos") == QUIET

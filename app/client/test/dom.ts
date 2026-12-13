@@ -29,6 +29,7 @@ export class FakeElement {
   readonly kids: Kid[] = [];
   readonly clickers: Listener[] = [];
   readonly changers: Listener[] = [];
+  readonly submitters: Listener[] = [];
   parent: FakeElement | null = null;
   clientWidth = 1000;
   clientHeight = 700;
@@ -47,6 +48,7 @@ export class FakeElement {
   addEventListener(type: string, fn: Listener): void {
     if (type === 'click') this.clickers.push(fn);
     if (type === 'change') this.changers.push(fn);
+    if (type === 'submit') this.submitters.push(fn);
   }
   append(...kids: Kid[]): void {
     for (const k of kids) {
@@ -65,6 +67,7 @@ export class FakeElement {
   focus(): void { this.ownerDocument.focused = this; }
   change(): void { for (const c of this.changers) c({}); }
   click(): void { for (const c of this.clickers) c({}); }
+  submit(): void { for (const c of this.submitters) c({ preventDefault: () => undefined } as { key?: string }); }
   get text(): string { return this.kids.map((k) => (typeof k === 'string' ? k : k.text)).join(''); }
 
   private matches(sel: string): boolean {

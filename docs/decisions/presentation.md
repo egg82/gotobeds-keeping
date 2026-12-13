@@ -333,6 +333,22 @@ Settling a diagnosis takes two picks, the condition (on its column head) and the
 neither, the condition only, the remedy only. It is the counter's shop line, and is gone once both are picked. The
 guided First has its guide's own words instead.
 
+## A fizzled Settle on it says why
+
+Design session, #1100. A commit the grimoire refuses (`fizzled`: it does not list that remedy for that condition) shakes
+"Settle on it" and puts a line under the foot: "{remedy} won't help with that.", the name that of the picked remedy. It
+names no condition and gives no answer. The control stays live, and the line goes when the plan changes.
+The remedy stays tied to the condition picked: one the grimoire does not list for that condition fizzles, and settling stays two
+picks (the owner, 2026-12-13).
+
+## Every note on the wall has a title
+
+Design session, #1100. A ledger note's title says what the shop owes: "{remedy} owed" (or whom one set aside was made
+for), "Keeping owed", "Release owed", "Forgetting owed"; a commission not yet diagnosed says "Not answered yet". Keyed on
+the ledger entry's fields (`owes`, `works`, `releases`, `forgets`, all null for one not answered), never its words. A
+calling back owed says "{object} to call back", the object being the entry's `left_with_you` (what the patron left with
+the shop, article and all: "The mare's browband to call back").
+
 ## A night action the server would refuse at no cost is greyed
 
 Owner, 2026-12-06, #647. A ring that misses the ask is refused at no cost (`slack`; `unreleased` for a releasing), so

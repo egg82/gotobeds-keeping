@@ -9,11 +9,12 @@ export function holdsFigure(h: HoldingView): Figure {
   return figure(change(h.held_now, h.held_after), same ? `Stock: ${h.held_now}, unchanged` : `Stock: ${h.held_now}, then ${h.held_after}`, 'Stock');
 }
 
-/** What an ingredient is used in among the remedies the shopkeeper knows; says so plainly when none is known yet. A
- * counter remedy has no use line: no recipe takes one. */
+/** What an ingredient is used in among the recipes the shopkeeper knows; says so plainly when none is known yet, as a
+ * recipe, so a counter remedy given that shares its name is not read as a use. A counter remedy has no use line: no
+ * recipe takes one. */
 export function usedText(h: HoldingView): string | null {
   if (h.kind === 'remedy') return null;
-  return h.used_in.length === 0 ? 'Not used in anything you know yet' : `Used in: ${h.used_in.map((r) => r.name).join(', ')}`;
+  return h.used_in.length === 0 ? 'Not in any recipe you know yet' : `Used in: ${h.used_in.map((r) => r.name).join(', ')}`;
 }
 
 /** Ebba's label for a counter remedy, when she left one. */

@@ -515,6 +515,13 @@ only while that holds, each entry decided on its own, in data order (#797), as a
 parser, evaluator and content checks read it (`engine/counter/news.py`, `content/openings/checks.py`). The `when` is read each
 time the counter is drawn, so it should key on state the visit does not itself change.
 
+A diagnosis visit's request line may carry a `when` the same way, from its third line on (#1096): the first two are the ask
+and the signs, which a return says in other words and whose first names the case family. Request lines carry the grid's
+clues, so a gated request line needs a sibling in the same request gated on the same beat for exactly the other states
+that beat can stand in, with the same `points_at`; the content check `unpaired_request_when`
+(`content/openings/requests.py`) refuses one without, and every path through a visit then reads the same grid. Maud's
+ankles on day 275 are the first: better by the angelica if the dropsy visit gave it, by her feet up otherwise.
+
 ## A beat at the counter stays until it goes
 
 A beat whose `when` does not hold is passed over and can still come later in the slot, until a beat after it goes. So
@@ -634,6 +641,11 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
   kind are said in turn, once each, then that kind is silent for the save.
 - **Held, bounded.** An echo that finds its day full waits for the next played day with room, at most `hold` (3) played
   days past its first; then it is dropped, and the command route logs `pool_echo.dropped` with ids and counts.
+- **Held off an echo pair that reads its visit** (design ruling on #1080). An echo-pair day whose echo scenes read a
+  visit through a `beat` condition is not in that visit's window, as a quiet day is not, so its echoes never contradict
+  the pair: day 12's pair reads Amos's and Ivy's chilblains visits, and their echoes wait past it. The window keeps its
+  `hold` + 1 played days, then drops as above; the command route logs `pool_echo.held` with the visit, the result and
+  the day (`held`, `held_off` in `pool_echo.py`).
 - **Counted when shown.** Echoes ride after the morning's beats. One that never reaches the counter because the slot
   ended is as if it never came: not said, not counted, still due, and not listed in the end-of-slot preview.
 - **Who has them.** A content check (`no_echo`, `app/gotobeds_app/content/customers/echoes.py`) wants a decline echo for

@@ -18,13 +18,15 @@ from ..players.picks import take
 from .holds.guided import LAPSED, leaves_alone
 from .holds.late import AFTER
 from .steering.lapsed import LAPSE
+from .steering.unfinished import LET_GO, UNMET, call_ahead, cart_toward, held_back, hold_unmet, let_promise_go
 from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]
 """(beat id, the state to play it into)."""
 
-LEAVE_ALONE = frozenset({"none", "open", "owed", LAPSED})
-"""Aims reached by not finishing the beat: once it stands so, nothing touches it again."""
+LEAVE_ALONE = frozenset({"none", "open", "owed", LET_GO, LAPSED})
+"""Aims reached by not finishing the beat: once it stands so, nothing touches it again, but to let a promise aimed
+`"let_go"` go."""
 
 
 def leaves_alone_after(aim: str) -> bool:
@@ -141,11 +143,15 @@ def _aimed_at(state: State, library: Library, world: World, visit: Visit, aim: s
             return None
         pick = aim if aim in visit.on_outcome else visit.picks[0].outcome
         return Next() if aim == "left" else take(library, visit, pick)
+    if aim == LET_GO and now == "owed":
+        return let_promise_go(state, world, visit.id)
+    if aim == UNMET:
+        return hold_unmet(state, world, visit.id) if now == UNMET else None
     if now not in ("unmet", "open") or (now == "unmet" and not at_counter):
         return None
     if aim in ("none", "open", "left"):
         return Next() if at_counter else None
-    return next(_serves(library, visit, None if aim in ("owed", LAPSED) else aim), None)
+    return next(_serves(library, visit, None if aim in ("owed", LET_GO, LAPSED) else aim), None)
 
 
 def _promise(state: State, library: Library, visit: Visit, outcome: str) -> Command | None:
@@ -192,6 +198,8 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
     years to the limit: the walk into the marsh at dawn leaves no later beat to come. With `delays`, it sets a held remedy aside for a
     commission only on its due day (`working_player`)."""
     avoid = frozenset(a for a, s in aims if leaves_alone_after(s))
+    handed = frozenset(aims)
+    unmet = tuple(a for a, s in aims if s == UNMET)
     last: list[tuple[State, World, Library, Command | None]] = []
 
     def aimed(state: State, library: Library, world: World) -> Command | None:
@@ -202,10 +210,10 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
         return last[0][3]
 
     def player(state: State, library: Library, world: World, rng: random.Random) -> Command:
-        command = aimed(state, library, world)
+        command = aimed(state, library, world) or cart_toward(state, world, handed) or call_ahead(state, world, unmet)
         if command is not None:
             return command
-        command = working_player(state, library, world, rng, obliging=False, avoid=avoid, delays=delays)
+        command = working_player(state, library, world, rng, obliging=False, avoid=avoid | held_back(state, world, unmet), delays=delays)
         if isinstance(command, WaitFor) and not waits or (
                 not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state, world)) or (
                 not _spares_years(state, world, aims, command)):
@@ -215,13 +223,14 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
     return player
 
 
-def stocking(player: Player) -> Player:
-    """`player`, except that where it would end a day slot it first makes a recipe not yet made, if one can be made or
-    sourced: the forgettings spend memories, and a shop that made little has none."""
+def stocking(player: Player, only: frozenset[str] | None = None) -> Player:
+    """`player`, except that where it would end a day slot it first makes a recipe not yet made (one in `only`, when
+    given), if one can be made or sourced: the forgettings spend memories, and a shop that made little has none."""
     def stocked(state: State, library: Library, world: World, rng: random.Random) -> Command:
         command = player(state, library, world, rng)
         if isinstance(command, EndSlot) and state.slot is not Slot.NIGHT:
-            fresh = [r for r in known_recipes(state, world) if r.id not in dict(state.made) and not stopped(world, r)]
+            fresh = [r for r in known_recipes(state, world) if r.id not in dict(state.made) and not stopped(world, r)
+                     and (only is None or r.id in only)]
             return (_memory(state, world, fresh) if fresh else None) or command
         return command
 

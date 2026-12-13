@@ -65,7 +65,7 @@ def test_turned_away_only_the_chart_says_not_seen_to() -> None:
 
 
 def test_served_then_a_promise_let_go_the_chart_keeps_the_served_record_and_the_page_says_had_to_let_it_go() -> None:
-    """The `"let_go"` an ordinary customer's promise records is the engine's (tests/content/customers/test_pool_echoes.py);
+    """The `"let_go"` an ordinary customer's promise records is the engine's (tests/content/customers/echoes/test_pool_echoes.py);
     this content has no pool, so the let-go's `"none"` is rewritten as that result, and only the reading is tested."""
     w = _owed_world()
     owed = vb.owing(vb.to_counter(vb.start(w), w, "d_owe"), w, Serve("d_owe", "c1", "r1"), "draught")

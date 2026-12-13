@@ -4,7 +4,9 @@ from typing import Any
 
 import pytest
 
+from gotobeds_app.content.when_checks import beat_states
 from gotobeds_app.engine import ContentFormatError, Slot, wanted
+from gotobeds_app.services import shipped
 from tests.content_contract.build import Data, content, data, line, listing, put, span
 
 
@@ -231,3 +233,10 @@ def test_a_recur_gap_parses_and_must_be_a_positive_count() -> None:
     with pytest.raises(ContentFormatError) as raised:
         content(d)
     assert (raised.value.where, raised.value.reason) == ("customers.recur_gap", "bad_value")
+
+
+def test_a_pool_visit_owing_a_remedy_can_stand_let_go_and_one_owing_nothing_cannot() -> None:
+    """`counter/lapsing/let_it_go.py` records `"let_go"` for an ordinary customer's promise let go, so a `when` may name it."""
+    lib = shipped()
+    assert "let_go" in beat_states(lib.content, {}, {}, "amos_hands_chilblains")
+    assert "let_go" not in beat_states(lib.content, {}, {}, "ivy_cough_dry")
