@@ -30,6 +30,8 @@ policy: {"name": text,
          "delays"?: true (it sets a held remedy aside for a commission only on its due day),
          "lets_go"?: true (it lets an ordinary customer's promise go when a squeeze leaves it unable to finish it by its
                      due day, `players/letting_go.py`),
+         "secures"?: true (it buys from the cart as the seeded players do and pays for the way each promised remedy's
+                     missing inputs arrive before its due day, `players/securing.py`),
          "explores"?: true (with `player`: it answers each visit with the answer its seed turns to and finds each shelf's
                      clue, `players/exploring.py`)}
 ```

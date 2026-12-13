@@ -11,6 +11,7 @@ from ..players import PLAYERS, Player
 from ..players.exploring import exploring
 from ..players.letting_go import letting_go
 from ..players.paying import paying
+from ..players.securing import securing
 from ..branches.pool import Forked
 from ..run import Failure, Run, play
 from ..sweep.shard import owned
@@ -37,6 +38,7 @@ class Measured:
 def policy_player(world: World, policy: Policy, aim: str | None, seed: int) -> Player:
     """The player for the run of `seed`: a seeded player of the content, or the steered player of the policy's aims."""
     player = _unpaid(world, policy, aim, seed)
+    player = securing(player) if policy.secures else player
     player = letting_go(player, obliging=policy.player == "obliging") if policy.lets_go else player
     return player if policy.pays is None else paying(player, policy.pays)
 
