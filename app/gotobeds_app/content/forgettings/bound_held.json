@@ -1,0 +1,10 @@
+{
+  "note": "Each burning's herb-bed plants must be sourceable with one sourcing a day by the time it is burnt (bound.py). A held reply is short today, listed with the finding that names it; the list may only shrink, a held reply now sourced fails until its line goes, and a guided First is never held.",
+  "held": [
+    {
+      "visit": "ivy_smoke",
+      "outcome": "ivy_sickroom_bound",
+      "finding": "Ivy's sickroom smoke (day 268) binds sage and two bog myrtle and is bound at the counter the day she asks; one tending of the herb bed brings one bog myrtle, so a keeper holding none cannot bind it that day (#991, sent to design as a content finding)."
+    }
+  ]
+}
