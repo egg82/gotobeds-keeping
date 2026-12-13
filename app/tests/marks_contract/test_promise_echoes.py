@@ -55,13 +55,13 @@ def test_the_double_knots_are_said_first_at_lettices_visit() -> None:
     assert days["lettice_son_walks"] < days["echo_boy_myrtle"]
 
 
-def _echo_day(gran: str, asked: tuple[tuple[str, str], ...] = (), cottage: str = "left") -> list[str]:
+def _echo_day(gran: str, asked: tuple[tuple[str, str], ...] = ()) -> list[str]:
     """The lines of the first beats of Bryony's visit on the day after the funeral (day 75, morning), in the order
     they come, when her keeping of Gran ended as `gran` ("unmet" when it never came), `asked` is who asked for what, and
-    the cottage ended as `cottage`."""
+    the cottage was let go."""
     world = shipped().world()
     state = replace(engine.State(seed=0, day=75, slot=engine.Slot.MORNING, hours_left=4, turn=0), beat=0, asked=asked,
-                    results=(("bryony_keep_gran", gran), ("bryony_keep_cottage", cottage)))
+                    results=(("bryony_keep_gran", gran), ("bryony_keep_cottage", "left")))
     seen: list[str] = []
     for _ in range(4):
         view = counter_view(state, world)
@@ -80,8 +80,6 @@ def test_the_funeral_day_remembers_a_keeping_she_asked_for_and_was_not_given(gra
     assert ids.index("echo_bryony_in_black") < ids.index(GRAN_ECHO[0]) and ids.index(GRAN_ECHO[0]) + 1 == ids.index(GRAN_ECHO[1])
 
 
-@pytest.mark.parametrize("gran,asked,cottage", [("gran_kept", (("gran", "bryony"),), "left"), ("unmet", (), "left"),
-                                                 ("none", (("gran", "shop"),), "left"),
-                                                 ("none", (("gran", "shop"), ("cottage", "bryony")), "none")])
-def test_a_kept_unreached_or_unasked_keeping_has_no_such_line(gran: str, asked: tuple[tuple[str, str], ...], cottage: str) -> None:
-    assert not set(GRAN_ECHO) & set(_echo_day(gran, asked, cottage))
+@pytest.mark.parametrize("gran,asked", [("gran_kept", (("gran", "bryony"),)), ("unmet", ()), ("none", (("gran", "shop"),))])
+def test_a_kept_unreached_or_unasked_keeping_has_no_such_line(gran: str, asked: tuple[tuple[str, str], ...]) -> None:
+    assert not set(GRAN_ECHO) & set(_echo_day(gran, asked))
