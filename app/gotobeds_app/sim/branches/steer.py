@@ -18,7 +18,7 @@ from ..players.picks import take
 from .holds.guided import LAPSED, leaves_alone
 from .holds.late import AFTER
 from .steering.lapsed import LAPSE
-from .steering.unfinished import LET_GO, UNMET, cart_toward, hold_unmet, let_promise_go
+from .steering.unfinished import LET_GO, UNMET, call_ahead, cart_toward, held_back, hold_unmet, let_promise_go
 from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]
@@ -199,6 +199,7 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
     commission only on its due day (`working_player`)."""
     avoid = frozenset(a for a, s in aims if leaves_alone_after(s))
     handed = frozenset(aims)
+    unmet = tuple(a for a, s in aims if s == UNMET)
     last: list[tuple[State, World, Library, Command | None]] = []
 
     def aimed(state: State, library: Library, world: World) -> Command | None:
@@ -209,10 +210,10 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
         return last[0][3]
 
     def player(state: State, library: Library, world: World, rng: random.Random) -> Command:
-        command = aimed(state, library, world) or cart_toward(state, world, handed)
+        command = aimed(state, library, world) or cart_toward(state, world, handed) or call_ahead(state, world, unmet)
         if command is not None:
             return command
-        command = working_player(state, library, world, rng, obliging=False, avoid=avoid, delays=delays)
+        command = working_player(state, library, world, rng, obliging=False, avoid=avoid | held_back(state, world, unmet), delays=delays)
         if isinstance(command, WaitFor) and not waits or (
                 not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state, world)) or (
                 not _spares_years(state, world, aims, command)):

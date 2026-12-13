@@ -1,13 +1,12 @@
 """The steered player reaches each state day 12's echo pair waits on (#1080): it buys the cart lot an aimed hand-over
 lacks, lets an aimed promise go once it is made, and holds an aimed visit unmet by ending its slot while another beat is
-at the counter. Each control turns that move off and the same half no longer comes."""
+at the counter, setting a held-back promise aside the slot before when nothing else would be. Each control turns that
+move off and the same half no longer comes."""
 import pytest
 
 from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import steer
 from tests.sim_contract.lib import library
-
-RED = pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1080: nothing comes ahead of Ivy for the steered player to end her slot on")
 
 
 def _none(*_: object) -> None:
@@ -46,11 +45,19 @@ def test_without_ending_the_slot_ahead_of_him_amos_is_met(monkeypatch: pytest.Mo
     assert not _came("echo_break_12b", "unmet")
 
 
-@RED
 def test_ivy_aimed_unmet_beside_amos_handed_over_goes_by_behind_a_call_back() -> None:
     assert _came("echo_break_12a", "unmet")
 
 
-@RED
+def test_without_the_call_back_ahead_ivy_beside_amos_handed_over_is_met(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(steer, "call_ahead", _none)
+    assert not _came("echo_break_12a", "unmet")
+
+
 def test_ivy_aimed_unmet_beside_amos_unmet_goes_by_behind_a_call_back() -> None:
     assert _came("echo_break_12c", "unmet")
+
+
+def test_without_the_call_back_ahead_ivy_beside_amos_unmet_is_met(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(steer, "call_ahead", _none)
+    assert not _came("echo_break_12c", "unmet")
