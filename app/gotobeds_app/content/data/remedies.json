@@ -3,7 +3,7 @@
   {"id": "bottled_stock", "name": "Bottled remedies for Coldhythe", "on_hand": 1, "icon": "water", "label": "Josiah takes these in trade at the cart.", "source": "design"},
   {"id": "sleep_tea", "name": "Sleep tea", "icon": "kettle", "label": "For anyone who can't sleep.", "source": "draft"},
   {"id": "salted_eel", "name": "Salted eel", "icon": "fish", "source": "draft"},
-  {"id": "angelica_draught", "name": "Angelica draught", "icon": "angelica", "label": "For swelled legs. Morning and night, with her feet up.", "source": "draft"},
+  {"id": "angelica_draught", "name": "Angelica draught", "icon": "angelica_draught", "label": "For swelled legs. Morning and night, with her feet up.", "source": "draft"},
   {"id": "fog_syrup", "name": "Fog syrup", "icon": "fog_syrup", "label": "For a cough that comes down with the river fog. A spoonful morning and night.", "source": "draft"},
   {"id": "barley_water", "name": "Barley water", "icon": "barley_water", "source": "draft"},
   {"id": "oil_of_cloves", "name": "Oil of cloves", "icon": "oil_of_cloves", "source": "draft"},
