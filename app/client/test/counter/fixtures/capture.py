@@ -114,7 +114,7 @@ at_walk = lambda st: (st['counter'] or {}).get('beat') == 'walk_to_third_post'
 still_waiting = lambda st: (st['counter'] or {}).get('beat') == 'bryony_still_waiting'
 
 at_35 = lambda st: (st['day'], st['slot']) == (35, 'morning')  # Lettice's commission is due today, and Abner's, let go on day 33, in two days
-at_47 = lambda st: (st['day'], st['slot'], st['counter']) == (47, 'morning', None)  # Bryony's commission, let go on day 46, falls due on day 50; the morning is done and no played day lies between here and the cart
+at_47 = lambda st: (st['day'], st['slot'], st['counter']) == (47, 'afternoon', None)  # Bryony's commission, let go on day 46, falls due on day 50; past the morning, so the wait for the cart is Tuesday's, and no played day lies between here and it
 
 def bryony_reach(s):
     """Bryony's way as the grimoire shows it; None until she has been met."""

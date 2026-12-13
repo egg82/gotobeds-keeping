@@ -73,7 +73,7 @@ assert.deepEqual({ ...slack, renew: slack?.renew && { ...slack.renew, price: sho
   renew: {
     ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner',
     due: 'Gives way after Friday 2 October',
-    price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday 3 October · Years spent 0 → 3', workable: true, refused: null, line: "You'll tie the same knots again, in the same places.",
+    price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday 3 October · Years spent 0 → 3', workable: true, refused: null, line: "You'll tie the same knots again, in the same places.", night: true,
   },
 });
 const [slackRing] = slackState.wall;
@@ -107,6 +107,12 @@ const [kit] = before.wall;
 assert.ok(kit !== undefined);
 const held = ringFacts({ ...kit, due: null, holds_through: null, is_due: false, renewal: null }, before.costs);
 assert.deepEqual([held.state, held.slack, held.renew], ['no due date', false, null]);
+
+// A ring the shopkeeper chose to let give way (the API's `let_lapse`, with no renewal) says the day it gives way, tight or
+// slack, and offers nothing to renew.
+const chosen = ringFacts({ ...slackRing, let_lapse: true, renewal: null }, slackState.costs);
+assert.deepEqual([chosen.state, chosen.renew], ['gives way after Friday 2 October', null]);
+assert.equal(ringFacts({ ...kit, let_lapse: true, renewal: null }, before.costs).state, 'gives way after Friday 2 October');
 
 // A lapsed calling that stays has no due day (the API sends `due` null and `stays_until` its last day, with the
 // calendar's weekday): the slip names Wat and the last night, not a deadline.

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 3,
+  "save_id": 43,
   "commands": 51,
   "day": 23,
   "month": 2,
@@ -800,7 +800,8 @@
      "season": "harvest",
      "weather": "rain"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    }
   ],
   "night_work": [
@@ -1145,7 +1146,8 @@
      "weather": "snow"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1163,7 +1165,8 @@
      "weather": "snow"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1189,7 +1192,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1215,7 +1219,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1241,7 +1246,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1259,7 +1265,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1277,7 +1284,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: salt, spirits, ginger.",

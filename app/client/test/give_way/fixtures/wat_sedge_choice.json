@@ -367,6 +367,88 @@
       "weather": "rain"
      }
     }
+   ],
+   "rings": [
+    {
+     "ring": "sedge_ferry",
+     "subject": "the ferryman's keeping",
+     "by": {
+      "day": 42,
+      "month": 3,
+      "day_of_month": 15,
+      "weekday": "sunday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [],
+      "moon": "waning_crescent",
+      "events": [],
+      "closed": [],
+      "season": "thaw",
+      "weather": "rain"
+     }
+    },
+    {
+     "ring": "sedge_alms",
+     "subject": "the almswoman's keeping",
+     "by": {
+      "day": 46,
+      "month": 3,
+      "day_of_month": 19,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       },
+       {
+        "id": "nine_nights",
+        "name": "The nine nights",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     }
+    },
+    {
+     "ring": "sedge_girl",
+     "subject": "the miller's girl's keeping",
+     "by": {
+      "day": 46,
+      "month": 3,
+      "day_of_month": 19,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "new",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       },
+       {
+        "id": "nine_nights",
+        "name": "The nine nights",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "thaw",
+      "weather": "fog"
+     }
+    }
    ]
   },
   "remedy_from": []
@@ -890,7 +972,8 @@
     "season": "harvest",
     "weather": "rain"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "gran",
@@ -942,7 +1025,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -956,7 +1040,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -1236,7 +1321,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1262,7 +1348,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1280,7 +1367,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1304,7 +1392,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1335,7 +1424,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1359,7 +1449,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1390,7 +1481,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",

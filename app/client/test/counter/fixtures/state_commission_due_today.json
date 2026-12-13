@@ -1,5 +1,5 @@
 {
- "save_id": 36,
+ "save_id": 37,
  "commands": 135,
  "day": 35,
  "month": 3,
@@ -722,7 +722,8 @@
     "season": "harvest",
     "weather": "rain"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -736,7 +737,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -1001,7 +1003,8 @@
      "name": "Lettice Crane",
      "portrait": "lettice"
     }
-   ]
+   ],
+   "rings": []
   },
   {
    "day": {
@@ -1019,7 +1022,8 @@
     "weather": null
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1051,7 +1055,8 @@
      "name": "Abner Thew",
      "portrait": "abner"
     }
-   ]
+   ],
+   "rings": []
   },
   {
    "day": {
@@ -1069,7 +1074,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1095,7 +1101,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1121,7 +1128,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1147,7 +1155,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   }
  ],
  "week_cart": "Next cart, Tuesday: ginger, mustard seed, camphor.",

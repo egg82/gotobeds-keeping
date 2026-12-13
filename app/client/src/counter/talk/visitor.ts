@@ -7,7 +7,7 @@ import { el } from '../dom';
 import { drawSlip } from './slip';
 import type { LineView } from '../../api';
 import { drawBackdrop, fitBackdrop, takeOver } from '../backdrop';
-import { dayText, type Counter } from '../facts';
+import { landsText, type Counter } from '../facts';
 import { drawGuideWords, makeGuide } from '../make/guide';
 import { drawPortrait } from '../portrait';
 import { traceLine } from '../../telemetry';
@@ -63,8 +63,8 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   const intros = quiet ? counter?.introductions ?? null : counter === null ? null : { ...counter.introductions, step: null };
   const wait = shown === null ? counter?.offeredWait ?? null : null;
   const openWait = viaIntro(intros, 'wait_offer', () => hands.openWait(), hands.introduce) ?? (() => hands.openWait());
-  const offered = wait === null ? null
-    : { ...offer('wait_offer', { event: wait.name, day: dayText(wait.preview.arrives) }, openWait), ...(stepAt(intros, 'wait_offer') === null ? {} : { lit: true as const }) };
+  const offered = wait === null || counter === null ? null
+    : { ...offer('wait_offer', { event: wait.name, day: landsText(wait.preview.arrives, wait.preview.slot, counter.day.number) }, openWait), ...(stepAt(intros, 'wait_offer') === null ? {} : { lit: true as const }) };
   const goOn = ready && guide === null ? goOnSpec(shown) : null;
   const done = goOn === null && counter !== null && shown === null && counter.slotDone;
   // A reply still on the slip while a step waits: "Go on" clears it, and the quiet moment, with its step, comes after.
@@ -74,7 +74,7 @@ export function drawParts(doc: Document, counter: Counter | null, reading: Readi
   const step = quiet ? stepOn(intros, ON_COUNTER) : null;
   const choices = counter === null ? el(doc, 'div', 'choices')
     : guide !== null ? drawGuideWords(doc, guide.open, 'choices')
-      : drawChoices(doc, counter.visit, ready, reading.message, hands.send, offered, hands.openCase);
+      : drawChoices(doc, counter.visit, ready, reading.message, hands.send, counter.slot.label, offered, hands.openCase);
   if (step !== null) choices.prepend(stepBox(doc, step, hands.introduce, step.points_at !== END_DONE));
   return {
     scene: drawScene(doc, counter, item?.line ?? null),

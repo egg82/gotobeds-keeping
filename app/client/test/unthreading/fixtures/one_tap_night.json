@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 240,
+ "commands": 239,
  "day": 79,
  "month": 4,
  "day_of_month": 21,
@@ -233,7 +233,8 @@
     "season": "harvest",
     "weather": "rain"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "gran",
@@ -285,7 +286,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -299,47 +301,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
-  },
-  {
-   "ring": "sedge_ferry",
-   "name": "The ferryman's keeping",
-   "asked_by": {
-    "id": "wat",
-    "name": "Wat Fenner",
-    "portrait": "wat"
-   },
-   "kept": null,
-   "due": {
-    "day": 407,
-    "month": 3,
-    "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "first_quarter",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "is_due": false,
-   "holds_through": {
-    "day": 407,
-    "month": 3,
-    "day_of_month": 15,
-    "weekday": "monday",
-    "years_ahead": 1,
-    "feast": null,
-    "village_names": [],
-    "moon": "first_quarter",
-    "events": [],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_alms",
@@ -405,7 +368,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -537,12 +501,12 @@
   }
  ],
  "costs": {
-  "years_spent": 18,
-  "next_keeping_years": 7,
+  "years_spent": 12,
+  "next_keeping_years": 6,
   "years_limit": 45,
   "takes_last_years": false,
-  "years_after_next": 25,
-  "room_after_next": 2,
+  "years_after_next": 18,
+  "room_after_next": null,
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 1,
@@ -761,7 +725,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -779,7 +744,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -805,7 +771,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -831,7 +798,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -857,7 +825,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -875,7 +844,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -893,7 +863,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: ginger, mustard seed, camphor.",

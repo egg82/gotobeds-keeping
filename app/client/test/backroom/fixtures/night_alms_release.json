@@ -1,5 +1,5 @@
 {
- "save_id": 5,
+ "save_id": 47,
  "commands": 98,
  "day": 40,
  "month": 3,
@@ -215,7 +215,8 @@
     "season": "harvest",
     "weather": "rain"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "maud",
@@ -229,7 +230,8 @@
    "due": null,
    "is_due": false,
    "holds_through": null,
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_ferry",
@@ -269,7 +271,8 @@
     "season": "thaw",
     "weather": "rain"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_alms",
@@ -335,7 +338,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   },
   {
    "ring": "sedge_girl",
@@ -401,7 +405,8 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "renewal": null
+   "renewal": null,
+   "let_lapse": false
   }
  ],
  "night_work": [],
@@ -790,7 +795,8 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
-   ]
+   ],
+   "rings": []
   },
   {
    "day": {
@@ -816,7 +822,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -834,7 +841,10 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": [
+    "Ferry"
+   ]
   },
   {
    "day": {
@@ -864,7 +874,8 @@
      "name": "Wat Fenner",
      "portrait": "wat"
     }
-   ]
+   ],
+   "rings": []
   },
   {
    "day": {
@@ -895,7 +906,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -919,7 +931,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -950,7 +963,11 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": [
+    "Alms",
+    "Girl"
+   ]
   }
  ],
  "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",

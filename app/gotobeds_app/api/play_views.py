@@ -53,8 +53,10 @@ class WaitPreviewView(BaseModel):
 
     target: str
     days: list[DayView]
-    """Every day that passes, today through the day before `arrives`."""
+    """Every day that passes, today through the day before `arrives`; none for a wait that lands later today."""
     arrives: DayView
+    slot: Literal["morning", "afternoon", "night"]
+    """The slot it lands on, on `arrives`: a later day's morning, or today's afternoon when the event's goods come then."""
     due: list[DueView]
     """What falls due on `days`."""
     passing: list[LineView]
@@ -267,6 +269,6 @@ def offered_wait(state: engine.State, world: engine.World) -> OfferedWaitView | 
 
 def preview_view(preview: engine.WaitPreview, state: engine.State, world: engine.World) -> WaitPreviewView:
     return WaitPreviewView(target=preview.target, days=[day_shown(state, world, d) for d in preview.days],
-                           arrives=day_shown(state, world, preview.arrives),
+                           arrives=day_shown(state, world, preview.arrives), slot=preview.slot.value,
                            due=[DueView(day=d.day, kind=d.kind, ref=d.ref) for d in preview.due],
                            passing=passing_lines(world.content, preview.passing, state))
