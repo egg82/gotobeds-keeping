@@ -72,6 +72,9 @@ class Policy:
     secures: bool = False
     """It buys from the cart as the seeded players do and pays for the way each promised remedy's missing inputs arrive
     before its due day (`players/securing.py`)."""
+    promises: bool = False
+    """It plays as `obliging` but serves for the real problem, taking every promise offered (`players.promising_player`), where
+    `obliging` hands over what was asked."""
     coverage: bool = False
     """A named walker that brings a scene or route, not a player model: it is left out of the squeeze readouts
     (`sim.pays`, `sim.pays_settled`, `sim.pays_declined`)."""
@@ -105,8 +108,8 @@ def _policy(data: dict[str, Any]) -> Policy:
                   bool(data.get("walks", True)), bool(data.get("stocks", False)), data.get("lets_down"), data.get("seeds"),
                   data.get("scene"), data.get("about"), tuple((str(v), str(o)) for v, o in data.get("chooses", {}).items()),
                   data.get("stage"), data.get("pays"), bool(data.get("delays", False)), bool(data.get("explores", False)),
-                  bool(data.get("lets_go", False)), bool(data.get("secures", False)), bool(data.get("coverage", False)),
-                  _chance(data, "misreads"))
+                  bool(data.get("lets_go", False)), bool(data.get("secures", False)), bool(data.get("promises", False)),
+                  bool(data.get("coverage", False)), _chance(data, "misreads"))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

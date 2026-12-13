@@ -93,7 +93,7 @@ assert.deepEqual(keptList(undefined, ['a'], 3, false), []);
   reopenOver({ screen: 'threading', visit: 'gone', ring: [], picked: null, walked: false }, room, hands);
   reopenOver({ screen: 'bottle', visit: 'a', plan: [], walked: false }, room, hands);
   reopenOver({ screen: 'calendar', wait: 'carter' }, room, hands);
-  const ask = { visit: 'c', first: 'Wat', view: { promise_broken: true, ring: null, no_second_chance: null } };
+  const ask = { visit: 'c', first: 'Wat', view: { promise_broken: true, ordinary_customer: false, ring: null, no_second_chance: null } };
   const calling = night.callings[0]!;
   const lapsed: BackRoom = { ...room, callings: [{ ...calling, visit: 'c', letGo: ask }, { ...calling, visit: 'd', letGo: null }] };
   reopenOver({ screen: 'let_it_go', visit: 'c' }, lapsed, hands);

@@ -11,7 +11,7 @@ from gotobeds_app.content import ContentCheckError, Problem, load_content
 from gotobeds_app.content.unthread_checks import check_unthreadings
 from gotobeds_app.content.unthreadings import unthreadings_from_data
 from gotobeds_app.engine import ContentFormatError
-from tests.content_contract.build import GONE, calendar, content, data, put, write
+from tests.content_contract.build import GONE, calendar, content, data, lapse_echo, put, write
 from tests.minigames.unthread.sample import first_data
 
 RING = {"id": "r", "name": "R", "subject": "R", "strip": "R", "villager": "ann", "kept": None, "threading": "ring_a", "holders": ["ann"], "source": "draft"}
@@ -61,7 +61,7 @@ def test_the_loader_reads_releasing_cases_only_when_the_file_is_there(tmp_path: 
     d = with_ring(releasing(data()))
     # hung by the visit and only renewed from the wall, so no threading is tied for its released cord to match
     d["rings"] = [{k: v for k, v in RING.items() if k != "threading"} | {"due": "09-29"}]
-    d = put(d, ("visits", 0, "hangs"), ["r"])
+    d = lapse_echo(put(d, ("visits", 0, "hangs"), ["r"]))
     directory = write(d, tmp_path / "some")
     (directory / "rings.json").write_text(json.dumps(d["rings"]))
     (directory / "unthreadings.json").write_text(json.dumps(file(entry())))

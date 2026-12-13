@@ -346,6 +346,7 @@
    },
    "let_go": {
     "promise_broken": false,
+    "ordinary_customer": false,
     "ring": "The mare's browband",
     "no_second_chance": {
      "id": "wat",

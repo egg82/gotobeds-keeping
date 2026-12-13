@@ -20,7 +20,7 @@ const BESIDE = '.ledger-col { grid-template-areas: "strip strip" "portrait plaqu
 function withNotes(state) {
   const [first] = state.ledger;
   const ledger = NAMES.map((name, i) => ({ ...first, visit: `${first.visit}_${i}`, villager: { ...first.villager, name, portrait: null },
-    let_go: { promise_broken: true, ring: null, no_second_chance: null } }));
+    let_go: { promise_broken: true, ordinary_customer: false, ring: null, no_second_chance: null } }));
   return { ...state, ledger };
 }
 const withFeast = (state) => ({ ...state, feast: { id: 'martinmas', name: LONG_FEAST, hour: null } });

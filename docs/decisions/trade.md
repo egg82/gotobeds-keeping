@@ -94,6 +94,12 @@ only for Josiah's tooth wind, in thaw and green, and only on a carter day. Two p
 (`docs/decisions/counter.md`, "A promised remedy is set aside, and collected"); the route floor fails a run that is
 offered no move.
 
+## Letting someone go is expected
+
+Letting someone go is expected. A keeper who takes on more than the week holds will have to let someone go with their complaint, and the game treats that as a choice, not a failure: the one let go is disappointed and says so, and nothing else is taken from you.
+
+For an ordinary customer the let-it-go sheet says that and no more (the view's `ordinary_customer` field, never the customer's name or the sheet's words, picks it): "Let Amos go without it?" and "Amos will have to do without it. That's the only cost." `promise_broken` is set only for a patron, whose trust a broken promise costs; a pool customer moves no trust, so the sheet warns of none.
+
 ## Pool remedies come from Ebba's shelf, not the routes
 
 No pool remedy is made from a plant Bryony would pick on a walk: the remedies the pool's customers are given from the

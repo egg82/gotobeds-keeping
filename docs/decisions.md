@@ -181,6 +181,8 @@ whose heading is not in that file.
   from the herb bed or the carter, each stating its hours and price.
 - [A made remedy is promised, then called back for](decisions/trade.md): an ordinary customer owed a remedy that must be
   made is promised it within the pool's `promise_days` (8), with the due date said; the call-back scene comes when it is set aside.
+- [Letting someone go is expected](decisions/trade.md): letting an ordinary customer go with their complaint is a choice, not a
+  failure; they are disappointed, and nothing else is taken from you.
 - [Pool remedies come from Ebba's shelf, not the routes](decisions/trade.md): dried herbs keep and the shelf is that
   stock, so a remedy has one nature across the pool; Wednesday picking routes were tried and rejected (#828).
 - [The cart holds its afternoon](decisions/trade.md): every carter day is played, and while the cart's order can be

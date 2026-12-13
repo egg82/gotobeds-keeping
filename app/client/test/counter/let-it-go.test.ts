@@ -6,16 +6,20 @@ import { letItGoLines, letItGoTitle } from '../../src/counter/time/let-it-go';
 import { labelOf } from '../../src/actions/vocabulary';
 import keeping from './fixtures/state_commission_due_today.json';
 
-const promised = { visit: 'v', first: 'Bryony', view: { promise_broken: true, ring: null, no_second_chance: null } };
+const promised = { visit: 'v', first: 'Bryony', view: { promise_broken: true, ordinary_customer: false, ring: null, no_second_chance: null } };
 assert.equal(letItGoTitle(promised), "Let Bryony's commission go?");
 assert.deepEqual(letItGoLines(promised), ['You promised Bryony this work. Letting it go breaks that promise, the same as missing its day, and Bryony will trust you less.']);
 
-const calling = { visit: 'v', first: 'Wat', view: { promise_broken: true, ring: "The mare's browband", no_second_chance: { id: 'wat', name: 'Wat Fenner', portrait: null } } };
+const calling = { visit: 'v', first: 'Wat', view: { promise_broken: true, ordinary_customer: false, ring: "The mare's browband", no_second_chance: { id: 'wat', name: 'Wat Fenner', portrait: null } } };
 assert.deepEqual(letItGoLines(calling).slice(1), ["The mare's browband goes back to Wat, and you can't call it back later.", "Wat won't offer to show you the calling again."]);
 
-const stay = { visit: 'v', first: 'Wat', view: { promise_broken: false, ring: "The mare's browband", no_second_chance: { id: 'wat', name: 'Wat Fenner', portrait: null } } };
+const stay = { visit: 'v', first: 'Wat', view: { promise_broken: false, ordinary_customer: false, ring: "The mare's browband", no_second_chance: { id: 'wat', name: 'Wat Fenner', portrait: null } } };
 assert.equal(letItGoTitle(stay), "Let the mare's browband go?");
 assert.deepEqual(letItGoLines(stay), ["Wat's commission has already lapsed, so this costs nothing more.", "The mare's browband goes back to Wat, and you can't call it back later.", "Wat won't offer to show you the calling again."]);
+
+const pool = { visit: 'v', first: 'Amos', view: { promise_broken: false, ordinary_customer: true, ring: null, no_second_chance: null } };
+assert.equal(letItGoTitle(pool), 'Let Amos go without it?');
+assert.deepEqual(letItGoLines(pool), ["Amos will have to do without it. That's the only cost."]);
 
 assert.equal(labelOf('let_it_go', { who: 'Bryony' }), 'Let Bryony go without it');
 assert.equal(labelOf('let_it_go_sheet'), 'Yes, let it go');
@@ -23,4 +27,4 @@ assert.equal(labelOf('keep_it'), 'Keep it');
 
 const entry = (keeping as StateView).ledger[0]!;
 assert.equal(noteOf({ ...entry, let_go: null }).letGo, null);
-assert.deepEqual(noteOf({ ...entry, let_go: { promise_broken: true, ring: null, no_second_chance: null } }).letGo?.view, { promise_broken: true, ring: null, no_second_chance: null });
+assert.deepEqual(noteOf({ ...entry, let_go: { promise_broken: true, ordinary_customer: false, ring: null, no_second_chance: null } }).letGo?.view, { promise_broken: true, ordinary_customer: false, ring: null, no_second_chance: null });
