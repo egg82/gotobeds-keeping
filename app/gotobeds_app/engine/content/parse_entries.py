@@ -127,10 +127,12 @@ def recipe_from_data(data: Any, where: str = "", placed: Mapping[str, tuple[int,
 
 @faults_as(ContentFormatError)
 def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
-    o = obj(data, where, ("id", "name", "from", "hours", "brings", "source"), ("wants", "arrives_in_days", "verb"))
+    o = obj(data, where, ("id", "name", "from", "hours", "brings", "source"), ("wants", "arrives_in_days", "verb", "cap"))
     supply = _supply(o["from"], at(where, "from"))
     if supply.kind not in SOURCING_KINDS:
         raise Fault(at(at(where, "from"), "kind"), "bad_value")
+    if "cap" in o and o.get("arrives_in_days", 0) != 0:
+        raise Fault(at(where, "cap"), "bad_value")
     wants = tuple(text(x, f"{at(where, 'wants')}[{i}]") for i, x in enumerate(listed(o["wants"], at(where, "wants"), 1))) \
         if "wants" in o else ()
     return Sourcing(id=text(o["id"], at(where, "id")), name=text(o["name"], at(where, "name")), supply=supply,
@@ -138,7 +140,8 @@ def sourcing_from_data(data: Any, where: str = "") -> Sourcing:
                     wants=wants, source=source(o, where),
                     arrives_in_days=count(o["arrives_in_days"], at(where, "arrives_in_days"), 0)
                     if "arrives_in_days" in o else 0,
-                    verb=text(o["verb"], at(where, "verb")) if "verb" in o else "Do it")
+                    verb=text(o["verb"], at(where, "verb")) if "verb" in o else "Do it",
+                    cap=count(o["cap"], at(where, "cap")) if "cap" in o else None)
 
 
 def _piece(data: Any, where: str) -> Piece:
