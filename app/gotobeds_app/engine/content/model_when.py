@@ -22,7 +22,7 @@ class When:
     more often (`endings/colour.py`, `heavier`). With `fate` set, `states` name list entries that meet that patron's
     fate in Everyone else is all right, or `"unmet"`: it holds once one named is written, or, for `"unmet"`, while none
     is (`endings/fixed.py`, `fate_holds`): which way they let go. With `returned` set, `states` name whether a return scene
-    was shown this day (`RETURNED_STATES`). With `slept` set, `states` name whether this day's morning is slept through
+    was shown this day (`RETURNED_STATES`). With `slept` set, `states` name whether this day's morning (`"today"`) or any morning so far (`"ever"`) is slept through
     (`SLEPT_STATES`); with `clue` set, whether that shelf's clue has been seen (`CLUE_STATES`); with `said` set, whether that once-limited line was shown (`SAID_STATES`, `State.said`).
     With `season` or `weather` set, `states` name today's calendar season or weather (`"none"` for ordinary weather), and with `calendar` set,
     whether today falls in `within` days of that feast or event's start (`CALENDAR_STATES`; the calendar's facts, never a date in the data).
@@ -30,8 +30,9 @@ class When:
     set, `states` name how that villager's first pool case of this season went (`FIRST_CASE_STATES`; `standing/first_case.py`).
     With `pool` set, `states` name the result of that villager's ordinary visit that ended without its remedy and is
     echoed today (`POOL_STATES`; `counter/lapsing/pool_echo.py`).
+    With `made` set, `states` name whether any recipe has been made (`MADE_STATES`; `State.made`).
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case` and `pool` is set; `also` holds further conditions, all of which must hold too."""
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case`, `made` and `pool` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -61,7 +62,7 @@ class When:
     returned: str | None = None
     """`"today"` when `states` name whether a return scene was shown this day (`RETURNED_STATES`), or None."""
     slept: str | None = None
-    """`"today"` when `states` name whether this day's morning is slept through (`State.slept`; `SLEPT_STATES`), or None."""
+    """`"today"` when `states` name whether this day's morning is slept through, `"ever"` whether any morning has been (`State.slept`; `SLEPT_STATES`), or None."""
     clue: str | None = None
     """The shelf whose clue `states` name as seen or not (`State.clues`; `CLUE_STATES`), or None."""
     said: str | None = None
@@ -82,6 +83,8 @@ class When:
     pool: str | None = None
     """The villager whose ordinary visit ended without its remedy, echoed today, `states` names by its result
     (`POOL_STATES`, `counter/lapsing/pool_echo.py`), or None."""
+    made: str | None = None
+    """`"any"` when `states` name whether any recipe has been made (`State.made`; `MADE_STATES`), or None."""
 
     @property
     def on_years(self) -> bool:

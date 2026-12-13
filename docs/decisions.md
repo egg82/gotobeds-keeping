@@ -52,6 +52,8 @@ whose heading is not in that file.
   the screen, held in code.
 - [Every choice leaves a mark the player can see or hear](decisions/principles.md): in the room, in a later line or in the
   ending; every weighted choice has a mark before the ending day, and every played week shows one.
+- [Endings call back the player's choices](decisions/principles.md): an ending, epilogue or card line states only what this save
+  did, keyed on the field that records it, and names the choice wherever it reasonably can.
 
 ## The counter and its visits: [decisions/counter.md](decisions/counter.md)
 
