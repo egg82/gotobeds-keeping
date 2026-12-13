@@ -8,7 +8,8 @@ import pytest
 from gotobeds_app.content import Problem
 from gotobeds_app.content.daylight import check_daylight
 from gotobeds_app.content.forgettings import HearthSmoke, check_forgettings
-from gotobeds_app.engine import MISS, SERVE_HOURS, Daylight, Refused, Slot, World, apply, content_from_data, counter, forget_work
+from gotobeds_app.engine import MISS, SERVE_HOURS, Daylight, Refused, Slot, World, apply, content_from_data, counter, forget_work, new_game
+from gotobeds_app.engine.counter.news import opening_lines
 from gotobeds_app.minigames import forget
 from tests.back_room_contract.build import Case
 from gotobeds_app.engine.endings.fixed import fixed_everything
@@ -145,3 +146,9 @@ def test_each_smoke_is_the_first_beat_of_an_afternoon_that_writes_no_customers()
     for day, visit in ((54, "wilf_smoke"), (247, "lettice_smoke"), (254, "amos_smoke"), (268, "ivy_smoke")):
         assert played[day].beats[Slot.AFTERNOON][0] == visit
         assert played[day].customers.get(Slot.AFTERNOON, 0) == 0
+
+
+def test_amos_names_the_myrtle_on_a_page_of_his_offer_before_the_pick() -> None:
+    world = library().world()
+    lines = opening_lines(new_game(1, world), world, world.content.visit_by_id["amos_smoke"])
+    assert lines.index("amos_smoke_myrtle") < lines.index("amos_smoke_beer")
