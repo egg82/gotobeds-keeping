@@ -30,7 +30,6 @@ def _descend_through_the_handler(depth: int) -> None:
     raise ValueError("deep")
 
 
-@pytest.mark.xfail(strict=True, reason="#1018: the value cap cuts the tb from its inner end")
 def test_a_deep_traceback_keeps_the_raising_frame_and_drops_the_outer_ones(capsys: pytest.CaptureFixture[str]):
     logs.setup({"LOG_LEVEL": "info"})
     try:
