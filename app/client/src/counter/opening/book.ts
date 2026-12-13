@@ -5,15 +5,24 @@
 import type { YouView } from '../../api';
 import { el, refuse } from '../dom';
 import type { Draft } from './draft';
-import { OPENING } from './text';
+import type { Step } from '../talk/play';
+import { nameLine, OPENING } from './text';
 
-export type Sign = (name: string, gender: string, control: HTMLElement) => void;
+/** `say` puts the line a refused name gets under the field; the line goes at the next edit. */
+export type Sign = (name: string, gender: string, control: HTMLElement, say: (line: string) => void) => void;
+
+/** The line a refused name gets from what the server sent with its `bad_name`, or null when it sent none. */
+export function nameRefusal(step: Step): string | null {
+  return step.kind === 'held' && step.refusal?.code === 'bad_name' ? nameLine(step.refusal.allows) : null;
+}
 
 function signForm(doc: Document, you: YouView, sign: Sign, draft: Draft): HTMLElement {
   let gender = you.genders.at(-1) ?? '';
   const input = el(doc, 'input', 'field');
   input.value = draft.read().slice(0, you.name_max);
-  input.addEventListener('input', () => draft.write(input.value));
+  let note: HTMLElement | null = null;
+  const clear = (): void => { note?.remove(); note = null; go.classList.remove('refused'); };
+  input.addEventListener('input', () => { draft.write(input.value); clear(); });
   input.maxLength = you.name_max;
   input.autocomplete = 'off';
   input.spellcheck = false;
@@ -33,11 +42,17 @@ function signForm(doc: Document, you: YouView, sign: Sign, draft: Draft): HTMLEl
   const go = el(doc, 'button', 'obj sign', OPENING.signName);
   go.type = 'submit';
   const form = el(doc, 'form', 'sign-form', input, group, go);
+  const say = (line: string): void => {
+    clear();
+    note = el(doc, 'p', 'name-refused', line);
+    note.setAttribute('role', 'alert');
+    input.after(note);
+  };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const name = input.value.trim();
     if (name === '') return refuse(go);
-    sign(name, gender, go);
+    sign(name, gender, go, say);
   });
   return form;
 }

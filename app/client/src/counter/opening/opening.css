@@ -56,6 +56,7 @@
 }
 .sign-form .field::placeholder { color: var(--g5); }
 .sign-form .field:focus-visible { outline: 3px solid var(--amb); outline-offset: 2px; }
+.sign-form .name-refused { margin: 0; font-size: .9em; line-height: 1.35; color: var(--g1); overflow-wrap: anywhere; }
 .pronouns { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: .4em; color: var(--g1); }
 .pronouns legend { padding: 0; color: var(--g4); font-size: .85em; }
 .pronouns .choices { display: flex; gap: calc(var(--u) * 2px); }
