@@ -18,7 +18,8 @@ def _keys(entry: object, visit: str, outcome: str) -> bool:
 
 def _reads_lapse(entry: object, visit: str) -> bool:
     when = getattr(entry, "when", None)
-    return when is not None and any(visit in (c.lapsed or ()) or (c.beat == visit and "none" in c.states) for c in when.conditions)
+    return when is not None and not any(c.ending or c.fiction for c in when.conditions) and \
+        any(visit in (c.lapsed or ()) or (c.beat == visit and "none" in c.states) for c in when.conditions)
 
 
 def _lapse_echoes(content: Content) -> Iterator[Problem]:
