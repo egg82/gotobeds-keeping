@@ -134,7 +134,7 @@ the world's `Forgetting` (`back_room/forgetting.py`, `forget_work`), each herb b
 # The player's name
 
 `Name(name, gender)`, the save's first command, sets `State.name` and `State.gender` (`standing/you.py`: its refusals
-`not_at_start`, `bad_name`, `bad_gender`). A reply that concludes by handing over a remedy whose recipe has author `"you"` sets `State.earned_name`; `said(state,
+`not_at_start`, `bad_name` (carrying `allows`, what a name may hold besides letters, for the page to name), `bad_gender`). A reply that concludes by handing over a remedy whose recipe has author `"you"` sets `State.earned_name`; `said(state,
 span)` is what a line's span says for this player. Wire form: `("name", {"name": str, "gender": str})`.
 
 # Asking for a keeping
@@ -149,8 +149,8 @@ is recorded on `State.asked`, and `never_asked(state, villager)` reads it (`stan
 Night work whose promising reply has `terms` asks them as it is promised: `Terms(visit, term)` takes one, a rarity, a
 secret or nothing, and ending the asking untaken takes nothing (`counter/terms.py`). `terms_offered(state, world,
 entry)` is what may be taken now, `asking_terms(state, visit)` the commission asking them, `term_taken(state, world,
-visit)` what a job closed on (`State.terms`), and `last_kind` what a `when` on `terms` reads. The term is paid when the
-work concludes. Wire form: `("terms", {"visit": str, "term": str})`.
+visit)` what a job closed on (`State.terms`), and `last_kind` what a `when` on `terms` reads (one with a `job` reads
+that visit's paid terms instead). The term is paid when the work concludes. Wire form: `("terms", {"visit": str, "term": str})`.
 
 # The supply schedule
 
@@ -246,7 +246,7 @@ from .endings.close import card_line, chosen as close_chosen, close_scenes, last
 from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
-from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, standing, when_of
+from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, MADE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, short_of, stood_down, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
@@ -284,7 +284,7 @@ __all__ = [
     "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between", "unsourced", "unsourced_between", "cart_days", "lots_on", "on_cart",
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "releasing_wrote", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
-    "Renew", "Renewal", "in_week", "night_renewals", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
+    "Renew", "Renewal", "in_week", "night_renewals", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "MADE_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "morning_spent_by", "night_taken_by", "NightTaker", "NIGHT_TAKERS", "board_shown", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS", "years_band", "years_crossed", "YEARS_BANDS",

@@ -1,5 +1,5 @@
 {
- "save_id": 42,
+ "save_id": 38,
  "commands": 27,
  "day": 6,
  "month": 2,
@@ -689,7 +689,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -893,6 +894,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -918,6 +921,8 @@
      "portrait": "bryony"
     }
    ],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -937,6 +942,8 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -964,6 +971,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -983,6 +992,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1010,6 +1021,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1037,10 +1050,13 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   }
  ],
  "week_cart": null,
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -1140,7 +1156,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1160,7 +1177,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

@@ -66,6 +66,9 @@ class Policy:
     explores: bool = False
     """It answers each visit with the answer its seed turns to and finds each shelf's clue (`players/exploring.py`), so
     across seeds every answer is taken (`answers.py` lists any no run took)."""
+    lets_go: bool = False
+    """It lets an ordinary customer's promise go when a squeeze leaves it unable to finish it by its due day
+    (`players/letting_go.py`)."""
 
 
 def _chance(data: dict[str, Any], key: str) -> float:
@@ -91,7 +94,8 @@ def _policy(data: dict[str, Any]) -> Policy:
                   bool(data.get("waits", False)), bool(data.get("light", False)), data.get("player"), data.get("ebba"),
                   bool(data.get("walks", True)), bool(data.get("stocks", False)), data.get("lets_down"), data.get("seeds"),
                   data.get("scene"), data.get("about"), tuple((str(v), str(o)) for v, o in data.get("chooses", {}).items()),
-                  data.get("stage"), data.get("pays"), bool(data.get("delays", False)), bool(data.get("explores", False)))
+                  data.get("stage"), data.get("pays"), bool(data.get("delays", False)), bool(data.get("explores", False)),
+                  bool(data.get("lets_go", False)))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:

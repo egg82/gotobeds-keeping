@@ -20,13 +20,13 @@ def git(*args: str) -> subprocess.CompletedProcess[str]:
 def entries(value: Any, into: dict[str, list[str]]) -> dict[str, list[str]]:
     """Each id in `value` with the sorted JSON of every object carrying it."""
     if isinstance(value, dict):
-        found = cast(dict[str, Any], value)
+        found = cast(dict[str, Any], value)  # json object -- isinstance narrows only to dict[Unknown]
         if isinstance(found.get("id"), str):
             into.setdefault(found["id"], []).append(json.dumps(found, sort_keys=True))
         for v in found.values():
             entries(v, into)
     elif isinstance(value, list):
-        for v in cast(list[Any], value):
+        for v in cast(list[Any], value):  # json array -- isinstance narrows only to list[Unknown]
             entries(v, into)
     return into
 

@@ -8,6 +8,7 @@ from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  daylight_pick, move_source, slot_beats)
 
+from .guarantee.lapses import Lapses
 from .guarantee.misses import Misses
 from .story.measured import MEASURED
 from .story.said.news import News
@@ -107,8 +108,8 @@ class Readout:
     """Keepings released at night."""
     forgettings: int = 0
     """Bundles burnt at night."""
-    lapsed: int = 0
-    """Commissions that ran out unserved."""
+    lapses: Lapses = field(default_factory=Lapses)
+    """Commissions settled with nothing, let go by the run's choice or lapsed, per season (`guarantee/lapses.py`)."""
     exempt_book: int = 0
     """Acceptance forks forgiven because a book absence decided after the acceptance left no day to make the work (`guarantee/exempt.py`)."""
     misses: Misses = field(default_factory=Misses)
@@ -205,13 +206,13 @@ class Readout:
         dues = {o.visit: o.due for o in before.ledger}
         for beat, result in after.results[len(before.results):]:
             if result == "none":
-                self.lapsed += 1
                 self.missed_in_seal += dues.get(beat, 0) in sealed_nights(before, world)
                 continue
             if beat in world.content.scene_by_id and result != "seen":
                 continue
             self.beats.setdefault(before.day, Counter())[kinds.get(beat, "scene")] += 1
         self.trades.record(before, command, world)
+        self.lapses.record(before, after, world, command)
         self.nights.record(before, command)
         self.slept.record(before, after, world)
         self.cobb_again.record(before, after, world)
@@ -245,6 +246,11 @@ class Readout:
             self.closed.setdefault(season, []).append(said.id)
         if after.day != before.day:
             self.assessor_level = max(self.assessor_level, level_now(after, world))
+
+    @property
+    def lapsed(self) -> int:
+        """Commissions that ran out unserved, the run not having let them go."""
+        return sum(self.lapses.lapsed.values())
 
     def repeats(self) -> dict[str, tuple[int, int]]:
         """Per season, (slots closed on a vignette, closings that said a vignette the run had already said, that season or before)."""

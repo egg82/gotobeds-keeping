@@ -129,7 +129,8 @@ def get_ring_cord(save_id: SaveId, ring_id: str, account: Account, svc: Svc) -> 
                         422: {"model": RefusedBody, "description": "Refused, nothing written: `error` is the rules' reason, "
                               "`log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or "
                               "`bad_request` for a body that fails validation. `line` is what the asker says when a daylight "
-                              "form is refused as a miss (`uncalled`), else None."},
+                              "form is refused as a miss (`uncalled`), else None. `allows` is what a name may hold besides letters when `error` is "
+                              "`bad_name`, else None."},
                         503: {"model": ErrorBody}, **COMMANDS_LIMITED})
 def post_command(save_id: SaveId, body: CommandBody, request: Request, account: Account, svc: Svc) -> CommandResult | JSONResponse:
     if account is None:
@@ -142,10 +143,11 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
     try:
         state = engine.apply(before, command, svc.world)
     except engine.Refused as refused:
-        if refused.line is None:
+        if refused.line is None and refused.allows is None:
             raise
-        miss = line_view(svc.world.content, refused.line, before)
-        return JSONResponse(RefusedBody(error=refused.reason, line=miss).model_dump(), status_code=422)
+        miss = None if refused.line is None else line_view(svc.world.content, refused.line, before)
+        allows = None if refused.allows is None else list(refused.allows)
+        return JSONResponse(RefusedBody(error=refused.reason, line=miss, allows=allows).model_dump(), status_code=422)
     passed, skip_said = passing(before, state, command, svc.world)
     said, meets = said_lines(before, state, command, svc.world)
     place = next_place(save_id, stored.place, before, state, command, said + skip_said, passed, svc.world)

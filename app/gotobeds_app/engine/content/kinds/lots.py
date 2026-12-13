@@ -9,7 +9,10 @@ lots: {"event": calendar event id, "name": str (who brings them, mid-sentence: "
        fill it), "missed": line id (a lapsing promise's note, naming the last cart that carried what it lacked: `good` and
        `weekday` fill it), "missed_into": line id (the same, when that cart's lot was bought and went into
        another promise's make: `good`, `due`, `who` and `remedy` fill it), "none_left": line id (a promise's note, in place of the cart's days, for an input no cart
-       brings before it falls due: `good` fills it), "squeeze", "squeeze_many", "squeeze_others", "squeeze_others_many": line ids (a case's foot, when
+       brings before it falls due: `good` fills it), "needs_today": line id (a promise's note, when the cart that brings what it lacks is today's:
+       `good` and `slot` fill it), "last": line id (a second clause on it, when no other cart brings it before the promise falls due),
+       "unbought_last": line id (the End sheet's line after "unbought_some", for a promise whose last cart in its window goes unbought: `good`,
+       `who` and `remedy` fill it), "squeeze", "squeeze_many", "squeeze_others", "squeeze_others_many": line ids (a case's foot, when
        other open promises need an input too and fewer come than they all need: `who`, `good`, `count` and `due` fill
        them; one rival or more, one unit or more), "needed_too", "needed_too_two", "needed_too_others": line ids (what a wall
        note's line for that input ends with while the squeeze stands, for one other promise, two, or more: `who` fills
@@ -43,6 +46,9 @@ class Lots:
     squeeze_many: str
     squeeze_others: str
     squeeze_others_many: str
+    needs_today: str
+    last: str
+    unbought_last: str
     needed_too: str
     needed_too_two: str
     needed_too_others: str
@@ -62,7 +68,7 @@ def _loads(data: Any, where: str) -> tuple[tuple[str, ...], ...]:
 @faults_as(ContentFormatError)
 def lots_from_data(data: Any, where: str = "lots") -> Lots:
     o = obj(data, where, ("event", "name", "bought", "unbought_some", "needs", "missed", "missed_into", "none_left", "squeeze", "squeeze_many", "squeeze_others",
-                                "squeeze_others_many", "needed_too", "needed_too_two",
+                                "squeeze_others_many", "needs_today", "last", "unbought_last", "needed_too", "needed_too_two",
                                 "needed_too_others", "said", "seasons", "source"), ("unheld",))
     said = {k: text(v, at(at(where, "said"), k)) for k, v in mapping(o["said"], at(where, "said")).items()}
     sw = at(where, "seasons")
@@ -73,6 +79,8 @@ def lots_from_data(data: Any, where: str = "lots") -> Lots:
                 text(o["none_left"], at(where, "none_left")),
                 text(o["squeeze"], at(where, "squeeze")), text(o["squeeze_many"], at(where, "squeeze_many")),
                 text(o["squeeze_others"], at(where, "squeeze_others")), text(o["squeeze_others_many"], at(where, "squeeze_others_many")),
+                text(o["needs_today"], at(where, "needs_today")), text(o["last"], at(where, "last")),
+                text(o["unbought_last"], at(where, "unbought_last")),
                 text(o["needed_too"], at(where, "needed_too")),
                 text(o["needed_too_two"], at(where, "needed_too_two")), text(o["needed_too_others"], at(where, "needed_too_others")),
                 said, seasons, source(o, where),

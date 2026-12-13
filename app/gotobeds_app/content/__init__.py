@@ -87,7 +87,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `<entry>.when.way` for a patron with no way's page, `unknown_state` for a state not in `engine.WAY_STATES`, and for a
   visit `unsettled_state` for each. A `when` on `ring` likewise: `unknown_id` at `<entry>.when.ring` for no content
   ring, `unknown_state` for a state not in `engine.RING_STATES`, and `unsettled_state` for a visit. A `when` on `ending`, and the endings content
-  itself (`check_endings`), are checked as `endings/checks.py` says. A `when` that is a list is checked condition by
+  itself (`check_endings`), are checked as `endings/checks.py` says, and a close scene keyed on what a keeping
+  did, against the later beats that let it go, as `endings/let_go_checks.py` says. A `when` that is a list is checked condition by
   condition, each at `<entry>.when[j]` in place of `<entry>.when`.
   `check_deadlines(content, calendar)` (`deadline_checks.py`): `visit_due_closed` at `visits[i].due_in_days` for a
   placed visit with too few open slots its work needs from its beat's slot through its due day (its played day plus
@@ -223,7 +224,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `lots.unbought_some`, `lots.needs`, `lots.missed`, `lots.missed_into`, `lots.none_left`, a `lots.squeeze*` or `lots.needed_too*` line for no line, at `lots.seasons.<season>` for no calendar season and at
      `lots.seasons.<season>[i][j]` for no sourcing of the event; `no_loads` at `lots.seasons.<season>` for a calendar
      season with no list; `never_on_cart` at `sourcing[i]` for a sourcing of the event no load names; `unsaid_payment` at
-     `sourcing[i].wants[j]` for a payment of such a sourcing that `lots.said` does not word.
+     `sourcing[i].wants[j]` for a payment of such a sourcing that `lots.said` does not word; `two_cart_first` at `recipes[i]` (detail: the recipe id) for a recipe with two inputs whose first supply is the cart's event, which the wall note's one cart line (`cart_next`) could not both say.
   9. Terms (`checks.py`, `check_terms`), per reply's `terms` in visit order: `terms_without_night_work` at
      `visits[i].on_outcome.<k>.terms` when the reply promises neither a keeping nor a releasing; `not_patron` there
      when the visit's villager is not a patron; `unknown_id` at `.terms[j].line` or `.terms[j].brings.<id>`;
@@ -232,7 +233,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      secret no single grimoire entry is `learned` `{"paid": id}` on; `unknown_state` at `.terms[j].trust[n]` for a band
      not in `engine.BANDS`, and `bad_value` at `.terms[j].trust` on a "nothing" term (it is always offered). Then `unknown_id` (no term) or `not_secret` at
      `grimoire.entries[i].learned.paid`. A `when` on `terms` (with the `when` checks): `unknown_id` at `.terms` for no
-     patron, `unknown_state` at `.is[j]` for no term kind, `unsettled_state` there for a visit.
+     patron, `unknown_id` at `.job` for a visit that is not a job of that patron offering terms, `unknown_state` at
+     `.is[j]` for no term kind, `unsettled_state` there for a visit.
   10. Releasing cases (`unthreadings.py`, read from `unthreadings.json` when present; checked by `unthread_checks.py`):
      an unknown ring, a case the solver fails from any start its ring's earlier cases can leave, and a reply naming an
      unknown releasing case or owing one with no due day.
@@ -252,8 +254,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      in the cast and no `when`, and only such a visit names one.
   14. Arrivals (`arrivals/checks.py`): `unknown_id`, `arrival_unvoiced` and `arrival_entrances`, as it says; an arrival's
      lines count as heard, said in the shop's voice or the villager's own.
-  15. Days passed (`days_passed/checks.py`): `unknown_id`, `not_shop` and `wrong_cases`, as it says; every fragment
-     counts as heard.
+  15. Days passed (`days_passed/checks.py`, `days_passed/passage_checks.py`): `unknown_id`, `not_shop` and
+     `wrong_cases`, and on the winter passages `herald_unplaced`, `herald_unkeyed`, `wrong_landing`, `feast_untold`,
+     `bad_value`, `missing_passage` and `no_jump`, as they say; every fragment, a passage's lines too, counts as heard.
   16. Years marks (`years_marks/checks.py`): `unknown_state` at a key that is not a band the years can enter,
      `missing_band` for a band left without a line, `unknown_id` and `not_shop`, as it says; every line counts as heard.
   17. Weekday lines (`weekday_lines/checks.py`): `pool_line_names_play_day` at `lines[i].names_weekday` for a line that

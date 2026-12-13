@@ -1,6 +1,7 @@
 {
   "day": 284,
   "light_reach": 10,
+  "coming": {"line": "martinmas_coming", "days": 28},
   "endings": [
     {"id": "nine_nights", "name": "Nine nights", "closing": ["nine_close"], "end_card": [{"line": "card_nine_nights"}], "fiction": ["ebba_home", "you_stayed"], "reach": 60, "kind": "patron", "patrons": ["bryony"], "figures": [{"who": "ebba", "day": 417, "post": null}], "source": "bible"},
     {"id": "honest_prices", "name": "Honest prices", "closing": ["honest_close"], "end_card": [{"line": "card_honest_prices"}], "reach": 60, "kind": "patron", "patrons": ["wat"], "fiction": ["three_parishes", "ebba_home", "you_stayed"], "figures": [{"who": "ebba", "day": 284, "post": 0}], "source": "bible"},
@@ -9,7 +10,7 @@
     {"id": "the_broker", "name": "The broker", "closing": ["broker_close_stays", "broker_close_stays_light", "broker_close_goes"], "end_card": [{"line": "card_the_broker_0", "when": [{"ending": "the_broker", "is": ["memories", "sleep", "years"]}, {"heavier": ["years", "sleep"], "is": ["sleep"]}]}, {"line": "card_the_broker"}], "fiction": ["ebba_home", "you_stayed"], "reach": 30, "kind": "mix", "patrons": ["wat", "abner"], "finished": ["wat", "abner"], "figures": [{"who": "ebba", "day": 284, "post": null}], "source": "bible"},
     {"id": "led_home", "name": "Led home", "closing": ["led_stays"], "end_card": [{"line": "card_led_home"}], "fiction": ["ebba_stranger", "you_stayed"], "reach": 30, "kind": "mix", "patrons": ["bryony", "lettice"], "finished": ["bryony", "lettice"], "figures": [{"who": "ebba", "day": 408, "post": null}], "source": "bible"},
     {"id": "boots_that_fit", "name": "Boots that fit", "closing": ["boots_close", "boots_close_light"], "end_card": [{"line": "card_boots_that_fit"}], "fiction": ["ebba_away", "you_stayed"], "reach": 30, "kind": "mix", "patrons": ["bryony", "wat"], "finished": ["wat"], "unfinished": ["bryony"], "when": [{"beat": "wat_kit_grow", "is": ["none", "declined", "left", "wat_tonic", "wat_settled"]}, {"beat": "wat_kit_cough", "is": ["none", "declined", "wat_linctus"]}], "figures": [], "source": "bible"},
-    {"id": "the_shop", "name": "The shop", "closing": ["shop_new_label"], "end_card": [{"line": "card_the_shop"}], "fiction": ["ebba_away", "you_stayed"], "reach": null, "kind": "shop", "patrons": [], "figures": [], "source": "bible"},
+    {"id": "the_shop", "name": "The shop", "closing": ["shop_new_label"], "end_card": [{"line": "card_the_shop", "when": {"slept": "ever", "is": ["awake"]}}, {"line": "card_the_shop_sat_up"}], "fiction": ["ebba_away", "you_stayed"], "reach": null, "kind": "shop", "patrons": [], "figures": [], "source": "bible"},
     {"id": "spread_thin", "name": "Spread thin", "closing": ["spread_close", "spread_light"], "end_card": [{"line": "card_spread_thin"}], "fiction": ["ebba_away", "you_stayed"], "exempt": true, "kind": "spread_thin", "patrons": [], "figures": [{"who": "ebba", "day": 429, "post": 1}], "source": "bible"},
     {"id": "everyone_else", "name": "Everyone else is all right", "closing": ["allright_carter"], "end_card": [{"line": "card_everyone_else"}], "fiction": ["ebba_away", "you_stayed"], "reach": 10, "kind": "everyone_else", "patrons": [], "figures": [{"who": "ebba", "day": 401, "post": null}],
      "fates": [
@@ -33,7 +34,7 @@
     "pool": [
       {"kind": "kept", "scenes": ["epi_gran_kept_warm", "epi_gran_kept_marsh"]},
       {"kind": "kept", "scenes": ["epi_kit_kept_warm", "epi_kit_kept_marsh"], "skip": ["honest_prices", "the_broker", "spread_thin", "boots_that_fit", "everyone_else"]},
-      {"kind": "kept", "scenes": ["epi_moss_warm", "epi_moss_marsh"]},
+      {"kind": "kept", "scenes": ["epi_moss_warm", "epi_moss_marsh", "epi_moss_forgot_warm", "epi_moss_forgot_marsh", "epi_moss_lost_warm", "epi_moss_lost_marsh"]},
       {"kind": "kept", "scenes": ["epi_lettice_forgot_warm", "epi_lettice_forgot_marsh"], "skip": ["sent_home", "led_home", "spread_thin"]},
       {"kind": "refused", "scenes": ["epi_ivy_refused_warm", "epi_ivy_refused_marsh", "epi_amos_refused_warm", "epi_amos_refused_marsh", "epi_josiah_refused_warm", "epi_josiah_refused_marsh"]},
       {"kind": "refused", "scenes": ["epi_wedding_off_warm", "epi_wedding_off_marsh"], "skip": ["spread_thin", "everyone_else"]},

@@ -1,11 +1,11 @@
 """Where a beat stands, for a scene's or visit's `when` (`content.When`): keyed on the ledger and the recorded results,
 never on text; for a `when` on `trust`, on the patron's trust band; for one on `asked`, on whether that villager has
 asked for a keeping (`standing/patrons.py`); for one on `hold`, on a band of the marsh's hold (`marsh/hold.py`); for one on `terms`, on the kind of the last
-terms that patron was paid on (`counter/terms.py`); for one on `ending`, on the ending reached and its colouring, and for one on `door`, on the patron at that ending's door
+terms that patron was paid on, or with `job`, that visit was paid on (`counter/terms.py`); for one on `ending`, on the ending reached and its colouring, and for one on `door`, on the patron at that ending's door
 (`endings/pick.py`), for one on `fiction`, on the colouring of the ending reached when it carries that fiction, and
 for one on `way`, on how far that patron's way has come (`standing/pages.py`), for one on `ring`, on where that ring
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
-(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning is slept through, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`), and for one on
+(`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning, or any morning so far, is slept through, for one on `made`, on whether any recipe has been made, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`), and for one on
 `first_case`, on how that villager's first pool case of this season went (`standing/first_case.py`). A
 `when` of several conditions holds while every one does."""
 
@@ -14,7 +14,7 @@ from ..content import When
 from ..counter.said import was_said
 from ..standing.first_case import first_case
 from ..counter.clue import seen as clue_seen
-from ..counter.terms import last_kind
+from ..counter.terms import job_kind, last_kind
 from ..endings.colour import heavier
 from ..endings.fixed import fate_holds
 from ..endings.pick import door_state, ending_state, fiction_state
@@ -32,8 +32,10 @@ def holds(state: State, world: World, when: When | None) -> bool:
     """`when` holds now; None always does."""
     if when is None:
         return True
-    return all(fate_holds(state, world, c.fate, c.states) if c.fate is not None else _at(state, world, c) in c.states
-               for c in when.conditions)
+    for c in when.conditions:
+        if not (fate_holds(state, world, c.fate, c.states) if c.fate is not None else _at(state, world, c) in c.states):
+            return False
+    return True
 
 
 RETURNED_STATES = ("shown", "none")
@@ -42,6 +44,10 @@ SLEPT_STATES = ("slept", "awake")
 """Where a `when` on `slept` stands: this day's morning is slept through (`State.slept`), or is not."""
 CLUE_STATES = ("seen", "unseen")
 """Where a `when` on `clue` stands: that shelf's clue is on `State.clues`, or is not (`counter/clue.py`)."""
+
+
+MADE_STATES = ("made", "unmade")
+"""Where a `when` on `made` stands: some recipe has been made (`State.made`), or none has."""
 
 
 SAID_STATES = ("said", "unsaid")
@@ -53,6 +59,10 @@ CALENDAR_STATES = ("in", "out")
 
 
 def _at(state: State, world: World, c: When) -> str:
+    """Where condition `c` stands. A condition on a beat, most of them, is read first: it sets no other kind
+    (`content/kinds/when_data.py` refuses a condition naming two)."""
+    if c.beat is not None:
+        return stands(state, world, c.beat)
     if c.season is not None:
         return world.calendar.facts(state.day).season or "none"
     if c.weather is not None:
@@ -67,8 +77,10 @@ def _at(state: State, world: World, c: When) -> str:
         return "edge" if at_edge(state, world) else "room"
     if c.years is not None:
         return years_reading(state, world)
+    if c.made is not None:
+        return "made" if state.made else "unmade"
     if c.slept is not None:
-        return "slept" if state.day in state.slept else "awake"
+        return "slept" if (state.day in state.slept if c.slept == "today" else state.slept) else "awake"
     if c.clue is not None:
         return "seen" if clue_seen(state, c.clue) else "unseen"
     if c.returned is not None:
@@ -90,7 +102,7 @@ def _at(state: State, world: World, c: When) -> str:
     if c.trust is not None:
         return band(state, c.trust)
     if c.terms is not None:
-        return last_kind(state, world, c.terms)
+        return job_kind(state, world, c.job) if c.job is not None else last_kind(state, world, c.terms)
     return asking(state, c.asked) if c.asked is not None else stands(state, world, c.beat or "")
 
 

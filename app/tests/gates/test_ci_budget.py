@@ -41,9 +41,12 @@ def legs(job: dict[str, Any]) -> int:
     """How many runs a job is: the product of its matrix's lists, 1 with no matrix. A matrix this cannot count (an
     `include`, an `exclude`, a value from an expression) is a `ValueError`, never a guess."""
     matrix: Any = job.get("strategy", {}).get("matrix", {})
-    named: dict[str, Any] = cast(dict[str, Any], matrix) if isinstance(matrix, dict) else {}
+    named: dict[str, Any] = cast(dict[str, Any], matrix) if isinstance(matrix, dict) else {}  # yaml mapping -- isinstance narrows only to dict[Unknown]
     lists: list[Any] = [] if {"include", "exclude"} & named.keys() else list(named.values())
-    if not lists and matrix != {} or not all(isinstance(v, list) and len(cast(list[Any], v)) for v in lists):
+    if not lists and matrix != {} or not all(
+        isinstance(v, list) and len(cast(list[Any], v))  # yaml list -- isinstance narrows only to list[Unknown]
+        for v in lists
+    ):
         raise ValueError(f"a matrix this check cannot count: {matrix!r}")
     return prod(len(v) for v in lists)
 

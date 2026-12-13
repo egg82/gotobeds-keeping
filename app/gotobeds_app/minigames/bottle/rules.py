@@ -11,6 +11,9 @@ does not reach that far. The calling is
 
 - `answered` when exactly the goal's subjects come, gentle as the goal says;
 - `open` otherwise (nothing is settled until the seal, so a layer can always come out again).
+
+An open bottle that catches the goal and the case's `side` subject too, in the goal's mood, is sealed with the side's
+outcome (`with_side`): the worse bottle an everyday case accepts.
 """
 from dataclasses import dataclass
 from typing import Literal
@@ -85,6 +88,12 @@ def reading(case: Case, plan: Plan) -> Reading:
     return Reading(tuple(calls), comes, gentle, "answered" if answered else "open")
 
 
+def with_side(case: Case, read: Reading) -> bool:
+    """`read` catches exactly the goal and the case's side subject, in the goal's mood."""
+    return (case.side is not None and read.gentle == case.goal.gentle
+            and set(read.comes) == {*case.goal.comes, case.side.subject})
+
+
 def add(case: Case, plan: Plan, item: str) -> Plan:
     """`plan` with `item` put in as the top layer. Refused: `unknown_item`, `item_used` (one of each thing),
     `bottle_full` (`case.layers` layers are in)."""
@@ -107,7 +116,8 @@ def take_out(case: Case, plan: Plan) -> Plan:
 
 
 def seal(case: Case, plan: Plan) -> Outcome:
-    """Seal it for real: `called` when the plan's reading is answered, else `uncalled` (nothing done, nothing paid). A
+    """Seal it for real: `called` when the plan's reading is answered, or with the side's outcome when it catches the side
+    too (`with_side`), else `uncalled` (nothing done, nothing paid). A
     plan the rules would not have built (an item twice, or past the layers) is refused with `add`'s code, and one that
     does not begin with the case's laid layers with `laid_layer`. The laid layers use up no stock: they were in the bottle."""
     built = start(case)
@@ -115,7 +125,10 @@ def seal(case: Case, plan: Plan) -> Outcome:
         raise Refused("laid_layer")
     for item in plan.layers[len(case.laid):]:
         built = add(case, built, item)
-    if reading(case, built).status == "answered":
-        uses = tuple(i.ingredient for i in (case.item(x) for x in built.layers[len(case.laid):]) if i.ingredient is not None)
+    read = reading(case, built)
+    uses = tuple(i.ingredient for i in (case.item(x) for x in built.layers[len(case.laid):]) if i.ingredient is not None)
+    if read.status == "answered":
         return Outcome("called", case.outcome, uses)
+    if case.side is not None and with_side(case, read):
+        return Outcome("called", case.side.outcome, uses)
     return Outcome("uncalled", None, ())

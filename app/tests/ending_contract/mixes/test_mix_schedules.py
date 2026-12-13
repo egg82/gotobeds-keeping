@@ -3,7 +3,7 @@ ending"), so a player must be able to finish both in one run and still keep both
 For each, two distinct routes on file (`sim/branches/routes.json`), played by the steered simulator player from a new
 game, finish both ways and reach the mix. A content change that leaves either mix with fewer than two
 such routes fails here; the answer is content, never a looser rule (owner ruling on #104 and #111). The rule covers every
-ending, so Boots that fit, which needs Bryony's way left unfinished, has two as well. Each route is played unchecked
+ending, so Boots that fit, which needs Bryony's way left unfinished, has two as well. A pull request plays the first route of each mix and the nightly the rest. Each route is played unchecked
 here: the route floor (`sim/branches/floor.py`, the nightly's `floor` job) plays every route on file with every invariant
 checked, and with each visit let go in turn."""
 import pytest
@@ -12,6 +12,7 @@ from gotobeds_app.engine import finishing_piece, trust
 from gotobeds_app.services import shipped
 from gotobeds_app.sim import play
 from gotobeds_app.sim.branches.routes import Route, load_routes, route_player
+from tests.nightly import per_class
 
 ENDING_DAY = 284
 MIXES = ("the_broker", "led_home", "boots_that_fit")
@@ -21,7 +22,11 @@ def _routes() -> dict[str, Route]:
     return {r.name: r for r in load_routes(shipped().world()) if r.to in MIXES}
 
 
-@pytest.mark.parametrize("name", list(_routes()))
+def _mix_of(name: str) -> str:
+    return _routes()[name].to
+
+
+@pytest.mark.parametrize("name", per_class(list(_routes()), _mix_of))
 def test_a_schedule_finishes_both_ways_and_reaches_the_mix(name: str):
     route = _routes()[name]
     lib = shipped()

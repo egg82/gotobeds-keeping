@@ -73,6 +73,9 @@ class OwingView(BaseModel):
     asidable: bool
     """A `set_aside` command naming `visit` would be accepted now: none is set aside and the shelf holds one. The wall
     note offers it; letting them go without it is the counter's choice."""
+    last_chance: bool
+    """The commission falls due today; with nothing set aside by tonight it lapses. The row says they go without it, never that
+    it is not ready."""
 
 
 class CounterView(BaseModel):
@@ -177,7 +180,7 @@ def _owing(state: engine.State, world: engine.World, beat: str, who: tuple[str, 
             continue
         remedy = next(r for r in world.content.remedies if r.id == owed.owes)
         return OwingView(visit=entry.visit, remedy=CounterRemedyView(id=remedy.id, name=remedy.name), set_aside=entry.set_aside,
-                         asidable=accepted(state, engine.SetAside(entry.visit), world))
+                         asidable=accepted(state, engine.SetAside(entry.visit), world), last_chance=entry.due <= state.day)
     return None
 
 

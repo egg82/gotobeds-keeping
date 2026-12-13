@@ -1,5 +1,5 @@
 {
- "save_id": 22,
+ "save_id": 18,
  "commands": 2,
  "day": 1,
  "month": 2,
@@ -187,7 +187,9 @@
       "closed": [],
       "season": "winter",
       "weather": "fog"
-     }
+     },
+     "cart_next": null,
+     "no_cart": []
     }
    ],
    "preselected": "bryony_gran_tired"
@@ -466,7 +468,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -636,6 +639,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -663,6 +668,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -682,6 +689,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -709,6 +718,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -736,6 +747,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -763,6 +776,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -782,10 +797,13 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   }
  ],
  "week_cart": "Next cart, Tuesday: salt, spirits.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -885,7 +903,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -905,7 +924,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

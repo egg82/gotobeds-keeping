@@ -1178,7 +1178,7 @@
             }
           },
           "422": {
-            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None.",
+            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None. `allows` is what a name may hold besides letters when `error` is `bad_name`, else None.",
             "content": {
               "application/json": {
                 "schema": {
@@ -2655,13 +2655,24 @@
           },
           "line": {
             "$ref": "#/components/schemas/LineView"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "ingredient",
           "day",
-          "line"
+          "line",
+          "last"
         ],
         "title": "CartDayView",
         "description": "A cart day carrying an input the shop lacks for a promise."
@@ -3741,6 +3752,13 @@
               }
             ]
           },
+          "cart_last": {
+            "items": {
+              "$ref": "#/components/schemas/LineView"
+            },
+            "type": "array",
+            "title": "Cart Last"
+          },
           "lets_go": {
             "type": "boolean",
             "title": "Lets Go"
@@ -3761,6 +3779,7 @@
           "passing",
           "wants",
           "cart",
+          "cart_last",
           "lets_go"
         ],
         "title": "EndSlotPreviewView",
@@ -4008,13 +4027,32 @@
           },
           "due": {
             "$ref": "#/components/schemas/DayView"
+          },
+          "cart_next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CartDayView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "no_cart": {
+            "items": {
+              "$ref": "#/components/schemas/NoCartView"
+            },
+            "type": "array",
+            "title": "No Cart"
           }
         },
         "type": "object",
         "required": [
           "visit",
           "villager",
-          "due"
+          "due",
+          "cart_next",
+          "no_cart"
         ],
         "title": "ForView",
         "description": "An owed commission a remedy being made can be set aside for: what `make` names as `aside`."
@@ -5406,6 +5444,18 @@
               }
             ],
             "title": "Hand"
+          },
+          "winter": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Winter"
           }
         },
         "type": "object",
@@ -6073,6 +6123,10 @@
           "asidable": {
             "type": "boolean",
             "title": "Asidable"
+          },
+          "last_chance": {
+            "type": "boolean",
+            "title": "Last Chance"
           }
         },
         "type": "object",
@@ -6080,7 +6134,8 @@
           "visit",
           "remedy",
           "set_aside",
-          "asidable"
+          "asidable",
+          "last_chance"
         ],
         "title": "OwingView",
         "description": "What the shop owes someone at the counter, and where it stands."
@@ -6737,6 +6792,20 @@
                 "type": "null"
               }
             ]
+          },
+          "allows": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allows"
           }
         },
         "type": "object",
@@ -8198,6 +8267,17 @@
             ],
             "title": "Week Cart"
           },
+          "week_coming": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Coming"
+          },
           "shelves": {
             "items": {
               "$ref": "#/components/schemas/ShelfView"
@@ -8262,6 +8342,7 @@
           "end_lands",
           "week",
           "week_cart",
+          "week_coming",
           "shelves",
           "introductions",
           "end_card"
@@ -9436,6 +9517,21 @@
             "type": "array",
             "title": "Due"
           },
+          "last_day": {
+            "type": "boolean",
+            "title": "Last Day"
+          },
+          "event": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event"
+          },
           "rings": {
             "items": {
               "type": "string"
@@ -9449,6 +9545,8 @@
           "day",
           "played",
           "due",
+          "last_day",
+          "event",
           "rings"
         ],
         "title": "WeekDayView",

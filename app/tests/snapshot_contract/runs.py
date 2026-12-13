@@ -5,6 +5,8 @@ import random
 from dataclasses import dataclass, fields, replace
 from functools import cache
 
+import pytest
+
 from gotobeds_app import engine
 from gotobeds_app.content import Library
 from gotobeds_app.services import shipped
@@ -16,6 +18,9 @@ from gotobeds_app.sim.run import steps
 WALKS = ((1, "diligent", 40), (2, "obliging", 100), (3, "random", 80), (5, "obliging", 200))
 """Seed, player and the day to play to. The last walk is named first (`Name` is only accepted as a save's first command)
 and reaches an ending; every walk draws from the shuffle bags, as each done slot it ends closes on a vignette."""
+WALK_CASES = (*WALKS[:-1], pytest.param(WALKS[-1], marks=pytest.mark.nightly))
+"""`WALKS` as test parameters: the last one plays 450 commands to an ending, about as long as the 6 s timeout allows at CI's
+speed, so the nightly plays it (docs/engineering/writing-code.md, "Scope and test budget") and a pull request the others."""
 TO_THE_MARSH = (("bryony_keep_gran", "bryony_asked"), ("wat_sedge_rings", "alms_lapse"))
 """The last walk's story picks: Bryony asked for Gran's keeping, so she asks again at seventeen and the keeping the obliging
 player takes then brings the years to the walk into the marsh; and Wat's three rings give way at the almswoman's, so the

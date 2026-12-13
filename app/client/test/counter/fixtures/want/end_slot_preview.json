@@ -50,9 +50,11 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  ],
  "cart": null,
+ "cart_last": [],
  "lets_go": true
 }

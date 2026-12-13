@@ -14,6 +14,7 @@ NAMES = ["branch:a:x", "branch:b:x", "branch:c:y", "trust:a:close", "trust:d:clo
 
 @pytest.fixture(autouse=True)
 def whole_again() -> Iterator[None]:
+    fresh()
     yield
     sliced(None)
     use(Shard())

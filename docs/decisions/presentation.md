@@ -26,8 +26,10 @@ real browser at 360 and 390 wide.
 The counter and the back room are the room and the ledger (the owner's layout B, #771). On a desk screen the room takes
 the left column, the wall over the counter top, with nothing laid over the wall; one ledger column at the right, 28em
 wide, holds the words: the day's label, the customer's face in a hatch beside it, the talk and its choices, the owed
-notes, and in the back room the years spent, the night's slips and the Stay up card. Text grows down the ledger, and the
-bottom bar runs under both. A price or trade card is an object the player picks from, not talk, so on a desk it sits on
+notes, and in the back room the years spent, the night's slips and the Stay up card. With no customer the face's hatch is
+not drawn and the day's label takes the column's full width (the portrait's `empty` state, never a line's text, #1007).
+Text grows down the ledger, and when it outgrows a short screen the column scrolls, never clipping a note (#1011,
+`app/client/render/fit/ledger-col.mjs`). The bottom bar runs under both. A price or trade card is an object the player picks from, not talk, so on a desk it sits on
 the counter top at its right, by the ledger's edge, while it is asked; its rows follow the choices' order and open with
 their words, and it covers no stock, tool or candle (design session, #771). The back room's rings hang from iron hooks
 on the beam beside the window, each further row under its own length of beam, never hidden: as many to a beam and as
@@ -49,7 +51,8 @@ edge under it, with the tools and then the books, bottles and candle at the righ
 smaller scale, so the counter top's one row still holds the jars, the tools and the candle. Superseded (2026-12-07,
 #772): the wall at 34%, its stove and candle at a scale of their own.
 On a phone the counter top is as tall as its stock and the page scrolls; the stock never rides above the room line, and the
-bottom bar stays pinned inside the screen at every scroll position (design session, on #693). With little stock the counter
+bottom bar stays pinned inside the screen at every scroll position (design session, on #693). At 300 wide and under the bar is taller and
+its labels smaller, so no two labels touch, the night's long End label included (#1012, `app/client/render/fit/bar-labels.mjs`). With little stock the counter
 top fills the rest of the screen. `app/client/render/jars/tall-stock.mjs` measures the fullest stock at 390 by 667.
 Every screen fits a desk screen at every text size, in both fonts (owner, on #548): from a 1080p laptop to 4K at 100,
 150 or 200% scaling, at browser zoom up to 150%, every line and control shows whole, nothing spills out of its part of the
@@ -154,7 +157,7 @@ line the player needs.
   light without a backdrop, an unknown value, and a figure at a post its backdrop can't show. Every line of the opening
   has one: the counter, empty and dimmed, for the room the player is about to work in; the window's causeway in fog
   with nobody on it for the line where Ebba walks out past the third post. At the counter the picture covers the room
-  (the wall and the counter top, beside the ledger, and behind it on a phone) while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `app/client/render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. The page never draws
+  (the wall and the counter top, beside the ledger, and behind it on a phone) while its line is read, fading in once over the room and then holding still, and a line with none shows the room; a picture that takes over from one outside the room (the window, the step, the front) shows at once, without the fade, so between two pictures outside not one frame shows the room (#455; `app/client/render/scene-moves.mjs` walks every such scene); on a narrow screen its view covers the width rather than the height, so a figure at the nearest post stays whole. On a phone the causeway and the step take the wall's place above the strip (300 CSS px tall), leaving the counter top as the room, rather than lying behind the ledger under an empty band (#1016; `app/client/render/fit/scene-band.mjs`). The page never draws
   what didn't happen, so a figure stands only where the line's scene puts someone, and a line whose figures can't match
   its words carries no picture (design ruling on #336): the shopkeeper sitting beside Ebba on the step, and standing
   in the open doorway, which the kit's standing figure and the front's empty door can't show. A beat whose picture

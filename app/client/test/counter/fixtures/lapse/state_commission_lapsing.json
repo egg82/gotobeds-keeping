@@ -1,5 +1,5 @@
 {
- "save_id": 48,
+ "save_id": 1,
  "commands": 197,
  "day": 47,
  "month": 3,
@@ -1434,7 +1434,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -1653,6 +1654,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1685,6 +1688,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1710,6 +1715,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1741,6 +1748,8 @@
      "portrait": "bryony"
     }
    ],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1773,6 +1782,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1796,6 +1807,8 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": "Bryony's wedding",
    "rings": []
   },
   {
@@ -1823,10 +1836,13 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   }
  ],
  "week_cart": "Josiah's cart today: ginger, mustard seed, camphor.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -1926,7 +1942,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1946,7 +1963,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false
