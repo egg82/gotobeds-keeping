@@ -51,7 +51,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   with no seasons is checked as season `None`), and at `idle.plain.<season>.day<d>` for the first day of each run, over a
   year from day 1, whose `from_day`/`to_day` windows leave that season's plain pool empty. A vignette's line counts as heard, said in the shop's voice or any villager's.
   The ordinary customers, after idle: as `customers/checks.py` says (`unknown_id`, `not_plain`, `not_a_beat_condition`, `not_placed`, `no_customers`,
-  `too_many_customers`); a pool visit counts as placed.
+  `too_many_customers`, `no_echo`); a pool visit counts as placed.
   `check_achievements(content)` (`grimoire_checks.py`): `unknown_id` at `achievements[i].earned_by.<kind>` for a `way`
   patron whose page has no finishing piece, a `named` patron with no line on Ebba's list (other than `"any"`), a
   `saltcote` other than `"changed"` or with no count, a `working` that is no kind of working, or a `met` no reply meets.
