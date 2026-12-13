@@ -121,14 +121,15 @@ def _hosts(library: Library) -> Iterator[When | None]:
 
 def tokens(library: Library) -> frozenset[Token]:
     """Every token a check covers: each way of each visit placed before the ending day, but an offer's whose due day runs
-    into the ending."""
+    into the ending, and a visit's that `settles` (a standing arrangement settles on Go on with no tap, so how it went is
+    no choice of the player's)."""
     content = library.content
     end = content.endings.day if content.endings is not None else None
     days, played = placed_days(content), sorted(d.day for d in content.days.played)
     out: set[Token] = set()
     for v in content.visits:
         day = days.get(v.id)
-        if day is None or (end is not None and day >= end) or len(ways(library, v)) == 1:
+        if day is None or v.settles or (end is not None and day >= end) or len(ways(library, v)) == 1:
             continue
         last = last_open(content, v.id, day) if v.on_outcome else day
         if end is not None and not any(last < d < end for d in played):
