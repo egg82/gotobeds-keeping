@@ -8,7 +8,7 @@ from gotobeds_app.engine import World
 from ..branches.routes import Route, route_player
 from ..branches.steer import once_per_state, steered, stocking
 from ..branches.steering.years import within_years
-from ..players import PLAYERS, Player
+from ..players import PLAYERS, Player, promising_player
 from ..players.exploring import exploring
 from ..players.letting_go import letting_go
 from ..players.paying import paying
@@ -45,6 +45,8 @@ def policy_player(world: World, policy: Policy, aim: str | None, seed: int) -> P
 
 
 def _unpaid(world: World, policy: Policy, aim: str | None, seed: int) -> Player:
+    if policy.promises:
+        return promising_player
     if policy.player is not None:
         return exploring(PLAYERS[policy.player], seed, dict(policy.chooses)) if policy.explores else PLAYERS[policy.player]
     aims = policy_aims(world, policy, aim, seed)
