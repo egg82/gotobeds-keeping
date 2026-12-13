@@ -16,7 +16,7 @@ gone earlier is off the cord. Places keep the numbers they had on the whole cord
 however many charms are off.
 """
 from collections.abc import Callable, Mapping
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import Literal
 
 from ..rules import Act, Refused, SubjectReading, read_cord
@@ -80,9 +80,20 @@ def _status(case: Case, fates: Mapping[str, Fate]) -> Status:
     return "released" if all(fates.get(s) == "freed" for s in case.frees) else "open"
 
 
-def reading(case: Case, plan: Plan) -> Reading:
-    """The reading of `plan` (module docstring): the case's `settled` subjects start freed, and every other fate is
-    settled at the start and after each charm comes off, in the order taken."""
+@dataclass(frozen=True)
+class Pencilled:
+    """A plan's `reading` carried forward one charm at a time (`pencil`, `pencil_off`), so a solver walking every plan
+    reads each step once rather than each plan from the start. `charm`, `live` and `read` are fixed for the case."""
+    taken: tuple[str, ...]
+    reading: Reading
+    charm: Callable[[str], Charm]
+    live: frozenset[str]
+    read: tuple[str, ...]
+
+
+def pencil(case: Case) -> Pencilled:
+    """Nothing pencilled off yet: the case's `settled` subjects start freed, and every other fate is settled as the
+    keeping hangs."""
     left = tuple(i for i, c in enumerate(case.charms) if case.standing(c.id) != "gone")
     by_id = {c.id: c for c in case.charms}.__getitem__  # read_cord looks charms up thousands of times in a solve
     live = frozenset(case.live)
@@ -92,11 +103,25 @@ def reading(case: Case, plan: Plan) -> Reading:
     fates: dict[str, Fate] = {s: "freed" for s in case.settled}
     quiet, acts, subjects = _cord(case, left, by_id, live, read)
     _settle(fates, subjects)
+    return Pencilled((), Reading(left, quiet, acts, subjects, fates, _status(case, fates)), by_id, live, read)
+
+
+def pencil_off(case: Case, at: Pencilled, charm: str) -> Pencilled:
+    """`at` with `charm` off too and the fates it settles, unchecked (`take` says which charms may come off)."""
+    left = tuple(i for i in at.reading.left if case.charms[i].id != charm)
+    quiet, acts, subjects = _cord(case, left, at.charm, at.live, at.read)
+    fates = dict(at.reading.fates)
+    _settle(fates, subjects)
+    return replace(at, taken=(*at.taken, charm), reading=Reading(left, quiet, acts, subjects, fates, _status(case, fates)))
+
+
+def reading(case: Case, plan: Plan) -> Reading:
+    """The reading of `plan` (module docstring): the case's `settled` subjects start freed, and every other fate is
+    settled at the start and after each charm comes off, in the order taken."""
+    at = pencil(case)
     for charm in plan.taken:
-        left = tuple(i for i in left if case.charms[i].id != charm)
-        quiet, acts, subjects = _cord(case, left, by_id, live, read)
-        _settle(fates, subjects)
-    return Reading(left, quiet, acts, subjects, fates, _status(case, fates))
+        at = pencil_off(case, at, charm)
+    return at.reading
 
 
 def take(case: Case, plan: Plan, charm: str) -> Plan:

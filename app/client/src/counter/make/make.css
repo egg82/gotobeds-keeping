@@ -61,8 +61,8 @@
 .note { grid-auto-flow: row dense; }
 .note .hand { grid-column: 2; grid-row: auto; align-self: center; }
 .note > .hand:only-of-type { grid-row: 1 / span 3; }
-/* The move's label names a remedy and a villager, too long to sit beside the lines: it takes its own row under them. */
-.note .hand.move { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .3em; }
+/* The move's label names a remedy and a villager, and the let-go's a villager, too long to sit beside the lines: each takes its own row under them. */
+.note .hand.move, .note .hand.under { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .3em; }
 
 [data-layout="tall"] .trays { flex: 1 1 100%; flex-wrap: wrap; order: 5; }
 

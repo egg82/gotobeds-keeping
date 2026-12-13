@@ -1,4 +1,4 @@
-"""A `when` on whether this day's morning is slept through, or a shelf's clue seen, reads the save as it stands."""
+"""A `when` on whether this day's morning is slept through, any recipe made, or a shelf's clue seen, reads the save as it stands."""
 from dataclasses import replace
 
 from gotobeds_app.engine import NO_CONTENT, State, When, World, calendar_from_data, holds
@@ -24,3 +24,19 @@ def test_a_clue_is_seen_once_its_shelf_is_on_the_save() -> None:
     found = replace(state, clues=(("ebba", 9),))
     assert holds(found, W, seen) and not holds(found, W, unseen)
     assert holds(replace(state, clues=(("other", 9),)), W, unseen), "another shelf's clue does not count"
+
+
+def test_a_morning_slept_through_on_any_day_so_far_is_slept_ever() -> None:
+    ever, never = When(None, ("slept",), slept="ever"), When(None, ("awake",), slept="ever")
+    state = on(41, ())
+    assert holds(state, W, never) and not holds(state, W, ever)
+    slept = replace(state, slept=(12,))
+    assert holds(slept, W, ever) and not holds(slept, W, never), "a morning slept on an earlier day counts"
+
+
+def test_a_recipe_is_made_once_any_is_on_the_save() -> None:
+    made, unmade = When(None, ("made",), made="any"), When(None, ("unmade",), made="any")
+    state = on(10, ())
+    assert holds(state, W, unmade) and not holds(state, W, made)
+    brewed = replace(state, made=(("sleep_tea", 1),))
+    assert holds(brewed, W, made) and not holds(brewed, W, unmade)

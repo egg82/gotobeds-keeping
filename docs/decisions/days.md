@@ -79,7 +79,21 @@ cheated of time:
   293, inside the shortest winter skip, and the first skaters on day 316. Each is said beside the feasts only when its
   day is among the days passed, and when one is said the chalk's fragment is not. The facts
   are listed in one sentence after the count: "Seventeen days later. Every feast from Christmas to Plough Monday goes
-  by, and the cattle come up off the washes as the pigs go into the salting tubs."
+  by, and the cattle come up off the washes as the pigs go into the salting tubs." Once an ending that jumps is fixed,
+  the pass from the ending day goes on with that ending's winter passage (`passages` in the same data, #994): its lines
+  follow the composed line, one full sentence each, the last naming the date its herald gave. The feasts the passage
+  tells are left out of the composed line by the passage's `feasts` field, and each of them must have a line marked with
+  it (`feast`), so a line cut never drops a feast unsaid (Everyone else is all right tells only Plough Monday, so its composed line keeps Christmas); the End sheet keeps the composed line alone. With a passage
+  following, the composed line opens "The winter passes." (the passage's `winter` line, in the count's place) and reads as
+  the overview, and the passage lines walk from November to the landing date after it. The composed line and the passage
+  lines carry `winter` on the line, and the page counts a pager's dots over those lines alone: the ending's first scene
+  after the passage starts a pager of its own.
+- **The week strip does not place anything inside a jump.** Once an ending is fixed and its End preview passes the winter, the days that
+  pass are days the shop never sees, so on them the strip names no feast, event, village name or story event, the line under it names no
+  cart, and no visit, due commission or ring is placed (`jump_days`, `app/gotobeds_app/api/views/days/jump.py`, the same run the End preview
+  makes; #1014). A feast day that is also a day in the story (Lady Day, Bryony's wedding) is named on the strip once the beat that makes it
+  public has been shown (`story_events` in the days-passed data), and the skip line then says "Lady Day goes by, and Bryony's wedding day with
+  it" in place of the feast sentence, the same whatever the wedding came to (#986).
 - **An empty slot is never offered.** Ending a slot carries on through every slot with nothing in it (no beat to come,
   nothing owed to make, nothing to set aside, serve or thread), up to the last played day; a morning with work open is
   still offered. Making ahead never holds a slot, and a make that makes nothing (a kept input) never does either, unless
@@ -244,7 +258,9 @@ The counter shows the week ahead as a strip of seven days at the head of the led
 A day carries the village's name for it ("Carter", "Cobb", "Chalk") and "<first name> due" where a commission is last servable,
 and "<strip> due" on a ring's last renewable day, the ring's own short label ("Ferry due"; a ring chosen to give way shows on
 no day; design ruling, #963). Today's cell
-carries the weekday and the village's name, so the plaque under it keeps the hours and the law, and the back room's plaque keeps its own date. The
+carries the weekday and the village's name, so the plaque under it keeps the hours and the law, and the back room's plaque keeps its own date.
+The last day for work, Martinmas, carries its feast's name in amber (`last_day`), and from four weeks before it the
+plaque's last line sees it coming (`docs/decisions/endings.md`, "Once an ending is fixed, play is its own scenes"). The
 End sheet says what the skipped days pass in the same composed line the page shows after them (`skip_line`), not a second composer, without the count ("Three days later."): its button already says where play lands. A pass that has only the count to say leaves `skip_line` empty, and the sheet keeps "The day ends and the next begins."; when `skip_line` is said, it stands where that line would. The page does no
 date arithmetic, and the strip changes no state.
 "End morning" is the only control that passes time, whether the slot is done or ended early. "Go on" is talk only: on

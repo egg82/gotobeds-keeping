@@ -4,6 +4,8 @@ last chance while there is one, and never calls a way closed that a player can s
 from dataclasses import replace
 from typing import Any
 
+import pytest
+
 from gotobeds_app.engine import (
     Choose, EndSlot, Next, Reach, Serve, State, World, apply, counter, new_game, on_calendar, pieces, progress, reach, way_patrons,
 )
@@ -95,14 +97,18 @@ def test_letting_her_ask_for_gran_closes_it_however_close_she_is() -> None:
     assert kept is not None and kept.open
 
 
-def test_the_diligent_player_finishes_her_way_and_the_page_says_so() -> None:
+@pytest.mark.parametrize("day", [110, pytest.param(None, marks=pytest.mark.nightly)], ids=["by day 110", "to the last played day"])
+def test_the_diligent_player_finishes_her_way_and_the_page_says_so(day: int | None) -> None:
+    """Her page fills by day 110; the sixth piece, Ebba's own, comes only after the chapter skip, so the nightly plays the
+    whole game to see the page full with it."""
     lib = library()
-    run = play(lib, 1, "diligent", target_day(lib), using=pinned(PLAYERS["diligent"], (("bryony_keep_gran", "you_asked"),)), checked=False)
+    run = play(lib, 1, "diligent", day or target_day(lib), using=pinned(PLAYERS["diligent"], (("bryony_keep_gran", "you_asked"),)), checked=False)
     w = lib.world()
     assert run.failures == ()
     r = reach(run.state, w, "bryony")
     assert r is not None and (r.finished, r.open) == (True, True)
-    assert progress(run.state, w, "bryony") == (6, 6)
+    done, total = progress(run.state, w, "bryony")
+    assert done == total == (5 if day else 6)
 
 
 def test_a_way_with_no_finishing_piece_says_nothing() -> None:
