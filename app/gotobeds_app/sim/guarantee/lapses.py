@@ -6,6 +6,10 @@ from dataclasses import dataclass, field
 
 from gotobeds_app.engine import Command, LetItGo, State, World
 
+NOTHING = ("none", "let_go")
+"""The results of a commission settled with nothing: lapsed, or an ordinary customer's promise let go (docs/decisions/counter.md,
+"An ordinary customer let down is echoed"); a patron's let go records `"none"`."""
+
 
 @dataclass
 class Lapses:
@@ -20,7 +24,7 @@ class Lapses:
         chosen = command.visit if isinstance(command, LetItGo) else None
         season = world.calendar.facts(before.day).season or "-"
         for beat, result in after.results[len(before.results):]:
-            if result != "none":
+            if result not in NOTHING:
                 continue
             if beat == chosen:
                 self.let_go[season] += 1

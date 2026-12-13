@@ -8,7 +8,7 @@ from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make,
                                  closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
                                  daylight_pick, move_source, slot_beats)
 
-from .guarantee.lapses import Lapses
+from .guarantee.lapses import NOTHING, Lapses
 from .guarantee.misses import Misses
 from .story.measured import MEASURED
 from .story.said.news import News
@@ -205,7 +205,7 @@ class Readout:
         kinds = {v.id: v.kind for v in world.content.visits}
         dues = {o.visit: o.due for o in before.ledger}
         for beat, result in after.results[len(before.results):]:
-            if result == "none":
+            if result in NOTHING:
                 self.missed_in_seal += dues.get(beat, 0) in sealed_nights(before, world)
                 continue
             if beat in world.content.scene_by_id and result != "seen":
@@ -232,7 +232,7 @@ class Readout:
             self.taken.update(_taken(after, world, command))
         self.makes += isinstance(command, Make)
         owing = {o.visit for o in before.ledger if o.owes is not None}
-        self.hand_overs += sum(b in owing and r != "none" for b, r in after.results[len(before.results):])
+        self.hand_overs += sum(b in owing and r not in NOTHING for b, r in after.results[len(before.results):])
         self.set_asides += sum(o.set_aside for o in after.ledger) > sum(o.set_aside for o in before.ledger)
         held = {o.owes for o in after.ledger if o.set_aside}
         self.contested += any(o.owes in held and not o.set_aside and move_source(after, o.visit) is None for o in after.ledger)
