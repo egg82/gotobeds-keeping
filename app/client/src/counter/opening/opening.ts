@@ -15,7 +15,7 @@ import { applyScale, scaleFor } from '../scale';
 import { play } from '../talk/play';
 import { currentPrefs } from '../../shell/prefs';
 import { drawBackdrop, fitBackdrop, takeOver } from '../backdrop';
-import { drawBook, type News } from './book';
+import { drawBook, nameRefusal, type News } from './book';
 import { ledgerDraft, type Draft } from './draft';
 import { drawPage } from './page';
 import { OPENING } from './text';
@@ -82,7 +82,7 @@ export class OpeningState implements PageState {
     const news: News | null = reading && this.index >= this.opening.news_from
       ? { unwritten: this.opening.unwritten, label: this.opening.label ?? '' } : null;
     const fresh = !reading ? 'entries' : this.index === this.opening.news_from ? 'news' : null;
-    const sign = reading ? null : (name: string, gender: string, control: HTMLElement) => this.sign(name, gender, control);
+    const sign = reading ? null : (name: string, gender: string, control: HTMLElement, say: (line: string) => void) => this.sign(name, gender, control, say);
     const parts: HTMLElement[] = [];
     if ((this.shownLine()?.backdrop ?? 'counter') === 'counter') parts.push(drawBook(doc, this.opening.ebba, news, this.you, sign, fresh, this.draft));
     if (reading) parts.push(this.page(doc));
@@ -111,12 +111,16 @@ export class OpeningState implements PageState {
     this.stack.kept();
   }
 
-  private sign(name: string, gender: string, control: HTMLElement): void {
+  private sign(name: string, gender: string, control: HTMLElement, say: (line: string) => void): void {
     if (this.sending) return;
     this.sending = true;
     void play(this.counter, 'name', { name, gender, introduce: currentPrefs().introduce === 'on' }).then((step) => {
       this.sending = false;
-      if (step.kind !== 'moved') return refuse(control);
+      if (step.kind !== 'moved') {
+        const line = nameRefusal(step);
+        if (line !== null) say(line);
+        return refuse(control);
+      }
       this.draft.write('');
       this.counter = step.counter;
       this.you = step.counter.you;

@@ -174,6 +174,16 @@ def test_the_checks_name_the_first_day_whose_windows_leave_a_season_without_a_pl
     assert {w for w, r in found if r == "empty_pool"} == {"idle.plain.cold.day1", "idle.plain.cold.day41"}
 
 
+def test_the_checks_name_a_window_that_holds_no_played_day_of_the_vignettes_season() -> None:
+    idle = Idle(4, (Vignette("c", "l_c", False, "cold", "draft", from_day=3, to_day=40), Vignette("w", "l_w", False, "warm", "draft"),
+                    Vignette("late", "l_late", False, "cold", "draft", from_day=200, to_day=210),
+                    Vignette("skipped", "l_skipped", False, "cold", "draft", from_day=11, to_day=14),
+                    Vignette("o", "l_o", True, None, "draft")), "draft")
+    days = Days(played=tuple(PlayedDay(d, {s: () for s in Slot}, False, "draft") for d in (5, 10, 15, 205)), unplaced=(), riding=())
+    found = {(p.where, p.reason) for p in check_content(replace(NO_CONTENT, idle=idle, days=days), _calendar(), {})}
+    assert {w for w, r in found if r == "no_played_day"} == {"idle.vignettes[2].window", "idle.vignettes[3].window"}
+
+
 def test_the_checks_name_unknown_ids_and_every_season_left_without_a_kind() -> None:
     idle =Idle(4, (Vignette("x", "nope", False, "spring", "draft"), Vignette("o", "nope", True, None, "draft")), "draft")
     found = Counter((p.where, p.reason) for p in check_content(replace(NO_CONTENT, idle=idle), _calendar(), {}))
