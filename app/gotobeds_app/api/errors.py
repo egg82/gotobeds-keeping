@@ -28,6 +28,9 @@ class RefusedBody(ErrorBody):
     line: LineView | None = None
     """What the asker says at the counter when a daylight form is refused as a miss (nothing performed, nothing
     recorded); None for every other refusal."""
+    allows: list[str] | None = None
+    """For `bad_name`: what a name may hold besides letters, each as a plural word, in the order to name them; None for
+    every other refusal."""
 
 
 RETRY_AFTER = {"Retry-After": {"description": "Whole seconds until the same call is no longer refused for this limit.",
