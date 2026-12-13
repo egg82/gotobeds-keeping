@@ -291,9 +291,12 @@ that morning (design rulings on #397, `app/gotobeds_app/engine/counter/wants.py`
 Most vignettes are ordinary village life. One in every `off_one_in` closings (content data, `app/gotobeds_app/content/data/front/idle.json`) is an
 off customer: someone ordinary who is slightly wrong, the front room's early warning (design doc, "Horror"). The rate is
 a shuffle bag drawn through Chance as a done front-room slot ends, so every run of that many closings holds one off
-draw, and the seed decides which. A second bag per season picks the vignette, so a winter day never says a harvest line,
-and no vignette repeats before its season's pool has come round. An off vignette plays once a save (#822): it is written
-to `State.said` as it closes a slot, and an off draw that lands on one already said closes on an ordinary vignette
+draw, and the seed decides which. A second draw picks the vignette from the day's pool: the season's lines and the
+any-season ones, so a winter day never says a harvest line. That draw is the year's bag (#966): every vignette it says is
+written to `State.said`, and it picks among the pool's lines not yet said, so a line said this year is not said again
+until every line the day's pool holds has been. A vignette that belongs to a date keeps to it: `from_day` and `to_day`
+(content data) open and close its window, so Shrove Tuesday's pancakes are not said in April. An off vignette plays once a
+save (#822) on the same record: an off draw whose pool holds only ones already said closes on an ordinary vignette
 instead, so an uncanny one-off is never told twice and, once every off vignette is said, every closing is ordinary. A
 night closes on nothing, and once an ending is fixed nothing is drawn.
 
@@ -304,6 +307,8 @@ line read that often leans on no tic: no twist ending on every line, no appended
 
 - **Rejected:** a rate as an independent roll per closing. It allows long droughts and streaks; a bag keeps the off
   customer rare and evenly spaced.
+- **Rejected:** a bag per season. An any-season line sat in every season's bag, so it came back each season (a playtest
+  tester saw the sieve line four times in one run, #966).
 - **Rejected:** a vignette keyed on the save's state (a `when`). A pool that changes with the state breaks the bag's
   guarantee, so a hint that keys on the player's work rides on a played day as a regular's sign instead.
 
@@ -335,8 +340,7 @@ heavy beat waits one closing. A warm line fills an `aftermath`, never replaces i
 results against `State.warm` (what was settled, the days it may be paid on, whether the last closing was warm), written
 only by `engine/counter/warm.py` and added at stored format 3. A vignette may also be said once (`once` in the same file: the first closing from its `from_day`, in its `slot`
 if it names one, written to `State.said`; `calm` keeps it from following a heavy beat straight on), and
-a bag vignette with a `from_day` is out of the pool until that day, the days that hold one back drawing from streams of
-their own so the bag still comes round whole. Priority at a closing: aftermath, warm, a years closing (`docs/decisions/workings.md`, "The street sees the years spent"), once, bag.
+a bag vignette is out of the pool before its `from_day` and after its `to_day`. Priority at a closing: aftermath, warm, a years closing (`docs/decisions/workings.md`, "The street sees the years spent"), once, bag.
 
 A skipped draw lowers the vignette streams' counts in `State.draws` from that slot on. Under the rules a log was played
 under, nothing changes; across this change a save carries its counts in its checkpoint, so only a whole-log replay of
