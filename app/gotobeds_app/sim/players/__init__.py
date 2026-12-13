@@ -202,6 +202,11 @@ def _serve(library: Library, visit: Visit, rng: random.Random, obliging: bool, p
     return Serve(visit.id, answer.condition, answer.remedy)
 
 
+def obliging_serve(library: Library, visit: Visit, rng: random.Random) -> Serve:
+    """The serve of `visit` the `obliging` player makes: what the customer asked, where that is not the real problem."""
+    return _serve(library, visit, rng, True)
+
+
 def payable(state: State, world: World, choose: Command) -> bool:
     if not isinstance(choose, Choose):
         return True

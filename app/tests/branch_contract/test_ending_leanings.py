@@ -5,13 +5,15 @@ waits on, and the player that plays a candidate staying up and refusing as it sa
 import random
 
 from gotobeds_app.engine import Renew, StayUp, Thread, When, apply
-from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN
+from gotobeds_app.engine.content.kinds.when_data import when_from_data
+from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN, record
+from gotobeds_app.sim.run import play
 from gotobeds_app.sim.branches.check import together
 from gotobeds_app.sim.branches.shop import BACK_ROOM
 from gotobeds_app.sim.branches.terms import PREFIX
 from gotobeds_app.sim.scenes.alternatives import alternatives
 from gotobeds_app.sim.scenes.leanings import FREE, NEW_YEARS, TOPUP, YEARS, Candidate, candidate_player, forgettings, leanings, \
-    unrenewed
+    recorded, unrenewed
 from tests.intro_contract.test_back_room_waits import owed_night
 from tests.sim_contract.lib import library
 
@@ -84,3 +86,39 @@ def test_a_candidate_stays_up_on_free_nights_with_work_and_never_works_what_it_r
         assert not isinstance(command, Thread)
         state = apply(state, command, world)
     assert state.workings == ()
+
+
+def _wanting(*conditions: dict) -> When:
+    return when_from_data(list(conditions), "when")
+
+
+def test_a_scene_on_the_counters_record_leans_toward_it():
+    lib = library()
+    ending = {"ending": "led_home", "is": ["years"]}
+    wrong, = leanings(lib, _wanting(ending, {"record": "cause", "is": ["wrong", "both"]}))
+    assert (wrong.obliging, wrong.breaks) == (True, None)
+    kept, = leanings(lib, _wanting(ending, {"record": "counter", "is": ["kept"]}))
+    mixed, = leanings(lib, _wanting(ending, {"record": "counter", "is": ["mixed"]}))
+    assert (kept.breaks, mixed.breaks, kept.obliging) == (KEPT_BROKEN, POOR_BROKEN - 1, False)
+    assert leanings(lib, _wanting(ending, {"record": "counter", "is": ["poor"]})) == ()
+    assert leanings(lib, _wanting(ending, {"record": "cause", "is": ["none", "broken"]})) == ()
+    assert recorded(_wanting(ending)) == ()
+
+
+def test_the_shops_leaning_takes_on_wrong_remedies_when_the_scene_waits_on_them():
+    lib = library()
+    shop = {"ending": "the_shop", "is": ["few"]}
+    plain, = leanings(lib, _wanting(shop))
+    wrong, = leanings(lib, _wanting(shop, {"record": "cause", "is": ["wrong", "both"]}))
+    assert (plain.obliging, wrong.obliging) == (False, True)
+    assert (wrong.every_route, wrong.refusals) == (plain.every_route, plain.refusals)
+
+
+def test_an_obliging_candidate_serves_the_ordinary_customers_what_they_asked_and_a_plain_one_the_real_problem():
+    lib, shares = library(), {}
+    for obliging in (False, True):
+        run = play(lib, 1, "obliging-candidate", 40, using=candidate_player(lib.world(), Candidate((), obliging=obliging)),
+                   checked=False)
+        found = record(run.state, lib.world())
+        shares[obliging] = found.right * 100 // found.serves
+    assert shares[False] > 90 and shares[True] < 50, shares

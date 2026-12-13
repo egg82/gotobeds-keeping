@@ -18,7 +18,7 @@ The leanings, by the colouring a scene's `when` waits on:
   `KEPT_BROKEN` for kept), since the routes alone break more than either holds."""
 
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
@@ -58,6 +58,8 @@ class Candidate:
     """Promises broken and still owed from which its player declines any new promise at the counter, or no limit."""
     makes: frozenset[str] = frozenset()
     """The recipes (or `"any"`) its player makes where it would end a day slot, until made (`steer.stocking`)."""
+    obliging: bool = False
+    """Its player serves each ordinary customer what they asked."""
 
 
 @dataclass(frozen=True)
@@ -70,6 +72,8 @@ class Leaning:
     """It plays every route on file, not only those to the scene's ending."""
     breaks: int | None = None
     """Its candidates' `breaks`."""
+    obliging: bool = False
+    """Its candidates' `obliging`."""
 
 
 def forgettings(library: Library) -> dict[str, str]:
@@ -79,8 +83,28 @@ def forgettings(library: Library) -> dict[str, str]:
             for v in world.content.visits for r in v.on_outcome.values() if r.forgets is not None}
 
 
+def recorded(when: When) -> tuple[Leaning, ...]:
+    """The leanings toward the counter's record `when` waits on: a cause of wrong remedies, then a band whose most broken
+    promises cap the player (`standing/record.py`); none when it waits on neither, or on a band that is only poor."""
+    causes = {s for c in when.conditions if c.record == "cause" for s in c.states}
+    bands = {s for c in when.conditions if c.record == "counter" for s in c.states}
+    if causes and causes <= {"wrong", "both"}:
+        return (Leaning({}, ((),), obliging=True),)
+    if bands & {"kept", "mixed"}:
+        return (Leaning({}, ((),), breaks=KEPT_BROKEN if "kept" in bands else POOR_BROKEN - 1),)
+    return ()
+
+
 def leanings(library: Library, when: When) -> tuple[Leaning, ...]:
-    """The leanings toward the colourings `when`'s conditions on an ending name, when they name only one of them."""
+    """The leanings toward the colourings `when`'s conditions on an ending name, when they name only one of them, and
+    toward the counter's record it waits on, which a colouring's leaning takes on beside its own."""
+    coloured, wanted = _coloured(library, when), recorded(when)
+    if not coloured or not wanted:
+        return coloured or wanted
+    return tuple(replace(c, obliging=any(w.obliging for w in wanted)) for c in coloured)
+
+
+def _coloured(library: Library, when: When) -> tuple[Leaning, ...]:
     named = {s for c in when.conditions if c.ending is not None for s in c.states}
     if named == {"sleep"}:
         return (Leaning({}, ((),), FREE),)
@@ -132,7 +156,7 @@ def _capped(state: State, world: World, command: Command, breaks: int) -> Comman
 
 def candidate_player(world: World, candidate: Candidate) -> Player:
     """The player of `candidate`."""
-    player = steered(candidate.aims, walks=False)
+    player = steered(candidate.aims, walks=False, obliging=candidate.obliging)
     if candidate.makes:
         player = stocking(player, None if "any" in candidate.makes else candidate.makes)
 

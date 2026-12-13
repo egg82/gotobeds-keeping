@@ -37,7 +37,7 @@ from ..sweep.shard import grouped, mine, missed, pick
 from .alternatives import alternatives
 from .held import judged, load_held
 from .parts import SPLIT_FILE, Part, PartBranch, load_split, parted
-from .leanings import YEARS, Candidate, Leaning, candidate_player, leanings, to_make, unrenewed
+from .leanings import YEARS, Candidate, Leaning, candidate_player, leanings, recorded, to_make, unrenewed
 
 HELD_FILE = Path(__file__).with_name("endings_held.json")
 SEED = 1
@@ -68,7 +68,7 @@ def _endings(world: World, when: When) -> set[str]:
 
 
 def _steerable(c: When) -> bool:
-    return not c.on_ending and c.hold is None and c.way is None and c.ring is None and c.heavier is None and c.returned is None and c.slept is None and c.made is None and c.clue is None
+    return not c.on_ending and c.hold is None and c.way is None and c.ring is None and c.heavier is None and c.returned is None and c.slept is None and c.made is None and c.clue is None and c.record is None
 
 
 def _prefixes(world: World, when: When, day: int) -> Iterator[tuple[Aim, ...]]:
@@ -105,15 +105,16 @@ def candidates(library: Library, beat: str, day: int, when: When) -> Iterator[Ca
     steer = [c for c in when.conditions if _steerable(c)]
     conds = together(world, [(c, c.states[0]) for c in steer], day)
     leans = [_owing(world, f) for f in OWING]
+    wrong = any(r.obliging for r in recorded(when))
     routes = [r for r in load_routes(world) if r.to in _endings(world, when)]
     for route in routes:
         for ahead in ((), conds) if conds else ((),):
             for prefix in _prefixes(world, when, day):
                 aims = _routed(route, (*prefix, *ahead))
-                yield from (Candidate(aims, refuse, late=route.late)
+                yield from (Candidate(aims, refuse, late=route.late, obliging=wrong)
                             for refuse in ((HARMFUL,) if route.harmless else ((), YEARS, HARMFUL)))
                 if not route.harmless:
-                    yield from (Candidate(_leaned(aims, lean), late=route.late) for lean in leans)
+                    yield from (Candidate(_leaned(aims, lean), late=route.late, obliging=wrong) for lean in leans)
     yield from _further(library, when, day, routes, conds, alternatives(library, steer, day))
 
 
@@ -135,7 +136,7 @@ def _further(library: Library, when: When, day: int, routes: list[Route], conds:
                         _routed(route, (*prefix, *ahead))
                     for refuse in leaning.refusals:
                         yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays,
-                                        route.late, leaning.breaks, make)
+                                        route.late, leaning.breaks, make, leaning.obliging)
 
 
 def _came(run: Run, beat: str) -> bool:

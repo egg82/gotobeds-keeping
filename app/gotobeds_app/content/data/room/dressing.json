@@ -53,6 +53,26 @@
           "reason": "Led home: in the morning she ties on an apron and helps you open the shop."
         },
         {
+          "prop": null,
+          "when": {
+            "beat": "led_stays_mixed",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Led home: in the morning she ties on an apron and helps you open the shop."
+        },
+        {
+          "prop": null,
+          "when": {
+            "beat": "led_stays_poor",
+            "is": [
+              "seen"
+            ]
+          },
+          "reason": "Led home: in the morning she ties on an apron and helps you open the shop."
+        },
+        {
           "prop": "apron_blue"
         }
       ]

@@ -25,13 +25,13 @@ def test_a_save_that_never_works_a_night_reaches_the_shop_the_day_after_martinma
     state = _martinmas()
     assert not state.workings and (state.day, state.beat) == (284, 0)
     assert state.ending == Reached("the_shop", "shop", "few", None), "fixed by the command that reached it"
-    assert _beats(state) == ["shop_last_morning_unmade", "shop_few", "shop_new_label_unmade", "cobb_call_forty"]
+    assert _beats(state) == ["shop_last_morning_unmade_poor", "shop_few", "shop_new_label_unmade", "cobb_call_forty"]
 
 
 def test_a_save_that_made_linctus_hears_the_shop_known_for_it_and_its_new_label_beside_ebbas():
     state = _martinmas()
     made = replace(state, made=tuple(sorted({**dict(state.made), "linctus": 1}.items())))
-    assert _beats(made) == ["shop_last_morning", "shop_few", "shop_new_label", "cobb_call_forty"]
+    assert _beats(made) == ["shop_last_morning_middling", "shop_few", "shop_new_label", "cobb_call_forty"]
 
 
 def test_the_better_the_counters_record_the_fuller_the_last_morning():
@@ -50,7 +50,7 @@ def test_the_better_the_counters_record_the_fuller_the_last_morning():
 def test_wat_comes_to_the_window_when_kit_went_to_saltcote():
     state = _martinmas()
     beats = _beats(replace(state, results=(*state.results, ("wat_kit_cough", "kit_to_saltcote"))))
-    assert beats == ["shop_last_morning_unmade", "shop_few", "shop_kit_saltcote", "shop_new_label_unmade", "cobb_call_forty"]
+    assert beats == ["shop_last_morning_unmade_poor", "shop_few", "shop_kit_saltcote", "shop_new_label_unmade", "cobb_call_forty"]
 
 
 def test_a_save_that_worked_a_night_never_sees_the_shop():
@@ -60,7 +60,7 @@ def test_a_save_that_worked_a_night_never_sees_the_shop():
 def test_abner_s_last_offer_turned_down_is_echoed_on_the_ending_morning():
     state = _walk(frozenset({"abner_maud_water"}))
     assert ("abner_maud_water", "declined") in state.results
-    assert _beats(state) == ["echo_abner_maud_water", "shop_last_morning_unmade", "shop_few", "shop_new_label_unmade", "cobb_call_forty"]
+    assert _beats(state) == ["echo_abner_maud_water", "shop_last_morning_unmade_poor", "shop_few", "shop_new_label_unmade", "cobb_call_forty"]
 
 
 def test_the_ending_stays_fixed_and_a_save_changed_after_it_or_an_unfixed_ending_is_caught():
