@@ -96,6 +96,9 @@ class Scene:
     variants: tuple[str, ...] = ()
     """The scenes that come in this one's place, in order: each member of the group comes only while its own `when`
     holds and no earlier member's does, this base last (`passing/beat_state.py`, `comes`)."""
+    collects: str | None = None
+    """A counter remedy id its cast comes for: seen with one held, it is handed over through the hand-over's own function
+    (`standing/handing.py`), one taken from stock and the scene's result `"handed"`; None for none."""
 
 
 @dataclass(frozen=True)

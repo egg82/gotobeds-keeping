@@ -1,19 +1,23 @@
 """The shop's chest linctus as shipped (#1034): known from Nan's day-9 asking, made with Amos's honey, which comes only on
-his three settling visits, and the shop's endings told apart by whether any was made."""
+his three settling visits, the shop's endings told apart by whether any was made, and Nan taking one off the shelf on
+day 33 (#1100)."""
 from dataclasses import replace
 
-from gotobeds_app.engine import WEEK_DAYS, Make, Slot, apply, holds, new_game, offered, settle_trade, unsourced
+from gotobeds_app.engine import (WEEK_DAYS, EndSlot, Make, Next, Refused, Slot, State, apply, counter, holds, new_game, offered, settle_trade,
+                                 unsourced, when_of)
+from gotobeds_app.engine.stock import put
 from gotobeds_app.engine.passing.empty import passes
 from gotobeds_app.engine.standing.recipes import recipe_known
 from gotobeds_app.services import shipped
+
+from tests.guided import unheld
 
 LIB = shipped()
 WORLD = LIB.world()
 CONTENT = LIB.content
 LINCTUS = next(r for r in CONTENT.recipes if r.id == "linctus")
 HONEY_DAYS = {9, 156, 198}
-PAIRS = (("shop_last_morning", "shop_last_morning_unmade"), ("shop_new_label", "shop_new_label_unmade"),
-         ("epi_gran_kept_warm", "epi_gran_kept_without"))
+PAIRS = (("shop_last_morning", "shop_last_morning_unmade"), ("shop_new_label", "shop_new_label_unmade"))
 """Each ending scene with linctus made, and its sibling with none."""
 
 
@@ -83,3 +87,44 @@ def test_day_seven_afternoon_passes_for_a_save_holding_valerian_with_amoss_settl
 def test_day_nine_morning_is_wat_then_amoss_trade_then_two_pool_customers() -> None:
     day = next(d for d in CONTENT.days.played if d.day == 9)
     assert day.beats[Slot.MORNING] == ("wat_kit_renewal", "amos_honey_winter") and day.customers[Slot.MORNING] == 2
+
+
+def _walk_to(state: State, stop: str, day: int) -> State:
+    """`state` played with `Next` and `EndSlot` until `stop` is at the counter on `day`, or past `day`."""
+    for _ in range(5000):
+        beat = counter(state, WORLD)
+        if state.day > day or (beat == stop and state.day == day):
+            return state
+        try:
+            state = apply(state, unheld(state, WORLD, Next() if beat is not None else EndSlot()), WORLD)
+        except Refused:
+            state = apply(state, unheld(state, WORLD, Next()), WORLD)
+    raise RuntimeError("never reached")
+
+
+def _linctus_made_on_day_nine() -> State:
+    state = _walk_to(new_game(1, WORLD), "nan_in_for_linctus", 9)
+    state = apply(state, Next(), WORLD)
+    return apply(put(state, (("sage", 1),)), Make("linctus"), WORLD)
+
+
+def test_linctus_made_before_day_33_leaves_the_shelf_when_nan_comes_for_it() -> None:
+    state = _linctus_made_on_day_nine()
+    assert state.held("linctus") == 1
+    seen = _walk_to(state, "nan_in_sitting", 33)
+    after = apply(seen, Next(), WORLD)
+    assert after.results[-1][0] == "nan_in_sitting" and after.held("linctus") == 0
+
+
+def test_with_none_held_she_is_seen_and_nothing_leaves_the_shelf() -> None:
+    seen = _walk_to(new_game(1, WORLD), "nan_in_sitting", 33)
+    after = apply(seen, Next(), WORLD)
+    assert after.held("linctus") == 0 and after.results[-1] == ("nan_in_sitting", "seen")
+
+
+def test_the_kept_epilogues_read_the_handed_over_jar_not_a_made_count() -> None:
+    kept = replace(new_game(1, WORLD), results=(("bryony_keep_gran", "gran_kept"), ("nan_back_step_knees", "seen"), ("nan_back_step_knees", "handed")),
+                   made=(), day=300)
+    said = replace(kept, results=kept.results[:2])
+    assert holds(kept, WORLD, when_of(WORLD, "epi_gran_kept_warm")) and not holds(kept, WORLD, when_of(WORLD, "epi_gran_kept_without"))
+    assert holds(said, WORLD, when_of(WORLD, "epi_gran_kept_without")) and not holds(said, WORLD, when_of(WORLD, "epi_gran_kept_warm"))
