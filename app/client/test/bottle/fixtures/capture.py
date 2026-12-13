@@ -1,7 +1,7 @@
 """Captures the API's real answers for the bottle tests: python client/test/bottle/fixtures/capture.py <database url>
 <test dir>, from app/, into <test dir>/bottle/fixtures. It plays the shipped content (a save dealt SEED, the sim's
-obliging player until Wat's First bottle is owed at night, `wat_teaches_calling`) through the real app in process, over the
-given database, and writes each answer as the bare response body. The tests' two hand-made tables, `first` and `lettice`
+obliging player until Wat's First bottle is owed at night, `wat_teaches_calling`; a second save, the diligent player,
+until that First has lapsed and stays) through the real app in process, over the given database, and writes each answer as the bare response body. The tests' two hand-made tables, `first` and `lettice`
 (tests/minigames/bottle/sample.py), are served beside the shipped ones for the surface's rules. Run again after the contract
 changes."""
 import json
@@ -25,7 +25,7 @@ def main(database: str, out: str) -> None:
     from gotobeds_app.api.app import create_app
     from gotobeds_app.content.callings import BottleCalling, bottle_tables_of
     from gotobeds_app.services import shipped
-    from tests.api.seeding.played import listed, until
+    from tests.api.seeding.played import lapsed_stay, listed, until
     from tests.api.seeded import seed, world_of
     from tests.api.test_make_http import Save
     from tests.minigames.bottle.sample import first, lettice
@@ -51,6 +51,11 @@ def main(database: str, out: str) -> None:
         called = save.send("call_back", {"visit": VISIT, "layers": ["water", "honey"]})
         assert called.status_code == 200, called.text
         write("called", called.json())
+        lapsed = Save.of(client, client.post("/api/saves", headers=W).json()["save_id"])
+        with psycopg.connect(database, autocommit=True) as db:
+            assert db.execute("UPDATE saves SET seed = %s WHERE id = %s AND commands = 0", (SEED, lapsed.id)).rowcount == 1
+        seed(lapsed, lapsed_stay(shipped(), world, VISIT))
+        write("lapsed_night", lapsed.state())
 
 
 if __name__ == "__main__":

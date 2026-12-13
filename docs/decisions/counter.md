@@ -586,7 +586,10 @@ slip (`LetItGo`, `app/gotobeds_app/engine/counter/lapsing/let_it_go.py`). It set
 `"none"` result and the same trust cost, a promise broken for work promised and nothing for a stay, whose lapse already
 paid. A stay is ended with it, so the object goes back and the late call is not offered. The button reads "Let <first name> go
 without it", the name from the note's owed-person field, because a bare "Let it go" read as "do it" in play and collides with letting go as
-the story's own act (#993); on the ledger it takes its own row under the note's lines. It asks first, and the
+the story's own act (#993); on the ledger it takes its own row under the note's lines. On a lapsed calling's night slip the
+same command reads "Send <object> back to <first name>" ("Send the mare's browband back to Wat"), the object from the ring's
+`subject` field with its article (`CallWorkView.subject`), since the thing the player ends is the stay of an object they hold
+(`let_it_go_slip` in the client's vocabulary). It asks first, and the
 confirm says the cost, and, for a first offer whose second offer follows only an unmet or left first, that the patron
 will not offer it again. There is no new outcome: a stay let go is recorded in `State.let_go`, which the listing reads
 (`app/gotobeds_app/engine/back_room/call.py`, `end_stay`). A commission whose remedy is set aside never

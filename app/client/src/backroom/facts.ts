@@ -195,6 +195,7 @@ export interface CallFacts extends CallJob {
   workable: boolean;
   /** Why the slip is greyed; null while it is workable. */
   why: string | null;
+  subject: string;
   /** Letting a lapsed working go, which ends the stay: what the confirm says; null for a working still owed. */
   letGo: LetGoAsk | null;
 }
@@ -215,6 +216,7 @@ export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: 
     first: work.first,
     workable: work.workable,
     why: nightWhy(work.refused, null, took),
+    subject: work.subject,
     letGo: work.let_go === null ? null : { visit: work.visit, first: work.villager.name.split(' ')[0] ?? work.villager.name, view: work.let_go },
   };
 }

@@ -734,6 +734,8 @@ export interface components {
             ring: string;
             /** Name */
             name: string;
+            /** Subject */
+            subject: string;
             due: components["schemas"]["DayView"] | null;
             stays_until: components["schemas"]["DayView"] | null;
             let_go: components["schemas"]["LetGoView"] | null;

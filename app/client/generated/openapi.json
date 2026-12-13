@@ -2545,6 +2545,10 @@
             "type": "string",
             "title": "Name"
           },
+          "subject": {
+            "type": "string",
+            "title": "Subject"
+          },
           "due": {
             "anyOf": [
               {
@@ -2631,6 +2635,7 @@
           "villager",
           "ring",
           "name",
+          "subject",
           "due",
           "stays_until",
           "let_go",
