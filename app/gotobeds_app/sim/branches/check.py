@@ -13,10 +13,8 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import State, When, World, hold_band, standing, when_of
-from gotobeds_app.engine.content.kinds.when_data import CONDITION_KEYS
-from gotobeds_app.engine.endings.fixed import fate_entries, fate_holds
-from gotobeds_app.engine.passing.stood import stands
+from gotobeds_app.engine import State, When, World, when_of
+from gotobeds_app.engine.endings.fixed import fate_entries
 
 from ..run import Failure, Run, steps
 from ..violation import BRANCH_REACHABLE, CHECKED_NIGHTLY, NOT_CHECKED, Violation
@@ -28,6 +26,7 @@ from .pool import Steer, play_judged
 from .rivals import rivals
 from .steer import Aim
 from .asked import asked_aims, performed
+from .conditions import KIND, WANTED, anchor, condition_kind, placed, raw, wanted
 from .trust import short_aims, trust_aims
 from .terms import terms_aims
 
@@ -199,12 +198,12 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
                 extra = _ahead(library, world, beat, c, state, day)
                 if extra is None:
                     continue
-                aimed = [(o, _raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
+                aimed = [(o, raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
                 rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
                 held = {b for b, _ in extra[0]}
                 body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left"))
                 late = after_aims(world, [o.beat for o, s in aimed if s == "unmet" and o.beat])
-                steers.append((seed_after(world, late, SEED), f"{_KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
+                steers.append((seed_after(world, late, SEED), f"{KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
                                (*late, *extra[0], *body, *performed(world, beat), *rest, *extra[1])))
                 judges.append(_judge(world, beat, c, state))
     keep = mine([(s[0], s[1]) for s in steers])
@@ -215,68 +214,15 @@ def _judge(world: World, beat: str, c: When, state: str) -> Callable[[Run], Bran
     """The branch a run steered to `c` in `state` makes: whether `beat` came with `c` standing so."""
     def judge(run: Run) -> Branch:
         if c.beat is not None or c.hold is not None or c.fate is not None:
-            return Branch(beat, state, run, state in stood(world, run, beat, _anchor(world, c, state)), _wanted(c))
-        return Branch(beat, state, run, _came(run.state, beat), _WANTED[condition_kind(c)].format(c.trust or c.asked or c.terms))
+            return Branch(beat, state, run, state in stood(world, run, beat, anchor(world, c, state)), wanted(c))
+        return Branch(beat, state, run, _came(run.state, beat), WANTED[condition_kind(c)].format(c.trust or c.asked or c.terms))
     return judge
-
-
-_KIND = {"beat": "branch", "trust": "trust", "asked": "asked", "terms": "terms", "hold": "hold", "fate": "fate"}
-_WANTED = {"trust": "{}'s trust", "asked": "{}'s asking", "terms": "{}'s last terms"}
-
-
-def condition_kind(c: When) -> str:
-    """Which steering condition `c` takes: "terms", "trust", "asked", "hold", "fate", "beat", or "placed" for one the
-    day fixes (season, weather, calendar). Any other kind is a `ValueError` naming it."""
-    if _placed(c):
-        return "placed"
-    if c.terms is not None:
-        return "terms"
-    if c.fate is not None:
-        return "fate"
-    return "trust" if c.trust is not None else "asked" if c.asked is not None else "hold" if c.hold else _beat(c)
-
-
-def _placed(c: When) -> bool:
-    return c.season is not None or c.weather is not None or c.calendar is not None
-
-
-def _beat(c: When) -> str:
-    if c.beat is None:
-        raise ValueError(f"the branch checker has no steering for a condition on {next(k for k in CONDITION_KEYS if getattr(c, k) is not None)}")
-    return "beat"
-
-
-def _raw(world: World, c: When, state: str) -> str:
-    """The state to steer `c`'s beat into for it to stand `state`: a diagnosis stands `left` only as its second chance
-    left stands in for it, so it is let go itself."""
-    first = next((v for v in world.content.visits if v.id == c.beat), None)
-    return "none" if state == "left" and first is not None and first.kind == "diagnosis" else state
-
-
-def _anchor(world: World, c: When, state: str) -> Callable[[State], str]:
-    """Where condition `c`, on a beat, the marsh's hold or a patron's fate, stands in a state."""
-    if c.hold is not None:
-        reading = c.hold
-        return lambda s: hold_band(s, world, reading)
-    if c.fate is not None:
-        patron = c.fate
-        return lambda s: state if fate_holds(s, world, patron, (state,)) else ""
-    anchor = c.beat or ""
-    if _raw(world, c, state) != state:
-        return lambda s: stands(s, world, anchor)
-    return lambda s: standing(s, anchor)
-
-
-def _wanted(c: When) -> str:
-    if c.fate is not None:
-        return f"{c.fate}'s fate"
-    return f"the marsh's {c.hold}" if c.hold is not None else "its when beat standing"
 
 
 def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     """The aims that put condition `c` in `state`. None steer the marsh's hold: it is a projection of the work the other
     conditions' aims and the diligent player do, so its band is only checked where the beat comes."""
-    if c.hold is not None or _placed(c):
+    if c.hold is not None or placed(c):
         return ()
     if c.trust is not None:
         return trust_aims(world, c.trust, state, day)
