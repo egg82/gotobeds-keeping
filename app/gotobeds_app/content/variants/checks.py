@@ -7,7 +7,7 @@
 - `variant_without_when` there for a variant scene with no `when` (a variant line cannot be written without one).
 - `base_steps_aside_by_hand` at `scenes[i].when` (`when[j]` in a list), or `visits[i].<opening|request>[j].when`, for a
   condition of a base's own `when` on a beat its variants key: the order steps it aside, so it lists no states for that.
-- `variant_points_elsewhere` at `visits[i].request[j]` for a request line variant whose spans' `points_at` differ from
+- `variant_points_elsewhere` at `visits[i].request[j].variants[k]` for a request line variant whose spans' `points_at` differ from
   its base's: every path through a request keeps the same clues."""
 
 from collections.abc import Iterator
@@ -15,6 +15,7 @@ from collections.abc import Iterator
 from ...engine import Content, Line, Scene, Visit, When
 from ..problem import Problem
 from ..when_checks import conditions
+from .paths import line_at
 from .reads import keyed
 
 
@@ -63,8 +64,8 @@ def _lines(content: Content, visit: Visit, where: str) -> Iterator[Problem]:
             if not members or (j + 1 < len(before) and j in before[j + 1]):
                 continue
             key = {c.beat for k in members if (w := whens[k]) is not None for c in w.conditions if c.beat is not None}
-            yield from _by_hand(whens[j], f"{where}.{field}[{j}].when", key)
+            yield from _by_hand(whens[j], f"{where}.{line_at(field, before, j)}.when", key)
             if field == "request":
                 base = _points(content.line_by_id.get(ids[j]))
-                yield from (Problem(f"{where}.request[{k}]", "variant_points_elsewhere") for k in members
+                yield from (Problem(f"{where}.{line_at('request', before, k)}", "variant_points_elsewhere") for k in members
                             if _points(content.line_by_id.get(ids[k])) != base)

@@ -6,7 +6,8 @@ from typing import Any
 
 import pytest
 
-from gotobeds_app.content import ContentCheckError, load_content
+from gotobeds_app.content import ContentCheckError, check_content, load_content
+from gotobeds_app.content.openings.checks import check_openings
 from gotobeds_app.content.openings.requests import check_requests
 from gotobeds_app.content.variants.checks import check_variants
 from tests.content_contract.build import calendar, content, data, entry, line, put, span, write
@@ -83,9 +84,19 @@ def test_a_line_group_passes_and_its_lines_are_not_held_to_the_hand_pairing() ->
 
 
 def test_a_base_line_lists_no_states_of_a_beat_its_variants_key() -> None:
-    assert _found(_lines({"beat": "ann_visit", "is": ["none"]})) == [("visits[0].request[3].when", "base_steps_aside_by_hand"),
-                                                                    ("visits[1].opening[2].when", "base_steps_aside_by_hand")]
+    assert _found(_lines({"beat": "ann_visit", "is": ["none"]})) == [("visits[0].request[2].when", "base_steps_aside_by_hand"),
+                                                                    ("visits[1].opening[1].when", "base_steps_aside_by_hand")]
 
 
 def test_a_request_variant_points_at_its_bases_clues() -> None:
-    assert _found(_lines(points=False)) == [("visits[0].request[2]", "variant_points_elsewhere")]
+    assert _found(_lines(points=False)) == [("visits[0].request[2].variants[0]", "variant_points_elsewhere")]
+
+
+def test_a_bad_variant_line_is_reported_where_it_was_written() -> None:
+    d = _lines()
+    entry(d, "visits", "ann_visit")["request"][2]["variants"].append({"line": "no_line", "when": TEA})
+    entry(d, "visits", "bo_visit")["opening"][1]["variants"][0]["when"] = {"beat": "no_beat", "is": ["none"]}
+    c = content(d)
+    found = [(p.where, p.reason) for p in (*check_content(c, calendar(), {}), *check_openings(c))]
+    assert ("visits[0].request[2].variants[1]", "unknown_id") in found
+    assert ("visits[1].opening[1].variants[0].when.beat", "unknown_id") in found

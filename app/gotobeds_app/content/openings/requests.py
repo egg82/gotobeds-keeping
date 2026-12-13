@@ -14,6 +14,7 @@ from ...minigames import forget, ring
 from ..callings import BottleCalling
 from ..problem import Problem
 from ..unthreadings import Unthreading
+from ..variants.paths import line_at
 from ..when_checks import NO_FORGETTINGS, beat_states
 
 
@@ -27,7 +28,7 @@ def check_requests(content: Content, threadings: Mapping[str, ring.Case], unthre
                 continue
             can = _states(content, threadings, unthreadings, callings, forgettings, when)
             if not _paired(v, j, when, can, by_id):
-                yield Problem(f"visits[{i}].request[{j}].when", "unpaired_request_when")
+                yield Problem(f"visits[{i}].{line_at('request', v.request_before, j)}.when", "unpaired_request_when")
 
 
 def _states(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],

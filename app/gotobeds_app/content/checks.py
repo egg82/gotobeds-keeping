@@ -22,6 +22,7 @@ from .returns.checks import check_returns
 from .source_checks import check_lots, check_sourcing, lots_lines
 from .supply_checks import check_supply
 from .weekday_lines.checks import check_weekday_lines
+from .variants.paths import line_at
 
 
 def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> Iterator[Problem]:
@@ -47,8 +48,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
             yield Problem(f"{w}.villager", "unknown_id")
         if v.case is not None and v.case not in cases:
             yield Problem(f"{w}.case", "unknown_id")
-        for field, ids in (("opening", v.opening), ("request", v.request)):
-            yield from (Problem(f"{w}.{field}[{j}]", "unknown_id") for j, x in enumerate(ids) if x not in lines)
+        for field, ids, before in (("opening", v.opening, v.opening_before), ("request", v.request, v.request_before)):
+            yield from (Problem(f"{w}.{line_at(field, before, j)}", "unknown_id") for j, x in enumerate(ids) if x not in lines)
         yield from (Problem(f"{w}.news[{j}].line", "unknown_id") for j, n in enumerate(v.news) if n.line not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.line", "unknown_id") for k, r in v.on_outcome.items() if r.line not in lines)
         yield from (Problem(f"{w}.on_outcome.{k}.hands_over", "unknown_id") for k, r in v.on_outcome.items()
@@ -158,7 +159,7 @@ def _diagnosis(v: Visit, w: str, content: Content, case: Case) -> Iterator[Probl
     yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in outcomes)
     pieces = _case_pieces(case)
     by_id = {x.id: x for x in content.lines}
-    said = [(f"{w}.request[{j}]", x) for j, x in enumerate(v.request)] + [(f"{w}.news[{j}]", n.line) for j, n in enumerate(v.news)]
+    said = [(f"{w}.{line_at('request', v.request_before, j)}", x) for j, x in enumerate(v.request)] + [(f"{w}.news[{j}]", n.line) for j, n in enumerate(v.news)]
     for at, x in said:
         for k, span in enumerate(by_id[x].spans if x in by_id else ()):
             for m, p in enumerate(span.points_at):
