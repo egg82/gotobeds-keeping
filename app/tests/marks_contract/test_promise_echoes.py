@@ -72,20 +72,37 @@ def _echo_day(gran: str, asked: tuple[tuple[str, str], ...] = (), cottage: str =
 
 
 GRAN_ECHO = ["echo_gran_refused_unsaid", "echo_gran_never_knew"]
+GRAN_LAPSED = {"bryony": "echo_gran_lapsed_asked", "shop": "echo_gran_lapsed_offered"}
 
 
-@pytest.mark.parametrize("gran,asked", [("declined", ()), ("left", ()), ("none", (("gran", "bryony"),))])
-def test_the_funeral_day_remembers_a_keeping_she_asked_for_and_was_not_given(gran: str, asked: tuple[tuple[str, str], ...]) -> None:
-    ids = _echo_day(gran, asked)
+@pytest.mark.parametrize("gran", ["declined", "left"])
+def test_the_funeral_day_remembers_a_keeping_she_asked_for_and_was_not_given(gran: str) -> None:
+    ids = _echo_day(gran)
     assert ids.index("echo_bryony_in_black") < ids.index(GRAN_ECHO[0]) and ids.index(GRAN_ECHO[0]) + 1 == ids.index(GRAN_ECHO[1])
+    assert not set(GRAN_LAPSED.values()) & set(ids)
 
 
-@pytest.mark.parametrize("gran,asked", [("gran_kept", (("gran", "bryony"),)), ("unmet", ()), ("none", (("gran", "shop"),))])
-def test_a_kept_unreached_or_unasked_keeping_has_no_such_line(gran: str, asked: tuple[tuple[str, str], ...]) -> None:
-    assert not set(GRAN_ECHO) & set(_echo_day(gran, asked))
+@pytest.mark.parametrize("asker", ["bryony", "shop"])
+def test_a_lapsed_keeping_is_said_as_a_yes_not_done_with_no_unsaid_line(asker: str) -> None:
+    ids = _echo_day("none", (("gran", asker),))
+    assert ids.index("echo_bryony_in_black") < ids.index(GRAN_LAPSED[asker])
+    assert not (set(GRAN_ECHO) | set(GRAN_LAPSED.values()) - {GRAN_LAPSED[asker]}) & set(ids)
+    assert ids.count("echo_bryony_in_black") == 1
 
 
-def test_a_lapsed_keeping_the_shop_asked_for_has_no_such_line_beside_a_cottage_she_asked_for() -> None:
-    asked = (("gran", "shop"), ("cottage", "bryony"))
-    assert not set(GRAN_ECHO) & set(_echo_day("none", asked, "cottage_kept"))
-    assert set(GRAN_ECHO) <= set(_echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "cottage_kept"))
+@pytest.mark.parametrize("gran,asked", [("gran_kept", (("gran", "bryony"),)), ("unmet", ())])
+def test_a_kept_or_unreached_keeping_has_no_such_line(gran: str, asked: tuple[tuple[str, str], ...]) -> None:
+    assert not (set(GRAN_ECHO) | set(GRAN_LAPSED.values())) & set(_echo_day(gran, asked))
+
+
+def test_a_lapsed_keeping_beside_a_kept_cottage_is_read_by_who_asked_for_gran() -> None:
+    ids = _echo_day("none", (("gran", "shop"), ("cottage", "bryony")), "cottage_kept")
+    assert GRAN_LAPSED["shop"] in ids and GRAN_LAPSED["bryony"] not in ids
+    ids = _echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "cottage_kept")
+    assert GRAN_LAPSED["bryony"] in ids and GRAN_LAPSED["shop"] not in ids
+
+
+def test_a_lapsed_cottage_asks_for_the_key_after_the_neighbours_and_gran() -> None:
+    ids = _echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "none")
+    assert ids.index("echo_cottage_unkept") < ids.index(GRAN_LAPSED["bryony"]) < ids.index("echo_cottage_lapsed_said")
+    assert "echo_cottage_lapsed_said" not in _echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "left")

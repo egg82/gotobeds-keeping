@@ -1,25 +1,4 @@
 {
   "note": "Each promise that can lapse needs a scene that reads its lapse and not the visit let go or turned down (asker_echo.py, check_lapse_echoes). A held reply has no such scene today, listed with the issue that writes it; the list may only shrink, and a held reply now read fails until its line goes.",
-  "held": [
-    {"visit": "bryony_gran_tired", "outcome": "bryony_sleep_tea", "issue": 1085},
-    {"visit": "bryony_keep_gran", "outcome": "you_asked", "issue": 1085},
-    {"visit": "bryony_keep_gran", "outcome": "bryony_asked", "issue": 1085},
-    {"visit": "nan_undo_gran", "outcome": "nan_undone", "issue": 1085},
-    {"visit": "bryony_keep_cottage", "outcome": "bryony_asked_cottage", "issue": 1085},
-    {"visit": "abner_maud_yesterday", "outcome": "abner_release_yesterday", "issue": 1085},
-    {"visit": "abner_maud_years", "outcome": "abner_release_years", "issue": 1085},
-    {"visit": "abner_maud_years", "outcome": "abner_release_warned", "issue": 1085},
-    {"visit": "abner_maud_dropsy", "outcome": "abner_angelica", "issue": 1085},
-    {"visit": "wat_kit_grow", "outcome": "wat_release_kit", "issue": 1085},
-    {"visit": "wat_teaches_again", "outcome": "wat_teaches", "issue": 1085},
-    {"visit": "ivy_ring", "outcome": "ivy_ring_owed", "issue": 1085},
-    {"visit": "amos_bell", "outcome": "amos_bell_owed", "issue": 1085},
-    {"visit": "josiah_shawl", "outcome": "josiah_shawl_owed", "issue": 1085},
-    {"visit": "wat_kit_cough", "outcome": "wat_easy_end", "issue": 1085},
-    {"visit": "lettice_son_walks", "outcome": "boy_sleep_tea", "issue": 1085},
-    {"visit": "lettice_forget", "outcome": "lettice_forget_owed", "issue": 1085},
-    {"visit": "jory_knocks", "outcome": "jory_sleeps", "issue": 1085},
-    {"visit": "wilf_forget", "outcome": "wilf_forget_owed", "issue": 1085},
-    {"visit": "tom_forget", "outcome": "tom_forget_owed", "issue": 1085}
-  ]
+  "held": []
 }

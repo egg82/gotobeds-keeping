@@ -1796,8 +1796,8 @@
     {"text": "."}
   ]},
   {"id": "nan_undo_gran_goes_left", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "\"Don't think I'll stop asking,\" Nan says, and "},
-    {"text": "she turns her back on your step and goes", "cue": "back_door"},
+    {"text": "\"I'm not standing on your step a second time,\" Nan says, and "},
+    {"text": "she turns her back and goes", "cue": "back_door"},
     {"text": "."}
   ]},
   {"id": "nan_undo_gran_goes_declined", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
@@ -4543,5 +4543,26 @@
   {"id": "echo_bryony_gran_kept_said", "speaker": "bryony", "mood": "sheepish", "source": "design", "text": "Gran's knees have stopped hurting, and she's cross about it, so I know it's working. Ebba told me once what a keeping costs the one who ties it. I'm not going to say anything about that. There's more in the basket this week. Don't count it."},
   {"id": "ivy_sleep_grief_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Ivy thanks you again at the door and "}, {"text": "goes out quietly", "cue": "door"}, {"text": ". You read her wrong, and Thursday will come round again all the same."}]},
   {"id": "ivy_sleep_grief_green_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Ivy goes back to the Bells' mending", "cue": "door"}, {"text": " with her basket on her arm. You read her wrong, and she'll lie awake again on Thursday."}]},
-  {"id": "ivy_sleep_grief_harvest_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Ivy goes out quietly", "cue": "door"}, {"text": ". You read her wrong. It will be a year at Martinmas, and she'll lie awake every Thursday until then."}]}
+  {"id": "ivy_sleep_grief_harvest_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Ivy goes out quietly", "cue": "door"}, {"text": ". You read her wrong. It will be a year at Martinmas, and she'll lie awake every Thursday until then."}]},
+  {"id": "echo_gran_lapsed_asked", "speaker": "bryony", "mood": "worried", "source": "design", "text": "I asked you to keep Gran, and you said yes, so I went home and never said a word to her. The day came, and it wasn't done. Now we've buried her."},
+  {"id": "echo_gran_lapsed_offered", "speaker": "bryony", "mood": "worried", "source": "design", "text": "It was you that offered to keep Gran. I hadn't even got to the end of asking. Nothing was done by the day, and now we've buried her."},
+  {"id": "echo_cottage_lapsed_said", "speaker": "bryony", "mood": "worried", "source": "design", "text": "I gave you Gran's key because you said you'd keep the cottage as she left it. It wasn't kept. I'll have the key back now, please. Her clock's run down, and somebody has to set it going."},
+  {"id": "echo_nan_undo_lapsed_said", "speaker": "nan", "mood": "cross", "source": "design", "text": "You never undid it. You said you would, before the fair. I'll say no more than that. My knees took me round every stall at the May fair without one ache, and I'd sooner they had ached."},
+  {"id": "echo_yesterday_lapsed_said", "speaker": "abner", "mood": "sheepish", "source": "design", "text": "I'm sorry to bring it up. You'd agreed to let Maud remember one day of ours by our anniversary, and it wasn't done. I'd been practising what I'd say to her about it. I said none of it in the end."},
+  {"id": "echo_years_lapsed_said", "speaker": "abner", "mood": "sheepish", "source": "design", "text": "Maud still hasn't a grey hair. You said you'd let out her years, and it was never done. I've looked at her temples every morning since. I'm afraid I'd told her it was coming."},
+  {"id": "abner_asks_again_lapsed", "speaker": "abner", "mood": "sheepish", "source": "design", "text": "Lammas, the first of August, has come and gone. You promised me one grey hair on her, and one new opinion, and she has neither. Could you still let out her years, just a little? I'm sorry to have to ask twice."},
+  {"id": "echo_angelica_lapsed_said", "speaker": "abner", "mood": "worried", "source": "design", "text": "The angelica never came for her ankles. You'd told me you'd make it up, and I waited. She's back to sleeping sat up on three pillows, with the red marks above her feet again. I did wait."},
+  {"id": "echo_wat_leaves_pump", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Wat leaves Kit at the pump and comes in."},
+  {"id": "echo_kit_release_lapsed_said", "speaker": "wat", "mood": "cross", "source": "design", "text": "We had a bargain: Kit's ring off before the May fair. I told him so. At the fair he asked me what day it would be now, and I had no day to give him."},
+  {"id": "echo_teaches_lapsed_said", "speaker": "wat", "mood": "cross", "source": "design", "text": "Twice I brought you that bottle, and the second time you said yes. Its day went by, and it was never sealed. The browband stays in the water, then."},
+  {"id": "echo_easy_end_lapsed_said", "speaker": "wat", "mood": "cross", "source": "design", "text": "You said yes to making Kit's end easy. The day's been and gone, and nothing's come from you. He still coughs the night through, and I still sit up with him."},
+  {"id": "echo_ring_promise_lapsed_said", "speaker": "ivy", "mood": "sheepish", "source": "design", "text": "I hope I'm not in your way. You said you'd call my ring back, and it never came. I've kept that hand inside my shawl since, so nobody at the inn will ask where it went."},
+  {"id": "echo_bell_promise_lapsed_said", "speaker": "amos", "mood": "neutral", "source": "design", "text": "If you'll forgive my mentioning it, you said you'd bring the bell up out of the mere, and it hasn't come. I wind the clock every Saturday, and the beam above it is as bare as it was."},
+  {"id": "echo_shawl_promise_lapsed_said", "speaker": "josiah", "mood": "neutral", "source": "design", "text": "My wife's shawl never came back, and you'd told me you'd call it. So it's the wind down my neck every mile to Coldhythe. My sister offered to knit me a muffler, and I told her not to trouble."},
+  {"id": "echo_boy_tea_lapsed_said", "speaker": "lettice", "mood": "cross", "source": "design", "text": "Nothing came for my boy. You said you'd make him something to keep him in his bed. I put a chair on the landing every night now, and he still gets past it."},
+  {"id": "echo_lettice_arms_folded", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Lettice Crane comes in and stands at the counter with her arms folded."},
+  {"id": "echo_forget_lapsed_said", "speaker": "lettice", "mood": "cross", "source": "design", "text": "You said you'd take my brother out of my head, and it was never done. My boy had his birthday at Lady Day, and every time I called him in, his uncle's name came out first. That one's on your tab, not mine."},
+  {"id": "echo_jory_sleep_lapsed_said", "speaker": "lettice", "mood": "cross", "source": "design", "text": "You said you'd make something to sober that man, and nothing came. I'd given him my back bedroom on the strength of it. He was drunk every day till cart day, and he cost me half a barrel."},
+  {"id": "echo_wilf_promise_lapsed_said", "speaker": "wilf", "mood": "worried", "source": "design", "text": "You said you'd make me forget her, and you never did. Every time I go down to my trap, I look for Agnes coming up out of the water. I don't go down so early now."},
+  {"id": "echo_tom_promise_lapsed_said", "speaker": "tom", "mood": "sheepish", "source": "design", "text": "Sorry. You said you'd take her out of my head. You never did. I still look out for her basket every morning, where she picks."}
 ]
