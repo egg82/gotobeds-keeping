@@ -734,6 +734,8 @@ export interface components {
             ring: string;
             /** Name */
             name: string;
+            /** Left With You */
+            left_with_you: string | null;
             due: components["schemas"]["DayView"] | null;
             stays_until: components["schemas"]["DayView"] | null;
             let_go: components["schemas"]["LetGoView"] | null;
@@ -748,6 +750,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** First */
             first: boolean;
         };
@@ -1215,6 +1219,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** First */
             first: boolean;
         };
@@ -1758,6 +1764,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** First */
             first: boolean;
         };
@@ -2090,6 +2098,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** One Tap */
             one_tap: boolean;
             /** Line */
@@ -2140,6 +2150,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Flips Mark */
+            flips_mark: boolean;
             /** Night Work */
             night_work: boolean;
         };

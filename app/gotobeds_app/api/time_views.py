@@ -9,7 +9,7 @@ from .. import engine
 from .day_views import DayView, day_shown, event_name
 from .line_views import LineView, line_view
 from .views.days.passage import passage_lines
-from .views.days.passed import days_passed_line
+from .views.days.passed import chalk_landed, days_passed_line
 from .views.end_slot import EndSlotPreviewView, end_slot_view
 
 __all__ = ["EndSlotPreviewView", "WaitableView", "WaitablesView", "end_slot_view", "passing", "waitables_view"]
@@ -40,7 +40,8 @@ def passing(before: engine.State, after: engine.State, command: engine.Command,
     """The days a command passes and the shop's one line on them, from the preview it takes its result from: a
     `wait_for`'s days, or the days an `end_slot` skips; the line is an arc's own after its last day, else the one
     composed from what passed (`views/days/passed.py`, read off `after`), then a winter passage's lines on the pass from
-    the ending day (`views/days/passage.py`). Nothing for any other command or an end of slot with no skip."""
+    the ending day (`views/days/passage.py`), then, when play lands on a Saturday, its chalk (`chalk_landed`). Nothing for
+    any other command."""
     if isinstance(command, engine.WaitFor):
         wait = engine.preview_wait(before, world, command.target)
         days, own, later = list(wait.days), None, wait.arrives.day - before.day
@@ -51,6 +52,8 @@ def passing(before: engine.State, after: engine.State, command: engine.Command,
         return [], []
     line = days_passed_line(after, world, days, later) if own is None else line_view(world.content, own, before)
     said = ([] if line is None else [line]) + (passage_lines(after, world, days) if own is None else [])
+    landed = chalk_landed(after, world) if after.day > before.day else None
+    said += [] if landed is None else [landed]
     return [day_shown(before, world, d) for d in days], said
 
 

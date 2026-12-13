@@ -55,6 +55,8 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
                     if r.hands_over is not None and r.hands_over not in remedies)
         yield from (Problem(f"{w}.on_outcome.{k}.promised[{j}]", "unknown_id") for k, r in v.on_outcome.items()
                     for j, x in enumerate(r.promised) if x not in lines)
+        yield from (Problem(f"{w}.on_outcome.{k}.left_with_you", "missing_field")
+                    for k, r in v.on_outcome.items() if r.stays_until is not None and r.left_with_you is None)
         yield from (Problem(f"{w}.on_outcome.{k}.works", "unknown_id") for k, r in v.on_outcome.items()
                     if r.works is not None and r.works not in rings)
         yield from (Problem(f"{w}.on_outcome.{k}.asker", "unknown_id") for k, r in v.on_outcome.items()

@@ -594,7 +594,10 @@ slip (`LetItGo`, `app/gotobeds_app/engine/counter/lapsing/let_it_go.py`). It set
 `"none"` result and the same trust cost, a promise broken for work promised and nothing for a stay, whose lapse already
 paid. A stay is ended with it, so the object goes back and the late call is not offered. The button reads "Let <first name> go
 without it", the name from the note's owed-person field, because a bare "Let it go" read as "do it" in play and collides with letting go as
-the story's own act (#993); on the ledger it takes its own row under the note's lines. It asks first, and the
+the story's own act (#993); on the ledger it takes its own row under the note's lines. On a lapsed calling's night slip the
+same command reads "Send <object> back to <first name>" ("Send the mare's browband back to Wat"), the object from the staying reply's
+`left_with_you` field with its article (`CallWorkView.left_with_you`): what the patron left with the shop, not what the calling
+calls back, since the shop never holds Moss (`let_it_go_slip` in the client's vocabulary). A reply with `stays_until` must carry it. It asks first, and the
 confirm says the cost, and, for a first offer whose second offer follows only an unmet or left first, that the patron
 will not offer it again. There is no new outcome: a stay let go is recorded in `State.let_go`, which the listing reads
 (`app/gotobeds_app/engine/back_room/call.py`, `end_stay`). A commission whose remedy is set aside never
@@ -785,3 +788,19 @@ keep one each: in each, any other answer withholds the need, repeats the first i
   son away from him, so a player would read it as the wrong answer.
 - **Rejected:** sharing the plain releasing between the two Maud's-years replies. After the night no `when` could tell
   them apart, so the warned reply could have no mark of its own.
+
+## A promise that lapsed is read from what was promised
+
+A visit that stands `none` was one the player took work from and never did. A scene that answers it has to know which
+promise it was, since a visitor cannot thank you for a remedy that was made, or ask after one that was not. So the
+reading goes back to the reply, and nothing new is stored: every save already holds it.
+
+- A diagnosis is served once, and only a serve that owes work leaves the visit on the ledger to lapse. The reply is the
+  outcome that serve on `State.diagnosed` comes to.
+- A diagnosis opened and never served stands `none` with nothing on `State.diagnosed`. It reads as no promise: the
+  visitor was never told anything would come.
+- An ask visit let go records `left`, so a `none` there is always a pick that owed work. Where several such picks differ
+  only in who asked (Gran's asks by Bryony and by someone else, say), the one whose asking `State.asked` holds is the
+  promise.
+- A `when` on `lapsed` names visits and the outcomes it waits on. It holds when one of those visits broke the promise of
+  a listed outcome, and `never` holds while none did.
