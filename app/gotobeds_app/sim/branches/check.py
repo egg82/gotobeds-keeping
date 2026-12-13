@@ -46,7 +46,9 @@ MEMORIES_UNSTEERED = "branch_reachable_memories"
 recipes a patron's rarities make (`memories.py`)."""
 SAVE_STATE_UNSTEERED = "branch_reachable_save_state"
 """Named in `NOT_CHECKED` when a beat waits on a morning slept through, a shelf's clue seen, a ring let lapse or a news line
-said: the player's own choice or the draw's, which no steered run aims at (`tests/content/throughline/test_throughline.py` plays them)."""
+said, alone or beside other conditions: the player's own choice or the draw's, which no steered run aims at
+(`tests/content/throughline/test_throughline.py` plays them; `tests/branch_contract/test_coldhythe_promised.py` the
+Coldhythe deaths after a promised release that lapsed)."""
 ENDING_UNSTEERED = "branch_reachable_ending"
 """Named in `CHECKED_NIGHTLY` when a beat waits on an ending: those beats are skipped here and steered per scene by the
 nightly simulator's `--endings` job (`scenes/endings.py`); here every ending is reached by the route floor's routes, and
@@ -74,9 +76,11 @@ class Branch:
 
 
 def unsteered(world: World, beat: str, c: When, state: str) -> bool:
-    """Condition `c` of `beat` reads the save's slept mornings or seen clues, or names a first offer or scene `unmet` that
-    no run can hold short (`trust.short_aims`): no run is steered to it."""
-    return reads_save(c) or _unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None
+    """Condition `c` of `beat`, or another condition of its `when`, reads the save (`reads_save`), or `c` names a first
+    offer or scene `unmet` that no run can hold short (`trust.short_aims`): no run is steered to it."""
+    when = when_of(world, beat)
+    return (reads_save(c) or when is not None and any(reads_save(o) for o in when.conditions)
+            or _unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None)
 
 
 def reads_save(c: When) -> bool:
@@ -190,11 +194,11 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
         if any(c.on_ending for c in conds):
             CHECKED_NIGHTLY[ENDING_UNSTEERED] = "per-scene: nightly (--endings)"
             continue
+        if any(reads_save(c) for c in conds):
+            NOT_CHECKED[SAVE_STATE_UNSTEERED] = "no steered run sleeps through a morning, finds a shelf's clue, lets a ring lapse or hears a news line"
+            continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
-                if reads_save(c):
-                    NOT_CHECKED[SAVE_STATE_UNSTEERED] = "no steered run sleeps through a morning, finds a shelf's clue, lets a ring lapse or hears a news line"
-                    continue
                 if condition_kind(c) == "placed":
                     continue
                 extra = _ahead(library, world, beat, c, state, day)

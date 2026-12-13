@@ -63,7 +63,7 @@ def test_a_ring_lapsed_condition_reads_the_reply_that_lapses_that_ring() -> None
     library = shipped()
     assert named(library, When(beat=None, ring="sedge_ferry", states=("lapsed",))) == {("wat_sedge_rings", "ferry_lapse")}
     assert ("wat_sedge_rings", "ferry_lapse") not in unread(library)
-    assert ("wat_sedge_rings", "ferry_lapse") in unread(_without(library, "echo_sedge_ferry_gone"))
+    assert ("wat_sedge_rings", "ferry_lapse") in unread(_without(_without(library, "echo_sedge_ferry_gone"), "echo_sedge_ferry_promised"))
 
 
 def test_a_lapsed_condition_reads_the_none_of_each_visit_with_that_promise() -> None:
