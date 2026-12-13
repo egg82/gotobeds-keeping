@@ -11,19 +11,22 @@ from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.counter.order import slot_beats
 from gotobeds_app.sim.story.endings import changed_after, check_ending
-from tests.ending_contract.shipped_walk import cobb_unmet, overriding, shipped_world, walk
+from tests.ending_contract.shipped_walk import cobb_unmet, kit_ring, overriding, shipped_world, walk
 
 KEPT = "honest_kit_kept"
-"""The walked save lets Wat go unanswered at both of Kit's visits, so Kit is still kept."""
+"""The walked save lets Wat go unanswered at both of Kit's visits, so Kit is still kept while his ring is renewed."""
+GAVE = "honest_kit_gave"
+"""And when his ring gave way at Michaelmas, as the walk leaves it, his fate is this."""
 
 ENDING_DAY, CHRISTMAS = 284, 327
 """The ending day, Thursday 12 November; Friday 25 December."""
 
 
 def _in(colouring: str = "light", door: str = "abner", results: tuple[tuple[str, str], ...] = (),
-        terms: tuple[tuple[str, str], ...] = ()) -> State:
-    """The walked save with Honest prices fixed on it, coloured so, with `door` at the door."""
-    state = walk()
+        terms: tuple[tuple[str, str], ...] = (), hung: bool = True) -> State:
+    """The walked save with Honest prices fixed on it, coloured so, with `door` at the door, and Kit's ring hung unless
+    `hung` is False."""
+    state = kit_ring(walk(), hung)
     return replace(state, ending=Reached("honest_prices", "patron", colouring, door),
                    results=overriding(state, results), terms=(*state.terms, *terms))
 
@@ -71,6 +74,14 @@ def test_the_light_version_is_warm_whatever_became_of_kit():
 def test_every_version_tells_kit_s_fate_once_by_what_was_done_for_him(colouring: str, result: tuple[str, str], scene: str):
     told = [b for b in _christmas(_in(colouring, results=(result,))) if b.startswith("honest_kit_")]
     assert told == [scene]
+
+
+@pytest.mark.parametrize("colouring", ["years", "light"])
+@pytest.mark.parametrize("cough", ["wat_linctus", "declined"])
+def test_kit_s_ring_giving_way_at_michaelmas_changes_what_is_told_of_him(colouring: str, cough: str):
+    gave = [b for b in _christmas(_in(colouring, results=(("wat_kit_cough", cough),), hung=False)) if b.startswith("honest_kit_")]
+    kept = [b for b in _christmas(_in(colouring, results=(("wat_kit_cough", cough),))) if b.startswith("honest_kit_")]
+    assert (gave, kept) == ([GAVE], [KEPT])
 
 
 def test_the_assessor_knocks_at_the_back_door_because_the_ending_serves_three_parishes():

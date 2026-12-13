@@ -27,7 +27,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "asker", "lets_go", "pays",
-                 "credits", "terms", "stays_until", "left_with_you", "trust", "daylight", "lapses", "concludes", "goes", "promises"))
+                 "credits", "terms", "stays_until", "left_with_you", "trust", "daylight", "lapses", "concludes", "goes", "promises", "harms"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = texts(r["promised"], at(w, "promised"), 1) if "promised" in r else ()
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -48,8 +48,11 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         if left_with_you is not None and stays_until is None:
             raise Fault(at(w, "left_with_you"), "unknown_field")
         meets = choice(r["meets"], at(w, "meets"), MEETS)
-        if "trust" in r and meets != "real_problem":
-            raise Fault(at(w, "trust"), "unknown_field")
+        for k in ("trust", "harms"):
+            if k in r and (k == "trust") != (meets == "real_problem"):
+                raise Fault(at(w, k), "unknown_field")
+        if "harms" in r and r["harms"] is not True:
+            raise Fault(at(w, "harms"), "bad_value")
         concludes = flag(r["concludes"], at(w, "concludes")) if "concludes" in r else False
         if concludes and any(x is not None for x in (hands_over, daylight, lapses, *night)):
             raise Fault(w, "conflicting_fields")
@@ -62,7 +65,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
                                   terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes,
-                                  goes=flag(r["goes"], at(w, "goes")) if "goes" in r else False, promises=promises)
+                                  goes=flag(r["goes"], at(w, "goes")) if "goes" in r else False, promises=promises, harms="harms" in r)
     return out
 
 

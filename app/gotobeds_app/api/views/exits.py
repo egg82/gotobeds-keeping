@@ -16,7 +16,7 @@ def ended(state: engine.State, visit: engine.Visit) -> str:
     reply = visit.on_outcome.get(result)
     if reply is None:
         return result
-    return "missed" if reply.meets != "real_problem" and "missed" in visit.leaves else "served"
+    return "missed" if not reply.met and "missed" in visit.leaves else "served"
 
 
 def _went(state: engine.State, visit: engine.Visit) -> bool:

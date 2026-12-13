@@ -6,11 +6,12 @@ ending the slot in place of a working it refuses or a renewal of a ring it leave
 The leanings, by the colouring a scene's `when` waits on:
 
 - sleep: stay up on every night whose morning brings nobody;
-- memories: every forgetting worked, into its case's first outcome (the wish kept), never paying years, then never
-  renewing; and stay up on a night the rules offer it (work owed that can be done tonight) whose morning brings
+- memories: every forgetting worked, into its case's first outcome (the wish kept), never paying years, then tying and
+  calling back nothing new (a hung ring is still renewed, for a scene on Boots that fit), then never renewing; and stay up on a night the rules offer it (work owed that can be done tonight) whose morning brings
   nobody, while that, with the releasings still owed, leaves sleep under memories and the payments still few enough
   for the light version, so memories can lead;
-- light: never renewing a ring (a keeping asked for still pays, when the scene needs one held);
+- light: tying and calling back nothing new, then never renewing a ring (a keeping asked for still pays, when the scene
+  needs one held);
 - some or many customers in The shop: every route on file, with the back room never opened; short of the top
   colouring, the player declines any new work at the counter once the band's promises are kept there, since the
   routes alone keep none or more than the middle band holds."""
@@ -32,6 +33,8 @@ from ..players import Player
 
 YEARS = (Thread, Renew, CallBack)
 """The workings paid in years."""
+NEW_YEARS = (Thread, CallBack)
+"""The workings paid in years that are new: a ring already hung may still be renewed."""
 FREE = "free"
 """Stay up on every night whose morning brings nobody."""
 TOPUP = "topup"
@@ -81,9 +84,9 @@ def leanings(library: Library, when: When) -> tuple[Leaning, ...]:
     if named == {"sleep"}:
         return (Leaning({}, ((),), FREE),)
     if named == {"memories"}:
-        return (Leaning(forgettings(library), (YEARS, (Renew,)), TOPUP),)
+        return (Leaning(forgettings(library), (YEARS, NEW_YEARS, (Renew,)), TOPUP),)
     if named == {"light"}:
-        return (Leaning({}, ((Renew,),)),)
+        return (Leaning({}, (NEW_YEARS, (Renew,))),)
     if named and named <= {"some", "many"}:
         top = max(SHOP_COLOURS.index(c) for c in named)
         keeps = None if top == len(SHOP_COLOURS) - 1 else SHOP_BANDS[top - 1]

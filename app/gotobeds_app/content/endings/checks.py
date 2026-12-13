@@ -10,7 +10,7 @@ at `endings.endings[i]` for a second ending of the same kind for the same patron
 Everyone else is all right, one ending per patron and one mix per pair); `before_ending` at `endings.endings[i].figures[j].day`
 for a figure's day before the ending day, and `bad_value` at `endings.endings[i].figures[j].post` for a post past
 `engine.FAR_POST`, which the window never draws; `unknown_id` at `endings.endings[i].when` for a mix's condition on a
-beat that is no visit or scene, and the checks on `fates` and on a `when` on `fate` (`fates.py`); for a condition on `heavier`, `heavier_unended` at it when its `when` names no
+beat that is no visit or scene, or on a ring that is no content ring, and the checks on `fates` and on a `when` on `fate` (`fates.py`); for a condition on `heavier`, `heavier_unended` at it when its `when` names no
 ending (the costs still move until one is fixed), at `.heavier` `bad_value` for a list that is not exactly two,
 `unknown_id` for a cost not in `engine.COSTS` and `duplicate_id` for one named twice, and `unknown_state` at `.is[j]` for
 a cost not in the pair; and `step_unended` at `scenes[i].step` for a scene with a `step` whose
@@ -68,7 +68,8 @@ def _endings(content: Content, calendar: Calendar) -> Iterator[Problem]:
             if f.post is not None and f.post > FAR_POST:
                 yield Problem(f"{where}.figures[{k}].post", "bad_value")
         beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
-        if e.when is not None and any(c.beat not in beats for c in e.when.conditions):
+        rings = {r.id for r in content.rings}
+        if e.when is not None and any(c.beat not in beats if c.ring is None else c.ring not in rings for c in e.when.conditions):
             yield Problem(f"{where}.when", "unknown_id")
         yield from _card(content, e, where)
         yield from check_fates(content, e, where)
