@@ -25,14 +25,14 @@ assert.ok(!letGoLines(morning, inMorning).map(shown).some((l) => l.includes('goe
 // The three forms.
 assert.deepEqual(lines([unseen('Hob Cole')]), [`There's more to this morning with Hob.${tail}`]);
 assert.deepEqual(lines([unseen()]), [`There's more to this morning in the shop.${tail}`]);
-assert.deepEqual(lines([unseen('Hob Cole'), unseen()]), [`There's more to this morning, with Hob and in the shop.${tail}`]);
+assert.deepEqual(lines([unseen('Hob Cole'), unseen()]), [`There's more to this morning, with Hob, and something in the shop.${tail}`]);
 
 // First names, once each, in queue order, joined as a list.
 assert.deepEqual(lines([unseen('Hob Cole'), unseen('Ivy Marsh')]), [`There's more to this morning with Hob and Ivy.${tail}`]);
 assert.deepEqual(lines([unseen('Ivy Marsh'), unseen('Hob Cole'), unseen('Ivy Marsh'), unseen('Amos Rook')]),
   [`There's more to this morning with Ivy, Hob and Amos.${tail}`]);
 assert.deepEqual(lines([unseen('Hob Cole'), unseen('Ivy Marsh'), unseen('Amos Rook'), unseen()]),
-  [`There's more to this morning, with Hob, Ivy and Amos and in the shop.${tail}`]);
+  [`There's more to this morning, with Hob, Ivy and Amos, and something in the shop.${tail}`]);
 
 // A villager named on a visitor line is not repeated unless a beat of their own is unseen.
 const hob = { ...morning.ahead[2]!, who: [{ id: 'hob', name: 'Hob Cole', portrait: 'hob' }] };
@@ -47,5 +47,5 @@ assert.deepEqual(lines([hob]), []);
 
 // A night reads "tonight".
 assert.deepEqual(lines([unseen('Hob Cole')], inNight), [`There's more to tonight with Hob.${tail}`]);
-assert.deepEqual(lines([unseen('Hob Cole'), unseen()], inNight), [`There's more to tonight, with Hob and in the shop.${tail}`]);
+assert.deepEqual(lines([unseen('Hob Cole'), unseen()], inNight), [`There's more to tonight, with Hob, and something in the shop.${tail}`]);
 assert.deepEqual(lines([unseen()], { ...inMorning, id: 'afternoon', label: 'Afternoon' }), [`There's more to this afternoon in the shop.${tail}`]);

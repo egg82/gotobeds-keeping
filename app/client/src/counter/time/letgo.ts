@@ -35,7 +35,7 @@ function unseenLine(preview: EndSlotPreviewView, slot: SlotFacts): string | null
   const shop = unseen.some((beat) => beat.who.length === 0);
   const when = slot.id === 'night' ? 'tonight' : `this ${slot.label.toLowerCase()}`;
   const withWho = first.length === 0 ? '' : `with ${listed(first)}`;
-  const where = first.length === 0 ? 'in the shop' : shop ? `${withWho} and in the shop` : withWho;
+  const where = first.length === 0 ? 'in the shop' : shop ? `${withWho}, and something in the shop` : withWho;
   return `There's more to ${when}${first.length > 0 && shop ? ',' : ''} ${where}. Ending now passes it by.`;
 }
 
