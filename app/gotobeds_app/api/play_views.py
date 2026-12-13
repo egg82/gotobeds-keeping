@@ -187,9 +187,9 @@ class StateView(BaseModel):
     """The line under the strip: "Next cart, Friday: salt, spirits." or, on a cart day, "Josiah's cart today: salt, spirits.";
     None when no cart comes in the days the calendar shows. Not shown on the plaque."""
     week_coming: str | None
-    """The line under the strip that sees the last day for work coming ("Martinmas, Wednesday 11 November: ..."), from
-    the content's `endings.coming.days` before that day through it; None at any other time, once an ending is fixed, or
-    once the walk is certain."""
+    """The day label's last line, under the Assessor's news, that sees the last day for work coming ("Martinmas, Wednesday
+    11 November: ..."), from the content's `endings.coming.days` before that day through it; None at any other time, once
+    an ending is fixed, or once the walk is certain."""
     shelves: list[ShelfView]
     """The front room's arranging shelves, in content order; none once an ending is fixed."""
     introductions: IntroductionsView

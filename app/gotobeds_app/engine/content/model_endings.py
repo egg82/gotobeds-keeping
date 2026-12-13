@@ -6,7 +6,7 @@ Story tab, "Endings"). Which patron or pair has which ending is data; the rule t
 endings: {"day": int >= 1 (the day the ending is decided, and the first its scenes may be placed on),
           "endings": [ending, ...], "light_reach"?: int 0..100 or null (the percent of the simulator's seeded runs
           that should reach the light version of any ending), "coming"?: coming, "source"}
-coming:  {"line": line id (the line under the week strip that sees the last day coming: the day before `day`, when the
+coming:  {"line": line id (the day label's line that sees the last day coming: the day before `day`, when the
           last patron's work can be done), "days": int >= 1 (how many days before that day it shows from)}
 ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one for "patron", two for "mix", none for
           the rest), "finished"?: [patron, ...] (a mix only: whose ways must be finished for it to play),
@@ -80,7 +80,7 @@ class Stand:
 
 @dataclass(frozen=True)
 class Coming:
-    """The line under the week strip that sees the last day for work coming (`api/views/days/week.py`, `coming_line`)."""
+    """The day label's line that sees the last day for work coming (`api/views/days/week.py`, `coming_line`)."""
     line: str
     days: int
     """How many days before the last day the line shows from."""

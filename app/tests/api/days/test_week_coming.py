@@ -1,4 +1,4 @@
-"""The line under the strip that sees Martinmas coming (`api/views/days/week.py`, `coming_line`; docs/decisions/endings.md,
+"""The day label's line that sees Martinmas coming (`api/views/days/week.py`, `coming_line`; docs/decisions/endings.md,
 "The patron who trusts you most picks the ending"): the last day any work can be done is the day before the ending day,
 and from `endings.coming.days` before it through that day the line says so; never once an ending is fixed or the walk
 is certain."""

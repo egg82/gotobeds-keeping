@@ -47,7 +47,7 @@ def cart_line(state: engine.State, world: engine.World) -> str | None:
 
 
 def coming_line(state: engine.State, world: engine.World) -> str | None:
-    """The line under the strip that sees the last day for work coming (`endings.coming`): from its `days` before that
+    """The day label's line that sees the last day for work coming (`endings.coming`): from its `days` before that
     day through it; None before, after, once an ending is fixed, or once the walk is certain, which ends the year first."""
     endings = world.content.endings
     coming = None if endings is None else endings.coming

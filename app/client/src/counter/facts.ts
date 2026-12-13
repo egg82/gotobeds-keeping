@@ -92,7 +92,7 @@ export interface Counter {
   week: WeekDayView[];
   /** The line under the strip: the next cart and its goods, or today's cart; null when none comes in the days shown. */
   week_cart: string | null;
-  /** The line under the cart's that sees the last day for work coming (the API's `week_coming`); null outside its weeks. */
+  /** The plaque's line that sees the last day for work coming (the API's `week_coming`); null outside its weeks. */
   week_coming: string | null;
   /** The vignette a done front-room slot closes on; null when the slot is not done, or at night. */
   closing: LineView | null;

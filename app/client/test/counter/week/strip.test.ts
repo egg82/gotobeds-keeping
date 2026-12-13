@@ -11,7 +11,7 @@ import lapsing from '../fixtures/lapse/state_commission_lapsing.json';
 
 const doc = asDoc(new FakeDocument());
 const counter = counterFrom(lapsing as StateView);
-const list = (week: typeof counter.week, cart: string | null) => asFake(asFake(drawStrip(doc, week, cart, null)).kids[0] as never);
+const list = (week: typeof counter.week, cart: string | null) => asFake(asFake(drawStrip(doc, week, cart)).kids[0] as never);
 const cells = list(counter.week, null).kids.map((k) => (typeof k === 'string' ? null : k)).filter((k) => k !== null);
 
 assert.equal(cells.length, 7, 'seven days');
@@ -23,20 +23,22 @@ assert.ok(said(0).includes('wd:Fri') && said(0).includes('what:Carter'), 'today 
 assert.ok(said(3).includes('due:Bryony due'), 'a deadline names the first name');
 assert.ok(said(6).includes('what:Cobb'), 'Cobb shows on a day that passes');
 assert.ok(said(5).includes('sr:passes by'), 'a passing day says so to a screen reader');
-const todayPasses = asFake(drawStrip(doc, counter.week.map((d, i) => (i === 0 ? { ...d, played: false } : d)), null, null)).querySelector<FakeElement>('.sr');
+const todayPasses = asFake(drawStrip(doc, counter.week.map((d, i) => (i === 0 ? { ...d, played: false } : d)), null)).querySelector<FakeElement>('.sr');
 assert.equal(todayPasses?.text, 'today, passes by', 'today and passing say both');
 assert.ok(said(0).includes('sr:today'), 'today says so to a screen reader');
 
 // The cart line sits under the strip as one paragraph, and is not drawn when the server sends none.
-const withCart = asFake(drawStrip(doc, counter.week, 'Next cart, Friday: salt, spirits.', null)).kids.map((k) => (typeof k === 'string' ? k : k.className + ':' + k.text));
+const withCart = asFake(drawStrip(doc, counter.week, 'Next cart, Friday: salt, spirits.')).kids.map((k) => (typeof k === 'string' ? k : k.className + ':' + k.text));
 assert.deepEqual(withCart.slice(1), ['weekcart:Next cart, Friday: salt, spirits.']);
-assert.equal(asFake(drawStrip(doc, counter.week, null, null)).kids.length, 1, 'no cart, no line');
+assert.equal(asFake(drawStrip(doc, counter.week, null)).kids.length, 1, 'no cart, no line');
 
-// The line that sees Martinmas coming sits under the cart's, and alone when no cart is due.
+// The line that sees Martinmas coming is the plaque's last, under the hours and the Assessor's news; the cart line stays
+// under the strip. No line, nothing drawn.
 const coming = 'Martinmas, Wednesday 11 November: the year\'s grazing ends.';
-const both = asFake(drawStrip(doc, counter.week, 'Next cart, Friday: salt, spirits.', coming)).kids.map((k) => (typeof k === 'string' ? k : k.className + ':' + k.text));
-assert.deepEqual(both.slice(1), ['weekcart:Next cart, Friday: salt, spirits.', `weekcart coming:${coming}`]);
-assert.deepEqual(asFake(drawStrip(doc, counter.week, null, coming)).kids.slice(1).map((k) => (typeof k === 'string' ? k : k.text)), [coming]);
+const plaqueLines = (c: typeof counter) => asFake(plaque(doc, c, false)).kids.map((k) => (typeof k === 'string' ? k : k.className + ':' + k.text));
+assert.equal(plaqueLines({ ...counter, week_coming: coming }).at(-1), `law coming:${coming}`);
+assert.ok(!plaqueLines({ ...counter, week_coming: null }).some((t) => t.startsWith('law coming')));
+assert.equal(asFake(drawStrip(doc, counter.week, 'Next cart, Friday: salt, spirits.')).kids.length, 2, 'the strip draws only the cart line');
 
 // The last day for work is named by its feast, and only on the day the API marks.
 const martinmas = { id: 'martinmas', name: 'Martinmas', hour: null };

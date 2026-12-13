@@ -20,9 +20,8 @@ function cell(doc: Document, d: WeekDayView, today: boolean): HTMLElement {
   return li;
 }
 
-export function drawStrip(doc: Document, week: WeekDayView[], cart: string | null, coming: string | null): HTMLElement {
+export function drawStrip(doc: Document, week: WeekDayView[], cart: string | null): HTMLElement {
   const list = el(doc, 'ol', 'weekstrip', ...week.map((d, i) => cell(doc, d, i === 0)));
   list.setAttribute('aria-label', 'The week');
-  const lines = [...(cart === null ? [] : [el(doc, 'p', 'weekcart', cart)]), ...(coming === null ? [] : [el(doc, 'p', 'weekcart coming', coming)])];
-  return el(doc, 'div', 'weekbox', list, ...lines);
+  return el(doc, 'div', 'weekbox', list, ...(cart === null ? [] : [el(doc, 'p', 'weekcart', cart)]));
 }

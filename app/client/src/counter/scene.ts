@@ -50,7 +50,8 @@ export interface Actions extends Hands {
 }
 
 /** The label under the window: the day (weekday, the village's name, the feast, the moon), the slot with its hours, the
- * water mark and the village's signs in words on a narrow screen, and the Assessor's news (room/assessor.ts). The counter's
+ * water mark and the village's signs in words on a narrow screen, the Assessor's news (room/assessor.ts), and the line that
+ * sees the last day for work coming (`week_coming`). The counter's
  * week strip carries the weekday and the village's name in today's cell (`dated` false), so its plaque keeps the rest. */
 export function plaque(doc: Document, counter: Counter | null, dated = true): HTMLElement {
   const box = el(doc, 'div', 'plaque');
@@ -71,6 +72,7 @@ export function plaque(doc: Document, counter: Counter | null, dated = true): HT
     const phone = phoneShown(lines, water !== null && chalked !== null);
     box.append(...lines.map((l, i) => el(doc, 'span', phone[i] ? 'law' : 'law wide-only', l.text)));
   }
+  if (counter.week_coming !== null) box.append(el(doc, 'span', 'law coming', counter.week_coming));
   return box;
 }
 
@@ -110,7 +112,7 @@ function topBand(doc: Document, counter: Counter | null): HTMLElement {
 function ledgerColumn(doc: Document, counter: Counter | null, parts: Parts, actions: Actions): HTMLElement {
   // Once play is over the end card is the column's only word: no day plaque forecasting a visit, no face, no talk, no notes.
   if (counter?.endCard != null) return el(doc, 'div', 'ledger-col region wall', endCardEl(doc, counter.endCard));
-  return el(doc, 'div', 'ledger-col region wall', ...(counter === null ? [] : [drawStrip(doc, counter.week, counter.week_cart, counter.week_coming)]), plaque(doc, counter, false), parts.portrait, talk(doc, parts.slip, parts.choices),
+  return el(doc, 'div', 'ledger-col region wall', ...(counter === null ? [] : [drawStrip(doc, counter.week, counter.week_cart)]), plaque(doc, counter, false), parts.portrait, talk(doc, parts.slip, parts.choices),
     wallNotes(doc, counter, actions));
 }
 
