@@ -85,7 +85,6 @@ def test_a_kept_unreached_or_unasked_keeping_has_no_such_line(gran: str, asked: 
     assert not set(GRAN_ECHO) & set(_echo_day(gran, asked))
 
 
-@pytest.mark.xfail(strict=True, reason="#1039")
 def test_a_lapsed_keeping_the_shop_asked_for_has_no_such_line_beside_a_cottage_she_asked_for() -> None:
     asked = (("gran", "shop"), ("cottage", "bryony"))
     assert not set(GRAN_ECHO) & set(_echo_day("none", asked, "cottage_kept"))
