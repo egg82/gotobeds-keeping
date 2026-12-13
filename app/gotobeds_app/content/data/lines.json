@@ -2539,7 +2539,7 @@
   {"id": "amos_stomach_indigestion_again", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
     {"text": "It's "},
     {"text": "indigestion", "points_at": [{"kind": "condition", "id": "indigestion"}]},
-    {"text": " again, I believe, and I'd like the peppermint water. I eat late and I eat alone, and I expect that is part of it."}
+    {"text": " again, I believe, and I'd like the peppermint water. I take my supper late, which I know does not help."}
   ]},
   {"id": "amos_stomach_indigestion_again_signs", "speaker": "amos", "mood": "neutral", "source": "draft", "spans": [{"text": "I eat alone these days, and it has come on after every meal", "points_at": [{"kind": "feature", "id": "after_food"}]}, {"text": ". "}, {"text": "My brow has stayed cool the whole time. There is no fever", "points_at": [{"kind": "feature", "id": "feverish"}]}, {"text": "."}]},
   {"id": "amos_stomach_indigestion_ask", "speaker": "amos", "mood": "worried", "source": "draft", "spans": [
