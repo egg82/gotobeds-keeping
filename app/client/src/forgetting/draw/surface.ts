@@ -25,7 +25,8 @@ function rulesBox(doc: Document, ui: Ui): HTMLElement {
   const seen = new Set<string>();
   const rules = ui.table.herbs.filter((h) => !seen.has(h.rule) && seen.add(h.rule))
     .map((h) => el(doc, 'li', '', el(doc, 'b', '', h.short), el(doc, 'span', '', h.rule)));
-  return revealOnOpen(traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules))));
+  const cuts = ui.table.ties.length > 1 ? [el(doc, 'li', '', el(doc, 'b', '', 'Cuts'), el(doc, 'span', '', 'One cut at a time: cutting a second tie ties the first again.'))] : [];
+  return revealOnOpen(traceRules(el(doc, 'details', 'th-guide rules', el(doc, 'summary', 'obj', 'Rules'), el(doc, 'ul', '', ...rules, ...cuts))));
 }
 
 function guideBox(doc: Document, ui: Ui, work: Job, walking: boolean, done: () => void, room: Room): HTMLElement {
