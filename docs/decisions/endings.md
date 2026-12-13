@@ -406,7 +406,7 @@ every shipped ending now has its scenes, and none ships a card.
 The wall and the ledger freeze as they stood: a dawn lapses no commission, gives no ring way and brings no sourcing, so
 nothing falls due and the previews list nothing due. With nothing open, the chapter skip waits on neither, retiring for
 the skip after the ending only the rule that it stops on a ring's slack window (#91); before the ending day it holds. A
-skip or wait from the ending day to day 408 shows nothing passing but the dates, and an empty morning with work frozen
+skip or wait from the ending day to day 408 shows nothing passing but the dates and the ending's winter passage (below), and an empty morning with work frozen
 on the ledger passes on its own. The simulator fails any command, once an ending is fixed, that changes the save beyond
 the time (day, slot, hours, beat, turn), the scenes it records seen, and what that ending's own scenes write: the
 grimoire entries learned on them (the shopkeeper's line on Ebba's list), by their being shown, or by meeting someone in
@@ -421,3 +421,19 @@ in order once an ending is fixed, and the wall's rings with no due day, so no de
 clue is offered that could not be recorded. Whether a way can still be finished collapses to what is recorded
 (`app/gotobeds_app/engine/passing/reach.py`): trust, asking and a commission still on the ledger stand as they are, and only the ending's own
 scenes count as still to come, so Ebba's notes never show a way open that nothing could finish.
+
+**Martinmas is seen coming, and an ending that jumps says where it lands** (#994, design rulings 2026-12-13). From four
+weeks before the last day for work, Martinmas, the day before `endings.day`, through that day, the day label under the
+week strip ends on one line: "Martinmas, Wednesday 11 November: the year's grazing ends, and what you've begun by then
+decides the winter." (`endings.coming` in `story/endings.json`: the line and how many days ahead; the state's
+`week_coming`, gone once an ending is fixed or the walk is certain). It is true on every route, the endings that do not
+jump included. The strip names Martinmas in amber on its cell (`WeekDayView.last_day`, keyed on `endings.day` minus one,
+never on the feast's name). The cart line stays under the strip. On the ending day, every ending whose scenes jump past
+it opens that morning with a herald, before anything else, naming the date its next scene falls on: one scene per ending
+keyed on it, in the voice of someone already met (Bryony, Wat, Lettice, Amos for Spread thin, the shop's narration for
+Everyone else is all right); the broker's is Abner's date line closing `broker_calling`. The pass from the ending day then
+says the ending's winter passage after the composed line: three to five full sentences in the shop's voice, the last
+naming the herald's date (`docs/decisions/days.md`, "Every played day is worth playing"). The scenes on the landing day
+no longer repeat that date. A content check fails an ending that jumps with no passage, a passage whose `day` is not where
+the jump lands or whose `herald` is not a scene keyed on it on the ending day (`content/days_passed/passage_checks.py`),
+and the simulator fails a herald whose speaker was not met before it (`herald_unmet`, `sim/showings.py`).
