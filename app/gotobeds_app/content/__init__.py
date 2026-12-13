@@ -252,8 +252,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      in the cast and no `when`, and only such a visit names one.
   14. Arrivals (`arrivals/checks.py`): `unknown_id`, `arrival_unvoiced` and `arrival_entrances`, as it says; an arrival's
      lines count as heard, said in the shop's voice or the villager's own.
-  15. Days passed (`days_passed/checks.py`): `unknown_id`, `not_shop` and `wrong_cases`, as it says; every fragment
-     counts as heard.
+  15. Days passed (`days_passed/checks.py`, `days_passed/passage_checks.py`): `unknown_id`, `not_shop` and
+     `wrong_cases`, and on the winter passages `herald_unplaced`, `herald_unkeyed`, `wrong_landing`, `feast_untold`,
+     `bad_value`, `missing_passage` and `no_jump`, as they say; every fragment, a passage's lines too, counts as heard.
   16. Years marks (`years_marks/checks.py`): `unknown_state` at a key that is not a band the years can enter,
      `missing_band` for a band left without a line, `unknown_id` and `not_shop`, as it says; every line counts as heard.
   17. Weekday lines (`weekday_lines/checks.py`): `pool_line_names_play_day` at `lines[i].names_weekday` for a line that

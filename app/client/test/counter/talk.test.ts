@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { cueClass } from '../../src/counter/portrait';
-import { atEnd, cueOf, personOf, pointsOf, talkFor, type Item } from '../../src/counter/talk/talk';
+import { atEnd, cueOf, pagerOf, personOf, pointsOf, talkFor, type Item } from '../../src/counter/talk/talk';
 import bryonyState from './fixtures/bryony_state.json';
 import servedTonic from './fixtures/served_tonic.json';
 import walkScene from './fixtures/walk_scene.json';
@@ -73,3 +73,13 @@ const spoken = walkTalk.items.find((i) => i.line.speaker.kind === 'villager') as
 assert.equal(personOf(spoken)?.id, spoken.line.speaker.id);
 assert.equal(talkFor(null, []).items.length, 0, 'an empty counter has nothing to read');
 
+
+// A winter passage's pager is its own: the composed line and the passage lines, then the ending's scenes as a pager
+// beginning again, split by the lines' `winter` field.
+const winterLine = (id: string, winter: boolean): Item => ({ line: { ...(talk.items[0] as Item).line, id, winter: winter ? true : null }, people: [] });
+const run = { items: [winterLine('c', true), winterLine('p1', true), winterLine('p2', true), winterLine('s1', false), winterLine('s2', false), winterLine('s3', false)] };
+assert.deepEqual(pagerOf(run, 0), { at: 0, total: 3 }, 'the passage pager counts the passage alone');
+assert.deepEqual(pagerOf(run, 2), { at: 2, total: 3 });
+assert.deepEqual(pagerOf(run, 3), { at: 0, total: 3 }, 'the first scene line starts a pager of its own');
+assert.deepEqual(pagerOf(run, 5), { at: 2, total: 3 });
+assert.deepEqual(pagerOf(talk, 1), { at: 1, total: talk.items.length }, 'with no winter line one pager runs the whole talk');

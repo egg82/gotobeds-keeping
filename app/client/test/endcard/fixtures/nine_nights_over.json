@@ -1,6 +1,6 @@
 {
- "save_id": 69,
- "commands": 690,
+ "save_id": 1,
+ "commands": 691,
  "day": 417,
  "month": 3,
  "day_of_month": 25,
@@ -186,7 +186,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -416,6 +417,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -443,6 +445,7 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -470,6 +473,7 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -493,6 +497,7 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -512,6 +517,7 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -539,6 +545,7 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -558,10 +565,12 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
    "rings": []
   }
  ],
  "week_cart": "Next cart, Friday: cloves, pearl barley, goose fat.",
+ "week_coming": null,
  "shelves": [],
  "introductions": {
   "on": false,
@@ -589,7 +598,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  }
 }
