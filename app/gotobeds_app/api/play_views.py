@@ -10,8 +10,8 @@ from ..engine.room.dressing import dressing
 from .views.sourcing import SourcingView, sourcing_view
 from .views.bottle import CallWorkView, call_work_view
 from .views.forgetting import ForgetWorkView, forget_work_view
-from .back_room_views import (CostsView, NightWorkView, ReleaseWorkView, RingView, StayUpView, TrustView, costs_view,
-                              night_work_view, release_work_view, stay_up_view, trust_view, wall_view)
+from .back_room_views import NightWorkView, ReleaseWorkView, RingView, StayUpView, night_work_view, release_work_view, stay_up_view, wall_view
+from .views.costs.costs import CostsView, TrustView, costs_view, trust_view
 from .counter_views import CounterView, counter_view
 from .views.wall.ledger import LedgerView, ledger_view
 from .day_views import DayView, MarkView, day_at, day_shown
