@@ -58,6 +58,9 @@ class Hung:
     settled: tuple[str, ...] = ()
     called: tuple[str, int] | None = None
     """(calling case, night) for a ring the shopkeeper called back (`back_room/call.py`); None for any other."""
+    let_lapse: bool = False
+    """The shopkeeper chose to let it give way, serving a reply whose `lapses` names it: it is never renewed, and gives
+    way on its own day."""
 
 
 @dataclass(frozen=True)

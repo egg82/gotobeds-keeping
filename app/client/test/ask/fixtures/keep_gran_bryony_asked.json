@@ -792,7 +792,8 @@
      "season": "harvest",
      "weather": "rain"
     },
-    "renewal": null
+    "renewal": null,
+    "let_lapse": false
    }
   ],
   "night_work": [
@@ -1137,7 +1138,8 @@
      "weather": "snow"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1155,7 +1157,8 @@
      "weather": "snow"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1181,7 +1184,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1207,7 +1211,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1233,7 +1238,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1251,7 +1257,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    },
    {
     "day": {
@@ -1269,7 +1276,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: salt, spirits, ginger.",

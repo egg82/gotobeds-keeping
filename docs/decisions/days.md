@@ -241,7 +241,9 @@ unless it is the morning. The server says it (the state's `end_lands`, from the 
 vocabulary entry). When it lands on the next slot the label is "End morning" as ever.
 The counter shows the week ahead as a strip of seven days at the head of the ledger column, today first (the state's `week`, from the same run as
 `end_lands`): a day play lands on is a raised board and a day that passes is flat and dim, so the greyed cell says it and the label does not.
-A day carries the village's name for it ("Carter", "Cobb", "Chalk") and "<first name> due" where a commission is last servable. Today's cell
+A day carries the village's name for it ("Carter", "Cobb", "Chalk") and "<first name> due" where a commission is last servable,
+and "<strip> due" on a ring's last renewable day, the ring's own short label ("Ferry due"; a ring chosen to give way shows on
+no day; design ruling, #963). Today's cell
 carries the weekday and the village's name, so the plaque under it keeps the hours and the law, and the back room's plaque keeps its own date. The
 End sheet says what the skipped days pass in the same composed line the page shows after them (`skip_line`), not a second composer, without the count ("Three days later."): its button already says where play lands. A pass that has only the count to say leaves `skip_line` empty, and the sheet keeps "The day ends and the next begins."; when `skip_line` is said, it stands where that line would. The page does no
 date arithmetic, and the strip changes no state.

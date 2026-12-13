@@ -1035,7 +1035,8 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
-   ]
+   ],
+   "rings": []
   },
   {
    "day": {
@@ -1053,7 +1054,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1079,7 +1081,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1097,7 +1100,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1123,7 +1127,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1149,7 +1154,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -1175,7 +1181,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   }
  ],
  "week_cart": "Next cart, Tuesday: cloves, pearl barley, goose fat.",

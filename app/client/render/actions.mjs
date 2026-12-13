@@ -79,6 +79,11 @@ const PLANTS = {
     const end = document.querySelector('[data-action="end_slot"]');
     end.lastElementChild.textContent = end.textContent.replaceAll('\u00a0', ' ');
   }],
+  'a listed ring\'s Renew back on the wall': ['back room, a ring due this week on the night list', () => {
+    const renew = document.querySelector('[data-action="renew_slip"]').cloneNode(true);
+    renew.dataset.action = 'renew';
+    document.querySelector('.renew-bar').append(renew);
+  }],
   'a bar control drawn twice': ['resting, with a commission on the wall', () => {
     const calendar = document.querySelector('[data-action="open_calendar"]');
     calendar.after(calendar.cloneNode(true));

@@ -50,7 +50,7 @@ def test_wats_visit_is_told_what_the_chart_showed_and_the_whole_run_checks_out()
 
 def test_wats_visit_has_kits_keeping_renewed_and_threaded_and_the_whole_run_checks_out():
     renewed = _whole_run_checks(*KEPT)
-    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 4  # Kit's, Gran's, and two of Mother Sedge's: two share night 46
+    assert dict(renewed.state.results)["wat_kit_renewal"] == "kit_kept" and keepings_paid(renewed.state) == 3  # Kit's, Gran's and the almswoman's; the ferryman, chosen to give way on day 40, is never renewed
 
 
 @pytest.mark.parametrize("asked_by", GRAN_ASKED_BY)
