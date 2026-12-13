@@ -133,8 +133,10 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       a key of `HOLD_BANDS`, "is": [band, ...] (at least 1)} (only while that reading of the marsh's hold
                       stands in one of these bands: `marsh/hold.py`), or {"asked": villager id, "is": ["never" |
                       "asked", ...]} (only while that villager has, or has not, asked for a keeping the shop
-                      promised), or {"terms": patron id, "is": ["rarity" | "secret" | "nothing", ...]} (only while
-                      the last terms that patron was paid on are of one of these kinds), or {"ending": ending id,
+                      promised), or {"terms": patron id, "job"?: visit id, "is": ["rarity" | "secret" | "nothing",
+                      ...]} (only while the last terms that patron was paid on, or with `job` the terms that visit of
+                      theirs was paid on, are of one of these kinds; `job` on any other kind is `conflicting_fields`
+                      at `.job`), or {"ending": ending id,
                       "is": [colouring, ...]} (only once that ending is reached, so coloured), or {"door": ending id,
                       "is": [patron id | "none", ...]} (only once that ending is reached with one of them at its
                       door), or {"fiction": one of `FICTIONS`, "is": [colouring, ...]} (only once the ending

@@ -54,7 +54,14 @@ goes on to Coldhythe with the salt and spirits." with nothing bought, "...with t
 strip, at the panel's normal text size, names the lots: "Next cart, Friday: salt, spirits." or "Josiah's cart today: salt,
 spirits.". A commission lacking an input a cart lot brings says where and when, in the existing shape: "Needs mustard seed
 · Josiah's cart, Friday" for the soonest cart day on or before its due day (`LedgerView.cart_next`, from `lots.needs`). That line replaces the ingredient's own where-line on the wall note (the page leaves
-the ingredient out of the generic lines, keyed on its id); the generic line stays where no dated line exists.
+the ingredient out of the generic lines, keyed on its id); the generic line stays where no dated line exists. When the
+soonest cart is today's, the line says "Needs mustard seed · Josiah's cart, this afternoon" (`lots.needs_today`), never the
+day's date. When that is the only cart left that brings the input before the promise falls due, today's or a later one, the
+line ends "· No other cart brings it before this falls due." (`lots.last`, `CartDayView.last`). On the cart afternoon, ending
+the slot with that lot unbought adds, under the line that the cart goes on, one line for each such promise in ledger order:
+"No other cart brings camphor before Ivy's camphor ointment is due." (`lots.unbought_last`, `EndSlotPreviewView.cart_last`).
+A recipe holds at most one input whose first source is the cart, because the note carries one cart line (`two_cart_first`,
+`source_checks.py`). The make sheet reads the same line for the promise chosen (`docs/decisions/counter.md, "A promised remedy is set aside, and collected"`).
 When a pool promise lapses, the End sheet's lapse says the last chance it had, under its own line: "Josiah's cart had mustard seed on
 Friday." for the last cart day inside its window (`promise_days` back from its due day) that carried an input the shop
 lacked (`LedgerView.cart_missed`, from `lots.missed`). When that day's lot was bought and a later make set aside for
@@ -176,14 +183,17 @@ night), under the patron's picks at the counter on a phone, and on the counter t
 (`docs/decisions/principles.md`, "One action, one word, one place").
 
 Terms move no trust. Each job's term is recorded on the save (`State.terms`) for the endings, and a scene may key on
-the kind a patron was last paid in, through a `when` on `terms`. Only scenes wait on terms, as on trust.
+the kind a patron was last paid in, through a `when` on `terms`. A line about one particular job names that job as the
+`when`'s `job` and reads what that job was paid in, whatever the patron paid later (#1050). Only scenes wait on terms, as
+on trust.
 
 Every patron night job offers terms, not only each patron's first: asked once and then gone, terms would be a mechanic
 introduced and dropped (design ruling on #96, follow-up). A choice nothing reacts to doesn't ship, so every kind of term
 a job offers is answered by a scene at that patron's next visit, keyed on the kind. After the patron's first terms job,
 the scene also keys on that job's own result: when the job lapses, the last terms paid are an earlier job's, and the
 line would answer the wrong job. A patron's last job, with no visit of theirs after it (Abner's day-276 releasing), is
-answered by the endings, which read `State.terms` through the same `when`. The loader checks that every term has one
+answered by the endings, which read `State.terms` through the same `when`. A scene that names the job (`job`) answers it
+wherever it is placed after the job settles. The loader checks that every term has one
 of these readers (`app/gotobeds_app/content/terms/readers.py`).
 
 Which patron offers what is content, from the rulings: Bryony a sundew or nothing (her routes are the May fair's
