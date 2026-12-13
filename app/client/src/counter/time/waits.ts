@@ -8,6 +8,7 @@ export interface Option {
   id: string;
   label: string;
   arrives: DayView;
+  slot: string;
 }
 
 /** An option opened: what waiting for it passes and what lapses. */
@@ -21,7 +22,7 @@ export interface Detail {
 export async function loadOptions(saveId: number, fetcher: typeof fetch = fetch): Promise<Option[]> {
   const got = await getWaitable(saveId, fetcher);
   if (!got.ok) return [];
-  return got.value.flatMap((w): Option[] => (w.arrives === null ? [] : [{ id: w.id, label: w.name, arrives: w.arrives }]));
+  return got.value.flatMap((w): Option[] => (w.arrives === null || w.slot === null ? [] : [{ id: w.id, label: w.name, arrives: w.arrives, slot: w.slot }]));
 }
 
 /** The preview of the one option opened, as the API has it now; null when it cannot be had. */

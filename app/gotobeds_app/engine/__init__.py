@@ -22,18 +22,18 @@ modules.
   done slot it counts the draws of its closing vignette (`counter/idle.py`).
 - `WaitFor(target)` gives up the rest of the current day, whatever the slot (a closed one too, and with hours left
   or not), and passes days until `target` (the id of a feast or event) next begins: the first day after today on
-  which it holds and did not hold the day before. The new day is that day, its morning slot entered as above.
+  which it holds and did not hold the day before. The new day is that day, its morning slot entered as above; from a morning whose afternoon accepts one of `target`'s sourcings, today's afternoon instead (`wait.py`).
   Refusal codes, in order: `unknown_target` (no feast or event has the id), `no_such_day` (it does not begin within the
   next 400 days), then `past_the_walk` (the last years are paid and it begins on the walk's day or after), then `played_day_between` (`counter/visits.py`), then `lands_empty` (the arrival morning would pass
   on its own: `wait.py`), then `no_sourcing_on_arrival` (the carter's: none of his sourcings would be accepted that afternoon).
   Nothing but the day, slot, hours and turn changes, except what `counter/visits.py` adds: today's beats let go and commissions past due resolved (`beat`, `ledger`, `results`).
 - `preview_wait(state, calendar, target) -> WaitPreview` says what `WaitFor(target)` would do, with the same refusal codes
   (`played_day_between` included) and without changing anything. `days` holds the `DayFacts` of every day that passes: today through the day before the
-  arrival (never empty, in order, each day once). `arrives` is the `DayFacts` of the arrival day, `target` the id asked
+  arrival (in order, each day once; empty only for a wait to this afternoon). `arrives` is the `DayFacts` of the arrival day, `slot` the slot it lands on, `target` the id asked
   for, and `due` what falls due on `days` (a tuple of `Due(day, kind, ref)`, the commissions falling due, those today's let-go beats open included: `counter/visits.py`, and the rings giving way: `back_room/wall.py`).
   Invariant: when `apply(state, WaitFor(t), calendar)` succeeds, `preview_wait(state, calendar, t)` succeeds, the
   resulting state's day is `arrives.day`, `days` are exactly the days from `state.day` up to it, and the result is
-  `state` with that day's morning entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `counter/visits.py`
+  `state` with that day's `slot` entered and `turn` + 1 (plus the `beat`, `ledger` and `results` changes `counter/visits.py`
   gives; with no content they never change). When `apply` refuses, `preview_wait` refuses with the same code.
 - `preview_end_slot(state, world) -> EndSlotPreview` says what `EndSlot()` would do and changes nothing (`end_slot.py`):
   `ahead` is every beat still ahead in the slot as an `Ahead(beat, kind, effect, due)` (a diagnosis visit with a

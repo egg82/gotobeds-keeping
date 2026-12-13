@@ -45,6 +45,6 @@ export function needsLines(needs: NeedView[]): string[] {
   return [...groups].map(([where, group]) => (where === '' ? `Needs ${namesText(group, true)}` : `Needs ${namesText(group, true)} · ${where}`));
 }
 
-function listed(words: string[]): string {
+export function listed(words: string[]): string {
   return words.length <= 1 ? (words[0] ?? '') : `${words.slice(0, -1).join(', ')} and ${words[words.length - 1] ?? ''}`;
 }

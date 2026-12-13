@@ -8879,6 +8879,15 @@
           "arrives": {
             "$ref": "#/components/schemas/DayView"
           },
+          "slot": {
+            "type": "string",
+            "enum": [
+              "morning",
+              "afternoon",
+              "night"
+            ],
+            "title": "Slot"
+          },
           "due": {
             "items": {
               "$ref": "#/components/schemas/DueView"
@@ -8899,6 +8908,7 @@
           "target",
           "days",
           "arrives",
+          "slot",
           "due",
           "passing"
         ],
@@ -8933,6 +8943,22 @@
               }
             ]
           },
+          "slot": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "morning",
+                  "afternoon",
+                  "night"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Slot"
+          },
           "refused": {
             "anyOf": [
               {
@@ -8951,6 +8977,7 @@
           "name",
           "kind",
           "arrives",
+          "slot",
           "refused"
         ],
         "title": "WaitableView",

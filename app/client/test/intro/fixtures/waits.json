@@ -344,6 +344,7 @@
     "season": "winter",
     "weather": "fog"
    },
+   "slot": "morning",
    "due": [],
    "passing": []
   }

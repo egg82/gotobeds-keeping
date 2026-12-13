@@ -9,7 +9,9 @@ from gotobeds_app.engine import (
     NIGHT_WORK_HOURS, Next, Refused, Serve, Slot, State, Unthread, Wait, World, apply, content_from_data, counter,
     from_wire, is_shut, mornings_slept, new_game, release_work, to_wire, trust,
 )
+from gotobeds_app.engine.endings.fixed import fixed_everything
 from tests.back_room_contract.build import Case
+from tests.ending_contract.shipped_walk import fates_met, shipped_world
 from tests.minigames.unthread.sample import first, maud
 from tests.visits_contract.build import calendar, refusal, to_slot
 
@@ -81,6 +83,14 @@ def test_the_slept_morning_passes_on_its_own_and_its_visitor_comes_in_the_aftern
     assert counter(after, w) == "v_reg"
     gone = apply(after, Next(), w)
     assert [o.visit for o in gone.ledger] == ["v_reg"]
+
+
+def test_a_whole_releasing_records_releasing_and_leaves_everyone_else_all_right_open() -> None:
+    w = world()
+    night = fates_met(owed(w))
+    assert fixed_everything(night, shipped_world())
+    after = apply(night, Unthread("v_pat", WHOLE), w)
+    assert after.workings == (*night.workings, (night.day, "releasing")) and fixed_everything(after, shipped_world())
 
 
 def test_a_partial_releasing_leaves_the_ring_on_the_wall_let_out() -> None:
