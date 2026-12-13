@@ -55,7 +55,9 @@ GRAN = ("bryony_keep_gran", "bryony_asked")
 READERS: Mapping[str, tuple[tuple[str, str], ...]] = {
     "echo_bryony_tea_never_came": (("bryony_gran_tired", "bryony_sleep_tea"),),
     "echo_gran_lapsed": (GRAN,),
+    "echo_gran_lapsed_buried": (GRAN,),
     "echo_gran_lapsed_offered": (("bryony_keep_gran", "you_asked"),),
+    "echo_gran_lapsed_offered_buried": (("bryony_keep_gran", "you_asked"),),
     "echo_cottage_promise_lapsed": (("bryony_keep_cottage", "bryony_asked_cottage"),),
     "echo_nan_undo_lapsed": (("nan_undo_gran", "nan_undone"),),
     "echo_yesterday_promise_lapsed": (("abner_maud_yesterday", "abner_release_yesterday"),),
@@ -73,6 +75,13 @@ READERS: Mapping[str, tuple[tuple[str, str], ...]] = {
     "echo_wilf_promise_lapsed": (("wilf_forget", "wilf_forget_owed"),),
     "echo_tom_promise_lapsed": (TOM,),
 }
+
+
+TWINS: Mapping[str, tuple[str, ...]] = {
+    "echo_gran_lapsed": ("echo_gran_lapsed_buried",), "echo_gran_lapsed_buried": ("echo_gran_lapsed",),
+    "echo_gran_lapsed_offered": ("echo_gran_lapsed_offered_buried",), "echo_gran_lapsed_offered_buried": ("echo_gran_lapsed_offered",),
+}
+"""The readers of one promise that differ only in how the cottage ended, so one alone does not leave it unread."""
 
 
 def _quiet(scene_id: str) -> Change:
@@ -99,7 +108,7 @@ def test_the_held_list_is_empty() -> None:
 
 @pytest.mark.parametrize("scene_id", sorted(READERS))
 def test_each_lapse_reader_is_what_reads_its_promise(unread: Callable[..., set[tuple[str, str]]], scene_id: str) -> None:
-    assert unread(_quiet(scene_id)) == set(READERS[scene_id])
+    assert unread(_both(_quiet(scene_id), *(_quiet(twin) for twin in TWINS.get(scene_id, ())))) == set(READERS[scene_id])
 
 
 def test_the_shipped_content_with_its_held_list_has_no_problem(shipped_data: Mapping[str, Any]) -> None:
@@ -135,7 +144,8 @@ def test_each_promise_of_a_visit_needs_its_own_reader(unread: Callable[..., set[
 def _gran_lines(*extra: str) -> Change:
     def change(data: dict[str, Any]) -> None:
         refused = next(s for s in data["scenes"] if s["id"] == "echo_gran_refused")
-        next(s for s in data["scenes"] if s["id"] == "echo_gran_lapsed")["lines"] = [*refused["lines"], *extra]
+        for scene in ("echo_gran_lapsed", "echo_gran_lapsed_buried"):
+            next(s for s in data["scenes"] if s["id"] == scene)["lines"] = [*refused["lines"], *extra]
     return change
 
 
