@@ -143,6 +143,15 @@
    "ebba_notes": []
   },
   {
+   "id": "honey",
+   "kind": "ingredient",
+   "name": "Honey",
+   "icon": "honey",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
    "id": "reed_salve",
    "kind": "remedy",
    "name": "Salve for reed cuts",
