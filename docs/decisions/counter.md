@@ -288,9 +288,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   draws a villager twice while another available one with visits left has not come (`customer_round`,
   `app/gotobeds_app/sim/story/rounds.py`). It changes who is drawn on days 1 and 2 of a new game; save 6's replay and resume view were
   unchanged.
-- **Letting one go leaves no record.** A customer let go records nothing on the save, so a let-go customer changes no
-  result a later beat or the replay contract reads; one served records its outcome like any diagnosis, and its
-  villager's page records the case once. Meeting is a separate fact from a result: `State.met` is the one record
+- **Letting one go records `"left"`.** A customer let go at the counter records `"left"` and goes on `State.let_down`,
+  which its echo reads (see "An ordinary customer let down is echoed"); one the slot's end takes before it reaches the
+  counter records nothing. One served records its outcome like any diagnosis, and its villager's page records the case
+  once. Until format 11 a customer let go recorded nothing (#1004). Meeting is a separate fact from a result: `State.met` is the one record
   of who has been met, written wherever a beat of theirs reaches the counter (`meet` in `app/gotobeds_app/engine/counter/visits.py`: a beat let
   go or acted on, a serve, a trade, a decline; a beat let go unreached writes nothing). A customer let go is met, so
   their arrival plays once in the game, even when a repeating scene of theirs is passed over again, and a story beat
@@ -584,12 +585,39 @@ Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_g
 A commission with work promised on it can be let go from its wall note, and a lapsed calling that stays from its night
 slip (`LetItGo`, `app/gotobeds_app/engine/counter/lapsing/let_it_go.py`). It settles as its lapse would, only sooner: the same
 `"none"` result and the same trust cost, a promise broken for work promised and nothing for a stay, whose lapse already
-paid. A stay is ended with it, so the object goes back and the late call is not offered. The button asks first, and the
+paid. An ordinary customer's promise let go records `"let_go"` instead, so its echo can tell it from a lapse (see "An
+ordinary customer let down is echoed"). A stay is ended with it, so the object goes back and the late call is not offered. The button asks first, and the
 confirm says the cost, and, for a first offer whose second offer follows only an unmet or left first, that the patron
 will not offer it again. There is no new outcome: a stay let go is recorded in `State.let_go`, which the listing reads
 (`app/gotobeds_app/engine/back_room/call.py`, `end_stay`). A commission whose remedy is set aside never
 lapses, so it is refused. A commission not yet promised is turned down instead, which keeps its echo. It exists so a player who will not do the
 work is not held to it night by night until its date.
+
+## An ordinary customer let down is echoed
+
+An ordinary customer who goes without their remedy is noticed later, by a line on a later morning (design ruling on
+#1004, #1022, #1024). Three endings count, each written to `State.let_down` with the day its echo counts from: turned away
+at the counter (`"left"`, the visit's day), a promise let go (`"let_go"`) or lapsed (`"none"`), both from the due day. A
+let-go on a commission that already lapsed writes nothing, so the lapse keeps its own echo. The echoes are castless riding
+scenes, one condition shape for all of them: `{"pool": "<villager>", "is": [<results>]}`, read as "this villager's latest
+ending of this result is due today" (`app/gotobeds_app/engine/counter/pool_echo.py`).
+
+- **When.** On the first played day after the ending's day that is not quiet, never before day 3: a day-one refusal echoes
+  on the first played day from 3, so days 1 and 2 play as before.
+- **How often, decided in code** (`customers.json`, `echoes`, data the tuning pass adjusts): at most one pool echo a
+  played day (`per_day`); at most one of each kind per villager a season (`per_season`); each villager's lines of one
+  kind are said in turn, once each, then that kind is silent for the save.
+- **Held, bounded.** An echo that finds its day full waits for the next played day with room, at most `hold` (3) played
+  days past its first; then it is dropped, and the command route logs `pool_echo.dropped` with ids and counts.
+- **Counted when shown.** Echoes ride after the morning's beats. One that never reaches the counter because the slot
+  ended is as if it never came: not said, not counted, and still due.
+- **Who has them.** A content check (`no_echo`, `app/gotobeds_app/content/customers/echoes.py`) wants a decline echo for
+  every villager with a pool visit, and let-go and lapse echoes for every villager with an owed pool visit, read from the
+  fields: Cobb has no pool visit and Nan no owed one, so neither has the kinds they cannot reach. Nan's decline echoes
+  also need her alive, by field.
+- **Lines stay true when late.** An echo can show days after the ending, so its line makes no claim about how long ago
+  it was ("this week", "the morning after" and spans of days were reworded by design).
+- **Rejected:** a scene per visit and result (48 scenes per token); one shape keyed on the villager covers every visit.
 
 ## Every visit ends with the visitor going
 
@@ -664,8 +692,10 @@ Reading a counter case is the same shape all year, and by green the regulars' ca
 4: "quick, pleasant logic snacks at first and like chores by April"). Green adds one new kind of row: one whose evidence
 is what the shopkeeper wrote the last time this trouble came in (design ruling on #770). A feature naming a case family
 carries a `family` field beside `ring` (`content/data/cases.json`), the line that family's visits open on, and the case
-view (`GET /api/saves/{save_id}/cases/{case_id}`) sends that family's grimoire record written last on the save with
-it, as the villager's page shows it: what was asked, the day, and what it came to.
+view (`GET /api/saves/{save_id}/cases/{case_id}`) sends that family's grimoire record written last on the save that was
+seen to (a remedy given, not lapsed, let go or turned away), else the one written last, as the villager's page shows it:
+what was asked, the day, and what it came to. A refusal or a let-go after a served visit leaves the served visit's
+evidence on the chart, while the page lists both ("Not seen to.", "Had to let it go."; design ruling on #1004).
 
 Such a row is evidence only, a pointer and not a column (design ruling on #787): it has no marks and no cells. No
 condition's `has` and no truth names it (the case format refuses either, `unknown_id`), marking it is refused
