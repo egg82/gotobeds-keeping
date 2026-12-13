@@ -10,6 +10,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import Command, Refused, State, World, apply, last_slot, new_game, over
 
 from .players import PLAYERS, Player, every_command
+from .players.declining import plain as engine_command
 from .readout import Readout
 from .replay import check_replay
 from .sweep.shard import owned
@@ -74,7 +75,7 @@ def _advance(state: State, library: Library, world: World, player: Player, rng: 
     refused = 0
     choices = [player(state, library, world, rng) for _ in range(RETRIES)]  # every retry is asked: each may draw from `rng`
     for command in chain(choices, every_command(state, library, world)):
-        after, bad = (attempt if checked else plain)(state, command, world)
+        after, bad = (attempt if checked else plain)(state, engine_command(command), world)
         if after is not None or bad:
             return command, after, bad, refused
         refused += 1
@@ -118,13 +119,15 @@ def play(library: Library, seed: int, player: str, target_day: int, max_steps: i
         if state.day >= target_day or found or (state.ending is not None and over(state, world)):
             break
         on = checked is True or (checked is not False and state.day in checked)
-        command, after, found, spent = _advance(state, library, world, chooser, rng, on)
+        chosen, after, found, spent = _advance(state, library, world, chooser, rng, on)
+        command = None if chosen is None else engine_command(chosen)
         refused += spent
         if command is not None and (after is not None or found):
             log.append(command)
             afters.append(after)
         if after is not None and command is not None:
             readout.record(state, after, world, command)
+            readout.lapses.decline(state, world, chosen)
             missed = readout.misses.record(state, after, world, command)
             seen = showings.record(after, world) + collected.record(state, after, world) + missed
             if forks and on:

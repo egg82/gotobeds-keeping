@@ -2630,6 +2630,10 @@
               }
             ]
           },
+          "flips_mark": {
+            "type": "boolean",
+            "title": "Flips Mark"
+          },
           "first": {
             "type": "boolean",
             "title": "First"
@@ -2652,6 +2656,7 @@
           "refused",
           "sticks_mark",
           "mark_on",
+          "flips_mark",
           "first"
         ],
         "title": "CallWorkView",
@@ -4137,6 +4142,10 @@
               }
             ]
           },
+          "flips_mark": {
+            "type": "boolean",
+            "title": "Flips Mark"
+          },
           "first": {
             "type": "boolean",
             "title": "First"
@@ -4155,6 +4164,7 @@
           "short_of_memories",
           "sticks_mark",
           "mark_on",
+          "flips_mark",
           "first"
         ],
         "title": "ForgetWorkView",
@@ -5961,6 +5971,10 @@
               }
             ]
           },
+          "flips_mark": {
+            "type": "boolean",
+            "title": "Flips Mark"
+          },
           "first": {
             "type": "boolean",
             "title": "First"
@@ -5980,6 +5994,7 @@
           "holds_till",
           "sticks_mark",
           "mark_on",
+          "flips_mark",
           "first"
         ],
         "title": "NightWorkView",
@@ -6958,6 +6973,10 @@
               }
             ]
           },
+          "flips_mark": {
+            "type": "boolean",
+            "title": "Flips Mark"
+          },
           "one_tap": {
             "type": "boolean",
             "title": "One Tap"
@@ -6993,6 +7012,7 @@
           "rules_out_stay_up",
           "sticks_mark",
           "mark_on",
+          "flips_mark",
           "one_tap",
           "line",
           "first"
@@ -7118,6 +7138,10 @@
               }
             ]
           },
+          "flips_mark": {
+            "type": "boolean",
+            "title": "Flips Mark"
+          },
           "night_work": {
             "type": "boolean",
             "title": "Night Work"
@@ -7132,6 +7156,7 @@
           "line",
           "sticks_mark",
           "mark_on",
+          "flips_mark",
           "night_work"
         ],
         "title": "RenewalView",

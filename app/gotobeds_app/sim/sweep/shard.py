@@ -5,7 +5,7 @@ read the shard's own runs only, so a shard writes what its runs did not reach (`
 `tools/check_sweep_summaries.py` fails what no shard reached."""
 
 import zlib
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import TypeVar
 
@@ -52,14 +52,21 @@ def owned(seed: int, player: str) -> bool:
 
 _ALL: list[str] = []
 _OWNED: list[str] = []
+_SLICED: list[Callable[[Sequence[str]], list[int]]] = []
+
+
+def sliced(keep: Callable[[Sequence[str]], list[int]] | None) -> None:
+    """Play only the runs `keep` picks from each call's names (`slice.py`'s `Slice.keep`), or every run with None."""
+    _SLICED[:] = [] if keep is None else [keep]
 
 
 def mine(steers: Sequence[tuple[int, str]]) -> list[int]:
-    """The positions in `steers`, each a run's (seed, name), of those this shard plays; every name is recorded for the
-    summary, so the shards' lists can be checked to hold every run once."""
+    """The positions in `steers`, each a run's (seed, name), of those this shard plays (of the slice's, with one in use);
+    every name in play is recorded for the summary, so the shards' lists can be checked to hold every run once."""
     names = [f"{seed}:{name}" for seed, name in steers]
-    keep = [i for i, (seed, name) in enumerate(steers) if owned(seed, name)]
-    _ALL.extend(names)
+    chosen = _SLICED[0]([name for _, name in steers]) if _SLICED else range(len(steers))
+    keep = [i for i in chosen if owned(*steers[i])]
+    _ALL.extend(names[i] for i in chosen)
     _OWNED.extend(names[i] for i in keep)
     return keep
 

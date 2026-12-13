@@ -22,9 +22,13 @@ from pathlib import Path
 from typing import Any
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Burn, CallBack, Command, EndSlot, Renew, State, Thread, World, forget_work, holds_through, renewals
+from gotobeds_app.engine import (
+    Burn, CallBack, Choose, Command, EndSlot, Refused, Renew, Serve, State, Thread, World, apply, forget_work,
+    holds_through, renewals,
+)
 
 from ..players import Player
+from ..players.declining import Declined, Why, promised_kind
 from .placed import LET_GO, placed_days
 from .steer import Aim, asking, once_per_state, steered
 from .trust import trust_aims
@@ -114,8 +118,20 @@ def on_its_last_night(state: State, world: World, command: Command) -> Command:
     return next(due, EndSlot())
 
 
+def night_work_kind(state: State, world: World, command: Serve | Choose) -> str | None:
+    """The kind of promise (`"works"`, `"calls"` or `"forgets"`) `command` makes when it serves or picks for a visit an
+    answer that leaves it owed a keeping, a calling back or a forgetting; None when it makes none."""
+    try:
+        after = apply(state, command, world)
+    except Refused:
+        return None
+    kind = promised_kind(state, after, command.visit)
+    return kind if kind in ("works", "calls", "forgets") else None
+
+
 def route_player(route: Route) -> Player:
-    """The steered player for `route`'s aims; it ends the slot in place of a harmful working on a harmless route, and
+    """The steered player for `route`'s aims; on a harmless route it declines in place of promising night work
+    (`night_work_kind`, for `Why.NIGHT_WORK`), and ends the slot in place of a harmful working, and
     of a renewal before the ring's last night or a forgetting before its due night on a route that works late, and asks
     for each sourcing the route `asks` whenever it comes."""
     player = steered(route.aims)
@@ -126,6 +142,8 @@ def route_player(route: Route) -> Player:
 
     def held(state: State, library: Library, world: World, rng: random.Random) -> Command:
         command = player(state, library, world, rng)
+        if route.harmless and isinstance(command, Serve | Choose) and (kind := night_work_kind(state, world, command)):
+            return Declined(command.visit, Why.NIGHT_WORK, kind)
         if route.harmless and isinstance(command, HARMFUL):
             return EndSlot()
         return on_its_last_night(state, world, command) if route.late else command

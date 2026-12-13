@@ -380,6 +380,7 @@
     "season": "green",
     "weather": "fog"
    },
+   "flips_mark": false,
    "first": true
   }
  ],

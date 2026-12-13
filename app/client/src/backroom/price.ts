@@ -5,10 +5,12 @@ import { dayText, takesFigure } from '../counter/facts';
 import { change, figure, plural, type Figure, type Part } from '../counter/figure';
 
 /** What a night's work does to the church door's next reading on `mark_on`, from the API's `sticks_mark`, so the Assessor's ladder is
- * seen coming; null when no reading comes. A releasing never sticks it, so its words say whether it still does. */
-export function markText(sticks: boolean | null, releasing: boolean, on: DayView | null): string | null {
+ * seen coming; null when no reading comes. A releasing never sticks it, so its words say whether it still does. One that
+ * turns the week's "will stay still" to a move (the API's `flips_mark`) says it moves after all. */
+export function markText(sticks: boolean | null, releasing: boolean, on: DayView | null, flips: boolean): string | null {
   if (sticks === null || on === null) return null;
   const mark = `The church door's water mark will ${sticks ? 'stay still on' : 'move on'} ${dayText(on)}`;
+  if (flips) return `${mark} after all`;
   if (releasing) return sticks ? `${mark} all the same` : mark;
   return sticks ? mark : `${mark} all the same`;
 }
@@ -58,5 +60,5 @@ export function sidePriceOf(work: NightWorkView, costs: CostsView): ((name: stri
   const at = { ...costs, takes_last_years: side.takes_last_years, years_after_next: side.years_after_next,
     room_after_next: side.room_after_next };
   return (name) => priced([takesFigure(work.hours), costFigure(side.years), `Holding ${name} too costs a year more.`,
-    holdsText(work), markText(work.sticks_mark, false, work.mark_on), yearsAfterParts(at), lastYearsText(at)]);
+    holdsText(work), markText(work.sticks_mark, false, work.mark_on, work.flips_mark), yearsAfterParts(at), lastYearsText(at)]);
 }
