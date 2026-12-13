@@ -788,3 +788,19 @@ keep one each: in each, any other answer withholds the need, repeats the first i
   son away from him, so a player would read it as the wrong answer.
 - **Rejected:** sharing the plain releasing between the two Maud's-years replies. After the night no `when` could tell
   them apart, so the warned reply could have no mark of its own.
+
+## A promise that lapsed is read from what was promised
+
+A visit that stands `none` was one the player took work from and never did. A scene that answers it has to know which
+promise it was, since a visitor cannot thank you for a remedy that was made, or ask after one that was not. So the
+reading goes back to the reply, and nothing new is stored: every save already holds it.
+
+- A diagnosis is served once, and only a serve that owes work leaves the visit on the ledger to lapse. The reply is the
+  outcome that serve on `State.diagnosed` comes to.
+- A diagnosis opened and never served stands `none` with nothing on `State.diagnosed`. It reads as no promise: the
+  visitor was never told anything would come.
+- An ask visit let go records `left`, so a `none` there is always a pick that owed work. Where several such picks differ
+  only in who asked (Gran's asks by Bryony and by someone else, say), the one whose asking `State.asked` holds is the
+  promise.
+- A `when` on `lapsed` names visits and the outcomes it waits on. It holds when one of those visits broke the promise of
+  a listed outcome, and `never` holds while none did.
