@@ -58,6 +58,7 @@ def test_on_the_cough_route_tom_coughs_at_his_door_and_on_lady_day_and_comes_bac
     assert results.get("tom_lady_day_cough") == "seen" and "tom_lady_day" not in results
     door = opening(done.state, "tom_bottle")
     assert door[0] == "tom_bottle_coughs" and "tom_bottle_cottage_cough" in door and "tom_bottle_cottage" not in door
+    assert CONTENT.customers is not None
     toms = {i for i, c in enumerate(CONTENT.customers.pool) if CONTENT.visit_by_id[c.visit].villager == "tom"}
     assert toms and toms <= holding(done.state, WORLD), "Tom's pool opens after Lady Day on this route too"
     assert news_days(done.state, "tom", "tom_news_cough_gone", range(55, 80))

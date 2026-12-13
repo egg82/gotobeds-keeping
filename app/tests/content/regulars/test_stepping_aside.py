@@ -47,7 +47,7 @@ def settled(beat: str, state: str, day: int) -> bool:
 def combos(keyed: Sequence[str], day: int | None = None) -> list[engine.State]:
     """A state for each combination of the keyed beats' states that the keyed visits' own `when`s allow; with `day`, not
     those that stand a beat in a state it has settled out of by that day (`settled`)."""
-    out = []
+    out: list[engine.State] = []
     for picked in product(*([s for s in states(b) if day is None or not settled(b, s, day)] for b in keyed)):
         state = replace(START, results=tuple((b, s) for b, s in zip(keyed, picked) if s != "unmet"))
         if all(s == "unmet" or holds(state, WORLD, on(_own(b), keyed)) for b, s in zip(keyed, picked)):
