@@ -31,11 +31,13 @@ assert.equal(said(room.years), '0 years spent');
 // The church door's next reading, from the API's `sticks_mark`: a working sticks it, and a releasing says whether it
 // still does; with no reading coming, nothing is said.
 const saturday = { ...before.ledger[0]!.due, weekday: 'saturday', day_of_month: 21, month: 3, years_ahead: 0 };
-assert.equal(markText(false, false, saturday), 'The church door\'s water mark will move on Saturday 21 March all the same');
-assert.equal(markText(true, true, saturday), 'The church door\'s water mark will stay still on Saturday 21 March all the same');
-assert.equal(markText(false, true, saturday), 'The church door\'s water mark will move on Saturday 21 March');
-assert.equal(markText(true, false, saturday), 'The church door\'s water mark will stay still on Saturday 21 March');
-assert.equal(markText(null, false, null), null);
+assert.equal(markText(false, false, saturday, false), 'The church door\'s water mark will move on Saturday 21 March all the same');
+assert.equal(markText(true, true, saturday, false), 'The church door\'s water mark will stay still on Saturday 21 March all the same');
+assert.equal(markText(false, true, saturday, false), 'The church door\'s water mark will move on Saturday 21 March');
+assert.equal(markText(true, false, saturday, false), 'The church door\'s water mark will stay still on Saturday 21 March');
+assert.equal(markText(null, false, null, false), null);
+// A working that turns the week's "will stay still" to a move, from the API's `flips_mark`, says so (#977).
+assert.equal(markText(false, true, saturday, true), 'The church door\'s water mark will move on Saturday 21 March after all');
 
 // The price shown is the API's own: the night's hours and the next keeping's years, never worked out on the page.
 const [work] = before.night_work;
@@ -119,7 +121,8 @@ assert.equal(ringFacts({ ...kit, let_lapse: true, renewal: null }, before.costs)
 // calendar's weekday): the slip names Wat and the last night, not a deadline.
 const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', villager: { id: 'wat', name: 'Wat Fenner', portrait: null },
   due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' },
-  let_go: { promise_broken: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true, refused: null, sticks_mark: null, mark_on: null, first: true };
+  let_go: { promise_broken: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true, refused: null, sticks_mark: null, mark_on: null, flips_mark: false,
+  first: true };
 const staysSlip = callFacts(stays, [], before.costs, null);
 assert.deepEqual([staysSlip.who, staysSlip.due], ['Wat Fenner', 'Lapsed · can still be called back until Friday night']);
 assert.deepEqual(staysSlip.letGo, { visit: 'v', first: 'Wat', view: { promise_broken: false, ring: 'The band', no_second_chance: null } });
