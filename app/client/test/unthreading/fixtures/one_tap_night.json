@@ -750,7 +750,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -768,7 +769,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -794,7 +796,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -820,7 +823,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -846,7 +850,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -864,7 +869,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -882,10 +888,12 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   }
  ],
  "week_cart": "Josiah's cart today: ginger, mustard seed, camphor.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",

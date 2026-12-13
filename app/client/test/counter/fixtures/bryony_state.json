@@ -660,7 +660,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -686,7 +687,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -704,7 +706,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -730,7 +733,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -756,7 +760,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -782,7 +787,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -800,10 +806,12 @@
     "weather": null
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   }
  ],
  "week_cart": "Next cart, Tuesday: salt, spirits.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",

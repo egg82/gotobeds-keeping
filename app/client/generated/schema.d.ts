@@ -2444,6 +2444,8 @@ export interface components {
             week: components["schemas"]["WeekDayView"][];
             /** Week Cart */
             week_cart: string | null;
+            /** Week Coming */
+            week_coming: string | null;
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
             introductions: components["schemas"]["IntroductionsView"];
@@ -2839,6 +2841,8 @@ export interface components {
             played: boolean;
             /** Due */
             due: components["schemas"]["PersonView"][];
+            /** Last Day */
+            last_day: boolean;
         };
         /**
          * YouView

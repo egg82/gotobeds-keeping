@@ -1,5 +1,5 @@
 {
- "save_id": 61,
+ "save_id": 1,
  "commands": 690,
  "day": 417,
  "month": 3,
@@ -406,7 +406,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -432,7 +433,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -458,7 +460,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -480,7 +483,8 @@
     "weather": "rain"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -498,7 +502,8 @@
     "weather": "rain"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -524,7 +529,8 @@
     "weather": "rain"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -542,10 +548,12 @@
     "weather": "rain"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "last_day": false
   }
  ],
  "week_cart": "Next cart, Friday: cloves, pearl barley, goose fat.",
+ "week_coming": null,
  "shelves": [],
  "introductions": {
   "on": false,

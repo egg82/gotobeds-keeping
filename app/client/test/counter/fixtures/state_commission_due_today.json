@@ -1,5 +1,5 @@
 {
- "save_id": 37,
+ "save_id": 36,
  "commands": 135,
  "day": 35,
  "month": 3,
@@ -996,7 +996,8 @@
      "name": "Lettice Crane",
      "portrait": "lettice"
     }
-   ]
+   ],
+   "last_day": false
   },
   {
    "day": {
@@ -1014,7 +1015,8 @@
     "weather": null
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -1046,7 +1048,8 @@
      "name": "Abner Thew",
      "portrait": "abner"
     }
-   ]
+   ],
+   "last_day": false
   },
   {
    "day": {
@@ -1064,7 +1067,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -1090,7 +1094,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -1116,7 +1121,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -1142,10 +1148,12 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   }
  ],
  "week_cart": "Next cart, Tuesday: ginger, mustard seed, camphor.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",

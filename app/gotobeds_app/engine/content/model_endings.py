@@ -5,7 +5,9 @@ Story tab, "Endings"). Which patron or pair has which ending is data; the rule t
 ```
 endings: {"day": int >= 1 (the day the ending is decided, and the first its scenes may be placed on),
           "endings": [ending, ...], "light_reach"?: int 0..100 or null (the percent of the simulator's seeded runs
-          that should reach the light version of any ending), "source"}
+          that should reach the light version of any ending), "coming"?: coming, "source"}
+coming:  {"line": line id (the line under the week strip that sees the last day coming: the day before `day`, when the
+          last patron's work can be done), "days": int >= 1 (how many days before that day it shows from)}
 ending:  {"id", "kind": one of ENDING_KINDS, "patrons": [villager id, ...] (one for "patron", two for "mix", none for
           the rest), "finished"?: [patron, ...] (a mix only: whose ways must be finished for it to play),
           "unfinished"?: [patron, ...] (a mix only: whose ways must not be),
@@ -74,6 +76,14 @@ class Stand:
     """The first day it stands there; None from the day the ending is fixed."""
     post: int | None
     """The causeway post it stands at from `day`; None when it is off the causeway."""
+
+
+@dataclass(frozen=True)
+class Coming:
+    """The line under the week strip that sees the last day for work coming (`api/views/days/week.py`, `coming_line`)."""
+    line: str
+    days: int
+    """How many days before the last day the line shows from."""
 
 
 @dataclass(frozen=True)
@@ -154,6 +164,13 @@ class Endings:
     """The percent of seeded runs that should reach the light version of any ending; None for no target."""
     close: Close | None = None
     """What every ending plays before its closing; None: nothing."""
+    coming: Coming | None = None
+    """The line that sees the last day for work coming; None: no line."""
+
+    @property
+    def last_day(self) -> int:
+        """The last day any patron's work can be done: the day before the ending is decided."""
+        return self.day - 1
 
     def of_kind(self, kind: str, patrons: frozenset[str] = frozenset()) -> EndingType | None:
         """The ending of `kind` for exactly `patrons`, or None."""

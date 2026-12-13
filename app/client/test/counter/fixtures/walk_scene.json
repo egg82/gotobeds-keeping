@@ -1,5 +1,5 @@
 {
- "save_id": 36,
+ "save_id": 35,
  "commands": 28,
  "day": 7,
  "month": 2,
@@ -1035,7 +1035,8 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
-   ]
+   ],
+   "last_day": false
   },
   {
    "day": {
@@ -1053,7 +1054,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -1079,7 +1081,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -1097,7 +1100,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -1123,7 +1127,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -1149,7 +1154,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -1175,10 +1181,12 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   }
  ],
  "week_cart": "Next cart, Tuesday: cloves, pearl barley, goose fat.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",

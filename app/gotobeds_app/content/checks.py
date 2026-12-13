@@ -15,7 +15,7 @@ from .placement.checks import check_days, check_placement
 from .customers.checks import check_customers
 from .exits.checks import check_exits
 from .years_marks.checks import check_years_marks, marks_lines
-from .endings.close_checks import end_card_lines
+from .endings.close_checks import coming_lines, end_card_lines
 from .days_passed.checks import check_days_passed, fragments
 from .returns.checks import check_returns
 from .source_checks import check_lots, check_sourcing, lots_lines
@@ -129,7 +129,8 @@ def _speech(content: Content) -> Iterator[Problem]:
     speakers += [(f"shelves[{i}].clue", s.clue, set[str]()) for i, s in enumerate(content.shelves)]
     speakers += [(f"exits.{k}", xs, set[str]()) for k, xs in (content.exits or {}).items()]
     speakers += [(f"villagers[{i}].arrival", v.arrival, {v.id}) for i, v in enumerate(content.villagers)]
-    speakers += [(where, (x,), set[str]()) for where, x in (*fragments(content), *marks_lines(content), *end_card_lines(content))]
+    speakers += [(where, (x,), set[str]()) for where, x in (*fragments(content), *marks_lines(content), *end_card_lines(content),
+                                                             *coming_lines(content))]
     for where, ids, cast in speakers:
         for x in ids:
             heard.add(x)

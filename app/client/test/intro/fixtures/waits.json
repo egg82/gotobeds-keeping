@@ -1,5 +1,5 @@
 {
- "save_id": 55,
+ "save_id": 42,
  "commands": 15,
  "day": 1,
  "month": 2,
@@ -396,7 +396,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -422,7 +423,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -440,7 +442,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -466,7 +469,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -492,7 +496,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -518,7 +523,8 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   },
   {
    "day": {
@@ -536,10 +542,12 @@
     "weather": null
    },
    "played": true,
-   "due": []
+   "due": [],
+   "last_day": false
   }
  ],
  "week_cart": "Next cart, Tuesday: salt, spirits.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",

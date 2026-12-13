@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 45,
+  "save_id": 1,
   "commands": 235,
   "day": 240,
   "month": 9,
@@ -421,7 +421,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -439,7 +440,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -465,7 +467,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -491,7 +494,8 @@
      "weather": "rain"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -517,7 +521,8 @@
      "weather": "rain"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -535,7 +540,8 @@
      "weather": "rain"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -553,10 +559,12 @@
      "weather": "rain"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "last_day": false
    }
   ],
   "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",

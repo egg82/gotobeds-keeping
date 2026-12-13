@@ -8001,6 +8001,17 @@
             ],
             "title": "Week Cart"
           },
+          "week_coming": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Coming"
+          },
           "shelves": {
             "items": {
               "$ref": "#/components/schemas/ShelfView"
@@ -8064,6 +8075,7 @@
           "end_lands",
           "week",
           "week_cart",
+          "week_coming",
           "shelves",
           "introductions",
           "end_card"
@@ -9173,13 +9185,18 @@
             },
             "type": "array",
             "title": "Due"
+          },
+          "last_day": {
+            "type": "boolean",
+            "title": "Last Day"
           }
         },
         "type": "object",
         "required": [
           "day",
           "played",
-          "due"
+          "due",
+          "last_day"
         ],
         "title": "WeekDayView",
         "description": "One day of the strip."

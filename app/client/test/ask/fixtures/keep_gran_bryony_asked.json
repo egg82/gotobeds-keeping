@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 43,
+  "save_id": 3,
   "commands": 51,
   "day": 23,
   "month": 2,
@@ -1137,7 +1137,8 @@
      "weather": "snow"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1155,7 +1156,8 @@
      "weather": "snow"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1181,7 +1183,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1207,7 +1210,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1233,7 +1237,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1251,7 +1256,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1269,10 +1275,12 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    }
   ],
   "week_cart": "Josiah's cart today: salt, spirits, ginger.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",

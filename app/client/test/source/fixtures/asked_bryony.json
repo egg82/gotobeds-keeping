@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 49,
+  "save_id": 38,
   "commands": 15,
   "day": 4,
   "month": 2,
@@ -1092,7 +1092,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1118,7 +1119,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1144,7 +1146,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1162,7 +1165,8 @@
      "weather": null
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1180,7 +1184,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1206,7 +1211,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1224,10 +1230,12 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    }
   ],
   "week_cart": "Next cart, Friday: ginger, mustard seed, camphor.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",

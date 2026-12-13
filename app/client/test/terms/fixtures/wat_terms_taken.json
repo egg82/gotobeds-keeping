@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 41,
+  "save_id": 1,
   "commands": 19,
   "day": 9,
   "month": 2,
@@ -1189,7 +1189,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1207,7 +1208,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1233,7 +1235,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1259,7 +1262,8 @@
      "weather": "fog"
     },
     "played": true,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1291,7 +1295,8 @@
       "name": "Wat Fenner",
       "portrait": "wat"
      }
-    ]
+    ],
+    "last_day": false
    },
    {
     "day": {
@@ -1309,7 +1314,8 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "last_day": false
    },
    {
     "day": {
@@ -1327,10 +1333,12 @@
      "weather": "fog"
     },
     "played": false,
-    "due": []
+    "due": [],
+    "last_day": false
    }
   ],
   "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",

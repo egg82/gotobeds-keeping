@@ -1080,6 +1080,7 @@
   {"id": "boots_sleep", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "At four in the morning you are at the counter, as you are most nights, looking out at the dark where the lamp would have been."},
   {"id": "boots_memories", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The labels on half the jars have gone blank. You write one back in tonight, and can't be sure it's right."},
   {"id": "spread_notes_pages", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Between customers you go through Ebba's notes. Every way you started stops partway down its page, and none of them reaches its end."},
+  {"id": "martinmas_coming", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Martinmas, Wednesday 11 November: the year's grazing ends, and what you've begun by then decides the winter."},
   {"id": "spread_notes_done", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Martinmas, in mid-November, has come and gone. Nothing more will be written in them now."},
   {"id": "spread_kept_rings", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "The rings still hang on the back-room wall, and what they keep is still kept."},
   {"id": "spread_stuck_chalk", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Earlier in the year the sexton chalked the same water mark on the church door for weeks on end."},
