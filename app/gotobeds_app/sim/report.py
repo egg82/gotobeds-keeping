@@ -234,7 +234,7 @@ def print_slept(run: Run) -> None:
 
 
 def print_cobb_again(run: Run, world: World) -> None:
-    """How often the run's Cobb visits went past the end of a stage's again-list (`story/cobb_again.py`): per stage with a
+    """How often the run's Cobb visits went past the end of a stage's again-list (`story/cobb/again.py`): per stage with a
     list, its showings and the ones past the end, which say the last again-scene again. A readout, never a failure."""
     law = world.content.assessor
     out = run.readout.cobb_again

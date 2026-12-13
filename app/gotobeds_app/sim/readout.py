@@ -14,7 +14,7 @@ from .story.said.news import News
 from .story.nights import Nights
 from .story.pacing import Pacing
 from .story.empty import EmptyNights
-from .story.cobb_again import CobbAgain
+from .story.cobb.again import CobbAgain
 from .story.slept import SleptMornings
 from .story.rounds import Rounds
 from .guarantee.trades import Trades
@@ -160,7 +160,7 @@ class Readout:
     slept: SleptMornings = field(default_factory=SleptMornings)
     """The mornings slept through, and those on a day nobody plays (`story/slept.py`)."""
     cobb_again: CobbAgain = field(default_factory=CobbAgain)
-    """Cobb's showings per stage and those past the end of the stage's again-list (`story/cobb_again.py`)."""
+    """Cobb's showings per stage and those past the end of the stage's again-list (`story/cobb/again.py`)."""
     empty: EmptyNights = field(default_factory=EmptyNights)
     """The longest run of nights reached with an empty ledger (`story/empty.py`)."""
     pacing: Pacing = field(default_factory=Pacing)

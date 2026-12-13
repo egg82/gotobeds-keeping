@@ -90,7 +90,7 @@ through, how many of those fall on a day with no played-day entry in the content
 readout, never a failure (`app/gotobeds_app/sim/story/slept.py`).
 
 And one `sim.cobb_again` line: per Assessor stage with an again-list, the showings of its scene and how many were past the end
-of the list, each saying the list's last scene again. A readout, never a failure (`app/gotobeds_app/sim/story/cobb_again.py`).
+of the list, each saying the list's last scene again. A readout, never a failure (`app/gotobeds_app/sim/story/cobb/again.py`).
 
 ## Play time
 

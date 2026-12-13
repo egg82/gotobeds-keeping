@@ -1,4 +1,4 @@
-"""The again-list readout (`sim/story/cobb_again.py`): per stage with an again-list, the showings of its scene and those
+"""The again-list readout (`sim/story/cobb/again.py`): per stage with an again-list, the showings of its scene and those
 past the end of the list, counted on hand-built states with a known answer. Printed as one `sim.cobb_again` line per
 run, never a failure."""
 import logging
