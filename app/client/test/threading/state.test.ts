@@ -135,7 +135,7 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   server.restore();
 }
 
-// An unreachable shop is the same shake as a refusal, and the next tie sends the same `thread`.
+// A server error says it failed, with no shake of a refusal, and the next tie sends the same `thread`.
 {
   const { layer, done, server } = openOn(unguided, thread, { status: 500 }, { status: 200, body: { state: 'after' } });
   for (const [charm, at] of [['tooth', 0], ['bit', 1], ['feather', 2], ['grass', 3]] as const) {
@@ -144,7 +144,8 @@ const focusedKey = (doc: FakeDocument): string | undefined => doc.focused?.datas
   }
   tap(layer, '[data-key="commit"]');
   await settle();
-  assert.match(cls(layer, 'commit'), /refused/);
+  assert.doesNotMatch(cls(layer, 'commit'), /refused/);
+  assert.ok(layer.querySelector('.notice') !== null, 'the page says the shop failed');
   assert.deepEqual(done, []);
   tap(layer, '[data-key="commit"]');
   await settle();

@@ -2,7 +2,7 @@
 // the player advances, and the whole line is there at once.
 import type { LineView } from '../../api';
 import { el } from '../dom';
-import { atEnd, pointsOf, type Talk } from './talk';
+import { atEnd, pagerOf, pointsOf, type Talk } from './talk';
 import { actionButton, region } from '../../actions/vocabulary';
 
 /** A span of the line: plain text, or, where the span points at diagnosis pieces, a marked link keyed on those fields. */
@@ -34,7 +34,8 @@ export function drawSlip(doc: Document, talk: Talk, index: number, onAdvance: ()
   const hand = item.line.hand === 'ebba' ? ' ebba' : '';  // a line in Ebba's hand: her notes' slanted violet face, no portrait
   slip.append(el(doc, 'p', `line${hand}`, ...item.line.spans.map((s) => spanNode(doc, s))));
   const foot = region(el(doc, 'div', 'foot'), 'foot');
-  if (talk.items.length > 1) foot.append(pips(doc, talk.items.length, index));
+  const pager = pagerOf(talk, index);
+  if (pager.total > 1) foot.append(pips(doc, pager.total, pager.at));
   if (!atEnd(talk, index)) foot.append(actionButton(doc, 'go_on', {}, 'obj go', () => onAdvance()));
   else if (finish !== null) foot.append(actionButton(doc, 'go_on', {}, 'obj go', finish));
   slip.append(foot);

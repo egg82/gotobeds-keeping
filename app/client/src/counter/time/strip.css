@@ -1,5 +1,5 @@
 /* The week strip (time/strip.ts): seven days at the head of the ledger column. A day play lands on is a raised board; a day
-   that passes is flat, dashed and dim; today carries the plaque's amber rule; a deadline is amber on its day. */
+   that passes is flat, dashed and dim; today carries the plaque's amber rule; a deadline and the last day for work are amber on their day. */
 .weekbox { grid-area: strip; min-width: 0; container-type: inline-size; }
 .weekcart { margin: .15em 0 0; line-height: 1.2; color: var(--g8); overflow-wrap: break-word; }
 .weekstrip { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -18,5 +18,6 @@
 .weekstrip .passes { background: transparent; border-top: calc(var(--u) * .7px) dashed var(--g3); color: var(--g5); }
 .weekstrip .today { background: rgba(17, 23, 21, .72); border-top: 0; box-shadow: inset calc(var(--u) * 1px) 0 0 var(--amb); padding-left: .35em; }
 .weekstrip .today .wd { color: var(--amb); }
-.weekstrip .due { color: var(--amb); }
+.weekstrip .due, .weekstrip .last { color: var(--amb); }
+.weekstrip .last { font-size: .6em; }
 .weekstrip .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }

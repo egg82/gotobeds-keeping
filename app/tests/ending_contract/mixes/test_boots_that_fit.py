@@ -19,7 +19,7 @@ def _in(colouring: str = "light", results: tuple[tuple[str, str], ...] = ()) -> 
 
 
 def _ours(state: State) -> list[tuple[int, Slot, str]]:
-    return [(d, s, b) for d, s, b in seen(state, FIRST_NIGHT)[0] if b.startswith("boots_")]
+    return [(d, s, b) for d, s, b in seen(state, FIRST_NIGHT)[0] if b.startswith("boots_") and d == FIRST_NIGHT]
 
 
 @pytest.mark.parametrize(("colouring", "after"), [("memories", ["boots_kit_kept", "boots_ebba", "boots_memories"]),
