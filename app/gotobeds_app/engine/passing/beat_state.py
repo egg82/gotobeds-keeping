@@ -78,7 +78,7 @@ def _at(state: State, world: World, c: When) -> str:
     if c.first_case is not None:
         return first_case(state, world, c.first_case)
     if c.pool is not None:
-        return pool_state(state, world, c.pool)
+        return pool_state(state, world, c.pool, c.ailment)
     if c.said is not None:
         return "said" if was_said(state, c.said) else "unsaid"
     if c.years == "left":

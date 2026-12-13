@@ -22,7 +22,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   never in it.
 - `cases_from_data(data) -> dict[str, Case]`: the list of cases by id. Errors are `ContentFormatError`: `bad_type` at
   `cases` when not a list; a case format error at `cases[i].<its where>` (or `cases[i]` when its where is empty) with
-  the case format's own reason; `duplicate_id` at `cases[i].id`.
+  the case format's own reason; `duplicate_id` at `cases[i].id`. A case's optional `serious` (`true` only, else
+  `bad_value` at `cases[i].serious`) is read apart by `serious_of(data) -> frozenset[str]` (`cases.py`).
 - `threadings_from_data(data) -> dict[str, ring.Case]` (`threadings.py`): the same for ring threading cases, under
   `threadings`, knots included (`knots_of(data)`: the ids marked `everyday`; `check_knots`: a knot hangs no ring and
   records its reply's key). `check_threadings(threadings) -> tuple[Problem, ...]`: `case_fails` at `threadings.<case id>` for each
@@ -51,7 +52,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   with no seasons is checked as season `None`), and at `idle.plain.<season>.day<d>` for the first day of each run, over a
   year from day 1, whose `from_day`/`to_day` windows leave that season's plain pool empty. A vignette's line counts as heard, said in the shop's voice or any villager's.
   The ordinary customers, after idle: as `customers/checks.py` says (`unknown_id`, `not_plain`, `not_a_beat_condition`, `not_placed`, `no_customers`,
-  `too_many_customers`, `no_echo`); a pool visit counts as placed.
+  `too_many_customers`, `no_echo`); a pool visit counts as placed. A serious case: as `customers/serious.py` says (`not_pool`, `unknown_id`).
   `check_achievements(content)` (`grimoire_checks.py`): `unknown_id` at `achievements[i].earned_by.<kind>` for a `way`
   patron whose page has no finishing piece, a `named` patron with no line on Ebba's list (other than `"any"`), a
   `saltcote` other than `"changed"` or with no count, a `working` that is no kind of working, or a `met` no reply meets.

@@ -30,7 +30,7 @@ class When:
     With `years` set, `states` name bands of the years spent (`YEARS_BANDS`; `standing/years_line.py`). With `first_case`
     set, `states` name how that villager's first pool case of this season went (`FIRST_CASE_STATES`; `standing/first_case.py`).
     With `pool` set, `states` name the result of that villager's ordinary visit that ended without its remedy and is
-    echoed today (`POOL_STATES`; `counter/lapsing/pool_echo.py`).
+    echoed today (`POOL_STATES`; `counter/lapsing/pool_echo.py`), or with `ailment` too, of their serious one of it.
     With `made` set, `states` name whether any recipe (`"any"`) or the recipe named has been made (`MADE_STATES`; `State.made`).
     With `lapsed` set, `states` name outcomes of those visits' replies that owe work, or `"never"`: it holds once one of
     them broke the promise of a reply named, or, for `"never"`, while none broke one (`standing/lapsed.py`).
@@ -92,6 +92,8 @@ class When:
     """The visits whose broken promise `states` names by its reply's outcome, or None."""
     job: str | None = None
     """With `terms`: the visit of that patron whose paid terms `states` names, in place of their last, or None."""
+    ailment: str | None = None
+    """With `pool`: the ailment of the serious endings `states` names (`Diagnosis.ailment`); None: ordinary endings only."""
 
     @property
     def on_years(self) -> bool:
