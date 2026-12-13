@@ -9,6 +9,12 @@ never arrives in its window, work accepted that can't be finished alone by its d
 softlock, a branch no player can reach (one run per state a `when` names, steered into it). Rhythm (how full the days are, how often the horror shows) is a printed readout, never a threshold. An
 invariant the engine can't express yet is printed as not checked, never passed.
 
+A `when` with a condition that reads the save (a morning slept through, a shelf's clue, a ring let lapse, a news line) is not
+steered: no run aims at it, so it is named in `NOT_CHECKED` with the beats it leaves out (`save_state_beats`), and
+`app/tests/branch_contract/test_sim.py` pins that exact set, so a new such beat shows up there and cannot go unchecked
+unseen. The Coldhythe deaths after a promised release that lapsed are played instead in
+`app/tests/branch_contract/test_coldhythe_promised.py`.
+
 A seeded run plays to the day after the last played day. A player who says yes to every working walks into the marsh
 before the ending day (the obliging player at seed 3 does, on day 241) and plays on through the walk like any ending.
 Since that depends on tuning, the walk is also played under the same checks from a direct state per pull request
