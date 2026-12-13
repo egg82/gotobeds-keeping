@@ -150,7 +150,9 @@ What counts as a mark, and how it is checked:
   `lapses` field names that ring; a book entry is a record of the choice, not a mark. An offer
   whose due day runs into the ending, with no played day after its last open day, is exempt: Abner's two day-276 visits
   can be turned down from the ledger until day 283. A visit with a single way is exempt too, since it asks no choice
-  (the exemption keys on the count of ways, never the id). Tokens still unread are held under an issue in the check's
+  (the exemption keys on the count of ways, never the id). A trade visit that carries `settles` is exempt as well: a standing
+  arrangement settles with no tap, so the page offers no choice for a mark to answer (`docs/decisions/trade.md`, "A standing
+  arrangement settles on Go on"). Tokens still unread are held under an issue in the check's
   `held.json`, a list that may only shrink. The pay asked is read by `terms` conditions and is not in the check yet.
 - **Density.** At least one mark is rendered in every week of played days. This is counted in steered simulator runs
   across play styles, the cautious one included (`app/gotobeds_app/sim/story/marks.py`): every policy and variant at
