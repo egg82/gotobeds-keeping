@@ -118,7 +118,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   at `visits[i].unannounced` unless it is unannounced; `second_chance_when` at `visits[i].when` unless it waits on the first
   in the states of a miss alone (`engine/passing/stood.py`, `missed`: `unmet` and `left` for an ask, `none` and the outcomes that do not meet its real problem for a diagnosis).
   `check_variants(content)` (`variants/checks.py`): `unknown_id`, `variant_twice`, `variant_not_beside_base` and `variant_without_when`
-  at `scenes[i].variants[k]`, `base_steps_aside_by_hand` at a base's `when`, `variant_points_elsewhere` at `visits[i].request[j].variants[k]`;
+  at `scenes[i].variants[k]`, `base_steps_aside_by_hand` at a base's `when`, `base_never_comes` at `scenes[i].variants`, `variant_points_elsewhere` at `visits[i].request[j].variants[k]`;
   a variant line's problems name where it was written, `opening[j].variants[k]` or `request[j].variants[k]` (`variants/paths.py`).
   `check_term_readers(content)` (`terms/readers.py`): `term_without_reader` at `visits[i]`, `detail` the kind, for a
   placed job offering a kind of term that no scene answers: one whose `when` names that patron's last terms in that

@@ -7,6 +7,8 @@
 - `variant_without_when` there for a variant scene with no `when` (a variant line cannot be written without one).
 - `base_steps_aside_by_hand` at `scenes[i].when` (`when[j]` in a list), or `visits[i].<opening|request>[j].when`, for a
   condition of a base's own `when` on a beat its variants key: the order steps it aside, so it lists no states for that.
+- `base_never_comes` at `scenes[i].variants` for a base whose variants name every state it could read of a beat they
+  key (`reads.py`): it is never played.
 - `variant_points_elsewhere` at `visits[i].request[j].variants[k]` for a request line variant whose spans' `points_at` differ from
   its base's: every path through a request keeps the same clues."""
 
@@ -27,6 +29,8 @@ def check_variants(content: Content) -> Iterator[Problem]:
             yield from _variant(content, base, v, f"scenes[{i}].variants[{k}]", v in seen or v == base.id or v in bases)
             seen.add(v)
         yield from _by_hand(base.when, f"scenes[{i}].when", set(keyed(content, base)) if base.variants else set())
+        if base.variants and _never(content, base):
+            yield Problem(f"scenes[{i}].variants", "base_never_comes")
     for i, visit in enumerate(content.visits):
         yield from _lines(content, visit, f"visits[{i}]")
 
@@ -47,6 +51,11 @@ def _variant(content: Content, base: Scene, v: str, where: str, twice: bool) -> 
         yield Problem(where, "variant_not_beside_base")
     if scene.when is None:
         yield Problem(where, "variant_without_when")
+
+
+def _never(content: Content, base: Scene) -> bool:
+    read = content.reads.get(base.id)
+    return read is not None and any(not c.states for c in read.conditions if c.beat in keyed(content, base))
 
 
 def _by_hand(when: When | None, where: str, key: set[str]) -> Iterator[Problem]:

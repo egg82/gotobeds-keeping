@@ -10,6 +10,8 @@ from gotobeds_app.content import ContentCheckError, check_content, load_content
 from gotobeds_app.content.openings.checks import check_openings
 from gotobeds_app.content.openings.requests import check_requests
 from gotobeds_app.content.variants.checks import check_variants
+from gotobeds_app.content.variants.reads import with_reads
+from gotobeds_app.content.when_checks import beat_states
 from tests.content_contract.build import calendar, content, data, entry, line, put, span, write
 
 TEA = {"beat": "ann_visit", "is": ["o_tea"]}
@@ -65,6 +67,16 @@ def test_a_base_lists_no_states_of_a_beat_its_variants_key() -> None:
     assert _found(_group(when=[{"slept": "today", "is": ["awake"]}, {"beat": "ann_visit", "is": ["none"]}])) == [
         ("scenes[2].when[1]", "base_steps_aside_by_hand")]
     assert _found(_group(when={"slept": "today", "is": ["awake"]})) == []
+
+
+def test_a_base_whose_variants_name_every_state_never_comes() -> None:
+    d = _group(when={"beat": "ann_visit", "is": ["o_tea"]})
+    assert _found(d) == [("scenes[2].when", "base_steps_aside_by_hand")]
+    assert ("scenes[2].variants", "base_never_comes") in [(p.where, p.reason) for p in check_variants(with_reads(content(d), {}, {}, {}))]
+    every = _group()
+    every["scenes"][1]["when"] = {"beat": "ann_visit", "is": sorted(beat_states(content(every), {}, {}, "ann_visit", {}))}
+    assert [(p.where, p.reason) for p in check_variants(with_reads(content(every), {}, {}, {}))] == [("scenes[2].variants", "base_never_comes")]
+    assert _found(_group()) == []
 
 
 def _lines(base_when: Any = None, points: bool = True) -> dict[str, Any]:
