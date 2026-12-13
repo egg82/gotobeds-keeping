@@ -52,7 +52,9 @@ def test_the_angelica_echo_with_the_dropsy_unmet_lets_maud_s_years_go_and_takes_
                                          ("tom_lady_day_cough_late", "bryony_tom_again")])
 def test_tom_s_lady_day_line_with_a_cough_scene_unmet_lets_bryony_s_cough_visit_go(scene: str, visit: str) -> None:
     world = library().world()
-    [c] = [c for c in when_of(world, "tom_lady_day").conditions if c.beat == scene]  # type: ignore[union-attr]
+    when = when_of(world, "tom_lady_day")
+    assert when is not None
+    [c] = [c for c in when.conditions if c.beat == scene]
     assert not check.unsteered(world, "tom_lady_day", c, "unmet")
     assert held_apart(world, "tom_lady_day", scene) == ((visit, "none"),)
 
