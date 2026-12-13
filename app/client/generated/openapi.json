@@ -4495,6 +4495,13 @@
             "type": "boolean",
             "title": "No More"
           },
+          "ebba_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ebba Notes"
+          },
           "owed": {
             "items": {
               "$ref": "#/components/schemas/OwedView"
@@ -4513,6 +4520,7 @@
           "used_in",
           "label",
           "no_more",
+          "ebba_notes",
           "owed"
         ],
         "title": "HoldingView",
@@ -8330,6 +8338,13 @@
           "no_more": {
             "type": "boolean",
             "title": "No More"
+          },
+          "ebba_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ebba Notes"
           }
         },
         "type": "object",
@@ -8339,7 +8354,8 @@
           "name",
           "icon",
           "count",
-          "no_more"
+          "no_more",
+          "ebba_notes"
         ],
         "title": "StockView",
         "description": "Something the shop holds."

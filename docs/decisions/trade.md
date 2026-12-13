@@ -203,4 +203,13 @@ from the content (`no_more`: nothing in the content brings the remedy in), never
 `on_hand`, so any remedy in that state reads the same way and one that can be restocked some other way never does.
 Today only the salve for reed cuts qualifies: Wilf's day-1 trade, Bryony's reed cuts and her fen edge each want the one pot.
 
+Under that line, the card and the shelf draw Ebba's note about the remedy, quoted as hers (`Ebba's note: “…”`), so the
+planning hint stands at the moment of choice (design ruling on #971, after playtest 6: a tester traded the one salve to
+Wilf on day one, and Bryony's note, which sat only in the book, had named her cuts as "bramble" and promised a basket
+the game does not have). The note is the lines of the account book page whose `remedy` field names the remedy
+(`book.json`, checked against the remedies at load); it is drawn only while the remedy is `no_more`, never matched on
+text, and any later such remedy whose page carries the field gets the same row. It states a known fact and predicts
+nothing: the squeeze (one pot, three trades that want it) stays, and there is no gift or basket.
+
 - **Rejected:** keying the line on the salve's id. A second such remedy would read differently from the first.
+- **Rejected:** a gift or basket for the note to promise (favours were rejected on #96).

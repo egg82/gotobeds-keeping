@@ -180,7 +180,7 @@ whose heading is not in that file.
 - [Patrons pay on terms](decisions/trade.md): promised night work asks the patron what they will pay: a rarity, a secret
   or nothing.
 - [A remedy that cannot be made again says so](decisions/trade.md): the shelf and the trade card say a remedy nothing makes or
-  brings in again is all there will be.
+  brings in again is all there will be, and draw Ebba's note about it.
 
 ## What the shopkeeper knows: [decisions/grimoire.md](decisions/grimoire.md)
 

@@ -36,7 +36,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_tied_released(content, threadings, unthreadings)` (`rings/tied_released.py`): `released_not_tied` at
   `unthreadings.<case id>` when a ring a commission threads is released from a cord that is not one of its threading's
   holding rings.
-  `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
+  `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager, `unknown_id` at `book.pages[i].remedy` for a page naming no counter remedy,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `missing_backdrop` at `book.opening.lines[i]` for a line of the opening's scene with no `backdrop`, `unknown_id` at `book.opening.news` for a line not in that scene; `after_went` at
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and
   `not_went_day` at `endings.endings[i].figures[j].day` for an Everyone else ending whose figure does not move on that date.
