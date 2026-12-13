@@ -203,7 +203,6 @@ PLANTS: list[tuple[str, dict[str, Any], tuple[str, str]]] = [
     ("placed twice", plant(["days", "played", 0, "afternoon"], ["wilf_eels"]), ("visits[1]", "placed_twice")),
     ("when beat", plant(["scenes", 4, "when", "beat"], "nobody"), ("scenes[4].when.beat", "unknown_id")),
     ("guides make", plant(["scenes", 2, "guides_make"], "nothing"), ("scenes[2].guides_make", "unknown_id")),
-    ("collects", plant(["scenes", 2, "collects"], "nothing"), ("scenes[2].collects", "unknown_id")),
     ("unplaced", plant(["days", "played", 1, "night"], []), ("scenes[1]", "unplaced")),
     ("unknown beat", plant(["days", "played", 0, "afternoon"], ["nothing"]), ("days.played[0].afternoon[0]", "unknown_id")),
     ("vignette line", plant(["idle", "vignettes", 0, "line"], "nothing"), ("idle.vignettes[0].line", "unknown_id")),

@@ -27,11 +27,6 @@ def take(state: State, items: tuple[tuple[str, int], ...]) -> State:
     return replace(state, stock=_pack(counts))
 
 
-def collect(state: State, remedy: str | None) -> State:
-    """`state` with one of `remedy` taken when the shop holds one; unchanged otherwise, and for None."""
-    return state if remedy is None or state.held(remedy) == 0 else take(state, ((remedy, 1),))
-
-
 def put(state: State, items: tuple[tuple[str, int], ...]) -> State:
     """`state` with each (id, count) added to stock."""
     counts = dict(state.stock)
