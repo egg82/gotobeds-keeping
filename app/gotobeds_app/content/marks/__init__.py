@@ -63,11 +63,16 @@ def named(library: Library, c: When) -> frozenset[Token]:
     return hit if hit and len(hit) < len(every) else frozenset()
 
 
-def is_mark(library: Library, when: When | None) -> bool:
-    """`when` holds a mark and reads no ending."""
+def _is_mark(library: Library, when: When | None, aggregates: bool) -> bool:
+    """`when` holds a mark, or with `aggregates` reads trust, way or years as a partial set of its states, and reads no ending."""
     if when is None or _reads_ending(when):
         return False
-    return any(named(library, c) or _on_first_case(c) for c in when.conditions)
+    return any(named(library, c) or _on_first_case(c) or (aggregates and _on_aggregate(c)) for c in when.conditions)
+
+
+def is_mark(library: Library, when: When | None) -> bool:
+    """`when` holds a mark and reads no ending."""
+    return _is_mark(library, when, False)
 
 
 def _reads_ending(when: When) -> bool:
@@ -99,9 +104,7 @@ def _on_aggregate(c: When) -> bool:
 
 def is_news_mark(library: Library, when: When | None) -> bool:
     """`when` is a mark, or reads an aggregate (trust, way, years) as a partial set of its states, and reads no ending."""
-    if when is None or _reads_ending(when):
-        return False
-    return is_mark(library, when) or any(_on_aggregate(c) for c in when.conditions)
+    return _is_mark(library, when, True)
 
 
 def _hosts(library: Library) -> Iterator[When | None]:
