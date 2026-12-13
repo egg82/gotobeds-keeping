@@ -8,6 +8,7 @@ wrote") and records what it took the same way. No source of stock is kept: nothi
 held is one the ledger cannot account for."""
 
 from ..content import Stage
+from ..content.assessor import ItemLines
 from ..state import State, replace
 from ..stock import take
 from ..world import World
@@ -76,21 +77,48 @@ def took(state: State, world: World, stage: Stage, at_counter: bool) -> bool:
     return _to_take(state, world, stage) is not None if at_counter else _latest(state, stage.scene)[1] is not None
 
 
+def _before(state: State, stage: Stage, at_counter: bool) -> tuple[str | None, ...]:
+    """What each showing of the stage's scene before the one the visit is recorded (`showings`): while it is at the
+    counter, every showing so far; after, all but the latest."""
+    shown = showings(state, stage.scene)
+    return shown if at_counter else shown[:-1]
+
+
+def _found_lines(found: ItemLines, item: str, before: tuple[str | None, ...]) -> tuple[str, ...]:
+    """`found.same` when the stage's previous showing recorded `item`, `found.new` when it recorded another, else (or
+    when the stage has none of those) `found.lines`."""
+    last = before[-1] if before else None
+    return found.lines if last is None else (found.same if last == item else found.new) or found.lines
+
+
 def item_lines(state: State, world: World, scene: str, lines: tuple[str, ...], at_counter: bool) -> tuple[str, ...]:
-    """`lines` with the stage's `found` lines added after the line it names when the visit names an item, its `took`
-    lines after those when it takes it, and its `instead` lines in place of the ones they name."""
+    """`lines`, or on a stage played n times before its nth again-scene's lines (the last one past the end), with the
+    stage's `found` lines (`_found_lines`) added after the line named by `found.after` or the again-scene's `after` when
+    the visit names an item, its `took` lines after those when it takes it, and the `instead` lines in place of the ones
+    they name."""
     stage = stage_of(world, scene)
-    if stage is None or stage.found is None or written(state, world, stage, at_counter) is None:
+    if stage is None:
         return lines
-    i = lines.index(stage.found.after) + 1
+    before = _before(state, stage, at_counter)
+    again = stage.again[min(len(before), len(stage.again)) - 1] if stage.again and before else None
+    lines = lines if again is None else again.lines
+    item = None if stage.found is None else written(state, world, stage, at_counter)
+    if stage.found is None or item is None:
+        return lines
+    after, instead = (stage.found.after, stage.found.instead) if again is None else (again.after, again.instead)
+    i = lines.index(after) + 1
     taken = stage.found.took if stage.takes and took(state, world, stage, at_counter) else ()
-    instead = dict(stage.found.instead)
-    return tuple(instead.get(x, x) for x in (*lines[:i], *stage.found.lines, *taken, *lines[i:]))
+    swaps = dict(instead)
+    return tuple(swaps.get(x, x) for x in (*lines[:i], *_found_lines(stage.found, item, before), *taken, *lines[i:]))
 
 
 def item_fills(state: State, world: World, scene: str, at_counter: bool) -> dict[str, str]:
-    """What an `item` span of the scene's lines says: the named ingredient's `said`; empty when none is named."""
+    """What an `item` span of the scene's lines says, the named ingredient's `said`, and an `item_before` span, the
+    `said` of the one the stage's previous showing recorded; each absent when there is none."""
     stage = stage_of(world, scene)
-    item = None if stage is None else written(state, world, stage, at_counter)
-    said = next((i.said for i in world.content.ingredients if i.id == item and i.said), None)
-    return {} if said is None else {"item": said}
+    if stage is None:
+        return {}
+    before = _before(state, stage, at_counter)
+    named = {"item": written(state, world, stage, at_counter), "item_before": before[-1] if before else None}
+    said = {i.id: i.said for i in world.content.ingredients if i.said}
+    return {k: said[x] for k, x in named.items() if x is not None and x in said}

@@ -278,7 +278,15 @@ play only when there is an item: no rare item held, and the weighing plays its t
 citing nothing. The item is recorded in the weighing's own result, as a row `(cobb_weighs, <ingredient id>)` ahead of its
 `"seen"`, so the notice cites the same item though it was sold since, and no stored form moved. A line says the item with
 an `item` span, filled from `said` (`written.py`). Wat's "check what's on your shelves" stays, since the weighing now reads
-them.
+them. The found lines are item-neutral, in design's exact words (#970: "One jar has no page..." did not fit spirits in a
+bottle), so no container field is needed.
+
+A stage played before plays an again-scene (#970): its `again` list, walked in order by how many times its scene was
+seen before (counted from his recorded rows, never a roll), the last one again past the end. An again-scene's lines
+stand in for the scene's, with its own `after` and `instead` for the found lines. The found lines key on what the
+stage's previous showing recorded, a field comparison: the same item says `found.same`, another says `found.new`, whose
+`item_before` span names the earlier one ("Last time, the sundew. Today, ..."); a first showing, or one after a showing
+that recorded nothing, says `found.lines`. The scene id, its result rows and the beat order do not change.
 
 - **Rejected:** a record of how each rare item came in (gift, trade, bought). Nothing is booked, so there is nothing to
   tell the weighing apart from.
