@@ -1,4 +1,4 @@
-"""A remedy owed at the counter has a recipe known by then (`content/known_checks.py`, `owed_before_known`): the angelica
+"""A remedy owed at the counter has a recipe known by then (`content/known/checks.py`, `owed_before_known`): the angelica
 draught keyed back on day 185 is caught for Maud's dropsy, placed on day 184 since #860 moved her years; keyed on her
 dropsy beat it moves with the visit. The pool brings visits owing the day-4 recipes on days 1 to 3 (`pool_known`); those
 recipes are known from the first promise owing their remedy, so none comes early."""
@@ -6,8 +6,8 @@ from dataclasses import replace
 
 import pytest
 
-from gotobeds_app.content import known_checks
-from gotobeds_app.content.known_checks import check_known, pool_known
+from gotobeds_app.content.known import checks as known_checks
+from gotobeds_app.content.known.checks import check_known, pool_known
 from gotobeds_app.engine import Slot
 from gotobeds_app.services import shipped
 

@@ -95,7 +95,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   kind), and `ring_no_open_night` at `rings[i].due` for a
   ring with a due date and no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
   `detail` is the due day.
-  `check_known(content, calendar)` (`known_checks.py`): `owed_before_known` at `visits[i].on_outcome.<k>.hands_over` for
+  `check_known(content, calendar)` (`known/checks.py`): `owed_before_known` at `visits[i].on_outcome.<k>.hands_over` for
   a placed visit that comes before the day and slot the first recipe making that remedy is known from (its `known_from`,
   or the slot a scene that guides its make is placed in; never for a recipe whose remedy a pool visit can owe, known once
   owed); `detail` is the recipe, when it is known and when the visit comes.

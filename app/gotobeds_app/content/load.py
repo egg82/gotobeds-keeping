@@ -21,7 +21,7 @@ from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingKnot, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
-from .known_checks import check_known
+from .known.checks import check_known
 from .forgettings import HearthForgetting, HearthSmoke, check_affordable, check_forgettings, forgettings_from_data
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
