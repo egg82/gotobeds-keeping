@@ -7,7 +7,7 @@ from ..model import When
 from .when_data import when_from_data
 
 
-def opening_from_data(data: Any, where: str, min_len: int) -> tuple[tuple[str, ...], tuple[When | None, ...]]:
+def gated_lines_from_data(data: Any, where: str, min_len: int) -> tuple[tuple[str, ...], tuple[When | None, ...]]:
     """The line ids of an opening and, for each, the `when` it carries (None: always said), or () when none carries one."""
     ids: list[str] = []
     whens: list[When | None] = []
