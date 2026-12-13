@@ -243,7 +243,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      forgetting's outcome.
   13. Returns (`returns/checks.py`): a visit that hands over a remedy names a return scene of its own with its villager
      in the cast and no `when`, and only such a visit names one.
-  14. Arrivals (`arrivals/checks.py`): `unknown_id` and `arrival_unvoiced`, as it says; an arrival's
+  14. Arrivals (`arrivals/checks.py`): `unknown_id`, `arrival_unvoiced` and `arrival_entrances`, as it says; an arrival's
      lines count as heard, said in the shop's voice or the villager's own.
   15. Days passed (`days_passed/checks.py`): `unknown_id`, `not_shop` and `wrong_cases`, as it says; every fragment
      counts as heard.

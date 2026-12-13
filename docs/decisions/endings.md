@@ -26,7 +26,8 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    `learned` is what can meet it. Wat's fate is Kit released and growing (`kit_grows`) only (amendment, 2026-12-01): the
    bible's scene is "Kit has new boots and has been asked what he wants", and an ending warm for everyone else cannot
    have Kit dead, so the easy end is his `not_by`. Being asked is not letting go: `wat_told`, `wat_kit_supper` and the
-   angelica draught are steps toward a fate and meet none. The absolute rules are unchanged. One reading answers it
+   angelica draught are steps toward a fate and meet none. A renewal counts as a keeping: it keeps someone held, so it rules
+   this ending out. The absolute rules are unchanged. One reading answers it
    (`app/gotobeds_app/engine/endings/fixed.py`): the ending rule, the reach bound, the simulator's steering, the route floor and the
    content checks all go through it, and a scene keys on a fate with a `when` on `fate` naming the entries it reads
    (`{"fate": "abner", "is": ["list_abner_water"]}`), which holds once one of them is written; `"unmet"` holds while

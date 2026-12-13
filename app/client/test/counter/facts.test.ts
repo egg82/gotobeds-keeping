@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { labelOf } from '../../src/actions/vocabulary';
-import { counterFrom, dayFactsOf, dayText, hoursFigure, shortDayText, takesFigure } from '../../src/counter/facts';
+import { counterFrom, dayFactsOf, dayText, hoursFigure, landsText, shortDayText, takesFigure } from '../../src/counter/facts';
 
 const base: StateView = {
   save_id: 3, commands: 0, day: 0, month: 2, day_of_month: 2, weekday: 'monday',
@@ -52,6 +52,12 @@ assert.equal(dayText({ ...feb23, years_ahead: -1 }), 'Tuesday 23 February');
 assert.equal(shortDayText({ ...feb23, years_ahead: 1 }), 'Tue 23 Feb next year');
 assert.equal(dayFactsOf({ ...base, years_ahead: 1 }).date, '2 February next year');
 assert.equal(counterFrom(base).day.date, '2 February');
+
+// A wait landing later today names the slot by its own label; one landing on a later day names the day.
+const today = counterFrom(base).day.number;
+const thisAfternoon = landsText({ ...feb23, day: today, years_ahead: 0 }, 'afternoon', today);
+assert.equal(labelOf('wait_offer', { event: 'The carter', day: thisAfternoon }), 'Wait for the carter: this afternoon');
+assert.equal(landsText({ ...feb23, day: today + 4, years_ahead: 0 }, 'morning', today), 'Tuesday 23 February');
 
 const lands = (slot: 'morning' | 'afternoon' | 'night', past_next: boolean, day: Partial<StateView['end_lands']['day']>) =>
   counterFrom({ ...base, end_lands: { slot, past_next, day: { ...base.end_lands.day, ...day } } }).endLands;

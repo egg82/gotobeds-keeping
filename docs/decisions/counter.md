@@ -499,7 +499,9 @@ is never lost: it comes next, after the beat at the counter if that stays. A bea
 when a later beat goes stays behind for the rest of the slot.
 Every command ends in one function (`followed`, `app/gotobeds_app/engine/counter/let_go.py`): grimoire written, ending fixed, then the beats
 the command brought held for next. Ending a slot lets each beat go by the same step as `Next()`, so it lets go exactly the
-beats a run of `Next()` would, and the sheet previews that step (#462); a beat that waits on the entry the beat before
+beats a run of `Next()` would, and the sheet previews that step (#462), saying the beats it passes unseen once for the
+slot, from each one's cast and whether any has none ("There's more to this morning with Hob and Ivy", "...in the shop",
+"...with Hob, and something in the shop", "tonight" at night), never one line per beat (#961); a beat that waits on the entry the beat before
 it writes comes in the same `Next()` (#471). The beats after the first go unreached and write nothing, yet which of them
 comes is read as that run reads it, with the once-limited line each would have said on reaching the counter counted
 (`going`, `app/gotobeds_app/engine/counter/let_go.py`): when Hob's years line would have been said, Bryony's remark on

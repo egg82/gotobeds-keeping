@@ -1,4 +1,5 @@
-"""The played days and the scenes they place, as frozen values (`model.py` holds the other content entries)."""
+"""The played days, the scenes they place and the rumours about days ahead, as frozen values (`model.py` holds the other
+content entries)."""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
@@ -6,6 +7,20 @@ from types import MappingProxyType
 
 from ..day import Slot
 from .model_when import When
+
+
+@dataclass(frozen=True)
+class Rumour:
+    """Something customers say about a day ahead: shown on that day only while it lies beyond the certain days, and
+    never as a promise (it may not come true)."""
+    id: str
+    day: int
+    """The game day it is about."""
+    line: str
+    """The line it is told in; any villager may speak it."""
+    icon: str | None
+    """A sprite id among the cut icons, or None."""
+    source: str
 
 
 SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_label",
