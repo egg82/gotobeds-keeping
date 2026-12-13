@@ -1,7 +1,7 @@
 """An ask visit's picks as the commands that take them: a `Choose`, or for a pick that performs a daylight form, a
 `Daylight` with the form's first winning plan for the outcome taken: an everyday bottle's layers, a knot's charms (a
-knot's rooted and loose ties record different outcomes) or a smoke's herb to light, wet and tie to cut
-(`engine/counter/daylight.py`)."""
+knot's rooted and loose ties record different outcomes) or a smoke's herb to light, wet and tie to cut (a smoke with a
+wish keeps or loses it) (`engine/counter/daylight.py`)."""
 
 from collections.abc import Callable
 
@@ -21,7 +21,8 @@ def _knot(library: Library, case: str, outcome: str) -> tuple[str, ...]:
 
 
 def _smoke(library: Library, case: str, outcome: str) -> tuple[str, ...]:
-    win = forget.winners(library.forgettings[case])[0]
+    smoke = library.forgettings[case]
+    win = next(p for p in forget.winners(smoke) if forget.commit(smoke, p).outcome == outcome)
     return (win.light or "", win.wet or "", win.cut or "")
 
 

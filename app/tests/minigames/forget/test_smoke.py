@@ -105,8 +105,9 @@ def test_a_smoke_works_on_no_one_and_records_its_replys_key() -> None:
     w = world()
     assert check_daylight(w.content, {"smoke": {"s1": HearthSmoke(smoke())}}) == ()
     assert check_forgettings(w.content, {"s1": smoke()}) == ()
-    [mismatch] = check_forgettings(w.content, {"s1": smoke("other")})
-    assert mismatch == Problem("visits[0].on_outcome.bound.daylight.case", "outcome_mismatch")
+    assert check_forgettings(w.content, {"s1": smoke("other")}) == (
+        Problem("visits[0].on_outcome.bound.daylight.case", "outcome_mismatch"),
+        Problem("visits[0].on_outcome.bound.daylight.case", "outcome_unreplied", ("other",)))
 
 
 def test_a_smoke_is_never_owed_at_night_and_a_forgetting_is_never_smoked() -> None:
