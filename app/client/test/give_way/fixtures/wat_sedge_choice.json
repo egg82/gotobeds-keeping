@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 147,
+ "commands": 143,
  "day": 40,
  "month": 3,
  "day_of_month": 13,
@@ -460,7 +460,42 @@
   "remedy_from": []
  },
  "ledger": [],
- "wants": [],
+ "wants": [
+  {
+   "scene": "nan_in_for_linctus",
+   "recipe": "linctus",
+   "line": {
+    "id": "want_linctus_for_nan",
+    "speaker": {
+     "kind": "shop",
+     "id": null,
+     "name": null
+    },
+    "mood": "neutral",
+    "spans": [
+     {
+      "text": "Nan Teale is waiting on her linctus.",
+      "points_at": [],
+      "cue": null
+     }
+    ],
+    "backdrop": null,
+    "figures": [],
+    "light": null,
+    "hand": null,
+    "winter": null
+   },
+   "come": false,
+   "under": null,
+   "make_hours": 2,
+   "make_refused": null,
+   "decline": null,
+   "who": "Nan",
+   "event": null,
+   "event_name": null,
+   "arrives": null
+  }
+ ],
  "stock": [
   {
    "id": "angelica",
@@ -512,6 +547,24 @@
    "kind": "ingredient",
    "name": "Ginger",
    "icon": "ginger",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "goose_fat",
+   "kind": "ingredient",
+   "name": "Goose fat",
+   "icon": "goose_fat",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "honey",
+   "kind": "ingredient",
+   "name": "Honey",
+   "icon": "honey",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -842,30 +895,8 @@
    "author": "ebba",
    "forgotten": false,
    "hours": 1,
-   "refused": "not_in_stock",
-   "missing": [
-    {
-     "ingredient": {
-      "id": "goose_fat",
-      "name": "Goose fat",
-      "icon": "goose_fat"
-     },
-     "count": 1,
-     "short": 1,
-     "sources": [
-      {
-       "kind": "event",
-       "name": "The carter",
-       "who": null,
-       "slot": "afternoon",
-       "weekdays": [
-        "tuesday",
-        "friday"
-       ]
-      }
-     ]
-    }
-   ],
+   "refused": null,
+   "missing": [],
    "owed_to": [],
    "preselected": null
   },
@@ -914,6 +945,57 @@
    "hours": 1,
    "refused": null,
    "missing": [],
+   "owed_to": [],
+   "preselected": null
+  },
+  {
+   "id": "linctus",
+   "makes": {
+    "id": "linctus",
+    "name": "Chest linctus"
+   },
+   "inputs": [
+    {
+     "ingredient": {
+      "id": "honey",
+      "name": "Honey",
+      "icon": "honey"
+     },
+     "count": 1
+    },
+    {
+     "ingredient": {
+      "id": "sage",
+      "name": "Sage",
+      "icon": "sage"
+     },
+     "count": 1
+    }
+   ],
+   "author": "ebba",
+   "forgotten": false,
+   "hours": 2,
+   "refused": "not_in_stock",
+   "missing": [
+    {
+     "ingredient": {
+      "id": "sage",
+      "name": "Sage",
+      "icon": "sage"
+     },
+     "count": 1,
+     "short": 1,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      }
+     ]
+    }
+   ],
    "owed_to": [],
    "preselected": null
   }
@@ -1100,7 +1182,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Goose-fat rub",
+  "next_memory": "Sleep tea",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {

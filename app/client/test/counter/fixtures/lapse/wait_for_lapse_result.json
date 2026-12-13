@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 2,
-  "commands": 208,
+  "commands": 205,
   "day": 51,
   "month": 3,
   "day_of_month": 24,
@@ -88,8 +88,99 @@
    "remedy_from": []
   },
   "ledger": [],
-  "wants": [],
+  "wants": [
+   {
+    "scene": "nan_in_for_linctus",
+    "recipe": "linctus",
+    "line": {
+     "id": "want_linctus_come",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You have the honey and sage for Nan's linctus.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null,
+     "winter": null
+    },
+    "come": true,
+    "under": {
+     "id": "want_linctus_now",
+     "speaker": {
+      "kind": "shop",
+      "id": null,
+      "name": null
+     },
+     "mood": "neutral",
+     "spans": [
+      {
+       "text": "You can make Nan's linctus now.",
+       "points_at": [],
+       "cue": null
+      }
+     ],
+     "backdrop": null,
+     "figures": [],
+     "light": null,
+     "hand": null,
+     "winter": null
+    },
+    "make_hours": 2,
+    "make_refused": null,
+    "decline": null,
+    "who": "Nan",
+    "event": null,
+    "event_name": null,
+    "arrives": null
+   }
+  ],
   "stock": [
+   {
+    "id": "angelica",
+    "kind": "ingredient",
+    "name": "Angelica",
+    "icon": "angelica",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "bog_myrtle",
+    "kind": "ingredient",
+    "name": "Bog myrtle",
+    "icon": "myrtle",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "comfrey",
+    "kind": "ingredient",
+    "name": "Comfrey",
+    "icon": "comfrey",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "honey",
+    "kind": "ingredient",
+    "name": "Honey",
+    "icon": "honey",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
    {
     "id": "reed_salve",
     "kind": "remedy",
@@ -100,6 +191,15 @@
     "ebba_notes": [
      "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
     ]
+   },
+   {
+    "id": "sage",
+    "kind": "ingredient",
+    "name": "Sage",
+    "icon": "sage",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
    },
    {
     "id": "salt",
@@ -257,45 +357,8 @@
     "author": "you",
     "forgotten": false,
     "hours": 2,
-    "refused": "not_in_stock",
-    "missing": [
-     {
-      "ingredient": {
-       "id": "angelica",
-       "name": "Angelica",
-       "icon": "angelica"
-      },
-      "count": 1,
-      "short": 1,
-      "sources": [
-       {
-        "kind": "herb_bed",
-        "name": null,
-        "who": null,
-        "slot": "afternoon",
-        "weekdays": []
-       }
-      ]
-     },
-     {
-      "ingredient": {
-       "id": "comfrey",
-       "name": "Comfrey",
-       "icon": "comfrey"
-      },
-      "count": 1,
-      "short": 1,
-      "sources": [
-       {
-        "kind": "herb_bed",
-        "name": null,
-        "who": null,
-        "slot": "afternoon",
-        "weekdays": []
-       }
-      ]
-     }
-    ],
+    "refused": null,
+    "missing": [],
     "owed_to": [],
     "preselected": null
    },
@@ -670,6 +733,38 @@
     "author": "ebba",
     "forgotten": false,
     "hours": 1,
+    "refused": null,
+    "missing": [],
+    "owed_to": [],
+    "preselected": null
+   },
+   {
+    "id": "linctus",
+    "makes": {
+     "id": "linctus",
+     "name": "Chest linctus"
+    },
+    "inputs": [
+     {
+      "ingredient": {
+       "id": "honey",
+       "name": "Honey",
+       "icon": "honey"
+      },
+      "count": 1
+     },
+     {
+      "ingredient": {
+       "id": "sage",
+       "name": "Sage",
+       "icon": "sage"
+      },
+      "count": 1
+     }
+    ],
+    "author": "ebba",
+    "forgotten": false,
+    "hours": 2,
     "refused": null,
     "missing": [],
     "owed_to": [],
@@ -1463,7 +1558,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 208,
+  "after": 205,
   "said": [
    {
     "line": {
