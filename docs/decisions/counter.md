@@ -838,6 +838,10 @@ reading goes back to the reply, and nothing new is stored: every save already ho
   promise.
 - A `when` on `lapsed` names visits and the outcomes it waits on. It holds when one of those visits broke the promise of
   a listed outcome, and `never` holds while none did.
-- A promise that can lapse (a reply that owes work, outside the pool) has a scene that reads its lapse, by `lapsed` naming the
-  visit or by the visit standing `none`, and that scene is an `echo` or has the visit's villager in its `cast`; content that
-  lacks one fails to load (`no_lapse_echo`).
+- A promise that can lapse (a reply that owes work, outside the pool) has a scene that reads its lapse, and that scene is
+  an `echo` or has the visit's villager in its `cast`; content that lacks one fails to load (`no_lapse_echo`). Each reply
+  that owes work is its own promise and needs its own reader. A scene reads the lapse only when its `when` holds on that
+  lapse and not on the same visit let go or turned down (#1085): a lapse is neglect, so a line shared with `left` or
+  `declined` reads like a refusal. `lapsed` naming the outcome reads it; a visit standing `none` does for an ask visit,
+  never for a diagnosis, which also stands `none` when it was never served. Promises without such a reader yet are held in
+  `app/gotobeds_app/content/offers/lapse_held.json`, a list that may only shrink.
