@@ -478,7 +478,8 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   failure, above).
 - **The squeeze is shown, never refused.** The guarantee stays per promise, so a promise is never refused because
   another leans on the same input; the squeeze is shown instead (design ruling on #965). When another open promise owing
-  a remedy with nothing set aside needs an input of the recipe, and the shop holds and the supply calendar brings fewer
+  a remedy with nothing set aside, or owing a forgetting whose bundle binds the herb-bed plant (the burn spends it, #991),
+  needs an input of the recipe, and the shop holds and the supply calendar brings fewer
   of it before the later due day than they need between them, but at least one (`app/gotobeds_app/engine/supply/squeeze.py`):
   the case's foot says so before the commit, "Wilf is waiting on camphor too, and only one comes before Tuesday 17
   March." (the first rival in ledger order, "Wilf and others" for several; the count in words, "only two come" past one,
