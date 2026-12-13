@@ -35,9 +35,9 @@ def _rings_gave_way(before: State, after: State, world: World, shown: tuple[Due,
 
 
 def check_wait(before: State, after: State, preview: WaitPreview, world: World) -> list[Violation]:
-    """`after` is what `preview` said `WaitFor` would do from `before`: the arrival morning entered, and exactly the
+    """`after` is what `preview` said `WaitFor` would do from `before`: the arrival's slot entered, and exactly the
     commissions the preview said fall due have lapsed and left the ledger."""
-    found = _entered(before, after, world, preview.arrives.day, Slot.MORNING, WAIT_PREVIEW)
+    found = _entered(before, after, world, preview.arrives.day, preview.slot, WAIT_PREVIEW)
     due = sorted(d.ref for d in preview.due if d.kind == "commission")
     if sorted(_lapsed(before, after)) != due:
         found.append(Violation(WAIT_PREVIEW, f"{len(due)} previewed to fall due {due}, lapsed {sorted(_lapsed(before, after))}"))

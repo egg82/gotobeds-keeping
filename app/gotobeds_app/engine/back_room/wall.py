@@ -141,6 +141,14 @@ def give_way(state: State, world: World) -> State:
                    released=(*state.released, *((h.ring, "lapsed") for h in gone)))
 
 
+def choose_lapse(state: State, ring_id: str | None) -> State:
+    """`state` once the shopkeeper chose to let ring `ring_id` give way (`Hung.let_lapse`); unchanged when it is None or not
+    hung."""
+    if ring_id is None:
+        return state
+    return replace(state, wall=tuple(replace(h, let_lapse=True) if h.ring == ring_id else h for h in state.wall))
+
+
 def let_go(state: State, ring_id: str, holder: str) -> State:
     """`state` once `holder` lets go of the keeping `ring_id`: no longer among its holders, and when none is left the
     ring leaves the wall, recorded `"let_go"`. Unchanged when the ring is not hung or `holder` does not hold it."""

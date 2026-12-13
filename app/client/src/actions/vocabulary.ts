@@ -66,6 +66,7 @@ export const ACTIONS = {
   move_aside: { label: (f) => `Use ${String(f['who'])}'s ${lower(f, 'remedy')}`, outcome: 'commits', region: 'wall', content: true },
   let_it_go: { label: fixed('Let it go'), outcome: 'declines', region: 'wall', content: true },
   renew: { label: (f) => `Renew: ${named(f)}`, outcome: 'opens_working', region: 'wall', content: true },
+  renew_slip: { label: (f) => `Renew: ${named(f)}`, outcome: 'opens_working', region: 'surface', content: true, same: 'renew' },
 
   open_shelves: { label: fixed('Shelves'), outcome: 'opens_sheet', region: 'surface' },
   open_supplies: { label: fixed('Supplies'), outcome: 'opens_sheet', region: 'surface' },

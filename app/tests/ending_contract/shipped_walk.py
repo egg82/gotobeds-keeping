@@ -4,6 +4,7 @@ from functools import cache
 
 from gotobeds_app.content.forgettings.cases import HearthForgetting
 from gotobeds_app.engine import close_scenes, over
+from gotobeds_app.engine.endings.fixed import fate_entries, fates
 from gotobeds_app.engine import Decline, EndSlot, Name, Next, Reached, Slot, State, World, apply, counter, new_game
 from gotobeds_app.services import shipped
 from tests.guided import past_guided
@@ -25,6 +26,12 @@ def walk(decline: frozenset[str] = frozenset(), until: int | None = None) -> Sta
         beat = counter(state, w)
         state = apply(state, EndSlot() if beat is None else Decline(beat) if beat in decline else Next(), w)
     return state
+
+
+def fates_met(state: State) -> State:
+    """`state` with one letting-go entry written for every patron's fate, so only a harmful working can rule the ending out."""
+    w = shipped_world()
+    return replace(state, learned=(*state.learned, *((fate_entries(w, f.patron)[0].id, 100) for f in fates(w))))
 
 
 def results_of(visit: str) -> list[str]:

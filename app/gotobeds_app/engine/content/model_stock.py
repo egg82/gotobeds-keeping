@@ -99,6 +99,11 @@ class Ring:
     slackens, lapses or offers a renewal. Every other ring has both (`content.check_rings`)."""
     id: str
     name: str
+    subject: str
+    """The whole phrase a line names the ring by mid-sentence ("the ferryman's keeping", "the mare's browband", "Moss"):
+    a line uses it as it stands and never adds to it."""
+    strip: str
+    """The ring's short label with no article ("Ferry"), as the week strip names it."""
     villager: str
     """The patron whose keeping it is. Who asked for it outright, once that happens in play, is `State.asked`."""
     kept: str | None
