@@ -1329,6 +1329,21 @@ export interface components {
             /** Version */
             version: string;
         };
+        /**
+         * HeldForView
+         * @description One thing a sourcing takes that the shop holds no more of than the open promises needing it need between them
+         *     (`engine/supply/needs.py`, `held_for`), and one of those promises: a payment named by no one never takes it.
+         */
+        HeldForView: {
+            item: components["schemas"]["PriceView"];
+            villager: components["schemas"]["PersonView"];
+            /**
+             * Work
+             * @enum {string}
+             */
+            work: "remedy" | "forgetting";
+            remedy: components["schemas"]["PriceView"] | null;
+        };
         /** HerbView */
         HerbView: {
             /** Id */
@@ -2401,6 +2416,10 @@ export interface components {
             takeable: boolean;
             /** Holdings */
             holdings: components["schemas"]["HoldingView"][];
+            /** Held For */
+            held_for: components["schemas"]["HeldForView"][];
+            /** Held Back */
+            held_back: boolean;
         };
         /**
          * SpanView

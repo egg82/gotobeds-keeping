@@ -1,6 +1,6 @@
 // What the supplies sheet says of each way of bringing stock in the API lists: its name, when it comes, what it
 // brings and takes, its hours, and the command. The numbers and refusals are the server's; the page only words them.
-import type { SourcingView } from '../../api';
+import type { HeldForView, SourcingView } from '../../api';
 import { dayText, takesFigure } from '../facts';
 import type { Figure } from '../figure';
 
@@ -50,6 +50,20 @@ export function clippedText(view: SourcingView): string[] {
   if (view.cap === null) return [];
   return view.brings.filter((b) => b.clipped > 0).map((b) =>
     `The shelf holds ${view.cap} ${b.ingredient.name.toLowerCase()} at most, so ${b.clipped} ${b.clipped === 1 ? "isn't" : "aren't"} picked.`);
+}
+
+function lower(name: string): string {
+  return name.charAt(0).toLowerCase() + name.slice(1);
+}
+
+/** Whose promise needs a thing a sourcing takes, from the API's `held_for` for it: "Wilf's forgetting needs it." under a
+ * pay choice, "Wilf's forgetting needs the valerian." on a card that cannot take it, with `item` its name. Null when no
+ * promise holds it. */
+export function heldForText(held: HeldForView[], item: string | null = null): string | null {
+  if (held.length === 0) return null;
+  const works = held.map((h) => `${firstName(h.villager.name)}'s ${h.remedy === null ? 'forgetting' : lower(h.remedy.name)}`);
+  const who = works.length === 1 ? works[0] : `${works.slice(0, -1).join(', ')} and ${works[works.length - 1]}`;
+  return `${who} ${works.length === 1 ? 'needs' : 'need'} ${item === null ? 'it' : `the ${lower(item)}`}.`;
 }
 
 /** Under a brought thing the cap leaves out entirely. */

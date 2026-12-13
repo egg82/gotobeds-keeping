@@ -4458,6 +4458,43 @@
         ],
         "title": "Health"
       },
+      "HeldForView": {
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/PriceView"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "work": {
+            "type": "string",
+            "enum": [
+              "remedy",
+              "forgetting"
+            ],
+            "title": "Work"
+          },
+          "remedy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "item",
+          "villager",
+          "work",
+          "remedy"
+        ],
+        "title": "HeldForView",
+        "description": "One thing a sourcing takes that the shop holds no more of than the open promises needing it need between them\n(`engine/supply/needs.py`, `held_for`), and one of those promises: a payment named by no one never takes it."
+      },
       "HerbView": {
         "properties": {
           "id": {
@@ -7892,6 +7929,17 @@
             },
             "type": "array",
             "title": "Holdings"
+          },
+          "held_for": {
+            "items": {
+              "$ref": "#/components/schemas/HeldForView"
+            },
+            "type": "array",
+            "title": "Held For"
+          },
+          "held_back": {
+            "type": "boolean",
+            "title": "Held Back"
           }
         },
         "type": "object",
@@ -7910,7 +7958,9 @@
           "bought",
           "pays",
           "takeable",
-          "holdings"
+          "holdings",
+          "held_for",
+          "held_back"
         ],
         "title": "SourcingView",
         "description": "A way of bringing stock in without leaving the shop, open now."
