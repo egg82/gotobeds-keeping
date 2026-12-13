@@ -572,6 +572,8 @@ with the coat she never confessed about. An echo of a lapse is the exception: it
 a turn-down brings its own echo and not that one as well (`docs/decisions/principles.md`, "Every choice leaves a mark
 the player can see or hear").
 
+Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_gran_refused`, keyed on `bryony_keep_gran` standing `"declined"` or `"left"`, plays on the funeral day after the cottage echo's "Bryony comes in still dressed in black": a castless line (Bryony does not mention the morning, and neither do you), then Bryony's (Gran never knew she asked). `echo_gran_lapsed` is the same two lines for the promise that lapsed, and is that promise's lapse echo: `"none"` alone cannot say who asked (a `none` after "Ask for it yourself" is a keeping you asked for), so it also holds only while Bryony has asked for a keeping (`State.asked`, a `when` on `asked`). That reads any keeping she asked for, so a Gran keeping the shop offered itself that lapsed, beside a cottage keeping she asked for, still plays it (a ring-level asker would close that; the branch sim cannot steer a cottage left unasked beside it). A keeping never reached stands `"unmet"`, not `"none"`, and has neither echo. The lines blame nobody.
+
 - **Rejected:** a trust cost for declining. The design doc asks for an echo, and a decline that hurt trust would push
   the player to take every job, which is the opposite of "the real decision is which to accept".
 - **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
