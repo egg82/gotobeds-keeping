@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 239,
+ "commands": 240,
  "day": 79,
  "month": 4,
  "day_of_month": 21,
@@ -67,7 +67,8 @@
     "no_second_chance": null
    },
    "no_counter_time": false,
-   "book_away": null
+   "book_away": null,
+   "not_known_in_time": false
   }
  ],
  "wants": [],
@@ -78,7 +79,8 @@
    "name": "Angelica",
    "icon": "angelica",
    "count": 7,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "bog_myrtle",
@@ -86,7 +88,8 @@
    "name": "Bog myrtle",
    "icon": "myrtle",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "camphor",
@@ -94,7 +97,8 @@
    "name": "Camphor",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cloves",
@@ -102,7 +106,8 @@
    "name": "Cloves",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "cold_eel",
@@ -110,7 +115,8 @@
    "name": "Eel",
    "icon": "fish",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "comfrey",
@@ -118,7 +124,8 @@
    "name": "Comfrey",
    "icon": "comfrey",
    "count": 7,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "ginger",
@@ -126,7 +133,8 @@
    "name": "Ginger",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "mustard_seed",
@@ -134,7 +142,8 @@
    "name": "Mustard seed",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "pearl_barley",
@@ -142,7 +151,8 @@
    "name": "Pearl barley",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "salt",
@@ -150,7 +160,8 @@
    "name": "Salt",
    "icon": "salt",
    "count": 1,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   },
   {
    "id": "valerian",
@@ -158,7 +169,8 @@
    "name": "Valerian",
    "icon": "valerian",
    "count": 6,
-   "no_more": false
+   "no_more": false,
+   "ebba_notes": []
   }
  ],
  "recipes": [],
@@ -581,7 +593,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the camphor to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,

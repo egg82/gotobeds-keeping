@@ -28,7 +28,7 @@ def check(lib: Library = LIB, data: dict[str, Any] | None = None) -> list[tuple[
 
 
 TOM_ASK, TOM_DUE = 177, 187
-RECIPES_REACHED = 185
+RECIPES_REACHED = 184
 
 
 def close(monkeypatch: pytest.MonkeyPatch, shut: Callable[[int, Slot], bool]) -> None:
@@ -102,6 +102,6 @@ def test_the_loader_refuses_an_unaffordable_case(monkeypatch: pytest.MonkeyPatch
 
 
 def test_the_recipes_offered_leave_out_a_patrons_terms_a_kept_input_and_a_recipe_not_yet_known() -> None:
-    assert recipes_offered(PLANTED_WORLD, 184) == ("sleep_tea", "fog_syrup")
-    assert recipes_offered(PLANTED_WORLD, 185) == ("sleep_tea", "angelica_draught", "fog_syrup")
+    assert recipes_offered(PLANTED_WORLD, 183) == ("sleep_tea", "fog_syrup")
+    assert recipes_offered(PLANTED_WORLD, 184) == ("sleep_tea", "angelica_draught", "fog_syrup")
     assert {"chestnut_bottle", "salt_eel"} <= {r.id for r in WORLD.content.recipes} - set(recipes_offered(WORLD, 400))

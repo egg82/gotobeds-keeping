@@ -12,6 +12,7 @@ from tests.guided import FIRST
 
 W = {"Origin": "https://testserver"}
 Maker = Callable[[int], TestClient]
+BRYONY_NOTE = "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
 
 
 class Save:
@@ -49,9 +50,9 @@ class Save:
 def test_day_one_opens_with_its_stock_and_nothing_to_make(make_client: Maker):
     state = Save(make_client).state()
     assert state["stock"] == [
-        {"id": "bottled_stock", "kind": "remedy", "name": "Bottled remedies for Coldhythe", "icon": "water", "count": 1, "no_more": False},
-        {"id": "reed_salve", "kind": "remedy", "name": "Salve for reed cuts", "icon": "honey", "count": 1, "no_more": True},
-        {"id": "valerian", "kind": "ingredient", "name": "Valerian", "icon": "valerian", "count": 1, "no_more": False},
+        {"id": "bottled_stock", "kind": "remedy", "name": "Bottled remedies for Coldhythe", "icon": "water", "count": 1, "no_more": False, "ebba_notes": []},
+        {"id": "reed_salve", "kind": "remedy", "name": "Salve for reed cuts", "icon": "honey", "count": 1, "no_more": True, "ebba_notes": [BRYONY_NOTE]},
+        {"id": "valerian", "kind": "ingredient", "name": "Valerian", "icon": "valerian", "count": 1, "no_more": False, "ebba_notes": []},
     ]
     assert state["recipes"] == []
 

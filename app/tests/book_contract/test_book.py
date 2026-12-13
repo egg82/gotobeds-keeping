@@ -60,6 +60,15 @@ def test_content_without_a_book_reads_an_empty_one() -> None:
     assert check_book(c, calendar()) == ()
 
 
+def test_a_page_may_name_the_remedy_its_note_is_about_and_it_must_be_a_remedy_of_the_content() -> None:
+    assert [p.remedy for p in book_from_data({"pages": [page("ann", remedy="tea"), page("bo")]}).pages] == ["tea", None]
+    d = data()
+    ok = content(with_book(d, [page("ann", remedy=d["remedies"][0]["id"]), page("bo")]))
+    assert check_book(ok, calendar()) == ()
+    c = content(with_book(data(), [page("ann", remedy="no_such_remedy"), page("bo")]))
+    assert [(p.where, p.reason) for p in check_book(c, calendar())] == [("book.pages[0].remedy", "unknown_id")]
+
+
 def test_every_villager_needs_a_page_once_the_book_has_any() -> None:
     c = content(with_book(data(), [page("ann")]))
     assert [(p.where, p.reason) for p in check_book(c, calendar())] == [("villagers[1]", "missing_page")]

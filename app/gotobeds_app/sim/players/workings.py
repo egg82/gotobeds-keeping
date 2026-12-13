@@ -5,7 +5,10 @@ from functools import cache
 
 from gotobeds_app.content import Library
 from gotobeds_app.content.unthreadings import hanging
-from gotobeds_app.engine import Burn, CallBack, ReleaseWork, Renew, State, Thread, Unthread, World, call_work, forget_work, night_work, release_work, renewals
+from gotobeds_app.engine import (
+    Burn, CallBack, ReleaseWork, Refused, Renew, State, Thread, Unthread, World, apply, call_work, forget_work, night_work,
+    release_work, renewals,
+)
 from gotobeds_app.minigames import bottle, forget, ring
 from gotobeds_app.minigames.ring import unthread
 
@@ -62,6 +65,15 @@ def threads(state: State, library: Library, world: World, holding_only: bool) ->
     return out
 
 
+def _unpaid(state: State, world: World, burn: Burn) -> bool:
+    """`burn` would burn more herbs than the shop has recipes made to pay memories with."""
+    try:
+        apply(state, burn, world)
+    except Refused as refused:
+        return refused.reason == "too_few_memories"
+    return False
+
+
 def _working(state: State, library: Library, world: World, holding_only: bool) -> list[Working]:
     out: list[Working] = []
     for work in night_work(state, world):
@@ -74,8 +86,8 @@ def _working(state: State, library: Library, world: World, holding_only: bool) -
         tried = bottle.winners(case) if holding_only else (*bottle.winners(case), *bottle.bottles(case))
         out += [CallBack(calling.visit, b) for b in dict.fromkeys(tried)]
     for burning in forget_work(state, world):
-        out += [Burn(burning.visit, p.light or "", p.wet, p.cut)
-                for p in _burns(library.forgettings[burning.forgetting], holding_only)]
+        out += [b for p in _burns(library.forgettings[burning.forgetting], holding_only)
+                if not _unpaid(state, world, b := Burn(burning.visit, p.light or "", p.wet, p.cut))]
     for renewal in renewals(state, world):
         out.append(Renew(renewal.ring))
     return out

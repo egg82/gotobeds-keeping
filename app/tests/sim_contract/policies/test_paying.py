@@ -134,9 +134,16 @@ def test_the_policy_that_delays_sets_nothing_aside_before_the_due_day() -> None:
     assert _delayer(due, True).__class__.__name__ == "SetAside"
 
 
-def test_one_policy_delays_and_its_player_is_the_delaying_one() -> None:
+def test_the_policies_that_delay_pay_by_each_strategy_once() -> None:
     delayers = [p for p in POLICIES.values() if p.delays]
-    assert len(delayers) == 1 and delayers[0].pays in STRATEGIES
+    assert sorted(str(p.pays) for p in delayers) == sorted(STRATEGIES)
+
+
+def test_the_delaying_variants_differ_from_puts_it_off_only_in_what_they_pay_with() -> None:
+    base = POLICIES["puts_it_off"]
+    for name, pays in (("puts_it_off_and_pays_in_herbs", "fodder_first"), ("puts_it_off_but_keeps_the_owed", "protects_owed")):
+        assert replace(POLICIES[name], name=base.name, pays=base.pays, about=base.about) == base
+        assert POLICIES[name].pays == pays
 
 
 def _bought(trades: Trades, before: State, pays: str | None) -> None:

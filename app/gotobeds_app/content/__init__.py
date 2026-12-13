@@ -36,7 +36,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `check_tied_released(content, threadings, unthreadings)` (`rings/tied_released.py`): `released_not_tied` at
   `unthreadings.<case id>` when a ring a commission threads is released from a cord that is not one of its threading's
   holding rings.
-  `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager,
+  `check_book(content, calendar)` (`book_checks.py`): `unknown_id` at `book.pages[i].villager` for a page naming no villager, `unknown_id` at `book.pages[i].remedy` for a page naming no counter remedy,
   then, when the book has any page, `missing_page` at `villagers[i]` for each villager without one; `missing_backdrop` at `book.opening.lines[i]` for a line of the opening's scene with no `backdrop`, `unknown_id` at `book.opening.news` for a line not in that scene; `after_went` at
   `book.opening.ebba[i].on` for an entry of Ebba's dated after `book.opening.went`, the day she walked out, and
   `not_went_day` at `endings.endings[i].figures[j].day` for an Everyone else ending whose figure does not move on that date.
@@ -96,9 +96,18 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   kind), and `ring_no_open_night` at `rings[i].due` for a
   ring with a due date and no open night in its slack window (`engine.SLACK_DAYS` from its date) in any of the next few years;
   `detail` is the due day.
+  `check_known(content, calendar)` (`known/checks.py`): `owed_before_known` at `visits[i].on_outcome.<k>.hands_over` for
+  a placed visit that comes before the day and slot the first recipe making that remedy is known from (its `known_from`,
+  or the slot a scene that guides its make is placed in; never for a recipe whose remedy a pool visit can owe, known once
+  owed); `detail` is the recipe, when it is known and when the visit comes.
   `check_echoes(content)` (`when_checks.py`): `decline_without_echo` at `visits[i]` for a placed offer (`Visit.is_offer`, not a guided First: that one is never turned down)
   with a played day after the last day it can be turned down (its played day plus `due_in_days`) and no echo placed
   after that day: a visit or scene whose `when` is that offer standing `"declined"` and nothing else.
+  `check_asker_echoes(content, threadings, unthreadings, callings, forgettings)` (`offers/asker_echo.py`): `no_asker_echo` at `visits[i].on_outcome.<pick>`
+  (detail: the outcome) for each outcome an ask visit records when a pick meets the request and owes night work (`outcomes_of` over that reply) with no
+  `echo` scene whose `when` has that visit standing in the outcome, whatever its cast, unless the visit's `reaction`
+  maps that outcome to visits or scenes; `unknown_id` at `visits[i].reaction.<outcome>` for a name that is neither;
+  `reaction_not_keyed` there for each named one whose `when` does not have the visit in that outcome.
   `check_second_chances(content)` (`offers/second_chance.py`): `unknown_id` at `visits[i].second_chance_of`; `not_a_second_chance`
   there for a visit that is not an ask visit, or a first that is not an ask or diagnosis visit of the same villager, is itself a second chance, or has another;
   `second_chance_too_soon` at `visits[i]` unless it is placed after the first's last open day; `second_chance_unannounced`

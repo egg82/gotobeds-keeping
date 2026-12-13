@@ -1356,6 +1356,8 @@ export interface components {
             label: string | null;
             /** No More */
             no_more: boolean;
+            /** Ebba Notes */
+            ebba_notes: string[];
             /** Owed */
             owed: components["schemas"]["OwedView"][];
         };
@@ -1522,6 +1524,8 @@ export interface components {
             /** No Counter Time */
             no_counter_time: boolean;
             book_away: components["schemas"]["DayView"] | null;
+            /** Not Known In Time */
+            not_known_in_time: boolean;
         };
         /**
          * LetGoView
@@ -2546,6 +2550,8 @@ export interface components {
             count: number;
             /** No More */
             no_more: boolean;
+            /** Ebba Notes */
+            ebba_notes: string[];
         };
         /** SubjectView */
         SubjectView: {

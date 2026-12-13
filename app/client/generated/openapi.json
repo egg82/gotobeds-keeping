@@ -4495,6 +4495,13 @@
             "type": "boolean",
             "title": "No More"
           },
+          "ebba_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ebba Notes"
+          },
           "owed": {
             "items": {
               "$ref": "#/components/schemas/OwedView"
@@ -4513,6 +4520,7 @@
           "used_in",
           "label",
           "no_more",
+          "ebba_notes",
           "owed"
         ],
         "title": "HoldingView",
@@ -5153,6 +5161,10 @@
                 "type": "null"
               }
             ]
+          },
+          "not_known_in_time": {
+            "type": "boolean",
+            "title": "Not Known In Time"
           }
         },
         "type": "object",
@@ -5177,7 +5189,8 @@
           "declinable",
           "let_go",
           "no_counter_time",
-          "book_away"
+          "book_away",
+          "not_known_in_time"
         ],
         "title": "LedgerView",
         "description": "An open commission: a diagnosis visit left unserved, or diagnosed and owed its remedy, until the end of `due`. None\nis listed once an ending is fixed."
@@ -8330,6 +8343,13 @@
           "no_more": {
             "type": "boolean",
             "title": "No More"
+          },
+          "ebba_notes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Ebba Notes"
           }
         },
         "type": "object",
@@ -8339,7 +8359,8 @@
           "name",
           "icon",
           "count",
-          "no_more"
+          "no_more",
+          "ebba_notes"
         ],
         "title": "StockView",
         "description": "Something the shop holds."
