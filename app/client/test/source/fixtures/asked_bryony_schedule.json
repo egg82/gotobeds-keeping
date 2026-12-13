@@ -67,17 +67,17 @@
       {
        "id": "ginger",
        "name": "Ginger",
-       "icon": "salt"
+       "icon": "ginger"
       },
       {
        "id": "mustard_seed",
        "name": "Mustard seed",
-       "icon": "salt"
+       "icon": "mustard_seed"
       },
       {
        "id": "camphor",
        "name": "Camphor",
-       "icon": "salt"
+       "icon": "camphor"
       }
      ],
      "wanted_by": []

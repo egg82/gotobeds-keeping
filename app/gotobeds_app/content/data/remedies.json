@@ -3,13 +3,13 @@
   {"id": "bottled_stock", "name": "Bottled remedies for Coldhythe", "on_hand": 1, "icon": "water", "label": "Josiah takes these in trade at the cart.", "source": "design"},
   {"id": "sleep_tea", "name": "Sleep tea", "icon": "kettle", "label": "For anyone who can't sleep.", "source": "draft"},
   {"id": "salted_eel", "name": "Salted eel", "icon": "fish", "source": "draft"},
-  {"id": "angelica_draught", "name": "Angelica draught", "icon": "angelica", "label": "For swelled legs. Morning and night, with her feet up.", "source": "draft"},
-  {"id": "fog_syrup", "name": "Fog syrup", "icon": "honey", "label": "For a cough that comes down with the river fog. A spoonful morning and night.", "source": "draft"},
-  {"id": "barley_water", "name": "Barley water", "icon": "honey", "source": "draft"},
-  {"id": "oil_of_cloves", "name": "Oil of cloves", "icon": "honey", "source": "draft"},
-  {"id": "camphor_ointment", "name": "Camphor ointment", "noun": "ointment", "icon": "honey", "source": "draft"},
-  {"id": "warm_ginger", "name": "Warm ginger", "icon": "honey", "source": "draft"},
-  {"id": "goose_fat_rub", "name": "Goose-fat rub", "noun": "rub", "icon": "honey", "source": "draft"},
-  {"id": "mustard_plaster", "name": "Mustard plaster", "noun": "plaster", "icon": "honey", "source": "draft"},
-  {"id": "hot_salt_bag", "name": "Hot salt bag", "icon": "honey", "source": "draft"}
+  {"id": "angelica_draught", "name": "Angelica draught", "icon": "angelica_draught", "label": "For swelled legs. Morning and night, with her feet up.", "source": "draft"},
+  {"id": "fog_syrup", "name": "Fog syrup", "icon": "fog_syrup", "label": "For a cough that comes down with the river fog. A spoonful morning and night.", "source": "draft"},
+  {"id": "barley_water", "name": "Barley water", "icon": "barley_water", "source": "draft"},
+  {"id": "oil_of_cloves", "name": "Oil of cloves", "icon": "oil_of_cloves", "source": "draft"},
+  {"id": "camphor_ointment", "name": "Camphor ointment", "noun": "ointment", "icon": "camphor_ointment", "source": "draft"},
+  {"id": "warm_ginger", "name": "Warm ginger", "icon": "warm_ginger", "source": "draft"},
+  {"id": "goose_fat_rub", "name": "Goose-fat rub", "noun": "rub", "icon": "goose_fat_rub", "source": "draft"},
+  {"id": "mustard_plaster", "name": "Mustard plaster", "noun": "plaster", "icon": "mustard_plaster", "source": "draft"},
+  {"id": "hot_salt_bag", "name": "Hot salt bag", "icon": "hot_salt_bag", "source": "draft"}
 ]
