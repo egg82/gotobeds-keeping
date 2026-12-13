@@ -5,14 +5,14 @@ import type { YouView } from '../../src/api';
 import { drawBook } from '../../src/counter/opening/book';
 import { asDoc, asFake, FakeDocument, type FakeElement } from '../dom';
 
-const you = { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 } as unknown as YouView; // the fields the form reads
+const you = { name: null, gender: null, genders: ['she', 'he', 'they'], name_max: 24 } as unknown as YouView; // the fields the form reads -- the fake view carries only those
 const draft = { read: () => '', write: () => undefined };
 
 function signed(typed: string): string[] {
   const sent: string[] = [];
   const book = asFake(drawBook(asDoc(new FakeDocument()), [], null, you, (name) => { sent.push(name); }, null, draft));
   const form = book.querySelector<FakeElement>('form')!;
-  (form.querySelector<FakeElement>('input')! as unknown as { value: string }).value = typed; // the fake input keeps what is typed
+  (form.querySelector<FakeElement>('input')! as unknown as { value: string }).value = typed; // the fake input keeps what is typed -- node has no DOM
   form.submit();
   return sent;
 }
