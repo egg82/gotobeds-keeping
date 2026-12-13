@@ -17,12 +17,12 @@ COLD_ONLY = "a3"
 DAYS = (1, 2, 3, 4, 5, 6, 200, 201)
 
 
-def _visit(villager: str, ident: str) -> dict[str, Any]:
+def visit_row(villager: str, ident: str) -> dict[str, Any]:
     return {"id": ident, "villager": villager, "kind": "diagnosis", "source": "draft", "case": "case",
             "request": ["l"], "on_outcome": {"o": {"meets": "real_problem", "line": "l"}}}
 
 
-def _day(day: int) -> dict[str, Any]:
+def day_row(day: int) -> dict[str, Any]:
     out: dict[str, Any] = {"day": day, "morning": ["story"] if day == 2 else [], "afternoon": [], "night": [], "source": "draft"}
     out["customers"] = {"morning": 1} if day == 1 else {"morning": 3, "afternoon": 1}
     return out
@@ -36,9 +36,9 @@ def world() -> World:
         "villagers": [{"id": v, "name": v, "role": "regular", "source": "draft"} for v in PROBLEMS],
         "ingredients": [], "remedies": [], "recipes": [],
         "lines": [{"id": "l", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Words."}],
-        "visits": [_visit(v, x) for v, xs in PROBLEMS.items() for x in xs],
+        "visits": [visit_row(v, x) for v, xs in PROBLEMS.items() for x in xs],
         "scenes": [{"id": "story", "cast": ["bo"], "lines": ["l"], "source": "draft"}],
-        "days": {"played": [_day(d) for d in DAYS], "unplaced": []},
+        "days": {"played": [day_row(d) for d in DAYS], "unplaced": []},
         "customers": {"pool": pool, "source": "draft"},
     })
     return World(calendar, content)
@@ -69,7 +69,7 @@ def test_nobody_comes_twice_in_a_slot_nor_on_a_day_their_own_beat_is_placed(seed
     for d in DAYS:
         for slot in (Slot.MORNING, Slot.AFTERNOON):
             who = [WHO[v] for v in coming(W, seed, d, slot)]
-            assert len(who) == len(set(who)) <= _day(d)["customers"].get(slot.value, 0)
+            assert len(who) == len(set(who)) <= day_row(d)["customers"].get(slot.value, 0)
             assert d != 2 or "bo" not in who, "Bo is in day 2's story beat"
 
 
@@ -102,7 +102,7 @@ def test_a_slot_has_the_written_count_unless_every_villager_left_is_in_it_or_awa
         for d in days:
             for slot in (Slot.MORNING, Slot.AFTERNOON):
                 got = {WHO[v] for v in coming(W, seed, d, slot)}
-                want = _day(d)["customers"].get(slot.value, 0)
+                want = day_row(d)["customers"].get(slot.value, 0)
                 away = {"bo"} if d == 2 else set[str]()
                 assert len(coming(W, seed, d, slot)) <= want, "never more than the day writes"
                 used.update(got)
@@ -151,7 +151,7 @@ def seen_world() -> World:
         "villagers": [{"id": v, "name": v, "role": "regular", "source": "draft"} for v in SEEN_POOL],
         "ingredients": [], "remedies": [], "recipes": [],
         "lines": [{"id": "l", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Words."}],
-        "visits": [_visit(v, x) for v, xs in SEEN_POOL.items() for x in xs], "scenes": [],
+        "visits": [visit_row(v, x) for v, xs in SEEN_POOL.items() for x in xs], "scenes": [],
         "days": {"played": [{"day": d, "morning": [], "afternoon": [], "night": [], "source": "draft",
                              "customers": {"morning": 1}} for d in (*COLD_DAYS, *WARM_DAYS)], "unplaced": []},
         "customers": {"pool": [{"visit": x, "source": "draft", **({"seasons": ["warm"]} if x in WARM_ONLY else {})}

@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 143,
+  "commands": 150,
   "day": 33,
   "month": 3,
   "day_of_month": 6,
@@ -171,6 +171,15 @@
     "ebba_notes": []
    },
    {
+    "id": "mustard_seed",
+    "kind": "ingredient",
+    "name": "Mustard seed",
+    "icon": "mustard_seed",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
     "id": "pearl_barley",
     "kind": "ingredient",
     "name": "Pearl barley",
@@ -193,7 +202,7 @@
     "kind": "ingredient",
     "name": "Sundew",
     "icon": "sundew",
-    "count": 1,
+    "count": 2,
     "no_more": false,
     "ebba_notes": []
    },
@@ -419,7 +428,7 @@
    "mornings_slept": 1,
    "sleep_band": 1,
    "memories_spent": 0,
-   "next_memory": "Mustard plaster",
+   "next_memory": "Barley water",
    "forgot_ebba": false,
    "kept_label": null,
    "blank_line": {
@@ -955,7 +964,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 143,
+  "after": 150,
   "said": [
    {
     "line": {

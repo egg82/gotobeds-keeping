@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 1,
-  "commands": 19,
+  "commands": 38,
   "day": 9,
   "month": 2,
   "day_of_month": 10,
@@ -27,58 +27,6 @@
     }
    ],
    "lines": [
-    {
-     "id": "amos_arrives",
-     "speaker": {
-      "kind": "shop",
-      "id": null,
-      "name": null
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "Amos Rook ",
-       "points_at": [],
-       "cue": null
-      },
-      {
-       "text": "comes over from the church across the street",
-       "points_at": [],
-       "cue": "door"
-      },
-      {
-       "text": " with chalk dust on his fingers.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null,
-     "hand": null,
-     "winter": null
-    },
-    {
-     "id": "amos_greets",
-     "speaker": {
-      "kind": "villager",
-      "id": "amos",
-      "name": "Amos Rook"
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "I'll be quick. The water mark can wait till Saturday, but the cord on the clock weight is fraying, and nobody else will climb the tower to see to it.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null,
-     "hand": null,
-     "winter": null
-    },
     {
      "id": "amos_honey_last_year",
      "speaker": {
@@ -1542,7 +1490,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 19,
+  "after": 38,
   "said": [
    {
     "line": {

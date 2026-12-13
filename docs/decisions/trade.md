@@ -9,8 +9,9 @@ The afternoon brings stock in without leaving the shop (the design doc's "Sourci
 takes before the player commits: tending Ebba's herb bed (any afternoon, common plants, nothing taken) or buying a lot from
 Josiah's cart (only on the carter's days, paid with a bottled remedy or a plant for Coldhythe, since anything Mardle sends away
 leaves on his cart). A content check keeps the two in step: what the calendar says the herb bed or the carter brings is
-what sourcing can put in stock. The squeeze is the price and the hours: the shop's one bottle of stock pays either
-Josiah's counter trade or the cart, and a sleep tea the cart takes may be the one Bryony is owed.
+what sourcing can put in stock. The squeeze is the price and the hours. In the first week, one lump of camphor comes
+before two promises of camphor ointment fall due (`docs/decisions/counter.md`, "A promised remedy is set aside, and
+collected": the squeeze is shown, never refused). And a sleep tea the cart takes may be the one Bryony is owed.
 
 While work is open, a sourcing the player could do keeps an afternoon from passing on its own on a played day, or when
 it comes with the carter. A wait for the cart lands where the cart can be used: it is refused, and so not offered, when

@@ -10,7 +10,7 @@ was `never` met when no carter afternoon found the shop so placed. Squeezes are 
 
 from dataclasses import dataclass, field
 
-from gotobeds_app.engine import Command, Source, State, World, lots_on
+from gotobeds_app.engine import Command, Source, State, World, lots_on, placed_day
 from gotobeds_app.engine.supply.source import price
 
 from ..players.paying import contested, fodder
@@ -20,10 +20,15 @@ BOUND, AROUND, NEVER = "bound", "around", "never"
 
 
 def squeeze_keys(world: World) -> tuple[str, ...]:
-    """Every designed squeeze: a remedy a lot takes in payment (`owed:`), and a trade visit that wants such an item (`trade:`)."""
-    wants = {w for s in world.content.sourcing if s.supply.kind == "event" for w in s.wants} - fodder(world)
-    owed = [f"owed:{r}" for r in sorted(wants)]
-    return (*owed, *(f"trade:{v.id}" for v in world.content.visits if v.kind == "trade" and wants & set(v.wants)))
+    """Every designed squeeze: a remedy a lot takes in payment that a reply can owe (`owed:`), and a trade visit that wants
+    such a remedy, placed on a day after a cart has come (`trade:`); one settled before any cart is never met."""
+    content = world.content
+    wants = {w for s in content.sourcing if s.supply.kind == "event" for w in s.wants} - fodder(world)
+    owable = {r.hands_over for v in content.visits for r in v.on_outcome.values() if r.hands_over is not None}
+    first_cart = next((d for d in range(1, (max((p.day for p in content.days.played), default=0)) + 1) if lots_on(world, d)), None)
+    owed = [f"owed:{r}" for r in sorted(wants & owable)]
+    return (*owed, *(f"trade:{v.id}" for v in content.visits if v.kind == "trade" and wants & set(v.wants)
+                     and first_cart is not None and (placed_day(content, v.id) or 0) > first_cart))
 
 
 @dataclass
