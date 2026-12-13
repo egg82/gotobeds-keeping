@@ -6,6 +6,8 @@
   gap: calc(var(--u) * 1px); }
 /* Seven cells in a row need about 26em to clear the longest first name; a narrower column (a phone at 150% zoom) lays them out four and three. */
 @container (max-width: 26em) { .weekstrip { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Four cells still need about 4em each to hold "Inspector" before the shopkeeper meets him; narrower than that, three. */
+@container (max-width: 16em) { .weekstrip { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .weekstrip .day { position: relative; display: grid; align-content: start; gap: .1em; padding: .1em .2em .1em; min-width: 0; grid-template-columns: minmax(0, 1fr);
   overflow-wrap: anywhere; }
 .weekstrip .wd { font-weight: 400; font-size: .78em; letter-spacing: .08em; text-transform: uppercase; }
