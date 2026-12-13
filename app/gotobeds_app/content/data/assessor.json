@@ -8,7 +8,8 @@
       "level": 1,
       "scene": "cobb_weighs",
       "writes": true,
-      "found": {"after": "cobb_weigh_form", "lines": ["cobb_weigh_found", "cobb_weigh_found_said"]},
+      "found": {"after": "cobb_weigh_form", "lines": ["cobb_weigh_found", "cobb_weigh_found_said"],
+                "instead": {"cobb_weigh_signed": "cobb_weigh_signed_item"}},
       "source": "bible"
     },
     {
@@ -18,7 +19,9 @@
       "level": 2,
       "scene": "cobb_notice",
       "cites": "weighs",
-      "found": {"after": "cobb_notice_door", "lines": ["cobb_notice_cited"]},
+      "takes": true,
+      "takes_name": "serves a notice and takes Ebba's recipe book and the {item} to the county",
+      "found": {"after": "cobb_notice_door", "lines": ["cobb_notice_cited"], "took": ["cobb_notice_took"]},
       "book_away_days": 14,
       "source": "bible"
     },

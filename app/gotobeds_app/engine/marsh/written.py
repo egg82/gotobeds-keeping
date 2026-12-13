@@ -2,11 +2,14 @@
 names, when its scene is seen, the first rare ingredient the shelves hold (in the weighing's order, `Ingredient.rare`)
 that none of its earlier showings wrote, or when every one held was written before, the one written most recently; the
 scene records it as a result of its own, ahead of its `"seen"`: `(scene, ingredient id)`. A stage that `cites` reads that
-record back, so its visit names the item the weighing wrote though the shelves have changed since. No source of stock is
-kept: nothing is ever booked, so every rare item held is one the ledger cannot account for."""
+record back, so its visit names the item the weighing wrote though the shelves have changed since; one that also `takes`
+takes every unit of it held into the county's keeping (docs/decisions/marsh.md, "The notice takes what the weighing
+wrote") and records what it took the same way. No source of stock is kept: nothing is ever booked, so every rare item
+held is one the ledger cannot account for."""
 
 from ..content import Stage
 from ..state import State, replace
+from ..stock import take
 from ..world import World
 
 
@@ -33,21 +36,27 @@ def to_write(state: State, world: World, scene: str) -> str | None:
     return fresh if fresh is not None else next((x for x in reversed(before) if x in held), None)
 
 
+def _to_take(state: State, world: World, stage: Stage) -> str | None:
+    """What a visit at a stage that `takes` takes now: the item it cites, when the shelves hold it."""
+    item = written(state, world, stage, True) if stage.takes else None
+    return item if item is not None and state.held(item) > 0 else None
+
+
 def note_written(state: State, world: World, scene: str) -> State:
-    """`state` with the item the scene's stage writes down recorded as the scene's result, when it writes one."""
+    """`state` with the item the scene's stage writes down, or takes off the shelves, recorded as the scene's result."""
     stage = stage_of(world, scene)
-    item = to_write(state, world, scene) if stage is not None and stage.writes else None
+    if stage is not None and stage.takes:
+        item = _to_take(state, world, stage)
+        state = state if item is None else take(state, ((item, state.held(item)),))
+    else:
+        item = to_write(state, world, scene) if stage is not None and stage.writes else None
     return state if item is None else replace(state, results=(*state.results, (scene, item)))
 
 
-def _recorded(state: State, scene: str) -> tuple[bool, str | None]:
-    """Whether the scene was seen, and the item its latest showing wrote down."""
-    rows = state.results
-    at = next((i for i in range(len(rows) - 1, -1, -1) if rows[i] == (scene, "seen")), None)
-    if at is None:
-        return False, None
-    before = rows[at - 1] if at > 0 else None
-    return True, before[1] if before is not None and before[0] == scene and before[1] != "seen" else None
+def _latest(state: State, scene: str) -> tuple[bool, str | None]:
+    """Whether the scene was seen, and what its latest showing recorded."""
+    shown = showings(state, scene)
+    return bool(shown), shown[-1] if shown else None
 
 
 def written(state: State, world: World, stage: Stage, at_counter: bool) -> str | None:
@@ -57,17 +66,26 @@ def written(state: State, world: World, stage: Stage, at_counter: bool) -> str |
     source = stage if stage.writes else next((s for s in law.stages if s.id == stage.cites), None) if law is not None else None
     if source is None:
         return None
-    seen, item = _recorded(state, source.scene)
+    seen, item = _latest(state, source.scene)
     return to_write(state, world, source.scene) if stage.writes and (at_counter or not seen) else item
 
 
+def took(state: State, world: World, stage: Stage, at_counter: bool) -> bool:
+    """A visit at a stage that `takes` takes its item: while its scene is at the counter, the shelves hold it; after,
+    its latest showing recorded it."""
+    return _to_take(state, world, stage) is not None if at_counter else _latest(state, stage.scene)[1] is not None
+
+
 def item_lines(state: State, world: World, scene: str, lines: tuple[str, ...], at_counter: bool) -> tuple[str, ...]:
-    """`lines` with the stage's `found` lines added after the line it names when the visit names an item."""
+    """`lines` with the stage's `found` lines added after the line it names when the visit names an item, its `took`
+    lines after those when it takes it, and its `instead` lines in place of the ones they name."""
     stage = stage_of(world, scene)
     if stage is None or stage.found is None or written(state, world, stage, at_counter) is None:
         return lines
     i = lines.index(stage.found.after) + 1
-    return (*lines[:i], *stage.found.lines, *lines[i:])
+    taken = stage.found.took if stage.takes and took(state, world, stage, at_counter) else ()
+    instead = dict(stage.found.instead)
+    return tuple(instead.get(x, x) for x in (*lines[:i], *stage.found.lines, *taken, *lines[i:]))
 
 
 def item_fills(state: State, world: World, scene: str, at_counter: bool) -> dict[str, str]:

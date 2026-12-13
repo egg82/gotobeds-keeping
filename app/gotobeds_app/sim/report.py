@@ -9,6 +9,7 @@ from gotobeds_app.engine import Command, World, post_on, stands_at, to_wire, yea
 
 from .branches import Branch, Floor, Named
 from .branches.reached import carried
+from .branches.takings.check import Taking
 from .story.measured import MIN_N, SAMPLE_LIMIT
 from .policies import Measured, Taken, unfound, unpicked
 from .readout import REPEAT_TARGET, RUN_HOURS
@@ -230,6 +231,18 @@ def print_slept(run: Run) -> None:
     slept = run.readout.slept
     logs.info(LOG, "sim.slept_mornings", seed=run.seed, player=run.player, slept=slept.total, unplayed=len(slept.unplayed),
               nights=",".join(f"{s.night}:{s.day}" for s in slept.unplayed) or "-")
+
+
+def print_taking(taking: Taking) -> None:
+    """What Cobb's notice taking one rare item closes (`branches/takings/check.py`): a line for the item, then one per route
+    it closes and one per patron's way with the routes that still reach it."""
+    logs.info(LOG, "sim.taking", item=taking.item, written_by=len(taking.written_by), closed=len(taking.closed),
+              blind=len(taking.blind), violations=len(taking.failures))
+    for c in taking.closed:
+        logs.info(LOG, "sim.taking.closed", item=taking.item, route=c.route, targets=",".join(c.targets) or "-",
+                  aims=",".join(c.aims) or "-")
+    for way, kept in taking.ways:
+        logs.info(LOG, "sim.taking.way", item=taking.item, way=way, kept=kept)
 
 
 def print_squeeze(runs: int, squeezed: int) -> None:

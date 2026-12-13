@@ -13,6 +13,7 @@ from tests.sim_contract.lib import library
 
 WEIGH, NOTICE = "cobb_weighs", "cobb_notice"
 FOUND, FOUND_SAID, CITED = "cobb_weigh_found", "cobb_weigh_found_said", "cobb_notice_cited"
+SIGNED_ITEM = "cobb_weigh_signed_item"
 
 
 def _at(day: int, keepings: tuple[int, ...], scene: str, stock: tuple[tuple[str, int], ...]) -> engine.State:
@@ -34,7 +35,7 @@ def _says(state: engine.State) -> dict[str, str]:
 def test_the_weighing_writes_down_the_rare_item_held() -> None:
     says = _says(_at(11, (2,), WEIGH, (("cold_eel", 1), ("sundew", 2))))
     ids = list(says)
-    assert ids.index("cobb_weigh_form") + 1 == ids.index(FOUND) and ids.index(FOUND_SAID) + 1 == ids.index("cobb_weigh_signed")
+    assert ids.index("cobb_weigh_form") + 1 == ids.index(FOUND) and ids.index(FOUND_SAID) + 1 == ids.index(SIGNED_ITEM)
     assert says[FOUND].endswith("then writes the sundew on his form in a column of its own.")
     assert says[FOUND_SAID].startswith("Your ledger does not account for this sundew, so")
 
@@ -43,7 +44,7 @@ def test_the_first_rare_item_in_data_order_is_the_one_written() -> None:
     both = _says(_at(11, (2,), WEIGH, (("horse_chestnut", 2), ("sundew", 1))))
     only = _says(_at(11, (2,), WEIGH, (("horse_chestnut", 2),)))
     assert " the sundew on his form" in both[FOUND]
-    assert " the horse chestnut on his form" in only[FOUND]
+    assert " the horse chestnuts on his form" in only[FOUND]
 
 
 def test_with_no_rare_item_held_the_weighing_plays_as_it_did() -> None:

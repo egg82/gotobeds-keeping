@@ -268,9 +268,11 @@ sign's line is said by the scene alone, once, and the simulator's repeated-line 
 
 Design ruling on #755 (cold playtest 4). Nothing is ever booked: no record of how stock came in is kept, so every rare
 item the shelves hold is one the ledger cannot account for, whatever its source (village bible, "Mr Pellam Cobb", "Ties").
-At the weighing Cobb writes the first rare ingredient the shelves hold, in data order, and the stage-2 notice cites that
-item. Rare is a field on the ingredient (`rare`, with `said`, its lower-case name for mid-sentence; sundew and horse
-chestnut, never the eel, which is kept), and the stages carry the rest as data in `assessor.json`: `writes` on the
+At the weighing Cobb writes the first rare ingredient the shelves hold, in the weighing's order, that no earlier weighing
+wrote; when every one held was written before, the one he wrote most recently (#970, read from his recorded rows). The
+stage-2 notice cites that item. Rare is a field on the ingredient (`rare`, its place in the weighing's order: sundew,
+horse chestnuts, spirits, camphor; with `said`, its lower-case name for mid-sentence; never the eel, which is kept, nor
+salt), and the stages carry the rest as data in `assessor.json`: `writes` on the
 weighing, `cites` on the notice, and for each a `found` object naming the line the new lines follow. The new lines
 play only when there is an item: no rare item held, and the weighing plays its three lines as before, with the notice
 citing nothing. The item is recorded in the weighing's own result, as a row `(cobb_weighs, <ingredient id>)` ahead of its
@@ -280,6 +282,26 @@ them.
 
 - **Rejected:** a record of how each rare item came in (gift, trade, bought). Nothing is booked, so there is nothing to
   tell the weighing apart from.
+
+## The notice takes what the weighing wrote
+
+Owner's ruling on #967 (2026-12-12), with design's rulings after the first build. The notice stage takes, along with the
+recipe book, every unit held of the rare item the last weighing wrote, into the county's keeping for good. Nothing written,
+or none held, and it takes nothing. It is a field on the stage (`takes`, beside `cites`): the notice records what it took
+as a row of its own, `(cobb_notice, <ingredient id>)` ahead of its `"seen"`, and its `found.took` line says it ("He boxes
+the sundew and writes it on the form."). The taking is seen coming: once a weighing writes an item, its closing line says
+the law will have him take it (`found.instead` puts `cobb_weigh_signed_item` in place of `cobb_weigh_signed`), and the
+notice's stage name in the sidebar and plaque names it too (`takes_name`, "serves a notice and takes Ebba's recipe book
+and the sundew to the county"). The short label stays.
+
+A taking may close one route as its cost, never a patron's last (owner's amendment: the bar is "a route", not "every
+working"). The floor checks it (`sim/branches/takings/check.py`): for each rare item, every route on file and the
+check's own routes, which hold each rare item at a weighing, are played with the item never on the shelves; every
+patron's way a route reaches must still be reached by one. It reports, per item, each route it closes (the targets and
+the aims lost), and fails when a way has none left, when no route's weighing ever wrote the item, and when a control route
+(the calling backs of Hob's dog and Josiah's shawl, which need sundew) is not reported closed with sundew struck.
+
+- **Rejected:** salt as a rare item: Wilf's eel trade and Josiah need it, and it would be held at most weighings.
 
 ## Cobb counts the Saltcote children
 

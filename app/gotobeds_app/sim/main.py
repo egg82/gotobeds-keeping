@@ -16,7 +16,7 @@ from .branches import check_asked, check_branches, check_floor, check_feast_line
 from .content.cases import check_cases
 from .players import PLAYERS
 from .report import (LOG, print_answers, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
-                     print_guaranteed, print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze)
+                     print_guaranteed, print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze, print_taking)
 from .run import Failure, Run, play
 from .guarantee.runs import imperfect_runs
 from .story.history import check_history, shown_entries
@@ -32,6 +32,7 @@ from .sweep.shard import active, owned, parse, use
 from .sweep.summary import write as write_summary
 from .branches.pool import Forked
 from .branches.floor import shard_targets
+from .branches.takings.check import check_takings, shard_items
 from gotobeds_app.engine import World
 
 
@@ -181,14 +182,20 @@ def endings(library: Library, jobs: int, absent: list[Failure] | None = None) ->
 
 
 def floor(library: Library, jobs: int = 1) -> list[Failure]:
-    """The route floor (`branches/floor.py`), printing each target and visit let go, then every failure."""
+    """The route floor (`branches/floor.py`), printing each target and visit let go, then what Cobb's notice taking
+    each rare item closes (`branches/takings/check.py`), then every failure."""
     checked = check_floor(library, only=shard_targets(library.world()), jobs=jobs)
     for f in checked.floors:
         print_floor(f)
     print_squeeze(checked.runs, checked.squeezed)
-    for failure in checked.failures:
+    items = shard_items(library.world())
+    takings = check_takings(library, items, jobs=jobs) if items else ()
+    for taking in takings:
+        print_taking(taking)
+    failures = [*checked.failures, *(f for t in takings for f in t.failures)]
+    for failure in failures:
         print_failure(failure)
-    return list(checked.failures)
+    return failures
 
 
 def main(argv: Sequence[str] | None = None) -> int:

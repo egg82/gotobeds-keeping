@@ -27,10 +27,14 @@ def check_stages(content: Content, calendar: Calendar) -> Iterator[Problem]:
         if stage.found.after not in scene.lines:
             yield Problem(f"assessor.stages[{i}].found.after", "unknown_id")
         yield from (Problem(f"assessor.stages[{i}].found.lines[{j}]", "unknown_id") for j, x in enumerate(stage.found.lines) if x not in lines)
+        yield from (Problem(f"assessor.stages[{i}].found.took[{j}]", "unknown_id") for j, x in enumerate(stage.found.took) if x not in lines)
+        yield from (Problem(f"assessor.stages[{i}].found.instead.{k}", "unknown_id") for k, x in stage.found.instead
+                    if k not in scene.lines or x not in lines)
 
 
 def item_speakers(content: Content) -> list[tuple[str, tuple[str, ...], set[str]]]:
     """The lines each stage's `found` adds, spoken by the shop or its scene's cast, as a scene's own lines are."""
     law, scenes = content.assessor, {s.id: s for s in content.scenes}
-    return [(f"assessor.stages[{i}].found", s.found.lines, set(scenes[s.scene].cast)) for i, s in enumerate(law.stages if law else ())
+    return [(f"assessor.stages[{i}].found", (*s.found.lines, *s.found.took, *(x for _, x in s.found.instead)), set(scenes[s.scene].cast))
+            for i, s in enumerate(law.stages if law else ())
             if s.found is not None and s.scene in scenes]

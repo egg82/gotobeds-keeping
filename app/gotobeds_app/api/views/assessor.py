@@ -4,7 +4,7 @@ the next will do, and what that means for the recipe book and the back room, so 
 from pydantic import BaseModel
 
 from ... import engine
-from ...engine.marsh.written import item_fills, item_lines
+from ...engine.marsh.written import item_fills, item_lines, written
 from ..day_views import DayView, day_at
 from ..line_views import LineView, line_view
 
@@ -13,7 +13,8 @@ class StageView(BaseModel):
     id: str
     """The stage's content id: what the page keys on."""
     name: str
-    """What a visit at this stage does, said after "Cobb": display text only."""
+    """What a visit at this stage does, said after "Cobb", naming the item it would take once the weighing wrote one:
+    display text only."""
     label: str
     """One or two plain words for the stage, for the day strip's chalk line: display text only."""
     level: int
@@ -108,6 +109,12 @@ def _scene_lines(state: engine.State, world: engine.World, scene_id: str) -> lis
     return [line_view(world.content, ln, state, fills) for ln in item_lines(state, world, scene_id, scene.lines, False)]
 
 
+def _name(state: engine.State, world: engine.World, stage: engine.Stage) -> str:
+    item = written(state, world, stage, False) if stage.takes_name is not None else None
+    said = next((i.said for i in world.content.ingredients if i.id == item and i.said), None)
+    return stage.name if said is None or stage.takes_name is None else stage.takes_name.replace("{item}", said)
+
+
 def _played(world: engine.World, day: int) -> bool:
     return any(d.day == day for d in world.content.days.played)
 
@@ -168,7 +175,7 @@ def assessor_view(state: engine.State, world: engine.World) -> AssessorView | No
     reached = {s.id for s in law.stages if level >= s.level}
     return AssessorView(
         level=level, stage=None if now is None else now.id,
-        stages=[StageView(id=s.id, name=s.name, label=s.label, level=s.level, book_away_days=s.book_away_days, seal_nights=s.seal_nights)
+        stages=[StageView(id=s.id, name=_name(state, world, s), label=s.label, level=s.level, book_away_days=s.book_away_days, seal_nights=s.seal_nights)
                 for s in law.stages],
         last_visit=_last(state, world), next_visit=_next(state, world, nxt),
         book_back=None if back is None else _day(state, world, back), sealed=_seal(state, world),
