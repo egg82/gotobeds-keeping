@@ -1184,6 +1184,7 @@
   "abner_tonic",
   "abner_tonic_again",
   "abner_years_again",
+  "agnes_wart_loose",
   "agnes_wart_tied",
   "alms_lapse",
   "alms_release",
@@ -1253,6 +1254,7 @@
   "hob_dairy_made",
   "hob_forget_owed",
   "hob_moss_owed",
+  "hob_sprain_loose",
   "hob_sprain_tied",
   "ivy_forget_owed",
   "ivy_hens_made",
@@ -1300,6 +1302,7 @@
   "wilf_sickroom_bound",
   "wilf_sprain_tied",
   "wilf_step_made",
+  "wilf_warts_loose",
   "wilf_warts_tied",
   "you_asked"
  ],

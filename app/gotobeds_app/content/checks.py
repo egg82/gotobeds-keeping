@@ -167,7 +167,9 @@ def _diagnosis(v: Visit, w: str, content: Content, case: Case) -> Iterator[Probl
 def _ask(v: Visit, w: str) -> Iterator[Problem]:
     picked = [p.outcome for p in v.picks]
     yield from (Problem(f"{w}.on_outcome", "missing_outcome", (o,)) for o in picked if o not in v.on_outcome)
-    yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k in v.on_outcome if k not in picked)
+    forms = {(r.daylight.kind, r.daylight.case) for o in picked if (r := v.on_outcome.get(o)) is not None and r.daylight is not None}
+    yield from (Problem(f"{w}.on_outcome.{k}", "unknown_outcome") for k, r in v.on_outcome.items()
+                if k not in picked and (r.daylight is None or (r.daylight.kind, r.daylight.case) not in forms))
     yield from (Problem(f"{w}.on_outcome.{k}.works", "ask_without_work") for k, r in v.on_outcome.items()
                 if not r.at_night and r.daylight is None and not r.concludes)
 

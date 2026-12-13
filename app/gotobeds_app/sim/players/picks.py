@@ -1,5 +1,6 @@
 """An ask visit's picks as the commands that take them: a `Choose`, or for a pick that performs a daylight form, a
-`Daylight` with the form's first winning plan: an everyday bottle's layers, a knot's charms or a smoke's herb to light, wet and tie to cut (`engine/counter/daylight.py`)."""
+`Daylight` with the form's first winning plan: an everyday bottle's layers, a knot's charms (its first rooted winner, the
+better tie its goal line asks for, where it has one) or a smoke's herb to light, wet and tie to cut (`engine/counter/daylight.py`)."""
 
 from collections.abc import Callable
 
@@ -14,7 +15,8 @@ def _bottle(library: Library, case: str) -> tuple[str, ...]:
 
 
 def _knot(library: Library, case: str) -> tuple[str, ...]:
-    return ring.winners(library.threadings[case])[0].charms
+    won = ring.winners(library.threadings[case])
+    return next((r for r in won if r.rooted), won[0]).charms
 
 
 def _smoke(library: Library, case: str) -> tuple[str, ...]:
