@@ -254,7 +254,7 @@ class Visit:
     the second request line, so a return's grid can be read from what it says."""
     opening_when: tuple[When | None, ...] = ()
     """The `when` each opening line carries (`counter/news.py`), or () when none does."""
-    reaction: Mapping[str, str] = MappingProxyType({})
+    reaction: Mapping[str, tuple[str, ...]] = MappingProxyType({})
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))

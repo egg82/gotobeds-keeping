@@ -21,8 +21,8 @@ def check_asker_echoes(content: Content, threadings: Mapping[str, ring.Case], un
     """`no_asker_echo` at `visits[i].on_outcome.<pick>` (detail: the outcome) for each outcome an ask visit records when a pick
     meets the request and owes night work (a threading, releasing, calling back or forgetting; a daylight errand is no night's
     work), with no `echo` scene whose `when` has that visit standing in the outcome,
-    unless the visit's `reaction` names a visit or scene for that outcome; `unknown_id` at `visits[i].reaction.<outcome>` for a
-    name that is neither, and `reaction_not_keyed` there for one whose `when` does not have the visit in that outcome."""
+    unless the visit's `reaction` names visits or scenes for that outcome; `unknown_id` at `visits[i].reaction.<outcome>` for a
+    name that is neither, and `reaction_not_keyed` there for each one whose `when` does not have the visit in that outcome."""
     beats = {e.id: e for e in (*content.visits, *content.scenes)}
     echoes = [s for s in content.scenes if s.echo]
     for i, v in enumerate(content.visits):
@@ -34,10 +34,11 @@ def check_asker_echoes(content: Content, threadings: Mapping[str, ring.Case], un
             for outcome in sorted(outcomes_of(content, threadings, unthreadings, replace(v, on_outcome={key: reply}), callings, forgettings)):
                 if any(_keys(s, v.id, outcome) for s in echoes):
                     continue
-                named = v.reaction.get(outcome)
-                if named is None:
+                named = v.reaction.get(outcome, ())
+                if not named:
                     yield Problem(f"visits[{i}].on_outcome.{key}", "no_asker_echo", (outcome,))
-                elif named not in beats:
-                    yield Problem(f"visits[{i}].reaction.{outcome}", "unknown_id")
-                elif not _keys(beats[named], v.id, outcome):
-                    yield Problem(f"visits[{i}].reaction.{outcome}", "reaction_not_keyed")
+                for name in named:
+                    if name not in beats:
+                        yield Problem(f"visits[{i}].reaction.{outcome}", "unknown_id")
+                    elif not _keys(beats[name], v.id, outcome):
+                        yield Problem(f"visits[{i}].reaction.{outcome}", "reaction_not_keyed")

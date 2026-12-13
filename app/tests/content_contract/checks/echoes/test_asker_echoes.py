@@ -56,8 +56,8 @@ def _drop_scene(scene_id: str) -> Change:
 def _reaction(visit_id: str, outcome: str, name: str | None) -> Change:
     def change(data: dict[str, Any]) -> None:
         visit = _visit(data, visit_id)
-        kept: dict[str, str] = {k: v for k, v in visit.get("reaction", {}).items() if k != outcome}
-        visit["reaction"] = kept | ({outcome: name} if name else {})
+        kept: dict[str, list[str]] = {k: v for k, v in visit.get("reaction", {}).items() if k != outcome}
+        visit["reaction"] = kept | ({outcome: [name]} if name else {})
     return change
 
 
@@ -87,6 +87,19 @@ def test_a_reaction_naming_nothing_is_unknown(found: Callable[..., list[tuple[st
 
 def test_a_reaction_not_keyed_on_its_outcome_is_refused(found: Callable[..., list[tuple[str, str]]]) -> None:
     assert found(_reaction("wilf_forget", "wilf_eel_lost", "wilf_forgot_kept")) == [("visits[36].reaction.wilf_eel_lost", "reaction_not_keyed")]
+
+
+def _rekey_scene(scene_id: str, beat: str) -> Change:
+    def change(data: dict[str, Any]) -> None:
+        scene = next(s for s in data["scenes"] if s["id"] == scene_id)
+        for c in scene["when"] if isinstance(scene["when"], list) else [scene["when"]]:
+            if c.get("beat") == "bryony_asks_seventeen":
+                c["beat"] = beat
+    return change
+
+
+def test_every_scene_a_reaction_names_is_validated(found: Callable[..., list[tuple[str, str]]]) -> None:
+    assert found(_rekey_scene("bryony_seventeen_sundew", "lettice_forget")) == [("visits[14].reaction.bryony_kept", "reaction_not_keyed")]
 
 
 def test_a_daylight_errand_with_no_echo_is_not_held(found: Callable[..., list[tuple[str, str]]], shipped_data: Any) -> None:

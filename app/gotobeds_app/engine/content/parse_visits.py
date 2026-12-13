@@ -137,11 +137,11 @@ def _leaves(data: Any, where: str) -> Mapping[str, str]:
     return MappingProxyType({choice(k, at(where, str(k)), LEAVE_KINDS): text(v, at(where, str(k))) for k, v in o.items()})
 
 
-def _reaction(data: Any, where: str) -> Mapping[str, str]:
+def _reaction(data: Any, where: str) -> Mapping[str, tuple[str, ...]]:
     o = mapping(data, where)
     if not o:
         raise Fault(where, "bad_value")
-    return MappingProxyType({text(k, where): text(v, at(where, str(k))) for k, v in o.items()})
+    return MappingProxyType({text(k, where): texts(v, at(where, str(k)), 1) for k, v in o.items()})
 
 
 @faults_as(ContentFormatError)

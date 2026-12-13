@@ -116,7 +116,7 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
                       "picks": [{"outcome": id, "name": str, "lines": [line id, ...] (at least 1)}, ...] (at least
                                1; lines: said when it is chosen), "on_outcome": as a diagnosis's, keyed by pick
                                `outcome` (each promising a keeping or a releasing), "due_in_days": int >= 1, "hangs"?: as a diagnosis's, "when"?: as a
-                               diagnosis's, "reaction"?: {outcome id: scene or visit id, ...} (the beat that carries
+                               diagnosis's, "reaction"?: {outcome id: [scene or visit id, ...], ...} (the beats that carry
                                the reaction to an outcome no echo scene answers: `check_asker_echoes`)
 scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's voice alone), "lines": [line id, ...], "source",
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
