@@ -11,7 +11,7 @@ from gotobeds_app.engine.fields import Fault
 SAMPLES: dict[str, str | list[str]] = {
     "beat": "a", "trust": "a", "hold": "a", "asked": "a", "terms": "a", "ending": "a", "door": "a", "fiction": "a",
     "way": "a", "ring": "a", "heavier": ["a", "b"], "fate": "a", "returned": "today", "slept": "today", "clue": "a", "said": "a", "years": "spent",
-    "season": "today", "weather": "today", "calendar": "a", "first_case": "a",
+    "season": "today", "weather": "today", "calendar": "a", "first_case": "a", "made": "any",
 }
 """One value of each condition kind's key, as the data writes it."""
 

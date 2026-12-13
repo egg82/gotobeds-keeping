@@ -180,7 +180,8 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
   riding:     {"scene": scene id (rides along on a played day's morning, its own `when` saying when it comes),
                "villager"?: villager id (only on a played day that places a visit or scene of theirs)}
   `when` also reads the save as the day goes: {"returned": "today", "is": ["shown" | "none"]} (a return scene was shown),
-               {"slept": "today", "is": ["slept" | "awake"]} (this day's morning is slept through) and {"clue": shelf id,
+               {"slept": "today" | "ever", "is": ["slept" | "awake"]} (this day's morning, or any morning so far, is slept through),
+               {"made": "any", "is": ["made" | "unmade"]} (some recipe has been made) and {"clue": shelf id,
                "is": ["seen" | "unseen"]} (that shelf's clue has been seen); a scene's only, never a visit's
 ```
 
