@@ -8,6 +8,10 @@ from gotobeds_app.sim.branches import steer
 from tests.sim_contract.lib import library
 
 
+def _none(*_: object) -> None:
+    return None
+
+
 def _came(beat: str, state: str) -> bool:
     [branch] = check_branches(library(), frozenset({beat}), frozenset({state}), checked=False)
     return branch.came and not branch.failures
@@ -18,7 +22,7 @@ def test_amos_aimed_handed_over_buys_the_camphor_the_ointment_needs() -> None:
 
 
 def test_without_the_cart_lot_bought_amos_is_never_handed_his_ointment(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(steer, "cart_toward", lambda *_: None)
+    monkeypatch.setattr(steer, "cart_toward", _none)
     assert not _came("echo_break_12a", "gave_comfrey")
 
 
@@ -27,7 +31,7 @@ def test_ivy_aimed_let_go_is_let_go_once_promised() -> None:
 
 
 def test_without_letting_go_ivy_s_promise_stays_owed(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(steer, "let_promise_go", lambda *_: None)
+    monkeypatch.setattr(steer, "let_promise_go", _none)
     assert not _came("echo_break_12a", "let_go")
 
 
@@ -36,5 +40,5 @@ def test_amos_aimed_unmet_goes_by_unreached_as_his_morning_ends() -> None:
 
 
 def test_without_ending_the_slot_ahead_of_him_amos_is_met(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(steer, "hold_unmet", lambda *_: None)
+    monkeypatch.setattr(steer, "hold_unmet", _none)
     assert not _came("echo_break_12b", "unmet")
