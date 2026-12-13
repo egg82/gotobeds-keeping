@@ -186,8 +186,9 @@
       {"id": "sage_myrtle", "herbs": ["sage", "myrtle"]}
     ],
     "burn": ["sage", "rosemary", "angelica"],
-    "spare": ["myrtle"],
-    "outcomes": {"done": "amos_sickroom_bound"}
+    "spare": [],
+    "wish": "myrtle",
+    "outcomes": {"wish_kept": "amos_sickroom_bound", "wish_lost": "amos_sickroom_head"}
   },
   {
     "id": "ivy_sickroom",

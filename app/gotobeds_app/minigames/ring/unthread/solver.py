@@ -31,8 +31,8 @@ from ...walk import DONE, LAST_WHY, TAKE_OFF, UNTHREAD
 from .finished import finished
 from ..model import Commit, Piece
 from .guide import check_guide
-from .model import Case, Guide, Plan, Step, Take
-from .rules import reading, start, take
+from .model import Case, Guide, Step, Take
+from .rules import Fate, Pencilled, Status, pencil, pencil_off, reading, start
 
 START_UNHELD = "start_unheld"
 NO_WINNER = "no_winner"
@@ -56,32 +56,43 @@ class Check:
         return not self.failures
 
 
-def _grow(case: Case, plan: Plan, out: list[Plan]) -> None:
-    if reading(case, plan).status != "open" or len(plan.taken) >= case.hours:
-        out.append(plan)
-        return
-    for c in case.live:
-        if c not in plan.taken:
-            _grow(case, take(case, plan, c), out)
+type _Ends = tuple[tuple[tuple[str, ...], Status], ...]
+
+
+@cache
+def _ended(case: Case) -> _Ends:
+    """Every plan of `case` with the status it ends on, in the order the cord lists its charms in play. Two plans with
+    the same charms off and the same fates settled read the same from there on, whatever their order, so the plans
+    after each such state are grown once."""
+    grown: dict[tuple[frozenset[str], frozenset[tuple[str, Fate]]], _Ends] = {}
+
+    def grow(at: Pencilled) -> _Ends:
+        if at.reading.status != "open" or len(at.taken) >= case.hours:
+            return (((), at.reading.status),)
+        key = (frozenset(at.taken), frozenset(at.reading.fates.items()))
+        if key not in grown:
+            grown[key] = tuple(((c, *rest), status) for c in case.live if c not in at.taken
+                               for rest, status in grow(pencil_off(case, at, c)))
+        return grown[key]
+    return grow(pencil(case))
 
 
 @cache
 def plans(case: Case) -> tuple[tuple[str, ...], ...]:
     """Every plan of `case`, in the order the cord lists its charms in play."""
-    out: list[Plan] = []
-    _grow(case, start(case), out)
-    return tuple(p.taken for p in out)
+    return tuple(p for p, _ in _ended(case))
 
 
+@cache
 def winners(case: Case) -> tuple[tuple[str, ...], ...]:
     """The plans of `case` that release."""
-    return tuple(p for p in plans(case) if reading(case, Plan(p)).status == "released")
+    return tuple(p for p, status in _ended(case) if status == "released")
 
 
 def check_case(case: Case) -> Check:
     """Run the checks (module docstring) on `case`."""
     every = plans(case)
-    won = tuple(p for p in every if reading(case, Plan(p)).status == "released")
+    won = winners(case)
     share = len(won) / len(every)
     failures = tuple(code for code, bad in (
         (START_UNHELD, any(s not in case.settled for s in reading(case, start(case)).fates)),
@@ -107,16 +118,17 @@ def fewest_hours(case: Case) -> int | None:
     unbounded = replace(case, hours=len(case.charms))
     # Breadth first, one charm deeper each round. Two plans with the same charms off and the same fates settled read
     # the same from there on, whatever their order, so each such state is grown once.
-    status = reading(unbounded, start(case)).status
+    first = pencil(unbounded)
+    status = first.reading.status
     if status != "open" or not case.live:
         return 1 if status == "released" and case.live else None
-    frontier = [start(case)]
+    frontier = [first]
     for hours in range(1, len(case.live) + 1):
-        grown: dict[tuple[frozenset[str], frozenset[tuple[str, str]]], Plan] = {}
-        for plan in frontier:
-            for c in (c for c in case.live if c not in plan.taken):
-                after = take(unbounded, plan, c)
-                read = reading(unbounded, after)
+        grown: dict[tuple[frozenset[str], frozenset[tuple[str, Fate]]], Pencilled] = {}
+        for at in frontier:
+            for c in (c for c in case.live if c not in at.taken):
+                after = pencil_off(unbounded, at, c)
+                read = after.reading
                 if read.status == "released":
                     return hours
                 if read.status == "open":

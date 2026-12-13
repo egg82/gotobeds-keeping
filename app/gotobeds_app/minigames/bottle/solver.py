@@ -3,7 +3,8 @@
 A *bottle* is one stack of distinct items, bottom first, as tall as the case's `layers`, beginning with the case's `laid`
 layers (so a winner includes them). `fewest_layers` and the "no layer to spare" check count the layers added on top. A bottle *wins* when sealing it
 calls (the reading is answered). A shorter stack never wins once the case passes, since `layers` is the fewest a
-calling needs.
+calling needs. A *side winner* is a stack of any height up to the case's `layers` that seals with the case's `side`
+(`rules.with_side`); it is never a winner, so only the clean winners count for the share, the layers and the answer.
 
 `check_case` returns every failure, in this order, each against a named constant (tuning numbers, set here and nowhere
 else). The reason is docs/decisions/teaching.md, "Minigames teach by trying, not by text": a case is a puzzle that
@@ -14,7 +15,8 @@ reading the bottle solves and stacking blindly does not, and a wasted layer show
    `shortcut_guess`.
 3. No layer to spare: `layers` is the fewest any winning stack uses, so a wasted layer leaves the bottle short.
    Failure: `layers_to_spare`.
-4. A guided First, when the case has one, is sound (`guide.check_guide`; its failure code follows).
+4. A side can happen: a case naming a `side` has a side winner. Failure: `unreachable_side`.
+5. A guided First, when the case has one, is sound (`guide.check_guide`; its failure code follows).
 """
 from dataclasses import dataclass
 from itertools import permutations
@@ -24,11 +26,12 @@ from .guide import check_guide
 from ..walk import DONE, LAST_WHY, PUT_IN, SEAL
 from .finished import finished
 from .model import Add, Case, Guide, Piece, Plan, Seal, Step
-from .rules import reading
+from .rules import reading, with_side
 
 NO_WINNER = "no_winner"
 SHORTCUT_GUESS = "shortcut_guess"
 LAYERS_TO_SPARE = "layers_to_spare"
+UNREACHABLE_SIDE = "unreachable_side"
 
 
 @dataclass(frozen=True)
@@ -65,6 +68,14 @@ def winners(case: Case) -> tuple[tuple[str, ...], ...]:
     return tuple(b for b in bottles(case) if _wins(case, b))
 
 
+def side_winners(case: Case) -> tuple[tuple[str, ...], ...]:
+    """Every stack of `case`, at any height up to its `layers`, that seals with its side; empty when it names none."""
+    if case.side is None:
+        return ()
+    stacks = (s for h in range(1, case.layers - len(case.laid) + 1) for s in _stacks(case, h))
+    return tuple(s for s in stacks if with_side(case, reading(case, Plan(s))))
+
+
 def fewest_layers(case: Case) -> int | None:
     """The fewest layers added on top of the laid ones that any stack which calls uses, at any height; None when none calls."""
     rest = len(case.items) - len(case.laid)
@@ -81,6 +92,7 @@ def check_case(case: Case) -> Check:
         (NO_WINNER, not won),
         (SHORTCUT_GUESS, share > MAX_WIN_SHARE),
         (LAYERS_TO_SPARE, fewest is not None and case.layers - len(case.laid) > fewest),
+        (UNREACHABLE_SIDE, case.side is not None and not side_winners(case)),
     ) if bad)
     guided = check_guide(case, case.guide) if case.guide is not None else ()
     return Check(every, won, share, failures + guided)

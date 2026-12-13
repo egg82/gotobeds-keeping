@@ -78,6 +78,13 @@ assert.deepEqual(lapseNames(endStayGone as EndSlotPreviewView), ["The mare's bro
 // A want holding the slot is let go for the rest of the day, in the shop's line from the preview.
 assert.deepEqual(letGoLines(endWant as EndSlotPreviewView, inMorning).map(shown), ['No one is at the counter.', 'The eels go unsalted today.', '3 h unspent']);
 assert.equal((endWant as EndSlotPreviewView).lets_go, true, 'so the sheet asks first');
+// The cart afternoon with a lot left unbought: the line saying it goes on, then, for each promise whose last cart this is, the API's
+// line saying no other brings what it lacks (`cart_last`), before the wants and the hours.
+const cartSay = (text: string) => ({ ...(endWant as EndSlotPreviewView).wants[0]!, spans: [{ text, points_at: [], cue: null }] });
+const onCart = { ...(endAfternoon as EndSlotPreviewView), cart: cartSay('The cart goes on without your order.'),
+  cart_last: [cartSay("No other cart brings camphor before Ivy's camphor ointment is due.")] };
+assert.deepEqual(letGoLines(onCart, inMorning).map(shown), ['The cart goes on without your order.',
+  "No other cart brings camphor before Ivy's camphor ointment is due.", '4 h unspent']);
 const bryonyAhead = morning.ahead[0];
 assert.ok(bryonyAhead !== undefined);
 const wilf = { ...bryonyAhead, kind: 'trade' as const, effect: 'leaves' as const, due: null,

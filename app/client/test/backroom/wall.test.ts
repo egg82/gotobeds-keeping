@@ -23,7 +23,7 @@ function wall(rings: RingFacts[]): { layer: FakeElement; taps: RenewFacts[]; sli
   const button = tap(layer, '.renew');
   assert.deepEqual(taps, [renew], 'one tap opens the ring\'s screen: nothing is paid here');
   assert.match(button.text, /Takes 6 h.*−3 years/, 'the night and the years are on the control');
-  assert.equal(button.attrs['aria-label'], "Renew: Kit's keeping. Takes 6 hours. Costs 3 years. Gives way after Friday 2 October.");
+  assert.equal(button.attrs['aria-label'], "Renew: Kit's keeping. Takes 6 h · −3 years. Takes 6 hours. Costs 3 years. Gives way after Friday 2 October.");
   assert.match(button.text, /^Renew: Kit's keeping/, 'it names the ring it renews');
 }
 

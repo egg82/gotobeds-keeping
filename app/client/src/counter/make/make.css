@@ -40,6 +40,7 @@
 .recipe .make-go:disabled { opacity: .5; cursor: default; }
 /* What a make the stock refuses lacks, and where it comes from (#576); the owed note below says it the same way. */
 .recipe .needs { margin: 0; font-size: .85em; color: var(--g4); }
+.recipe .needs-lines { display: contents; }
 /* Who a remedy someone is owed is for: each owed commission, then the shelf, as radio buttons on one wrapping row. */
 .for-whom { display: flex; flex-wrap: wrap; align-items: center; gap: .2em .9em; margin: 0; padding: 0; border: 0; min-width: 0; }
 .for-whom legend { float: left; padding: 0; margin-right: .4em; }
@@ -61,8 +62,8 @@
 .note { grid-auto-flow: row dense; }
 .note .hand { grid-column: 2; grid-row: auto; align-self: center; }
 .note > .hand:only-of-type { grid-row: 1 / span 3; }
-/* The move's label names a remedy and a villager, too long to sit beside the lines: it takes its own row under them. */
-.note .hand.move { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .3em; }
+/* The move's label names a remedy and a villager, and the let-go's a villager, too long to sit beside the lines: each takes its own row under them. */
+.note .hand.move, .note .hand.under { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .3em; }
 
 [data-layout="tall"] .trays { flex: 1 1 100%; flex-wrap: wrap; order: 5; }
 

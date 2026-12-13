@@ -20,7 +20,7 @@ assert.deepEqual(needsOf({ ...lacking, squeeze: squeeze(valerian.ingredient.id) 
 assert.deepEqual(needsOf({ ...lacking, needs: [valerian, comfrey], squeeze: squeeze('comfrey') }),
   ["Needs valerian · Ebba's herb bed, afternoons", "Needs comfrey · Ebba's herb bed, afternoons · Wilf needs it too"]);
 // On the dated cart line when that names it.
-const dated = { ingredient: valerian.ingredient, day: lacking.due, line: line("Needs valerian · Josiah's cart, Tuesday 10 March") };
+const dated = { ingredient: valerian.ingredient, day: lacking.due, line: line("Needs valerian · Josiah's cart, Tuesday 10 March"), last: null };
 assert.deepEqual(needsOf({ ...lacking, cart_next: dated, squeeze: squeeze(valerian.ingredient.id) }),
   ["Needs valerian · Josiah's cart, Tuesday 10 March · Wilf needs it too"]);
 // The stock holds it, but not enough for both: the uses line carries it.

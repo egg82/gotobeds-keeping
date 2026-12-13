@@ -224,7 +224,7 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      `lots.unbought_some`, `lots.needs`, `lots.missed`, `lots.missed_into`, `lots.none_left`, a `lots.squeeze*` or `lots.needed_too*` line for no line, at `lots.seasons.<season>` for no calendar season and at
      `lots.seasons.<season>[i][j]` for no sourcing of the event; `no_loads` at `lots.seasons.<season>` for a calendar
      season with no list; `never_on_cart` at `sourcing[i]` for a sourcing of the event no load names; `unsaid_payment` at
-     `sourcing[i].wants[j]` for a payment of such a sourcing that `lots.said` does not word.
+     `sourcing[i].wants[j]` for a payment of such a sourcing that `lots.said` does not word; `two_cart_first` at `recipes[i]` (detail: the recipe id) for a recipe with two inputs whose first supply is the cart's event, which the wall note's one cart line (`cart_next`) could not both say.
   9. Terms (`checks.py`, `check_terms`), per reply's `terms` in visit order: `terms_without_night_work` at
      `visits[i].on_outcome.<k>.terms` when the reply promises neither a keeping nor a releasing; `not_patron` there
      when the visit's villager is not a patron; `unknown_id` at `.terms[j].line` or `.terms[j].brings.<id>`;

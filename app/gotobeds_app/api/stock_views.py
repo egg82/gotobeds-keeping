@@ -9,6 +9,7 @@ from .counter_views import CounterRemedyView, IngredientView
 from .day_views import DayView, day_at
 from .views.items import PersonView, ebba_notes, person, unrestockable
 from .views.sources import NeedView, need_views
+from .views.wall.carts import CartDayView, NoCartView, next_cart, no_cart
 
 
 class StockView(BaseModel):
@@ -41,6 +42,11 @@ class ForView(BaseModel):
     villager: PersonView
     due: DayView
     """The last day of the commission, as the ledger shows it."""
+    cart_next: CartDayView | None
+    """The cart line the commission's wall note says for what the shop lacks to make its remedy (`LedgerView.cart_next`): the
+    sheet's needs line when this one is chosen. None when no cart in its window brings it."""
+    no_cart: list[NoCartView]
+    """The lines for what no cart brings before it falls due (`LedgerView.no_cart`); empty while a cart does."""
 
 
 class RecipeView(BaseModel):
@@ -95,7 +101,8 @@ def _for(state: engine.State, world: engine.World, recipe: engine.Recipe) -> lis
         return []
     visits = world.content.visit_by_id
     return [ForView(visit=o.visit, villager=person(world.content, visits[o.visit].villager),
-                    due=day_at(state, world, o.due))
+                    due=day_at(state, world, o.due), cart_next=next_cart(state, world, recipe.makes, o.due),
+                    no_cart=no_cart(state, world, recipe.makes, o.due))
             for o in state.ledger if o.owes == recipe.makes and not o.set_aside]
 
 

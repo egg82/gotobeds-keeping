@@ -38,7 +38,7 @@ from .content import Recipe
 from .day import Slot
 from .errors import Refused
 from .marsh.assessor import book_back, by_heart
-from .slots import spend
+from .slots import spend, spendable
 from .standing.known import tried, use
 from .standing.recipes import recipe_known
 from .state import State, replace
@@ -69,14 +69,21 @@ def stopped(world: World, recipe: Recipe) -> bool:
     return any(x in kept for x, _ in recipe.inputs)
 
 
-def make(state: State, world: World, command: Make) -> State:
-    recipe = next((r for r in world.content.recipes if r.id == command.recipe), None)
-    if recipe is None or not recipe_known(state, world, recipe):
+def _open_to(state: State, world: World, recipe: Recipe) -> None:
+    """The refusals that come before the commission and the hours: `unknown_recipe`, `wrong_slot`, `book_away`."""
+    if not recipe_known(state, world, recipe):
         raise Refused("unknown_recipe")
     if state.slot not in COUNTER_SLOTS:
         raise Refused("wrong_slot")
     if not by_heart(state, recipe) and book_back(state, world, state.day) is not None:
         raise Refused("book_away")
+
+
+def make(state: State, world: World, command: Make) -> State:
+    recipe = next((r for r in world.content.recipes if r.id == command.recipe), None)
+    if recipe is None:
+        raise Refused("unknown_recipe")
+    _open_to(state, world, recipe)
     if command.aside is not None and stopped(world, recipe):
         raise Refused("not_owed")
     entry = None if command.aside is None else asidable(state, command.aside, recipe.makes)
@@ -97,12 +104,14 @@ def makeable(state: State, world: World) -> tuple[Recipe, ...]:
 
 
 def accepts(state: State, world: World, recipe: Recipe) -> bool:
-    """`Make(recipe)` would be accepted now: `recipe` is one `makeable` lists."""
+    """`Make(recipe)` would be accepted now: `recipe` is one `makeable` lists. Asks `make`'s refusals without building the
+    state it would give: past the hours, only taking the inputs can refuse a make with no commission."""
     stock = dict(state.stock)
     if frozen(state) or any(stock.get(x, 0) < n for x, n in recipe.inputs):
         return False
     try:
-        make(state, world, Make(recipe.id))
+        _open_to(state, world, recipe)
+        spendable(state, world, hours_now(state, recipe))
     except Refused:
         return False
     return True
