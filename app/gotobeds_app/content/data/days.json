@@ -37,7 +37,7 @@
     {"day": 96, "morning": ["echo_break_97a", "echo_break_97b", "echo_wat_kit_again_lapsed"], "afternoon": [], "night": [], "customers": {"morning": 1}, "echo_pair": true, "source": "design"},
     {"day": 100, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
     {"day": 103, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
-    {"day": 107, "morning": ["echo_break_105a", "echo_break_105b", "echo_kit_release_lapsed"], "afternoon": [], "night": [], "customers": {"morning": 1}, "echo_pair": true, "source": "design"},
+    {"day": 107, "morning": ["echo_break_105a", "echo_break_105b", "echo_kit_release_lapsed", "echo_kit_release_declined"], "afternoon": [], "night": [], "customers": {"morning": 1}, "echo_pair": true, "source": "design"},
     {"day": 110, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},
     {"day": 114, "morning": ["echo_break_113a", "echo_break_113b", "echo_break_113c"], "afternoon": [], "night": [], "customers": {"morning": 1}, "echo_pair": true, "source": "design"},
     {"day": 117, "morning": [], "afternoon": [], "night": [], "customers": {"morning": 1}, "source": "design"},

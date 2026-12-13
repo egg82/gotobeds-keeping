@@ -64,6 +64,7 @@ READERS: Mapping[str, tuple[tuple[str, str], ...]] = {
     "echo_years_promise_lapsed": (("abner_maud_years", "abner_release_years"), ("abner_maud_years", "abner_release_warned")),
     "echo_angelica_promise_lapsed": (("abner_maud_dropsy", "abner_angelica"),),
     "echo_kit_release_lapsed": (("wat_kit_grow", "wat_release_kit"),),
+    "echo_kit_release_declined": (("wat_kit_grow", "wat_release_kit"),),
     "echo_teaches_promise_lapsed": (("wat_teaches_again", "wat_teaches"),),
     "echo_easy_end_lapsed": (("wat_kit_cough", "wat_easy_end"),),
     "echo_ring_promise_lapsed": (("ivy_ring", "ivy_ring_owed"),),
@@ -80,8 +81,9 @@ READERS: Mapping[str, tuple[tuple[str, str], ...]] = {
 TWINS: Mapping[str, tuple[str, ...]] = {
     "echo_gran_lapsed": ("echo_gran_lapsed_buried",), "echo_gran_lapsed_buried": ("echo_gran_lapsed",),
     "echo_gran_lapsed_offered": ("echo_gran_lapsed_offered_buried",), "echo_gran_lapsed_offered_buried": ("echo_gran_lapsed_offered",),
+    "echo_kit_release_lapsed": ("echo_kit_release_declined",), "echo_kit_release_declined": ("echo_kit_release_lapsed",),
 }
-"""The readers of one promise that differ only in how the cottage ended, so one alone does not leave it unread."""
+"""The readers of one promise that differ only in how a later asking ended, so one alone does not leave it unread."""
 
 
 def _quiet(scene_id: str) -> Change:
