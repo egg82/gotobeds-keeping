@@ -10,10 +10,10 @@ visit also reads its second chance (`engine/passing/stood.py`, `stands`). A `fir
 placed on a played day before the ending day, a riding scene, or a news line, whose `when` holds a mark naming it and
 reads no ending (`ending`, `door`, `fiction`). Book entries are a record of the choice, not a mark.
 
-A news line is a mark in one more case: its `when` reads a patron's `trust` band, a patron's `way`, or the `years` spent or
-left, naming some of that reading's states and not all of them, since how the player has kept the shop decides which one
-holds (`is_news_mark`). A scene or visit keyed so is not counted, and neither is a rumour: it has no `when`, and is told on
-its day to every player alike.
+A `when` is a mark in one more case: it reads a patron's `trust` band, a patron's `way`, or the `years` spent or left,
+naming some of that reading's states and not all of them, since how the player has kept the shop decides which one
+holds. A scene, visit or news line keyed so counts; a rumour does not: it has no `when`, and is told on its day to every
+player alike.
 
 A `ring` condition on `lapsed` names the token of each reply whose `lapses` field names that ring. A `lapsed` condition
 names the `"none"` token of each visit it reads that has a reply whose outcome it names; `"never"` names none.
@@ -67,10 +67,10 @@ def named(library: Library, c: When) -> frozenset[Token]:
 
 
 def is_mark(library: Library, when: When | None) -> bool:
-    """`when` holds a mark and reads no ending."""
+    """`when` holds a mark, or reads trust, way or years as a partial set of its states, and reads no ending."""
     if when is None or _reads_ending(when):
         return False
-    return any(named(library, c) or _on_first_case(c) for c in when.conditions)
+    return any(named(library, c) or _on_first_case(c) or _on_aggregate(c) for c in when.conditions)
 
 
 def _reads_ending(when: When) -> bool:
@@ -98,13 +98,6 @@ def _on_aggregate(c: When) -> bool:
     """`c` reads trust, way or years and names some of its states and not all, so what the player did decides whether it holds."""
     every = set(_states_of(c))
     return bool(every) and 0 < len(every & set(c.states)) < len(every)
-
-
-def is_news_mark(library: Library, when: When | None) -> bool:
-    """`when` is a mark, or reads an aggregate (trust, way, years) as a partial set of its states, and reads no ending."""
-    if when is None or _reads_ending(when):
-        return False
-    return is_mark(library, when) or any(_on_aggregate(c) for c in when.conditions)
 
 
 def _hosts(library: Library) -> Iterator[When | None]:
@@ -161,6 +154,6 @@ def mark_beats(library: Library) -> frozenset[str]:
 
 
 def mark_news(library: Library) -> frozenset[str]:
-    """The news lines whose `when` is a news mark (`is_news_mark`)."""
+    """The news lines whose `when` is a mark."""
     content = library.content
-    return frozenset(n.line for h in (*content.villagers, *content.visits) for n in h.news if is_news_mark(library, n.when))
+    return frozenset(n.line for h in (*content.villagers, *content.visits) for n in h.news if is_mark(library, n.when))
