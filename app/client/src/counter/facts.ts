@@ -248,9 +248,9 @@ export function costFigures(hours: number, refused: HoursRefusal | null, slot: S
 /** Why a make is refused for the hours or the stock, as the API's recipe `refused` says it. */
 export type MakeRefusal = HoursRefusal | 'not_in_stock';
 
-/** A stood-down control's accessible name: what it is, what it takes and why the hours refuse it, then what the stock
- * lacks (`short`, "angelica and comfrey") when it lacks anything. */
-export function refusedName(label: string, hours: number, refused: MakeRefusal, short = ''): string {
-  const hoursWhy = refused === 'slot_closed' ? ', the slot is closed' : refused === 'not_enough_hours' ? ', more than are left' : '';
+/** A stood-down control's accessible name: what it is, what it takes and why the hours refuse it (`slot`, the slot's own
+ * label: "the shop is shut this night"), then what the stock lacks (`short`, "angelica and comfrey") when it lacks anything. */
+export function refusedName(label: string, hours: number, refused: MakeRefusal, slot: string, short = ''): string {
+  const hoursWhy = refused === 'slot_closed' ? `, the shop is shut this ${slot.toLowerCase()}` : refused === 'not_enough_hours' ? ', more than are left' : '';
   return `${label}: takes ${plural(hours, 'hour')}${hoursWhy}${short === '' ? '' : `, needs ${short}`}`;
 }

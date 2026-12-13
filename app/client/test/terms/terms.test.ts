@@ -47,7 +47,7 @@ assert.equal(noteOf(taken.state.ledger.find((e) => e.visit === 'wat_kit_renewal'
 
 const preview = { ahead: [{ beat: 'wat_kit_renewal', kind: 'diagnosis', effect: 'asks_nothing', who: visit.who, due: null, takes: [] }],
   wants: [], hours_unspent: 0, next_slot: 'afternoon', lapses: [], stays: [], stays_gone: [], gives_way: [], skipped: [], line: null, cart: null } as never;
-assert.deepEqual(letGoLines(preview), ['Wat Fenner leaves, and you have asked nothing for the work.']);
+assert.deepEqual(letGoLines(preview, counterFrom(asked.state).slot), ['Wat Fenner leaves, and you have asked nothing for the work.']);
 
 // A price is one card wherever it is asked: with nobody at the counter, the wall note carries the card the counter top
 // draws for the same terms, and the choices above it.
@@ -56,7 +56,7 @@ const asking = wall.ledger.find((e) => e.terms.length > 0)!;
 assert.equal(wall.counter, null, 'nobody is at the counter');
 const rows = (card: FakeElement | null): string[] => (card?.all() ?? []).filter((e) => e.classList.contains('pair')).map((e) => e.text);
 const onWall = asFake(drawLedger(asDoc(new FakeDocument()), wall.ledger, () => {}));
-const choices = asFake(drawChoices(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true, null, () => {}));
+const choices = asFake(drawChoices(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true, null, () => {}, counterFrom(asked.state).slot.label));
 const atCounter = choices.querySelector<FakeElement>('.terms-card');
 assert.ok(atCounter !== null && choices.kids.at(-1) === atCounter, 'at the counter the card is the last thing in the choices, under every one');
 const onTop = asFake(drawWork(asDoc(new FakeDocument()), { ...visit, terms: asking.terms }, true));
