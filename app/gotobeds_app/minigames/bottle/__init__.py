@@ -14,19 +14,22 @@ The contract, re-exported here; callers import from `gotobeds_app.minigames.bott
 - `Case.laid`: item ids already in the bottle when it opens, bottom first. `start` begins with them, `take_out` refuses
   them (`laid_layer`), and `added(case, plan)` is the layers on top, which a guide's steps are for.
 - The guided First: `current_step(guide, plan)` and `allowed(guide, plan, act)`.
+- `Case.side`: a worse bottle the case accepts, catching the goal and one more subject, sealed with the side's outcome
+  (`with_side`); `side_winners(case)` lists them.
 - `bottles(case)`, `winners(case)`, `fewest_layers(case)` and `check_case(case) -> Check` (`solver.py`): every authored
   case must pass `check_case`, which also plays its guide.
 """
 from ..ring.fields import CaseFormatError
 from ..ring.rules import Refused
 from .guide import added, allowed, check_guide, current_step
-from .model import Add, Case, Goal, Guide, Item, Piece, Plan, Seal, Step, Subject
+from .model import Add, Case, Goal, Guide, Item, Piece, Plan, Seal, Side, Step, Subject
 from .parse import case_from_data
-from .rules import Call, Outcome, Reading, Status, add, reading, seal, start, take_out
-from .solver import Check, bottles, check_case, fewest_layers, walk, winners
+from .rules import Call, Outcome, Reading, Status, add, reading, seal, start, take_out, with_side
+from .solver import Check, bottles, check_case, fewest_layers, side_winners, walk, winners
 
 __all__ = [
     "Add", "added", "Call", "Case", "CaseFormatError", "Check", "Goal", "Guide", "Item", "Outcome", "Piece", "Plan", "Reading",
-    "Refused", "Seal", "Status", "Step", "Subject", "add", "allowed", "bottles", "case_from_data", "check_case",
-    "check_guide", "current_step", "fewest_layers", "reading", "seal", "start", "take_out", "walk", "winners",
+    "Refused", "Seal", "Side", "Status", "Step", "Subject", "add", "allowed", "bottles", "case_from_data", "check_case",
+    "check_guide", "current_step", "fewest_layers", "reading", "seal", "side_winners", "start", "take_out", "walk", "winners",
+    "with_side",
 ]

@@ -48,6 +48,6 @@ def stands(state: State, world: World, beat: str) -> str:
     """`standing`, except that a beat whose second offer (`Visit.second_chance_of`) has a standing of its own stands as
     that does: what waits on the first visit's result also holds for the second's. The second never comes while the first
     stands any other way than missed, so it has a standing only after a miss."""
-    again = second_of(world, beat)
-    later = standing(state, again) if again is not None else "unmet"
-    return standing(state, beat) if later == "unmet" else later
+    again, stood = second_of(world, beat), _stood(state)
+    later = stood.get(again, "unmet") if again is not None else "unmet"
+    return stood.get(beat, "unmet") if later == "unmet" else later

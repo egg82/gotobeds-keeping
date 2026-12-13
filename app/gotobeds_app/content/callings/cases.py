@@ -13,7 +13,8 @@ earlier case this one deliberately gives the same answer as, which exempts that 
 (`checks.py`). `source` is every content
 entry's (`"draft"` for lines still to review). `ContentFormatError` at `callings`, or at `callings[i]` plus the case
 format's own path: `missing_field` or `bad_type` at `.ring` (`unknown_field` there beside `everyday`), `bad_type` at
-`.everyday` or `.repeats`, `missing_field` or `bad_value` at `.source`, `duplicate_id` at `callings[i].id`. The checks across kinds
+`.everyday` or `.repeats`, `missing_field` or `bad_value` at `.source`, `bad_value` at `.side` for a calling back with a side
+(only an everyday bottle may be sealed with one: a calling back is paid in years, and no side price is built), `duplicate_id` at `callings[i].id`. The checks across kinds
 are `checks.py`."""
 
 from collections.abc import Mapping
@@ -85,6 +86,8 @@ def _calling(entry: Any, w: str) -> BottleCalling:
         case = bottle.case_from_data({k: v for k, v in entry.items() if k not in ("ring", "everyday", "repeats", "source")})
     except bottle.CaseFormatError as e:
         raise ContentFormatError(f"{w}.{e.where}" if e.where else w, e.reason) from None
+    if not everyday and case.side is not None:
+        raise ContentFormatError(f"{w}.side", "bad_value")
     return BottleCalling(ring if isinstance(ring, str) else None, case, origin, everyday, repeats)
 
 

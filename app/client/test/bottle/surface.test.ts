@@ -90,7 +90,9 @@ assert.equal(statusOf(lettice, r, true), 'Not what the calling asks for yet.');
   assert.equal(comesOf(crock, readingOf(crock, ['honey'])), 'It catches nothing. The crock is only a crock.');
   assert.equal(goalOf(crock), 'Catch band and nothing else, gentle.');
   const cobb = { ...crock, comes: ['damp', 'fever'], subjects: [{ id: 'damp', name: "the damp at Mrs Cobb's door" }, { id: 'fever', name: 'the fever air' }] } as typeof crock;
-  assert.equal(goalOf(cobb), "Catch the damp at Mrs Cobb's door and the fever air and nothing else, gentle.");
+  assert.equal(goalOf(cobb), "Catch the damp at Mrs Cobb's door and the fever air, and nothing else, gentle.");
+  const three = { ...cobb, comes: ['damp', 'fever', 'band'], subjects: [...cobb.subjects, { id: 'band', name: 'band' }] } as typeof crock;
+  assert.equal(goalOf(three), "Catch the damp at Mrs Cobb's door, the fever air and band, and nothing else, gentle.");
   assert.equal(statusOf(crock, readingOf(crock, ['water', 'honey']), true), 'Seal it now and it is made up the way folk make it.');
   assert.equal(statusOf(crock, caught, true), 'That is not how folk make it yet.');
 }

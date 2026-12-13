@@ -7,7 +7,7 @@
 // checks that no thread runs through a card).
 import type { ForgettingView } from '../../api';
 import { sprite } from '../../counter/art';
-import { el } from '../../counter/dom';
+import { el, hidden } from '../../counter/dom';
 import { captionOf } from '../words';
 import { control, type Ui } from './control';
 import { looseEnd } from './loose';
@@ -73,7 +73,7 @@ function knot(doc: Document, ui: Ui, tie: Tie): HTMLElement {
   const [x2, y2] = at(ui, b);
   const cut = ui.hand.plan.cut === tie.id;
   const names = tie.herbs.map((h) => ui.table.herbs.find((x) => x.id === h)?.short ?? h).join(' and ');
-  const button = control(doc, ui, { kind: 'cut', tie: tie.id }, `tie-${tie.id}`, `fg-knot${cut ? ' cut' : ''}`, cut ? '×' : '');
+  const button = control(doc, ui, { kind: 'cut', tie: tie.id }, `tie-${tie.id}`, `fg-knot${cut ? ' cut' : ''}`, ...(cut ? [hidden(doc, '', '×')] : []));
   button.setAttribute('aria-label', cut ? `The tie between ${names}, cut: tie it again` : `Cut the tie between ${names}`);
   button.style.left = `${((x1 + x2) / 2).toFixed(2)}%`;
   button.style.top = `${((y1 + y2) / 2).toFixed(2)}%`;
