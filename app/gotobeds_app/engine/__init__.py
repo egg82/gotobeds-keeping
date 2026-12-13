@@ -209,7 +209,7 @@ from .commands.wire import from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS, EARNED_BY, Achievement, Assessor, Book, Child, Customer, Customers, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, Unmet, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
 from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Term, Used, grimoire_from_data
 from .content import (
-    SOURCES, Content, ContentFormatError, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
+    SOURCES, Content, ContentFormatError, called_name, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, News, When, content_from_data, days_from_data,
     ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data, visit_from_data,
 )
@@ -275,7 +275,7 @@ from .wait import Due, WaitPreview, preview_wait
 __all__ = [
     "Ahead", "EndSlotPreview", "Waitable", "WeekDay", "week", "preview_end_slot", "waitable", "CONTENT_KINDS", "Diagnosis", "Misread", "NO_CONTENT", "SLOT_HOURS", "TRADE_HOURS", "settle_trade", "Next", "beat_kind", "BEAT_KINDS", "Open", "Serve", "Trade", "World", "counter", "Calendar", "CalendarFormatError", "Command", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "DayFacts",
     "Days", "Due", "Stay", "EndSlot", "FindClue", "clue_seen", "Event", "Feast", "Ingredient", "Line", "Mark", "Moon", "Piece", "PlayedDay", "Refused", "Reply", "Riding",
-    "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "Visit", "News", "request_lines", "news_line", "SAID_STATES", "CALENDAR_STATES", "Wait", "WaitFor", "WaitPreview", "apply",
+    "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "called_name", "Visit", "News", "request_lines", "news_line", "SAID_STATES", "CALENDAR_STATES", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "nth", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
     "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "MoveAside", "move_source", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "stood_down", "short_of", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",

@@ -393,7 +393,7 @@ walk still being that morning's. The same holds on the ending day of any other e
 A walk morning that showed a return opens with its own dawn (`marsh_dawn_returned`: the visitor's bell still swinging,
 the front never bolted), picked by a `when` on `returned` (`State.returned`, set when a return scene goes: whether one
 was shown this day), so "nobody unbolts the front" never follows a villager who came in at it. Its lines fill the
-visitor's first name.
+visitor's called name.
 
 **Every scene that waits on an ending comes in a steered run, nightly** (design ruling on #318). The nightly
 simulator's `--endings` job takes each scene whose `when` names an ending, its colouring, its door or a fiction it
