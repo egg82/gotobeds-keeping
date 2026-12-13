@@ -458,3 +458,27 @@ naming the herald's date (`docs/decisions/days.md`, "Every played day is worth p
 no longer repeat that date. A content check fails an ending that jumps with no passage, a passage whose `day` is not where
 the jump lands or whose `herald` is not a scene keyed on it on the ending day (`content/days_passed/passage_checks.py`),
 and the simulator fails a herald whose speaker was not met before it (`herald_unmet`, `sim/showings.py`).
+
+## The counter's record
+
+**One whole-year reading of how the front counter went, banded, for every line that judges the counter** (design
+rulings on #1089, 2026-12-13). It is a pure query over fields every save already holds
+(`app/gotobeds_app/engine/standing/record.py`), with no windows, so nothing is stored and `FORMAT` does not move.
+
+- **Serves:** every diagnosis served, ordinary customer or patron. A serve is right when its reply meets the real
+  problem (`Reply.met`) and wrong otherwise, giving what was asked included: the other reading tried (an ordinary serve
+  wrong only when it worsened or harmed) treats the game's main skill as optional for ordinary customers, and under it
+  the players who answer wrong on purpose land kept. Ask picks and trades are not serves.
+- **Broken promises:** a yes the shop did not deliver. An ordinary customer's promise let go or lapsed, and a patron's
+  promise that lapsed; a commission let go counts the same as one that lapsed, with no half weights. A patron's or
+  customer's visit turned away or declined promised nothing and does not count: turning work away is allowed, and the
+  echoes already tell a let-go from a lapse.
+- **Bands:** `kept` at 75% right or more and at most 5 broken; `poor` under 50% right or at 8 broken or more; `mixed`
+  otherwise. The kept edge on broken is a calibration: it sits above what the designed squeezes cost a near-perfect
+  player (the diligent player's 1 to 4 broken are the week-1 camphor squeeze and the one mustard lot), with a margin,
+  and is not set at the luckiest seed.
+- **Cause:** a poor record carries the edge it tripped, `wrong`, `broken` or `both`; a line that claims a reason keys on
+  it. Patron against ordinary needs no value of its own.
+- **Reference set:** the careful, diligent and yes-to-everything players land kept; the obliging player and the players
+  who answer wrong on purpose land poor (`wrong`); the shut-door shop player lands poor (`broken`). The route-steering
+  policies are not calibration, but their poor is true of what they did, so none is excluded.
