@@ -4,6 +4,7 @@
   "recur_gap": 28,
   "promise_days": 8,
   "call_back": "customer_calls_back",
+  "echoes": {"from_day": 3, "per_day": 1, "per_season": 1},
   "pool": [
     {"visit": "hob_hands_chapped", "seasons": ["winter", "thaw"], "source": "draft"},
     {"visit": "hob_cough_chesty", "seasons": ["winter", "thaw"], "source": "draft"},

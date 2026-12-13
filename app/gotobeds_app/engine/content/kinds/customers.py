@@ -5,7 +5,9 @@ optional content kind; without it nobody comes but the story's beats):
 
 ```
 customers: {"pool": [customer, ...] (at least 1), "story_days"?: story_days, "recur_gap"?: int >= 1, "promise_days"?: int >= 1,
-             "call_back"?: line id, "source"}
+             "call_back"?: line id, "echoes"?: echoes, "source"}
+echoes:    {"from_day": int >= 1, "per_day": int >= 1, "per_season": int >= 1} (the rates of the echoes of a pool visit
+            that ended without its remedy: `engine/counter/pool_echo.py`)
 story_days: {"from_day": int >= 1, "customers": {"morning"?: int >= 1, "afternoon"?: int >= 1}} (from that day on, a played
             day that places a story visit brings at most this many ordinary customers in each slot listed)
 customer:  {"visit": visit id (a diagnosis visit that nothing else places), "seasons"?: [calendar season id, ...]
@@ -63,6 +65,15 @@ class StoryDays:
 
 
 @dataclass(frozen=True)
+class PoolEchoes:
+    """How often a pool visit that ended without its remedy is echoed (`counter/pool_echo.py`): never before day
+    `from_day`, at most `per_day` echoes a played day, and at most `per_season` of one result per villager a season."""
+    from_day: int
+    per_day: int
+    per_season: int
+
+
+@dataclass(frozen=True)
 class Customers:
     pool: tuple[Customer, ...]
     source: str
@@ -73,6 +84,8 @@ class Customers:
     """Days a remedy a pool visit owes falls due in; None: a pool visit owes none."""
     call_back: str | None = None
     """The line of the scene a villager calls back for the remedy set aside for them; None: a pool visit owes none."""
+    echoes: PoolEchoes | None = None
+    """The rates of the pool's echoes; None: no pool echo comes."""
 
     def of(self, season: str | None) -> tuple[Customer, ...]:
         """The entries that may come in `season` (None: a day no season covers), in content order."""
@@ -106,7 +119,7 @@ def _customer(data: Any, where: str) -> Customer:
 
 @faults_as(ContentFormatError)
 def customers_from_data(data: Any, where: str = "") -> Customers:
-    o = obj(data, where, ("pool", "source"), ("story_days", "recur_gap", "promise_days", "call_back"))
+    o = obj(data, where, ("pool", "source"), ("story_days", "recur_gap", "promise_days", "call_back", "echoes"))
     pw = at(where, "pool")
     pool = tuple(_customer(c, f"{pw}[{i}]") for i, c in enumerate(listed(o["pool"], pw, 1)))
     seen: set[str] = set()
@@ -118,7 +131,13 @@ def customers_from_data(data: Any, where: str = "") -> Customers:
     gap = count(o["recur_gap"], at(where, "recur_gap")) if "recur_gap" in o else None
     promise = count(o["promise_days"], at(where, "promise_days")) if "promise_days" in o else None
     back = text(o["call_back"], at(where, "call_back")) if "call_back" in o else None
-    return Customers(pool, source(o, where), story, gap, promise, back)
+    echoes = _echoes(o["echoes"], at(where, "echoes")) if "echoes" in o else None
+    return Customers(pool, source(o, where), story, gap, promise, back, echoes)
+
+
+def _echoes(data: Any, where: str) -> PoolEchoes:
+    o = obj(data, where, ("from_day", "per_day", "per_season"))
+    return PoolEchoes(*(count(o[k], at(where, k)) for k in ("from_day", "per_day", "per_season")))
 
 
 def call_back_id(visit: str) -> str:

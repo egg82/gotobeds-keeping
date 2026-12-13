@@ -97,13 +97,15 @@ class Entry:
 @dataclass(frozen=True)
 class RecordWords:
     """The words every case record shares, in the shopkeeper's hand: `found` set before the condition named,
-    `real_trouble` for a case that met the real problem, `not_seen_to` for one never seen to. A wrong answer names the
+    `real_trouble` for a case that met the real problem, `not_seen_to` for one never seen to, `let_go` for an ordinary
+    customer's promise let go (`"let_go"`). A wrong answer names the
     rows it misread in `misread_one` (one plain row), `misread_ring` (one row a keeping shows) or `misread_two` (two
     rows), each a template over its `MISREAD_FIELDS`; `yes` and `no` are the words a row's truth and a condition's mark
     are written in, as the table's cells show them."""
     found: str
     real_trouble: str
     not_seen_to: str
+    let_go: str
     yes: str
     no: str
     misread_one: str

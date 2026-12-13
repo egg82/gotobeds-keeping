@@ -8,6 +8,7 @@ with no played day after that day leaves its decline to the endings) (the reason
 from collections.abc import Iterator, Mapping
 
 from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, RING_STATES, WAY_STATES, Content, Visit, When, worth
+from ..engine.counter.pool_echo import POOL_STATES
 from ..minigames import forget, ring
 from .problem import Problem
 from .returns.state_when import state_when
@@ -205,6 +206,19 @@ def terms_when(content: Content, where: str, when: When, is_visit: bool) -> Iter
             yield Problem(f"{where}.is[{j}]", "unsettled_state")
 
 
+def pool_when(content: Content, where: str, when: When, is_visit: bool) -> Iterator[Problem]:
+    """A `when` on a villager's ordinary visit let down: the villager has a pool visit, and each state is one of
+    `POOL_STATES`. What it reads moves with play, so a visit may not wait on it (as on trust)."""
+    pool = content.customers
+    if pool is None or all(content.visit_by_id[v].villager != when.pool for v in pool.visits):
+        yield Problem(f"{where}.pool", "unknown_id")
+    for j, x in enumerate(when.states):
+        if x not in POOL_STATES:
+            yield Problem(f"{where}.is[{j}]", "unknown_state")
+        elif is_visit:
+            yield Problem(f"{where}.is[{j}]", "unsettled_state")
+
+
 def gated(content: Content) -> list[tuple[str, str, When | None, bool]]:
     """Every `when` content carries: its `where` path, the beat it gates (a dressing option's place), the `when` and
     whether it is a visit's own, which the calendar shows coming (an `unannounced` visit's, a scene's, a news candidate's
@@ -238,6 +252,8 @@ def _whens(content: Content, threadings: Mapping[str, ring.Case], unthreadings: 
                 yield from way_when(content, at, c, is_visit)
             if c.ring is not None:
                 yield from ring_when(content, at, c, is_visit)
+            if c.pool is not None:
+                yield from pool_when(content, at, c, is_visit)
             yield from state_when(at, c, is_visit, {s.id for s in content.shelves})
             if c.beat is None or c.beat not in beats:
                 continue
