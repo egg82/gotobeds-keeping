@@ -36,7 +36,7 @@ def _due(*let_down: tuple[str, str, int], echoes: tuple[tuple[str, int], ...] = 
 def test_a_later_serious_ending_does_not_shadow_an_ordinary_one() -> None:
     state = _due((CHAPPED, "left", 1), (FESTERED, "missed", 1))
     assert pool_state(state, _world(), "hob") == "left"
-    assert pool_state(state, _world(), "hob", "festered") == "missed"
+    assert pool_state(state, _planted(), "hob", "festered") == "missed"
 
 
 def test_a_serious_reading_ignores_ordinary_endings_and_other_ailments() -> None:
@@ -49,9 +49,10 @@ def test_a_serious_reading_ignores_ordinary_endings_and_other_ailments() -> None
 def test_an_ordinary_echo_shown_does_not_count_as_the_serious_one() -> None:
     assert "echo_hob_left_1" in pool_scenes(_world())
     state = _due((FESTERED, "left", 1), echoes=(("echo_hob_left_1", 4),), at=1)
-    assert pool_state(state, _world(), "hob", "festered") == "left"
+    assert pool_state(state, _planted(), "hob", "festered") == "left"
 
 
+@cache
 def _planted() -> engine.World:
     world = _world()
     scene = next(s for s in world.content.scenes if s.id == "echo_hob_left_1")

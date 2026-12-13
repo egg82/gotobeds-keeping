@@ -4,15 +4,22 @@ pool visits that ended without their remedy, and the riding scenes that say so o
 A pool visit ends without its remedy five ways, each written to `State.let_down` with the day its echo counts from:
 turned away at the counter (`"left"`, the day it came), its promise let go (`"let_go"`) or lapsed (`"none"`), both its
 due day, or served the day it came with a miss for a serious case (`"missed"`) or a reply that `harms` (`"harmed"`;
-docs/decisions/counter.md, "A serious case let down is echoed by its ailment"). Each ending's echo may show on its window: the first played day after that day that is not quiet and not before
-the pool's `echoes.from_day`, and the `echoes.hold` such days after it. A `when` on `pool` reads as the result of a
+docs/decisions/counter.md, "A serious case let down is echoed by its ailment"). Each ending's echo may show on its
+window: the first played day after that day that is not quiet and not before the pool's `echoes.from_day`, and the `echoes.hold` such days after it. A `when` on `pool` reads as the result of a
 villager's latest ending whose window holds today and whose echo has not shown, or `"quiet"` when there is none, today
 already showed `per_day` pool echoes, an ending is fixed, or that villager already had `per_season` echoes of that result this
 season
 (`State.pool_echoes`). An ending whose window passes without its echo shown is dropped (`dropped`). A scene whose `when`
 has a `pool` condition is a pool echo; each one names itself `unmet`, so its line is said once a save, and the
 villager's lines of one result run out. An echo counts only once shown at the counter: one let go unreached as its slot
-ends is as if it never came (`unshown`), and stays due."""
+ends is as if it never came (`unshown`), and stays due.
+
+A `pool` condition with `ailment` reads only that villager's endings of a serious case of that ailment; one without, only
+their ordinary ones. An ending whose case is serious or whose reply harms is protected (`protected`): its window has no
+end, so it is never dropped; its `per_season` count, per villager, ailment and result, runs over the season its visit
+came in; and while one is due with a scene of it yet to show, no ordinary ending reads, so it takes the day's slot."""
+
+from collections.abc import Iterator
 
 from ...content import PoolEchoes, Reply, Visit
 from ...passing.kept import Kept
@@ -31,8 +38,9 @@ def _customer(world: World, visit: str) -> bool:
     return pool is not None and visit in pool.visits
 
 
-_windows = Kept[tuple[int, PoolEchoes], tuple[int, ...]]()
+_windows = Kept[tuple[int, PoolEchoes, bool], tuple[int, ...]]()
 _scenes = Kept[None, dict[str, tuple[str, tuple[str, ...], str | None]]]()
+_ailments = Kept[str, str | None]()
 
 
 def note_let_down(state: State, world: World, visit: str, result: str, since: int) -> State:
@@ -73,14 +81,15 @@ def unshown(before: State, after: State, scene: str) -> State:
                    passed=tuple(b for b in after.passed if b != scene))
 
 
-def window(world: World, since: int, rule: PoolEchoes) -> tuple[int, ...]:
+def window(world: World, since: int, rule: PoolEchoes, held: bool = True) -> tuple[int, ...]:
     """The played days, in order, an ending echoed from `since` may show on: the first after `since`, on or after
-    `rule.from_day`, that is not quiet, and the `rule.hold` such days after it; empty when there is none."""
+    `rule.from_day`, that is not quiet, and the `rule.hold` such days after it (every such day after it when not
+    `held`); empty when there is none."""
     kept = _windows.of(world.content)
-    key = (since, rule)
+    key = (since, rule, held)
     if key not in kept:
         days = (d.day for d in world.content.days.played if d.day > since and d.day >= rule.from_day and not d.quiet)
-        kept[key] = tuple(d for _, d in zip(range(rule.hold + 1), days))
+        kept[key] = tuple(d for _, d in zip(range(rule.hold + 1), days)) if held else tuple(days)
     return kept[key]
 
 
@@ -96,8 +105,17 @@ def pool_scenes(world: World) -> dict[str, tuple[str, tuple[str, ...], str | Non
 
 def ailment(world: World, visit: str) -> str | None:
     """The ailment of pool visit `visit`'s case (`Diagnosis.ailment`); None for an ordinary one."""
-    case = world.content.visit_by_id[visit].case
-    return None if case is None else world.cases[case].ailment
+    kept = _ailments.of(world.content, world.cases)
+    if visit not in kept:
+        case = world.content.visit_by_id[visit].case
+        kept[visit] = None if case is None else world.cases[case].ailment
+    return kept[visit]
+
+
+def protected(world: World, visit: str, result: str) -> bool:
+    """Whether the ending of pool visit `visit` on `result` has a protected echo: its case is serious, or its reply
+    harms."""
+    return result == "harmed" or ailment(world, visit) is not None
 
 
 def _shown_since(state: State, world: World, key: tuple[str, str | None], result: str, start: int) -> int:
@@ -112,24 +130,65 @@ def _echoed(state: State, world: World, key: tuple[str, str | None], result: str
     return bool(days) and _shown_since(state, world, key, result, days[0]) > 0
 
 
+def _count_from(state: State, world: World, rule: PoolEchoes, ending: tuple[str, str, int]) -> int:
+    """The day a protected ending's per-season count runs from: the first day of the window of the earliest ending of
+    its villager, ailment and result whose visit fell in the same season."""
+    by_id, (visit, result, since) = world.content.visit_by_id, ending
+    key, season = (by_id[visit].villager, ailment(world, visit)), season_start(world, since)
+    first = next(s for v, r, s in state.let_down if r == result and (by_id[v].villager, ailment(world, v)) == key
+                 and season_start(world, s) == season)
+    days = window(world, first, rule)
+    return days[0] if days else first
+
+
+def _due(state: State, world: World, rule: PoolEchoes) -> Iterator[tuple[tuple[str, str | None], str, str]]:
+    """The endings whose window holds today, whose echo has not shown and whose season has room, latest first, each as
+    (its villager and ailment, visit id, result)."""
+    by_id, start = world.content.visit_by_id, season_start(world, state.day) or state.day
+    for visit, result, since in reversed(state.let_down):
+        key, safe = (by_id[visit].villager, ailment(world, visit)), protected(world, visit, result)
+        days = window(world, since, rule, not safe)
+        if state.day not in days or _echoed(state, world, key, result, days):
+            continue
+        counted = _count_from(state, world, rule, (visit, result, since)) if safe else start
+        if _shown_since(state, world, key, result, counted) < rule.per_season:
+            yield key, visit, result
+
+
+def _playable(state: State, world: World, key: tuple[str, str | None], result: str) -> bool:
+    """Whether a pool echo of `key`'s villager and ailment naming `result` is yet to be shown."""
+    shown = {scene for scene, _ in state.pool_echoes}
+    return any(s not in shown and (k[0], k[2]) == key and result in k[1] for s, k in pool_scenes(world).items())
+
+
+_readings = Kept[None, dict[tuple[str, str | None], str]]()
+
+
+def _read(state: State, world: World, rule: PoolEchoes) -> dict[tuple[str, str | None], str]:
+    """Today's reading for each villager and ailment with an ending due: its protected ending's result when one with a
+    scene yet to show is due, else its latest ordinary one's, which reads only while no protected one of anyone's is."""
+    kept = _readings.of(state, world)
+    if None not in kept:
+        ahead: dict[tuple[str, str | None], str] = {}
+        plain: dict[tuple[str, str | None], str] = {}
+        for key, visit, result in _due(state, world, rule):
+            if not protected(world, visit, result):
+                plain.setdefault(key, result)
+            elif _playable(state, world, key, result):
+                ahead.setdefault(key, result)
+        kept[None] = {**({} if ahead else plain), **ahead}
+    return kept[None]
+
+
 def pool_state(state: State, world: World, villager: str, of: str | None = None) -> str:
     """Where a `when` on `pool` for `villager` stands today, one of `POOL_STATES` or `QUIET`: read over their endings
-    of ailment `of`, or their ordinary ones when None."""
+    of ailment `of`, or their ordinary ones when None. A protected ending due with a scene yet to show reads first; an
+    ordinary one reads only while no such ending, of anyone's, is due."""
     pool = world.content.customers
     rule = None if pool is None else pool.echoes
     if rule is None or state.ending is not None or sum(1 for _, day in state.pool_echoes if day == state.day) >= rule.per_day:
         return QUIET
-    by_id = world.content.visit_by_id
-    start = season_start(world, state.day) or state.day
-    key = (villager, of)
-    for visit, result, since in reversed(state.let_down):
-        if by_id[visit].villager != villager or ailment(world, visit) != of:
-            continue
-        days = window(world, since, rule)
-        if (state.day in days and not _echoed(state, world, key, result, days)
-                and _shown_since(state, world, key, result, start) < rule.per_season):
-            return result
-    return QUIET
+    return _read(state, world, rule).get((villager, of), QUIET)
 
 
 def note_echo(state: State, world: World, scene: str) -> State:
@@ -141,7 +200,7 @@ def note_echo(state: State, world: World, scene: str) -> State:
 
 def dropped(before: State, after: State, world: World) -> tuple[tuple[str, str, int], ...]:
     """The endings on `after.let_down` whose window's last day passed between `before` and `after` with no echo of
-    theirs shown, each as (visit id, result, days held)."""
+    theirs shown, each as (visit id, result, days held); a protected one is never dropped."""
     pool = world.content.customers
     rule = None if pool is None else pool.echoes
     if rule is None or after.day == before.day:
@@ -149,6 +208,8 @@ def dropped(before: State, after: State, world: World) -> tuple[tuple[str, str, 
     by_id = world.content.visit_by_id
     out: list[tuple[str, str, int]] = []
     for visit, result, since in after.let_down:
+        if protected(world, visit, result):
+            continue
         days = window(world, since, rule)
         key = (by_id[visit].villager, ailment(world, visit))
         if days and before.day <= days[-1] < after.day and not _echoed(after, world, key, result, days):
