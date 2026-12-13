@@ -43,10 +43,20 @@ export interface RoomActions {
 /** What an introduction's step can light in the back room. */
 const ON_BACK = ['stay_up', 'open_grimoire', 'open_calendar', 'open_window', 'end_slot'];
 
-/** The room's wall: the window, and the rings on the beam with nothing over them. */
-function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions): HTMLElement {
+/** The room's wall: the window, and the rings on the beam with nothing over them; a ring the night's work lists chooses
+ * its slip in `ledger`. */
+function topBand(doc: Document, counter: Counter, room: BackRoom, actions: RoomActions, ledger: HTMLElement): HTMLElement {
   return el(doc, 'div', 'band-top region wall', drawBackFurniture(doc, counter.dressing), winSlot(doc, counter),
-    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control)));
+    drawWall(doc, room.rings, (renew, control) => actions.renew(renew, control), (ring) => chooseSlip(ledger, ring)));
+}
+
+/** Outlines the night slip of `ring` among the ledger's slips, and brings it into view; null clears the outline. */
+function chooseSlip(ledger: HTMLElement, ring: string | null): void {
+  for (const slip of ledger.querySelectorAll<HTMLElement>('.work-slip')) {
+    const chosen = ring !== null && slip.dataset['ring'] === ring;
+    slip.classList.toggle('chosen', chosen);
+    if (chosen) slip.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+  }
 }
 
 /** The ledger column: the day's label, the years spent, the night's work as slips with what the last working said, and
@@ -172,7 +182,7 @@ export function drawBackRoom(doc: Document, counter: Counter, room: BackRoom, li
   glint = false): HTMLElement {
   const scene = el(doc, 'div', 'counter back');
   scene.dataset['slot'] = counter.slot.id;
-  scene.append(topBand(doc, counter, room, actions), surface(doc, counter), ledgerColumn(doc, counter, room, lines, actions),
-    shelf(doc, counter, actions, glint));
+  const ledger = ledgerColumn(doc, counter, room, lines, actions);
+  scene.append(topBand(doc, counter, room, actions, ledger), surface(doc, counter), ledger, shelf(doc, counter, actions, glint));
   return scene;
 }

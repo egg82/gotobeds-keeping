@@ -31,6 +31,9 @@ function room(view: StateView): { renewed: RenewFacts[]; drawn: FakeElement } {
   assert.ok(slip.text.startsWith(`Renew: ${ring.name}`), 'with the wall\'s Renew label');
   assert.match(slip.text, /Takes/, 'and its price');
   assert.equal(drawn.querySelector<FakeElement>('.renew-bar')?.querySelector('[data-action="renew"]'), null, 'the wall\'s bar offers no Renew of its own');
+  assert.ok(!slip.classList.contains('chosen'), 'no slip is chosen before the ring is tapped');
+  tap(drawn, '.pick');
+  assert.ok(slip.classList.contains('chosen'), 'tapping the ring on the wall chooses its slip');
 }
 
 {

@@ -12,9 +12,10 @@ const renew: RenewFacts = { ring: 'kit', title: "Kit's keeping", who: 'Wat Fenne
 const slack: RingFacts = { ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null,
   who: 'Wat Fenner', renew };
 
-function wall(rings: RingFacts[]): { layer: FakeElement; taps: RenewFacts[] } {
+function wall(rings: RingFacts[]): { layer: FakeElement; taps: RenewFacts[]; slips: (string | null)[] } {
   const taps: RenewFacts[] = [];
-  return { layer: asFake(drawWall(asDoc(new FakeDocument()), rings, (r) => taps.push(r))), taps };
+  const slips: (string | null)[] = [];
+  return { layer: asFake(drawWall(asDoc(new FakeDocument()), rings, (r) => taps.push(r), (r) => slips.push(r))), taps, slips };
 }
 
 {
@@ -69,4 +70,20 @@ assert.equal(wall([slack]).layer.querySelector('.why'), null, 'a live Renew has 
   assert.equal(wall([listed]).layer.querySelector('.renew'), null, 'its one Renew is the slip');
   const { layer } = wall([listed, slack]);
   assert.match(tap(layer, '.renew').text, /^Renew: Kit's keeping/, 'the bar names the ring the night list leaves out');
+}
+
+// Every slack ring's art and words are a control, even when it is the only one; tapping a ring the night's work lists
+// chooses its night slip, and the bar stays empty until a ring it renews is tapped.
+{
+  assert.equal(wall([slack]).layer.querySelectorAll('.pick').length, 1, 'a lone slack ring is tappable too');
+  assert.equal(wall([{ ...slack, slack: false, renew: null }]).layer.querySelectorAll('.pick').length, 0, 'a tight ring is not');
+  const listed = { ...slack, ring: 'sedge', name: 'The sedge keeping', renew: { ...renew, ring: 'sedge', night: true } };
+  const { layer, slips } = wall([slack, listed]);
+  const [kitPick, sedgePick] = layer.querySelectorAll<FakeElement>('.pick');
+  sedgePick?.click();
+  assert.equal(layer.querySelector('.renew'), null, 'the listed ring has no Renew on the bar');
+  assert.equal(slips.at(-1), 'sedge', 'its tap chooses its night slip');
+  kitPick?.click();
+  assert.match(tap(layer, '.renew').text, /^Renew: Kit's keeping/, 'the other ring brings the bar\'s Renew back');
+  assert.equal(slips.at(-1), null, 'and no slip stays chosen');
 }

@@ -104,7 +104,10 @@ ruling, #963: that is the choice the player made). A slack ring whose last renew
 week strip's week is night work too: the night's list carries it as a slip with the wall's Renew label and price, it is
 renewed from that slip, and the wall's bar offers it no Renew of its own, since one action has one place
 (docs/decisions/principles.md, "One action, one word, one place"); the back room's "work waiting" step counts that same
-set and no other ring (design ruling, #963: renewing is night work, so it belongs where the player chooses night work). Renewing is one action on the ring's own screen, with no threading to play: the wall's
+set and no other ring (design ruling, #963: renewing is night work, so it belongs where the player chooses night work).
+Every slack ring on the wall is a control, lit on hover like the wall's others: tapping it chooses it for the bar's one
+Renew, or, for a ring the night's work lists, outlines and brings into view its night slip (design ruling, #963: a
+playtester found renewing only by tapping a ring by accident). Renewing is one action on the ring's own screen, with no threading to play: the wall's
 "Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
 (design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that
 plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unthread it"
