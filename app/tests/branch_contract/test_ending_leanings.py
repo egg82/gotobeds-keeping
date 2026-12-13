@@ -5,6 +5,7 @@ waits on, and the player that plays a candidate staying up and refusing as it sa
 import random
 
 from gotobeds_app.engine import Renew, StayUp, Thread, When, apply
+from gotobeds_app.sim.branches.check import together
 from gotobeds_app.sim.branches.shop import BACK_ROOM
 from gotobeds_app.sim.branches.terms import PREFIX
 from gotobeds_app.sim.scenes.alternatives import alternatives
@@ -55,6 +56,13 @@ def test_a_term_is_steered_on_each_visit_that_offers_it_latest_first():
     found = alternatives(lib, [When(None, ("rarity",), terms="bryony")], 408)
     gran = (("bryony_keep_gran", "you_asked"), ("bryony_keep_gran", PREFIX + "rarity"))
     assert gran in found
+
+
+def test_a_term_on_a_named_job_is_steered_on_that_job_alone():
+    lib = library()
+    on = When(None, ("rarity",), terms="bryony", job="bryony_keep_gran")
+    assert together(lib.world(), [(on, "rarity")], 408) == (("bryony_keep_gran", PREFIX + "rarity"),)
+    assert {b for a in alternatives(lib, [on], 408) for b, _ in a} == {"bryony_keep_gran"}
 
 
 def test_a_candidate_stays_up_on_free_nights_with_work_and_never_works_what_it_refuses():

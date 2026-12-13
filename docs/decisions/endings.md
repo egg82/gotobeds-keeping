@@ -77,7 +77,9 @@ conditions, so each thing the endings must react to is already readable:
 
 - what was asked of each patron, through a `when` on `terms` (design ruling on #96). It reads the last job that paid,
   so a scene answering one job names that job's result beside it: Abner's day-276 releasing, his last, is
-  `abner_maud_changing` standing `maud_changing`;
+  `abner_maud_changing` standing `maud_changing`. A line about a job that need not be the patron's last names it as the
+  `when`'s `job`, so it reads what that job was paid with (#1050): Bryony's Nine nights dusk lines about what Nan's
+  keeping cost name `bryony_keep_gran`, which a later keeping of hers can follow;
 - Kit sent to Saltcote, the later April count's plus one, through `wat_kit_cough` standing `kit_to_saltcote` (ruling on
   #98). No ending plays after the next April's count, so none shows the number;
 - Nan living into the second winter, for her scarf, through `bryony_keep_gran` standing `gran_kept`, exactly while the
