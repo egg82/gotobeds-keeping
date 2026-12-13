@@ -2,10 +2,10 @@
 
 from typing import Any
 
-from ..fields import Fault, at, choice, faults_as, flag, obj, text, texts
-from .error import ContentFormatError, source
-from .kinds.when_data import when_from_data
-from .model_days import SCENE_STEPS, Scene, Want
+from ...fields import Fault, at, choice, faults_as, flag, obj, text, texts
+from ..error import ContentFormatError, source
+from .when_data import when_from_data
+from ..model_days import SCENE_STEPS, Scene, Want
 
 
 @faults_as(ContentFormatError)

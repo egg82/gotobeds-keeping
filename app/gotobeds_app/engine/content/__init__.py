@@ -224,7 +224,7 @@ from .parse_entries import (
     ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, rumour_from_data, sourcing_from_data,
     villager_from_data,
 )
-from .parse_scenes import scene_from_data
+from .kinds.scene_data import scene_from_data
 from .parse_visits import days_from_data, visit_from_data
 
 __all__ = [
