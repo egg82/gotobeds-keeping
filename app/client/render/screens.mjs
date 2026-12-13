@@ -25,7 +25,7 @@ export const ROUTES = {
 const cartLine = (id, text) => ({ id, speaker: { id: 'shop', name: 'The shop', portrait: null }, mood: 'neutral', spans: [{ text, style: null }], backdrop: null });
 const horse = { id: 'horse_chestnuts', name: 'Horse chestnuts', icon: null };
 const AT = { day: 30, month: 9, day_of_month: 30, weekday: 'wednesday', years_ahead: 0, feast: null, village_names: [], moon: 'new', events: [], closed: [], season: 'harvest', weather: 'clear' };
-const NEXT = { ingredient: horse, day: AT, line: cartLine('cart_needs', "Needs horse chestnuts · Josiah's cart, Wednesday 30 September") };
+const NEXT = { ingredient: horse, day: AT, line: cartLine('cart_needs', "Needs horse chestnuts · Josiah's cart, Wednesday 30 September"), last: null };
 const MISSED = { ingredient: horse, day: AT, line: cartLine('cart_missed', "Josiah's cart had horse chestnuts on Wednesday 30 September.") };
 const MOVE = { source: 'lettice_son_walks', villager: { id: 'lettice', name: 'Lettice Crane', portrait: null }, remedy: { id: 'reed_salve', name: 'Salve for reed cuts' } };
 
@@ -82,6 +82,7 @@ export const SCREENS = [
   { name: 'window', state: 'counter/fixtures/empty_counter', steps: [tap('open_window')] },
   { name: 'shelves', state: 'counter/fixtures/empty_counter', steps: [tap('open_shelves')] },
   { name: 'back room', state: 'backroom/fixtures/night_at_wat', steps: [tap('to_back_room')] },
+  { name: 'back room, a lapsed calling that stays', state: 'bottle/fixtures/lapsed_night', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="let_it_go_slip"]' }] },
   { name: 'back room, a slack ring', state: 'backroom/fixtures/night_slack_kit', pastWeek: true, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
   { name: 'back room, six slack rings', state: 'backroom/fixtures/night_slack_kit', rings: 6, pastWeek: true, steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew"]' }] },
   { name: 'back room, a ring due this week on the night list', state: 'backroom/fixtures/night_slack_kit', steps: [tap('to_back_room'), { do: 'wait', for: '[data-action="renew_slip"]' }] },

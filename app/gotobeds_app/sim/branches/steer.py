@@ -1,6 +1,6 @@
 """A steered player: the `diligent` player, except that each aimed beat is played into the state it aims at (an outcome
-id, `"none"`, `"left"`, `"declined"`, `"traded"`, `"seen"`, `"open"`, `"owed"` or `"lapsed"`; `engine.standing`), and it never
-waits."""
+id, `"none"`, `"left"`, `"declined"`, `"traded"`, `"seen"`, `"open"`, `"owed"` or `"lapsed"`; `engine.standing`; or
+`lapsed:<outcome>`, `steering/lapsed.py`), and it never waits."""
 
 import random
 from collections.abc import Iterator
@@ -17,6 +17,7 @@ from ..players import Player, source_for, working_player
 from ..players.picks import take
 from .holds.guided import LAPSED, leaves_alone
 from .holds.late import AFTER
+from .steering.lapsed import LAPSE
 from .terms import PREFIX, toward_terms
 
 Aim = tuple[str, str]
@@ -24,6 +25,11 @@ Aim = tuple[str, str]
 
 LEAVE_ALONE = frozenset({"none", "open", "owed", LAPSED})
 """Aims reached by not finishing the beat: once it stands so, nothing touches it again."""
+
+
+def leaves_alone_after(aim: str) -> bool:
+    """`aim` is reached by not finishing its beat: one of `LEAVE_ALONE`, or a promise made and let lapse (`LAPSE`)."""
+    return aim in LEAVE_ALONE or aim.startswith(LAPSE)
 
 
 def results_left(library: Library, outcome: str, reply: Reply | None) -> set[str]:
@@ -117,6 +123,8 @@ def _aimed_at(state: State, library: Library, world: World, visit: Visit, aim: s
     if aim.startswith(PREFIX):
         return toward_terms(state, library, world, visit, aim.removeprefix(PREFIX))
     at_counter = counter(state, world) == visit.id
+    if aim.startswith(LAPSE):
+        return _promise(state, library, visit, aim.removeprefix(LAPSE)) if at_counter else None
     now = standing(state, visit.id)
     if aim == DECLINED:
         return Decline(visit.id) if now in ("unmet", "open") and (at_counter or now == "open") else None
@@ -140,6 +148,15 @@ def _aimed_at(state: State, library: Library, world: World, visit: Visit, aim: s
     return next(_serves(library, visit, None if aim in ("owed", LAPSED) else aim), None)
 
 
+def _promise(state: State, library: Library, visit: Visit, outcome: str) -> Command | None:
+    """The reply to `visit` at the counter whose outcome is `outcome`, once: the run leaves the work it owes undone."""
+    if standing(state, visit.id) not in ("unmet", "open") or any(o.visit == visit.id for o in state.ledger):
+        return None
+    if visit.kind == "ask":
+        return take(library, visit, outcome)
+    return next(_serves(library, visit, outcome), None)
+
+
 def _first_aimed(state: State, library: Library, world: World, aims: tuple[Aim, ...]) -> Command | None:
     """The move toward the first aim that has one now, or None to leave the choice to the diligent player."""
     for beat, aim in aims:
@@ -154,7 +171,7 @@ def calls_owed(state: State, world: World, aims: tuple[Aim, ...]) -> int:
     """How many aimed call-backs the run has still to make: a beat whose reply owes a calling back, aimed at the calling's
     outcome (not at the pick that owes it) and not yet recorded."""
     done = set(state.results)
-    return sum(1 for beat, aim in aims if aim not in LEAVE_ALONE | {"left", DECLINED} and (beat, aim) not in done
+    return sum(1 for beat, aim in aims if not leaves_alone_after(aim) and aim not in ("left", DECLINED) and (beat, aim) not in done
                and (v := world.content.visit_by_id.get(beat)) is not None and aim not in v.on_outcome
                and any(r.calls is not None for r in v.on_outcome.values()))
 
@@ -174,7 +191,7 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
     a wait lets an aimed beat go unplayed, unless `waits`. Unless `walks`, it also never takes a working that brings the
     years to the limit: the walk into the marsh at dawn leaves no later beat to come. With `delays`, it sets a held remedy aside for a
     commission only on its due day (`working_player`)."""
-    avoid = frozenset(a for a, s in aims if s in LEAVE_ALONE)
+    avoid = frozenset(a for a, s in aims if leaves_alone_after(s))
     last: list[tuple[State, World, Library, Command | None]] = []
 
     def aimed(state: State, library: Library, world: World) -> Command | None:

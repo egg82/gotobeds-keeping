@@ -161,7 +161,7 @@ def _go(state: State, world: World, beat: str) -> State:
 def let_go_one(state: State, world: World) -> tuple[str, State] | None:
     """The beat at the counter and the state once it has gone as by `Next()`, or None when the counter is empty."""
     at = showing(state, world)
-    return None if at is None else (at[1], gone(go(state, world, at[1]), at))
+    return None if at is None else (at[1], gone(go(state, world, at[1]), world, at))
 
 
 def next_beat(state: State, world: World) -> State:

@@ -59,10 +59,11 @@ export const drawn = (page) => page.evaluate(() => [...document.querySelectorAll
 
 export const settle = (page) => page.waitForTimeout(80);
 
-/** In by the door, to the counter, which a screen laid over it may hide. */
+/** In by the door, to the counter, or to the screen a reload lays over it: a covering screen takes the counter out of the
+ * page, so what is waited for is the front's lane gone and the top layer drawn. */
 export async function enter(page) {
   await page.click('[data-plate="door"]');
-  await page.waitForSelector('.counter', { state: 'attached' });
+  await page.waitForFunction(() => document.querySelector('.lane-layer') === null && document.querySelector('#game > .layer:last-child > *') !== null);
   await page.waitForTimeout(250);
 }
 

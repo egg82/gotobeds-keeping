@@ -783,6 +783,7 @@
     }
    ],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -811,6 +812,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -831,6 +833,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": [
     "Ferry"
    ]
@@ -865,6 +868,7 @@
     }
    ],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -898,6 +902,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -924,6 +929,7 @@
    "played": false,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -957,6 +963,7 @@
    "played": true,
    "due": [],
    "last_day": false,
+   "event": null,
    "rings": [
     "Alms",
     "Girl"

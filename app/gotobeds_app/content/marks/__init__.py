@@ -15,7 +15,8 @@ naming some of that reading's states and not all of them, since how the player h
 holds. A scene, visit or news line keyed so counts; a rumour does not: it has no `when`, and is told on its day to every
 player alike.
 
-A `ring` condition on `lapsed` names the token of each reply whose `lapses` field names that ring.
+A `ring` condition on `lapsed` names the token of each reply whose `lapses` field names that ring. A `lapsed` condition
+names the `"none"` token of each visit it reads that has a reply whose outcome it names; `"never"` names none.
 
 `unread` is the coverage check: every token of a visit placed before the ending day has a reader, except a visit whose
 last open day has no played day after it before the ending day (an offer whose due day runs into the ending), and a
@@ -56,6 +57,8 @@ def named(library: Library, c: When) -> frozenset[Token]:
     content = library.content
     if c.ring is not None and "lapsed" in c.states:
         return frozenset((v.id, k) for v in content.visits for k, r in v.on_outcome.items() if r.lapses == c.ring)
+    if c.lapsed is not None:
+        return frozenset((v, "none") for v in c.lapsed if (f := content.visit_by_id.get(v)) is not None and set(c.states) & set(f.on_outcome))
     if c.beat is None or c.beat not in content.visit_by_id:
         return frozenset()
     every = {(v, w) for v in _read_through(content)[c.beat] for w in ways(library, content.visit_by_id[v])}

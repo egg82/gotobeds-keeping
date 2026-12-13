@@ -8,8 +8,10 @@ card it does not tie or whose knot lands on one, at the phone's width or the des
 (`shapes.py`), detail that smoke's id then the shapes; then per visit reply naming `forgets`, `unknown_id` at
 `visits[i].on_outcome.<k>.forgets` for a case not here, `everyday_forgotten` there for a smoke (a smoke is burnt at the counter,
 never at night) and `owes_without_due` there when the visit has no `due_in_days`; per reply whose `daylight` form is a
-`smoke` of a case here: `not_smoke` at `.daylight.case` when the case holds memories, and `outcome_mismatch` there when its
-outcome is not `<k>` (the result a smoke records is the reply's key)."""
+`smoke` of a case here: `not_smoke` at `.daylight.case` when the case holds memories, `outcome_mismatch` there when `<k>` is
+not one of its outcomes (the result a smoke records is the reply's key), and, at the first reply naming the case,
+`outcome_unreplied`, detail the outcome, for an outcome of the case (a wish's kept and lost) no reply of the visit is keyed
+on."""
 
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass
@@ -68,8 +70,15 @@ def _replies(content: Content, forgettings: Mapping[str, forget.Case]) -> Iterat
             case = forgettings.get(form.case) if form is not None and form.kind == "smoke" else None
             if case is not None and not case.smoke:
                 yield Problem(f"visits[{i}].on_outcome.{k}.daylight.case", "not_smoke")
-            if case is not None and case.outcomes["done"] != k:
-                yield Problem(f"visits[{i}].on_outcome.{k}.daylight.case", "outcome_mismatch")
+            if case is None:
+                continue
+            where = f"visits[{i}].on_outcome.{k}.daylight.case"
+            if k not in case.outcomes.values():
+                yield Problem(where, "outcome_mismatch")
+            first = next(o for o, r in v.on_outcome.items() if r.daylight is not None and r.daylight.kind == "smoke"
+                         and r.daylight.case == case.id)
+            if k == first:
+                yield from (Problem(where, "outcome_unreplied", (o,)) for o in case.outcomes.values() if o not in v.on_outcome)
 
 
 def check_forgettings(content: Content, forgettings: Mapping[str, forget.Case]) -> tuple[Problem, ...]:

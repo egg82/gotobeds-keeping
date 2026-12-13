@@ -56,7 +56,8 @@ def _lines(content: Content) -> tuple[tuple[str, str], ...]:
     return () if lots is None else (("bought", lots.bought), ("unbought_some", lots.unbought_some),
                                     ("needs", lots.needs), ("missed", lots.missed), ("missed_into", lots.missed_into), ("none_left", lots.none_left), ("squeeze", lots.squeeze),
                                     ("squeeze_many", lots.squeeze_many), ("squeeze_others", lots.squeeze_others),
-                                    ("squeeze_others_many", lots.squeeze_others_many), ("needed_too", lots.needed_too),
+                                    ("squeeze_others_many", lots.squeeze_others_many), ("needs_today", lots.needs_today), ("last", lots.last),
+                                    ("unbought_last", lots.unbought_last), ("needed_too", lots.needed_too),
                                     ("needed_too_two", lots.needed_too_two), ("needed_too_others", lots.needed_too_others))
 
 
@@ -77,6 +78,9 @@ def check_lots(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield from (Problem(f"lots.seasons.{season}[{i}][{j}]", "unknown_id") for j, x in enumerate(load) if x not in carted)
     yield from (Problem(f"lots.seasons.{s.id}", "no_loads") for s in calendar.seasons if s.id not in lots.seasons)
     loaded = {x for loads in lots.seasons.values() for load in loads for x in load} | set(lots.unheld)
+    firsts = {x.id: x.supplies[0] for x in content.ingredients if x.supplies}
+    yield from (Problem(f"recipes[{i}]", "two_cart_first", (r.id,)) for i, r in enumerate(content.recipes)
+                if sum(1 for x, _ in r.inputs if (s := firsts.get(x)) is not None and s.kind == "event" and s.ref == lots.event) > 1)
     for i, s in enumerate(content.sourcing):
         if s.id in carted and s.id not in loaded:
             yield Problem(f"sourcing[{i}]", "never_on_cart")
