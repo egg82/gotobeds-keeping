@@ -23,12 +23,13 @@ const doc = new FakeDocument();
 const root = new FakeElement('main', doc);
 const stack = new StateStack(asDom(root));
 const done: unknown[] = [];
-const base = { visit: 'v', title: 't', who: 'w', due: null, price: [], sidePrice: null };
+const base = { visit: 'v', title: 't', who: 'w', due: '', price: [], sidePrice: null };
 stack.push(new BottleState(stack, { saveId: 7, commands: 3, table: { ...(bottleJson as BottleView), guide: [] },
   job: { ...base, calling: (bottleJson as BottleView).id, years: figure('−3 years', 'Costs 3 years', 'Sealing'), held: {}, first: false } },
   (o) => done.push(o)));
 const layer = root.kids[0] as FakeElement;
 const server = serve({ status: 500 });
+for (const piece of ['item-water', 'item-honey']) layer.querySelector<FakeElement>(`[data-key="${piece}"]`)!.click();
 layer.querySelector<FakeElement>('[data-key="seal"]')!.click();
 await new Promise((r) => setTimeout(r, 0));
 server.restore();

@@ -151,12 +151,14 @@ export function getForgetting(caseId: string, fetcher: typeof fetch = fetch): Pr
 }
 
 /** What a command came to: played, answered stale (the log moved on), refused by the rules with their code, refused
- * because this client has sent the most commands a day allows (`too_many_commands`), or unreachable. */
+ * because this client has sent the most commands a day allows (`too_many_commands`), failed on the server (a 5xx: not a
+ * refusal, and the working did not lapse), or unreachable. */
 export type Outcome =
   | { kind: 'played'; result: CommandResult }
   | { kind: 'stale' }
   | { kind: 'refused'; code: string; line: LineView | null }
   | { kind: 'limited' }
+  | { kind: 'failed' }
   | { kind: 'down' };
 
 async function errorBody(response: Response): Promise<components['schemas']['RefusedBody']> {
@@ -199,6 +201,7 @@ export async function postCommand(
       return { kind: 'refused', code: body.error, line: body.line ?? null };
     }
     if (response.status === 429 && (await errorCode(response)) === 'too_many_commands') return { kind: 'limited' };
+    if (response.status >= 500) return { kind: 'failed' };
     return { kind: 'down' };
   } catch {
     return { kind: 'down' };
