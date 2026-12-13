@@ -228,8 +228,7 @@ class Visit:
     ending while they are in the shop (`api/counter_views.py`, `said_lines`). A way of ending with no key shows no exit:
     a scene of the same villager that follows carries it (`Scene.leaves`)."""
     second_chance_of: str | None = None
-    """The ask visit this one offers again: while that one stands unmet or left, its standing reads as this one's once this
-    has one (`passing/stood.py`), so what waits on the first visit's result also holds for this one's. Ask visits only."""
+    """The ask visit this one offers again: once this has a standing, that visit stands as it does (`passing/stood.py`). Ask visits only."""
     returns: str | None = None
     """The scene of the villager calling back for a remedy set aside for this visit (`counter/aside.py`): placed by the
     engine at the start of the next front-room slot entered, never by the days. Required of a visit whose reply hands
@@ -255,9 +254,7 @@ class Visit:
     the second request line, so a return's grid can be read from what it says."""
     opening_when: tuple[When | None, ...] = ()
     """The `when` each opening line carries (`counter/news.py`), or () when none does."""
-    reaction: str | None = None
-    """An ask visit's exception to the asker-echo check (`content/asker_echo.py`): the beat or scene that carries the asker's
-    reaction to an outcome no echo scene of theirs answers. Ask visits only."""
+    reaction: Mapping[str, str] = MappingProxyType({})
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "on_outcome", MappingProxyType(dict(self.on_outcome)))

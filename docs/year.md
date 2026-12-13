@@ -293,6 +293,8 @@ day (`content/when_checks.py`, `check_echoes`). Echoes ride on days that are alr
 | `hob_forget` | `echo_hob_forget` | 276 |
 | `wat_teaches_again` | `echo_wat_teaches_again`, Josiah | 276 |
 
+Two night-work outcomes had no echo of their own, so each has one for the keeping done (`check_asker_echoes`, #973): `echo_hob_moss_called` on day 177 beside `echo_hob_moss` (Moss still on your step), and `echo_browband_called` on day 166 and `echo_browband_called_again` on day 261, one for each route to the same browband (Kit leading the mare past the window). Every other night-work outcome names the scene that reacts to it in its visit's `reaction`.
+
 Abner's last visit (`abner_maud_changing` or `abner_maud_water`, due Martinmas) is echoed on day 284, the ending
 morning, before the ending's own scenes (`echo_abner_maud_changing`, `echo_abner_maud_water`). Martinmas stays an
 ordinary played day with its night open.

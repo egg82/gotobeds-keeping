@@ -31,7 +31,7 @@ from .unthreadings import Unthreading, unthreadings_from_data
 from .terms.readers import check_term_readers
 from .offers.second_chance import check_second_chances
 from .saltcote.checks import check_saltcote
-from .asker_echo import check_asker_echoes
+from .offers.asker_echo import check_asker_echoes
 from .when_checks import check_echoes, check_whens
 from .news.by_season import check_news_seasons
 from .news.order import check_news_order

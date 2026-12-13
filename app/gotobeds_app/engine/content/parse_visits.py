@@ -137,6 +137,13 @@ def _leaves(data: Any, where: str) -> Mapping[str, str]:
     return MappingProxyType({choice(k, at(where, str(k)), LEAVE_KINDS): text(v, at(where, str(k))) for k, v in o.items()})
 
 
+def _reaction(data: Any, where: str) -> Mapping[str, str]:
+    o = mapping(data, where)
+    if not o:
+        raise Fault(where, "bad_value")
+    return MappingProxyType({text(k, where): text(v, at(where, str(k))) for k, v in o.items()})
+
+
 @faults_as(ContentFormatError)
 def exits_from_data(data: Any, where: str = "exits") -> Mapping[str, tuple[str, ...]]:
     """The shared exits for each way of ending but `traded`: {kind: [line id, ...] (at least 1)}."""
@@ -184,7 +191,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         news=news_candidates(o["news"], at(where, "news"), last_holds=False) if "news" in o else (),
         again=texts(o["again"], at(where, "again"), 1) if "again" in o else (),
         again_signs=texts(o["again_signs"], at(where, "again_signs"), 1) if "again_signs" in o else (),
-        reaction=text(o["reaction"], at(where, "reaction")) if "reaction" in o else None,
+        reaction=_reaction(o["reaction"], at(where, "reaction")) if "reaction" in o else MappingProxyType({}),
     )
 
 
