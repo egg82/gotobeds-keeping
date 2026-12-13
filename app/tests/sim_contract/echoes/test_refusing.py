@@ -38,3 +38,14 @@ def test_a_repeated_echo_is_caught():
     run = _run()
     found = read(_planted(run.state.pool_echoes[0]), library().world(), 0)
     assert found.repeated > 0 and any("shown 2 times" in p for p in found.problems)
+
+
+def test_a_second_echo_of_one_kind_in_a_season_is_caught():
+    run = _run()
+    scenes = pool_scenes(library().world())
+    scene, day = run.state.pool_echoes[0]
+    who, results = scenes[scene]
+    shown = {s for s, _ in run.state.pool_echoes}
+    other = next(s for s, (w, r) in scenes.items() if w == who and r == results and s not in shown)
+    found = read(_planted((other, day + 1)), library().world(), 0)
+    assert any("in the season from day" in p for p in found.problems)
