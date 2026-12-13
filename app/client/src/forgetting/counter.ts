@@ -1,7 +1,8 @@
 // A smoke bound at the counter: the ask visit's pick that performs a smoke (`PickView.daylight`) opens the forgetting
 // surface straight over the counter, priced at the serve hour the API gives (`serve_hours`), with no night and no memory.
 import type { CounterView } from '../api';
-import { takesFigure } from '../counter/facts';
+import { capitalise, takesFigure } from '../counter/facts';
+import { usesNeedsText } from '../counter/needs';
 import type { Job } from './state';
 
 type PickView = NonNullable<CounterView['picks']>[number];
@@ -17,6 +18,6 @@ export function counterJob(visit: CounterView | null): Job | null {
   if (visit === null || pick === null || pick.daylight === null) return null;
   return {
     visit: visit.beat, forgetting: pick.daylight.case, title: 'A bundle for smoking', who: visit.who[0]?.name ?? '', due: '',
-    price: [takesFigure(visit.serve_hours)], blanks: [], first: pick.daylight.first,
+    price: [takesFigure(visit.serve_hours), ...(pick.needs.length > 0 ? [capitalise(usesNeedsText(pick.needs))] : [])], blanks: [], first: pick.daylight.first,
   };
 }

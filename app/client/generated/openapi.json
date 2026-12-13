@@ -4095,6 +4095,13 @@
             "type": "integer",
             "title": "Fewest"
           },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedView"
+            },
+            "type": "array",
+            "title": "Needs"
+          },
           "blanks": {
             "items": {
               "type": "string"
@@ -4158,6 +4165,7 @@
           "due",
           "hours",
           "fewest",
+          "needs",
           "blanks",
           "workable",
           "refused",
@@ -6355,6 +6363,13 @@
               }
             ],
             "title": "Blanks"
+          },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedView"
+            },
+            "type": "array",
+            "title": "Needs"
           }
         },
         "type": "object",
@@ -6362,7 +6377,8 @@
           "pick",
           "name",
           "daylight",
-          "blanks"
+          "blanks",
+          "needs"
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."

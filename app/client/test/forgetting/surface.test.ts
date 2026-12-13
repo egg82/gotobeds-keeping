@@ -39,7 +39,12 @@ assert.deepEqual(backRoomFrom(forgotten.state).forgettings, [], 'burnt: the slip
 assert.equal(forgotten.state.costs.memories_spent, night.costs.memories_spent + work.fewest);
 const greyed = { ...night, forget_work: night.forget_work.map((w) => ({ ...w, workable: false, short_of_memories: true })) };
 assert.deepEqual(backRoomFrom(greyed).forgettings.map((f) => [f.workable, f.short]),
-  [[false, 'You have too few memories to give for it.']], 'too few memories greys the slip, saying why');
+  [[false, ['You have too few memories to give for it.']]], 'too few memories greys the slip, saying why');
+assert.ok(slip.price.includes('Uses bog myrtle') && slip.short.length === 0, 'the bog myrtle the bundle binds is priced');
+const noMyrtle = { ...night, forget_work: night.forget_work.map((w) => ({ ...w, workable: false, needs: w.needs.map((n) => ({ ...n, short: 1 })) })) };
+const [bare] = backRoomFrom(noMyrtle).forgettings;
+assert.deepEqual([bare?.price.includes('Uses bog myrtle'), bare?.short], [false, ["Needs bog myrtle · Ebba's herb bed, afternoons"]],
+  'a plant not held greys the slip, saying where it comes from');
 
 // Guided: light the door, cut its tie to her boy, then light the bundle; nothing else acts.
 const start = hand(NONE, true);

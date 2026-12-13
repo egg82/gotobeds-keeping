@@ -28,10 +28,13 @@ def test_the_burn_names_the_label_it_blanks_and_the_mortar_sheet_shows_it_blank(
     save = Save(make_client)
     world = world_of(save)
     seed(save, lambda s: _to_her_ask(s, world))
+    picks = {p["pick"]: [(n["ingredient"]["id"], n["count"]) for n in p["needs"]] for p in save.state()["counter"]["picks"]}
+    assert picks["lettice_forget_owed"] == [("bog_myrtle", 1)], "the plant her bundle binds is shown before she is promised it"
     assert save.send("choose", {"visit": "lettice_forget", "pick": "lettice_forget_owed"}).status_code == 200
     seed(save, lambda s: _to_night_with_valerian(s, world))
     [work] = save.state()["forget_work"]
     assert (work["forgetting"], work["fewest"], work["blanks"], work["workable"]) == ("lettice_brother", 1, ["Sleep tea"], True)
+    assert [(n["ingredient"]["id"], n["count"], n["short"]) for n in work["needs"]] == [("bog_myrtle", 1, 0)]
     done = save.send("burn", {"visit": "lettice_forget", "light": "door", "wet": None, "cut": "door_son"}).json()
     state = done["state"]
     assert done["meets"] == "request" and state["costs"]["memories_spent"] == 1  # the counter's row of blank labels

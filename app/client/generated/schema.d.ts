@@ -1208,6 +1208,8 @@ export interface components {
             hours: number;
             /** Fewest */
             fewest: number;
+            /** Needs */
+            needs: components["schemas"]["NeedView"][];
             /** Blanks */
             blanks: string[];
             /** Workable */
@@ -1918,6 +1920,8 @@ export interface components {
             daylight: components["schemas"]["DaylightView"] | null;
             /** Blanks */
             blanks: number | null;
+            /** Needs */
+            needs: components["schemas"]["NeedView"][];
         };
         /** PlaceBody */
         PlaceBody: {

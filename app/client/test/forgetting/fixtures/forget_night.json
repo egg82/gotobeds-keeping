@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 161,
+ "commands": 163,
  "day": 44,
  "month": 3,
  "day_of_month": 17,
@@ -86,49 +86,23 @@
    "not_known_in_time": false
   }
  ],
- "wants": [
-  {
-   "scene": "nan_in_for_linctus",
-   "recipe": "linctus",
-   "line": {
-    "id": "want_linctus_for_nan",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "Nan Teale is waiting on her linctus.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null,
-    "hand": null,
-    "winter": null
-   },
-   "come": false,
-   "under": null,
-   "make_hours": 2,
-   "make_refused": null,
-   "decline": null,
-   "who": "Nan",
-   "event": null,
-   "event_name": null,
-   "arrives": null
-  }
- ],
+ "wants": [],
  "stock": [
   {
    "id": "angelica",
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 5,
+   "count": 6,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "bog_myrtle",
+   "kind": "ingredient",
+   "name": "Bog myrtle",
+   "icon": "myrtle",
+   "count": 1,
    "no_more": false,
    "ebba_notes": []
   },
@@ -164,7 +138,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 5,
+   "count": 6,
    "no_more": false,
    "ebba_notes": []
   },
@@ -187,10 +161,10 @@
    "ebba_notes": []
   },
   {
-   "id": "honey",
-   "kind": "ingredient",
-   "name": "Honey",
-   "icon": "honey",
+   "id": "linctus",
+   "kind": "remedy",
+   "name": "Chest linctus",
+   "icon": "linctus",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -227,7 +201,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 5,
+   "count": 6,
    "no_more": false,
    "ebba_notes": []
   }
@@ -535,10 +509,30 @@
    },
    "hours": 6,
    "fewest": 1,
+   "needs": [
+    {
+     "ingredient": {
+      "id": "bog_myrtle",
+      "name": "Bog myrtle",
+      "icon": "myrtle"
+     },
+     "count": 1,
+     "short": 0,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      }
+     ]
+    }
+   ],
    "blanks": [
+    "Chest linctus",
     "Barley water",
-    "Sleep tea",
-    "Hot salt bag"
+    "Sleep tea"
    ],
    "workable": true,
    "refused": null,
@@ -648,7 +642,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Barley water",
+  "next_memory": "Chest linctus",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {
