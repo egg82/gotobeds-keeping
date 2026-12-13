@@ -9478,6 +9478,17 @@
             "type": "boolean",
             "title": "Last Day"
           },
+          "event": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event"
+          },
           "rings": {
             "items": {
               "type": "string"
@@ -9492,6 +9503,7 @@
           "played",
           "due",
           "last_day",
+          "event",
           "rings"
         ],
         "title": "WeekDayView",
