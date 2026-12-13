@@ -112,6 +112,7 @@
   {"id": "days_passed_feast_one", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Lady Day", "fills": "feast"}, {"text": " goes by"}]},
   {"id": "days_passed_feast_two", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Lady Day", "fills": "first"}, {"text": " and "}, {"text": "May Day", "fills": "last"}, {"text": " go by"}]},
   {"id": "days_passed_feast_many", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "every feast from "}, {"text": "Plough Monday", "fills": "first"}, {"text": " to "}, {"text": "Lady Day", "fills": "last"}, {"text": " goes by"}]},
+  {"id": "days_passed_wedding", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Lady Day", "fills": "feast"}, {"text": " goes by, and Bryony's wedding day with it"}]},
   {"id": "days_passed_carter_one", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "On "}, {"text": "Tuesday", "fills": "weekday"}, {"text": ", Josiah's cart comes and goes"}]},
   {"id": "days_passed_carter_two", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "On "}, {"text": "Tuesday", "fills": "first"}, {"text": " and "}, {"text": "Friday", "fills": "last"}, {"text": ", Josiah's cart comes and goes"}]},
   {"id": "days_passed_carter_many", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [{"text": "Josiah's cart comes and goes on its usual days"}]},
