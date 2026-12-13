@@ -155,6 +155,11 @@ class Reply:
     """The ending's scene step (`SCENE_STEPS`) a concluding pick promises, paid only if that ending comes; None: nothing."""
 
     @property
+    def met(self) -> bool:
+        """Serving this outcome meets the visitor's real problem; one that gives only what they asked for does not."""
+        return self.meets == "real_problem"
+
+    @property
     def at_night(self) -> bool:
         """This outcome owes work done in the back room at night: a threading, a releasing, a calling back or a
         forgetting."""
