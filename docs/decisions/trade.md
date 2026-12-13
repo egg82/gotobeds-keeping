@@ -87,7 +87,8 @@ The cap is per plant by design ruling on #991, replacing a total of 8 across the
 total let plants the player never used fill the shelf, so a burning that binds three bog myrtle was refused for want of
 room the unused angelica and comfrey held; ranking the room by what is held least could not fix that, since nothing
 outranks a plant the player is not using. The cap is at least the most any one working, recipe or burning binds of a
-single plant (Tom's three bog myrtle), and the content check holds every binding to it. 3 is that floor; a measure of
+single plant (Tom's three bog myrtle), and a load-time check holds every binding to it
+(`check_capped`, `content/source_checks.py`). 3 is that floor; a measure of
 the number is to come.
 
 The card says what the cap cut: each plant `count` is what comes in now and `clipped` how many stay in the bed
