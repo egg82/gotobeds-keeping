@@ -49,7 +49,7 @@ def test_the_found_lines_read_for_every_rare_item(item: str, said: str) -> None:
     assert says[FOUND] == (f"He stops at one he can't find in your ledger, sets it on the scales twice, then writes {said} on his "
                            "form in a column of its own.")
     assert says[FOUND_SAID] == (f"Your ledger does not account for {said}, so I must write it down. Where it came from is not my "
-                                "business. That your ledger cannot say is.")
+                                "business. Your ledger's silence on it is.")
 
 
 def test_the_first_rare_item_in_data_order_is_the_one_written() -> None:
