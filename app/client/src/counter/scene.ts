@@ -212,7 +212,7 @@ function endDone(doc: Document, counter: Counter, endSlot: Tap, introduce: Actio
 /** The edge shelf's nav, marked as the bar region. */
 export function shelfBar(doc: Document): HTMLElement {
   const bar = region(el(doc, 'nav', 'shelf region front'), 'bar');
-  bar.setAttribute('aria-label', 'Edge shelf');
+  bar.setAttribute('aria-label', 'Around the shop');
   return bar;
 }
 

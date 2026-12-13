@@ -117,19 +117,19 @@ function offerButton(doc: Document, o: Offer, className: string): HTMLButtonElem
 
 /** Looking into a case whose serve the API says the hours refuse (`serve_refused`): stood down as End is (#413), greyed,
  * its name saying why in the figure's terms, and a tap that only moves the focus to letting the visitor go, which stays. */
-function stoodDownLook(doc: Document, o: Offer, visit: CounterView): HTMLButtonElement {
+function stoodDownLook(doc: Document, o: Offer, visit: CounterView, slot: string): HTMLButtonElement {
   const toLetGo = (b: HTMLElement): void => b.closest('.choices')?.querySelector<HTMLElement>('[data-action="let_go"]')?.focus();
   const button = actionButton(doc, o.action, o.fill, 'obj choice primary greyed', toLetGo);
   button.dataset['stoodDown'] = '';
   button.setAttribute('aria-disabled', 'true');
-  button.setAttribute('aria-label', refusedName(o.label, visit.serve_hours, visit.serve_refused ?? 'not_enough_hours'));
+  button.setAttribute('aria-label', refusedName(o.label, visit.serve_hours, visit.serve_refused ?? 'not_enough_hours', slot));
   return button;
 }
 
 /** The choice buttons, and the shop's one plain line when something was refused. Empty until the lines are read, then a
  * diagnosis's opening its case first. With nobody at the counter, the only choice is the wait the API offers (`wait`),
  * quiet, since passing time is never the thing to do first. */
-export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send,
+export function drawChoices(doc: Document, visit: CounterView | null, ready: boolean, message: string | null, send: Send, slot: string,
   wait: Offer | null = null, openCase: (control: HTMLElement) => void = () => undefined): HTMLElement {
   const box = region(el(doc, 'div', 'choices'), 'choices');
   if (message !== null) {
@@ -142,7 +142,7 @@ export function drawChoices(doc: Document, visit: CounterView | null, ready: boo
   if (visit.sealed_until !== null) box.append(el(doc, 'p', 'shop-line sealed', sealedText(visit.sealed_until)));
   if (visit.night_short !== null) box.append(el(doc, 'p', 'shop-line sealed', nightShortText(visit.night_short)));
   const look = lookOffer(visit, openCase);
-  if (look !== null) box.append(visit.serve_refused !== null ? stoodDownLook(doc, look, visit) : offerButton(doc, look, 'obj choice primary'));
+  if (look !== null) box.append(visit.serve_refused !== null ? stoodDownLook(doc, look, visit, slot) : offerButton(doc, look, 'obj choice primary'));
   box.append(...choiceSpecs(visit).map((spec) => drawChoice(doc, spec, send)));
   if (visit.terms != null) box.append(termsCard(doc, visit.terms));
   const promise = promiseCard(doc, visit);
