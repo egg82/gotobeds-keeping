@@ -18,7 +18,7 @@ const remedies = way.costs.map((c) => ({ id: c.remedy, name: c.remedy, treats: [
 const table: CaseView = { id: visit.case!, features: [], conditions: [], remedies, dilemma: false };
 
 const texts = (v: typeof visit): { teaching: string[]; costs: string[]; foot: string[] } => {
-  const ui: Ui = { table, plan: EMPTY_PLAN, reading: readingOf(table, EMPTY_PLAN.marks), step: null, guided: false, locked: false, act: () => undefined };
+  const ui: Ui = { table, plan: EMPTY_PLAN, reading: readingOf(table, EMPTY_PLAN.marks), step: null, guided: false, locked: false, fizzled: null, act: () => undefined };
   const surface = asFake(drawSurface(asDoc(new FakeDocument()), ui, v, null, false, { back: () => undefined, done: () => undefined }));
   const of = (cls: string) => surface.all().filter((e: FakeElement) => e.className.split(' ').includes(cls)).map((e) => e.text);
   return { teaching: of('dx-teach'), costs: of('way-cost'), foot: of('dx-way-rings') };

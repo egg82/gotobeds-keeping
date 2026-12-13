@@ -3,7 +3,7 @@
 // in their own hand. Once the opening reaches its news, the dated lines after her last entry show with nothing written
 // beside them, and her jar label.
 import type { YouView } from '../../api';
-import { el, refuse } from '../dom';
+import { el } from '../dom';
 import type { Draft } from './draft';
 import type { Step } from '../talk/play';
 import { nameLine, OPENING } from './text';
@@ -50,9 +50,7 @@ function signForm(doc: Document, you: YouView, sign: Sign, draft: Draft): HTMLEl
   };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const name = input.value.trim();
-    if (name === '') return refuse(go);
-    sign(name, gender, go, say);
+    sign(input.value.trim(), gender, go, say);
   });
   return form;
 }

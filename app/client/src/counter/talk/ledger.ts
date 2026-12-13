@@ -19,8 +19,8 @@ import { actionButton, decision, region } from '../../actions/vocabulary';
 /** Opens the confirm for letting a commission go, over the control that asked. */
 export type OpenLetGo = (ask: LetGoAsk, control: HTMLElement) => void;
 
-/** What one note says and offers: `owes` names what a settled diagnosis is owed (a remedy, or a keeping threaded at
- * night), null before, or whom the remedy set aside was made for; `due` the day it is open through, or, once a remedy is
+/** What one note says and offers: `owes` names what a settled diagnosis is owed (a remedy, or night work), "Not
+ * answered yet" before, or whom the remedy set aside was made for (`owesText`); `due` the day it is open through, or, once a remedy is
  * set aside, when they call back for it; `aside` is null unless one can be set aside from the shelf now. */
 export interface Note {
   visit: string;
@@ -65,9 +65,15 @@ export function callBackWhen(back: NonNullable<LedgerView['calls_back']>, today:
   return `on ${dayFactsOf(back.day).weekday} ${back.slot}`;
 }
 
+/** The note's title: what is owed, "Not answered yet" for a commission not yet diagnosed (the API's five owed fields
+ * all null), or for a calling back what the patron left with the shop ("The mare's browband to call back"). */
 function owesText(entry: LedgerView, first: string): string | null {
   if (entry.owes !== null) return entry.set_aside ? `${entry.owes.name}, made for ${first}` : `${entry.owes.name} owed`;
-  return entry.works !== null ? 'Keeping owed' : entry.forgets !== null ? 'Forgetting owed' : null;
+  if (entry.works !== null) return 'Keeping owed';
+  if (entry.releases !== null) return 'Release owed';
+  if (entry.forgets !== null) return 'Forgetting owed';
+  if (entry.calls === null) return 'Not answered yet';
+  return entry.left_with_you === null ? null : `${entry.left_with_you.charAt(0).toUpperCase()}${entry.left_with_you.slice(1)} to call back`;
 }
 
 /** What an owed note says of the remedy's make: what it lacks and where that comes from, or what it uses when the stock
