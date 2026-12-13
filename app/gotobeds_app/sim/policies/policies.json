@@ -21,6 +21,10 @@
    "about": "tells Bryony to say no to Tom herself, so her name is on the list by Lady Day, turns down keeping Gran, then works the back room: the cottage, Wilf's forgetting and Bryony's own keeping stick three readings running"},
   {"name": "puts_it_off", "serves": "workings", "miss": 0.1, "delays": true, "pays": "remedy_first",
    "about": "works the back room and sets a made remedy aside for its promise only on the due day, paying the cart with what it holds: the owed remedy is in stock on a cart day"},
+  {"name": "puts_it_off_and_pays_in_herbs", "serves": "workings", "miss": 0.1, "delays": true, "pays": "fodder_first",
+   "about": "puts_it_off, but pays the cart with a herb-bed plant before a remedy, so the owed remedy stays in stock"},
+  {"name": "puts_it_off_but_keeps_the_owed", "serves": "workings", "miss": 0.1, "delays": true, "pays": "protects_owed",
+   "about": "puts_it_off, but pays the cart with a remedy nobody is owed first, and tends the herb bed rather than pay with the only owed unit"},
   {"name": "tries_every_answer", "pays": "fodder_first", "player": "diligent", "explores": true,
    "about": "plays as the diligent player but answers each visit with the answer its seed turns to, so across seeds every answer is taken, and sees Ebba's clue on its seed's day"}
 ]}

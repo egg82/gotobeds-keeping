@@ -13,6 +13,7 @@ from tests.sim_contract.lib import library
 
 WEIGH, NOTICE = "cobb_weighs", "cobb_notice"
 FOUND, FOUND_SAID, CITED = "cobb_weigh_found", "cobb_weigh_found_said", "cobb_notice_cited"
+SIGNED_ITEM = "cobb_weigh_signed_item"
 
 
 def _at(day: int, keepings: tuple[int, ...], scene: str, stock: tuple[tuple[str, int], ...]) -> engine.State:
@@ -34,16 +35,28 @@ def _says(state: engine.State) -> dict[str, str]:
 def test_the_weighing_writes_down_the_rare_item_held() -> None:
     says = _says(_at(11, (2,), WEIGH, (("cold_eel", 1), ("sundew", 2))))
     ids = list(says)
-    assert ids.index("cobb_weigh_form") + 1 == ids.index(FOUND) and ids.index(FOUND_SAID) + 1 == ids.index("cobb_weigh_signed")
+    assert ids.index("cobb_weigh_form") + 1 == ids.index(FOUND) and ids.index(FOUND_SAID) + 1 == ids.index(SIGNED_ITEM)
     assert says[FOUND].endswith("then writes the sundew on his form in a column of its own.")
-    assert says[FOUND_SAID].startswith("Your ledger does not account for this sundew, so")
+    assert says[FOUND_SAID].startswith("Your ledger does not account for the sundew, so")
+
+
+@pytest.mark.parametrize(("item", "said"), [("sundew", "the sundew"), ("horse_chestnut", "the horse chestnuts"),
+                                            ("spirits", "the spirits"), ("camphor", "the camphor")])
+def test_the_found_lines_read_for_every_rare_item(item: str, said: str) -> None:
+    says = _says(_at(11, (2,), WEIGH, ((item, 1),)))
+    assert says["cobb_weigh_scales"] == ("He takes a pair of brass scales out of his coat and weighs everything on your top shelf, "
+                                         "writing each one down before he lifts the next.")
+    assert says[FOUND] == (f"He stops at one he can't find in your ledger, sets it on the scales twice, then writes {said} on his "
+                           "form in a column of its own.")
+    assert says[FOUND_SAID] == (f"Your ledger does not account for {said}, so I must write it down. Where it came from is not my "
+                                "business. Your ledger's silence on it is.")
 
 
 def test_the_first_rare_item_in_data_order_is_the_one_written() -> None:
     both = _says(_at(11, (2,), WEIGH, (("horse_chestnut", 2), ("sundew", 1))))
     only = _says(_at(11, (2,), WEIGH, (("horse_chestnut", 2),)))
     assert " the sundew on his form" in both[FOUND]
-    assert " the horse chestnut on his form" in only[FOUND]
+    assert " the horse chestnuts on his form" in only[FOUND]
 
 
 def test_with_no_rare_item_held_the_weighing_plays_as_it_did() -> None:
@@ -92,8 +105,8 @@ def test_a_rare_ingredient_with_no_said_name_is_not_content() -> None:
     from gotobeds_app.engine.content.error import ContentFormatError
     from gotobeds_app.engine.content.parse_entries import ingredient_from_data
     base = {"id": "x", "name": "X", "from": [{"kind": "herb_bed"}], "source": "design"}
-    assert ingredient_from_data({**base, "rare": True, "said": "x"}).said == "x"
-    for bad in ({**base, "rare": True}, {**base, "said": "x"}):
+    assert ingredient_from_data({**base, "rare": 1, "said": "x"}).said == "x"
+    for bad in ({**base, "rare": 1}, {**base, "said": "x"}, {**base, "rare": True, "said": "x"}, {**base, "rare": 0, "said": "x"}):
         with pytest.raises(ContentFormatError):
             ingredient_from_data(bad)
 

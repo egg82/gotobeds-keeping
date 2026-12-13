@@ -37,8 +37,9 @@ villager:   {"id", "name", "role": "patron" | "regular" | "keeper", "portrait"?:
 ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false),
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
              "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`),
-             "rare"?: bool (the Assessor's weighing writes it down when the shelves hold it; default false), "said"?: str (lower
-             case, as a line says it mid-sentence: exactly when `rare`, else `missing_field` or `unknown_field` there), "source"}
+             "rare"?: int >= 1 (its place in the Assessor's weighing order, 1 first, ties in data order: the weighing writes it
+             down when the shelves hold it; absent: not rare), "said"?: str (lower case, as a line says it mid-sentence:
+             exactly when `rare`, else `missing_field` or `unknown_field` there), "source"}
   supply:   {"kind": "herb_bed"} | {"kind": "event", "event": calendar event id}
           | {"kind": "trade", "villager": id} | {"kind": "forage", "villager": id}
 remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
@@ -119,7 +120,8 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
                       "picks": [{"outcome": id, "name": str, "lines": [line id, ...] (at least 1)}, ...] (at least
                                1; lines: said when it is chosen), "on_outcome": as a diagnosis's, keyed by pick
                                `outcome` (each promising a keeping or a releasing), "due_in_days": int >= 1, "hangs"?: as a diagnosis's, "when"?: as a
-                               diagnosis's
+                               diagnosis's, "reaction"?: {outcome id: [scene or visit id, ...], ...} (the beats that carry
+                               the reaction to an outcome no echo scene answers: `check_asker_echoes`)
 scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's voice alone), "lines": [line id, ...], "source",
              "when"?: {"beat": visit or scene id, "is": [beat state, ...] (at least 1)} (the scene comes only while
                       that beat stands in one of these: `When`), or {"trust": patron id, "is": [trust band, ...]

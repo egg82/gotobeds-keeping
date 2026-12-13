@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 61,
-  "commands": 360,
+  "save_id": 1,
+  "commands": 361,
   "day": 149,
   "month": 6,
   "day_of_month": 30,
@@ -398,7 +398,6 @@
   },
   "figures": [],
   "assessor": {
-   "unmet_name": null,
    "level": 0,
    "stage": null,
    "stages": [
@@ -412,7 +411,7 @@
     },
     {
      "id": "notice",
-     "name": "serves a notice and takes Ebba's recipe book to the county",
+     "name": "serves a notice and takes Ebba's recipe book and the horse chestnuts to the county",
      "label": "notice; book taken",
      "level": 2,
      "book_away_days": 14,
@@ -880,7 +879,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 360,
+  "after": 361,
   "said": [
    {
     "line": {
