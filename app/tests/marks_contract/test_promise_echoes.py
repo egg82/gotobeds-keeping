@@ -55,26 +55,33 @@ def test_the_double_knots_are_said_first_at_lettices_visit() -> None:
     assert days["lettice_son_walks"] < days["echo_boy_myrtle"]
 
 
-def _echo_day(gran: str) -> tuple[list[str], list[str]]:
-    """The lines of the first two beats of Bryony's visit on the day after the funeral (day 75, morning) when her keeping
-    of Gran ended as `gran` and the cottage was let go."""
+def _echo_day(gran: str, asked: tuple[tuple[str, str], ...] = (), cottage: str = "left") -> list[str]:
+    """The lines of the first beats of Bryony's visit on the day after the funeral (day 75, morning), in the order
+    they come, when her keeping of Gran ended as `gran` ("unmet" when it never came), `asked` is who asked for what, and
+    the cottage ended as `cottage`."""
     world = shipped().world()
-    state = replace(engine.State(seed=0, day=75, slot=engine.Slot.MORNING, hours_left=4, turn=0), beat=0,
-                    results=(("bryony_keep_gran", gran), ("bryony_keep_cottage", "left")))
-    first = counter_view(state, world)
-    second = counter_view(engine.apply(state, engine.Next(), world), world)
-    assert first is not None and second is not None
-    return [x.id for x in first.lines], [x.id for x in second.lines]
+    state = replace(engine.State(seed=0, day=75, slot=engine.Slot.MORNING, hours_left=4, turn=0), beat=0, asked=asked,
+                    results=(("bryony_keep_gran", gran), ("bryony_keep_cottage", cottage)))
+    seen: list[str] = []
+    for _ in range(4):
+        view = counter_view(state, world)
+        assert view is not None
+        seen += [x.id for x in view.lines if x.id not in seen]
+        state = engine.apply(state, engine.Next(), world)
+    return seen
 
 
-@pytest.mark.parametrize("gran", ["declined", "left"])
-def test_the_funeral_day_remembers_a_keeping_she_asked_for_and_was_not_given(gran: str) -> None:
-    first, second = _echo_day(gran)
-    assert first[-2:] == ["echo_gran_refused_unsaid", "echo_gran_never_knew"]
-    assert "echo_bryony_in_black" in second
+GRAN_ECHO = ["echo_gran_refused_unsaid", "echo_gran_never_knew"]
 
 
-@pytest.mark.parametrize("gran", ["gran_kept", "none"])
-def test_a_kept_or_unheard_keeping_has_no_such_line(gran: str) -> None:
-    first, second = _echo_day(gran)
-    assert not {"echo_gran_refused_unsaid", "echo_gran_never_knew"} & {*first, *second}
+@pytest.mark.parametrize("gran,asked", [("declined", ()), ("left", ()), ("none", (("gran", "bryony"),))])
+def test_the_funeral_day_remembers_a_keeping_she_asked_for_and_was_not_given(gran: str, asked: tuple[tuple[str, str], ...]) -> None:
+    ids = _echo_day(gran, asked)
+    assert ids.index("echo_bryony_in_black") < ids.index(GRAN_ECHO[0]) and ids.index(GRAN_ECHO[0]) + 1 == ids.index(GRAN_ECHO[1])
+
+
+@pytest.mark.parametrize("gran,asked,cottage", [("gran_kept", (("gran", "bryony"),), "left"), ("unmet", (), "left"),
+                                                 ("none", (("gran", "shop"),), "left"),
+                                                 ("none", (("gran", "shop"), ("cottage", "bryony")), "none")])
+def test_a_kept_unreached_or_unasked_keeping_has_no_such_line(gran: str, asked: tuple[tuple[str, str], ...], cottage: str) -> None:
+    assert not set(GRAN_ECHO) & set(_echo_day(gran, asked, cottage))

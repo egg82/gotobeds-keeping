@@ -107,6 +107,7 @@
   {"id": "echo_abner_maud_sleep", "cast": ["abner"], "lines": ["echo_abner_at_door", "echo_maud_sleep_no"], "when": {"beat": "abner_maud_sleep", "is": ["declined"]}, "echo": true, "source": "draft"},
   {"id": "echo_nan_undo_gran", "cast": [], "lines": ["echo_nan_undo_no"], "when": {"beat": "nan_undo_gran", "is": ["declined"]}, "echo": true, "source": "draft"},
   {"id": "echo_gran_refused", "cast": ["bryony"], "lines": ["echo_gran_refused_unsaid", "echo_gran_never_knew"], "when": {"beat": "bryony_keep_gran", "is": ["declined", "left"]}, "echo": true, "source": "draft"},
+  {"id": "echo_gran_lapsed", "cast": ["bryony"], "lines": ["echo_gran_refused_unsaid", "echo_gran_never_knew"], "when": [{"beat": "bryony_keep_gran", "is": ["none"]}, {"asked": "bryony", "is": ["asked"]}, {"beat": "bryony_keep_cottage", "is": ["declined", "left", "unmet"]}], "echo": true, "source": "draft"},
   {"id": "echo_bryony_keep_cottage", "cast": ["bryony"], "lines": ["echo_bryony_in_black", "echo_cottage_no"], "when": {"beat": "bryony_keep_cottage", "is": ["declined"]}, "echo": true, "source": "draft", "aftermath": "aftermath_cottage_boxes"},
   {"id": "echo_cottage_latch", "cast": ["bryony"], "lines": ["echo_cottage_latch_said"], "when": {"beat": "bryony_keep_cottage", "is": ["cottage_kept_latch"]}, "echo": true, "source": "draft"},
   {"id": "echo_bryony_asks_seventeen", "cast": ["bryony"], "lines": ["bryony_june_basket", "echo_seventeen_no"], "when": {"beat": "bryony_asks_seventeen", "is": ["declined"]}, "echo": true, "source": "draft"},

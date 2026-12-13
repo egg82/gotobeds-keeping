@@ -332,6 +332,7 @@
   "echo_gran_fair_kept",
   "echo_gran_first",
   "echo_gran_first_late",
+  "echo_gran_lapsed",
   "echo_gran_refused",
   "echo_hob_forget",
   "echo_hob_kit_talking",
