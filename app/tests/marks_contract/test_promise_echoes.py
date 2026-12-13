@@ -55,13 +55,13 @@ def test_the_double_knots_are_said_first_at_lettices_visit() -> None:
     assert days["lettice_son_walks"] < days["echo_boy_myrtle"]
 
 
-def _echo_day(gran: str, asked: tuple[tuple[str, str], ...] = ()) -> list[str]:
+def _echo_day(gran: str, asked: tuple[tuple[str, str], ...] = (), cottage: str = "left") -> list[str]:
     """The lines of the first beats of Bryony's visit on the day after the funeral (day 75, morning), in the order
     they come, when her keeping of Gran ended as `gran` ("unmet" when it never came), `asked` is who asked for what, and
-    the cottage was let go."""
+    the cottage's keeping ended as `cottage`."""
     world = shipped().world()
     state = replace(engine.State(seed=0, day=75, slot=engine.Slot.MORNING, hours_left=4, turn=0), beat=0, asked=asked,
-                    results=(("bryony_keep_gran", gran), ("bryony_keep_cottage", "left")))
+                    results=(("bryony_keep_gran", gran), ("bryony_keep_cottage", cottage)))
     seen: list[str] = []
     for _ in range(4):
         view = counter_view(state, world)
@@ -83,3 +83,10 @@ def test_the_funeral_day_remembers_a_keeping_she_asked_for_and_was_not_given(gra
 @pytest.mark.parametrize("gran,asked", [("gran_kept", (("gran", "bryony"),)), ("unmet", ()), ("none", (("gran", "shop"),))])
 def test_a_kept_unreached_or_unasked_keeping_has_no_such_line(gran: str, asked: tuple[tuple[str, str], ...]) -> None:
     assert not set(GRAN_ECHO) & set(_echo_day(gran, asked))
+
+
+@pytest.mark.xfail(strict=True, reason="#1039")
+def test_a_lapsed_keeping_the_shop_asked_for_has_no_such_line_beside_a_cottage_she_asked_for() -> None:
+    asked = (("gran", "shop"), ("cottage", "bryony"))
+    assert not set(GRAN_ECHO) & set(_echo_day("none", asked, "cottage_kept"))
+    assert set(GRAN_ECHO) <= set(_echo_day("none", (("gran", "bryony"), ("cottage", "bryony")), "cottage_kept"))
