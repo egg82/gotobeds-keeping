@@ -66,6 +66,26 @@ def test_a_pool_comes_round_before_a_vignette_repeats_and_keeps_to_its_season() 
     assert {v.id for v in warm if not v.off} == {"p1", "p2", "w1"}
 
 
+def told(state: State, w: World, n: int) -> tuple[list[Vignette], State]:
+    """As `said`, carrying `State.said` on as well as the draws."""
+    out: list[Vignette] = []
+    for _ in range(n):
+        v = closing(state, w)
+        assert v is not None
+        out.append(v)
+        after = apply(state, EndSlot(), w)
+        state = replace(state, draws=after.draws, said=after.said)
+    return out, state
+
+
+@pytest.mark.parametrize("seed", range(8))
+def test_a_vignette_said_this_year_is_not_drawn_again_until_every_one_the_day_can_say_has_been(seed: int) -> None:
+    cold, state = told(at(seed=seed), world(), 8)
+    assert {v.id for v in cold if not v.off}.issuperset({"p1", "p2", "c1"})
+    warm, _ = told(replace(state, day=WARM_DAY), world(), 4)
+    assert [v.id for v in warm if not v.off][0] == "w1", "an any-season line said in the cold waits for the warm one"
+
+
 def test_ending_a_done_slot_says_what_closing_named_and_replay_says_it_again() -> None:
     w = world()
     log = [EndSlot(), Wait(1), EndSlot(), EndSlot(), EndSlot()]
@@ -80,11 +100,13 @@ def test_ending_a_done_slot_says_what_closing_named_and_replay_says_it_again() -
     assert len(orders) > 5, "the seed decides the order"
 
 
-def test_ending_a_done_slot_changes_nothing_a_plain_end_does_not_but_the_draw_counts() -> None:
+def test_ending_a_done_slot_changes_nothing_a_plain_end_does_not_but_the_draw_counts_and_what_was_said() -> None:
     before = at(hours=2)
     drawn, plain = apply(before, EndSlot(), world()), apply(before, EndSlot(), world(None))
-    assert replace(drawn, draws=()) == plain
+    assert replace(drawn, draws=(), said=()) == plain
     assert dict(drawn.draws)["idle.off"] == 1
+    v = closing(before, world())
+    assert v is not None and drawn.said == ((v.id, v.line, 1),)
 
 
 def test_a_slot_is_done_only_with_nobody_at_the_counter_and_closes_on_a_vignette_only_in_the_front_room() -> None:

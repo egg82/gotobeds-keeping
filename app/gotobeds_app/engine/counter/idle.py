@@ -2,11 +2,12 @@
 it closes on a vignette, and the odd one is off"). Chance draws the vignette, never anything else: ending the slot
 counts its streams' draws in `State.draws`, nothing more, so a replay says the same thing at the same slot.
 
-Two draws per closing, each a shuffle bag (`chance.py`): stream `idle.off` from `off_one_in` tokens, one of them off,
-says whether this is the off one; then `idle.<plain|off>.<season>` picks the vignette from that season's pool of its
-kind. Each stream is always drawn with the same items in the same order, so no vignette repeats before its pool has come
-round. An off vignette is said once a save (written to `State.said`, `said.py`): an off draw that lands on one already
-said closes on a plain vignette instead, so once all are said every closing is plain.
+Two draws per closing: stream `idle.off`, a shuffle bag (`chance.py`) of `off_one_in` tokens, one of them off, says
+whether this is the off one; then `idle.<plain|off>.<season>` picks the vignette from the day's pool of its kind. The pick
+is the year's bag: every vignette the bags say is written to `State.said` (`said.py`), and the pick is made among the
+pool's vignettes not yet said, so none is said twice in a year until every one the day's pool holds has been; then the
+whole pool. An off vignette is said once a save: an off draw whose pool holds only ones already said closes on a plain
+vignette instead, so once all are said every closing is plain.
 
 A closing is the first of these that applies, and only the last draws from the season's bags, so the guarantees above
 hold over the vignettes actually said:
@@ -18,8 +19,7 @@ hold over the vignettes actually said:
   unsaid, after the visit of its `after` villager when it names one (written to `State.said`, `said.py`);
 - a `once` vignette is said at the first closing from its `from_day` (in its `slot`, if it names one), then never again
   (written to `State.said`, `said.py`);
-- a bag vignette with a `from_day` is out of the pool before that day, and a day that holds one back draws from streams
-  of its own (`.before<day>`), so a pool that changes by day never breaks a bag."""
+- a bag vignette with a `from_day` is out of the pool before that day."""
 
 from dataclasses import dataclass
 
@@ -134,15 +134,16 @@ def _closing(state: State, world: World) -> Closing | None:
     vignette, after = _bagged(after, world, idle, off)
     if off and was_said(after, vignette.line):
         vignette, after = _bagged(after, world, idle, False)
-    return Closing(vignette.line, vignette, note_said(after, vignette.id, vignette.line) if vignette.off else after)
+    return Closing(vignette.line, vignette, note_said(after, vignette.id, vignette.line))
 
 
 def _bagged(state: State, world: World, idle: Idle, off: bool) -> tuple[Vignette, State]:
-    """The next vignette of the season's bag of that kind."""
+    """The next vignette of that kind from the day's pool: one not yet said, while the pool holds one."""
     season = world.calendar.facts(state.day).season
-    held = idle.held(season, state.day)
-    suffix = "" if held is None else f".before{held}"
-    return draw(state, f"idle.{'off' if off else 'plain'}.{season}{suffix}", idle.pool(off, season, state.day))
+    pool = idle.pool(off, season, state.day)
+    said = {line for _, line, _ in state.said}
+    fresh = tuple(v for v in pool if v.line not in said)
+    return draw(state, f"idle.{'off' if off else 'plain'}.{season}", fresh or pool)
 
 
 def slot_done(state: State, world: World) -> bool:

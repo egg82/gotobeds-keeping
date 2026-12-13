@@ -133,14 +133,13 @@ def test_a_once_vignette_waits_for_its_day_and_its_slot() -> None:
     assert closing_line(replace(early, slot=Slot.MORNING), w) != "l_late", "the day-3 one is not yet"
 
 
-def test_a_held_back_vignette_comes_in_on_its_day_and_early_days_draw_from_streams_of_their_own() -> None:
+def test_a_held_back_vignette_comes_in_on_its_day() -> None:
     held = Idle(4, (*VIGNETTES, Vignette("held", "l_held", False, None, "draft", from_day=3)), "draft", (), ())
     w = world(("plain",), days=4, idle=held)
     early = replace(new_game(5, w), day=2)
     assert held.pool(False, "cold", 2) == held.pool(False, "cold", None)[:-1]
     assert held.pool(False, "cold", 3) == held.pool(False, "cold", None)
-    after = apply(early, EndSlot(), w)
-    assert "idle.plain.cold.before3" in dict(after.draws) and "idle.plain.cold" not in dict(after.draws)
+    assert closing_line(early, w) != "l_held"
     assert held.held("cold", 3) is None and held.held("cold", 2) == 3
 
 
