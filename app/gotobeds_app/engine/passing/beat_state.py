@@ -7,12 +7,12 @@ for one on `way`, on how far that patron's way has come (`standing/pages.py`), f
 stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs was paid more often
 (`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning is slept through, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`), and for one on
 `first_case`, on how that villager's first pool case of this season went (`standing/first_case.py`), and for one on
-`pool`, on that villager's ordinary visit let down and echoed today (`counter/pool_echo.py`). A
+`pool`, on that villager's ordinary visit let down and echoed today (`counter/lapsing/pool_echo.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
 from ..content import When
-from ..counter.pool_echo import pool_state
+from ..counter.lapsing.pool_echo import pool_state
 from ..counter.said import was_said
 from ..standing.first_case import first_case
 from ..counter.clue import seen as clue_seen

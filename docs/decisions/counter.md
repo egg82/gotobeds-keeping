@@ -600,7 +600,7 @@ An ordinary customer who goes without their remedy is noticed later, by a line o
 at the counter (`"left"`, the visit's day), a promise let go (`"let_go"`) or lapsed (`"none"`), both from the due day. A
 let-go on a commission that already lapsed writes nothing, so the lapse keeps its own echo. The echoes are castless riding
 scenes, one condition shape for all of them: `{"pool": "<villager>", "is": [<results>]}`, read as "this villager's latest
-ending of this result is due today" (`app/gotobeds_app/engine/counter/pool_echo.py`).
+ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/pool_echo.py`).
 
 - **When.** On the first played day after the ending's day that is not quiet, never before day 3: a day-one refusal echoes
   on the first played day from 3, so days 1 and 2 play as before.

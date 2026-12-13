@@ -12,11 +12,11 @@ has a `pool` condition is a pool echo; each one names itself `unmet`, so its lin
 villager's lines of one result run out. An echo counts only once shown at the counter: one let go unreached as its slot
 ends is as if it never came (`unshown`), and stays due."""
 
-from ..content import PoolEchoes
-from ..passing.kept import Kept
-from ..standing.first_case import season_start
-from ..state import State, replace
-from ..world import World
+from ...content import PoolEchoes
+from ...passing.kept import Kept
+from ...standing.first_case import season_start
+from ...state import State, replace
+from ...world import World
 
 POOL_STATES = ("left", "let_go", "none")
 """What a `when` on `pool` may name: the results a pool visit ends on without its remedy."""
@@ -127,7 +127,7 @@ def dropped(before: State, after: State, world: World) -> tuple[tuple[str, str, 
     if rule is None or after.day == before.day:
         return ()
     by_id = world.content.visit_by_id
-    out = []
+    out: list[tuple[str, str, int]] = []
     for visit, result, since in after.let_down:
         days = window(world, since, rule)
         if days and before.day <= days[-1] < after.day and not _echoed(after, world, by_id[visit].villager, result, days):

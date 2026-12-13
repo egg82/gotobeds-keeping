@@ -14,13 +14,13 @@ from ..world import World
 from . import terms
 from .news import with_news_said
 from .order import hold, slot_beats
-from .pool_echo import unrefused
+from .lapsing.pool_echo import unrefused
 from .visits import go, let_go_one
 
 
 def _unreached(before: State, after: State, world: World, beat: str) -> State:
     """`after`, the state `before` reached as `beat` went without reaching the counter: listed in `passed`, nobody of
-    theirs met, and an ordinary customer not turned away (`pool_echo.py`, `unrefused`)."""
+    theirs met, and an ordinary customer not turned away (`lapsing/pool_echo.py`, `unrefused`)."""
     return unrefused(before, replace(after, passed=(*after.passed, beat), met=before.met), world, beat)
 
 

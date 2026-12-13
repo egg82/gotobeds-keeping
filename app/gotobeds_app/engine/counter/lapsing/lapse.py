@@ -5,13 +5,13 @@ due before it (`visits.expire`); `LetItGo` lapses one now (`let_it_go.py`)."""
 from ...standing.patrons import broken
 from ...state import Open, State, replace
 from ...world import World
-from ..pool_echo import note_let_down
+from .pool_echo import note_let_down
 
 
 def lapse(state: State, world: World, gone: tuple[Open, ...], result: str = "none") -> State:
     """`state` with each of `gone`, in order, off the ledger recording `result` (`"none"`, or `"let_go"` for an ordinary
     customer's promise let go by choice); each one owed work is a promise broken, and an ordinary customer's goes on
-    `State.let_down` from its due day (`counter/pool_echo.py`)."""
+    `State.let_down` from its due day (`counter/lapsing/pool_echo.py`)."""
     after = replace(state, ledger=tuple(o for o in state.ledger if o not in gone),
                     results=(*state.results, *((o.visit, result) for o in gone)))
     for o in gone:

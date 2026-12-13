@@ -8,7 +8,7 @@ with no played day after that day leaves its decline to the endings) (the reason
 from collections.abc import Iterator, Mapping
 
 from ..engine import ASKED_STATES, BANDS, CERTAIN_DAYS, DECLINED, HOLD_BANDS, TERM_KINDS, RING_STATES, WAY_STATES, Content, Visit, When, worth
-from ..engine.counter.pool_echo import POOL_STATES
+from ..engine.counter.lapsing.pool_echo import POOL_STATES
 from ..minigames import forget, ring
 from .problem import Problem
 from .returns.state_when import state_when

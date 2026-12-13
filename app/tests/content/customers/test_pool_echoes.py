@@ -7,7 +7,7 @@ from functools import cache
 from gotobeds_app import engine
 from gotobeds_app.engine.content import PoolEchoes
 from gotobeds_app.engine.counter.order import slot_beats
-from gotobeds_app.engine.counter.pool_echo import QUIET, dropped, pool_state, window
+from gotobeds_app.engine.counter.lapsing.pool_echo import QUIET, dropped, pool_state, window
 from gotobeds_app.services import shipped
 
 AMOS = "amos_ache_stiff"
@@ -59,7 +59,7 @@ def test_a_day_one_refusal_echoes_on_the_first_played_day_from_three() -> None:
     assert 2 in {d.day for d in world.content.days.played}, "control: day 2 is played, so only from_day keeps it quiet"
     assert window(world, 1, _rule(world))[0] == 4 and pool_state(replace(state, day=2), world, "amos") == QUIET
     morning = _to_day(state, world, 4)
-    seen = []
+    seen: list[str] = []
     while morning.day == 4 and (beat := engine.counter(morning, world)) is not None:
         seen.append(beat)
         morning = engine.apply(morning, engine.Next(), world)

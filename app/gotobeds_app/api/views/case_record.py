@@ -34,7 +34,7 @@ def case_record(state: engine.State, world: engine.World, named: Named, entry: e
     served = next(((c, r) for v, c, r in reversed(state.diagnosed) if v == visit_id), None)
     if result == "let_go":
         return CaseRecordView(lines=[words.let_go])
-    if not _evidenced(state, world, entry) or served is None or visit is None or visit.case is None:
+    if result is None or result in _UNSEEN or served is None or visit is None or visit.case is None:
         return CaseRecordView(lines=[words.not_seen_to])
     reply = visit.on_outcome.get(result)
     found, did = named(visit.case, *served)
@@ -44,6 +44,10 @@ def case_record(state: engine.State, world: engine.World, named: Named, entry: e
     return CaseRecordView(lines=[x for x in lines if x is not None])
 
 
+_UNSEEN = ("none", "let_go", "left")
+"""The results a visit ends on without a remedy given: lapsed, let go or turned away."""
+
+
 def _evidenced(state: engine.State, world: engine.World, entry: engine.Entry) -> bool:
     """`entry`'s visit was seen to: its last result is a remedy's outcome given (not lapsed, let go or turned away) and
     what was named and given is on `State.diagnosed`."""
@@ -51,7 +55,7 @@ def _evidenced(state: engine.State, world: engine.World, entry: engine.Entry) ->
         return False
     visit = entry.learned.visit
     result = next((r for b, r in reversed(state.results) if b == visit), None)
-    return result not in (None, "none", "let_go", "left") and any(v == visit for v, _, _ in state.diagnosed)
+    return result is not None and result not in _UNSEEN and any(v == visit for v, _, _ in state.diagnosed)
 
 
 def misread_line(world: engine.World, case_id: str, condition: str, found: str | None) -> str | None:

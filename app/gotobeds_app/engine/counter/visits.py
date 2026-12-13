@@ -6,7 +6,7 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
 - `Next()`: the beat at the counter goes without the player acting (checked content places each visit once, so a
   visit opens at most one commission). A diagnosis visit opens a commission on the ledger,
   `Open(visit, due)` with `due` = today + `due_in_days`, or, with no `due_in_days`, records `"left"` (an ordinary
-  customer, `customers.py`, also goes on `State.let_down`, `pool_echo.py`, unless it goes before reaching the counter:
+  customer, `customers.py`, also goes on `State.let_down`, `lapsing/pool_echo.py`, unless it goes before reaching the counter:
   then it records nothing); a trade or ask
   visit records `"left"`, unless it `settles` (it makes its trade at no hours: `settle_trade`); a scene records `"seen"`
   and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
@@ -70,9 +70,9 @@ from ..content import Reply, Visit
 from ..endings.after import scene_step
 from ..marsh.written import note_written
 from .lapsing.lapse import lapse
-from .pool_echo import note_echo, note_let_down
+from .lapsing.pool_echo import note_echo, note_let_down
 from .wants import put_up
-from .customers import is_customer, serve_hours
+from .customers import serve_hours
 from ..standing.first_case import note_first_case
 from .order import behind, counter, gone, showing
 from ..standing.patrons import kept, record_asker
