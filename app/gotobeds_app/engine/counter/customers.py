@@ -22,7 +22,8 @@ left in the bag is seen, the seen ones come back. A slot with nobody who can com
 count of every stream at any slot is fixed by the calendar and the content, and so is what was seen, so no draw is kept
 on the state: the same seed brings the same customers to the same slot, and replay never sees a draw. Before any season
 has turned nothing is seen but what the season itself drew, so the first season's draws are those of the rule without
-seen. An entry that waits (`events`, or a `when` on beats) is passed over on a day it cannot come (`off_on`), never spent, and the
+seen. A pinned entry (`day`) is no draw: it takes its day's first morning seat, the count unchanged, and every bag holds
+it as spent from the start, so it comes on no other day. An entry that waits (`events`, or a `when` on beats) is passed over on a day it cannot come (`off_on`), never spent, and the
 season's shuffles hold it all the same, so it changes no draw before the day it opens (the draws are kept per seed and per `holding`)."""
 
 from collections.abc import Callable, Collection
@@ -201,7 +202,7 @@ def _bag(content: Content, pool: Customers, seed: int, season: str) -> _Bag:
     for v in villagers:
         own = tuple(c.visit for c in pool.of(season) if content.visit_by_id[c.visit].villager == v)
         problems[v] = tuple(block(seed, f"customers.{season}.{v}", 0, own))
-    return _Bag(content, _Round(seed, season, villagers), problems)
+    return _Bag(content, _Round(seed, season, villagers), problems, set(pool.pinned.values()))
 
 
 def wanted(content: Content, played: PlayedDay, slot: Slot) -> int:
@@ -238,8 +239,10 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
         away = away_on(content, played.day, bag.round.villagers, bag.problems, wrong)
         off = off_on(world, played.day, held)
         for slot in FRONT:
-            came: list[str] = []
             count = wanted(content, played, slot)
+            pin = pool.pinned.get(played.day) if slot is Slot.MORNING and count > 0 else None
+            came = [] if pin is None else [pin]
+            seen.update(came)
             waiting = _waiting(pool, families, last, played.day)
             while len(came) < count:
                 skip = bag.skips(seen, off | waiting)

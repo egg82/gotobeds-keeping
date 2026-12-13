@@ -83,9 +83,11 @@ def test_a_seeded_runs_log_replays_to_its_state(seed: int, player: str):
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
-    """Seed 4 is a seed on which diligent play lapses nothing; it is not a claim that diligent play never lapses."""
+    """Seed 4 is a seed on which diligent play lapses nothing but the week-one squeeze it walks into: it promises Amos's and
+    Ivy's chilblains, pinned to days 4 and 5, over one lump of camphor (#1079). It is not a claim that diligent play never lapses."""
     run = play(library(), 4, "diligent", per_pr_day(library()), checked=False, using=pinned(PLAYERS["diligent"], (ALMSWOMAN_FREED, MAUD_RELEASED)))
-    assert run.readout.diagnoses - run.readout.customers == 15 and run.readout.lapsed == 0  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
+    assert run.readout.diagnoses - run.readout.customers == 15  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
+    assert [b for b, r in run.state.results if r == "none"] == ["ivy_hands_chilblains"] and run.readout.lapsed == 1
     assert run.readout.customers > 0  # and the ordinary customers who came
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     eels_salted = dict(run.state.results)["wilf_eels"] == "traded"  # whether the hours at his visit allow the trade is the run's own
