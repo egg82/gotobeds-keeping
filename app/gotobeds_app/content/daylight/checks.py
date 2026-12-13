@@ -4,7 +4,8 @@ whatever its kind, so a new kind needs a `FORMS` entry and its cases in `forms` 
 Per visit reply naming a `daylight` form: `unknown_form` at `visits[i].on_outcome.<k>.daylight.kind` for a kind `FORMS`
 has no rules for; `not_ask` at `.daylight` on a visit that is not an ask; `unknown_id` at `.daylight.case` for a case the
 kind does not have; `not_harm` there, detail the kinds that are not, when a subject the case's goal reaches is not a harm
-(a form never works on a villager, an animal or a thing: it reaches the ill itself); `missing_field` at `.daylight.miss` when the case has no guide
+(a form never works on a villager, an animal or a thing: it reaches the ill itself; a bottle's `side` subject is not
+in its goal, so it is never read here, and `callings/checks.py` holds it to the asker's household); `missing_field` at `.daylight.miss` when the case has no guide
 and the reply names no line for the asker to say when the form is refused as a miss (a guided case's own steps say what is wrong), and
 `unknown_id` there for a line content does not have (the visit's speech checks hold the asker to the villager). Then per played day: `over_busiest`
 at `days.played[i].<slot>`, detail `<customers + forms>><busiest>`, when a front slot's ordinary customers as the day writes them (the
