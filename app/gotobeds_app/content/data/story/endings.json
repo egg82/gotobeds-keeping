@@ -1,6 +1,7 @@
 {
   "day": 284,
   "light_reach": 10,
+  "coming": {"line": "martinmas_coming", "days": 28},
   "endings": [
     {"id": "nine_nights", "name": "Nine nights", "closing": ["nine_close"], "end_card": [{"line": "card_nine_nights"}], "fiction": ["ebba_home", "you_stayed"], "reach": 60, "kind": "patron", "patrons": ["bryony"], "figures": [{"who": "ebba", "day": 417, "post": null}], "source": "bible"},
     {"id": "honest_prices", "name": "Honest prices", "closing": ["honest_close"], "end_card": [{"line": "card_honest_prices"}], "reach": 60, "kind": "patron", "patrons": ["wat"], "fiction": ["three_parishes", "ebba_home", "you_stayed"], "figures": [{"who": "ebba", "day": 284, "post": 0}], "source": "bible"},
