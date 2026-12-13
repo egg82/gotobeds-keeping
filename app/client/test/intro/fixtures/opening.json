@@ -1,5 +1,5 @@
 {
- "save_id": 43,
+ "save_id": 39,
  "commands": 1,
  "day": 1,
  "month": 2,
@@ -56,7 +56,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_greets",
@@ -76,7 +77,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_asks_for_gran",
@@ -115,7 +117,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_yawns",
@@ -150,7 +153,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_asks_again",
@@ -185,7 +189,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_gran_sharp",
@@ -220,7 +225,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   ],
   "case": "bryony_gran_tired",
@@ -384,7 +390,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -536,7 +543,8 @@
     "backdrop": "counter",
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "opening_ague",
@@ -556,7 +564,8 @@
     "backdrop": "counter",
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "opening_third_post",
@@ -576,7 +585,8 @@
     "backdrop": "window",
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "opening_labels",
@@ -596,7 +606,8 @@
     "backdrop": "counter",
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "opening_morning",
@@ -616,7 +627,8 @@
     "backdrop": "counter",
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   ],
   "label": "Hob. Not more than two spoons, though he will try for three.",
@@ -669,6 +681,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -696,6 +709,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -715,6 +729,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -742,6 +757,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -769,6 +785,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -796,6 +813,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -815,10 +833,12 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   }
  ],
  "week_cart": "Next cart, Tuesday: salt, spirits.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -918,7 +938,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -938,7 +959,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false
