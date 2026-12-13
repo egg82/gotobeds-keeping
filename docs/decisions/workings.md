@@ -151,7 +151,7 @@ the save, so later beats can key on them.
 
 Ending a slot and a wait list a ring giving way on the way, as they list a lapsing commission, and the game never skips
 days over a ring that would hang slack on one of them: a skip stops on the first day of the slack window, since a
-renewal is a decision and that day is worth playing (owner, 2026-12-01). It matters most for a ring dated a year out
+renewal is a decision and that day is worth playing (owner, 2026-12-01); a ring chosen to give way doesn't hold a skip (#963). It matters most for a ring dated a year out
 that falls due inside the long skip before the Nine nights ending; the simulator's chapter-skip check holds it.
 
 - **Rejected:** a ring sagging by degrees over the year. The art has two states, tight and slack, and so does the rule:
