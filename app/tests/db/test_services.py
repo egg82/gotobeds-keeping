@@ -2,6 +2,7 @@
 stored. The full behaviour is the contract suites'."""
 from gotobeds_app import engine
 import hashlib
+import logging
 import threading
 from collections.abc import Generator
 
@@ -84,6 +85,20 @@ def test_an_older_build_neither_reads_nor_writes_what_a_newer_one_wrote(database
     assert [i.commands for i in old.list(account)] == [1]
     assert scalar(database, "SELECT count(*) FROM save_commands") == 1
     old.delete(account, save_id)
+
+
+def test_a_save_refused_for_a_newer_release_logs_one_line_of_ids_and_releases(
+        database: Database, impl_clock: Stepped, caplog: pytest.LogCaptureFixture):
+    caplog.set_level(logging.INFO, logger="gotobeds.saves")
+    account = PgAccounts(database.engine, impl_clock).create().account_id
+    old = PgSaves(database.engine, impl_clock, 1, format=engine.FORMAT)
+    save_id = old.create(account).save_id
+    PgSaves(database.engine, impl_clock, 1749, format=engine.FORMAT).append(account, save_id, 0, [Command("x", {})])
+    caplog.clear()
+    with pytest.raises(Unavailable):
+        old.load(account, save_id)
+    assert [(r.levelname, r.msg, dict(getattr(r, "fields"))) for r in caplog.records] == [
+        ("WARNING", "save.refused", {"save": save_id, "stored_release": 1749, "release": 1, "reason": "newer_build"})]
 
 
 def test_tokens_and_codes_are_stored_only_as_hashes(database: Database, impl_clock: Stepped):

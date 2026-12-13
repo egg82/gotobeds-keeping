@@ -1178,7 +1178,7 @@
             }
           },
           "422": {
-            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None.",
+            "description": "Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None. `allows` is what a name may hold besides letters when `error` is `bad_name`, else None.",
             "content": {
               "application/json": {
                 "schema": {
@@ -5406,6 +5406,18 @@
               }
             ],
             "title": "Hand"
+          },
+          "winter": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Winter"
           }
         },
         "type": "object",
@@ -6737,6 +6749,20 @@
                 "type": "null"
               }
             ]
+          },
+          "allows": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Allows"
           }
         },
         "type": "object",
@@ -8198,6 +8224,17 @@
             ],
             "title": "Week Cart"
           },
+          "week_coming": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Week Coming"
+          },
           "shelves": {
             "items": {
               "$ref": "#/components/schemas/ShelfView"
@@ -8262,6 +8299,7 @@
           "end_lands",
           "week",
           "week_cart",
+          "week_coming",
           "shelves",
           "introductions",
           "end_card"
@@ -9436,6 +9474,21 @@
             "type": "array",
             "title": "Due"
           },
+          "last_day": {
+            "type": "boolean",
+            "title": "Last Day"
+          },
+          "event": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Event"
+          },
           "rings": {
             "items": {
               "type": "string"
@@ -9449,6 +9502,8 @@
           "day",
           "played",
           "due",
+          "last_day",
+          "event",
           "rings"
         ],
         "title": "WeekDayView",

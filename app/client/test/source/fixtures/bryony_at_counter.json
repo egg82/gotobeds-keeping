@@ -1,5 +1,5 @@
 {
- "save_id": 41,
+ "save_id": 37,
  "commands": 14,
  "day": 4,
  "month": 2,
@@ -59,7 +59,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "tom_reeder_recalled",
@@ -79,7 +80,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_tom_never_ill",
@@ -109,7 +111,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_who_wants_it",
@@ -129,7 +132,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_counts_them",
@@ -164,7 +168,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   ],
   "case": "bryony_tom_cough",
@@ -910,7 +915,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -1114,6 +1120,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1141,6 +1149,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1168,6 +1178,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1187,6 +1199,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1206,6 +1220,8 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1233,6 +1249,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -1252,10 +1270,13 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   }
  ],
  "week_cart": "Next cart, Friday: ginger, mustard seed, camphor.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -1355,7 +1376,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1375,7 +1397,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

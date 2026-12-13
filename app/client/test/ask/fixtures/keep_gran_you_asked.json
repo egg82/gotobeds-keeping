@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 54,
+  "save_id": 4,
   "commands": 51,
   "day": 23,
   "month": 2,
@@ -45,7 +45,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "bryony_not_finished",
@@ -65,7 +66,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "case": null,
@@ -949,7 +951,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   },
   "chalk": {
@@ -1153,6 +1156,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -1172,6 +1177,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -1199,6 +1206,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -1226,6 +1235,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -1253,6 +1264,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -1272,6 +1285,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -1291,10 +1306,13 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: salt, spirits, ginger.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",
@@ -1394,7 +1412,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -1414,7 +1433,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      }
     ],
     "found": false
@@ -1448,7 +1468,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   },
   {
    "id": "bryony_not_finished",
@@ -1468,7 +1489,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  ],
  "place": {
@@ -1494,7 +1516,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {
@@ -1523,7 +1546,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {

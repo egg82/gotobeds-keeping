@@ -1,5 +1,5 @@
 {
- "save_id": 13,
+ "save_id": 9,
  "commands": 3,
  "day": 1,
  "month": 2,
@@ -56,7 +56,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "amos_greets",
@@ -76,7 +77,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "amos_ache_sprain_ask",
@@ -111,7 +113,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "amos_ache_sprain_signs",
@@ -156,7 +159,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "amos_news_clock",
@@ -176,7 +180,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   ],
   "case": "ache_sprain",
@@ -443,7 +448,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -613,6 +619,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -640,6 +648,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -659,6 +669,8 @@
    },
    "played": false,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -686,6 +698,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -713,6 +727,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -740,6 +756,8 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   },
   {
@@ -759,10 +777,13 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
+   "event": null,
    "rings": []
   }
  ],
  "week_cart": "Next cart, Tuesday: salt, spirits.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -862,7 +883,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -882,7 +904,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

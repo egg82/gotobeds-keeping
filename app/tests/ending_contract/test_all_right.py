@@ -56,7 +56,7 @@ def _seen(state: State, until: int = FRIDAY) -> list[tuple[int, Slot, str]]:
 @pytest.mark.parametrize("colouring", ["sleep", "light"])
 def test_the_village_comes_by_on_the_ending_day_s_afternoon_in_every_version(colouring: str):
     ours = [(d, s, b) for d, s, b in _seen(_in(colouring), ENDING_DAY) if b.startswith("allright_")]
-    assert ours == [(ENDING_DAY, Slot.AFTERNOON, b) for b in VILLAGE]
+    assert ours == [(ENDING_DAY, Slot.MORNING, "allright_herald"), *((ENDING_DAY, Slot.AFTERNOON, b) for b in VILLAGE)]
 
 
 @pytest.mark.parametrize(("colouring", "opens", "closes"), [("sleep", "allright_sleep", "allright_sleep_relief"),

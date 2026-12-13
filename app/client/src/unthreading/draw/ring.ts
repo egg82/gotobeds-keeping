@@ -5,7 +5,7 @@
 // charms acting on each other on the closed-up cord, across the places off between them, so the stretch is where the
 // cord would close (the mock-up's pencil arc).
 import { artUrl, sprite } from '../../counter/art';
-import { el } from '../../counter/dom';
+import { el, hidden } from '../../counter/dom';
 import { captionOf } from '../words';
 import { control, type Ui } from './control';
 
@@ -55,7 +55,7 @@ function place(doc: Document, ui: Ui, at: number, plain: boolean): HTMLElement {
     ? el(doc, 'span', 'socket gone', sprite(doc, 'rings', 'socket_empty', 'sk', 'var(--iu)'))
     : el(doc, 'span', `socket${off >= 0 ? ' off' : ''}`, sprite(doc, 'rings', 'socket', 'sk', 'var(--iu)'),
       sprite(doc, 'icons', charm.id, 'charm-icon', 'var(--iu)'));
-  if (off >= 0) socket.append(el(doc, 'span', 'cross', '×'), ...(plain ? [] : [el(doc, 'span', 'nth', String(off + 1))]));
+  if (off >= 0) socket.append(hidden(doc, 'cross', '×'), ...(plain ? [] : [hidden(doc, 'nth', String(off + 1))]));
   const a = (-90 + (at * 360) / table.charms.length) * (Math.PI / 180);
   const spot = el(doc, 'div', `spot${other ? ' other' : ''}${gone ? ' gone' : ''}`);
   spot.style.left = `${(50 + RADIUS_SHARE * 100 * Math.cos(a)).toFixed(2)}%`;

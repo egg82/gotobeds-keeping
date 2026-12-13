@@ -58,6 +58,11 @@ export function after(plan: Plan, action: Action): Plan {
   }
 }
 
+/** The tie `action` ties again by cutting another: the one cut now, when `action` cuts a different tie; else null. */
+export function retiedBy(plan: Plan, action: Action): string | null {
+  return action.kind === 'cut' && plan.cut !== null && plan.cut !== action.tie ? plan.cut : null;
+}
+
 /** What the rules of the surface let through now: any sound tap unguided, only the step's own action guided. Moss is
  * damp already, so it is never wetted; lighting the bundle needs a plan that forgets, for no more memories than there
  * are to give (anything else the server refuses, so it is not offered). A smoke's bundle is bound once something is lit and is never greyed

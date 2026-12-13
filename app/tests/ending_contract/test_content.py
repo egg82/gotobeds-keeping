@@ -61,6 +61,17 @@ def test_endings_name_patrons_once_each_on_a_played_day():
         ("endings.endings[12].patrons[0]", "unknown_id")]
 
 
+def test_the_coming_line_parses_and_names_a_line():
+    endings = endings_from_data({**_with(), "coming": {"line": "no_such_line", "days": 28}}, "endings")
+    assert endings.coming is not None and endings.last_day == DAY - 1
+    good = replace(CONTENT, days=placed_on(DAY))
+    planted = replace(good, endings=endings)
+    assert [(p.where, p.reason) for p in check_endings(planted, CALENDAR)] == [("endings.coming.line", "unknown_id")]
+    with pytest.raises(ContentFormatError) as raised:
+        endings_from_data({**_with(), "coming": {"line": "x", "days": 0}}, "endings")
+    assert (raised.value.where, raised.value.reason) == ("endings.coming.days", "bad_value")
+
+
 def test_a_when_on_an_ending_parses_alone_and_beside_another_condition():
     scene = scene_from_data({"id": "s", "cast": [], "lines": [], "source": "draft",
                              "when": [{"ending": "shop", "is": ["few"]}, {"beat": "b", "is": ["seen"]}]})

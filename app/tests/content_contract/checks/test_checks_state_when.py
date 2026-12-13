@@ -1,4 +1,4 @@
-"""A `when` on this day's slept morning, a shelf's clue or the years spent (`content/returns/`): a scene may wait on it, a visit may
+"""A `when` on this day's (or any) slept morning, a recipe made, a shelf's clue or the years spent (`content/returns/`): a scene may wait on it, a visit may
 not, and the keys and states must be known."""
 import pytest
 
@@ -12,6 +12,7 @@ def listing(d: Data) -> list[tuple[str, str]]:
 SCENE = ("scenes", 0, "when")
 VISIT = ("visits", 1, "when")
 SLEPT = {"slept": "today", "is": ["slept", "awake"]}
+MADE = {"made": "any", "is": ["made", "unmade"]}
 
 
 def test_a_scene_may_wait_on_a_morning_slept_through() -> None:
@@ -19,8 +20,16 @@ def test_a_scene_may_wait_on_a_morning_slept_through() -> None:
     assert listing(put(data(), SCENE, SLEPT)) == []
 
 
+def test_a_scene_may_wait_on_any_morning_slept_through_or_on_a_recipe_made() -> None:
+    assert listing(put(data(), SCENE, {**SLEPT, "slept": "ever"})) == []
+    assert listing(put(data(), SCENE, MADE)) == []
+
+
 CHECKS: list[tuple[str, Data, list[tuple[str, str]]]] = [
-    ("not today", put(data(), SCENE, {**SLEPT, "slept": "ever"}), [("scenes[0].when.slept", "bad_value")]),
+    ("not today or ever", put(data(), SCENE, {**SLEPT, "slept": "yesterday"}), [("scenes[0].when.slept", "bad_value")]),
+    ("made not any", put(data(), SCENE, {**MADE, "made": "salt_eel"}), [("scenes[0].when.made", "bad_value")]),
+    ("made unknown state", put(data(), SCENE, {**MADE, "is": ["brewed"]}), [("scenes[0].when.is[0]", "unknown_state")]),
+    ("a visit on made", put(data(), VISIT, MADE), [("visits[1].when.is[0]", "unsettled_state"), ("visits[1].when.is[1]", "unsettled_state")]),
     ("unknown state", put(data(), SCENE, {**SLEPT, "is": ["dozing"]}), [("scenes[0].when.is[0]", "unknown_state")]),
     ("unknown shelf", put(data(), SCENE, {"clue": "nowhere", "is": ["seen"]}),
      [("scenes[0].when.clue", "unknown_id")]),

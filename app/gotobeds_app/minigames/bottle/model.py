@@ -84,6 +84,14 @@ class Guide:
 
 
 @dataclass(frozen=True)
+class Side:
+    """A worse bottle the everyday case accepts: one that catches the goal and `subject` too, in the goal's mood, sealed with
+    `outcome` (docs/decisions/workings.md, "A working may win with a side effect")."""
+    subject: str
+    outcome: str
+
+
+@dataclass(frozen=True)
 class Case:
     """One calling back. `items` are offered, each usable once; `layers` is the most the bottle takes, which the solver
     holds to the fewest a calling needs, so a wasted layer leaves the bottle short. `outcome` is the authored id of the
@@ -100,6 +108,8 @@ class Case:
     """Item ids already in the bottle when it opens, bottom first: someone's attempt the player repairs and cannot take
     out. They count toward `layers`, and the solver's bottles and winners begin with them; `guide` steps and the
     solver's `fewest_layers` count only the layers added on top."""
+    side: Side | None = None
+    """The side the case may be sealed with, or None: then only the goal answers."""
 
     def item(self, item_id: str) -> Item:
         return next(i for i in self.items if i.id == item_id)

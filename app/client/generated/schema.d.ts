@@ -1590,6 +1590,8 @@ export interface components {
             light?: ("dawn" | "four_am" | "dusk" | "lamp") | null;
             /** Hand */
             hand?: "ebba" | null;
+            /** Winter */
+            winter?: true | null;
         };
         /** ListLineView */
         ListLineView: {
@@ -2034,6 +2036,8 @@ export interface components {
             /** Error */
             error: string;
             line?: components["schemas"]["LineView"] | null;
+            /** Allows */
+            allows?: string[] | null;
         };
         /** RefusedEvent */
         RefusedEvent: {
@@ -2493,6 +2497,8 @@ export interface components {
             week: components["schemas"]["WeekDayView"][];
             /** Week Cart */
             week_cart: string | null;
+            /** Week Coming */
+            week_coming: string | null;
             /** Shelves */
             shelves: components["schemas"]["ShelfView"][];
             introductions: components["schemas"]["IntroductionsView"];
@@ -2907,6 +2913,10 @@ export interface components {
             played: boolean;
             /** Due */
             due: components["schemas"]["PersonView"][];
+            /** Last Day */
+            last_day: boolean;
+            /** Event */
+            event: string | null;
             /** Rings */
             rings: string[];
         };
@@ -3935,7 +3945,7 @@ export interface operations {
                     "application/json": components["schemas"]["ErrorBody"];
                 };
             };
-            /** @description Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None. */
+            /** @description Refused, nothing written: `error` is the rules' reason, `log_full` when the save's log is at its cap (MAX_COMMANDS, saves/interface.py), or `bad_request` for a body that fails validation. `line` is what the asker says when a daylight form is refused as a miss (`uncalled`), else None. `allows` is what a name may hold besides letters when `error` is `bad_name`, else None. */
             422: {
                 headers: {
                     [name: string]: unknown;

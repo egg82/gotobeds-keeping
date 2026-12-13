@@ -4,6 +4,7 @@
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
 import { counterFrom, needsName } from '../../src/counter/facts';
+import { nameRefusal } from '../../src/counter/opening/book';
 import { play } from '../../src/counter/talk/play';
 import bryonyState from '../counter/fixtures/bryony_state.json';
 import namedResult from './fixtures/named_result.json';
@@ -40,4 +41,16 @@ if (step.kind === 'moved') {
 assert.equal(namedResult.state.commands, 1, 'naming is the first command');
 
 const refused = await play(fresh, 'name', { name: '', gender: 'she' }, async () => new Response(JSON.stringify({ error: 'bad_name' }), { status: 422 }));
-assert.deepEqual(refused, { kind: 'held', message: null }, 'a refused name changes nothing and says nothing');
+assert.deepEqual(refused, { kind: 'held', message: null }, 'a refusal that names nothing allowed changes nothing and says nothing');
+
+const marks = ['spaces', 'apostrophes', 'hyphens', 'full stops'];
+const bad = await play(fresh, 'name', { name: 'Ebba & Co', gender: 'she' },
+  async () => new Response(JSON.stringify({ error: 'bad_name', line: null, allows: marks }), { status: 422 }));
+assert.deepEqual(bad, { kind: 'held', message: null, refusal: { code: 'bad_name', allows: marks } }, 'a refused name carries the code and what the rules allow');
+
+assert.equal(nameRefusal(bad), 'Use letters, with spaces, apostrophes, hyphens or full stops between them.');
+assert.equal(nameRefusal({ kind: 'held', message: null, refusal: { code: 'bad_name', allows: ['spaces', 'underscores'] } }),
+  'Use letters, with spaces or underscores between them.', 'the line is built from what the server sent');
+assert.equal(nameRefusal({ kind: 'held', message: null, refusal: { code: 'bad_name', allows: ['spaces'] } }), 'Use letters, with spaces between them.');
+assert.equal(nameRefusal(refused), null, 'a refusal with no allowed marks shows no line');
+assert.equal(nameRefusal({ kind: 'held', message: null, refusal: { code: 'not_at_start', allows: marks } }), null, 'only a bad name shows it');

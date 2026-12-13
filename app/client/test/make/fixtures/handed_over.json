@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 26,
+  "save_id": 22,
   "commands": 5,
   "day": 1,
   "month": 2,
@@ -381,7 +381,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   },
   "chalk": {
@@ -523,7 +524,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   },
   "offered_wait": null,
   "end_lands": {
@@ -570,6 +572,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -597,6 +601,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -616,6 +622,8 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -643,6 +651,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -670,6 +680,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -697,6 +709,8 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -716,10 +730,13 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
+    "event": null,
     "rings": []
    }
   ],
   "week_cart": "Next cart, Tuesday: salt, spirits.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",
@@ -819,7 +836,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -839,7 +857,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      }
     ],
     "found": false
@@ -873,7 +892,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   },
   {
    "id": "bryony_goes_served",
@@ -903,7 +923,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  ],
  "place": {
@@ -929,7 +950,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {
@@ -973,7 +995,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {

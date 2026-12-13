@@ -59,9 +59,9 @@ def keeping_price(state: State) -> int:
 
 def years_more(state: State, world: World) -> int:
     """The years paid over the keepings' prices: one for each threading tied with its side effect. A renewal or a
-    letting go writes no result, so each is counted once, from the night it was tied. Kept per state: the years are read
-    many times over from each."""
-    kept = _years_kept.of(state, world)
+    letting go writes no result, so each is counted once, from the night it was tied. Kept per `State.results` and world,
+    all it reads: the years are read many times over, and most steps leave the results as they were."""
+    kept = _years_kept.of(state.results, world)
     if None not in kept:
         more = _costing_more(world)
         kept[None] = SIDE_YEARS * sum(result in more for _, result in state.results)
