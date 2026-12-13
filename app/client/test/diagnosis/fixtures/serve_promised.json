@@ -41,7 +41,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "sleep_tea_recipe",
@@ -61,7 +62,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "case": null,
@@ -320,7 +322,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   },
   "chalk": {
@@ -739,7 +742,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -759,7 +763,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      }
     ],
     "found": false
@@ -793,7 +798,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   },
   {
    "id": "you_tell_bryony_tea",
@@ -813,7 +819,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   },
   {
    "id": "bryony_caught_out",
@@ -833,7 +840,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   },
   {
    "id": "bryony_goes_owed",
@@ -863,7 +871,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  ],
  "place": {
@@ -889,7 +898,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {
@@ -918,7 +928,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {
@@ -947,7 +958,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {
@@ -986,7 +998,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": [
      {

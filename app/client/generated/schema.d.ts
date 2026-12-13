@@ -1575,6 +1575,8 @@ export interface components {
             light?: ("dawn" | "four_am" | "dusk" | "lamp") | null;
             /** Hand */
             hand?: "ebba" | null;
+            /** Winter */
+            winter?: true | null;
         };
         /** ListLineView */
         ListLineView: {

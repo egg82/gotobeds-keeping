@@ -5330,6 +5330,18 @@
               }
             ],
             "title": "Hand"
+          },
+          "winter": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "const": true
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Winter"
           }
         },
         "type": "object",

@@ -44,7 +44,8 @@
      7
     ],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "walk_window",
@@ -67,7 +68,8 @@
      7
     ],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "walk_shallows",
@@ -92,7 +94,8 @@
      7
     ],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "walk_ebba",
@@ -117,7 +120,8 @@
      7
     ],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "walk_hand",
@@ -143,7 +147,8 @@
      7
     ],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "walk_cold",
@@ -169,7 +174,8 @@
      7
     ],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_wades_in",
@@ -196,7 +202,8 @@
      7
     ],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    },
    {
     "id": "bryony_never_asked",
@@ -223,7 +230,8 @@
      7
     ],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   ],
   "case": null,
@@ -841,7 +849,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -1286,7 +1295,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1306,7 +1316,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false
