@@ -1,5 +1,5 @@
-// A commit the grimoire refuses (a fizzle) says why without giving the answer: the picked remedy isn't for the picked
-// condition, both named from the table (#1100). The line stays until the plan changes, and Settle on it stays live.
+// A commit the grimoire refuses (a fizzle) says the picked remedy will not help, naming only the remedy from the table and
+// no condition (#1100). The line stays until the plan changes, and Settle on it stays live.
 import assert from 'node:assert/strict';
 import type { CaseView, Outcome, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
@@ -29,7 +29,7 @@ assert.equal(fizzle(), undefined, 'nothing is said before a commit');
 tap(layer, '[data-key="commit"]');
 await settle();
 server.restore();
-assert.equal(fizzle(), "Sleep tea isn't for Gran's worn out.");
+assert.equal(fizzle(), "Sleep tea won't help with that.");
 assert.equal(layer.querySelector<FakeElement>('.fizzled')?.attrs['role'], 'status');
 assert.match(layer.querySelector<FakeElement>('[data-key="commit"]')?.className ?? '', /refused/, 'the commit still shakes');
 assert.equal(layer.querySelector<FakeElement>('[data-key="commit"]')?.tag, 'button', 'Settle on it is not greyed');

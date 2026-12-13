@@ -53,14 +53,13 @@ export function missingLine(plan: Plan, guided: boolean): string | null {
   return 'Choose what to give.';
 }
 
-/** Why the last commit fizzled, by the names of the remedy and condition it paired: "Tonic isn't for Gran's low." It
- * says what does not go together, never what does. Null with no fizzle. */
+/** What the last commit's fizzle says, by the name of the remedy it paired: "Tonic won't help with that." It names no
+ * condition and gives no answer. Null with no fizzle. */
 export function fizzleLine(ui: Ui): string | null {
   if (ui.fizzled === null) return null;
-  const { condition, remedy } = ui.fizzled;
+  const remedy = ui.fizzled;
   const remedyName = ui.table.remedies.find((r) => r.id === remedy)?.name ?? remedy;
-  const conditionName = ui.table.conditions.find((c) => c.id === condition)?.name ?? condition;
-  return `${remedyName} isn't for ${conditionName}.`;
+  return `${remedyName} won't help with that.`;
 }
 
 /** The way back and the commit; before an ordinary customer's commit, what serving takes ("Takes 1 h"), and once a remedy

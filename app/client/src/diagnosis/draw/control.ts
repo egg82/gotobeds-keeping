@@ -14,8 +14,8 @@ export interface Ui {
   guided: boolean;
   /** The work is committed: nothing acts but the way back. */
   locked: boolean;
-  /** The condition and remedy of the last commit, which fizzled; null once the plan changes, and before any fizzle. */
-  fizzled: { condition: string; remedy: string } | null;
+  /** The remedy of the last commit, which fizzled; null once the plan changes, and before any fizzle. */
+  fizzled: string | null;
   act(action: Action, control: HTMLElement): void;
 }
 

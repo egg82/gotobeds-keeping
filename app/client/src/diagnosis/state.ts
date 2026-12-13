@@ -42,7 +42,7 @@ export class DiagnosisState implements PageState {
   /** A committed puzzle waiting on its walk-through: the server's answer, held until the player goes back. */
   private held: Outcome | null = null;
   private sending = false;
-  /** The pairing the last commit fizzled on, said under the controls until the plan changes. */
+  /** The remedy the last commit fizzled on, said under the controls until the plan changes. */
   private fizzled: Ui['fizzled'] = null;
 
   /** `pencilled`: the plan as a reload found it; each mark, condition and remedy is kept while it is still this case's.
@@ -131,7 +131,7 @@ export class DiagnosisState implements PageState {
     if (outcome.kind === 'failed') {
       if (this.layer !== undefined) sayFailed(this.layer);
     } else if (outcome.kind === 'refused' && outcome.code === 'fizzled') {
-      this.fizzled = { condition, remedy };
+      this.fizzled = remedy;
       this.draw('commit');
       const again = this.layer?.querySelector<HTMLElement>('[data-key="commit"]');
       if (again) refuse(again); // the plan stays for another try, with the line saying why under it
