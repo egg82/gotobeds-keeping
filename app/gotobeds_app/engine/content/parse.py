@@ -26,7 +26,8 @@ from .parse_rings import ring_from_data
 from .parse_saltcote import saltcote_from_data
 from .parse_endings import endings_from_data
 from .kinds.years_marks import years_marks_from_data
-from .parse_visits import days_from_data, exits_from_data, scene_from_data, visit_from_data
+from .kinds.days_data import days_from_data
+from .parse_visits import exits_from_data, scene_from_data, visit_from_data
 
 KINDS = ("villagers", "ingredients", "remedies", "recipes", "lines", "visits", "scenes", "days")
 OPTIONAL_KINDS = ("rings", "rumours", "book", "sourcing", "grimoire", "assessor", "saltcote", "figure", "idle", "shelves",

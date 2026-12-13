@@ -373,7 +373,8 @@ on the count's `agnes` child, who stands exactly while Nan lives.
 
 Nan is a regular, so her visits are scenes riding along on patrons' days. She comes in for linctus and opinions in
 February. Kept, she comes only to the back step, since nothing kept can come in, and her knees have stopped hurting.
-Not kept, she comes in and sits down before she asks.
+Not kept, she comes in and sits down before she asks. Either way, a linctus the shop holds is taken from the shelf as
+she comes for it (docs/decisions/counter.md, "A promised remedy is set aside, and collected").
 
 - **Rejected:** storing the count on the save. It follows from a result already recorded.
 - **Rejected:** Kit's +1 in the April count. Kit goes to Saltcote in October, after Cobb has counted, and a shown

@@ -11,7 +11,7 @@ from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import RING_STATES, EndSlot, Hung, Next, Reached, Slot, State, apply, counter, hold_band
 from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.engine.standing.known import write
-from tests.ending_contract.shipped_walk import overriding, result_sets, results_of, shipped_world, standing_in, walk
+from tests.ending_contract.shipped_walk import kit_ring, overriding, result_sets, results_of, shipped_world, standing_in, walk
 
 ENDING_DAY, LADY_DAY, WAT, ABNER, LETTICE, CLEAR = 284, 417, 419, 421, 423, 429
 """Thursday 12 November; Thursday 25 March, Lady Day; Saturday 27, Monday 29 and Wednesday 31 March; Tuesday 6 April,
@@ -22,9 +22,9 @@ STARTED = (("wat_way_order", 10), ("abner_way_nights", 31), ("lettice_way_never"
 
 
 def _in(colouring: str = "years", results: tuple[tuple[str, str], ...] = (),
-        learned: tuple[tuple[str, int], ...] = STARTED, asked: tuple[tuple[str, str], ...] = ()) -> State:
-    """The walked save with Spread thin fixed on it, coloured so."""
-    state = walk()
+        learned: tuple[tuple[str, int], ...] = STARTED, asked: tuple[tuple[str, str], ...] = (), hung: bool = True) -> State:
+    """The walked save with Spread thin fixed on it, coloured so, with Kit's ring hung unless `hung` is False."""
+    state = kit_ring(walk(), hung)
     return replace(state, ending=Reached("spread_thin", "spread_thin", colouring),
                    results=overriding(state, results), learned=(*state.learned, *learned), asked=(*state.asked, *asked))
 
@@ -85,13 +85,13 @@ def test_ebba_stands_at_the_first_post_on_the_clear_morning_and_the_cost_colours
     assert _on(_in(colouring), CLEAR) == [*first, "spread_clear", *after, *closing]
 
 
-def _one_each(clauses: list[str], combos: list[dict[str, str]], fate: Callable[[dict[str, str]], str]) -> None:
+def _one_each(clauses: list[str], combos: list[dict[str, str]], fate: Callable[[dict[str, str]], str], hung: bool = True) -> None:
     """For every set of results in `combos`, of `clauses` exactly the one `fate` names shows, and each shows for some.
     The grimoire entries those results make true are written, as they would be in play."""
     w = shipped_world()
     assert {fate(c) for c in combos} == set(clauses), clauses
     for results in combos:
-        state = write(_in(results=tuple((k, v) for k, v in results.items() if v != "unmet")), w)
+        state = write(_in(results=tuple((k, v) for k, v in results.items() if v != "unmet"), hung=hung), w)
         assert [c for c in clauses if comes(state, w, c)] == [fate(results)], results
 
 
@@ -120,15 +120,17 @@ def test_bryony_says_whether_she_could_still_walk_the_route_by_whether_she_ever_
     assert route == [clause]
 
 
-def _kit(r: dict[str, str]) -> str:
+def _kit(r: dict[str, str], hung: bool = True) -> str:
     if r["wat_kit_grow"] == "kit_grows":
         return "spread_kit_grows"
-    return {"kit_to_saltcote": "spread_kit_saltcote", "wat_easy_end": "spread_kit_easy", "wat_awake_end": "spread_kit_easy"}.get(r["wat_kit_cough"],
-                                                                                         "spread_kit_kept")
+    return {"kit_to_saltcote": "spread_kit_saltcote", "wat_easy_end": "spread_kit_easy", "wat_awake_end": "spread_kit_easy"}.get(
+        r["wat_kit_cough"], "spread_kit_kept" if hung else "spread_kit_gave")
 
 
-def test_exactly_one_clause_for_kit_for_every_result_wat_s_last_two_visits_can_leave():
-    _one_each(["spread_kit_grows", "spread_kit_saltcote", "spread_kit_easy", "spread_kit_kept"], result_sets("wat_kit_grow", "wat_kit_cough"), _kit)
+@pytest.mark.parametrize("hung", [True, False])
+def test_exactly_one_clause_for_kit_for_every_result_wat_s_last_two_visits_can_leave(hung: bool):
+    _one_each(["spread_kit_grows", "spread_kit_saltcote", "spread_kit_easy", "spread_kit_kept" if hung else "spread_kit_gave"],
+              result_sets("wat_kit_grow", "wat_kit_cough"), lambda r: _kit(r, hung), hung)
 
 
 SEDGE = ("sedge_ferry", "sedge_alms", "sedge_girl")

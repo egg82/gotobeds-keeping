@@ -39,6 +39,11 @@ def test_wat_promises_to_bring_kit_round_only_when_his_ring_was_kept(result: str
     assert _scene_holds("epi_kit_kept_warm", state) is shown
 
 
+def test_wat_promises_to_bring_kit_round_only_while_his_ring_is_on_the_wall():
+    gave = fixed("nine_nights", "patron", "light", "wat", results=(("wat_kit_renewal", "kit_kept"),), hung=False)
+    assert not _scene_holds("epi_kit_kept_warm", gave) and _scene_holds("epi_kit_gave_warm", gave)
+
+
 @pytest.mark.parametrize(("gran", "terms", "shown"), [
     ("gran_kept", NOTHING, True),
     ("gran_kept", ("bryony_keep_gran", "bryony_sundew"), False),

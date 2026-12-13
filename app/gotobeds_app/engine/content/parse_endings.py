@@ -66,7 +66,7 @@ def _percent(data: Any, where: str) -> int | None:
 
 def _beats(data: Any, where: str) -> When:
     when = when_from_data(data, where)
-    if any(c.beat is None for c in when.conditions):
+    if any(c.beat is None and c.ring is None for c in when.conditions):
         raise Fault(where, "bad_value")
     return when
 

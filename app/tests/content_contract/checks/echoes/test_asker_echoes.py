@@ -151,6 +151,14 @@ def test_a_scene_with_the_asker_in_its_cast_covers_the_lapse_without_being_an_ec
     assert found(_recast(RENEWAL_ECHO, ["wat"], False)) == []
 
 
+def test_an_epilogue_reading_the_beat_standing_none_does_not_cover_it(found: Callable[..., list[tuple[str, str]]], shipped_data: Any) -> None:
+    def change(data: dict[str, Any]) -> None:
+        scene = _scene(data, RENEWAL_ECHO)
+        scene["cast"], scene["when"] = ["wat"], [{"fiction": "you_stayed", "is": ["light"]}, {"beat": RENEWAL, "is": ["none"]}]
+        scene.pop("echo", None)
+    assert found(change) == [_lapse_fault(shipped_data[0])]
+
+
 def test_a_diagnosis_standing_none_does_not_read_its_lapse_since_one_never_served_stands_so_too(
         found: Callable[..., list[tuple[str, str]]], shipped_data: Any) -> None:
     def change(data: dict[str, Any]) -> None:

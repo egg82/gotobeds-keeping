@@ -55,7 +55,7 @@ def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadi
     promise let go by `engine/counter/lapsing/let_it_go.py`."""
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
-        return {"unmet", "seen"}
+        return {"unmet", "seen", "handed"} if any(s.id == beat and s.collects is not None for s in content.scenes) else {"unmet", "seen"}
     if visit.kind == "trade":
         return {"unmet", "traded", "left"}
     results = outcomes_of(content, threadings, unthreadings, visit, callings or {}, forgettings)

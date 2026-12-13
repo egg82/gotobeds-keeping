@@ -46,7 +46,9 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    row requires stand so: The broker and Led home need both ways finished; Boots that fit needs Wat's finished and
    Bryony's not, since in it the nine nights never happened (design ruling on #104), and Kit still kept when Wat's arc
    ends, since in it Bryony takes over his keeping (ruling on #258). That last is the row's `when`, a list of conditions
-   on beats' results read as any `when` reads them (`wat_kit_grow` and `wat_kit_cough` left where Kit is still nine).
+   on beats' results read as any `when` reads them (`wat_kit_grow` and `wat_kit_cough` left where Kit is still nine), and
+   on where a ring stands (`{"ring": "kit", "is": ["hung"]}`): Bryony can only take over a keeping that is still tied, so
+   a Kit whose ring gave way is in Honest prices, not here.
    Otherwise the top patron's ending plays with the second at the door. Because The broker and Led home need both ways, a player must be able to finish
    both in one run inside the trust rule: at least two distinct schedules for each, played by the steered simulator
    player from a new game, finish both ways and reach the mix (`app/tests/ending_contract/mixes/test_mix_schedules.py`). If a
@@ -92,7 +94,8 @@ conditions, so each thing the endings must react to is already readable:
   that patron's page, `app/gotobeds_app/engine/standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it;
 - where each of Mother Sedge's rings stands, for Wat's line in Spread thin, through a `when` on `ring`
   (`{"ring": "sedge_alms", "is": ["lapsed"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
-  and `State.released`, `app/gotobeds_app/engine/back_room/wall.py`). Scenes only, as for `way`.
+  and `State.released`, `app/gotobeds_app/engine/back_room/wall.py`). Scenes only, as for `way`, and a mix's row `when`
+  (Boots that fit reads Kit's ring), which `pick.py` reads through `ring_state` and `app/gotobeds_app/content/endings/checks.py` checks for a real ring.
 
 A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
 `app/gotobeds_app/content/data/story/endings.json` names each patron's ending, each pair's mix and the four other kinds once each. The simulator
@@ -287,7 +290,10 @@ Wat's work filled every night. The row keeps Kit still kept, so his fate is that
 when Wat let him go at his February renewal, which ties her and closes her way, and in the light version she let it go
 again by late March and he has outgrown his boots, her way still closed (the bible's light line). Ebba stands no nearer
 than at Martinmas (no `figures` entry of hers), and the colouring closes it (years: grey before forty, Bryony buying the same tonic).
-No tied flag shows on Bryony's page, so her line says it.
+No tied flag shows on Bryony's page, so her line says it. The row also needs Kit's ring hanging at the ending (ruling on #1088):
+a Boots route that let the ring give way at Michaelmas ends in Honest prices instead. Measured: no seeded policy run moved
+(69 runs at 3 seeds, the same ending each, base against branch), the route floor is identical, and the steered Boots route that
+leaves the ring unrenewed is the one that moves.
 
 Every mix reads both its patrons' terms where nothing earlier in the run has (ruling on #258). A job's terms are answered
 at the patron's next visit, so only a patron's last job, with no visit of theirs after it, is left to the endings; today
@@ -330,7 +336,11 @@ whose `when` holds (the "first that applies" of a visit's news), unless the endi
 - the epilogue pool: one line per other choice, at most `most` of them (four; never more than five, which the parser
   holds), the first groups that hold in data order, so every replay plays the same ones. The order is the design
   session's: a person kept or called back first, then what was refused to someone's face, then releases, then counter
-  fixes, then the browband every calling run has. Each pool group carries a `kind` (kept, refused, released, fixed, browband), and a test holds the data in that order. A group skips the endings whose own scenes already say it (Kit in
+  fixes, then the browband every calling run has. Each pool group carries a `kind` (kept, refused, released, fixed, browband), and a test holds the data in that order. Kit has two
+groups: the kept one says where his ring stands (a `when` on `ring`: hung, or lapsed) beside what was done for him, and, with the
+ring hung, whether the renewal was done by you ("same as last time") or never done (`epi_kit_kept_warm_first`, whose `when` is the
+exact complement of the kept line's on `wat_kit_renewal`); the released one says how Wat's last cough visit ended (Kit's grave,
+`epi_kit_ended_*`, or Saltcote, `epi_kit_saltcote_*`). A group skips the endings whose own scenes already say it (Kit in
   Honest prices, The broker, Spread thin, Boots that fit and Everyone else; Maud in Something new, The broker, Spread thin
   and Everyone else; Lettice's forgetting in Sent home, Led home and Spread thin; Bryony's wedding in Spread thin and
   Everyone else). The almswoman's release plays in Spread thin too: Wat's lines there about Mother Sedge's rings say who
