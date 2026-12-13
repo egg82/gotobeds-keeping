@@ -12,7 +12,7 @@ function cell(doc: Document, d: WeekDayView, today: boolean): HTMLElement {
   const li = el(doc, 'li', classes, el(doc, 'b', 'wd', capitalise(d.day.weekday).slice(0, 3)), el(doc, 'span', 'dt', dayNumber(d.day)));
   for (const name of d.day.village_names) li.append(el(doc, 'span', 'what', name));
   for (const who of d.due) li.append(el(doc, 'span', 'due', `${firstName(who.name)} due`));
-  const said = [today ? 'today' : '', d.played ? '' : 'no play'].filter((t) => t !== '');
+  const said = [today ? 'today' : '', d.played ? '' : 'passes by'].filter((t) => t !== '');
   if (said.length > 0) li.append(el(doc, 'span', 'sr', said.join(', ')));
   li.dataset['day'] = String(d.day.day);
   return li;
