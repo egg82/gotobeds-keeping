@@ -37,7 +37,7 @@
      "mood": "worried",
      "spans": [
       {
-       "text": "Keep Gran just as she is. For the wedding, and after. There, I've said it.",
+       "text": "Keep Gran just as she is. Through Lady Day, and after. There, I've said it.",
        "points_at": [],
        "cue": null
       }
@@ -790,9 +790,11 @@
        "name": "Sundew",
        "icon": "sundew"
       },
-      "count": 1
+      "count": 1,
+      "clipped": 0
      }
     ],
+    "cap": null,
     "wants": [
      {
       "id": "sleep_tea",
@@ -1557,7 +1559,7 @@
    "mood": "worried",
    "spans": [
     {
-     "text": "Keep Gran just as she is. For the wedding, and after. There, I've said it.",
+     "text": "Keep Gran just as she is. Through Lady Day, and after. There, I've said it.",
      "points_at": [],
      "cue": null
     }
@@ -1605,7 +1607,7 @@
      "mood": "worried",
      "spans": [
       {
-       "text": "Keep Gran just as she is. For the wedding, and after. There, I've said it.",
+       "text": "Keep Gran just as she is. Through Lady Day, and after. There, I've said it.",
        "points_at": [],
        "cue": null
       }

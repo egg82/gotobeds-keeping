@@ -156,9 +156,12 @@ def put(d: Data, path: tuple[str | int, ...], value: Any) -> Data:
 
 
 def lapse_echo(d: Data) -> Data:
-    """Add a castless echo scene reading the first visit standing `none`, and return `d` (a promise that can lapse has one)."""
+    """Add a castless echo scene reading each lapsed promise of the first visit, and return `d` (a promise that can lapse
+    has one)."""
+    first = content(d).visits[0]
+    owing = [o for o, r in first.on_outcome.items() if r.owes_work]
     d["scenes"].append({"id": "lapse_echo", "cast": ["bo", "ann"], "lines": ["scene_line", "shop_says"],
-                        "when": {"beat": d["visits"][0]["id"], "is": ["none"]}, "echo": True, "source": "design"})
+                        "when": {"lapsed": [first.id], "is": owing}, "echo": True, "source": "design"})
     d["days"]["unplaced"].append({"beat": "lapse_echo", "week": 1, "source": "draft"})
     return d
 

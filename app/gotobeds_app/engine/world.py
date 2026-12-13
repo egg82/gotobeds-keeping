@@ -42,6 +42,10 @@ class Diagnosis(Protocol):
         """`remedy`'s name in this case, as its table shows it; None for a remedy the case lacks."""
         ...
 
+    def has_dose(self, remedy: str) -> bool:
+        """Whether `remedy` is measured out when given; False for one the case marks as having no dose."""
+        ...
+
     def treats_one(self, outcome: str) -> bool:
         """Every remedy leading to `outcome` treats exactly one condition, so the outcome id alone says which condition
         the remedy was given for."""
@@ -50,6 +54,12 @@ class Diagnosis(Protocol):
     def misread(self, condition: str) -> tuple[Misread, ...]:
         """The rows `condition` shows the other way from the customer's truth, in the case's row order; empty for a
         condition the truth leaves standing and for one the case lacks."""
+        ...
+
+    @property
+    def ailment(self) -> str | None:
+        """For a serious case (one that worsens untreated), the id of the condition its truth leaves standing, which a
+        `when` on `pool` names as `ailment`; None for an ordinary case."""
         ...
 
 

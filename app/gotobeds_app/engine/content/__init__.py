@@ -55,9 +55,10 @@ recipe:     {"id", "inputs": {ingredient id: int >= 1, ...} (at least 1), "hours
             hours: a list is the cost by times made, the last entry holding after that
 sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "hours": int >= 1,
              "brings": {ingredient id: int >= 1, ...} (at least 1), "wants"?: [remedy id, ...] (at least 1),
-             "arrives_in_days"?: int >= 0 (default 0), "source"}
+             "arrives_in_days"?: int >= 0 (default 0), "cap"?: int >= 1 (only where arrives_in_days is 0), "source"}
             a way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the shop holds;
-            arrives_in_days: what it brings reaches stock at that many days' dawn
+            arrives_in_days: what it brings reaches stock at that many days' dawn; cap: the most of its brings, together,
+            the shop holds after it, the room going to what is held least (`engine/supply/cap.py`)
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", "backdrop"?: "counter" | "window" | "front" | "step" (the picture a scene's page draws behind
              the line), "figures"?: [post, ...] (at least 1; a still figure at each, 1 to 7 on the window, 0, the back
@@ -106,6 +107,8 @@ visit:      {"id", "villager", "kind", "source", "leaves"?: {"served" | "owed" |
                                     credits: the patron whose trust the work moves when it concludes, in place of
                                     the visit's villager; trust: what the reply earns that patron, in place of the 2
                                     a real problem is worth (`standing/patrons.py`, `worth`);
+                                    harms: true only, never beside "real_problem" (`unknown_field`): the outcome does
+                                    the visitor harm (`counter/lapsing/pool_echo.py`, "harmed");
                                     pays: put in stock when the visit concludes with that outcome; terms: what may be
                                     asked in return for the night work it promises, ids distinct and exactly one of
                                     kind "nothing", else `bad_value` at `terms`),

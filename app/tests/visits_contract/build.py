@@ -112,6 +112,7 @@ class FakeCase:
     """A case with a fixed table of (condition, remedy) -> outcome id, following the documented `serve` protocol."""
 
     CONDITIONS = ("c1", "c2")
+    ailment: str | None = None
     REMEDIES = ("r1", "r2", "r3")
 
     def __init__(self, table: dict[tuple[str, str], str]) -> None:
@@ -133,6 +134,9 @@ class FakeCase:
 
     def name(self, remedy: str) -> str | None:
         return remedy.upper() if remedy in self.REMEDIES else None
+
+    def has_dose(self, remedy: str) -> bool:
+        return True
 
     def treats_one(self, outcome: str) -> bool:
         return sum(o == outcome for o in self.table.values()) == 1

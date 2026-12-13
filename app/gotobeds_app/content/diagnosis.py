@@ -10,6 +10,12 @@ from ..minigames import diagnosis as minigame
 @dataclass(frozen=True)
 class CaseDiagnosis:
     case: minigame.Case
+    serious: bool = False
+
+    @property
+    def ailment(self) -> str | None:
+        """The condition a serious case's truth leaves standing; None for an ordinary case."""
+        return minigame.survivors(self.case, self.case.truth)[0] if self.serious else None
 
     def serve(self, condition: str, remedy: str) -> str:
         """The `outcome` id of the remedy committed for the condition. The minigame's refusal codes pass through as the
@@ -28,6 +34,9 @@ class CaseDiagnosis:
 
     def name(self, remedy: str) -> str | None:
         return next((r.name for r in self.case.remedies if r.id == remedy), None)
+
+    def has_dose(self, remedy: str) -> bool:
+        return not any(r.no_dose for r in self.case.remedies if r.id == remedy)
 
     def treats_one(self, outcome: str) -> bool:
         return all(sum(r.id in ids for ids in self.case.treats.values()) == 1

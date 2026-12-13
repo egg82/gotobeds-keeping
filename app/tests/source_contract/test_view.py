@@ -78,3 +78,13 @@ def test_an_ingredient_wanted_is_shown_as_one() -> None:
     assert [(r.id, r.name, r.kind) for r in cart.wants] == [("tea", "Tea", "remedy"), ("root", "Root", "ingredient")]
     assert cart.takeable and _held(cart)["root"] == (1, 0)
     assert next(h for h in cart.holdings if h.id == "root").kind == "ingredient"
+
+
+def test_a_bring_cut_by_the_cap_shows_what_comes_and_what_stays() -> None:
+    w = sb.world(sourcing=[{**sb.SOURCING[0], "cap": 3}, *sb.SOURCING[1:]])
+    state = vb.place(w, 1, "afternoon")
+    bed = _by_id(sourcing_view(replace(state, stock=(*state.stock, ("root", 2))), w))["bed"]
+    assert bed.cap == 3 and [(b.ingredient.id, b.count, b.clipped) for b in bed.brings] == [("root", 0, 1), ("fern", 1, 1)]
+    assert _held(bed)["fern"] == (0, 1)
+    whole = _by_id(sourcing_view(state, w))["bed"]
+    assert [b.clipped for b in whole.brings] == [0, 0] and _by_id(sourcing_view(state, W))["bed"].cap is None
