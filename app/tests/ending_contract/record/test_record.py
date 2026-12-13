@@ -33,7 +33,8 @@ def test_a_patrons_lapse_is_broken_and_a_turn_away_or_decline_is_not() -> None:
 @pytest.mark.parametrize(("right", "wrong", "broken", "band", "cause"), [
     (3, 1, KEPT_BROKEN, "kept", "none"),
     (1, 0, 0, "kept", "none"),
-    (0, 0, 0, "kept", "none"),
+    (0, 0, 0, "mixed", "none"),
+    (0, 0, POOR_BROKEN - 1, "mixed", "none"),
     (2, 1, 0, "mixed", "none"),
     (3, 1, KEPT_BROKEN + 1, "mixed", "none"),
     (1, 1, POOR_BROKEN - 1, "mixed", "none"),

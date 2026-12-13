@@ -476,7 +476,8 @@ rulings on #1089, 2026-12-13). It is a pure query over fields every save already
 - **Bands:** `kept` at 75% right or more and at most 5 broken; `poor` under 50% right or at 8 broken or more; `mixed`
   otherwise. The kept edge on broken is a calibration: it sits above what the designed squeezes cost a near-perfect
   player (the diligent player's 1 to 4 broken are the week-1 camphor squeeze and the one mustard lot), with a margin,
-  and is not set at the luckiest seed.
+  and is not set at the luckiest seed. A year with no serves is never kept: its share right is unmeasured, not whole
+  (design ruling, 2026-12-13), so it is mixed unless 8 broken make it poor.
 - **Cause:** a poor record carries the edge it tripped, `wrong`, `broken` or `both`; a line that claims a reason keys on
   it. Patron against ordinary needs no value of its own.
 - **How content reads it:** a `when` on `{"record": "counter", "is": [band, ...]}`, or on `{"record": "cause", "is":

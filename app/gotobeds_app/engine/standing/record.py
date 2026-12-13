@@ -8,9 +8,10 @@ promise that lapsed (`lapsed.py`; a patron's promise let go records `"none"` too
 promised nothing and is not counted. Ask picks and trades are not serves.
 
 The band is `"poor"` when under `POOR_RIGHT` percent of serves were right or at least `POOR_BROKEN` promises broke,
-`"kept"` when at least `KEPT_RIGHT` percent were right and at most `KEPT_BROKEN` broke, and `"mixed"` otherwise. A poor
-record carries the edge it tripped as its `cause`: `"wrong"` (the remedies), `"broken"` (the promises) or `"both"`;
-any other band's cause is `"none"`. With no serves yet nothing is wrong, so only the promises can make it poor.
+`"kept"` when there was at least one serve, at least `KEPT_RIGHT` percent of them right, and at most `KEPT_BROKEN`
+broke, and `"mixed"` otherwise. A poor record carries the edge it tripped as its `cause`: `"wrong"` (the remedies),
+`"broken"` (the promises) or `"both"`; any other band's cause is `"none"`. With no serves the share right is unmeasured,
+not whole: nothing is wrong, so only the promises can make it poor, and nothing earns it kept, so it is mixed.
 
 `KEPT_BROKEN` is a calibration, measured over the simulator's reference players (#1089): it sits above what the designed
 squeezes cost a near-perfect player (the diligent player's 1 to 4 broken are the week-1 camphor squeeze and the one
@@ -56,7 +57,7 @@ class Record:
         """One of `RECORD_BANDS`."""
         if self.cause != "none":
             return "poor"
-        kept = self.right * 100 >= KEPT_RIGHT * self.serves and self.broken <= KEPT_BROKEN
+        kept = self.serves >= 1 and self.right * 100 >= KEPT_RIGHT * self.serves and self.broken <= KEPT_BROKEN
         return "kept" if kept else "mixed"
 
 
