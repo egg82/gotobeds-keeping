@@ -6,6 +6,7 @@ import random
 from dataclasses import replace
 
 from gotobeds_app.api.views.bottle import call_work_view
+from gotobeds_app.content import check_content
 from gotobeds_app.api.views.end_slot import end_slot_view
 from gotobeds_app.engine import (
     SLOT_HOURS, CallBack, Choose, EndSlot, Next, Slot, State, apply, call_work, counter, holds, new_game, preview_end_slot,
@@ -138,3 +139,19 @@ def test_the_nights_the_band_stays_the_sheet_lists_nothing() -> None:
     for day in (155, 157):
         preview = preview_end_slot(at_night(lapsed(), day), WORLD)
         assert preview.lapses == () and preview.stays == ()
+
+
+def test_the_lapsed_slip_says_what_wat_left_with_the_shop() -> None:
+    [work] = [w for w in call_work_view(lapsed(), WORLD) if w.visit == "wat_teaches_calling"]
+    assert (work.left_with_you, work.stays_until is not None) == ("the mare's browband", True)
+
+
+def test_a_reply_that_stays_with_no_left_with_you_is_a_content_problem() -> None:
+    """Planted: one of Wat's two staying replies loses its field; only that one is named."""
+    visits = tuple(replace(v, on_outcome={k: replace(r, left_with_you=None) for k, r in v.on_outcome.items()})
+                   if v.id == "wat_teaches_calling" else v for v in LIB.content.visits)
+    problems = check_content(replace(LIB.content, visits=visits), LIB.calendar, LIB.cases)
+    named = [p.where for p in problems if p.reason == "missing_field" and p.where.endswith("left_with_you")]
+    at = next(i for i, v in enumerate(LIB.content.visits) if v.id == "wat_teaches_calling")
+    key = next(k for k, r in LIB.content.visits[at].on_outcome.items() if r.stays_until is not None)
+    assert named == [f"visits[{at}].on_outcome.{key}.left_with_you"]

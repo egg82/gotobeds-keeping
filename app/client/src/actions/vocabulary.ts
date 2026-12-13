@@ -70,6 +70,7 @@ export const ACTIONS = {
   move_aside: { label: (f) => `Use ${String(f['who'])}'s ${lower(f, 'remedy')}`, outcome: 'commits', region: 'wall', content: true },
   let_it_go: { label: letGoWithout, outcome: 'declines', region: 'wall', content: true },
   let_want_go: { label: letGoWithout, outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
+  let_it_go_slip: { label: (f) => `Send ${String(f['left'])} back to ${String(f['who'])}`, outcome: 'declines', region: 'wall', content: true },
   renew: { label: (f) => `Renew: ${named(f)}`, outcome: 'opens_working', region: 'wall', content: true },
   renew_slip: { label: (f) => `Renew: ${named(f)}`, outcome: 'opens_working', region: 'surface', content: true, same: 'renew' },
 

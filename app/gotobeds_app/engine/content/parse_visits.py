@@ -27,7 +27,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "asker", "lets_go", "pays",
-                 "credits", "terms", "stays_until", "trust", "daylight", "lapses", "concludes", "goes", "promises"))
+                 "credits", "terms", "stays_until", "left_with_you", "trust", "daylight", "lapses", "concludes", "goes", "promises"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = texts(r["promised"], at(w, "promised"), 1) if "promised" in r else ()
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -44,6 +44,9 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         stays_until = count(r["stays_until"], at(w, "stays_until")) if "stays_until" in r else None
         if stays_until is not None and calls is None:
             raise Fault(at(w, "stays_until"), "unknown_field")
+        left_with_you = text(r["left_with_you"], at(w, "left_with_you")) if "left_with_you" in r else None
+        if left_with_you is not None and stays_until is None:
+            raise Fault(at(w, "left_with_you"), "unknown_field")
         meets = choice(r["meets"], at(w, "meets"), MEETS)
         if "trust" in r and meets != "real_problem":
             raise Fault(at(w, "trust"), "unknown_field")
@@ -55,7 +58,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         promises = choice(r["promises"], at(w, "promises"), SCENE_STEPS) if "promises" in r else None
         out[text(key, w)] = Reply(meets, text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, asker=asker, lets_go=lets_go,
-                                  calls=calls, forgets=forgets, lapses=lapses, daylight=daylight, stays_until=stays_until, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
+                                  calls=calls, forgets=forgets, lapses=lapses, daylight=daylight, stays_until=stays_until, left_with_you=left_with_you, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
                                   terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes,
