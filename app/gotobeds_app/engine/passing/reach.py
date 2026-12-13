@@ -110,7 +110,7 @@ def _records(world: World, beat: str) -> frozenset[str]:
     """Every state `beat` can come to stand in once it has come."""
     visit = _visit(world, beat)
     if visit is None:
-        return frozenset({"seen"})
+        return frozenset({"seen", *(("handed",) if (s := world.content.scene_by_id.get(beat)) and s.collects else ())})
     if visit.kind == "trade":
         return frozenset({"traded", "left"})
     if any(r.at_night for r in visit.on_outcome.values()):
