@@ -15,7 +15,7 @@ ends is as if it never came (`unshown`), and stays due."""
 
 from ...content import PoolEchoes
 from ...passing.kept import Kept
-from ...standing.first_case import season_start
+from ...standing.season import season_start
 from ...state import State, replace
 from ...world import World
 
@@ -30,7 +30,8 @@ def _customer(world: World, visit: str) -> bool:
     return pool is not None and visit in pool.visits
 
 
-_windows = Kept[tuple[int, PoolEchoes], tuple[int, ...]]()
+_windows = Kept[tuple[int, PoolEchoes, str], tuple[int, ...]]()
+_reads = Kept[None, dict[str, frozenset[int]]]()
 _scenes = Kept[None, dict[str, tuple[str, tuple[str, ...]]]]()
 
 
@@ -63,15 +64,33 @@ def unshown(before: State, after: State, scene: str) -> State:
                    passed=tuple(b for b in after.passed if b != scene))
 
 
-def window(world: World, since: int, rule: PoolEchoes) -> tuple[int, ...]:
-    """The played days, in order, an ending echoed from `since` may show on: the first after `since`, on or after
-    `rule.from_day`, that is not quiet, and the `rule.hold` such days after it; empty when there is none."""
+def window(world: World, since: int, rule: PoolEchoes, visit: str) -> tuple[int, ...]:
+    """The played days, in order, an ending of `visit` echoed from `since` may show on: the first after `since`, on or
+    after `rule.from_day`, that is not quiet and not `held_off` for `visit`, and the `rule.hold` such days after it; empty
+    when there is none."""
     kept = _windows.of(world.content)
-    key = (since, rule)
+    key = (since, rule, visit)
     if key not in kept:
-        days = (d.day for d in world.content.days.played if d.day > since and d.day >= rule.from_day and not d.quiet)
+        off = held_off(world, visit)
+        days = (d.day for d in world.content.days.played
+                if d.day > since and d.day >= rule.from_day and not d.quiet and d.day not in off)
         kept[key] = tuple(d for _, d in zip(range(rule.hold + 1), days))
     return kept[key]
+
+
+def held_off(world: World, visit: str) -> frozenset[int]:
+    """The echo-pair days whose echo scenes read `visit` through a `beat` condition: its pool echoes are held off them, so
+    they never contradict the pair."""
+    kept = _reads.of(world.content)
+    if None not in kept:
+        content, reads = world.content, dict[str, frozenset[int]]()
+        for d in (d for d in content.days.played if d.echo_pair):
+            scenes = (content.scene_by_id.get(b) for beats in d.beats.values() for b in beats)
+            for c in (c for s in scenes if s is not None and s.echo and s.when for c in s.when.conditions):
+                if c.beat is not None and c.beat in content.visit_by_id:
+                    reads[c.beat] = reads.get(c.beat, frozenset()) | {d.day}
+        kept[None] = reads
+    return kept[None].get(visit, frozenset())
 
 
 def pool_scenes(world: World) -> dict[str, tuple[str, tuple[str, ...]]]:
@@ -106,11 +125,21 @@ def pool_state(state: State, world: World, villager: str) -> str:
     for visit, result, since in reversed(state.let_down):
         if by_id[visit].villager != villager:
             continue
-        days = window(world, since, rule)
+        days = window(world, since, rule, visit)
         if (state.day in days and not _echoed(state, world, villager, result, days)
                 and _shown_since(state, world, villager, result, start) < rule.per_season):
             return result
     return QUIET
+
+
+def echoing(state: State, world: World, villager: str) -> bool:
+    """Whether an echo of `villager`'s is due this morning or has shown today. Their first case of the season is held
+    then (`standing/first_case.py`): its line plays before the echo, and says the shop did well by them where the echo
+    says it let them down. A line held on a villager's last visit of a season is lost: it answers how the season's first
+    remedy went, and the case served already had its leave line."""
+    scenes = pool_scenes(world)
+    return (pool_state(state, world, villager) in POOL_STATES
+            or any(day == state.day and scenes.get(scene, ("", ()))[0] == villager for scene, day in state.pool_echoes))
 
 
 def note_echo(state: State, world: World, scene: str) -> State:
@@ -130,7 +159,22 @@ def dropped(before: State, after: State, world: World) -> tuple[tuple[str, str, 
     by_id = world.content.visit_by_id
     out: list[tuple[str, str, int]] = []
     for visit, result, since in after.let_down:
-        days = window(world, since, rule)
+        days = window(world, since, rule, visit)
         if days and before.day <= days[-1] < after.day and not _echoed(after, world, by_id[visit].villager, result, days):
             out.append((visit, result, len(days)))
     return tuple(out)
+
+
+def held(before: State, after: State, world: World) -> tuple[tuple[str, str, int], ...]:
+    """The endings on `after.let_down` whose echo was due on an echo-pair day `held_off` for its visit that passed between
+    `before` and `after`, not yet shown, each as (visit id, result, that day)."""
+    pool = world.content.customers
+    rule = None if pool is None else pool.echoes
+    if rule is None or after.day == before.day:
+        return ()
+    by_id = world.content.visit_by_id
+    return tuple((visit, result, d) for visit, result, since in after.let_down
+                 if (days := window(world, since, rule, visit))
+                 and not _echoed(before, world, by_id[visit].villager, result, days)
+                 for d in sorted(held_off(world, visit))
+                 if since < d < days[-1] and d >= rule.from_day and before.day <= d < after.day)

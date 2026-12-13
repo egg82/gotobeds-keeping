@@ -66,8 +66,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   an unannounced visit may carry `waits_until`, the last day it waits to come, `unknown_field` otherwise); an
   unannounced visit's `when` is then checked as a scene's. Then per visit and per scene whose `when` names a known beat:
   `unknown_state` at `visits[i].when.is[j]` or `scenes[i].when.is[j]` for a state that beat can never stand in
-  (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `left`
-  when it has no due day and `declined` when it has one; an ask visit `unmet`, `left`, `none`, `owed`, `declined`; a trade `unmet`, `traded`, `left`; a scene
+  (`engine/passing/beat_state.py`: a diagnosis visit `unmet`, `open`, `none`, `owed` when a reply owes work, `let_go`
+  when it also stands in the customers pool, `left` when it has no due day and `declined` when it has one; an ask visit `unmet`, `left`, `none`, `owed`, `declined`; a trade `unmet`, `traded`, `left`; a scene
   `unmet`, `seen`; and a diagnosis or ask visit each outcome it can record: a reply's own key, or for a reply owing a
   keeping each `holds` outcome of its ring's threading case). For a visit's `when` also: `unsettled_state` at
   `visits[i].when.is[j]` for a state the beat can stand in but leaves again (`unmet`, `open`, `owed`); `when_too_soon`

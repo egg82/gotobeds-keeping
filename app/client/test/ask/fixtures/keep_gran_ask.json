@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 90,
+ "commands": 91,
  "day": 23,
  "month": 2,
  "day_of_month": 24,
@@ -742,9 +742,11 @@
       "name": "Sundew",
       "icon": "sundew"
      },
-     "count": 1
+     "count": 1,
+     "clipped": 0
     }
    ],
+   "cap": null,
    "wants": [
     {
      "id": "sleep_tea",

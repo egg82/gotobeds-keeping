@@ -2409,12 +2409,17 @@
           "count": {
             "type": "integer",
             "title": "Count"
+          },
+          "clipped": {
+            "type": "integer",
+            "title": "Clipped"
           }
         },
         "type": "object",
         "required": [
           "ingredient",
-          "count"
+          "count",
+          "clipped"
         ],
         "title": "BringView"
       },
@@ -7828,6 +7833,17 @@
             "type": "array",
             "title": "Brings"
           },
+          "cap": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cap"
+          },
           "wants": {
             "items": {
               "$ref": "#/components/schemas/PriceView"
@@ -7872,6 +7888,7 @@
           "arrives",
           "hours",
           "brings",
+          "cap",
           "wants",
           "lot",
           "bought",

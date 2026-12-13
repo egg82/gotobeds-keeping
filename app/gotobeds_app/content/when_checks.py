@@ -15,7 +15,7 @@ from .returns.state_when import state_when
 from .endings.checks import ending_when
 from .news.checks import news_candidates, said_when
 from .dressing.checks import dressing_whens
-from .openings.checks import opening_whens
+from .openings.checks import opening_whens, request_whens
 from .callings import BottleCalling
 from .unthreadings import Unthreading
 from .lapsed.checks import lapsed_when
@@ -51,7 +51,8 @@ def outcomes_of(content: Content, threadings: Mapping[str, ring.Case], unthreadi
 def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
                 beat: str, callings: Mapping[str, BottleCalling] | None = None,
                 forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS) -> set[str]:
-    """Every state `beat` can stand in (`engine/passing/beat_state.py`)."""
+    """Every state `beat` can stand in (`engine/passing/beat_state.py`). `let_go` is recorded for a pooled visit's
+    promise let go by `engine/counter/lapsing/let_it_go.py`."""
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
         return {"unmet", "seen"}
@@ -63,7 +64,8 @@ def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadi
     if visit.kind == "ask":
         return {"unmet", "left", "none", "owed", DECLINED, *results, *again}
     owes = any(r.owes_work for r in visit.on_outcome.values())
-    return {"unmet", "open", "none", *results, *(["owed"] if owes else []),
+    pooled = owes and content.customers is not None and visit.id in content.customers.visits
+    return {"unmet", "open", "none", *results, *(["owed"] if owes else []), *(["let_go"] if pooled else []),
             *(["left"] if visit.due_in_days is None else [DECLINED]), *again}
 
 
@@ -230,7 +232,7 @@ def gated(content: Content) -> list[tuple[str, str, When | None, bool]]:
     and a dressing option's are not)."""
     out = [(f"visits[{i}]", v.id, v.when, not v.unannounced) for i, v in enumerate(content.visits)]
     out += [(f"scenes[{i}]", s.id, s.when, False) for i, s in enumerate(content.scenes)]
-    out += [(where, place, when, False) for where, place, when in (*dressing_whens(content), *opening_whens(content))]
+    out += [(where, place, when, False) for where, place, when in (*dressing_whens(content), *opening_whens(content), *request_whens(content))]
     return out + [(where, beat, n.when, False) for where, beat, n in news_candidates(content)]
 
 

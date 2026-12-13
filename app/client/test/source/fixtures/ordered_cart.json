@@ -393,7 +393,8 @@
        "name": "Valerian",
        "icon": "valerian"
       },
-      "count": 1
+      "count": 1,
+      "clipped": 0
      },
      {
       "ingredient": {
@@ -401,7 +402,8 @@
        "name": "Sage",
        "icon": "sage"
       },
-      "count": 1
+      "count": 1,
+      "clipped": 0
      },
      {
       "ingredient": {
@@ -409,7 +411,8 @@
        "name": "Comfrey",
        "icon": "comfrey"
       },
-      "count": 1
+      "count": 1,
+      "clipped": 0
      },
      {
       "ingredient": {
@@ -417,7 +420,8 @@
        "name": "Bog myrtle",
        "icon": "myrtle"
       },
-      "count": 1
+      "count": 1,
+      "clipped": 0
      },
      {
       "ingredient": {
@@ -425,9 +429,11 @@
        "name": "Angelica",
        "icon": "angelica"
       },
-      "count": 1
+      "count": 1,
+      "clipped": 0
      }
     ],
+    "cap": 8,
     "wants": [],
     "lot": false,
     "bought": false,
@@ -516,9 +522,11 @@
        "name": "Salt",
        "icon": "salt"
       },
-      "count": 1
+      "count": 1,
+      "clipped": 0
      }
     ],
+    "cap": null,
     "wants": [
      {
       "id": "bottled_stock",
@@ -681,9 +689,11 @@
        "name": "Spirits",
        "icon": "spirits"
       },
-      "count": 1
+      "count": 1,
+      "clipped": 0
      }
     ],
+    "cap": null,
     "wants": [
      {
       "id": "bottled_stock",

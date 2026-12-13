@@ -4,7 +4,7 @@
 {"id": str,
  "features":   [{"id": str, "name": str, "ring"?: str, "family"?: str}, ...],
  "conditions": [{"id": str, "name": str, "ends": str, "has": {feature id: "yes" | "no" | "either"}}, ...],
- "remedies":   [{"id": str, "name": str, "outcome": str, "did"?: str}, ...],
+ "remedies":   [{"id": str, "name": str, "outcome": str, "did"?: str, "no_dose"?: true}, ...],
  "treats":     {condition id: [remedy id, ...]},
  "truth":      {feature id: "yes" | "no"},
  "dilemma"?:   true}
@@ -12,7 +12,8 @@
 Ids and `outcome` are non-empty strings; ids are unique within their list (an `outcome` may repeat). `has` and `truth` name every
 markable feature (every one without a `family`: a row naming a family is evidence only, never marked, so naming it there
 is `unknown_id`), `treats` every condition, and nothing else; a case has 1 to `MAX_FEATURES` features and at least 2 conditions. `dilemma`, when present, is `true`
-(`bad_value` otherwise): the case's truth leaves two conditions standing, both true."""
+(`bad_value` otherwise): the case's truth leaves two conditions standing, both true. A remedy's `no_dose`, when present, is
+`true` (`bad_value` otherwise): nothing is measured out when it is given."""
 from collections.abc import Mapping
 from typing import Any, TypeGuard
 
@@ -128,9 +129,11 @@ def _remedies(data: Any) -> tuple[Remedy, ...]:
     out: list[Any] = []
     for i, row in enumerate(_list(data, "remedies")):
         w = f"remedies[{i}]"
-        r = _obj(row, w, ("id", "name", "outcome", *(("did",) if _is_map(row) and "did" in row else ())))
+        r = _obj(row, w, ("id", "name", "outcome", *(k for k in ("did", "no_dose") if _is_map(row) and k in row)))
+        if "no_dose" in r and r["no_dose"] is not True:
+            raise CaseFormatError(w + ".no_dose", "bad_value")
         out.append(Remedy(_text(r["id"], w + ".id"), _text(r["name"], w + ".name"), _text(r["outcome"], w + ".outcome"),
-                          _text(r["did"], w + ".did") if "did" in r else None))
+                          _text(r["did"], w + ".did") if "did" in r else None, "no_dose" in r))
     _unique([r.id for r in out], "remedies")
     return tuple(out)
 

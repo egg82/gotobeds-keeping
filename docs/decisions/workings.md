@@ -80,8 +80,11 @@ villager) whose `when` reads `years` and is its own once, as Hob's milk souring 
 two lines in order) comes from "first", Hob's (`hob_looks_old`) from "second" and Wilf's (`wilf_gone_old`) from "third",
 each on that regular's first visit after the years reach the band, and each lists every band from its own up. These are
 beats, not news or closings, so they do not write `State.said`; they wait while a years line was said that day, and
-the pace check (`app/gotobeds_app/sim/story/pace.py`, `years_failures`) fails any scene on the years that comes in no
-yes-to-everything run.
+the pace check (`app/gotobeds_app/sim/story/pace.py`, `years_failures`) fails any scene on the years that comes in none
+of the pace runs (the policies that mark `ebba`); a player who pays years before Gran's funeral sees the plain grey hair
+first, so Bryony's Gran-gone remark comes in `waits_for_the_green`, which says yes as the yes run does but pays no years
+before the green season (design ruling: a player rule, not tuned to the scene), and the policy test reads the run that
+lets Bryony down for the other remarks and that one for the Gran-gone remark.
 
 ## Paying years shows on the body
 
