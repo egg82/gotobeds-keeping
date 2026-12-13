@@ -9,8 +9,8 @@ check is on the data that choice reads:
   `declined` on no offer, `owed` with no reply owing a counter remedy, `promised` with none owing night work, `served`
   on a visit that neither concludes a diagnosis, makes up an everyday bottle, nor has an ask pick that concludes it
   without its own line showing the visitor go). A reply marked `goes` is an exit too, so its line is held to the door.
-  A settling visit ends `left` when the shop holds none of its `wants`, so it can unless one of them is a counter remedy
-  the shop starts with (`on_hand`; Josiah's cart, whose bottles nothing takes first).
+  A settling visit ends `left` when the shop holds none of its `wants`, so it can unless one of them is sure to be in
+  stock when it comes (`held.py`; Josiah's cart, whose bottles nothing can take before it).
 - `no_exit` at `visits[i].leaves.traded`: a trade visit with no exit of its own for the trade and no scene that
   follows the trade (its `when` the visit `"traded"`) carrying the villager's exit.
 - `missing_own_exit` at `visits[i].leaves.<kind>`: a visit by a named villager (role `patron` or `regular`) with no
@@ -25,26 +25,21 @@ them (`tests/content/test_exits.py`)."""
 
 from collections.abc import Iterator
 
-from ...engine import Content, Visit
+from ...engine import Calendar, Content, Visit, World
 from ...engine.content.model import LEAVE_KINDS, OWN_ONLY_KINDS
 from ..problem import Problem
+from .held import sure
 
 NAMED_ROLES = ("patron", "regular")
 """Villager roles whose visits each carry their own exit for every ending they can reach."""
 
 
-def stocked(content: Content) -> frozenset[str]:
-    """The counter remedies the shop starts the game holding."""
-    return frozenset(r.id for r in content.remedies if r.on_hand > 0)
-
-
-def reachable(v: Visit, held: frozenset[str]) -> set[str]:
-    """The ways `v` can end; `held` is `stocked(content)`."""
+def reachable(v: Visit, world: World) -> set[str]:
     replies = v.on_outcome.values()
     out = {"left"}
     if v.kind == "trade":
         out.add("traded")
-    if v.settles and any(w in held for w in v.wants):
+    if v.settles and sure(world, v) is not None:
         out.discard("left")
     if v.is_offer:
         out.add("declined")
@@ -67,12 +62,12 @@ def _followed(content: Content, v: Visit) -> bool:
                for s in content.scenes)
 
 
-def check_exits(content: Content) -> Iterator[Problem]:
+def check_exits(content: Content, calendar: Calendar) -> Iterator[Problem]:
     by_id = {x.id: (i, x) for i, x in enumerate(content.lines)}
     used: list[str] = []
-    held = stocked(content)
+    world = World(calendar, content)
     for i, v in enumerate(content.visits):
-        reach = reachable(v, held)
+        reach = reachable(v, world)
         for k, x in v.leaves.items():
             if x not in by_id:
                 yield Problem(f"visits[{i}].leaves.{k}", "unknown_id")
@@ -91,7 +86,7 @@ def check_exits(content: Content) -> Iterator[Problem]:
                 if v.kind == "trade" and "traded" not in v.leaves and not _followed(content, v))
     named = {x.id for x in content.villagers if x.role in NAMED_ROLES}
     yield from (Problem(f"visits[{i}].leaves.{k}", "missing_own_exit") for i, v in enumerate(content.visits)
-                if v.villager in named for k in sorted(reachable(v, held) - {"traded"} - set(v.leaves)))
+                if v.villager in named for k in sorted(reachable(v, world) - {"traded"} - set(v.leaves)))
     for kind in (k for k in LEAVE_KINDS if k not in OWN_ONLY_KINDS):
         if kind not in content.exits:
             yield Problem(f"exits.{kind}", "missing_shared_exit")

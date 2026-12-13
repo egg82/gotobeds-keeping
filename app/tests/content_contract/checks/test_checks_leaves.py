@@ -79,12 +79,29 @@ def test_an_exit_at_the_back_step_carries_the_back_door_cue_instead() -> None:
     assert [r for _, r in found(d)] == ["exit_without_door"], "control: an exit with no cue still fails"
 
 
-def test_a_settling_trade_for_a_remedy_the_shop_starts_with_can_only_end_traded_so_it_may_have_no_left_exit() -> None:
-    def held() -> Data:
-        return put(put(with_rule(), ("remedies", 0, "on_hand"), 1), ("visits", 1, "settles"), True)
+def held() -> Data:
+    """Bo's settling trade wants the balm the shop starts with, and nothing else takes balm."""
+    return put(put(with_rule(), ("remedies", 0, "on_hand"), 1), ("visits", 1, "settles"), True)
+
+
+def test_a_settling_trade_for_a_remedy_sure_to_be_in_stock_can_only_end_traded_so_it_may_have_no_left_exit() -> None:
     assert found(put(held(), ("visits", 1, "leaves"), {"traded": "bo_out"})) == []
     assert found(held()) == [("visits[1].leaves.left", "unreachable_exit")]
     assert found(put(with_rule(), ("visits", 1, "leaves"), {"traded": "bo_out"})) == [("visits[1].leaves.left", "missing_own_exit")]
+
+
+def visits(d: Data) -> list[tuple[str, str]]:
+    """The problems at a visit (a bare sourcing leaves the fern's other supplies unsourced)."""
+    return [p for p in found(d) if p[0].startswith("visits")]
+
+
+def test_a_remedy_the_shop_starts_with_but_can_spend_first_is_not_sure_so_the_left_exit_is_needed() -> None:
+    bed = {"id": "bed", "name": "Bed", "from": {"kind": "herb_bed"}, "hours": 1, "brings": {"fern": 1}, "wants": ["balm"],
+           "source": "draft"}
+    spent = put(put(held(), ("sourcing",), [bed]), ("visits", 1, "leaves"), {"traded": "bo_out"})
+    assert visits(spent) == [("visits[1].leaves.left", "missing_own_exit")], "the bed takes balm the afternoon Bo comes"
+    morning = put(put(spent, ("days", "played", 0, "afternoon"), []), ("days", "played", 0, "morning"), ["ann_visit", "bo_visit"])
+    assert visits(morning) == [], "control: Bo comes the morning before the bed can take it"
 
 
 def test_a_settling_trade_for_a_remedy_the_shop_may_not_hold_can_end_left_so_it_needs_its_own_left_exit() -> None:

@@ -10,7 +10,7 @@ from gotobeds_app.engine.content.error import ContentFormatError
 from gotobeds_app.engine.content.parse_visits import scene_from_data
 from tests.ending_contract.shipped_walk import shipped_world, walk
 
-LABEL = "shop_new_label"
+LABEL = "shop_new_label_unmade"
 
 
 def _seen(state: State) -> State:

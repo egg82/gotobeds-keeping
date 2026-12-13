@@ -6,7 +6,7 @@ from gotobeds_app.sim.branches.steer import steered
 from gotobeds_app.sim.run import play, steps
 from tests.sim_contract.lib import library
 
-VISIT, DAY = "wilf_hands_festered_thumb", 54
+VISIT, DAY = "wilf_hands_festered_thumb", 58
 
 
 def _served_on(seed: int, aims: tuple[tuple[str, str], ...]) -> int | None:

@@ -271,5 +271,5 @@ def check_content(content: Content, calendar: Calendar, cases: Mapping[str, Case
             *_recipes(content), *_cases(content, cases), *check_placement(content), *check_days(content, calendar), *check_stages(content, calendar), *_figure(content), *check_idle(content, calendar), *check_customers(content, calendar, cases), *_shelves(content),
             *check_riding(content), *check_supply(content, calendar), *check_sourcing(content, calendar), *check_lots(content, calendar),
             *check_terms(content),
-            *check_exits(content), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content),
+            *check_exits(content, calendar), *check_returns(content), *check_arrivals(content), *check_days_passed(content, calendar), *check_speaker_news(content),
             *check_years_marks(content), *check_weekday_lines(content, calendar))
