@@ -30,7 +30,7 @@ function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
   const box = el(doc, 'li', 'recipe source-card', el(doc, 'b', 'makes', row.name));
   if (row.when !== null) box.append(el(doc, 'span', 'when', row.when));
   box.append(pair(doc, 'Brings', ...brings));
-  if (clipped !== null) box.append(el(doc, 'span', 'when', clipped));
+  for (const line of clipped) box.append(el(doc, 'span', 'when', line));
   if (view.wants.length > 0) box.append(pair(doc, 'Takes one', ...view.wants.map((w) => itemBlock(doc, held(w.id), null, w.name))));
   box.append(figureEl(doc, row.cost, 'cost'), go);
   return box;

@@ -44,12 +44,12 @@ export function sourceRowOf(view: SourcingView): SourceRow {
   };
 }
 
-/** The line a card carries when its cap cuts what it brings: how many it holds, and how many are not picked. Null when
- * nothing is cut. */
-export function clippedText(view: SourcingView): string | null {
-  const left = view.brings.reduce((n, b) => n + b.clipped, 0);
-  if (view.cap === null || left === 0) return null;
-  return `The shelf holds ${view.cap} of the bed's herbs, so ${left} ${left === 1 ? "isn't" : "aren't"} picked.`;
+/** The lines a card carries when its cap cuts what it brings, one per thing cut, in the card's order: how many of it the
+ * shelf holds, and how many are not picked. Empty when nothing is cut. */
+export function clippedText(view: SourcingView): string[] {
+  if (view.cap === null) return [];
+  return view.brings.filter((b) => b.clipped > 0).map((b) =>
+    `The shelf holds ${view.cap} ${b.ingredient.name.toLowerCase()} at most, so ${b.clipped} ${b.clipped === 1 ? "isn't" : "aren't"} picked.`);
 }
 
 /** Under a brought thing the cap leaves out entirely. */

@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 22,
+  "save_id": 78,
   "commands": 5,
   "day": 1,
   "month": 2,
@@ -240,7 +240,7 @@
       "clipped": 0
      }
     ],
-    "cap": 8,
+    "cap": 3,
     "wants": [],
     "lot": false,
     "bought": false,

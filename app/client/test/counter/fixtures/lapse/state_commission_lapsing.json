@@ -1,5 +1,5 @@
 {
- "save_id": 1,
+ "save_id": 100,
  "commands": 205,
  "day": 47,
  "month": 3,
@@ -803,11 +803,11 @@
       "name": "Angelica",
       "icon": "angelica"
      },
-     "count": 0,
-     "clipped": 1
+     "count": 1,
+     "clipped": 0
     }
    ],
-   "cap": 8,
+   "cap": 3,
    "wants": [],
    "lot": false,
    "bought": false,
@@ -882,7 +882,7 @@
      "name": "Angelica",
      "kind": "ingredient",
      "held_now": 1,
-     "held_after": 1,
+     "held_after": 2,
      "used_in": [
       {
        "id": "fog_syrup",

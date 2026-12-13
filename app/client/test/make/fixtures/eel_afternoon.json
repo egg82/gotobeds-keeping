@@ -1,5 +1,5 @@
 {
- "save_id": 24,
+ "save_id": 80,
  "commands": 7,
  "day": 2,
  "month": 2,
@@ -411,7 +411,7 @@
      "clipped": 0
     }
    ],
-   "cap": 8,
+   "cap": 3,
    "wants": [],
    "lot": false,
    "bought": false,

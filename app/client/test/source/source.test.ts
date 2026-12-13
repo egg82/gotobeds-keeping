@@ -56,15 +56,19 @@ const tend = monday.sourcing.find((s) => s.id === 'herb_bed')!;
 const tended = (tendedBed as CommandResult).state;
 for (const h of tend.holdings) assert.equal(tended.stock.find((s) => s.id === h.id)?.count ?? 0, h.held_after, h.id);
 
-// The bed's cap: nothing cut on an empty shelf, so no line; cut, the card says how many it holds and how many are not picked.
-assert.equal(tend.cap, 8);
+// The bed's cap, per plant: nothing cut on an empty shelf, so no line; each plant cut gets a line saying how many of it
+// the shelf holds and how many are not picked.
+assert.equal(tend.cap, 3);
 assert.ok(tend.brings.every((b) => b.clipped === 0));
-assert.equal(clippedText(tend), null);
-const cut = (counts: number[]) => ({ ...tend, brings: tend.brings.map((b, i) => ({ ...b, count: 1 - counts[i]!, clipped: counts[i]! })) });
-assert.equal(clippedText(cut([1, 0, 0, 0, 0])), "The shelf holds 8 of the bed's herbs, so 1 isn't picked.");
-assert.equal(clippedText(cut([1, 1, 0, 1, 0])), "The shelf holds 8 of the bed's herbs, so 3 aren't picked.");
-assert.equal(clippedText({ ...cut([1, 1, 0, 1, 0]), cap: 6 }), "The shelf holds 6 of the bed's herbs, so 3 aren't picked.");
-assert.equal(clippedText({ ...cut([1, 0, 0, 0, 0]), cap: null }), null);
+assert.deepEqual(clippedText(tend), []);
+const cut = (counts: number[]) => ({ ...tend, brings: tend.brings.map((b, i) => ({ ...b, count: 1, clipped: counts[i]! })) });
+assert.deepEqual(tend.brings.map((b) => b.ingredient.id), ['valerian', 'sage', 'comfrey', 'bog_myrtle', 'angelica']);
+assert.deepEqual(clippedText(cut([0, 1, 0, 0, 0])), ['The shelf holds 3 sage at most, so 1 isn\'t picked.']);
+assert.deepEqual(clippedText(cut([0, 0, 0, 2, 0])), ['The shelf holds 3 bog myrtle at most, so 2 aren\'t picked.']);
+assert.deepEqual(clippedText(cut([0, 1, 0, 2, 0])), ['The shelf holds 3 sage at most, so 1 isn\'t picked.',
+  'The shelf holds 3 bog myrtle at most, so 2 aren\'t picked.']);
+assert.deepEqual(clippedText({ ...cut([0, 1, 0, 0, 0]), cap: 4 }), ['The shelf holds 4 sage at most, so 1 isn\'t picked.']);
+assert.deepEqual(clippedText({ ...cut([0, 1, 0, 0, 0]), cap: null }), []);
 
 // Day one's morning, Bryony's guided visit at the counter: nothing to ask her for until her next ordinary visit.
 const dayOne = counterFrom(bryonyState as StateView).sourcing;
