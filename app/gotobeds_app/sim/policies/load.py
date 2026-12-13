@@ -8,6 +8,7 @@ from typing import Any
 from gotobeds_app.engine import World
 
 from ..players import PLAYERS
+from ..players.paying import STRATEGIES
 
 POLICIES_FILE = Path(__file__).with_name("policies.json")
 SERVES = ("trust", "real_problems", "workings")
@@ -57,6 +58,11 @@ class Policy:
     """Visits it serves with its own outcome, in place of the one `serves` gives them."""
     stage: str | None = None
     """A stage of Cobb's ladder that the Assessor check (`scenes/assessor.py`) climbs to with this policy's choices."""
+    pays: str | None = None
+    """What it pays a cart lot with, one of `players.paying.STRATEGIES`; None leaves it to the engine (the first of the lot's
+    `wants` the shop holds)."""
+    delays: bool = False
+    """It sets a remedy it holds aside for a commission only on the commission's due day, as a keeper who puts it off does."""
     explores: bool = False
     """It answers each visit with the answer its seed turns to and finds each shelf's clue (`players/exploring.py`), so
     across seeds every answer is taken (`answers.py` lists any no run took)."""
@@ -78,12 +84,14 @@ def _policy(data: dict[str, Any]) -> Policy:
         raise ValueError(f"policy {data['name']}: no player {data['player']}")
     if data.get("ebba") is not None and data["ebba"] not in EBBA:
         raise ValueError(f"policy {data['name']}: ebba {data['ebba']} is not one of {EBBA}")
+    if data.get("pays") is not None and data["pays"] not in STRATEGIES:
+        raise ValueError(f"policy {data['name']}: pays {data['pays']} is not one of {STRATEGIES}")
     return Policy(str(data["name"]), data.get("aims_at"), data.get("serves"), _chance(data, "miss"),
                   _chance(data, "neglect"), _chance(data, "diagnosis_error"), bool(data.get("harmless", False)),
                   bool(data.get("waits", False)), bool(data.get("light", False)), data.get("player"), data.get("ebba"),
                   bool(data.get("walks", True)), bool(data.get("stocks", False)), data.get("lets_down"), data.get("seeds"),
                   data.get("scene"), data.get("about"), tuple((str(v), str(o)) for v, o in data.get("chooses", {}).items()),
-                  data.get("stage"), bool(data.get("explores", False)))
+                  data.get("stage"), data.get("pays"), bool(data.get("delays", False)), bool(data.get("explores", False)))
 
 
 def load_policies(path: Path = POLICIES_FILE) -> tuple[Policy, ...]:
