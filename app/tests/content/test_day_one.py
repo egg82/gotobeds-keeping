@@ -101,6 +101,29 @@ def test_every_bottle_item_and_charm_has_a_pick() -> None:
     assert sorted((items | charms) - set(PICKS)) == []
 
 
+def shared_cells(tables: dict[str, list[str]], picks: dict[str, tuple[int, int]]) -> list[tuple[str, str, str]]:
+    """Per table, the (table, first id, second id) pairs whose icons are the same cell of the icon sheet."""
+    clash = []
+    for table, ids in tables.items():
+        seen: dict[tuple[int, int], str] = {}
+        for i in ids:
+            if picks[i] in seen:
+                clash.append((table, seen[picks[i]], i))
+            seen.setdefault(picks[i], i)
+    return clash
+
+
+def test_no_two_items_shown_together_share_an_icon() -> None:
+    tables = {f"calling {k}": [i.id for i in c.case.items] for k, c in LIB.callings.items()}
+    tables |= {f"threading {k}": [ch.id for ch in t.charms] for k, t in LIB.threadings.items()}
+    assert len(tables) > 15 and shared_cells(tables, PICKS) == []
+
+
+def test_two_items_on_one_icon_cell_are_a_fault() -> None:
+    assert shared_cells({"t": ["honey", "salt"]}, PICKS) == []
+    assert shared_cells({"t": ["honey", "salt"]}, {**PICKS, "salt": PICKS["honey"]}) == [("t", "honey", "salt")]
+
+
 def test_the_kept_eel_comes_only_by_trade_for_a_counter_remedy() -> None:
     eel = next(i for i in LIB.content.ingredients if i.kept)
     assert [s.kind for s in eel.supplies] == ["trade"]
