@@ -198,17 +198,20 @@
    {
     "remedy": "willow",
     "kind": "shelf",
-    "needs": []
+    "needs": [],
+    "squeeze": null
    },
    {
     "remedy": "mustard",
     "kind": "shelf",
-    "needs": []
+    "needs": [],
+    "squeeze": null
    },
    {
     "remedy": "witch_hazel",
     "kind": "shelf",
-    "needs": []
+    "needs": [],
+    "squeeze": null
    }
   ]
  },

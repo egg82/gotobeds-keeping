@@ -16,7 +16,7 @@ from .views.wall.give_way import GiveWayView, give_way_view
 from .views.exits import fills as exit_fills
 from .views.items import CounterRemedyView, HoldingView, IngredientView, PersonView, holding_view, person
 from .line_views import LineView, line_view
-from .views.remedy_from import RemedyFromView, remedy_from
+from .views.wall.remedy_from import RemedyFromView, remedy_from
 from .views.terms import TermView, offered_terms
 
 

@@ -2067,6 +2067,7 @@ export interface components {
             kind: "shelf" | "made";
             /** Needs */
             needs: components["schemas"]["NeedView"][];
+            squeeze: components["schemas"]["LineView"] | null;
         };
         /** RemedyView */
         RemedyView: {

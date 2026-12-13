@@ -6801,13 +6801,24 @@
             },
             "type": "array",
             "title": "Needs"
+          },
+          "squeeze": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LineView"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
         "required": [
           "remedy",
           "kind",
-          "needs"
+          "needs",
+          "squeeze"
         ],
         "title": "RemedyFromView",
         "description": "Where one remedy of a diagnosis visit's case comes from."
