@@ -385,26 +385,26 @@
      }
     },
     {
-     "id": "case_amos_cough_feverish",
+     "id": "case_amos_hands_chilblains",
      "hand": "mine",
      "kind": "fact",
-     "text": "Amos wanted elderberry syrup for a cold gone to his chest. It rattled, and he had a fever at night.",
+     "text": "Amos wanted a poultice for his fingers. They burned and had gone red, but the skin was whole.",
      "written": {
-      "day": 12,
+      "day": 4,
       "month": 2,
-      "day_of_month": 13,
-      "weekday": "friday",
+      "day_of_month": 5,
+      "weekday": "thursday",
       "years_ahead": 0,
       "feast": null,
       "village_names": [
-       "Carter"
+       "Cobb"
       ],
-      "moon": "waning_crescent",
+      "moon": "waning_gibbous",
       "events": [
        {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
        }
       ],
       "closed": [],
@@ -584,10 +584,10 @@
      }
     },
     {
-     "id": "case_amos_cough_chesty",
+     "id": "case_amos_cough_feverish",
      "hand": "mine",
      "kind": "fact",
-     "text": "Amos wanted coltsfoot for a cough. It rattled on the tower stair, and he had no fever.",
+     "text": "Amos wanted elderberry syrup for a cold gone to his chest. It rattled, and he had a fever at night.",
      "written": {
       "day": 36,
       "month": 3,
@@ -615,10 +615,10 @@
      }
     },
     {
-     "id": "case_amos_hands_chapped",
+     "id": "case_amos_cough_chesty",
      "hand": "mine",
      "kind": "fact",
-     "text": "Amos split his hands on the spade and wanted camphor ointment. The skin was split, but not hot or red.",
+     "text": "Amos wanted coltsfoot for a cough. It rattled on the tower stair, and he had no fever.",
      "written": {
       "day": 40,
       "month": 3,
@@ -1347,6 +1347,45 @@
      }
     },
     {
+     "id": "case_ivy_hands_chilblains",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ivy wanted goose fat for her fingers. They were hot and red and itching, and the skin wasn't split.",
+     "written": {
+      "day": 5,
+      "month": 2,
+      "day_of_month": 6,
+      "weekday": "friday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
      "id": "case_ivy_ache_sprain",
      "hand": "mine",
      "kind": "fact",
@@ -1546,10 +1585,10 @@
      }
     },
     {
-     "id": "case_ivy_hands_chilblains",
+     "id": "case_ivy_cough_feverish",
      "hand": "mine",
      "kind": "fact",
-     "text": "Ivy wanted goose fat for her fingers. They were hot and red and itching, and the skin wasn't split.",
+     "text": "Ivy wanted coltsfoot for a cough. It rattled in her chest when she lay down, and she had a fever.",
      "written": {
       "day": 33,
       "month": 3,
@@ -1585,10 +1624,10 @@
      }
     },
     {
-     "id": "case_ivy_cough_feverish",
+     "id": "case_ivy_cough_dry",
      "hand": "mine",
      "kind": "fact",
-     "text": "Ivy wanted coltsfoot for a cough. It rattled in her chest when she lay down, and she had a fever.",
+     "text": "Ivy wanted horehound for a cough. It was dry, with no rattle, and she was feverish at night.",
      "written": {
       "day": 37,
       "month": 3,
@@ -2007,45 +2046,6 @@
    },
    "entries": [
     {
-     "id": "case_nan_cough_chesty",
-     "hand": "mine",
-     "kind": "fact",
-     "text": "Nan wanted horehound for her chesty cough. It rattled, and there was no fever.",
-     "written": {
-      "day": 4,
-      "month": 2,
-      "day_of_month": 5,
-      "weekday": "thursday",
-      "years_ahead": 0,
-      "feast": null,
-      "village_names": [
-       "Cobb"
-      ],
-      "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "cobb",
-        "name": "Cobb",
-        "hour": 10
-       }
-      ],
-      "closed": [],
-      "season": "winter",
-      "weather": "fog"
-     },
-     "who": {
-      "id": "nan",
-      "name": "Nan Teale",
-      "portrait": "nan"
-     },
-     "closed_by": null,
-     "record": {
-      "lines": [
-       "Not seen to."
-      ]
-     }
-    },
-    {
      "id": "nan_bryony_gran",
      "hand": "mine",
      "kind": "fact",
@@ -2079,6 +2079,45 @@
      },
      "closed_by": null,
      "record": null
+    },
+    {
+     "id": "case_nan_cough_chesty",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Nan wanted horehound for her chesty cough. It rattled, and there was no fever.",
+     "written": {
+      "day": 12,
+      "month": 2,
+      "day_of_month": 13,
+      "weekday": "friday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_crescent",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "nan",
+      "name": "Nan Teale",
+      "portrait": "nan"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     },
     {
      "id": "nan_eighty_four",
@@ -2474,45 +2513,6 @@
         "id": "cobb",
         "name": "Cobb",
         "hour": 10
-       }
-      ],
-      "closed": [],
-      "season": "winter",
-      "weather": "fog"
-     },
-     "who": {
-      "id": "wilf",
-      "name": "Wilf Saberton",
-      "portrait": "wilf"
-     },
-     "closed_by": null,
-     "record": {
-      "lines": [
-       "Not seen to."
-      ]
-     }
-    },
-    {
-     "id": "case_wilf_stomach_chill",
-     "hand": "mine",
-     "kind": "fact",
-     "text": "Wilf's mother sent him for peppermint water for his belly. It hurt the same whether he'd eaten or not, and he had a fever.",
-     "written": {
-      "day": 5,
-      "month": 2,
-      "day_of_month": 6,
-      "weekday": "friday",
-      "years_ahead": 0,
-      "feast": null,
-      "village_names": [
-       "Carter"
-      ],
-      "moon": "waning_gibbous",
-      "events": [
-       {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
        }
       ],
       "closed": [],

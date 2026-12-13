@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 446,
+ "commands": 437,
  "day": 156,
  "month": 7,
  "day_of_month": 7,
@@ -59,16 +59,7 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 17,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "camphor",
-   "kind": "ingredient",
-   "name": "Camphor",
-   "icon": "camphor",
-   "count": 1,
+   "count": 15,
    "no_more": false,
    "ebba_notes": []
   },
@@ -95,7 +86,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 17,
+   "count": 15,
    "no_more": false,
    "ebba_notes": []
   },
@@ -158,7 +149,7 @@
    "kind": "ingredient",
    "name": "Sundew",
    "icon": "sundew",
-   "count": 2,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -167,7 +158,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 17,
+   "count": 15,
    "no_more": false,
    "ebba_notes": []
   }
@@ -504,7 +495,7 @@
   "door.notice": null,
   "window.sill": "sill_green",
   "wall.shelf": "wallshelf_c",
-  "wall.cups": null,
+  "wall.cups": "two_cups",
   "wall.jar": "linctus_jar",
   "counter.cups": null,
   "counter.mid_a": null,
@@ -529,7 +520,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book and the camphor to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the sundew to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,

@@ -21,7 +21,7 @@ ALMSWOMAN_FREED = ("wat_sedge_rings", "almswoman_freed")
 WINDOWS = (range(0, 45), range(45, MAY_FAIR_ENDS))
 Pins = tuple[int, str, str, tuple[tuple[str, str], ...]]
 """Seed, player, who asked for Gran's keeping, and the other answers pinned."""
-TOLD: Pins = (3, "diligent", "bryony_asked", (ALMSWOMAN_FREED,))
+TOLD: Pins = (2, "diligent", "bryony_asked", (ALMSWOMAN_FREED,))
 """A witness seed: diligent play on it still gives `wat_told`. Wat's answer is the diligent player's own random pick, so the seed moves with any change to the days before it."""
 KEPT: Pins = (1, "obliging", "you_asked", ())
 

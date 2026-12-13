@@ -23,7 +23,7 @@ count of every stream at any slot is fixed by the calendar and the content, and 
 on the state: the same seed brings the same customers to the same slot, and replay never sees a draw. Before any season
 has turned nothing is seen but what the season itself drew, so the first season's draws are those of the rule without
 seen. A pinned entry (`day`) is no draw: it takes its day's first morning seat, the count unchanged, and every bag holds
-it as spent from the start, so it comes on no other day. An entry that waits (`events`, or a `when` on beats) is passed over on a day it cannot come (`off_on`), never spent, and the
+it as spent from the start, so it comes on no other day; its villager is drawn in no slot of that day. An entry that waits (`events`, or a `when` on beats) is passed over on a day it cannot come (`off_on`), never spent, and the
 season's shuffles hold it all the same, so it changes no draw before the day it opens (the draws are kept per seed and per `holding`)."""
 
 from collections.abc import Callable, Collection
@@ -238,6 +238,7 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
         wrong = played.customers_ask == "wrong"
         away = away_on(content, played.day, bag.round.villagers, bag.problems, wrong)
         off = off_on(world, played.day, held)
+        pinned_by = {content.visit_by_id[v].villager for v in (pool.pinned.get(played.day),) if v is not None}
         for slot in FRONT:
             count = wanted(content, played, slot)
             pin = pool.pinned.get(played.day) if slot is Slot.MORNING and count > 0 else None
@@ -246,7 +247,7 @@ def _draws(world: World, pool: Customers, seed: int, held: frozenset[int] | None
             waiting = _waiting(pool, families, last, played.day)
             while len(came) < count:
                 skip = bag.skips(seen, off | waiting)
-                here = {content.visit_by_id[c].villager for c in came}
+                here = {content.visit_by_id[c].villager for c in came} | pinned_by
                 who = bag.round.take(lambda v: v not in away and v not in here and bag.left(v, skip))
                 if who is None:
                     break

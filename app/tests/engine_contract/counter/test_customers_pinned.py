@@ -1,12 +1,12 @@
 """A pinned pool entry (`engine/counter/customers.py`): it takes its day's first morning seat with the day's count
-unchanged, its villager comes no second time in that slot, and it is drawn on no other day. The fixture's pool is small,
-so a later slot may run a customer short once the pinned visit is spent."""
+unchanged, its villager comes in no other slot of that day, and it is drawn on no other day. The fixture's pool is small,
+so a later slot, the pin day's afternoon among them, may run a customer short."""
 from typing import Any
 
 import pytest
 
 from gotobeds_app.engine import Slot, World, calendar_from_data, coming, content_from_data
-from tests.engine_contract.test_customers import DAYS, PROBLEMS, SEASONS, WHO, _day, _visit
+from tests.engine_contract.test_customers import DAYS, PROBLEMS, SEASONS, WHO, day_row, visit_row
 
 PIN_DAY, PINNED = 3, "b2"
 
@@ -20,9 +20,9 @@ def world(pins: dict[str, int]) -> World:
         "villagers": [{"id": v, "name": v, "role": "regular", "source": "draft"} for v in PROBLEMS],
         "ingredients": [], "remedies": [], "recipes": [],
         "lines": [{"id": "l", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Words."}],
-        "visits": [_visit(v, x) for v, xs in PROBLEMS.items() for x in xs],
+        "visits": [visit_row(v, x) for v, xs in PROBLEMS.items() for x in xs],
         "scenes": [{"id": "story", "cast": ["bo"], "lines": ["l"], "source": "draft"}],
-        "days": {"played": [_day(d) for d in DAYS], "unplaced": []},
+        "days": {"played": [day_row(d) for d in DAYS], "unplaced": []},
         "customers": {"pool": pool, "source": "draft"},
     })
     return World(calendar, content)
@@ -37,13 +37,19 @@ def test_a_pinned_visit_takes_its_days_first_morning_seat_and_comes_on_no_other_
     for d in DAYS:
         for slot in SLOTS:
             got, free = coming(PINNED_W, seed, d, slot), coming(FREE, seed, d, slot)
-            assert len(got) == len(free) or d > PIN_DAY, "the day's count is unchanged"
+            assert len(got) == len(free) or d > PIN_DAY or (d, slot) == (PIN_DAY, Slot.AFTERNOON), "the day's count is unchanged"
             who = [WHO[v] for v in got]
             assert len(who) == len(set(who)), "nobody twice in a slot"
             if (d, slot) == (PIN_DAY, Slot.MORNING):
                 assert got[0] == PINNED
             else:
                 assert PINNED not in got
+
+
+def test_a_pinned_villager_comes_no_second_time_on_its_pin_day() -> None:
+    later = [coming(PINNED_W, seed, PIN_DAY, Slot.AFTERNOON) for seed in range(40)]
+    assert sum(map(bool, later)) > 10, "the pin day's afternoon draws someone on many seeds"
+    assert not [got for got in later if WHO[PINNED] in {WHO[v] for v in got}]
 
 
 def test_draws_before_the_pinned_day_are_those_of_the_unpinned_pool_where_it_was_not_drawn() -> None:
