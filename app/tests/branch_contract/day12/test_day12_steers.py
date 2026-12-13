@@ -1,12 +1,11 @@
 """The steered player reaches each state day 12's echo pair waits on (#1080): it buys the cart lot an aimed hand-over
 lacks, lets an aimed promise go once it is made, and holds an aimed visit unmet by ending its slot while another beat is
-at the counter."""
+at the counter. Each control turns that move off and the same half no longer comes."""
 import pytest
 
 from gotobeds_app.sim import check_branches
+from gotobeds_app.sim.branches import steer
 from tests.sim_contract.lib import library
-
-RED = pytest.mark.xfail(strict=True, reason="#1080: the steered player has no such move yet")
 
 
 def _came(beat: str, state: str) -> bool:
@@ -14,16 +13,28 @@ def _came(beat: str, state: str) -> bool:
     return branch.came and not branch.failures
 
 
-@RED
 def test_amos_aimed_handed_over_buys_the_camphor_the_ointment_needs() -> None:
     assert _came("echo_break_12a", "gave_comfrey")
 
 
-@RED
+def test_without_the_cart_lot_bought_amos_is_never_handed_his_ointment(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(steer, "cart_toward", lambda *_: None)
+    assert not _came("echo_break_12a", "gave_comfrey")
+
+
 def test_ivy_aimed_let_go_is_let_go_once_promised() -> None:
     assert _came("echo_break_12a", "let_go")
 
 
-@RED
+def test_without_letting_go_ivy_s_promise_stays_owed(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(steer, "let_promise_go", lambda *_: None)
+    assert not _came("echo_break_12a", "let_go")
+
+
 def test_amos_aimed_unmet_goes_by_unreached_as_his_morning_ends() -> None:
     assert _came("echo_break_12b", "unmet")
+
+
+def test_without_ending_the_slot_ahead_of_him_amos_is_met(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(steer, "hold_unmet", lambda *_: None)
+    assert not _came("echo_break_12b", "unmet")
