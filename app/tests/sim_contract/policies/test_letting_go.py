@@ -37,8 +37,8 @@ def _owing(state: State, *entries: Open, **stock: int) -> State:
     return state_with(state, ledger=entries, stock=tuple(sorted(stock.items())), coming=())
 
 
-def test_the_obliging_and_careful_policies_let_go_and_no_other() -> None:
-    assert sorted(p.name for p in load_policies() if p.lets_go) == ["careful", "yes_to_everything"]
+def test_the_obliging_and_careful_policies_and_the_one_that_waits_for_the_green_let_go_and_no_other() -> None:
+    assert sorted(p.name for p in load_policies() if p.lets_go) == ["careful", "waits_for_the_green", "yes_to_everything"]
 
 
 def test_a_pool_promise_with_no_time_left_to_make_it_is_let_go() -> None:

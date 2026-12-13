@@ -38,7 +38,8 @@ policy: {"name": text,
                       outcomes that do not meet it; `serves` real_problems may leave out `aims_at`, so it has no target and
                       no reach floor, `aims.py`),
          "coverage"?: true (a named walker that brings a scene or route, not a player model: left out of the squeeze
-                     readouts)}
+                     readouts),
+         "spends_from"?: a season id (it pays no years before that season's first day, `players/holding.py`)}
 ```
 
 An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every
