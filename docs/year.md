@@ -63,7 +63,7 @@ issue that writes the slot.
 |---|---|---|---|---|---|---|
 | 1 | Mon 2 Feb, Candlemas | Bryony 1: `bryony_gran_tired`; Wilf's eels, `wilf_eels`; once the tea label is read, you go round Ebba's chair to reach the stove (a riding scene, so no row of its own) | 12 | counter | day | built |
 | 2 | Tue 3 Feb | Josiah's cart, `josiah_cart`, bringing the salt in the morning, when the eels can be salted, and settling on Go on (the bottles go to his cart if there are any); Wilf's eel dare. In the afternoon the cart's two lots, a bag of salt and a bottle of spirits (unchanged by the made remedies: the three-load cycle starts on the first cart day after), each bought with one remedy or plant (the lots file; the cart does not hold this afternoon) | | | day | built |
-| 4 | Thu 5 Feb | Bryony 2: `bryony_tom_cough`. In the afternoon Cobb is introduced on his first Thursday (`cobb_introduced`) | 3 | counter | day | built |
+| 4 | Thu 5 Feb | Bryony 2: `bryony_tom_cough`. Amos's chilblains are the morning's first customer, owing camphor ointment by day 12, and Ivy's are day 5's, by day 13: two pinned pool visits over the one lump of camphor the day-5 cart brings, the first week's squeeze. In the afternoon Cobb is introduced on his first Thursday (`cobb_introduced`) | 3 | counter | day | built |
 | 7 | Sun 8 Feb | The walk to the third post, then Bryony sees you home (`bryony_says_we` close, `bryony_sees_you_home` otherwise), with no customers. Ends the arc | | | day | built |
 
 With "Introduce the shop" on, day 1's morning brings the notes on the wall and the slot passing on End, its

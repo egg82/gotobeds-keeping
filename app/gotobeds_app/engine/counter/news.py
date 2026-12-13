@@ -31,11 +31,15 @@ def candidates(world: World, visit: Visit) -> tuple[News, ...]:
 
 def news_line(state: State, world: World, visit: Visit) -> str | None:
     """The visit's news now: the line it said this stay, else the first unsaid candidate that holds; None for a visit with no news
-    or none left unsaid."""
+    or none left unsaid. On its pinned day a visit passes over a line on `first_case`, which waits for the villager's next
+    ordinary visit."""
     options = candidates(world, visit)
     kept = said_in_stay(state, visit.id)
     if kept is not None and any(n.line == kept for n in options):
         return kept
+    pool = world.content.customers
+    if pool is not None and pool.pinned.get(state.day) == visit.id:
+        options = tuple(n for n in options if n.when is None or all(c.first_case is None for c in n.when.conditions))
     return next((n.line for n in options if not was_said(state, n.line) and (n.when is None or holds(state, world, n.when))), None)
 
 

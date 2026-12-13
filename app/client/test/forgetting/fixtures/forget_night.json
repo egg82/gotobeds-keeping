@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 164,
+ "commands": 160,
  "day": 44,
  "month": 3,
  "day_of_month": 17,
@@ -127,16 +127,7 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 6,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "bog_myrtle",
-   "kind": "ingredient",
-   "name": "Bog myrtle",
-   "icon": "myrtle",
-   "count": 1,
+   "count": 5,
    "no_more": false,
    "ebba_notes": []
   },
@@ -172,7 +163,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 6,
+   "count": 5,
    "no_more": false,
    "ebba_notes": []
   },
@@ -235,7 +226,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 6,
+   "count": 5,
    "no_more": false,
    "ebba_notes": []
   }
@@ -544,9 +535,9 @@
    "hours": 6,
    "fewest": 1,
    "blanks": [
-    "Warm ginger",
     "Barley water",
-    "Sleep tea"
+    "Sleep tea",
+    "Hot salt bag"
    ],
    "workable": true,
    "refused": null,
@@ -656,7 +647,7 @@
   "mornings_slept": 0,
   "sleep_band": 0,
   "memories_spent": 0,
-  "next_memory": "Warm ginger",
+  "next_memory": "Barley water",
   "forgot_ebba": false,
   "kept_label": null,
   "blank_line": {

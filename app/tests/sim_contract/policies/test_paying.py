@@ -181,7 +181,8 @@ def test_the_readout_counts_what_paid_each_lot() -> None:
 
 def test_the_squeezes_are_read_from_the_content_not_named_in_the_readout() -> None:
     keys = set(Trades().squeezes(WORLD))
-    assert "owed:sleep_tea" in keys and "trade:josiah_cart" in keys
+    assert "owed:sleep_tea" in keys and "trade:amos_honey_winter" in keys
+    assert not {"owed:bottled_stock", "owed:salted_eel", "trade:josiah_cart"} & keys, "nothing owes them; Josiah settles before any cart"
     assert not any(k.startswith("owed:") and k.split(":")[1] in {h for s in WORLD.content.sourcing
                                                                  if s.supply.kind == "herb_bed" for h, _ in s.brings} for k in keys)
 
@@ -211,7 +212,7 @@ def test_the_same_run_paid_around_when_it_protects_the_owed_tea() -> None:
 def test_a_run_s_fields_name_its_lots_and_each_squeeze() -> None:
     fields = run_fields(PUTS_IT_OFF.readout.trades, WORLD)
     assert fields["lots"] == PUTS_IT_OFF.readout.trades.bought and fields["squeeze_owed_sleep_tea"] == "bound"
-    assert fields["squeeze_trade_josiah_cart"] in {"bound", "around", "never"}
+    assert fields["squeeze_trade_amos_honey_winter"] in {"bound", "around", "never"}
 
 
 def test_a_policy_s_rows_count_the_runs_each_squeeze_bound_in() -> None:

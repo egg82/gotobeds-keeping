@@ -479,7 +479,11 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   "· Wilf needs it too", "· Wilf and Ivy need it too", "· Wilf and two others need it too"
   (`LedgerView.squeeze`). A unit bought from today's cart is already held, not coming. When the unit went into another
   promise's make, the End sheet's cart line for the one that lapsed says so (docs/decisions/trade.md, "The cart's lots
-  turn in a fixed order").
+  turn in a fixed order"). Amos's chilblains are pinned to day 4 and Ivy's to day 5 (a pool entry's `day`: the first
+  morning seat that day, never drawn on another day in its pinned season), so every game meets this squeeze in its first week over the one lump of
+  camphor the day-5 cart brings, rather than when chance first sends two such asks (design ruling on #1079). Another
+  season may still draw the pinned complaint as an ordinary visit, and it comes as a return. A pinned visit says no news
+  line on how the villager's first case of the season went: that line waits for their next ordinary visit.
 - **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
   Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
 - `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the

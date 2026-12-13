@@ -241,6 +241,131 @@
  "customers": [
   {
    "villager": {
+    "id": "amos",
+    "name": "Amos Rook",
+    "portrait": "amos"
+   },
+   "book": {
+    "villager": {
+     "id": "amos",
+     "name": "Amos Rook",
+     "portrait": "amos"
+    },
+    "trades": "He brings a pear every autumn, because Ebba liked them.",
+    "ebba": [
+     "Amos, for his shoulder after a cold Saturday winding the church clock. Rub it in warm."
+    ]
+   },
+   "entries": [
+    {
+     "id": "amos_sexton",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "He is the sexton. Every Saturday he chalks the water mark on the church door, then climbs the tower to wind the church clock.",
+     "written": {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "years_ahead": 0,
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "closed_by": null,
+     "record": null
+    },
+    {
+     "id": "case_amos_ache_sprain",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Amos pulled his wrist winding the church clock and wanted a mustard plaster. It was swollen, but the damp made no difference to it.",
+     "written": {
+      "day": 1,
+      "month": 2,
+      "day_of_month": 2,
+      "weekday": "monday",
+      "years_ahead": 0,
+      "feast": {
+       "id": "candlemas",
+       "name": "Candlemas",
+       "hour": null
+      },
+      "village_names": [],
+      "moon": "waning_gibbous",
+      "events": [],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_amos_hands_chilblains",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Amos wanted a poultice for his fingers. They burned and had gone red, but the skin was whole.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "amos",
+      "name": "Amos Rook",
+      "portrait": "amos"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "villager": {
     "id": "bryony",
     "name": "Bryony Teale",
     "portrait": "bryony"
@@ -294,6 +419,41 @@
        "Gran gave the sexton a piece of her mind on Saturday. She isn't low."
       ]
      }
+    },
+    {
+     "id": "bryony_tom_lady_day",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She is to marry Tom Reeder at Lady Day.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "closed_by": null,
+     "record": null
     },
     {
      "id": "case_bryony_tom_cough",
@@ -361,6 +521,231 @@
      "who": null,
      "closed_by": null,
      "record": null
+    }
+   ]
+  },
+  {
+   "villager": {
+    "id": "hob",
+    "name": "Hob Dunnage",
+    "portrait": "hob"
+   },
+   "book": {
+    "villager": {
+     "id": "hob",
+     "name": "Hob Dunnage",
+     "portrait": "hob"
+    },
+    "trades": "He pays for his chest syrup in butter from his dairy.",
+    "ebba": [
+     "Hob. Two spoons of the syrup. He will try for three, so keep the jar on the high shelf."
+    ]
+   },
+   "entries": [
+    {
+     "id": "hob_dairy",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "He keeps the dairy.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "closed_by": null,
+     "record": null
+    },
+    {
+     "id": "case_hob_cough_chesty",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Hob wanted elderberry syrup for a cold going to his chest. It rattled of a morning, and there was no fever.",
+     "written": {
+      "day": 4,
+      "month": 2,
+      "day_of_month": 5,
+      "weekday": "thursday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Cobb"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "hob",
+      "name": "Hob Dunnage",
+      "portrait": "hob"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "villager": {
+    "id": "ivy",
+    "name": "Ivy Pask",
+    "portrait": "ivy"
+   },
+   "book": {
+    "villager": {
+     "id": "ivy",
+     "name": "Ivy Pask",
+     "portrait": "ivy"
+    },
+    "trades": "She pays in eggs from her hens.",
+    "ebba": []
+   },
+   "entries": [
+    {
+     "id": "ivy_widowed",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "She lost her husband last year, after nursing him through a long illness.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": null
+    },
+    {
+     "id": "case_ivy_stomach_bad",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ivy wanted warm ginger for a chill on her stomach. It came on after a supper of mutton she'd kept too long, and she had a fever.",
+     "written": {
+      "day": 2,
+      "month": 2,
+      "day_of_month": 3,
+      "weekday": "tuesday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
+    },
+    {
+     "id": "case_ivy_hands_chilblains",
+     "hand": "mine",
+     "kind": "fact",
+     "text": "Ivy wanted goose fat for her fingers. They were hot and red and itching, and the skin wasn't split.",
+     "written": {
+      "day": 5,
+      "month": 2,
+      "day_of_month": 6,
+      "weekday": "friday",
+      "years_ahead": 0,
+      "feast": null,
+      "village_names": [
+       "Carter"
+      ],
+      "moon": "waning_gibbous",
+      "events": [
+       {
+        "id": "carter",
+        "name": "The carter",
+        "hour": null
+       }
+      ],
+      "closed": [],
+      "season": "winter",
+      "weather": "fog"
+     },
+     "who": {
+      "id": "ivy",
+      "name": "Ivy Pask",
+      "portrait": "ivy"
+     },
+     "closed_by": null,
+     "record": {
+      "lines": [
+       "Not seen to."
+      ]
+     }
     }
    ]
   },
@@ -930,26 +1315,26 @@
      "record": null
     },
     {
-     "id": "case_wilf_stomach_chill",
+     "id": "case_wilf_cough_chesty",
      "hand": "mine",
      "kind": "fact",
-     "text": "Wilf's mother sent him for peppermint water for his belly. It hurt the same whether he'd eaten or not, and he had a fever.",
+     "text": "Wilf's mother sent him for coltsfoot. His cough rattled, and he had no fever.",
      "written": {
-      "day": 5,
+      "day": 4,
       "month": 2,
-      "day_of_month": 6,
-      "weekday": "friday",
+      "day_of_month": 5,
+      "weekday": "thursday",
       "years_ahead": 0,
       "feast": null,
       "village_names": [
-       "Carter"
+       "Cobb"
       ],
       "moon": "waning_gibbous",
       "events": [
        {
-        "id": "carter",
-        "name": "The carter",
-        "hour": null
+        "id": "cobb",
+        "name": "Cobb",
+        "hour": 10
        }
       ],
       "closed": [],
