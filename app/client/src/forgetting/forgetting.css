@@ -24,6 +24,8 @@
   width: calc(var(--iu) * 9px); height: calc(var(--iu) * 9px); border-radius: 50%; border: calc(var(--iu) * 1.5px) solid var(--g5);
   border-image: none; background: #050605; color: var(--amb); line-height: 1; font-size: .9em; }
 .th .obj.fg-knot.cut { border-color: var(--amb); }
+.th .obj.fg-knot.refused { animation: retie .3s steps(4); }
+@keyframes retie { 25% { translate: calc(-50% - var(--u) * 2px) -50%; } 75% { translate: calc(-50% + var(--u) * 2px) -50%; } }
 
 .fg-herb { position: absolute; z-index: 2; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: 2px;
   width: max-content; }
@@ -58,12 +60,9 @@
 .fg-loose { position: absolute; width: calc(var(--iu) * 8px); height: calc(var(--iu) * 10px); overflow: visible; transform-origin: 0 0;
   left: calc(100% + var(--iu) * 1px); top: calc(100% + var(--iu) * 1px);
   fill: none; stroke: #050605; stroke-width: calc(var(--iu) * 2px); stroke-linecap: round; pointer-events: none; z-index: 1; }
-/* the end leaves the corner facing away from the bundle's centre and runs on outward; drawn heading down-right from its anchor */
-.fg-loose[data-out$="left"] { left: calc(var(--iu) * -1px); }
-.fg-loose[data-out^="top"] { top: calc(var(--iu) * -1px); }
-.fg-loose[data-out="top-right"] { transform: scaleY(-1); }
-.fg-loose[data-out="top-left"] { transform: scale(-1, -1); }
-.fg-loose[data-out="bottom-left"] { transform: scaleX(-1); }
+/* the end leaves a corner on the side facing away from the bundle's centre and always hangs down, so a top corner starts just inside the tile's top edge and never rises over the sheet's header; drawn heading down-right from its anchor */
+.fg-loose[data-out$="left"] { left: calc(var(--iu) * -1px); transform: scaleX(-1); }
+.fg-loose[data-out^="top"] { top: calc(var(--iu) * 1px); }
 .fg-smoke { position: absolute; left: 50%; bottom: 80%; translate: -50% 0; width: calc(var(--iu) * 9px); height: calc(var(--iu) * 14px); overflow: visible;
   fill: none; stroke: var(--g8); stroke-width: calc(var(--iu) * 2px); stroke-linecap: round; opacity: .75; pointer-events: none; }
 .fg-loose path, .fg-smoke path { vector-effect: non-scaling-stroke; }
