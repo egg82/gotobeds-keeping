@@ -45,7 +45,9 @@ async function stub(page, state) {
 function drawn() {
   const pane = document.querySelector('.counter > .scene-pane:not(.none)');
   const [wall, ctop] = ['.band-top', '.surface'].map((s) => document.querySelector(`.counter > ${s}`).getBoundingClientRect());
-  const room = { left: Math.min(wall.left, ctop.left), top: Math.min(wall.top, ctop.top), right: Math.max(wall.right, ctop.right), bottom: Math.max(wall.bottom, ctop.bottom) };
+  // On a phone the causeway and the step take the wall's place above the strip (#1016); every other picture covers the room.
+  const aloft = document.querySelector('[data-layout="tall"]') !== null && ['window', 'step'].includes(pane?.dataset.backdrop);
+  const room = aloft ? wall : { left: Math.min(wall.left, ctop.left), top: Math.min(wall.top, ctop.top), right: Math.max(wall.right, ctop.right), bottom: Math.max(wall.bottom, ctop.bottom) };
   const go = document.querySelector('.slip .go');
   const r = pane?.getBoundingClientRect();
   const g = go?.getBoundingClientRect();
