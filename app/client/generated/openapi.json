@@ -2575,6 +2575,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -2614,6 +2625,7 @@
           "hours",
           "years",
           "workable",
+          "refused",
           "sticks_mark",
           "mark_on",
           "first"
@@ -4027,6 +4039,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "short_of_memories": {
             "type": "boolean",
             "title": "Short Of Memories"
@@ -4066,6 +4089,7 @@
           "fewest",
           "blanks",
           "workable",
+          "refused",
           "short_of_memories",
           "sticks_mark",
           "mark_on",
@@ -5828,6 +5852,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "holds_till": {
             "$ref": "#/components/schemas/DayView"
           },
@@ -5867,6 +5902,7 @@
           "years",
           "side",
           "workable",
+          "refused",
           "holds_till",
           "sticks_mark",
           "mark_on",
@@ -6778,6 +6814,36 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
+          "spent_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "releasing",
+                  "stay_up"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spent By"
+          },
+          "rules_out_stay_up": {
+            "type": "boolean",
+            "title": "Rules Out Stay Up"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -6829,6 +6895,9 @@
           "sleeps",
           "later",
           "workable",
+          "refused",
+          "spent_by",
+          "rules_out_stay_up",
           "sticks_mark",
           "mark_on",
           "one_tap",
@@ -7991,6 +8060,23 @@
               }
             ]
           },
+          "night_taken_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "releasing",
+                  "forgetting",
+                  "calling_back",
+                  "keeping"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Night Taken By"
+          },
           "trust": {
             "items": {
               "$ref": "#/components/schemas/TrustView"
@@ -8149,6 +8235,7 @@
           "call_work",
           "forget_work",
           "stay_up",
+          "night_taken_by",
           "trust",
           "costs",
           "chalk",
@@ -8188,6 +8275,36 @@
           "workable": {
             "type": "boolean",
             "title": "Workable"
+          },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
+          "spent_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "releasing",
+                  "stay_up"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Spent By"
+          },
+          "rules_out_releasing": {
+            "type": "boolean",
+            "title": "Rules Out Releasing"
           }
         },
         "type": "object",
@@ -8195,7 +8312,10 @@
           "hours",
           "sleeps",
           "later",
-          "workable"
+          "workable",
+          "refused",
+          "spent_by",
+          "rules_out_releasing"
         ],
         "title": "StayUpView",
         "description": "Staying up the night, done in the back room by the `stay_up` command: its commit preview."

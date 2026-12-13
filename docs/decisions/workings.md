@@ -26,8 +26,15 @@ Nights are the scarce thing; each working's price lands where the player can't i
   2026-11-30) is a sleepless night buying an extra night of work; it is offered at night, once a night, buying a night
   slot's 6 hours, and excludes a releasing in both orders: a night spends at most one morning, or one slept-through
   morning would pay twice. The morning then passes as a releasing's does. It is offered only on a night with work that
-  can be done tonight, now or once its hours are bought (refused `no_work_tonight` otherwise): a morning is never lost
-  for nothing (#746).
+  can be done tonight, now or once its hours are bought, and a releasing is not that work, since the stay-up rules it out
+  (refused `no_work_tonight` otherwise): a morning is never lost for nothing (#746, #974). A back-room card greyed because tomorrow morning is already spent says so on the card, keyed on the refusal code and
+  on what spent it (a releasing or a stay-up): "Not tonight. Unthreading has already cost tomorrow morning's sleep." or
+  "Not tonight. Staying up has already cost tomorrow morning's sleep." (#974). Every other greyed night-taking card says
+  why too, keyed on the refusal code and on `night_taken_by`, the working that took the night's hours: a card left over
+  after an unthreading says the unthreading line, after a forgetting, a calling back or a tied-off keeping (a threading or
+  a renewal) its own "has already taken the night", and when no night is left at all, "Nothing more can be done tonight."
+  A greyed card keeps its ordinary layout and title, and a forgetting short of memories keeps its own line (#974). It draws as Stay up's does, the idle frame on the dark panel at full opacity with light words, never on pale paper, and its reason reads at 4.5:1 or better (pinned by `app/client/render/room/greyed-slip.mjs`). Before the player commits, while a releasing is still owed, Stay up's own line adds "No unthreading tonight after
+  this", and an unthreading's adds "No staying up tonight after this" while Stay up is still open (#974).
 - **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
   forgetting's preview. A price you pick becomes "the jar I never use". Forgetting resets that recipe's mastery count,

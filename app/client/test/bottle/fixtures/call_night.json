@@ -375,6 +375,7 @@
    "hours": 6,
    "years": 7,
    "workable": true,
+   "refused": null,
    "sticks_mark": true,
    "mark_on": {
     "day": 153,
@@ -419,8 +420,12 @@
    "weather": "fog"
   },
   "later": [],
-  "workable": true
+  "workable": true,
+  "refused": null,
+  "spent_by": null,
+  "rules_out_releasing": false
  },
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

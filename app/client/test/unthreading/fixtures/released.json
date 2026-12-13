@@ -315,8 +315,12 @@
     "weather": "rain"
    },
    "later": [],
-   "workable": false
+   "workable": false,
+   "refused": "already_asleep",
+   "spent_by": "releasing",
+   "rules_out_releasing": false
   },
+  "night_taken_by": "releasing",
   "trust": [
    {
     "patron": {
