@@ -334,9 +334,9 @@ played days before the walk. The simulator holds the target: the policies that n
 retuned; the scenes that wait on the step must come in some run that reaches it (the yes policy's seeds 1 to 6, and the
 two routes below) or be held under an issue (`app/gotobeds_app/sim/story/pace_held.json`, empty). Two front-door signs come only to a
 particular way of playing, so each has a named route, played with one seed, that must bring its own scene (`scene` in
-`policies.json`): `keeps_the_years` ("works the back room but never pays the last years") reaches the step on day 125
+`policies.json`): `keeps_the_years` ("works the back room but never pays the last years") reaches the step on day 164
 and Amos's sign on day 215, and `lets_bryony_down` ("promises Bryony and lets her down, works the back room, lets the
-almswoman's ring give way so the ferryman's is renewed, forgets to stay ahead of the years") reaches the step on day 150 and Bryony's sign on her day-162 visit. The step is the eighth
+almswoman's ring give way so the ferryman's is renewed, forgets to stay ahead of the years") reaches the step on day 185 and Bryony's sign on day 261. The step is the eighth
 counted working and only seven can be paid in years before the walk (42 of the 45), so a route that outlasts the walk
 needs a forgetting, which spends memories; the second route makes each recipe once (`stocks`) so there are memories to
 spend. Bryony is wary only through a promise that lapses, since a visit let go moves no trust, so that route promises
