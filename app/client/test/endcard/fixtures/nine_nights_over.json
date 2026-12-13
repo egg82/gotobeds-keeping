@@ -42,15 +42,6 @@
    "ebba_notes": []
   },
   {
-   "id": "linctus",
-   "kind": "remedy",
-   "name": "Chest linctus",
-   "icon": "linctus",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
    "id": "sundew",
    "kind": "ingredient",
    "name": "Sundew",
