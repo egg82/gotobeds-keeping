@@ -7,13 +7,14 @@ from collections.abc import Iterator
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
-    DECLINED, TRADE_HOURS, Burn, CallBack, Command, Decline, EndSlot, Make, Next, Renew, Reply, Serve, SetAside,
+    DECLINED, TRADE_HOURS, Burn, CallBack, Choose, Command, Decline, EndSlot, Make, Next, Refused, Renew, Reply, Serve, SetAside,
     Slot, Source, State, Recipe, Thread, Trade, Visit, WaitFor, World, call_work, counter, forget_work, guided_open, known_recipes, makeable,
-    memories_at_stake, night_work, offers, room_after_next, standing, stopped, takes_last_years,
+    memories_at_stake, night_work, offers, room_after_next, standing, stopped, takes_last_years, apply,
 )
 from gotobeds_app.minigames import bottle, forget, ring
 
 from ..players import Player, source_for, working_player
+from ..players.declining import Declined, Why, promised_kind
 from ..players.picks import take
 from .holds.guided import LAPSED, leaves_alone
 from .holds.late import AFTER
@@ -169,10 +170,27 @@ def _spares_years(state: State, world: World, aims: tuple[Aim, ...], command: Co
     return owed == 0 or room is not None and room >= owed
 
 
+def short_of_years(state: State, world: World, command: Command) -> Declined | None:
+    """In place of `command` when it promises a keeping or a calling back and the keepings and callings back then owed
+    outnumber those the years pay for before the last: a decline of it; None to let `command` stand."""
+    if not isinstance(command, Serve | Choose):
+        return None
+    try:
+        after = apply(state, command, world)
+    except Refused:
+        return None
+    kind = promised_kind(state, after, command.visit)
+    owed = sum(o.works is not None or o.calls is not None for o in after.ledger)
+    room = room_after_next(state, world)
+    return Declined(command.visit, Why.YEARS, kind) if kind in ("works", "calls") and owed > (
+        0 if room is None else room + 1) else None
+
+
 def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, delays: bool = False) -> Player:
     """A player that plays each aimed beat into its state and otherwise plays as `diligent` does. It never waits, since
     a wait lets an aimed beat go unplayed, unless `waits`. Unless `walks`, it also never takes a working that brings the
-    years to the limit: the walk into the marsh at dawn leaves no later beat to come. With `delays`, it sets a held remedy aside for a
+    years to the limit: the walk into the marsh at dawn leaves no later beat to come, and declines at the counter a keeping
+    or calling back it could not then pay for (`short_of_years`). With `delays`, it sets a held remedy aside for a
     commission only on its due day (`working_player`)."""
     avoid = frozenset(a for a, s in aims if s in LEAVE_ALONE)
     last: list[tuple[State, World, Library, Command | None]] = []
@@ -187,13 +205,13 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
     def player(state: State, library: Library, world: World, rng: random.Random) -> Command:
         command = aimed(state, library, world)
         if command is not None:
-            return command
+            return command if walks else short_of_years(state, world, command) or command
         command = working_player(state, library, world, rng, obliging=False, avoid=avoid, delays=delays)
         if isinstance(command, WaitFor) and not waits or (
                 not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state, world)) or (
                 not _spares_years(state, world, aims, command)):
             return EndSlot()
-        return command
+        return command if walks else short_of_years(state, world, command) or command
 
     return player
 

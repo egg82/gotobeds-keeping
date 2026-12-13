@@ -7,11 +7,12 @@ what no way reaches once the promises ahead have theirs, though the engine, read
 import random
 
 from gotobeds_app.engine import (
-    Choose, Decline, Make, Next, Open, Serve, Slot, Source, State, apply, cart_days, counter, lots_on, offers, recipe_for,
+    Choose, Make, Open, Serve, Slot, Source, State, apply, cart_days, counter, lots_on, offers, recipe_for,
 )
 from gotobeds_app.engine.state import replace as state_with
 from gotobeds_app.engine.supply.finish import finish_refusal
 from gotobeds_app.sim import play
+from gotobeds_app.sim.players.declining import Declined, PassedBy, Why, promised_kind
 from gotobeds_app.sim.players.securing import _withheld, path_step, wayless
 from gotobeds_app.sim.policies import load_policies, variants
 from gotobeds_app.sim.policies.runs import policy_player
@@ -106,8 +107,9 @@ def test_a_night_work_ask_at_the_counter_is_declined() -> None:
     beat = counter(state, WORLD)
     assert beat is not None
     pick = next(iter(WORLD.content.visit_by_id[beat].on_outcome))
-    assert any(o.at_night for o in apply(state, Choose(beat, pick), WORLD).ledger if o.visit == beat)
-    assert _careful(state) == Decline(beat)
+    after = apply(state, Choose(beat, pick), WORLD)
+    assert any(o.at_night for o in after.ledger if o.visit == beat)
+    assert _careful(state) == Declined(beat, Why.NIGHT_WORK, promised_kind(state, after, beat))
 
 
 def _one_lot_serve() -> tuple[State, Serve, str, int]:
@@ -136,4 +138,4 @@ def test_a_promise_that_takes_the_way_another_promise_needs_is_not_made() -> Non
     ahead = state_with(alone, ledger=(Open(other, day, owes=remedy),))
     assert _withheld(alone, WORLD, serve) is None
     assert wayless(ahead, WORLD) == frozenset() and wayless(apply(ahead, serve, WORLD), WORLD) == {serve.visit}
-    assert _withheld(ahead, WORLD, serve) == Next()
+    assert _withheld(ahead, WORLD, serve) == PassedBy(serve.visit, Why.CAPACITY, "owes")

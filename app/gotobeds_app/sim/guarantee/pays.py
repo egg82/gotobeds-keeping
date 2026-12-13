@@ -52,3 +52,10 @@ def settled_rows(runs: Sequence[Lapses]) -> list[dict[str, int | str]]:
     week = sum(r.first_let_go is not None and r.first_let_go <= FIRST_WEEK for r in runs)
     first = min((r.first_let_go for r in runs if r.first_let_go is not None), default=None)
     return [*rows, {"season": "-", "runs": len(runs), "first_week_runs": week, "earliest": "-" if first is None else first}]
+
+
+def declined_rows(runs: Sequence[Lapses]) -> list[dict[str, int | str]]:
+    """Over a policy's runs: per reason, week and kind of promise, the promises turned down at the counter."""
+    total = sum((r.declined for r in runs), Counter[tuple[str, int, str]]())
+    return [{"why": why, "week": week, "kind": kind, "runs": len(runs), "declined": n}
+            for (why, week, kind), n in sorted(total.items())]

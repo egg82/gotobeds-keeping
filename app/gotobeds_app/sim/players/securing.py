@@ -8,7 +8,8 @@ that brings the input, with a price from the shelf for it. On that view:
 
 - before a promise is made (a serve, pick or term), the run asks whether every promise still has a way, read by the
   engine's own `finish_refusal` on the state the promises ahead leave each one; when the new one leaves any without a
-  way, it does not promise: it declines an offer, and lets an ordinary customer go;
+  way, it does not promise: it declines an offer, and lets an ordinary customer go, each for `Why.CAPACITY`
+  (`declining.py`);
 - in an afternoon, when a lot claimed has no price on the shelf, it first takes the sourcing that brings one (the herb
   bed's plants pay the cart), then, for the promise due soonest still lacking an input, the sourcing that brings the
   input when `Source` accepts it now;
@@ -24,7 +25,7 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass
 
 from gotobeds_app.engine import (
-    Choose, Command, Decline, Make, Next, Open, Refused, Serve, SetAside, Slot, Source, Sourcing, State, Terms, World,
+    Choose, Command, Make, Open, Refused, Serve, SetAside, Slot, Source, Sourcing, State, Terms, World,
     apply, counter, is_offer, recipe_for, sourceable,
 )
 from gotobeds_app.engine.state import replace
@@ -32,6 +33,7 @@ from gotobeds_app.engine.stock import take
 from gotobeds_app.engine.supply.comes import comes_in, is_lot
 from gotobeds_app.engine.supply.finish import finish_refusal
 
+from .declining import Declined, PassedBy, Why, promised_kind
 from .stocking import stock_ahead
 
 PROMISING = (Serve, Choose, Terms)
@@ -124,8 +126,9 @@ def _withheld(state: State, world: World, command: Command) -> Command | None:
     if not made or not wayless(after, world) - wayless(state, world):
         return None
     if is_offer(world, command.visit):
-        return Decline(command.visit)
-    return Next() if counter(state, world) == command.visit else None
+        return Declined(command.visit, Why.CAPACITY, promised_kind(state, after, command.visit))
+    return PassedBy(command.visit, Why.CAPACITY, promised_kind(state, after, command.visit)) \
+        if counter(state, world) == command.visit else None
 
 
 def path_step(state: State, world: World) -> Source | None:
@@ -149,13 +152,21 @@ def _due_today(state: State, world: World, command: Make) -> bool:
 def securing[L](player: Callable[[State, L, World, random.Random], Command]) -> Callable[[State, L, World, random.Random], Command]:
     """`player`, except that it does not make a promise that leaves a promise without a way (`_withheld`), and the
     promises' path step (`path_step`) and then the stock-ahead buyer have their turn before anything but a setting aside
-    or a make for a promise due today; the path step comes before any other make."""
-    @functools.wraps(player)
-    def secured(state: State, library: L, world: World, rng: random.Random) -> Command:
+    or a make for a promise due today; the path step comes before any other make. Asked once per state, as the run asks
+    again for each retry: `player` is the steered player, whose answer for a state never changes."""
+    last: list[tuple[State, Command]] = []
+
+    def chosen(state: State, library: L, world: World, rng: random.Random) -> Command:
         command = player(state, library, world, rng)
         if isinstance(command, SetAside) or isinstance(command, Make) and _due_today(state, world, command):
             return command
         if isinstance(command, Make):
             return path_step(state, world) or command
         return _withheld(state, world, command) or path_step(state, world) or stock_ahead(state, world) or command
+
+    @functools.wraps(player)
+    def secured(state: State, library: L, world: World, rng: random.Random) -> Command:
+        if not last or last[0][0] is not state:
+            last[:] = [(state, chosen(state, library, world, rng))]
+        return last[0][1]
     return secured
