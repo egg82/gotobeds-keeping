@@ -5,8 +5,8 @@ counts its streams' draws in `State.draws`, nothing more, so a replay says the s
 Two draws per closing: stream `idle.off`, a shuffle bag (`chance.py`) of `off_one_in` tokens, one of them off, says
 whether this is the off one; then `idle.<plain|off>.<season>` picks the vignette from the day's pool of its kind. The pick
 is the year's bag: every vignette the bags say is written to `State.said` (`said.py`), and the pick is made among the
-pool's vignettes not yet said, so none is said twice in a year until every one the day's pool holds has been; then the
-whole pool. An off vignette is said once a save: an off draw whose pool holds only ones already said closes on a plain
+pool's vignettes not yet said, the season's own before any that name no season, so none is said twice in a year until
+every one the day's pool holds has been; then the whole pool. An off vignette is said once a save: an off draw whose pool holds only ones already said closes on a plain
 vignette instead, so once all are said every closing is plain.
 
 A closing is the first of these that applies, and only the last draws from the season's bags, so the guarantees above
@@ -138,12 +138,14 @@ def _closing(state: State, world: World) -> Closing | None:
 
 
 def _bagged(state: State, world: World, idle: Idle, off: bool) -> tuple[Vignette, State]:
-    """The next vignette of that kind from the day's pool: one not yet said, while the pool holds one."""
+    """The next vignette of that kind from the day's pool: one not yet said, while the pool holds one, and the season's own
+    before any season-less one."""
     season = world.calendar.facts(state.day).season
     pool = idle.pool(off, season, state.day)
     said = {line for _, line, _ in state.said}
     fresh = tuple(v for v in pool if v.line not in said)
-    return draw(state, f"idle.{'off' if off else 'plain'}.{season}", fresh or pool)
+    own = tuple(v for v in fresh if v.season is not None)
+    return draw(state, f"idle.{'off' if off else 'plain'}.{season}", own or fresh or pool)
 
 
 def slot_done(state: State, world: World) -> bool:
