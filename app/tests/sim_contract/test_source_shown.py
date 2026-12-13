@@ -52,8 +52,9 @@ def test_a_named_pays_is_held_to_what_it_names_not_to_the_listed_price() -> None
 
 def test_a_named_pays_the_engine_does_not_take_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
     state, world, shown, other = _paid_two_ways()
-    real = apply
-    monkeypatch.setattr("gotobeds_app.sim.sourcing.apply", lambda s, c, w: real(s, Source(c.sourcing), w))
+    def unpaid(s: State, command: Source, w: World) -> State:
+        return apply(s, Source(command.sourcing), w)
+    monkeypatch.setattr("gotobeds_app.sim.sourcing.apply", unpaid)
     assert attempt_source(state, Source(shown.sourcing.id, other), world)[1]
 
 

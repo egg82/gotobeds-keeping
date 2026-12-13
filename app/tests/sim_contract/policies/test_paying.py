@@ -136,7 +136,7 @@ def test_the_policy_that_delays_sets_nothing_aside_before_the_due_day() -> None:
 
 def test_the_policies_that_delay_pay_by_each_strategy_once() -> None:
     delayers = [p for p in POLICIES.values() if p.delays]
-    assert sorted(p.pays for p in delayers) == sorted(STRATEGIES)
+    assert sorted(str(p.pays) for p in delayers) == sorted(STRATEGIES)
 
 
 def test_the_delaying_variants_differ_from_puts_it_off_only_in_what_they_pay_with() -> None:
