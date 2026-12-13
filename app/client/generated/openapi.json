@@ -2545,6 +2545,17 @@
             "type": "string",
             "title": "Name"
           },
+          "left_with_you": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Left With You"
+          },
           "due": {
             "anyOf": [
               {
@@ -2635,6 +2646,7 @@
           "villager",
           "ring",
           "name",
+          "left_with_you",
           "due",
           "stays_until",
           "let_go",

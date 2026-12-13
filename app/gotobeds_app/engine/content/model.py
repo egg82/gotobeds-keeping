@@ -122,6 +122,9 @@ class Reply:
     stays_until: int | None = None
     """The last day a lapsed commission for this reply's `calls` can still be called back, from the night listing, as
     the guided First (`back_room/call.py`); None: a lapse ends it. Set only beside `calls`."""
+    left_with_you: str | None = None
+    """What the patron left with the shop when the commission lapsed, with its article ("the mare's browband"): what the
+    night slip's let-go sends back. Set exactly when `stays_until` is (the content check says when it is missing)."""
     asker: str | None = None
     """Who asked outright for the keeping `works` promises (story bible, "Never asked, never owed"): a villager id, or
     `"shop"` when the shopkeeper asked for it themself. Set exactly when `works` is."""

@@ -8,7 +8,7 @@ engine cannot list, so any state, and night work records it only from that day's
 (`standing/patrons.py`, `TRUST_FOR`; a reply's `credits` moves another patron's; a remedy owed at the counter
 moves it only once it can be handed over, `handed.py`) and fall by one per promise that can still break, never below the bond once
 reached; asking cannot be unsaid, nor a way's piece unwritten, nor an entry meeting a fate unwritten, and one not
-written yet can come to be while its `learned` can still hold; a ring, the marsh's hold and the heavier of two costs may stand in any band. Visits only one of which can move trust (waiting on one
+written yet can come to be while its `learned` can still hold; a ring, the marsh's hold, the heavier of two costs and a promise lapsed may stand in any band. Visits only one of which can move trust (waiting on one
 beat in disjoint states, or one waiting on the other going unserved) count once, at the best of them.
 
 A lapsed calling that stays (`back_room/call.py`) is still owed until its last day.
@@ -153,7 +153,7 @@ def _cond(state: State, world: World, c: When, before: Pos, given: Given, path: 
         return True
     if c.asked is not None:
         return "asked" in c.states or never_asked(state, c.asked)
-    if c.ring is not None or c.heavier is not None or c.returned is not None or c.slept is not None or c.made is not None or c.clue is not None:
+    if c.ring is not None or c.heavier is not None or c.returned is not None or c.slept is not None or c.made is not None or c.clue is not None or c.lapsed is not None:
         return True
     if c.way is not None:
         return any(s != "unstarted" for s in c.states) or way_state(state, world, c.way) == "unstarted"

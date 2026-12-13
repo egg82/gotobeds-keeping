@@ -86,6 +86,9 @@ whose heading is not in that file.
   and on what day, from the server; the first time, a line says what the two cost.
 - [A dilemma leaves two standing, and the page says so](decisions/counter.md): a case marked `dilemma` has two true
   conditions, both cure, and the page says no mark chooses between them.
+- [A promise that lapsed is read from what was promised](decisions/counter.md): a visit that stands `none` after work was
+  promised is read back to the reply that owed it, so a scene can answer that promise, and a diagnosis opened and never
+  served promised nothing.
 - [A person-reading offers two humane responses](decisions/counter.md): a person-reading's one condition takes two
   responses that differ in values, both meeting it at the same trust, each with its own mark.
 

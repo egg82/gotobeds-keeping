@@ -56,7 +56,12 @@ export class FakeElement {
   }
   replaceChildren(...kids: Kid[]): void { this.kids.length = 0; this.append(...kids); }
   prepend(...kids: Kid[]): void { const rest = this.kids.splice(0); this.append(...kids, ...rest); }
-  remove(): void { this.parent?.kids.splice(this.parent.kids.indexOf(this), 1); }
+  insertBefore(kid: FakeElement, before: FakeElement | null): void {
+    kid.parent = this;
+    this.kids.splice(before === null ? this.kids.length : this.kids.indexOf(before), 0, kid);
+  }
+  get isConnected(): boolean { return this.parent !== null; }
+  remove(): void { this.parent?.kids.splice(this.parent.kids.indexOf(this), 1); this.parent = null; }
   focus(): void { this.ownerDocument.focused = this; }
   change(): void { for (const c of this.changers) c({}); }
   click(): void { for (const c of this.clickers) c({}); }

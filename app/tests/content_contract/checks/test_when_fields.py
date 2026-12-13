@@ -6,11 +6,13 @@ import pytest
 
 from gotobeds_app.engine import When
 from gotobeds_app.engine.content.kinds.when_data import CONDITION_KEYS, when_from_data
+from gotobeds_app.engine.fields import Fault
 
 SAMPLES: dict[str, str | list[str]] = {
     "beat": "a", "trust": "a", "hold": "a", "asked": "a", "terms": "a", "ending": "a", "door": "a", "fiction": "a",
     "way": "a", "ring": "a", "heavier": ["a", "b"], "fate": "a", "returned": "today", "slept": "today", "clue": "a", "said": "a", "years": "spent",
     "season": "today", "weather": "today", "calendar": "a", "first_case": "a", "made": "any",
+    "lapsed": ["a"],
 }
 """One value of each condition kind's key, as the data writes it."""
 
@@ -18,7 +20,16 @@ SAMPLES: dict[str, str | list[str]] = {
 def test_every_condition_kind_has_a_sample_and_a_field() -> None:
     assert set(SAMPLES) == set(CONDITION_KEYS), "a new kind of `when` needs a sample here"
     assert set(CONDITION_KEYS) <= {f.name for f in fields(When)}
-    assert {f.name for f in fields(When)} - set(CONDITION_KEYS) == {"states", "also", "within"}
+    assert {f.name for f in fields(When)} - set(CONDITION_KEYS) == {"states", "also", "within", "job"}
+
+
+def test_a_job_rides_only_on_terms() -> None:
+    parsed = when_from_data({"terms": "a", "job": "v", "is": ["x"]}, "when")
+    assert (parsed.terms, parsed.job) == ("a", "v")
+    assert when_from_data({"terms": "a", "is": ["x"]}, "when").job is None
+    with pytest.raises(Fault) as refused:
+        when_from_data({"trust": "a", "job": "v", "is": ["x"]}, "when")
+    assert (refused.value.where, refused.value.reason) == ("when.job", "conflicting_fields")
 
 
 @pytest.mark.parametrize("kind", sorted(SAMPLES))

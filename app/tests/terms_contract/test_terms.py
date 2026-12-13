@@ -9,8 +9,9 @@ import pytest
 from gotobeds_app.services import shipped
 from gotobeds_app.engine import (
     Choose, EndSlot, Next, Refused, Serve, State, Terms, Thread, World, apply, counter, from_wire, last_kind, new_game,
-    tags_known, terms_offered, to_wire,
+    tags_known, terms_offered, to_wire, When,
 )
+from gotobeds_app.engine.passing.beat_state import holds
 from tests.guided import unheld
 
 LIB = shipped()
@@ -63,6 +64,13 @@ def test_a_rarity_goes_into_stock_when_the_ring_is_tied() -> None:
     done = threaded(apply(promised(), Terms(WAT, "wat_chestnuts"), world()))
     assert dict(done.results)[WAT] != "none" and done.held("horse_chestnut") == 2
     assert last_kind(done, world(), "wat") == "rarity"
+
+
+def test_a_when_naming_a_job_reads_that_job_and_not_the_patrons_last() -> None:
+    done = threaded(apply(promised(), Terms(WAT, "wat_chestnuts"), world()))
+    on = [When(None, ("rarity",), terms="wat", job=job) for job in (WAT, "wat_sedge_rings")]
+    assert [holds(done, world(), w) for w in on] == [True, False]
+    assert not holds(apply(promised(), Terms(WAT, "wat_chestnuts"), world()), world(), on[0]), "paid only once done"
 
 
 def test_a_secret_writes_its_page_and_teaches_the_ingredients_tags() -> None:

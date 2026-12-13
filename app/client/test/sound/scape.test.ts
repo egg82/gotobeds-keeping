@@ -8,11 +8,11 @@ import { startSound } from '../../src/sound/scape';
 import { Ctx, files, held, settle } from './fakes';
 
 class FakeElement {
-  hidden = false;
   className = '';
-  children: FakeElement[] = [];
+  readonly isConnected = true;
   readonly ownerDocument = { createElement: () => new FakeElement() };
-  append(child: FakeElement): void { this.children.push(child); }
+  append(): void {}
+  insertBefore(): void {}
   remove(): void {}
 }
 const listeners = new Map<string, (() => void)[]>();
