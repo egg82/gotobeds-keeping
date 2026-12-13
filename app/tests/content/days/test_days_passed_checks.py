@@ -34,6 +34,8 @@ def test_each_fault_is_found() -> None:
     assert problems(counts={**counts, "days": "josiah_salt_in"}) == [("days_passed.counts.days", "not_shop")]
     assert problems(counts={k: v for k, v in counts.items() if k != "month"}) == [("days_passed.counts", "wrong_cases")]
     assert problems(feasts={k: v for k, v in PASSED.feasts.items() if k != "one"}) == [("days_passed.feasts", "wrong_cases")]
+    assert problems(when={k: v for k, v in PASSED.when.items() if k != "night"}) == [("days_passed.when", "wrong_cases")]
+    assert problems(when={**PASSED.when, "morning": "no_such_line"}) == [("days_passed.when.morning", "unknown_id")]
     carter = replace(PASSED.events[0], event="no_such_event", met="nobody")
     assert problems(events=(carter, *PASSED.events[1:])) == [("days_passed.events[0].event", "unknown_id"),
                                                              ("days_passed.events[0].met", "unknown_id"),

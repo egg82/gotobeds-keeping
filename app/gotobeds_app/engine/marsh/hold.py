@@ -166,6 +166,12 @@ def sticks_next(state: State, world: World, working: int) -> bool | None:
     return _week(state, written_on(state, world), max(last[-1], 0) if last else 0, nxt, working)
 
 
+def flips_next(state: State, world: World, working: int) -> bool:
+    """Tonight's working (`working` as for `sticks_next`) makes the next reading move where, as the week stands, it would
+    stand still: the "will stay still" an earlier working's preview said is turned (#977). False when no reading comes."""
+    return sticks_next(state, world, 0) is True and sticks_next(state, world, working) is False
+
+
 def forecast_moved(state: State, world: World) -> bool:
     """The coming reading moves because of a name written since the last one, where a keeping's preview (`sticks_next`
     with one more working tonight) would have said it stays still: the week's workings outnumber its releasings without

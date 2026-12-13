@@ -132,6 +132,8 @@ class ForgetWorkView(BaseModel):
     None when no reading comes."""
     mark_on: DayView | None
     """The day of that reading, the one `sticks_mark` is about; None with it."""
+    flips_mark: bool
+    """As `RenewalView.flips_mark` (back_room_views.py)."""
     first: bool
     """The first case of this working the save has met: its guided First plays on this case, whichever it is
     (`engine.first_working`)."""
@@ -146,5 +148,5 @@ def forget_work_view(state: engine.State, world: engine.World) -> list[ForgetWor
     return [ForgetWorkView(visit=w.visit, forgetting=w.forgetting, due=day_at(state, world, w.due), hours=w.hours,
                            fewest=w.fewest, blanks=[_remedy_name(world, r) for r in w.blanks], workable=w.refused is None, refused=w.refused,
                            short_of_memories=w.refused == "too_few_memories", sticks_mark=engine.sticks_next(state, world, 1),
-                           mark_on=mark_day(state, world), first=engine.first_working(state, "forgetting"))
+                           mark_on=mark_day(state, world), flips_mark=engine.flips_next(state, world, 1), first=engine.first_working(state, "forgetting"))
             for w in engine.forget_work(state, world)]
