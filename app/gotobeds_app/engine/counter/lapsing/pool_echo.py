@@ -6,7 +6,8 @@ turned away at the counter (`"left"`, the day it came), its promise let go (`"le
 due day. Each ending's echo may show on its window: the first played day after that day that is not quiet and not before
 the pool's `echoes.from_day`, and the `echoes.hold` such days after it. A `when` on `pool` reads as the result of a
 villager's latest ending whose window holds today and whose echo has not shown, or `"quiet"` when there is none, today
-already showed `per_day` pool echoes, or that villager already had `per_season` echoes of that result this season
+already showed `per_day` pool echoes, an ending is fixed, or that villager already had `per_season` echoes of that result this
+season
 (`State.pool_echoes`). An ending whose window passes without its echo shown is dropped (`dropped`). A scene whose `when`
 has a `pool` condition is a pool echo; each one names itself `unmet`, so its line is said once a save, and the
 villager's lines of one result run out. An echo counts only once shown at the counter: one let go unreached as its slot
@@ -98,7 +99,7 @@ def pool_state(state: State, world: World, villager: str) -> str:
     """Where a `when` on `pool` for `villager` stands today, one of `POOL_STATES` or `QUIET`."""
     pool = world.content.customers
     rule = None if pool is None else pool.echoes
-    if rule is None or sum(1 for _, day in state.pool_echoes if day == state.day) >= rule.per_day:
+    if rule is None or state.ending is not None or sum(1 for _, day in state.pool_echoes if day == state.day) >= rule.per_day:
         return QUIET
     by_id = world.content.visit_by_id
     start = season_start(world, state.day) or state.day
