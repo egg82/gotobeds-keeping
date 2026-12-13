@@ -10,7 +10,7 @@ import { figureEl } from '../figure';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { itemBlock, pair, type Send } from '../talk/choices';
-import { clippedText, countText, sourceRowOf, STAYS_TEXT } from './rows';
+import { clippedText, countText, sourceRowOf, NOT_PICKED_TEXT } from './rows';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
 import { lotCard, payPrompt } from './lot';
 
@@ -21,7 +21,7 @@ function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
     const block = itemBlock(doc, held(b.ingredient.id),
       b.ingredient.icon === null ? null : sprite(doc, 'icons', b.ingredient.icon, 'icon grade', 'var(--su)'),
       `${b.ingredient.name}${b.count === 0 ? '' : countText(b.count)}`);
-    if (b.count === 0) block.append(el(doc, 'span', 'used', STAYS_TEXT));
+    if (b.count === 0) block.append(el(doc, 'span', 'used', NOT_PICKED_TEXT));
     return block;
   });
   const clipped = clippedText(view);

@@ -91,8 +91,9 @@ careful and two delaying players) found no violation, no herb promise left unkee
 and careful players at 8, and the held total never above it.
 
 The card says what the cap cut: each plant `count` is what comes in now and `clipped` how many stay in the bed
-(`BringView`), with `cap` on the card (`SourcingView`), and the page adds "The shelf holds 8 herbs from the bed at most,
-so 3 stay in the ground." and "Stays in the ground" under a plant that does not come. The offer's `brings` is the cut
+(`BringView`), with `cap` on the card (`SourcingView`), and the page adds "The shelf holds 8 of the bed's herbs, so 3
+aren't picked." ("so 1 isn't picked.") and "Not picked" under a plant that does not come. A cut plant is not kept for a
+later tending: each tending is clipped afresh. The offer's `brings` is the cut
 one, and the simulator holds the engine to it (`source_shown`). The finish check at serve cuts the bed the same way
 (`engine/supply/finish.py`), so a promise whose plant cannot come in time from a full shelf is not shown as keepable.
 
