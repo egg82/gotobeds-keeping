@@ -8,7 +8,7 @@ import { FakeDocument, FakeElement, asDoc, asFake, tap } from '../dom';
 
 const renew: RenewFacts = { ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner', due: 'Gives way after Friday 2 October',
   price: [figure('6 h', 'Takes 6 hours', 'Takes'), figure('−3 years', 'Costs 3 years')], workable: true, refused: null,
-  line: "You'll tie the same knots again, in the same places." };
+  line: "You'll tie the same knots again, in the same places.", night: false };
 const slack: RingFacts = { ring: 'kit', name: "Kit's keeping", slack: true, state: 'slack till Friday 2 October', face: null,
   who: 'Wat Fenner', renew };
 
@@ -60,4 +60,13 @@ assert.equal(wall([slack]).layer.querySelector('.why'), null, 'a live Renew has 
   assert.match(chosen.attrs['aria-label'] ?? '', /^Renew: The sedge keeping\./, 'and so does its accessible name');
   assert.deepEqual(taps.map((r) => r.ring), ['kit', 'sedge'], 'the chosen ring is the one renewed');
   assert.equal(layer.querySelectorAll('.renew').length, 1, 'and still drawn once');
+}
+
+// A ring the night's work lists is renewed from its night slip: the bar offers it no Renew, and chooses the first ring the
+// night's work does not list.
+{
+  const listed = { ...slack, ring: 'sedge', name: 'The sedge keeping', renew: { ...renew, ring: 'sedge', night: true } };
+  assert.equal(wall([listed]).layer.querySelector('.renew'), null, 'its one Renew is the slip');
+  const { layer } = wall([listed, slack]);
+  assert.match(tap(layer, '.renew').text, /^Renew: Kit's keeping/, 'the bar names the ring the night list leaves out');
 }

@@ -2095,6 +2095,8 @@ export interface components {
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
+            /** Night Work */
+            night_work: boolean;
         };
         /**
          * RingView

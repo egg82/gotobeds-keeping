@@ -6887,6 +6887,10 @@
                 "type": "null"
               }
             ]
+          },
+          "night_work": {
+            "type": "boolean",
+            "title": "Night Work"
           }
         },
         "type": "object",
@@ -6897,7 +6901,8 @@
           "refused",
           "line",
           "sticks_mark",
-          "mark_on"
+          "mark_on",
+          "night_work"
         ],
         "title": "RenewalView",
         "description": "Renewing a slack ring from the wall, done at night by the `renew` command."

@@ -73,7 +73,7 @@ assert.deepEqual({ ...slack, renew: slack?.renew && { ...slack.renew, price: sho
   renew: {
     ring: 'kit', title: "Kit's keeping", who: 'Wat Fenner',
     due: 'Gives way after Friday 2 October',
-    price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday 3 October · Years spent 0 → 3', workable: true, refused: null, line: "You'll tie the same knots again, in the same places.",
+    price: 'Takes 6 h · −3 years · The church door\'s water mark will stay still on Saturday 3 October · Years spent 0 → 3', workable: true, refused: null, line: "You'll tie the same knots again, in the same places.", night: true,
   },
 });
 const [slackRing] = slackState.wall;

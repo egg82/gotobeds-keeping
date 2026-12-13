@@ -100,7 +100,11 @@ hangs the ring for), since a player who asked for a wedding would otherwise lear
 tight one offers nothing to renew. A ring the shopkeeper chose to let give way, serving a reply whose `lapses` names it
 (docs/decisions/counter.md, "A choice shows what each way costs"), is never renewed: the save records the choice on the ring
 (`Hung.let_lapse`), the wall says the day it gives way and offers no renewal, and `Renew` refuses it `no_renewal` (design
-ruling, #963: that is the choice the player made). Renewing is one action on the ring's own screen, with no threading to play: the wall's
+ruling, #963: that is the choice the player made). A slack ring whose last renewable night (`holds_through`) falls in the
+week strip's week is night work too: the night's list carries it as a slip with the wall's Renew label and price, it is
+renewed from that slip, and the wall's bar offers it no Renew of its own, since one action has one place
+(docs/decisions/principles.md, "One action, one word, one place"); the back room's "work waiting" step counts that same
+set and no other ring (design ruling, #963: renewing is night work, so it belongs where the player chooses night work). Renewing is one action on the ring's own screen, with no threading to play: the wall's
 "Renew" opens that screen, which shows the ring and a card of the night and the years it takes, and "Tie it again" does it
 (design session, 2026-12-06, #644: a cold playtest found four or five years paid on a tap that showed no ring). A releasing that
 plays in one tap opens the same screen from the choices row, with the morning it sleeps through on the card, and "Unthread it"

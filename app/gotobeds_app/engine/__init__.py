@@ -224,7 +224,7 @@ from .back_room.night import NIGHT_WORK_HOURS, NightWork, night_work
 from .back_room.call import CallWork, call_work, stay_ring, stayed, stays_until
 from .back_room.release import ReleaseWork, board_shown, release_work
 from .back_room.forgetting import ForgetWork, forget_work
-from .back_room.renewal import Renewal, renewals
+from .back_room.renewal import Renewal, night_renewals, renewals
 from .back_room.stay_up import StayUpOffer, stay_up_offer
 from .back_room.wall import RING_STATES, SLACK_DAYS, hanging, holds_through, is_due, ring_state
 from .standing.costs import first_working, SIDE_YEARS, WORKING_KINDS, YEARS_LIMIT, SLEEP_BANDS, forget, keeping_price, keepings_paid, memories_at_stake, memories_spent, memory_at_stake, mornings_slept, sleep_band, years_band, years_crossed, YEARS_BANDS, takes_last_years, walk_day, years_spent, years_more, years_after_next, room_after_next, room_shown, ROOM_SHOWN, YEARS_LEFT, at_edge
@@ -284,7 +284,7 @@ __all__ = [
     "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between", "unsourced", "unsourced_between", "cart_days", "lots_on", "on_cart",
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "releasing_wrote", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
-    "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
+    "Renew", "Renewal", "night_renewals", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "board_shown", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS", "years_band", "years_crossed", "YEARS_BANDS",

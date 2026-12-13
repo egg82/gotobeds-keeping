@@ -11,7 +11,7 @@ import { candle, endButton, introducedButton, plaque, shelfBar, shelfButton, win
 import { mark, stepBox, stepOn, viaIntro, type Introducer } from '../intro/intro';
 import { actionButton, decision, region, type ActionId } from '../actions/vocabulary';
 import type { Kind } from '../counter/art';
-import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, WorkFacts } from './facts';
+import type { BackRoom, CallFacts, ForgetFacts, ReleaseFacts, RenewFacts, RingFacts, WorkFacts } from './facts';
 import { drawWall } from './wall';
 import type { LetGoAsk } from '../counter/time/let-it-go';
 import { drawBackFurniture, drawTableThings } from './furniture';
@@ -70,6 +70,16 @@ function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | Fo
   return slip;
 }
 
+/** A slack ring the night's work lists, as a slip with the wall's Renew label and price; it opens the ring's screen. */
+function renewSlip(doc: Document, ring: RingFacts, renew: RenewFacts, actions: RoomActions): HTMLElement {
+  const parts = [el(doc, 'span', 'k', `${renew.who} · ${renew.due}`), priceEl(doc, renew.price)];
+  const tap = renew.workable ? (b: HTMLElement) => actions.renew(renew, b) : null;
+  const look = renew.workable ? 'obj case-slot diagnosis-slot work-slip' : 'obj case-slot work-slip';
+  const slip = actionButton(doc, 'renew_slip', { ring: renew.ring, name: ring.name }, look, tap, ...parts);
+  slip.dataset['ring'] = renew.ring;
+  return slip;
+}
+
 /** The button under a lapsed calling's slip that lets it go, which ends its stay; nothing for a working still owed. */
 function letGoNote(doc: Document, work: CallFacts, actions: RoomActions): HTMLElement[] {
   const ask = work.letGo;
@@ -122,6 +132,7 @@ function slips(doc: Document, room: BackRoom, lines: LineView[], actions: RoomAc
     ...[...room.work, ...releases].map((w) => workSlip(doc, w, actions)),
     ...room.callings.flatMap((w) => [workSlip(doc, w, actions), ...letGoNote(doc, w, actions)]),
     ...room.forgettings.map((w) => workSlip(doc, w, actions)),
+    ...room.rings.flatMap((r) => (r.renew?.night === true ? [renewSlip(doc, r, r.renew, actions)] : [])),
     ...said(doc, lines)), 'surface');
 }
 

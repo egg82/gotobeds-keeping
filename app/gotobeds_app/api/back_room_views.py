@@ -30,6 +30,9 @@ class RenewalView(BaseModel):
     None when no reading comes."""
     mark_on: DayView | None
     """The day of that reading, the one `sticks_mark` is about; None with it."""
+    night_work: bool
+    """The night's work lists it too, its last renewable night falling in the week strip's week: it is renewed from its
+    night slip, and the wall's bar offers no renew of its own."""
 
 
 class RingView(BaseModel):
@@ -196,7 +199,7 @@ class CostsView(BaseModel):
 
 def _renewal(r: engine.Renewal, sticks: bool | None, mark_on: DayView | None) -> RenewalView:
     return RenewalView(hours=r.hours, years=r.years, workable=r.refused is None, refused=r.refused, sticks_mark=sticks,
-                       mark_on=mark_on, line=RENEWAL_LINE)
+                       mark_on=mark_on, line=RENEWAL_LINE, night_work=r.night_work)
 
 
 def ring_view(state: engine.State, world: engine.World, h: engine.Hung, renewable: bool = True) -> RingView:

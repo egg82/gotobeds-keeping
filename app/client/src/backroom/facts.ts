@@ -27,6 +27,8 @@ export interface RenewFacts {
   refused: string | null;
   /** The shop's line under the ring on its screen, from the API. */
   line: string;
+  /** The night's work lists it: it is renewed from its night slip, and the wall's bar offers no Renew for it. */
+  night: boolean;
 }
 
 export interface RingFacts {
@@ -60,6 +62,7 @@ function renewFacts(ring: RingView, costs: CostsView): RenewFacts | null {
     workable: renewal.workable,
     refused: renewal.refused,
     line: renewal.line,
+    night: renewal.night_work,
   };
 }
 

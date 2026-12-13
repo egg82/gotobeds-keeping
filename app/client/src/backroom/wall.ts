@@ -59,7 +59,8 @@ export function drawRing(doc: Document, ring: RingFacts): HTMLElement {
 }
 
 /** The wall: the rings on the beam, and under them the one Renew for the chosen slack ring (the first until another is
- * tapped), so the cost is said once however many rings are slack. */
+ * tapped), so the cost is said once however many rings are slack. A ring the night's work lists is renewed from its night
+ * slip, so the bar offers it no Renew (docs/decisions/principles.md, "One action, one word, one place"). */
 export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): HTMLElement {
   const beam = el(doc, 'ul', 'keepings pegged');
   beam.setAttribute('aria-label', 'Keepings');
@@ -72,7 +73,7 @@ export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): H
       li.querySelector('.pick')?.setAttribute('aria-pressed', String(id === ring.ring));
     }
     frames.get(ring.ring)?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
-    bar.replaceChildren(...(ring.renew === null ? [] : renewButton(doc, ring, ring.renew, onRenew)));
+    bar.replaceChildren(...(ring.renew === null || ring.renew.night ? [] : renewButton(doc, ring, ring.renew, onRenew)));
   };
   const slack = rings.filter((r) => r.renew !== null);
   for (const ring of rings) {
@@ -80,6 +81,7 @@ export function drawWall(doc: Document, rings: RingFacts[], onRenew: OnRenew): H
     frames.set(ring.ring, li);
     beam.append(li);
   }
-  if (slack.length > 0) choose(slack[0]!);
+  const first = slack.find((r) => r.renew?.night === false);
+  if (first !== undefined) choose(first);
   return decision(region(el(doc, 'div', 'wall-hang', beam, bar), 'wall'));
 }
