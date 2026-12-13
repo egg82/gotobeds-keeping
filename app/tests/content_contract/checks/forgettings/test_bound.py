@@ -19,11 +19,11 @@ def check(lib: Library = LIB, data: dict[str, Any] | None = None) -> list[tuple[
     return [(p.where, p.reason, p.detail) for p in check_bound(lib.content, lib.calendar, lib.forgettings, data)]
 
 
-def _binding(case_id: str, plant: str) -> Library:
-    """`LIB` with every herb of `case_id` binding `plant`."""
+def _binding(case_id: str, plant: str | None = None) -> Library:
+    """`LIB` with `case_id`'s herbs from the shop, every one binding `plant` when given."""
     case = LIB.forgettings[case_id]
-    herbs = tuple(replace(h, ingredient=plant) for h in case.herbs)
-    return replace(LIB, forgettings={**LIB.forgettings, case_id: replace(case, herbs=herbs)})
+    herbs = case.herbs if plant is None else tuple(replace(h, ingredient=plant) for h in case.herbs)
+    return replace(LIB, forgettings={**LIB.forgettings, case_id: replace(case, herbs=herbs, herbs_from="shop")})
 
 
 def test_the_shipped_burnings_are_sourced_but_for_the_held_ones() -> None:
@@ -47,7 +47,8 @@ def test_ivy_brings_her_sickroom_bundle_and_from_the_shop_it_would_be_short_on_i
 
 def test_a_smoke_binding_two_of_one_plant_on_its_day_is_refused_and_a_forgetting_with_days_to_source_is_not() -> None:
     wilf = next(f"visits[{i}].on_outcome.wilf_sickroom_bound.daylight" for i, v in enumerate(LIB.content.visits) if v.id == "wilf_smoke")
-    assert LIB.forgettings["wilf_sickroom"].binds == ("sage",) and check(LIB, NONE_HELD) == []  # control: one sage, one tending
+    shop = _binding("wilf_sickroom")
+    assert shop.forgettings["wilf_sickroom"].binds == ("sage",) and check(shop, NONE_HELD) == []  # control: one sage, one tending
     assert check(_binding("wilf_sickroom", "sage"), NONE_HELD) == [(wilf, "not_sourced_in_time", ("sage",))]
     assert len(_binding("lettice_brother", "bog_myrtle").forgettings["lettice_brother"].binds) > 1
     assert check(_binding("lettice_brother", "bog_myrtle"), NONE_HELD) == [], "a bog myrtle a day for the week she gives"
