@@ -7,14 +7,16 @@ from gotobeds_app.sim import check_branches
 from gotobeds_app.sim.branches import steer
 from tests.sim_contract.lib import library
 
+RED = pytest.mark.xfail(strict=True, raises=AssertionError, reason="#1080: nothing comes ahead of Ivy for the steered player to end her slot on")
+
 
 def _none(*_: object) -> None:
     return None
 
 
 def _came(beat: str, state: str) -> bool:
-    [branch] = check_branches(library(), frozenset({beat}), frozenset({state}), checked=False)
-    return branch.came and not branch.failures
+    branches = check_branches(library(), frozenset({beat}), frozenset({state}), checked=False)
+    return bool(branches) and all(b.came and not b.failures for b in branches)
 
 
 def test_amos_aimed_handed_over_buys_the_camphor_the_ointment_needs() -> None:
@@ -42,3 +44,13 @@ def test_amos_aimed_unmet_goes_by_unreached_as_his_morning_ends() -> None:
 def test_without_ending_the_slot_ahead_of_him_amos_is_met(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(steer, "hold_unmet", _none)
     assert not _came("echo_break_12b", "unmet")
+
+
+@RED
+def test_ivy_aimed_unmet_beside_amos_handed_over_goes_by_behind_a_call_back() -> None:
+    assert _came("echo_break_12a", "unmet")
+
+
+@RED
+def test_ivy_aimed_unmet_beside_amos_unmet_goes_by_behind_a_call_back() -> None:
+    assert _came("echo_break_12c", "unmet")
