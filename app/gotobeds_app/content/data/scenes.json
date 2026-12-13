@@ -526,6 +526,7 @@
   {"id": "echo_coat_peg", "cast": ["lettice"], "lines": ["echo_lettice_idle", "echo_coat_peg_said"], "when": {"beat": "lettice_coat", "is": ["coat_burns"]}, "echo": true, "source": "draft"},
   {"id": "echo_coat_home", "cast": ["lettice"], "lines": ["echo_lettice_idle", "echo_coat_home_said"], "when": {"beat": "lettice_coat", "is": ["coat_burns_home"]}, "echo": true, "source": "draft"},
   {"id": "echo_ribbon_down", "cast": ["lettice"], "lines": ["echo_lettice_idle", "echo_ribbon_down_said"], "when": {"beat": "lettice_coat_held", "is": ["coat_ribbon"]}, "echo": true, "source": "draft"},
+  {"id": "echo_ribbon_gone", "cast": [], "lines": ["echo_ribbon_gone_said"], "when": {"beat": "lettice_forget", "is": ["brother_burnt"]}, "echo": true, "source": "draft"},
   {"id": "echo_boy_asked", "cast": ["lettice"], "lines": ["echo_lettice_pays_first", "echo_boy_asked_said"], "when": {"beat": "lettice_son_walks", "is": ["boy_asked"]}, "echo": true, "source": "draft"},
   {"id": "echo_abner_bed", "cast": ["abner"], "lines": ["echo_abner_head_round", "echo_abner_bed_said"], "when": {"beat": "abner_maud_years", "is": ["maud_grey_warned"]}, "echo": true, "source": "draft"},
   {"id": "echo_abner_gate", "cast": ["abner"], "lines": ["echo_abner_gate_oil"], "when": {"beat": "abner_maud_water", "is": ["abner_gate_goodbye"]}, "echo": true, "source": "draft"},

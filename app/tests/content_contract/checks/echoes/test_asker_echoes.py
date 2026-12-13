@@ -102,6 +102,10 @@ def test_every_scene_a_reaction_names_is_validated(found: Callable[..., list[tup
     assert found(_rekey_scene("bryony_seventeen_sundew", "lettice_forget")) == [("visits[14].reaction.bryony_kept", "reaction_not_keyed")]
 
 
+def test_a_forgetting_with_its_castless_echo_removed_is_flagged(found: Callable[..., list[tuple[str, str]]]) -> None:
+    assert found(_drop_scene("echo_ribbon_gone")) == [("visits[34].on_outcome.lettice_forget_owed", "no_asker_echo")]
+
+
 def test_a_daylight_errand_with_no_echo_is_not_held(found: Callable[..., list[tuple[str, str]]], shipped_data: Any) -> None:
     raw, _ = shipped_data
     errand = _visit(dict(raw), "wilf_bottle")
