@@ -28,6 +28,8 @@ policy: {"name": text,
          ladder (the Assessor check climbs to it with this policy's `chooses`, `scenes/assessor.py`),
          "pays"?: what it pays a cart lot with, "fodder_first", "remedy_first" or "protects_owed" (`players/paying.py`),
          "delays"?: true (it sets a held remedy aside for a commission only on its due day),
+         "lets_go"?: true (it lets an ordinary customer's promise go when a squeeze leaves it unable to finish it by its
+                     due day, `players/letting_go.py`),
          "explores"?: true (with `player`: it answers each visit with the answer its seed turns to and finds each shelf's
                      clue, `players/exploring.py`)}
 ```
