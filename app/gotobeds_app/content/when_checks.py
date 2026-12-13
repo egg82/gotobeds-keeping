@@ -51,7 +51,8 @@ def outcomes_of(content: Content, threadings: Mapping[str, ring.Case], unthreadi
 def beat_states(content: Content, threadings: Mapping[str, ring.Case], unthreadings: Mapping[str, Unthreading],
                 beat: str, callings: Mapping[str, BottleCalling] | None = None,
                 forgettings: Mapping[str, forget.Case] = NO_FORGETTINGS) -> set[str]:
-    """Every state `beat` can stand in (`engine/passing/beat_state.py`)."""
+    """Every state `beat` can stand in (`engine/passing/beat_state.py`). `let_go` is recorded for a pooled visit's
+    promise let go by `engine/counter/lapsing/let_it_go.py`."""
     visit = next((v for v in content.visits if v.id == beat), None)
     if visit is None:
         return {"unmet", "seen"}
