@@ -295,7 +295,9 @@ draw, and the seed decides which. A second draw picks the vignette from the day'
 any-season ones, so a winter day never says a harvest line. That draw is the year's bag (#966): every vignette it says is
 written to `State.said`, and it picks among the pool's lines not yet said, so a line said this year is not said again
 until every line the day's pool holds has been. A vignette that belongs to a date keeps to it: `from_day` and `to_day`
-(content data) open and close its window, so Shrove Tuesday's pancakes are not said in April. An off vignette plays once a
+(content data) open and close its window, so Shrove Tuesday's pancakes are not said in April. A feast that falls on a
+day the story does not play opens its line over the played days of the feast's week, so Rogation's bounds walk can be
+said at all. An off vignette plays once a
 save (#822) on the same record: an off draw whose pool holds only ones already said closes on an ordinary vignette
 instead, so an uncanny one-off is never told twice and, once every off vignette is said, every closing is ordinary. A
 night closes on nothing, and once an ending is fixed nothing is drawn.
