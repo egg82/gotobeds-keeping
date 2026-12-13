@@ -1,7 +1,8 @@
 """The ending scenes' check (`sim/scenes/endings.py`) goes red on a scene waiting on an ending that no route on file
 brings, stays quiet on one a route brings, and judges only the held lines of the beats it checked. A sharded sweep steers each scene in one shard, and leaves a held
 line naming no scene to the combine step (`absent`). A beat a scene waits
-on unmet is not steered to come, and The shop's middle colouring has a candidate that stops taking work in its band."""
+on unmet is not steered to come, The shop's middle colouring has a candidate that stops taking work in its band, and a
+scene waiting on a recipe made has a candidate that makes it."""
 
 import json
 import random
@@ -13,7 +14,7 @@ from pathlib import Path
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Days, Decline, Slot, When, new_game, when_of
+from gotobeds_app.engine import Days, Decline, Make, Slot, When, new_game, when_of
 from gotobeds_app.engine.endings.colour import SHOP_BANDS
 from gotobeds_app.sim import play
 from gotobeds_app.sim.run import Failure, Run
@@ -114,6 +115,17 @@ def test_some_customers_has_a_candidate_that_declines_work_once_its_band_is_kept
     kept = replace(start, results=(*start.results, *(("bryony_tom_cough", "bryony_told"),) * SHOP_BANDS[0]))
     asked = [candidate_player(world, c)(kept, lib, world, random.Random(1)) for c in candidates(lib, "shop_some", day, when)]
     assert Decline("bryony_gran_tired") in asked
+
+
+@pytest.mark.xfail(strict=True, reason="#1105: no ending-scene candidate makes a recipe the scene waits on made")
+def test_a_scene_waiting_on_a_recipe_made_has_a_candidate_that_makes_it():
+    lib = library()
+    world = lib.world()
+    _, day, when = next(t for t in ending_beats(world) if t[0] == "shop_new_label")
+    met = len(next(d for d in world.content.days.played if d.day == 9).beats[Slot.AFTERNOON])
+    stocked = replace(new_game(1, world), day=9, slot=Slot.AFTERNOON, beat=met, stock=(("honey", 1), ("sage", 1)))
+    asked = [candidate_player(world, c)(stocked, lib, world, random.Random(1)) for c in candidates(lib, "shop_new_label", day, when)]
+    assert Make("linctus") in asked
 
 
 @pytest.fixture
