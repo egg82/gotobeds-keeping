@@ -71,13 +71,25 @@ export function renewWhy(refused: string | null): string | null {
   return null;
 }
 
-/** The line on a greyed releasing or stay-up card once tomorrow morning is spent, keyed on the server's refusal code and
- * on what spent it; none for any other code. */
-export function sleepWhy(refused: string | null, spentBy: 'releasing' | 'stay_up' | null): string | null {
-  if (refused !== 'already_asleep' || spentBy === null) return null;
-  return spentBy === 'releasing'
-    ? "Not tonight. Unthreading has already cost tomorrow morning's sleep."
-    : "Not tonight. Staying up has already cost tomorrow morning's sleep.";
+const UNTHREADING_COST = "Not tonight. Unthreading has already cost tomorrow morning's sleep.";
+
+/** What a card greyed for want of hours says, by the working that took the night. */
+const TOOK_THE_NIGHT: Record<NonNullable<StateView['night_taken_by']>, string> = {
+  releasing: UNTHREADING_COST,
+  forgetting: 'Not tonight. The forgetting has already taken the night.',
+  calling_back: 'Not tonight. The calling back has already taken the night.',
+  keeping: 'Not tonight. Tying off a keeping has already taken the night.',
+};
+
+/** The line on a greyed back-room card, keyed on the server's refusal code and on what spent the morning (`already_asleep`)
+ * or the night (`not_enough_hours`); none for a code with its own line elsewhere (`too_few_memories`). */
+export function nightWhy(refused: string | null, spentBy: 'releasing' | 'stay_up' | null, took: StateView['night_taken_by']): string | null {
+  if (refused === 'already_asleep' && spentBy !== null) {
+    return spentBy === 'releasing' ? UNTHREADING_COST : "Not tonight. Staying up has already cost tomorrow morning's sleep.";
+  }
+  if (refused === 'not_enough_hours') return took === null ? 'Not tonight. There is not enough of the night left.' : TOOK_THE_NIGHT[took];
+  if (refused === 'slot_closed') return 'Nothing more can be done tonight.';
+  return null;
 }
 
 /** What the wall says of a ring: its slack days, its due day, or, for a calling back, that it has no due date. */
@@ -114,9 +126,11 @@ export interface WorkFacts {
   sidePrice: ((name: string) => Part[]) | null;
   years: number;
   workable: boolean;
+  /** Why the slip is greyed; null while it is workable. */
+  why: string | null;
 }
 
-export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView): WorkFacts {
+export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView, took: StateView['night_taken_by']): WorkFacts {
   return {
     visit: work.visit,
     tie: { kind: 'thread', visit: work.visit },
@@ -130,6 +144,7 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
     sidePrice: sidePriceOf(work, costs),
     years: work.years,
     workable: work.workable,
+    why: nightWhy(work.refused, null, took),
   };
 }
 
@@ -139,7 +154,7 @@ export interface ReleaseFacts extends ReleaseJob {
   /** The wall ring it releases from, whose screen a one-tap releasing opens. */
   ring: string;
   workable: boolean;
-  /** Why the slip is greyed, when tomorrow morning is already spent; null otherwise. */
+  /** Why the slip is greyed; null while it is workable. */
   why: string | null;
   /** It has one winning charm set and no guided First, so its slip unthreads it in one tap, with no surface. */
   oneTap: boolean;
@@ -149,7 +164,7 @@ export interface ReleaseFacts extends ReleaseJob {
 
 /** The night's slip for a releasing: its price is the morning it sleeps through, said in those words (the owner's
  * ruling: a slept-through morning is fine only if foreseen), and who that morning would have brought. */
-export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView): ReleaseFacts {
+export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView, took: StateView['night_taken_by']): ReleaseFacts {
   return {
     kind: 'release',
     ring: work.ring,
@@ -163,7 +178,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
       work.rules_out_stay_up ? 'No staying up tonight after this' : null, markText(work.sticks_mark, true, work.mark_on)]),
     later: laterText(work.later.map((p) => p.name)),
     workable: work.workable,
-    why: sleepWhy(work.refused, work.spent_by),
+    why: nightWhy(work.refused, work.spent_by, took),
     oneTap: work.one_tap,
     line: work.line,
   };
@@ -173,12 +188,14 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
 export interface CallFacts extends CallJob {
   kind: 'call';
   workable: boolean;
+  /** Why the slip is greyed; null while it is workable. */
+  why: string | null;
   /** Letting a lapsed working go, which ends the stay: what the confirm says; null for a working still owed. */
   letGo: LetGoAsk | null;
 }
 
 /** The night's slip for a calling back: its price is the night and the keeping price in years, from the API. */
-export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: CostsView): CallFacts {
+export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: CostsView, took: StateView['night_taken_by']): CallFacts {
   return {
     kind: 'call',
     visit: work.visit,
@@ -192,6 +209,7 @@ export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: 
     held: Object.fromEntries(stock.map((s) => [s.id, s.count])),
     first: work.first,
     workable: work.workable,
+    why: nightWhy(work.refused, null, took),
     letGo: work.let_go === null ? null : { visit: work.visit, first: work.villager.name.split(' ')[0] ?? work.villager.name, view: work.let_go },
   };
 }
@@ -203,10 +221,12 @@ export interface ForgetFacts extends ForgetJob {
    * made, so the bundle is greyed before it is opened (the API's `short_of_memories`); empty otherwise. */
   short: string;
   workable: boolean;
+  /** Why the slip is greyed for the night, not for the memories (`short` says that); null otherwise. */
+  why: string | null;
 }
 
 /** The night's slip for a forgetting: its price is the night and the fewest memories it can cost, from the API. */
-export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[]): ForgetFacts {
+export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[], took: StateView['night_taken_by']): ForgetFacts {
   const who = ledger.find((e) => e.visit === work.visit)?.villager.name ?? '';
   return {
     kind: 'forget',
@@ -221,6 +241,7 @@ export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[]): ForgetF
     first: work.first,
     short: work.short_of_memories ? 'You have too few memories to give for it.' : '',
     workable: work.workable,
+    why: nightWhy(work.refused, null, took),
   };
 }
 
@@ -229,17 +250,17 @@ export interface StayUpFacts {
   price: Part[];
   later: string;
   workable: boolean;
-  /** Why the card is greyed, when tomorrow morning is already spent; null otherwise. */
+  /** Why the card is greyed; null while it is workable. */
   why: string | null;
 }
 
-export function stayUpFacts(offer: StayUpView): StayUpFacts {
+export function stayUpFacts(offer: StayUpView, took: StateView['night_taken_by']): StayUpFacts {
   return {
     price: priced([figure(`+${offer.hours} h`, `Buys ${offer.hours} more hours`), "You'll sleep through tomorrow morning",
       offer.rules_out_releasing ? 'No unthreading tonight after this' : null]),
     later: laterText(offer.later.map((p) => p.name)),
     workable: offer.workable,
-    why: sleepWhy(offer.refused, offer.spent_by),
+    why: nightWhy(offer.refused, offer.spent_by, took),
   };
 }
 
@@ -262,11 +283,11 @@ export interface BackRoom {
 export function backRoomFrom(state: StateView): BackRoom {
   return {
     rings: state.wall.map((r) => ringFacts(r, state.costs)),
-    work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger, state.costs)),
-    releases: state.release_work.map((w) => releaseFacts(w, state.wall, state.ledger, state.costs)),
-    callings: state.call_work.map((w) => callFacts(w, state.stock, state.costs)),
-    forgettings: state.forget_work.map((w) => forgetFacts(w, state.ledger)),
-    stayUp: state.stay_up === null ? null : stayUpFacts(state.stay_up),
+    work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger, state.costs, state.night_taken_by)),
+    releases: state.release_work.map((w) => releaseFacts(w, state.wall, state.ledger, state.costs, state.night_taken_by)),
+    callings: state.call_work.map((w) => callFacts(w, state.stock, state.costs, state.night_taken_by)),
+    forgettings: state.forget_work.map((w) => forgetFacts(w, state.ledger, state.night_taken_by)),
+    stayUp: state.stay_up === null ? null : stayUpFacts(state.stay_up, state.night_taken_by),
     years: yearsFigure(state.costs),
   };
 }

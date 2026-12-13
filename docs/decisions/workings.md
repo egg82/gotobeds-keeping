@@ -29,7 +29,11 @@ Nights are the scarce thing; each working's price lands where the player can't i
   can be done tonight, now or once its hours are bought, and a releasing is not that work, since the stay-up rules it out
   (refused `no_work_tonight` otherwise): a morning is never lost for nothing (#746, #974). A back-room card greyed because tomorrow morning is already spent says so on the card, keyed on the refusal code and
   on what spent it (a releasing or a stay-up): "Not tonight. Unthreading has already cost tomorrow morning's sleep." or
-  "Not tonight. Staying up has already cost tomorrow morning's sleep." (#974). Before the player commits, while a releasing is still owed, Stay up's own line adds "No unthreading tonight after
+  "Not tonight. Staying up has already cost tomorrow morning's sleep." (#974). Every other greyed night-taking card says
+  why too, keyed on the refusal code and on `night_taken_by`, the working that took the night's hours: a card left over
+  after an unthreading says the unthreading line, after a forgetting, a calling back or a tied-off keeping (a threading or
+  a renewal) its own "has already taken the night", and when no night is left at all, "Nothing more can be done tonight."
+  A greyed card keeps its ordinary layout and title, and a forgetting short of memories keeps its own line (#974). Before the player commits, while a releasing is still owed, Stay up's own line adds "No unthreading tonight after
   this", and an unthreading's adds "No staying up tonight after this" while Stay up is still open (#974).
 - **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the

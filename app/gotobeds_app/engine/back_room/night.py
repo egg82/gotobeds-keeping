@@ -43,6 +43,21 @@ def morning_spent_by(state: State) -> Literal["releasing", "stay_up"] | None:
     return "releasing" if (state.day, "releasing") in state.workings else "stay_up"
 
 
+NightTaker = Literal["releasing", "forgetting", "calling_back", "keeping"]
+NIGHT_TAKERS: tuple[NightTaker, ...] = ("releasing", "forgetting", "calling_back", "keeping")
+
+
+def night_taken_by(state: State) -> NightTaker | None:
+    """The working that last took tonight's hours (a threading or a renewal is a `"keeping"`), or None while none is done."""
+    for day, kind in reversed(state.workings):
+        if day != state.day:
+            return None
+        for taker in NIGHT_TAKERS:
+            if kind == taker:
+                return taker
+    return None
+
+
 @dataclass(frozen=True)
 class NightWork:
     visit: str

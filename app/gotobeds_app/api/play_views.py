@@ -151,6 +151,8 @@ class StateView(BaseModel):
     labels memories spent would blank, and whether it can be done now."""
     stay_up: StayUpView | None
     """Staying up the night, with what it buys and costs; present at night only."""
+    night_taken_by: engine.NightTaker | None
+    """The working that last took tonight's hours, which is why a card left over reads `not_enough_hours`; None while none is done."""
     trust: list[TrustView]
     """Each patron's trust, in content order."""
     costs: CostsView
@@ -242,6 +244,7 @@ def state_view(save_id: int, state: engine.State, world: engine.World, later_sav
                      wall=wall_view(state, world), night_work=night_work_view(state, world),
                      release_work=release_work_view(state, world), call_work=call_work_view(state, world),
                      forget_work=forget_work_view(state, world), stay_up=stay_up_view(state, world),
+                     night_taken_by=engine.night_taken_by(state),
                      trust=trust_view(state, world),
                      costs=costs_view(state, world), chalk=chalk_view(state, world),
                      dressing=dressing(state, world), figures=list(engine.seen_posts(state, world)), assessor=assessor_view(state, world),

@@ -109,6 +109,8 @@ class CallWorkView(BaseModel):
     """Years sealing it costs the shopkeeper, paid only by a bottle that calls; exactly what it costs."""
     workable: bool
     """`call_back` would be accepted now with a bottle that calls: it is night and the night has the hours."""
+    refused: str | None
+    """Why `call_back` would be refused before the bottle is read, the engine's code; None when workable."""
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
@@ -127,7 +129,7 @@ def call_work_view(state: engine.State, world: engine.World) -> list[CallWorkVie
     return [CallWorkView(visit=w.visit, calling=w.calling, villager=person(world.content, patrons[w.visit]), ring=w.ring,
                          name=names[w.ring], due=day(w.due), stays_until=day(w.stays_until),
                          let_go=None if w.stays_until is None else let_go_view(state, world, w.visit, promised_only=False), hours=w.hours, years=w.years,
-                         workable=w.refused is None,
+                         workable=w.refused is None, refused=w.refused,
                          sticks_mark=engine.sticks_next(state, world, 1), mark_on=mark_day(state, world),
                          first=engine.first_working(state, "calling_back"))
             for w in engine.call_work(state, world)]

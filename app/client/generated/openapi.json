@@ -2575,6 +2575,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -2614,6 +2625,7 @@
           "hours",
           "years",
           "workable",
+          "refused",
           "sticks_mark",
           "mark_on",
           "first"
@@ -4027,6 +4039,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "short_of_memories": {
             "type": "boolean",
             "title": "Short Of Memories"
@@ -4066,6 +4089,7 @@
           "fewest",
           "blanks",
           "workable",
+          "refused",
           "short_of_memories",
           "sticks_mark",
           "mark_on",
@@ -5788,6 +5812,17 @@
             "type": "boolean",
             "title": "Workable"
           },
+          "refused": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Refused"
+          },
           "holds_till": {
             "$ref": "#/components/schemas/DayView"
           },
@@ -5827,6 +5862,7 @@
           "years",
           "side",
           "workable",
+          "refused",
           "holds_till",
           "sticks_mark",
           "mark_on",
@@ -7925,6 +7961,23 @@
               }
             ]
           },
+          "night_taken_by": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "releasing",
+                  "forgetting",
+                  "calling_back",
+                  "keeping"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Night Taken By"
+          },
           "trust": {
             "items": {
               "$ref": "#/components/schemas/TrustView"
@@ -8083,6 +8136,7 @@
           "call_work",
           "forget_work",
           "stay_up",
+          "night_taken_by",
           "trust",
           "costs",
           "chalk",

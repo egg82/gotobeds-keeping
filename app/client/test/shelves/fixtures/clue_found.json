@@ -313,6 +313,7 @@
   "call_work": [],
   "forget_work": [],
   "stay_up": null,
+  "night_taken_by": null,
   "trust": [
    {
     "patron": {

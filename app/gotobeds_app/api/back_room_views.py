@@ -86,13 +86,14 @@ class NightWorkView(BaseModel):
     it has none."""
     workable: bool
     """`thread` would be accepted now with a ring that holds: it is night and the night has the hours."""
+    refused: str | None
+    """Why `thread` would be refused before the ring is read, the engine's code; None when workable."""
     holds_till: DayView
     """The day the ring is due once tied tonight: tight until then, whatever the ask named."""
     sticks_mark: bool | None
-    """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
-    None when no reading comes."""
+    """As `RenewalView.sticks_mark`."""
     mark_on: DayView | None
-    """The day of that reading, the one `sticks_mark` is about; None with it."""
+    """As `RenewalView.mark_on`."""
     first: bool
     """The first case of this working the save has met: its guided First plays on this case, whichever it is
     (`engine.first_working`)."""
@@ -125,10 +126,9 @@ class ReleaseWorkView(BaseModel):
     rules_out_stay_up: bool
     """Staying up is still open, and doing this rules it out: a night spends one morning."""
     sticks_mark: bool | None
-    """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
-    None when no reading comes."""
+    """As `RenewalView.sticks_mark`."""
     mark_on: DayView | None
-    """The day of that reading, the one `sticks_mark` is about; None with it."""
+    """As `RenewalView.mark_on`."""
     one_tap: bool
     """It plays in one tap, with no releasing surface: it has one winning charm set and no guided First. `unthread`
     with `charms` empty does it."""
@@ -230,8 +230,8 @@ def wall_view(state: engine.State, world: engine.World) -> list[RingView]:
 def night_work_view(state: engine.State, world: engine.World) -> list[NightWorkView]:
     return [NightWorkView(visit=w.visit, ring=w.ring, threading=w.threading, due=day_at(state, world, w.due),
                           hours=w.hours, years=w.years, side=_side_price(state, world, w.years_side),
-                          workable=w.refused is None, sticks_mark=engine.sticks_next(state, world, 1),
-                          mark_on=mark_day(state, world), holds_till=day_at(state, world, w.holds_till),
+                          workable=w.refused is None, refused=w.refused,
+                          sticks_mark=engine.sticks_next(state, world, 1), mark_on=mark_day(state, world), holds_till=day_at(state, world, w.holds_till),
                           first=engine.first_working(state, "keeping"))
             for w in engine.night_work(state, world)]
 

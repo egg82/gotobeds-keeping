@@ -47,6 +47,8 @@
 /* The night's work in the ledger: each piece as a slip with its price, and what the last working said. */
 .work-slip { width: 100%; min-width: 0; justify-content: start; justify-items: start; }
 .work-slip .price { font-size: .85em; color: #7a4d0b; }
+/* A greyed slip stays paper, so its dark words still read on it (the idle frame is dark). */
+.work-slip.case-slot[aria-disabled="true"] { --fr: var(--f-paper); }
 .back .said { width: 100%; box-sizing: border-box; }
 .back .said .line { font-size: 1em; }
 

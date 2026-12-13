@@ -220,7 +220,7 @@ from .supply.schedule import (
 from .supply.guarantee import unsourced, unsourced_between
 from .supply.lots import cart_days, lots_on, on_cart
 from .supply.source import SOURCING_SLOT, Offer, feeds_owed, offers, sourceable
-from .back_room.night import NIGHT_WORK_HOURS, NightWork, morning_spent_by, night_work
+from .back_room.night import NIGHT_WORK_HOURS, NightWork, NIGHT_TAKERS, NightTaker, morning_spent_by, night_taken_by, night_work
 from .back_room.call import CallWork, call_work, stay_ring, stayed, stays_until
 from .back_room.release import ReleaseWork, board_shown, release_work
 from .back_room.forgetting import ForgetWork, forget_work
@@ -286,7 +286,7 @@ __all__ = [
     "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "releasing_wrote", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
-    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "morning_spent_by", "board_shown", "release_work", "StayUp", "StayUpOffer",
+    "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "morning_spent_by", "night_taken_by", "NightTaker", "NIGHT_TAKERS", "board_shown", "release_work", "StayUp", "StayUpOffer",
     "stay_up_offer", "forget", "memories_spent", "memory_at_stake", "sleep_band", "SLEEP_BANDS", "years_band", "years_crossed", "YEARS_BANDS",
     "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Shown", "Tag", "Used", "grimoire_from_data", "tags_known",
     "Reach", "on_calendar", "finishing_piece", "pieces", "progress", "reach", "way_patrons", "WAY_STATES", "way_state",

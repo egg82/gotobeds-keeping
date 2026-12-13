@@ -181,6 +181,7 @@
   "spent_by": null,
   "rules_out_releasing": false
  },
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

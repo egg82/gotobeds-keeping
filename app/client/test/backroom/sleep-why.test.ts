@@ -2,7 +2,7 @@
 // what spent the morning (#974): never on any other code.
 import assert from 'node:assert/strict';
 import type { StateView } from '../../src/api';
-import { backRoomFrom, sleepWhy } from '../../src/backroom/facts';
+import { backRoomFrom, nightWhy } from '../../src/backroom/facts';
 import { drawBackRoom, type RoomActions } from '../../src/backroom/scene';
 import { counterFrom } from '../../src/counter/facts';
 import oneTapJson from '../unthreading/fixtures/one_tap_night.json';
@@ -13,10 +13,10 @@ import { FakeDocument, asDoc, asFake } from '../dom';
 const UNTHREADING = "Not tonight. Unthreading has already cost tomorrow morning's sleep.";
 const STAYING = "Not tonight. Staying up has already cost tomorrow morning's sleep.";
 
-assert.equal(sleepWhy('already_asleep', 'releasing'), UNTHREADING);
-assert.equal(sleepWhy('already_asleep', 'stay_up'), STAYING);
-for (const code of [null, 'not_enough_hours', 'slot_closed', 'not_night']) assert.equal(sleepWhy(code, 'stay_up'), null, `${code}`);
-assert.equal(sleepWhy('already_asleep', null), null);
+assert.equal(nightWhy('already_asleep', 'releasing', null), UNTHREADING);
+assert.equal(nightWhy('already_asleep', 'stay_up', null), STAYING);
+assert.equal(nightWhy('already_asleep', null, null), null);
+for (const code of [null, 'too_few_memories']) assert.equal(nightWhy(code, 'stay_up', 'releasing'), null, `${code}`);
 
 const noop = (): void => {};
 const actions: RoomActions = {

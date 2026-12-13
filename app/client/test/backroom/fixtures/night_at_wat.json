@@ -215,6 +215,7 @@
    "years": 3,
    "side": null,
    "workable": true,
+   "refused": null,
    "holds_till": {
     "day": 240,
     "month": 9,
@@ -292,6 +293,7 @@
   "spent_by": null,
   "rules_out_releasing": false
  },
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

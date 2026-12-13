@@ -390,6 +390,7 @@
    "hours": 6,
    "years": 8,
    "workable": true,
+   "refused": null,
    "sticks_mark": true,
    "mark_on": {
     "day": 153,
@@ -439,6 +440,7 @@
   "spent_by": null,
   "rules_out_releasing": false
  },
+ "night_taken_by": null,
  "trust": [
   {
    "patron": {

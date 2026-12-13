@@ -23,6 +23,7 @@ assert.deepEqual(room.work.map((w) => ({ ...w, price: shown(w.price), said: said
   price: 'Takes 6 h · −3 years · Holds till Tuesday 29 September · The church door\'s water mark will stay still on Saturday 14 February · Years spent 0 → 3',
   said: 'Takes 6 hours. Costs 3 years. Holds till Tuesday 29 September. The church door\'s water mark will stay still on Saturday 14 February. Years spent: 0, then 3', sidePrice: null, years: 3,
   workable: true,
+  why: null,
 }]);
 assert.equal(shown(room.years), '0 years spent');
 assert.equal(said(room.years), '0 years spent');
@@ -112,7 +113,7 @@ assert.deepEqual([held.state, held.slack, held.renew], ['no due date', false, nu
 // calendar's weekday): the slip names Wat and the last night, not a deadline.
 const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', villager: { id: 'wat', name: 'Wat Fenner', portrait: null },
   due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' },
-  let_go: { promise_broken: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true, sticks_mark: null, mark_on: null, first: true };
-const staysSlip = callFacts(stays, [], before.costs);
+  let_go: { promise_broken: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true, refused: null, sticks_mark: null, mark_on: null, first: true };
+const staysSlip = callFacts(stays, [], before.costs, null);
 assert.deepEqual([staysSlip.who, staysSlip.due], ['Wat Fenner', 'Lapsed · can still be called back until Friday night']);
 assert.deepEqual(staysSlip.letGo, { visit: 'v', first: 'Wat', view: { promise_broken: false, ring: 'The band', no_second_chance: null } });

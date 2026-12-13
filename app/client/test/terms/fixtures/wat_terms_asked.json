@@ -732,6 +732,7 @@
     "years": 3,
     "side": null,
     "workable": false,
+    "refused": "not_night",
     "holds_till": {
      "day": 240,
      "month": 9,
@@ -788,6 +789,7 @@
   "call_work": [],
   "forget_work": [],
   "stay_up": null,
+  "night_taken_by": null,
   "trust": [
    {
     "patron": {
