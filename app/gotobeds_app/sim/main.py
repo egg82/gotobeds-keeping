@@ -113,6 +113,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
         print_pace(run)
         print_nights(run)
         print_slept(run)
+        print_cobb_again(run, world)
     failures += named_pace_failures(world, paced, pace, absent)
     density = measure_density(library, jobs)
     dense = density_failures(density, load_floor(), {p.name for p in load_policies()})
