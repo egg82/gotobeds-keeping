@@ -80,3 +80,8 @@ const want = counterFrom(eelAfternoon as StateView).wants[0]!;
 const wantWall = asFake(drawLedger(asDoc(new FakeDocument()), [], () => {}, [want]));
 const button = wantWall.all().find((e) => e.dataset['action'] === 'note_decline')!;
 assert.equal(button.text, 'Leave them unsalted');
+
+// A want that lets a named person go without it words its button as the owed card does, from `who`.
+const nanWall = asFake(drawLedger(asDoc(new FakeDocument()), [], () => {}, [{ ...want, decline: null, who: 'Nan' }]));
+assert.equal(nanWall.all().find((e) => e.dataset['action'] === 'let_want_go')!.text, 'Let Nan go without it');
+assert.equal(nanWall.all().filter((e) => e.dataset['action'] === 'note_decline').length, 0);

@@ -48,8 +48,12 @@ class Want:
     """What the note says under `come` while only the slot's hours refuse the make (`not_enough_hours`)."""
     let_go: str
     """What the end-of-slot sheet says when ending the slot with it open walks past it, so it holds no slot again."""
-    decline: str
-    """The label of the note's button that turns it down: what the player gives up, not a line in the shop's voice."""
+    decline: str | None
+    """The label of the note's button that turns it down: what the player gives up, not a line in the shop's voice. None
+    when `who` names the person it lets go without it."""
+    who: str | None
+    """The first name of the person the note's button lets go without it; the client words that button, as it does an owed
+    visitor's. None when `decline` labels it."""
 
 
 @dataclass(frozen=True)

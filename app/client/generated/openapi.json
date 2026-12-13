@@ -9329,8 +9329,26 @@
             "title": "Make Refused"
           },
           "decline": {
-            "type": "string",
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
             "title": "Decline"
+          },
+          "who": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Who"
           },
           "event": {
             "anyOf": [
@@ -9375,6 +9393,7 @@
           "make_hours",
           "make_refused",
           "decline",
+          "who",
           "event",
           "event_name",
           "arrives"

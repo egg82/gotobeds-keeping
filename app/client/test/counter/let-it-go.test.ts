@@ -18,6 +18,7 @@ assert.equal(letItGoTitle(stay), "Let the mare's browband go?");
 assert.deepEqual(letItGoLines(stay), ["Wat's commission has already lapsed, so this costs nothing more.", "The mare's browband goes back to Wat, and you can't call it back later.", "Wat won't offer to show you the calling again."]);
 
 assert.equal(labelOf('let_it_go', { who: 'Bryony' }), 'Let Bryony go without it');
+for (const action of ['let_it_go', 'let_go_without', 'let_want_go'] as const) assert.equal(labelOf(action, { who: 'Nan' }), 'Let Nan go without it', `${action} words the let-go from the one function`);
 assert.equal(labelOf('let_it_go_sheet'), 'Yes, let it go');
 assert.equal(labelOf('keep_it'), 'Keep it');
 

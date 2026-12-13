@@ -2864,7 +2864,9 @@ export interface components {
             /** Make Refused */
             make_refused: ("not_enough_hours" | "slot_closed") | null;
             /** Decline */
-            decline: string;
+            decline: string | null;
+            /** Who */
+            who: string | null;
             /** Event */
             event: string | null;
             /** Event Name */

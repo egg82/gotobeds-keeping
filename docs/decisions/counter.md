@@ -559,7 +559,8 @@ way to read on: through the lines, and, at the last line of a scene that holds n
 advance button shows. Every option says what it does: when a visitor is owed a remedy with nothing set aside, the API's
 `owing` names it, and the row offers "Let Bryony go without it" quiet while the shelf holds one (its wall note sets one
 aside), or, when none is made, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
-on" sees them take it. A scene never offers a wait: the wait for an
+on" sees them take it. A want that lets a named person go without it (Nan's linctus) words its wall note's button the
+same way, from the one client function (`letGoWithout`), with the name from the want's `who`. A scene never offers a wait: the wait for an
 arrival comes on the settled counter once the visitor has gone (`docs/decisions/days.md, "A slot with nothing more in it closes on a vignette, and the odd one is off"`).
 
 Declining costs a small named echo (the design doc, "Taken from Ostmere": "A decline gets a small named echo"). The

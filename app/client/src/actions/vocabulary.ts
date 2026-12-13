@@ -36,6 +36,10 @@ const fixed = (text: string) => (): string => text;
 const named = (f: Fill): string => String(f['name']);
 const lower = (f: Fill, key: string): string => String(f[key]).toLowerCase();
 
+/** "Let Bryony go without it": the one wording of letting a visitor go with what they are owed left unmade, on the counter's
+ * choice and on the wall's note alike. */
+const letGoWithout = (f: Fill): string => `Let ${String(f['who'])} go without it`;
+
 /** "End morning", or "End morning · to night" when `lands` names where ending passes to. */
 const endLabel = (f: Fill): string => `End ${lower(f, 'slot')}${f['lands'] === undefined ? '' : ` · to ${boundDate(String(f['lands']))}`}`;
 
@@ -53,7 +57,7 @@ export const ACTIONS = {
   turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'choices' },
   take_trade: { label: fixed('Take the trade'), outcome: 'commits', region: 'choices' },
   let_go: { label: (f) => `Let ${String(f['who'])} go`, outcome: 'visitor_leaves', region: 'choices' },
-  let_go_without: { label: (f) => `Let ${String(f['who'])} go without it`, outcome: 'visitor_leaves', region: 'choices' },
+  let_go_without: { label: letGoWithout, outcome: 'visitor_leaves', region: 'choices' },
   not_ready: { label: (f) => `Say the ${lower(f, 'remedy')} is not ready`, outcome: 'visitor_leaves', region: 'choices' },
   pick: { label: named, outcome: 'commits', region: 'choices', content: true },
   ask_term: { label: named, outcome: 'commits', region: 'choices', content: true },
@@ -64,7 +68,8 @@ export const ACTIONS = {
   note_turn_down: { label: fixed('Turn it down'), outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   note_decline: { label: named, outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   move_aside: { label: (f) => `Use ${String(f['who'])}'s ${lower(f, 'remedy')}`, outcome: 'commits', region: 'wall', content: true },
-  let_it_go: { label: (f) => `Let ${String(f['who'])} go without it`, outcome: 'declines', region: 'wall', content: true },
+  let_it_go: { label: letGoWithout, outcome: 'declines', region: 'wall', content: true },
+  let_want_go: { label: letGoWithout, outcome: 'declines', region: 'wall', content: true, same: 'turn_down' },
   renew: { label: (f) => `Renew: ${named(f)}`, outcome: 'opens_working', region: 'wall', content: true },
   renew_slip: { label: (f) => `Renew: ${named(f)}`, outcome: 'opens_working', region: 'surface', content: true, same: 'renew' },
 

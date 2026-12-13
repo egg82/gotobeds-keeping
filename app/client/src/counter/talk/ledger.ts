@@ -179,7 +179,9 @@ function drawWant(doc: Document, want: WantView, send: Send, today: number, slot
   const under = wantUnder(want, today);
   if (under !== null) li.append(el(doc, 'span', 'due', under));
   if (offered.includes(want.recipe)) li.append(priceEl(doc, costFigures(want.make_hours, want.make_refused, slot), 'cost'));
-  li.append(actionButton(doc, 'note_decline', { name: want.decline, visit: want.scene }, 'obj hand quiet', (b) => send('decline', { visit: want.scene }, b)));
+  const turnDown = (b: HTMLElement) => send('decline', { visit: want.scene }, b);
+  li.append(want.who === null ? actionButton(doc, 'note_decline', { name: want.decline ?? '', visit: want.scene }, 'obj hand quiet', turnDown)
+    : actionButton(doc, 'let_want_go', { who: want.who, visit: want.scene }, 'obj hand quiet', turnDown));
   return li;
 }
 

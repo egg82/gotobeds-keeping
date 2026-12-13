@@ -218,9 +218,13 @@ def scene_from_data(data: Any, where: str = "") -> Scene:
 
 
 def _want(data: Any, where: str) -> Want:
-    keys = ("recipe", "line", "come", "now", "later", "short", "let_go", "decline")
-    o = obj(data, where, keys, ("event",))
-    return Want(event=text(o["event"], at(where, "event")) if "event" in o else None, **{k: text(o[k], at(where, k)) for k in keys})
+    keys = ("recipe", "line", "come", "now", "later", "short", "let_go")
+    o = obj(data, where, keys, ("event", "decline", "who"))
+    if ("decline" in o) == ("who" in o):
+        raise Fault(at(where, "who"), "conflicting_fields")
+    return Want(event=text(o["event"], at(where, "event")) if "event" in o else None, **{k: text(o[k], at(where, k)) for k in keys},
+                decline=text(o["decline"], at(where, "decline")) if "decline" in o else None,
+                who=text(o["who"], at(where, "who")) if "who" in o else None)
 
 
 def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:

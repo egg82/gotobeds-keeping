@@ -39,8 +39,11 @@ class WantView(BaseModel):
     """Why a `make` of `recipe` would be refused now for the hours alone, the code the `make` command gives (the slot has
     fewer left than `make_hours`, or is shut): the note shows the hours it takes and the hours left in place of `under`.
     None when the make is accepted or something else refuses it."""
-    decline: str
-    """The label of the note's button that turns it down: what the player gives up."""
+    decline: str | None
+    """The label of the note's button that turns it down: what the player gives up. None when `who` is set."""
+    who: str | None
+    """The first name of the person the button lets go without it, which the client words as it does an owed visitor's.
+    None when `decline` labels it."""
     event: str | None
     """The calendar event whose goods it waits on; None when it waits on no arrival."""
     event_name: str | None
@@ -75,6 +78,6 @@ def wants_view(state: engine.State, world: engine.World) -> list[WantView]:
         out.append(WantView(scene=scene, recipe=want.recipe, come=come, make_hours=engine.hours_now(state, recipe), make_refused=refused,
                             line=line_view(world.content, want.come if come else want.line, state),
                             under=_under(state, world, want, come, want.recipe in ready, later and want.recipe in known, refused == "not_enough_hours"),
-                            decline=want.decline, event=want.event, event_name=next((e.name for e in world.calendar.events if e.id == want.event), None),
+                            decline=want.decline, who=want.who, event=want.event, event_name=next((e.name for e in world.calendar.events if e.id == want.event), None),
                             arrives=None if come else _arrives(state, world, want.event)))
     return out
