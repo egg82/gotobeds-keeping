@@ -4,7 +4,7 @@
 // inside only when the person has a portrait, and the page never draws one itself.
 import { sprite } from '../counter/art';
 import { el } from '../counter/dom';
-import { partsSay, priceEl } from '../counter/figure';
+import { partsSay, partsText, priceEl } from '../counter/figure';
 import { actionButton, decision, region } from '../actions/vocabulary';
 import { renewWhy, type RenewFacts, type RingFacts } from './facts';
 
@@ -22,7 +22,7 @@ export function face(doc: Document, ring: RingFacts): HTMLElement[] {
 /** The frame's "Renew" with what it costs; it opens the ring's screen while the rules allow, and pulses refused otherwise. */
 function renewButton(doc: Document, ring: RingFacts, renew: RenewFacts, onRenew: OnRenew): HTMLElement[] {
   const button = actionButton(doc, 'renew', { ring: renew.ring, name: ring.name }, 'obj renew', renew.workable ? (b) => onRenew(renew, b) : null, priceEl(doc, renew.price));
-  button.setAttribute('aria-label', `Renew: ${ring.name}. ${partsSay(renew.price)}. ${renew.due}.`);
+  button.setAttribute('aria-label', `Renew: ${ring.name}. ${partsText(renew.price)}. ${partsSay(renew.price)}. ${renew.due}.`);
   const why = renew.workable ? null : renewWhy(renew.refused);
   return why === null ? [button] : [button, el(doc, 'span', 'why', why)];
 }
