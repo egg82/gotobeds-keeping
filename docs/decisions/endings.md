@@ -384,6 +384,8 @@ offers what the engine refuses (`app/gotobeds_app/engine/endings/after.py`). The
 the marsh cannot come after another ending. On any day after the one the ending was fixed on, only the beats whose
 `when` is about that ending come (it names it by `ending` or `door`, or names a `fiction` its content carries); the riders (Ebba at the back step, the Assessor, her post's report) do not.
 
+No ordinary customer's pool echo plays once an ending is fixed (#1083): `pool_state` reads quiet, so a let-down whose window takes in the ending day shows nothing that morning and the freeze check has no `pool_echoes` change to refuse.
+
 **A return queued for the morning an ending is reached plays first** (design ruling on #487). A set-aside remedy's return
 scene is queued on entering the morning, before the dawn reaches the ending. The ending is not fixed while one still
 plays: its hand-over (results, trust, what the villager lets go) is made first, and the ending is picked from the save
