@@ -3,7 +3,7 @@
 `Name(name, gender, introduce)` is the save's first command, setting the "Introduce the shop" switch too (a name from
 before introductions, with `introduce` None, turns it on with the bar's controls already introduced): the player is at turn 0 and has no name yet, or it is refused
 `not_at_start`. The name is 1 to `NAME_MAX` characters, letters of any script with the marks that go on them, and
-single spaces, apostrophes, hyphens and full stops between them: `bad_name` otherwise. `gender` is one of `GENDERS`,
+single spaces, apostrophes, hyphens and full stops between them (`JOINERS`): `bad_name` otherwise, carrying `JOINERS`' words as `allows`. `gender` is one of `GENDERS`,
 else `bad_gender`.
 
 Until the first remedy of the player's own recipe is handed over (a recipe with author `"you"`), the regulars call the player by what a
@@ -21,7 +21,8 @@ from ..world import World
 NAME_MAX = 24
 GENDERS = ("she", "he", "they")
 PRONOUNS = {"she": ("she", "her", "her"), "he": ("he", "him", "his"), "they": ("they", "them", "their")}
-_JOINERS = " '’-."
+JOINERS = {" ": "spaces", "'": "apostrophes", "-": "hyphens", ".": "full stops"}
+"""What may sit between a name's letters, each with the plural word the refusal names it by (the curly apostrophe counts as the straight one)."""
 
 
 def valid_name(name: str) -> bool:
@@ -29,14 +30,14 @@ def valid_name(name: str) -> bool:
         return False
     if "  " in name or name[-1] == " ":
         return False
-    return all(ch in _JOINERS or unicodedata.category(ch)[0] in "LM" for ch in name)
+    return all(ch.replace("’", "'") in JOINERS or unicodedata.category(ch)[0] in "LM" for ch in name)
 
 
 def name_player(state: State, command: Name) -> State:
     if state.turn != 0 or state.name is not None:
         raise Refused("not_at_start")
     if not valid_name(command.name):
-        raise Refused("bad_name")
+        raise Refused("bad_name", allows=tuple(JOINERS.values()))
     if command.gender not in GENDERS:
         raise Refused("bad_gender")
     old = command.introduce is None

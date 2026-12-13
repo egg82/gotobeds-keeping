@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 49,
+  "save_id": 2,
   "commands": 198,
   "day": 51,
   "month": 3,
@@ -45,7 +45,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "echo_sedge_girl_said",
@@ -65,7 +66,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "case": null,
@@ -824,7 +826,8 @@
     "backdrop": null,
     "figures": [],
     "light": null,
-    "hand": null
+    "hand": null,
+    "winter": null
    }
   },
   "chalk": {
@@ -1043,6 +1046,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1066,6 +1070,7 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1093,6 +1098,7 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1120,6 +1126,7 @@
     },
     "played": true,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1147,6 +1154,7 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1166,6 +1174,7 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    },
    {
@@ -1185,10 +1194,12 @@
     },
     "played": false,
     "due": [],
+    "last_day": false,
     "rings": []
    }
   ],
   "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
+  "week_coming": null,
   "shelves": [
    {
     "id": "front",
@@ -1288,7 +1299,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      },
      {
       "id": "shelf_ebba_copy",
@@ -1308,7 +1320,8 @@
       "backdrop": null,
       "figures": [],
       "light": null,
-      "hand": null
+      "hand": null,
+      "winter": null
      }
     ],
     "found": false
@@ -1437,7 +1450,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  ],
  "place": {
@@ -1463,7 +1477,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     "people": []
    }

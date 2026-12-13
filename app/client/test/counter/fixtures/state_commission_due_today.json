@@ -1,5 +1,5 @@
 {
- "save_id": 40,
+ "save_id": 36,
  "commands": 135,
  "day": 35,
  "month": 3,
@@ -818,7 +818,8 @@
    "backdrop": null,
    "figures": [],
    "light": null,
-   "hand": null
+   "hand": null,
+   "winter": null
   }
  },
  "chalk": {
@@ -1012,6 +1013,7 @@
      "portrait": "lettice"
     }
    ],
+   "last_day": false,
    "rings": []
   },
   {
@@ -1031,6 +1033,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -1064,6 +1067,7 @@
      "portrait": "abner"
     }
    ],
+   "last_day": false,
    "rings": []
   },
   {
@@ -1083,6 +1087,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -1110,6 +1115,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -1137,6 +1143,7 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   },
   {
@@ -1164,10 +1171,12 @@
    },
    "played": true,
    "due": [],
+   "last_day": false,
    "rings": []
   }
  ],
  "week_cart": "Next cart, Tuesday: ginger, mustard seed, camphor.",
+ "week_coming": null,
  "shelves": [
   {
    "id": "front",
@@ -1267,7 +1276,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     },
     {
      "id": "shelf_ebba_copy",
@@ -1287,7 +1297,8 @@
      "backdrop": null,
      "figures": [],
      "light": null,
-     "hand": null
+     "hand": null,
+     "winter": null
     }
    ],
    "found": false

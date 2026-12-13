@@ -42,3 +42,9 @@ def end_card_lines(content: Content) -> list[tuple[str, str]]:
     """(where, line id) for each ending's end card line: heard in the shop's voice."""
     endings = content.endings.endings if content.endings is not None else ()
     return [(f"endings.endings[{i}].end_card[{j}]", c.line) for i, e in enumerate(endings) for j, c in enumerate(e.end_card)]
+
+
+def coming_lines(content: Content) -> list[tuple[str, str]]:
+    """(where, line id) for the line that sees the last day coming: heard in the shop's voice."""
+    coming = None if content.endings is None else content.endings.coming
+    return [] if coming is None else [("endings.coming.line", coming.line)]
