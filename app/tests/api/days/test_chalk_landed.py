@@ -1,13 +1,13 @@
 """A played Saturday says what the water mark did (#977): the night that lands on it says the chalk in one line, the
-pass's own chalk fact (`chalk_landed` in `api/views/days/passed.py`), so a Saturday reached by play is told as one passed
-is. Day 13 is Saturday 14 February."""
+pass's own chalk fact (`chalk_landed` in `api/views/days/passed.py`), with the same verbs, its `when` filled by the slot
+play lands in ("This morning") where a pass says the weekday. Day 13 is Saturday 14 February."""
 from dataclasses import replace
 
 from gotobeds_app import engine
 from gotobeds_app.api.time_views import passing
 from gotobeds_app.api.views.days.passed import chalk_landed
 from gotobeds_app.engine.endings.reached import Reached
-from tests.api.days.test_days_passed import NAMED, START, WORKED, WORLD, at, sentence
+from tests.api.days.test_days_passed import NAMED, PASSED, START, WORKED, WORLD, at, frag, sentence
 
 OWED = (engine.Open("wat_kit_renewal", 20),)
 """An open commission, so the night lands on the next day and no day passes unplayed."""
@@ -23,10 +23,20 @@ def _said(before: engine.State) -> list[str]:
 
 
 def test_the_night_before_a_saturday_lands_on_its_chalk() -> None:
-    saturday = range(13, 14)
-    assert _said(_night(12, START)) == [sentence(at("chalk", "moved", saturday, weekday="Saturday"))]
-    assert _said(_night(12, WORKED)) == [sentence(at("chalk", "still", saturday, weekday="Saturday"))]
-    assert _said(_night(12, NAMED)) == [sentence(at("chalk", "named", saturday, weekday="Saturday"))]
+    saturday, today = range(13, 14), frag(PASSED.when["morning"])
+    assert _said(_night(12, START)) == [sentence(at("chalk", "moved", saturday, when=today))]
+    assert _said(_night(12, WORKED)) == [sentence(at("chalk", "still", saturday, when=today))]
+    assert _said(_night(12, NAMED)) == [sentence(at("chalk", "named", saturday, when=today))]
+
+
+def test_the_saturday_played_is_never_said_as_on_saturday() -> None:
+    for state in (START, WORKED, NAMED):
+        landed = _said(_night(12, state))
+        assert len(landed) == 1 and "On Saturday" not in landed[0] and landed[0].startswith("This morning ")
+    afternoon = chalk_landed(replace(START, day=13, slot=engine.Slot.AFTERNOON), WORLD)
+    assert afternoon is not None
+    text = "".join(s.text for s in afternoon.spans)
+    assert "On Saturday" not in text and text.startswith("This afternoon ")
 
 
 def test_a_day_with_no_reading_says_nothing() -> None:

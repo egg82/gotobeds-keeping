@@ -22,6 +22,7 @@
       "idle_every": ["days_passed_cobb_idle_every", "days_passed_cobb_idle_every_2", "days_passed_cobb_idle_every_3", "days_passed_cobb_idle_every_4"]}}
   ],
   "rings": {"one": "days_passed_ring_holds", "many": "days_passed_rings_hold"},
+  "when": {"passed": "days_passed_when_passed", "morning": "days_passed_when_morning", "afternoon": "days_passed_when_afternoon", "night": "days_passed_when_night"},
   "vignettes": [{"day": 293, "line": "days_passed_winter_pigs"}, {"day": 316, "line": "days_passed_winter_skaters"}],
   "passages": [
     {"ending": "nine_nights", "herald": "nine_herald", "day": 408, "feasts": [], "source": "design",

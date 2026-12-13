@@ -46,7 +46,7 @@ class Span:
     """What fills this span where the line is said, one of `FILLS`: the visitor's first name (`"visitor"`) or the day
     their commission falls due (`"due"`), from the same calendar function the ledger shows it by; or, in a days-passed
     fragment (`kinds/days_passed.py`), the count in words (`"count"`), a weekday (`"weekday"`, `"first"`,
-    `"last"`) or a feast's name (`"feast"`); or, in a news line, the name of what was given at the speaker's first case
+    `"last"`), a feast's name (`"feast"`) or the day a one-day chalk fragment is on (`"when"`); or, in a news line, the name of what was given at the speaker's first case
     of the season (`"given"`, `standing/first_case.py`); or, in a line saying a name written on Ebba's list, that patron's full name (`"name"`, `standing/blank_list.py`); or, in a line a stage's `found` adds, the rare ingredient the visit names, by its `said` (`"item"`, `marsh/written.py`), and the one the stage's previous showing recorded (`"item_before"`); or, in a cart lot's bought line, what paid and the good (`"pays"`, `"good"`, `kinds/lots.py`); or, in a pool visit's promise line and call-back scene, the name of the remedy the commission owes (`"remedy"`); or, in a cart line on a squeeze, another promise's villager's first name (`"who"`, and a second's, `"other"`, `api/views/wall/squeeze.py`); `text` stands in where there is nothing to fill it from."""
 
 

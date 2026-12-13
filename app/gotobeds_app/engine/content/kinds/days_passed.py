@@ -5,7 +5,8 @@ text. Format, in `counter/days_passed.json` (an optional content kind; without i
 ```
 days_passed: {"counts": {case: line id, ...} (`COUNT_CASES`: how much time went by), "feasts": {case: line id, ...}
               (`COUNTED_CASES`, for the feasts among them), "events": [event, ...], "rings": {case: line id, ...}
-              (`RING_CASES`: once an ending is fixed, the rings that fell due on the days and hold), "and": str (what joins the last two
+              (`RING_CASES`: once an ending is fixed, the rings that fell due on the days and hold), "when": {case: line id, ...}
+              (`WHEN_CASES`: the day a one-day chalk fragment is on), "and": str (what joins the last two
               fragments of a sentence), "then": str (what joins the others), "numbers": [str, ...] (the words for 1 to 19), "tens": [str, ...] (twenty to
               ninety), "hundred": str, "vignettes"?: [vignette, ...], "passages"?: [passage, ...] (`passages.py`), "winter"?: line id (the
               count in the composed line's place when a passage follows; needed with "passages"), "source"}
@@ -58,6 +59,10 @@ RING_CASES = ("one", "many")
 """Once an ending is fixed, one ring on the wall or more whose `due` falls on the days passed: they hold, since the
 ending freezes the wall (docs/decisions/endings.md, "Once an ending is fixed, play is its own scenes"). Said in place
 of the chalk's fragment."""
+WHEN_CASES = ("passed", "morning", "afternoon", "night")
+"""The day a one-day chalk fragment (`moved`, `named`, `still`) says it is on, filled as its `when`: a day passed
+(`weekday`), or the day play lands on, by the slot it lands in, so the Saturday being played is never told as "On
+Saturday" (#977)."""
 ASSESSOR_CASES = ("idle", "idle_every")
 """His visits that did nothing because the mark was moving: every one of two or more (`weekday`), else one
 (`weekday`)."""
@@ -95,6 +100,7 @@ class DaysPassed:
     feasts: Mapping[str, str]
     events: tuple[EventLines, ...]
     rings: Mapping[str, str]
+    when: Mapping[str, str]
     joiner: str
     then: str
     numbers: tuple[str, ...]
@@ -157,13 +163,13 @@ def _event(data: Any, where: str) -> EventLines:
 
 @faults_as(ContentFormatError)
 def days_passed_from_data(data: Any, where: str = "") -> DaysPassed:
-    o = obj(data, where, ("counts", "feasts", "events", "rings", "and", "then", "numbers", "tens", "hundred", "source"),
+    o = obj(data, where, ("counts", "feasts", "events", "rings", "when", "and", "then", "numbers", "tens", "hundred", "source"),
             ("vignettes", "passages", "winter"))
     ew = at(where, "events")
     events = tuple(_event(e, f"{ew}[{i}]") for i, e in enumerate(listed(o["events"], ew)))
     unique([e.event for e in events], ew)
     return DaysPassed(_lines(o["counts"], at(where, "counts")), _lines(o["feasts"], at(where, "feasts")), events,
-                      _lines(o["rings"], at(where, "rings")),
+                      _lines(o["rings"], at(where, "rings")), _lines(o["when"], at(where, "when")),
                       text(o["and"], at(where, "and")), text(o["then"], at(where, "then")),
                       texts(o["numbers"], at(where, "numbers"), 19), texts(o["tens"], at(where, "tens"), 8),
                       text(o["hundred"], at(where, "hundred")), source(o, where), _vignettes(o.get("vignettes", []), at(where, "vignettes")),
