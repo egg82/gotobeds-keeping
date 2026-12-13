@@ -301,9 +301,10 @@ instead, so an uncanny one-off is never told twice and, once every off vignette 
 night closes on nothing, and once an ending is fixed nothing is drawn.
 
 The vignettes are read again and again across a year, so each season's bag is sized for the closings a run passes.
-The simulator prints, for every run, per season, the slots closed on a vignette, the repeats and the pool
-(`sim.vignettes`), a readout and never a failure. When content grows the year, that readout says which bag to grow. A
-line read that often leans on no tic: no twist ending on every line, no appended beat after the sentence is done.
+The simulator prints, for every run, per season, the slots closed on a vignette, the repeats (a line the run had
+already said, that season or an earlier one) and the pool (`sim.vignettes`), a readout and never a failure. When
+content grows the year, that readout says which bag to grow. A line read that often leans on no tic: no twist ending
+on every line, no appended beat after the sentence is done.
 
 - **Rejected:** a rate as an independent roll per closing. It allows long droughts and streaks; a bag keeps the off
   customer rare and evenly spaced.
