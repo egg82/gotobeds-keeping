@@ -118,8 +118,8 @@ def _went_into(state: engine.State, world: engine.World, visit: str, ingredient:
     for other, recipe, made in state.made_for:
         if other != visit and made >= day and ingredient in (x for x, _ in recipes[recipe].inputs):
             who = person(world.content, world.content.visit_by_id[other].villager).name.split(" ")[0]
-            name = next(r.name for r in world.content.remedies if r.id == recipes[recipe].makes)
-            return {"who": who, "remedy": _lower(name)}
+            made = next(r for r in world.content.remedies if r.id == recipes[recipe].makes)
+            return {"who": who, "remedy": made.noun or _lower(made.name)}
     return None
 
 

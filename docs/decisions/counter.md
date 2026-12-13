@@ -442,7 +442,7 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   the case's foot says so before the commit, "Wilf is waiting on camphor too, and only one comes before Tuesday 17
   March." (the first rival in ledger order, "Wilf and others" for several; the count in words, "only two come" past one,
   digits above twelve; the later due day). While it stands, each note's needs line for that input ends with the others:
-  "· Wilf's needs it too", "· Wilf's and Ivy's need it too", "· Wilf's and two others need it too"
+  "· Wilf needs it too", "· Wilf and Ivy need it too", "· Wilf and two others need it too"
   (`LedgerView.squeeze`). A unit bought from today's cart is already held, not coming. When the unit went into another
   promise's make, the End sheet's cart line for the one that lapsed says so (docs/decisions/trade.md, "The cart's lots
   turn in a fixed order").

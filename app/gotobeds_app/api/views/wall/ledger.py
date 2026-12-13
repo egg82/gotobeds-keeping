@@ -70,7 +70,7 @@ class LedgerView(BaseModel):
     squeeze: SqueezeView | None
     """While `needs` is listed and another open promise needs an input of the recipe, with fewer of it held and coming
     before the later due day than they need between them (`engine/supply/squeeze.py`): that input and the first such
-    promise's villager, whose line ends the note's line for it ("· Wilf's needs it too"). None otherwise."""
+    promise's villager, whose line ends the note's line for it ("· Wilf needs it too"). None otherwise."""
     calls_back: CallBackView | None
     """When its villager calls back for the remedy set aside (`engine.calls_back`, the slot the engine places their
     return in); None unless `set_aside`."""

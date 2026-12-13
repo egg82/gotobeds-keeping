@@ -22,7 +22,7 @@ def day44(made_for: tuple[tuple[str, str, int], ...], bought: tuple[tuple[str, i
 
 def test_the_lump_made_for_wilf_is_named() -> None:
     assert day44(((WILF, "camphor_ointment", 37),)) == (
-        "Josiah's cart had camphor on Tuesday 10 March, and it went into Wilf's camphor ointment.")
+        "Josiah's cart had camphor on Tuesday 10 March, and it went into Wilf's ointment.")
 
 
 def test_otherwise_the_line_is_unchanged() -> None:
@@ -35,7 +35,7 @@ def test_otherwise_the_line_is_unchanged() -> None:
 
 def test_the_first_later_make_for_another_is_named() -> None:
     assert day44(((HOB, "camphor_ointment", 39), (WILF, "camphor_ointment", 40))) == (
-        "Josiah's cart had camphor on Tuesday 10 March, and it went into Hob's camphor ointment.")
+        "Josiah's cart had camphor on Tuesday 10 March, and it went into Hob's ointment.")
 
 
 def test_a_make_set_aside_records_its_promise_recipe_and_day() -> None:

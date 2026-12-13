@@ -22,23 +22,23 @@ def too(state: engine.State, visit: str, due: int) -> tuple[str, str, str] | Non
 
 
 def test_both_notes_name_the_other_promise_on_the_one_lump() -> None:
-    assert too(both(), WILF, 38) == ("camphor", "ivy", "Ivy's needs it too")
-    assert too(both(), IVY, 44) == ("camphor", "wilf", "Wilf's needs it too")
+    assert too(both(), WILF, 38) == ("camphor", "ivy", "Ivy needs it too")
+    assert too(both(), IVY, 44) == ("camphor", "wilf", "Wilf needs it too")
 
 
 def test_two_others_are_both_named_in_ledger_order() -> None:
     hob = engine.Open(HOB, 40, "camphor_ointment", "gave_comfrey")
-    assert too(both(ledger=(*both().ledger, hob)), IVY, 44) == ("camphor", "wilf", "Wilf's and Hob's need it too")
+    assert too(both(ledger=(*both().ledger, hob)), IVY, 44) == ("camphor", "wilf", "Wilf and Hob need it too")
 
 
 def test_three_others_name_the_first_and_count_the_rest() -> None:
     more = (engine.Open(HOB, 40, "camphor_ointment", "gave_comfrey"), engine.Open(AMOS, 41, "camphor_ointment", "gave_comfrey"))
-    assert too(both(ledger=(*both().ledger, *more)), IVY, 44) == ("camphor", "wilf", "Wilf's and two others need it too")
+    assert too(both(ledger=(*both().ledger, *more)), IVY, 44) == ("camphor", "wilf", "Wilf and two others need it too")
 
 
 def test_the_squeeze_stands_with_the_lump_bought_and_not_yet_made() -> None:
     bought = both(37, slot=engine.Slot.AFTERNOON, stock=(("camphor", 1),), bought=(("cart_camphor", 37),))
-    assert too(bought, IVY, 44) == ("camphor", "wilf", "Wilf's needs it too")
+    assert too(bought, IVY, 44) == ("camphor", "wilf", "Wilf needs it too")
 
 
 def test_once_the_lump_is_made_for_wilf_the_squeeze_is_over() -> None:

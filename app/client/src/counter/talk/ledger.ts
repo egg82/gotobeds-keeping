@@ -76,7 +76,7 @@ function owesText(entry: LedgerView, first: string): string | null {
 
 /** What an owed note says of the remedy's make: what it lacks and where that comes from, or what it uses when the stock
  * covers it. The ingredient of the dated cart line (`cart_next`) is left out: that line says where it comes from. While
- * the API's `squeeze` stands, the line for its ingredient ends with its line ("· Wilf's needs it too"), on a line of its own.
+ * the API's `squeeze` stands, the line for its ingredient ends with its line ("· Wilf needs it too"), on a line of its own.
  * An ingredient in `no_cart` gets the API's line in place of its needs line ("No cart brings camphor before this falls due."). */
 function noteNeeds(entry: LedgerView): string[] {
   const { needs, cart_next: dated, squeeze, no_cart: none } = entry;

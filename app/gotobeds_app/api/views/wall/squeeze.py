@@ -59,8 +59,8 @@ class SqueezeView(BaseModel):
     villager: PersonView
     """The first other promise's villager, in ledger order."""
     line: LineView
-    """What the note's line for `ingredient` ends with, after " · ", naming the other promises in ledger order: "Wilf's
-    needs it too", "Wilf's and Ivy's need it too", "Wilf's and two others need it too"."""
+    """What the note's line for `ingredient` ends with, after " · ", naming the other promises in ledger order: "Wilf
+    needs it too", "Wilf and Ivy need it too", "Wilf and two others need it too"."""
 
 
 def squeeze_view(state: engine.State, world: engine.World, remedy: str, due: int, visit: str) -> SqueezeView | None:
