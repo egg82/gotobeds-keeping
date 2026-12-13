@@ -94,6 +94,13 @@ def test_every_ingredient_and_remedy_names_a_cut_icon() -> None:
     assert held and [i.id for i in held if i.icon not in PICKS] == []
 
 
+def test_every_bottle_item_and_charm_has_a_pick() -> None:
+    items = {i.id for c in LIB.callings.values() for i in c.case.items}
+    charms = {ch.id for t in LIB.threadings.values() for ch in t.charms}
+    assert items and charms
+    assert sorted((items | charms) - set(PICKS)) == []
+
+
 def test_the_kept_eel_comes_only_by_trade_for_a_counter_remedy() -> None:
     eel = next(i for i in LIB.content.ingredients if i.kept)
     assert [s.kind for s in eel.supplies] == ["trade"]
