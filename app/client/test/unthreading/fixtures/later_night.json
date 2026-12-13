@@ -472,6 +472,7 @@
    "workable": true,
    "refused": null,
    "spent_by": null,
+   "rules_out_stay_up": false,
    "sticks_mark": false,
    "mark_on": {
     "day": 90,

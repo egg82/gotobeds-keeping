@@ -2047,6 +2047,8 @@ export interface components {
             refused: string | null;
             /** Spent By */
             spent_by: ("releasing" | "stay_up") | null;
+            /** Rules Out Stay Up */
+            rules_out_stay_up: boolean;
             /** Sticks Mark */
             sticks_mark: boolean | null;
             mark_on: components["schemas"]["DayView"] | null;
@@ -2469,6 +2471,8 @@ export interface components {
             refused: string | null;
             /** Spent By */
             spent_by: ("releasing" | "stay_up") | null;
+            /** Rules Out Releasing */
+            rules_out_releasing: boolean;
         };
         /**
          * StayView

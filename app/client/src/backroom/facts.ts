@@ -159,7 +159,8 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
-    price: priced(['Takes the night', "You'll sleep through tomorrow morning", markText(work.sticks_mark, true, work.mark_on)]),
+    price: priced(['Takes the night', "You'll sleep through tomorrow morning",
+      work.rules_out_stay_up ? 'No staying up tonight after this' : null, markText(work.sticks_mark, true, work.mark_on)]),
     later: laterText(work.later.map((p) => p.name)),
     workable: work.workable,
     why: sleepWhy(work.refused, work.spent_by),
@@ -234,7 +235,8 @@ export interface StayUpFacts {
 
 export function stayUpFacts(offer: StayUpView): StayUpFacts {
   return {
-    price: [figure(`+${offer.hours} h`, `Buys ${offer.hours} more hours`), "You'll sleep through tomorrow morning"],
+    price: priced([figure(`+${offer.hours} h`, `Buys ${offer.hours} more hours`), "You'll sleep through tomorrow morning",
+      offer.rules_out_releasing ? 'No unthreading tonight after this' : null]),
     later: laterText(offer.later.map((p) => p.name)),
     workable: offer.workable,
     why: sleepWhy(offer.refused, offer.spent_by),

@@ -45,3 +45,15 @@ function drawn(view: StateView): string {
   const now: StateView = { ...tap, release_work: tap.release_work.map((w) => ({ ...w, workable: false, refused: 'already_asleep', spent_by: 'stay_up' as const })) };
   assert.ok(drawn(now).includes(STAYING), 'and so does a one-tap releasing');
 }
+
+// Before commit, each card says it rules the other out, keyed on the server's fields.
+{
+  const view = wat as StateView;
+  const stay = (rules: boolean): string => drawn({ ...view, stay_up: { ...view.stay_up!, rules_out_releasing: rules } });
+  assert.ok(stay(true).includes("+6 h · You'll sleep through tomorrow morning · No unthreading tonight after this"));
+  assert.ok(!stay(false).includes('No unthreading'));
+  const release = nightJson as StateView;
+  const slip = (rules: boolean): string => drawn({ ...release, release_work: release.release_work.map((w) => ({ ...w, rules_out_stay_up: rules })) });
+  assert.ok(slip(true).includes("You'll sleep through tomorrow morning · No staying up tonight after this"));
+  assert.ok(!slip(false).includes('No staying up'));
+}

@@ -6747,6 +6747,10 @@
             ],
             "title": "Spent By"
           },
+          "rules_out_stay_up": {
+            "type": "boolean",
+            "title": "Rules Out Stay Up"
+          },
           "sticks_mark": {
             "anyOf": [
               {
@@ -6800,6 +6804,7 @@
           "workable",
           "refused",
           "spent_by",
+          "rules_out_stay_up",
           "sticks_mark",
           "mark_on",
           "one_tap",
@@ -8143,6 +8148,10 @@
               }
             ],
             "title": "Spent By"
+          },
+          "rules_out_releasing": {
+            "type": "boolean",
+            "title": "Rules Out Releasing"
           }
         },
         "type": "object",
@@ -8152,7 +8161,8 @@
           "later",
           "workable",
           "refused",
-          "spent_by"
+          "spent_by",
+          "rules_out_releasing"
         ],
         "title": "StayUpView",
         "description": "Staying up the night, done in the back room by the `stay_up` command: its commit preview."

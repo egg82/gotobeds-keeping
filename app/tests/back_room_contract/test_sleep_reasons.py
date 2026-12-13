@@ -1,5 +1,5 @@
-"""What the back-room cards say once a morning is spent (#974): the views carry which working paid tomorrow morning
-(`spent_by`), whichever card is dimmed for it."""
+"""What the back-room cards say before and after a morning is spent (#974): the views carry which working paid
+tomorrow morning (`spent_by`), and, before the player commits, that taking one rules the other out."""
 from dataclasses import replace
 
 from gotobeds_app.api.back_room_views import release_work_view, stay_up_view
@@ -43,3 +43,23 @@ def test_a_releasing_names_itself_on_the_stay_up_and_the_releasings_left() -> No
     stay = stay_up_view(after, w)
     assert stay is not None
     assert (card.refused, card.spent_by, stay.refused, stay.spent_by) == ("already_asleep", "releasing") * 2
+
+
+def test_each_card_warns_before_commit_that_it_rules_the_other_out() -> None:
+    w = world()
+    night = owed(w)
+    [card] = release_work_view(night, w)
+    stay = stay_up_view(night, w)
+    assert stay is not None and stay.rules_out_releasing and card.rules_out_stay_up
+
+
+def test_no_warning_without_the_other_card_open() -> None:
+    w = world()
+    night = owed(w)
+    threading_only = replace(night, ledger=night.ledger[1:])
+    stay = stay_up_view(threading_only, w)
+    assert stay is not None and not stay.rules_out_releasing
+    releasing_only = test_release.owed(test_release.world())
+    assert stay_up_view(releasing_only, w) is None
+    [card] = release_work_view(releasing_only, w)
+    assert not card.rules_out_stay_up

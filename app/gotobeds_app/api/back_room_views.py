@@ -123,6 +123,8 @@ class ReleaseWorkView(BaseModel):
     `slot_closed`, `not_night`); None when workable."""
     spent_by: Literal["releasing", "stay_up"] | None
     """What has already paid tomorrow morning's sleep tonight, which is why `refused` says `already_asleep`; None while it is unspent."""
+    rules_out_stay_up: bool
+    """Staying up is still open tonight and doing this rules it out: a night spends at most one morning."""
     sticks_mark: bool | None
     """Done tonight, the next reading of the water mark is stuck, counting this week's workings and releasings so far;
     None when no reading comes."""
@@ -154,6 +156,8 @@ class StayUpView(BaseModel):
     """Why `stay_up` would be refused now, the engine's code (`already_asleep`, `slot_closed`); None when workable."""
     spent_by: Literal["releasing", "stay_up"] | None
     """What has already paid tomorrow morning's sleep tonight, which is why `refused` says `already_asleep`; None while it is unspent."""
+    rules_out_releasing: bool
+    """A releasing is still owed tonight and staying up rules it out: a night spends at most one morning."""
 
 
 class TrustView(BaseModel):
@@ -247,10 +251,12 @@ def _who(world: engine.World, beat: str) -> PersonView | None:
 
 
 def release_work_view(state: engine.State, world: engine.World) -> list[ReleaseWorkView]:
+    offer = engine.stay_up_offer(state, world)
+    stay_open = offer is not None and offer.refused is None
     return [ReleaseWorkView(visit=w.visit, release=w.release, ring=w.ring, due=day_at(state, world, w.due),
                             hours=w.hours, sleeps=day_at(state, world, w.sleeps),
                             later=[p for b in w.later if (p := _who(world, b)) is not None], workable=w.refused is None,
-                            refused=w.refused, spent_by=engine.morning_spent_by(state),
+                            refused=w.refused, spent_by=engine.morning_spent_by(state), rules_out_stay_up=stay_open,
                             sticks_mark=engine.sticks_next(state, world, -1), mark_on=mark_day(state, world), one_tap=w.one_tap,
                             line=ONE_TAP_RELEASE_LINE if w.one_tap else None,
                             first=not engine.board_shown(state, world))
@@ -263,7 +269,8 @@ def stay_up_view(state: engine.State, world: engine.World) -> StayUpView | None:
         return None
     return StayUpView(hours=offer.hours, sleeps=day_at(state, world, offer.sleeps),
                       later=[p for b in offer.later if (p := _who(world, b)) is not None], workable=offer.refused is None,
-                      refused=offer.refused, spent_by=engine.morning_spent_by(state))
+                      refused=offer.refused, spent_by=engine.morning_spent_by(state),
+                      rules_out_releasing=offer.refused is None and bool(engine.release_work(state, world)))
 
 
 def trust_view(state: engine.State, world: engine.World) -> list[TrustView]:

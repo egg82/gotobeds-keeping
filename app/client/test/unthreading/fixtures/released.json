@@ -304,7 +304,8 @@
    "later": [],
    "workable": false,
    "refused": "already_asleep",
-   "spent_by": "releasing"
+   "spent_by": "releasing",
+   "rules_out_releasing": false
   },
   "trust": [
    {

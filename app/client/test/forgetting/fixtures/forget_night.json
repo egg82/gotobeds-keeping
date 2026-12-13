@@ -581,7 +581,8 @@
   "later": [],
   "workable": true,
   "refused": null,
-  "spent_by": null
+  "spent_by": null,
+  "rules_out_releasing": false
  },
  "trust": [
   {
