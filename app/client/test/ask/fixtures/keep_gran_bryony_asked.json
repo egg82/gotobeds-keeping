@@ -789,9 +789,11 @@
        "name": "Sundew",
        "icon": "sundew"
       },
-      "count": 1
+      "count": 1,
+      "clipped": 0
      }
     ],
+    "cap": null,
     "wants": [
      {
       "id": "sleep_tea",

@@ -44,6 +44,17 @@ export function sourceRowOf(view: SourcingView): SourceRow {
   };
 }
 
+/** The line a card carries when its cap cuts what it brings: how many it holds, and how many stay behind. Null when
+ * nothing is cut. */
+export function clippedText(view: SourcingView): string | null {
+  const left = view.brings.reduce((n, b) => n + b.clipped, 0);
+  if (view.cap === null || left === 0) return null;
+  return `The shelf holds ${view.cap} herbs from the bed at most, so ${left} ${left === 1 ? 'stays' : 'stay'} in the ground.`;
+}
+
+/** Under a brought thing the cap leaves out entirely. */
+export const STAYS_TEXT = 'Stays in the ground';
+
 /** "Brings ×2": a count beside a brought thing's name, nothing for a single one. */
 export function countText(count: number): string {
   return count === 1 ? '' : ` ×${count}`;

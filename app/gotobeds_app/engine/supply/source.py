@@ -22,7 +22,7 @@ guided First offers nothing but its own control.
 - `not_in_stock`: it `wants` a counter remedy and the shop holds none of them, or none of the `pays` it names.
 
 Otherwise it spends `hours`, records a cart lot on `State.bought`, takes one `pays` when it names one, else one of the first `wants` remedy the shop holds
-(none when `wants` is empty), and puts each `brings` (ingredient, count) in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
+(none when `wants` is empty), and puts each `brings` (ingredient, count), cut by its `cap` (`cap.py`), in stock, at once when `arrives_in_days` is 0. Otherwise what it brings is coming:
 `Coming(today + arrives_in_days, sourcing)` on `State.coming`, which the supply calendar shows on that day
 (`schedule.py`) and `arrive` puts in stock as that day is entered.
 
@@ -48,6 +48,7 @@ from ..state import Coming, State, replace
 from ..stock import put, take
 from ..world import World
 from ..endings.after import frozen
+from .cap import brought
 from .comes import SOURCING_SLOT, comes_in, is_lot
 from .needs import owed_remedies, unblocks
 
@@ -61,6 +62,8 @@ class Offer:
     the shop holds none of them."""
     refused: str | None
     """The refusal code `Source` would give now, or None when it would be accepted."""
+    brings: tuple[tuple[str, int], ...]
+    """What it would put in stock now, each of its `brings` in content order: cut by its `cap` (`cap.py`), else whole."""
 
 
 def _comes(state: State, world: World, sourcing: Sourcing) -> bool:
@@ -100,7 +103,7 @@ def source(state: State, world: World, command: Source) -> State:
     if is_lot(world, sourcing):
         after = replace(after, bought=(*after.bought, (sourcing.id, state.day)))
     if sourcing.arrives_in_days == 0:
-        return put(after, sourcing.brings)
+        return put(after, brought(state, sourcing))
     return replace(after, coming=(*after.coming, Coming(state.day + sourcing.arrives_in_days, sourcing.id)))
 
 
@@ -129,7 +132,7 @@ def offers(state: State, world: World) -> tuple[Offer, ...]:
     """Every sourcing whose supply comes now, in content order."""
     if frozen(state):
         return ()
-    return tuple(Offer(s, price(state, s), _refusal(state, world, s))
+    return tuple(Offer(s, price(state, s), _refusal(state, world, s), brought(state, s))
                  for s in world.content.sourcing if _comes(state, world, s))
 
 
@@ -142,7 +145,7 @@ def feeds_owed(state: State, world: World, sourcing: Sourcing) -> bool:
     """What `sourcing` brings would let a recipe be made whose remedy something open is owed (`needs.py`)."""
     owed = owed_remedies(state, world)
     needed = [r for r in world.content.recipes if r.makes in owed]
-    brings = frozenset(x for x, _ in sourcing.brings)
+    brings = frozenset(x for x, n in brought(state, sourcing) if n > 0)
     return bool(needed) and unblocks(state, world, needed, brings, state.day)
 
 

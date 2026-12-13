@@ -679,6 +679,8 @@ export interface components {
             ingredient: components["schemas"]["IngredientView"];
             /** Count */
             count: number;
+            /** Clipped */
+            clipped: number;
         };
         /**
          * BurnStepView
@@ -2379,6 +2381,8 @@ export interface components {
             hours: number;
             /** Brings */
             brings: components["schemas"]["BringView"][];
+            /** Cap */
+            cap: number | null;
             /** Wants */
             wants: components["schemas"]["PriceView"][];
             /** Lot */

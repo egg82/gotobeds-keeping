@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import type { CommandResult, ScheduleView, StateView } from '../../src/api';
 import { weekOf } from '../../src/counter/calendar';
 import { counterFrom } from '../../src/counter/facts';
-import { countText, hasSourcing, sourceRowOf } from '../../src/counter/source/rows';
+import { clippedText, countText, hasSourcing, sourceRowOf } from '../../src/counter/source/rows';
 import bryonyState from '../counter/fixtures/bryony_state.json';
 import eelAfternoon from '../make/fixtures/eel_afternoon.json';
 import teaAfternoon from '../make/fixtures/tea_afternoon.json';
@@ -55,6 +55,15 @@ const monday = counterFrom(teaAfternoon as StateView);
 const tend = monday.sourcing.find((s) => s.id === 'herb_bed')!;
 const tended = (tendedBed as CommandResult).state;
 for (const h of tend.holdings) assert.equal(tended.stock.find((s) => s.id === h.id)?.count ?? 0, h.held_after, h.id);
+
+// The bed's cap: nothing cut on an empty shelf, so no line; cut, the card says how many it holds and how many stay.
+assert.equal(tend.cap, 8);
+assert.ok(tend.brings.every((b) => b.clipped === 0));
+assert.equal(clippedText(tend), null);
+const cut = (counts: number[]) => ({ ...tend, brings: tend.brings.map((b, i) => ({ ...b, count: 1 - counts[i]!, clipped: counts[i]! })) });
+assert.equal(clippedText(cut([1, 0, 0, 0, 0])), 'The shelf holds 8 herbs from the bed at most, so 1 stays in the ground.');
+assert.equal(clippedText(cut([1, 1, 0, 1, 0])), 'The shelf holds 8 herbs from the bed at most, so 3 stay in the ground.');
+assert.equal(clippedText({ ...cut([1, 0, 0, 0, 0]), cap: null }), null);
 
 // Day one's morning, Bryony's guided visit at the counter: nothing to ask her for until her next ordinary visit.
 const dayOne = counterFrom(bryonyState as StateView).sourcing;

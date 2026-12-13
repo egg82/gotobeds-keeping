@@ -59,7 +59,7 @@
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 15,
+   "count": 2,
    "no_more": false,
    "ebba_notes": []
   },
@@ -86,7 +86,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 15,
+   "count": 2,
    "no_more": false,
    "ebba_notes": []
   },
@@ -149,7 +149,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 15,
+   "count": 2,
    "no_more": false,
    "ebba_notes": []
   }
