@@ -288,6 +288,11 @@ stage's previous showing recorded, a field comparison: the same item says `found
 `item_before` span names the earlier one ("Last time, the sundew. Today, ..."); a first showing, or one after a showing
 that recorded nothing, says `found.lines`. The scene id, its result rows and the beat order do not change.
 
+Shipped: nine weighing again-scenes, two notice and one seal, sized from a 30-seed survey of how many showings the longest
+runs reach (p95 plus one). The weighing's last scene closes with lines true at every repeat, since the longest runs say it
+again; the sim prints how often a run passes the end of a list (`sim.cobb_again`), a readout and never a gate. Each
+found pair is one showing's lines, not alternatives.
+
 - **Rejected:** a record of how each rare item came in (gift, trade, bought). Nothing is booked, so there is nothing to
   tell the weighing apart from.
 
