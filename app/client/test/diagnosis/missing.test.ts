@@ -23,7 +23,7 @@ assert.equal(missingLine(both, false), null);
 assert.equal(missingLine(EMPTY_PLAN, true), null, 'a guided puzzle has the guide');
 
 const line = (plan: Plan): string | undefined => {
-  const ui: Ui = { table, plan, reading: readingOf(table, plan.marks), step: null, guided: false, locked: false, act: () => undefined };
+  const ui: Ui = { table, plan, reading: readingOf(table, plan.marks), step: null, guided: false, locked: false, fizzled: null, act: () => undefined };
   return asFake(drawSurface(asDoc(new FakeDocument()), ui, visit, null, false, { back: () => undefined, done: () => undefined }))
     .querySelector<FakeElement>('.missing')?.text;
 };
