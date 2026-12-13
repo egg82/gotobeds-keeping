@@ -7,7 +7,7 @@ import pytest
 from gotobeds_app import engine
 from gotobeds_app.engine.counter.lapsing.pool_echo import pool_state
 from gotobeds_app.engine.standing.season import season_start
-from tests.content.customers.test_pool_echoes import AMOS, FIRST
+from tests.content.customers.echoes.test_pool_echoes import AMOS, FIRST
 from tests.content.regulars.test_first_case import LIB, THAW, W, at, first_case, served, visit
 
 OPEN = "amos_sleep_day_coming"
