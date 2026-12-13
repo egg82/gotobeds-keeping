@@ -125,6 +125,8 @@ whose heading is not in that file.
   moving one.
 - [The weighing writes down a rare item](decisions/marsh.md): Cobb's weighing writes down the first rare ingredient the
   shelves hold, and the notice cites it.
+- [The notice takes what the weighing wrote](decisions/marsh.md): the notice takes every unit held of the rare item the
+  last weighing wrote, said ahead by the weighing and the sidebar; the floor checks no taking closes a patron's last route.
 - [The no-tea sign and Cobb's cup](decisions/marsh.md): on a day the no-tea sign shows, his scenes open on the sign's line,
   not the cup offered and declined.
 - [A stage's day is played](decisions/marsh.md): a day on which Cobb's visit reaches a stage is never folded into passed days; a skip or

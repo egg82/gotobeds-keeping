@@ -1,6 +1,6 @@
 {
  "save_id": 2,
- "commands": 239,
+ "commands": 240,
  "day": 79,
  "month": 4,
  "day_of_month": 21,
@@ -592,7 +592,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the camphor to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,
