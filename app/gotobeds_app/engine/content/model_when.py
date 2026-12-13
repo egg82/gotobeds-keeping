@@ -28,7 +28,7 @@ class When:
     whether today falls in `within` days of that feast or event's start (`CALENDAR_STATES`; the calendar's facts, never a date in the data).
     With `years` set, `states` name bands of the years spent (`YEARS_BANDS`; `standing/years_line.py`). With `first_case`
     set, `states` name how that villager's first pool case of this season went (`FIRST_CASE_STATES`; `standing/first_case.py`).
-    With `made` set, `states` name whether any recipe has been made (`MADE_STATES`; `State.made`).
+    With `made` set, `states` name whether any recipe (`"any"`) or the recipe named has been made (`MADE_STATES`; `State.made`).
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
     `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case` and `made` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
@@ -79,7 +79,7 @@ class When:
     first_case: str | None = None
     """The villager whose first pool case of this season `states` names as right, wrong or none, or None."""
     made: str | None = None
-    """`"any"` when `states` name whether any recipe has been made (`State.made`; `MADE_STATES`), or None."""
+    """`"any"` or a recipe id when `states` name whether any recipe, or that one, has been made (`State.made`; `MADE_STATES`), or None."""
 
     @property
     def on_years(self) -> bool:
