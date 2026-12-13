@@ -8,6 +8,9 @@
 
 .counter > .scene-pane { position: absolute; inset: 0; z-index: 2; max-height: none; aspect-ratio: auto; height: auto;
   border: 0; border-image: none; grid-row: wall-start / top-end; grid-column: wall-start / top-end; }
+/* On a phone an outdoor picture takes the wall's place above the strip, as tall as the window's pane there, rather than lying
+   behind the ledger with a blank band above it. */
+[data-layout="tall"] .counter > .scene-pane:is([data-backdrop="window"], [data-backdrop="step"]) { position: relative; inset: auto; height: 300px; grid-row: wall-start / wall-end; }
 .counter > .scene-pane.none { display: none; }
 /* On a phone the ledger lies between the strip and the counter top, so the picture runs behind it and shows through. */
 .counter:has(> .scene-pane:not(.none)) > .ledger-col { z-index: 3; }

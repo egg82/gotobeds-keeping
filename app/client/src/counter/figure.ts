@@ -46,6 +46,11 @@ export function costEls(doc: Document, figures: Figure[]): HTMLElement[] {
   return figures.map((f, i) => figureEl(doc, f, i === 0 ? 'cost' : 'cost short'));
 }
 
+/** What `partsEl` draws, as plain text: a button that holds them names itself with it, so its name carries what is on it. */
+export function partsText(parts: Part[]): string {
+  return parts.map((p) => (typeof p === 'string' ? p : `${p.label === null ? '' : `${p.label} `}${p.text}`)).join(' · ');
+}
+
 export function partsSay(parts: Part[]): string {
   return parts.map((p) => (typeof p === 'string' ? p : p.say)).join('. ');
 }

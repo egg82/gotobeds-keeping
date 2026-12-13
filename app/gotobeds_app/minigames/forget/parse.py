@@ -22,7 +22,8 @@ Ids are non-empty strings, unique within their list; a bundle holds 2 to `MAX_HE
 burnt in a forgetting costs the worker one memory of their own, so every herb that can burn there must be one of the
 asker's; in a smoke it must have an effect), `bad_value` at `.effect` for a herb with both, `mixed_readings` at `herbs` for
 a case whose herbs read some as memories and some as effects (a case is a forgetting or a smoke, never both), `bad_value` at
-`spare` for a smoke without exactly one herb to spare, and at `wish` for a smoke with a wish, `too_long` for a `short` over
+`spare` for a smoke that neither spares one herb nor names a wish, or spares more than one, and at `wish` for a smoke that
+spares a herb and names a wish too (a smoke spares one herb or names one wish), `too_long` for a `short` over
 `layout.SHORT_MOST` letters, `out_of_range` for a herb whose card does not sit wholly inside the bundle, `overlap` for
 two cards sharing ground at the narrowest width, `never_burns` for moss in `burn` or as the `wish`, `not_tied` for a
 myrtle's `catches_from` or `passes_to` with no tie to it, `self_tie` for a tie binding a herb to itself, and `bad_value`
@@ -88,14 +89,14 @@ def _herb(row: Any, w: str, ids: list[str]) -> Herb:
 
 
 def _check_readings(herbs: tuple[Herb, ...], spare: tuple[str, ...], wish: str | None) -> None:
-    """A case is a forgetting (memories) or a smoke (effects); a smoke spares exactly one herb and has no wish."""
+    """A case is a forgetting (memories) or a smoke (effects); a smoke spares one herb or names one wish, never both."""
     smoke = any(h.effect is not None for h in herbs)
     if smoke and any(h.memory is not None for h in herbs):
         raise CaseFormatError("herbs", "mixed_readings")
-    if smoke and len(spare) != 1:
-        raise CaseFormatError("spare", "bad_value")
-    if smoke and wish is not None:
+    if smoke and spare and wish is not None:
         raise CaseFormatError("wish", "bad_value")
+    if smoke and len(spare) + (wish is not None) != 1:
+        raise CaseFormatError("spare", "bad_value")
 
 
 def _check_apart(herbs: tuple[Herb, ...]) -> None:
