@@ -169,10 +169,11 @@ def _spares_years(state: State, world: World, aims: tuple[Aim, ...], command: Co
     return owed == 0 or room is not None and room >= owed
 
 
-def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> Player:
+def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, delays: bool = False) -> Player:
     """A player that plays each aimed beat into its state and otherwise plays as `diligent` does. It never waits, since
     a wait lets an aimed beat go unplayed, unless `waits`. Unless `walks`, it also never takes a working that brings the
-    years to the limit: the walk into the marsh at dawn leaves no later beat to come."""
+    years to the limit: the walk into the marsh at dawn leaves no later beat to come. With `delays`, it sets a held remedy aside for a
+    commission only on its due day (`working_player`)."""
     avoid = frozenset(a for a, s in aims if s in LEAVE_ALONE)
     last: list[tuple[State, World, Library, Command | None]] = []
 
@@ -187,7 +188,7 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True) -> P
         command = aimed(state, library, world)
         if command is not None:
             return command
-        command = working_player(state, library, world, rng, obliging=False, avoid=avoid)
+        command = working_player(state, library, world, rng, obliging=False, avoid=avoid, delays=delays)
         if isinstance(command, WaitFor) and not waits or (
                 not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state, world)) or (
                 not _spares_years(state, world, aims, command)):
