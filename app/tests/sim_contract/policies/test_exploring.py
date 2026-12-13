@@ -46,6 +46,13 @@ def test_the_seeds_that_let_the_gating_offers_go_leave_them_unanswered():
     assert not any(isinstance(c, Serve) and c.visit == "wat_kit_renewal" for c in let_go.log)
 
 
+def test_the_seeds_that_let_wat_s_second_chance_go_keep_the_cough_visit_open():
+    kept, let_go = (play(LIBRARY, seed, "tries_every_answer", 95, using=policy_player(WORLD, EXPLORER, None, seed), checked=False)
+                    for seed in (3, 6))
+    assert dict(kept.state.results)["wat_kit_again"] == "kit_grows"
+    assert dict(let_go.state.results)["wat_kit_again"] == "left"
+
+
 def test_an_exploring_policy_takes_the_outcome_its_chooses_name_whatever_its_seed_turns_to():
     loose = next(p for p in load_policies() if p.name == "ties_the_knots_loose")
     run = play(LIBRARY, 1, loose.name, 160, using=policy_player(WORLD, loose, None, 1), checked=False)

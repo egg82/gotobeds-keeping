@@ -33,7 +33,9 @@ policy: {"name": text,
          "secures"?: true (it buys from the cart as the seeded players do and pays for the way each promised remedy's
                      missing inputs arrive before its due day, `players/securing.py`),
          "explores"?: true (with `player`: it answers each visit with the answer its seed turns to and finds each shelf's
-                     clue, `players/exploring.py`)}
+                     clue, `players/exploring.py`),
+         "coverage"?: true (a named walker that brings a scene or route, not a player model: left out of the squeeze
+                     readouts)}
 ```
 
 An aimed player is the steered player (`branches/steer.py`) given aims drawn from the run's seed (`aims.py`); every

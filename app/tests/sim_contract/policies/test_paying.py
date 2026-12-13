@@ -2,6 +2,7 @@
 the `pays` the strategy picks; the policy that delays sets no owed remedy aside before its due day; the cart readout says
 for each designed squeeze whether it bound (`guarantee/trades.py`)."""
 import json
+import logging
 import random
 from pathlib import Path
 from dataclasses import replace
@@ -17,9 +18,11 @@ from gotobeds_app.sim.guarantee.trades import Trades
 from gotobeds_app.sim.players import working_player
 from gotobeds_app.sim.players.paying import STRATEGIES, paying, pays_with
 from gotobeds_app.sim.players.stocking import cart_afternoon
-from gotobeds_app.sim.policies import load_policies
+from gotobeds_app.sim.policies import Measured, load_policies
 from gotobeds_app.sim.policies.runs import policy_player
+from gotobeds_app.sim.report import print_reach
 from gotobeds_app.sim.run import steps
+from gotobeds_app.sim.story.reach import Reach
 from tests.sim_contract.lib import library
 
 LIB = library()
@@ -215,3 +218,15 @@ def test_a_policy_s_rows_count_the_runs_each_squeeze_bound_in() -> None:
     rows = policy_rows([PUTS_IT_OFF.readout.trades, Trades()], WORLD)
     tea = next(r for r in rows if r.get("squeeze") == "owed:sleep_tea")
     assert (tea["bound"], tea["around"], tea["never"]) == (1, 0, 1) and rows[0]["runs"] == 2
+
+
+def test_a_coverage_walker_is_left_out_of_the_squeeze_readouts(caplog: pytest.LogCaptureFixture) -> None:
+    assert [p.name for p in load_policies() if p.coverage] == ["lets_bryony_down"]
+    reach = Reach()
+    reach.trades.append(Trades())
+    for policy in (POLICIES["lets_bryony_down"], POLICIES["careful"]):
+        caplog.clear()
+        with caplog.at_level(logging.INFO, logger="gotobeds.sim"):
+            print_reach(Measured(policy, None, reach, ()), WORLD)
+        rows = [r.getMessage() for r in caplog.records if r.getMessage().startswith("sim.pays")]
+        assert bool(rows) == (not policy.coverage)

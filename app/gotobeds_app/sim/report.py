@@ -140,12 +140,13 @@ def print_reach(measured: Measured, world: World) -> None:
     for ending, target, share in reach.rows(world, measured.aim, policy.light):
         logs.info(LOG, "sim.reach", policy=policy.name, aim=measured.aim or "-", ending=ending,
                   target="-" if target is None else target, measured=share, runs=reach.runs)
-    for row in policy_rows(reach.trades, world):
-        logs.info(LOG, "sim.pays", policy=policy.name, aim=measured.aim or "-", **row)
-    for row in settled_rows(reach.lapses):
-        logs.info(LOG, "sim.pays_settled", policy=policy.name, aim=measured.aim or "-", **row)
-    for row in declined_rows(reach.lapses):
-        logs.info(LOG, "sim.pays_declined", policy=policy.name, aim=measured.aim or "-", **row)
+    if not policy.coverage:
+        for row in policy_rows(reach.trades, world):
+            logs.info(LOG, "sim.pays", policy=policy.name, aim=measured.aim or "-", **row)
+        for row in settled_rows(reach.lapses):
+            logs.info(LOG, "sim.pays_settled", policy=policy.name, aim=measured.aim or "-", **row)
+        for row in declined_rows(reach.lapses):
+            logs.info(LOG, "sim.pays_declined", policy=policy.name, aim=measured.aim or "-", **row)
     hours = reach.hours()
     if hours is not None:
         logs.info(LOG, "sim.hours", policy=policy.name, aim=measured.aim or "-", least=hours[0], mean=hours[1],

@@ -13,7 +13,7 @@
   {"name": "lets_the_wedding_go", "pays": "fodder_first", "serves": "workings", "walks": false, "ebba": "back_step", "seeds": 2,
    "chooses": {"bryony_tom_cough": "bryony_told"},
    "about": "tells Bryony to say no to Tom herself, so the wedding is off, and works the back room: Tom's called-off news comes before the May fair"},
-  {"name": "lets_bryony_down", "pays": "remedy_first", "serves": "workings", "lets_down": "bryony", "stocks": true, "walks": false, "ebba": "back_step", "seeds": 1,
+  {"name": "lets_bryony_down", "pays": "remedy_first", "serves": "workings", "lets_down": "bryony", "stocks": true, "walks": false, "coverage": true, "ebba": "back_step", "seeds": 1,
    "scene": "bryony_comes_by_front", "chooses": {"wat_sedge_rings": "alms_lapse"},
    "about": "promises Bryony and lets her down, works the back room, lets the almswoman's ring give way so the ferryman's is renewed, forgets to stay ahead of the years"},
   {"name": "works_to_the_seal", "pays": "protects_owed", "serves": "workings", "miss": 0.1, "stage": "seal",
