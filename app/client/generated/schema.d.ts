@@ -1520,6 +1520,8 @@ export interface components {
             /** No Counter Time */
             no_counter_time: boolean;
             book_away: components["schemas"]["DayView"] | null;
+            /** Not Known In Time */
+            not_known_in_time: boolean;
         };
         /**
          * LetGoView

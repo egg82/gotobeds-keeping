@@ -85,6 +85,9 @@ function noteNeeds(needs: LedgerView['needs'], dated: LedgerView['cart_next']): 
  * it says when the book comes back instead. */
 export const NO_COUNTER_TIME = 'No counter time is left before this falls due.';
 
+/** What a note says when the API's `not_known_in_time` is set: the recipe won't be known before the due day. */
+export const NOT_KNOWN_IN_TIME = "You won't know how to make this before it's due, so you can't promise it.";
+
 /** `today`: the day number the note is read on, for when a villager calls back; `forgotEbba`: the book is no longer hers. */
 export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
   const first = entry.villager.name.split(' ')[0] ?? entry.villager.name;
@@ -104,7 +107,8 @@ export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
     letGo: entry.let_go === null ? null : { visit: entry.visit, first, view: entry.let_go },
     asked: entry.taken === null ? null : askedText(entry.taken),
     terms: entry.terms.map((t) => ({ label: t.name, payload: { visit: entry.visit, term: t.term } })),
-    short: entry.book_away !== null ? bookAwayNote(entry.book_away, forgotEbba) : entry.no_counter_time ? NO_COUNTER_TIME : null,
+    short: entry.book_away !== null ? bookAwayNote(entry.book_away, forgotEbba)
+      : entry.not_known_in_time ? NOT_KNOWN_IN_TIME : entry.no_counter_time ? NO_COUNTER_TIME : null,
   };
 }
 

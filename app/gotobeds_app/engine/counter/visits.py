@@ -33,8 +33,8 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   nothing is given and the player may try again), `back_room_sealed` (the outcome owes a night's work and the
   Assessor's seal leaves no open night before its due day: nothing is given and the player may choose again),
   `night_too_short` (tonight is the last open night before its due day, fewer than a working's hours are left, and a
-  stay-up can't make them up: none after a releasing or before one), `no_counter_time` or `book_away` (it owes a counter remedy the shop
-  holds none of, and the counter slots open through its due day lack the hours or the book is away: `supply/finish.py`, `finish_refusal`).
+  stay-up can't make them up: none after a releasing or before one), `not_known_in_time`, `no_counter_time` or `book_away` (it owes a
+  counter remedy the shop holds none of, and through its due day the recipe isn't known, the hours lack or the book is away: `finish_refusal`).
 - `HandOver(visit)`: hands an owed visit its remedy. Free, in any slot. Takes one of `owes` from stock (none when one is
   set aside for it, `aside.py`), removes the commission from the ledger, records its `outcome` as the result and moves
   the patron's trust by that outcome's `meets`. A scene at the counter whose `cast` holds the visit's villager (back for
@@ -216,9 +216,8 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
     """`visit` owed the work `reply` promises: in its commission's place on the ledger, or appended due `due_in_days`
     from today; a keeping promised records who asked for it. Refused `back_room_sealed` when the work is a night's and
     the Assessor's seal leaves no open night before it falls due, then `night_too_short` when the last open night lacks
-    a working's hours (`night_fits`), and for a counter remedy with none held `no_counter_time` when the counter slots
-    left have no finish that fits their hours and sourcing slots, `book_away` when the book is away on every day with hours and the
-    recipe is not known by heart (`finish_refusal`): the shop never takes work it cannot do."""
+    a working's hours (`night_fits`), and for a counter remedy with none held `not_known_in_time`, `no_counter_time` or
+    `book_away` as `supply/finish.py`'s `finish_refusal` says: the shop never takes work it cannot do."""
     opened = next((o for o in state.ledger if o.visit == visit.id), None)
     due = due_of(state, world, visit)
     if reply.at_night and not night_open(state, world, due):
