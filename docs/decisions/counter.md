@@ -212,7 +212,9 @@ played morning brings ordinary customers after its story beats, each with a smal
   `marsh` or `filler` (said only when the visit has no unsaid news of its own). From the first season a villager's lines name to the last, each season keeps at least two `ordinary` lines
   and no more `marsh` lines than `ordinary` (`content/news/by_season.py`); a line that names no season counts toward
   none. Lines that wait on a thread name its beat (after Moss, Agnes's walk home, Bryony's friend awake), or the
-  Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event).
+  Michaelmas window for the vestry (`{"calendar": "michaelmas", "within": [1, 30]}`: there is no vestry event). A line
+  that refers back to the vestry waits on the line that introduces it (`{"said": "hob_news_vestry_mark"}`), so whichever
+  of Hob and Ivy reaches the counter first, nobody names a vestry the player has not heard of (#987).
 - **A regular remembers their first case of the season** (#769). The first pool visit of a regular's served in a season
   whose outcome id alone says right or wrong is written as it is served to `State.first_cases` (villager, the first day of
   that season, visit), and a later serve that season never replaces it, so each regular echoes at most once a season,
@@ -578,6 +580,8 @@ with the coat she never confessed about. An echo of a lapse is the exception: it
 a turn-down brings its own echo and not that one as well (`docs/decisions/principles.md`, "Every choice leaves a mark
 the player can see or hear").
 
+Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_gran_refused`, keyed on `bryony_keep_gran` standing `"declined"` or `"left"`, plays on the funeral day after the cottage echo's "Bryony comes in still dressed in black": a castless line (Bryony does not mention the morning, and neither do you), then Bryony's (Gran never knew she asked). `echo_gran_lapsed` is the same two lines for the promise that lapsed, and is that promise's lapse echo: `"none"` alone cannot say who asked (a `none` after "Ask for it yourself" is a keeping you asked for), so it also holds only while Bryony has asked for a keeping (`State.asked`, a `when` on `asked`). That reads any keeping she asked for, so a Gran keeping the shop offered itself that lapsed, beside a cottage keeping she asked for, still plays it (a ring-level asker would close that; the branch sim cannot steer a cottage left unasked beside it). A keeping never reached stands `"unmet"`, not `"none"`, and has neither echo. The lines blame nobody.
+
 - **Rejected:** a trust cost for declining. The design doc asks for an echo, and a decline that hurt trust would push
   the player to take every job, which is the opposite of "the real decision is which to accept".
 - **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat
@@ -588,7 +592,9 @@ the player can see or hear").
 A commission with work promised on it can be let go from its wall note, and a lapsed calling that stays from its night
 slip (`LetItGo`, `app/gotobeds_app/engine/counter/lapsing/let_it_go.py`). It settles as its lapse would, only sooner: the same
 `"none"` result and the same trust cost, a promise broken for work promised and nothing for a stay, whose lapse already
-paid. A stay is ended with it, so the object goes back and the late call is not offered. The button asks first, and the
+paid. A stay is ended with it, so the object goes back and the late call is not offered. The button reads "Let <first name> go
+without it", the name from the note's owed-person field, because a bare "Let it go" read as "do it" in play and collides with letting go as
+the story's own act (#993); on the ledger it takes its own row under the note's lines. It asks first, and the
 confirm says the cost, and, for a first offer whose second offer follows only an unmet or left first, that the patron
 will not offer it again. There is no new outcome: a stay let go is recorded in `State.let_go`, which the listing reads
 (`app/gotobeds_app/engine/back_room/call.py`, `end_stay`). A commission whose remedy is set aside never

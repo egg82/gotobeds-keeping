@@ -66,12 +66,17 @@ def returning(state: State, world: World, day: int, slot: Slot) -> tuple[str, ..
 
 
 def spend(state: State, world: World, hours: int) -> State:
-    """A commitment of `hours`, refused in this order: Refused("bad_hours") below 1, Refused("slot_closed") when the
-    slot is shut, Refused("not_enough_hours") over what the slot has left."""
+    """A commitment of `hours`, refused as `spendable` refuses it."""
+    spendable(state, world, hours)
+    return replace(state, hours_left=state.hours_left - hours)
+
+
+def spendable(state: State, world: World, hours: int) -> None:
+    """`spend`'s refusals, in this order: Refused("bad_hours") below 1, Refused("slot_closed") when the slot is shut,
+    Refused("not_enough_hours") over what the slot has left."""
     if hours < 1:
         raise Refused("bad_hours")
     if is_shut(state, world, state.day, state.slot):
         raise Refused("slot_closed")
     if hours > state.hours_left:
         raise Refused("not_enough_hours")
-    return replace(state, hours_left=state.hours_left - hours)

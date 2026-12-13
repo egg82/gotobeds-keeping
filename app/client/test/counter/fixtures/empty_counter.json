@@ -441,6 +441,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -469,6 +470,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -489,6 +491,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -517,6 +520,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -545,6 +549,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -573,6 +578,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -593,6 +599,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    }
   ],

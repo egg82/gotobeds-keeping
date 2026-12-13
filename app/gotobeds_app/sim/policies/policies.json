@@ -1,8 +1,8 @@
 {"policies": [
   {"name": "aims_one", "pays": "fodder_first", "aims_at": "patron", "serves": "trust", "miss": 0.1, "neglect": 0.9, "ebba": "partway"},
   {"name": "aims_two", "pays": "fodder_first", "aims_at": "mix", "serves": "trust", "miss": 0.1, "neglect": 0.9},
-  {"name": "careful", "pays": "protects_owed", "aims_at": "everyone_else", "serves": "real_problems", "miss": 0.1, "diagnosis_error": 0.2, "harmless": true, "light": true},
-  {"name": "yes_to_everything", "pays": "fodder_first", "player": "obliging", "ebba": "back_step"},
+  {"name": "careful", "pays": "protects_owed", "aims_at": "everyone_else", "serves": "real_problems", "miss": 0.1, "diagnosis_error": 0.2, "harmless": true, "light": true, "lets_go": true},
+  {"name": "yes_to_everything", "pays": "fodder_first", "player": "obliging", "ebba": "back_step", "lets_go": true},
   {"name": "drifts", "pays": "remedy_first", "neglect": 0.5, "waits": true},
   {"name": "works_hard", "pays": "protects_owed", "serves": "workings", "miss": 0.1},
   {"name": "keeps_the_years", "pays": "fodder_first", "serves": "workings", "walks": false, "ebba": "back_step", "seeds": 1,
@@ -28,6 +28,9 @@
   {"name": "ties_the_knots_loose", "pays": "fodder_first", "player": "diligent", "explores": true, "ebba": "back_step", "seeds": 1,
    "chooses": {"wilf_warts": "wilf_warts_loose", "hob_knot": "hob_sprain_loose"},
    "about": "plays as the diligent player and ties Wilf's and Hob's knots loose, so the news of each loose tie is said"},
+  {"name": "takes_the_side_winners", "pays": "fodder_first", "player": "diligent", "explores": true, "ebba": "back_step", "seeds": 1,
+   "chooses": {"josiah_bottle": "josiah_stable_horse", "cobb_bottle": "cobb_doorstep_linnet", "amos_smoke": "amos_sickroom_head"},
+   "about": "plays as the diligent player and takes the worse winner wherever a case offers one: Josiah's and Mrs Cobb's bottles without the pins, and Amos's smoke with the myrtle burning, so each side outcome's reply and echo come"},
   {"name": "tries_every_answer", "pays": "fodder_first", "player": "diligent", "explores": true,
    "about": "plays as the diligent player but answers each visit with the answer its seed turns to, so across seeds every answer is taken, and sees Ebba's clue on its seed's day"}
 ]}

@@ -6,7 +6,11 @@ from collections.abc import Sequence
 
 from gotobeds_app.engine import World
 
+from .lapses import Lapses
 from .trades import Trades, squeeze_keys
+
+FIRST_WEEK = 7
+"""The last day of the first week, where the obliging player should meet a forced choice (#990)."""
 
 
 def field_of(squeeze: str) -> str:
@@ -35,3 +39,14 @@ def policy_rows(runs: Sequence[Trades], world: World) -> list[dict[str, int | st
         count = Counter(o[key] for o in outcomes)
         rows.append({"squeeze": key, "runs": len(runs), "bound": count["bound"], "around": count["around"], "never": count["never"]})
     return rows
+
+
+def settled_rows(runs: Sequence[Lapses]) -> list[dict[str, int | str]]:
+    """Over a policy's runs: per season, the commissions they let go and those that lapsed; then the runs that let one go
+    in the first week, and the earliest day any let one go."""
+    seasons = dict.fromkeys(s for r in runs for s in (*r.let_go, *r.lapsed))
+    rows: list[dict[str, int | str]] = [{"season": s, "runs": len(runs), "let_go": sum(r.let_go[s] for r in runs),
+                                         "lapsed": sum(r.lapsed[s] for r in runs)} for s in seasons]
+    week = sum(r.first_let_go is not None and r.first_let_go <= FIRST_WEEK for r in runs)
+    first = min((r.first_let_go for r in runs if r.first_let_go is not None), default=None)
+    return [*rows, {"season": "-", "runs": len(runs), "first_week_runs": week, "earliest": "-" if first is None else first}]

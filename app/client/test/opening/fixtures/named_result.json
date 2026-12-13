@@ -620,7 +620,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "It is Candlemas morning, the second of February, your third behind the counter without Ebba. Before you have lit the candle, the bell over the door rings.",
+       "text": "It is Candlemas morning, the second of February. You have kept the shop without Ebba for nearly three years. Before you have lit the candle, the bell over the door rings.",
        "points_at": [],
        "cue": null
       }
@@ -683,6 +683,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -711,6 +712,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -731,6 +733,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -759,6 +762,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -787,6 +791,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -815,6 +820,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    },
    {
@@ -835,6 +841,7 @@
     "played": true,
     "due": [],
     "last_day": false,
+    "event": null,
     "rings": []
    }
   ],
