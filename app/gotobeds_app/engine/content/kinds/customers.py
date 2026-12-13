@@ -6,7 +6,7 @@ optional content kind; without it nobody comes but the story's beats):
 ```
 customers: {"pool": [customer, ...] (at least 1), "story_days"?: story_days, "recur_gap"?: int >= 1, "promise_days"?: int >= 1,
              "call_back"?: line id, "echoes"?: echoes, "source"}
-echoes:    {"from_day": int >= 1, "per_day": int >= 1, "per_season": int >= 1} (the rates of the echoes of a pool visit
+echoes:    {"from_day": int >= 1, "per_day": int >= 1, "per_season": int >= 1, "hold": int >= 1} (the rates of the echoes of a pool visit
             that ended without its remedy: `engine/counter/pool_echo.py`)
 story_days: {"from_day": int >= 1, "customers": {"morning"?: int >= 1, "afternoon"?: int >= 1}} (from that day on, a played
             day that places a story visit brings at most this many ordinary customers in each slot listed)
@@ -67,10 +67,12 @@ class StoryDays:
 @dataclass(frozen=True)
 class PoolEchoes:
     """How often a pool visit that ended without its remedy is echoed (`counter/pool_echo.py`): never before day
-    `from_day`, at most `per_day` echoes a played day, and at most `per_season` of one result per villager a season."""
+    `from_day`, at most `per_day` echoes a played day, and at most `per_season` of one result per villager a season; one
+    with no room on its first day waits at most `hold` played days more."""
     from_day: int
     per_day: int
     per_season: int
+    hold: int
 
 
 @dataclass(frozen=True)
@@ -136,8 +138,9 @@ def customers_from_data(data: Any, where: str = "") -> Customers:
 
 
 def _echoes(data: Any, where: str) -> PoolEchoes:
-    o = obj(data, where, ("from_day", "per_day", "per_season"))
-    return PoolEchoes(*(count(o[k], at(where, k)) for k in ("from_day", "per_day", "per_season")))
+    keys = ("from_day", "per_day", "per_season", "hold")
+    o = obj(data, where, keys)
+    return PoolEchoes(*(count(o[k], at(where, k)) for k in keys))
 
 
 def call_back_id(visit: str) -> str:

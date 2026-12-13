@@ -7,11 +7,14 @@ that already landed) answers 409 `stale` and writes nothing, and the page reload
 refuse answers 422 with the engine's reason code. A client past its limit on commands (accounts/interface.py) answers
 429 `too_many_commands`, and nothing is written. The world is the app's (`Services.world`)."""
 
+import logging
+
 from fastapi import APIRouter, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, JsonValue
 
-from .. import engine
+from .. import engine, logs
+from ..engine.counter.pool_echo import dropped
 from ..saves.interface import Command, NotFound, Stale
 from .errors import COMMANDS_LIMITED, ErrorBody, RefusedBody
 from .line_views import line_view
@@ -28,6 +31,7 @@ from .views.achievements import keep_earned
 from .views.grimoire import GrimoireView, grimoire_view
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
+log = logging.getLogger("gotobeds.api")
 
 
 class CommandBody(BaseModel):
@@ -155,6 +159,8 @@ def post_command(save_id: SaveId, body: CommandBody, request: Request, account: 
     svc.saves.append(account, save_id, body.after, [Command(kind, payload, engine.beat_kind(command, before, state))], snapshot=engine.state_to_wire(state),
                      count=svc.accounts.command_count(client_address(request)), place=place)
     keep_earned(svc, account, state)
+    for visit, result, held in dropped(before, state, svc.world):
+        logs.info(log, "pool_echo.dropped", save=save_id, visit=visit, result=result, days=held)
     view = state_view(save_id, state, svc.world, later_save=stored.info.number > 1)
     return CommandResult(state=view, passed=passed, said=said + skip_said, meets=meets,
                          place=place_view(save_id, place, state, svc.world))
