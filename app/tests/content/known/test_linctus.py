@@ -29,7 +29,7 @@ def test_linctus_is_known_from_nans_asking_on_day_nine_afternoon_and_not_before(
 
 
 def test_honey_is_offered_only_on_amoss_three_days() -> None:
-    assert {d for d in range(1, CONTENT.endings.day + 120) if offered(WORLD, "honey", d)} == HONEY_DAYS
+    assert {d for d in range(1, max(d.day for d in CONTENT.days.played) + 1) if offered(WORLD, "honey", d)} == HONEY_DAYS
 
 
 def test_amoss_visit_takes_a_packet_of_sleep_tea_for_a_jar_and_leaves_the_jar_all_the_same_with_none() -> None:
