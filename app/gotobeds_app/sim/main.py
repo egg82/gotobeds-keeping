@@ -15,7 +15,7 @@ from .branches.shop import PLAYER as SHOP_PLAYER
 from .branches import check_asked, check_branches, check_floor, check_feast_lines, check_introductions, check_held_lines, check_names, check_news_lines, check_reached, said_by, check_shop, check_term_bands
 from .content.cases import check_cases
 from .players import PLAYERS
-from .report import (LOG, print_answers, print_asked, print_branch, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
+from .report import (LOG, print_answers, print_asked, print_branch, print_cobb_again, print_customers, print_failure, print_floor, print_held, print_history, print_introduced, print_marks, print_named, print_news, print_nights, print_slept, print_not_checked,
                      print_guaranteed, print_pace, print_reach, print_reached, print_repeats, print_run, print_shop, print_measured_sample, print_sizes, print_squeeze, print_taking)
 from .run import Failure, Run, play
 from .guarantee.runs import imperfect_runs
@@ -93,6 +93,7 @@ def simulate(library: Library, seeds: int, days: int | None, jobs: int = 1,
                 print_run(run, world)
                 print_nights(run)
                 print_slept(run)
+                print_cobb_again(run, world)
                 print_repeats(run, plain_pools(library))
                 print_customers(run, customer_pools(library))
                 print_news(run)

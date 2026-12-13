@@ -89,6 +89,9 @@ Beside it each run prints one `sim.slept_mornings` line: how many mornings its s
 through, how many of those fall on a day with no played-day entry in the content, and each of those as `night:day`. A
 readout, never a failure (`app/gotobeds_app/sim/story/slept.py`).
 
+And one `sim.cobb_again` line: per Assessor stage with an again-list, the showings of its scene and how many were past the end
+of the list, each saying the list's last scene again. A readout, never a failure (`app/gotobeds_app/sim/story/cobb_again.py`).
+
 ## Play time
 
 How long real play takes is measured from saves, not guessed: every command's row keeps when it was committed

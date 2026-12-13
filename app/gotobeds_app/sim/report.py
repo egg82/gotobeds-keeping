@@ -233,6 +233,16 @@ def print_slept(run: Run) -> None:
               nights=",".join(f"{s.night}:{s.day}" for s in slept.unplayed) or "-")
 
 
+def print_cobb_again(run: Run, world: World) -> None:
+    """How often the run's Cobb visits went past the end of a stage's again-list (`story/cobb_again.py`): per stage with a
+    list, its showings and the ones past the end, which say the last again-scene again. A readout, never a failure."""
+    law = world.content.assessor
+    out = run.readout.cobb_again
+    stages = [s.id for s in law.stages if s.again] if law is not None else []
+    logs.info(LOG, "sim.cobb_again", seed=run.seed, player=run.player,
+              **{f"{k}_{n}": getattr(out, n)[k] for k in stages for n in ("shown", "repeated")})
+
+
 def print_taking(taking: Taking) -> None:
     """What Cobb's notice taking one rare item closes (`branches/takings/check.py`): a line for the item, then one per route
     it closes and one per target (a patron's way or an ending) with the routes that still reach it."""
