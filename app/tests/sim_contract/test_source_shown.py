@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import (
-    Coming, Next, Offer, Slot, Source, State, WaitFor, World, apply, new_game, offers, schedule,
+    Coming, Next, Offer, Slot, Source, State, WaitFor, World, apply, lots_on, new_game, offers, schedule,
 )
 from gotobeds_app.sim import play
 from gotobeds_app.sim.sourcing import attempt_source
@@ -33,6 +33,28 @@ def test_the_true_listing_is_quiet() -> None:
     after, found = attempt_source(state, Source("carter_order"), world)
     assert after is not None and after.held("salt") == 1 and found == []
     assert attempt_source(state, Source("herb_bed"), world)[1] == []
+
+
+def _paid_two_ways() -> tuple[State, World, Offer, str]:
+    """The cart day holding every want of a lot, so the listing's price is the first held and a named pays can differ."""
+    state, world = _cart_day()
+    lot = next(s for s in lots_on(world, state.day) if len(s.wants) > 1)
+    held = replace(state, stock=tuple(sorted({*state.stock, *((w, 1) for w in lot.wants)})))
+    shown = next(o for o in offers(held, world) if o.sourcing.id == lot.id)
+    return held, world, shown, next(w for w in lot.wants if w != shown.takes)
+
+
+def test_a_named_pays_is_held_to_what_it_names_not_to_the_listed_price() -> None:
+    state, world, shown, other = _paid_two_ways()
+    after, found = attempt_source(state, Source(shown.sourcing.id, other), world)
+    assert after is not None and found == [] and after.held(other) == state.held(other) - 1
+
+
+def test_a_named_pays_the_engine_does_not_take_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
+    state, world, shown, other = _paid_two_ways()
+    real = apply
+    monkeypatch.setattr("gotobeds_app.sim.sourcing.apply", lambda s, c, w: real(s, Source(c.sourcing), w))
+    assert attempt_source(state, Source(shown.sourcing.id, other), world)[1]
 
 
 def test_a_refused_sourcing_listed_with_its_refusal_is_quiet() -> None:
