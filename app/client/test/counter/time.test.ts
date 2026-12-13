@@ -37,24 +37,25 @@ const counterOf = (state: unknown) => counterFrom(state as StateView);
 // Ending a slot says what it lets go from the API's preview: each beat ahead by its effect (a commission with its due day),
 // the hours left unspent, and at night that the day turns and which commissions lapse.
 const morning = endMorning as EndSlotPreviewView;
-assert.deepEqual(letGoLines(morning).map(shown), [
+const inMorning = { ...counterOf(bryonyState).slot, id: 'morning', label: 'Morning' };
+const inNight = { ...inMorning, id: 'night', label: 'Night' };
+assert.deepEqual(letGoLines(morning, inMorning).map(shown), [
   'Bryony Teale leaves. The case goes to the wall as a commission, due Saturday 14 February.',
-  'The scene goes unread.',
   `${morning.ahead[2]?.who[0]?.name ?? ''} leaves unserved.`, // the day's ordinary customer, whoever the capture's seed brought
-  'The scene goes unread.', // Ebba's chair, which rides after the customer
+  "There's more to this morning in the shop. Ending now passes it by.", // the two unseen beats, said once
   '4 h unspent',
 ]);
 assert.equal(morning.ahead[2]?.effect, 'leaves');
 assert.deepEqual(lapseLines(morning), [], 'a day that does not turn lapses nothing');
 const callingBack = { ...morning.ahead[1]!, who: morning.ahead[0]!.who, takes: [{ id: 'sleep_tea', name: 'Sleep tea' }] };
-assert.deepEqual(letGoLines({ ...morning, ahead: [callingBack] })[0], 'Bryony Teale collects the sleep tea and leaves.',
+assert.deepEqual(letGoLines({ ...morning, ahead: [callingBack] }, inMorning)[0], 'Bryony Teale collects the sleep tea and leaves.',
   'a villager calling back takes what was set aside for them as the slot ends');
-assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView).map(shown), ['No one is at the counter.', '4 h unspent'],
+assert.deepEqual(letGoLines(endAfternoon as EndSlotPreviewView, inMorning).map(shown), ['No one is at the counter.', '4 h unspent'],
   "Ebba's label, a scene with nobody in it, went by in the morning");
 const night = endNight as EndSlotPreviewView;
-assert.deepEqual(letGoLines(night).map(shown), ['No one is at the counter.', '6 h unspent', 'The day ends and the next begins.']);
-assert.equal(said(letGoLines(night)[1]!), '6 hours go unspent', 'and says it in words');
-assert.deepEqual(letGoLines({ ...night, skip_line: (endRing as EndSlotPreviewView).skip_line }).map(shown), ['No one is at the counter.', '6 h unspent'],
+assert.deepEqual(letGoLines(night, inNight).map(shown), ['No one is at the counter.', '6 h unspent', 'The day ends and the next begins.']);
+assert.equal(said(letGoLines(night, inNight)[1]!), '6 hours go unspent', 'and says it in words');
+assert.deepEqual(letGoLines({ ...night, skip_line: (endRing as EndSlotPreviewView).skip_line }, inNight).map(shown), ['No one is at the counter.', '6 h unspent'],
   'days that pass say so in their own line, which stands where the day-turn line would');
 const lapseNames = (p: EndSlotPreviewView) => lapseLines(p).map((l) => l.line);
 assert.deepEqual(lapseNames(night), ['Lettice Crane · due Sunday 8 March']);
@@ -71,24 +72,22 @@ assert.deepEqual(lapseNames(endRing as EndSlotPreviewView), ["Kit's keeping · g
 // A lapsing commission whose object stays is not listed as lost: the sheet says the stay, and the night it ends lists it.
 const stays = endStay as EndSlotPreviewView;
 assert.deepEqual(lapseLines(stays), []);
-assert.deepEqual(letGoLines(stays).map(shown).slice(0, 2),
+assert.deepEqual(letGoLines(stays, inMorning).map(shown).slice(0, 2),
   ['No one is at the counter.', "Wat Fenner's commission lapses. The mare's browband stays with you until Friday night."]);
 assert.deepEqual(lapseNames(endStayGone as EndSlotPreviewView), ["The mare's browband · can't be called back after Friday night"]);
 // A want holding the slot is let go for the rest of the day, in the shop's line from the preview.
-assert.deepEqual(letGoLines(endWant as EndSlotPreviewView).map(shown), ['No one is at the counter.', 'The eels go unsalted today.', '3 h unspent']);
+assert.deepEqual(letGoLines(endWant as EndSlotPreviewView, inMorning).map(shown), ['No one is at the counter.', 'The eels go unsalted today.', '3 h unspent']);
 assert.equal((endWant as EndSlotPreviewView).lets_go, true, 'so the sheet asks first');
 const bryonyAhead = morning.ahead[0];
 assert.ok(bryonyAhead !== undefined);
 const wilf = { ...bryonyAhead, kind: 'trade' as const, effect: 'leaves' as const, due: null,
   who: [{ id: 'wilf', name: 'Wilf Saberton', portrait: 'wilf' }] };
-const scene = { ...morning, ahead: [{ ...wilf, kind: 'scene' as const, effect: 'unseen' as const }] };
-assert.equal(letGoLines(scene)[0], 'The scene with Wilf Saberton goes unread.');
 const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }], hours_unspent: 1 };
-assert.deepEqual(letGoLines(plainVisit).map(shown), ['Wilf Saberton leaves unserved.', '1 h unspent']);
-assert.equal(letGoLines({ ...morning, ahead: [{ ...wilf, kind: 'scene' as const }] })[0], 'Wilf Saberton leaves.', 'a scene keeps its own line');
-assert.equal(said(letGoLines(plainVisit)[1]!), '1 hour goes unspent');
-assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }), ['Wilf Saberton leaves without trading.'], 'a waiting trade keeps its own line; no hours left, none said to go unspent');
-assert.deepEqual(letGoLines({ ...morning, ahead: [{ ...wilf, effect: 'settles' as const }], hours_unspent: 0 }), ['Wilf Saberton leaves, and the trade settles as they go.'], 'a settling trade is made as it goes');
+assert.deepEqual(letGoLines(plainVisit, inMorning).map(shown), ['Wilf Saberton leaves unserved.', '1 h unspent']);
+assert.equal(letGoLines({ ...morning, ahead: [{ ...wilf, kind: 'scene' as const }] }, inMorning)[0], 'Wilf Saberton leaves.', 'a scene keeps its own line');
+assert.equal(said(letGoLines(plainVisit, inMorning)[1]!), '1 hour goes unspent');
+assert.deepEqual(letGoLines({ ...morning, ahead: [wilf], hours_unspent: 0 }, inMorning), ['Wilf Saberton leaves without trading.'], 'a waiting trade keeps its own line; no hours left, none said to go unspent');
+assert.deepEqual(letGoLines({ ...morning, ahead: [{ ...wilf, effect: 'settles' as const }], hours_unspent: 0 }, inMorning), ['Wilf Saberton leaves, and the trade settles as they go.'], 'a settling trade is made as it goes');
 
 // The calendar offers only the waits the rules allow now (docs/decisions/principles.md, "Every option works as worded,
 // and none is offered twice"), and nothing is asked of the api per target.

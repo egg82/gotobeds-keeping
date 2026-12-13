@@ -213,8 +213,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      remedy or ingredient; `not_supplied_by` at `sourcing[i].brings.<id>` when the ingredient's `from` does not list the sourcing's
      supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed`, `event`
      or `forage` supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
-     Then the cart's lots (`source_checks.py`): `unknown_id` at `lots.event` for no calendar event, at `lots.bought` or
-     `lots.unbought`, `lots.unbought_some`, `lots.needs` or `lots.missed` for no line, at `lots.seasons.<season>` for no calendar season and at
+     Then the cart's lots (`source_checks.py`): `unknown_id` at `lots.event` for no calendar event, at `lots.bought`,
+     `lots.unbought_some`, `lots.needs` or `lots.missed` for no line, at `lots.seasons.<season>` for no calendar season and at
      `lots.seasons.<season>[i][j]` for no sourcing of the event; `no_loads` at `lots.seasons.<season>` for a calendar
      season with no list; `never_on_cart` at `sourcing[i]` for a sourcing of the event no load names; `unsaid_payment` at
      `sourcing[i].wants[j]` for a payment of such a sourcing that `lots.said` does not word.

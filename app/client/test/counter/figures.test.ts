@@ -58,7 +58,7 @@ assert.deepEqual(kinds(asFake(plaque(doc, counter))), [`${counter.slot.hoursLeft
 
 // The hours that go unspent when a slot ends.
 const list = new FakeElement('ul', new FakeDocument());
-list.append(...letGoLines(endNight as EndSlotPreviewView).flatMap((p) => partsEl(doc, [p])).map((n) => (typeof n === 'string' ? n : asFake(n as HTMLElement))));
+list.append(...letGoLines(endNight as EndSlotPreviewView, counter.slot).flatMap((p) => partsEl(doc, [p])).map((n) => (typeof n === 'string' ? n : asFake(n as HTMLElement))));
 assert.deepEqual(kinds(list), ['6 hours go unspent']);
 
 // A want whose make the mortar offers says what it takes, as a serve does ("Takes 1 h"), and the hours left when they

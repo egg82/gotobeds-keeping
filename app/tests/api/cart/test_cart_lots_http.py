@@ -17,7 +17,7 @@ def test_over_http_the_end_sheet_and_sourcing_follow_which_lots_are_bought(make_
     def bought() -> dict[str, bool]:
         return {s["id"]: s["bought"] for s in save.client.get(f"/api/saves/{save.id}/state").json()["sourcing"]}
 
-    assert cart() == "Josiah's cart goes on to Coldhythe without your order."
+    assert cart() == "Josiah's cart goes on to Coldhythe with the salt and spirits."
     assert bought() == {"herb_bed": False, "carter_order": False, "cart_spirits": False}
     assert save.send("source", {"sourcing": "herb_bed"}).status_code == 200
     assert cart() is not None

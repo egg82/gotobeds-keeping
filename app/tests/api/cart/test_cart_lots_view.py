@@ -4,11 +4,11 @@ cart goes on only on a cart afternoon with a lot left unbought."""
 from dataclasses import replace
 
 from gotobeds_app.api.line_views import LineView
-from gotobeds_app.api.views.lots.cart import bought_line, cart_open
+from gotobeds_app.api.views.lots.cart import bought_line, cart_open, lots_on_offer
 from gotobeds_app.api.views.end_slot import end_slot_view
 from gotobeds_app.api.views.days.week import cart_line
 from gotobeds_app.api.views.sourcing import sourcing_view
-from gotobeds_app.engine import Slot, Source, apply, new_game
+from gotobeds_app.engine import Slot, Source, apply, new_game, offers
 from tests.sim_contract.lib import library
 
 WORLD = library().world()
@@ -51,7 +51,7 @@ def test_buying_a_lot_says_what_was_paid_and_what_came() -> None:
 def test_the_end_sheet_says_the_cart_goes_on_while_any_lot_is_unbought() -> None:
     state = _afternoon(2, sage=1)
     assert cart_open(state, WORLD)
-    assert _text(end_slot_view(state, WORLD).cart) == "Josiah's cart goes on to Coldhythe without your order."
+    assert _text(end_slot_view(state, WORLD).cart) == "Josiah's cart goes on to Coldhythe with the salt and spirits."
     assert end_slot_view(state, WORLD).lets_go
     one = replace(state, bought=(("carter_order", 2),))
     assert _text(end_slot_view(one, WORLD).cart) == "Josiah's cart goes on to Coldhythe with the spirits."
@@ -59,6 +59,27 @@ def test_the_end_sheet_says_the_cart_goes_on_while_any_lot_is_unbought() -> None
     assert _text(end_slot_view(other, WORLD).cart) == "Josiah's cart goes on to Coldhythe with the salt."
     assert end_slot_view(replace(state, bought=(("carter_order", 2), ("cart_spirits", 2))), WORLD).cart is None
     assert end_slot_view(_afternoon(3), WORLD).cart is None
+
+
+def _three_lot_day() -> int:
+    return next(d for d in range(1, 120) if len(lots_on_offer(_afternoon(d), WORLD)) == 3)
+
+
+def test_the_end_sheet_names_every_unbought_good_in_the_order_the_cart_offers_them() -> None:
+    day = _three_lot_day()
+    state = _afternoon(day)
+    offered = [o.sourcing.id for o in offers(state, WORLD) if o.sourcing.id in lots_on_offer(state, WORLD)]
+    said = [_text(end_slot_view(replace(state, bought=tuple((x, day) for x in offered[:n])), WORLD).cart) for n in (0, 1, 2)]
+    assert said[0] == "Josiah's cart goes on to Coldhythe with the " + _goods(offered, 3) + "."
+    assert said[1] == "Josiah's cart goes on to Coldhythe with the " + _goods(offered[1:], 2) + "."
+    assert said[2] == "Josiah's cart goes on to Coldhythe with the " + _goods(offered[2:], 1) + "."
+    assert said[0].count(",") == 1 and " and " in said[0] and said[1].count(",") == 0 and " and " in said[1] and " and " not in said[2]
+
+
+def _goods(ids: list[str], n: int) -> str:
+    names = [next(i.name for i in WORLD.content.ingredients if i.id == next(s for s in WORLD.content.sourcing if s.id == x).brings[0][0]).lower() for x in ids]
+    assert len(names) == n
+    return names[0] if n == 1 else " and ".join(names) if n == 2 else ", ".join(names[:-1]) + " and " + names[-1]
 
 
 def test_the_line_under_the_strip_names_the_next_cart_and_its_goods() -> None:
