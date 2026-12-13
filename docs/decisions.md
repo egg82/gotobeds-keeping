@@ -243,6 +243,8 @@ whose heading is not in that file.
   or remedy, the plan still lacks.
 - [A fizzled Settle on it says why](decisions/presentation.md): "{remedy} isn't for {condition}." under the foot, the
   control still live.
+- [Every note on the wall has a title](decisions/presentation.md): what is owed, "Release owed" among them, or "Not
+  answered yet" before the diagnosis.
 - [A night action the server would refuse at no cost is greyed](decisions/presentation.md): Tie off and Unthread it are
   greyed on an unguided case, Tie off with a line saying how the ring reads, Renew with a line for its refusal; the guided
   First is untouched.

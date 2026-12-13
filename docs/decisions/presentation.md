@@ -340,6 +340,13 @@ Design session, #1100. A commit the grimoire refuses (`fizzled`: it does not lis
 and condition. It says what does not go together, never what does. The control stays live, and the line goes when the
 plan changes.
 
+## Every note on the wall has a title
+
+Design session, #1100. A ledger note's title says what the shop owes: "{remedy} owed" (or whom one set aside was made
+for), "Keeping owed", "Release owed", "Forgetting owed"; a commission not yet diagnosed says "Not answered yet". Keyed on
+the ledger entry's fields (`owes`, `works`, `releases`, `forgets`, all null for one not answered), never its words. A
+calling back owed has no title yet.
+
 ## A night action the server would refuse at no cost is greyed
 
 Owner, 2026-12-06, #647. A ring that misses the ask is refused at no cost (`slack`; `unreleased` for a releasing), so
