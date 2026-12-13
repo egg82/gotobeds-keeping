@@ -12,5 +12,5 @@
   {"id": "goose_fat_rub", "name": "Goose-fat rub", "noun": "rub", "icon": "honey", "source": "draft"},
   {"id": "mustard_plaster", "name": "Mustard plaster", "noun": "plaster", "icon": "honey", "source": "draft"},
   {"id": "hot_salt_bag", "name": "Hot salt bag", "icon": "honey", "source": "draft"},
-  {"id": "linctus", "name": "Chest linctus", "icon": "honey", "label": "For a cough on the chest that keeps you up. A spoon at night.", "source": "bible"}
+  {"id": "linctus", "name": "Chest linctus", "icon": "linctus", "label": "For a cough on the chest that keeps you up. A spoon at night.", "source": "bible"}
 ]
