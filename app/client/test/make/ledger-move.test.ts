@@ -38,16 +38,20 @@ const texts = (entry: StateView['ledger'][number]) => drawn(entry).all().filter(
 assert.deepEqual(texts(base), []);
 const ingredient = { id: 'ginger', name: 'Ginger', icon: null };
 const day = base.due;
-assert.deepEqual(texts({ ...base, cart_next: { ingredient, day, line: line(next) } }), [next]);
-assert.deepEqual(texts({ ...base, cart_missed: { ingredient, day, line: line(missed) } }), [missed]);
-assert.equal(noteOf({ ...base, cart_next: { ingredient, day, line: line(next) } }).cartNext, next);
+assert.deepEqual(texts({ ...base, cart_next: { ingredient, day, line: line(next), last: null } }), [next]);
+assert.deepEqual(texts({ ...base, cart_missed: { ingredient, day, line: line(missed), last: null } }), [missed]);
+assert.equal(noteOf({ ...base, cart_next: { ingredient, day, line: line(next), last: null } }).cartNext, next);
+// The only cart left in the window, today's or a later one, ends its line with the clause saying no other brings it.
+const clause = 'No other cart brings it before this falls due.';
+assert.equal(noteOf({ ...base, cart_next: { ingredient, day, line: line(next), last: line(clause) } }).cartNext, `${next} · ${clause}`);
+assert.deepEqual(texts({ ...base, cart_next: { ingredient, day, line: line(next), last: line(clause) } }), [`${next} · ${clause}`]);
 
 // An ingredient a dated cart line names gets that line alone: its generic where-line goes, keyed on the ingredient id. The
 // other ingredients keep theirs, and a line for an ingredient the note does not lack replaces nothing.
 const lacking = (orderedCart as CommandResult).state.ledger[0]!;
 const valerian = lacking.needs[0]!;
 const comfrey = { ...valerian, ingredient: { id: 'comfrey', name: 'Comfrey', icon: null } };
-const dated = (id: string) => ({ ingredient: { ...valerian.ingredient, id }, day, line: line(`Needs ${id} · Josiah's cart, Friday 6 February`) });
+const dated = (id: string) => ({ ingredient: { ...valerian.ingredient, id }, day, line: line(`Needs ${id} · Josiah's cart, Friday 6 February`), last: null });
 const needsOf = (entry: StateView['ledger'][number]) => drawn(entry).all().filter((e) => e.className === 'needs').map((e) => e.text);
 const both = { ...lacking, needs: [valerian, comfrey] };
 assert.deepEqual(needsOf({ ...lacking, cart_next: dated(valerian.ingredient.id) }), ["Needs valerian · Josiah's cart, Friday 6 February"]);

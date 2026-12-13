@@ -447,6 +447,10 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   one) and `nothing_set_aside` (the source holds none). A call-back already due this slot passes to the villager who now
   holds it. The route floor (`--floor`) fails any run in which a promise owing a remedy another holds a unit of is offered
   no such move (`app/gotobeds_app/sim/branches/floor.py`).
+- **Where the make is for decides what the sheet says it lacks.** The make sheet's needs line follows who the make is for
+  (`ForView.cart_next`, `.no_cart`, the wall note's own answers for that promise): with someone chosen, their promise's cart
+  line, dated, with the clause when no other cart brings it in time; with the shelf or nobody chosen, the generic source
+  ("The carter, Tuesday and Friday afternoons"), since neither promises a day (design ruling on #965).
 - **The call-back.** Once a remedy is set aside, the villager calls back at the start of the next front-room slot the
   shopkeeper is awake for (morning or afternoon; never at night): their visit's return scene (`Visit.returns`, a line in
   the shop's voice naming them) comes first in that slot, and "Go on" sees them take it, say what it meant in their own
@@ -560,7 +564,9 @@ way to read on: through the lines, and, at the last line of a scene that holds n
 "Continue" is for the title screen alone. Decisions sit in the choices row, and while a beat waits on one no plain
 advance button shows. Every option says what it does: when a visitor is owed a remedy with nothing set aside, the API's
 `owing` names it, and the row offers "Let Bryony go without it" quiet while the shelf holds one (its wall note sets one
-aside), or, when none is made, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
+aside) or on the day the promise falls due (`owing.last_chance`: with nothing set aside by tonight it lapses, so the
+visit is the last of theirs that could be for it, and "not ready" would be false comfort), or, when none is made and the
+promise has days left, "Say the sleep tea is not ready". With one set aside for them there is no decision: "Go
 on" sees them take it. A scene never offers a wait: the wait for an
 arrival comes on the settled counter once the visitor has gone (`docs/decisions/days.md, "A slot with nothing more in it closes on a vignette, and the odd one is off"`).
 
@@ -609,7 +615,10 @@ words, and says it after the path's own lines whenever a command takes the visit
 (`app/gotobeds_app/api/views/said.py`, `said_lines`), and after every hand-over, because a villager handed a remedy has come in for
 it: their return scene, or any beat of theirs, ends on the visit's `served` exit as it goes (`app/gotobeds_app/api/views/exits.py`). A visit whose villager stays on into a scene (Wilf,
 traded with, watching you find the salt jar empty) has no exit for that ending; the scene carries it in its own
-`leaves`, said as the scene leaves the counter, by `next` or by the wait it offers.
+`leaves`, said as the scene leaves the counter, by `next` or by the wait it offers. A scene with no exit of its own, let go
+while its villager's commission falls due today with nothing set aside (`owing.last_chance`), ends on that commission's `left`
+exit ("I'll manage," Tom says, to the doorframe), never in silence (`_last_chance_exit`, `exits.py`; design ruling on #965).
+Every commission that can be owed a remedy has one, held by `missing_own_exit`.
 
 Every named villager (a patron or a regular) has an exit of their own for every ending their visit can reach, in their
 own manner. Let go or turned down, they say a last word in their own voice, quoted inside the exit line, because

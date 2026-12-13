@@ -71,13 +71,14 @@ function firstName(visit: CounterView): string {
 }
 
 /** A scene's decision, when its visitor is owed something with nothing set aside for them: letting them go without it
- * while the shelf holds one (the wall note sets it aside), or, when none is made, saying so. A scene with nothing owed,
+ * while the shelf holds one (the wall note sets it aside) or when this is the day their promise falls due (`last_chance`:
+ * the same words and the same lapse), or, when none is made and the promise has days left, saying it is not ready. A scene with nothing owed,
  * or with the remedy set aside (they take it as the scene ends), has no decision: it ends on the slip's "Go on"
  * (`goOnSpec`). */
 function owingSpecs(visit: CounterView): Spec[] {
   const { owing } = visit;
   if (owing == null || owing.set_aside) return [];
-  if (owing.asidable) return [{ ...spec('let_go_without', { who: firstName(visit) }, 'next'), quiet: true }];
+  if (owing.asidable || owing.last_chance) return [{ ...spec('let_go_without', { who: firstName(visit) }, 'next'), quiet: true }];
   return [spec('not_ready', { remedy: owing.remedy.name }, 'next')];
 }
 
