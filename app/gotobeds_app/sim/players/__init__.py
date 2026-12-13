@@ -23,7 +23,7 @@ from gotobeds_app.engine import (
 from gotobeds_app.engine.passing.empty import wanted_now
 from gotobeds_app.minigames.diagnosis import winners
 
-from ..deadlines import calling_needs
+from ..deadlines import work_needs
 from .picks import picks
 from .price import heeding_price
 from .stocking import asking_first
@@ -166,10 +166,7 @@ def _owed_work(state: State, library: Library, world: World, avoid: frozenset[st
         return SetAside(for_whom(due, obliging).visit)
     lacking = {o.owes for o in owing if o not in held}
     recipe = next((r for r in makeable(state, world) if r.makes in lacking or r.id in wanted_now(state, world)), None)
-    needed = {x for o in state.ledger if o.calls is not None and o.visit not in avoid
-              for x in calling_needs(world, o.calls) if state.held(x) == 0}
-    needed |= {x for o in state.ledger if o.forgets is not None and o.visit not in avoid
-               for x, _ in short_of(state, counted(world.forgettings[o.forgets].binds))}
+    needed = {x for o in state.ledger if o.visit not in avoid for x, _ in short_of(state, counted(work_needs(world, o)))}
     if recipe is None:
         return source_for(state, world, lacking, needed)
     promised = [o for o in owing if o.owes == recipe.makes]
