@@ -209,7 +209,7 @@ from .commands.wire import from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS, EARNED_BY, Achievement, Assessor, Book, Child, Customer, Customers, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, Unmet, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
 from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Term, Used, grimoire_from_data
 from .content import (
-    SOURCES, Content, ContentFormatError, called_name, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
+    SOURCES, Content, ContentFormatError, read_when, called_name, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, News, When, content_from_data, days_from_data,
     ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data, visit_from_data,
 )
@@ -246,7 +246,7 @@ from .endings.close import card_line, chosen as close_chosen, close_scenes, last
 from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments, promises_kept
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
-from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, MADE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, read_of, read_when, standing, when_of
+from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, MADE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, read_of, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, short_of, stood_down, stopped
 from .day import SLOT_HOURS, Slot
 from .moon import Moon

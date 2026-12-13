@@ -15,6 +15,7 @@ ends is as if it never came (`unshown`), and stays due."""
 
 from ...content import PoolEchoes
 from ...passing.kept import Kept
+from ...content import read_when
 from ...standing.season import season_start
 from ...state import State, replace
 from ...world import World
@@ -86,7 +87,7 @@ def held_off(world: World, visit: str) -> frozenset[int]:
         content, reads = world.content, dict[str, frozenset[int]]()
         for d in (d for d in content.days.played if d.echo_pair):
             scenes = (content.scene_by_id.get(b) for beats in d.beats.values() for b in beats)
-            for c in (c for s in scenes if s is not None and s.echo and s.when for c in s.when.conditions):
+            for c in (c for s in scenes if s is not None and s.echo and (w := read_when(content, s)) for c in w.conditions):
                 if c.beat is not None and c.beat in content.visit_by_id:
                     reads[c.beat] = reads.get(c.beat, frozenset()) | {d.day}
         kept[None] = reads
@@ -97,8 +98,8 @@ def pool_scenes(world: World) -> dict[str, tuple[str, tuple[str, ...]]]:
     """Each pool echo's scene id, with the villager and the results its `pool` condition names."""
     kept = _scenes.of(world.content)
     if None not in kept:
-        kept[None] = {s.id: (c.pool, c.states) for s in world.content.scenes if s.when is not None
-                      for c in s.when.conditions if c.pool is not None}
+        kept[None] = {s.id: (c.pool, c.states) for s in world.content.scenes if (w := read_when(world.content, s)) is not None
+                      for c in w.conditions if c.pool is not None}
     return kept[None]
 
 

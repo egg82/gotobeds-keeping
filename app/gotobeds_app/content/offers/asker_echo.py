@@ -7,7 +7,7 @@ from functools import cache
 from pathlib import Path
 from typing import Any
 
-from ...engine import Content, Visit, When
+from ...engine import Content, Visit, When, read_when
 from ...engine.standing.lapsed import NEVER
 from ...minigames import forget, ring
 from ..callings import BottleCalling
@@ -60,8 +60,9 @@ def _promises(content: Content) -> Iterator[tuple[int, Visit, str]]:
 
 def _is_read(content: Content, visit: Visit, outcome: str) -> bool:
     mine = [s for s in content.scenes if s.echo or visit.villager in s.cast]
-    refusals = [set(s.lines) for s in mine if s.when is not None and any(_holds(s.when, visit, e) for e in UNPROMISED)]
-    return any(_reads_lapse(s.when, visit, outcome) and not any(set(s.lines) <= r for r in refusals) for s in mine)
+    reads = {s.id: read_when(content, s) for s in mine}
+    refusals = [set(s.lines) for s in mine if (w := reads[s.id]) is not None and any(_holds(w, visit, e) for e in UNPROMISED)]
+    return any(_reads_lapse(reads[s.id], visit, outcome) and not any(set(s.lines) <= r for r in refusals) for s in mine)
 
 
 def check_lapse_echoes(content: Content, data: Mapping[str, Any] | None = None) -> Iterator[Problem]:

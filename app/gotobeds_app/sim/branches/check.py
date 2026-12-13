@@ -15,7 +15,7 @@ from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import State, When, World, when_of
+from gotobeds_app.engine import State, When, World, read_of, when_of
 from gotobeds_app.engine.endings.fixed import fate_entries
 
 from ..run import Failure, Run, steps
@@ -81,7 +81,7 @@ def unsteered(world: World, beat: str, c: When, state: str) -> bool:
     """Condition `c` of `beat`, or another condition of its `when`, reads the save (`reads_save`), or `c` names a first
     offer or scene `unmet` that no run can hold short (`trust.short_aims`) nor hold out by its own `when`
     (`steering/held_out.py`): no run is steered to it."""
-    when = when_of(world, beat)
+    when = read_of(world, beat)
     return (reads_save(c) or when is not None and any(reads_save(o) for o in when.conditions)
             or unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None
             and not held_apart(world, beat, c.beat or ""))
@@ -151,7 +151,7 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
     seen, queue = {beat}, [beat] if state != "unmet" else []
     while queue:
         at = queue.pop(0)
-        up = when_of(world, at)
+        up = read_of(world, at)
         if up is None:
             continue
         ahead = [c.beat for c in up.conditions if c.beat is not None and c.beat not in seen]

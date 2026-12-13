@@ -3,7 +3,7 @@ finishing piece's beat served, each beat its `when` names is held in the states 
 unfinished is closed by its patron asking for a keeping. Every overlay is read from the row and the content, so a content
 change moves the aims with it."""
 
-from gotobeds_app.engine import EndingType, Visit, When, World, finishing_piece
+from gotobeds_app.engine import EndingType, Visit, When, World, finishing_piece, read_when
 
 from ..branches.placed import LET_GO
 from ..branches.trust import best
@@ -62,7 +62,8 @@ def _unfinished(world: World, row: EndingType, aims: dict[str, str]) -> None:
         piece = finishing_piece(world, patron)
         learned = None if piece is None else piece.learned
         scene = None if not isinstance(learned, When) or learned.beat is None else world.content.scene_by_id.get(learned.beat)
-        conditions = () if scene is None or scene.when is None else scene.when.conditions
+        when = None if scene is None else read_when(world.content, scene)
+        conditions = () if when is None else when.conditions
         asks = _asker(world, patron, aims)
         if asks is None or not any(c.asked == patron and c.states == ("never",) for c in conditions):
             raise UnsteerableRow(f"{row.id}: nothing a policy aims at keeps {patron}'s way unfinished")

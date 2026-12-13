@@ -73,7 +73,7 @@ class Content:
     reads: Mapping[str, When] = MappingProxyType({})
     """What each base scene reads, set by the loader: its own `when` with, for each beat a
     variant keys, a condition on the states of that beat no variant names. A scene not here reads its own `when`
-    (`passing/beat_state.py`, `read_when`)."""
+    (`read_when`)."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:
@@ -132,3 +132,10 @@ class Content:
     def riding_by_day(self) -> dict[int, tuple[tuple[Riding, tuple[str, ...]], ...]]:
         """Each riding scene with the beats a played day places of its villager, worked out once per day (`counter/riding.py`)."""
         return {}
+
+
+def read_when(content: Content, entry: Scene | Visit) -> When | None:
+    """What `entry` reads: its own `when`, or for a base scene with variants that `when` with the states of each beat its
+    variants key that none of them names (`Content.reads`). A check asking which states of a beat an entry reads asks
+    this, never `entry.when`; a check of the data as written reads `entry.when`."""
+    return content.reads.get(entry.id, entry.when)

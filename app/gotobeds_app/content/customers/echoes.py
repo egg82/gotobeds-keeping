@@ -7,7 +7,7 @@ down is echoed"): once the pool has `echoes`, a villager with a pool visit has a
 
 from collections.abc import Iterator
 
-from ...engine import Content
+from ...engine import Content, read_when
 from ..problem import Problem
 
 
@@ -17,7 +17,7 @@ def check_echoes(content: Content) -> Iterator[Problem]:
         return
     visits = [v for c in pool.pool if (v := content.visit_by_id.get(c.visit)) is not None]
     owed = {v.villager for v in visits if any(r.hands_over is not None for r in v.on_outcome.values())}
-    named = {(c.pool, x) for s in content.scenes if s.when is not None for c in s.when.conditions if c.pool is not None
+    named = {(c.pool, x) for s in content.scenes if (w := read_when(content, s)) is not None for c in w.conditions if c.pool is not None
              for x in c.states}
     for villager in sorted({v.villager for v in visits}):
         for result in ("left", "let_go", "none") if villager in owed else ("left",):

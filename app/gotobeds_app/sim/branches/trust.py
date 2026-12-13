@@ -2,7 +2,7 @@
 a steered run plays the patron's earlier visits so their trust lands in that band, and plays on to the day after the
 beat's day. The beat must come (it can only come while the band holds), and every invariant holds on the way."""
 
-from gotobeds_app.engine import Visit, World
+from gotobeds_app.engine import Visit, World, read_of
 
 from .placed import LET_GO, placed_before, placed_days
 from .steer import Aim
@@ -35,12 +35,11 @@ SHORT = ("even", "wary", "close")
 def short_aims(world: World, first: str) -> tuple[Aim, ...] | None:
     """Aims that keep visit `first` from coming on its day, so it stands unmet: each condition of its `when`, all on
     trust, held in a band it does not name as of the day before; None when it has no `when` or one on anything else."""
-    beat = world.content.visit_by_id.get(first) or world.content.scene_by_id.get(first)
-    day = placed_days(world).get(first)
-    if beat is None or beat.when is None or day is None or any(c.trust is None for c in beat.when.conditions):
+    when, day = read_of(world, first), placed_days(world).get(first)
+    if when is None or day is None or any(c.trust is None for c in when.conditions):
         return None
     out: list[Aim] = []
-    for c in beat.when.conditions:
+    for c in when.conditions:
         band = next((b for b in SHORT if b not in c.states), None)
         if band is None:
             return None
