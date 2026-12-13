@@ -28,5 +28,5 @@ def test_yes_to_everything_serves_the_offer_with_a_promise_and_plain_obliging_ha
     assert after == before
 
 
-def test_only_yes_to_everything_takes_every_promise_offered():
-    assert [p.name for p in POLICIES.values() if p.promises] == ["yes_to_everything"]
+def test_the_promising_policies_are_yes_to_everything_and_the_one_that_waits_for_the_green():
+    assert [p.name for p in POLICIES.values() if p.promises] == ["yes_to_everything", "waits_for_the_green"]

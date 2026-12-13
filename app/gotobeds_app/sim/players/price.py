@@ -6,7 +6,7 @@ from gotobeds_app.engine import (SIDE_YEARS, CallBack, Choose, Command, Decline,
                                  night_work, takes_last_years)
 
 
-def _pays_years(world: World, command: Command) -> bool:
+def pays_years(world: World, command: Command) -> bool:
     if isinstance(command, Thread | Renew | CallBack):
         return True
     if not isinstance(command, Choose):
@@ -30,6 +30,6 @@ def _more(state: State, world: World, command: Command) -> int:
 
 def heeding_price(state: State, world: World, command: Command) -> Command:
     """`command`, unless it pays the last years: then the offer turned down, or the slot ended so the working lapses."""
-    if not (_pays_years(world, command) and takes_last_years(state, world, _more(state, world, command))):
+    if not (pays_years(world, command) and takes_last_years(state, world, _more(state, world, command))):
         return command
     return Decline(command.visit) if isinstance(command, Choose) else EndSlot()

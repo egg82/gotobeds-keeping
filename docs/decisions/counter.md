@@ -224,7 +224,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   with no chance in it (`engine/standing/first_case.py`). The row is keyed on the season's first day, never its name, so
   the winter that starts in December is not read as January's. A let-go visit writes no result and is never it, nor is a visit whose
   winning remedy also treats a second condition (the ten harvest dry coughs, stomach chills and stiff backs): its outcome
-  id cannot tell. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
+  id cannot tell. A remedy marked `no_dose` in its case (rest, and heartsease with company: nothing is measured out) is
+  never it either, so the season's reckoning falls to the next case: "took every dose as written" is not said of a
+  remedy with no dose. The line is also held, read as `none`, on a morning an echo of that villager's is due or has
+  shown (`echoing`, `engine/counter/lapsing/pool_echo.py`): it plays before the echo, and says the shop did well by them
+  where the echo says it let them down (#1087). A line held on a villager's last visit of a season is lost, since it
+  answers how the season's first remedy went and the case served already had its leave line. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
   say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark
   the player can see or hear"). A `given` span names what was given from the case remedy's `name`, quoted as the
   keeper said it, since lower-casing breaks names such as "Nothing, and sleep when they can". They come after the
@@ -511,6 +516,13 @@ only while that holds, each entry decided on its own, in data order (#797), as a
 parser, evaluator and content checks read it (`engine/counter/news.py`, `content/openings/checks.py`). The `when` is read each
 time the counter is drawn, so it should key on state the visit does not itself change.
 
+A diagnosis visit's request line may carry a `when` the same way, from its third line on (#1096): the first two are the ask
+and the signs, which a return says in other words and whose first names the case family. Request lines carry the grid's
+clues, so a gated request line needs a sibling in the same request gated on the same beat for exactly the other states
+that beat can stand in, with the same `points_at`; the content check `unpaired_request_when`
+(`content/openings/requests.py`) refuses one without, and every path through a visit then reads the same grid. Maud's
+ankles on day 275 are the first: better by the angelica if the dropsy visit gave it, by her feet up otherwise.
+
 ## A beat at the counter stays until it goes
 
 A beat whose `when` does not hold is passed over and can still come later in the slot, until a beat after it goes. So
@@ -589,6 +601,10 @@ with the coat she never confessed about. An echo of a lapse is the exception: it
 a turn-down brings its own echo and not that one as well (`docs/decisions/principles.md`, "Every choice leaves a mark
 the player can see or hear").
 
+An ask let go unanswered is echoed like one turned down (#1093): Hob's Moss (`echo_hob_moss_left`), his forgetting (`echo_hob_forget_left`) and Ivy's forgetting (`echo_ivy_forget_left`) each have a scene on the day their declined echo stands, keyed on `"left"`. Where Hob was never brought to ask about Moss (Wat's offer declined, let go, never answered, or never made because Wat was not brought close by day 149), `echo_hob_moss_unasked` has him say she is gone; it names those states of Wat's offer as well as `hob_moss` standing `"unmet"`, since the branch check steers each condition it does not aim at to its first listed state. The branch check reaches Wat's offer unmet by holding his trust short on its day.
+
+A `when` has no negation, so a scene that steps aside for its variants is their "otherwise": it is placed after them in the same slot and keys on each of them standing `"unmet"`, so it plays exactly when none of them did. Listing the other states of the variants' beats by hand does not work for a scene: the branch check steers every condition but the one it aims at to its first listed state, and a hand-listed AND of two beats leaves a state it cannot reach. `tests/content/regulars/test_stepping_aside.py` holds that exactly one of a base and its variants plays in every state its beats can stand in, playing them in slot order. A line inside a visit's opening still lists the states by hand, since its siblings are not beats. Tom's Lady Day passing (`tom_lady_day`) steps aside for his two coughing scenes this way. Tom's pool entries that waited on it seen also take it unmet (design ruling on #1090: the cough routes leave it unmet), except his stiff-door news, which leans on the passing and keeps `seen`.
+
 Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_gran_refused`, keyed on `bryony_keep_gran` standing `"declined"` or `"left"`, plays on the funeral day after the cottage echo's "Bryony comes in still dressed in black": a castless line (Bryony does not mention the morning, and neither do you), then Bryony's (Gran never knew she asked). `echo_gran_lapsed` is the same two lines for the promise that lapsed, and is that promise's lapse echo: `"none"` alone cannot say who asked (a `none` after "Ask for it yourself" is a keeping you asked for), so it also holds only while Bryony has asked for a keeping (`State.asked`, a `when` on `asked`). That reads any keeping she asked for, so a Gran keeping the shop offered itself that lapsed, beside a cottage keeping she asked for, still plays it (a ring-level asker would close that; the branch sim cannot steer a cottage left unasked beside it). A keeping never reached stands `"unmet"`, not `"none"`, and has neither echo. The lines blame nobody.
 
 - **Rejected:** a trust cost for declining. The design doc asks for an echo, and a decline that hurt trust would push
@@ -630,6 +646,11 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
   kind are said in turn, once each, then that kind is silent for the save.
 - **Held, bounded.** An echo that finds its day full waits for the next played day with room, at most `hold` (3) played
   days past its first; then it is dropped, and the command route logs `pool_echo.dropped` with ids and counts.
+- **Held off an echo pair that reads its visit** (design ruling on #1080). An echo-pair day whose echo scenes read a
+  visit through a `beat` condition is not in that visit's window, as a quiet day is not, so its echoes never contradict
+  the pair: day 12's pair reads Amos's and Ivy's chilblains visits, and their echoes wait past it. The window keeps its
+  `hold` + 1 played days, then drops as above; the command route logs `pool_echo.held` with the visit, the result and
+  the day (`held`, `held_off` in `pool_echo.py`).
 - **Counted when shown.** Echoes ride after the morning's beats. One that never reaches the counter because the slot
   ended is as if it never came: not said, not counted, still due, and not listed in the end-of-slot preview.
 - **Who has them.** A content check (`no_echo`, `app/gotobeds_app/content/customers/echoes.py`) wants a decline echo for

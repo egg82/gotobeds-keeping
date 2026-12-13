@@ -1,7 +1,7 @@
 {
  "state": {
   "save_id": 4,
-  "commands": 91,
+  "commands": 92,
   "day": 23,
   "month": 2,
   "day_of_month": 24,
@@ -37,7 +37,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "You say it before she can: keep Gran as she is, for the wedding and after.",
+       "text": "You say it before she can: keep Gran as she is, through Lady Day and after.",
        "points_at": [],
        "cue": null
       }
@@ -1559,7 +1559,7 @@
    "mood": "neutral",
    "spans": [
     {
-     "text": "You say it before she can: keep Gran as she is, for the wedding and after.",
+     "text": "You say it before she can: keep Gran as she is, through Lady Day and after.",
      "points_at": [],
      "cue": null
     }
@@ -1594,7 +1594,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 91,
+  "after": 92,
   "said": [
    {
     "line": {
@@ -1607,7 +1607,7 @@
      "mood": "neutral",
      "spans": [
       {
-       "text": "You say it before she can: keep Gran as she is, for the wedding and after.",
+       "text": "You say it before she can: keep Gran as she is, through Lady Day and after.",
        "points_at": [],
        "cue": null
       }
