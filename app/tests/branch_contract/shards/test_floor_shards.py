@@ -1,17 +1,14 @@
-"""The route floor's legs (`sim/branches/floor.py`, `shard_targets`): CI's `sim-floor` runs one leg per shard, so every target
-is judged in exactly one leg, and a planted failure in a target fails the leg that owns it and no other."""
+"""The route floor's legs (`sim/branches/floor.py`, `shard_targets`): a floor split with `--shard` judges every target in
+exactly one leg, and a planted failure in a target fails the leg that owns it and no other."""
 from collections.abc import Iterator
-from pathlib import Path
 
 import pytest
-import yaml
 
 from gotobeds_app.services import shipped
 from gotobeds_app.sim.branches.floor import check_floor, shard_targets, targets
 from gotobeds_app.sim.branches.routes import load_routes, missing
-from gotobeds_app.sim.sweep.shard import Shard, parse, use
+from gotobeds_app.sim.sweep.shard import Shard, use
 
-CI = Path(__file__).resolve().parents[4] / ".github" / "workflows" / "ci.yml"
 WAT_WAY_DAY = 152
 """Two days after Wat's teaching, the day 150 visit that finishes his way."""
 
@@ -23,7 +20,7 @@ def whole_again() -> Iterator[None]:
 
 
 def _legs() -> list[Shard]:
-    return [parse(s) for s in yaml.safe_load(CI.read_text())["jobs"]["sim-floor"]["strategy"]["matrix"]["shard"]]
+    return [Shard(i, 3) for i in range(3)]
 
 
 def _owned(leg: Shard) -> frozenset[str]:
@@ -31,7 +28,7 @@ def _owned(leg: Shard) -> frozenset[str]:
     return shard_targets(shipped().world())
 
 
-def test_every_target_is_judged_in_exactly_one_of_ci_s_legs_and_each_leg_judges_some():
+def test_every_target_is_judged_in_exactly_one_leg_and_each_leg_judges_some():
     owned = [_owned(leg) for leg in _legs()]
     every = targets(shipped().world())
     assert len(owned) > 1 and sorted(t for o in owned for t in o) == sorted(every)

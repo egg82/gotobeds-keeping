@@ -63,23 +63,24 @@ A name written on Ebba's list is shown when it happens (playtest 5: "the new nam
 screen had shown, and a forecast of a still mark went untrue with nothing on screen saying so). One shop line, "You take
 out Ebba's sheet, the one headed "If nobody minded", and write «name» on the «first» line", comes with each name:
 
-- **In the front room** it is the slot's closing (`app/gotobeds_app/content/data/front/idle.json`, a closing with `names` k and a `when` on `hold`
-  `names`), said once, in the order the names were written, at the first done slot after the beat. A beat's own
-  `aftermath` or a warm line outranks it, so it comes at the next closing. The name is the k-th entry of `list_names`
-  (the `name` fill, the villager's full name), the ordinal is k, authored in line k: both come from fields.
-- **At night** the three names a releasing writes (Gran freed, Maud whole, Kit's keeping) are said by the working: its reply
-  carries the line (`app/gotobeds_app/api/views/said.py`), and no closing says them, since the next front-room closing can be days away. The
-  name is such a one when its entry is learned on an unthreading case's outcome (`releasing_wrote`).
-- **The forecast.** A closing's second sentence, "The church door's water mark will move on Saturday after all.", is read on
-  while `hold` `forecast` is `ahead`: the coming Saturday's reading moves because a name was written this week, where a
-  keeping's preview (one more working tonight) would have said it stays still (`app/gotobeds_app/engine/marsh/hold.py`, `forecast_moved`). It never
-  prints once that Saturday has been read, and never at a releasing, whose preview already said the mark moves.
-  Measured over the policies and players, seeds 1 to 12: of 359 names written, the keeping preview had said "still" for
-  326 (nothing worked yet that week) and 20 more (one working), never in the 13 weeks that already held a releasing;
-  every front-room closing (216) fell before the Saturday the name moved.
+- **The command that writes the name says it**, after its reply (`list_lines_written` in
+  `app/gotobeds_app/api/views/ebba/list_line.py`, read on by `app/gotobeds_app/api/views/said.py`), in the front room or
+  at night, so it never waits for a later slot. The line k is authored as the k-th `names` entry of
+  `app/gotobeds_app/content/data/front/idle.json`; no idle closing says those entries. The name is the k-th entry of
+  `list_names` (the `name` fill, the villager's full name), and the ordinal is authored in line k: both come from fields.
+- **The forecast.** The line's second sentence, "The church door's water mark will move on Saturday after all.", is read
+  on while `hold` `forecast` is `ahead`: the coming Saturday's reading moves because a name was written this week, where a
+  keeping's preview (one more working tonight) would have said it stays still (`app/gotobeds_app/engine/marsh/hold.py`,
+  `forecast_moved`). Said by the writing command, it always comes before the Saturday it forecasts. A releasing
+  (`Unthread`) never reads it on, since its preview already said the mark moves.
+- **No catch-up.** A save that had a name written, but not yet its closing, when the line moved to the writing command
+  never hears that name's line (design ruling, #977).
 
-- **Rejected:** the forecast sentence at a releasing. Its preview says "will move" in all 359 names, so there is nothing to
-  correct, and the next closing comes after the Saturday in most of them.
+- **Rejected:** the list line as the slot's closing. A closing comes at the first done slot after the beat, and a beat's
+  `aftermath` or a warm line outranks it, so most closings fell on or after the Saturday the name moved, and the forecast
+  they carried was already past (#977).
+- **Rejected:** the forecast sentence at a releasing. Its preview says "will move" in every one measured, so there is
+  nothing to correct.
 - **Rejected:** a riding scene: it comes on a later morning and has no name to fill.
 - **Rejected:** `aftermath`: one fixed line per beat, no fills, and the coat and the wedding already own theirs.
 
@@ -97,6 +98,14 @@ next. Rings a visit hangs were worked before the save began and stick nothing. E
 will stick the next chalk, counting this week's workings and releasings so far, so the Assessor's ladder is seen coming
 (design ruling on #89, 2026-12-01).
 
+**A played Saturday says what the chalk did** (#977). A night or a wait that lands on a Saturday with a reading says that
+reading in one shop line, after any line for days passed (`chalk_landed` in `app/gotobeds_app/api/views/days/passed.py`).
+It draws from the same bag of wordings as a pass, with the same verbs, and only its `when` span differs: a pass fills it
+with the weekday ("On Saturday, the water mark on the church door moves."), the day being played with the slot play lands
+in ("This morning the water mark on the church door moves."; "This afternoon", or "Today" for a night), from
+`days_passed.when` in `app/gotobeds_app/content/data/counter/days_passed.json`. The Saturday being played is never told as
+"On Saturday".
+
 A reading the workings alone would have stuck but a written name moved is `named` on the reading (`Reading.named`), and
 the passed-days line gives it its own case (#716): the player's first clue to the list rule. Cold playtest 4 (#752) read
 "for all your work at night" as timing, so since then it says the mark moves "for the new name on Ebba's list". It ties
@@ -110,7 +119,10 @@ day strip and the door's label say how the past weeks went, in the past tense an
 last time", "Water mark: stuck last time", or "Water mark: stuck 2 Saturdays running" counting the run up (never "0 Saturdays"). A working's preview says what the door will read on Saturday in four
 strings keyed on whether the work is a keeping or a releasing and whether it sticks ("The church door's water mark will
 stay still on Saturday 21 March", "... move on Saturday 21 March all the same", "... stay still on Saturday 21 March all the same",
-"... move on Saturday 21 March"). The date is the Saturday the engine reads next (`mark_on`, from `next_reading`), named
+"... move on Saturday 21 March"). A fifth says a working turns the week's "will stay still" into a move: "... move on
+Saturday 21 March after all", keyed on the working's `flips_mark` (`flips_next` in `app/gotobeds_app/engine/marsh/hold.py`),
+so the player hears that an earlier preview no longer holds (#977). Only a releasing can do that, since every other working
+adds to the count that sticks the mark. The date is the Saturday the engine reads next (`mark_on`, from `next_reading`), named
 because a working done on a Saturday night counts toward the following Saturday's reading, not the day it is done. The window
 shows who is at the door, from the server's `crowd` (`Chalk.crowd`): three villagers wait for the chalk while the mark moves,
 one walks past on the first still Saturday, and from the second nobody is there (`docs/story/village/living-with-the-marsh.md`,
