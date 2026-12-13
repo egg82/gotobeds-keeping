@@ -19,5 +19,5 @@ function signed(typed: string): string[] {
 
 assert.deepEqual(signed('Ysolde'), ['Ysolde']);
 assert.deepEqual(signed('  Ysolde '), ['Ysolde'], 'the field is trimmed before it is sent');
-assert.throws(() => assert.deepEqual(signed(''), ['']), 'xfail #1100: an empty field is never sent, so nothing says why');
-assert.throws(() => assert.deepEqual(signed('   '), ['']), 'xfail #1100: a blank field is never sent, so nothing says why');
+assert.deepEqual(signed(''), [''], 'an empty field is sent, and the server says why it is refused');
+assert.deepEqual(signed('   '), [''], 'so is a blank one');
