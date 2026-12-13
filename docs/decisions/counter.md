@@ -572,6 +572,8 @@ with the coat she never confessed about. An echo of a lapse is the exception: it
 a turn-down brings its own echo and not that one as well (`docs/decisions/principles.md`, "Every choice leaves a mark
 the player can see or hear").
 
+Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_gran_refused`, keyed on `bryony_keep_gran` standing `"declined"` or `"left"`, opens the funeral day ahead of the cottage echoes, a castless line and then Bryony's. `"none"` is left out: for that ask it is a keeping promised and never made (or an ask never answered), not a refusal. The line blames nobody.
+
 - **Rejected:** a trust cost for declining. The design doc asks for an echo, and a decline that hurt trust would push
   the player to take every job, which is the opposite of "the real decision is which to accept".
 - **Rejected:** an echo field on the visit naming its line. A `when` on the result is the existing way a later beat

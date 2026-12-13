@@ -953,6 +953,8 @@
   {"id": "echo_abner_at_door", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Abner stops at the door on his way out."},
   {"id": "echo_maud_sleep_no", "speaker": "abner", "mood": "sheepish", "source": "draft", "text": "I never took that thatching job in Coldhythe, after you said no. I couldn't leave her sitting up by the window on her own."},
   {"id": "echo_nan_undo_no", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Nan Teale hasn't come to the back step again since you turned her away. She sends her linctus order down with Bryony now."},
+  {"id": "echo_gran_refused_unsaid", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony does not mention the morning she asked you to keep Gran. You don't mention it either."},
+  {"id": "echo_gran_never_knew", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Gran never knew I'd asked you to keep her. I'm glad. She'd have said I was making a fuss, and she'd have been right, and I'd have had to listen."},
   {"id": "echo_bryony_in_black", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Bryony comes in still dressed in black from the funeral."},
   {"id": "echo_cottage_no", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "Gran's things are going into boxes now. I'd have liked her cup left on the hob where she put it, but you said no."},
   {"id": "echo_cottage_latch_said", "speaker": "bryony", "mood": "worried", "source": "draft", "text": "I tried to bolt Gran's door last night, and the bolt wouldn't go across. She never would have it bolted."},

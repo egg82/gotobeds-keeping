@@ -55,25 +55,26 @@ def test_the_double_knots_are_said_first_at_lettices_visit() -> None:
     assert days["lettice_son_walks"] < days["echo_boy_myrtle"]
 
 
-def _echo_day(gran: str) -> list[str]:
-    """The lines Bryony's first visit says on the day after the funeral (day 75, morning) when her keeping of Gran
-    ended as `gran`."""
+def _echo_day(gran: str) -> tuple[list[str], list[str]]:
+    """The lines of the first two beats of Bryony's visit on the day after the funeral (day 75, morning) when her keeping
+    of Gran ended as `gran` and the cottage was let go."""
     world = shipped().world()
     state = replace(engine.State(seed=0, day=75, slot=engine.Slot.MORNING, hours_left=4, turn=0), beat=0,
                     results=(("bryony_keep_gran", gran), ("bryony_keep_cottage", "left")))
-    view = counter_view(state, world)
-    assert view is not None
-    return [x.id for x in view.lines]
+    first = counter_view(state, world)
+    second = counter_view(engine.apply(state, engine.Next(), world), world)
+    assert first is not None and second is not None
+    return [x.id for x in first.lines], [x.id for x in second.lines]
 
 
-@pytest.mark.xfail(strict=True, reason="#1025")
 @pytest.mark.parametrize("gran", ["declined", "left"])
 def test_the_funeral_day_remembers_a_keeping_she_asked_for_and_was_not_given(gran: str) -> None:
-    ids = _echo_day(gran)
-    assert "echo_gran_refused" in ids and "echo_gran_never_knew" in ids
-    assert ids.index("echo_gran_refused") < ids.index("echo_bryony_in_black")
+    first, second = _echo_day(gran)
+    assert first[-2:] == ["echo_gran_refused_unsaid", "echo_gran_never_knew"]
+    assert "echo_bryony_in_black" in second
 
 
 @pytest.mark.parametrize("gran", ["gran_kept", "none"])
 def test_a_kept_or_unheard_keeping_has_no_such_line(gran: str) -> None:
-    assert not {"echo_gran_refused", "echo_gran_never_knew"} & set(_echo_day(gran))
+    first, second = _echo_day(gran)
+    assert not {"echo_gran_refused_unsaid", "echo_gran_never_knew"} & {*first, *second}
