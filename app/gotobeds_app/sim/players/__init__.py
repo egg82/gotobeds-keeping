@@ -17,7 +17,7 @@ from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     TRADE_HOURS, Choose, Command, Decline, EndSlot, Make, Next, Open, Renew, Serve, SetAside, Source, State,
     Terms, Trade, Visit, terms_offered,
-    Wait, WaitFor, Waitable, World, call_work, counter, forget_work, guided_open, holds_through, makeable, memories_at_stake, night_work, offers,
+    Wait, WaitFor, Waitable, World, call_work, counter, forget_work, guided_open, makeable, memories_at_stake, night_work, offers,
     recipe_for, release_work, renewals, sourceable,
 )
 from gotobeds_app.engine.passing.empty import wanted_now
@@ -27,7 +27,7 @@ from ..deadlines import calling_needs
 from .picks import picks
 from .price import heeding_price
 from .stocking import asking_first
-from .waiting import arrival, wait_targets, waits
+from .waiting import arrival, ring_horizon, wait_targets, waits
 from .workings import threads
 
 Player = Callable[[State, Library, World, random.Random], Command]
@@ -213,13 +213,6 @@ def payable(state: State, world: World, choose: Command) -> bool:
     reply = (v.on_outcome.get(choose.pick) if (v := _visit(world, choose.visit)) else None)
     n = world.forgettings[reply.forgets].fewest if reply is not None and reply.forgets is not None else 0
     return len(memories_at_stake(state, n)) >= n
-
-
-def ring_horizon(state: State, world: World) -> int:
-    """The last day a wait may arrive on without leaving a hanging ring unrenewed: the earliest day a ring still on the
-    wall gives way (a ring with no due date never does)."""
-    lasts = (last for h in state.wall if (last := holds_through(world, h)) is not None and last >= state.day)
-    return min(lasts, default=state.day + 10**6)
 
 
 @dataclass(frozen=True)

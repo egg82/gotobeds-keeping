@@ -15,6 +15,8 @@ steered: no run aims at it, so it is named in `NOT_CHECKED` with the beats it le
 unseen. The Coldhythe deaths after a promised release that lapsed are played instead in
 `app/tests/branch_contract/lapsed/test_coldhythe_promised.py`.
 
+The ending-scene search's shop leaning steers the obliging player to decline new promises once broken plus owed reach the band's most, so a mixed or kept record can come (`app/gotobeds_app/sim/scenes/leanings.py`; `docs/decisions/endings.md`, "The counter's record").
+
 A seeded run plays to the day after the last played day. A player who says yes to every working walks into the marsh
 before the ending day (the obliging player at seed 3 does, on day 241) and plays on through the walk like any ending.
 Since that depends on tuning, the walk is also played under the same checks from a direct state per pull request

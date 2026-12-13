@@ -498,3 +498,21 @@ rulings on #1089, 2026-12-13). It is a pure query over fields every save already
 - **Reference set:** the careful, diligent and yes-to-everything players land kept; the obliging player and the players
   who answer wrong on purpose land poor (`wrong`); the shut-door shop player lands poor (`broken`). The route-steering
   policies are not calibration, but their poor is true of what they did, so none is excluded.
+- **Lines keyed on it:** each group plays exactly one scene per band or cause, except where noted
+  (`app/tests/ending_contract/record/test_record_lines.py` walks every cell).
+  - The shop's last morning keys on the cause for a poor record and on the band otherwise. Mr Cobb's clean report
+    stays only beside a mixed or kept record: `broken` plays the morning without it, `wrong` and `both` swap in the
+    middling linctus line, and a poor record with no linctus made drops the report too. Mixed and kept read the same.
+  - Led home's closing reads the band: kept has Ebba say she can see the shop was kept, mixed has her say only that
+    Bryony tells her it was kept open, and poor drops the praise from the morning's narration too (she helps open the
+    shop and moves the jars) and says the same open line.
+  - The broker's closing, stays and stays-light, keys on the cause: `none` and `broken` keep Ebba's line, `wrong` and
+    `both` use the hang variant, which tells the keeper they will get the hang of it. The goes closing reads no record.
+  - Deliberately none: a poor record has no line of its own that blames the keeper, and a record poor for broken
+    promises alone changes nothing in the broker's close, since a broken promise is no verdict on the remedies.
+  - Wat's last-morning line on the easy end promised and let lapse (`shop_kit_easy_end_lapsed`) reads no band or
+    cause: the lapse is a fact about Kit, not a verdict on the counter. It is keyed on The shop alone, and a test
+    holds it there because its dates (the plea on 6 October, the ending day 12 November) are only true in that ending.
+- **The simulator's obliging leaning:** the ending-scene search's shop leaning (`sim/scenes/leanings.py`) steers the
+  obliging player to decline new promises once broken plus owed reach the band's most, so `shop_some` and `shop_many`
+  come beside the poor `shop_few`.

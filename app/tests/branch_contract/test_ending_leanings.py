@@ -3,6 +3,7 @@ conditions steered by their other ways, a ring it waits on lapsed left unrenewed
 waits on, and the player that plays a candidate staying up and refusing as it says."""
 
 import random
+from collections.abc import Mapping
 
 from gotobeds_app.engine import Renew, StayUp, Thread, When, apply
 from gotobeds_app.engine.content.kinds.when_data import when_from_data
@@ -88,7 +89,7 @@ def test_a_candidate_stays_up_on_free_nights_with_work_and_never_works_what_it_r
     assert state.workings == ()
 
 
-def _wanting(*conditions: dict) -> When:
+def _wanting(*conditions: Mapping[str, object]) -> When:
     return when_from_data(list(conditions), "when")
 
 
