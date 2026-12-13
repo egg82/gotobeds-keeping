@@ -1,18 +1,16 @@
 {
  "state": {
-  "save_id": 116,
-  "commands": 164,
-  "day": 44,
+  "save_id": 1,
+  "commands": 167,
+  "day": 45,
   "month": 3,
-  "day_of_month": 17,
-  "weekday": "tuesday",
+  "day_of_month": 18,
+  "weekday": "wednesday",
   "feast": null,
-  "village_names": [
-   "Carter"
-  ],
+  "village_names": [],
   "moon": "waning_crescent",
   "season": "thaw",
-  "weather": "rain",
+  "weather": "fog",
   "slot": "night",
   "slot_closed": false,
   "hours_left": 0,
@@ -26,6 +24,15 @@
     "name": "Angelica",
     "icon": "angelica",
     "count": 3,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "bog_myrtle",
+    "kind": "ingredient",
+    "name": "Bog myrtle",
+    "icon": "myrtle",
+    "count": 1,
     "no_more": false,
     "ebba_notes": []
    },
@@ -654,43 +661,9 @@
     "season": "thaw",
     "weather": "fog"
    },
-   "past_next": true
+   "past_next": false
   },
   "week": [
-   {
-    "day": {
-     "day": 44,
-     "month": 3,
-     "day_of_month": 17,
-     "weekday": "tuesday",
-     "years_ahead": 0,
-     "feast": null,
-     "village_names": [
-      "Carter"
-     ],
-     "moon": "waning_crescent",
-     "events": [
-      {
-       "id": "carter",
-       "name": "The carter",
-       "hour": null
-      },
-      {
-       "id": "nine_nights",
-       "name": "The nine nights",
-       "hour": null
-      }
-     ],
-     "closed": [],
-     "season": "thaw",
-     "weather": "rain"
-    },
-    "played": true,
-    "due": [],
-    "last_day": false,
-    "event": null,
-    "rings": []
-   },
    {
     "day": {
      "day": 45,
@@ -712,7 +685,7 @@
      "season": "thaw",
      "weather": "fog"
     },
-    "played": false,
+    "played": true,
     "due": [],
     "last_day": false,
     "event": null,
@@ -876,9 +849,43 @@
     "last_day": false,
     "event": null,
     "rings": []
+   },
+   {
+    "day": {
+     "day": 51,
+     "month": 3,
+     "day_of_month": 24,
+     "weekday": "tuesday",
+     "years_ahead": 0,
+     "feast": null,
+     "village_names": [
+      "Carter"
+     ],
+     "moon": "waxing_crescent",
+     "events": [
+      {
+       "id": "carter",
+       "name": "The carter",
+       "hour": null
+      },
+      {
+       "id": "nine_nights",
+       "name": "The nine nights",
+       "hour": null
+      }
+     ],
+     "closed": [],
+     "season": "thaw",
+     "weather": "fog"
+    },
+    "played": true,
+    "due": [],
+    "last_day": false,
+    "event": null,
+    "rings": []
    }
   ],
-  "week_cart": "Josiah's cart today: salt, spirits, ginger.",
+  "week_cart": "Next cart, Friday: ginger, mustard seed, camphor.",
   "week_coming": null,
   "shelves": [
    {
@@ -1041,7 +1048,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 164,
+  "after": 167,
   "said": [
    {
     "line": {

@@ -1,6 +1,6 @@
 """What the supplies sheet is told of a want held for an open promise (`api/views/sourcing.py`): each such want with the
 promise's villager and work (`held_for`), so the pay picker names it before the player commits, and `held_back` when a
-source naming no payment is refused for it. Lettice's bundle binds one bog myrtle, the one the shop holds."""
+source naming no payment is refused for it. Lettice's bundle binds a sage and a bog myrtle, the two the shop holds."""
 from dataclasses import replace
 
 from gotobeds_app.api.views.sourcing import SourcingView, sourcing_view
@@ -17,15 +17,15 @@ def _ginger(*stock: tuple[str, int]) -> SourcingView:
     return next(v for v in sourcing_view(state, SHIPPED) if v.id == "cart_ginger")
 
 
-def test_lettice_s_myrtle_is_named_with_her_forgetting() -> None:
-    view = _ginger(("bog_myrtle", 1), ("sage", 1))
+def test_lettice_s_myrtle_is_named_with_her_forgetting_and_a_spare_sage_is_not() -> None:
+    view = _ginger(("bog_myrtle", 1), ("sage", 2))
     villager = SHIPPED.content.visit_by_id["lettice_forget"].villager
     assert [(h.item.id, h.villager.id, h.work, h.remedy) for h in view.held_for] == [("bog_myrtle", villager, "forgetting", None)]
-    assert view.takeable and not view.held_back
+    assert view.takeable and not view.held_back, "a second sage is free to pay with"
 
 
-def test_with_only_the_myrtle_held_the_lot_is_held_back() -> None:
-    view = _ginger(("bog_myrtle", 1))
+def test_with_only_her_herbs_held_the_lot_is_held_back() -> None:
+    view = _ginger(("bog_myrtle", 1), ("sage", 1))
     assert not view.takeable and view.held_back
 
 

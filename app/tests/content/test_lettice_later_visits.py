@@ -53,14 +53,14 @@ def test_a_wary_lettice_tells_cobbs_news_only_a_visit_later() -> None:
 
 
 def test_forgetting_her_brother_is_the_guided_first_and_spends_the_named_memory() -> None:
-    state = apply(morning(44, made=MADE, stock=(("bog_myrtle", 1),)), Choose("lettice_forget", "lettice_forget_owed"), WORLD)
+    state = apply(morning(44, made=MADE, stock=(("bog_myrtle", 1), ("sage", 1))), Choose("lettice_forget", "lettice_forget_owed"), WORLD)
     night = to_night(state)
     [work] = forget_work(night, WORLD)
     assert (work.forgetting, work.fewest, work.blanks[0], work.refused) == ("lettice_brother", 1, "sleep_tea", None)
     assert LIB.forgettings["lettice_brother"].guide is not None
     burnt = apply(night, Burn("lettice_forget", "door", None, "door_son"), WORLD)
     assert dict(burnt.results)["lettice_forget"] == "brother_burnt" and burnt.forgotten == ("sleep_tea",)
-    assert burnt.held("bog_myrtle") == 0, "her boy's bog myrtle is bound in, so it is spent"
+    assert (burnt.held("sage"), burnt.held("bog_myrtle")) == (0, 0), "her door's sage and her boy's bog myrtle are bound in, so both are spent"
     assert trust(burnt, "lettice") == 1 and "lettice_forgot" in dict(burnt.learned)
     assert list_names(burnt, WORLD) == (), "a forgetting is not letting go, so it writes no name on Ebba's list"
 
