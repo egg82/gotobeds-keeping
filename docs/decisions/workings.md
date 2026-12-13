@@ -33,7 +33,7 @@ Nights are the scarce thing; each working's price lands where the player can't i
   why too, keyed on the refusal code and on `night_taken_by`, the working that took the night's hours: a card left over
   after an unthreading says the unthreading line, after a forgetting, a calling back or a tied-off keeping (a threading or
   a renewal) its own "has already taken the night", and when no night is left at all, "Nothing more can be done tonight."
-  A greyed card keeps its ordinary layout and title, and a forgetting short of memories keeps its own line (#974). It draws as Stay up's does, the idle frame on the dark panel at full opacity with light words, never on pale paper, and its reason reads at 4.5:1 or better (pinned by `render/room/greyed-slip.mjs`). Before the player commits, while a releasing is still owed, Stay up's own line adds "No unthreading tonight after
+  A greyed card keeps its ordinary layout and title, and a forgetting short of memories keeps its own line (#974). It draws as Stay up's does, the idle frame on the dark panel at full opacity with light words, never on pale paper, and its reason reads at 4.5:1 or better (pinned by `app/client/render/room/greyed-slip.mjs`). Before the player commits, while a releasing is still owed, Stay up's own line adds "No unthreading tonight after
   this", and an unthreading's adds "No staying up tonight after this" while Stay up is still open (#974).
 - **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
