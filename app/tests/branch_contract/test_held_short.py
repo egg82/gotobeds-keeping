@@ -15,6 +15,6 @@ def test_a_visit_on_trust_alone_is_held_short_and_one_on_a_beat_is_not():
     assert when is not None
     on = {c.beat: c for c in when.conditions}
     assert short_aims(world, "wat_teaches_calling")
-    assert check._unmet_first(world, ECHO, on["wat_teaches_calling"], "unmet")
-    assert not check._unmet_first(world, ECHO, on["hob_moss"], "unmet"), "control: Moss's ask waits on Wat's offer, not on trust"
-    assert not check._unmet_first(world, ECHO, on["wat_teaches_calling"], "declined"), "control: only unmet is held short"
+    assert check.unmet_first(world, ECHO, on["wat_teaches_calling"], "unmet")
+    assert not check.unmet_first(world, ECHO, on["hob_moss"], "unmet"), "control: Moss's ask waits on Wat's offer, not on trust"
+    assert not check.unmet_first(world, ECHO, on["wat_teaches_calling"], "declined"), "control: only unmet is held short"

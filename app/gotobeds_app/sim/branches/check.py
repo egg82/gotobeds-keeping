@@ -80,7 +80,7 @@ def unsteered(world: World, beat: str, c: When, state: str) -> bool:
     offer or scene `unmet` that no run can hold short (`trust.short_aims`): no run is steered to it."""
     when = when_of(world, beat)
     return (reads_save(c) or when is not None and any(reads_save(o) for o in when.conditions)
-            or _unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None)
+            or unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None)
 
 
 def reads_save(c: When) -> bool:
@@ -89,7 +89,7 @@ def reads_save(c: When) -> bool:
     return c.slept is not None or c.made is not None or c.clue is not None or c.ring is not None or c.said is not None
 
 
-def _unmet_first(world: World, beat: str, c: When, state: str) -> bool:
+def unmet_first(world: World, beat: str, c: When, state: str) -> bool:
     """`beat` waits on `c.beat` unmet: it is the second chance of that offer, or that beat is another scene, or an
     unannounced visit, which comes as a scene does, or a visit whose `when` is on trust alone; each stays unseen while
     the trust it waits on is held short."""
@@ -106,7 +106,7 @@ def _ahead(library: Library, world: World, beat: str, c: When, state: str, day: 
     offer unmet held short of its band (`trust.short_aims`), which the conditions' aims on the same visits give way to,
     since the steered player falls through to a later aim on a visit an earlier one leaves alone; and a forgetting paid
     with a patron's rarity (`memories.py`). None, naming it in `NOT_CHECKED`, when no run can be steered so."""
-    short = short_aims(world, c.beat or "") if _unmet_first(world, beat, c, state) else ()
+    short = short_aims(world, c.beat or "") if unmet_first(world, beat, c, state) else ()
     paid = memory_aims(library, world, c, state, day)
     if short is None:
         NOT_CHECKED[SECOND_CHANCE_UNSTEERED] = "no steered run holds a first offer's when short but on trust"

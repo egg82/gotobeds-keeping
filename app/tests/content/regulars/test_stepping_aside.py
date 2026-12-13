@@ -54,7 +54,7 @@ def playing(members: Sequence[Member], keyed: Sequence[str]) -> list[tuple[tuple
     ids = [*keyed, *(m for m, _ in members)]
     out: list[tuple[tuple[tuple[str, str], ...], list[str]]] = []
     for start in combos(keyed):
-        state, came = start, []
+        state, came = start, list[str]()
         for m, w in members:
             if holds(state, WORLD, on(w, ids)):
                 came.append(m)
