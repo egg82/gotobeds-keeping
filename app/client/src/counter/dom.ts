@@ -24,6 +24,13 @@ export function refuse(button: HTMLElement): void {
   traceRefused(button);
 }
 
+/** A glyph or badge on a control that its accessible name already says in words, kept from the screen reader. */
+export function hidden(doc: Document, className: string, text: string): HTMLSpanElement {
+  const node = el(doc, 'span', className, text);
+  node.setAttribute('aria-hidden', 'true');
+  return node;
+}
+
 /** A button the rules cannot honour now: it stays on screen, marked disabled, and answers a tap with a shake. */
 export function inert(doc: Document, className: string, ...children: Child[]): HTMLButtonElement {
   const button = el(doc, 'button', className, ...children);

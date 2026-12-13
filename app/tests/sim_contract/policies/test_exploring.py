@@ -1,10 +1,13 @@
 """The exploring player (`sim/players/exploring.py`): across consecutive seeds every remedy of a diagnosis is the one served,
 and a clue is seen from its seed's day; played, a seed that turns to the sleep tea serves Josiah's fog cough with it."""
 from dataclasses import replace
+from functools import cache
 
-from gotobeds_app.engine import FindClue, Serve, new_game
-from gotobeds_app.sim import play
+from gotobeds_app.engine import Daylight, FindClue, Serve, new_game
+from gotobeds_app.minigames import bottle, forget
+from gotobeds_app.sim import Run, play
 from gotobeds_app.sim.players.exploring import CLUE_SPREAD, FIRST_CLUE_DAY, answer, clue
+from gotobeds_app.sim.players.picks import take
 from gotobeds_app.sim.policies import load_policies
 from gotobeds_app.sim.policies.runs import policy_player
 from tests.sim_contract.lib import library
@@ -13,6 +16,12 @@ LIBRARY = library()
 WORLD = LIBRARY.world()
 FOG = "josiah_fog_cough"
 EXPLORER = next(p for p in load_policies() if p.name == "tries_every_answer")
+
+
+@cache
+def explored(seed: int) -> Run:
+    """The explorer's first 40 days from `seed`, played once for the tests that read it."""
+    return play(LIBRARY, seed, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, seed), checked=False)
 
 
 def test_consecutive_seeds_serve_each_remedy_of_a_diagnosis():
@@ -32,14 +41,13 @@ def test_the_clue_is_seen_from_the_seed_s_day_and_only_once():
 
 
 def test_a_played_seed_serves_the_tea_and_sees_the_clue():
-    run = play(LIBRARY, 2, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 2), checked=False)
+    run = explored(2)
     assert Serve(FOG, "cold_coming", "bed_tea") in run.log
     assert [s for s, _ in run.state.clues] == ["ebba"]
 
 
 def test_the_seeds_that_let_the_gating_offers_go_leave_them_unanswered():
-    kept = play(LIBRARY, 1, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 1), checked=False)
-    let_go = play(LIBRARY, 2, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 2), checked=False)
+    kept, let_go = explored(1), explored(2)
     assert dict(kept.state.results)["bryony_keep_gran"] == "gran_kept"
     assert dict(let_go.state.results)["bryony_keep_gran"] == "left"
     assert dict(let_go.state.results)["wat_kit_renewal"] == "none"
@@ -52,3 +60,17 @@ def test_an_exploring_policy_takes_the_outcome_its_chooses_name_whatever_its_see
     assert dict(run.state.results)["wilf_warts"] == "wilf_warts_loose"
     assert dict(run.state.results)["hob_knot"] == "hob_sprain_loose"
     assert not EXPLORER.chooses
+
+
+def test_the_side_policy_takes_each_worse_winner_its_chooses_name():
+    side = next(p for p in load_policies() if p.name == "takes_the_side_winners")
+    for visit, outcome in side.chooses:
+        reply = WORLD.content.visit_by_id[visit].on_outcome[outcome].daylight
+        command = take(LIBRARY, WORLD.content.visit_by_id[visit], outcome)
+        assert reply is not None and isinstance(command, Daylight)
+        if reply.kind == "bottle":
+            sealed = bottle.seal(LIBRARY.callings[reply.case].case, bottle.Plan(command.plan))
+        else:
+            light, wet, cut = (x or None for x in command.plan)
+            sealed = forget.commit(LIBRARY.forgettings[reply.case], forget.Plan(light, wet, cut))
+        assert sealed.outcome == outcome, visit

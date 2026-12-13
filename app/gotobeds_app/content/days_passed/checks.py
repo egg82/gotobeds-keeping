@@ -5,6 +5,8 @@
   `days_passed.events[i].lines.<case>[j]` (no
   such line), `days_passed.events[i].event` (no such calendar event), `days_passed.events[i].met` (no such villager)
   or `days_passed.events[i].outranks` (no such event among the fragments).
+- `unknown_id` at `days_passed.story_events[i].line` (no such line) or `days_passed.story_events[i].beat` (no such visit or scene),
+  and `no_feast` at `days_passed.story_events[i].day` (the day holds no feast for the line to say).
 - `unknown_id` at `days_passed.vignettes[i].line`, `days_passed.passages[i].lines[j]` and `days_passed.winter` (no such line).
 - `missing_winter` at `days_passed`: passages without the `winter` line that opens their composed line.
 - `not_shop` at a fragment's path: every fragment is said in the shop's voice.
@@ -30,6 +32,7 @@ def fragments(content: Content) -> list[tuple[str, str]]:
     out += [(f"days_passed.feasts.{k}", x) for k, x in passed.feasts.items()]
     out += [(f"days_passed.rings.{k}", x) for k, x in passed.rings.items()]
     out += [(f"days_passed.vignettes[{i}].line", v.line) for i, v in enumerate(passed.vignettes)]
+    out += [(f"days_passed.story_events[{i}].line", e.line) for i, e in enumerate(passed.story_events)]
     out += [(f"days_passed.passages[{i}].lines[{j}]", x.line) for i, p in enumerate(passed.passages) for j, x in enumerate(p.lines)]
     out += [] if passed.winter is None else [("days_passed.winter", passed.winter)]
     return out + [(f"days_passed.events[{i}].lines.{k}[{j}]", x) for i, e in enumerate(passed.events)
@@ -49,6 +52,12 @@ def check_days_passed(content: Content, calendar: Calendar) -> Iterator[Problem]
             yield Problem(where, "unknown_id")
         elif speakers[line] != "shop":
             yield Problem(where, "not_shop")
+    beats = {v.id for v in content.visits} | {s.id for s in content.scenes}
+    for i, e in enumerate(passed.story_events):
+        if e.beat not in beats:
+            yield Problem(f"days_passed.story_events[{i}].beat", "unknown_id")
+        if calendar.facts(e.day).feast is None:
+            yield Problem(f"days_passed.story_events[{i}].day", "no_feast")
     events = {e.id for e in calendar.events}
     villagers = {v.id for v in content.villagers}
     chalked_on = None if calendar.water is None else calendar.water.read_on

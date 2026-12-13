@@ -45,7 +45,7 @@ export function letGoLines(preview: EndSlotPreviewView, slot: SlotFacts): Part[]
   lines.push(...preview.stays.map(stayLine));
   const unseen = unseenLine(preview, slot);
   if (unseen !== null) lines.push(unseen);
-  if (preview.cart !== null) lines.push(preview.cart.spans.map((s) => s.text).join(''));
+  if (preview.cart !== null) lines.push(preview.cart.spans.map((s) => s.text).join(''), ...preview.cart_last.map((line) => line.spans.map((s) => s.text).join('')));
   lines.push(...preview.wants.map((line) => line.spans.map((s) => s.text).join('')));
   const hours = preview.hours_unspent;
   if (hours > 0) lines.push(figure(`${hours} h unspent`, `${plural(hours, 'hour')} ${hours === 1 ? 'goes' : 'go'} unspent`));

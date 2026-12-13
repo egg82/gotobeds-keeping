@@ -54,7 +54,14 @@ goes on to Coldhythe with the salt and spirits." with nothing bought, "...with t
 strip, at the panel's normal text size, names the lots: "Next cart, Friday: salt, spirits." or "Josiah's cart today: salt,
 spirits.". A commission lacking an input a cart lot brings says where and when, in the existing shape: "Needs mustard seed
 · Josiah's cart, Friday" for the soonest cart day on or before its due day (`LedgerView.cart_next`, from `lots.needs`). That line replaces the ingredient's own where-line on the wall note (the page leaves
-the ingredient out of the generic lines, keyed on its id); the generic line stays where no dated line exists.
+the ingredient out of the generic lines, keyed on its id); the generic line stays where no dated line exists. When the
+soonest cart is today's, the line says "Needs mustard seed · Josiah's cart, this afternoon" (`lots.needs_today`), never the
+day's date. When that is the only cart left that brings the input before the promise falls due, today's or a later one, the
+line ends "· No other cart brings it before this falls due." (`lots.last`, `CartDayView.last`). On the cart afternoon, ending
+the slot with that lot unbought adds, under the line that the cart goes on, one line for each such promise in ledger order:
+"No other cart brings camphor before Ivy's camphor ointment is due." (`lots.unbought_last`, `EndSlotPreviewView.cart_last`).
+A recipe holds at most one input whose first source is the cart, because the note carries one cart line (`two_cart_first`,
+`source_checks.py`). The make sheet reads the same line for the promise chosen (`docs/decisions/counter.md, "A promised remedy is set aside, and collected"`).
 When a pool promise lapses, the End sheet's lapse says the last chance it had, under its own line: "Josiah's cart had mustard seed on
 Friday." for the last cart day inside its window (`promise_days` back from its due day) that carried an input the shop
 lacked (`LedgerView.cart_missed`, from `lots.missed`). When that day's lot was bought and a later make set aside for

@@ -11,31 +11,57 @@ scene's is (`passing/beat_state.py`); `Used(ingredient)`, true once making somet
 An ingredient's tags are known from the start when it grows in the herb bed (the story bible: the shopkeeper starts
 knowing only the herb bed), and otherwise once it has been used or a patron's paid secret about it is written."""
 
-from ..content import Concluded, Found, Ingredient, Learned, Made, Met, Paid, Shown, Used
+from ..content import Concluded, Content, Found, Ingredient, Learned, Made, Met, Paid, Shown, Used, When
 from ..counter.clue import seen
 from ..counter.terms import paid
 from ..passing.beat_state import holds
+from ..passing.kept import Kept
 from .met import met, shown
 from ..state import State, replace
 from ..world import World
 
 
-def _holds(state: State, world: World, learned: Learned, logged: dict[str, set[str]]) -> bool:
+Asked = Paid | Found | When
+"""A `learned` read off the state itself, not off one of `write`'s logged sets."""
+
+Row = tuple[str, str | None, str, Asked | None]
+"""An entry with a `learned`: its id; for a `learned` that holds once a key is on one of `write`'s logged sets, that set
+and the key, and None; for any other, None, "" and the `learned`."""
+
+
+def _row(entry: str, learned: Learned) -> Row:
     if isinstance(learned, Concluded):
-        return learned.visit in logged["results"]
+        return entry, "results", learned.visit, None
     if isinstance(learned, Used):
-        return learned.ingredient in logged["used"]
+        return entry, "used", learned.ingredient, None
     if isinstance(learned, Made):
-        return learned.recipe in logged["tried"]
+        return entry, "tried", learned.recipe, None
+    if isinstance(learned, Met):
+        return entry, "met", learned.villager, None
+    if isinstance(learned, Shown):
+        return entry, "shown", learned.beat, None
+    return entry, None, "", learned
+
+
+def _holds(state: State, world: World, learned: Asked | None) -> bool:
     if isinstance(learned, Paid):
         return paid(state, learned.term)
     if isinstance(learned, Found):
         return seen(state, learned.shelf)
-    if isinstance(learned, Met):
-        return learned.villager in logged["met"]
-    if isinstance(learned, Shown):
-        return learned.beat in logged["shown"]
     return holds(state, world, learned)
+
+
+_rows_kept = Kept[None, tuple[Row, ...]]()
+
+
+def _rows(content: Content) -> tuple[Row, ...]:
+    """Every entry with a `learned`, in data order, read once per content (`passing/kept.py`)."""
+    kept = _rows_kept.of(content)
+    found = kept.get(None)
+    if found is None:
+        found = tuple(_row(e.id, e.learned) for e in content.grimoire.entries if e.learned is not None)
+        kept[None] = found
+    return found
 
 
 def write(state: State, world: World) -> State:
@@ -44,10 +70,11 @@ def write(state: State, world: World) -> State:
     the hold's `names`) is written the same day."""
     logged = {"results": {b for b, _ in state.results}, "used": {x for x, _ in state.used},
               "tried": {x for x, _ in state.tried}, "met": set(met(state)), "shown": set(shown(state))}
+    rows = _rows(world.content)
     while True:
         done = {x for x, _ in state.learned}
-        new = tuple((e.id, state.day) for e in world.content.grimoire.entries
-                    if e.learned is not None and e.id not in done and _holds(state, world, e.learned, logged))
+        new = tuple((i, state.day) for i, kind, key, learned in rows if i not in done
+                    and (key in logged[kind] if kind is not None else _holds(state, world, learned)))
         if not new:
             return state
         state = replace(state, learned=state.learned + new)

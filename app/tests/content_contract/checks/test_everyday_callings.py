@@ -57,7 +57,7 @@ def test_a_reply_owes_a_calling_back_only_and_makes_up_an_everyday_bottle_only()
     wrong = {**put(data(), ("visits", 0, "on_outcome", "o_tea", "daylight"), {"kind": "bottle", "case": "night"}), "rings": [RING]}
     assert [p.reason for p in check_callings(content(wrong), both)] == ["not_everyday"]
     mismatched = {**put(data(), ("visits", 0, "on_outcome", "o_tea", "daylight"), {"kind": "bottle", "case": "first"}), "rings": [RING]}
-    assert [p.reason for p in check_callings(content(mismatched), both)] == ["outcome_mismatch"]
+    assert [p.reason for p in check_callings(content(mismatched), both)] == ["outcome_mismatch", "outcome_unreplied"]
     missing = {**put(data(), ("visits", 0, "on_outcome", "o_tea", "daylight"), {"kind": "bottle", "case": "nope"}), "rings": [RING]}
     assert check_callings(content(missing), both) == ()
 
