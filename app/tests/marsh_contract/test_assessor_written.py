@@ -92,8 +92,8 @@ def test_a_rare_ingredient_with_no_said_name_is_not_content() -> None:
     from gotobeds_app.engine.content.error import ContentFormatError
     from gotobeds_app.engine.content.parse_entries import ingredient_from_data
     base = {"id": "x", "name": "X", "from": [{"kind": "herb_bed"}], "source": "design"}
-    assert ingredient_from_data({**base, "rare": True, "said": "x"}).said == "x"
-    for bad in ({**base, "rare": True}, {**base, "said": "x"}):
+    assert ingredient_from_data({**base, "rare": 1, "said": "x"}).said == "x"
+    for bad in ({**base, "rare": 1}, {**base, "said": "x"}, {**base, "rare": True, "said": "x"}, {**base, "rare": 0, "said": "x"}):
         with pytest.raises(ContentFormatError):
             ingredient_from_data(bad)
 

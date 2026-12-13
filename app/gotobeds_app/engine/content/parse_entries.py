@@ -56,9 +56,9 @@ def _supply(data: Any, where: str) -> Supply:
 @faults_as(ContentFormatError)
 def ingredient_from_data(data: Any, where: str = "") -> Ingredient:
     o = obj(data, where, ("id", "name", "from", "source"), ("kept", "on_hand", "icon", "tags", "rare", "said"))
-    rare = flag(o["rare"], at(where, "rare")) if "rare" in o else False
-    if rare != ("said" in o):
-        raise Fault(at(where, "said"), "missing_field" if rare else "unknown_field")
+    rare = count(o["rare"], at(where, "rare")) if "rare" in o else None
+    if (rare is not None) != ("said" in o):
+        raise Fault(at(where, "said"), "missing_field" if rare is not None else "unknown_field")
     supplies = tuple(_supply(s, f"{at(where, 'from')}[{i}]") for i, s in enumerate(listed(o["from"], at(where, "from"), 1)))
     return Ingredient(
         id=text(o["id"], at(where, "id")), name=text(o["name"], at(where, "name")), supplies=supplies,

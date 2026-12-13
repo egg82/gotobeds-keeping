@@ -31,8 +31,9 @@ class Ingredient:
     tags: tuple[str, ...] = ()
     """Its properties, as grimoire tag ids (`grimoire.py`): known from the start for a herb-bed plant, otherwise once
     making something has used it up (`standing/known.py`)."""
-    rare: bool = False
-    """The Assessor's weighing writes it down when the shelves hold it (`marsh/written.py`); the ledger never accounts for it."""
+    rare: int | None = None
+    """Its place in the Assessor's weighing order, 1 first (ties in data order): the weighing writes it down when the
+    shelves hold it (`marsh/written.py`); the ledger never accounts for it. None: not rare."""
     said: str | None = None
     """What a line says mid-sentence for it, lower case ("horse chestnut"); set exactly when `rare`."""
 
