@@ -1,5 +1,5 @@
 """What an ending row needs beyond trust, laid over a policy's trust aims (`aims.py`): each way it needs finished has its
-finishing piece's beat served, each beat its `when` names is held in the states it allows, and each way it needs left
+finishing piece's beat served, each beat its `when` names is held in the states it allows (a ring it names is left to the policy's renewals), and each way it needs left
 unfinished is closed by its patron asking for a keeping. Every overlay is read from the row and the content, so a content
 change moves the aims with it."""
 
@@ -37,6 +37,8 @@ def _held(world: World, row: EndingType, aims: dict[str, str]) -> None:
     """Each beat `row`'s `when` names, and its second chance, aimed inside the states the `when` allows: the outcome
     among them earning the most trust, else the let-go aim."""
     for condition in () if row.when is None else row.when.conditions:
+        if condition.ring is not None:
+            continue
         if condition.beat is None:
             raise UnsteerableRow(f"{row.id}: its `when` reads something other than a beat")
         allowed = frozenset(condition.states)
