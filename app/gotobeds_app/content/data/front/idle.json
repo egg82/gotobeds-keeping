@@ -878,8 +878,8 @@
       "id": "harvest_lammas",
       "line": "idle_harvest_lammas",
       "season": "harvest",
-      "from_day": 181,
-      "to_day": 181,
+      "from_day": 187,
+      "to_day": 190,
       "source": "draft"
     },
     {

@@ -835,7 +835,7 @@
   {"id": "idle_thaw_buns", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A girl carries hot cross buns down the street on a plate. Steam comes up through the cloth over them."},
   {"id": "idle_thaw_potatoes", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "In the garden opposite a woman sets potatoes along a string, a boot's length apart."},
   {"id": "idle_thaw_dyed", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Children sit on the church step comparing eggs dyed brown in onion skins."},
-  {"id": "idle_harvest_lammas", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "A woman carries a loaf of the new wheat across to the church under a white cloth."},
+  {"id": "idle_harvest_lammas", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Across the street a woman crumbles the end of the Lammas loaf into the corners of her barn, for luck with the new grain."},
   {"id": "idle_harvest_ague", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Out in the heat a man stands shaking in the street, a coat round his shoulders."},
   {"id": "idle_harvest_loosestrife", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Past the yard gate the reed beds have gone purple-brown with flower."},
   {"id": "idle_harvest_beer", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "Two girls carry a can of beer out to the reapers between them. They slop some at every step."},
