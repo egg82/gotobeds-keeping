@@ -1,6 +1,6 @@
 """On an echo-pair morning the echo plays ahead of a call-back return scene in the same slot (docs/decisions/counter.md,
 "A promised remedy is set aside, and collected"; docs/decisions/principles.md, "Every choice leaves a mark the player can
-see or hear"): seed 25's skips_bed:random run reaches the break echo on day 135, and its week carries a mark. The run
+see or hear"): seed 20's skips_bed:random run reaches the break echo on day 135, and its week carries a mark. The run
 holds no remedy set aside on that morning, so on the step into it a commission for Amos's visit is opened and a remedy
 set aside for it, which brings his return scene to the same morning."""
 from gotobeds_app.engine import SetAside, Slot, apply, new_game, preview_end_slot
@@ -20,8 +20,8 @@ RETURN = "amos_ache_stiff_green_calls_back"
 def test_the_echo_plays_ahead_of_the_return_and_the_week_carries_its_mark() -> None:
     lib = library()
     world = lib.world()
-    run = play(lib, 25, "skips_bed:random", AFTER_WEEK, using=IMPERFECT["skips_bed:random"], checked=False)
-    states = [new_game(25, world)]
+    run = play(lib, 20, "skips_bed:random", AFTER_WEEK, using=IMPERFECT["skips_bed:random"], checked=False)
+    states = [new_game(20, world)]
     for command in run.log:
         states.append(apply(states[-1], command, world))
     step = next(i for i, s in enumerate(states) if (s.day, s.slot) == (BREAK_DAY, Slot.MORNING))
