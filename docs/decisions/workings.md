@@ -139,9 +139,9 @@ per run (`docs/engineering/simulator.md`, "Simulator"), and the design session t
 
 A ring shows the face of the person it keeps, which is its `kept` field in `rings.json`, never the patron whose keeping it is (`villager`), a holder or anything read from its name (owner, 2026-12-05, #574). Gran's ring keeps Nan, Bryony's keeps Bryony; a ring that keeps someone with no portrait (Kit, Maud, Mother Sedge's three) or a thing (the cottage, a calling back's browband, bell, shawl, ring or dog) has `kept: null` and shows no face. Every ring must say, so a ring without the field fails to load. In the same way a
 ring names, as authored fields and never read from its `name`, its `subject`, who or what it keeps as a line says it
-mid-sentence ("the ferryman", "the miller's girl", "Kit"; a line adds "'s" for the possessive), and its `strip`, a short
-label with no article for the week strip ("Ferryman", "Miller's girl"); a ring without either fails to load (design
-ruling, #963).
+mid-sentence as a whole phrase ("the ferryman's keeping", "the mare's browband", "Moss"; no line adds "'s" or
+"'s keeping" to it, since a calling back's ring is no keeping), and its `strip`, a short label with no article for the
+week strip ("Ferryman", "Browband", "Wedding ring"); a ring without either fails to load (design ruling, #963).
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of

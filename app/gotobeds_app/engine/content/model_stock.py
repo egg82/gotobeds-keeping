@@ -99,8 +99,8 @@ class Ring:
     id: str
     name: str
     subject: str
-    """Who or what the keeping is of, as prose names it mid-sentence ("the ferryman"): a line says "the ferryman's" by
-    adding "'s" to it."""
+    """The whole phrase a line names the ring by mid-sentence ("the ferryman's keeping", "the mare's browband", "Moss"):
+    a line uses it as it stands and never adds to it."""
     strip: str
     """The ring's short label with no article ("Ferryman"), as the week strip names it."""
     villager: str
