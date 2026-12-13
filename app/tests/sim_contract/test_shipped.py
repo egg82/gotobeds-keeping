@@ -84,8 +84,9 @@ def test_a_seeded_runs_log_replays_to_its_state(seed: int, player: str):
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
     """Seed 4's two lapses are designed squeezes: Ivy's chilblains, promised over the first week's one lump of camphor, and
-    Tom's stiff back, whose mustard lot on day 47 wants a herb-bed plant after the one bog myrtle went into Lettice's
-    bundle on day 44 (#991: a burning spends the bed plants it binds)."""
+    Tom's stiff back, promised on day 58 (due 66) behind Wilf's, promised on day 51 (due 59): both owe a mustard plaster,
+    the one mustard seed lot bought before Tom's due day comes on day 58 and goes to Wilf's, and the next is day 68
+    (#991, a promise-vs-promise squeeze on one lot, like Ivy's camphor)."""
     run = play(library(), 4, "diligent", per_pr_day(library()), checked=False, using=pinned(PLAYERS["diligent"], (ALMSWOMAN_FREED, MAUD_RELEASED)))
     assert run.readout.diagnoses - run.readout.customers == 15  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
     assert [b for b, r in run.state.results if r == "none"] == ["ivy_hands_chilblains", "tom_ache_stiff"] and run.readout.lapsed == 2

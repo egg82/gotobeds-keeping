@@ -85,7 +85,7 @@ def test_other_stock_than_shown_goes_red(monkeypatch: pytest.MonkeyPatch) -> Non
 
 
 def _full_shelf() -> tuple[State, World]:
-    """The cart day with the herb shelf one short of its cap, sage and bog myrtle held most."""
+    """The cart day with sage and bog myrtle held at the herb shelf's cap, the bed's other plants under it."""
     state, world = _cart_day()
     return replace(state, stock=tuple(sorted({**dict(state.stock), "valerian": 1, "sage": 3, "bog_myrtle": 3}.items()))), world
 
@@ -93,7 +93,8 @@ def _full_shelf() -> tuple[State, World]:
 def test_a_bed_cut_by_its_cap_as_shown_is_quiet() -> None:
     state, world = _full_shelf()
     after, found = attempt_source(state, Source("herb_bed"), world)
-    assert after is not None and found == [] and after.held("comfrey") == 1 and after.held("angelica") == 0
+    assert after is not None and found == [] and after.held("comfrey") == 1 and after.held("angelica") == 1
+    assert after.held("sage") == 3 and after.held("bog_myrtle") == 3
 
 
 def test_a_bed_shown_whole_when_its_cap_cuts_it_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
