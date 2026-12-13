@@ -15,7 +15,7 @@ ends is as if it never came (`unshown`), and stays due."""
 
 from ...content import PoolEchoes
 from ...passing.kept import Kept
-from ...standing.first_case import season_start
+from ...standing.season import season_start
 from ...state import State, replace
 from ...world import World
 
@@ -130,6 +130,16 @@ def pool_state(state: State, world: World, villager: str) -> str:
                 and _shown_since(state, world, villager, result, start) < rule.per_season):
             return result
     return QUIET
+
+
+def echoing(state: State, world: World, villager: str) -> bool:
+    """Whether an echo of `villager`'s is due this morning or has shown today. Their first case of the season is held
+    then (`standing/first_case.py`): its line plays before the echo, and says the shop did well by them where the echo
+    says it let them down. A line held on a villager's last visit of a season is lost: it answers how the season's first
+    remedy went, and the case served already had its leave line."""
+    scenes = pool_scenes(world)
+    return (pool_state(state, world, villager) in POOL_STATES
+            or any(day == state.day and scenes.get(scene, ("", ()))[0] == villager for scene, day in state.pool_echoes))
 
 
 def note_echo(state: State, world: World, scene: str) -> State:

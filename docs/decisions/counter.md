@@ -224,7 +224,12 @@ played morning brings ordinary customers after its story beats, each with a smal
   with no chance in it (`engine/standing/first_case.py`). The row is keyed on the season's first day, never its name, so
   the winter that starts in December is not read as January's. A let-go visit writes no result and is never it, nor is a visit whose
   winning remedy also treats a second condition (the ten harvest dry coughs, stomach chills and stiff backs): its outcome
-  id cannot tell. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
+  id cannot tell. A remedy marked `no_dose` in its case (rest, and heartsease with company: nothing is measured out) is
+  never it either, so the season's reckoning falls to the next case: "took every dose as written" is not said of a
+  remedy with no dose. The line is also held, read as `none`, on a morning an echo of that villager's is due or has
+  shown (`echoing`, `engine/counter/lapsing/pool_echo.py`): it plays before the echo, and says the shop did well by them
+  where the echo says it let them down (#1087). A line held on a villager's last visit of a season is lost, since it
+  answers how the season's first remedy went and the case served already had its leave line. Their news candidates keyed `{"first_case": <villager>, "is": ["right"]}` or `["wrong"]`, with a season,
   say on their next visit how it went, wrong as well as right (`docs/decisions/principles.md`, "Every choice leaves a mark
   the player can see or hear"). A `given` span names what was given from the case remedy's `name`, quoted as the
   keeper said it, since lower-casing breaks names such as "Nothing, and sleep when they can". They come after the
