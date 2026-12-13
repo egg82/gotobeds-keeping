@@ -1,15 +1,15 @@
 [
-  {"id": "kit", "name": "Kit's keeping", "villager": "wat", "kept": null, "threading": "kit_keeping", "due": "09-29", "holders": ["wat"], "source": "design"},
-  {"id": "gran", "name": "Gran's keeping", "villager": "bryony", "kept": "nan", "threading": "gran_keeping", "holders": ["bryony"], "source": "design"},
-  {"id": "sedge_ferry", "name": "The ferryman's keeping", "villager": "wat", "kept": null, "due": "03-15", "slack": 1, "holders": ["wat"], "source": "draft"},
-  {"id": "sedge_alms", "name": "The almswoman's keeping", "villager": "wat", "kept": null, "due": "03-19", "slack": 1, "holders": ["wat"], "source": "draft"},
-  {"id": "sedge_girl", "name": "The miller's girl's keeping", "villager": "wat", "kept": null, "due": "03-19", "slack": 1, "holders": ["wat"], "source": "draft"},
-  {"id": "maud", "name": "Maud's keeping", "villager": "abner", "kept": null, "calling_back": true, "holders": ["abner"], "source": "design"},
-  {"id": "browband", "name": "The mare's browband", "villager": "wat", "kept": null, "calling_back": true, "holders": ["wat"], "source": "draft"},
-  {"id": "moss", "name": "Moss, Hob's dog", "villager": "hob", "kept": null, "calling_back": true, "holders": ["hob"], "source": "draft"},
-  {"id": "wedding_ring", "name": "Ivy's wedding ring", "villager": "ivy", "kept": null, "calling_back": true, "holders": ["ivy"], "source": "draft"},
-  {"id": "church_bell", "name": "The church bell", "villager": "amos", "kept": null, "calling_back": true, "holders": ["amos"], "source": "draft"},
-  {"id": "shawl", "name": "Josiah's wife's shawl", "villager": "josiah", "kept": null, "calling_back": true, "holders": ["josiah"], "source": "draft"},
-  {"id": "cottage", "name": "The cottage's keeping", "villager": "bryony", "kept": null, "threading": "cottage_keeping", "holders": ["bryony"], "source": "bible"},
-  {"id": "bryony", "name": "Bryony's keeping", "villager": "bryony", "kept": "bryony", "threading": "bryony_keeping", "holders": ["bryony"], "source": "bible"}
+  {"id": "kit", "name": "Kit's keeping", "subject": "Kit", "strip": "Kit", "villager": "wat", "kept": null, "threading": "kit_keeping", "due": "09-29", "holders": ["wat"], "source": "design"},
+  {"id": "gran", "name": "Gran's keeping", "subject": "Gran", "strip": "Gran", "villager": "bryony", "kept": "nan", "threading": "gran_keeping", "holders": ["bryony"], "source": "design"},
+  {"id": "sedge_ferry", "name": "The ferryman's keeping", "subject": "the ferryman", "strip": "Ferryman", "villager": "wat", "kept": null, "due": "03-15", "slack": 1, "holders": ["wat"], "source": "draft"},
+  {"id": "sedge_alms", "name": "The almswoman's keeping", "subject": "the almswoman", "strip": "Almswoman", "villager": "wat", "kept": null, "due": "03-19", "slack": 1, "holders": ["wat"], "source": "draft"},
+  {"id": "sedge_girl", "name": "The miller's girl's keeping", "subject": "the miller's girl", "strip": "Miller's girl", "villager": "wat", "kept": null, "due": "03-19", "slack": 1, "holders": ["wat"], "source": "draft"},
+  {"id": "maud", "name": "Maud's keeping", "subject": "Maud", "strip": "Maud", "villager": "abner", "kept": null, "calling_back": true, "holders": ["abner"], "source": "design"},
+  {"id": "browband", "name": "The mare's browband", "subject": "the mare", "strip": "Mare", "villager": "wat", "kept": null, "calling_back": true, "holders": ["wat"], "source": "draft"},
+  {"id": "moss", "name": "Moss, Hob's dog", "subject": "Moss", "strip": "Moss", "villager": "hob", "kept": null, "calling_back": true, "holders": ["hob"], "source": "draft"},
+  {"id": "wedding_ring", "name": "Ivy's wedding ring", "subject": "Ivy", "strip": "Ivy", "villager": "ivy", "kept": null, "calling_back": true, "holders": ["ivy"], "source": "draft"},
+  {"id": "church_bell", "name": "The church bell", "subject": "the church bell", "strip": "Church bell", "villager": "amos", "kept": null, "calling_back": true, "holders": ["amos"], "source": "draft"},
+  {"id": "shawl", "name": "Josiah's wife's shawl", "subject": "Josiah's wife", "strip": "Josiah's wife", "villager": "josiah", "kept": null, "calling_back": true, "holders": ["josiah"], "source": "draft"},
+  {"id": "cottage", "name": "The cottage's keeping", "subject": "the cottage", "strip": "Cottage", "villager": "bryony", "kept": null, "threading": "cottage_keeping", "holders": ["bryony"], "source": "bible"},
+  {"id": "bryony", "name": "Bryony's keeping", "subject": "Bryony", "strip": "Bryony", "villager": "bryony", "kept": "bryony", "threading": "bryony_keeping", "holders": ["bryony"], "source": "bible"}
 ]
