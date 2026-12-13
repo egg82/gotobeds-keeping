@@ -513,7 +513,7 @@
   {"id": "lettice_back_for_boy_tea", "cast": ["lettice"], "lines": ["lettice_back_for_boy_tea"], "source": "draft"},
   {"id": "josiah_back_for_syrup", "cast": ["josiah"], "lines": ["josiah_back_for_syrup"], "source": "draft"},
   {"id": "lettice_back_for_jory_tea", "cast": ["lettice"], "lines": ["lettice_back_for_jory_tea"], "source": "draft"},
-  {"id": "tom_lady_day", "cast": ["tom"], "lines": ["tom_lady_day_passing"], "when": [{"beat": "bryony_tom_cough", "is": ["bryony_settled", "bryony_to_gran", "bryony_told", "declined", "none"]}, {"beat": "bryony_tom_again", "is": ["bryony_settled_again", "bryony_to_gran_again", "bryony_told_again", "declined", "none", "unmet"]}], "source": "draft"},
+  {"id": "tom_lady_day", "cast": ["tom"], "lines": ["tom_lady_day_passing"], "when": [{"beat": "tom_lady_day_cough", "is": ["unmet"]}, {"beat": "tom_lady_day_cough_late", "is": ["unmet"]}], "source": "draft"},
   {"id": "tom_lady_day_cough", "cast": ["tom"], "lines": ["tom_lady_day_coughing", "tom_lady_day_put_off"], "when": {"beat": "bryony_tom_cough", "is": ["tom_cough"]}, "source": "draft"},
   {"id": "tom_lady_day_cough_late", "cast": ["tom"], "lines": ["tom_lady_day_coughing", "tom_lady_day_put_off"], "when": {"beat": "bryony_tom_again", "is": ["tom_cough_again"]}, "source": "draft"},
   {"id": "ebba_chair", "cast": [], "lines": ["ebba_chair"], "when": [{"beat": "sleep_tea_label", "is": ["seen"]}, {"beat": "ebba_chair", "is": ["unmet"]}], "source": "draft"},
