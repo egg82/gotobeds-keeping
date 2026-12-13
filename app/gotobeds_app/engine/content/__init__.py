@@ -37,8 +37,9 @@ villager:   {"id", "name", "role": "patron" | "regular" | "keeper", "portrait"?:
 ingredient: {"id", "name", "from": [supply, ...] (at least 1), "kept"?: bool (default false),
              "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
              "tags"?: [grimoire tag id, ...] (at least 1; its properties, `standing/known.py`),
-             "rare"?: bool (the Assessor's weighing writes it down when the shelves hold it; default false), "said"?: str (lower
-             case, as a line says it mid-sentence: exactly when `rare`, else `missing_field` or `unknown_field` there), "source"}
+             "rare"?: int >= 1 (its place in the Assessor's weighing order, 1 first, ties in data order: the weighing writes it
+             down when the shelves hold it; absent: not rare), "said"?: str (lower case, as a line says it mid-sentence:
+             exactly when `rare`, else `missing_field` or `unknown_field` there), "source"}
   supply:   {"kind": "herb_bed"} | {"kind": "event", "event": calendar event id}
           | {"kind": "trade", "villager": id} | {"kind": "forage", "villager": id}
 remedy:     {"id", "name", "on_hand"?: int >= 0 (how many the shop holds on day one; default 0), "icon"?: sprite id,
