@@ -29,7 +29,6 @@ def save(make_client: Maker, monkeypatch: pytest.MonkeyPatch) -> Save:
     return made
 
 
-@pytest.mark.xfail(strict=True, raises=KeyError, reason="#1119: said_lines reads the earlier episode's result")
 def test_serving_the_returned_visit_says_its_new_promise_not_the_lapse_before(save: Save) -> None:
     sent = save.send("serve", {"visit": VISIT, "condition": "chilblains", "remedy": "comfrey"})
     assert sent.status_code == 200
