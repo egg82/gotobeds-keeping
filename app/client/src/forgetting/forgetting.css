@@ -24,6 +24,8 @@
   width: calc(var(--iu) * 9px); height: calc(var(--iu) * 9px); border-radius: 50%; border: calc(var(--iu) * 1.5px) solid var(--g5);
   border-image: none; background: #050605; color: var(--amb); line-height: 1; font-size: .9em; }
 .th .obj.fg-knot.cut { border-color: var(--amb); }
+.th .obj.fg-knot.refused { animation: retie .3s steps(4); }
+@keyframes retie { 25% { translate: calc(-50% - var(--u) * 2px) -50%; } 75% { translate: calc(-50% + var(--u) * 2px) -50%; } }
 
 .fg-herb { position: absolute; z-index: 2; translate: -50% -50%; display: flex; flex-direction: column; align-items: center; gap: 2px;
   width: max-content; }

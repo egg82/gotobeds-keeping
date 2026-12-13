@@ -1,10 +1,11 @@
 """The exploring player (`sim/players/exploring.py`): across consecutive seeds every remedy of a diagnosis is the one served,
 and a clue is seen from its seed's day; played, a seed that turns to the sleep tea serves Josiah's fog cough with it."""
 from dataclasses import replace
+from functools import cache
 
 from gotobeds_app.engine import Daylight, FindClue, Serve, new_game
 from gotobeds_app.minigames import bottle, forget
-from gotobeds_app.sim import play
+from gotobeds_app.sim import Run, play
 from gotobeds_app.sim.players.exploring import CLUE_SPREAD, FIRST_CLUE_DAY, answer, clue
 from gotobeds_app.sim.players.picks import take
 from gotobeds_app.sim.policies import load_policies
@@ -15,6 +16,12 @@ LIBRARY = library()
 WORLD = LIBRARY.world()
 FOG = "josiah_fog_cough"
 EXPLORER = next(p for p in load_policies() if p.name == "tries_every_answer")
+
+
+@cache
+def explored(seed: int) -> Run:
+    """The explorer's first 40 days from `seed`, played once for the tests that read it."""
+    return play(LIBRARY, seed, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, seed), checked=False)
 
 
 def test_consecutive_seeds_serve_each_remedy_of_a_diagnosis():
@@ -34,14 +41,13 @@ def test_the_clue_is_seen_from_the_seed_s_day_and_only_once():
 
 
 def test_a_played_seed_serves_the_tea_and_sees_the_clue():
-    run = play(LIBRARY, 2, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 2), checked=False)
+    run = explored(2)
     assert Serve(FOG, "cold_coming", "bed_tea") in run.log
     assert [s for s, _ in run.state.clues] == ["ebba"]
 
 
 def test_the_seeds_that_let_the_gating_offers_go_leave_them_unanswered():
-    kept = play(LIBRARY, 1, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 1), checked=False)
-    let_go = play(LIBRARY, 2, "tries_every_answer", 40, using=policy_player(WORLD, EXPLORER, None, 2), checked=False)
+    kept, let_go = explored(1), explored(2)
     assert dict(kept.state.results)["bryony_keep_gran"] == "gran_kept"
     assert dict(let_go.state.results)["bryony_keep_gran"] == "left"
     assert dict(let_go.state.results)["wat_kit_renewal"] == "none"
