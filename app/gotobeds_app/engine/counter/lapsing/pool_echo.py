@@ -1,9 +1,10 @@
 """Echoes of an ordinary customer let down (docs/decisions/counter.md, "An ordinary customer let down is echoed"): the
 pool visits that ended without their remedy, and the riding scenes that say so on a later morning.
 
-A pool visit ends without its remedy three ways, each written to `State.let_down` with the day its echo counts from:
+A pool visit ends without its remedy five ways, each written to `State.let_down` with the day its echo counts from:
 turned away at the counter (`"left"`, the day it came), its promise let go (`"let_go"`) or lapsed (`"none"`), both its
-due day. Each ending's echo may show on its window: the first played day after that day that is not quiet and not before
+due day, or served the day it came with a miss for a serious case (`"missed"`) or a reply that `harms` (`"harmed"`;
+docs/decisions/counter.md, "A serious case let down is echoed by its ailment"). Each ending's echo may show on its window: the first played day after that day that is not quiet and not before
 the pool's `echoes.from_day`, and the `echoes.hold` such days after it. A `when` on `pool` reads as the result of a
 villager's latest ending whose window holds today and whose echo has not shown, or `"quiet"` when there is none, today
 already showed `per_day` pool echoes, an ending is fixed, or that villager already had `per_season` echoes of that result this
@@ -13,13 +14,13 @@ has a `pool` condition is a pool echo; each one names itself `unmet`, so its lin
 villager's lines of one result run out. An echo counts only once shown at the counter: one let go unreached as its slot
 ends is as if it never came (`unshown`), and stays due."""
 
-from ...content import PoolEchoes
+from ...content import PoolEchoes, Reply, Visit
 from ...passing.kept import Kept
 from ...standing.first_case import season_start
 from ...state import State, replace
 from ...world import World
 
-POOL_STATES = ("left", "let_go", "none")
+POOL_STATES = ("left", "let_go", "none", "missed", "harmed")
 """What a `when` on `pool` may name: the results a pool visit ends on without its remedy."""
 QUIET = "quiet"
 """What a `when` on `pool` reads when no echo of that villager's is due today."""
@@ -40,6 +41,15 @@ def note_let_down(state: State, world: World, visit: str, result: str, since: in
     if not _customer(world, visit):
         return state
     return replace(state, let_down=(*state.let_down, (visit, result, since)))
+
+
+def note_served(state: State, world: World, visit: Visit, reply: Reply | None) -> State:
+    """`state` with pool visit `visit`, served `reply`, written as let down `"harmed"` when the reply `harms`, or
+    `"missed"` when its case is serious and the reply does not meet the real problem; from today."""
+    if reply is None or visit.case is None:
+        return state
+    result = "harmed" if reply.harms else "missed" if not reply.met and world.cases[visit.case].ailment else None
+    return state if result is None else note_let_down(state, world, visit.id, result, state.day)
 
 
 def unrefused(before: State, after: State, world: World, beat: str) -> State:
