@@ -1,6 +1,6 @@
 """Terms branches: for a `when` on a patron's last paid terms, a steered run plays that patron's last visit placed
-before the gated beat's day that offers terms into owing the work, and takes a term of the kind aimed at; the diligent
-player then does the work, which pays it."""
+before the gated beat's day that offers terms (the visit the `when` names as its `job`, when it names one) into owing
+the work, and takes a term of the kind aimed at; the diligent player then does the work, which pays it."""
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import Choose, Command, Next, Serve, State, Terms, Visit, World, asking_terms, counter, terms_offered
@@ -22,10 +22,12 @@ def _offering(visit: Visit, kind: str) -> list[str]:
     return [o for o, r in visit.on_outcome.items() if any(kind == CLOSED or t.kind == kind for t in r.terms)]
 
 
-def terms_aims(world: World, patron: str, kind: str, day: int) -> tuple[tuple[str, str], ...]:
-    """The aim on `patron`'s last visit placed before `day` that offers terms, when it offers `kind`; for a secret, also
-    the `SPARE` aims on the patron's earlier terms jobs."""
+def terms_aims(world: World, patron: str, kind: str, day: int, job: str | None = None) -> tuple[tuple[str, str], ...]:
+    """The aim on `patron`'s last visit placed before `day` that offers terms (on `job`, when given and placed before
+    `day`), when it offers `kind`; for a secret, also the `SPARE` aims on the patron's earlier terms jobs."""
     jobs = [v for v in placed_before(world, patron, day - 1) if any(r.terms for r in v.on_outcome.values())]
+    if job is not None:
+        jobs = jobs[:next((i + 1 for i, v in enumerate(jobs) if v.id == job), 0)]
     if not jobs or not _offering(jobs[-1], kind):
         return ()
     spare = tuple((v.id, PREFIX + SPARE) for v in jobs[:-1]) if kind == "secret" else ()

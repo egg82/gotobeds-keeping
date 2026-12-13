@@ -1,8 +1,8 @@
 """Readings kept while they are asked again: how far a way still reaches asks the same few states (the one before a
 command and the one after) the same things many times over, and every reader asks the content for the same indexes.
 
-A reading is kept against its owner (a `State`, or the `Content`) and the world it was read in, by identity, for the last
-few owners asked about. Each entry holds its owner, so the owner's id is never reused while the entry is kept, and an
+A reading is kept against its owner (a `State`, the `Content`, or one field of a `State` when the reading reads nothing
+else) and the world it was read in, by identity, for the last few owners asked about. Each entry holds its owner, so the owner's id is never reused while the entry is kept, and an
 owner is frozen, so a kept reading never goes stale.
 
 The api reads several saves at once, one per thread of its handler pool, so these hold under threads: `of` reads the

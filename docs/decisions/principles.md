@@ -159,15 +159,15 @@ What counts as a mark, and how it is checked:
   week (`echo_pair` in `days.json`) shows a mark whatever the floor (design ruling on #782): each places a pair of echo
   scenes in the shop's voice with no cast, so nobody is drawn away from the counter, one for each half of how a recent visit every run finishes ended, so exactly one plays, and every checked
   simulator run, the reach sweep's included, fails an echo-pair day played in a week with no mark (`echo_week_unmarked`,
-  `app/gotobeds_app/sim/story/echo_weeks.py`). Each policy's
+  `app/gotobeds_app/sim/story/echo_weeks.py`). The echo plays ahead of a call-back return scene in the same slot
+  (`docs/decisions/counter.md`, "A promised remedy is set aside, and collected", the call-back bullet; `app/gotobeds_app/engine/counter/order.py`, `_echo_first`). Each policy's
   story weeks with no mark may not rise above its floor in `marks_floor.json`, and one under its floor fails until the
   floor is lowered: the floor started at what was measured after the first batch of echoes (#760) and only tightens,
   toward none.
-- **News on a reading counts toward density** (design ruling on #799). A news line whose `when` reads a patron's `trust`,
-  a patron's `way`, or the `years` spent or left, naming some of that reading's states and not all, is a mark in the
-  density count (`is_news_mark`, `app/gotobeds_app/content/marks/`): how the player kept the shop decides which holds.
-  The definition is lopsided: the same `when` on a scene or visit is not counted (`is_mark` names only a beat, or a first
-  case read as right or as wrong), tracked in #888. A rumour is not counted: it is told
+- **News on a reading counts toward density** (design ruling on #799). A news line, scene or visit whose `when` reads a
+  patron's `trust`, a patron's `way`, or the `years` spent or left, naming some of that reading's states and not all, is a
+  mark in the density count (`is_mark`, `app/gotobeds_app/content/marks/`, one rule for all three, #888): how the player
+  kept the shop decides which holds. A rumour is not counted: it is told
   on its day to every player whatever they chose, so it marks no choice. The floor was not touched.
 - **The room.** A choice that the story says changes a physical thing in the shop shows in the room, wherever the kit
   has the art for it.
@@ -177,3 +177,7 @@ a match on words (`docs/decisions/principles.md`, "Behaviour keys on fields, nev
 
 - **Rejected:** marks only in the ending. They come too late to steer play, and a week with no echo of what the player
   chose reads as a game running on rails.
+
+## Endings call back the player's choices
+
+**Endings call back the player's choices.** An ending, epilogue or card line states only what this save did, keyed on the field that records it, and wherever a choice can reasonably be named, it is (owner, 2026-12-13: 'callbacks everywhere'). A line that would be true of any save says nothing about the player. #1020 is the audit that enforces it.

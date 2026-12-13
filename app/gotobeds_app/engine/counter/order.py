@@ -94,11 +94,24 @@ def showing(state: State, world: World) -> tuple[int, str] | None:
         return kept[None]
     queue = state.next_up
     at = next(((k - len(queue), b) for k, b in enumerate(queue) if _stays(state, world, b)), None)
+    if at is not None and at[1] in world.content.returning:
+        at = _echo_first(state, world) or at
     if at is None:
         beats = slot_beats(state, world, state.day, state.slot)
         at = next(((i, beats[i]) for i in range(state.beat, len(beats)) if comes(state, world, beats[i])), None)
     kept[None] = at
     return at
+
+
+def _echo_first(state: State, world: World) -> tuple[int, str] | None:
+    """On an echo-pair morning, the first echo scene of the slot's beats still ahead that comes now, at its index in the
+    slot: it plays ahead of a return scene waiting in `next_up` (docs/decisions/counter.md, "A promised remedy is set aside, and collected")."""
+    played = world.content.played_by_day.get(state.day)
+    if played is None or not played.echo_pair:
+        return None
+    beats = slot_beats(state, world, state.day, state.slot)
+    return next(((i, beats[i]) for i in range(state.beat, len(beats))
+                 if (scene := world.content.scene_by_id.get(beats[i])) is not None and scene.echo and comes(state, world, beats[i])), None)
 
 
 def _stays(state: State, world: World, beat: str) -> bool:
@@ -114,17 +127,18 @@ def counter(state: State, world: World) -> str | None:
     return None if at is None else at[1]
 
 
-def gone(after: State, at: tuple[int, str]) -> State:
-    """`after` with the beat `showing` found at `at` behind the player, and everything ahead of it with it."""
+def gone(after: State, world: World, at: tuple[int, str]) -> State:
+    """`after` with the beat `showing` found at `at` behind the player, and everything ahead of it with it; the return
+    scenes waiting in `next_up` stay when an echo played ahead of them (`_echo_first`)."""
     if at[0] < 0:
         return replace(after, next_up=after.next_up[len(after.next_up) + at[0] + 1:])
-    return replace(after, beat=at[0] + 1, next_up=())
+    return replace(after, beat=at[0] + 1, next_up=tuple(b for b in after.next_up if b in world.content.returning))
 
 
 def behind(after: State, state: State, world: World) -> State:
     """`after` with the beat at the counter in `state` behind the player; `after` itself when the counter was empty."""
     at = showing(state, world)
-    return after if at is None else gone(after, at)
+    return after if at is None else gone(after, world, at)
 
 
 def hold(before: State, after: State, world: World) -> State:
@@ -165,4 +179,5 @@ def _brought_on(before: State, after: State, world: World, was: tuple[int, str])
         return after
     ahead = (*after.next_up, *slot_beats(after, world, after.day, after.slot)[after.beat:])
     lost = tuple(b for b in passed if b not in ahead and comes(after, world, b))
-    return replace(after, next_up=(*lost, *after.next_up)) if lost else after
+    waiting = next((i for i, b in enumerate(after.next_up) if b not in world.content.returning), len(after.next_up))
+    return replace(after, next_up=(*after.next_up[:waiting], *lost, *after.next_up[waiting:])) if lost else after

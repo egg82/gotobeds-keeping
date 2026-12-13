@@ -8,7 +8,7 @@ import pytest
 from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine import (EndSlot, Next, Reached, Slot, State, apply, counter, day_facts, is_shut,
                                  preview_end_slot)
-from tests.ending_contract.shipped_walk import beats, overriding, shipped_world, walk
+from tests.ending_contract.shipped_walk import beats, fixed, overriding, shipped_world, walk
 
 FIRST, NINTH = 408, 417
 """Tuesday 16 March of the next year, the first of the nine nights; Thursday 25 March, Lady Day, the ninth morning."""
@@ -91,6 +91,23 @@ def test_nan_s_scarf_and_bryony_s_terms_go_out_with_her_at_dusk():
         "nine_dusk", "nine_scarf", "nine_sundew_paid"]
     assert _at(_in(results=(gran,), terms=(("bryony_keep_gran", "bryony_nothing"),)), FIRST) == [
         "nine_dusk", "nine_scarf", "nine_nothing_paid"]
+
+
+GRAN_KEPT, SEVENTEEN_KEPT = ("bryony_keep_gran", "gran_kept"), ("bryony_asks_seventeen", "bryony_kept")
+
+
+@pytest.mark.parametrize(("results", "terms", "shown"), [
+    ((GRAN_KEPT, SEVENTEEN_KEPT), (("bryony_keep_gran", "bryony_sundew"), ("bryony_asks_seventeen", "bryony_nothing")),
+     "nine_sundew_paid"),
+    ((GRAN_KEPT, SEVENTEEN_KEPT), (("bryony_keep_gran", "bryony_nothing"), ("bryony_asks_seventeen", "bryony_sundew")),
+     "nine_nothing_paid"),
+    ((("bryony_keep_gran", "declined"), ("bryony_keep_cottage", "cottage_kept")),
+     (("bryony_keep_cottage", "bryony_sundew"),), None),
+])
+def test_the_dusk_line_on_bryony_s_terms_reads_what_gran_s_keeping_was_paid_with(
+        results: tuple[tuple[str, str], ...], terms: tuple[tuple[str, str], ...], shown: str | None):
+    seen = _at(fixed("nine_nights", "patron", "light", "wat", results, terms), FIRST)
+    assert [b for b in seen if b in ("nine_sundew_paid", "nine_nothing_paid")] == ([shown] if shown else [])
 
 
 def test_another_ending_passes_the_nine_nights_with_nothing_shown():
