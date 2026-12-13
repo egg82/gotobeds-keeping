@@ -57,7 +57,13 @@ spirits.". A commission lacking an input a cart lot brings says where and when, 
 the ingredient out of the generic lines, keyed on its id); the generic line stays where no dated line exists.
 When a pool promise lapses, the End sheet's lapse says the last chance it had, under its own line: "Josiah's cart had mustard seed on
 Friday." for the last cart day inside its window (`promise_days` back from its due day) that carried an input the shop
-lacked (`LedgerView.cart_missed`, from `lots.missed`). Both days are fields from the rotation (`engine.cart_days`), the
+lacked (`LedgerView.cart_missed`, from `lots.missed`). When that day's lot was bought and a later make set aside for
+another promise takes the input (`State.made_for`, written by each `make` with `aside`; a save from before FORMAT 9 holds
+none), the line says where it went: "Josiah's cart had camphor on Tuesday 10 March, and it went into Wilf's camphor
+ointment." (`lots.missed_into`; design ruling on #965). Once no cart is left to bring an input before the promise falls
+due, its note says "No cart brings camphor before this falls due." in place of the cart's days, for an input whose first
+source is the cart (`LedgerView.no_cart`, from `lots.none_left`). A lot bought today is no longer on the cart for either
+line, nor for the dated line. The days are fields from the rotation (`engine.cart_days`), the
 words content lines with fills, never parsed.
 
 ## A made remedy is promised, then called back for
