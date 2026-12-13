@@ -103,7 +103,7 @@ def test_every_bottle_item_and_charm_has_a_pick() -> None:
 
 def shared_cells(tables: dict[str, list[str]], picks: dict[str, tuple[int, int]]) -> list[tuple[str, str, str]]:
     """Per table, the (table, first id, second id) pairs whose icons are the same cell of the icon sheet."""
-    clash = []
+    clash: list[tuple[str, str, str]] = []
     for table, ids in tables.items():
         seen: dict[tuple[int, int], str] = {}
         for i in ids:
