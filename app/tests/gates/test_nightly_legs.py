@@ -1,7 +1,9 @@
 """The nightly's `simulate`, `reach`, `imperfect` and `endings` legs are every shard of one split, each plays its own with `--shard` and writes its
-summary, and a check job reads them together (tools/check_sweep_summaries.py, tools/check_reach_summaries.py)."""
+summary, and a check job reads them together (tools/check_sweep_summaries.py, tools/check_reach_summaries.py). Its `tests` job sets
+GOTOBEDS_NIGHTLY and runs the whole suite, so the cases a pull request leaves out (`nightly`-marked, app/tests/nightly.py) run there."""
 from pathlib import Path
 
+import pytest
 import yaml
 
 NIGHTLY = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "nightly-sim.yml"
@@ -34,3 +36,31 @@ def test_a_check_job_reads_every_legs_summary_and_the_report_waits_on_it():
 
 def test_a_missing_a_repeated_and_a_mixed_split_go_red():
     assert shards(["1/2", "2/2"]) and not shards(["1/2"]) and not shards(["1/2", "1/2"]) and not shards(["1/2", "2/3"])
+
+
+CASES = '''
+import pytest
+
+def test_each_pull_request():
+    pass
+
+@pytest.mark.parametrize("n", [1, pytest.param(2, marks=pytest.mark.nightly)])
+def test_one_case_a_night(n):
+    pass
+'''
+
+
+def test_the_nightly_tests_job_sets_the_flag_and_runs_the_whole_suite():
+    job = yaml.safe_load(NIGHTLY.read_text())["jobs"]["tests"]
+    assert job["env"]["GOTOBEDS_NIGHTLY"] == "1"
+    assert any(step.get("run", "").rstrip().endswith(" tests") and "pytest" in step["run"] for step in job["steps"])
+
+
+def test_a_nightly_case_is_left_out_without_the_flag_and_run_with_it(pytester: pytest.Pytester, monkeypatch: pytest.MonkeyPatch):
+    pytester.makepyfile(CASES)
+    monkeypatch.delenv("GOTOBEDS_NIGHTLY", raising=False)
+    left = pytester.runpytest_inprocess("-p", "tests.nightly", "-p", "no:cacheprovider")
+    left.assert_outcomes(passed=2, deselected=1)
+    monkeypatch.setenv("GOTOBEDS_NIGHTLY", "1")
+    every = pytester.runpytest_inprocess("-p", "tests.nightly", "-p", "no:cacheprovider")
+    every.assert_outcomes(passed=3)

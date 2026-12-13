@@ -306,7 +306,7 @@ The First stays callable after its commission lapses (design ruling on #225: Wat
 costs what any lapse costs and the visit's result stays `"none"`; only the working stays on the night listing, with no
 due day, and runs as the guided First. Calling it late records the same result an on-time First does, which is what
 the dog keys on, so there is no new field: the listing is derived from that `"none"` and the reply's `stays_until`
-(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. It stays through the night of day 159, not 161: the calendar
+(`app/gotobeds_app/engine/back_room/call.py`). A late call moves no trust and pays nothing, since the lapse already settled both. Its reply is the same one an on-time call says: the said lines look the owed entry up on the ledger and the stays (#1018). A server error on a seal (a 500, or any 5xx but 503) is not a refusal: the surface keeps the plan and says "Something went wrong. Try again in a moment.", with no shake; a 503 `save_unavailable` says the shop is closed for now. The line does not say nothing changed: `post_command` writes the command in one transaction (`SavesService.append`), so a fault before or inside that write leaves the save as it was, but a fault building the response after the commit leaves the command kept (`app/tests/api/bottle/test_command_fault_http.py`), and the retry answers stale and reloads. It stays through the night of day 159, not 161: the calendar
 shows each day for certain two days ahead (`CERTAIN_DAYS`), so a call on day 160 or 161 would change the shown day 162,
 and `check_whens` counts `stays_until` as the last day the First can be open. One who never calls it gets no dog, which
 the wall shows. Once an ending is fixed it is listed no more, as no working is ("Once an ending is fixed, play is its
@@ -546,7 +546,8 @@ player may wet one herb, which will not catch, and cut one thread, which fire ca
 forgotten. The case says which memories must go, which must stay and, if there is one, which the asker would rather
 keep. The reading says what the fire would do after every pencilled choice, so trying costs nothing; a plan that does
 not forget (lit on moss or the wetted herb, burning a memory that must stay, or leaving one that must go) is never
-offered and costs nothing. It gets its own soot-black ground, herbs laid loose and bound in black thread, so it never
+offered and costs nothing. One thread is cut at a time: cutting a second ties the first again, and that is not silent (a refused or
+undone action is shown): the closing thread's knot shakes as a refusal does, and the rules panel says so (#978). It gets its own soot-black ground, herbs laid loose and bound in black thread, so it never
 reads as a cord.
 
 Each herb has an authored place on the hearth (`at`: across as a percentage of the bundle's width, down in em), so a
