@@ -18,7 +18,6 @@ mustard lot), with a margin. It is not set at the luckiest seed."""
 
 from dataclasses import dataclass
 
-from ..counter.customers import is_customer
 from ..state import State
 from ..world import World
 from .lapsed import lapsed_promise
@@ -71,9 +70,9 @@ def record(state: State, world: World) -> Record:
         reply = found.on_outcome.get(world.cases[found.case].serve(condition, remedy))
         serves += 1
         right += reply is not None and reply.met
+    pool = world.content.customers.visits if world.content.customers is not None else frozenset[str]()
     ordinary = sum(result in ("none", "let_go") for _, result, _ in state.let_down)
-    patron = sum(lapsed_promise(state, world, v) is not None
-                 for v in {v for v, _ in state.results if not is_customer(world, v)})
+    patron = sum(lapsed_promise(state, world, v) is not None for v in {v for v, _ in state.results if v not in pool})
     return Record(serves, right, ordinary + patron)
 
 

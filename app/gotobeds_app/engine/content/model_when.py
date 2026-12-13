@@ -34,8 +34,10 @@ class When:
     With `made` set, `states` name whether any recipe (`"any"`) or the recipe named has been made (`MADE_STATES`; `State.made`).
     With `lapsed` set, `states` name outcomes of those visits' replies that owe work, or `"never"`: it holds once one of
     them broke the promise of a reply named, or, for `"never"`, while none broke one (`standing/lapsed.py`).
+    With `record` set, `states` name the counter's record (`RECORDS`; `standing/record.py`): its band for `"counter"`, the
+    cause of a poor one for `"cause"`.
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case`, `made`, `lapsed` and `pool` is set; `also` holds further conditions, all of which must hold too."""
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case`, `made`, `lapsed`, `pool` and `record` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -94,6 +96,9 @@ class When:
     """With `terms`: the visit of that patron whose paid terms `states` names, in place of their last, or None."""
     ailment: str | None = None
     """With `pool`: the ailment of the serious endings `states` names (`Diagnosis.ailment`); None: ordinary endings only."""
+    record: str | None = None
+    """A key of `RECORDS`: `"counter"` when `states` name bands of the counter's record, `"cause"` when they name why it is
+    poor; or None."""
 
     @property
     def on_years(self) -> bool:

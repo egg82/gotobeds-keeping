@@ -479,6 +479,10 @@ rulings on #1089, 2026-12-13). It is a pure query over fields every save already
   and is not set at the luckiest seed.
 - **Cause:** a poor record carries the edge it tripped, `wrong`, `broken` or `both`; a line that claims a reason keys on
   it. Patron against ordinary needs no value of its own.
+- **How content reads it:** a `when` on `{"record": "counter", "is": [band, ...]}`, or on `{"record": "cause", "is":
+  [cause, ...]}` (`"none"` for a record that is not poor), on the same band pattern as `years` and `hold`. A scene may
+  wait on it and a visit may not, since every serve and lapse moves it. In an ending scene it reads the record as it
+  stood when the ending was fixed, since nothing at the counter moves after that.
 - **Reference set:** the careful, diligent and yes-to-everything players land kept; the obliging player and the players
   who answer wrong on purpose land poor (`wrong`); the shut-door shop player lands poor (`broken`). The route-steering
   policies are not calibration, but their poor is true of what they did, so none is excluded.
