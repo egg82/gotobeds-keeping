@@ -1,6 +1,6 @@
 """On an echo-pair morning the echo plays ahead of a call-back return scene in the same slot (docs/decisions/counter.md,
 "A promised remedy is set aside, and collected"; docs/decisions/principles.md, "Every choice leaves a mark the player can
-see or hear"): seed 50's takes_all:random run reaches the break echo on day 135, and its week carries a mark. The run
+see or hear"): seed 52's takes_all:random run reaches the break echo on day 135, and its week carries a mark. The run
 holds no remedy set aside on that morning, so on the step into it a commission for Amos's visit is opened and a remedy
 set aside for it, which brings his return scene to the same morning."""
 from gotobeds_app.engine import SetAside, Slot, apply, new_game, preview_end_slot
@@ -10,7 +10,7 @@ from gotobeds_app.sim.players.imperfect import IMPERFECT
 from gotobeds_app.sim.story.echo_weeks import check_echo_weeks
 from tests.sim_contract.lib import library
 
-SEED, PLAYER = 50, "takes_all:random"
+SEED, PLAYER = 52, "takes_all:random"
 BREAK_DAY = 135
 AFTER_WEEK = 142
 ECHO = "echo_break_133b"
