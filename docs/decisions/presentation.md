@@ -333,6 +333,13 @@ Settling a diagnosis takes two picks, the condition (on its column head) and the
 neither, the condition only, the remedy only. It is the counter's shop line, and is gone once both are picked. The
 guided First has its guide's own words instead.
 
+## A fizzled Settle on it says why
+
+Design session, #1100. A commit the grimoire refuses (`fizzled`: it does not list that remedy for that condition) shakes
+"Settle on it" and puts a line under the foot: "{remedy} isn't for {condition}.", both names those of the picked remedy
+and condition. It says what does not go together, never what does. The control stays live, and the line goes when the
+plan changes.
+
 ## A night action the server would refuse at no cost is greyed
 
 Owner, 2026-12-06, #647. A ring that misses the ask is refused at no cost (`slack`; `unreleased` for a releasing), so

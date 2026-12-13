@@ -42,6 +42,8 @@ export class DiagnosisState implements PageState {
   /** A committed puzzle waiting on its walk-through: the server's answer, held until the player goes back. */
   private held: Outcome | null = null;
   private sending = false;
+  /** The pairing the last commit fizzled on, said under the controls until the plan changes. */
+  private fizzled: Ui['fizzled'] = null;
 
   /** `pencilled`: the plan as a reload found it; each mark, condition and remedy is kept while it is still this case's.
    * `walked`: the reload found its serve played and the walk-through open, with no answer to hand back. */
@@ -89,7 +91,7 @@ export class DiagnosisState implements PageState {
     const step = script === null || this.locked ? null : currentStep(script, this.plan);
     return {
       table, plan: this.plan, reading: readingOf(table, this.plan.marks), step, guided: this.guided, locked: this.locked,
-      act: (action, control) => this.act(action, control),
+      fizzled: this.fizzled, act: (action, control) => this.act(action, control),
     };
   }
 
@@ -114,6 +116,7 @@ export class DiagnosisState implements PageState {
     if (action.kind === 'mark') this.plan = pencil(this.plan, action.feature, action.mark);
     else if (action.kind === 'condition') this.plan = pickCondition(this.plan, action.id);
     else this.plan = pickRemedy(this.plan, action.id);
+    this.fizzled = null;
     traceStep(control, false);
     this.draw(control.dataset['key'] ?? '');
   }
@@ -127,8 +130,13 @@ export class DiagnosisState implements PageState {
     this.sending = false;
     if (outcome.kind === 'failed') {
       if (this.layer !== undefined) sayFailed(this.layer);
+    } else if (outcome.kind === 'refused' && outcome.code === 'fizzled') {
+      this.fizzled = { condition, remedy };
+      this.draw('commit');
+      const again = this.layer?.querySelector<HTMLElement>('[data-key="commit"]');
+      if (again) refuse(again); // the plan stays for another try, with the line saying why under it
     } else if (outcome.kind === 'refused' || outcome.kind === 'down') {
-      refuse(control); // a fizzle, or a shop that cannot be reached: the commit shakes, and the plan stays for another try
+      refuse(control); // a shop that cannot be reached, or another refusal: the commit shakes, and the plan stays
     } else if (outcome.kind === 'played' && this.work.script !== null) {
       this.held = outcome;
       this.draw('');

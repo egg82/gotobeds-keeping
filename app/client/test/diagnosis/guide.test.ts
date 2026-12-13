@@ -44,7 +44,7 @@ const everyAction: Action[] = [
   { kind: 'commit' },
 ];
 const uiFor = (plan: Plan, guided: boolean, locked = false): Ui => ({
-  table, plan, reading: readingOf(table, plan.marks), step: guided ? currentStep(script, plan) : null, guided, locked, act: () => undefined,
+  table, plan, reading: readingOf(table, plan.marks), step: guided ? currentStep(script, plan) : null, guided, locked, fizzled: null, act: () => undefined,
 });
 const allowedNow = (ui: Ui) => everyAction.filter((a) => allows(ui, a));
 

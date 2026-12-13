@@ -241,6 +241,8 @@ whose heading is not in that file.
   whose `when` holds, worked out by the server; every ending changes the room at least once.
 - [A greyed Settle on it says what is missing](decisions/presentation.md): a line under it names the pick, condition
   or remedy, the plan still lacks.
+- [A fizzled Settle on it says why](decisions/presentation.md): "{remedy} isn't for {condition}." under the foot, the
+  control still live.
 - [A night action the server would refuse at no cost is greyed](decisions/presentation.md): Tie off and Unthread it are
   greyed on an unguided case, Tie off with a line saying how the ring reads, Renew with a line for its refusal; the guided
   First is untouched.
