@@ -790,7 +790,8 @@
      "name": "Bryony Teale",
      "portrait": "bryony"
     }
-   ]
+   ],
+   "rings": []
   },
   {
    "day": {
@@ -816,7 +817,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -834,7 +836,10 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": [
+    "Ferry"
+   ]
   },
   {
    "day": {
@@ -864,7 +869,8 @@
      "name": "Wat Fenner",
      "portrait": "wat"
     }
-   ]
+   ],
+   "rings": []
   },
   {
    "day": {
@@ -895,7 +901,8 @@
     "weather": "rain"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -919,7 +926,8 @@
     "weather": "fog"
    },
    "played": false,
-   "due": []
+   "due": [],
+   "rings": []
   },
   {
    "day": {
@@ -950,7 +958,11 @@
     "weather": "fog"
    },
    "played": true,
-   "due": []
+   "due": [],
+   "rings": [
+    "Alms",
+    "Girl"
+   ]
   }
  ],
  "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",

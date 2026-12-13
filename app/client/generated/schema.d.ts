@@ -2849,6 +2849,8 @@ export interface components {
             played: boolean;
             /** Due */
             due: components["schemas"]["PersonView"][];
+            /** Rings */
+            rings: string[];
         };
         /**
          * YouView

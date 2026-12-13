@@ -141,7 +141,8 @@ A ring shows the face of the person it keeps, which is its `kept` field in `ring
 ring names, as authored fields and never read from its `name`, its `subject`, who or what it keeps as a line says it
 mid-sentence as a whole phrase ("the ferryman's keeping", "the mare's browband", "Moss"; no line adds "'s" or
 "'s keeping" to it, since a calling back's ring is no keeping), and its `strip`, a short label with no article for the
-week strip ("Ferryman", "Browband", "Wedding ring"); a ring without either fails to load (design ruling, #963).
+week strip ("Ferry", "Alms", "House"), which shows "<strip> due" on a ring's last renewable day as it shows a commission's; a ring
+without either fails to load (design ruling, #963).
 
 A keeping holds only while someone can't let go: each ring keeps its holders, and when the last one lets go the keeping
 ends, whatever is paid. Letting go is authored on the reply or scene where it happens, as a field (Bryony lets go of

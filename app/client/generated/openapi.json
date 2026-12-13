@@ -9187,13 +9187,21 @@
             },
             "type": "array",
             "title": "Due"
+          },
+          "rings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Rings"
           }
         },
         "type": "object",
         "required": [
           "day",
           "played",
-          "due"
+          "due",
+          "rings"
         ],
         "title": "WeekDayView",
         "description": "One day of the strip."
