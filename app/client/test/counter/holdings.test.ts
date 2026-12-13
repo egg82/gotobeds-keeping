@@ -14,7 +14,7 @@ assert.deepEqual(trade.holdings.map((h) => h.id), ['cold_eel', 'reed_salve'], 'o
 
 assert.deepEqual(holdsFigure(eel!), { label: 'Stock', text: '0 → 1', say: 'Stock: 0, then 1' });
 assert.deepEqual(holdsFigure(salve!), { label: 'Stock', text: '1 → 0', say: 'Stock: 1, then 0' });
-assert.equal(usedText(eel!), 'Not used in anything you know yet', 'no known remedy uses the eel on day one');
+assert.equal(usedText(eel!), 'Not in any recipe you know yet', 'no known recipe takes the eel on day one (#1100)');
 assert.equal(usedText(salve!), null, 'a counter remedy has no use line');
 
 const known: HoldingView = { ...eel!, used_in: [{ id: 'salted_eel', name: 'Salted eel' }, { id: 'sleep_tea', name: 'Sleep tea' }] };

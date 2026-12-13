@@ -11,7 +11,7 @@ import served from './fixtures/case_bryony.json';
 const plain = served as CaseView;
 const marked: CaseView = { ...plain, dilemma: true };
 const ui = (table: CaseView, plan: Plan): Ui =>
-  ({ table, plan, reading: readingOf(table, plan.marks), step: null, guided: false, locked: false, act: () => undefined });
+  ({ table, plan, reading: readingOf(table, plan.marks), step: null, guided: false, locked: false, fizzled: null, act: () => undefined });
 const said = (u: Ui): string | undefined =>
   asFake(drawReading(asDoc(new FakeDocument()), u)).querySelector<FakeElement>('.dilemma')?.text;
 

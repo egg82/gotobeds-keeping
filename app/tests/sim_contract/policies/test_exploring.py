@@ -1,9 +1,12 @@
 """The exploring player (`sim/players/exploring.py`): across consecutive seeds every remedy of a diagnosis is the one served,
 and a clue is seen from its seed's day; played, a seed that turns to the sleep tea serves Josiah's fog cough with it."""
+import random
 from dataclasses import replace
 from functools import cache
+from itertools import chain
 
-from gotobeds_app.engine import Daylight, FindClue, Serve, new_game
+from gotobeds_app.engine import Command, Daylight, FindClue, Refused, Serve, State, apply, new_game
+from gotobeds_app.sim.run import every_command
 from gotobeds_app.minigames import bottle, forget
 from gotobeds_app.sim import Run, play
 from gotobeds_app.sim.players.exploring import CLUE_SPREAD, FIRST_CLUE_DAY, answer, clue
@@ -54,11 +57,32 @@ def test_the_seeds_that_let_the_gating_offers_go_leave_them_unanswered():
     assert not any(isinstance(c, Serve) and c.visit == "wat_kit_renewal" for c in let_go.log)
 
 
+def after_wat_s_tonic(seed: int) -> State:
+    """The explorer of `seed`, from day 60 with Wat's growing visit settled by the tonic (as the played seeds 3 and 6 have it
+    by day 91), played until Wat's second chance has its result. Built, not walked: the walk to day 91 is most of the time."""
+    state = replace(new_game(seed, WORLD), day=60)
+    state = replace(state, results=(*state.results, ("wat_kit_grow", "wat_tonic")))
+    player, rng = policy_player(WORLD, EXPLORER, None, seed), random.Random(seed)
+    for _ in range(200):
+        if "wat_kit_again" in dict(state.results):
+            break
+        state = apply(state, next(c for c in chain([player(state, LIBRARY, WORLD, rng)], every_command(state, LIBRARY, WORLD))
+                                  if accepted(state, c)), WORLD)
+    return state
+
+
+def accepted(state: State, command: Command) -> bool:
+    try:
+        apply(state, command, WORLD)
+    except Refused:
+        return False
+    return True
+
+
 def test_the_seeds_that_let_wat_s_second_chance_go_keep_the_cough_visit_open():
-    kept, let_go = (play(LIBRARY, seed, "tries_every_answer", 95, using=policy_player(WORLD, EXPLORER, None, seed), checked=False)
-                    for seed in (3, 6))
-    assert dict(kept.state.results)["wat_kit_again"] == "kit_grows"
-    assert dict(let_go.state.results)["wat_kit_again"] == "left"
+    kept, let_go = after_wat_s_tonic(3), after_wat_s_tonic(6)
+    assert dict(kept.results)["wat_kit_again"] == "kit_grows"
+    assert dict(let_go.results)["wat_kit_again"] == "left"
 
 
 def test_an_exploring_policy_takes_the_outcome_its_chooses_name_whatever_its_seed_turns_to():

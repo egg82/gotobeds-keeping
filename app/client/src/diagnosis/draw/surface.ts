@@ -53,8 +53,17 @@ export function missingLine(plan: Plan, guided: boolean): string | null {
   return 'Choose what to give.';
 }
 
+/** What the last commit's fizzle says, by the name of the remedy it paired: "Tonic won't help with that." It names no
+ * condition and gives no answer. Null with no fizzle. */
+export function fizzleLine(ui: Ui): string | null {
+  if (ui.fizzled === null) return null;
+  const remedy = ui.fizzled;
+  const remedyName = ui.table.remedies.find((r) => r.id === remedy)?.name ?? remedy;
+  return `${remedyName} won't help with that.`;
+}
+
 /** The way back and the commit; before an ordinary customer's commit, what serving takes ("Takes 1 h"), and once a remedy
- * is picked, where it comes from ahead of it, with any squeeze on it under the controls. */
+ * is picked, where it comes from ahead of it, with any squeeze on it, and why a commit fizzled, under the controls. */
 function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave: Leave): HTMLElement {
   const commit = commitControl('settle_on_it', (label) => control(doc, ui, { kind: 'commit' }, 'commit', 'commit', label));
   const leaving = !ui.guided && !ui.locked;
@@ -66,7 +75,9 @@ function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave
   const middle = where.length + cost.length === 0 ? [] : [el(doc, 'span', 'dx-cost', ...where, ...cost)];
   const missing = missingLine(ui.plan, ui.guided);
   const squeeze = squeezeLine(visit, ui.plan.remedy);
-  const why = [...(squeeze === null ? [] : [el(doc, 'p', 'shop-line squeeze', squeeze)]), ...(missing === null ? [] : [el(doc, 'p', 'shop-line missing', missing)])];
+  const fizzle = fizzleLine(ui);
+  const why = [...(squeeze === null ? [] : [el(doc, 'p', 'shop-line squeeze', squeeze)]), ...(missing === null ? [] : [el(doc, 'p', 'shop-line missing', missing)]),
+    ...(fizzle === null ? [] : [el(doc, 'p', 'shop-line fizzled', fizzle)])];
   why.forEach((p) => p.setAttribute('role', 'status'));
   return workingRegion(el(doc, 'div', 'dx-foot', back, ...middle, commit, ...why));
 }
