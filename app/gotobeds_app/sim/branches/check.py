@@ -122,6 +122,13 @@ def gated(world: World) -> tuple[tuple[str, int, When], ...]:
     return tuple(out)
 
 
+def save_state_beats(world: World) -> tuple[str, ...]:
+    """The beats `check_branches` leaves unsteered because a condition reads the save (`reads_save`), sorted: each is
+    named in `NOT_CHECKED`, and `tests/branch_contract/test_sim.py` pins the set so a new one cannot join unseen."""
+    return tuple(sorted({b for b, _, w in gated(world) if not any(c.on_ending for c in w.conditions)
+                         and any(reads_save(c) for c in w.conditions)}))
+
+
 def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
     """`beat` played into `state`, then up the chain of the `when`s on beats that it waits on, each into its first
     state, ahead of the trust, asking and terms aims beside it (a visit takes the first aim naming it, and a trust aim
@@ -195,7 +202,8 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
             CHECKED_NIGHTLY[ENDING_UNSTEERED] = "per-scene: nightly (--endings)"
             continue
         if any(reads_save(c) for c in conds):
-            NOT_CHECKED[SAVE_STATE_UNSTEERED] = "no steered run sleeps through a morning, finds a shelf's clue, lets a ring lapse or hears a news line"
+            NOT_CHECKED[SAVE_STATE_UNSTEERED] = ("no steered run sleeps through a morning, finds a shelf's clue, lets a ring lapse or hears a news line: "
+                                                 + ", ".join(save_state_beats(world)))
             continue
         for i, c in enumerate(conds):
             for state in (x for x in c.states if states is None or x in states):
