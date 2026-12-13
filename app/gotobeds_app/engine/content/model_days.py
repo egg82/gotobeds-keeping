@@ -30,10 +30,12 @@ SCENE_STEPS = ("forget_ebba", "write_labels", "keep_blank_label", "keep_named_la
 
 @dataclass(frozen=True)
 class Want:
-    """Something the shop wants that a calendar event will bring: the recipe it is wanted for, the event, and its lines in
-    the shop's voice. It stands from the scene seen until the recipe is made or it is turned down."""
+    """Something the shop wants that a calendar event will bring or, with no event, that the shop already has the means
+    for: the recipe it is wanted for, the event, and its lines in the shop's voice. It stands from the scene seen until the
+    recipe is made or it is turned down."""
     recipe: str
-    event: str
+    event: str | None
+    """The calendar event whose goods it waits on; None when it waits on no arrival, only on the shop holding the inputs."""
     line: str
     """What its wall note says while the event's goods are still to come."""
     come: str

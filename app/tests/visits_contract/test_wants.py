@@ -5,6 +5,7 @@ of its recipe or turning it down clears it."""
 from dataclasses import replace
 from typing import Any
 
+from gotobeds_app.api.views.wall.wants import wants_view
 from gotobeds_app.engine import (Decline, EndSlot, Make, Next, Slot, World, apply, blocked_wait, content_from_data, counter,
                                  preview_end_slot, slot_done)
 from gotobeds_app.engine.counter.wants import arrived, standing
@@ -88,3 +89,15 @@ def test_making_its_recipe_or_turning_it_down_clears_it() -> None:
     assert apply(seen, Decline("s_one"), w).wants == ()
     assert b.refusal(seen, Decline("s_two"), w) == "not_here"
 
+
+
+def test_a_want_with_no_event_has_come_only_once_the_shop_holds_every_input() -> None:
+    w, plain = world({k: v for k, v in WANT.items() if k != "event"}), world()
+    seen, eel_gone = apply(b.start(w), Next(), w), replace(salted(w), stock=(("salt", 3), ("tea", 9)))
+    assert seen.wants == ("s_one",) and not arrived(seen, w, standing(seen, w)[0][1])
+    assert arrived(salted(w), w, standing(salted(w), w)[0][1])
+    assert not arrived(eel_gone, w, standing(eel_gone, w)[0][1]), "the kept eel short: not come, with no event to wait on"
+    with_event = replace(salted(plain), stock=(("salt", 3), ("tea", 9)))
+    assert arrived(with_event, plain, standing(with_event, plain)[0][1]), "with an event, only the event's goods count"
+    view = wants_view(seen, w)[0]
+    assert (view.come, view.event, view.event_name, view.arrives) == (False, None, None, None)

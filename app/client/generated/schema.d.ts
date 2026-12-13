@@ -2840,7 +2840,8 @@ export interface components {
         };
         /**
          * WantView
-         * @description Something the shop wants that a calendar event will bring. Never owed: it never lapses and moves no trust, and it
+         * @description Something the shop wants that a calendar event will bring or, with no event, that the shop already has the means
+         *     for. Never owed: it never lapses and moves no trust, and it
          *     holds the slot while its recipe can be made now, until the slot is first ended with it open. `decline` naming
          *     `scene` turns it down; a `make` of `recipe` clears it. The note says `line`, then `under` when set, else the
          *     arrival `arrives` while `come` is false.
@@ -2861,9 +2862,9 @@ export interface components {
             /** Decline */
             decline: string;
             /** Event */
-            event: string;
+            event: string | null;
             /** Event Name */
-            event_name: string;
+            event_name: string | null;
             arrives: components["schemas"]["DayView"] | null;
         };
         /** WayCostView */

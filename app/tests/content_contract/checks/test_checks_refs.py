@@ -96,3 +96,8 @@ def test_each_line_of_a_scenes_want_must_name_a_line() -> None:
     for field in ("line", "come", "now", "later", "short", "let_go"):
         got = listing(wanting(**{field: "no_line"}))
         assert [p for p in got if p[0].startswith("scenes[0].wants")] == [(f"scenes[0].wants.{field}", "unknown_id", ())]
+
+    assert [p for p in listing(wanting(event="no_event")) if p[0].startswith("scenes[0].wants")] == [
+        ("scenes[0].wants.event", "unknown_id", ())]
+    eventless = put(put(data(), ("recipes",), [recipe]), ("scenes", 0, "wants"), {k: v for k, v in want.items() if k != "event"})
+    assert [p for p in listing(eventless) if p[0].startswith("scenes[0].wants")] == [], "a want may wait on no event"

@@ -161,9 +161,10 @@ function drawNote(doc: Document, note: Note, offered: TermView[], send: Send, le
 
 /** What a want's note says under its line, a whole sentence like the line above it: while its goods are still to come,
  * the arrival and the day it comes ("The carter comes on Tuesday.", or "today" on `today`, the day's number); once they
- * have come, the API's `under` line when it has one, else nothing. */
+ * have come, the API's `under` line when it has one, else nothing. A want that waits on no event names no arrival. */
 export function wantUnder(want: WantView, today: number): string | null {
   if (want.come) return want.under === null ? null : want.under.spans.map((s) => s.text).join('');
+  if (want.event_name === null) return null;
   if (want.arrives === null) return `${want.event_name} has no day set.`;
   return `${want.event_name} comes ${want.arrives.day === today ? 'today' : `on ${dayFactsOf(want.arrives).weekday}`}.`;
 }

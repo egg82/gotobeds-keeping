@@ -83,7 +83,7 @@ def _refs(content: Content, calendar: Calendar, cases: Mapping[str, Case]) -> It
         if s.guides_make is not None and s.guides_make not in {r.id for r in content.recipes}:
             yield Problem(f"scenes[{i}].guides_make", "unknown_id")
         yield from (Problem(f"scenes[{i}].wants.{k}", "unknown_id") for k, x, known in (() if s.wants is None else (
-            ("recipe", s.wants.recipe, {r.id for r in content.recipes}), ("event", s.wants.event, events),
+            ("recipe", s.wants.recipe, {r.id for r in content.recipes}), *((("event", s.wants.event, events),) if s.wants.event is not None else ()),
             *((k, getattr(s.wants, k), lines) for k in ("line", "come", "now", "later", "short", "let_go")))) if x not in known)
     for i, r in enumerate(content.recipes):
         w = f"recipes[{i}]"

@@ -148,7 +148,7 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
              "repeatable"?: bool (default false; true lets the scene come to the counter more than once in a day),
              "echo"?: bool (default false; true marks the scene as an echo of how an earlier visit ended; a day that places
                       only echoes is an anchor day),
-             "wants"?: {"recipe": id, "event": calendar event id, "line", "come", "now", "later", "short", "let_go": line ids,
+             "wants"?: {"recipe": id, "event"?: calendar event id, "line", "come", "now", "later", "short", "let_go": line ids,
                       "decline": the label of the note's turn-down button} (a want put on the ledger as the scene is
                       seen: its note while the event's goods are to come, once they have, under that while the recipe
                       can be made now, while a slot refuses making, or while only the hours refuse it, and the end-of-slot sheet's line),
