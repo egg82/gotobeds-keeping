@@ -48,7 +48,8 @@ def _holds(when: When, visit: Visit, ended: str) -> bool:
 
 
 def _reads_lapse(when: When | None, visit: Visit, outcome: str) -> bool:
-    return when is not None and _holds(when, visit, outcome) and not any(_holds(when, visit, e) for e in UNPROMISED)
+    return when is not None and not any(c.ending or c.fiction for c in when.conditions) and \
+        _holds(when, visit, outcome) and not any(_holds(when, visit, e) for e in UNPROMISED)
 
 
 def _promises(content: Content) -> Iterator[tuple[int, Visit, str]]:
