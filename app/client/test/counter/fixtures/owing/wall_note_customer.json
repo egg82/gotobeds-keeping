@@ -1,5 +1,5 @@
 {
- "save_id": 53,
+ "save_id": 40,
  "commands": 3,
  "day": 1,
  "month": 2,
@@ -384,7 +384,9 @@
       "closed": [],
       "season": "winter",
       "weather": "fog"
-     }
+     },
+     "cart_next": null,
+     "no_cart": []
     }
    ],
    "preselected": "bryony_gran_tired"

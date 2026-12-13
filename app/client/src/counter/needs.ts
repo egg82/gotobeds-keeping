@@ -1,6 +1,6 @@
 // Where an ingredient comes from, as the API's `NeedView` and `SourceView` fields say it: the one wording a stood-down make,
 // an owed note and a diagnosis visit's card share. The page builds the words from the fields and works nothing out.
-import type { NeedView, SourceView } from '../api';
+import type { LedgerView, LineView, NeedView, SourceView } from '../api';
 import { capitalise } from './facts';
 
 /** "Ebba's herb bed, afternoons", "The carter, Tuesday and Friday afternoons", "Traded by Wat", "Foraged by
@@ -43,6 +43,33 @@ export function needsLines(needs: NeedView[]): string[] {
     groups.set(key, [...(groups.get(key) ?? []), need]);
   }
   return [...groups].map(([where, group]) => (where === '' ? `Needs ${namesText(group, true)}` : `Needs ${namesText(group, true)} · ${where}`));
+}
+
+/** A line's spans as one string. */
+export function lineText(line: LineView): string {
+  return line.spans.map((s) => s.text).join('');
+}
+
+/** The API's cart answers for one promise (`LedgerView.cart_next`, `.no_cart`): the next cart in its window that brings what
+ * the make lacks, or that none does. */
+export interface CartAnswer {
+  cart_next: LedgerView['cart_next'];
+  no_cart: LedgerView['no_cart'];
+}
+
+/** The dated cart line, then the clause saying no other cart brings it when today's is the last in the window; `between` is
+ * whatever the note puts between them ("Wilf needs it too"), already led by " · ". */
+export function cartText(cart: NonNullable<LedgerView['cart_next']>, between = ''): string {
+  return `${lineText(cart.line)}${between}${cart.last === null ? '' : ` · ${lineText(cart.last)}`}`;
+}
+
+/** What the make lacks said for one promise, the lines for the mortar card when its recipient is that promise: the API's
+ * cart line, or "No cart brings it", in place of the generic source for an input a cart answers for, so a need under a
+ * promise never says "The carter, Tuesdays and Fridays". Any other need keeps its first source. */
+export function promiseNeedsLines(missing: NeedView[], cart: CartAnswer): string[] {
+  const answered = (n: NeedView): boolean => n.ingredient.id === cart.cart_next?.ingredient.id || cart.no_cart.some((c) => c.ingredient.id === n.ingredient.id);
+  return [...needsLines(missing.filter((n) => !answered(n))), ...(cart.cart_next === null ? [] : [cartText(cart.cart_next)]),
+    ...cart.no_cart.map((c) => lineText(c.line))];
 }
 
 export function listed(words: string[]): string {

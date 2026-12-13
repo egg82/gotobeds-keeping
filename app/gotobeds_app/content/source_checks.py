@@ -56,7 +56,8 @@ def _lines(content: Content) -> tuple[tuple[str, str], ...]:
     return () if lots is None else (("bought", lots.bought), ("unbought_some", lots.unbought_some),
                                     ("needs", lots.needs), ("missed", lots.missed), ("missed_into", lots.missed_into), ("none_left", lots.none_left), ("squeeze", lots.squeeze),
                                     ("squeeze_many", lots.squeeze_many), ("squeeze_others", lots.squeeze_others),
-                                    ("squeeze_others_many", lots.squeeze_others_many), ("needed_too", lots.needed_too),
+                                    ("squeeze_others_many", lots.squeeze_others_many), ("needs_today", lots.needs_today), ("last", lots.last),
+                                    ("unbought_last", lots.unbought_last), ("needed_too", lots.needed_too),
                                     ("needed_too_two", lots.needed_too_two), ("needed_too_others", lots.needed_too_others))
 
 

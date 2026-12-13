@@ -250,7 +250,9 @@
        "closed": [],
        "season": "winter",
        "weather": "fog"
-      }
+      },
+      "cart_next": null,
+      "no_cart": []
      }
     ],
     "preselected": "bryony_gran_tired"

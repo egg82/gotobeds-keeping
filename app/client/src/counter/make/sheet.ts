@@ -44,6 +44,12 @@ function opening(row: Row, lit: boolean | null, kept: string | null | undefined)
   return lit === null && (kept === null || owed) ? kept : (row.preselected ?? undefined);
 }
 
+/** What the card says the stock lacks: the chosen commission's own lines when one is chosen, else the generic ones (the shelf
+ * promises no date, and with none chosen yet there is no promise to answer for). */
+function needsFor(row: Row, aside: string | null | undefined): string[] {
+  return row.owedTo.find((o) => o.visit === aside)?.needs ?? row.needs;
+}
+
 /** `lit`: true for the guided recipe, false for any other while a guide runs (inert), null with no guide. `kept` and
  * `chose`: who it is for as a reload found it, and where a pick is told. */
 function card(doc: Document, row: Row, send: Send, lit: boolean | null, kept: string | null | undefined,
@@ -61,14 +67,17 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null, kept: st
   else make.disabled = aside === undefined;
   const pair = el(doc, 'div', 'pair', el(doc, 'span', 'k', 'Uses'), el(doc, 'span', 'v', ...uses));
   const name = row.forgotten ? blankLabel(doc) : el(doc, 'b', row.author === 'ebba' ? 'makes ebba' : 'makes', row.makes);
+  const needs = el(doc, 'div', 'needs-lines');
+  const drawNeeds = (): void => needs.replaceChildren(...needsFor(row, aside).map((line) => el(doc, 'p', 'needs', line)));
   const picked = (chosen: string | null): void => {
     aside = chosen;
     if (row.refused === null) make.disabled = false;
+    drawNeeds();
     chose(chosen);
   };
+  drawNeeds();
   const who = asks ? [forWhom(doc, row, lit !== null, aside, picked)] : [];
-  const needs = row.needs.map((line) => el(doc, 'p', 'needs', line));
-  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, priceEl(doc, row.cost, 'cost'), ...needs, make);
+  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, priceEl(doc, row.cost, 'cost'), needs, make);
 }
 
 /** A stood-down Make's tap: the focus moves to the sheet's close, the way back to the counter. */

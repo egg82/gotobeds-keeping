@@ -755,6 +755,7 @@ export interface components {
             ingredient: components["schemas"]["IngredientView"];
             day: components["schemas"]["DayView"];
             line: components["schemas"]["LineView"];
+            last: components["schemas"]["LineView"] | null;
         };
         /**
          * CaseRecordView
@@ -1102,6 +1103,8 @@ export interface components {
             /** Wants */
             wants: components["schemas"]["LineView"][];
             cart: components["schemas"]["LineView"] | null;
+            /** Cart Last */
+            cart_last: components["schemas"]["LineView"][];
             /** Lets Go */
             lets_go: boolean;
         };
@@ -1179,6 +1182,9 @@ export interface components {
             visit: string;
             villager: components["schemas"]["PersonView"];
             due: components["schemas"]["DayView"];
+            cart_next: components["schemas"]["CartDayView"] | null;
+            /** No Cart */
+            no_cart: components["schemas"]["NoCartView"][];
         };
         /**
          * ForgetWorkView
@@ -1819,6 +1825,8 @@ export interface components {
             set_aside: boolean;
             /** Asidable */
             asidable: boolean;
+            /** Last Chance */
+            last_chance: boolean;
         };
         /**
          * PageView

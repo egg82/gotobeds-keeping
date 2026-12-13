@@ -1,5 +1,5 @@
 {
- "save_id": 35,
+ "save_id": 34,
  "commands": 18,
  "day": 4,
  "month": 2,
@@ -65,7 +65,8 @@
     "name": "Sleep tea"
    },
    "set_aside": false,
-   "asidable": true
+   "asidable": true,
+   "last_chance": false
   },
   "serve_hours": 0,
   "serve_refused": null,
@@ -241,7 +242,9 @@
       "closed": [],
       "season": "winter",
       "weather": "fog"
-     }
+     },
+     "cart_next": null,
+     "no_cart": []
     }
    ],
    "preselected": "bryony_gran_tired"

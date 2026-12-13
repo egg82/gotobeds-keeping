@@ -54,5 +54,6 @@
   }
  ],
  "cart": null,
+ "cart_last": [],
  "lets_go": true
 }

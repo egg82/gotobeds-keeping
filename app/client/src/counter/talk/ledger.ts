@@ -6,11 +6,11 @@
 // there is nothing to hand over, since their return takes it. Below them, each want the shop has: its own line, then the
 // arrival it waits on or, once that has come, the API's line on when it can be made, and, while the mortar offers its
 // make, what it takes (with the hours left when the API says they refuse it); it can be turned down the same way.
-import type { LedgerView, LineView, RecipeView, TermView, WantView } from '../../api';
+import type { LedgerView, RecipeView, TermView, WantView } from '../../api';
 import type { LetGoAsk } from '../time/let-it-go';
 import { el } from '../dom';
 import { costFigures, dayFactsOf, dayText, type SlotFacts } from '../facts';
-import { namesText, needsLines } from '../needs';
+import { cartText, lineText, namesText, needsLines } from '../needs';
 import { priceEl } from '../figure';
 import { bookAwayNote } from '../room/assessor';
 import { termsCard, type Send } from './choices';
@@ -65,10 +65,6 @@ export function callBackWhen(back: NonNullable<LedgerView['calls_back']>, today:
   return `on ${dayFactsOf(back.day).weekday} ${back.slot}`;
 }
 
-function lineText(line: LineView): string {
-  return line.spans.map((s) => s.text).join('');
-}
-
 function owesText(entry: LedgerView, first: string): string | null {
   if (entry.owes !== null) return entry.set_aside ? `${entry.owes.name}, made for ${first}` : `${entry.owes.name} owed`;
   return entry.works !== null ? 'Keeping owed' : entry.forgets !== null ? 'Forgetting owed' : null;
@@ -87,11 +83,12 @@ function noteNeeds(entry: LedgerView): string[] {
   return [...needsLines(rest.filter((n) => !own.includes(n))), ...needsLines(own).map((line) => `${line}${too}`), ...none.map((c) => lineText(c.line))];
 }
 
-/** The dated cart line, ending with the squeeze's line when the squeeze is on its ingredient. */
+/** The dated cart line, then the squeeze's line when the squeeze is on its ingredient, then the clause saying no other cart
+ * brings it when today's is the last in the window. */
 function cartNextText(entry: LedgerView): string | null {
   if (entry.cart_next === null) return null;
   const too = entry.squeeze !== null && entry.squeeze.ingredient.id === entry.cart_next.ingredient.id ? ` · ${lineText(entry.squeeze.line)}` : '';
-  return `${lineText(entry.cart_next.line)}${too}`;
+  return cartText(entry.cart_next, too);
 }
 
 /** What a note says when the API's `no_counter_time` is set, as the counter says a night too short; with `book_away` set
