@@ -9,7 +9,7 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   customer, `customers.py`, also goes on `State.let_down`, `lapsing/pool_echo.py`, unless it goes before reaching the counter:
   then it records nothing); a trade or ask
   visit records `"left"`, unless it `settles` (it makes its trade at no hours: `settle_trade`); a scene records `"seen"`
-  and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
+  and writes its `step` (`endings/after.py`), its cast taking one of what it `collects` when held. A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
   `visit`, which is the diagnosis visit at the counter or an open commission not yet owed. Free, in any slot (an
   ordinary customer's serve takes `customers.SERVE_HOURS` of the slot, the remedy made up there and then), and if
@@ -78,7 +78,7 @@ from .order import behind, counter, gone, showing
 from ..standing.patrons import kept, record_asker
 from ..standing.you import earn_name
 from ..state import Open, State, replace
-from ..stock import put, take
+from ..stock import collect, put, take
 from . import terms
 from ..world import World
 
@@ -96,13 +96,13 @@ def _record(state: State, beat: str, result: str) -> State:
 
 
 def _seen(state: State, world: World, beat: str) -> State:
-    """The scene `beat` recorded `"seen"`, its cast letting go of the ring its `lets_go` names, and what its `step` writes."""
+    """The scene `beat` recorded `"seen"`, its cast letting go of its `lets_go` ring and taking what it `collects`, and its `step`."""
     scene = next((s for s in world.content.scenes if s.id == beat), None)
     after = note_echo(_record(note_written(state, world, beat), beat, "seen"), world, beat)
     ring = scene.lets_go if scene is not None else None
     for holder in scene.cast if scene is not None and ring is not None else ():
         after = let_go(after, ring or "", holder)
-    return after if scene is None else scene_step(put_up(after, world, beat), world, scene)
+    return after if scene is None else scene_step(collect(put_up(after, world, beat), scene.collects), world, scene)
 
 
 def go(state: State, world: World, beat: str) -> State:

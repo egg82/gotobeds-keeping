@@ -93,6 +93,8 @@ class Scene:
     warm line (`counter/idle.py`)."""
     echo: bool = False
     """The scene echoes how an earlier visit ended; a played day that places only echoes is an anchor day."""
+    collects: str | None = None
+    """A counter remedy id the cast comes for: one is taken from stock as the scene is seen, when the shop holds one."""
 
 
 @dataclass(frozen=True)
