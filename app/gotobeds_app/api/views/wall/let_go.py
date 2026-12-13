@@ -13,8 +13,11 @@ class LetGoView(BaseModel):
     """What a `let_it_go` command naming the commission would do, offered only while it would be accepted."""
 
     promise_broken: bool
-    """Work was promised on it, so letting it go costs the patron's trust as its lapse would; False for a lapsed stay,
-    whose lapse already did."""
+    """Work was promised on it by a patron, so letting it go costs their trust as its lapse would; False for an ordinary
+    customer, who moves no trust, and for a lapsed stay, whose lapse already did."""
+    ordinary_customer: bool
+    """The commission is an ordinary customer's (one of the pool's visits), who only goes without; the page words the
+    sheet from it."""
     ring: str | None
     """The name of the object that goes back with it, when its reply keeps one callable (`stays_until`); None otherwise."""
     no_second_chance: PersonView | None
@@ -35,8 +38,9 @@ def let_go_view(state: engine.State, world: engine.World, visit: str, promised_o
     until = engine.stays_until(world, entry)
     ring = None if until is None else engine.stay_ring(world, visit, until)
     names = {r.id: r.name for r in world.content.rings}
-    return LetGoView(promise_broken=entry in state.ledger and entry.promised, ring=None if ring is None else names[ring],
-                     no_second_chance=_no_second_chance(world, visit))
+    customer = engine.is_customer(world, visit)
+    return LetGoView(promise_broken=entry in state.ledger and entry.promised and not customer, ordinary_customer=customer,
+                     ring=None if ring is None else names[ring], no_second_chance=_no_second_chance(world, visit))
 
 
 def _no_second_chance(world: engine.World, visit: str) -> PersonView | None:
