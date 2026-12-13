@@ -11,9 +11,10 @@ beat's day until one brings it. The candidates, in order:
   (a harmless route only so), then with each visit the route leaves unserved served by an outcome that owes a
   releasing, a forgetting or a keeping (the colouring follows the cost paid most often, `engine/endings/colour.py`);
 - then, only when one of these has something to add, the same routes, patrons and leans again, with the scene's
-  conditions steered by each of their other ways (`alternatives.py`), any ring it waits on lapsed never renewed, and
-  the leaning toward the one colouring it waits on, if any (`leanings.py`), which for The shop plays every route on
-  file, declining new work at the counter once a colouring short of the top has its promises kept.
+  conditions steered by each of their other ways (`alternatives.py`), any ring it waits on lapsed never renewed, any
+  recipe it waits on made where the day slot would end (`steer.stocking`), and the leaning toward the one colouring it
+  waits on, if any (`leanings.py`), which for The shop plays every route on file, declining new work at the counter once
+  a colouring short of the top has its promises kept.
 
 The first run that brings the beat is played again with every invariant checked. A beat no candidate brings fails,
 unless `endings_held.json` holds it (`held.py`)."""
@@ -36,7 +37,7 @@ from ..sweep.shard import grouped, mine, missed, pick
 from .alternatives import alternatives
 from .held import judged, load_held
 from .parts import SPLIT_FILE, Part, PartBranch, load_split, parted
-from .leanings import YEARS, Candidate, Leaning, candidate_player, leanings, unrenewed
+from .leanings import YEARS, Candidate, Leaning, candidate_player, leanings, to_make, unrenewed
 
 HELD_FILE = Path(__file__).with_name("endings_held.json")
 SEED = 1
@@ -118,14 +119,14 @@ def candidates(library: Library, beat: str, day: int, when: When) -> Iterator[Ca
 
 def _further(library: Library, when: When, day: int, routes: list[Route], conds: tuple[Aim, ...],
              others: list[tuple[Aim, ...]]) -> Iterator[Candidate]:
-    """The candidates of the conditions' other ways, a ring left to lapse and a leaning toward one colouring; none when
+    """The candidates of the conditions' other ways, a ring left to lapse, a recipe made and a leaning toward one colouring; none when
     the scene has none of these, since the candidates before them already played everything else."""
-    world, off, toward = library.world(), unrenewed(when), leanings(library, when)
+    world, off, toward, make = library.world(), unrenewed(when), leanings(library, when), to_make(when)
     plain = Leaning({}, ((),))
-    if not (others or off or toward):
+    if not (others or off or toward or make):
         return
     for leaning in (*toward, plain):
-        new = leaning is not plain or bool(off)
+        new = leaning is not plain or bool(off) or bool(make)
         played = load_routes(world) if leaning.every_route else routes
         for route in played:
             for ahead in ((conds,) if new else ()) + tuple(others):
@@ -134,7 +135,7 @@ def _further(library: Library, when: When, day: int, routes: list[Route], conds:
                         _routed(route, (*prefix, *ahead))
                     for refuse in leaning.refusals:
                         yield Candidate(aims, (*refuse, *(HARMFUL if route.harmless else ())), off, leaning.stays,
-                                        route.late, leaning.keeps)
+                                        route.late, leaning.keeps, make)
 
 
 def _came(run: Run, beat: str) -> bool:

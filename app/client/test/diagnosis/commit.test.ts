@@ -1,5 +1,6 @@
-// A commit that fizzles comes back as a refusal the surface answers with a shake and no words, and a played one is read
-// at the counter: from the api's captured bodies (fixtures; the played reply is the counter's served_tonic).
+// A commit that fizzles comes back as a refusal the counter says nothing to (the surface says why: fizzle.test.ts),
+// and a played one is read at the counter: from the api's captured bodies (fixtures; the played reply is the counter's
+// served_tonic).
 import assert from 'node:assert/strict';
 import type { CommandResult, StateView } from '../../src/api';
 import { postCommand } from '../../src/api';

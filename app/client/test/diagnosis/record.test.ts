@@ -15,7 +15,7 @@ assert.ok(first !== undefined && second !== undefined);
 const written = { day: 30, month: 3, day_of_month: 3, weekday: 'thursday', years_ahead: 0, feast: null, village_names: [], moon: null,
   events: [], closed: [], season: null, weather: null };
 const ui = (table: CaseView): Ui =>
-  ({ table, plan: EMPTY_PLAN, reading: readingOf(table, {}), step: null, guided: false, locked: false, act: () => undefined });
+  ({ table, plan: EMPTY_PLAN, reading: readingOf(table, {}), step: null, guided: false, locked: false, fizzled: null, act: () => undefined });
 const drawn = (table: CaseView): FakeElement[] => asFake(drawTable(asDoc(new FakeDocument()), ui(table))).all();
 const panels = (table: CaseView): FakeElement[] => drawn(table).filter((e) => e.className === 'dx-record');
 const markRows = (table: CaseView): number => drawn(table).filter((e) => e.className.startsWith('feature')).length;

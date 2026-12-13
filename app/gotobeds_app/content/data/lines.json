@@ -2377,9 +2377,9 @@
     {"text": "."}
   ]},
   {"id": "hob_customer_goes_missed", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
-    {"text": "Hob winces as he "},
-    {"text": "lifts the latch", "cue": "door"},
-    {"text": ". You read him wrong, and he'll go on working through it all the same."}
+    {"text": "Hob says he'll see how he gets on, and "},
+    {"text": "goes", "cue": "door"},
+    {"text": "."}
   ]},
   {"id": "ivy_customer_goes_served", "speaker": "shop", "mood": "neutral", "source": "draft", "spans": [
     {"text": "Ivy puts it in her basket and "},
