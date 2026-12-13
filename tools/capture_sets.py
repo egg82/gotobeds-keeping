@@ -42,7 +42,7 @@ SETS = (
     # Its parts are sets of their own, each walking its own long days, so no shard waits on the whole of it.
     CaptureSet("counter", "edge", 50, True, 14, ("save_id",), folder="counter/fixtures", part="counter"),
     CaptureSet("counter_lapse", "edge", 5, True, 18, ("save_id",), folder="counter/fixtures", part="lapse"),
-    CaptureSet("counter_ring", "edge", 12, False, 14, ("save_id",), folder="counter/fixtures", part="ring"),
+    CaptureSet("counter_ring", "edge", 12, True, 14, ("save_id",), folder="counter/fixtures", part="ring"),
     CaptureSet("counter_michaelmas", "edge", 4, False, 21, ("save_id",), folder="counter/fixtures", part="michaelmas"),
     CaptureSet("counter_ways", "edge", 3, True, 13, ("save_id",), folder="counter/fixtures", part="ways"),
     # The front shows saves' times and a transfer code, which the server takes from its clock and a random source.
