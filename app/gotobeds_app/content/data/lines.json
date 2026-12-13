@@ -1256,7 +1256,7 @@
   {"id": "card_something_new", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Ebba came home ageing, coughing and cross with you."},
   {"id": "card_sent_home", "speaker": "shop", "mood": "neutral", "source": "design", "text": "You forgot Ebba, and the marsh let her come home to a stranger."},
   {"id": "card_the_shop", "speaker": "shop", "mood": "neutral", "source": "design", "text": "You never did a night's work in the back room. Ebba still stands at the far post."},
-  {"id": "card_the_shop_sat_up", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You sat up some nights, but you never made a bargain with the marsh. Ebba still stands at the far post."},
+  {"id": "card_the_shop_sat_up", "speaker": "shop", "mood": "neutral", "source": "draft", "text": "You sat up at night, but you never made a bargain with the marsh. Ebba still stands at the far post."},
   {"id": "card_the_broker_0", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Ebba crossed the doorstep at Candlemas, and took the Coldhythe road before it was light."},
   {"id": "card_the_broker", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Ebba crossed the doorstep at Candlemas, and stayed."},
   {"id": "card_led_home", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Bryony brought Ebba home to a stranger, and she stayed to help."},
