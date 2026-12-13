@@ -689,8 +689,8 @@ echo says what happened next, so it is keyed on the ailment, never left to the "
   left to show reads as quiet and blocks nothing, so content with no lines placed yet leaves the ordinary echoes as they were.
 - **Who has them.** A content check (`app/gotobeds_app/content/customers/serious.py`) wants, for every villager and
   ailment among the serious pool visits, an echo naming `left` and one naming `missed`, and a `harmed` echo for every
-  villager with a `harms` reply. Until the lines are placed the missing ones (19 today) are a held list, `serious_held.json`, that only
-  shrinks: a gap beyond it is red, and so is an entry that has its echo.
+  villager with a `harms` reply. All are placed, so the held list, `serious_held.json`, is empty and stays
+  empty: a gap is red, and so is an entry that has its echo.
 - **Rejected:** echo scenes per visit (Wilf's thumb aside, which gets beat-keyed siblings of its own); a permanent loss,
   a death or a new person in a line: worse stays temporary and local (swelling, a sling, the smith's pliers).
 
