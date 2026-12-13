@@ -26,8 +26,8 @@ Nights are the scarce thing; each working's price lands where the player can't i
   2026-11-30) is a sleepless night buying an extra night of work; it is offered at night, once a night, buying a night
   slot's 6 hours, and excludes a releasing in both orders: a night spends at most one morning, or one slept-through
   morning would pay twice. The morning then passes as a releasing's does. It is offered only on a night with work that
-  can be done tonight, now or once its hours are bought (refused `no_work_tonight` otherwise): a morning is never lost
-  for nothing (#746).
+  can be done tonight, now or once its hours are bought, and a releasing is not that work, since the stay-up rules it out
+  (refused `no_work_tonight` otherwise): a morning is never lost for nothing (#746, #974).
 - **Memories** (a forgetting, Lettice's, day 41; the guided First pays too): each one blanks a jar label, fixed by rule
   and never chosen or random: the remedy made most often so far, ties to the most recently made, named in the
   forgetting's preview. A price you pick becomes "the jar I never use". Forgetting resets that recipe's mastery count,

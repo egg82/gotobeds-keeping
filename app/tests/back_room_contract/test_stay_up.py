@@ -7,8 +7,21 @@ from gotobeds_app.engine import (
     NIGHT_WORK_HOURS, Next, Slot, StayUp, Unthread, apply, counter, from_wire, is_shut,
     mornings_slept, new_game, release_work, sleep_band, stay_up_offer, to_wire,
 )
-from tests.back_room_contract.test_release import WHOLE, owed, world
+from gotobeds_app.engine.state import Open
+from tests.back_room_contract import test_release
+from tests.back_room_contract.build import Keeping
+from tests.back_room_contract.test_release import WHOLE
 from tests.visits_contract.build import refusal
+
+
+def world():
+    return replace(test_release.world(), keepings={"k": Keeping()})
+
+
+def owed(w):
+    """The releasing's night, with a threading owed too: staying up needs work besides a releasing (#974)."""
+    s = test_release.owed(w)
+    return replace(s, ledger=(*s.ledger, Open("v_reg", 3, works="r")))
 
 
 def night():
