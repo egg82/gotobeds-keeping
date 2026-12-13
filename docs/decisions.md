@@ -174,14 +174,14 @@ whose heading is not in that file.
   daylight form shares the one `Daylight` command, works on a harm, and displaces a customer; the knot and the smoke
   (a forgetting case of effects, not memories) are its other kinds.
 - [A forgetting is a bundle burnt, paid a memory per herb](decisions/workings.md): the forgetting minigame: fire through
-  a bound bundle, each burnt herb a memory gone.
+  a bound bundle, each burnt herb a memory gone; the burn spends bed herbs only when the shop supplies them (`herbs_from`).
 - [A working may win with a side effect](decisions/workings.md): a keeping's ring may also hold another thing the asker
   loves, named before the tie-off and costing a year more, never forced; the cottage's keeping and Gran's latch.
 
 ## Trade and sourcing: [decisions/trade.md](decisions/trade.md)
 
 - [Sourcing is an afternoon's commitment, paid in hours and in kind](decisions/trade.md): the afternoon brings stock in
-  from the herb bed or the carter, each stating its hours and price.
+  from the herb bed or the carter, each stating its hours and price. A payment named by no one never takes what an open promise needs.
 - [The herb shelf holds a few of each plant](decisions/trade.md): tending brings each of the bed's plants only up to
   its cap of 3 on the shelf, and the card says how many of a plant are not picked.
 - [A made remedy is promised, then called back for](decisions/trade.md): an ordinary customer owed a remedy that must be

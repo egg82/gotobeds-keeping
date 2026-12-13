@@ -567,6 +567,9 @@ the layout the page draws, at the phone's width and the desktop's, and refuses o
 does not join or a knot, the button that cuts a thread, lands on one. Every case has positions and there is no automatic layout: a case
 without them would be a case nobody had checked.
 
+A burning spends the bed's herbs only when the shop supplies them: a case's `herbs_from` is `shop` (the default) or
+`asker`, who brings the bundle, and only a `shop` case binds plants (`Case.binds`) that the burn takes from the shelf (#991, #1124).
+
 It costs one of the shopkeeper's memories for each memory removed (story bible, Magic rules, "The worker pays"): one
 per herb burnt, each the recipe made most often, ties to the latest, applied in turn ("What the workings cost, and why
 each cost bites"). It takes the whole night and counts as one working on the water mark however many memories it burns.
