@@ -13,6 +13,7 @@ from ....engine.content.kinds.days_passed import (
     ASSESSOR_CASES, CHALK_CASES, LONG_PASS, MONTHS_PAST, DaysPassed, EventLines, cases_of,
 )
 from ...line_views import LineView, SpanView, line_view, speaker_view
+from .passage import passage_of
 
 LINE_ID = "days_passed"
 """The id the composed line is sent under: it is made of fragments, so it is no line of the content's own."""
@@ -111,8 +112,9 @@ def _opener(passed: DaysPassed, days: list[engine.DayFacts], later: int) -> Said
     return passed.counts[case], {"count": passed.number(whole)}
 
 
-def _feasts(passed: DaysPassed, days: list[engine.DayFacts]) -> list[Said]:
-    feasts = [d for d in days if d.feast is not None]
+def _feasts(passed: DaysPassed, days: list[engine.DayFacts], told: tuple[str, ...]) -> list[Said]:
+    """The feasts among `days`, less those a winter passage `told`."""
+    feasts = [d for d in days if d.feast is not None and d.feast.id not in told]
     if not feasts:
         return []
     case, fills = _counted(feasts, _feast)
@@ -144,11 +146,12 @@ def days_passed_line(state: engine.State, world: engine.World, days: list[engine
     """The line for `days` passed, as `state` (after the command) reads them, `later` days before the day play lands
     on (the date difference, so one more than the days between for a skip); None when no day passed or the content has
     no fragments. Without the `opener` ("Three days later.") it is the facts alone, None when the days carry none: the
-    End sheet's button already says where play lands."""
+    End sheet's button already says where play lands. The feasts a winter passage tells are left out (`passage.py`)."""
     passed = world.content.days_passed
     if passed is None or not days:
         return None
-    joined = [("", _said(world, state, *f)) for f in _feasts(passed, days)]
+    passage = passage_of(state, world, days)
+    joined = [("", _said(world, state, *f)) for f in _feasts(passed, days, () if passage is None else passage.feasts)]
     alone: list[tuple[EventLines, int, str]] = []
     rings = _rings(passed, days, state)
     on = {d.day for d in days}
