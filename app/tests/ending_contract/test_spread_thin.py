@@ -148,6 +148,9 @@ def test_exactly_one_clause_for_kit_for_every_result_wat_s_last_two_visits_can_l
 
 
 SEDGE = ("sedge_ferry", "sedge_alms", "sedge_girl")
+OLD_NAMES = {"fag": "wrong", "f": "ferry", "g": "girl"}
+"""Three of the scenes keep the ids they had when the lines named the rings that lapsed (a checkpoint can hold a beat id),
+the rest are named by the letters of the rings still hanging: f the ferryman's, a the almswoman's, g the miller's girl's."""
 
 
 def _sedge(rings: dict[str, str]) -> str:
@@ -155,7 +158,7 @@ def _sedge(rings: dict[str, str]) -> str:
     at the ending, so a ring renewed in year one fell due again), the almswoman's the wrong one; with none hanging his
     trade goes to a woman in Coldhythe."""
     hung = "".join(letter for ring, letter in zip(SEDGE, "fag") if rings[ring] == "hung")
-    return "spread_sedge_" + (hung or "none")
+    return "spread_sedge_" + OLD_NAMES.get(hung, hung or "none")
 
 
 def _with_rings(state: State, rings: dict[str, str]) -> State:
@@ -173,7 +176,7 @@ def test_mother_sedge_s_renewed_keepings_are_named_after_kit_and_a_ring_given_wa
 
 
 def test_exactly_one_line_on_mother_sedge_s_keepings_for_every_way_her_rings_can_stand():
-    w, clauses = shipped_world(), [f"spread_sedge_{s}" for s in ("fag", "fa", "ag", "a", "fg", "f", "g", "none")]
+    w, clauses = shipped_world(), [f"spread_sedge_{s}" for s in ("wrong", "fa", "ag", "a", "fg", "ferry", "girl", "none")]
     combos = [dict[str, str](zip(SEDGE, c)) for c in product(RING_STATES, repeat=3)]
     assert {_sedge(c) for c in combos} == set(clauses)
     for rings in combos:
