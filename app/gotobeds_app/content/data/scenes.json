@@ -155,6 +155,8 @@
   {"id": "shop_some", "cast": [], "lines": ["shop_some_in"], "when": {"ending": "the_shop", "is": ["some"]}, "source": "bible"},
   {"id": "shop_many", "cast": [], "lines": ["shop_many_in"], "when": {"ending": "the_shop", "is": ["many"]}, "source": "bible"},
   {"id": "shop_kit_easy_end_lapsed", "cast": ["wat"], "lines": ["shop_kit_easy_end_lapsed"], "when": [{"ending": "the_shop", "is": ["few", "some", "many"]}, {"lapsed": ["wat_kit_cough"], "is": ["wat_easy_end"]}], "source": "design"},
+  {"id": "shop_kit_unanswered", "cast": ["wat"], "lines": ["shop_kit_unanswered"], "when": [{"ending": "the_shop", "is": ["few", "some", "many"]}, {"beat": "wat_kit_cough", "is": ["none"]}, {"lapsed": ["wat_kit_cough"], "is": ["never"]}], "source": "design"},
+  {"id": "shop_maud_unanswered", "cast": ["abner"], "lines": ["shop_maud_unanswered"], "when": [{"ending": "the_shop", "is": ["few", "some", "many"]}, {"beat": "abner_maud_water", "is": ["none"]}], "source": "design"},
   {"id": "shop_kit_saltcote", "cast": ["wat"], "lines": ["shop_wat_window"], "when": [{"ending": "the_shop", "is": ["few", "some", "many"]}, {"beat": "wat_kit_cough", "is": ["kit_to_saltcote"]}], "source": "draft"},
   {"id": "shop_kit_easy_end", "cast": ["wat"], "lines": ["shop_kit_easy_end"], "when": [{"ending": "the_shop", "is": ["few", "some", "many"]}, {"beat": "wat_kit_cough", "is": ["wat_easy_end", "wat_awake_end"]}], "source": "draft"},
   {"id": "shop_new_label", "cast": [], "lines": ["shop_ebba_held", "shop_whole", "shop_new_label"], "when": [{"ending": "the_shop", "is": ["few", "some", "many"]}, {"made": "linctus", "is": ["made"]}], "step": "keep_label", "label": "Chest linctus", "source": "bible"},

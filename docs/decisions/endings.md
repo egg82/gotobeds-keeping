@@ -513,6 +513,10 @@ rulings on #1089, 2026-12-13). It is a pure query over fields every save already
   - Wat's last-morning line on the easy end promised and let lapse (`shop_kit_easy_end_lapsed`) reads no band or
     cause: the lapse is a fact about Kit, not a verdict on the counter. It is keyed on The shop alone, and a test
     holds it there because its dates (the plea on 6 October, the ending day 12 November) are only true in that ending.
+  - An ask put off and never answered is a different fact from a promise that lapsed, and a lapsed promise stands
+    `none` too, so Wat's line on Kit's cough (`shop_kit_unanswered`) also reads `lapsed` as `never`; Abner's on Maud and
+    the water (`shop_maud_unanswered`) needs no such key, since that visit has no promise to lapse. Both are keyed on The
+    shop alone: the other endings carry their own lines for the same standing.
 - **The simulator's obliging leaning:** the ending-scene search's shop leaning (`sim/scenes/leanings.py`) steers the
   obliging player to decline new promises once broken plus owed reach the band's most, so `shop_some` and `shop_many`
   come beside the poor `shop_few`.
