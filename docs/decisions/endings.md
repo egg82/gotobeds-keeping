@@ -375,7 +375,7 @@ An epilogue keyed on what a keeping did also keys on every later beat that lets 
 and still heard her wait on the step; design session, #992). Moss's two lines play only while Hob's forgetting has not
 been burnt (`hob_forget` unmet, none, declined, left or owed). Once it is, Hob's own line plays in her place: with
 the pup kept, a basket put down by his stove; with it lost, narrated, him whistling down the drove and not waiting to
-see what comes. A content check holds it for every close scene
+see what comes. Her group also tells the ask that never made her a ring, each by its own key and none beside another: refused (`declined`), put off (`left`) and promised then let lapse (`lapsed` on `hob_moss_owed`; her ask has one owing pick, so `none` is always that lapse), so a lapse never reads as a refusal. A content check holds it for every close scene
 (`content/endings/let_go_checks.py`, `let_go_unkeyed`): a condition on an outcome that ties, releases or calls back a
 ring, where a visit's reply or a scene `lets_go` of that ring (a forgetting's reply lets go when burnt), needs a
 condition on that beat too. A later beat whose `when` pins a beat to states the scene, the outcome's visit or the

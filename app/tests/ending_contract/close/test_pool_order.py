@@ -54,3 +54,17 @@ def test_josiah_s_group_tells_each_way_the_shawl_went_once_and_no_other(ending: 
     assert {s for s in group if s.endswith(suffix)} == {f"epi_josiah_{x}_{suffix}" for x in ("refused", "shawl", "promise", "unanswered")}
     told = [s for s in group if comes(state, w, s)]
     assert told == ([f"epi_josiah_{JOSIAH[standing]}_{suffix}"] if standing in JOSIAH else [])
+
+
+MOSS = {"moss_called": "epi_moss_{}", "declined": "epi_moss_refused_{}", "left": "epi_moss_left_{}", "none": "epi_moss_lapsed_{}"}
+"""Where Hob's asking after Moss stands, and the epilogue that tells it (`none` is the promise let lapse, as for Josiah)."""
+
+
+@pytest.mark.parametrize(("ending", "kind", "suffix"), [("nine_nights", "patron", "warm"), ("into_the_marsh", "marsh", "marsh")])
+@pytest.mark.parametrize("standing", [*MOSS, "unmet", "owed"])
+def test_moss_s_group_tells_each_way_the_asking_went_once_and_no_other(ending: str, kind: str, suffix: str, standing: str):
+    w = shipped_world()
+    state = fixed(ending, kind, "years", results=(("hob_moss", standing),))
+    group = next(g.scenes for g in _close().pool if "epi_moss_warm" in g.scenes)
+    told = [s for s in group if comes(state, w, s)]
+    assert told == ([MOSS[standing].format(suffix)] if standing in MOSS else [])
