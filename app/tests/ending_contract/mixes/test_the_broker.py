@@ -145,7 +145,8 @@ def test_the_three_cobb_scenes_of_the_queue_differ_only_in_their_line_and_the_bo
 @pytest.mark.parametrize("drift", ["cast", "lines", "when"])
 def test_a_cobb_scene_that_drifts_from_the_others_is_caught(drift: str):
     first, second, third = _cobbs()
-    conditions = third.when.conditions if third.when else ()
+    assert third.when is not None
+    conditions = third.when.conditions
     third = {"cast": replace(third, cast=("cobb",)),
              "lines": replace(third, lines=(*third.lines, "broker_queue_cobb")),
              "when": replace(third, when=replace(conditions[0], states=conditions[0].states[:-1], also=conditions[1:]))}[drift]

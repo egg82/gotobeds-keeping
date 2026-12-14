@@ -143,7 +143,7 @@ def kit_fate(results: dict[str, str], hung: bool = True) -> str:
 def differ_beyond(scenes: list[Scene], own: dict[str, str], beat: str) -> list[str]:
     """What sets `scenes` apart other than the one line each tells (`own`, scene id to that line id) and the `beat`
     condition: a copied scene whose cast, lines around that one, order or other conditions have drifted."""
-    def shape(s: Scene) -> tuple:
+    def shape(s: Scene) -> tuple[object, ...]:
         rest = tuple(c for c in s.when.conditions if c.beat != beat) if s.when else ()
         return (s.cast, tuple("OWN" if x == own[s.id] else x for x in s.lines), rest,
                 replace(s, id="", cast=(), lines=(), source="", when=None))

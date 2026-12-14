@@ -178,7 +178,8 @@ def test_the_three_doorstep_scenes_differ_only_in_the_price_line_and_the_bottle(
 @pytest.mark.parametrize("drift", ["cast", "lines", "when"])
 def test_a_doorstep_scene_that_drifts_from_the_others_is_caught(drift: str):
     first, second, third = _doorsteps()
-    conditions = third.when.conditions if third.when else ()
+    assert third.when is not None
+    conditions = third.when.conditions
     third = {"cast": replace(third, cast=("cobb",)),
              "lines": replace(third, lines=(*third.lines[:-1], "cobb_says_please", third.lines[-1])),
              "when": replace(third, when=replace(conditions[0], states=conditions[0].states[:-1], also=conditions[1:]))}[drift]
