@@ -41,7 +41,7 @@ def test_drinking_forgets_ebba_and_blanks_every_label_and_she_writes_them_back_i
                                                   ("years", ["led_doubt", "led_years"]), ("light", ["led_light"])])
 def test_bryony_brings_her_in_on_the_first_night_and_she_writes_the_labels_back_in(colouring: str, after: list[str]):
     night = [b for d, _, b in _ours(_in(colouring)) if d == FIRST_NIGHT]
-    assert night == ["led_dusk", "led_nan_shawl", "led_back", "led_labels", *after, "led_stays"]
+    assert night == ["led_dusk", "led_nan_shawl", "led_back", "led_labels", *after, "led_stays_poor"]
 
 
 def test_exactly_one_clause_for_lettice_s_forgetting_shows_for_every_result_it_can_leave():

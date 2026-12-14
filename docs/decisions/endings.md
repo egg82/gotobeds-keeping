@@ -67,10 +67,11 @@ years alone are more payments than `LIGHT_MOST`): years (each keeping or calling
 forgetting burns several memories at once. At most `LIGHT_MOST` payments in all gives the light version. Everyone else
 is all right can only be sleep or light, since no keeping, calling back or forgetting is worked in it, so a scene keyed
 on another of its colourings is refused by the content check (story bible: "two versions"). The shop is
-coloured by promises kept at the counter, the diagnosis and ask visits concluded there with one of their outcomes: few,
-some or many customers on the last morning. The front room's ordinary customers are not among them, since a walk-in
-served on the spot was never promised anything; they count toward the diagnosis ramp and the recipe floor only
-(design ruling on #428). Every threshold is a placeholder the simulator reads out.
+coloured by the counter's record (below, "The counter's record"): few customers on the last morning for a poor record,
+some for a mixed one, many for a kept one (design ruling on #1089, replacing #428's promises kept, which left the
+ordinary customers out). The simulator reaches each by playing every route with the back room shut, declining new
+promises at the counter once those broken and still owed reach the band's most (`sim/scenes/leanings.py`). Every
+threshold is a placeholder the simulator reads out.
 
 **One scene mechanism.** A scene keys on the ending through a `when` on `ending` naming colourings
 (`{"ending": "the_shop", "is": ["few"]}`), and on the patron at its door through a `when` on `door`
@@ -468,3 +469,50 @@ naming the herald's date (`docs/decisions/days.md`, "Every played day is worth p
 no longer repeat that date. A content check fails an ending that jumps with no passage, a passage whose `day` is not where
 the jump lands or whose `herald` is not a scene keyed on it on the ending day (`content/days_passed/passage_checks.py`),
 and the simulator fails a herald whose speaker was not met before it (`herald_unmet`, `sim/showings.py`).
+
+## The counter's record
+
+**One whole-year reading of how the front counter went, banded, for every line that judges the counter** (design
+rulings on #1089, 2026-12-13). It is a pure query over fields every save already holds
+(`app/gotobeds_app/engine/standing/record.py`), with no windows, so nothing is stored and `FORMAT` does not move.
+
+- **Serves:** every diagnosis served, ordinary customer or patron. A serve is right when its reply meets the real
+  problem (`Reply.met`) and wrong otherwise, giving what was asked included: the other reading tried (an ordinary serve
+  wrong only when it worsened or harmed) treats the game's main skill as optional for ordinary customers, and under it
+  the players who answer wrong on purpose land kept. Ask picks and trades are not serves.
+- **Broken promises:** a yes the shop did not deliver. An ordinary customer's promise let go or lapsed, and a patron's
+  promise that lapsed; a commission let go counts the same as one that lapsed, with no half weights. A patron's or
+  customer's visit turned away or declined promised nothing and does not count: turning work away is allowed, and the
+  echoes already tell a let-go from a lapse.
+- **Bands:** `kept` at 75% right or more and at most 5 broken; `poor` under 50% right or at 8 broken or more; `mixed`
+  otherwise. The kept edge on broken is a calibration: it sits above what the designed squeezes cost a near-perfect
+  player (the diligent player's 1 to 4 broken are the week-1 camphor squeeze and the one mustard lot), with a margin,
+  and is not set at the luckiest seed. A year with no serves is never kept: its share right is unmeasured, not whole
+  (design ruling, 2026-12-13), so it is mixed unless 8 broken make it poor.
+- **Cause:** a poor record carries the edge it tripped, `wrong`, `broken` or `both`; a line that claims a reason keys on
+  it. Patron against ordinary needs no value of its own.
+- **How content reads it:** a `when` on `{"record": "counter", "is": [band, ...]}`, or on `{"record": "cause", "is":
+  [cause, ...]}` (`"none"` for a record that is not poor), on the same band pattern as `years` and `hold`. A scene may
+  wait on it and a visit may not, since every serve and lapse moves it. In an ending scene it reads the record as it
+  stood when the ending was fixed, since nothing at the counter moves after that.
+- **Reference set:** the careful, diligent and yes-to-everything players land kept; the obliging player and the players
+  who answer wrong on purpose land poor (`wrong`); the shut-door shop player lands poor (`broken`). The route-steering
+  policies are not calibration, but their poor is true of what they did, so none is excluded.
+- **Lines keyed on it:** each group plays exactly one scene per band or cause, except where noted
+  (`app/tests/ending_contract/record/test_record_lines.py` walks every cell).
+  - The shop's last morning keys on the cause for a poor record and on the band otherwise. Mr Cobb's clean report
+    stays only beside a mixed or kept record: `broken` plays the morning without it, `wrong` and `both` swap in the
+    middling linctus line, and a poor record with no linctus made drops the report too. Mixed and kept read the same.
+  - Led home's closing reads the band: kept has Ebba say she can see the shop was kept, mixed has her say only that
+    Bryony tells her it was kept open, and poor drops the praise from the morning's narration too (she helps open the
+    shop and moves the jars) and says the same open line.
+  - The broker's closing, stays and stays-light, keys on the cause: `none` and `broken` keep Ebba's line, `wrong` and
+    `both` use the hang variant, which tells the keeper they will get the hang of it. The goes closing reads no record.
+  - Deliberately none: a poor record has no line of its own that blames the keeper, and a record poor for broken
+    promises alone changes nothing in the broker's close, since a broken promise is no verdict on the remedies.
+  - Wat's last-morning line on the easy end promised and let lapse (`shop_kit_easy_end_lapsed`) reads no band or
+    cause: the lapse is a fact about Kit, not a verdict on the counter. It is keyed on The shop alone, and a test
+    holds it there because its dates (the plea on 6 October, the ending day 12 November) are only true in that ending.
+- **The simulator's obliging leaning:** the ending-scene search's shop leaning (`sim/scenes/leanings.py`) steers the
+  obliging player to decline new promises once broken plus owed reach the band's most, so `shop_some` and `shop_many`
+  come beside the poor `shop_few`.

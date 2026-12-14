@@ -10,8 +10,9 @@ import pytest
 
 from gotobeds_app.engine.content import Content
 from gotobeds_app.engine import (SERVE_HOURS, Make, Next, Refused, Serve, Slot, Visit, Wait, apply, counter, is_customer,
-                                 new_game, promises_kept, replay, slot_beats)
+                                 new_game, replay, slot_beats)
 from gotobeds_app.engine.counter.customers import theirs
+from gotobeds_app.engine.standing.record import record
 from gotobeds_app.minigames.diagnosis import winners
 from gotobeds_app.services import shipped
 
@@ -89,14 +90,16 @@ def test_a_keeping_done_changes_nobody_who_comes() -> None:
         [b for b in slot_beats(kept, WORLD, 46, Slot.MORNING) if is_customer(WORLD, b)]
 
 
-def test_a_customer_served_is_no_promise_kept_for_the_shops_colouring() -> None:
+def test_a_customer_served_right_is_a_right_serve_on_the_counters_record() -> None:
     state = new_game(1, WORLD)
     for command in DAY_ONE:
         state = apply(state, command, WORLD)
     visit = WORLD.content.visit_by_id[counter(state, WORLD) or ""]
     answer = winners(LIB.cases[visit.case or ""])[0]
     served = apply(state, Serve(visit.id, answer.condition, answer.remedy), WORLD)
-    assert promises_kept(served, WORLD) == promises_kept(state, WORLD) and len(served.results) == len(state.results) + 1
+    before, after = record(state, WORLD), record(served, WORLD)
+    assert (after.serves, after.right, after.broken) == (before.serves + 1, before.right + 1, before.broken)
+    assert len(served.results) == len(state.results) + 1
 
 
 @pytest.mark.parametrize("seed", [1, 2, 3, 4])

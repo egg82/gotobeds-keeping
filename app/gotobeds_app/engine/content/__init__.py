@@ -189,7 +189,10 @@ days:       {"played": [played day, ...], "unplaced": [unplaced, ...], "riding"?
                {"made": "any" | recipe id, "is": ["made" | "unmade"]} (some recipe, or that one, has been made) and {"clue": shelf id,
                "is": ["seen" | "unseen"]} (that shelf's clue has been seen); a scene's only, never a visit's;
                {"lapsed": [visit id, ...] (at least 1), "is": [outcome id | "never", ...]} (one of those visits broke the
-               promise of a reply named by its outcome, or, for "never", none broke one: `standing/lapsed.py`), never a visit's
+               promise of a reply named by its outcome, or, for "never", none broke one: `standing/lapsed.py`), never a visit's;
+               {"record": "counter", "is": ["poor" | "mixed" | "kept", ...]} (the counter's record over the year) and
+               {"record": "cause", "is": ["none" | "wrong" | "broken" | "both", ...]} (what made it poor:
+               `standing/record.py`), never a visit's
 ```
 
 A field only other visit kinds use is refused as `unknown_field`. A plain `text` line parses to one span pointing at

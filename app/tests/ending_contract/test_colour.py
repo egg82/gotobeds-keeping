@@ -2,8 +2,9 @@
 (`engine/endings/fixed.py`)."""
 from dataclasses import replace
 
-from gotobeds_app.engine import LIGHT_MOST, Open, ending, payments, promises_kept
-from tests.ending_contract.build import on, world, written
+from gotobeds_app.engine import LIGHT_MOST, Open, ending, payments
+from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN
+from tests.ending_contract.build import ASKED, CURED, on, world, written
 
 W = world()
 
@@ -30,18 +31,15 @@ def test_a_tie_goes_to_the_cost_listed_first():
     assert payments(on(workings=("calling_back", "keeping", "forgetting"), slept=2)) == {"years": 2, "sleep": 2, "memories": 1}
 
 
-def test_the_shop_counts_promises_kept_at_the_counter_only():
-    state = on(workings=(), results=(("a_ill", "cured"), ("a_ill", "none"), ("r_cold", "cured"), ("a_ill", "let_out"),
-                                     ("r_gran", "undone"), ("nobody", "seen")))
-    assert promises_kept(state, W) == 2, "a lapse, a releasing's outcome, a night reply's key and a scene don't count"
-
-
-def test_the_shop_has_more_customers_the_more_promises_were_kept():
-    def shop(kept: int) -> str:
-        reached = ending(on(workings=(), results=(("r_cold", "cured"),) * kept), W)
+def test_the_shops_last_morning_reads_the_counters_record_poor_few_mixed_some_kept_many():
+    def shop(right: int, wrong: int, broken: int) -> str:
+        state = replace(on(workings=()), diagnosed=(("r_cold", *CURED),) * right + (("a_ill", *ASKED),) * wrong,
+                        let_down=(("r_cold", "none", 5),) * broken)
+        reached = ending(state, W)
         assert reached is not None and reached.id == "shop"
         return reached.colouring
-    assert [shop(n) for n in (0, 4, 5, 9, 10, 30)] == ["few", "few", "some", "some", "many", "many"]
+    assert [shop(3, 1, KEPT_BROKEN), shop(2, 1, 0), shop(3, 1, KEPT_BROKEN + 1), shop(1, 2, 0), shop(4, 0, POOR_BROKEN),
+            shop(0, 0, 0)] == ["many", "some", "some", "few", "few", "some"], "a year with no serves is mixed, so some"
 
 
 def test_a_fate_met_by_a_releasing_counts_and_one_left_does_not():
