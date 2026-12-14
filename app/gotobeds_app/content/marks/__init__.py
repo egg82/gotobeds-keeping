@@ -27,7 +27,7 @@ import json
 from collections.abc import Iterator
 from pathlib import Path
 
-from ...engine import BANDS, WAY_STATES, YEARS_BANDS, YEARS_LEFT, Content, Visit, When
+from ...engine import BANDS, WAY_STATES, YEARS_BANDS, YEARS_LEFT, Content, Visit, When, read_when
 from ..load import Library
 from ..when_checks import last_open, outcomes_of, placed_days
 
@@ -110,7 +110,7 @@ def _hosts(library: Library) -> Iterator[When | None]:
     for entry in (*content.scenes, *content.visits):
         day = days.get(entry.id)
         if entry.id in riding or (day is not None and (end is None or day < end)):
-            yield entry.when
+            yield read_when(content, entry)
     for holder in (*content.villagers, *content.visits):
         yield from (n.when for n in holder.news)
 
@@ -151,7 +151,7 @@ def load_held(path: Path = HELD_FILE) -> dict[Token, int]:
 def mark_beats(library: Library) -> frozenset[str]:
     """The scenes and visits whose `when` is a mark."""
     content = library.content
-    return frozenset(e.id for e in (*content.scenes, *content.visits) if is_mark(library, e.when))
+    return frozenset(e.id for e in (*content.scenes, *content.visits) if is_mark(library, read_when(content, e)))
 
 
 def mark_news(library: Library) -> frozenset[str]:

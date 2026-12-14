@@ -1,6 +1,6 @@
 {
  "save_id": 119,
- "commands": 267,
+ "commands": 274,
  "day": 88,
  "month": 4,
  "day_of_month": 30,
@@ -83,15 +83,6 @@
    "name": "Angelica",
    "icon": "angelica",
    "count": 3,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "bog_myrtle",
-   "kind": "ingredient",
-   "name": "Bog myrtle",
-   "icon": "myrtle",
-   "count": 1,
    "no_more": false,
    "ebba_notes": []
   },

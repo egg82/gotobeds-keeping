@@ -8,15 +8,17 @@ stands (`back_room/wall.py`), for one on `heavier`, on which of a pair of costs 
 (`endings/colour.py`), for one on `returned`, on whether a return scene was shown this day, for one on `slept`, on whether this day's morning, or any morning so far, is slept through, for one on `made`, on whether any recipe, or the one named, has been made, for one on `clue`, on whether a shelf's clue has been seen, for one on `said`, on whether that once-limited line was shown (`counter/said.py`), and for one on `fate`, on which list entries meeting that patron's fate are written (`endings/fixed.py`), and for one on
 `first_case`, on how that villager's first pool case of this season went (`standing/first_case.py`), and for one on
 `pool`, on that villager's ordinary visit let down and echoed today (`counter/lapsing/pool_echo.py`),
-and for one on `lapsed`, on which promise of those visits lapsed (`standing/lapsed.py`). A
+for one on `lapsed`, on which promise of those visits lapsed (`standing/lapsed.py`), and for one on `record`, on the
+counter's record or its cause (`standing/record.py`). A
 `when` of several conditions holds while every one does."""
 
 from ..back_room.wall import ring_state
-from ..content import When
+from ..content import When, read_when
 from ..counter.lapsing.pool_echo import pool_state
 from ..counter.said import was_said
 from ..standing.first_case import first_case
 from ..standing.lapsed import lapse_holds
+from ..standing.record import record_state
 from ..counter.clue import seen as clue_seen
 from ..counter.terms import job_kind, last_kind
 from ..endings.colour import heavier
@@ -85,6 +87,8 @@ def _at(state: State, world: World, c: When) -> str:
         return "edge" if at_edge(state, world) else "room"
     if c.years is not None:
         return years_reading(state, world)
+    if c.record is not None:
+        return record_state(state, world, c.record)
     if c.made is not None:
         return "made" if (state.made if c.made == "any" else dict(state.made).get(c.made)) else "unmade"
     if c.slept is not None:
@@ -120,10 +124,18 @@ def when_of(world: World, beat: str) -> When | None:
     return None if entry is None else entry.when
 
 
+def read_of(world: World, beat: str) -> When | None:
+    """`read_when` of the visit or scene `beat`, or None."""
+    entry = world.content.visit_by_id.get(beat) or world.content.scene_by_id.get(beat)
+    return None if entry is None else read_when(world.content, entry)
+
+
 def comes(state: State, world: World, beat: str) -> bool:
-    """`beat` comes to the counter now: it has no `when`, or its `when` holds. A return scene (`counter/aside.py`) comes
-    only while a remedy is set aside for its visit."""
+    """`beat` comes to the counter now: it has no `when`, or its `when` holds, and no earlier member of its variant
+    group's `when` holds (`Scene.variants`). A return scene (`counter/aside.py`) comes only while a remedy is set aside
+    for its visit."""
     visit = world.content.returning.get(beat)
     if visit is not None:
         return any(o.visit == visit and o.set_aside for o in state.ledger)
-    return holds(state, world, when_of(world, beat))
+    earlier = world.content.earlier.get(beat, ())
+    return holds(state, world, when_of(world, beat)) and not any(holds(state, world, when_of(world, e)) for e in earlier)

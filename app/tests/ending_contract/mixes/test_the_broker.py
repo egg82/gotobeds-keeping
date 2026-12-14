@@ -18,9 +18,10 @@ COLOURINGS = ["memories", "sleep", "years", "light"]
 
 
 def _in(colouring: str = "light", results: tuple[tuple[str, str], ...] = (),
-        terms: tuple[tuple[str, str], ...] = (), years: int = 0, slept: int = 0) -> State:
-    """The walked save with The broker fixed, coloured so, with `years` keepings and `slept` mornings paid."""
-    state = fixed("the_broker", "mix", colouring, None, results, terms)
+        terms: tuple[tuple[str, str], ...] = (), years: int = 0, slept: int = 0, hung: bool = True) -> State:
+    """The walked save with The broker fixed, coloured so, with `years` keepings and `slept` mornings paid, and Kit's
+    ring hung unless `hung` is False."""
+    state = fixed("the_broker", "mix", colouring, None, results, terms, hung)
     return replace(state, workings=tuple((d, "keeping") for d in range(1, years + 1)), slept=tuple(range(2, 2 + slept)))
 
 
@@ -50,7 +51,7 @@ def test_ebba_is_called_to_the_step_at_dusk_on_the_ending_day_and_the_skip_passe
 def test_years_against_sleep_decides_whether_she_stays_and_memories_only_adds_its_sign(
         colouring: str, years: int, slept: int, after: list[str]):
     seen = _ours(_in(colouring, years=years, slept=slept), CANDLEMAS)
-    closing = {"broker_goes": "broker_close_goes", "broker_light": "broker_close_stays_light"}.get(after[0], "broker_close_stays")
+    closing = {"broker_goes": "broker_close_goes", "broker_light": "broker_close_stays_light_hang"}.get(after[0], "broker_close_stays_hang")
     assert seen == ["broker_candlemas", "broker_queue", *after, closing]
 
 
@@ -58,13 +59,18 @@ def test_the_ending_day_opens_on_the_calling_then_kit_then_maud():
     assert _ours(_in("years"), ENDING_DAY) == ["broker_calling", "broker_kit_kept", "broker_maud_same"]
 
 
-def test_exactly_one_kit_fate_shows_for_every_result_his_visits_can_leave():
+def test_a_ring_that_gave_way_at_michaelmas_has_wat_say_so_in_place_of_kit_still_nine():
+    assert _ours(_in("years", hung=False), ENDING_DAY) == ["broker_calling", "broker_kit_gave", "broker_maud_same"]
+
+
+@pytest.mark.parametrize("hung", [True, False])
+def test_exactly_one_kit_fate_shows_for_every_result_his_visits_can_leave(hung: bool):
     w = shipped_world()
-    fates = {f"broker_kit_{k}": k for k in ("grows", "saltcote", "easy_end", "kept")}
+    fates = {f"broker_kit_{k}": k for k in ("grows", "saltcote", "easy_end", "kept", "gave")}
     for colouring in COLOURINGS:
         for results in result_sets("wat_kit_grow", "wat_kit_cough"):
-            state = _in(colouring, results=tuple(results.items()))
-            assert [fates[f] for f in fates if comes(state, w, f)] == [kit_fate(results)], (colouring, results)
+            state = _in(colouring, results=tuple(results.items()), hung=hung)
+            assert [fates[f] for f in fates if comes(state, w, f)] == [kit_fate(results, hung)], (colouring, results)
 
 
 def _maud(results: dict[str, str]) -> str:

@@ -9,13 +9,14 @@ steered to each list entry it names through that entry's `learned` (`engine/endi
 its own. A visit aimed unmet, or a scene, is held out by its own `when` (`steering/held_out.py`), unless that lets go a
 visit another condition names in other states. A condition on a promise lapsed is steered by making that promise and leaving it undone (`steering/lapsed.py`);
 `"never"` has no aims of its own. A condition on the season, the weather or a feast or event is steered by nothing either: the day a beat is
-placed on fixes it, so a run plays the other conditions' aims and the beat comes on that day or not."""
+placed on fixes it, so a run plays the other conditions' aims and the beat comes on that day or not. A base with
+variants reads its `when` narrowed by them and gets one "otherwise" run, not one per state (`steering/otherwise.py`)."""
 
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import State, When, World, when_of
+from gotobeds_app.engine import State, When, World, read_of
 from gotobeds_app.engine.endings.fixed import fate_entries
 
 from ..run import Failure, Run, steps
@@ -24,6 +25,7 @@ from ..sweep.shard import mine, pick
 from .holds.guided import LAPSED, is_guided
 from .holds.late import after_aims, seed_after
 from .memories import memory_aims
+from .steering.otherwise import runs
 from .pool import Steer, play_judged
 from .rivals import rivals
 from .steer import Aim
@@ -81,7 +83,7 @@ def unsteered(world: World, beat: str, c: When, state: str) -> bool:
     """Condition `c` of `beat`, or another condition of its `when`, reads the save (`reads_save`), or `c` names a first
     offer or scene `unmet` that no run can hold short (`trust.short_aims`) nor hold out by its own `when`
     (`steering/held_out.py`): no run is steered to it."""
-    when = when_of(world, beat)
+    when = read_of(world, beat)
     return (reads_save(c) or when is not None and any(reads_save(o) for o in when.conditions)
             or unmet_first(world, beat, c, state) and short_aims(world, c.beat or "") is None
             and not held_apart(world, beat, c.beat or ""))
@@ -125,11 +127,12 @@ def _ahead(library: Library, world: World, beat: str, c: When, state: str, day: 
 
 
 def gated(world: World) -> tuple[tuple[str, int, When], ...]:
-    """Each beat with a `when` that a played day places, with that day, in day then slot order."""
+    """Each beat with a `when` that a played day places, with that day and what it reads (`read_of`), in day then slot
+    order: a base whose variants key a beat is one, with a `when` of its own or not."""
     out: list[tuple[str, int, When]] = []
     for d in world.content.days.played:
         for beats in d.beats.values():
-            out += [(b, d.day, w) for b in beats if (w := when_of(world, b)) is not None]
+            out += [(b, d.day, w) for b in beats if (w := read_of(world, b)) is not None]
     return tuple(out)
 
 
@@ -151,7 +154,7 @@ def aims(world: World, beat: str, state: str) -> tuple[Aim, ...]:
     seen, queue = {beat}, [beat] if state != "unmet" else []
     while queue:
         at = queue.pop(0)
-        up = when_of(world, at)
+        up = read_of(world, at)
         if up is None:
             continue
         ahead = [c.beat for c in up.conditions if c.beat is not None and c.beat not in seen]
@@ -217,23 +220,23 @@ def check_branches(library: Library, only: frozenset[str] | None = None,
             NOT_CHECKED[SAVE_STATE_UNSTEERED] = ("no steered run sleeps through a morning, finds a shelf's clue, lets a ring lapse or hears a news line: "
                                                  + ", ".join(save_state_beats(world)))
             continue
-        for i, c in enumerate(conds):
-            for state in (x for x in c.states if states is None or x in states):
-                if condition_kind(c) == "placed":
-                    continue
-                extra = _ahead(library, world, beat, c, state, day)
-                if extra is None:
-                    continue
-                aimed = [(o, raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
-                rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
-                held = {b for b, _ in extra[0]}
-                named = {o.beat: s for o, s in aimed if o.beat}
-                body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left")
-                             and not (a[1] == "left" and named.get(a[0], "left") not in ("left", "unmet", "none")))
-                late = after_aims(world, [o.beat for o, s in aimed if s == "unmet" and o.beat])
-                steers.append((seed_after(world, late, SEED), f"{KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
-                               (*late, *extra[0], *body, *performed(world, beat), *rest, *extra[1])))
-                judges.append(_judge(world, beat, c, state))
+        for i, state in runs(world, beat, conds, states):
+            c = conds[i]
+            if condition_kind(c) == "placed":
+                continue
+            extra = _ahead(library, world, beat, c, state, day)
+            if extra is None:
+                continue
+            aimed = [(o, raw(world, o, state if j == i else o.states[0])) for j, o in enumerate(conds)]
+            rest = left_alone(world, (o.beat for o, _ in aimed if o.beat), beat)
+            held = {b for b, _ in extra[0]}
+            named = {o.beat: s for o, s in aimed if o.beat}
+            body = tuple(a for a in together(world, aimed, day) if a[0] not in held and a != (beat, "left")
+                         and not (a[1] == "left" and named.get(a[0], "left") not in ("left", "unmet", "none")))
+            late = after_aims(world, [o.beat for o, s in aimed if s == "unmet" and o.beat])
+            steers.append((seed_after(world, late, SEED), f"{KIND[condition_kind(c)]}:{beat}:{state}", day + 1,
+                           (*late, *extra[0], *body, *performed(world, beat), *rest, *extra[1])))
+            judges.append(_judge(world, beat, c, state))
     keep = mine([(s[0], s[1]) for s in steers])
     return tuple(play_judged(library, pick(steers, keep), pick(judges, keep), jobs, checked))
 

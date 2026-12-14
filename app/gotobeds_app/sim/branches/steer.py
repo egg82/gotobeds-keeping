@@ -13,7 +13,7 @@ from gotobeds_app.engine import (
 )
 from gotobeds_app.minigames import bottle, forget, ring
 
-from ..players import Player, source_for, working_player
+from ..players import Player, obliging_serve, source_for, working_player
 from ..players.picks import take
 from .holds.guided import LAPSED, leaves_alone
 from .holds.late import AFTER
@@ -192,11 +192,12 @@ def _spares_years(state: State, world: World, aims: tuple[Aim, ...], command: Co
     return owed == 0 or room is not None and room >= owed
 
 
-def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, delays: bool = False) -> Player:
+def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, delays: bool = False,
+            obliging: bool = False) -> Player:
     """A player that plays each aimed beat into its state and otherwise plays as `diligent` does. It never waits, since
     a wait lets an aimed beat go unplayed, unless `waits`. Unless `walks`, it also never takes a working that brings the
     years to the limit: the walk into the marsh at dawn leaves no later beat to come. With `delays`, it sets a held remedy aside for a
-    commission only on its due day (`working_player`)."""
+    commission only on its due day (`working_player`). With `obliging`, it serves each ordinary customer what they asked."""
     avoid = frozenset(a for a, s in aims if leaves_alone_after(s))
     handed = frozenset(aims)
     unmet = tuple(a for a, s in aims if s == UNMET)
@@ -214,6 +215,9 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
         if command is not None:
             return command
         command = working_player(state, library, world, rng, obliging=False, avoid=avoid | held_back(state, world, unmet), delays=delays)
+        customers = world.content.customers
+        if obliging and isinstance(command, Serve) and customers is not None and command.visit in customers.visits:
+            command = obliging_serve(library, world.content.visit_by_id[command.visit], rng)
         if isinstance(command, WaitFor) and not waits or (
                 not walks and isinstance(command, Thread | Renew | CallBack) and takes_last_years(state, world)) or (
                 not _spares_years(state, world, aims, command)):

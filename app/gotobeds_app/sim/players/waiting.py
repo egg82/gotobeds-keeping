@@ -1,6 +1,6 @@
 """The waits a player draws among: `waitable`'s listing kept for one state, the ids it lists, and the day each lands on."""
 
-from gotobeds_app.engine import State, Waitable, World, waitable
+from gotobeds_app.engine import State, Waitable, World, holds_through, waitable
 
 _waits_of: list[tuple[State, World, tuple[Waitable, ...]]] = []
 
@@ -26,3 +26,10 @@ def arrival(state: State, world: World, wait: Waitable) -> int:
         return wait.preview.arrives.day
     arrival = world.calendar.next_start(state.day, wait.id) if wait.refused == "no_sourcing_on_arrival" else None
     return 10**9 if arrival is None else arrival
+
+
+def ring_horizon(state: State, world: World) -> int:
+    """The last day a wait may arrive on without leaving a hanging ring unrenewed: the earliest day a ring still on the
+    wall gives way (a ring with no due date never does)."""
+    lasts = (last for h in state.wall if (last := holds_through(world, h)) is not None and last >= state.day)
+    return min(lasts, default=state.day + 10**6)

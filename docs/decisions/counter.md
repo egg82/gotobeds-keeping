@@ -98,6 +98,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   fewer looks, and the serve still costs its hour. A second customer fitting into the slot was also ruled out, since it
   makes the seeded draw depend on play. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
   offer, or a reply that owes work, pays, asks terms or credits a patron (`app/gotobeds_app/content/customers/checks.py`).
+- **A story answer is free unless its reply carries `hours`** (design ruling on #1100, on the #428 rule that a story serve
+  takes no hours): `hours` is the shop's own time spent, a positive whole number on a reply that concludes at once, read
+  through the same hours path as an ordinary customer's serve. `Serve` spends it and is refused as a wait is
+  (`not_enough_hours`, `slot_closed`); the counter view's `remedy_from` carries it per remedy (`hours`, kind `story`) and
+  the case's foot says "Takes 1 h" once that remedy is picked. Only the shop's time costs, never a patron's: Jory's coat
+  dried by the stove for an hour (`coat_dried_burns`) and burnt in a yard fire (`coat_wont_dry`) each take one. A pool
+  visit may not carry it (`not_plain`): its every serve already takes `SERVE_HOURS`.
 - **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone,
   and that customer always asks for the wrong remedy (`"customers_ask": "wrong"` on day one in `days.json`; design
   session ruling on #429): Bryony's guided First teaches that the ask isn't the need, so the first customer read alone
@@ -310,9 +317,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   go or acted on, a serve, a trade, a decline; a beat let go unreached writes nothing). A customer let go is met, so
   their arrival plays once in the game, even when a repeating scene of theirs is passed over again, and a story beat
   of theirs later opens with no second arrival (#482). The simulator fails an arrival that plays twice in a game, not
-  only in a day. Its case counts toward the diagnosis ramp and the recipe floor, but never
-  toward the promises kept that colour the shop's last morning: a walk-in served on the spot was never promised anything
-  (design ruling on #428; `docs/decisions/endings.md, "The patron who trusts you most picks the ending"`, Colouring).
+  only in a day. Its case counts toward the diagnosis ramp, the recipe floor
+  and the counter's record that colours the shop's last morning, as a serve right or wrong and, when promised and let
+  go or lapsed, a promise broken (design ruling on #1089, replacing #428's; `docs/decisions/endings.md, "The counter's
+  record"`).
 - **No draw is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the
   draw is a pure function of the seed (`chance.py`, `nth`): the same seed brings the same customers to the same slot, and no command records a draw.
 
@@ -498,6 +506,12 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   line on how the villager's first case of the season went: that line waits for their next ordinary visit.
 - **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
   Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
+- **A scene may collect through the same hand-over.** A scene's `collects` names a counter remedy its cast comes for: seen
+  with one held, it is taken from stock by `give`, the function a call-back hand-over runs, and the scene's result is
+  `"handed"` after its `"seen"`; with none held it takes nothing and stays `"seen"`, so its lines must read true without
+  the jar. Nan's day-33 scenes collect her linctus (#1100); an epilogue that asks whether she had it keys on `"handed"`,
+  never on `made`, since a forgetting blanks that. Load checks: `collects` names a remedy that exists, in a scene whose
+  cast holds someone who comes for it.
 - `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the
   call-back hands over with nothing set aside and the counter empty: the villager's return scene takes the counter and is
   played by that hand-over, so such a save replays to the same results.
@@ -525,8 +539,8 @@ time the counter is drawn, so it should key on state the visit does not itself c
 
 A diagnosis visit's request line may carry a `when` the same way, from its third line on (#1096): the first two are the ask
 and the signs, which a return says in other words and whose first names the case family. Request lines carry the grid's
-clues, so a gated request line needs a sibling in the same request gated on the same beat for exactly the other states
-that beat can stand in, with the same `points_at`; the content check `unpaired_request_when`
+clues, so a gated request line needs a sibling in the same request gated on the same beat, or the same ring's state
+(`engine.RING_STATES`, #1088), for exactly the other states that beat or ring can stand in, with the same `points_at`; the content check `unpaired_request_when`
 (`content/openings/requests.py`) refuses one without, and every path through a visit then reads the same grid. Maud's
 ankles on day 275 are the first: better by the angelica if the dropsy visit gave it, by her feet up otherwise.
 
@@ -610,7 +624,7 @@ the player can see or hear").
 
 An ask let go unanswered is echoed like one turned down (#1093): Hob's Moss (`echo_hob_moss_left`), his forgetting (`echo_hob_forget_left`) and Ivy's forgetting (`echo_ivy_forget_left`) each have a scene on the day their declined echo stands, keyed on `"left"`. Where Hob was never brought to ask about Moss (Wat's offer declined, let go, never answered, or never made because Wat was not brought close by day 149), `echo_hob_moss_unasked` has him say she is gone; it names those states of Wat's offer as well as `hob_moss` standing `"unmet"`, since the branch check steers each condition it does not aim at to its first listed state. The branch check reaches Wat's offer unmet by holding his trust short on its day.
 
-A `when` has no negation, so a scene that steps aside for its variants is their "otherwise": it is placed after them in the same slot and keys on each of them standing `"unmet"`, so it plays exactly when none of them did. Listing the other states of the variants' beats by hand does not work for a scene: the branch check steers every condition but the one it aims at to its first listed state, and a hand-listed AND of two beats leaves a state it cannot reach. `tests/content/regulars/test_stepping_aside.py` holds that exactly one of a base and its variants plays in every state its beats can stand in, playing them in slot order. A line inside a visit's opening still lists the states by hand, since its siblings are not beats. Tom's Lady Day passing (`tom_lady_day`) steps aside for his two coughing scenes this way. Tom's pool entries that waited on it seen also take it unmet (design ruling on #1090: the cough routes leave it unmet), except his stiff-door news, which leans on the passing and keeps `seen`.
+A `when` has no negation, so a base that steps aside for its variants names them in order (#1109): a scene's `"variants": [scene ids]`, an opening or request line's `{"line", "variants": [{"line", "when"}]}`. Each member of the group comes only while its own `when` holds and no earlier member's does, the base last: the rule the close's groups already keep (`engine/endings/close.py`, `_first`), now in `engine/passing/beat_state.py` `comes` and the opening and request pickers (`engine/counter/news.py`). No save field records it. A base reads its own `when` with each beat its variants key narrowed to the states none of them names (`content/variants/reads.py`), and every check asking which states a scene reads asks that (`engine.read_when`). The branch check gives a base one "otherwise" run (`sim/branches/steering/otherwise.py`) in place of a run per state. `content/variants/checks.py` holds the group's shape, and refuses a base whose variants leave it no state to read (`base_never_comes`): it would never play. A problem on a variant line names where it was written, `request[j].variants[k]` (`content/variants/paths.py`). Bases written before the field step aside by hand: they key on each variant standing `"unmet"` or list the other states, and `tests/content/regulars/test_stepping_aside.py` holds that exactly one of each such group plays in every state its beats can stand in, until each converts. Only the conversions that change no behaviour went first: nine scene bases and five opening lines (Lettice's price line once in each of her two cups openings), each proven by its old per-state runs giving byte-identical transcripts, and, where its hand list left a state out, a probe showing that state does not come. Thirty-six bases still step aside by hand and wait for a design ruling: seventeen of them leave out a state that does come, so are likely missing a reaction; seven cover every state but sit where the field cannot reach (the close, riding and news lines). Tom's Lady Day passing (`tom_lady_day`) steps aside for his two coughing scenes this way. Tom's pool entries that waited on it seen also take it unmet (design ruling on #1090: the cough routes leave it unmet), except his stiff-door news, which leans on the passing and keeps `seen`.
 
 Gran's death after a refused keeping is echoed (design ruling on #1025): `echo_gran_refused`, keyed on `bryony_keep_gran` standing `"declined"` or `"left"`, plays on the funeral day after the cottage echo's "Bryony comes in still dressed in black": a castless line (Bryony does not mention the morning, and neither do you), then Bryony's (Gran never knew she asked). A promise that lapsed has its own line, one per promise, read from `lapsed` (#1085; "A promise that lapsed is read from what was promised", below): `echo_gran_lapsed` when Bryony asked and `echo_gran_lapsed_offered` when the shop offered, each Bryony saying plainly that you said yes and it wasn't done, with no castless line before it (she does mention it) and no second "dressed in black". Where the cottage was kept, her word at the funeral (`bryony_after_funeral`) follows and says Gran was buried, so those two lines end on the undone promise; on every other cottage ending nothing else says it, so `echo_gran_lapsed_buried` and `echo_gran_lapsed_offered_buried` add that Gran is buried (design ruling on #1085). The castless line stays on the refusal, where she truly doesn't mention the ask. A keeping never reached stands `"unmet"`, not `"none"`, and has neither echo. The lines blame nobody, which means no accusation: a refusal line says nothing about the asking, and a lapse line states plainly that the shop said yes and it wasn't done, which is a fact, not blame.
 
@@ -692,8 +706,8 @@ echo says what happened next, so it is keyed on the ailment, never left to the "
   left to show reads as quiet and blocks nothing, so content with no lines placed yet leaves the ordinary echoes as they were.
 - **Who has them.** A content check (`app/gotobeds_app/content/customers/serious.py`) wants, for every villager and
   ailment among the serious pool visits, an echo naming `left` and one naming `missed`, and a `harmed` echo for every
-  villager with a `harms` reply. Until the lines are placed the missing ones (19 today) are a held list, `serious_held.json`, that only
-  shrinks: a gap beyond it is red, and so is an entry that has its echo.
+  villager with a `harms` reply. All are placed, so the held list, `serious_held.json`, is empty and stays
+  empty: a gap is red, and so is an entry that has its echo.
 - **Rejected:** echo scenes per visit (Wilf's thumb aside, which gets beat-keyed siblings of its own); a permanent loss,
   a death or a new person in a line: worse stays temporary and local (swelling, a sling, the smith's pliers).
 

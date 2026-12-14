@@ -17,7 +17,8 @@ import bryonyAtCounter from './fixtures/bryony_at_counter.json';
 import sundewArrived from './fixtures/sundew_arrived.json';
 
 // Tuesday afternoon, the bottles gone to Josiah as he went and a sleep tea made from the valerian still held: the herb bed and
-// Josiah's two lots, all takeable.
+// Josiah's two lots: the bed takeable, and the bed's and the carter's lots held back because the one remedy they would take is
+// the sleep tea Bryony waits on, so a payment must be named.
 const tuesday = counterFrom(cartAfternoon as StateView);
 assert.deepEqual(tuesday.sourcing.map((s) => s.id), ['herb_bed', 'carter_order', 'cart_spirits']);
 const [bed, cart] = tuesday.sourcing.map(sourceRowOf);
@@ -30,10 +31,9 @@ const ordered = (orderedCart as CommandResult).state;
 const shown = tuesday.sourcing[1]!;
 assert.equal(ordered.hours_left, tuesday.slot.hoursLeft - shown.hours);
 const held = (id: string): number => ordered.stock.find((s) => s.id === id)?.count ?? 0;
-// The tea is Bryony's (the card is held back, saying so), so the order names it as the payment; the card's "after" is the
-// unchanged stock, the default payment being refused.
-assert.deepEqual([shown.held_back, shown.held_for.map((h) => h.villager.id)], [true, ['bryony']]);
-assert.equal(held('sleep_tea'), 0, 'the payment named is the tea taken');
+assert.equal(shown.held_back, true);
+assert.equal(held('sleep_tea'), 0, 'the payment named is the one taken');
+assert.equal(held('salt'), 2);
 
 // The lots are cards with what each takes and how many the shop holds; the herb bed is not a lot. Buying one marks that lot
 // bought and no other, and the week strip names the cart's goods on its days.

@@ -69,8 +69,8 @@ Villagers, ingredients, counter remedies, recipes, lines, visits, scenes and the
 above holds unchanged. With content, the played days' visits and scenes come to the counter one at a time, and the
 commands `Next`, `Decline` (`counter/decline.py`), `Serve` and `Trade` act on them; their rules, refusal codes, the ledger of open commissions and the
 deadlines are in `counter/visits.py`. A guided First's visit at the counter refuses `Decline` of it, `Next`, `EndSlot`, `Wait` and `WaitFor` with `GUIDED_OPEN` (`counter/guided/__init__.py`). `counter(state, world)` is the beat at the counter (`counter/order.py`). A visit or scene whose `when`
-does not hold does not come; `standing(state, beat)` is where a beat stands and `when_of(world, beat)` its `when`
-(`passing/beat_state.py`). `State` also carries `beat`, `ledger`
+does not hold does not come; `standing(state, beat)` is where a beat stands and `when_of(world, beat)` its `when`,
+`read_of(world, beat)` the `when` it reads, a base scene's with the states its variants leave (`passing/beat_state.py`). `State` also carries `beat`, `ledger`
 (of `Open(visit, due)`) and `results` (`state.py`); `new_game` starts them at 0 and empty. Wire forms:
 `("next", {})`, `("decline", {"visit": str})`, `("serve", {"visit": str, "condition": str, "remedy": str})`, `("trade", {"visit": str})`, with
 `from_wire` refusing them as it refuses the others.
@@ -195,7 +195,7 @@ the workings bring Ebba's figure to, `stands_at(state, world, day)` where a fixe
 
 # Endings
 `ending(state, world) -> Reached | None` is the ending reached and its colouring (`endings/pick.py`), from the content's
-ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `door_state` (`NO_DOOR` when nobody stands there), one on `fiction` on `fiction_state`, one on `fate` on `endings/fixed.py`'s `fate_holds`; `colours_of`, `payments` and `promises_kept`: `endings/colour.py`; `has_scenes(content, ending)` whether an ending has any scene to play (`endings/after.py`), which an ending without them answers with its `card` on the ending day, and `about_ending(world, beat, ending)` whether a beat is one of them. `day_facts` and `is_shut` read the calendar with its closures keyed to the save's fixed ending; `years_ahead` counts how many game years after the save's today a day falls.
+ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `door_state` (`NO_DOOR` when nobody stands there), one on `fiction` on `fiction_state`, one on `fate` on `endings/fixed.py`'s `fate_holds`; `colours_of` and `payments`: `endings/colour.py`; `has_scenes(content, ending)` whether an ending has any scene to play (`endings/after.py`), which an ending without them answers with its `card` on the ending day, and `about_ending(world, beat, ending)` whether a beat is one of them. `day_facts` and `is_shut` read the calendar with its closures keyed to the save's fixed ending; `years_ahead` counts how many game years after the save's today a day falls.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -208,7 +208,7 @@ from .beat import KINDS as BEAT_KINDS, beat_kind
 from .commands.wire import from_wire, to_wire
 from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS, EARNED_BY, Achievement, Assessor, Book, Child, Customer, Customers, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, Unmet, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data, YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Term, Used, grimoire_from_data
 from .content import (
-    SOURCES, Content, ContentFormatError, called_name, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
+    SOURCES, Content, ContentFormatError, read_when, called_name, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, News, When, content_from_data, days_from_data,
     ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, ring_from_data, rumour_from_data, scene_from_data, villager_from_data, visit_from_data,
 )
@@ -242,10 +242,10 @@ from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
 from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fiction_state, fix
 from .endings.after import GAME_OVER, about_ending, frozen, has_scenes, scene_step
 from .endings.close import card_line, chosen as close_chosen, close_scenes, last_slot, over
-from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments, promises_kept
+from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
-from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, MADE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, standing, when_of
+from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, MADE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, read_of, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, short_of, stood_down, stopped
 from .stock import counted
 from .day import SLOT_HOURS, Slot
@@ -283,7 +283,7 @@ __all__ = [
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "YEARS_LEFT", "at_edge", "about_ending", "frozen", "GAME_OVER", "card_line", "close_chosen", "close_scenes", "last_slot", "over", "has_scenes", "scene_step",
     "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
     "Rumour", "rumour_from_data", "CERTAIN_DAYS", "WEEK_DAYS", "Arrival", "RumourDay", "Schedule", "SupplyDay", "arrivals_for", "arrivals_on", "expected_on", "offered", "recipe_for", "schedule", "short_between", "unsourced", "unsourced_between", "cart_days", "lots_on", "on_cart",
-    "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "yours_written", "standing", "when_of", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
+    "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "arriving", "met", "shown", "ListName", "full_name_of", "list_lines", "list_names", "yours_written", "standing", "when_of", "read_of", "read_when", "BANDS", "BOND", "band", "ASKED_STATES", "asking",
     "Renew", "Renewal", "in_week", "night_renewals", "renewals", "SLACK_DAYS", "holds_through", "hanging", "RING_STATES", "RETURNED_STATES", "SLEPT_STATES", "MADE_STATES", "CLUE_STATES", "ring_state",
     "SOURCING_SLOT", "Offer", "Source", "Sourcing", "feeds_owed", "offers", "sourceable", "Coming", "coming_on",
     "Release", "Released", "ReleaseWork", "Unthread", "is_shut", "mornings_slept", "morning_spent_by", "night_taken_by", "NightTaker", "NIGHT_TAKERS", "board_shown", "release_work", "StayUp", "StayUpOffer",
@@ -293,7 +293,7 @@ __all__ = [
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "next_reading", "readings", "spread", "sticks_next", "flips_next",
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Unmet", "Call", "book_back", "by_heart", "calls", "eve_of", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
-    "earned", "WORKING_KINDS", "first_daylight", "first_working", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
+    "earned", "WORKING_KINDS", "first_daylight", "first_working", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "binds_of", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_left_with_you", "stay_ring", "stayed", "stays_until",
     "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "tidy_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "LetItGo", "GUIDED_OPEN", "guided_open", "DECLINED", "is_offer",

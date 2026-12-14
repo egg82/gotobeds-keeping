@@ -8,6 +8,7 @@ from typing import Any
 from gotobeds_app.engine import (NO_CONTENT, Released, Reply, Scene, Slot, State, Visit, World, calendar_from_data,
                                  endings_from_data, grimoire_from_data, villager_from_data)
 from gotobeds_app.engine.standing.known import write
+from tests.visits_contract.build import FakeCase
 
 PATRONS = ("a", "b", "c", "d")
 DAY = 10
@@ -58,6 +59,11 @@ VISITS = (
 )
 
 
+CURED, ASKED = ("c1", "r1"), ("c1", "r2")
+"""The (condition, remedy) a serve gives for a visit's `cured` and `asked` replies."""
+CASE = FakeCase({CURED: "cured", ASKED: "asked"})
+
+
 class Rel:
     """A releasing whose every unthreading records `outcome`."""
 
@@ -85,7 +91,8 @@ def world(endings: dict[str, Any] | None = ENDINGS) -> World:
                                                                             "source": "draft"})),
                       visits=VISITS, scenes=(Scene("card", (), (), "draft"),), grimoire=grimoire_from_data(GRIMOIRE),
                       endings=None if endings is None else endings_from_data(endings))
-    return World(calendar_from_data(calendar_data()), content, releases={"rel": Rel("let_out"), "gran_rel": Rel("gran_free")})
+    return World(calendar_from_data(calendar_data()), content, releases={"rel": Rel("let_out"), "gran_rel": Rel("gran_free")},
+                 cases={"case": CASE})
 
 
 def on(day: int = DAY, trust: dict[str, int] | None = None, finished: dict[str, int] | None = None,

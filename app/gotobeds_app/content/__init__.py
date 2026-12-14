@@ -81,6 +81,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   before it that can has settled more than `engine.CERTAIN_DAYS` before its day; else the calendar could be wrong).
   A `when` on `years` (`returns/years_when.py`): `bad_value` at `<entry>.when.years` for a value but `"spent"` or `"left"`, `unknown_state` for a
   band not in `engine.YEARS_BANDS`, and for a visit `unsettled_state`; an idle vignette's `when` must be on `years` (`not_years`).
+  A `when` on `record` (`returns/record_when.py`): `unknown_id` at `<entry>.when.record` for a value but `"counter"` or
+  `"cause"`, `unknown_state` for a state that reading does not stand in, and for a visit `unsettled_state`.
   A `when` on `hold` likewise: `unknown_id` at `<entry>.when.hold` for a reading not in `engine.HOLD_BANDS`,
   `unknown_state` at `<entry>.when.is[j]` for a band that reading does not have, and for a visit `unsettled_state` there.
   A `when` on `asked` likewise: `unknown_id` at `<entry>.when.asked` for no villager, `unknown_state` for a state not
@@ -117,6 +119,9 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
   `second_chance_too_soon` at `visits[i]` unless it is placed after the first's last open day; `second_chance_unannounced`
   at `visits[i].unannounced` unless it is unannounced; `second_chance_when` at `visits[i].when` unless it waits on the first
   in the states of a miss alone (`engine/passing/stood.py`, `missed`: `unmet` and `left` for an ask, `none` and the outcomes that do not meet its real problem for a diagnosis).
+  `check_variants(content)` (`variants/checks.py`): `unknown_id`, `variant_twice`, `variant_not_beside_base` and `variant_without_when`
+  at `scenes[i].variants[k]`, `base_steps_aside_by_hand` at a base's `when`, `base_never_comes` at `scenes[i].variants`, `variant_points_elsewhere` at `visits[i].request[j].variants[k]`;
+  a variant line's problems name where it was written, `opening[j].variants[k]` or `request[j].variants[k]` (`variants/paths.py`).
   `check_term_readers(content)` (`terms/readers.py`): `term_without_reader` at `visits[i]`, `detail` the kind, for a
   placed job offering a kind of term that no scene answers: one whose `when` names that patron's last terms in that
   kind (and the job's own beat, after the patron's first terms job), placed after the job is settled and no later than
@@ -257,7 +262,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      (`grimoire_checks.py`) `forgetting_lets_go` at `grimoire.entries[i].learned.is[j]` for a list entry keyed on a
      forgetting's outcome.
   13. Returns (`returns/checks.py`): a visit that hands over a remedy names a return scene of its own with its villager
-     in the cast and no `when`, and only such a visit names one.
+     in the cast and no `when`, and only such a visit names one; a scene's `collects` names a remedy that exists
+     (`unknown_id`) and a scene whose cast holds one who comes for it (`not_a_collector`).
   14. Arrivals (`arrivals/checks.py`): `unknown_id`, `arrival_unvoiced` and `arrival_entrances`, as it says; an arrival's
      lines count as heard, said in the shop's voice or the villager's own.
   15. Days passed (`days_passed/checks.py`, `days_passed/passage_checks.py`): `unknown_id`, `not_shop` and

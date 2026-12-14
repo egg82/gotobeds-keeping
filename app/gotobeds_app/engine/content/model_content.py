@@ -4,6 +4,7 @@ from `model.py` or its kind's own module."""
 from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import cached_property
+from types import MappingProxyType
 
 from .assessor import Assessor
 from .kinds.customers import Customers
@@ -21,6 +22,7 @@ from .book import EMPTY_BOOK, Book
 from .model_grimoire import EMPTY_GRIMOIRE, Grimoire
 from .model_stock import CounterRemedy, Ingredient, Recipe, Ring, Sourcing
 from .model import Line, Villager, Visit
+from .model_when import When
 from .model_days import Days, PlayedDay, Riding, Rumour, Scene
 
 
@@ -68,6 +70,10 @@ class Content:
     """What stands in each of the room's places as the story goes (`kinds/dressing.py`); None: the room is never dressed."""
     lots: Lots | None = None
     """Which of a calendar event's sourcings come on each of its days (`kinds/lots.py`); None: all of them, every time."""
+    reads: Mapping[str, When] = MappingProxyType({})
+    """What each base scene reads, set by the loader: its own `when` with, for each beat a
+    variant keys, a condition on the states of that beat no variant names. A scene not here reads its own `when`
+    (`read_when`)."""
 
     @cached_property
     def visit_by_id(self) -> dict[str, Visit]:
@@ -110,6 +116,16 @@ class Content:
         return frozenset(b.id for b in (*self.scenes, *self.visits) if b.heavy)
 
     @cached_property
+    def earlier(self) -> dict[str, tuple[str, ...]]:
+        """For each member of a scene's variant group, the members before it: its base's variants in order, the base
+        last (`Scene.variants`); the first group in data order."""
+        out: dict[str, tuple[str, ...]] = {}
+        for s in self.scenes:
+            for k, member in enumerate((*s.variants, s.id) if s.variants else ()):
+                out.setdefault(member, (*s.variants, s.id)[:k])
+        return out
+
+    @cached_property
     def scene_by_id(self) -> dict[str, Scene]:
         return {s.id: s for s in self.scenes}
 
@@ -126,3 +142,10 @@ class Content:
     def riding_by_day(self) -> dict[int, tuple[tuple[Riding, tuple[str, ...]], ...]]:
         """Each riding scene with the beats a played day places of its villager, worked out once per day (`counter/riding.py`)."""
         return {}
+
+
+def read_when(content: Content, entry: Scene | Visit) -> When | None:
+    """What `entry` reads: its own `when`, or for a base scene with variants that `when` with the states of each beat its
+    variants key that none of them names (`Content.reads`). A check asking which states of a beat an entry reads asks
+    this, never `entry.when`; a check of the data as written reads `entry.when`."""
+    return content.reads.get(entry.id, entry.when)

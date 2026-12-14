@@ -203,18 +203,21 @@
    {
     "remedy": "willow",
     "kind": "shelf",
+    "hours": 1,
     "needs": [],
     "squeeze": null
    },
    {
     "remedy": "mustard",
     "kind": "shelf",
+    "hours": 1,
     "needs": [],
     "squeeze": null
    },
    {
     "remedy": "witch_hazel",
     "kind": "shelf",
+    "hours": 1,
     "needs": [],
     "squeeze": null
    }

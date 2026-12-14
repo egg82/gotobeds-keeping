@@ -1,4 +1,5 @@
-"""Sourcing comes true as shown: a `Source` is accepted exactly when `offers` listed it with no refusal, and an
+"""Sourcing comes true as shown: a `Source` is accepted exactly when `offers` listed it with no refusal (or only `held_for_promise`,
+for one naming its payment), and an
 accepted one spends the hours it showed, takes the remedy it showed and brings what it listed (cut by a cap as shown), at once or, for one that
 arrives later, as coming on the day it showed (docs/decisions/principles.md, "Every shown number comes true")."""
 
@@ -24,7 +25,7 @@ def _moved(before: State, after: State, shown_takes: str | None, shown: Offer) -
 
 def attempt_source(state: State, command: Source, world: World) -> tuple[State | None, list[Violation]]:
     shown = next((o for o in offers(state, world) if o.sourcing.id == command.sourcing), None)
-    listed = shown is not None and shown.refused is None
+    listed = shown is not None and (shown.refused is None or (shown.refused == "held_for_promise" and command.pays is not None))
     try:
         after = apply(state, command, world)
     except Refused as refused:
@@ -33,8 +34,6 @@ def attempt_source(state: State, command: Source, world: World) -> tuple[State |
         if shown is not None and shown.refused != refused.reason:
             return None, [Violation(SOURCE_SHOWN, f"{command.sourcing}: listed {shown.refused}, refused as {refused.reason}")]
         return None, []
-    if shown is not None and shown.refused == "held_for_promise" and command.pays is not None:
-        return after, []
     if shown is None or not listed:
         return after, [Violation(SOURCE_SHOWN, f"{command.sourcing}: not listed as accepted, accepted")]
     found = [Violation(SOURCE_SHOWN, f"{command.sourcing}: {w}") for w in _moved(state, after, command.pays or shown.takes, shown)]
