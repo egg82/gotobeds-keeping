@@ -127,6 +127,8 @@ whose heading is not in that file.
   only passing time and plays only that ending's scenes.
 - [The counter's record](decisions/endings.md): one whole-year reading of the counter, right serves and broken
   promises, banded kept, mixed or poor with the cause of a poor one, for every line that judges the counter.
+- [Endings read where Ebba stands](decisions/endings.md): Nine nights' walk and the broker's arrival line play only while
+  she is out on the causeway; Bryony's walk-past reports need her to have asked.
 
 ## The marsh, Ebba's list and the law: [decisions/marsh.md](decisions/marsh.md)
 
