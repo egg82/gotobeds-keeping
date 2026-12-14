@@ -16,13 +16,14 @@ from .callings import BottleCalling, callings_from_data, check_callings
 from .daylight import check_daylight
 from .cases import cases_from_data, serious_of
 from .ceilings import check_ceilings
+from .source_checks import check_capped
 from .checks import Problem, check_content
 from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingKnot, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
 from .known.checks import check_known
-from .forgettings import HearthForgetting, HearthSmoke, check_affordable, check_forgettings, forgettings_from_data
+from .forgettings import HearthForgetting, HearthSmoke, check_affordable, check_bound, check_forgettings, forgettings_from_data
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
 from .endings.let_go_checks import check_let_go
@@ -43,6 +44,8 @@ from .news.calendar_when import check_calendar_whens
 from .dressing.checks import check_dressing
 from .openings.checks import check_openings
 from .openings.requests import check_requests
+from .variants.checks import check_variants
+from .variants.reads import with_reads
 
 DATA = Path(__file__).with_name("data")
 IN_FOLDER = {"idle": Path("front", "idle.json"), "shelves": Path("front", "shelves.json"), "endings": Path("story", "endings.json"),
@@ -140,13 +143,15 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
     callings = callings_from_data(_read(callings_file)) if callings_file.exists() else {}
     forgettings_file = data_dir / "workings" / "forgettings.json"
     forgettings = forgettings_from_data(_read(forgettings_file)) if forgettings_file.exists() else {}
+    content = with_reads(content, threadings, unthreadings, callings, forgettings)
     problems = (check_content(content, cal, cases) + check_threadings(threadings) + check_rings(content, threadings)
                 + check_unthreadings(content, unthreadings) + check_tied_released(content, threadings, unthreadings)
                 + check_book(content, cal)
                 + check_callings(content, callings) + check_daylight(content, {"bottle": callings, "knot": {k: RingKnot(threadings[k]) for k in knots},
                                                                   "smoke": {k: HearthSmoke(c) for k, c in forgettings.items() if c.smoke}})
                 + check_knots(content, threadings, knots) + check_forgettings(content, forgettings)
-                + check_affordable(content, cal, forgettings)
+                + check_affordable(content, cal, forgettings) + check_bound(content, cal, forgettings)
+                + tuple(check_capped(content, callings, forgettings))
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_calendar_whens(content, cal) + tuple(check_news_seasons(content, cal))
                 + tuple(check_news_order(content, cal)) + tuple(check_first_cases(content, cases, cal))
                 + check_deadlines(content, cal) + tuple(check_known(content, cal))
@@ -157,7 +162,7 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_term_readers(content) + check_second_chances(content)
                 + tuple(check_let_go(content, threadings, unthreadings, callings, forgettings))
                 + check_endings(content, cal) + check_achievements(content) + tuple(check_dressing(content)) + tuple(check_openings(content))
-                + tuple(check_requests(content, threadings, unthreadings, callings, forgettings))
+                + tuple(check_requests(content, threadings, unthreadings, callings, forgettings)) + tuple(check_variants(content))
                 + _sizes(data_dir, content, cases, callings, threadings, unthreadings, forgettings))
     if problems:
         raise ContentCheckError(problems)

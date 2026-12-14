@@ -75,8 +75,8 @@ function whyNote(doc: Document, why: string | null): HTMLElement[] {
 
 /** One piece of night work as a slip on the table, with what it costs; it opens its surface while the rules allow. */
 function workSlip(doc: Document, work: WorkFacts | ReleaseFacts | CallFacts | ForgetFacts, actions: RoomActions): HTMLElement {
-  const note = !('kind' in work) ? '' : work.kind === 'release' ? work.later : work.kind === 'forget' ? work.short : '';
-  const later = [...(note !== '' ? [el(doc, 'span', 'k', note)] : []), ...whyNote(doc, work.why)];
+  const notes = !('kind' in work) ? [] : work.kind === 'release' ? [work.later] : work.kind === 'forget' ? work.short : [];
+  const later = [...notes.filter((n) => n !== '').map((n) => el(doc, 'span', 'k', n)), ...whyNote(doc, work.why)];
   const parts = [el(doc, 'span', 'k', [work.who, work.due].filter((s) => s !== '').join(' · ')), priceEl(doc, work.price), ...later];
   const fill = { name: work.title, visit: work.visit };
   if (!work.workable) return actionButton(doc, 'open_work', fill, 'obj case-slot work-slip', null, ...parts);

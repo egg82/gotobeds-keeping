@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import World, eve_of, when_of
+from gotobeds_app.engine import World, eve_of, read_of
 
 from ..run import Failure, Run, play
 from ..branches.check import Branch, together
@@ -70,7 +70,7 @@ def targets(world: World) -> tuple[Target, ...]:
     chosen = {p.stage: p.chooses for p in load_policies() if p.stage is not None}
     out = [Target(s.scene, s.id, s.level, told, chosen.get(s.id, ())) for s in law.stages]
     if law.warning is not None:
-        when = when_of(world, law.warning)
+        when = read_of(world, law.warning)
         eves = tuple((v, v) for v in cobb_visits(world) if any(eve_of(world, d, v) for d in played))
         last = max((max(d for d in played if d < v) for v, _ in eves), default=1)
         ahead = together(world, [(c, c.states[0]) for c in when.conditions], last) if when else ()

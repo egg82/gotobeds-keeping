@@ -10,7 +10,7 @@ that lets the ring go can burn: `let_go_unplayed` at `endings.close.pool[g]`, de
 from collections.abc import Iterator, Mapping
 from dataclasses import replace
 
-from ...engine import Content, Visit, When, close_scenes
+from ...engine import Content, Visit, When, close_scenes, read_when
 from ...minigames import forget, ring
 from ..callings import BottleCalling
 from ..problem import Problem
@@ -41,7 +41,7 @@ def _unplayed(content: Content, threadings: Mapping[str, ring.Case], unthreading
     for g, group in enumerate(pool):
         variants: dict[tuple[str, ...], list[tuple[When, ...]]] = {}
         for s in map(content.scene_by_id.__getitem__, group.scenes):
-            conditions = () if s.when is None else s.when.conditions
+            conditions = () if (w := read_when(content, s)) is None else w.conditions
             variants.setdefault(tuple(repr(c) for c in conditions if c.beat is None), []).append(conditions)
         missing: set[tuple[str, str]] = set()
         for scenes in variants.values():
@@ -128,5 +128,5 @@ def _pins(conditions: tuple[When, ...]) -> dict[str, frozenset[str]]:
 
 def _can_follow(content: Content, beat: str, known: Mapping[str, frozenset[str]]) -> bool:
     visit = content.visit_by_id.get(beat)
-    when = visit.when if visit is not None else content.scene_by_id[beat].when
+    when = read_when(content, visit if visit is not None else content.scene_by_id[beat])
     return when is None or all(x.beat is None or x.beat not in known or known[x.beat] & set(x.states) for x in when.conditions)

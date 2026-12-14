@@ -4,9 +4,12 @@ shop holds of each before and after."""
 
 from pydantic import BaseModel
 
+from typing import Literal
+
 from ... import engine
+from ...engine.supply.needs import held_for
 from ..day_views import DayView, day_at
-from .items import HoldingView, IngredientView, PriceView, holding_view, price_view
+from .items import HoldingView, IngredientView, PersonView, PriceView, holding_view, person, price_view
 
 
 class BringView(BaseModel):
@@ -24,6 +27,20 @@ class PayView(PriceView):
     """The words the bought line says it in ("bottle", "sleep tea")."""
     held: int
     """How many the shop holds now; 0 means it cannot be chosen."""
+
+
+class HeldForView(BaseModel):
+    """One thing a sourcing takes that the shop holds no more of than the open promises needing it need between them
+    (`engine/supply/needs.py`, `held_for`), and one of those promises: a payment named by no one never takes it."""
+
+    item: PriceView
+    villager: PersonView
+    """Whose promise it is."""
+    work: Literal["remedy", "forgetting", "waiting"]
+    """What is promised: a remedy whose recipe takes `item`, a forgetting whose bundle binds it, or (`waiting`) `item`
+    itself, a made remedy the villager is owed."""
+    remedy: PriceView | None
+    """The remedy promised, for `work` "remedy" and "waiting"; None for a forgetting."""
 
 
 class SourcingView(BaseModel):
@@ -46,7 +63,7 @@ class SourcingView(BaseModel):
     brings: list[BringView]
     """In content order."""
     cap: int | None
-    """The most of everything it brings, together, the shop may hold (the herb shelf's eight); None when it has no cap."""
+    """The most of each thing it brings the shop may hold (the herb shelf's three of each plant); None when it has no cap."""
     wants: list[PriceView]
     """What it takes one of, counter remedies or ingredients, the first the shop holds; empty when it takes nothing."""
     lot: bool
@@ -60,6 +77,12 @@ class SourcingView(BaseModel):
     holdings: list[HoldingView]
     """Each brought ingredient (unless it `arrives` later), then each thing wanted, with what the shop holds now and
     after a `source`."""
+    held_for: list[HeldForView]
+    """Each of `wants` held for an open promise, with each such promise, in `wants` then ledger order; empty when none
+    is. The pay picker names the promise under that choice, before the player commits to it."""
+    held_back: bool
+    """A `source` naming no payment is refused because every one of `wants` the shop holds is in `held_for`: the card
+    says whose. False otherwise."""
 
 
 def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer) -> SourcingView:
@@ -79,7 +102,16 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
                 for (x, n), (_, whole) in zip(offer.brings, s.brings, strict=True)],
         wants=(wants := [price_view(world, r) for r in s.wants]),
         holdings=[*(holding_view(state, after, world, x, "ingredient") for x, _ in s.brings if arrives is None),
-                  *(holding_view(state, after, world, r.id, r.kind) for r in wants)])
+                  *(holding_view(state, after, world, r.id, r.kind) for r in wants)],
+        held_for=[_held_for(world, r, o) for r in wants for o in held_for(state, world, r.id)],
+        held_back=offer.refused == "held_for_promise")
+
+
+def _held_for(world: engine.World, item: PriceView, promise: engine.Open) -> HeldForView:
+    villager = person(world.content, world.content.visit_by_id[promise.visit].villager)
+    remedy = None if promise.owes is None else price_view(world, promise.owes)
+    work = "forgetting" if promise.forgets is not None else "waiting" if promise.owes == item.id else "remedy"
+    return HeldForView(item=item, villager=villager, work=work, remedy=remedy)
 
 
 def sourcing_view(state: engine.State, world: engine.World) -> list[SourcingView]:

@@ -15,6 +15,8 @@ BURNABLE: tuple[str, ...] = ("reed", "myrtle")
 
 Verdict = Literal["done", "wish_kept", "wish_lost"]
 VERDICTS: tuple[str, ...] = ("done", "wish_kept", "wish_lost")
+HerbsFrom = Literal["shop", "asker"]
+HERBS_FROM: tuple[str, ...] = ("shop", "asker")
 
 
 @dataclass(frozen=True)
@@ -25,7 +27,8 @@ class Herb:
     door"), set on every herb that can burn in a forgetting, since each one burnt costs the worker a memory of their own;
     `effect` what its smoke does, as it reads after "smoke" ("sweetens the air"), set instead of `memory` on every herb that
     can burn in a smoke (`Case.smoke`); `icon` the id of the icon sheet's picture it is drawn with, None for its kind's; `rule` is its one shown line; `at` where its card sits on the hearth (`layout.py`: `x` a percentage of the bundle's width, `y`
-    in em from its top)."""
+    in em from its top); `ingredient` the herb-bed ingredient binding it into the bundle spends (None: a herb nothing in stock
+    pays for, such as reed or rue)."""
     id: str
     short: str
     memory: str | None
@@ -36,6 +39,7 @@ class Herb:
     passes_to: str | None
     rule: str
     at: tuple[float, float]
+    ingredient: str | None
 
 
 @dataclass(frozen=True)
@@ -97,6 +101,7 @@ class Case:
     """One bundle to burn. `burn` are the herbs whose memories the forgetting is for; `spare` those that must not burn;
     `wish`, when set, a herb the asker would rather keep, which the forgetting may take or leave. `outcomes[verdict]`
     is the authored `outcome` id of a forgetting done: `done` without a wish, `wish_kept` and `wish_lost` with one.
+    `herbs_from` is who supplies the herbs: `shop` (binding spends the herb bed) or `asker` (they bring the bundle).
     What it costs the worker is the engine's (Costs): a memory for each herb burnt. Build with `case_from_data`."""
     id: str
     herbs: tuple[Herb, ...]
@@ -106,6 +111,7 @@ class Case:
     wish: str | None
     outcomes: Mapping[str, str]
     guide: Guide | None
+    herbs_from: HerbsFrom = "shop"
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "outcomes", MappingProxyType(dict(self.outcomes)))
@@ -117,6 +123,14 @@ class Case:
     def smoke(self) -> bool:
         """The bundle is a smoke: its herbs hold effects, no memories (`parse.py`), so burning costs the worker nothing."""
         return any(h.effect is not None for h in self.herbs)
+
+    @property
+    def binds(self) -> tuple[str, ...]:
+        """The `ingredient` of each herb that names one, in herb order: what binding the bundle spends. None when the
+        asker brings the herbs."""
+        if self.herbs_from == "asker":
+            return ()
+        return tuple(h.ingredient for h in self.herbs if h.ingredient is not None)
 
     @property
     def height(self) -> float:

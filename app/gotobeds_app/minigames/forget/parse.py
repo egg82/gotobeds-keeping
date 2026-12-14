@@ -8,6 +8,7 @@ level.
                "memory": str,                       # a forgetting's herb: what the herb holds
                "effect": str,                       # a smoke's herb: what its smoke does
                "icon": str,                         # optional: the icon it is drawn with, else its kind's
+               "ingredient": str,                   # optional: the herb-bed ingredient binding it spends
                "catches_from": herb id,             # required for myrtle, refused otherwise
                "passes_to": herb id}, ...],         # optional, myrtle only
  "ties":     [{"id": str, "herbs": [herb id, herb id]}, ...],
@@ -15,7 +16,8 @@ level.
  "spare":    [herb id, ...],                        # not in burn
  "wish":     herb id,                               # optional: not moss, not in burn or spare
  "outcomes": {"done": outcome id} | {"wish_kept": outcome id, "wish_lost": outcome id},
- "guide":    {...}}                                 # optional: the guided First (`guide.py`)
+ "guide":    {...},                                 # optional: the guided First (`guide.py`)
+ "herbs_from": "shop" | "asker"}                    # optional, default "shop": who supplies the herbs (`Case.binds`)
 ```
 Ids are non-empty strings, unique within their list; a bundle holds 2 to `MAX_HERBS` herbs. Besides the shared codes
 (`..ring.fields.CaseFormatError`): `not_a_memory` for a herb that can burn with neither `memory` nor `effect` (each herb
@@ -27,14 +29,15 @@ spares a herb and names a wish too (a smoke spares one herb or names one wish), 
 `layout.SHORT_MOST` letters, `out_of_range` for a herb whose card does not sit wholly inside the bundle, `overlap` for
 two cards sharing ground at the narrowest width, `never_burns` for moss in `burn` or as the `wish`, `not_tied` for a
 myrtle's `catches_from` or `passes_to` with no tie to it, `self_tie` for a tie binding a herb to itself, and `bad_value`
-for a herb in both `burn` and `spare`, or a wish in either.
+for a herb in both `burn` and `spare`, or a wish in either. Whether `ingredient` names a herb-bed ingredient is the content
+checks' question, not the format's.
 """
 from typing import Any
 
 from ..ring.fields import CaseFormatError, choice, mapping, obj, rows, text, unique
 from . import layout
 from .guide import guide_from_data
-from .model import KINDS, Case, Herb, Kind, Tie
+from .model import HERBS_FROM, KINDS, Case, Herb, HerbsFrom, Kind, Tie
 
 MAX_HERBS = 9
 TOP = ("id", "herbs", "ties", "burn", "spare", "outcomes")
@@ -62,7 +65,7 @@ def _spot(data: Any, w: str) -> tuple[float, float]:
 
 
 def _herb(row: Any, w: str, ids: list[str]) -> Herb:
-    r = obj(row, w, ("id", "short", "kind", "rule", "at"), ("memory", "effect", "icon", "catches_from", "passes_to"))
+    r = obj(row, w, ("id", "short", "kind", "rule", "at"), ("memory", "effect", "icon", "catches_from", "passes_to", "ingredient"))
     kind = _kind(choice(r["kind"], w + ".kind", KINDS))
     if kind != "moss" and "memory" not in r and "effect" not in r:
         raise CaseFormatError(w + ".memory", "not_a_memory")
@@ -81,11 +84,12 @@ def _herb(row: Any, w: str, ids: list[str]) -> Herb:
     memory = text(r["memory"], w + ".memory") if "memory" in r else None
     effect = text(r["effect"], w + ".effect") if "effect" in r else None
     icon = text(r["icon"], w + ".icon") if "icon" in r else None
+    ingredient = text(r["ingredient"], w + ".ingredient") if "ingredient" in r else None
     short = text(r["short"], w + ".short")
     if len(short) > layout.SHORT_MOST:
         raise CaseFormatError(w + ".short", "too_long")
     return Herb(text(r["id"], w + ".id"), short, memory, effect, icon, kind, ends["catches_from"],
-                ends["passes_to"], text(r["rule"], w + ".rule"), _spot(r["at"], w + ".at"))
+                ends["passes_to"], text(r["rule"], w + ".rule"), _spot(r["at"], w + ".at"), ingredient)
 
 
 def _check_readings(herbs: tuple[Herb, ...], spare: tuple[str, ...], wish: str | None) -> None:
@@ -161,7 +165,7 @@ def _outcomes(data: Any, wish: str | None) -> dict[str, str]:
 
 def case_from_data(data: Any) -> Case:
     """The `Case` that `data` describes, or `CaseFormatError`."""
-    top = obj(data, "", TOP, ("wish", "guide"))
+    top = obj(data, "", TOP, ("wish", "guide", "herbs_from"))
     given = rows(top["herbs"], "herbs")
     if len(given) < 2:
         raise CaseFormatError("herbs", "too_few")
@@ -185,4 +189,5 @@ def case_from_data(data: Any) -> Case:
     wish = _wish(top, herbs, burn, spare)
     _check_readings(herbs, spare, wish)
     guide = guide_from_data(top["guide"], ids, [t.id for t in ties]) if "guide" in top else None
-    return Case(text(top["id"], "id"), herbs, ties, burn, spare, wish, _outcomes(top["outcomes"], wish), guide)
+    herbs_from: HerbsFrom = "asker" if "herbs_from" in top and choice(top["herbs_from"], "herbs_from", HERBS_FROM) == "asker" else "shop"
+    return Case(text(top["id"], "id"), herbs, ties, burn, spare, wish, _outcomes(top["outcomes"], wish), guide, herbs_from)

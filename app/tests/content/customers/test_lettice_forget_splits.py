@@ -3,12 +3,14 @@ result hears the remembering one, unmet and owed included, so no save hears neit
 (docs/decisions/endings.md, "The patron who trusts you most picks the ending")."""
 from dataclasses import replace
 
-from gotobeds_app.engine import When
+from gotobeds_app.engine import When, read_when
 from gotobeds_app.engine.content.model_days import Scene
 from gotobeds_app.services import shipped
 from tests.ending_contract.shipped_walk import results_of
 
 WORLD = shipped().world()
+SCENES = [replace(s, when=read_when(WORLD.content, s)) for s in WORLD.content.scenes]
+"""Each scene with the `when` it reads: a base with variants reads the states they leave (`content/variants/reads.py`)."""
 STANDING = [*results_of("lettice_forget"), "unmet", "owed"]
 """Every result the shipped visit can leave, and the two standings a beat without a result can have."""
 TELLS_ONE_RESULT = {"epi_lettice_refused_marsh"}
@@ -35,7 +37,7 @@ def _hears(split: list[Scene], standing: str) -> list[str]:
 
 
 def test_every_split_scene_covers_every_result_exactly_once() -> None:
-    splits = _splits(list(WORLD.content.scenes))
+    splits = _splits(SCENES)
     assert {x.id for g in splits for x in g} >= {"sent_cups_remembers", "led_lettice_remembers"} and len(splits) >= 7 and "brother_burnt" in STANDING and len(STANDING) >= 6
     for split in splits:
         for standing in STANDING:
@@ -45,7 +47,7 @@ def test_every_split_scene_covers_every_result_exactly_once() -> None:
 
 
 def test_a_planted_gap_in_a_split_is_caught() -> None:
-    split = next(g for g in _splits(list(WORLD.content.scenes)) if any(x.id == "sent_cups_remembers" for x in g))
+    split = next(g for g in _splits(SCENES) if any(x.id == "sent_cups_remembers" for x in g))
     assert _hears(split, "owed")
     cut = [replace(s, when=_without(s, "owed")) for s in split]
     assert _hears(cut, "owed") == []

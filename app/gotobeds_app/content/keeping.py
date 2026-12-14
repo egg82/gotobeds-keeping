@@ -48,6 +48,10 @@ class RingKnot(RingKeeping):
         """A ring guide always walks to the tie-off, so any guide is a guided First."""
         return self.case.guide is not None
 
+    @property
+    def binds(self) -> tuple[str, ...]:
+        return ()
+
     def seal(self, plan: tuple[str, ...], /) -> Called:
         """The knot of `plan` (charm ids by place) tied off: its `outcome` id, or `tie`'s refusals, a ring that does not
         hold being `MISS`."""

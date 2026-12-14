@@ -7,6 +7,7 @@ from types import MappingProxyType
 
 from .model_days import News
 from .model_when import When
+from .model_stock import Term
 
 
 @dataclass(frozen=True)
@@ -176,21 +177,6 @@ class Reply:
 
 
 @dataclass(frozen=True)
-class Term:
-    """One thing the shopkeeper may ask a patron for night work: `kind` is `"rarity"` (`brings` goes into stock),
-    `"secret"` (the grimoire entry whose `learned` is `{"paid": id}` is written) or `"nothing"`, paid when the work
-    concludes. `name` is what the choice says (display text); `line` is the patron's answer."""
-    id: str
-    kind: str
-    name: str
-    line: str
-    brings: tuple[tuple[str, int], ...] = ()
-    """A rarity's (ingredient id, count) pairs; empty for any other kind."""
-    trust: tuple[str, ...] = ()
-    """The bands of the paying patron's trust it is offered in (`standing/patrons.py`); empty for every band."""
-
-
-@dataclass(frozen=True)
 class Pick:
     """One choice an ask visit offers before the asking is finished: `outcome` keys its `on_outcome` reply, `lines` are
     said when it is chosen, and `name` is what the choice says (display text)."""
@@ -264,8 +250,12 @@ class Visit:
     """The `when` each opening line carries (`counter/news.py`), or () when none does."""
     request_when: tuple[When | None, ...] = ()
     """The `when` each request line carries, or () when none does: a line is said only while its `when` holds
-    (`counter/news.py`, `request_lines`), and each has a sibling for the other states carrying the same clues
-    (`content/openings/requests.py`). The first two lines carry none."""
+    (`counter/news.py`, `request_lines`), and the same clues are said in every state (`content/openings/requests.py`,
+    `content/variants/checks.py`). The first two lines carry none."""
+    opening_before: tuple[tuple[int, ...], ...] = ()
+    request_before: tuple[tuple[int, ...], ...] = ()
+    """For each opening or request line, the positions of the earlier members of its variant group: it is said only
+    while none of their `when`s holds (`kinds/gated_lines.py`); () when no line has variants."""
     reaction: Mapping[str, tuple[str, ...]] = MappingProxyType({})
 
     def __post_init__(self) -> None:

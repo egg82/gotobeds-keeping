@@ -1,5 +1,6 @@
 """The stock kinds as frozen values: what a supply brings, an ingredient, a counter remedy, a recipe and a sourcing, and
-the keeping a ring holds on the back-room wall (Type Object, as in `model.py`)."""
+the keeping a ring holds on the back-room wall, and the terms a patron may pay for night work (Type Object, as in
+`model.py`)."""
 
 from dataclasses import dataclass
 
@@ -93,7 +94,7 @@ class Sourcing:
     verb: str = "Do it"
     """The word on its button: what the player does to take it up ("Buy" for a lot on the cart)."""
     cap: int | None = None
-    """The most of everything it brings, together, that the shop may hold after it (`supply/cap.py`); None: no cap."""
+    """The most of each thing it brings that the shop may hold after it (`supply/cap.py`); None: no cap."""
 
 
 @dataclass(frozen=True)
@@ -121,3 +122,18 @@ class Ring:
     calling_back: bool = False
     slack: int | None = None
     """Days it hangs slack from its due day before it gives way; None for the shared `back_room/wall.py` `SLACK_DAYS`."""
+
+
+@dataclass(frozen=True)
+class Term:
+    """One thing the shopkeeper may ask a patron for night work: `kind` is `"rarity"` (`brings` goes into stock),
+    `"secret"` (the grimoire entry whose `learned` is `{"paid": id}` is written) or `"nothing"`, paid when the work
+    concludes. `name` is what the choice says (display text); `line` is the patron's answer."""
+    id: str
+    kind: str
+    name: str
+    line: str
+    brings: tuple[tuple[str, int], ...] = ()
+    """A rarity's (ingredient id, count) pairs; empty for any other kind."""
+    trust: tuple[str, ...] = ()
+    """The bands of the paying patron's trust it is offered in (`standing/patrons.py`); empty for every band."""

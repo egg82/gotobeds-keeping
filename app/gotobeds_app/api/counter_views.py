@@ -9,6 +9,7 @@ from ..engine.counter.news import opening_lines
 from ..engine.marsh.written import item_fills, item_lines
 from ..engine.standing.first_case import given
 from .day_views import DayView, day_at
+from .views.sources import NeedView, need_views
 from .views.blank_list import BlankListView, blank_list_view
 from .views.forms.daylight import DaylightView, daylight_view
 from .views.wall.night_short import NightShortView, fits, night_short
@@ -60,6 +61,9 @@ class PickView(BaseModel):
     blanks: int | None
     """For a pick that promises the drink from Lettice's second cup (its reply `promises` `forget_ebba`): the jar labels the
     drink blanks, every recipe's, paid at the ending if her way's ending comes (`engine/endings/after.py`). None otherwise."""
+    needs: list[NeedView]
+    """The herb-bed plants taking the pick on spends (`engine.binds_of`): a smoke's bundle, bound as it is performed, or the
+    bundle of a forgetting it owes, burnt at night; each with what the shop lacks now. Empty for any other pick."""
 
 
 class OwingView(BaseModel):
@@ -203,6 +207,11 @@ def _given(state: engine.State, world: engine.World, villager: str) -> dict[str,
     return None if name is None else {"given": name}
 
 
+def _needs(state: engine.State, world: engine.World, visit: engine.Visit, outcome: str) -> list[NeedView]:
+    reply = visit.on_outcome.get(outcome)
+    return [] if reply is None else need_views(state, world, engine.counted(engine.binds_of(world, reply)))
+
+
 def counter_view(state: engine.State, world: engine.World) -> CounterView | None:
     beat = engine.counter(state, world)
     if beat is None:
@@ -228,7 +237,8 @@ def counter_view(state: engine.State, world: engine.World) -> CounterView | None
     shut = _sealed_until(state, world, visit)
     if asking is not None:
         ids = _promising(visit, asking.outcome or "")
-    picks = [PickView(pick=p.outcome, name=p.name, daylight=daylight_view(state, world, visit, p.outcome), blanks=_blanks(content, visit, p.outcome)) for p in visit.picks
+    picks = [PickView(pick=p.outcome, name=p.name, daylight=daylight_view(state, world, visit, p.outcome), blanks=_blanks(content, visit, p.outcome),
+                      needs=_needs(state, world, visit, p.outcome)) for p in visit.picks
              if (shut is None or not _night(visit.on_outcome.get(p.outcome))) and fits(state, world, visit, visit.on_outcome.get(p.outcome))
              ] if visit.kind == "ask" and asking is None else None
     trade = trade_view(state, world, visit) if visit.kind == "trade" else None

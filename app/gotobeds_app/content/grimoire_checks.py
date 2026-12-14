@@ -3,7 +3,7 @@ reasons and their `where` paths: `content/__init__.py`)."""
 
 from collections.abc import Iterator, Mapping
 
-from ..engine import YOURS, HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Concluded, Content, Entry, Found, Made, Met, Shown, Slot, State, Used, When, band
+from ..engine import YOURS, HOLD_BANDS, TRUST_FOR, WORKING_KINDS, Achievement, Concluded, Content, Entry, Found, Made, Met, Shown, Slot, State, Used, When, band, read_when
 from ..minigames import diagnosis, forget, ring
 from .callings import BottleCalling
 from .unthreadings import Unthreading
@@ -79,7 +79,8 @@ def _yours(content: Content, where: str, e: Entry) -> Iterator[Problem]:
     hardest = {x.id for x in content.endings.endings if x.kind == "everyone_else"} if content.endings else set[str]()
     beat = e.learned.beat if isinstance(e.learned, When) else None
     scene = next((s for s in content.scenes if s.id == beat), None)
-    if scene is None or scene.when is None or not any(c.ending in hardest for c in scene.when.conditions):
+    when = None if scene is None else read_when(content, scene)
+    if when is None or not any(c.ending in hardest for c in when.conditions):
         yield Problem(where, "not_hardest")
 
 

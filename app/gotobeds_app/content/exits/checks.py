@@ -25,7 +25,7 @@ them (`tests/content/test_exits.py`)."""
 
 from collections.abc import Iterator
 
-from ...engine import Calendar, Content, Visit, World
+from ...engine import Calendar, Content, Visit, World, read_when
 from ...engine.content.model import LEAVE_KINDS, OWN_ONLY_KINDS
 from ..problem import Problem
 from .held import sure
@@ -58,7 +58,7 @@ def reachable(v: Visit, world: World) -> set[str]:
 
 def _followed(content: Content, v: Visit) -> bool:
     """A scene that comes once `v` is traded carries the exit."""
-    return any(s.leaves is not None and s.when is not None and s.when.beat == v.id and "traded" in s.when.states
+    return any(s.leaves is not None and (w := read_when(content, s)) is not None and w.beat == v.id and "traded" in w.states
                for s in content.scenes)
 
 

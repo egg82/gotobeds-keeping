@@ -31,6 +31,13 @@ export function usesNeedsText(needs: NeedView[]): string {
   return [...(held.length > 0 ? [`uses ${namesText(held)}`] : []), ...(lacking.length > 0 ? [`needs ${namesText(lacking, true)}`] : [])].join(', ');
 }
 
+/** "Uses bog myrtle ×2": what a working's bundle binds that the shop holds (`short` 0), capitalised to stand as a price
+ * part; null when it holds none of them, so what it lacks is said only by `needsLines`. */
+export function usesPart(needs: NeedView[]): string | null {
+  const held = needs.filter((n) => n.short === 0);
+  return held.length === 0 ? null : `Uses ${namesText(held)}`;
+}
+
 /** One line per first source for what the stock lacks (`short` above 0), in the order the needs come: "Needs comfrey · Ebba's
  * herb bed, afternoons". Needs that share a first source share a line ("Needs angelica and comfrey · …"); a need nothing
  * brings in gets a line of its own with no source. Each line names only the first of an ingredient's sources, the one its

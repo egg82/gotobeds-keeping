@@ -6,17 +6,18 @@ from collections.abc import Iterator
 
 from ...engine import Content, When
 from ..problem import Problem
+from ..variants.paths import line_at
 
 
 def opening_whens(content: Content) -> list[tuple[str, str, When | None]]:
     """Every opening line's `when` with its `where` path and its visit's id, in content order."""
-    return [(f"visits[{i}].opening[{j}]", v.id, when) for i, v in enumerate(content.visits)
+    return [(f"visits[{i}].{line_at('opening', v.opening_before, j)}", v.id, when) for i, v in enumerate(content.visits)
             for j, when in enumerate(v.opening_when)]
 
 
 def request_whens(content: Content) -> list[tuple[str, str, When | None]]:
     """Every request line's `when` with its `where` path and its visit's id, in content order."""
-    return [(f"visits[{i}].request[{j}]", v.id, when) for i, v in enumerate(content.visits)
+    return [(f"visits[{i}].{line_at('request', v.request_before, j)}", v.id, when) for i, v in enumerate(content.visits)
             for j, when in enumerate(v.request_when)]
 
 

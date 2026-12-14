@@ -57,8 +57,8 @@ sourcing:   {"id", "name", "from": supply ("herb_bed", "event" or "forage"), "ho
              "brings": {ingredient id: int >= 1, ...} (at least 1), "wants"?: [remedy id, ...] (at least 1),
              "arrives_in_days"?: int >= 0 (default 0), "cap"?: int >= 1 (only where arrives_in_days is 0), "source"}
             a way of bringing stock in (`engine/supply/source.py`); wants: it takes one of the first the shop holds;
-            arrives_in_days: what it brings reaches stock at that many days' dawn; cap: the most of its brings, together,
-            the shop holds after it, the room going to what is held least (`engine/supply/cap.py`)
+            arrives_in_days: what it brings reaches stock at that many days' dawn; cap: the most of each thing it brings
+            the shop holds after it (`engine/supply/cap.py`)
 line:       {"id", "speaker": villager id | "shop", "mood": "neutral" | "glad" | "worried" | "sheepish" | "cross",
              "source", "backdrop"?: "counter" | "window" | "front" | "step" (the picture a scene's page draws behind
              the line), "figures"?: [post, ...] (at least 1; a still figure at each, 1 to 7 on the window, 0, the back
@@ -208,7 +208,7 @@ from .book import Book, LedgerEntry, Opening, Page, book_from_data
 from .error import SOURCES, ContentFormatError
 from .model_grimoire import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Used
 from .parse_grimoire import grimoire_from_data
-from .model_content import Content
+from .model_content import Content, read_when
 from .kinds.called import called_name
 from .model import DaylightForm, Line, News, Pick, Piece, Reply, Span, Term, Villager, Visit, When
 from .model_days import Days, PlayedDay, Riding, Rumour, Scene, Unplaced, Want
@@ -230,11 +230,12 @@ from .parse_entries import (
     villager_from_data,
 )
 from .kinds.days_data import days_from_data
-from .parse_visits import scene_from_data, visit_from_data
+from .kinds.scene_data import scene_from_data
+from .parse_visits import visit_from_data
 
 __all__ = [
     "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "Unmet", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Customer", "Customers", "PoolEchoes", "customers_from_data", "Figure", "figure_from_data", "Idle", "Vignette", "idle_from_data", "AT_NEED", "INTRODUCED_WHEN", "Introduction", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Paid", "Shown", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",
     "PlayedDay", "Recipe", "Reply", "DaylightForm", "Riding", "Term", "Ring", "ring_from_data", "Rumour", "rumour_from_data", "Scene", "Sourcing", "sourcing_from_data", "Span", "Supply", "Unplaced", "Want", "Villager", "Visit", "News", "content_from_data", "days_from_data",
     "ingredient_from_data", "line_from_data", "recipe_from_data", "remedy_from_data", "scene_from_data",
-    "villager_from_data", "visit_from_data", "When", "called_name",
+    "villager_from_data", "visit_from_data", "When", "called_name", "read_when",
 ]

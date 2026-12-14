@@ -1,16 +1,19 @@
 """Why a fork could not finish: for each thing the work needs that the search never held, where its sources were accepted
-or refused, and for night work, each night's refusal. Ids, days and codes only."""
+or refused, or the cap it asks past (`cap.past_cap`), and for night work, each night's refusal. Ids, days and codes only."""
 
-from gotobeds_app.engine import Open, Slot, State, World, call_work, forget_work, night_work, offers, recipe_for, release_work
+from gotobeds_app.engine import (
+    Open, Slot, State, World, call_work, counted, forget_work, night_work, offers, recipe_for, release_work,
+)
+from gotobeds_app.engine.supply.cap import past_cap
 
-from ..deadlines import calling_needs
+from ..deadlines import work_needs
 
 
-def _short(world: World, entry: Open) -> list[tuple[str, int]]:
-    """What the work uses up, with how many: the owed remedy's recipe's inputs, or a calling back's bottle stock."""
+def uses(world: World, entry: Open) -> list[tuple[str, int]]:
+    """What the work uses up, with how many: the owed remedy's recipe's inputs, or its night work's stock (`work_needs`)."""
     recipe = recipe_for(world, entry.owes) if entry.owes is not None else None
     stock = list(recipe.inputs) if recipe is not None else []
-    return stock + [(x, 1) for x in (calling_needs(world, entry.calls) if entry.calls is not None else ())]
+    return stock + list(counted(work_needs(world, entry)))
 
 
 def _sources(world: World, seen: tuple[State, ...], item: str) -> str:
@@ -34,9 +37,11 @@ def cause(world: World, entry: Open, seen: tuple[State, ...]) -> str:
     parts: list[str] = []
     if recipe is not None and recipe.known_day > entry.due:
         parts.append(f"{recipe.id} known from day {recipe.known_day}")
-    for item, n in _short(world, entry):
-        if max((st.held(item) for st in seen), default=0) < n:
-            parts.append(f"{item} never held ({_sources(world, seen, item)})")
+    short = [(item, n) for item, n in uses(world, entry) if max((st.held(item) for st in seen), default=0) < n]
+    capped = {x: most for x, _, most in past_cap(world.content, short)}
+    for item, n in short:
+        parts.append(f"{item} {n} past the cap of {capped[item]}" if item in capped
+                     else f"{item} never held ({_sources(world, seen, item)})")
     if entry.at_night:
         parts.append(f"nights {_nights(world, seen, entry.visit)}")
     return "; ".join(parts) or "everything held, no path made and gave it in time"
