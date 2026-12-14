@@ -179,6 +179,22 @@ def test_the_days_the_walk_takes_are_not_held_to_what_was_shown_before_it() -> N
     assert check_supply_dates(planted, after, w)  # planted: goods shown after the walk was announced
 
 
+def _held_back() -> tuple[State, World]:
+    """Lettice's forgetting owed, the shop holding only the sage and bog myrtle it binds: the cart refuses the default payment."""
+    world = library().world()
+    ledger = (Open("lettice_forget", 51, outcome="lettice_forget_owed", forgets="lettice_brother"),)
+    state = replace(new_game(1, world), day=47, slot=Slot.AFTERNOON, hours_left=4, ledger=ledger, stock=(("bog_myrtle", 1), ("sage", 1)))
+    return state, world
+
+
+def test_a_held_back_lot_is_quiet_when_a_payment_is_named_and_refused_when_not() -> None:
+    state, world = _held_back()
+    assert next(o for o in offers(state, world) if o.sourcing.id == "cart_ginger").refused == "held_for_promise"
+    assert attempt_source(state, Source("cart_ginger"), world) == (None, [])
+    after, found = attempt_source(state, Source("cart_ginger", "sage"), world)
+    assert after is not None and found == [] and after.held("sage") == 0
+
+
 def _only_the_owed_tea() -> tuple[State, World]:
     world = library().world()
     state = replace(new_game(1, world), day=47, slot=Slot.AFTERNOON, hours_left=4)

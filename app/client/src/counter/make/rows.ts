@@ -5,6 +5,7 @@ import type { RecipeView, StockView } from '../../api';
 import { costFigures, type MakeRefusal, type SlotFacts } from '../facts';
 import { needsLines, namesText, promiseNeedsLines } from '../needs';
 import type { Figure } from '../figure';
+import { heldForText } from '../source/rows';
 
 export interface Use {
   name: string;
@@ -20,6 +21,9 @@ export interface Row {
   cost: Figure[];
   /** Why the hours or the stock refuse the make now (the API's `refused`): the card's Make stands down. Null when it can be made. */
   refused: MakeRefusal | null;
+  /** Whose promise each input the shop holds is kept for ("Lettice's forgetting needs the sage."), from the API's `held_for`: a
+   * Make may still spend it, so the card says so before the player commits. Empty when none is. */
+  held: string[];
   /** What the stock lacks, a line per first source (the API's `missing`): "Needs comfrey · Ebba's herb bed, afternoons". */
   needs: string[];
   /** The ingredients the stock lacks, for the stood-down Make's name ("angelica and comfrey"); empty when it lacks none. */
@@ -54,6 +58,7 @@ export function rowOf(recipe: RecipeView, slot: SlotFacts | null = null): Row {
     })),
     cost: costFigures(recipe.hours, recipe.refused === 'not_in_stock' ? null : recipe.refused, slot),
     refused: recipe.refused,
+    held: recipe.inputs.flatMap((i) => heldForText(recipe.held_for.filter((h) => h.item.id === i.ingredient.id), i.ingredient.name) ?? []),
     needs: needsLines(recipe.missing),
     short: namesText(recipe.missing, true),
     hours: recipe.hours,

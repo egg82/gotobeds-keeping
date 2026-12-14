@@ -25,7 +25,7 @@ const afternoon = counterFrom(teaAfternoon as StateView);
 assert.deepEqual(afternoon.recipes.map((r) => [r.id, r.refused]), [['sleep_tea', null], ['chestnut_bottle', 'not_in_stock']]);
 assert.deepEqual(afternoon.recipes.slice(0, 1).map((r) => rowOf(r, afternoon.slot)), [{
   makes: 'Sleep tea', uses: [{ name: 'Valerian', icon: 'valerian', text: 'Valerian' }], cost: [{ label: 'Takes', text: '2 h', say: 'Takes 2 hours' }],
-  refused: null, needs: [], short: '', hours: 2, author: 'ebba', forgotten: false,
+  refused: null, held: [], needs: [], short: '', hours: 2, author: 'ebba', forgotten: false,
   command: { kind: 'make', payload: { recipe: 'sleep_tea' } },
   owedTo: [{ visit: 'bryony_gran_tired', who: 'Bryony', needs: [] }], preselected: 'bryony_gran_tired',
 }]);

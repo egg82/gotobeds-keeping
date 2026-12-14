@@ -16,8 +16,8 @@ DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() 
 VISITS = {v.id: v for v in LIB.content.visits}
 BURNT = (("lettice_forget", "brother_burnt"),)
 MADE = (("sleep_tea", 4), ("salt_eel", 3), ("linctus", 2), ("cough_syrup", 1), ("reed_salve", 1))
-BOUND = (("bog_myrtle", 3),)
-"""Enough bog myrtle for any of these bundles, which bind two or three."""
+BOUND = (("bog_myrtle", 3), ("sage", 1))
+"""Enough for any of these bundles: each binds its one dry sage and two or three bog myrtle."""
 
 
 def at(day: int, slot: Slot = Slot.AFTERNOON, **fields: Any) -> State:
@@ -82,7 +82,7 @@ def test_the_listing_names_two_memories_as_the_fewest_for_wilf() -> None:
     [work] = forget_work(to_night(owed), WORLD)
     assert (work.forgetting, work.fewest, work.refused) == ("wilf_agnes", 2, None)
     [bare] = forget_work(to_night(replace(owed, stock=())), WORLD)
-    assert bare.refused == "not_in_stock", "his bundle binds two bog myrtle"
+    assert bare.refused == "not_in_stock", "his bundle binds a sage and two bog myrtle"
 
 
 IVY = (("ivy_cant_picture", "seen"),)

@@ -101,7 +101,7 @@ def test_the_shipped_bundles_spend_the_herb_bed_plants_they_hold() -> None:
     assert spent["wilf_sickroom"] == {"sage": "sage"}
     assert spent["amos_sickroom"] == {"sage": "sage", "angelica": "angelica", "myrtle": "bog_myrtle"}
     assert spent["ivy_sickroom"] == {"sage": "sage", "myrtle": "bog_myrtle", "green": "bog_myrtle"}
-    assert spent["lettice_brother"] == {"son": "bog_myrtle"}
+    assert spent["lettice_brother"] == {"door": "sage", "son": "bog_myrtle"}
     kinds = {h.kind for c in library().forgettings.values() for h in c.herbs if h.ingredient is not None}
     assert kinds == {"reed", "myrtle"}, "reed-kind sage and angelica spend too; only the bed's plants are named"
 

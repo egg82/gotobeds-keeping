@@ -103,11 +103,11 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
         wants=(wants := [price_view(world, r) for r in s.wants]),
         holdings=[*(holding_view(state, after, world, x, "ingredient") for x, _ in s.brings if arrives is None),
                   *(holding_view(state, after, world, r.id, r.kind) for r in wants)],
-        held_for=[_held_for(world, r, o) for r in wants for o in held_for(state, world, r.id)],
+        held_for=[held_for_view(world, r, o) for r in wants for o in held_for(state, world, r.id)],
         held_back=offer.refused == "held_for_promise")
 
 
-def _held_for(world: engine.World, item: PriceView, promise: engine.Open) -> HeldForView:
+def held_for_view(world: engine.World, item: PriceView, promise: engine.Open) -> HeldForView:
     villager = person(world.content, world.content.visit_by_id[promise.visit].villager)
     remedy = None if promise.owes is None else price_view(world, promise.owes)
     work = "forgetting" if promise.forgets is not None else "waiting" if promise.owes == item.id else "remedy"

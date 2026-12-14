@@ -1,17 +1,15 @@
 {
- "save_id": 116,
- "commands": 170,
- "day": 44,
+ "save_id": 1,
+ "commands": 173,
+ "day": 45,
  "month": 3,
- "day_of_month": 17,
- "weekday": "tuesday",
+ "day_of_month": 18,
+ "weekday": "wednesday",
  "feast": null,
- "village_names": [
-  "Carter"
- ],
+ "village_names": [],
  "moon": "waning_crescent",
  "season": "thaw",
- "weather": "rain",
+ "weather": "fog",
  "slot": "night",
  "slot_closed": false,
  "hours_left": 6,
@@ -102,7 +100,7 @@
    "kind": "ingredient",
    "name": "Bog myrtle",
    "icon": "myrtle",
-   "count": 1,
+   "count": 2,
    "no_more": false,
    "ebba_notes": []
   },
@@ -183,6 +181,15 @@
    "kind": "ingredient",
    "name": "Pearl barley",
    "icon": "pearl_barley",
+   "count": 1,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "sage",
+   "kind": "ingredient",
+   "name": "Sage",
+   "icon": "sage",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -512,6 +519,24 @@
    "needs": [
     {
      "ingredient": {
+      "id": "sage",
+      "name": "Sage",
+      "icon": "sage"
+     },
+     "count": 1,
+     "short": 0,
+     "sources": [
+      {
+       "kind": "herb_bed",
+       "name": null,
+       "who": null,
+       "slot": "afternoon",
+       "weekdays": []
+      }
+     ]
+    },
+    {
+     "ingredient": {
       "id": "bog_myrtle",
       "name": "Bog myrtle",
       "icon": "myrtle"
@@ -572,15 +597,22 @@
  "stay_up": {
   "hours": 6,
   "sleeps": {
-   "day": 45,
+   "day": 46,
    "month": 3,
-   "day_of_month": 18,
-   "weekday": "wednesday",
+   "day_of_month": 19,
+   "weekday": "thursday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [],
-   "moon": "waning_crescent",
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "new",
    "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    },
     {
      "id": "nine_nights",
      "name": "The nine nights",
@@ -591,7 +623,13 @@
    "season": "thaw",
    "weather": "fog"
   },
-  "later": [],
+  "later": [
+   {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "portrait": "bryony"
+   }
+  ],
   "workable": true,
   "refused": null,
   "spent_by": null,
@@ -824,15 +862,22 @@
  "end_lands": {
   "slot": "morning",
   "day": {
-   "day": 45,
+   "day": 46,
    "month": 3,
-   "day_of_month": 18,
-   "weekday": "wednesday",
+   "day_of_month": 19,
+   "weekday": "thursday",
    "years_ahead": 0,
    "feast": null,
-   "village_names": [],
-   "moon": "waning_crescent",
+   "village_names": [
+    "Cobb"
+   ],
+   "moon": "new",
    "events": [
+    {
+     "id": "cobb",
+     "name": "Cobb",
+     "hour": 10
+    },
     {
      "id": "nine_nights",
      "name": "The nine nights",
@@ -846,40 +891,6 @@
   "past_next": false
  },
  "week": [
-  {
-   "day": {
-    "day": 44,
-    "month": 3,
-    "day_of_month": 17,
-    "weekday": "tuesday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Carter"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "carter",
-      "name": "The carter",
-      "hour": null
-     },
-     {
-      "id": "nine_nights",
-      "name": "The nine nights",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "thaw",
-    "weather": "rain"
-   },
-   "played": true,
-   "due": [],
-   "last_day": false,
-   "event": null,
-   "rings": []
-  },
   {
    "day": {
     "day": 45,
@@ -1065,9 +1076,49 @@
    "last_day": false,
    "event": null,
    "rings": []
+  },
+  {
+   "day": {
+    "day": 51,
+    "month": 3,
+    "day_of_month": 24,
+    "weekday": "tuesday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Carter"
+    ],
+    "moon": "waxing_crescent",
+    "events": [
+     {
+      "id": "carter",
+      "name": "The carter",
+      "hour": null
+     },
+     {
+      "id": "nine_nights",
+      "name": "The nine nights",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "thaw",
+    "weather": "fog"
+   },
+   "played": true,
+   "due": [
+    {
+     "id": "lettice",
+     "name": "Lettice Crane",
+     "portrait": "lettice"
+    }
+   ],
+   "last_day": false,
+   "event": null,
+   "rings": []
   }
  ],
- "week_cart": "Josiah's cart today: salt, spirits, ginger.",
+ "week_cart": "Next cart, Friday: ginger, mustard seed, camphor.",
  "week_coming": null,
  "shelves": [
   {

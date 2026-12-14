@@ -1,6 +1,6 @@
 {
  "save_id": 114,
- "commands": 376,
+ "commands": 371,
  "day": 149,
  "month": 6,
  "day_of_month": 30,
@@ -145,6 +145,15 @@
    "ebba_notes": []
   },
   {
+   "id": "horse_chestnut",
+   "kind": "ingredient",
+   "name": "Horse chestnuts",
+   "icon": "chestnut",
+   "count": 2,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
    "id": "linctus",
    "kind": "remedy",
    "name": "Chest linctus",
@@ -167,15 +176,6 @@
    "kind": "ingredient",
    "name": "Salt",
    "icon": "salt",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "sundew",
-   "kind": "ingredient",
-   "name": "Sundew",
-   "icon": "sundew",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -542,7 +542,7 @@
   "door.notice": null,
   "window.sill": "sill_green",
   "wall.shelf": "wallshelf_c",
-  "wall.cups": null,
+  "wall.cups": "two_cups",
   "wall.jar": "linctus_jar",
   "counter.cups": null,
   "counter.mid_a": "calling_jug",
@@ -567,7 +567,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book and the sundew to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the horse chestnuts to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,

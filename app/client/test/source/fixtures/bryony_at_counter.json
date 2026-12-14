@@ -320,7 +320,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "salt_eel",
@@ -375,7 +376,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "chestnut_bottle",
@@ -451,7 +453,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "barley_water",
@@ -497,7 +500,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "oil_of_cloves",
@@ -543,7 +547,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "camphor_ointment",
@@ -589,7 +594,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "warm_ginger",
@@ -635,7 +641,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "goose_fat_rub",
@@ -681,7 +688,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "mustard_plaster",
@@ -727,7 +735,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "hot_salt_bag",
@@ -751,7 +760,8 @@
    "refused": null,
    "missing": [],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   }
  ],
  "sourcing": [

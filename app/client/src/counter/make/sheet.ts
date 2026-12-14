@@ -79,7 +79,7 @@ function card(doc: Document, row: Row, send: Send, lit: boolean | null, kept: st
   };
   drawNeeds();
   const who = asks ? [forWhom(doc, row, lit !== null, aside, picked)] : [];
-  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...who, ...(ask === null ? [] : [ask]), priceEl(doc, row.cost, 'cost'), needs, make);
+  return el(doc, 'li', row.forgotten ? 'recipe forgotten' : 'recipe', name, pair, ...row.held.map((line) => el(doc, 'p', 'owed', line)), ...who, ...(ask === null ? [] : [ask]), priceEl(doc, row.cost, 'cost'), needs, make);
 }
 
 /** A stood-down Make's tap: the focus moves to the sheet's close, the way back to the counter. */

@@ -6862,6 +6862,13 @@
               }
             ],
             "title": "Preselected"
+          },
+          "held_for": {
+            "items": {
+              "$ref": "#/components/schemas/HeldForView"
+            },
+            "type": "array",
+            "title": "Held For"
           }
         },
         "type": "object",
@@ -6875,7 +6882,8 @@
           "refused",
           "missing",
           "owed_to",
-          "preselected"
+          "preselected",
+          "held_for"
         ],
         "title": "RecipeView",
         "description": "A recipe the `make` command accepts now, or would but for the hours or the stock (`refused`)."

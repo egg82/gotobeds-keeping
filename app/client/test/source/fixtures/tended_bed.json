@@ -230,7 +230,8 @@
       "no_cart": []
      }
     ],
-    "preselected": "bryony_gran_tired"
+    "preselected": "bryony_gran_tired",
+    "held_for": []
    },
    {
     "id": "chestnut_bottle",
@@ -306,7 +307,8 @@
      }
     ],
     "owed_to": [],
-    "preselected": null
+    "preselected": null,
+    "held_for": []
    }
   ],
   "sourcing": [

@@ -1,6 +1,6 @@
 """A cart lot bought with no payment named never takes a herb an open promise needs (`supply/source.py`, `price`): the
-engine does not break a promise on the player's behalf. Lettice's bundle binds one bog myrtle; owed on day 44 and due on
-51, with that one myrtle held on the day 47 cart, the ginger lot's first held want is the myrtle."""
+engine does not break a promise on the player's behalf. Lettice's bundle binds a sage and a bog myrtle; owed on day 44 and due on
+51, with only the myrtle held on the day 47 cart, the ginger lot's first held want is the myrtle."""
 from dataclasses import replace
 
 import pytest
@@ -19,7 +19,7 @@ def _owed(myrtle: int = 1, *stock: tuple[str, int]) -> State:
 
 
 def test_the_default_payment_refuses_rather_than_take_lettice_s_myrtle() -> None:
-    assert SHIPPED.forgettings["lettice_brother"].binds == ("bog_myrtle",)
+    assert SHIPPED.forgettings["lettice_brother"].binds == ("sage", "bog_myrtle")
     with pytest.raises(Refused) as refused:
         apply(_owed(), Source("cart_ginger"), SHIPPED)
     assert refused.value.reason == "held_for_promise"

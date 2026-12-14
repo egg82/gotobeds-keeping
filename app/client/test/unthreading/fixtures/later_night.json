@@ -87,15 +87,6 @@
    "ebba_notes": []
   },
   {
-   "id": "bog_myrtle",
-   "kind": "ingredient",
-   "name": "Bog myrtle",
-   "icon": "myrtle",
-   "count": 1,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
    "id": "camphor",
    "kind": "ingredient",
    "name": "Camphor",

@@ -1,5 +1,5 @@
 """The squeeze counts an owed forgetting's herb-bed plants as a rival's (`supply/squeeze.py`): the burn spends them
-(`Forgetting.binds`). Tom's bundle, bound with sage here, takes three; with three sage held, the bed brings no more under
+(`Forgetting.binds`). Tom's bundle, its three bog myrtle bound as sage here (and its own sage unbound), takes three; with three sage held, the bed brings no more under
 its cap, so a linctus promise behind it is short a sage. The control is the same bundle brought by its asker, which binds
 nothing of the shop's."""
 from dataclasses import replace
@@ -20,7 +20,8 @@ def _sage_bundle(herbs_from: HerbsFrom) -> World:
     held = SHIPPED.forgettings[CASE]
     assert isinstance(held, HearthForgetting)
     case = held.case
-    herbs = tuple(replace(h, ingredient="sage") if h.ingredient == "bog_myrtle" else h for h in case.herbs)
+    herbs = tuple(replace(h, ingredient="sage" if h.ingredient == "bog_myrtle" else None if h.ingredient == "sage" else h.ingredient)
+                  for h in case.herbs)
     return replace(SHIPPED, forgettings={**SHIPPED.forgettings, CASE: HearthForgetting(replace(case, herbs=herbs,
                                                                                                herbs_from=herbs_from))})
 

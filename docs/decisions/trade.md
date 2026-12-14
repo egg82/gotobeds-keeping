@@ -31,6 +31,10 @@ held, the lot is refused and keeps its Buy, which opens the pay picker, where th
 payment. The picker says whose it is before the commit, from the view's `held_for` fields (`HeldForView`:
 `work` is `forgetting`, `remedy` or `waiting`): "Lettice's forgetting needs it.", "Nan's chest linctus needs it.",
 "Nan Teale is waiting on it."; on the card that can take nothing, the same with the item's name.
+A Make that would spend a herb an open promise holds is the player's choice too, seen before the commit and not blocked (#1128): the
+mortar's card says "Lettice's forgetting needs the sage." under its Uses line, from the recipe view's `held_for` (the same
+`HeldForView`, leaving out the promise the recipe's own remedy is owed to) and the same words. Over the shipped play a Make was
+what took a herb an open promise held 244 times, a named payment never (the sim player reads the pay label and skips a held want) and the default payment never (630 sim runs, #1128); no Make lapsed a promise.
 
 ## The cart's lots turn in a fixed order
 
@@ -104,6 +108,10 @@ single plant (Tom's three bog myrtle), and a load-time check holds every binding
 cap limits what the bed brings, not what trades take. A measure over 630 played runs (480 policy runs, 150 sweep runs)
 kept the median pile of each plant within K + 1 under K = 3; an uncapped bed piled valerian, comfrey and angelica past
 twenty in the 90th percentile.
+
+What the shop spends the bed's plants on: a remedy's inputs, a smoke's and a burning's binds (#991). A memory forgetting spends
+one dry sage and the bog myrtle its bundle binds (#1128), so sage is no longer the bed's unused plant; the most one burning
+binds of a single plant is still Tom's three bog myrtle.
 
 The card says what the cap cut: each plant `count` is what comes in now and `clipped` how many stay in the bed
 (`BringView`), with `cap` on the card (`SourcingView`), and the page adds "The shelf holds 3 sage at most, so 1 isn't

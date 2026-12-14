@@ -37,7 +37,7 @@
     {"id": "comfrey_knit", "about": {"ingredient": "comfrey"}, "hand": "mine", "kind": "fact", "text": "Ebba called it knitbone and wrapped it round sprains.", "source": "draft"},
     {"id": "comfrey_deep", "about": {"ingredient": "comfrey"}, "hand": "ebba", "kind": "fact", "text": "Never on a deep cut. It closes the top and leaves the rest.", "source": "draft"},
     {"id": "sage_burned", "about": {"ingredient": "sage"}, "hand": "mine", "kind": "fact", "text": "Ebba burned a leaf of it whenever she had lost something in the shop.", "source": "draft"},
-    {"id": "sage_forgetting", "about": {"ingredient": "sage"}, "hand": "ebba", "kind": "fact", "text": "Good for remembring. Useless for forgetting, I've tried.", "source": "draft"},
+    {"id": "sage_forgetting", "about": {"ingredient": "sage"}, "hand": "ebba", "kind": "fact", "text": "Good for remembring. It takes nothing away by itself, I've tried. Tie it in and it carries the fire to what does.", "source": "draft"},
     {"id": "angelica_shivering", "about": {"ingredient": "angelica"}, "hand": "mine", "kind": "fact", "text": "The root warms. Ebba gave it to anyone who came in off the fen shivering.", "source": "draft"},
     {"id": "valerian_smell", "about": {"ingredient": "valerian"}, "hand": "ebba", "kind": "fact", "text": "Smells of old feet. It works anyway.", "source": "draft"},
     {"id": "valerian_reason", "about": {"ingredient": "valerian"}, "hand": "mine", "kind": "gap", "text": "Does it help someone who has a reason to lie awake?", "source": "draft"},

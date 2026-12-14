@@ -5,9 +5,11 @@ from typing import Literal
 from pydantic import BaseModel
 
 from .. import engine
+from ..engine.supply.needs import held_for
 from .counter_views import CounterRemedyView, IngredientView
 from .day_views import DayView, day_at
-from .views.items import PersonView, ebba_notes, person, unrestockable
+from .views.items import PersonView, ebba_notes, person, price_view, unrestockable
+from .views.sourcing import HeldForView, held_for_view
 from .views.sources import NeedView, need_views
 from .views.wall.carts import CartDayView, NoCartView, next_cart, no_cart
 
@@ -79,6 +81,10 @@ class RecipeView(BaseModel):
     preselected: str | None
     """The visit of `owed_to`'s one commission when there is exactly one, chosen until the player changes it; None with
     none or with two or more, where nothing is chosen until the player picks."""
+    held_for: list[HeldForView]
+    """Each of `inputs` the shop holds that is held for an open promise (the supplies sheet's rule), with each such promise,
+    in `inputs` then ledger order, leaving out the promise this recipe's remedy is owed to. A make may still spend it: the
+    sheet names the promise before the player commits."""
 
 
 def stock_view(state: engine.State, content: engine.Content) -> list[StockView]:
@@ -121,5 +127,7 @@ def recipes_view(state: engine.State, world: engine.World) -> list[RecipeView]:
                               author="you" if r.author == "you" else "ebba", forgotten=r.id in state.forgotten,
                               inputs=[InputView(ingredient=IngredientView(id=x, name=ingredients[x].name, icon=ingredients[x].icon),
                                                 count=n) for x, n in r.inputs],
-                              owed_to=owed, preselected=owed[0].visit if len(owed) == 1 else None))
+                              owed_to=owed, preselected=owed[0].visit if len(owed) == 1 else None,
+                              held_for=[held_for_view(world, price_view(world, x), o) for x, _ in r.inputs
+                                        for o in held_for(state, world, x) if o.owes != r.makes]))
     return out
