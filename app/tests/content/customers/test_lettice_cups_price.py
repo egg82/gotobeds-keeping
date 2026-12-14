@@ -19,10 +19,9 @@ STANDING = [*results_of("lettice_forget"), "unmet", "owed"]
 
 
 def _said(visit: Visit, standing: str) -> list[str]:
-    """The price lines `visit`'s opening says when `lettice_forget` stands `standing`, from each entry's own `when`."""
-    whens = visit.opening_when
-    return [x for x, w in zip(visit.opening, whens, strict=True) if x in PRICES and w is not None
-            and any(standing in c.states for c in w.conditions if c.beat == "lettice_forget")]
+    """The price lines `visit`'s opening says when `lettice_forget` stands `standing` (`counter/news.py`)."""
+    results = () if standing == "unmet" else (("lettice_forget", standing),)
+    return [x for x in opening_lines(replace(new_game(1, WORLD), results=results), WORLD, visit) if x in PRICES]
 
 
 @pytest.mark.parametrize("opening", OPENINGS)
@@ -44,9 +43,9 @@ def test_the_opening_says_the_price_line_in_its_place(opening: str) -> None:
         assert lines.index(said[0]) == len(lines) - 2
 
 
-def test_a_planted_gap_in_the_split_is_caught() -> None:
+def test_a_planted_overlap_in_the_split_is_caught() -> None:
     visit = WORLD.content.visit_by_id["lettice_offers_cups"]
-    cut = tuple(When("lettice_forget", tuple(s for s in w.conditions[0].states if s != "left"))
-                if w is not None and "left" in w.conditions[0].states else w for w in visit.opening_when)
-    assert cut != visit.opening_when
-    assert _said(replace(visit, opening_when=cut), "left") == []
+    wide = When("lettice_forget", ("brother_burnt", "left"))
+    cut = tuple(wide if x == "lettice_cups_price" else w for x, w in zip(visit.opening, visit.opening_when, strict=True))
+    assert _said(visit, "left") == ["lettice_cups_price_yours"]
+    assert _said(replace(visit, opening_when=cut), "left") == ["lettice_cups_price"]

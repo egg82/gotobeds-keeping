@@ -15,7 +15,7 @@ from collections.abc import Iterator, Mapping
 from functools import cache
 from pathlib import Path
 
-from ...engine import Content
+from ...engine import Content, read_when
 from ...minigames.diagnosis import Case, survivors
 from ..problem import Problem
 from ..when_checks import conditions
@@ -57,8 +57,8 @@ def _wanted(content: Content, cases: Mapping[str, Case], serious: frozenset[str]
 
 def echo_gaps(content: Content, cases: Mapping[str, Case], serious: frozenset[str]) -> frozenset[tuple[str, str, str]]:
     """The `(villager, ailment, result)` a serious or harming pool visit can end with and no scene echoes."""
-    named = {(c.pool, c.ailment or "", x) for s in content.scenes if s.when is not None for c in s.when.conditions
-             if c.pool is not None for x in c.states}
+    named = {(c.pool, c.ailment or "", x) for s in content.scenes if (w := read_when(content, s)) is not None
+             for c in w.conditions if c.pool is not None for x in c.states}
     return _wanted(content, cases, serious) - named
 
 
