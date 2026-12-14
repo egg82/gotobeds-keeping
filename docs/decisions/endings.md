@@ -365,6 +365,11 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   October" scenes of Something new, The broker and Spread thin step aside (`variants`) for a sibling in which she asks him
   how he got the latch to sit straight, the question `abner_maud_remembers` gives her. Spread thin has a second sibling
   for the water never asked, which carries the shop's line and not Abner's thanks, as its base does.
+  Josiah has a pool group of his own after the first refused one, since a group plays one scene: his refusal, the shawl
+  called (`epi_josiah_shawl_*`), the call promised and let lapse (`epi_josiah_promise_*`, a `lapsed` condition on
+  `josiah_shawl_owed`) and the ask put off, never answered (`epi_josiah_unanswered_*`, `josiah_shawl` `left`). The
+  marsh pair for both lapses is one line. His ask has one owing pick, so its `none` is always the lapsed promise and
+  never means unanswered; the put-off ask records `left`.
 
 An epilogue keyed on what a keeping did also keys on every later beat that lets that keeping go (playtest 6 forgot Moss
 and still heard her wait on the step; design session, #992). Moss's two lines play only while Hob's forgetting has not
