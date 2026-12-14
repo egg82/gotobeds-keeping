@@ -8,7 +8,7 @@ settled. A job with no visit of its patron placed after it is the patron's last,
 
 from collections.abc import Iterator
 
-from ...engine import Content, Scene, Visit
+from ...engine import Content, Scene, Visit, read_when
 from ..problem import Problem
 from ..when_checks import last_open, placed_days
 
@@ -23,16 +23,16 @@ def _kinds(visit: Visit) -> list[str]:
     return list(dict.fromkeys(t.kind for r in visit.on_outcome.values() for t in r.terms))
 
 
-def _reads(scene: Scene, patron: str, kind: str, beat: str | None) -> bool:
+def _reads(content: Content, scene: Scene, patron: str, kind: str, beat: str | None) -> bool:
     """`scene` keys on `patron`'s last terms being `kind`, and on `beat` too when one is given."""
-    found = scene.when.conditions if scene.when is not None else ()
+    found = when.conditions if (when := read_when(content, scene)) is not None else ()
     return (any(c.terms == patron and c.job is None and kind in c.states for c in found)
             and (beat is None or any(c.beat == beat for c in found)))
 
 
-def _names(scene: Scene, job: Visit, kind: str) -> bool:
+def _names(content: Content, scene: Scene, job: Visit, kind: str) -> bool:
     """`scene` keys on the terms `job` itself was paid on being `kind`."""
-    found = scene.when.conditions if scene.when is not None else ()
+    found = when.conditions if (when := read_when(content, scene)) is not None else ()
     return any(c.terms == job.villager and c.job == job.id and kind in c.states for c in found)
 
 
@@ -49,7 +49,7 @@ def _readers(content: Content) -> Iterator[Problem]:
         until = min((d for d in others if d > days[v.id]), default=None)
         beat = v.id if any(d < days[v.id] for d in others) else None
         for kind in _kinds(v):
-            if not any(settled < days.get(s.id, 0) and (_names(s, v, kind) or _reads(s, v.villager, kind, beat)
+            if not any(settled < days.get(s.id, 0) and (_names(content, s, v, kind) or _reads(content, s, v.villager, kind, beat)
                                                          and days[s.id] <= (until or days[s.id]))
                        for s in content.scenes):
                 yield Problem(f"visits[{i}]", "term_without_reader", (kind,))

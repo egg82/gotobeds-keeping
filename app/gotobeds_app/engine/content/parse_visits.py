@@ -1,4 +1,4 @@
-"""Parsers for visits and scenes: one JSON-shaped value in, one frozen entry out."""
+"""Parsers for visits: one JSON-shaped value in, one frozen entry out."""
 
 from collections.abc import Mapping
 from types import MappingProxyType
@@ -11,7 +11,7 @@ from .kinds.terms_data import pays_from_data, terms_from_data
 from .kinds.news_data import news_candidates
 from .kinds.gated_lines import gated_lines_from_data
 from .kinds.when_data import when_from_data
-from .model_days import SCENE_STEPS, Scene, Want
+from .model_days import SCENE_STEPS
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
 MEETS = ("real_problem", "request", "neither")
@@ -142,8 +142,8 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
                                       "again_signs", "reaction"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
-    opening, opening_when = gated_lines_from_data(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
-    request, request_when = gated_lines_from_data(o["request"], at(where, "request"), 1, 2) if "request" in o else ((), ())
+    opening, opening_when, opening_before = gated_lines_from_data(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
+    request, request_when, request_before = gated_lines_from_data(o["request"], at(where, "request"), 1, 2) if "request" in o else ((), (), ())
     on_outcome = _replies(o["on_outcome"], at(where, "on_outcome")) if "on_outcome" in o else {}
     picks = _picks(o["picks"], at(where, "picks")) if "picks" in o else ()
     for i, p in enumerate(picks):
@@ -151,6 +151,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
             raise Fault(at(f"{at(where, 'picks')}[{i}]", "lines"), "bad_value")
     return Visit(
         id=text(o["id"], at(where, "id")), villager=text(o["villager"], at(where, "villager")), kind=kind, opening=opening, opening_when=opening_when,
+        opening_before=opening_before, request_before=request_before,
         case=text(o["case"], at(where, "case")) if "case" in o else None,
         request=request, request_when=request_when,
         on_outcome=on_outcome,
@@ -176,36 +177,3 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         again_signs=texts(o["again_signs"], at(where, "again_signs"), 1) if "again_signs" in o else (),
         reaction=_reaction(o["reaction"], at(where, "reaction")) if "reaction" in o else MappingProxyType({}),
     )
-
-
-@faults_as(ContentFormatError)
-def scene_from_data(data: Any, where: str = "") -> Scene:
-    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "lets_go", "shows_list", "step",
-                                                                     "leaves", "repeatable", "wants", "label",
-                                                                     "aftermath", "heavy", "echo", "collects"))
-    if ("label" in o) != (o.get("step") == "keep_label"):
-        raise Fault(at(where, "label"), "bad_value")
-    return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
-                 source(o, where), _when(o, where),
-                 text(o["guides_make"], at(where, "guides_make")) if "guides_make" in o else None,
-                 text(o["lets_go"], at(where, "lets_go")) if "lets_go" in o else None,
-                 flag(o["shows_list"], at(where, "shows_list")) if "shows_list" in o else False,
-                 choice(o["step"], at(where, "step"), SCENE_STEPS) if "step" in o else None,
-                 text(o["label"], at(where, "label")) if "label" in o else None,
-                 text(o["leaves"], at(where, "leaves")) if "leaves" in o else None,
-                 flag(o["repeatable"], at(where, "repeatable")) if "repeatable" in o else False,
-                 wants=_want(o["wants"], at(where, "wants")) if "wants" in o else None,
-                 aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
-                 heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
-                 echo=flag(o["echo"], at(where, "echo")) if "echo" in o else False,
-                 collects=text(o["collects"], at(where, "collects")) if "collects" in o else None)
-
-
-def _want(data: Any, where: str) -> Want:
-    keys = ("recipe", "line", "come", "now", "later", "short", "let_go")
-    o = obj(data, where, keys, ("event", "decline", "who"))
-    if ("decline" in o) == ("who" in o):
-        raise Fault(at(where, "who"), "conflicting_fields")
-    return Want(event=text(o["event"], at(where, "event")) if "event" in o else None, **{k: text(o[k], at(where, k)) for k in keys},
-                decline=text(o["decline"], at(where, "decline")) if "decline" in o else None,
-                who=text(o["who"], at(where, "who")) if "who" in o else None)
