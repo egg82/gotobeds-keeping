@@ -530,10 +530,9 @@ signs use.
 - **The broker:** the calling's arrival line (`broker_ebba_step`, now its own scene between the dusk and Abner's lamp)
   plays at `far` and `near`, where the calling brings her to the step. Where she has stood there for months it is
   silent. The scene that closes the calling, `broker_calling`, is still the herald and still ends on Abner's date line.
-- **Something new:** `new_carried` (Abner carries the cord past the third post and finds her gone) and `new_walks_in_grey`
-  (the grey and the cough she comes in with, now its own scene after `new_walks_in`) play at `far` and `near`. Where she
-  has stood at the back step for months there is no post to carry the cord past and nothing she has come in from, so both
-  are silent; `new_walks_in` itself (she walks in over the step) still plays, and the cord goes unmentioned.
+- **Something new:** `new_carried` (Abner carries the cord past the third post and finds her gone) plays at `far` and
+  `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent and the
+  cord goes unmentioned. `new_walks_in`, with its grey and its cough, plays in every state (design ruling on #1147).
 - **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since
   they have her walk past Ebba in the shallows, which a Bryony tied by her own asking cannot do. A Bryony who never asked
   is not tied and owes no report; the reports at the fourth, second and first post, which do not walk past her, stay

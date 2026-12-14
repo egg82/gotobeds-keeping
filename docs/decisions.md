@@ -128,7 +128,7 @@ whose heading is not in that file.
 - [The counter's record](decisions/endings.md): one whole-year reading of the counter, right serves and broken
   promises, banded kept, mixed or poor with the cause of a poor one, for every line that judges the counter.
 - [Endings read where Ebba stands](decisions/endings.md): Nine nights' walk, the broker's arrival line and Something new's
-  cord and grey play only while she is out on the causeway; Bryony's walk-past reports need her to have asked.
+  cord plays only while she is out on the causeway; Bryony's walk-past reports need her to have asked.
 
 ## The marsh, Ebba's list and the law: [decisions/marsh.md](decisions/marsh.md)
 

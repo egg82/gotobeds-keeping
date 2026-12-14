@@ -11,7 +11,7 @@ from tests.ending_contract.shipped_walk import overriding, result_sets, shipped_
 
 ENDING_DAY = 284
 """Thursday 12 November."""
-OPENING = ["new_carried", "new_walks_in", "new_walks_in_grey", "new_cross"]
+OPENING = ["new_carried", "new_walks_in", "new_cross"]
 CHANGING = ("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing")
 
 
@@ -53,14 +53,7 @@ def test_abner_carries_the_cord_out_and_finds_her_gone_only_while_ebba_is_out_on
     """Where she has stood at the back step for months there is no post to carry it past (design ruling on #1089, item 5)."""
     ours = _ours(replace(_in(), workings=_worked(workings)))
     assert ("new_carried" in ours) is carried
-    assert ours[:4] == (OPENING if carried else ["new_walks_in", "new_cross", "new_maud_same", "new_light"])
-
-
-@pytest.mark.parametrize(("workings", "grey"), [(0, True), (3, True), (8, False)])
-def test_the_grey_she_walks_in_with_is_told_only_while_she_has_come_in_off_the_causeway(workings: int, grey: bool):
-    """Walking in over the step is told either way; the grey and the cough she carries in from out there are not."""
-    ours = _ours(replace(_in(), workings=_worked(workings)))
-    assert "new_walks_in" in ours and ("new_walks_in_grey" in ours) is grey
+    assert ours[:3] == (OPENING if carried else ["new_walks_in", "new_cross", "new_maud_same"])
 
 
 @pytest.mark.parametrize(("colouring", "scene", "night"), [("memories", "new_memories", "new_night"),
@@ -117,7 +110,7 @@ def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
                                              ("abner_nothing", "new_terms_nothing")])
 def test_what_you_asked_for_maud_s_whole_release_is_answered(term: str, scene: str):
     paid = _in("years", results=CHANGING, terms=(("abner_maud_changing", term),))
-    assert _ours(paid)[4:6] == ["new_maud_changing", scene]
+    assert _ours(paid)[3:5] == ["new_maud_changing", scene]
 
 
 def test_terms_from_an_earlier_job_are_not_answered_here():
