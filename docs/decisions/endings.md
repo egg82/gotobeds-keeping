@@ -519,7 +519,7 @@ rulings on #1089, 2026-12-13). It is a pure query over fields every save already
 
 ## Endings read where Ebba stands
 
-**A scene that tells Ebba arriving, or Bryony fetching her from the causeway, plays only while she is still out there**
+**A scene that tells Ebba arriving, or Bryony or Abner fetching her from the causeway, plays only while she is still out there**
 (design rulings on #1089, items 5 and 6, keying only). It keys on the `post` reading of `hold` (`far`, `near`, `step`:
 `docs/decisions/marsh.md`, "Ebba comes up the causeway with the forbidden work"), the same reading the regulars' front-door
 signs use.
@@ -530,9 +530,13 @@ signs use.
 - **The broker:** the calling's arrival line (`broker_ebba_step`, now its own scene between the dusk and Abner's lamp)
   plays at `far` and `near`, where the calling brings her to the step. Where she has stood there for months it is
   silent. The scene that closes the calling, `broker_calling`, is still the herald and still ends on Abner's date line.
+- **Something new:** `new_carried` (Abner carries the cord past the third post and finds her gone) and `new_walks_in_grey`
+  (the grey and the cough she comes in with, now its own scene after `new_walks_in`) play at `far` and `near`. Where she
+  has stood at the back step for months there is no post to carry the cord past and nothing she has come in from, so both
+  are silent; `new_walks_in` itself (she walks in over the step) still plays, and the cord goes unmentioned.
 - **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since
   they have her walk past Ebba in the shallows, which a Bryony tied by her own asking cannot do. A Bryony who never asked
   is not tied and owes no report; the reports at the fourth, second and first post, which do not walk past her, stay
   ungated. `asked` never clears, so a lapsed asking still ties her ("Never asked, never owed").
 - **What the silence leaves owed** is not filled with a line: the design session rules on the lines for the step state
-  of Nine nights and the broker (#1089).
+  of Nine nights, the broker and Something new (#1089).
