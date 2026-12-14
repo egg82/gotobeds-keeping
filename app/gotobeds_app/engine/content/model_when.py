@@ -8,7 +8,7 @@ from functools import cached_property
 class When:
     """A beat comes only while beat `beat` stands in one of `states`: `"open"` (on the ledger, undiagnosed), `"owed"`
     (on the ledger, owed work), `"unmet"` (neither on the ledger nor concluded), or the last result it recorded (an
-    outcome id, `"traded"`, `"left"`, `"seen"`, `"none"`). With `trust` set instead, `beat` is None and `states` are
+    outcome id, `"traded"`, `"left"`, `"seen"`, `"handed"` (a scene that `collects` took one), `"none"`). With `trust` set instead, `beat` is None and `states` are
     bands: the beat comes only while that patron's trust stands in one of them (`standing/patrons.py`, `BANDS`). With
     `hold` set, `beat` is None and `states` are bands of that reading of the marsh's hold (`marsh/hold.py`). With
     `asked` set, `states` say whether that villager has asked for a keeping (`standing/patrons.py`, `ASKED_STATES`).
@@ -34,8 +34,10 @@ class When:
     With `made` set, `states` name whether any recipe (`"any"`) or the recipe named has been made (`MADE_STATES`; `State.made`).
     With `lapsed` set, `states` name outcomes of those visits' replies that owe work, or `"never"`: it holds once one of
     them broke the promise of a reply named, or, for `"never"`, while none broke one (`standing/lapsed.py`).
+    With `record` set, `states` name the counter's record (`RECORDS`; `standing/record.py`): its band for `"counter"`, the
+    cause of a poor one for `"cause"`.
     Exactly one of `beat`, `trust`, `hold`, `asked`, `terms`, `ending`, `door`,
-    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case`, `made`, `lapsed` and `pool` is set; `also` holds further conditions, all of which must hold too."""
+    `fiction`, `way`, `ring`, `heavier`, `fate`, `returned`, `slept`, `clue`, `said`, `years`, `season`, `weather`, `calendar`, `first_case`, `made`, `lapsed`, `pool` and `record` is set; `also` holds further conditions, all of which must hold too."""
     beat: str | None
     states: tuple[str, ...]
     trust: str | None = None
@@ -94,6 +96,9 @@ class When:
     """With `terms`: the visit of that patron whose paid terms `states` names, in place of their last, or None."""
     ailment: str | None = None
     """With `pool`: the ailment of the serious endings `states` names (`Diagnosis.ailment`); None: ordinary endings only."""
+    record: str | None = None
+    """A key of `RECORDS`: `"counter"` when `states` name bands of the counter's record, `"cause"` when they name why it is
+    poor; or None."""
 
     @property
     def on_years(self) -> bool:

@@ -16,7 +16,7 @@ recorded by id, so what it showed is what is paid, wherever trust goes before th
 over; with a `job` named, `job_kind` reads that one visit's instead, for a line about that job."""
 
 from ..content import Paid, Term
-from ..content.parse_visits import TERM_KINDS
+from ..content.kinds.terms_data import TERM_KINDS
 from ..standing.patrons import band
 from ..state import Open, State, replace
 from ..stock import put

@@ -6,11 +6,11 @@ paid, renewals included), sleep (each morning slept through) or memories (each f
 all, at most `LIGHT_MOST` payments, gives the light version instead, the hardest to reach. Ties go to the cost listed
 first in `COSTS`.
 
-The shop is coloured by the front counter instead: the more promises kept there, the more customers come in on the last
-morning. A promise kept at the counter is a diagnosis or ask visit concluded there with one of its outcomes (a remedy
-served or handed over, a pick taken), never one let go, lapsed or concluded at night."""
+The shop is coloured by the front counter instead: the better the counter's record (`standing/record.py`), the more
+customers come in on the last morning, a poor record few, a mixed one some and a kept one many."""
 
 from ..standing.costs import keepings_paid, mornings_slept
+from ..standing.record import RECORD_BANDS, record
 from ..state import State
 from ..world import World
 
@@ -21,9 +21,7 @@ COST_COLOURS = (*COSTS, LIGHT)
 LIGHT_MOST = 4
 """Payments of any cost, in all, at or under which the ending is the light version."""
 SHOP_COLOURS = ("few", "some", "many")
-"""How many customers come in on The shop's last morning, by promises kept at the counter."""
-SHOP_BANDS = (5, 10)
-"""Promises kept at the counter at which The shop moves up a colouring."""
+"""How many customers come in on The shop's last morning, one for each of `RECORD_BANDS` in the same order."""
 
 
 def payments(state: State) -> dict[str, int]:
@@ -47,23 +45,9 @@ def heavier(state: State, pair: tuple[str, str]) -> str:
     return first if paid[first] >= paid[second] else second
 
 
-def promises_kept(state: State, world: World) -> int:
-    """Diagnosis and ask visits concluded at the counter with one of their outcomes. An ordinary customer served on the
-    spot was never promised anything, so none counts (docs/decisions/counter.md, "The front room's ordinary
-    customers")."""
-    walk_ins = world.content.customers.visits if world.content.customers is not None else frozenset[str]()
-    visits = {v.id: v for v in world.content.visits if v.kind != "trade" and v.id not in walk_ins}
-    kept = 0
-    for beat, result in state.results:
-        reply = visits[beat].on_outcome.get(result) if beat in visits else None
-        kept += reply is not None and not reply.at_night
-    return kept
-
-
 def by_counter(state: State, world: World) -> str:
-    """The shop's colouring: `SHOP_COLOURS`, one step up at each of `SHOP_BANDS` promises kept."""
-    kept = promises_kept(state, world)
-    return SHOP_COLOURS[sum(kept >= n for n in SHOP_BANDS)]
+    """The shop's colouring: the one of `SHOP_COLOURS` standing where the counter's record stands in `RECORD_BANDS`."""
+    return SHOP_COLOURS[RECORD_BANDS.index(record(state, world).band)]
 
 
 RELEASED_COLOURS = ("sleep", LIGHT)

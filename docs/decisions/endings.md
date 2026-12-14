@@ -46,7 +46,9 @@ first that applies, so The shop beats Everyone else is all right, which beats Sp
    row requires stand so: The broker and Led home need both ways finished; Boots that fit needs Wat's finished and
    Bryony's not, since in it the nine nights never happened (design ruling on #104), and Kit still kept when Wat's arc
    ends, since in it Bryony takes over his keeping (ruling on #258). That last is the row's `when`, a list of conditions
-   on beats' results read as any `when` reads them (`wat_kit_grow` and `wat_kit_cough` left where Kit is still nine).
+   on beats' results read as any `when` reads them (`wat_kit_grow` and `wat_kit_cough` left where Kit is still nine), and
+   on where a ring stands (`{"ring": "kit", "is": ["hung"]}`): Bryony can only take over a keeping that is still tied, so
+   a Kit whose ring gave way is in Honest prices, not here.
    Otherwise the top patron's ending plays with the second at the door. Because The broker and Led home need both ways, a player must be able to finish
    both in one run inside the trust rule: at least two distinct schedules for each, played by the steered simulator
    player from a new game, finish both ways and reach the mix (`app/tests/ending_contract/mixes/test_mix_schedules.py`). If a
@@ -65,10 +67,11 @@ years alone are more payments than `LIGHT_MOST`): years (each keeping or calling
 forgetting burns several memories at once. At most `LIGHT_MOST` payments in all gives the light version. Everyone else
 is all right can only be sleep or light, since no keeping, calling back or forgetting is worked in it, so a scene keyed
 on another of its colourings is refused by the content check (story bible: "two versions"). The shop is
-coloured by promises kept at the counter, the diagnosis and ask visits concluded there with one of their outcomes: few,
-some or many customers on the last morning. The front room's ordinary customers are not among them, since a walk-in
-served on the spot was never promised anything; they count toward the diagnosis ramp and the recipe floor only
-(design ruling on #428). Every threshold is a placeholder the simulator reads out.
+coloured by the counter's record (below, "The counter's record"): few customers on the last morning for a poor record,
+some for a mixed one, many for a kept one (design ruling on #1089, replacing #428's promises kept, which left the
+ordinary customers out). The simulator reaches each by playing every route with the back room shut, declining new
+promises at the counter once those broken and still owed reach the band's most (`sim/scenes/leanings.py`). Every
+threshold is a placeholder the simulator reads out.
 
 **One scene mechanism.** A scene keys on the ending through a `when` on `ending` naming colourings
 (`{"ending": "the_shop", "is": ["few"]}`), and on the patron at its door through a `when` on `door`
@@ -92,7 +95,8 @@ conditions, so each thing the endings must react to is already readable:
   that patron's page, `app/gotobeds_app/engine/standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it;
 - where each of Mother Sedge's rings stands, for Wat's line in Spread thin, through a `when` on `ring`
   (`{"ring": "sedge_alms", "is": ["lapsed"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
-  and `State.released`, `app/gotobeds_app/engine/back_room/wall.py`). Scenes only, as for `way`.
+  and `State.released`, `app/gotobeds_app/engine/back_room/wall.py`). Scenes only, as for `way`, and a mix's row `when`
+  (Boots that fit reads Kit's ring), which `pick.py` reads through `ring_state` and `app/gotobeds_app/content/endings/checks.py` checks for a real ring.
 
 A visit may not wait on an ending, a beat that waits on one is placed on or after the ending day, and
 `app/gotobeds_app/content/data/story/endings.json` names each patron's ending, each pair's mix and the four other kinds once each. The simulator
@@ -287,7 +291,10 @@ Wat's work filled every night. The row keeps Kit still kept, so his fate is that
 when Wat let him go at his February renewal, which ties her and closes her way, and in the light version she let it go
 again by late March and he has outgrown his boots, her way still closed (the bible's light line). Ebba stands no nearer
 than at Martinmas (no `figures` entry of hers), and the colouring closes it (years: grey before forty, Bryony buying the same tonic).
-No tied flag shows on Bryony's page, so her line says it.
+No tied flag shows on Bryony's page, so her line says it. The row also needs Kit's ring hanging at the ending (ruling on #1088):
+a Boots route that let the ring give way at Michaelmas ends in Honest prices instead. Measured: no seeded policy run moved
+(69 runs at 3 seeds, the same ending each, base against branch), the route floor is identical, and the steered Boots route that
+leaves the ring unrenewed is the one that moves.
 
 Every mix reads both its patrons' terms where nothing earlier in the run has (ruling on #258). A job's terms are answered
 at the patron's next visit, so only a patron's last job, with no visit of theirs after it, is left to the endings; today
@@ -330,7 +337,11 @@ whose `when` holds (the "first that applies" of a visit's news), unless the endi
 - the epilogue pool: one line per other choice, at most `most` of them (four; never more than five, which the parser
   holds), the first groups that hold in data order, so every replay plays the same ones. The order is the design
   session's: a person kept or called back first, then what was refused to someone's face, then releases, then counter
-  fixes, then the browband every calling run has. Each pool group carries a `kind` (kept, refused, released, fixed, browband), and a test holds the data in that order. A group skips the endings whose own scenes already say it (Kit in
+  fixes, then the browband every calling run has. Each pool group carries a `kind` (kept, refused, released, fixed, browband), and a test holds the data in that order. Kit has two
+groups: the kept one says where his ring stands (a `when` on `ring`: hung, or lapsed) beside what was done for him, and, with the
+ring hung, whether the renewal was done by you ("same as last time") or never done (`epi_kit_kept_warm_first`, whose `when` is the
+exact complement of the kept line's on `wat_kit_renewal`); the released one says how Wat's last cough visit ended (Kit's grave,
+`epi_kit_ended_*`, or Saltcote, `epi_kit_saltcote_*`). A group skips the endings whose own scenes already say it (Kit in
   Honest prices, The broker, Spread thin, Boots that fit and Everyone else; Maud in Something new, The broker, Spread thin
   and Everyone else; Lettice's forgetting in Sent home, Led home and Spread thin; Bryony's wedding in Spread thin and
   Everyone else). The almswoman's release plays in Spread thin too: Wat's lines there about Mother Sedge's rings say who
@@ -458,3 +469,50 @@ naming the herald's date (`docs/decisions/days.md`, "Every played day is worth p
 no longer repeat that date. A content check fails an ending that jumps with no passage, a passage whose `day` is not where
 the jump lands or whose `herald` is not a scene keyed on it on the ending day (`content/days_passed/passage_checks.py`),
 and the simulator fails a herald whose speaker was not met before it (`herald_unmet`, `sim/showings.py`).
+
+## The counter's record
+
+**One whole-year reading of how the front counter went, banded, for every line that judges the counter** (design
+rulings on #1089, 2026-12-13). It is a pure query over fields every save already holds
+(`app/gotobeds_app/engine/standing/record.py`), with no windows, so nothing is stored and `FORMAT` does not move.
+
+- **Serves:** every diagnosis served, ordinary customer or patron. A serve is right when its reply meets the real
+  problem (`Reply.met`) and wrong otherwise, giving what was asked included: the other reading tried (an ordinary serve
+  wrong only when it worsened or harmed) treats the game's main skill as optional for ordinary customers, and under it
+  the players who answer wrong on purpose land kept. Ask picks and trades are not serves.
+- **Broken promises:** a yes the shop did not deliver. An ordinary customer's promise let go or lapsed, and a patron's
+  promise that lapsed; a commission let go counts the same as one that lapsed, with no half weights. A patron's or
+  customer's visit turned away or declined promised nothing and does not count: turning work away is allowed, and the
+  echoes already tell a let-go from a lapse.
+- **Bands:** `kept` at 75% right or more and at most 5 broken; `poor` under 50% right or at 8 broken or more; `mixed`
+  otherwise. The kept edge on broken is a calibration: it sits above what the designed squeezes cost a near-perfect
+  player (the diligent player's 1 to 4 broken are the week-1 camphor squeeze and the one mustard lot), with a margin,
+  and is not set at the luckiest seed. A year with no serves is never kept: its share right is unmeasured, not whole
+  (design ruling, 2026-12-13), so it is mixed unless 8 broken make it poor.
+- **Cause:** a poor record carries the edge it tripped, `wrong`, `broken` or `both`; a line that claims a reason keys on
+  it. Patron against ordinary needs no value of its own.
+- **How content reads it:** a `when` on `{"record": "counter", "is": [band, ...]}`, or on `{"record": "cause", "is":
+  [cause, ...]}` (`"none"` for a record that is not poor), on the same band pattern as `years` and `hold`. A scene may
+  wait on it and a visit may not, since every serve and lapse moves it. In an ending scene it reads the record as it
+  stood when the ending was fixed, since nothing at the counter moves after that.
+- **Reference set:** the careful, diligent and yes-to-everything players land kept; the obliging player and the players
+  who answer wrong on purpose land poor (`wrong`); the shut-door shop player lands poor (`broken`). The route-steering
+  policies are not calibration, but their poor is true of what they did, so none is excluded.
+- **Lines keyed on it:** each group plays exactly one scene per band or cause, except where noted
+  (`app/tests/ending_contract/record/test_record_lines.py` walks every cell).
+  - The shop's last morning keys on the cause for a poor record and on the band otherwise. Mr Cobb's clean report
+    stays only beside a mixed or kept record: `broken` plays the morning without it, `wrong` and `both` swap in the
+    middling linctus line, and a poor record with no linctus made drops the report too. Mixed and kept read the same.
+  - Led home's closing reads the band: kept has Ebba say she can see the shop was kept, mixed has her say only that
+    Bryony tells her it was kept open, and poor drops the praise from the morning's narration too (she helps open the
+    shop and moves the jars) and says the same open line.
+  - The broker's closing, stays and stays-light, keys on the cause: `none` and `broken` keep Ebba's line, `wrong` and
+    `both` use the hang variant, which tells the keeper they will get the hang of it. The goes closing reads no record.
+  - Deliberately none: a poor record has no line of its own that blames the keeper, and a record poor for broken
+    promises alone changes nothing in the broker's close, since a broken promise is no verdict on the remedies.
+  - Wat's last-morning line on the easy end promised and let lapse (`shop_kit_easy_end_lapsed`) reads no band or
+    cause: the lapse is a fact about Kit, not a verdict on the counter. It is keyed on The shop alone, and a test
+    holds it there because its dates (the plea on 6 October, the ending day 12 November) are only true in that ending.
+- **The simulator's obliging leaning:** the ending-scene search's shop leaning (`sim/scenes/leanings.py`) steers the
+  obliging player to decline new promises once broken plus owed reach the band's most, so `shop_some` and `shop_many`
+  come beside the poor `shop_few`.

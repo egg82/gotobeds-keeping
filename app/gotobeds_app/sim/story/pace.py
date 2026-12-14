@@ -14,7 +14,7 @@ from dataclasses import replace
 from pathlib import Path
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import BACK_STEP, FAR_POST, World, close_scenes, post_on, when_of
+from gotobeds_app.engine import BACK_STEP, FAR_POST, World, close_scenes, post_on, read_of, read_when
 from gotobeds_app.engine.marsh.posts import STAYS_AWAY
 
 from ..policies import Policy, load_policies, variants
@@ -45,7 +45,7 @@ def step_scenes(world: World) -> tuple[str, ...]:
     figure = world.content.figure
     found = [] if figure is None else [figure.at_step]
     for riding in world.content.days.riding:
-        when = when_of(world, riding.scene)
+        when = read_of(world, riding.scene)
         if when is not None and any(c.hold == "post" and "step" in c.states or c.hold == "report" and str(BACK_STEP) in c.states
                                     for c in when.conditions):
             found.append(riding.scene)
@@ -56,7 +56,7 @@ def years_scenes(world: World) -> tuple[str, ...]:
     """The scenes whose `when` reads the years spent, riding or not, in content order; not an ending's close, which reads
     them after the ending and is counted by the close's own readout."""
     closing = close_scenes(world.content)
-    return tuple(s.id for s in world.content.scenes if s.when is not None and s.when.on_years and s.id not in closing)
+    return tuple(s.id for s in world.content.scenes if (w := read_when(world.content, s)) is not None and w.on_years and s.id not in closing)
 
 
 def unmet(scenes: Sequence[str], came: set[str], state: str, wanted: str) -> list[Failure]:

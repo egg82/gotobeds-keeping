@@ -5,7 +5,7 @@ from functools import cache
 from gotobeds_app.content.forgettings.cases import HearthForgetting
 from gotobeds_app.engine import close_scenes, over
 from gotobeds_app.engine.endings.fixed import fate_entries, fates
-from gotobeds_app.engine import Decline, EndSlot, Name, Next, Reached, Slot, State, World, apply, counter, new_game
+from gotobeds_app.engine import Decline, EndSlot, Hung, Name, Next, Reached, Slot, State, World, apply, counter, new_game
 from gotobeds_app.services import shipped
 from tests.guided import past_guided
 
@@ -93,10 +93,16 @@ def overriding(state: State, results: tuple[tuple[str, str], ...]) -> tuple[tupl
     return (*(r for r in state.results if r[0] not in again), *results)
 
 
+def kit_ring(state: State, hung: bool = True) -> State:
+    """`state` with Kit's ring renewed at Michaelmas and on the wall, or (not `hung`) as the walk leaves it, given way."""
+    return replace(state, wall=(*state.wall, Hung("kit", 605))) if hung else state
+
+
 def fixed(ending: str, kind: str, colouring: str, door: str | None = None, results: tuple[tuple[str, str], ...] = (),
-          terms: tuple[tuple[str, str], ...] = ()) -> State:
-    """The walked save with `ending` fixed on it, coloured so, with `door` at the door and `results` and `terms` added."""
-    state = walk()
+          terms: tuple[tuple[str, str], ...] = (), hung: bool = True) -> State:
+    """The walked save with `ending` fixed on it, coloured so, with `door` at the door and `results` and `terms` added,
+    and Kit's ring hung unless `hung` is False."""
+    state = kit_ring(walk(), hung)
     return replace(state, ending=Reached(ending, kind, colouring, door), results=overriding(state, results),
                    terms=(*state.terms, *terms))
 
@@ -123,10 +129,11 @@ def seen(state: State, until: int) -> tuple[list[tuple[int, Slot, str]], State]:
     return out, state
 
 
-def kit_fate(results: dict[str, str]) -> str:
-    """What became of Kit, from his two visits' results, worked out apart from any scene's `when`: `"grows"` (let grow),
-    `"saltcote"`, `"easy_end"`, or `"kept"` (still nine)."""
+def kit_fate(results: dict[str, str], hung: bool = True) -> str:
+    """What became of Kit, from his two visits' results and where his ring stands, worked out apart from any scene's
+    `when`: `"grows"` (let grow), `"saltcote"`, `"easy_end"`, `"kept"` (still nine, his ring renewed) or `"gave"` (his
+    ring gave way)."""
     if results.get("wat_kit_grow") == "kit_grows":
         return "grows"
     return {"kit_to_saltcote": "saltcote", "wat_easy_end": "easy_end", "wat_awake_end": "easy_end"}.get(
-        results.get("wat_kit_cough", ""), "kept")
+        results.get("wat_kit_cough", ""), "kept" if hung else "gave")

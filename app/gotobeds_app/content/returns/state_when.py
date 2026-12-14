@@ -1,11 +1,12 @@
 """The checks on a `when` that reads the save as the day goes: whether a return scene was shown today
 (`State.returned`), whether this day's morning, or any so far, is slept through (`State.slept`), whether any recipe, or one named, has been made
-(`State.made`) and whether a shelf's clue has been seen (`State.clues`), and, in `years_when.py`, whether the years spent have reached a band. A visit may wait on none of them, since the calendar could not show it coming."""
+(`State.made`) and whether a shelf's clue has been seen (`State.clues`), and, in `years_when.py`, whether the years spent have reached a band, and in `record_when.py`, the counter's record. A visit may wait on none of them, since the calendar could not show it coming."""
 
 from collections.abc import Collection, Iterator
 
 from ...engine import CLUE_STATES, MADE_STATES, RETURNED_STATES, SLEPT_STATES, When
 from ..problem import Problem
+from .record_when import record_when
 from .years_when import years_when
 
 
@@ -26,9 +27,10 @@ def _returned(where: str, when: When, is_visit: bool) -> Iterator[Problem]:
 
 
 def state_when(where: str, when: When, is_visit: bool, shelves: Collection[str], recipes: Collection[str]) -> Iterator[Problem]:
-    """The problems of `when`'s condition on `returned`, `slept`, `made` or `clue`; nothing for any other."""
+    """The problems of `when`'s condition on `returned`, `slept`, `made`, `clue`, `years` or `record`; nothing for any other."""
     yield from _returned(where, when, is_visit)
     yield from years_when(where, when, is_visit)
+    yield from record_when(where, when, is_visit)
     if when.slept is not None:
         if when.slept not in ("today", "ever"):
             yield Problem(f"{where}.slept", "bad_value")

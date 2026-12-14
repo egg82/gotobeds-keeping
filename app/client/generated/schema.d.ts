@@ -2143,7 +2143,9 @@ export interface components {
              * Kind
              * @enum {string}
              */
-            kind: "shelf" | "made";
+            kind: "shelf" | "made" | "story";
+            /** Hours */
+            hours: number;
             /** Needs */
             needs: components["schemas"]["NeedView"][];
             squeeze: components["schemas"]["LineView"] | null;

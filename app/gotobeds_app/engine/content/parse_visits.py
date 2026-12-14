@@ -1,17 +1,17 @@
-"""Parsers for visits, scenes and the played days: one JSON-shaped value in, one frozen entry out."""
+"""Parsers for visits: one JSON-shaped value in, one frozen entry out."""
 
 from collections.abc import Mapping
 from types import MappingProxyType
 from typing import Any
 
-from ..day import ORDER, Slot
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import LEAVE_KINDS, OWN_ONLY_KINDS, DaylightForm, Pick, Reply, Term, Visit, When
+from .model import LEAVE_KINDS, OWN_ONLY_KINDS, DaylightForm, Pick, Reply, Visit, When
+from .kinds.terms_data import pays_from_data, terms_from_data
 from .kinds.news_data import news_candidates
 from .kinds.gated_lines import gated_lines_from_data
 from .kinds.when_data import when_from_data
-from .model_days import SCENE_STEPS, Days, PlayedDay, Riding, Scene, Unplaced, Want
+from .model_days import SCENE_STEPS
 
 VISIT_KINDS = ("diagnosis", "trade", "ask")
 MEETS = ("real_problem", "request", "neither")
@@ -27,7 +27,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "asker", "lets_go", "pays",
-                 "credits", "terms", "stays_until", "left_with_you", "trust", "daylight", "lapses", "concludes", "goes", "promises", "harms"))
+                 "credits", "terms", "stays_until", "left_with_you", "trust", "daylight", "lapses", "concludes", "goes", "promises", "harms", "hours"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = texts(r["promised"], at(w, "promised"), 1) if "promised" in r else ()
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -59,13 +59,16 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         if ("goes" in r or "promises" in r) and not concludes:
             raise Fault(w, "unknown_field")
         promises = choice(r["promises"], at(w, "promises"), SCENE_STEPS) if "promises" in r else None
+        hours = count(r["hours"], at(w, "hours")) if "hours" in r else 0
+        if hours and (concludes or any(x is not None for x in (hands_over, daylight, *night))):
+            raise Fault(at(w, "hours"), "unknown_field")
         out[text(key, w)] = Reply(meets, text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, asker=asker, lets_go=lets_go,
-                                  calls=calls, forgets=forgets, lapses=lapses, daylight=daylight, stays_until=stays_until, left_with_you=left_with_you, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
+                                  calls=calls, forgets=forgets, lapses=lapses, daylight=daylight, stays_until=stays_until, left_with_you=left_with_you, pays=pays_from_data(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
-                                  terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes,
-                                  goes=flag(r["goes"], at(w, "goes")) if "goes" in r else False, promises=promises, harms="harms" in r)
+                                  terms=terms_from_data(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes,
+                                  goes=flag(r["goes"], at(w, "goes")) if "goes" in r else False, promises=promises, harms="harms" in r, hours=hours)
     return out
 
 
@@ -73,33 +76,6 @@ def _daylight(data: Any, where: str) -> DaylightForm:
     o = obj(data, where, ("kind", "case"), ("miss",))
     return DaylightForm(text(o["kind"], at(where, "kind")), text(o["case"], at(where, "case")),
                         text(o["miss"], at(where, "miss")) if "miss" in o else None)
-
-
-def _pays(data: Any, where: str) -> tuple[tuple[str, int], ...]:
-    o = mapping(data, where)
-    if not o:
-        raise Fault(where, "bad_value")
-    return tuple((text(k, at(where, str(k))), count(v, at(where, str(k)))) for k, v in o.items())
-
-
-TERM_KINDS = ("rarity", "secret", "nothing")
-
-
-def _term(data: Any, where: str) -> Term:
-    t = obj(data, where, ("id", "kind", "name", "line"), ("brings", "trust"))
-    kind = choice(t["kind"], at(where, "kind"), TERM_KINDS)
-    if (kind == "rarity") != ("brings" in t):
-        raise Fault(at(where, "brings"), "missing_field" if kind == "rarity" else "unknown_field")
-    return Term(text(t["id"], at(where, "id")), kind, text(t["name"], at(where, "name")), text(t["line"], at(where, "line")),
-                _pays(t["brings"], at(where, "brings")) if "brings" in t else (),
-                texts(t["trust"], at(where, "trust"), 1) if "trust" in t else ())
-
-
-def _terms(data: Any, where: str) -> tuple[Term, ...]:
-    out = tuple(_term(v, f"{where}[{i}]") for i, v in enumerate(listed(data, where, 2)))
-    if len({t.id for t in out}) < len(out) or sum(t.kind == "nothing" for t in out) != 1:
-        raise Fault(where, "bad_value")
-    return out
 
 
 def _picks(data: Any, where: str) -> tuple[Pick, ...]:
@@ -166,8 +142,8 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
                                       "again_signs", "reaction"))
     kind = choice(head["kind"], at(where, "kind"), VISIT_KINDS)
     o = obj(data, where, *_FIELDS[kind])
-    opening, opening_when = gated_lines_from_data(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
-    request, request_when = gated_lines_from_data(o["request"], at(where, "request"), 1, 2) if "request" in o else ((), ())
+    opening, opening_when, opening_before = gated_lines_from_data(o.get("opening", []), at(where, "opening"), 0 if kind == "diagnosis" else 1)
+    request, request_when, request_before = gated_lines_from_data(o["request"], at(where, "request"), 1, 2) if "request" in o else ((), (), ())
     on_outcome = _replies(o["on_outcome"], at(where, "on_outcome")) if "on_outcome" in o else {}
     picks = _picks(o["picks"], at(where, "picks")) if "picks" in o else ()
     for i, p in enumerate(picks):
@@ -175,6 +151,7 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
             raise Fault(at(f"{at(where, 'picks')}[{i}]", "lines"), "bad_value")
     return Visit(
         id=text(o["id"], at(where, "id")), villager=text(o["villager"], at(where, "villager")), kind=kind, opening=opening, opening_when=opening_when,
+        opening_before=opening_before, request_before=request_before,
         case=text(o["case"], at(where, "case")) if "case" in o else None,
         request=request, request_when=request_when,
         on_outcome=on_outcome,
@@ -200,101 +177,3 @@ def visit_from_data(data: Any, where: str = "") -> Visit:
         again_signs=texts(o["again_signs"], at(where, "again_signs"), 1) if "again_signs" in o else (),
         reaction=_reaction(o["reaction"], at(where, "reaction")) if "reaction" in o else MappingProxyType({}),
     )
-
-
-@faults_as(ContentFormatError)
-def scene_from_data(data: Any, where: str = "") -> Scene:
-    o = obj(data, where, ("id", "cast", "lines", "source"), ("when", "guides_make", "lets_go", "shows_list", "step",
-                                                                     "leaves", "repeatable", "wants", "label",
-                                                                     "aftermath", "heavy", "echo"))
-    if ("label" in o) != (o.get("step") == "keep_label"):
-        raise Fault(at(where, "label"), "bad_value")
-    return Scene(text(o["id"], at(where, "id")), texts(o["cast"], at(where, "cast")), texts(o["lines"], at(where, "lines")),
-                 source(o, where), _when(o, where),
-                 text(o["guides_make"], at(where, "guides_make")) if "guides_make" in o else None,
-                 text(o["lets_go"], at(where, "lets_go")) if "lets_go" in o else None,
-                 flag(o["shows_list"], at(where, "shows_list")) if "shows_list" in o else False,
-                 choice(o["step"], at(where, "step"), SCENE_STEPS) if "step" in o else None,
-                 text(o["label"], at(where, "label")) if "label" in o else None,
-                 text(o["leaves"], at(where, "leaves")) if "leaves" in o else None,
-                 flag(o["repeatable"], at(where, "repeatable")) if "repeatable" in o else False,
-                 wants=_want(o["wants"], at(where, "wants")) if "wants" in o else None,
-                 aftermath=text(o["aftermath"], at(where, "aftermath")) if "aftermath" in o else None,
-                 heavy=flag(o["heavy"], at(where, "heavy")) if "heavy" in o else False,
-                 echo=flag(o["echo"], at(where, "echo")) if "echo" in o else False)
-
-
-def _want(data: Any, where: str) -> Want:
-    keys = ("recipe", "line", "come", "now", "later", "short", "let_go")
-    o = obj(data, where, keys, ("event", "decline", "who"))
-    if ("decline" in o) == ("who" in o):
-        raise Fault(at(where, "who"), "conflicting_fields")
-    return Want(event=text(o["event"], at(where, "event")) if "event" in o else None, **{k: text(o[k], at(where, k)) for k in keys},
-                decline=text(o["decline"], at(where, "decline")) if "decline" in o else None,
-                who=text(o["who"], at(where, "who")) if "who" in o else None)
-
-
-def _day(o: Any, where: str, earlier: tuple[PlayedDay, ...]) -> int:
-    """The played day's `day`, or the day `after.days` past the earlier played day that places `after.beat`."""
-    if "day" in o and "after" in o:
-        raise Fault(where, "conflicting_fields")
-    if "day" in o:
-        return count(o["day"], at(where, "day"))
-    if "after" not in o:
-        raise Fault(at(where, "day"), "missing_field")
-    aw = at(where, "after")
-    a = obj(o["after"], aw, ("beat", "days"))
-    beat, days = text(a["beat"], at(aw, "beat")), count(a["days"], at(aw, "days"))
-    anchor = next((d for d in earlier if any(beat in beats for beats in d.beats.values())), None)
-    if anchor is None:
-        raise Fault(at(aw, "beat"), "bad_value")
-    return anchor.day + days
-
-
-def _played(data: Any, where: str, earlier: tuple[PlayedDay, ...]) -> PlayedDay:
-    o = obj(data, where, (*(s.value for s in ORDER), "source"),
-            ("day", "after", "ends_arc", "skip_line", "customers", "customers_ask", *_FLAGS))
-    day = _day(o, where, earlier)
-    beats: dict[Slot, tuple[str, ...]] = {s: texts(o[s.value], at(where, s.value)) for s in ORDER}
-    ends_arc = flag(o["ends_arc"], at(where, "ends_arc")) if "ends_arc" in o else False
-    skip_line = text(o["skip_line"], at(where, "skip_line")) if "skip_line" in o else None
-    return PlayedDay(day, beats, ends_arc, source(o, where), skip_line, _customers(o.get("customers"), at(where, "customers")),
-                     choice(o["customers_ask"], at(where, "customers_ask"), ASKS) if "customers_ask" in o else None,
-                     **{k: flag(o[k], at(where, k)) for k in _FLAGS if k in o})
-
-
-_FLAGS = ("quiet", "echo_pair", "event_hold")
-ASKS = ("wrong",)
-"""What a played day's `customers_ask` may say: only that its customers ask for the wrong remedy."""
-
-
-def _customers(data: Any, where: str) -> dict[Slot, int]:
-    """A played day's `customers`: how many come in each front-room slot named, each at least 1."""
-    if data is None:
-        return {}
-    o = obj(data, where, (), (Slot.MORNING.value, Slot.AFTERNOON.value))
-    return {Slot(k): count(v, at(where, k), 1) for k, v in o.items()}
-
-
-def _unplaced(data: Any, where: str) -> Unplaced:
-    o = obj(data, where, ("beat", "week", "source"))
-    return Unplaced(text(o["beat"], at(where, "beat")), count(o["week"], at(where, "week")), source(o, where))
-
-
-def _riding(data: Any, where: str) -> Riding:
-    o = obj(data, where, ("scene",), ("villager",))
-    return Riding(text(o["scene"], at(where, "scene")), text(o["villager"], at(where, "villager")) if "villager" in o else None)
-
-
-@faults_as(ContentFormatError)
-def days_from_data(data: Any, where: str = "") -> Days:
-    o = obj(data, where, ("played", "unplaced"), ("riding",))
-    pw, uw = at(where, "played"), at(where, "unplaced")
-    played: tuple[PlayedDay, ...] = ()
-    for i, d in enumerate(listed(o["played"], pw)):
-        played += (_played(d, f"{pw}[{i}]", played),)
-    for i in range(1, len(played)):
-        if played[i].day <= played[i - 1].day:
-            raise Fault(f"{pw}[{i}].day", "bad_value")
-    riding = tuple(_riding(r, f"{at(where, 'riding')}[{i}]") for i, r in enumerate(listed(o.get("riding", []), at(where, "riding"))))
-    return Days(played, tuple(_unplaced(u, f"{uw}[{i}]") for i, u in enumerate(listed(o["unplaced"], uw))), riding)

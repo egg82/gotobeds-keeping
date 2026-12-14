@@ -125,6 +125,8 @@ whose heading is not in that file.
   and at most four epilogue lines, then the ending's closing image, its end card, and play stops.
 - [Once an ending is fixed, play is its own scenes](decisions/endings.md): after the ending is fixed, the engine accepts
   only passing time and plays only that ending's scenes.
+- [The counter's record](decisions/endings.md): one whole-year reading of the counter, right serves and broken
+  promises, banded kept, mixed or poor with the cause of a poor one, for every line that judges the counter.
 
 ## The marsh, Ebba's list and the law: [decisions/marsh.md](decisions/marsh.md)
 

@@ -20,6 +20,7 @@ on the patron at its door through a `when` on `door` (`door_state`), and on what
 it is, through a `when` on `fiction` (`fiction_state`)."""
 
 from ..content import Content, EndingType, Endings, When
+from ..back_room.wall import ring_state
 from ..passing.stood import standing
 from ..standing.costs import walk_day
 from ..standing.pages import finishing_piece
@@ -59,9 +60,11 @@ def _by_trust(state: State, world: World, endings: Endings) -> tuple[EndingType 
 
 def _mix_plays(state: State, mix: EndingType, top: str, second: str, finished: set[str]) -> bool:
     """Both patrons trust the shopkeeper (above 0), the second at least three-quarters as much as the top, the ways the
-    mix's row requires finished, or unfinished, are, and the results its row's `when` names stand so."""
+    mix's row requires finished, or unfinished, are, and the results and rings its row's `when` names stand so."""
     t, s = trust(state, top), trust(state, second)
-    stands = mix.when is None or all(standing(state, c.beat or "") in c.states for c in mix.when.conditions)
+    stands = mix.when is None or all(
+        standing(state, c.beat) in c.states if c.beat is not None else ring_state(state, c.ring or "") in c.states
+        for c in mix.when.conditions)
     return (t > 0 and s > 0 and 4 * s >= 3 * t and set(mix.finished) <= finished
             and not set(mix.unfinished) & finished and stands)
 

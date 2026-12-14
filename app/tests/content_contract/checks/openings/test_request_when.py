@@ -16,6 +16,8 @@ from tests.marsh_contract.build import on
 
 TRADED = {"beat": "bo_visit", "is": ["traded"]}
 NOT_TRADED = {"beat": "bo_visit", "is": ["unmet", "left"]}
+LAPSED = {"ring": "rg", "is": ["lapsed"]}
+NOT_LAPSED = {"ring": "rg", "is": ["unhung", "hung", "let_go", "released"]}
 
 
 def _split(when: Any = TRADED, other: Any = NOT_TRADED, other_points: bool = True) -> dict[str, Any]:
@@ -83,3 +85,19 @@ def test_a_request_when_is_checked_as_a_scenes_is() -> None:
     assert found == [("visits[0].request[2].when.is[0]", "unknown_state")]
     assert [(p.where, p.reason) for p in check_openings(content(_split(when={"beat": "no_such_beat", "is": ["unmet"]})))] == [
         ("visits[0].request[2].when.beat", "unknown_id")]
+
+
+def _ringed(**kw: Any) -> dict[str, Any]:
+    d = _split(**kw)
+    d["rings"] = [{"id": "rg", "name": "Ring", "subject": "Ring", "strip": "Ring", "villager": "ann", "kept": None, "threading": "ring_a", "due": "09-29", "holders": ["ann"], "source": "draft"}]
+    return d
+
+
+@pytest.mark.parametrize(("d", "where"), [
+    (_ringed(when=LAPSED, other=NOT_LAPSED), []),
+    (_ringed(when=LAPSED, other=NOT_LAPSED, other_points=False), ["visits[0].request[2].when", "visits[0].request[3].when"]),
+    (_ringed(when=LAPSED, other={"ring": "rg", "is": ["hung"]}), ["visits[0].request[2].when", "visits[0].request[3].when"]),
+    (_ringed(when=LAPSED, other=NOT_TRADED), ["visits[0].request[2].when", "visits[0].request[3].when"]),
+], ids=["a_ring_pair", "a_ring_path_loses_the_clue", "a_ring_state_is_left_out", "a_beat_is_not_the_ring"])
+def test_a_request_when_on_a_ring_is_paired_over_the_ring_states(d: dict[str, Any], where: list[str]) -> None:
+    assert _unpaired(d) == where

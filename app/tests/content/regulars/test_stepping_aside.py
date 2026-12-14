@@ -19,7 +19,7 @@ LIB = shipped()
 WORLD = LIB.world()
 CONTENT = LIB.content
 START = engine.new_game(1, WORLD)
-COUGH, AGAIN, GRAN, COTTAGE = "bryony_tom_cough", "bryony_tom_again", "bryony_keep_gran", "bryony_keep_cottage"
+COUGH, AGAIN, COTTAGE = "bryony_tom_cough", "bryony_tom_again", "bryony_keep_cottage"
 Member = tuple[str, engine.When | None]
 
 
@@ -75,10 +75,6 @@ def scenes(*ids: str) -> list[Member]:
 
 
 ONE_OF = {
-    "tom_bottle_cottage": (opening("tom_bottle", "tom_bottle_cottage", "tom_bottle_cottage_cough"), (COUGH,)),
-    "bryony_gran_church": (opening("bryony_keep_gran", "bryony_gran_church", "bryony_gran_church_off",
-                                   "bryony_gran_church_cough"), (COUGH,)),
-    "bryony_eighteen_soon": (opening("bryony_asks_seventeen", "bryony_eighteen_soon", "bryony_eighteen_soon_gran"), (GRAN,)),
     "tom_lady_day": (scenes("tom_lady_day_cough", "tom_lady_day_cough_late", "tom_lady_day"), (COUGH, AGAIN)),
     "bryony_grey_hair": (scenes("bryony_grey_hair", "bryony_grey_hair_gran_gone"), (COTTAGE,)),
 }

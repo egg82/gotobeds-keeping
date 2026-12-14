@@ -6,24 +6,26 @@ ending the slot in place of a working it refuses or a renewal of a ring it leave
 The leanings, by the colouring a scene's `when` waits on:
 
 - sleep: stay up on every night whose morning brings nobody;
-- memories: every forgetting worked, into its case's first outcome (the wish kept), never paying years, then never
-  renewing; and stay up on a night the rules offer it (work owed that can be done tonight) whose morning brings
+- memories: every forgetting worked, into its case's first outcome (the wish kept), never paying years, then tying and
+  calling back nothing new (a hung ring is still renewed, for a scene on Boots that fit), then never renewing; and stay up on a night the rules offer it (work owed that can be done tonight) whose morning brings
   nobody, while that, with the releasings still owed, leaves sleep under memories and the payments still few enough
   for the light version, so memories can lead;
-- light: never renewing a ring (a keeping asked for still pays, when the scene needs one held);
-- some or many customers in The shop: every route on file, with the back room never opened; short of the top
-  colouring, the player declines any new work at the counter once the band's promises are kept there, since the
-  routes alone keep none or more than the middle band holds."""
+- light: tying and calling back nothing new, then never renewing a ring (a keeping asked for still pays, when the scene
+  needs one held);
+- few, some or many customers in The shop: every route on file, with the back room never opened, so each promise owing
+  night work lapses; for some or many, the player declines any new promise at the counter once the promises broken and
+  still owed reach the most the counter's record band allows (`standing/record.py`: `POOR_BROKEN` - 1 for mixed,
+  `KEPT_BROKEN` for kept), since the routes alone break more than either holds."""
 
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from gotobeds_app.content import Library
 from gotobeds_app.engine import (
     LIGHT_MOST, SHOP_COLOURS, CallBack, Command, Decline, EndSlot, Refused, Renew, State, StayUp, Thread, When, World,
-    apply, payments, promises_kept, release_work, stay_up_offer,
+    apply, payments, release_work, stay_up_offer,
 )
-from gotobeds_app.engine.endings.colour import SHOP_BANDS
+from gotobeds_app.engine.standing.record import KEPT_BROKEN, POOR_BROKEN, record
 
 from ..branches.routes import on_its_last_night
 from ..branches.shop import BACK_ROOM
@@ -32,6 +34,8 @@ from ..players import Player
 
 YEARS = (Thread, Renew, CallBack)
 """The workings paid in years."""
+NEW_YEARS = (Thread, CallBack)
+"""The workings paid in years that are new: a ring already hung may still be renewed."""
 FREE = "free"
 """Stay up on every night whose morning brings nobody."""
 TOPUP = "topup"
@@ -50,10 +54,12 @@ class Candidate:
     """When its player stays up: `FREE`, `TOPUP` or never."""
     late: bool = False
     """Its player renews each ring only on the last night it holds, as its route says."""
-    keeps: int | None = None
-    """Promises kept at the counter from which its player declines any new work there, or no limit."""
+    breaks: int | None = None
+    """Promises broken and still owed from which its player declines any new promise at the counter, or no limit."""
     makes: frozenset[str] = frozenset()
     """The recipes (or `"any"`) its player makes where it would end a day slot, until made (`steer.stocking`)."""
+    obliging: bool = False
+    """Its player serves each ordinary customer what they asked."""
 
 
 @dataclass(frozen=True)
@@ -64,8 +70,10 @@ class Leaning:
     stays: str | None = None
     every_route: bool = False
     """It plays every route on file, not only those to the scene's ending."""
-    keeps: int | None = None
-    """Its candidates' `keeps`."""
+    breaks: int | None = None
+    """Its candidates' `breaks`."""
+    obliging: bool = False
+    """Its candidates' `obliging`."""
 
 
 def forgettings(library: Library) -> dict[str, str]:
@@ -75,19 +83,38 @@ def forgettings(library: Library) -> dict[str, str]:
             for v in world.content.visits for r in v.on_outcome.values() if r.forgets is not None}
 
 
+def recorded(when: When) -> tuple[Leaning, ...]:
+    """The leanings toward the counter's record `when` waits on: a cause of wrong remedies, then a band whose most broken
+    promises cap the player (`standing/record.py`); none when it waits on neither, or on a band that is only poor."""
+    causes = {s for c in when.conditions if c.record == "cause" for s in c.states}
+    bands = {s for c in when.conditions if c.record == "counter" for s in c.states}
+    if causes and causes <= {"wrong", "both"}:
+        return (Leaning({}, ((),), obliging=True),)
+    if bands & {"kept", "mixed"}:
+        return (Leaning({}, ((),), breaks=KEPT_BROKEN if "kept" in bands else POOR_BROKEN - 1),)
+    return ()
+
+
 def leanings(library: Library, when: When) -> tuple[Leaning, ...]:
-    """The leanings toward the colourings `when`'s conditions on an ending name, when they name only one of them."""
+    """The leanings toward the colourings `when`'s conditions on an ending name, when they name only one of them, and
+    toward the counter's record it waits on, which a colouring's leaning takes on beside its own."""
+    coloured, wanted = _coloured(library, when), recorded(when)
+    if not coloured or not wanted:
+        return coloured or wanted
+    return tuple(replace(c, obliging=any(w.obliging for w in wanted)) for c in coloured)
+
+
+def _coloured(library: Library, when: When) -> tuple[Leaning, ...]:
     named = {s for c in when.conditions if c.ending is not None for s in c.states}
     if named == {"sleep"}:
         return (Leaning({}, ((),), FREE),)
     if named == {"memories"}:
-        return (Leaning(forgettings(library), (YEARS, (Renew,)), TOPUP),)
+        return (Leaning(forgettings(library), (YEARS, NEW_YEARS, (Renew,)), TOPUP),)
     if named == {"light"}:
-        return (Leaning({}, ((Renew,),)),)
-    if named and named <= {"some", "many"}:
-        top = max(SHOP_COLOURS.index(c) for c in named)
-        keeps = None if top == len(SHOP_COLOURS) - 1 else SHOP_BANDS[top - 1]
-        return (Leaning({}, (BACK_ROOM,), every_route=True, keeps=keeps),)
+        return (Leaning({}, (NEW_YEARS, (Renew,))),)
+    if named and named <= set(SHOP_COLOURS):
+        breaks = (None, POOR_BROKEN - 1, KEPT_BROKEN)[max(SHOP_COLOURS.index(c) for c in named)]
+        return (Leaning({}, (BACK_ROOM,), every_route=True, breaks=breaks),)
     return ()
 
 
@@ -112,23 +139,24 @@ def _stays(state: State, world: World, stays: str | None) -> bool:
     return stays == FREE or (owed + 1 < paid["memories"] and sum(paid.values()) <= LIGHT_MOST)
 
 
-def _capped(state: State, world: World, command: Command, keeps: int) -> Command:
-    """`command`, or a decline in its place when it takes on new work at the counter once `keeps` promises are kept."""
+def _capped(state: State, world: World, command: Command, breaks: int) -> Command:
+    """`command`, or a decline in its place when it makes a new promise at the counter once `breaks` promises are broken
+    or still owed."""
     visit = getattr(command, "visit", None)
-    kept = promises_kept(state, world)
-    if visit is None or kept < keeps or any(o.visit == visit and o.promised for o in state.ledger):
+    if visit is None or any(o.visit == visit and o.promised for o in state.ledger):
+        return command
+    if record(state, world).broken + sum(o.promised for o in state.ledger) < breaks:
         return command
     try:
         after = apply(state, command, world)
     except Refused:
         return command
-    takes = promises_kept(after, world) > kept or any(o.visit == visit and o.promised for o in after.ledger)
-    return Decline(visit) if takes else command
+    return Decline(visit) if any(o.visit == visit and o.promised for o in after.ledger) else command
 
 
 def candidate_player(world: World, candidate: Candidate) -> Player:
     """The player of `candidate`."""
-    player = steered(candidate.aims, walks=False)
+    player = steered(candidate.aims, walks=False, obliging=candidate.obliging)
     if candidate.makes:
         player = stocking(player, None if "any" in candidate.makes else candidate.makes)
 
@@ -139,8 +167,8 @@ def candidate_player(world: World, candidate: Candidate) -> Player:
         refused = isinstance(command, candidate.refuse) or isinstance(command, Renew) and command.ring in candidate.unrenewed
         if refused:
             return EndSlot()
-        if candidate.keeps is not None:
-            command = _capped(state, world, command, candidate.keeps)
+        if candidate.breaks is not None:
+            command = _capped(state, world, command, candidate.breaks)
         return on_its_last_night(state, world, command) if candidate.late else command
 
     return once_per_state(chooser)
