@@ -54,6 +54,14 @@ def test_the_notes_on_the_ending_day_then_a_patron_a_visit_through_the_last_week
                                    "spread_lettice_walks"]
 
 
+def test_kit_is_still_nine_where_wat_never_asked_after_his_cough():
+    assert "spread_kit_kept" in _on(_in(results=(("wat_kit_cough", "unmet"),)), WAT)
+
+
+def test_where_abner_never_asked_for_the_water_maud_is_still_at_the_twelfth_of_october_and_he_says_nothing_of_it():
+    assert _on(_in(results=(("abner_maud_water", "unmet"),)), ABNER) == ["spread_abner", "spread_maud_same_unmet"]
+
+
 def test_only_a_patron_whose_way_was_started_comes_in():
     alone = {d for d, _, _ in _seen(_in(learned=()))}
     assert alone == {ENDING_DAY, LADY_DAY, CLEAR}
