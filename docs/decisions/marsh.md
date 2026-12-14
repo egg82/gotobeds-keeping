@@ -363,6 +363,12 @@ The simulator fails a count that moves after its day, a child counted gone whose
 counted standing whose walk home did. Cobb counts on Thursday 23 April, the day of Wat's third visit, so the count is on
 that day's plaque; were the day unplayed, it would land on the next played day's plaque.
 
+Cobb's call on day 284 reads that same count, not a copy of the rule that makes it: a `when` on `hold` keyed `saltcote`
+stands in `none` (before he has counted), `forty` or `forty_one`, and `cobb_call_forty` and `cobb_call_short_weight` wait on
+`forty` and `forty_one`. A count that is neither 40 nor 41 is an error, never a band. A new child that changes the count
+therefore changes his call with it, with no scene to edit. The branch checker steers the band through the children's `stands`
+beats (`app/gotobeds_app/sim/branches/steering/saltcote.py`).
+
 The rest of what Nan's life decides belongs to the endings. The Released ending has the count drop to forty, and Kit
 sent to Saltcote adds one to next April's count: that is Wat's fourth visit's result, `kit_to_saltcote`,
 which leaves this year's count alone, and an ending's scene reads it through a `when` ("The patron who trusts you most
@@ -377,6 +383,8 @@ Not kept, she comes in and sits down before she asks. Either way, a linctus the 
 she comes for it (docs/decisions/counter.md, "A promised remedy is set aside, and collected").
 
 - **Rejected:** storing the count on the save. It follows from a result already recorded.
+- **Rejected:** Cobb's day-284 call keyed on `bryony_keep_gran`'s states directly. It copied the count's rule by hand, which could drift
+  from the count.
 - **Rejected:** Kit's +1 in the April count. Kit goes to Saltcote in October, after Cobb has counted, and a shown
   count that changed afterwards would not come true.
 

@@ -6,7 +6,8 @@ import pytest
 
 from gotobeds_app.content import check_saltcote
 from gotobeds_app.engine import (NO_CONTENT, Assessor, Child, Days, PlayedDay, Saltcote, Scene, Slot, Stage, State, When,
-                                 World, calendar_from_data, children_standing, saltcote_count, saltcote_counted)
+                                 World, calendar_from_data, children_standing, hold_band, saltcote_count, saltcote_counted)
+from gotobeds_app.sim.branches.steering.saltcote import saltcote_states
 from gotobeds_app.sim.story.saltcote import check_count
 from tests.marsh_contract.build import calendar_data
 
@@ -47,6 +48,23 @@ def test_it_is_shown_from_the_count_day_morning() -> None:
     w = world()
     assert saltcote_counted(on(17, ("fork", "seen")), w) is None
     assert saltcote_counted(on(18, ("fork", "seen")), w) == 41
+
+
+@pytest.mark.parametrize(("state", "band"), [(on(17, ("fork", "seen")), "none"), (on(18, NOT_KEPT), "forty"), (on(18, ("fork", "seen")), "forty_one")])
+def test_a_when_on_the_saltcote_reads_the_count_cobb_has_taken(state: State, band: str) -> None:
+    assert hold_band(state, world(), "saltcote") == band
+
+
+def test_a_run_steered_to_a_count_band_aims_each_childs_beat_to_stand_or_not() -> None:
+    w = world()
+    assert saltcote_states(w, "forty_one") == (("fork", "seen"),) and saltcote_states(w, "forty") == (("fork", "declined"),)
+    assert saltcote_states(w, "none") == () and saltcote_states(World(w.calendar), "forty") == ()
+
+
+def test_a_count_with_no_band_is_an_error_not_a_band() -> None:
+    other = Saltcote(18, 39, 40, COUNT.children, "draft")
+    with pytest.raises(ValueError, match="39"):
+        hold_band(on(18, NOT_KEPT), world(other), "saltcote")
 
 
 def test_a_count_that_moves_after_its_day_and_a_walk_home_that_disagrees_are_both_caught() -> None:

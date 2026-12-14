@@ -3,7 +3,8 @@ each state its `when` names, a steered run plays the beat it waits on into that 
 `when` of its own, the beat that one waits on into its first state, and so on up the chain) and plays on to the day
 after the gated beat's day. The gated beat must come to the counter while the beat it waits on stands in that state,
 and every invariant holds on the way. A `when` on a patron's trust gets one steered run per band it names
-(`trust.py`). A condition on the marsh's hold is steered by nothing of its own: its run plays the other conditions'
+(`trust.py`). A condition on the marsh's hold is steered by nothing of its own, but for the Saltcote count, which is steered
+through its children's `stands` beats (`steering/saltcote.py`): its run plays the other conditions'
 first states, and the gated beat must come while the hold stands in the band named. A condition on a patron's fate is
 steered to each list entry it names through that entry's `learned` (`engine/endings/fixed.py`); unmet has no aims of
 its own. A visit aimed unmet, or a scene, is held out by its own `when` (`steering/held_out.py`), unless that lets go a
@@ -32,6 +33,7 @@ from .steer import Aim
 from .asked import asked_aims, performed
 from .steering.held_out import held_apart
 from .steering.lapsed import LAPSE, lapse_visit
+from .steering.saltcote import saltcote_states
 from .steering.conditions import KIND, WANTED, anchor, condition_kind, placed, raw, wanted
 from .trust import short_aims, trust_aims
 from .terms import terms_aims
@@ -253,6 +255,8 @@ def _judge(world: World, beat: str, c: When, state: str) -> Callable[[Run], Bran
 def _aims(world: World, c: When, state: str, day: int) -> tuple[Aim, ...]:
     """The aims that put condition `c` in `state`. None steer the marsh's hold: it is a projection of the work the other
     conditions' aims and the diligent player do, so its band is only checked where the beat comes."""
+    if c.hold == "saltcote":
+        return tuple(a for beat, to in saltcote_states(world, state) for a in aims(world, beat, to))
     if c.hold is not None or placed(c):
         return ()
     if c.trust is not None:
