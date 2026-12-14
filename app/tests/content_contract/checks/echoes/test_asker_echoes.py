@@ -50,7 +50,10 @@ def _visit(data: dict[str, Any], visit_id: str) -> dict[str, Any]:
 
 
 def _drop_scene(*scene_ids: str) -> Change:
-    return lambda data: [data["scenes"].remove(next(s for s in data["scenes"] if s["id"] == i)) for i in scene_ids]
+    def change(data: dict[str, Any]) -> None:
+        for i in scene_ids:
+            data["scenes"].remove(next(s for s in data["scenes"] if s["id"] == i))
+    return change
 
 
 def _reaction(visit_id: str, outcome: str, name: str | None) -> Change:

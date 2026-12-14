@@ -2722,7 +2722,7 @@
     {"text": "."}
   ]},
   {"id": "wilf_hands_festered_news", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Josiah the carter let me ride on his cart as far as the bridge. He says next time I can hold the reins."},
-  {"id": "wilf_hands_festered_news_traded", "speaker": "wilf", "mood": "worried", "source": "draft", "text": "I put the salve I swapped you the eels for on my reed cuts. It was gone in a week, and one's gone bad anyway."},
+  {"id": "wilf_hands_festered_news_traded", "speaker": "wilf", "mood": "worried", "source": "draft", "text": "I put the salve I swapped you the eels for on my reed cuts. There's hardly any left, and one's gone bad anyway."},
   {"id": "wilf_hands_festered_news_left", "speaker": "wilf", "mood": "worried", "source": "draft", "text": "Mum says if I'd had a bit of salve on it, it wouldn't have gone bad. I told her you hadn't any to spare."},
   {"id": "wilf_hands_festered_real", "speaker": "wilf", "mood": "glad", "source": "draft", "text": "That's the poultice Mum said. I'll keep it on, honest."},
   {"id": "wilf_hands_festered_other", "speaker": "wilf", "mood": "neutral", "source": "draft", "text": "Can I have honey with the camphor? I haven't got chilblains, but all right."},

@@ -62,3 +62,13 @@ def test_on_day_nine_she_answers_how_her_chest_was_treated_just_before_she_asks_
 def test_nothing_is_said_of_a_chest_never_treated() -> None:
     lines = played(9, (), engine.Slot.AFTERNOON)
     assert "nan_wants_linctus" in lines and not {"nan_first_case_right", "nan_first_case_wrong"} & set(lines)
+
+
+def test_the_two_first_case_scenes_are_keyed_on_every_reply_by_what_it_meets() -> None:
+    replies = W.content.visit_by_id["nan_cough_chesty"].on_outcome
+    expect = {"nan_first_case_right": {o for o, r in replies.items() if r.meets == "real_problem"},
+              "nan_first_case_wrong": {o for o, r in replies.items() if r.meets != "real_problem"}}
+    assert all(expect.values())
+    for scene, outcomes in expect.items():
+        when = W.content.scene_by_id[scene].when
+        assert when is not None and [(c.beat, set(c.states)) for c in when.conditions] == [("nan_cough_chesty", outcomes)]
