@@ -520,7 +520,7 @@
   {"id": "echo_friend_unslept", "cast": ["bryony"], "lines": ["echo_bryony_yawns", "echo_friend_unslept_said"], "when": {"beat": "bryony_friend_awake", "is": ["none"]}, "echo": true, "source": "draft"},
   {"id": "echo_ivy_ring_lapsed", "cast": ["ivy"], "lines": ["echo_ivy_wrist", "echo_ring_lapsed_said"], "when": {"beat": "ivy_ring", "is": ["left", "none"]}, "echo": true, "source": "draft"},
   {"id": "echo_jory_drunk", "cast": ["josiah"], "lines": ["echo_josiah_head_round", "echo_jory_drunk_said"], "when": {"beat": "jory_knocks", "is": ["jory_walked", "jory_warmed", "none"]}, "echo": true, "source": "draft"},
-  {"id": "echo_josiah_shawl_lapsed", "cast": ["josiah"], "lines": ["echo_josiah_pockets", "echo_shawl_lapsed_said"], "when": {"beat": "josiah_shawl", "is": ["left", "none"]}, "echo": true, "source": "draft"},
+  {"id": "echo_josiah_shawl_lapsed", "cast": ["josiah"], "lines": ["echo_josiah_pockets", "echo_shawl_lapsed_said"], "when": {"beat": "josiah_shawl", "is": ["left"]}, "echo": true, "source": "draft"},
   {"id": "echo_coat_on_rail", "cast": ["lettice"], "lines": ["echo_coat_rail_walk_past", "echo_coat_on_rail_said"], "when": {"beat": "lettice_coat_held", "is": ["coat_wont_burn", "coat_wont_dry"]}, "echo": true, "source": "draft"},
   {"id": "echo_coat_on_rail_none", "cast": ["lettice"], "lines": ["echo_coat_rail_walk_past", "echo_coat_on_rail_none_said"], "when": {"beat": "lettice_coat_held", "is": ["none"]}, "echo": true, "source": "draft"},
   {"id": "echo_coat_rail_gone", "cast": [], "lines": ["echo_coat_rail_gone"], "when": [{"beat": "lettice_forget", "is": ["brother_burnt"]}, {"beat": "lettice_coat_held", "is": ["coat_wont_burn", "coat_wont_dry", "none"]}], "echo": true, "source": "draft"},
