@@ -87,6 +87,40 @@ def test_bryony_walks_out_to_fetch_ebba_only_while_ebba_is_out_on_the_causeway(w
     assert "nine_close" in beats
 
 
+STEP_SCENES = {"nine_dusk_step", "nine_mornings_step", "nine_ebba_in_step"}
+FAR_SCENES = {"nine_dusk", "nine_mornings", "nine_ebba_in"}
+"""The nine nights where Ebba stands at the back step, and the ones where she is out on the causeway."""
+
+
+def _stepped(**kw) -> State:
+    return replace(_in(**kw), workings=_worked(8))
+
+
+@pytest.mark.parametrize("workings", [0, 3, 8])
+def test_the_step_scenes_and_the_far_scenes_never_share_a_save(workings: int):
+    beats = {b for _, b in _play(replace(_in(), workings=_worked(workings)), NINTH)[1]}
+    assert (STEP_SCENES <= beats) is (workings == 8) and (FAR_SCENES <= beats) is (workings < 8)
+    assert STEP_SCENES.isdisjoint(beats) is (workings < 8) and FAR_SCENES.isdisjoint(beats) is (workings == 8)
+
+
+def test_the_first_night_at_the_step_is_the_one_dusk_scene_and_no_ebba_rider_beside_it():
+    assert _at(_stepped(), FIRST) == ["nine_dusk_step"]
+    assert not any("ebba_step" in b or b == "ebba_at_step" for b in _at(_stepped(), FIRST) + _at(_stepped(), NINTH))
+
+
+def test_the_ninth_morning_at_the_step_reads_her_back_and_the_light_asks_after_nan():
+    assert _at(_stepped(), NINTH) == ["nine_mornings_step", "nine_ebba_in_step", "nine_light", "nine_light_gran_gone",
+                                      "nine_door_wat", "nine_close"]
+
+
+def test_the_scarf_follows_the_step_dusk_and_only_the_far_dusk_carries_the_sundew_route():
+    gran = ("bryony_keep_gran", "gran_kept")
+    nothing = _stepped(results=(gran,), terms=(("bryony_keep_gran", "bryony_nothing"),))
+    assert _at(nothing, FIRST) == ["nine_dusk_step", "nine_scarf", "nine_nothing_paid"]
+    sundew = _stepped(results=(gran,), terms=(("bryony_keep_gran", "bryony_sundew"),))
+    assert _at(sundew, FIRST) == ["nine_dusk_step", "nine_scarf"]
+
+
 def test_the_light_version_asks_after_nan_and_the_answer_follows_her():
     assert _at(_in(), NINTH) == ["nine_mornings", "nine_ebba_in", "nine_light", "nine_light_gran_gone", "nine_door_wat",
                                  "nine_close"]

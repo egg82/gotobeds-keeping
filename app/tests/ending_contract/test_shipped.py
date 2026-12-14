@@ -3,7 +3,7 @@ order, coloured by the counter's record; the ending stays fixed whatever is done
 turned down, are echoed that morning; and the simulator's ending check goes red on a moved ending or a broken rule."""
 from dataclasses import replace
 
-from gotobeds_app.engine import Reached, State, WaitFor, apply, ending, fix
+from gotobeds_app.engine import Reached, State, WaitFor, apply, ending, finishing_piece, fix
 from gotobeds_app.engine.standing.record import KEPT_BROKEN
 from gotobeds_app.minigames.diagnosis import winners
 from gotobeds_app.services import shipped
@@ -87,6 +87,17 @@ def test_the_simulator_s_ending_check_goes_red_on_a_broken_rule():
         "ab_mix reached without the ways its row requires"
     assert broken_rule(on(trust={"a": 4}, finished={"a": 1, "b": 1}), w, Reached("ab_mix", "mix", "light")) == \
         "ab_mix reached with a patron's trust at 0 or below"
+
+
+def test_nine_nights_at_the_back_step_needs_the_yard_report_heard():
+    state = _martinmas()
+    stepped = replace(state, workings=tuple((d, "forgetting") for d in range(100, 108)),
+                      learned=(*state.learned, (finishing_piece(_world(), "bryony").id, 89)))
+    nine = Reached("nine_nights", "patron", "light", None)
+    assert broken_rule(stepped, _world(), nine) == (
+        "nine_nights reached with Ebba at the back step and Bryony's report that she won't cross the yard unheard")
+    assert broken_rule(replace(stepped, results=(*stepped.results, ("ebba_post_0", "seen"))), _world(), nine) is None
+    assert broken_rule(replace(stepped, workings=stepped.workings[:3]), _world(), nine) is None
 
 
 def test_a_wait_after_the_ending_is_fixed_changes_nothing_but_the_time_even_on_a_calendar_never_opened():
