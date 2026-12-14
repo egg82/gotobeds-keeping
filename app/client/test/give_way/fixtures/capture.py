@@ -50,7 +50,7 @@ ROUTE = [
     ('source', {'sourcing': 'herb_bed'}), ('source', {'sourcing': 'cart_cloves'}),
     ('source', {'sourcing': 'cart_goose_fat'}), ('next', {}), ('next', {}), ('next', {}), ('end_slot', {}),
     ('thread', {'visit': 'wat_kit_renewal', 'charms': ['bit', 'feather', 'grass', 'tooth']}), ('end_slot', {}), ('next', {}),
-    ('serve', {'visit': 'nan_cough_chesty', 'condition': 'chesty_cough', 'remedy': 'horehound'}), ('next', {}), ('next', {}), ('end_slot', {}),
+    ('serve', {'visit': 'nan_cough_chesty', 'condition': 'chesty_cough', 'remedy': 'horehound'}), ('next', {}), ('end_slot', {}),
     ('serve', {'visit': 'lettice_dream', 'condition': 'poor_sleep', 'remedy': 'strong_tea'}),
     ('next', {}), ('serve', {'visit': 'ivy_ache_rheumatism', 'condition': 'rheumatism', 'remedy': 'willow'}),
     ('serve', {'visit': 'amos_ache_stiff', 'condition': 'rheumatism', 'remedy': 'willow'}),
