@@ -73,6 +73,20 @@ def test_ebba_comes_in_on_the_ninth_morning_coloured_by_what_was_spent(colouring
     assert _at(_in(colouring), NINTH) == ["nine_mornings", "nine_ebba_in", scene, "nine_door_wat", "nine_close"]
 
 
+def _worked(workings: int) -> tuple[tuple[int, str], ...]:
+    """Forgettings, which cost no years, bringing Ebba as near as `workings` of them do (`WORKINGS_TO_POST`)."""
+    return tuple((d, "forgetting") for d in range(100, 100 + workings))
+
+
+@pytest.mark.parametrize(("workings", "walked"), [(0, True), (3, True), (8, False)])
+def test_bryony_walks_out_to_fetch_ebba_only_while_ebba_is_out_on_the_causeway(workings: int, walked: bool):
+    """At the back step there is no one out past the third post to fetch (design ruling on #1089, item 5)."""
+    beats = {b for _, b in _play(replace(_in(), workings=_worked(workings)), NINTH)[1]}
+    assert ({"nine_dusk", "nine_mornings", "nine_ebba_in"} <= beats) is walked
+    assert {"nine_dusk", "nine_mornings", "nine_ebba_in"}.isdisjoint(beats) is not walked
+    assert "nine_close" in beats
+
+
 def test_the_light_version_asks_after_nan_and_the_answer_follows_her():
     assert _at(_in(), NINTH) == ["nine_mornings", "nine_ebba_in", "nine_light", "nine_light_gran_gone", "nine_door_wat",
                                  "nine_close"]
