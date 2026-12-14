@@ -18,6 +18,7 @@ from ..players.picks import take
 from .holds.guided import LAPSED, leaves_alone
 from .holds.late import AFTER
 from .steering.lapsed import LAPSE
+from .steering.unmade import leaving_unmade
 from .steering.unfinished import LET_GO, UNMET, call_ahead, cart_toward, held_back, hold_unmet, let_promise_go
 from .terms import PREFIX, toward_terms
 
@@ -224,7 +225,7 @@ def steered(aims: tuple[Aim, ...], waits: bool = False, walks: bool = True, dela
             return EndSlot()
         return command
 
-    return player
+    return leaving_unmade(player, aims)
 
 
 def stocking(player: Player, only: frozenset[str] | None = None) -> Player:
