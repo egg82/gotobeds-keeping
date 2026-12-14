@@ -519,7 +519,7 @@ rulings on #1089, 2026-12-13). It is a pure query over fields every save already
 
 ## Endings read where Ebba stands
 
-**A scene that tells Ebba arriving, or Bryony fetching her from the causeway, plays only while she is still out there**
+**A scene that tells Ebba arriving, or Bryony or Abner fetching her from the causeway, plays only while she is still out there**
 (design rulings on #1089, items 5 and 6, keying only). It keys on the `post` reading of `hold` (`far`, `near`, `step`:
 `docs/decisions/marsh.md`, "Ebba comes up the causeway with the forbidden work"), the same reading the regulars' front-door
 signs use.
@@ -533,16 +533,21 @@ signs use.
   plays at `far` and `near`, where the calling brings her to the step. Where she has stood there for months it is
   silent, and `broker_ebba_still` plays in its place (`step` only): the calling has not moved her.
   The scene that closes the calling, `broker_calling`, is still the herald and still ends on Abner's date line.
+- **Something new:** `new_carried` (Abner carries the cord past the third post and finds her gone) plays at `far` and
+  `near`. Where she has stood at the back step for months there is no post to carry the cord past, so it is silent and the
+  cord goes unmentioned. `new_walks_in`, with its grey and its cough, plays in every state (design ruling on #1147).
 - **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since
   they have her walk past Ebba in the shallows, which a Bryony tied by her own asking cannot do. A Bryony who never asked
   is not tied and owes no report; the reports at the fourth, second and first post, which do not walk past her, stay
   ungated. `asked` never clears, so a lapsed asking still ties her ("Never asked, never owed").
 - **One "said it" line at the step, no keyed pair** (design ruling on #1089). `nine_dusk_step` takes for granted that
-  Bryony has already told you she won't cross the yard (`ebba_post_0`, "I come by the front now. I won't go round to
-  your back door, not with her standing on that step."). That holds: the Nine nights ending needs Bryony's way
+  Bryony has already told you she won't cross the yard (`ebba_post_0`, "She's at your back step. I won't cross the yard
+  while she's standing there."). That holds: the Nine nights ending needs Bryony's way
   finished, her trust never falls below its bond, so she is never wary after that, and her report plays on the first
   played morning after Ebba arrives at the step. A Nine nights save reached with Ebba at the step and no such report
   heard (arrival on the ending day or the day before it) is an engine corner no steered run reaches; the simulator's
   ending rule (`broken_rule`, `sim/story/endings.py`) reports it, rather than the content carrying a second text for it.
   The simulator reaches these scenes with the `posted` leaning (`sim/scenes/leanings.py`), which works the back room
   for any scene whose `when` names only the `step` reading.
+- **What the silence leaves owed** at the step for Something new, the cord on the ending day, is a line the design
+  session rules on (#1089); it is not filled yet.
