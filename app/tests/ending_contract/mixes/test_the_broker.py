@@ -32,12 +32,21 @@ def _ours(state: State, day: int) -> list[str]:
 def test_ebba_is_called_to_the_step_at_dusk_on_the_ending_day_and_the_skip_passes_to_candlemas():
     w, state = shipped_world(), _in()
     assert [(d, s) for d, s, b in seen(state, CANDLEMAS)[0] if b == "broker_calling"] == [(ENDING_DAY, Slot.AFTERNOON)]
-    while counter(state, w) != "broker_calling":
+    while counter(state, w) != "broker_calling_dusk":
         state = apply(state, EndSlot(), w)
     while counter(state, w) is not None:
         state = apply(state, Next(), w)
     preview = preview_end_slot(state, w)
     assert preview.skipped[0].day == ENDING_DAY + 1 and preview.arrives.day == CANDLEMAS
+
+
+@pytest.mark.parametrize(("workings", "arrives"), [(0, True), (3, True), (8, False)])
+def test_the_calling_brings_ebba_to_the_step_only_while_she_is_not_already_standing_there(workings: int, arrives: bool):
+    """Where she has stood at the step for months the calling does not bring her (design ruling on #1089, item 5)."""
+    state = replace(_in(), workings=tuple((d, "forgetting") for d in range(100, 100 + workings)))
+    ours = _ours(state, ENDING_DAY)
+    assert ("broker_ebba_step" in ours) is arrives
+    assert ours[0] == "broker_calling_dusk" and "broker_calling" in ours
 
 
 @pytest.mark.parametrize(("colouring", "years", "slept", "after"), [
@@ -56,16 +65,16 @@ def test_years_against_sleep_decides_whether_she_stays_and_memories_only_adds_it
 
 
 def test_the_ending_day_opens_on_the_calling_then_kit_then_maud():
-    assert _ours(_in("years"), ENDING_DAY) == ["broker_calling", "broker_kit_kept", "broker_maud_same"]
+    assert _ours(_in("years"), ENDING_DAY) == ["broker_calling_dusk", "broker_ebba_step", "broker_calling", "broker_kit_kept", "broker_maud_same"]
 
 
 def test_kit_is_still_nine_where_wat_never_asked_after_his_cough():
     state = _in("years", results=(("wat_kit_cough", "unmet"),))
-    assert _ours(state, ENDING_DAY) == ["broker_calling", "broker_kit_kept", "broker_maud_same"]
+    assert _ours(state, ENDING_DAY) == ["broker_calling_dusk", "broker_ebba_step", "broker_calling", "broker_kit_kept", "broker_maud_same"]
 
 
 def test_a_ring_that_gave_way_at_michaelmas_has_wat_say_so_in_place_of_kit_still_nine():
-    assert _ours(_in("years", hung=False), ENDING_DAY) == ["broker_calling", "broker_kit_gave", "broker_maud_same"]
+    assert _ours(_in("years", hung=False), ENDING_DAY) == ["broker_calling_dusk", "broker_ebba_step", "broker_calling", "broker_kit_gave", "broker_maud_same"]
 
 
 @pytest.mark.parametrize("hung", [True, False])
@@ -101,7 +110,7 @@ def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
 def test_what_you_asked_for_maud_s_whole_release_is_answered(term: str, scene: str):
     paid = _in("sleep", results=(("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "maud_changing")),
                terms=(("abner_maud_changing", term),))
-    assert _ours(paid, ENDING_DAY)[2:] == ["broker_maud_changing", scene]
+    assert _ours(paid, ENDING_DAY)[4:] == ["broker_maud_changing", scene]
 
 
 def test_another_ending_shows_none_of_it():
