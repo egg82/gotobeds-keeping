@@ -526,6 +526,12 @@ rulings on #1089, 2026-12-13). It is a pure query over fields every save already
     `none` too, so Wat's line on Kit's cough (`shop_kit_unanswered`) also reads `lapsed` as `never`; Abner's on Maud and
     the water (`shop_maud_unanswered`) needs no such key, since that visit has no promise to lapse. Both are keyed on The
     shop alone: the other endings carry their own lines for the same standing.
+  - Mr Cobb's bottle for his wife's step (`cobb_bottle`) is priced in the two endings that show him. At his Christmas knock
+    in Honest prices one of three scenes plays (`cobb_back_door` for the bottle made, `cobb_doorstep_linnet`,
+    `cobb_doorstep_left`), each with its own line between his two opening lines and the ask; in The broker one line
+    follows his place in the queue (`broker_cobb_made`, `broker_cobb_linnet`, `broker_cobb_left`). The three Honest prices
+    scenes are plain scenes, not a base with variants: the bottle stands in no other state that comes, so a base's
+    "otherwise" run found no save to read it and the branch check failed it.
 - **The simulator's obliging leaning:** the ending-scene search's shop leaning (`sim/scenes/leanings.py`) steers the
   obliging player to decline new promises once broken plus owed reach the band's most, so `shop_some` and `shop_many`
   come beside the poor `shop_few`.

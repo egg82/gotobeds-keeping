@@ -52,7 +52,14 @@ def test_years_against_sleep_decides_whether_she_stays_and_memories_only_adds_it
         colouring: str, years: int, slept: int, after: list[str]):
     seen = _ours(_in(colouring, years=years, slept=slept), CANDLEMAS)
     closing = {"broker_goes": "broker_close_goes", "broker_light": "broker_close_stays_light_hang"}.get(after[0], "broker_close_stays_hang")
-    assert seen == ["broker_candlemas", "broker_queue", *after, closing]
+    assert seen == ["broker_candlemas", "broker_queue", "broker_cobb_left", *after, closing]
+
+
+@pytest.mark.parametrize("bottle", ["cobb_doorstep_made", "cobb_doorstep_linnet", "left"])
+def test_the_queue_tells_what_became_of_mrs_cobb_s_bottle_in_exactly_one_scene(bottle: str):
+    names = {"cobb_doorstep_made": "broker_cobb_made", "cobb_doorstep_linnet": "broker_cobb_linnet", "left": "broker_cobb_left"}
+    ours = [b for b in _ours(_in("years", (("cobb_bottle", bottle),), years=6, slept=2), CANDLEMAS) if b.startswith("broker_cobb_")]
+    assert ours == [names[bottle]]
 
 
 def test_the_ending_day_opens_on_the_calling_then_kit_then_maud():

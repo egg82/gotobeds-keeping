@@ -18,6 +18,8 @@ KEPT = "honest_kit_kept"
 GAVE = "honest_kit_gave"
 """And when his ring gave way at Michaelmas, as the walk leaves it, his fate is this."""
 
+DOORSTEP = "cobb_doorstep_left"
+"""Mr Cobb's back-door scene on the walked save, which lets his bottle ask go."""
 ENDING_DAY, CHRISTMAS = 284, 327
 """The ending day, Thursday 12 November; Friday 25 December."""
 
@@ -58,7 +60,7 @@ def test_ebba_comes_back_to_the_step_at_dusk_on_the_ending_day_and_the_skip_pass
 @pytest.mark.parametrize(("colouring", "scene"), [("memories", "honest_memories"), ("sleep", "honest_sleep"),
                                                   ("years", "honest_years")])
 def test_christmas_dusk_is_coloured_by_what_was_spent_and_ends_on_the_step(colouring: str, scene: str):
-    assert _christmas(_in(colouring)) == ["honest_dusk", "honest_parishes", "cobb_back_door", scene, KEPT,
+    assert _christmas(_in(colouring)) == ["honest_dusk", "honest_parishes", DOORSTEP, scene, KEPT,
                                           "honest_door_abner", "honest_step", "honest_close"]
 
 
@@ -87,9 +89,10 @@ def test_kit_s_ring_giving_way_at_michaelmas_changes_what_is_told_of_him(colouri
 
 def test_the_assessor_knocks_at_the_back_door_because_the_ending_serves_three_parishes():
     w = shipped_world()
-    scene = next(s for s in w.content.scenes if s.id == "cobb_back_door")
-    assert scene.when is not None and [(c.fiction, c.ending) for c in scene.when.conditions] == [("three_parishes", None)]
-    assert "cobb_back_door" in _christmas(_in("memories"))
+    scenes = [s for s in w.content.scenes if s.id in ("cobb_back_door", "cobb_doorstep_linnet", DOORSTEP)]
+    assert len(scenes) == 3 and all(s.when is not None and (s.when.conditions[0].fiction, s.when.conditions[0].ending) == ("three_parishes", None)
+                                    for s in scenes)
+    assert DOORSTEP in _christmas(_in("memories"))
     assert w.content.endings is not None
     carriers = {e.id for e in w.content.endings.endings if "three_parishes" in e.fiction}
     assert carriers == {"honest_prices"}
@@ -124,10 +127,16 @@ def test_another_ending_shows_none_of_it():
     assert "honest_step" in ours and not ours & {b for _, _, b in _seen(walk())}
 
 
+@pytest.mark.parametrize("bottle", ["cobb_doorstep_made", "cobb_doorstep_linnet", "left"])
+def test_the_assessor_knocks_with_exactly_one_price_for_the_bottle_he_asked_after(bottle: str):
+    seen = [b for b in _christmas(_in("years", results=(("cobb_bottle", bottle),))) if b.startswith("cobb_")]
+    assert seen == [{"cobb_doorstep_made": "cobb_back_door", "cobb_doorstep_linnet": "cobb_doorstep_linnet", "left": "cobb_doorstep_left"}[bottle]]
+
+
 def _at_cobb() -> State:
     """The walked save, years-coloured, at the Assessor's Christmas knock: the first time it meets him."""
     w, state = shipped_world(), _in("years", "bryony")
-    while counter(state, w) != "cobb_back_door":
+    while counter(state, w) != DOORSTEP:
         state = apply(state, EndSlot() if counter(state, w) is None else Next(), w)
     return cobb_unmet(state)
 
