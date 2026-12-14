@@ -16,9 +16,12 @@ class RemedyFromView(BaseModel):
 
     remedy: str
     """The case's remedy id: what `serve` names as `remedy`."""
-    kind: Literal["shelf", "made"]
+    kind: Literal["shelf", "made", "story"]
     """`shelf`: a jar from Ebba's shelf, for an ordinary customer (no stock is taken; serving takes `serve_hours`).
-    `made`: the reply it leads to hands over a counter remedy, made from its recipe (`needs`)."""
+    `made`: the reply it leads to hands over a counter remedy, made from its recipe (`needs`).
+    `story`: a story answer whose reply spends `hours` of the shop's own time and has no other source to say."""
+    hours: int
+    """What serving this remedy takes: an ordinary customer's `serve_hours`, or the `hours` of a story answer's reply; 0 when free."""
     needs: list[NeedView]
     """With `made`: the recipe's inputs, each with what the shop lacks now; empty with `shelf`."""
     squeeze: LineView | None
@@ -36,9 +39,10 @@ def remedy_from(state: engine.State, world: engine.World, visit: engine.Visit) -
     out: list[RemedyFromView] = []
     for remedy, outcome in case.outcomes().items():
         reply = visit.on_outcome.get(outcome)
+        hours = engine.serve_hours(world, visit.id, outcome)
         if reply is not None and reply.hands_over is not None:
             line = squeeze_line(state, world, reply.hands_over, engine.due_of(state, world, visit), visit.id)
-            out.append(RemedyFromView(remedy=remedy, kind="made", needs=inputs_for(state, world, reply.hands_over), squeeze=line))
-        elif shelf:
-            out.append(RemedyFromView(remedy=remedy, kind="shelf", needs=[], squeeze=None))
+            out.append(RemedyFromView(remedy=remedy, kind="made", hours=hours, needs=inputs_for(state, world, reply.hands_over), squeeze=line))
+        elif shelf or hours:
+            out.append(RemedyFromView(remedy=remedy, kind="shelf" if shelf else "story", hours=hours, needs=[], squeeze=None))
     return out

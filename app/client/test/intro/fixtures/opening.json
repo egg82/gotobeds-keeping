@@ -248,6 +248,7 @@
    {
     "remedy": "sleep_tea",
     "kind": "made",
+    "hours": 0,
     "needs": [
      {
       "ingredient": {

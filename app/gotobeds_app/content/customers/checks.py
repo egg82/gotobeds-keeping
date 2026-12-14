@@ -52,7 +52,7 @@ def _plain(v: Visit) -> bool:
     replies = v.on_outcome.values()
     return (v.kind == "diagnosis" and v.due_in_days is None and v.when is None and not v.guided and not v.hangs
             and v.returns in (None, call_back_id(v.id)) and not v.is_offer
-            and not any(r.at_night or (r.hands_over is not None and r.meets != "real_problem") or r.pays or r.terms or r.credits or r.trust is not None or r.lets_go for r in replies))
+            and not any(r.at_night or (r.hands_over is not None and r.meets != "real_problem") or r.hours or r.pays or r.terms or r.credits or r.trust is not None or r.lets_go for r in replies))
 
 
 def _verdict(v: Visit, case: Case) -> bool:
