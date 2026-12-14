@@ -34,7 +34,7 @@ payment. The picker says whose it is before the commit, from the view's `held_fo
 A Make that would spend a herb an open promise holds is the player's choice too, seen before the commit and not blocked (#1128): the
 mortar's card says "Lettice's forgetting needs the sage." under its Uses line, from the recipe view's `held_for` (the same
 `HeldForView`, leaving out the promise the recipe's own remedy is owed to) and the same words. Over the shipped play a Make was
-what took a herb an open promise held 240 times and a named payment 146 times, the default payment never (630 sim runs, #1128); no Make lapsed a promise, and 26 named payments did.
+what took a herb an open promise held 244 times, a named payment never (the sim player reads the pay label and skips a held want) and the default payment never (630 sim runs, #1128); no Make lapsed a promise.
 
 ## The cart's lots turn in a fixed order
 
