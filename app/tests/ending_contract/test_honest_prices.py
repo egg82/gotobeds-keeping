@@ -8,10 +8,11 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import close_scenes, over
+from gotobeds_app.engine.content.model_days import Scene
 from gotobeds_app.engine import EndSlot, Next, Reached, Slot, State, apply, counter, preview_end_slot
 from gotobeds_app.engine.counter.order import slot_beats
 from gotobeds_app.sim.story.endings import changed_after, check_ending
-from tests.ending_contract.shipped_walk import cobb_unmet, kit_ring, overriding, shipped_world, walk
+from tests.ending_contract.shipped_walk import cobb_unmet, differ_beyond, kit_ring, overriding, shipped_world, walk
 
 KEPT = "honest_kit_kept"
 """The walked save lets Wat go unanswered at both of Kit's visits, so Kit is still kept while his ring is renewed."""
@@ -159,3 +160,26 @@ def test_the_freeze_still_refuses_a_meeting_with_someone_the_command_did_not_bri
     w, state = shipped_world(), _at_cobb()
     after = apply(state, Next(), w)
     assert "learned" in changed_after(state, replace(after, learned=(*after.learned, ("hob_dairy", after.day))), w)
+
+
+DOORSTEPS = {"cobb_back_door": "cobb_doorstep_made", "cobb_doorstep_linnet": "cobb_doorstep_linnet", DOORSTEP: DOORSTEP}
+
+
+def _doorsteps() -> list[Scene]:
+    scenes = {s.id: s for s in shipped_world().content.scenes}
+    return [scenes[i] for i in DOORSTEPS]
+
+
+def test_the_three_doorstep_scenes_differ_only_in_the_price_line_and_the_bottle():
+    scenes = _doorsteps()
+    assert len(scenes) == 3 and differ_beyond(scenes, DOORSTEPS, "cobb_bottle") == []
+
+
+@pytest.mark.parametrize("drift", ["cast", "lines", "when"])
+def test_a_doorstep_scene_that_drifts_from_the_others_is_caught(drift: str):
+    first, second, third = _doorsteps()
+    conditions = third.when.conditions if third.when else ()
+    third = {"cast": replace(third, cast=("cobb",)),
+             "lines": replace(third, lines=(*third.lines[:-1], "cobb_says_please", third.lines[-1])),
+             "when": replace(third, when=replace(conditions[0], states=conditions[0].states[:-1], also=conditions[1:]))}[drift]
+    assert differ_beyond([first, second, third], DOORSTEPS, "cobb_bottle") == [third.id]

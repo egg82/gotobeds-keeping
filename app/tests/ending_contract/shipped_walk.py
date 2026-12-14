@@ -4,6 +4,7 @@ from functools import cache
 
 from gotobeds_app.content.forgettings.cases import HearthForgetting
 from gotobeds_app.engine import close_scenes, over
+from gotobeds_app.engine.content.model_days import Scene
 from gotobeds_app.engine.endings.fixed import fate_entries, fates
 from gotobeds_app.engine import Decline, EndSlot, Hung, Name, Next, Reached, Slot, State, World, apply, counter, new_game
 from gotobeds_app.services import shipped
@@ -137,3 +138,14 @@ def kit_fate(results: dict[str, str], hung: bool = True) -> str:
         return "grows"
     return {"kit_to_saltcote": "saltcote", "wat_easy_end": "easy_end", "wat_awake_end": "easy_end"}.get(
         results.get("wat_kit_cough", ""), "kept" if hung else "gave")
+
+
+def differ_beyond(scenes: list[Scene], own: dict[str, str], beat: str) -> list[str]:
+    """What sets `scenes` apart other than the one line each tells (`own`, scene id to that line id) and the `beat`
+    condition: a copied scene whose cast, lines around that one, order or other conditions have drifted."""
+    def shape(s: Scene) -> tuple:
+        rest = tuple(c for c in s.when.conditions if c.beat != beat) if s.when else ()
+        return (s.cast, tuple("OWN" if x == own[s.id] else x for x in s.lines), rest,
+                replace(s, id="", cast=(), lines=(), source="", when=None))
+    first, *others = scenes
+    return [s.id for s in others if shape(s) != shape(first)]

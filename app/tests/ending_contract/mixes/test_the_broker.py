@@ -8,9 +8,10 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import EndSlot, Next, Slot, State, apply, counter, preview_end_slot
+from gotobeds_app.engine.content.model_days import Scene
 from gotobeds_app.engine.passing.beat_state import comes
 from gotobeds_app.sim.story.endings import check_ending
-from tests.ending_contract.shipped_walk import cobb_unmet, fixed, kit_fate, result_sets, seen, shipped_world, standing_in, walk
+from tests.ending_contract.shipped_walk import cobb_unmet, differ_beyond, fixed, kit_fate, result_sets, seen, shipped_world, standing_in, walk
 
 ENDING_DAY, CANDLEMAS = 284, 366
 """The ending day, Thursday 12 November; Tuesday 2 February."""
@@ -127,3 +128,25 @@ def test_the_freeze_lets_the_candlemas_queue_write_the_first_meeting_with_mr_cob
     after = apply(state, Next(), w)
     assert [x for x, _ in after.learned[len(state.learned):]] == ["cobb_inspector", "cobb_church_door"]
     assert check_ending(state, after, w) == []
+
+
+COBBS = {f"broker_cobb_{k}": f"broker_cobb_{k}" for k in ("made", "linnet", "left")}
+
+
+def _cobbs() -> list[Scene]:
+    scenes = {s.id: s for s in shipped_world().content.scenes}
+    return [scenes[i] for i in COBBS]
+
+
+def test_the_three_cobb_scenes_of_the_queue_differ_only_in_their_line_and_the_bottle():
+    assert differ_beyond(_cobbs(), COBBS, "cobb_bottle") == []
+
+
+@pytest.mark.parametrize("drift", ["cast", "lines", "when"])
+def test_a_cobb_scene_that_drifts_from_the_others_is_caught(drift: str):
+    first, second, third = _cobbs()
+    conditions = third.when.conditions if third.when else ()
+    third = {"cast": replace(third, cast=("cobb",)),
+             "lines": replace(third, lines=(*third.lines, "broker_queue_cobb")),
+             "when": replace(third, when=replace(conditions[0], states=conditions[0].states[:-1], also=conditions[1:]))}[drift]
+    assert differ_beyond([first, second, third], COBBS, "cobb_bottle") == [third.id]
