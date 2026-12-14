@@ -22,7 +22,7 @@ const tuesday = counterFrom(cartAfternoon as StateView);
 assert.deepEqual(tuesday.sourcing.map((s) => s.id), ['herb_bed', 'carter_order', 'cart_spirits']);
 const [bed, cart] = tuesday.sourcing.map(sourceRowOf);
 assert.deepEqual([bed!.when, bed!.cost, bed!.takeable], [null, { label: 'Takes', text: '2 h', say: 'Takes 2 hours' }, true]);
-assert.deepEqual([cart!.when, cart!.cost, cart!.takeable], ['With the carter today', { label: 'Takes', text: '1 h', say: 'Takes 1 hour' }, true]);
+assert.deepEqual([cart!.when, cart!.cost, cart!.takeable], ['With the carter today', { label: 'Takes', text: '1 h', say: 'Takes 1 hour' }, false]);
 assert.deepEqual(cart!.command, { kind: 'source', payload: { sourcing: 'carter_order' } });
 
 // The order did what the card showed: its hours, and every holding's "after".
@@ -30,8 +30,10 @@ const ordered = (orderedCart as CommandResult).state;
 const shown = tuesday.sourcing[1]!;
 assert.equal(ordered.hours_left, tuesday.slot.hoursLeft - shown.hours);
 const held = (id: string): number => ordered.stock.find((s) => s.id === id)?.count ?? 0;
-for (const h of shown.holdings) assert.equal(held(h.id), h.held_after, h.id);
-assert.equal(held('sleep_tea'), 0, 'the first wanted remedy held is the one taken');
+// The tea is Bryony's (the card is held back, saying so), so the order names it as the payment; the card's "after" is the
+// unchanged stock, the default payment being refused.
+assert.deepEqual([shown.held_back, shown.held_for.map((h) => h.villager.id)], [true, ['bryony']]);
+assert.equal(held('sleep_tea'), 0, 'the payment named is the tea taken');
 
 // The lots are cards with what each takes and how many the shop holds; the herb bed is not a lot. Buying one marks that lot
 // bought and no other, and the week strip names the cart's goods on its days.

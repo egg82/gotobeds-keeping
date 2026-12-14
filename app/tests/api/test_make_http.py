@@ -64,7 +64,7 @@ def test_ebbas_label_offers_the_sleep_tea_with_its_hours_and_making_it_moves_the
     assert afternoon["recipes"] == [{
         "id": "sleep_tea", "makes": {"id": "sleep_tea", "name": "Sleep tea"}, "hours": 2, "refused": None, "missing": [], "author": "ebba", "forgotten": False,
         "inputs": [{"ingredient": {"id": "valerian", "name": "Valerian", "icon": "valerian"}, "count": 1}],
-        "owed_to": [], "preselected": None,
+        "owed_to": [], "preselected": None, "held_for": [],
     }]
     made = save.send("make", {"recipe": "sleep_tea"}).json()
     assert (made["said"], made["meets"], made["passed"]) == ([], None, [])

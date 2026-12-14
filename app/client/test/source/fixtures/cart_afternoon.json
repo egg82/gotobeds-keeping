@@ -244,7 +244,8 @@
      "no_cart": []
     }
    ],
-   "preselected": "bryony_gran_tired"
+   "preselected": "bryony_gran_tired",
+   "held_for": []
   },
   {
    "id": "salt_eel",
@@ -276,7 +277,8 @@
    "refused": null,
    "missing": [],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   },
   {
    "id": "chestnut_bottle",
@@ -352,7 +354,8 @@
     }
    ],
    "owed_to": [],
-   "preselected": null
+   "preselected": null,
+   "held_for": []
   }
  ],
  "sourcing": [
@@ -573,14 +576,14 @@
      "held": 0
     }
    ],
-   "takeable": true,
+   "takeable": false,
    "holdings": [
     {
      "id": "salt",
      "name": "Salt",
      "kind": "ingredient",
      "held_now": 1,
-     "held_after": 2,
+     "held_after": 1,
      "used_in": [
       {
        "id": "salted_eel",
@@ -609,21 +612,12 @@
      "name": "Sleep tea",
      "kind": "remedy",
      "held_now": 1,
-     "held_after": 0,
+     "held_after": 1,
      "used_in": [],
      "label": "For anyone who can't sleep.",
      "no_more": false,
      "ebba_notes": [],
-     "owed": [
-      {
-       "villager": {
-        "id": "bryony",
-        "name": "Bryony Teale",
-        "portrait": "bryony"
-       },
-       "left_after": 0
-      }
-     ]
+     "owed": []
     },
     {
      "id": "salted_eel",
@@ -662,8 +656,27 @@
      "owed": []
     }
    ],
-   "held_for": [],
-   "held_back": false
+   "held_for": [
+    {
+     "item": {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy"
+     },
+     "villager": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "work": "waiting",
+     "remedy": {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy"
+     }
+    }
+   ],
+   "held_back": true
   },
   {
    "id": "cart_spirits",
@@ -751,14 +764,14 @@
      "held": 0
     }
    ],
-   "takeable": true,
+   "takeable": false,
    "holdings": [
     {
      "id": "spirits",
      "name": "Spirits",
      "kind": "ingredient",
      "held_now": 0,
-     "held_after": 1,
+     "held_after": 0,
      "used_in": [
       {
        "id": "bottled_stock",
@@ -787,21 +800,12 @@
      "name": "Sleep tea",
      "kind": "remedy",
      "held_now": 1,
-     "held_after": 0,
+     "held_after": 1,
      "used_in": [],
      "label": "For anyone who can't sleep.",
      "no_more": false,
      "ebba_notes": [],
-     "owed": [
-      {
-       "villager": {
-        "id": "bryony",
-        "name": "Bryony Teale",
-        "portrait": "bryony"
-       },
-       "left_after": 0
-      }
-     ]
+     "owed": []
     },
     {
      "id": "salted_eel",
@@ -840,8 +844,27 @@
      "owed": []
     }
    ],
-   "held_for": [],
-   "held_back": false
+   "held_for": [
+    {
+     "item": {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy"
+     },
+     "villager": {
+      "id": "bryony",
+      "name": "Bryony Teale",
+      "portrait": "bryony"
+     },
+     "work": "waiting",
+     "remedy": {
+      "id": "sleep_tea",
+      "name": "Sleep tea",
+      "kind": "remedy"
+     }
+    }
+   ],
+   "held_back": true
   }
  ],
  "wall": [],

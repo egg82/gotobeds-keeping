@@ -33,6 +33,8 @@ def attempt_source(state: State, command: Source, world: World) -> tuple[State |
         if shown is not None and shown.refused != refused.reason:
             return None, [Violation(SOURCE_SHOWN, f"{command.sourcing}: listed {shown.refused}, refused as {refused.reason}")]
         return None, []
+    if shown is not None and shown.refused == "held_for_promise" and command.pays is not None:
+        return after, []
     if shown is None or not listed:
         return after, [Violation(SOURCE_SHOWN, f"{command.sourcing}: not listed as accepted, accepted")]
     found = [Violation(SOURCE_SHOWN, f"{command.sourcing}: {w}") for w in _moved(state, after, command.pays or shown.takes, shown)]

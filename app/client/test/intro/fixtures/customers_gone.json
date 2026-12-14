@@ -156,7 +156,8 @@
      }
     ],
     "owed_to": [],
-    "preselected": null
+    "preselected": null,
+    "held_for": []
    },
    {
     "id": "salt_eel",
@@ -188,7 +189,8 @@
     "refused": null,
     "missing": [],
     "owed_to": [],
-    "preselected": null
+    "preselected": null,
+    "held_for": []
    },
    {
     "id": "chestnut_bottle",
@@ -264,7 +266,8 @@
      }
     ],
     "owed_to": [],
-    "preselected": null
+    "preselected": null,
+    "held_for": []
    }
   ],
   "sourcing": [],

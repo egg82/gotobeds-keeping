@@ -41,6 +41,8 @@
 /* What a make the stock refuses lacks, and where it comes from (#576); the owed note below says it the same way. */
 .recipe .needs { margin: 0; font-size: .85em; color: var(--g4); }
 .recipe .needs-lines { display: contents; }
+/* An input kept for an open promise (#1128), under the card's Uses line: the colour of the supplies sheet's note. */
+.recipe .owed { margin: 0; font-size: .85em; color: #7a4d0b; }
 /* Who a remedy someone is owed is for: each owed commission, then the shelf, as radio buttons on one wrapping row. */
 .for-whom { display: flex; flex-wrap: wrap; align-items: center; gap: .2em .9em; margin: 0; padding: 0; border: 0; min-width: 0; }
 .for-whom legend { float: left; padding: 0; margin-right: .4em; }

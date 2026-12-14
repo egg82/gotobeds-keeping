@@ -2071,6 +2071,8 @@ export interface components {
             owed_to: components["schemas"]["ForView"][];
             /** Preselected */
             preselected: string | null;
+            /** Held For */
+            held_for: components["schemas"]["HeldForView"][];
         };
         /** RefusedBody */
         RefusedBody: {
