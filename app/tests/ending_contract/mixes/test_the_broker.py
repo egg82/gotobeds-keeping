@@ -59,6 +59,11 @@ def test_the_ending_day_opens_on_the_calling_then_kit_then_maud():
     assert _ours(_in("years"), ENDING_DAY) == ["broker_calling", "broker_kit_kept", "broker_maud_same"]
 
 
+def test_kit_is_still_nine_where_wat_never_asked_after_his_cough():
+    state = _in("years", results=(("wat_kit_cough", "unmet"),))
+    assert _ours(state, ENDING_DAY) == ["broker_calling", "broker_kit_kept", "broker_maud_same"]
+
+
 def test_a_ring_that_gave_way_at_michaelmas_has_wat_say_so_in_place_of_kit_still_nine():
     assert _ours(_in("years", hung=False), ENDING_DAY) == ["broker_calling", "broker_kit_gave", "broker_maud_same"]
 

@@ -229,6 +229,8 @@ diagnosis case format (`minigames.diagnosis.case_from_data`) build the values, a
      remedy or ingredient; `not_supplied_by` at `sourcing[i].brings.<id>` when the ingredient's `from` does not list the sourcing's
      supply. Then, once content has any sourcing, `no_sourcing` at `ingredients[i].from[j]` for a `herb_bed`, `event`
      or `forage` supply that no sourcing of that same supply brings: what the calendar says comes can reach stock.
+     `past_cap` at `recipes[i].inputs.<id>`, `callings[i]` or `forgettings.<id>`, detail the ingredient, the count and the
+     cap, for a binding asking more of one thing than a capped sourcing bringing it lets the shop hold (`check_capped`).
      Then the cart's lots (`source_checks.py`): `unknown_id` at `lots.event` for no calendar event, at `lots.bought`,
      `lots.unbought_some`, `lots.needs`, `lots.missed`, `lots.missed_into`, `lots.none_left`, a `lots.squeeze*` or `lots.needed_too*` line for no line, at `lots.seasons.<season>` for no calendar season and at
      `lots.seasons.<season>[i][j]` for no sourcing of the event; `no_loads` at `lots.seasons.<season>` for a calendar

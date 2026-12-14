@@ -1,7 +1,7 @@
 """The shipped worse winners (docs/decisions/workings.md, "A working may win with a side effect"): Josiah's and Mrs Cobb's
 bottles each name a `side` subject, the old horse and the linnet, caught only by a bottle that forgets the pins, and
 Amos's smoke names the myrtle as its `wish`. Each keeps its clean winners, has a worse winner that seals with its own
-outcome, and that outcome is replied by the visit and echoed once on its own. Hob's dairy names no side: forgetting the
+outcome, and that outcome is replied by the visit and echoed on its own. Hob's dairy names no side: forgetting the
 pins there stays a miss."""
 from gotobeds_app.minigames import bottle, forget
 from gotobeds_app.minigames.ring.solver import MAX_WIN_SHARE
@@ -55,11 +55,11 @@ def test_amos_s_smoke_names_the_myrtle_as_its_wish_and_burning_it_wins_worse() -
     assert _replied("amos_smoke", "amos_sickroom_head") and _replied("amos_smoke", "amos_sickroom_bound")
 
 
-def test_each_worse_outcome_has_one_echo_of_its_own_and_shares_the_clean_one_s_first() -> None:
+def test_each_worse_outcome_has_echoes_of_its_own_three_for_the_horse_one_for_the_others() -> None:
     for visit, clean, worse in (("josiah_bottle", "josiah_stable_made", "josiah_stable_horse"),
                                 ("cobb_bottle", "cobb_doorstep_made", "cobb_doorstep_linnet"),
                                 ("amos_smoke", "amos_sickroom_bound", "amos_sickroom_head")):
         own = [sid for sid, states in _echoes(visit, worse) if clean not in states]
-        assert len(own) == 1, (visit, own)
-    assert {sid for sid, _ in _echoes("josiah_bottle", "josiah_stable_horse")} == {"echo_break_97a", "echo_break_113c"}
+        assert len(own) == (3 if visit == "josiah_bottle" else 1), (visit, own)
+    assert {sid for sid, _ in _echoes("josiah_bottle", "josiah_stable_horse")} == {"echo_break_97c", "echo_break_113c", "echo_josiah_round_horse"}
     assert {sid for sid, _ in _echoes("cobb_bottle", "cobb_doorstep_linnet")} == {"echo_break_193a", "echo_break_209c"}

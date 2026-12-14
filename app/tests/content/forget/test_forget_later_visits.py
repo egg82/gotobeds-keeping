@@ -16,6 +16,8 @@ DAYS = {b: d.day for d in LIB.content.days.played for beats in d.beats.values() 
 VISITS = {v.id: v for v in LIB.content.visits}
 BURNT = (("lettice_forget", "brother_burnt"),)
 MADE = (("sleep_tea", 4), ("salt_eel", 3), ("linctus", 2), ("cough_syrup", 1), ("reed_salve", 1))
+BOUND = (("bog_myrtle", 3),)
+"""Enough bog myrtle for any of these bundles, which bind two or three."""
 
 
 def at(day: int, slot: Slot = Slot.AFTERNOON, **fields: Any) -> State:
@@ -23,8 +25,8 @@ def at(day: int, slot: Slot = Slot.AFTERNOON, **fields: Any) -> State:
 
 
 def burn(visit: str, pick: str, day: int, plan: tuple[str, str | None, str | None], **fields: Any) -> State:
-    """`visit` taken at its day's counter and burnt at night by `plan`, the shopkeeper holding `MADE`."""
-    owed = apply(at(day, made=MADE, **fields), Choose(visit, pick), WORLD)
+    """`visit` taken at its day's counter and burnt at night by `plan`, the shopkeeper holding `MADE` and `BOUND`."""
+    owed = apply(at(day, made=MADE, stock=BOUND, **fields), Choose(visit, pick), WORLD)
     return apply(to_night(owed), Burn(visit, *plan), WORLD)
 
 
@@ -65,7 +67,7 @@ def test_keeping_the_first_eel_costs_two_memories_and_losing_it_costs_three() ->
 
 def test_the_eel_he_kept_or_lost_is_answered_on_the_may_fair_morning() -> None:
     for result, shown in (("wilf_eel_kept", "wilf_forgot_kept"), ("wilf_eel_lost", "wilf_forgot_lost")):
-        assert [b for b in beats_at_counter(morning(89, results=(("wilf_forget", result),))) if b.startswith("wilf_forgot")] == [shown]
+        assert [b for b in beats_at_counter(morning(89, results=(("wilf_forget", result), ("wilf_eels", "traded")))) if b.startswith("wilf_forgot")] == [shown]
 
 
 def test_turning_wilf_down_is_echoed_on_the_may_fair_morning() -> None:
@@ -76,9 +78,11 @@ def test_turning_wilf_down_is_echoed_on_the_may_fair_morning() -> None:
 
 
 def test_the_listing_names_two_memories_as_the_fewest_for_wilf() -> None:
-    owed = apply(at(79, made=MADE, results=(*BURNT, *WILF)), Choose("wilf_forget", "wilf_forget_owed"), WORLD)
+    owed = apply(at(79, made=MADE, stock=BOUND, results=(*BURNT, *WILF)), Choose("wilf_forget", "wilf_forget_owed"), WORLD)
     [work] = forget_work(to_night(owed), WORLD)
     assert (work.forgetting, work.fewest, work.refused) == ("wilf_agnes", 2, None)
+    [bare] = forget_work(to_night(replace(owed, stock=())), WORLD)
+    assert bare.refused == "not_in_stock", "his bundle binds two bog myrtle"
 
 
 IVY = (("ivy_cant_picture", "seen"),)

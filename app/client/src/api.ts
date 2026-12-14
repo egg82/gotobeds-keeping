@@ -44,6 +44,7 @@ export type RecipeView = components['schemas']['RecipeView'];
 export type NeedView = components['schemas']['NeedView'];
 export type SourceView = components['schemas']['SourceView'];
 export type SourcingView = components['schemas']['SourcingView'];
+export type HeldForView = components['schemas']['HeldForView'];
 export type PayView = components['schemas']['PayView'];
 export type RingView = components['schemas']['RingView'];
 export type FeatureView = components['schemas']['FeatureView'];

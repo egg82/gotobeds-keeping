@@ -1,7 +1,7 @@
 {
  "state": {
-  "save_id": 1,
-  "commands": 370,
+  "save_id": 114,
+  "commands": 377,
   "day": 149,
   "month": 6,
   "day_of_month": 30,
@@ -18,58 +18,14 @@
   "hours_left": 0,
   "counter": null,
   "ledger": [],
-  "wants": [
-   {
-    "scene": "nan_in_for_linctus",
-    "recipe": "linctus",
-    "line": {
-     "id": "want_linctus_for_nan",
-     "speaker": {
-      "kind": "shop",
-      "id": null,
-      "name": null
-     },
-     "mood": "neutral",
-     "spans": [
-      {
-       "text": "Nan Teale is waiting on her linctus.",
-       "points_at": [],
-       "cue": null
-      }
-     ],
-     "backdrop": null,
-     "figures": [],
-     "light": null,
-     "hand": null,
-     "winter": null
-    },
-    "come": false,
-    "under": null,
-    "make_hours": 2,
-    "make_refused": null,
-    "decline": null,
-    "who": "Nan",
-    "event": null,
-    "event_name": null,
-    "arrives": null
-   }
-  ],
+  "wants": [],
   "stock": [
    {
     "id": "angelica",
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
-    "count": 2,
-    "no_more": false,
-    "ebba_notes": []
-   },
-   {
-    "id": "bog_myrtle",
-    "kind": "ingredient",
-    "name": "Bog myrtle",
-    "icon": "myrtle",
-    "count": 1,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    },
@@ -105,7 +61,7 @@
     "kind": "ingredient",
     "name": "Comfrey",
     "icon": "comfrey",
-    "count": 2,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    },
@@ -128,10 +84,19 @@
     "ebba_notes": []
    },
    {
-    "id": "honey",
+    "id": "linctus",
+    "kind": "remedy",
+    "name": "Chest linctus",
+    "icon": "linctus",
+    "count": 1,
+    "no_more": false,
+    "ebba_notes": []
+   },
+   {
+    "id": "sage",
     "kind": "ingredient",
-    "name": "Honey",
-    "icon": "honey",
+    "name": "Sage",
+    "icon": "sage",
     "count": 1,
     "no_more": false,
     "ebba_notes": []
@@ -159,7 +124,7 @@
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 2,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    }
@@ -384,8 +349,8 @@
    "room_after_next": 1,
    "mornings_slept": 2,
    "sleep_band": 1,
-   "memories_spent": 3,
-   "next_memory": "Mustard plaster",
+   "memories_spent": 4,
+   "next_memory": "Barley water",
    "forgot_ebba": false,
    "kept_label": null,
    "blank_line": {
@@ -955,7 +920,7 @@
  ],
  "place": {
   "screens": [],
-  "after": 370,
+  "after": 377,
   "said": [
    {
     "line": {

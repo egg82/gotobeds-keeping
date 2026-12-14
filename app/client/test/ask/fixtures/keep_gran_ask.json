@@ -1,5 +1,5 @@
 {
- "save_id": 2,
+ "save_id": 48,
  "commands": 91,
  "day": 23,
  "month": 2,
@@ -98,13 +98,15 @@
     "pick": "bryony_asked",
     "name": "Let her finish",
     "daylight": null,
-    "blanks": null
+    "blanks": null,
+    "needs": []
    },
    {
     "pick": "you_asked",
     "name": "Ask for it yourself",
     "daylight": null,
-    "blanks": null
+    "blanks": null,
+    "needs": []
    }
   ],
   "guides_make": null,
@@ -793,7 +795,9 @@
      "ebba_notes": [],
      "owed": []
     }
-   ]
+   ],
+   "held_for": [],
+   "held_back": false
   }
  ],
  "wall": [

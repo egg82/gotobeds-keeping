@@ -83,7 +83,7 @@ whose outcome names `hands_over` leaves the visit owed on the ledger (`Open.owes
 its villager calls back for it at the next front-room slot (`counter/aside.py`; `calls_back(state, world, visit)`, `owed(state, visit)`). `HandOver(visit)` is kept for logs that hold it.
 `Make(recipe)` turns inputs into a remedy, except that a kept input stops it (`make.py`; `stopped(world, recipe)`,
 `makeable(state, world)`; `refused_for_hours(state, world, recipe)` when only the hours stand in the way, `stood_down` when only the hours or
-the stock do, and `short_of(state, inputs)` what the stock lacks). A recipe's `hours` fall with the times it was made (`State.made`; `hours_now(state, recipe)`), so what the
+the stock do, and `short_of(state, inputs)` what the stock lacks, of (id, count) inputs `counted(ids)` makes from a list of ids). A recipe's `hours` fall with the times it was made (`State.made`; `hours_now(state, recipe)`), so what the
 page shows is what `Make` costs now. Wire forms: `("make", {"recipe": str[, "aside": str]})`, `("set_aside", {"visit": str})`, `("hand_over", {"visit": str})`.
 
 # The back room, costs and trust
@@ -118,7 +118,7 @@ its bottle at night through the world's `Calling`, at `keeping_price` years, han
 (`Hung.called`; `back_room/call.py`, `call_work(state, world)`). Wire form: `("call_back", {"visit": str, "layers": [...]})`.
 An ask pick whose reply names a `daylight` form (`DaylightForm(kind, case)`) performs it at the counter instead:
 `Daylight(visit, plan)` does it there for the serve hour, with no ring, years or night (`counter/daylight.py`,
-`daylight_pick`; `FORMS` holds each kind's rules: a bottle's `Calling.seal`, a knot's `World.knots`, a smoke's `World.smokes`: a bundle bound for the household to light, plan = herb to light, herb to wet and tie to cut, each "" for none). Its slot draws a
+`daylight_pick`; `binds_of(world, reply)` the herb-bed plants taking a reply on spends; `FORMS` holds each kind's rules: a bottle's `Calling.seal`, a knot's `World.knots`, a smoke's `World.smokes`: a bundle bound for the household to light, plan = herb to light, herb to wet and tie to cut, each "" for none). Its slot draws a
 customer fewer (`wanted`). Wire form: `("daylight", {"visit": str, "plan": [...]})`; a log from before holds `("bottle", {"visit": str, "layers": [...]})`, which
 `from_wire` reads as the same command.
 
@@ -188,7 +188,7 @@ last `SHOWN` readings (`readings(state, world)` is every one up to the day) chal
 when the week before it held more workings than releasings and no name was written on Ebba's list, and the calendar's `water` (`Water`, `water.py`) says on
 which event's days the post is read and how far a moving mark moves. `sticks_next(state, world, working)` previews
 whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `flips_next` whether it turns a reading that would stand still to one that moves. `spread(state)` is the rings on
-the wall. A `when` on `hold` keys on `hold_band(state, world, reading)`, a band of `HOLD_BANDS`.
+the wall. A `when` on `hold` keys on `hold_band(state, world, reading)`, a band of `HOLD_BANDS`; the kind also reads named marsh facts such as the Saltcote count.
 `saltcote_count(state, world)` is how many Saltcote children stand in the shallows, `children_standing` which listed
 ones, and `saltcote_counted` the count once Cobb has taken it (`marsh/saltcote.py`). `post_on(state, day)` is the post
 the workings bring Ebba's figure to, `stands_at(state, world, day)` where a fixed ending's figure of hers moves her (None off the causeway), `shopkeeper_at(state, world, day)` where its figure of the shopkeeper stands, and `seen_posts(state, world)` the posts the window shows a figure at now (`marsh/figure.py`).
@@ -206,8 +206,7 @@ from .commands import (
     Unthread, Wait, WaitFor)
 from .beat import KINDS as BEAT_KINDS, beat_kind
 from .commands.wire import from_wire, to_wire
-from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS, EARNED_BY, Achievement, Assessor, Book, Child, Customer, Customers, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, Unmet, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data
-from .content import YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Term, Used, grimoire_from_data
+from .content import KINDS as CONTENT_KINDS, OPTIONAL_KINDS as OPTIONAL_CONTENT_KINDS, EARNED_BY, Achievement, Assessor, Book, Child, Customer, Customers, Figure, Idle, INTRODUCED_WHEN, Introduction, LedgerEntry, Vignette, Opening, Page, Saltcote, Sign, Stage, Unmet, book_from_data, ENDING_KINDS, EndingType, Endings, endings_from_data, YOURS, Concluded, Entry, Found, Grimoire, Learned, Made, Met, Paid, Shown, Tag, Term, Used, grimoire_from_data
 from .content import (
     SOURCES, Content, ContentFormatError, read_when, called_name, CounterRemedy, DaylightForm, Days, Ingredient, Line, Pick, Piece, PlayedDay, Recipe, Reply, Riding, Ring, Rumour,
     Scene, Sourcing, Span, Supply, Unplaced, Villager, Visit, News, When, content_from_data, days_from_data,
@@ -248,6 +247,7 @@ from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_p
 from .water import Water
 from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, MADE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, read_of, standing, when_of
 from .make import COUNTER_SLOTS, hours_now, known_recipes, make, makeable, refused_for_hours, short_of, stood_down, stopped
+from .stock import counted
 from .day import SLOT_HOURS, Slot
 from .moon import Moon
 from .play import Refused, apply, new_game, replay
@@ -265,7 +265,7 @@ from .counter.introduce import greyed, step as introduction_step, tidy as tidy_s
 from .supply.blocked import blocked_wait
 from .counter.decline import DECLINED, is_offer
 from .counter.guided import GUIDED_OPEN, guided_open
-from .counter.daylight import FORMS, daylight_pick, first_daylight
+from .counter.daylight import FORMS, binds_of, daylight_pick, first_daylight
 from .slots import day_facts, enter, is_shut, spend, years_ahead
 from .world import MISS, NO_CONTENT, Called, Calling, Daylit, Diagnosis, Forgetting, Forgotten, Keeping, Misread, Release, Released, World
 from .end_slot import Ahead, EndSlotPreview, Stay, Waitable, WeekDay, preview_end_slot, waitable, week
@@ -278,7 +278,7 @@ __all__ = [
     "Scene", "Slot", "Span", "State", "state_from_wire", "state_to_wire", "FORMAT", "Unreadable", "state_from_stored", "Supply", "Unplaced", "Villager", "called_name", "Visit", "News", "request_lines", "news_line", "SAID_STATES", "CALENDAR_STATES", "Wait", "WaitFor", "WaitPreview", "apply",
     "calendar_from_data", "content_from_data", "days_from_data", "draw", "nth", "from_wire", "ingredient_from_data",
     "line_from_data", "new_game", "preview_wait", "remedy_from_data", "replay", "scene_from_data", "to_wire", "villager_from_data",
-    "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "MoveAside", "move_source", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "stood_down", "short_of", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
+    "visit_from_data", "COUNTER_SLOTS", "HandOver", "SetAside", "MoveAside", "move_source", "calls_back", "Make", "Recipe", "makeable", "refused_for_hours", "stood_down", "short_of", "counted", "hours_now", "known_recipes", "owed", "recipe_from_data", "stopped", "ChapterSkip",
     "BROKEN_PROMISE", "Hung", "Keeping", "NIGHT_WORK_HOURS", "NightWork", "OPTIONAL_CONTENT_KINDS", "Ring", "TRUST_FOR", "worth",
     "Thread", "YEARS_LIMIT", "is_due", "keeping_price", "night_work", "ring_from_data", "trust", "walk_day", "takes_last_years", "years_after_next", "room_after_next", "room_shown", "ROOM_SHOWN", "YEARS_LEFT", "at_edge", "about_ending", "frozen", "GAME_OVER", "card_line", "close_chosen", "close_scenes", "last_slot", "over", "has_scenes", "scene_step",
     "years_spent", "years_more", "SIDE_YEARS", "When", "GENDERS", "NAME_MAX", "Name", "said", "Choose", "Pick", "never_asked",
@@ -295,6 +295,6 @@ __all__ = [
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Unmet", "Call", "book_back", "by_heart", "calls", "eve_of", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
     "earned", "WORKING_KINDS", "first_daylight", "first_working", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
-    "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_left_with_you", "stay_ring", "stayed", "stays_until",
+    "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "binds_of", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_left_with_you", "stay_ring", "stayed", "stays_until",
     "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "tidy_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "LetItGo", "GUIDED_OPEN", "guided_open", "DECLINED", "is_offer",
 ]

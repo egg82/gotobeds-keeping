@@ -16,13 +16,14 @@ from .callings import BottleCalling, callings_from_data, check_callings
 from .daylight import check_daylight
 from .cases import cases_from_data, serious_of
 from .ceilings import check_ceilings
+from .source_checks import check_capped
 from .checks import Problem, check_content
 from .diagnosis import CaseDiagnosis
 from .keeping import RingKeeping, RingKnot, RingRelease
 from .book_checks import check_book
 from .deadline_checks import check_deadlines
 from .known.checks import check_known
-from .forgettings import HearthForgetting, HearthSmoke, check_affordable, check_forgettings, forgettings_from_data
+from .forgettings import HearthForgetting, HearthSmoke, check_affordable, check_bound, check_forgettings, forgettings_from_data
 from .grimoire_checks import check_achievements, check_grimoire
 from .endings.checks import check_endings
 from .endings.let_go_checks import check_let_go
@@ -149,7 +150,8 @@ def load_content(data_dir: Path = DATA, calendar: Calendar | None = None) -> Lib
                 + check_callings(content, callings) + check_daylight(content, {"bottle": callings, "knot": {k: RingKnot(threadings[k]) for k in knots},
                                                                   "smoke": {k: HearthSmoke(c) for k, c in forgettings.items() if c.smoke}})
                 + check_knots(content, threadings, knots) + check_forgettings(content, forgettings)
-                + check_affordable(content, cal, forgettings)
+                + check_affordable(content, cal, forgettings) + check_bound(content, cal, forgettings)
+                + tuple(check_capped(content, callings, forgettings))
                 + check_whens(content, threadings, unthreadings, callings, forgettings) + check_calendar_whens(content, cal) + tuple(check_news_seasons(content, cal))
                 + tuple(check_news_order(content, cal)) + tuple(check_first_cases(content, cases, cal))
                 + check_deadlines(content, cal) + tuple(check_known(content, cal))

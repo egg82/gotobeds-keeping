@@ -144,6 +144,11 @@ class Calling(Protocol):
         """As `Daylit.guided`: a bottle made up at the counter is a daylight form too."""
         ...
 
+    @property
+    def binds(self) -> tuple[str, ...]:
+        """As `Daylit.binds`: none for a bottle, whose stock depends on its layers."""
+        ...
+
 
 MISS = "uncalled"
 """The refusal code of a daylight form that performs nothing: free, unrecorded, and said by the asker at the counter (the
@@ -170,6 +175,12 @@ class Daylit(Protocol):
         """The kind of each subject the form's goal reaches: all of them "harm" (the content check)."""
         ...
 
+    @property
+    def binds(self) -> tuple[str, ...]:
+        """The stock ingredients the form uses up whatever its plan, one per unit (a smoke's bound herb-bed plants); what a
+        plan's own layers use is `Called.uses`."""
+        ...
+
 
 @dataclass(frozen=True)
 class Forgotten:
@@ -188,6 +199,12 @@ class Forgetting(Protocol):
     @property
     def herbs(self) -> int:
         """How many herbs the bundle holds: the most memories a plan can burn."""
+        ...
+
+    @property
+    def binds(self) -> tuple[str, ...]:
+        """The stock ingredient each herb-bed plant bound into the bundle spends, one per herb in herb order: spent by every
+        burn, whatever it lights."""
         ...
 
     def burn(self, light: str, wet: str | None, cut: str | None) -> Forgotten:

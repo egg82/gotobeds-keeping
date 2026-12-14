@@ -2,7 +2,7 @@
 keyed on a season is said only in that season."""
 from dataclasses import replace
 
-from gotobeds_app.engine import SLOT_HOURS, News, Slot, State, holds, request_lines
+from gotobeds_app.engine import SLOT_HOURS, News, Open, Slot, State, holds, request_lines
 from gotobeds_app.services import shipped
 
 LIB = shipped()
@@ -33,3 +33,12 @@ def test_hobs_flooded_drove_is_said_in_winter_and_thaw_and_not_in_a_dry_season()
     flood = next(n for n in WORLD.content.visit_by_id["hob_stomach_chill"].news if n.line == "hob_stomach_chill_news")
     assert [holds(at(d), WORLD, flood.when) for d in (5, 40, 330)] == [True, True, True]
     assert [holds(at(d), WORLD, flood.when) for d in (150, 250)] == [False, False]
+
+
+def test_the_basin_on_josiahs_step_is_harvest_news_while_his_cough_is_still_open_or_owed() -> None:
+    basin = candidate("josiah", "josiah_news_sedge_basin")
+    harvest = next(d for d in range(1, 430) if WORLD.calendar.facts(d).season == "harvest")
+    cough = "josiah_fog_cough"
+    standing = {"open": (Open(cough, harvest),), "owed": (Open(cough, harvest, outcome="josiah_syrup", owes="fog_syrup"),)}
+    assert {k: holds(replace(at(harvest), ledger=v), WORLD, basin.when) for k, v in standing.items()} == {"open": True, "owed": True}
+    assert not holds(at(harvest), WORLD, basin.when), "a cough that never came up leaves the basin to the thaw's broth line"

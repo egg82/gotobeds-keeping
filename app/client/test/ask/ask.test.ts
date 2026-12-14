@@ -39,7 +39,7 @@ for (const r of [herAsking, yours]) {
 // primary offer, never a `choose`, and letting the visitor go stays, quiet; its job is priced at the serve hour.
 {
   const errand = { ...visit, beat: 'wilf_bottle', declinable: false, serve_hours: 1,
-    picks: [{ pick: 'wilf_step_made', name: 'Make up the charm', daylight: { kind: 'bottle', case: 'wilf_step', first: true }, blanks: null }] };
+    picks: [{ pick: 'wilf_step_made', name: 'Make up the charm', daylight: { kind: 'bottle', case: 'wilf_step', first: true }, blanks: null, needs: [] }] };
   const opened: string[] = [];
   assert.deepEqual(lookOffer(errand, () => opened.push('bottle'))?.label, 'Make up the charm');
   assert.deepEqual(choiceSpecs(errand).map((s) => [s.command.kind, s.quiet]), [['next', true]]);
@@ -53,7 +53,7 @@ for (const r of [herAsking, yours]) {
 // `daylight` for the serve hour; a bottle's job is not made for it, nor a knot's for a bottle.
 {
   const errand = { ...visit, beat: 'wilf_knot', declinable: false, serve_hours: 1,
-    picks: [{ pick: 'wilf_sprain_tied', name: 'Tie the thread round his ankle', daylight: { kind: 'knot', case: 'wilf_sprain', first: true }, blanks: null }] };
+    picks: [{ pick: 'wilf_sprain_tied', name: 'Tie the thread round his ankle', daylight: { kind: 'knot', case: 'wilf_sprain', first: true }, blanks: null, needs: [] }] };
   assert.deepEqual(lookOffer(errand, () => undefined)?.label, 'Tie the thread round his ankle');
   assert.deepEqual(choiceSpecs(errand).map((s) => [s.command.kind, s.quiet]), [['next', true]]);
   const job = knotJob(errand);
@@ -68,8 +68,8 @@ for (const r of [herAsking, yours]) {
 // ending; a pick with no `blanks` draws no such card.
 {
   const cups = { ...visit, beat: 'lettice_offers_cups', declinable: false, serve_hours: 0,
-    picks: [{ pick: 'cups_kept', name: "Say you'll drink from the second cup", daylight: null, blanks: 5 },
-      { pick: 'cups_returned', name: 'Give her the cups back', daylight: null, blanks: null }] };
+    picks: [{ pick: 'cups_kept', name: "Say you'll drink from the second cup", daylight: null, blanks: 5, needs: [] },
+      { pick: 'cups_returned', name: 'Give her the cups back', daylight: null, blanks: null, needs: [] }] };
   assert.deepEqual(choiceSpecs(cups).map((s) => [s.label, s.command.kind, s.quiet]), [
     ["Say you'll drink from the second cup", 'choose', undefined], ['Give her the cups back', 'choose', undefined]]);
   const card = asFake(promiseCard(asDoc(new FakeDocument()), cups)!);
@@ -82,7 +82,7 @@ for (const r of [herAsking, yours]) {
 {
   const offer = { ...visit, beat: 'abner_offer', declinable: false, serve_hours: 0,
     who: [{ id: 'abner', name: 'Abner Thew', portrait: 'abner' }],
-    picks: [{ pick: 'abner_carried', name: 'Give Abner a jar of linctus for her', daylight: null, blanks: null }] };
+    picks: [{ pick: 'abner_carried', name: 'Give Abner a jar of linctus for her', daylight: null, blanks: null, needs: [] }] };
   assert.deepEqual(choiceSpecs(offer).map((s) => [s.label, s.command.kind, s.quiet]), [
     ['Give Abner a jar of linctus for her', 'choose', undefined], ['Let Abner go', 'next', true]]);
 }

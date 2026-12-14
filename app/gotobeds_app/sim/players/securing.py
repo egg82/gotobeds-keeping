@@ -26,7 +26,7 @@ from dataclasses import dataclass
 
 from gotobeds_app.engine import (
     Choose, Command, Make, Open, Refused, Serve, SetAside, Slot, Source, Sourcing, State, Terms, World,
-    apply, counter, is_offer, recipe_for, sourceable,
+    apply, counter, is_offer, recipe_for,
 )
 from gotobeds_app.engine.state import replace
 from gotobeds_app.engine.stock import take
@@ -34,7 +34,7 @@ from gotobeds_app.engine.supply.comes import comes_in, is_lot
 from gotobeds_app.engine.supply.finish import finish_refusal
 
 from .declining import Declined, PassedBy, Why, promised_kind
-from .stocking import stock_ahead
+from .stocking import reachable, stock_ahead
 
 PROMISING = (Serve, Choose, Terms)
 """The commands that can make a promise."""
@@ -137,7 +137,7 @@ def path_step(state: State, world: World) -> Source | None:
     soonest lacks, if `Source` accepts it now."""
     if state.slot is not Slot.AFTERNOON:
         return None
-    now, claimed = sourceable(state, world), list(claims(state, world))
+    now, claimed = reachable(state, world), list(claims(state, world))
     pays = {w for claim in claimed for lot in claim.unpaid for w in lot.wants}
     found = next((s for s in now if any(x in pays for x, _ in s.brings)), None)
     found = found or next((s for c in claimed for s in now if any(x in c.lacks for x, _ in s.brings)), None)

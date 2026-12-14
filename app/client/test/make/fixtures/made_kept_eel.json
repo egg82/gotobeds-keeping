@@ -381,7 +381,7 @@
       "clipped": 0
      }
     ],
-    "cap": 8,
+    "cap": 3,
     "wants": [],
     "lot": false,
     "bought": false,
@@ -453,7 +453,9 @@
       "ebba_notes": [],
       "owed": []
      }
-    ]
+    ],
+    "held_for": [],
+    "held_back": false
    },
    {
     "id": "carter_order",
@@ -620,7 +622,9 @@
       "ebba_notes": [],
       "owed": []
      }
-    ]
+    ],
+    "held_for": [],
+    "held_back": false
    },
    {
     "id": "cart_spirits",
@@ -787,7 +791,9 @@
       "ebba_notes": [],
       "owed": []
      }
-    ]
+    ],
+    "held_for": [],
+    "held_back": false
    }
   ],
   "wall": [],
