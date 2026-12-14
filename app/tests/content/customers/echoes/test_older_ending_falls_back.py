@@ -2,8 +2,6 @@
 "An ordinary customer let down is echoed"): Hob turned away on day 100 and a promise of his lapsing on day 101 share a
 window, both lapse lines have shown, and his `left` echo still has its second and third lines. A planted state on the
 window's first day, since walking there costs a year."""
-import pytest
-
 from gotobeds_app.engine import EndSlot, Next, Slot, State, apply, counter, new_game
 from gotobeds_app.engine.counter.lapsing.pool_echo import QUIET, pool_state, window
 from gotobeds_app.engine.state import replace
@@ -33,7 +31,6 @@ def _planted(said: tuple[str, ...]) -> State:
                    pool_echoes=tuple((s, 20) for s in said), results=tuple((s, "seen") for s in said))
 
 
-@pytest.mark.xfail(strict=True, reason="#1112: the newer ending hides the older one")
 def test_the_older_ending_with_lines_left_is_echoed() -> None:
     state = _planted(SAID)
     assert pool_state(state, WORLD, "hob") == "left"
@@ -47,7 +44,6 @@ def test_the_newer_ending_reads_while_it_has_a_line_left() -> None:
     assert "echo_hob_pool_lapsed_2" in _beats(state)
 
 
-@pytest.mark.xfail(strict=True, reason="#1112: the newer ending hides the older one")
 def test_nothing_reads_once_every_line_is_said() -> None:
     state = _planted((*SAID, "echo_hob_left_2", "echo_hob_left_3"))
     assert pool_state(state, WORLD, "hob") == QUIET
