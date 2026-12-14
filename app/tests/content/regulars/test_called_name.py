@@ -33,8 +33,8 @@ def test_a_villager_is_called_their_called_else_the_first_word_of_their_name() -
     assert [engine.called_name(content, x) for x in ("p", "q")] == ["Pellam", "Cobb"]
 
 
-def test_the_shipped_cobb_is_called_cobb() -> None:
-    assert engine.called_name(LIB.content, "cobb") == "Cobb"
+def test_the_shipped_cobb_is_called_mr_cobb() -> None:
+    assert engine.called_name(LIB.content, "cobb") == "Mr Cobb"
 
 
 def test_every_fill_that_names_a_villager_says_what_they_are_called() -> None:
@@ -59,5 +59,5 @@ def test_the_person_view_carries_called_so_the_page_never_cuts_a_name() -> None:
     from gotobeds_app.api.views.items import person
 
     cobb = person(LIB.content, "cobb")
-    assert (cobb.name, cobb.called) == ("Pellam Cobb", "Cobb")
+    assert (cobb.name, cobb.called) == ("Pellam Cobb", "Mr Cobb")
     assert all(person(LIB.content, v.id).called == engine.called_name(LIB.content, v.id) for v in LIB.content.villagers)

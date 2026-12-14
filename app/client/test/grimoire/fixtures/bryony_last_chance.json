@@ -2185,14 +2185,14 @@
    "villager": {
     "id": "cobb",
     "name": "Pellam Cobb",
-    "called": "Cobb",
+    "called": "Mr Cobb",
     "portrait": "cobb"
    },
    "book": {
     "villager": {
      "id": "cobb",
      "name": "Pellam Cobb",
-     "called": "Cobb",
+     "called": "Mr Cobb",
      "portrait": "cobb"
     },
     "trades": "He buys nothing. He weighs what is on the shelves and writes it down.",
@@ -2229,7 +2229,7 @@
      "who": {
       "id": "cobb",
       "name": "Pellam Cobb",
-      "called": "Cobb",
+      "called": "Mr Cobb",
       "portrait": "cobb"
      },
      "closed_by": null,
@@ -2265,7 +2265,7 @@
      "who": {
       "id": "cobb",
       "name": "Pellam Cobb",
-      "called": "Cobb",
+      "called": "Mr Cobb",
       "portrait": "cobb"
      },
      "closed_by": null,
