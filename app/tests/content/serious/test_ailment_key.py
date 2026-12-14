@@ -22,7 +22,11 @@ SERIOUS = When(None, ("left", "missed"), pool="hob", ailment="festered")
 
 @cache
 def _world() -> engine.World:
-    return shipped().world()
+    """The shipped world without its serious echoes: the readings below plant their own."""
+    world = shipped().world()
+    kept = tuple(s for s in world.content.scenes if s.when is None
+                 or not any(c.ailment is not None or c.states == ("harmed",) for c in s.when.conditions))
+    return replace(world, content=replace(world.content, scenes=kept))
 
 
 def _due(*let_down: tuple[str, str, int], echoes: tuple[tuple[str, int], ...] = (), at: int = 0) -> engine.State:

@@ -159,7 +159,9 @@ scene:      {"id", "cast": [villager id, ...] (empty for a scene in the shop's v
                       can be made now, while a slot refuses making, or while only the hours refuse it, and the end-of-slot sheet's line),
              "aftermath"?: line id in the shop's voice (a done slot that played the scene closes on it, no vignette drawn),
              "heavy"?: bool (default false; a heavy beat's slot closes on its `aftermath`, else a warm line, and the next
-                      slot of the day on a warm line)}
+                      slot of the day on a warm line),
+             "collects"?: counter remedy id (the cast comes for one: seen with one held, it is handed over and the result is
+                      `"handed"`, else the scene is `"seen"`)}
 ring:       {"id", "name", "subject" (the whole phrase a line names it by mid-sentence: "the ferryman's keeping"; nothing is added to it), "strip" (its short label with no article for the week strip: "Ferry"), "villager": id (the patron whose keeping it is), "kept": villager id | null (who the ring keeps, whose face it shows; null for someone with no portrait or a thing), "threading": ring threading case id, "due": "MM-DD" (the day
              it falls due each year; no 02-29), "holders": [villager id, ...] (at least 1; who can't let go of
              the kept thing as it is hung), "source"}
@@ -224,7 +226,8 @@ from .parse_entries import (
     ingredient_from_data, line_from_data, recipe_from_data, remedy_from_data, rumour_from_data, sourcing_from_data,
     villager_from_data,
 )
-from .parse_visits import days_from_data, scene_from_data, visit_from_data
+from .kinds.days_data import days_from_data
+from .parse_visits import scene_from_data, visit_from_data
 
 __all__ = [
     "EARNED_BY", "Achievement", "achievements_from_data", "Assessor", "Sign", "Stage", "Unmet", "assessor_from_data", "Child", "Saltcote", "saltcote_from_data", "ENDING_KINDS", "EndingType", "Endings", "Stand", "endings_from_data", "Customer", "Customers", "PoolEchoes", "customers_from_data", "Figure", "figure_from_data", "Idle", "Vignette", "idle_from_data", "AT_NEED", "INTRODUCED_WHEN", "Introduction", "YOURS", "Concluded", "Entry", "Found", "Grimoire", "Learned", "Made", "Met", "Paid", "Shown", "Tag", "Used", "grimoire_from_data", "Book", "LedgerEntry", "Opening", "Page", "book_from_data", "KINDS", "OPTIONAL_KINDS", "SOURCES", "Content", "ContentFormatError", "CounterRemedy", "Days", "Ingredient", "Line", "Pick", "Piece",

@@ -1,6 +1,6 @@
 {
  "save_id": 1,
- "commands": 715,
+ "commands": 716,
  "day": 417,
  "month": 3,
  "day_of_month": 25,
@@ -38,15 +38,6 @@
    "name": "Honey",
    "icon": "honey",
    "count": 2,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "linctus",
-   "kind": "remedy",
-   "name": "Chest linctus",
-   "icon": "linctus",
-   "count": 1,
    "no_more": false,
    "ebba_notes": []
   },

@@ -9,7 +9,7 @@ from gotobeds_app.sim.branches.check import together
 from gotobeds_app.sim.branches.shop import BACK_ROOM
 from gotobeds_app.sim.branches.terms import PREFIX
 from gotobeds_app.sim.scenes.alternatives import alternatives
-from gotobeds_app.sim.scenes.leanings import FREE, TOPUP, YEARS, Candidate, candidate_player, forgettings, leanings, \
+from gotobeds_app.sim.scenes.leanings import FREE, NEW_YEARS, TOPUP, YEARS, Candidate, candidate_player, forgettings, leanings, \
     unrenewed
 from tests.intro_contract.test_back_room_waits import owed_night
 from tests.sim_contract.lib import library
@@ -26,8 +26,8 @@ def test_a_scene_on_one_colouring_leans_toward_it_and_one_on_several_does_not():
     light, = leanings(lib, _ending("light"))
     shop, = leanings(lib, _ending("some", ending="the_shop"))
     assert (sleep.stays, sleep.refusals, sleep.lean) == (FREE, ((),), {})
-    assert (memories.stays, memories.refusals, memories.lean) == (TOPUP, (YEARS, (Renew,)), forgettings(lib))
-    assert (light.stays, light.refusals) == (None, ((Renew,),))
+    assert (memories.stays, memories.refusals, memories.lean) == (TOPUP, (YEARS, NEW_YEARS, (Renew,)), forgettings(lib))
+    assert (light.stays, light.refusals) == (None, (NEW_YEARS, (Renew,)))
     assert (shop.every_route, shop.refusals) == (True, (BACK_ROOM,))
     assert leanings(lib, _ending("memories", "sleep", "years", "light")) == ()
 

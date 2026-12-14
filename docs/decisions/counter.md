@@ -502,6 +502,12 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   line on how the villager's first case of the season went: that line waits for their next ordinary visit.
 - **The guided First.** Day one's hand-over is Bryony's call-back: the make sheet asks who the sleep tea is for with
   Bryony chosen, the guide keeps it so, and she calls back in the afternoon.
+- **A scene may collect through the same hand-over.** A scene's `collects` names a counter remedy its cast comes for: seen
+  with one held, it is taken from stock by `give`, the function a call-back hand-over runs, and the scene's result is
+  `"handed"` after its `"seen"`; with none held it takes nothing and stays `"seen"`, so its lines must read true without
+  the jar. Nan's day-33 scenes collect her linctus (#1100); an epilogue that asks whether she had it keys on `"handed"`,
+  never on `made`, since a forgetting blanks that. Load checks: `collects` names a remedy that exists, in a scene whose
+  cast holds someone who comes for it.
 - `HandOver` stays an engine command for the logs that hold it; the page never sends it. A log from before the
   call-back hands over with nothing set aside and the counter empty: the villager's return scene takes the counter and is
   played by that hand-over, so such a save replays to the same results.
@@ -529,8 +535,8 @@ time the counter is drawn, so it should key on state the visit does not itself c
 
 A diagnosis visit's request line may carry a `when` the same way, from its third line on (#1096): the first two are the ask
 and the signs, which a return says in other words and whose first names the case family. Request lines carry the grid's
-clues, so a gated request line needs a sibling in the same request gated on the same beat for exactly the other states
-that beat can stand in, with the same `points_at`; the content check `unpaired_request_when`
+clues, so a gated request line needs a sibling in the same request gated on the same beat, or the same ring's state
+(`engine.RING_STATES`, #1088), for exactly the other states that beat or ring can stand in, with the same `points_at`; the content check `unpaired_request_when`
 (`content/openings/requests.py`) refuses one without, and every path through a visit then reads the same grid. Maud's
 ankles on day 275 are the first: better by the angelica if the dropsy visit gave it, by her feet up otherwise.
 
@@ -696,8 +702,8 @@ echo says what happened next, so it is keyed on the ailment, never left to the "
   left to show reads as quiet and blocks nothing, so content with no lines placed yet leaves the ordinary echoes as they were.
 - **Who has them.** A content check (`app/gotobeds_app/content/customers/serious.py`) wants, for every villager and
   ailment among the serious pool visits, an echo naming `left` and one naming `missed`, and a `harmed` echo for every
-  villager with a `harms` reply. Until the lines are placed the missing ones (19 today) are a held list, `serious_held.json`, that only
-  shrinks: a gap beyond it is red, and so is an entry that has its echo.
+  villager with a `harms` reply. All are placed, so the held list, `serious_held.json`, is empty and stays
+  empty: a gap is red, and so is an entry that has its echo.
 - **Rejected:** echo scenes per visit (Wilf's thumb aside, which gets beat-keyed siblings of its own); a permanent loss,
   a death or a new person in a line: worse stays temporary and local (swelling, a sling, the smith's pliers).
 

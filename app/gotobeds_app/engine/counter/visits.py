@@ -9,7 +9,7 @@ Commands (refusals checked in the order listed; a refusal changes nothing):
   customer, `customers.py`, also goes on `State.let_down`, `lapsing/pool_echo.py`, unless it goes before reaching the counter:
   then it records nothing); a trade or ask
   visit records `"left"`, unless it `settles` (it makes its trade at no hours: `settle_trade`); a scene records `"seen"`
-  and writes its `step` (`endings/after.py`). A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
+  and writes its `step` (`endings/after.py`), its cast first taking one of what it `collects` when the shop holds one, the result then `"handed"`. A visit's `hangs` rings go on the wall (`back_room/wall.py`). Costs no hours. Refused `nothing_here` when the counter is empty.
 - `Serve(visit, condition, remedy)`: commits a diagnosis, `world.cases[visit.case].serve(condition, remedy)`, for
   `visit`, which is the diagnosis visit at the counter or an open commission not yet owed. Free, in any slot (an
   ordinary customer's serve takes `customers.SERVE_HOURS` of the slot, the remedy made up there and then), and if
@@ -65,7 +65,7 @@ from ..day import SLOT_HOURS, Slot
 from ..errors import Refused
 from ..slots import is_shut, spend
 from ..supply.finish import finish_refusal
-from ..back_room.wall import choose_lapse, hang, let_go
+from ..back_room.wall import hang, let_go
 from ..content import Reply, Visit
 from ..endings.after import scene_step
 from ..marsh.written import note_written
@@ -75,20 +75,15 @@ from .wants import put_up
 from .customers import serve_hours
 from ..standing.first_case import note_first_case
 from .order import behind, counter, gone, showing
-from ..standing.patrons import kept, record_asker
-from ..standing.you import earn_name
+from ..standing.patrons import record_asker
 from ..state import Open, State, replace
 from ..stock import put, take
 from . import terms
+from ..standing.handing import collect, concluded, give, visit_of
 from ..world import World
 
 TRADE_HOURS = 1
 """Hours a trade takes: a tuning placeholder, not yet playtested."""
-
-
-def visit_of(world: World, beat: str) -> Visit | None:
-    """The visit with id `beat`; None for a scene."""
-    return next((v for v in world.content.visits if v.id == beat), None)
 
 
 def _record(state: State, beat: str, result: str) -> State:
@@ -96,13 +91,14 @@ def _record(state: State, beat: str, result: str) -> State:
 
 
 def _seen(state: State, world: World, beat: str) -> State:
-    """The scene `beat` recorded `"seen"`, its cast letting go of the ring its `lets_go` names, and what its `step` writes."""
+    """The scene `beat` recorded `"seen"`, its cast letting go of the ring its `lets_go` names, taking what it `collects`
+    (`collect`), and what its `step` writes."""
     scene = next((s for s in world.content.scenes if s.id == beat), None)
     after = note_echo(_record(note_written(state, world, beat), beat, "seen"), world, beat)
     ring = scene.lets_go if scene is not None else None
     for holder in scene.cast if scene is not None and ring is not None else ():
         after = let_go(after, ring or "", holder)
-    return after if scene is None else scene_step(put_up(after, world, beat), world, scene)
+    return after if scene is None else scene_step(collect(put_up(after, world, beat), world, scene), world, scene)
 
 
 def go(state: State, world: World, beat: str) -> State:
@@ -119,15 +115,6 @@ def meet(state: State, world: World, beat: str) -> State:
     visit, scene = visit_of(world, beat), world.content.scene_by_id.get(beat)
     who = (visit.villager,) if visit is not None else scene.cast if scene is not None else ()
     return replace(state, met=(*state.met, *(w for w in dict.fromkeys(who) if w not in state.met)))
-
-
-def give(state: State, world: World, entry: Open) -> State:
-    """`state` with the owed commission `entry` concluded by its hand-over: off the ledger, its `outcome` the result,
-    and what that outcome meets paid (`concluded`). Stock is the caller's."""
-    after = replace(state, results=(*state.results, (entry.visit, entry.outcome or "")),
-                    ledger=tuple(o for o in state.ledger if o is not entry))
-    visit = visit_of(world, entry.visit)
-    return after if visit is None else concluded(after, world, visit, visit.on_outcome[entry.outcome or ""])
 
 
 def taken(state: State, world: World, beat: str) -> State:
@@ -235,14 +222,6 @@ def owe(state: State, world: World, visit: Visit, reply: Reply, outcome: str) ->
     if opened is None:
         return replace(state, ledger=(*state.ledger, owed))
     return replace(state, ledger=tuple(owed if o.visit == visit.id else o for o in state.ledger))
-
-
-def concluded(state: State, world: World, visit: Visit, reply: Reply) -> State:
-    """`state` once `visit` concludes with `reply`: the patron's trust moved by what it met, the name earned by a
-    remedy of the player's own recipe, what the villager `pays` put in stock, the villager letting go of the keeping `reply.lets_go`
-    names, and the ring `reply.lapses` names chosen to give way (`back_room/wall.py`)."""
-    after = choose_lapse(put(earn_name(kept(state, world, visit, reply), world, reply), reply.pays), reply.lapses)
-    return after if reply.lets_go is None else let_go(after, reply.lets_go, visit.villager)
 
 
 def serve(state: State, world: World, command: Serve) -> State:
