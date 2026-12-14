@@ -198,6 +198,12 @@ result it can leave, including none, hears "you'd be the one paying it" (`lettic
 Every scene that splits on `lettice_forget` follows the same rule (`sent_cups*`, `sent_lettice*`, `spread_lettice*`,
 `led_cups*`, `led_lettice*`): `brother_burnt` hears the brother version, and every other result, unmet and owed included,
 hears the remembering one (a derived test covers every result a save can hold, scene by scene).
+Spread thin's Lettice visit with her way unstarted is the exception: it comes only when her boy was helped or her
+forgetting was burnt (`spread_lettice_forgot_unstarted`, or `spread_lettice_boy_forgot` after his line, so she doesn't come
+in twice) or declined (`spread_lettice_remembers_unstarted`, `spread_lettice_boy_remembers`, which reuse the started way's
+remembering line); a save that never asked or put it off says nothing of her brother there. Where the forgetting was
+burnt, the boy's second-post lines say the man he talked to has gone (`spread_boy_asked_gone`, `spread_boy_walks_gone`,
+variants of `spread_boy_asked` and `spread_boy_walks`): Lettice no longer knows whom he means.
 Lettice's line over the cups, which every version shares, never names her brother, since in one version she no longer remembers him; the
 shopkeeper's narration does. Smallest calls (draft): the cups at the ending day's closing; every recipe's label blanked
 rather than only those made, so the row the line promises is there in every save; and the mastery the blanking reset

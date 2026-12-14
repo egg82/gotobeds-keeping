@@ -237,7 +237,7 @@ def test_every_fate_is_told_whatever_was_spent(colouring: str):
     told = _in(colouring, results=(("wat_kit_grow", "kit_grows"), ("abner_maud_water", "abner_let_go"),
                                    ("lettice_forget", "brother_burnt"), ("lettice_son_walks", "boy_myrtle")))
     seen = {b for _, _, b in _seen(told, LETTICE)}
-    assert {"spread_kit_grows", "spread_maud_water", "spread_lettice_forgot", "spread_boy_walks"} <= seen
+    assert {"spread_kit_grows", "spread_maud_water", "spread_lettice_forgot", "spread_boy_walks_gone"} <= seen
 
 
 def test_another_ending_shows_none_of_it():

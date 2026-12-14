@@ -13,8 +13,9 @@ SCENES = [replace(s, when=read_when(WORLD.content, s)) for s in WORLD.content.sc
 """Each scene with the `when` it reads: a base with variants reads the states they leave (`content/variants/reads.py`)."""
 STANDING = [*results_of("lettice_forget"), "unmet", "owed"]
 """Every result the shipped visit can leave, and the two standings a beat without a result can have."""
-TELLS_ONE_RESULT = {"epi_lettice_refused_marsh"}
-"""Epilogue scenes that tell what one result did (a refusal) beside the forgetting, not the remembering side of a split."""
+TELLS_ONE_RESULT = {"epi_lettice_refused_marsh", "spread_lettice_remembers_unstarted", "spread_lettice_boy_remembers"}
+"""Scenes that tell what one result did (a refusal) beside the forgetting, not the remembering side of a split: with her way unstarted
+Spread thin says nothing of Lettice's brother where her forgetting was never asked or put off."""
 
 
 def _forget(scene: Scene) -> tuple[str, ...] | None:
