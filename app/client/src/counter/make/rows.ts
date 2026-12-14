@@ -65,7 +65,7 @@ export function rowOf(recipe: RecipeView, slot: SlotFacts | null = null): Row {
     author: recipe.author,
     forgotten: recipe.forgotten,
     command: { kind: 'make', payload: { recipe: recipe.id } },
-    owedTo: recipe.owed_to.map((o) => ({ visit: o.visit, who: o.villager.name.split(' ')[0] ?? o.villager.name,
+    owedTo: recipe.owed_to.map((o) => ({ visit: o.visit, who: o.villager.called,
       needs: promiseNeedsLines(recipe.missing, o) })),
     preselected: recipe.preselected,
   };

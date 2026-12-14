@@ -21,14 +21,9 @@ function midSentence(name: string): string {
   return name.startsWith('The ') ? `the ${name.slice(4)}` : name;
 }
 
-/** "Bryony" from "Bryony Teale": the shop knows its forager by her first name. */
-export function firstName(name: string): string {
-  return name.split(' ')[0] ?? name;
-}
-
 function whenText(view: SourcingView): string | null {
   if (view.arrives !== null) {
-    const basket = view.brought_by === null ? 'In the basket' : `In ${firstName(view.brought_by)}'s basket`;
+    const basket = view.brought_by === null ? 'In the basket' : `In ${view.brought_by.called}'s basket`;
     return `${basket} on ${dayText(view.arrives)}`;
   }
   return view.comes_with === null ? null : `With ${midSentence(view.comes_with)} today`;
@@ -64,7 +59,7 @@ export function heldForText(held: HeldForView[], item: string | null = null): st
   if (held.length === 0) return null;
   const it = item === null ? 'it' : `the ${lower(item)}`;
   const waiting = held.filter((h) => h.work === 'waiting').map((h) => `${h.villager.name} is waiting on ${it}.`);
-  const works = held.filter((h) => h.work !== 'waiting').map((h) => `${firstName(h.villager.name)}'s ${h.remedy === null ? 'forgetting' : lower(h.remedy.name)}`);
+  const works = held.filter((h) => h.work !== 'waiting').map((h) => `${h.villager.called}'s ${h.remedy === null ? 'forgetting' : lower(h.remedy.name)}`);
   if (works.length === 0) return waiting.join(' ');
   const who = works.length === 1 ? works[0] : `${works.slice(0, -1).join(', ')} and ${works[works.length - 1]}`;
   return [`${who} ${works.length === 1 ? 'needs' : 'need'} ${it}.`, ...waiting].join(' ');

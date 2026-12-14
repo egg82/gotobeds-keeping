@@ -11,7 +11,7 @@ import teaAfternoon from './fixtures/tea_afternoon.json';
 const counter = counterFrom(teaAfternoon as StateView);
 const bottle = counter.recipes.find((r) => r.id === 'chestnut_bottle')!;
 const input = bottle.inputs[0]!.ingredient;
-const lettice = { id: 'lettice', name: 'Lettice Crane', portrait: null };
+const lettice = { id: 'lettice', name: 'Lettice Crane', called: 'Lettice', portrait: null };
 const held: HeldForView = { item: { id: input.id, name: input.name, kind: 'ingredient' }, villager: lettice, work: 'forgetting', remedy: null };
 
 function owedLines(recipe: RecipeView): string[] {

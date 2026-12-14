@@ -135,7 +135,7 @@
    "news": [{"line": "nan_news_clipped_ear", "when": {"calendar": "candlemas", "within": [1, 3]}, "tag": "marsh"},
             {"line": "nan_news_maud_crust", "when": {"season": "today", "is": ["winter"]}, "tag": "ordinary"},
             {"line": "nan_news_gotobed_women", "when": {"season": "today", "is": ["winter"]}, "tag": "ordinary"}]},
-  {"id": "cobb", "name": "Pellam Cobb", "called": "Cobb", "role": "regular", "portrait": "cobb", "arrival": ["cobb_intro_trap", "cobb_intro_name"], "source": "bible"},
+  {"id": "cobb", "name": "Pellam Cobb", "called": "Mr Cobb", "role": "regular", "portrait": "cobb", "arrival": ["cobb_intro_trap", "cobb_intro_name"], "source": "bible"},
   {"id": "hob", "name": "Hob Dunnage", "role": "regular", "portrait": "hob", "arrival": ["hob_arrives", "hob_greets"], "source": "bible",
    "news": [{"line": "hob_news_butter_came", "when": [{"beat": "hob_bottle", "is": ["hob_dairy_made"]}, {"calendar": "easter", "within": [2, 5]}], "tag": "thread"},
             {"line": "hob_news_cream_warmed", "when": [{"beat": "hob_bottle", "is": ["left"]}, {"calendar": "easter", "within": [2, 5]}], "tag": "thread"},

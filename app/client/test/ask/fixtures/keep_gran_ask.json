@@ -22,6 +22,7 @@
    {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    }
   ],
@@ -269,6 +270,7 @@
        "who": {
         "id": "wilf",
         "name": "Wilf Saberton",
+        "called": "Wilf",
         "portrait": "wilf"
        },
        "slot": null,
@@ -325,6 +327,7 @@
        "who": {
         "id": "wat",
         "name": "Wat Fenner",
+        "called": "Wat",
         "portrait": "wat"
        },
        "slot": null,
@@ -724,7 +727,12 @@
    "name": "Ask Bryony for sundew",
    "verb": "Do it",
    "comes_with": null,
-   "brought_by": "Bryony Teale",
+   "brought_by": {
+    "id": "bryony",
+    "name": "Bryony Teale",
+    "called": "Bryony",
+    "portrait": "bryony"
+   },
    "arrives": {
     "day": 25,
     "month": 2,
@@ -818,6 +826,7 @@
    "asked_by": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "kept": null,
@@ -885,6 +894,7 @@
    "patron": {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    },
    "trust": 0
@@ -893,6 +903,7 @@
    "patron": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "trust": 0
@@ -901,6 +912,7 @@
    "patron": {
     "id": "lettice",
     "name": "Lettice Crane",
+    "called": "Lettice",
     "portrait": "lettice"
    },
    "trust": 0
@@ -909,6 +921,7 @@
    "patron": {
     "id": "abner",
     "name": "Abner Thew",
+    "called": "Abner",
     "portrait": "abner"
    },
    "trust": 0

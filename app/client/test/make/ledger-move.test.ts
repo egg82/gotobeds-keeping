@@ -10,7 +10,7 @@ import orderedCart from '../source/fixtures/ordered_cart.json';
 
 const base = (commissionDue as StateView).ledger[0]!;
 const line = (text: string): LineView => ({ id: 'cart_line', speaker: { kind: 'shop', id: null, name: 'The shop' }, mood: 'neutral', spans: [{ text, points_at: [], cue: null }], figures: [] });
-const move = { source: 'hob_sore_throat', villager: { id: 'hob', name: 'Hob Tanner', portrait: null }, remedy: { id: 'warm_ginger', name: 'Warm ginger' } };
+const move = { source: 'hob_sore_throat', villager: { id: 'hob', name: 'Hob Tanner', called: 'Hob', portrait: null }, remedy: { id: 'warm_ginger', name: 'Warm ginger' } };
 const owed = { ...base, move };
 
 const sent: [string, unknown][] = [];

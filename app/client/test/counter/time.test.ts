@@ -88,7 +88,7 @@ assert.deepEqual(letGoLines(onCart, inMorning).map(shown), ['The cart goes on wi
 const bryonyAhead = morning.ahead[0];
 assert.ok(bryonyAhead !== undefined);
 const wilf = { ...bryonyAhead, kind: 'trade' as const, effect: 'leaves' as const, due: null,
-  who: [{ id: 'wilf', name: 'Wilf Saberton', portrait: 'wilf' }] };
+  who: [{ id: 'wilf', name: 'Wilf Saberton', called: 'Wilf', portrait: 'wilf' }] };
 const plainVisit = { ...morning, ahead: [{ ...wilf, kind: 'diagnosis' as const }], hours_unspent: 1 };
 assert.deepEqual(letGoLines(plainVisit, inMorning).map(shown), ['Wilf Saberton leaves unserved.', '1 h unspent']);
 assert.equal(letGoLines({ ...morning, ahead: [{ ...wilf, kind: 'scene' as const }] }, inMorning)[0], 'Wilf Saberton leaves.', 'a scene keeps its own line');

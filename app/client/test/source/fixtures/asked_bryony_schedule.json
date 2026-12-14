@@ -28,6 +28,7 @@
     {
      "id": "bryony",
      "name": "Bryony Teale",
+     "called": "Bryony",
      "portrait": "bryony"
     }
    ],
@@ -144,6 +145,7 @@
      "who": {
       "id": "bryony",
       "name": "Bryony Teale",
+      "called": "Bryony",
       "portrait": "bryony"
      },
      "ingredients": [
@@ -278,16 +280,19 @@
     {
      "id": "wat",
      "name": "Wat Fenner",
+     "called": "Wat",
      "portrait": "wat"
     },
     {
      "id": "amos",
      "name": "Amos Rook",
+     "called": "Amos",
      "portrait": "amos"
     },
     {
      "id": "wilf",
      "name": "Wilf Saberton",
+     "called": "Wilf",
      "portrait": "wilf"
     }
    ]

@@ -24,6 +24,7 @@
    "villager": {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    },
    "due": {
@@ -81,6 +82,7 @@
        "who": {
         "id": "bryony",
         "name": "Bryony Teale",
+        "called": "Bryony",
         "portrait": "bryony"
        },
        "slot": null,
@@ -165,6 +167,7 @@
      "villager": {
       "id": "bryony",
       "name": "Bryony Teale",
+      "called": "Bryony",
       "portrait": "bryony"
      },
      "due": {
@@ -240,6 +243,7 @@
        "who": {
         "id": "wat",
         "name": "Wat Fenner",
+        "called": "Wat",
         "portrait": "wat"
        },
        "slot": null,
@@ -419,6 +423,7 @@
    "patron": {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    },
    "trust": 0
@@ -427,6 +432,7 @@
    "patron": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "trust": 0
@@ -435,6 +441,7 @@
    "patron": {
     "id": "lettice",
     "name": "Lettice Crane",
+    "called": "Lettice",
     "portrait": "lettice"
    },
    "trust": 0
@@ -443,6 +450,7 @@
    "patron": {
     "id": "abner",
     "name": "Abner Thew",
+    "called": "Abner",
     "portrait": "abner"
    },
    "trust": 0

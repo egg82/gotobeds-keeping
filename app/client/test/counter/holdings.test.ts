@@ -24,7 +24,7 @@ assert.deepEqual(holdsFigure({ ...eel!, held_now: 2, held_after: 2 }), { label: 
 assert.equal(labelText(salve!), "Ebba's label: For reed cuts on the hands.");
 assert.equal(labelText(eel!), null, 'an ingredient has no label');
 assert.deepEqual(owedFigures(salve!), [], 'the captured trade owes nothing');
-const owing: HoldingView = { ...salve!, owed: [{ villager: { id: 'bryony', name: 'Bryony', portrait: null }, left_after: 0 }] };
+const owing: HoldingView = { ...salve!, owed: [{ villager: { id: 'bryony', name: 'Bryony', called: 'Bryony', portrait: null }, left_after: 0 }] };
 assert.deepEqual(owedFigures(owing), [{ who: 'Bryony',
   figure: { label: 'Owed', text: '1 → 0', say: 'Bryony is owed Salve for reed cuts. Stock: 1, then 0' } }]);
 

@@ -6,8 +6,8 @@ from gotobeds_app import engine
 
 from .play import CASE, SERVE, Maker, Play, customer_visits, start
 
-BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
-WILF = {"id": "wilf", "name": "Wilf Saberton", "portrait": "wilf"}
+BRYONY = {"id": "bryony", "name": "Bryony Teale", "called": "Bryony", "portrait": "bryony"}
+WILF = {"id": "wilf", "name": "Wilf Saberton", "called": "Wilf", "portrait": "wilf"}
 BRYONY_NOTE = "Bryony, for the cuts on her hands. She won't ask till they're bad, so don't let Wilf have the last of it."
 
 

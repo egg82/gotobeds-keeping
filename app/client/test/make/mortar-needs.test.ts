@@ -15,7 +15,7 @@ const bottle = counter.recipes.find((r) => r.id === 'chestnut_bottle')!;
 const spirits = bottle.missing.find((n) => n.ingredient.id === 'spirits')!.ingredient;
 const day = (teaAfternoon as StateView).ledger[0]!.due;
 const owedTo = (who: string, visit: string): RecipeView['owed_to'][number] => ({
-  visit, villager: { id: visit, name: `${who} Teale`, portrait: null }, due: day, no_cart: [],
+  visit, villager: { id: visit, name: `${who} Teale`, called: who, portrait: null }, due: day, no_cart: [],
   cart_next: { ingredient: spirits, day, line: line("Needs spirits · Josiah's cart, this afternoon"), last: line('No other cart brings it before this falls due.') },
 });
 const owed: RecipeView = { ...bottle, owed_to: [owedTo('Ivy', 'ivy_visit'), { ...owedTo('Wilf', 'wilf_visit'), cart_next: null, no_cart: [{ ingredient: spirits, line: line('No cart brings spirits before this falls due.') }] }], preselected: null };
