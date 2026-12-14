@@ -351,6 +351,10 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   that lapsed gave way in year one and the ferryman, the miller's girl or the almswoman is already told as gone
   (`echo_sedge_ferry_gone`, `echo_sedge_girl_gone`, `echo_alms_ring_down`). One scene per set of hanging rings, and
   `spread_sedge_none` when none hangs.
+  The same line holds for Maud's yesterday release (`maud_yesterday`): where Abner released it, the "still the twelfth of
+  October" scenes of Something new, The broker and Spread thin step aside (`variants`) for a sibling in which she asks him
+  how he got the latch to sit straight, the question `abner_maud_remembers` gives her. Spread thin has a second sibling
+  for the water never asked, which carries the shop's line and not Abner's thanks, as its base does.
 
 An epilogue keyed on what a keeping did also keys on every later beat that lets that keeping go (playtest 6 forgot Moss
 and still heard her wait on the step; design session, #992). Moss's two lines play only while Hob's forgetting has not

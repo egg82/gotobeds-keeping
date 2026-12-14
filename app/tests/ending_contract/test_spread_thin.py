@@ -62,6 +62,12 @@ def test_where_abner_never_asked_for_the_water_maud_is_still_at_the_twelfth_of_o
     assert _on(_in(results=(("abner_maud_water", "unmet"),)), ABNER) == ["spread_abner", "spread_maud_same_unmet"]
 
 
+def test_where_maud_remembers_yesterday_the_released_gate_is_told_and_not_the_twelfth_of_october():
+    yesterday = (("abner_maud_yesterday", "maud_yesterday"),)
+    assert _on(_in(results=yesterday), ABNER) == ["spread_abner", "spread_maud_yesterday"]
+    assert _on(_in(results=(*yesterday, ("abner_maud_water", "unmet"))), ABNER) == ["spread_abner", "spread_maud_yesterday_unmet"]
+
+
 def test_only_a_patron_whose_way_was_started_comes_in():
     alone = {d for d, _, _ in _seen(_in(learned=()))}
     assert alone == {ENDING_DAY, LADY_DAY, CLEAR}
@@ -180,12 +186,15 @@ def _maud(r: dict[str, str]) -> str:
     if r["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "spread_maud_water" if r["abner_maud_water"] == "abner_let_go" else "spread_maud_gate"
     grey = standing_in(r, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned")
-    return "spread_maud_grey" if grey else "spread_maud_same"
+    if grey:
+        return "spread_maud_grey"
+    return "spread_maud_yesterday" if r["abner_maud_yesterday"] == "maud_yesterday" else "spread_maud_same"
 
 
 def test_exactly_one_clause_for_maud_for_every_result_her_last_three_visits_can_leave():
-    _one_each(["spread_maud_grey", "spread_maud_changing", "spread_maud_same", "spread_maud_water", "spread_maud_gate"],
-              result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"), _maud)
+    _one_each(["spread_maud_grey", "spread_maud_changing", "spread_maud_same", "spread_maud_yesterday", "spread_maud_water",
+               "spread_maud_gate"],
+              result_sets("abner_maud_yesterday", "abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"), _maud)
 
 
 def test_exactly_one_clause_for_lettice_s_brother_and_one_for_her_boy_for_every_result():

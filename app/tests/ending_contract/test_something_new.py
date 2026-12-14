@@ -61,6 +61,8 @@ def test_in_the_sleep_version_she_sits_up_with_you_instead():
     ((("abner_maud_water", "abner_let_go"),), "new_maud_water"),
     ((("abner_maud_water", "declined"),), "new_maud_same"),
     ((("abner_maud_water", "unmet"),), "new_maud_same"),
+    ((("abner_maud_water", "declined"), ("abner_maud_yesterday", "maud_yesterday")), "new_maud_yesterday"),
+    ((("abner_maud_water", "unmet"), ("abner_maud_yesterday", "maud_yesterday")), "new_maud_yesterday"),
 ])
 @pytest.mark.parametrize("colouring", ["memories", "sleep", "years", "light"])
 def test_maud_s_fate_is_told_in_every_colouring(results: tuple[tuple[str, str], ...], scene: str, colouring: str):
@@ -70,7 +72,7 @@ def test_maud_s_fate_is_told_in_every_colouring(results: tuple[tuple[str, str], 
 
 def _maud_results() -> list[dict[str, str]]:
     """Every set of results Maud's last three visits can leave, a visit whose `when` fails standing `"unmet"`."""
-    return result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water")
+    return result_sets("abner_maud_yesterday", "abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water")
 
 
 def _fate(results: dict[str, str]) -> str:
@@ -80,14 +82,16 @@ def _fate(results: dict[str, str]) -> str:
     if results["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "new_maud_water"
     grey = standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned")
-    return "new_maud_grey" if grey else "new_maud_same"
+    if grey:
+        return "new_maud_grey"
+    return "new_maud_yesterday" if results["abner_maud_yesterday"] == "maud_yesterday" else "new_maud_same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
     w = shipped_world()
     fates = [s.id for s in w.content.scenes if s.id.startswith("new_maud_")]
     combos = _maud_results()
-    assert len(fates) == 4 and {_fate(c) for c in combos} == set(fates)
+    assert len(fates) == 5 and {_fate(c) for c in combos} == set(fates)
     for results in combos:
         state = _in("years", results=tuple(results.items()))
         assert [f for f in fates if comes(state, w, f)] == [_fate(results)], results

@@ -84,14 +84,16 @@ def _maud(results: dict[str, str]) -> str:
         return "changing"
     if results["abner_maud_water"] in ("abner_let_go", "abner_gate_goodbye"):
         return "water"
-    return "grey" if standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned") else "same"
+    if standing_in(results, "abner_maud_years") in ("maud_grey_hair", "maud_grey_warned"):
+        return "grey"
+    return "yesterday" if results["abner_maud_yesterday"] == "maud_yesterday" else "same"
 
 
 def test_exactly_one_maud_fate_shows_for_every_result_her_visits_can_leave():
     w = shipped_world()
-    fates = {f"broker_maud_{k}": k for k in ("changing", "grey", "same", "water")}
+    fates = {f"broker_maud_{k}": k for k in ("changing", "grey", "same", "yesterday", "water")}
     for colouring in COLOURINGS:
-        for results in result_sets("abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"):
+        for results in result_sets("abner_maud_yesterday", "abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"):
             state = _in(colouring, results=tuple(results.items()))
             assert [fates[f] for f in fates if comes(state, w, f)] == [_maud(results)], (colouring, results)
 
