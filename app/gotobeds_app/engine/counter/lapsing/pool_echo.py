@@ -6,7 +6,7 @@ turned away at the counter (`"left"`, the day it came), its promise let go (`"le
 due day, or served the day it came with a miss for a serious case (`"missed"`) or a reply that `harms` (`"harmed"`;
 docs/decisions/counter.md, "A serious case let down is echoed by its ailment"). Each ending's echo may show on its
 window: the first played day after that day that is not quiet and not before the pool's `echoes.from_day`, and the `echoes.hold` such days after it. A `when` on `pool` reads as the result of a
-villager's latest ending whose window holds today and whose echo has not shown, or `"quiet"` when there is none, today
+villager's latest ending whose window holds today, whose echo has not shown and which has a scene yet to show, or `"quiet"` when there is none, today
 already showed `per_day` pool echoes, an ending is fixed, or that villager already had `per_season` echoes of that result this
 season
 (`State.pool_echoes`). An ending whose window passes without its echo shown is dropped (`dropped`). A scene whose `when`
@@ -183,17 +183,16 @@ _readings = Kept[None, dict[tuple[str, str | None], str]]()
 
 
 def _read(state: State, world: World, rule: PoolEchoes) -> dict[tuple[str, str | None], str]:
-    """Today's reading for each villager and ailment with an ending due: its protected ending's result when one with a
-    scene yet to show is due, else its latest ordinary one's, which reads only while no protected one of anyone's is."""
+    """Today's reading for each villager and ailment with an ending due and a scene yet to show: its protected ending's
+    result when there is one, else its latest ordinary one's with a scene yet to show, which reads only while no protected
+    one of anyone's is."""
     kept = _readings.of(state, world)
     if None not in kept:
         ahead: dict[tuple[str, str | None], str] = {}
         plain: dict[tuple[str, str | None], str] = {}
         for key, visit, result in _due(state, world, rule):
-            if not protected(world, visit, result):
-                plain.setdefault(key, result)
-            elif _playable(state, world, key, result):
-                ahead.setdefault(key, result)
+            if _playable(state, world, key, result):
+                (plain if not protected(world, visit, result) else ahead).setdefault(key, result)
         kept[None] = {**({} if ahead else plain), **ahead}
     return kept[None]
 
