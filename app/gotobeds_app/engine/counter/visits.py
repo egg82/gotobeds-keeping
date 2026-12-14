@@ -234,9 +234,9 @@ def serve(state: State, world: World, command: Serve) -> State:
         raise Refused("not_here")
     if opened is not None and opened.promised:
         raise Refused("already_owed")
-    hours = serve_hours(world, visit.id)
-    state = meet(spend(state, world, hours) if hours else state, world, visit.id)
     outcome = world.cases[visit.case].serve(command.condition, command.remedy)
+    hours = serve_hours(world, visit.id, outcome)
+    state = meet(spend(state, world, hours) if hours else state, world, visit.id)
     reply = visit.on_outcome.get(outcome)
     after = replace(hang(state, world, visit), diagnosed=(*state.diagnosed, (visit.id, command.condition, command.remedy)))
     if reply is not None and reply.owes_work:

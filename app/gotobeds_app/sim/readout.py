@@ -5,8 +5,9 @@ from collections import Counter
 from dataclasses import dataclass, field
 
 from gotobeds_app.engine import (Burn, Choose, Command, Daylight, EndSlot, Make, Serve, State, Thread, Unthread, World, beat_kind, holding, wanted,
-                                 closing, counter, ending, is_customer, level_now, post_on, promises_kept, sealed_nights,
+                                 closing, counter, ending, is_customer, level_now, post_on, sealed_nights,
                                  daylight_pick, move_source, slot_beats)
+from gotobeds_app.engine.standing.record import record as counter_record
 
 from .guarantee.lapses import NOTHING, Lapses
 from .guarantee.misses import Misses
@@ -135,8 +136,8 @@ class Readout:
     """The causeway post Ebba's figure stood at on Martinmas (`marsh/figure.py`), the gauge's tuning readout; None when
     the run never reached it."""
     ending: str | None = None
-    """The ending the run reached, as `id:colouring:kept=n`, n the promises kept at the counter then (`endings/`); None
-    when it never reached one."""
+    """The ending the run reached, as `id:colouring:record=band:right/serves:broken=n`, the counter's record then
+    (`endings/`, `standing/record.py`); None when it never reached one."""
     customers: int = 0
     """Of `diagnoses`, the front room's ordinary customers served."""
     customer_minutes: float = 0.0
@@ -199,7 +200,9 @@ class Readout:
             self.martinmas_post = post_on(state, martinmas)
         reached = ending(state, world) if self.ending is None else None
         if reached is not None:
-            self.ending = f"{reached.id}:{reached.colouring}:kept={promises_kept(state, world)}"
+            found = counter_record(state, world)
+            self.ending = (f"{reached.id}:{reached.colouring}:record={found.band}:{found.right}/{found.serves}"
+                           f":broken={found.broken}")
 
     def record(self, before: State, after: State, world: World, command: Command) -> None:
         kinds = {v.id: v.kind for v in world.content.visits}

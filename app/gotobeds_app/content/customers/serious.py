@@ -8,7 +8,7 @@ villager can be let down with.
 - `no_serious_echo` at `customers.serious_echoes`, detail `(villager, ailment, result)` for each serious pool visit's
   ailment missing an echo naming `left` or `missed` keyed on it, and `(villager, "", "harmed")` for a villager with a
   `harms` reply and no `harmed` echo; and `held_serious_echo` there for a held entry (`serious_held.json`) that has its
-  echo now, a held entry the content does not reach is not checked. The held list only shrinks, until the lines are placed."""
+  echo now, a held entry the content does not reach is not checked. The held list is empty and may only shrink."""
 
 import json
 from collections.abc import Iterator, Mapping

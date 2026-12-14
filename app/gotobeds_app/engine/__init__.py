@@ -195,7 +195,7 @@ the workings bring Ebba's figure to, `stands_at(state, world, day)` where a fixe
 
 # Endings
 `ending(state, world) -> Reached | None` is the ending reached and its colouring (`endings/pick.py`), from the content's
-ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `door_state` (`NO_DOOR` when nobody stands there), one on `fiction` on `fiction_state`, one on `fate` on `endings/fixed.py`'s `fate_holds`; `colours_of`, `payments` and `promises_kept`: `endings/colour.py`; `has_scenes(content, ending)` whether an ending has any scene to play (`endings/after.py`), which an ending without them answers with its `card` on the ending day, and `about_ending(world, beat, ending)` whether a beat is one of them. `day_facts` and `is_shut` read the calendar with its closures keyed to the save's fixed ending; `years_ahead` counts how many game years after the save's today a day falls.
+ending day on; a `when` on `ending` keys on `ending_state`, one on `door` on `door_state` (`NO_DOOR` when nobody stands there), one on `fiction` on `fiction_state`, one on `fate` on `endings/fixed.py`'s `fate_holds`; `colours_of` and `payments`: `endings/colour.py`; `has_scenes(content, ending)` whether an ending has any scene to play (`endings/after.py`), which an ending without them answers with its `card` on the ending day, and `about_ending(world, beat, ending)` whether a beat is one of them. `day_facts` and `is_shut` read the calendar with its closures keyed to the save's fixed ending; `years_ahead` counts how many game years after the save's today a day falls.
 """
 
 from .calendar import Calendar, DayFacts, Event, Feast, Mark
@@ -243,7 +243,7 @@ from .marsh.saltcote import children_standing, saltcote_count, saltcote_counted
 from .endings.pick import NO_DOOR, UNREACHED, Reached, door_state, ending, ending_state, fiction_state, fix
 from .endings.after import GAME_OVER, about_ending, frozen, has_scenes, scene_step
 from .endings.close import card_line, chosen as close_chosen, close_scenes, last_slot, over
-from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments, promises_kept
+from .endings.colour import COST_COLOURS, COSTS, LIGHT_MOST, SHOP_COLOURS, colours_of, heavier, payments
 from .marsh.figure import BACK_STEP, FAR_POST, WORKINGS_TO_POST, post_on, seen_posts, shopkeeper_at, stands_at
 from .water import Water
 from .passing.beat_state import CALENDAR_STATES, CLUE_STATES, MADE_STATES, RETURNED_STATES, SAID_STATES, SLEPT_STATES, holds, read_of, standing, when_of
@@ -293,7 +293,7 @@ __all__ = [
     "Paid", "Term", "Terms", "TERM_KINDS", "last_kind", "asking_terms", "terms_offered", "term_taken",
     "keepings_paid", "HOLD_BANDS", "SHOWN", "Chalk", "Reading", "Water", "chalk", "hold_band", "next_reading", "readings", "spread", "sticks_next", "flips_next",
     "EARNED_BY", "Achievement", "Assessor", "Sign", "Stage", "Unmet", "Call", "book_back", "by_heart", "calls", "eve_of", "level_now", "sealed_nights", "sealed_until", "Upcoming", "last_call", "next_call", "scene_lines", "stage_now", "warns_of",
-    "earned", "WORKING_KINDS", "first_daylight", "first_working", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments", "promises_kept",
+    "earned", "WORKING_KINDS", "first_daylight", "first_working", "Child", "Saltcote", "children_standing", "saltcote_count", "saltcote_counted", "ENDING_KINDS", "EndingType", "Endings", "endings_from_data", "UNREACHED", "NO_DOOR", "Reached", "door_state", "ending", "ending_state", "fiction_state", "fix", "COST_COLOURS", "COSTS", "LIGHT_MOST", "SHOP_COLOURS", "colours_of", "heavier", "payments",
     "Figure", "BACK_STEP", "FAR_POST", "WORKINGS_TO_POST", "post_on", "seen_posts", "shopkeeper_at", "stands_at",
     "night_open", "night_fits", "owe", "enter", "day_facts", "years_ahead", "make", "holds", "due_of", "Daylight", "FORMS", "daylight_pick", "CallBack", "CallWork", "Called", "Calling", "call_work", "stay_left_with_you", "stay_ring", "stayed", "stays_until",
     "DaylightForm", "Daylit", "MISS", "Burn", "ForgetWork", "Forgetting", "Forgotten", "forget_work", "memories_at_stake", "Idle", "Vignette", "Customer", "Customers", "coming", "places_form", "holding", "after_day", "off_on", "placed_day", "asks_wrong", "away_on", "is_customer", "serve_hours", "wanted", "SERVE_HOURS", "spend", "slot_beats", "closing", "closing_line", "slot_done", "greyed", "introduction_step", "tidy_step", "Introduce", "IntroduceShop", "INTRODUCED_WHEN", "Introduction", "blocked_wait", "Decline", "LetItGo", "GUIDED_OPEN", "guided_open", "DECLINED", "is_offer",

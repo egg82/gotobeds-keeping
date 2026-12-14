@@ -34,7 +34,14 @@ function guideBox(doc: Document, ui: Ui, script: Script | null, walking: boolean
 export function sourceLine(visit: CounterView, remedy: string | null): string | null {
   const from = visit.remedy_from.find((f) => f.remedy === remedy);
   if (from === undefined) return null;
+  if (from.kind === 'story') return null;
   return from.kind === 'shelf' ? "From Ebba's shelf, not your stock" : `Must be made · ${usesNeedsText(from.needs)}`;
+}
+
+/** What serving takes: the visit's own hours (an ordinary customer's), else the picked remedy's from `remedy_from` (a story
+ * answer that spends the shop's own time). 0 for a free one. */
+export function serveHours(visit: CounterView, remedy: string | null): number {
+  return visit.serve_hours > 0 ? visit.serve_hours : (visit.remedy_from.find((f) => f.remedy === remedy)?.hours ?? 0);
 }
 
 /** The squeeze on the picked remedy, by the API's `squeeze` for it: another open promise waiting on the same input, with
@@ -69,7 +76,8 @@ function foot(doc: Document, ui: Ui, visit: CounterView, walking: boolean, leave
   const leaving = !ui.guided && !ui.locked;
   if (walking) return el(doc, 'div', 'dx-foot');
   const back = leaveButton(doc, 'counter', leaving ? () => leave.back() : null);
-  const cost = visit.serve_hours > 0 ? [figureEl(doc, takesFigure(visit.serve_hours), 'cost')] : [];
+  const hours = serveHours(visit, ui.plan.remedy);
+  const cost = hours > 0 ? [figureEl(doc, takesFigure(hours), 'cost')] : [];
   const source = sourceLine(visit, ui.plan.remedy);
   const where = source === null ? [] : [el(doc, 'span', 'source', source), ...(cost.length > 0 ? [' · '] : [])];
   const middle = where.length + cost.length === 0 ? [] : [el(doc, 'span', 'dx-cost', ...where, ...cost)];

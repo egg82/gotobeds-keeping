@@ -98,6 +98,13 @@ played morning brings ordinary customers after its story beats, each with a smal
   fewer looks, and the serve still costs its hour. A second customer fitting into the slot was also ruled out, since it
   makes the seeded draw depend on play. The load check refuses a pool visit with a due day, a `when`, a guided First, a ring, an
   offer, or a reply that owes work, pays, asks terms or credits a patron (`app/gotobeds_app/content/customers/checks.py`).
+- **A story answer is free unless its reply carries `hours`** (design ruling on #1100, on the #428 rule that a story serve
+  takes no hours): `hours` is the shop's own time spent, a positive whole number on a reply that concludes at once, read
+  through the same hours path as an ordinary customer's serve. `Serve` spends it and is refused as a wait is
+  (`not_enough_hours`, `slot_closed`); the counter view's `remedy_from` carries it per remedy (`hours`, kind `story`) and
+  the case's foot says "Takes 1 h" once that remedy is picked. Only the shop's time costs, never a patron's: Jory's coat
+  dried by the stove for an hour (`coat_dried_burns`) and burnt in a yard fire (`coat_wont_dry`) each take one. A pool
+  visit may not carry it (`not_plain`): its every serve already takes `SERVE_HOURS`.
 - **The counts.** Day one has one, after Bryony and making's First, as the first diagnosis the player makes alone,
   and that customer always asks for the wrong remedy (`"customers_ask": "wrong"` on day one in `days.json`; design
   session ruling on #429): Bryony's guided First teaches that the ask isn't the need, so the first customer read alone
@@ -310,9 +317,10 @@ played morning brings ordinary customers after its story beats, each with a smal
   go or acted on, a serve, a trade, a decline; a beat let go unreached writes nothing). A customer let go is met, so
   their arrival plays once in the game, even when a repeating scene of theirs is passed over again, and a story beat
   of theirs later opens with no second arrival (#482). The simulator fails an arrival that plays twice in a game, not
-  only in a day. Its case counts toward the diagnosis ramp and the recipe floor, but never
-  toward the promises kept that colour the shop's last morning: a walk-in served on the spot was never promised anything
-  (design ruling on #428; `docs/decisions/endings.md, "The patron who trusts you most picks the ending"`, Colouring).
+  only in a day. Its case counts toward the diagnosis ramp, the recipe floor
+  and the counter's record that colours the shop's last morning, as a serve right or wrong and, when promised and let
+  go or lapsed, a promise broken (design ruling on #1089, replacing #428's; `docs/decisions/endings.md, "The counter's
+  record"`).
 - **No draw is kept on the state.** The streams' counts at any slot follow from the calendar and the content, so the
   draw is a pure function of the seed (`chance.py`, `nth`): the same seed brings the same customers to the same slot, and no command records a draw.
 
@@ -695,8 +703,8 @@ echo says what happened next, so it is keyed on the ailment, never left to the "
   left to show reads as quiet and blocks nothing, so content with no lines placed yet leaves the ordinary echoes as they were.
 - **Who has them.** A content check (`app/gotobeds_app/content/customers/serious.py`) wants, for every villager and
   ailment among the serious pool visits, an echo naming `left` and one naming `missed`, and a `harmed` echo for every
-  villager with a `harms` reply. Until the lines are placed the missing ones (19 today) are a held list, `serious_held.json`, that only
-  shrinks: a gap beyond it is red, and so is an entry that has its echo.
+  villager with a `harms` reply. All are placed, so the held list, `serious_held.json`, is empty and stays
+  empty: a gap is red, and so is an entry that has its echo.
 - **Rejected:** echo scenes per visit (Wilf's thumb aside, which gets beat-keyed siblings of its own); a permanent loss,
   a death or a new person in a line: worse stays temporary and local (swelling, a sling, the smith's pliers).
 

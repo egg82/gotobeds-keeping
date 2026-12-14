@@ -6,7 +6,8 @@ from typing import Any
 
 from ..fields import Fault, at, choice, count, faults_as, flag, listed, mapping, obj, text, texts
 from .error import ContentFormatError, source
-from .model import LEAVE_KINDS, OWN_ONLY_KINDS, DaylightForm, Pick, Reply, Term, Visit, When
+from .model import LEAVE_KINDS, OWN_ONLY_KINDS, DaylightForm, Pick, Reply, Visit, When
+from .kinds.terms_data import pays_from_data, terms_from_data
 from .kinds.news_data import news_candidates
 from .kinds.gated_lines import gated_lines_from_data
 from .kinds.when_data import when_from_data
@@ -26,7 +27,7 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         w = at(where, str(key))
         r = obj(value, w, ("meets", "line"),
                 ("hands_over", "promised", "works", "releases", "calls", "forgets", "asker", "lets_go", "pays",
-                 "credits", "terms", "stays_until", "left_with_you", "trust", "daylight", "lapses", "concludes", "goes", "promises", "harms"))
+                 "credits", "terms", "stays_until", "left_with_you", "trust", "daylight", "lapses", "concludes", "goes", "promises", "harms", "hours"))
         hands_over = text(r["hands_over"], at(w, "hands_over")) if "hands_over" in r else None
         promised = texts(r["promised"], at(w, "promised"), 1) if "promised" in r else ()
         works = text(r["works"], at(w, "works")) if "works" in r else None
@@ -58,13 +59,16 @@ def _replies(data: Any, where: str) -> dict[str, Reply]:
         if ("goes" in r or "promises" in r) and not concludes:
             raise Fault(w, "unknown_field")
         promises = choice(r["promises"], at(w, "promises"), SCENE_STEPS) if "promises" in r else None
+        hours = count(r["hours"], at(w, "hours")) if "hours" in r else 0
+        if hours and (concludes or any(x is not None for x in (hands_over, daylight, *night))):
+            raise Fault(at(w, "hours"), "unknown_field")
         out[text(key, w)] = Reply(meets, text(r["line"], at(w, "line")), hands_over,
                                   promised, works, releases, asker=asker, lets_go=lets_go,
-                                  calls=calls, forgets=forgets, lapses=lapses, daylight=daylight, stays_until=stays_until, left_with_you=left_with_you, pays=_pays(r["pays"], at(w, "pays")) if "pays" in r else (),
+                                  calls=calls, forgets=forgets, lapses=lapses, daylight=daylight, stays_until=stays_until, left_with_you=left_with_you, pays=pays_from_data(r["pays"], at(w, "pays")) if "pays" in r else (),
                                   credits=text(r["credits"], at(w, "credits")) if "credits" in r else None,
                                   trust=count(r["trust"], at(w, "trust"), 3) if "trust" in r else None,
-                                  terms=_terms(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes,
-                                  goes=flag(r["goes"], at(w, "goes")) if "goes" in r else False, promises=promises, harms="harms" in r)
+                                  terms=terms_from_data(r["terms"], at(w, "terms")) if "terms" in r else (), concludes=concludes,
+                                  goes=flag(r["goes"], at(w, "goes")) if "goes" in r else False, promises=promises, harms="harms" in r, hours=hours)
     return out
 
 
@@ -72,33 +76,6 @@ def _daylight(data: Any, where: str) -> DaylightForm:
     o = obj(data, where, ("kind", "case"), ("miss",))
     return DaylightForm(text(o["kind"], at(where, "kind")), text(o["case"], at(where, "case")),
                         text(o["miss"], at(where, "miss")) if "miss" in o else None)
-
-
-def _pays(data: Any, where: str) -> tuple[tuple[str, int], ...]:
-    o = mapping(data, where)
-    if not o:
-        raise Fault(where, "bad_value")
-    return tuple((text(k, at(where, str(k))), count(v, at(where, str(k)))) for k, v in o.items())
-
-
-TERM_KINDS = ("rarity", "secret", "nothing")
-
-
-def _term(data: Any, where: str) -> Term:
-    t = obj(data, where, ("id", "kind", "name", "line"), ("brings", "trust"))
-    kind = choice(t["kind"], at(where, "kind"), TERM_KINDS)
-    if (kind == "rarity") != ("brings" in t):
-        raise Fault(at(where, "brings"), "missing_field" if kind == "rarity" else "unknown_field")
-    return Term(text(t["id"], at(where, "id")), kind, text(t["name"], at(where, "name")), text(t["line"], at(where, "line")),
-                _pays(t["brings"], at(where, "brings")) if "brings" in t else (),
-                texts(t["trust"], at(where, "trust"), 1) if "trust" in t else ())
-
-
-def _terms(data: Any, where: str) -> tuple[Term, ...]:
-    out = tuple(_term(v, f"{where}[{i}]") for i, v in enumerate(listed(data, where, 2)))
-    if len({t.id for t in out}) < len(out) or sum(t.kind == "nothing" for t in out) != 1:
-        raise Fault(where, "bad_value")
-    return out
 
 
 def _picks(data: Any, where: str) -> tuple[Pick, ...]:

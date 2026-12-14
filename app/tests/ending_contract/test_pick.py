@@ -75,7 +75,7 @@ def test_ties_go_to_the_way_finished_first_then_to_content_order():
 
 
 def test_a_when_on_an_ending_stands_in_its_colouring_only_once_it_is_the_one_reached():
-    assert ending_state(on(workings=()), W, "shop") == "few"
+    assert ending_state(on(workings=()), W, "shop") == "some", "no serves is a mixed record"
     assert ending_state(on(workings=()), W, "thin") == UNREACHED
     assert ending_state(on(day=DAY - 1, workings=()), W, "shop") == UNREACHED
 

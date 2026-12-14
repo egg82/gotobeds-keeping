@@ -156,6 +156,8 @@ class Reply:
     """The ending's scene step (`SCENE_STEPS`) a concluding pick promises, paid only if that ending comes; None: nothing."""
     harms: bool = False
     """Serving it does harm: a pool visit served it is let down as `"harmed"` (`counter/lapsing/pool_echo.py`)."""
+    hours: int = 0
+    """The shop's own time a story answer spends when served (`counter/customers.py`, `serve_hours`); 0: free."""
 
     @property
     def met(self) -> bool:
