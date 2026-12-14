@@ -10,6 +10,7 @@ from ..day_views import DayView, day_at, mark_day
 from ..errors import ErrorBody
 from ..routing.replay import ReplayRoute
 from ..session import Account, Svc
+from .sources import NeedView, need_views
 
 router = APIRouter(prefix="/api", route_class=ReplayRoute, tags=["play"])
 
@@ -116,12 +117,14 @@ class ForgetWorkView(BaseModel):
     """Hours of the night it takes: stated before the player commits, and exactly what it costs."""
     fewest: int
     """The fewest memories of the shopkeeper's own it can be done for: one per herb burnt."""
+    needs: list[NeedView]
+    """The herb-bed plants the bundle binds, each spent by the burn whatever it lights, with what the shop lacks now."""
     blanks: list[str]
     """The remedies whose labels go blank, in the order memories are spent: a plan burning k herbs blanks the first k,
     exactly what `burn` spends. Fewer than the bundle's herbs when fewer recipes have been made."""
     workable: bool
     """`burn` would be accepted now with a plan that forgets for no more memories than `blanks` holds: it is night, the
-    night has the hours, and there are memories enough for the fewest."""
+    night has the hours, there are memories enough for the fewest, and the shop holds every plant in `needs`."""
     refused: str | None
     """Why `burn` would be refused before the bundle is lit, the engine's code; None when workable."""
     short_of_memories: bool
@@ -146,7 +149,7 @@ def _remedy_name(world: engine.World, recipe: str) -> str:
 
 def forget_work_view(state: engine.State, world: engine.World) -> list[ForgetWorkView]:
     return [ForgetWorkView(visit=w.visit, forgetting=w.forgetting, due=day_at(state, world, w.due), hours=w.hours,
-                           fewest=w.fewest, blanks=[_remedy_name(world, r) for r in w.blanks], workable=w.refused is None, refused=w.refused,
+                           fewest=w.fewest, needs=need_views(state, world, engine.counted(world.forgettings[w.forgetting].binds)), blanks=[_remedy_name(world, r) for r in w.blanks], workable=w.refused is None, refused=w.refused,
                            short_of_memories=w.refused == "too_few_memories", sticks_mark=engine.sticks_next(state, world, 1),
                            mark_on=mark_day(state, world), flips_mark=engine.flips_next(state, world, 1), first=engine.first_working(state, "forgetting"))
             for w in engine.forget_work(state, world)]

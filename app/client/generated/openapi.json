@@ -4100,6 +4100,13 @@
             "type": "integer",
             "title": "Fewest"
           },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedView"
+            },
+            "type": "array",
+            "title": "Needs"
+          },
           "blanks": {
             "items": {
               "type": "string"
@@ -4163,6 +4170,7 @@
           "due",
           "hours",
           "fewest",
+          "needs",
           "blanks",
           "workable",
           "refused",
@@ -4449,6 +4457,44 @@
           "version"
         ],
         "title": "Health"
+      },
+      "HeldForView": {
+        "properties": {
+          "item": {
+            "$ref": "#/components/schemas/PriceView"
+          },
+          "villager": {
+            "$ref": "#/components/schemas/PersonView"
+          },
+          "work": {
+            "type": "string",
+            "enum": [
+              "remedy",
+              "forgetting",
+              "waiting"
+            ],
+            "title": "Work"
+          },
+          "remedy": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PriceView"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "item",
+          "villager",
+          "work",
+          "remedy"
+        ],
+        "title": "HeldForView",
+        "description": "One thing a sourcing takes that the shop holds no more of than the open promises needing it need between them\n(`engine/supply/needs.py`, `held_for`), and one of those promises: a payment named by no one never takes it."
       },
       "HerbView": {
         "properties": {
@@ -6360,6 +6406,13 @@
               }
             ],
             "title": "Blanks"
+          },
+          "needs": {
+            "items": {
+              "$ref": "#/components/schemas/NeedView"
+            },
+            "type": "array",
+            "title": "Needs"
           }
         },
         "type": "object",
@@ -6367,7 +6420,8 @@
           "pick",
           "name",
           "daylight",
-          "blanks"
+          "blanks",
+          "needs"
         ],
         "title": "PickView",
         "description": "One of an ask visit's picks, offered before the asking is finished."
@@ -7882,6 +7936,17 @@
             },
             "type": "array",
             "title": "Holdings"
+          },
+          "held_for": {
+            "items": {
+              "$ref": "#/components/schemas/HeldForView"
+            },
+            "type": "array",
+            "title": "Held For"
+          },
+          "held_back": {
+            "type": "boolean",
+            "title": "Held Back"
           }
         },
         "type": "object",
@@ -7900,7 +7965,9 @@
           "bought",
           "pays",
           "takeable",
-          "holdings"
+          "holdings",
+          "held_for",
+          "held_back"
         ],
         "title": "SourcingView",
         "description": "A way of bringing stock in without leaving the shop, open now."

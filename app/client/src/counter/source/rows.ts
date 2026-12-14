@@ -1,6 +1,6 @@
 // What the supplies sheet says of each way of bringing stock in the API lists: its name, when it comes, what it
 // brings and takes, its hours, and the command. The numbers and refusals are the server's; the page only words them.
-import type { SourcingView } from '../../api';
+import type { HeldForView, SourcingView } from '../../api';
 import { dayText, takesFigure } from '../facts';
 import type { Figure } from '../figure';
 
@@ -44,12 +44,30 @@ export function sourceRowOf(view: SourcingView): SourceRow {
   };
 }
 
-/** The line a card carries when its cap cuts what it brings: how many it holds, and how many are not picked. Null when
- * nothing is cut. */
-export function clippedText(view: SourcingView): string | null {
-  const left = view.brings.reduce((n, b) => n + b.clipped, 0);
-  if (view.cap === null || left === 0) return null;
-  return `The shelf holds ${view.cap} of the bed's herbs, so ${left} ${left === 1 ? "isn't" : "aren't"} picked.`;
+/** The lines a card carries when its cap cuts what it brings, one per thing cut, in the card's order: how many of it the
+ * shelf holds, and how many are not picked. Empty when nothing is cut. */
+export function clippedText(view: SourcingView): string[] {
+  if (view.cap === null) return [];
+  return view.brings.filter((b) => b.clipped > 0).map((b) =>
+    `The shelf holds ${view.cap} ${b.ingredient.name.toLowerCase()} at most, so ${b.clipped} ${b.clipped === 1 ? "isn't" : "aren't"} picked.`);
+}
+
+function lower(name: string): string {
+  return name.charAt(0).toLowerCase() + name.slice(1);
+}
+
+/** Whose promise needs a thing a sourcing takes, from the API's `held_for` for it: "Wilf's forgetting needs it." under a
+ * pay choice, "Wilf's forgetting needs the valerian." on a card that cannot take it, with `item` its name. A villager
+ * owed the thing itself, made, reads "Nan Teale is waiting on it." / "Nan Teale is waiting on the linctus.". Null when no
+ * promise holds it. */
+export function heldForText(held: HeldForView[], item: string | null = null): string | null {
+  if (held.length === 0) return null;
+  const it = item === null ? 'it' : `the ${lower(item)}`;
+  const waiting = held.filter((h) => h.work === 'waiting').map((h) => `${h.villager.name} is waiting on ${it}.`);
+  const works = held.filter((h) => h.work !== 'waiting').map((h) => `${firstName(h.villager.name)}'s ${h.remedy === null ? 'forgetting' : lower(h.remedy.name)}`);
+  if (works.length === 0) return waiting.join(' ');
+  const who = works.length === 1 ? works[0] : `${works.slice(0, -1).join(', ')} and ${works[works.length - 1]}`;
+  return [`${who} ${works.length === 1 ? 'needs' : 'need'} ${it}.`, ...waiting].join(' ');
 }
 
 /** Under a brought thing the cap leaves out entirely. */

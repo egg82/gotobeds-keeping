@@ -10,7 +10,7 @@ import { figureEl } from '../figure';
 import type { Counter } from '../facts';
 import { applyScale, scaleFor } from '../scale';
 import { itemBlock, pair, type Send } from '../talk/choices';
-import { clippedText, countText, sourceRowOf, NOT_PICKED_TEXT } from './rows';
+import { clippedText, countText, heldForText, sourceRowOf, NOT_PICKED_TEXT } from './rows';
 import { actionButton, sheetOf } from '../../actions/vocabulary';
 import { lotCard, payPrompt } from './lot';
 
@@ -30,8 +30,14 @@ function card(doc: Document, view: SourcingView, send: Send): HTMLElement {
   const box = el(doc, 'li', 'recipe source-card', el(doc, 'b', 'makes', row.name));
   if (row.when !== null) box.append(el(doc, 'span', 'when', row.when));
   box.append(pair(doc, 'Brings', ...brings));
-  if (clipped !== null) box.append(el(doc, 'span', 'when', clipped));
+  for (const line of clipped) box.append(el(doc, 'span', 'when', line));
   if (view.wants.length > 0) box.append(pair(doc, 'Takes one', ...view.wants.map((w) => itemBlock(doc, held(w.id), null, w.name))));
+  if (view.held_back) {
+    for (const w of view.wants) {
+      const needed = heldForText(view.held_for.filter((h) => h.item.id === w.id), w.name);
+      if (needed !== null) box.append(el(doc, 'span', 'owed', needed));
+    }
+  }
   box.append(figureEl(doc, row.cost, 'cost'), go);
   return box;
 }

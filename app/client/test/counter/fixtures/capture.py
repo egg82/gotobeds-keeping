@@ -184,7 +184,7 @@ def part_counter():
     # Josiah's Go on takes the bottles on Tuesday morning; the valerian still held makes a tea for the cart to take instead
     cart = (SLEEP_TEA, END, END, WILF, END, NEXT, FOR_SHELF, END)
     save('source/fixtures/cart_afternoon', play(*cart).get('state'))
-    save('source/fixtures/ordered_cart', play(*cart, ('source', {'sourcing': 'carter_order'})).last)
+    save('source/fixtures/ordered_cart', play(*cart, ('source', {'sourcing': 'carter_order', 'pays': 'sleep_tea'})).last)
     save('source/fixtures/tended_bed', play(*tea, ('source', {'sourcing': 'herb_bed'})).last)
     save('grimoire/fixtures/day_one', play().get('grimoire'))
     save('grimoire/fixtures/salted_eel', play(*eel, ('make', {'recipe': 'salt_eel'})).get('grimoire'))

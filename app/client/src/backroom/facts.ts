@@ -4,6 +4,7 @@
 import type { CallWorkView, ForgetWorkView, LedgerView, NightWorkView, ReleaseWorkView, RingView, StateView, StayUpView, CostsView } from '../api';
 import { dayText, laterYear, takesFigure, lapsedNightText } from '../counter/facts';
 import { figure, plural, type Figure, type Part } from '../counter/figure';
+import { needsLines, usesPart } from '../counter/needs';
 import { costFigure, holdsText, lastYearsText, markText, priced, sidePriceOf, yearsAfterParts } from './price';
 import type { LetGoAsk } from '../counter/time/let-it-go';
 import type { Tie } from '../threading/state';
@@ -224,9 +225,8 @@ export function callFacts(work: CallWorkView, stock: StateView['stock'], costs: 
 /** A commission's owed forgetting, as its slip offers it and the forgetting surface names it. */
 export interface ForgetFacts extends ForgetJob {
   kind: 'forget';
-  /** "You have too few memories to give for it.": said on the slip when even the fewest is more than the recipes
-   * made, so the bundle is greyed before it is opened (the API's `short_of_memories`); empty otherwise. */
-  short: string;
+  /** Why the slip is greyed before the bundle opens: too few memories (`short_of_memories`), then `needsLines`. */
+  short: string[];
   workable: boolean;
   /** Why the slip is greyed for the night, not for the memories (`short` says that); null otherwise. */
   why: string | null;
@@ -243,10 +243,10 @@ export function forgetFacts(work: ForgetWorkView, ledger: LedgerView[], took: St
     who,
     due: `By ${dayText(work.due)}`,
     price: priced(['Takes the night', figure(plural(work.fewest, 'memory', 'memories'),
-      `Costs at least ${plural(work.fewest, 'memory', 'memories')}`, 'At least'), markText(work.sticks_mark, false, work.mark_on, work.flips_mark)]),
+      `Costs at least ${plural(work.fewest, 'memory', 'memories')}`, 'At least'), usesPart(work.needs), markText(work.sticks_mark, false, work.mark_on, work.flips_mark)]),
     blanks: work.blanks,
     first: work.first,
-    short: work.short_of_memories ? 'You have too few memories to give for it.' : '',
+    short: [...(work.short_of_memories ? ['You have too few memories to give for it.'] : []), ...needsLines(work.needs)],
     workable: work.workable,
     why: nightWhy(work.refused, null, took),
   };

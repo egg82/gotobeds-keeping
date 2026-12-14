@@ -62,12 +62,12 @@ def test_a_refused_one_shows_nothing_moving() -> None:
     assert cart.takeable is False and _held(cart)["salt"] == (0, 0)
 
 
-def test_taking_an_owed_remedy_warns() -> None:
+def test_an_owed_remedy_is_held_back_and_names_who_waits() -> None:
     w = sb.world({"bottle": 0, "tea": 1})
     state = replace(vb.place(w, 2, "afternoon"), ledger=(Open("d_owe", 7, owes="tea", outcome="cured_a"),))
-    tea = next(h for h in _by_id(sourcing_view(state, w))["cart"].holdings if h.id == "tea")
-    assert (tea.held_now, tea.held_after) == (1, 0)
-    assert [(o.villager.id, o.left_after) for o in tea.owed] == [("wilf", 0)]
+    cart = _by_id(sourcing_view(state, w))["cart"]
+    assert cart.held_back and not cart.takeable
+    assert [(h.item.id, h.villager.id, h.work) for h in cart.held_for] == [("tea", "wilf", "waiting")]
 
 
 def test_an_ingredient_wanted_is_shown_as_one() -> None:
@@ -81,10 +81,10 @@ def test_an_ingredient_wanted_is_shown_as_one() -> None:
 
 
 def test_a_bring_cut_by_the_cap_shows_what_comes_and_what_stays() -> None:
-    w = sb.world(sourcing=[{**sb.SOURCING[0], "cap": 3}, *sb.SOURCING[1:]])
+    w = sb.world(sourcing=[{**sb.SOURCING[0], "cap": 2}, *sb.SOURCING[1:]])
     state = vb.place(w, 1, "afternoon")
-    bed = _by_id(sourcing_view(replace(state, stock=(*state.stock, ("root", 2))), w))["bed"]
-    assert bed.cap == 3 and [(b.ingredient.id, b.count, b.clipped) for b in bed.brings] == [("root", 0, 1), ("fern", 1, 1)]
-    assert _held(bed)["fern"] == (0, 1)
+    bed = _by_id(sourcing_view(replace(state, stock=(*state.stock, ("root", 2), ("fern", 1))), w))["bed"]
+    assert bed.cap == 2 and [(b.ingredient.id, b.count, b.clipped) for b in bed.brings] == [("root", 0, 1), ("fern", 1, 1)]
+    assert _held(bed)["fern"] == (1, 2)
     whole = _by_id(sourcing_view(state, w))["bed"]
     assert [b.clipped for b in whole.brings] == [0, 0] and _by_id(sourcing_view(state, W))["bed"].cap is None

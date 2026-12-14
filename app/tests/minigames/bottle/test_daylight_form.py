@@ -21,6 +21,7 @@ class Stub:
     """A made-up form's case: any plan of two steps performs it, using up what the plan names."""
     reaches: tuple[str, ...] = ("harm",)
     guided: bool = True
+    binds: tuple[str, ...] = ()
 
     def seal(self, plan: tuple[str, ...], /) -> Called:
         if len(plan) != 2:

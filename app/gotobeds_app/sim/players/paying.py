@@ -15,6 +15,7 @@ from collections.abc import Callable
 from collections import Counter
 
 from gotobeds_app.engine import Command, Source, State, World, Sourcing, sourceable
+from gotobeds_app.engine.supply.needs import held_for
 
 STRATEGIES = ("fodder_first", "remedy_first", "protects_owed")
 
@@ -39,8 +40,9 @@ def contested(state: State, world: World) -> tuple[tuple[str, str], ...]:
 
 
 def pays_with(state: State, world: World, sourcing: Sourcing, strategy: str) -> str | None:
-    """What `strategy` pays `sourcing` with from `state`; None when the shop holds none of its `wants`."""
-    held = [w for w in sourcing.wants if state.held(w) > 0]
+    """What `strategy` pays `sourcing` with from `state`: a player who reads the pay label never names a want held for an
+open promise (`held_for`), so None when the shop holds none of its `wants` but those, and the lot goes."""
+    held = [w for w in sourcing.wants if state.held(w) > 0 and not held_for(state, world, w)]
     herbs = [w for w in held if w in fodder(world)]
     remedies = [w for w in held if w not in herbs]
     spoken = {item for _, item in contested(state, world)}
