@@ -36,6 +36,7 @@ def test_one_scene_of_the_family_holds_for_each_way_the_cups_went_and_the_close_
     w = shipped_world()
     state = kit_ring(walk())
     state = replace(state, ending=Reached(ending, kind, "years", door), results=overriding(state, results))
+    assert w.content.endings is not None and w.content.endings.close is not None
     group = next(g.scenes for g in w.content.endings.close.finale if f"{family}_kept" in g.scenes)
     holding = [s for s in group if s.startswith(family + "_") and holds(state, w, when_of(w, s))]
     assert holding[:1] == [_expected(family, way)]
