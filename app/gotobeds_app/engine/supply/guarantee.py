@@ -4,7 +4,8 @@ who sources once a day, from the herb bed or a lot on the cart that day. An inpu
 
 `unsourced(world, inputs, first, last)`: for a list of (ingredient, count) inputs, the ones that need a sourcing when no
 single sourcing a day from `first` through `last` brings them all (one that no day offers included); empty when they can
-all be had. A lot counts on a day only when its price is payable that day: one of its `wants` is a herb or a counter
+all be had. Inputs asking more than a capped herb bed lets the shop hold (`cap.past_cap`) are never had: those are
+returned alone. A lot counts on a day only when its price is payable that day: one of its `wants` is a herb or a counter
 remedy a player on no patron's route can hold by then (`payable`).
 `unsourced_between(world, remedy, first, last)`: the same for the inputs of the first recipe (content order) that makes
 `remedy`, empty when `short_between` already finds one offered on no day (that is its own reason)."""
@@ -14,6 +15,7 @@ from collections.abc import Iterable
 from ..content import Sourcing
 from ..make import stopped
 from ..world import World
+from .cap import past_cap
 from .lots import lots_on
 from .schedule import offered, recipe_for, short_between
 
@@ -50,6 +52,9 @@ def payable(world: World, lot: Sourcing, day: int, horizon: int, memo: dict[str,
 
 
 def unsourced(world: World, inputs: Iterable[tuple[str, int]], first: int, last: int) -> tuple[str, ...]:
+    inputs = tuple(inputs)
+    if over := past_cap(world.content, inputs):
+        return tuple(x for x, _, _ in over)
     days = range(max(first, 1), last + 1)
     memo: dict[str, int | None] = {}
     sourced = {g for s in world.content.sourcing for g, _ in s.brings}

@@ -6,7 +6,7 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.engine import (
-    Coming, Next, Offer, Slot, Source, State, WaitFor, World, apply, lots_on, new_game, offers, schedule,
+    Coming, Next, Offer, Open, Slot, Source, State, WaitFor, World, apply, lots_on, new_game, offers, schedule,
 )
 from gotobeds_app.sim import play
 from gotobeds_app.sim.sourcing import attempt_source
@@ -85,7 +85,7 @@ def test_other_stock_than_shown_goes_red(monkeypatch: pytest.MonkeyPatch) -> Non
 
 
 def _full_shelf() -> tuple[State, World]:
-    """The cart day with the herb shelf one short of its cap, sage and bog myrtle held most."""
+    """The cart day with sage and bog myrtle held at the herb shelf's cap, the bed's other plants under it."""
     state, world = _cart_day()
     return replace(state, stock=tuple(sorted({**dict(state.stock), "valerian": 1, "sage": 3, "bog_myrtle": 3}.items()))), world
 
@@ -93,7 +93,8 @@ def _full_shelf() -> tuple[State, World]:
 def test_a_bed_cut_by_its_cap_as_shown_is_quiet() -> None:
     state, world = _full_shelf()
     after, found = attempt_source(state, Source("herb_bed"), world)
-    assert after is not None and found == [] and after.held("comfrey") == 1 and after.held("angelica") == 0
+    assert after is not None and found == [] and after.held("comfrey") == 1 and after.held("angelica") == 1
+    assert after.held("sage") == 3 and after.held("bog_myrtle") == 3
 
 
 def test_a_bed_shown_whole_when_its_cap_cuts_it_goes_red(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -176,3 +177,19 @@ def test_the_days_the_walk_takes_are_not_held_to_what_was_shown_before_it() -> N
     assert check_supply_dates(walking, after, w) == []
     planted = (*walking[:2], replace(walking[2], arrivals=shown[2].arrivals))
     assert check_supply_dates(planted, after, w)  # planted: goods shown after the walk was announced
+
+
+def _only_the_owed_tea() -> tuple[State, World]:
+    world = library().world()
+    state = replace(new_game(1, world), day=47, slot=Slot.AFTERNOON, hours_left=4)
+    ledger = (Open("bryony_gran_tired", 51, owes="sleep_tea", outcome="bryony_sleep_tea"),)
+    return replace(state, ledger=ledger, stock=(("sleep_tea", 1),)), world
+
+
+def test_a_lot_held_back_from_the_default_payment_is_accepted_for_a_named_one_and_refused_for_none() -> None:
+    state, world = _only_the_owed_tea()
+    cart = next(o for o in offers(state, world) if o.sourcing.id == "cart_ginger")
+    assert cart.refused == "held_for_promise"
+    after, found = attempt_source(state, Source("cart_ginger", "sleep_tea"), world)
+    assert after is not None and found == []
+    assert attempt_source(state, Source("cart_ginger"), world) == (None, [])

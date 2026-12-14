@@ -4,11 +4,13 @@ shown supply and what sourcing can put in stock are one fact. Only a forager bri
 calendar shows for certain, so the day it shows comes true. The cart's lots (`engine/content/kinds/lots.py`) are checked here too:
 the rotation names its event's sourcings and only those, every season the calendar has a list, every sourcing of the event is
 on some load, a lot takes only what the bought line can say, and its two lines exist. That every needed input is on a cart in
-time is `supply_checks.py`."""
+time is `supply_checks.py`. No binding asks more of one plant than a capped sourcing lets the shelf hold (`check_capped`)."""
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 
-from ..engine import CERTAIN_DAYS, Calendar, Content
+from ..engine import CERTAIN_DAYS, Calendar, Content, counted
+from ..minigames import forget
+from .callings import BottleCalling
 from .problem import Problem
 
 STOCKED_KINDS = ("herb_bed", "event", "forage")
@@ -86,3 +88,16 @@ def check_lots(content: Content, calendar: Calendar) -> Iterator[Problem]:
             yield Problem(f"sourcing[{i}]", "never_on_cart")
         if s.id in carted:
             yield from (Problem(f"sourcing[{i}].wants[{j}]", "unsaid_payment") for j, w in enumerate(s.wants) if w not in lots.said)
+
+
+def check_capped(content: Content, callings: Mapping[str, BottleCalling], forgettings: Mapping[str, forget.Case]) -> Iterator[Problem]:
+    """`past_cap` at a recipe's input, a calling's case or a forgetting, detail the ingredient, how many it binds and the
+    cap, for a binding that asks more of one thing than a capped sourcing bringing it lets the shop hold."""
+    bindings = [*((f"recipes[{i}].inputs.{x}", ((x, n),)) for i, r in enumerate(content.recipes) for x, n in r.inputs),
+                *((f"callings[{i}]", counted(tuple(t.ingredient for t in c.case.items if t.ingredient is not None)))
+                  for i, c in enumerate(callings.values())),
+                *((f"forgettings.{k}", counted(f.binds)) for k, f in forgettings.items())]
+    caps = [(s.cap, {x for x, _ in s.brings}) for s in content.sourcing if s.cap is not None]
+    for where, binds in bindings:
+        for x, n in binds:
+            yield from (Problem(where, "past_cap", (x, str(n), str(cap))) for cap, plants in caps if x in plants and n > cap)

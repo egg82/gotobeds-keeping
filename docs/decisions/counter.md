@@ -404,7 +404,9 @@ that is said. This keys on the ingredient's `kept` field, never on words.
   refuses only when no time is left. A diagnosis whose remedy the shop holds none of is refused when the open counter
   slots through its due day hold no hours enough for a finish (each input the shop lacks sourced where the engine lets that sourcing happen: the herb bed and the
   cart in an afternoon, a lot on a cart day, a price in kind the shop holds by then; then the make; each step fitting whole inside one slot's
-  hours, as `spend` refuses an over-run; #939, #828), the counter twin of `night_too_short` (docs/decisions/principles.md, "Every shown number
+  hours, as `spend` refuses an over-run; #939, #828; a herb-bed plant comes in only up to the shelf's per-plant cap less
+  what is held of it, so a plant at its cap is never counted as coming: docs/decisions/trade.md, "The herb shelf holds a
+  few of each plant"), the counter twin of `night_too_short` (docs/decisions/principles.md, "Every shown number
   comes true"), and its wall note says "No counter time is left before this falls due." (design ruling on #795). Its sibling
   is `book_away`, the same check run on the days the book is home (docs/decisions/marsh.md, "The Assessor reads the chalk"): when the
   book is away on every day with counter hours before the due day and the recipe is not known by heart, the refusal is
@@ -488,7 +490,8 @@ too little stock: the player decides who a scarce jar is for (owner direction on
   failure, above).
 - **The squeeze is shown, never refused.** The guarantee stays per promise, so a promise is never refused because
   another leans on the same input; the squeeze is shown instead (design ruling on #965). When another open promise owing
-  a remedy with nothing set aside needs an input of the recipe, and the shop holds and the supply calendar brings fewer
+  a remedy with nothing set aside, or owing a forgetting whose bundle binds the herb-bed plant (the burn spends it, #991),
+  needs an input of the recipe, and the shop holds and the supply calendar brings fewer
   of it before the later due day than they need between them, but at least one (`app/gotobeds_app/engine/supply/squeeze.py`):
   the case's foot says so before the commit, "Wilf is waiting on camphor too, and only one comes before Tuesday 17
   March." (the first rival in ledger order, "Wilf and others" for several; the count in words, "only two come" past one,

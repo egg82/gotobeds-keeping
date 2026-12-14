@@ -92,6 +92,14 @@ def calling_needs(world: World, calling: str) -> tuple[str, ...]:
     return needs(c.case) if isinstance(c, BottleCalling) else ()
 
 
+def work_needs(world: World, entry: Open) -> tuple[str, ...]:
+    """The stock night work owed on `entry` uses up whatever its plan, one per unit: a calling back's bottle stock, or the
+    herb-bed plants an owed forgetting's bundle binds."""
+    if entry.calls is not None:
+        return calling_needs(world, entry.calls)
+    return () if entry.forgets is None else world.forgettings[entry.forgets].binds
+
+
 def _comes_on(world: World, sourcing: Sourcing, day: int) -> bool:
     kind, ref = sourcing.supply.kind, sourcing.supply.ref
     if kind == "herb_bed":

@@ -69,6 +69,8 @@ def test_a_scene_waiting_on_the_spread_comes_only_while_it_stands_in_that_band()
 @pytest.mark.parametrize(("when", "where", "found"), [
     ({"hold": "spread", "is": ["none", "near", "wide"]}, "scenes", []),
     ({"hold": "stuck", "is": ["moving", "four"]}, "scenes", []),
+    ({"hold": "saltcote", "is": ["forty", "forty_one", "none"]}, "scenes", []),
+    ({"hold": "saltcote", "is": ["forty_two"]}, "scenes", [("scenes[0].when.is[0]", "unknown_state")]),
     ({"hold": "tide", "is": ["near"]}, "scenes", [("scenes[0].when.hold", "unknown_id")]),
     ({"hold": "spread", "is": ["four"]}, "scenes", [("scenes[0].when.is[0]", "unknown_state")]),
     ({"hold": "stuck", "is": ["two"]}, "visits", [("visits[0].when.is[0]", "unsettled_state")]),

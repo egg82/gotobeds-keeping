@@ -19,6 +19,18 @@ no carter sourcing would be accepted on its arrival afternoon (`no_sourcing_on_a
 On a day the story does not
 fill the herb bed stops the afternoon only while what it brings would let something owed be made, and with nothing open
 only the cart stops (`docs/decisions/days.md, "Every played day is worth playing"`; "The cart holds its afternoon", below).
+The work that counts as owed is a remedy a commission is owed and the plants an owed forgetting's bundle binds
+(`engine/supply/needs.py`, `owed_inputs`; `feeds_owed` in `engine/supply/source.py`), so an afternoon stays open for the
+bed while a burning is short of a plant it can bring (#991).
+
+A cart lot bought with no payment named never takes what an open promise needs (`held_for_promise`, `engine/supply/source.py`,
+`price`): the engine does not break a promise for the player. What is held for a promise is a herb a promised remedy's
+recipe or an owed forgetting's bundle uses, while the shop holds no more of it than they need between them, and a made
+remedy a commission is owed with none set aside (`engine/supply/needs.py`, `held_for`). When every want the shop holds is
+held, the lot is refused and keeps its Buy, which opens the pay picker, where the player may still name the held thing as the
+payment. The picker says whose it is before the commit, from the view's `held_for` fields (`HeldForView`:
+`work` is `forgetting`, `remedy` or `waiting`): "Lettice's forgetting needs it.", "Nan's chest linctus needs it.",
+"Nan Teale is waiting on it."; on the card that can take nothing, the same with the item's name.
 
 ## The cart's lots turn in a fixed order
 
@@ -74,28 +86,35 @@ source is the cart (`LedgerView.no_cart`, from `lots.none_left`). A lot bought t
 line, nor for the dated line. The days are fields from the rotation (`engine.cart_days`), the
 words content lines with fills, never parsed.
 
-## The herb shelf holds eight
+## The herb shelf holds a few of each plant
 
-The herb bed's plants together are capped at 8 on the shelf (`"cap": 8` on the `herb_bed` sourcing,
-`engine/supply/cap.py`), so tending with every spare hour cannot pile up herb fodder that pays the cart's lots for free
-and steps around the squeezes above. A tending that would carry the shelf past 8 brings only what fits, the room going
-to the plants held least first, ties in the bed's own order. Clipping in the bed's order was rejected: it gave the room to
-valerian and sage every time and starved angelica, which no lot takes (a planted-shelf test holds this, with the
-content-order control going red). A shelf already over 8 gets nothing from the bed and loses nothing. The squeeze
-counts the bed's coming herbs through the same cap, day by day (`engine/supply/squeeze.py`), so a full shelf whose bed
-brings no more of an input shows the squeeze the player will meet.
+Each of the herb bed's plants is capped on the shelf (`"cap": 3` on the `herb_bed` sourcing, `engine/supply/cap.py`),
+so tending with every spare hour cannot pile up herb fodder that pays the cart's lots for free and steps around the
+squeezes above. A tending brings each plant only up to the cap less what is held of it; what one plant holds never
+takes room from another. A plant already over the cap gets nothing from the bed and loses nothing. The squeeze counts
+the bed's coming herbs through the same cap, day by day (`engine/supply/squeeze.py`), so a plant at its cap whose bed
+brings no more shows the squeeze the player will meet.
 
-The number was ruled by the fallback set before the sweep: the most a shop holds at a cart afternoon by the median,
-about 3, plus one full tending of 5. A sweep of caps 6 to 20 on the week-1 camphor build (100 seeds each of the obliging,
-careful and two delaying players) found no violation, no herb promise left unkeepable and no lapse moved for the obliging
-and careful players at 8, and the held total never above it.
+The cap is per plant by design ruling on #991, replacing a total of 8 across the bed's plants (#1115). The
+total let plants the player never used fill the shelf, so a burning that binds three bog myrtle was refused for want of
+room the unused angelica and comfrey held; ranking the room by what is held least could not fix that, since nothing
+outranks a plant the player is not using. The cap is at least the most any one working, recipe or burning binds of a
+single plant (Tom's three bog myrtle), and a load-time check holds every binding to it
+(`check_capped`, `content/source_checks.py`). K = 3 is that floor, the largest single binding, and it is the rule: the
+cap limits what the bed brings, not what trades take. A measure over 630 played runs (480 policy runs, 150 sweep runs)
+kept the median pile of each plant within K + 1 under K = 3; an uncapped bed piled valerian, comfrey and angelica past
+twenty in the 90th percentile.
 
 The card says what the cap cut: each plant `count` is what comes in now and `clipped` how many stay in the bed
-(`BringView`), with `cap` on the card (`SourcingView`), and the page adds "The shelf holds 8 of the bed's herbs, so 3
-aren't picked." ("so 1 isn't picked.") and "Not picked" under a plant that does not come. A cut plant is not kept for a
-later tending: each tending is clipped afresh. The offer's `brings` is the cut
+(`BringView`), with `cap` on the card (`SourcingView`), and the page adds "The shelf holds 3 sage at most, so 1 isn't
+picked." for each plant cut ("so 2 aren't picked." for more than one) and "Not picked" under a plant that does not come.
+A cut plant is not kept for a later tending: each tending is clipped afresh. The offer's `brings` is the cut
 one, and the simulator holds the engine to it (`source_shown`). The finish check at serve cuts the bed the same way
-(`engine/supply/finish.py`), so a promise whose plant cannot come in time from a full shelf is not shown as keepable.
+(`engine/supply/finish.py`), so a promise whose plant cannot come in time is not shown as keepable. A binding past the
+cap is never sourceable: the load-time sourcing check (`engine/supply/guarantee.py`, `unsourced`, which the burnings'
+check in `content/forgettings/bound.py` reads) refuses it whatever its window, and the simulator's acceptance fork
+stops searching a commission that binds more than the shop can hold (`sim/guarantee/prune.py`), its cause naming the
+cap (`cap.past_cap`).
 
 ## A made remedy is promised, then called back for
 

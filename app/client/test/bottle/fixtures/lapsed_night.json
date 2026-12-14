@@ -1,65 +1,39 @@
 {
  "save_id": 2,
  "commands": 441,
- "day": 156,
+ "day": 153,
  "month": 7,
- "day_of_month": 7,
- "weekday": "tuesday",
+ "day_of_month": 4,
+ "weekday": "saturday",
  "feast": null,
  "village_names": [
-  "Carter"
+  "Chalk"
  ],
- "moon": "last_quarter",
+ "moon": "waning_gibbous",
  "season": "green",
- "weather": "fog",
+ "weather": null,
  "slot": "night",
  "slot_closed": false,
  "hours_left": 6,
  "counter": null,
  "ledger": [],
- "wants": [
-  {
-   "scene": "nan_in_for_linctus",
-   "recipe": "linctus",
-   "line": {
-    "id": "want_linctus_for_nan",
-    "speaker": {
-     "kind": "shop",
-     "id": null,
-     "name": null
-    },
-    "mood": "neutral",
-    "spans": [
-     {
-      "text": "Nan Teale is waiting on her linctus.",
-      "points_at": [],
-      "cue": null
-     }
-    ],
-    "backdrop": null,
-    "figures": [],
-    "light": null,
-    "hand": null,
-    "winter": null
-   },
-   "come": false,
-   "under": null,
-   "make_hours": 2,
-   "make_refused": null,
-   "decline": null,
-   "who": "Nan",
-   "event": null,
-   "event_name": null,
-   "arrives": null
-  }
- ],
+ "wants": [],
  "stock": [
   {
    "id": "angelica",
    "kind": "ingredient",
    "name": "Angelica",
    "icon": "angelica",
-   "count": 2,
+   "count": 3,
+   "no_more": false,
+   "ebba_notes": []
+  },
+  {
+   "id": "camphor",
+   "kind": "ingredient",
+   "name": "Camphor",
+   "icon": "camphor",
+   "count": 1,
    "no_more": false,
    "ebba_notes": []
   },
@@ -86,7 +60,7 @@
    "kind": "ingredient",
    "name": "Comfrey",
    "icon": "comfrey",
-   "count": 2,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   },
@@ -109,19 +83,10 @@
    "ebba_notes": []
   },
   {
-   "id": "honey",
-   "kind": "ingredient",
-   "name": "Honey",
-   "icon": "honey",
-   "count": 2,
-   "no_more": false,
-   "ebba_notes": []
-  },
-  {
-   "id": "mustard_seed",
-   "kind": "ingredient",
-   "name": "Mustard seed",
-   "icon": "mustard_seed",
+   "id": "linctus",
+   "kind": "remedy",
+   "name": "Chest linctus",
+   "icon": "linctus",
    "count": 1,
    "no_more": false,
    "ebba_notes": []
@@ -149,7 +114,7 @@
    "kind": "ingredient",
    "name": "Valerian",
    "icon": "valerian",
-   "count": 2,
+   "count": 3,
    "no_more": false,
    "ebba_notes": []
   }
@@ -363,14 +328,14 @@
  "stay_up": {
   "hours": 6,
   "sleeps": {
-   "day": 157,
+   "day": 154,
    "month": 7,
-   "day_of_month": 8,
-   "weekday": "wednesday",
+   "day_of_month": 5,
+   "weekday": "sunday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [],
-   "moon": "waning_crescent",
+   "moon": "waning_gibbous",
    "events": [],
    "closed": [],
    "season": "green",
@@ -511,7 +476,7 @@
    },
    {
     "id": "notice",
-    "name": "serves a notice and takes Ebba's recipe book and the sundew to the county",
+    "name": "serves a notice and takes Ebba's recipe book and the camphor to the county",
     "label": "notice; book taken",
     "level": 2,
     "book_away_days": 14,
@@ -630,16 +595,16 @@
  "end_lands": {
   "slot": "morning",
   "day": {
-   "day": 159,
+   "day": 156,
    "month": 7,
-   "day_of_month": 10,
-   "weekday": "friday",
+   "day_of_month": 7,
+   "weekday": "tuesday",
    "years_ahead": 0,
    "feast": null,
    "village_names": [
     "Carter"
    ],
-   "moon": "waning_crescent",
+   "moon": "last_quarter",
    "events": [
     {
      "id": "carter",
@@ -654,6 +619,77 @@
   "past_next": true
  },
  "week": [
+  {
+   "day": {
+    "day": 153,
+    "month": 7,
+    "day_of_month": 4,
+    "weekday": "saturday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [
+     "Chalk"
+    ],
+    "moon": "waning_gibbous",
+    "events": [
+     {
+      "id": "chalk",
+      "name": "The chalk",
+      "hour": null
+     }
+    ],
+    "closed": [],
+    "season": "green",
+    "weather": null
+   },
+   "played": true,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 154,
+    "month": 7,
+    "day_of_month": 5,
+    "weekday": "sunday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
+  {
+   "day": {
+    "day": 155,
+    "month": 7,
+    "day_of_month": 6,
+    "weekday": "monday",
+    "years_ahead": 0,
+    "feast": null,
+    "village_names": [],
+    "moon": "waning_gibbous",
+    "events": [],
+    "closed": [],
+    "season": "green",
+    "weather": "fog"
+   },
+   "played": false,
+   "due": [],
+   "last_day": false,
+   "event": null,
+   "rings": []
+  },
   {
    "day": {
     "day": 156,
@@ -761,80 +797,9 @@
    "last_day": false,
    "event": null,
    "rings": []
-  },
-  {
-   "day": {
-    "day": 160,
-    "month": 7,
-    "day_of_month": 11,
-    "weekday": "saturday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [
-     "Chalk"
-    ],
-    "moon": "waning_crescent",
-    "events": [
-     {
-      "id": "chalk",
-      "name": "The chalk",
-      "hour": null
-     }
-    ],
-    "closed": [],
-    "season": "green",
-    "weather": "fog"
-   },
-   "played": false,
-   "due": [],
-   "last_day": false,
-   "event": null,
-   "rings": []
-  },
-  {
-   "day": {
-    "day": 161,
-    "month": 7,
-    "day_of_month": 12,
-    "weekday": "sunday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_crescent",
-    "events": [],
-    "closed": [],
-    "season": "green",
-    "weather": "fog"
-   },
-   "played": false,
-   "due": [],
-   "last_day": false,
-   "event": null,
-   "rings": []
-  },
-  {
-   "day": {
-    "day": 162,
-    "month": 7,
-    "day_of_month": 13,
-    "weekday": "monday",
-    "years_ahead": 0,
-    "feast": null,
-    "village_names": [],
-    "moon": "waning_crescent",
-    "events": [],
-    "closed": [],
-    "season": "green",
-    "weather": "fog"
-   },
-   "played": false,
-   "due": [],
-   "last_day": false,
-   "event": null,
-   "rings": []
   }
  ],
- "week_cart": "Josiah's cart today: cloves, pearl barley, goose fat.",
+ "week_cart": null,
  "week_coming": null,
  "shelves": [
   {
