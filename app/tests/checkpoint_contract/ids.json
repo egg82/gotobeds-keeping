@@ -541,7 +541,9 @@
   "echo_wilf_festered_missed_1",
   "echo_wilf_festered_missed_2",
   "echo_wilf_forget",
+  "echo_wilf_forget_dare",
   "echo_wilf_forget_lapsed",
+  "echo_wilf_forget_lapsed_dare",
   "echo_wilf_left_1",
   "echo_wilf_left_2",
   "echo_wilf_left_3",
@@ -551,6 +553,7 @@
   "echo_wilf_pool_lapsed_1",
   "echo_wilf_pool_lapsed_2",
   "echo_wilf_promise_lapsed",
+  "echo_wilf_promise_lapsed_dare",
   "echo_wilf_thumb_clean",
   "echo_wilf_thumb_clean_late",
   "echo_wilf_thumb_comfrey",
@@ -997,6 +1000,7 @@
   "wilf_eels_dead",
   "wilf_eels_still",
   "wilf_forget",
+  "wilf_forget_dare",
   "wilf_forgot_kept",
   "wilf_forgot_kept_left",
   "wilf_forgot_lost",
@@ -1333,15 +1337,18 @@
   "wat_way_taught",
   "wilf_bets",
   "wilf_forgot",
+  "wilf_forgot_dare",
   "wilf_trap",
-  "wilf_twelve"
+  "wilf_twelve",
+  "wilf_twelve_dare"
  ],
  "forgetting": [
   "hob_moss_gone",
   "ivy_husband",
   "lettice_brother",
   "tom_bryony",
-  "wilf_agnes"
+  "wilf_agnes",
+  "wilf_agnes_dare"
  ],
  "ingredient": [
   "angelica",

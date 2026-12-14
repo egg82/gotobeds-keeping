@@ -40,7 +40,7 @@ def kept(case: str) -> list[tuple[str | None, str | None, str | None]]:
     return [(p.light, p.wet, p.cut) for p in forget.winners(c) if forget.reading(c, p).verdict == "wish_kept"]
 
 
-WILF = (("agnes_walks_home", "seen"),)
+WILF = (("agnes_walks_home", "seen"), ("wilf_eels", "traded"))
 
 
 def test_wilf_comes_on_day_79_once_lettice_was_forgotten_and_agnes_walked_home() -> None:
