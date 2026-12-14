@@ -188,7 +188,7 @@ last `SHOWN` readings (`readings(state, world)` is every one up to the day) chal
 when the week before it held more workings than releasings and no name was written on Ebba's list, and the calendar's `water` (`Water`, `water.py`) says on
 which event's days the post is read and how far a moving mark moves. `sticks_next(state, world, working)` previews
 whether one more working (1) or releasing (-1) tonight leaves the next reading stuck. `flips_next` whether it turns a reading that would stand still to one that moves. `spread(state)` is the rings on
-the wall. A `when` on `hold` keys on `hold_band(state, world, reading)`, a band of `HOLD_BANDS`.
+the wall. A `when` on `hold` keys on `hold_band(state, world, reading)`, a band of `HOLD_BANDS`; the kind also reads named marsh facts such as the Saltcote count.
 `saltcote_count(state, world)` is how many Saltcote children stand in the shallows, `children_standing` which listed
 ones, and `saltcote_counted` the count once Cobb has taken it (`marsh/saltcote.py`). `post_on(state, day)` is the post
 the workings bring Ebba's figure to, `stands_at(state, world, day)` where a fixed ending's figure of hers moves her (None off the causeway), `shopkeeper_at(state, world, day)` where its figure of the shopkeeper stands, and `seen_posts(state, world)` the posts the window shows a figure at now (`marsh/figure.py`).

@@ -67,7 +67,7 @@ def test_keeping_the_first_eel_costs_two_memories_and_losing_it_costs_three() ->
 
 def test_the_eel_he_kept_or_lost_is_answered_on_the_may_fair_morning() -> None:
     for result, shown in (("wilf_eel_kept", "wilf_forgot_kept"), ("wilf_eel_lost", "wilf_forgot_lost")):
-        assert [b for b in beats_at_counter(morning(89, results=(("wilf_forget", result),))) if b.startswith("wilf_forgot")] == [shown]
+        assert [b for b in beats_at_counter(morning(89, results=(("wilf_forget", result), ("wilf_eels", "traded")))) if b.startswith("wilf_forgot")] == [shown]
 
 
 def test_turning_wilf_down_is_echoed_on_the_may_fair_morning() -> None:

@@ -74,7 +74,7 @@ ROUTE = [
     ('thread', {'visit': 'bryony_keep_gran', 'charms': ['button', 'grass', 'feather', 'nail']}), ('end_slot', {}),
     ('next', {}), ('end_slot', {}),
     ('serve', {'visit': 'wilf_hands_chilblains', 'condition': 'chapped', 'remedy': 'goose_fat'}), ('next', {}),
-    ('end_slot', {}), ('next', {}), ('end_slot', {}),
+    ('end_slot', {}), ('next', {}), ('end_slot', {}), ('next', {}),
     ('serve', {'visit': 'lettice_coat_held', 'condition': 'held', 'remedy': 'tell_held'}),
     ('serve', {'visit': 'ivy_stomach_chill', 'condition': 'stomach_chill', 'remedy': 'ginger'}),
     ('make', {'recipe': 'warm_ginger', 'aside': 'ivy_stomach_chill'}),

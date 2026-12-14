@@ -5,6 +5,7 @@ comes, the members played in slot order; for a day's echoes of one ask, at most 
 own `when` rules out (Bryony's day-46 plea comes only after day 4 went `none` or `bryony_settled`) is never reached, so
 it is not counted."""
 from collections.abc import Sequence
+from typing import Any
 from dataclasses import replace
 from itertools import product
 
@@ -124,3 +125,39 @@ def test_the_check_goes_red_on_a_base_that_never_steps_aside_and_on_one_that_ste
     short = replace(when, states=("seen",))
     never = playing([*variants, (base[0], short)], keyed)
     assert any(who == [] for _, who in never), "a base missing a state leaves that state with nothing"
+
+
+KEPT_SILENT = [
+    # An echo or fate line that speaks to an ask stays out of the state where the ask never happened
+    # (docs/decisions/counter.md, "Declining is a verb on every offer").
+    ("lettice_coat_burns_late", "lettice_coat_held", "unmet"),
+    ("echo_alms_still_waiting", "wat_almswoman_chest", "unmet"),
+    ("echo_kit_plate", "wat_kit_supper", "unmet"),
+    ("echo_gran_lapsed_buried", "bryony_keep_cottage", "unmet"),
+    ("echo_wilf_forget_lapsed", "wilf_forget", "unmet"),
+    ("echo_abner_dropsy_wrong", "abner_maud_dropsy", "unmet"),
+    ("echo_tom_forget_lapsed", "tom_forget", "unmet"),
+    ("echo_ivy_ring_lapsed", "ivy_ring", "unmet"),
+    ("echo_amos_bell_lapsed", "amos_bell", "unmet"),
+    # Hob's gate line would tell a man still waiting on the calling-back that nothing is left to get out
+    # (docs/decisions/counter.md, "Declining is a verb on every offer").
+    ("hob_news_drove_gate", "hob_moss", "owed"),
+    # Her first call-off, with the same lines, already plays on that path (docs/decisions/counter.md, "Declining is a
+    # verb on every offer").
+    ("bryony_called_it_off_late", "bryony_tom_again", "unmet"),
+]
+
+
+def _keyed(base: str) -> list[Any]:
+    entry = CONTENT.scene_by_id.get(base)
+    when = entry.when if entry is not None else next(
+        n.when for p in CONTENT.villagers for n in p.news if n.line == base)
+    assert when is not None, base
+    return list(when.conditions)
+
+
+@pytest.mark.parametrize(("base", "beat", "state"), KEPT_SILENT)
+def test_a_base_ruled_silent_in_a_state_still_leaves_it_out(base: str, beat: str, state: str) -> None:
+    keyed = [c for c in _keyed(base) if c.beat == beat]
+    assert keyed, "the base no longer keys this beat, so the ruling reads nothing"
+    assert all(state not in c.states for c in keyed)

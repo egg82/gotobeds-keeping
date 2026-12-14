@@ -70,7 +70,8 @@ def test_the_light_version_is_warm_whatever_became_of_kit():
 @pytest.mark.parametrize(("result", "scene"), [(("wat_kit_grow", "kit_grows"), "honest_kit_grows"),
                                                (("wat_kit_cough", "kit_to_saltcote"), "honest_kit_saltcote"),
                                                (("wat_kit_cough", "wat_easy_end"), "honest_kit_easy_end"),
-                                               (("wat_kit_cough", "wat_linctus"), KEPT)])
+                                               (("wat_kit_cough", "wat_linctus"), KEPT),
+                                               (("wat_kit_cough", "unmet"), KEPT)])
 def test_every_version_tells_kit_s_fate_once_by_what_was_done_for_him(colouring: str, result: tuple[str, str], scene: str):
     told = [b for b in _christmas(_in(colouring, results=(result,))) if b.startswith("honest_kit_")]
     assert told == [scene]
