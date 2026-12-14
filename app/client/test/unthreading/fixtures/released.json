@@ -1,6 +1,6 @@
 {
  "state": {
-  "save_id": 1,
+  "save_id": 117,
   "commands": 151,
   "day": 33,
   "month": 3,
@@ -103,7 +103,7 @@
     "kind": "ingredient",
     "name": "Angelica",
     "icon": "angelica",
-    "count": 2,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    },
@@ -139,7 +139,7 @@
     "kind": "ingredient",
     "name": "Comfrey",
     "icon": "comfrey",
-    "count": 2,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    },
@@ -211,7 +211,7 @@
     "kind": "ingredient",
     "name": "Valerian",
     "icon": "valerian",
-    "count": 2,
+    "count": 3,
     "no_more": false,
     "ebba_notes": []
    }

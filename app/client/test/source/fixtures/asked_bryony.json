@@ -834,7 +834,9 @@
       "ebba_notes": [],
       "owed": []
      }
-    ]
+    ],
+    "held_for": [],
+    "held_back": false
    }
   ],
   "wall": [],

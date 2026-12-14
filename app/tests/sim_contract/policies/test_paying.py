@@ -10,7 +10,8 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, Open, Source, State, World, apply, lots_on
+from gotobeds_app.engine import Command, Open, Refused, Source, State, World, apply, lots_on
+from gotobeds_app.engine.supply.needs import held_for
 from gotobeds_app.engine.state import replace as state_with
 from gotobeds_app.sim import play
 from gotobeds_app.sim.guarantee.pays import policy_rows, run_fields
@@ -73,7 +74,7 @@ def test_protects_owed_pays_with_a_remedy_nobody_is_owed() -> None:
 def test_protects_owed_gives_up_the_herb_before_the_owed_remedy() -> None:
     state = _owing(_holding(CART, sage=1, sleep_tea=1), "sleep_tea")
     assert pays_with(state, WORLD, LOT, "protects_owed") == "sage"
-    assert pays_with(state, WORLD, LOT, "remedy_first") == "sleep_tea"
+    assert pays_with(state, WORLD, LOT, "remedy_first") == "sage", "the label says the tea is held for the commission"
 
 
 def test_a_remedy_already_set_aside_is_not_held_so_nothing_is_protected_for_it() -> None:
@@ -96,6 +97,23 @@ def test_the_wrapper_sets_pays_on_the_source_its_player_issues_and_the_engine_ta
         command = paying(_issuing(Source(LOT.id)), strategy)(state, LIB, WORLD, random.Random(1))
         assert command == Source(LOT.id, paid)
         assert apply(state, command, WORLD).held(paid) == 0
+
+
+def test_a_player_that_names_a_payment_never_names_one_the_lot_labels_held_for_a_promise() -> None:
+    state = _owing(_holding(CART, sleep_tea=1), "sleep_tea")
+    assert held_for(state, WORLD, "sleep_tea")
+    for strategy in STRATEGIES:
+        command = paying(_issuing(Source(LOT.id)), strategy)(state, LIB, WORLD, random.Random(1))
+        assert command == Source(LOT.id) and pays_with(state, WORLD, LOT, strategy) is None
+        with pytest.raises(Refused, match="held_for_promise"):
+            apply(state, command, WORLD)
+
+
+def test_a_player_that_names_a_payment_skips_a_held_want_labelled_held_for_when_another_is_held() -> None:
+    state = _owing(_holding(CART, sleep_tea=1, sage=1), "sleep_tea")
+    for strategy in STRATEGIES:
+        assert pays_with(state, WORLD, LOT, strategy) == "sage"
+        assert paying(_issuing(Source(LOT.id)), strategy)(state, LIB, WORLD, random.Random(1)) == Source(LOT.id, "sage")
 
 
 def test_the_wrapper_leaves_every_other_command_and_a_sourcing_that_wants_nothing_alone() -> None:
@@ -166,10 +184,22 @@ def test_the_readout_says_paid_around_when_the_owed_remedy_was_kept() -> None:
     assert trades.squeezes(WORLD)["owed:sleep_tea"] == "around"
 
 
-def test_the_readout_says_bound_when_the_owed_remedy_paid_the_lot() -> None:
+def test_the_readout_says_bound_when_the_lot_is_held_back_for_the_owed_remedy_and_it_paid_the_lot() -> None:
+    trades = Trades()
+    _bought(trades, _owing(_holding(CART, sleep_tea=1), "sleep_tea"), "sleep_tea")
+    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "bound" and trades.settled(WORLD)["owed:sleep_tea"] == "paid"
+
+
+def test_the_readout_says_bound_when_the_choice_was_put_and_the_lot_let_go() -> None:
+    trades = Trades()
+    _bought(trades, _owing(_holding(CART, sleep_tea=1), "sleep_tea"), None)
+    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "bound" and trades.settled(WORLD)["owed:sleep_tea"] == "let_go"
+
+
+def test_the_readout_says_around_when_another_want_was_held_though_the_owed_remedy_paid() -> None:
     trades = Trades()
     _bought(trades, _owing(_holding(CART, sage=1, sleep_tea=1), "sleep_tea"), "sleep_tea")
-    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "bound"
+    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "around" and "owed:sleep_tea" not in trades.settled(WORLD)
 
 
 def test_the_readout_counts_what_paid_each_lot() -> None:
@@ -192,21 +222,20 @@ SAME_BUT_PROTECTED = play(LIB, 1, "protected", 60, using=policy_player(WORLD, re
                           checked=False)
 
 
-def test_the_delaying_policy_meets_the_owed_tea_and_pays_the_cart_with_it() -> None:
+def test_the_delaying_policy_is_put_the_owed_tea_choice_and_lets_the_lot_go() -> None:
     trades = PUTS_IT_OFF.readout.trades
-    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "bound"
-    assert any(paid == "sleep_tea" for paid, _ in trades.paid)
+    assert trades.squeezes(WORLD)["owed:sleep_tea"] == "bound" and trades.settled(WORLD)["owed:sleep_tea"] == "let_go"
+    assert not any(paid == "sleep_tea" for paid, _ in trades.paid)
 
 
-def test_a_protecting_policy_tends_the_bed_rather_than_pay_with_the_only_owed_unit() -> None:
+def test_a_player_lets_the_lot_go_rather_than_pay_with_the_only_owed_unit() -> None:
     state = _owing(_holding(CART, sleep_tea=1), "sleep_tea")
-    bed = next(s for s in WORLD.content.sourcing if s.supply.kind == "herb_bed")
-    assert paying(_issuing(Source(LOT.id)), "protects_owed")(state, LIB, WORLD, random.Random(1)) == Source(bed.id)
-    assert paying(_issuing(Source(LOT.id)), "remedy_first")(state, LIB, WORLD, random.Random(1)) == Source(LOT.id, "sleep_tea")
+    for strategy in ("protects_owed", "remedy_first"):
+        assert paying(_issuing(Source(LOT.id)), strategy)(state, LIB, WORLD, random.Random(1)) == Source(LOT.id)
 
 
-def test_the_same_run_paid_around_when_it_protects_the_owed_tea() -> None:
-    assert SAME_BUT_PROTECTED.readout.trades.squeezes(WORLD)["owed:sleep_tea"] == "around"
+def test_the_same_run_is_put_the_choice_when_it_protects_the_owed_tea() -> None:
+    assert SAME_BUT_PROTECTED.readout.trades.squeezes(WORLD)["owed:sleep_tea"] == "bound"
 
 
 def test_a_run_s_fields_name_its_lots_and_each_squeeze() -> None:
@@ -218,7 +247,7 @@ def test_a_run_s_fields_name_its_lots_and_each_squeeze() -> None:
 def test_a_policy_s_rows_count_the_runs_each_squeeze_bound_in() -> None:
     rows = policy_rows([PUTS_IT_OFF.readout.trades, Trades()], WORLD)
     tea = next(r for r in rows if r.get("squeeze") == "owed:sleep_tea")
-    assert (tea["bound"], tea["around"], tea["never"]) == (1, 0, 1) and rows[0]["runs"] == 2
+    assert (tea["bound"], tea["let_go"], tea["paid"], tea["around"], tea["never"]) == (1, 1, 0, 0, 1) and rows[0]["runs"] == 2
 
 
 def test_a_coverage_walker_is_left_out_of_the_squeeze_readouts(caplog: pytest.LogCaptureFixture) -> None:

@@ -1,5 +1,5 @@
-"""A sourcing's `cap`: the bed brings only what keeps the held total of its plants within it, the room going to what is
-held least, ties in content order; a shelf over the cap gets nothing and loses nothing; the offer shows what comes."""
+"""A sourcing's `cap`, per plant: the bed brings each plant only up to the cap less what is held of it, whatever the
+other plants hold; a plant at or over the cap gets nothing and loses nothing; the offer shows what comes."""
 from dataclasses import replace
 from typing import Any
 
@@ -10,7 +10,7 @@ from gotobeds_app.engine import ContentFormatError, Source, State, apply, conten
 from tests.source_contract import build as sb
 from tests.visits_contract import build as vb
 
-CAPPED: list[dict[str, Any]] = [{**sb.SOURCING[0], "cap": 3}, *sb.SOURCING[1:]]
+CAPPED: list[dict[str, Any]] = [{**sb.SOURCING[0], "cap": 2}, *sb.SOURCING[1:]]
 W = sb.world(sourcing=CAPPED)
 
 
@@ -23,30 +23,24 @@ def test_an_empty_shelf_takes_the_whole_bring_when_it_fits() -> None:
     assert (after.held("root"), after.held("fern")) == (1, 2)
 
 
-def test_a_bring_past_the_cap_is_cut_to_the_room_left() -> None:
-    after = apply(_holding(vb.place(W, 1, "afternoon"), root=1), Source("bed"), W)
-    assert after.held("root") + after.held("fern") == 3
+def test_each_plant_is_cut_to_the_cap_less_what_is_held_of_it() -> None:
+    after = apply(_holding(vb.place(W, 1, "afternoon"), fern=1), Source("bed"), W)
+    assert (after.held("root"), after.held("fern")) == (1, 2)
 
 
-def test_the_room_goes_to_what_is_held_least_first() -> None:
+def test_a_full_plant_does_not_take_room_from_another() -> None:
     after = apply(_holding(vb.place(W, 1, "afternoon"), root=2), Source("bed"), W)
-    assert (after.held("root"), after.held("fern")) == (2, 1)
+    assert (after.held("root"), after.held("fern")) == (2, 2)
 
 
-def test_ties_go_in_content_order() -> None:
-    world = sb.world(sourcing=[{**sb.SOURCING[0], "cap": 1}, *sb.SOURCING[1:]])
-    after = apply(vb.place(world, 1, "afternoon"), Source("bed"), world)
-    assert (after.held("root"), after.held("fern")) == (1, 0)
-
-
-def test_a_shelf_over_the_cap_gets_nothing_and_loses_nothing() -> None:
-    before = _holding(vb.place(W, 1, "afternoon"), root=4, fern=1)
+def test_a_plant_over_the_cap_gets_nothing_and_loses_nothing() -> None:
+    before = _holding(vb.place(W, 1, "afternoon"), root=4, fern=3)
     after = apply(before, Source("bed"), W)
     assert after.stock == before.stock and after.hours_left == before.hours_left - 2
 
 
 def test_the_offer_shows_what_the_bring_is_cut_to() -> None:
-    state = _holding(vb.place(W, 1, "afternoon"), root=2)
+    state = _holding(vb.place(W, 1, "afternoon"), root=2, fern=1)
     bed = next(o for o in offers(state, W) if o.sourcing.id == "bed")
     assert bed.brings == (("root", 0), ("fern", 1))
 

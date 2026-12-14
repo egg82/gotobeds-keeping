@@ -325,8 +325,8 @@
        "name": "Valerian",
        "icon": "valerian"
       },
-      "count": 0,
-      "clipped": 1
+      "count": 1,
+      "clipped": 0
      },
      {
       "ingredient": {
@@ -352,8 +352,8 @@
        "name": "Bog myrtle",
        "icon": "myrtle"
       },
-      "count": 0,
-      "clipped": 1
+      "count": 1,
+      "clipped": 0
      },
      {
       "ingredient": {
@@ -361,11 +361,11 @@
        "name": "Angelica",
        "icon": "angelica"
       },
-      "count": 0,
-      "clipped": 1
+      "count": 1,
+      "clipped": 0
      }
     ],
-    "cap": 8,
+    "cap": 3,
     "wants": [],
     "lot": false,
     "bought": false,
@@ -377,7 +377,7 @@
       "name": "Valerian",
       "kind": "ingredient",
       "held_now": 2,
-      "held_after": 2,
+      "held_after": 3,
       "used_in": [
        {
         "id": "sleep_tea",
@@ -418,7 +418,7 @@
       "name": "Bog myrtle",
       "kind": "ingredient",
       "held_now": 1,
-      "held_after": 1,
+      "held_after": 2,
       "used_in": [],
       "label": null,
       "no_more": false,
@@ -430,14 +430,16 @@
       "name": "Angelica",
       "kind": "ingredient",
       "held_now": 1,
-      "held_after": 1,
+      "held_after": 2,
       "used_in": [],
       "label": null,
       "no_more": false,
       "ebba_notes": [],
       "owed": []
      }
-    ]
+    ],
+    "held_for": [],
+    "held_back": false
    }
   ],
   "wall": [],

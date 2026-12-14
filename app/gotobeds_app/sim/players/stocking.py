@@ -10,7 +10,7 @@ import random
 from collections import Counter
 from collections.abc import Callable
 
-from gotobeds_app.engine import Command, Slot, Source, State, World, offers, recipe_for, sourceable, wanted
+from gotobeds_app.engine import Command, Slot, Source, Sourcing, State, World, offers, recipe_for, sourceable, wanted
 from gotobeds_app.engine.passing.kept import Kept
 
 AHEAD_DAYS = 7
@@ -66,6 +66,13 @@ def goal(state: State, world: World) -> Counter[str]:
     for x, s in share(world, world.calendar.facts(state.day).season).items():
         out[x] += math.ceil(ahead * s)
     return out
+
+
+def reachable(state: State, world: World) -> tuple[Sourcing, ...]:
+    """The sourcings `Source` would accept now, then those it refuses only as `held_for_promise`: a player naming a
+    payment (`paying.py`) can still take those."""
+    held = tuple(o.sourcing for o in offers(state, world) if o.refused == "held_for_promise")
+    return (*sourceable(state, world), *held)
 
 
 def buy(state: State, world: World, target: Counter[str]) -> Source | None:

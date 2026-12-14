@@ -60,6 +60,7 @@ def test_in_the_sleep_version_she_sits_up_with_you_instead():
     ((("abner_maud_years", "maud_grey_hair"), ("abner_maud_changing", "none")), "new_maud_grey"),
     ((("abner_maud_water", "abner_let_go"),), "new_maud_water"),
     ((("abner_maud_water", "declined"),), "new_maud_same"),
+    ((("abner_maud_water", "unmet"),), "new_maud_same"),
 ])
 @pytest.mark.parametrize("colouring", ["memories", "sleep", "years", "light"])
 def test_maud_s_fate_is_told_in_every_colouring(results: tuple[tuple[str, str], ...], scene: str, colouring: str):

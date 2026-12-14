@@ -97,7 +97,7 @@
             {"line": "josiah_news_thaw_13", "when": [{"beat": "josiah_fog_cough", "is": ["josiah_tea"]}, {"calendar": "easter", "within": [9, 12]}], "tag": "thread"},
             {"line": "josiah_news_green_01", "when": [{"season": "today", "is": ["green"]}, {"beat": "agnes_walks_home", "is": ["seen"]}], "tag": "thread"},
             {"line": "josiah_news_green_02", "when": [{"season": "today", "is": ["green"]}, {"beat": "josiah_bottle", "is": ["josiah_stable_made"]}], "tag": "thread"},
-            {"line": "josiah_news_sedge_basin", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "josiah_fog_cough", "is": ["declined", "josiah_honey", "josiah_syrup", "josiah_tea", "none"]}], "tag": "thread"},
+            {"line": "josiah_news_sedge_basin", "when": [{"season": "today", "is": ["harvest"]}, {"beat": "josiah_fog_cough", "is": ["declined", "josiah_honey", "josiah_syrup", "josiah_tea", "none", "open", "owed"]}], "tag": "thread"},
             {"line": "josiah_news_thaw_14", "when": [{"season": "today", "is": ["thaw", "green"]}, {"calendar": "lady_day", "within": [-12, 36]}], "tag": "marsh"},
             {"line": "josiah_news_tilt_waggon", "when": {"season": "today", "is": ["green"]}, "tag": "thread"},
             {"line": "josiah_news_thaw_02", "when": [{"season": "today", "is": ["thaw"]}, {"weather": "today", "is": ["snow"]}], "tag": "ordinary"},

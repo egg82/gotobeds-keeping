@@ -2,7 +2,8 @@
 // serve hour with the `daylight` command and no memory. Tables are the API's real answers for the two shipped smokes
 // (fixtures/capture.py); the page state runs over a fake DOM and a stand-in server.
 import assert from 'node:assert/strict';
-import type { ForgettingView, Outcome } from '../../src/api';
+import type { CounterView, ForgettingView, Outcome, StateView } from '../../src/api';
+import { counterJob } from '../../src/forgetting/counter';
 import { allows, currentStep, type Hand } from '../../src/forgetting/guide';
 import { readingOf, type Plan } from '../../src/forgetting/reading';
 import { ForgettingState, type Job } from '../../src/forgetting/state';
@@ -12,6 +13,7 @@ import { FakeDocument, FakeElement, asDom, closingOf, serve, settle, stubObserve
 import bellsJson from './fixtures/bells_sickroom.json';
 import wilfJson from './fixtures/wilf_sickroom.json';
 import firstJson from './fixtures/first.json';
+import askJson from '../ask/fixtures/keep_gran_ask.json';
 
 stubObserver();
 const wilf = wilfJson as ForgettingView;
@@ -124,4 +126,15 @@ function fireOrChar(shown: ReturnType<typeof look>): boolean {
   assert.deepEqual(dark, { fire: 1, char: 1, lit: 1, loose: 0, smoke: 0 }, 'the night hearth is as it was: fire on the lit herb, char on the one it burns');
   assert.equal(night.layer.querySelector<FakeElement>('[data-key="light-door"]')?.text, 'Light');
   night.server.restore();
+}
+
+// A smoke pick's job is priced at the serve hour and the herb-bed plants the bundle binds, from the pick's `needs`.
+{
+  const need = { ingredient: { id: 'sage', name: 'Sage', icon: 'sage' }, count: 1, short: 0, sources: [] };
+  const visit: CounterView = { ...(askJson as StateView).counter!, beat: 'wilf_sickroom', serve_hours: 1,
+    picks: [{ pick: 'wilf_sickroom_bound', name: 'Bind the bundle', daylight: { kind: 'smoke', case: 'wilf_smoke', first: true }, blanks: null, needs: [need] }] };
+  const priceOf = (v: CounterView): string[] => (counterJob(v)?.price ?? []).map((p) => (typeof p === 'string' ? p : p.say));
+  assert.deepEqual(priceOf(visit), ['Takes 1 hour', 'Uses sage']);
+  const lacking = { ...visit, picks: (visit.picks ?? []).map((p) => ({ ...p, needs: [{ ...need, short: 1 }] })) };
+  assert.deepEqual(priceOf(lacking), ['Takes 1 hour', 'Needs sage'], 'a plant not held is priced as needed');
 }

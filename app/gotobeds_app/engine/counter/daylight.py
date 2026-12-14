@@ -14,13 +14,13 @@ night, hangs no ring, opens no commission and records no asker: nobody is tied b
 
 `FORMS` is the rules entry of each form kind: where the world keeps its cases, each a `Daylit` that performs a `plan`. A
 new kind is a data row (a case and a reply naming it) plus an entry here. `daylight_pick(visit)` is the pick of `visit` that performs a form, or None; `Choose` refuses
-it (`ask.py`)."""
+it (`ask.py`). `binds_of(world, reply)` is what taking a reply on spends of the herb bed, shown before it is chosen."""
 
 from collections.abc import Callable, Mapping
 
 from ..back_room.wall import hang
 from ..commands import Daylight
-from ..content import Pick, Visit
+from ..content import Pick, Reply, Visit
 from ..errors import Refused
 from ..slots import spend
 from ..state import State, replace
@@ -40,6 +40,16 @@ def daylight_pick(visit: Visit) -> Pick | None:
     """The pick of ask visit `visit` whose reply performs a daylight form, or None."""
     return next((p for p in visit.picks if (r := visit.on_outcome.get(p.outcome)) is not None and r.daylight is not None),
                 None)
+
+
+def binds_of(world: World, reply: Reply) -> tuple[str, ...]:
+    """The herb-bed plants taking `reply` on spends whatever the plan: its forgetting's bundle (`Forgetting.binds`), or the
+    bundle of the daylight form it performs (`Daylit.binds`, none for a bottle or a knot); none for any other reply, and for a
+    form whose case `world` does not hold."""
+    if reply.forgets is not None:
+        return world.forgettings[reply.forgets].binds
+    form = None if reply.daylight is None else FORMS[reply.daylight.kind](world).get(reply.daylight.case)
+    return () if form is None else form.binds
 
 
 def perform(state: State, world: World, command: Daylight) -> State:

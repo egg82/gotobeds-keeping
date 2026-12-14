@@ -19,7 +19,8 @@ how many names are written on Ebba's list, the marsh's grip loosening (a regular
 `CHALKED_BANDS` for how many Saturdays have been chalked since day one, and
 `POST_BANDS` for where Ebba stands on the causeway (`marsh/figure.py`), which the regulars' back-door signs key on, and
 `REPORT_BANDS` for the post whose report is due this morning, which each of Bryony's reports and the gauge key on, and
-`FORECAST_BANDS` for whether the coming Saturday moves only because of a name just written (the line that says so)."""
+`FORECAST_BANDS` for whether the coming Saturday moves only because of a name just written (the line that says so), and
+`SALTCOTE_BANDS` for the count Cobb has taken. The kind also reads named marsh facts such as the count, not only the water and the wall."""
 
 from dataclasses import dataclass
 from typing import Literal
@@ -53,8 +54,12 @@ counted, so a line that waits on a week the mark moved waits on a real reading o
 FORECAST_BANDS = ("none", "ahead")
 """`"ahead"` while the coming Saturday's reading moves only because of a name written this week: a keeping's preview would have
 said it stays still (`forecast_moved`)."""
+SALTCOTE_BANDS = ("none", "forty", "forty_one")
+"""The Saltcote count Cobb has taken (`marsh/saltcote.py`): `"none"` before he counts, then 40 or 41."""
+SALTCOTE_COUNTS = {None: "none", 40: "forty", 41: "forty_one"}
 HOLD_BANDS = {"spread": tuple(band for band, _ in SPREAD_BANDS), "stuck": STUCK_BANDS, "longest_stuck": STUCK_BANDS, "chalked": CHALKED_BANDS,
-              "names": NAMES_BANDS, "post": POST_BANDS, "report": REPORT_BANDS, "forecast": FORECAST_BANDS}
+              "names": NAMES_BANDS, "post": POST_BANDS, "report": REPORT_BANDS, "forecast": FORECAST_BANDS,
+              "saltcote": SALTCOTE_BANDS}
 """What a `when` on `hold` may name, each with the bands it stands in."""
 
 
@@ -220,4 +225,10 @@ def hold_band(state: State, world: World, reading: str) -> str:
         return REPORT_BANDS[0] if due is None else str(due)
     if reading == "forecast":
         return FORECAST_BANDS[int(forecast_moved(state, world))]
+    if reading == "saltcote":
+        from .saltcote import saltcote_counted  # saltcote reads beat_state, which reads this
+        counted = saltcote_counted(state, world)
+        if counted not in SALTCOTE_COUNTS:
+            raise ValueError(f"the Saltcote count {counted} has no band")
+        return SALTCOTE_COUNTS[counted]
     return spread_band(state) if reading == "spread" else stuck_band(state, world, reading == "longest_stuck")

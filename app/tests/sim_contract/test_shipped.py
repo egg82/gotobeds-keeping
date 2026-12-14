@@ -83,17 +83,20 @@ def test_a_seeded_runs_log_replays_to_its_state(seed: int, player: str):
 
 
 def test_the_diligent_player_serves_the_commissions_and_lapses_none():
-    """Seed 4's one lapse is the week-1 squeeze: Ivy's chilblains, promised over the first week's one lump of camphor."""
+    """Seed 4's two lapses are designed squeezes: Ivy's chilblains, promised over the first week's one lump of camphor, and
+    Tom's stiff back, promised on day 58 (due 66) behind Wilf's, promised on day 51 (due 59): both owe a mustard plaster,
+    the one mustard seed lot bought before Tom's due day comes on day 58 and goes to Wilf's, and the next is day 68
+    (#991, a promise-vs-promise squeeze on one lot, like Ivy's camphor)."""
     run = play(library(), 4, "diligent", per_pr_day(library()), checked=False, using=pinned(PLAYERS["diligent"], (ALMSWOMAN_FREED, MAUD_RELEASED)))
     assert run.readout.diagnoses - run.readout.customers == 15  # Bryony's two, Wat's three, Lettice's four, Josiah's one, Abner's five
-    assert [b for b, r in run.state.results if r == "none"] == ["ivy_hands_chilblains"] and run.readout.lapsed == 1
+    assert [b for b, r in run.state.results if r == "none"] == ["ivy_hands_chilblains", "tom_ache_stiff"] and run.readout.lapsed == 2
     assert ("echo_ivy_pool_lapsed_1", "seen") in run.state.results
     assert run.readout.customers > 0  # and the ordinary customers who came
     assert run.readout.releasings == 7  # the almswoman, Gran at Nan's asking, Kit, and Maud's nights, yesterday, years and all
     eels_salted = dict(run.state.results)["wilf_eels"] == "traded"  # whether the hours at his visit allow the trade is the run's own
     customers_made, customers_handed = ordinary_customers_remedies(run)
     assert customers_made > 0 and customers_handed > 0  # control: the ordinary customers' promises are in the run's counts
-    assert (run.readout.makes - customers_made, run.readout.hand_overs - customers_handed) == (4 + eels_salted, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, and Wilf's eels salted when taken
+    assert (run.readout.makes - customers_made, run.readout.hand_overs - customers_handed) == (5 + eels_salted, 4)  # Bryony's and Jory's sleep tea, Josiah's fog syrup and Maud's angelica handed over, Wilf's eels salted when taken, and a linctus made on day 128 for a want, a plaster fewer since Tom's lapsed
 
 
 def test_mother_sedges_rings_play_to_the_day_the_last_ring_has_given_way_or_been_renewed():
