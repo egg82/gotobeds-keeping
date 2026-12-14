@@ -629,7 +629,9 @@ that brings it (`wilf_forget_dare`) keys on `wilf_eels` being left, and `wilf_fo
 of them comes. A visit has no `variants`, so the pair steps aside by hand, and everything that read `wilf_forget` reads
 the sibling too: the four thanks scenes, the three echoes, the grimoire's two entries and his four news lines each have
 a `_dare` twin or condition. A test holds that the two cases are equal in every field but that one memory
-(`app/tests/content/forget/test_wilf_dare.py`), and the size plan (`app/gotobeds_app/content/data/workings/ceilings.json`) carries a row for the copy
+(`app/tests/content/forget/test_wilf_dare.py`), which also holds each `_dare` scene, grimoire entry and news line equal to its
+original but for the visit it reads. The grimoire's "He is twelve" is two entries, one per visit, because `shown` names a
+single visit. The `leaves_the_eels` policy leaves the eels, so a run shows the sibling visit. The size plan (`app/gotobeds_app/content/data/workings/ceilings.json`) carries a row for the copy
 at the original's size.
 
 Losing the wish burns one herb more, so it costs one more memory, and a memory is a recipe the shop has made. No ask is

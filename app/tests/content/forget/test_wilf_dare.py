@@ -1,8 +1,9 @@
 """Wilf's forgetting when his eels were left (#1134): a sibling visit brings a copy of his Agnes bundle whose eel herb reads
 the night on your step, since he never sold the shop an eel."""
 import json
+from copy import deepcopy
 from pathlib import Path
-from typing import Any
+from typing import Any, TypeGuard
 
 import pytest
 
@@ -11,7 +12,9 @@ from tests.api.test_make_http import Maker, Save
 from tests.content.forget.test_forget_later_visits import BURNT, WILF, at, beats_at_counter
 
 LIB = shipped()
-DATA = Path(__file__).parents[3] / "gotobeds_app" / "content" / "data" / "workings" / "forgettings.json"
+CONTENT = Path(__file__).parents[3] / "gotobeds_app" / "content" / "data"
+DATA = CONTENT / "workings" / "forgettings.json"
+DARE = "wilf_forget_dare"
 LEFT = (("agnes_walks_home", "seen"), ("wilf_eels", "left"))
 STEP = "the night on your step with the eel"
 
@@ -77,3 +80,101 @@ def test_the_left_path_forgetting_shows_the_new_memory_over_http(make_client: Ma
     traded = client.get("/api/forgettings/wilf_agnes").json()
     assert {h["id"]: h["memory"] for h in left["herbs"]}["eel"] == STEP
     assert {h["id"]: h["memory"] for h in traded["herbs"]}["eel"] == "the first eel he sold you"
+
+
+def _read(name: str) -> Any:
+    return json.loads((CONTENT / name).read_text())
+
+
+def _is_list(x: object) -> TypeGuard[list[Any]]:
+    return isinstance(x, list)
+
+
+def _is_dict(x: object) -> TypeGuard[dict[str, Any]]:
+    return isinstance(x, dict)
+
+
+def _swap(x: Any) -> Any:
+    """`x` with the sibling visit's id read as the original's, the one key a copy changes."""
+    if isinstance(x, str):
+        return "wilf_forget" if x == DARE else x
+    if _is_list(x):
+        return [_swap(y) for y in x]
+    if _is_dict(x):
+        return {k: _swap(y) for k, y in x.items()}
+    return x
+
+
+def _scene_drift(scenes: list[dict[str, Any]]) -> list[str]:
+    """The `_dare` scenes that differ from the original they copy in anything but id and the visit their `when` reads."""
+    by_id = {s["id"]: s for s in scenes}
+    copies = ["echo_wilf_forget_dare", "echo_wilf_forget_lapsed_dare", "echo_wilf_promise_lapsed_dare"]
+    return [i for i in copies if {**_swap(by_id[i]), "id": None} != {**by_id[i.removesuffix("_dare")], "id": None}]
+
+
+def _grimoire_drift(entries: list[dict[str, Any]]) -> list[str]:
+    by_id = {e["id"]: e for e in entries}
+    pairs = {"wilf_forgot_dare": "wilf_forgot", "wilf_twelve_dare": "wilf_twelve"}
+    return [c for c, o in pairs.items() if {**_swap(by_id[c]), "id": None} != {**by_id[o], "id": None}]
+
+
+def _once(conditions: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    return [c for i, c in enumerate(conditions) if c not in conditions[:i]]
+
+
+def _news_drift(news: list[dict[str, Any]]) -> list[str]:
+    """Each news line that reads the sibling visit must read it as it reads the original: a line carrying both conditions
+    holds them equal, a line copied for the sibling equals the line it copies."""
+    named = [n for n in news if DARE in json.dumps(n["when"])]
+    assert sorted({n["line"] for n in named}) == ["wilf_news_green_19", "wilf_news_green_19_dodge",
+                                                  "wilf_news_stone_skimming", "wilf_news_stone_skimming_dodge"]
+    found: list[str] = []
+    for n in named:
+        swapped = {**_swap(n), "when": _once(_swap(n["when"]))}
+        both = [c for c in n["when"] if c.get("beat") == "wilf_forget"]
+        if both:
+            alone = {**n, "when": [c for c in n["when"] if c.get("beat") != DARE]}
+            ok = swapped == alone
+        else:
+            ok = any({**_swap(n), "when": _once(_swap(n["when"]))} == m for m in news if m["line"] == n["line"] and m is not n
+                     and DARE not in json.dumps(m["when"]))
+        if not ok:
+            found.append(n["line"])
+    return found
+
+
+def _news() -> list[dict[str, Any]]:
+    return next(v for v in _read("villagers.json") if v["id"] == "wilf")["news"]
+
+
+def test_each_echo_scene_equals_the_scene_it_copies_in_all_but_its_id_and_visit() -> None:
+    assert _scene_drift(_read("scenes.json")) == []
+
+
+def test_each_grimoire_entry_equals_the_entry_it_copies_in_all_but_its_id_and_visit() -> None:
+    assert _grimoire_drift(_read("grimoire.json")["entries"]) == []
+
+
+def test_each_news_line_reads_the_sibling_as_it_reads_the_original() -> None:
+    assert _news_drift(_news()) == []
+
+
+def test_a_planted_change_to_a_copied_scene_turns_its_check_red() -> None:
+    scenes = _read("scenes.json")
+    next(s for s in scenes if s["id"] == "echo_wilf_forget_lapsed_dare")["lines"].reverse()
+    assert _scene_drift(scenes) == ["echo_wilf_forget_lapsed_dare"]
+
+
+def test_a_planted_change_to_a_copied_grimoire_entry_turns_its_check_red() -> None:
+    entries = _read("grimoire.json")["entries"]
+    next(e for e in entries if e["id"] == "wilf_twelve_dare")["text"] += "."
+    assert _grimoire_drift(entries) == ["wilf_twelve_dare"]
+
+
+@pytest.mark.parametrize("line", ["wilf_news_stone_skimming", "wilf_news_green_19_dodge"])
+def test_a_planted_change_to_a_news_line_turns_its_check_red(line: str) -> None:
+    news = deepcopy(_news())
+    mine = next(n for n in news if n["line"] == line and DARE in json.dumps(n["when"]))
+    dare = next(c for c in mine["when"] if c.get("beat") == DARE)
+    dare["is"] = dare["is"][:-1]
+    assert _news_drift(news) == [line]

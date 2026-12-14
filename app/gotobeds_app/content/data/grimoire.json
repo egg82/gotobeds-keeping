@@ -10,7 +10,7 @@
     {"id": "bryony_tom_lady_day", "about": {"villager": "bryony"}, "hand": "mine", "kind": "fact", "text": "She is to marry Tom Reeder at Lady Day.", "learned": {"shown": "bryony_tom_cough"}, "source": "draft"},
     {"id": "wilf_bets", "about": {"villager": "wilf"}, "hand": "mine", "kind": "fact", "text": "He will bet you on anything.", "learned": {"met": "wilf"}, "source": "draft"},
     {"id": "wilf_twelve", "about": {"villager": "wilf"}, "hand": "mine", "kind": "fact", "text": "He is twelve.", "learned": {"shown": "wilf_forget"}, "source": "draft"},
-    {"id": "wilf_twelve_dare", "about": {"villager": "wilf"}, "hand": "mine", "kind": "fact", "text": "He is twelve.", "learned": {"beat": "wilf_forget_dare", "is": ["left", "declined", "owed", "wilf_eel_kept", "wilf_eel_lost"]}, "source": "draft"},
+    {"id": "wilf_twelve_dare", "about": {"villager": "wilf"}, "hand": "mine", "kind": "fact", "text": "He is twelve.", "learned": {"shown": "wilf_forget_dare"}, "source": "draft"},
     {"id": "wilf_trap", "about": {"villager": "wilf"}, "hand": "mine", "kind": "fact", "text": "He sets his eel trap behind Abner Thew's cottage.", "learned": {"shown": "wilf_eels"}, "source": "draft"},
     {"id": "josiah_cart_river", "about": {"villager": "josiah"}, "hand": "mine", "kind": "fact", "text": "He brings his cart down from Coldhythe, and everything Mardle sends away goes back up the road on it.", "learned": {"shown": "josiah_cart"}, "source": "draft"},
     {"id": "josiah_calls_sedge", "about": {"villager": "josiah"}, "hand": "mine", "kind": "fact", "text": "On his way out of Coldhythe he calls at Mother Sedge's. Coldhythe went to her for the old work, the way Mardle came here to Ebba.", "learned": {"shown": "josiah_cart"}, "source": "draft"},
