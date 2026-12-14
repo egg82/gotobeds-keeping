@@ -49,6 +49,15 @@ def test_the_calling_brings_ebba_to_the_step_only_while_she_is_not_already_stand
     assert ours[0] == "broker_calling_dusk" and "broker_calling" in ours
 
 
+@pytest.mark.parametrize(("workings", "stands"), [(0, False), (3, False), (8, True)])
+def test_where_she_already_stands_at_the_step_the_calling_finds_her_still_there(workings: int, stands: bool):
+    state = replace(_in(), workings=tuple((d, "forgetting") for d in range(100, 100 + workings)))
+    ours = _ours(state, ENDING_DAY)
+    assert ("broker_ebba_still" in ours) is stands and ("broker_ebba_step" in ours) is not stands
+    if stands:
+        assert ours[:3] == ["broker_calling_dusk", "broker_ebba_still", "broker_calling"]
+
+
 @pytest.mark.parametrize(("colouring", "years", "slept", "after"), [
     ("years", 6, 2, ["broker_stays"]),
     ("sleep", 2, 6, ["broker_goes"]),

@@ -667,6 +667,10 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
 - **How often, decided in code** (`customers.json`, `echoes`, data the tuning pass adjusts): at most one pool echo a
   played day (`per_day`); at most one of each kind per villager a season (`per_season`); each villager's lines of one
   kind are said in turn, once each, then that kind is silent for the save.
+- **The newest ending with a line left.** The latest due ending is read only while one of its villager's scenes for that
+  result is yet to show; otherwise the next due ending with one is read instead, so a newer ending whose lines are all said
+  never hides an older one that still has its own (#1112: Amos turned away on day 184 and a promise of his lapsing on 185
+  left the first unplayed). A villager with nothing left to say reads quiet.
 - **Held, bounded.** An echo that finds its day full waits for the next played day with room, at most `hold` (3) played
   days past its first; then it is dropped, and the command route logs `pool_echo.dropped` with ids and counts.
 - **Held off an echo pair that reads its visit** (design ruling on #1080). An echo-pair day whose echo scenes read a
@@ -738,7 +742,7 @@ nothing else is said on those endings. Work owed or promised names its day throu
 do. A visit with no exit of its own for an ending says one of the shared exits for it
 (`app/gotobeds_app/content/data/counter/exits.json`), in the shop's voice: the fallback for anyone else who comes to the counter. Its
 spans name the visitor and the day the work is promised by from fields (a span's `fills`: the
-name the villager is called (`called_name`: their `called` when villagers.json sets one, as it does for Cobb, else the first word of `name`; every fill that names a villager reads it), and the commission's due day from the same calendar function the ledger shows it by), never
+name the villager is called (`called_name`: their `called` when villagers.json sets one, as it does for Cobb ("Mr Cobb", which the shop says in its own voice), else the first word of `name`; every fill that names a villager reads it; the person view sends it as `called`, and the page says that field wherever it names someone short, never cutting the full `name` itself, which a client gate holds), and the commission's due day from the same calendar function the ledger shows it by), never
 written into the line. Each ending has two or three shared exits and the visit's place in the content picks one, so
 neighbouring visits differ and the same visit always says the same one. The content check holds the rule
 (`app/gotobeds_app/content/exits/checks.py`): every ending but a trade has a shared exit, a visit's own exits are for endings it can

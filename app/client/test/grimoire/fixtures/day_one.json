@@ -197,12 +197,14 @@
    "villager": {
     "id": "ebba",
     "name": "Ebba",
+    "called": "Ebba",
     "portrait": null
    },
    "book": {
     "villager": {
      "id": "ebba",
      "name": "Ebba",
+     "called": "Ebba",
      "portrait": null
     },
     "trades": "She kept this shop and traded with the whole village.",

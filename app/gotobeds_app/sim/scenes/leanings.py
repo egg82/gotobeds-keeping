@@ -15,7 +15,9 @@ The leanings, by the colouring a scene's `when` waits on:
 - few, some or many customers in The shop: every route on file, with the back room never opened, so each promise owing
   night work lapses; for some or many, the player declines any new promise at the counter once the promises broken and
   still owed reach the most the counter's record band allows (`standing/record.py`: `POOR_BROKEN` - 1 for mixed,
-  `KEPT_BROKEN` for kept), since the routes alone break more than either holds."""
+  `KEPT_BROKEN` for kept), since the routes alone break more than either holds;
+- Ebba at the back step (a `when` on the marsh's post naming only `step`): every visit a route leaves unserved served
+  by the work it forbids and no name written (`workings.py`), so the workings bring her there before the ending."""
 
 import random
 from dataclasses import dataclass, replace
@@ -31,6 +33,7 @@ from ..branches.routes import on_its_last_night
 from ..branches.shop import BACK_ROOM
 from ..branches.steer import Aim, once_per_state, steered, stocking
 from ..players import Player
+from .workings import working_aims
 
 YEARS = (Thread, Renew, CallBack)
 """The workings paid in years."""
@@ -99,9 +102,18 @@ def leanings(library: Library, when: When) -> tuple[Leaning, ...]:
     """The leanings toward the colourings `when`'s conditions on an ending name, when they name only one of them, and
     toward the counter's record it waits on, which a colouring's leaning takes on beside its own."""
     coloured, wanted = _coloured(library, when), recorded(when)
+    if not coloured and not wanted:
+        return posted(library, when)
     if not coloured or not wanted:
         return coloured or wanted
     return tuple(replace(c, obliging=any(w.obliging for w in wanted)) for c in coloured)
+
+
+def posted(library: Library, when: When) -> tuple[Leaning, ...]:
+    """The leaning toward Ebba at the back step, when `when` waits on the post naming only that band."""
+    if not any(c.hold == "post" and set(c.states) == {"step"} for c in when.conditions):
+        return ()
+    return (Leaning(working_aims(library.world()), ((),)),)
 
 
 def _coloured(library: Library, when: When) -> tuple[Leaning, ...]:

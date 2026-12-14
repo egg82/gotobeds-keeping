@@ -17,7 +17,7 @@ const card = asFake(endCardEl(asDoc(new FakeDocument()), { title: 'Nine nights',
 assert.equal(card.text, 'Nine nightsBryony walked out nine nights running.');
 assert.ok(card.className.includes('end-card'));
 
-const people = [{ id: 'ebba', name: 'Ebba', portrait: null }];
+const people = [{ id: 'ebba', name: 'Ebba', called: 'Ebba', portrait: null }];
 const said = line('nine_close_ebba', 'Put the kettle on.', 'ebba', ebba);
 assert.equal(personOf({ line: said, people }), null, 'a line in her hand draws no face');
 assert.equal(personOf({ line: { ...said, hand: null }, people })?.id, 'ebba', 'the same speaker without the field would');

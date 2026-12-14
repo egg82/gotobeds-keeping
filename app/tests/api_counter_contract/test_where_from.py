@@ -17,7 +17,7 @@ from .play import CASE
 from tests.guided import past_guided, unheld
 
 HERB_BED: dict[str, Any] = {"kind": "herb_bed", "name": None, "who": None, "slot": "afternoon", "weekdays": []}
-BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
+BRYONY = {"id": "bryony", "name": "Bryony Teale", "called": "Bryony", "portrait": "bryony"}
 CARTER: dict[str, Any] = {"kind": "event", "name": "The carter", "who": None, "slot": "afternoon", "weekdays": ["tuesday", "friday"]}
 VALERIAN = {"id": "valerian", "name": "Valerian", "icon": "valerian"}
 
@@ -99,7 +99,7 @@ def test_a_make_the_stock_refuses_is_listed_stood_down_with_what_it_lacks_and_wh
     bottle = views["chestnut_bottle"]
     assert bottle.refused == "not_in_stock"
     assert [_need(n) for n in bottle.missing] == [
-        ("horse_chestnut", 1, 1, [{"kind": "trade", "name": None, "who": {"id": "wat", "name": "Wat Fenner", "portrait": "wat"},
+        ("horse_chestnut", 1, 1, [{"kind": "trade", "name": None, "who": {"id": "wat", "name": "Wat Fenner", "called": "Wat", "portrait": "wat"},
                                 "slot": None, "weekdays": []}]),
         ("spirits", 1, 1, [CARTER])]
     assert all(r.missing == [] for r in views.values() if r.refused is None)

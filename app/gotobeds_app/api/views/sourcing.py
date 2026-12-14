@@ -54,8 +54,8 @@ class SourcingView(BaseModel):
     comes_with: str | None
     """The calendar event it comes with, by its display name (the carter); None for the herb bed, which is always there,
     and for a forager."""
-    brought_by: str | None
-    """The forager who brings it, by display name; None for the herb bed and the cart."""
+    brought_by: PersonView | None
+    """The forager who brings it; None for the herb bed and the cart."""
     arrives: DayView | None
     """The day what it brings reaches stock, at that day's dawn, shown on the calendar; None when it comes at once."""
     hours: int
@@ -90,7 +90,7 @@ def _sourcing_view(state: engine.State, world: engine.World, offer: engine.Offer
     ingredients = {i.id: i for i in world.content.ingredients}
     after = engine.apply(state, engine.Source(s.id), world) if offer.refused is None else state
     event = next((e.name for e in world.calendar.events if e.id == s.supply.ref), None) if s.supply.kind == "event" else None
-    forager = next((v.name for v in world.content.villagers if v.id == s.supply.ref), None) if s.supply.kind == "forage" else None
+    forager = person(world.content, s.supply.ref) if s.supply.kind == "forage" and s.supply.ref is not None else None
     lots = world.content.lots
     said = lots.said if lots is not None and s.supply.kind == "event" and s.supply.ref == lots.event else None
     pays = [] if said is None else [PayView(**price_view(world, r).model_dump(), said=said[r], held=state.held(r)) for r in s.wants]

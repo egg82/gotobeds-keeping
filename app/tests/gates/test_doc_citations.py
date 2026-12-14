@@ -5,6 +5,9 @@ the prose around them.
 A reference to something not built yet is followed directly by `<!--planned-->`: it is skipped while its target is
 missing and fails once the target exists (remove the marker then). A reference into another repository is followed by
 `<!--external-->` and never checked. Do not drop the backticks to get past this test."""
+import fnmatch
+import functools
+import os
 import re
 from collections.abc import Callable
 from pathlib import Path
@@ -23,13 +26,23 @@ DOCS = [("docs/systems.md", 1),
         *[(f"docs/decisions/{p.name}", 1) for p in sorted((ROOT / "docs" / "decisions").glob("*.md"))]]
 
 
+@functools.cache
+def names_in_tree() -> frozenset[str]:
+    """Every file and directory name under the root, with SKIP_DIRS never entered."""
+    names: set[str] = set()
+    for _, dirnames, filenames in os.walk(ROOT):
+        dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]
+        names.update(dirnames, filenames)
+    return frozenset(names)
+
+
 def path_exists(token: str) -> bool:
     """Resolves against the repo root, docs, app or the package; a bare file name is looked for anywhere."""
     if token.startswith("~"):
         return True  # outside this repo
     if "/" in token:
         return any(list(b.glob(token.rstrip("/"))) for b in BASES)
-    return any(not SKIP_DIRS & set(p.parts) for p in ROOT.rglob(token))
+    return any(fnmatch.fnmatchcase(n, token) for n in names_in_tree())
 
 
 def check(text: str, exists: Callable[[str], bool]) -> tuple[list[str], int]:

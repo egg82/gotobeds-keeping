@@ -8,7 +8,7 @@ from gotobeds_app.services import shipped
 
 LIB = shipped()
 RULE = "Dry sage. It burns, and passes fire to every herb tied to it."
-PIECES = {"lettice_brother": "door", "wilf_agnes": "agnes", "ivy_husband": "months", "tom_bryony": "day", "hob_moss_gone": "step"}
+PIECES = {"lettice_brother": "door", "wilf_agnes": "agnes", "wilf_agnes_dare": "agnes", "ivy_husband": "months", "tom_bryony": "day", "hob_moss_gone": "step"}
 
 
 @pytest.mark.parametrize(("case_id", "piece"), PIECES.items())

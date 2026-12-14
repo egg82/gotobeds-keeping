@@ -5,15 +5,16 @@ Everyone else is all right only when no keeping, calling back or forgetting was 
 only for a patron whose way is finished, and never with one of its own patrons at the door; a mix only with both
 patrons' trust above 0, the ways its row requires finished, or unfinished, and the results its row's `when` names
 standing so; the marsh only from the walk's
-dawn. Once an ending is fixed a command changes nothing but the time (day, slot, hours, beat and turn), the scenes it
-records seen, and what that ending's own scenes write: the grimoire entries learned on them, by their being shown or by
+dawn; Nine nights with Ebba at the back step only once Bryony has said she won't cross the yard (`ebba_post_0`), which its
+dusk on the step repeats (`nine_dusk_step`). Once an ending is fixed a command changes nothing but the time (day, slot,
+hours, beat and turn), the scenes it records seen, and what that ending's own scenes write: the grimoire entries learned on them, by their being shown or by
 meeting their cast, and their steps exactly as `scene_step` writes them (docs/decisions/endings.md, "Once an ending is
 fixed, play is its own scenes")."""
 
 from dataclasses import fields, replace
 
-from gotobeds_app.engine import (Met, Reached, Shown, State, When, World, about_ending, ending, finishing_piece, holds,
-                                 scene_step, trust, walk_day, counter)
+from gotobeds_app.engine import (BACK_STEP, Met, Reached, Shown, State, When, World, about_ending, counter, ending,
+                                 finishing_piece, holds, post_on, scene_step, trust, walk_day)
 
 from ..showings import cast_of
 from ..violation import ENDING_FROZEN, ENDING_RULE, Violation
@@ -24,6 +25,8 @@ entries a scene of the fixed ending writes; `passed` too, but only by the beats 
 but only by the cast of the beats the command showed (the one at the counter and those it recorded)."""
 
 HARMFUL = ("keeping", "calling_back", "forgetting")
+YARD_REPORT = "ebba_post_0"
+"""Bryony's report, the one time she avoids the back door, that she won't cross the yard while Ebba stands at the step."""
 
 
 def _finished(state: State, world: World, patron: str) -> bool:
@@ -48,6 +51,8 @@ def broken_rule(state: State, world: World, reached: Reached) -> str | None:
         return f"{reached.id} reached with none of its patrons' ways finished"
     if reached.door is not None and reached.door in chosen:
         return f"{reached.id} has its own patron {reached.door} at the door"
+    if reached.id == "nine_nights" and post_on(state, state.day) == BACK_STEP and all(b != YARD_REPORT for b, _ in state.results):
+        return f"{reached.id} reached with Ebba at the back step and Bryony's report that she won't cross the yard unheard"
     return _broken_mix(state, world, reached) if reached.kind == "mix" else None
 
 

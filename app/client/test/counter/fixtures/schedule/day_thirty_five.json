@@ -93,6 +93,7 @@
     {
      "id": "bryony",
      "name": "Bryony Teale",
+     "called": "Bryony",
      "portrait": "bryony"
     }
    ],
@@ -199,6 +200,7 @@
     {
      "id": "wat",
      "name": "Wat Fenner",
+     "called": "Wat",
      "portrait": "wat"
     }
    ]

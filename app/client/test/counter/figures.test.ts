@@ -21,7 +21,7 @@ const doc = asDoc(new FakeDocument());
 const state = (wilfAfterNext as CommandResult).state;
 const counter = counterFrom(state);
 const eel = counter.visit!.trade!.holdings[0]!;
-const owing: HoldingView = { ...counter.visit!.trade!.holdings[1]!, owed: [{ villager: { id: 'bryony', name: 'Bryony', portrait: null }, left_after: 0 }] };
+const owing: HoldingView = { ...counter.visit!.trade!.holdings[1]!, owed: [{ villager: { id: 'bryony', name: 'Bryony', called: 'Bryony', portrait: null }, left_after: 0 }] };
 
 /** The figures under `node`, each checked for a words-only label that is not just its drawn text. */
 function labelled(node: FakeElement): FakeElement[] {

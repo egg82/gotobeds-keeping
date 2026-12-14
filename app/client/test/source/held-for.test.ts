@@ -12,16 +12,16 @@ import cartAfternoon from './fixtures/cart_afternoon.json';
 const lot = counterFrom(cartAfternoon as StateView).sourcing.find((s) => s.lot)!;
 const myrtle = lot.pays.find((p) => p.id === 'bog_myrtle')!;
 const sage = lot.pays.find((p) => p.id === 'sage')!;
-const lettice = { id: 'lettice', name: 'Lettice Crane', portrait: null };
+const lettice = { id: 'lettice', name: 'Lettice Crane', called: 'Lettice', portrait: null };
 const forgetting: HeldForView = { item: myrtle, villager: lettice, work: 'forgetting', remedy: null };
-const linctus: HeldForView = { item: sage, villager: { id: 'nan', name: 'Nan Teale', portrait: null }, work: 'remedy',
+const linctus: HeldForView = { item: sage, villager: { id: 'nan', name: 'Nan Teale', called: 'Nan', portrait: null }, work: 'remedy',
   remedy: { id: 'linctus', name: 'Chest linctus', kind: 'remedy' } };
 
 assert.equal(heldForText([]), null);
 assert.equal(heldForText([forgetting]), "Lettice's forgetting needs it.");
 assert.equal(heldForText([forgetting], 'Bog myrtle'), "Lettice's forgetting needs the bog myrtle.");
 assert.equal(heldForText([forgetting, linctus]), "Lettice's forgetting and Nan's chest linctus need it.");
-const tea: HeldForView = { item: { id: 'sleep_tea', name: 'Sleep tea', kind: 'remedy' }, villager: { id: 'bryony', name: 'Bryony Gran', portrait: null }, work: 'waiting',
+const tea: HeldForView = { item: { id: 'sleep_tea', name: 'Sleep tea', kind: 'remedy' }, villager: { id: 'bryony', name: 'Bryony Gran', called: 'Bryony', portrait: null }, work: 'waiting',
   remedy: { id: 'sleep_tea', name: 'Sleep tea', kind: 'remedy' } };
 assert.equal(heldForText([tea]), 'Bryony Gran is waiting on it.');
 assert.equal(heldForText([tea], 'Sleep tea'), 'Bryony Gran is waiting on the sleep tea.');
