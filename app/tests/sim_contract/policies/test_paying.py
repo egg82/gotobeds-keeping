@@ -10,7 +10,8 @@ from dataclasses import replace
 import pytest
 
 from gotobeds_app.content import Library
-from gotobeds_app.engine import Command, Open, Source, State, World, apply, lots_on
+from gotobeds_app.engine import Command, Open, Refused, Source, State, World, apply, lots_on
+from gotobeds_app.engine.supply.needs import held_for
 from gotobeds_app.engine.state import replace as state_with
 from gotobeds_app.sim import play
 from gotobeds_app.sim.guarantee.pays import policy_rows, run_fields
@@ -96,6 +97,25 @@ def test_the_wrapper_sets_pays_on_the_source_its_player_issues_and_the_engine_ta
         command = paying(_issuing(Source(LOT.id)), strategy)(state, LIB, WORLD, random.Random(1))
         assert command == Source(LOT.id, paid)
         assert apply(state, command, WORLD).held(paid) == 0
+
+
+@pytest.mark.xfail(strict=True, reason="#991: the sim player reads the label")
+def test_a_player_that_names_a_payment_never_names_one_the_lot_labels_held_for_a_promise() -> None:
+    state = _owing(_holding(CART, sleep_tea=1), "sleep_tea")
+    assert held_for(state, WORLD, "sleep_tea")
+    for strategy in STRATEGIES:
+        command = paying(_issuing(Source(LOT.id)), strategy)(state, LIB, WORLD, random.Random(1))
+        assert command == Source(LOT.id) and pays_with(state, WORLD, LOT, strategy) is None
+        with pytest.raises(Refused, match="held_for_promise"):
+            apply(state, command, WORLD)
+
+
+@pytest.mark.xfail(strict=True, reason="#991: the sim player reads the label")
+def test_a_player_that_names_a_payment_skips_a_held_want_labelled_held_for_when_another_is_held() -> None:
+    state = _owing(_holding(CART, sleep_tea=1, sage=1), "sleep_tea")
+    for strategy in STRATEGIES:
+        assert pays_with(state, WORLD, LOT, strategy) == "sage"
+        assert paying(_issuing(Source(LOT.id)), strategy)(state, LIB, WORLD, random.Random(1)) == Source(LOT.id, "sage")
 
 
 def test_the_wrapper_leaves_every_other_command_and_a_sourcing_that_wants_nothing_alone() -> None:
