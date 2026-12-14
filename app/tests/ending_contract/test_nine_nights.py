@@ -92,8 +92,8 @@ FAR_SCENES = {"nine_dusk", "nine_mornings", "nine_ebba_in"}
 """The nine nights where Ebba stands at the back step, and the ones where she is out on the causeway."""
 
 
-def _stepped(**kw) -> State:
-    return replace(_in(**kw), workings=_worked(8))
+def _stepped(results: tuple[tuple[str, str], ...] = (), terms: tuple[tuple[str, str], ...] = ()) -> State:
+    return replace(_in(results=results, terms=terms), workings=_worked(8))
 
 
 @pytest.mark.parametrize("workings", [0, 3, 8])

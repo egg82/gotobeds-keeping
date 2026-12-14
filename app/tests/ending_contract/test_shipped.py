@@ -90,9 +90,10 @@ def test_the_simulator_s_ending_check_goes_red_on_a_broken_rule():
 
 
 def test_nine_nights_at_the_back_step_needs_the_yard_report_heard():
-    state = _martinmas()
+    state, piece = _martinmas(), finishing_piece(_world(), "bryony")
+    assert piece is not None
     stepped = replace(state, workings=tuple((d, "forgetting") for d in range(100, 108)),
-                      learned=(*state.learned, (finishing_piece(_world(), "bryony").id, 89)))
+                      learned=(*state.learned, (piece.id, 89)))
     nine = Reached("nine_nights", "patron", "light", None)
     assert broken_rule(stepped, _world(), nine) == (
         "nine_nights reached with Ebba at the back step and Bryony's report that she won't cross the yard unheard")
