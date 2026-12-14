@@ -10,10 +10,10 @@ const promised = { visit: 'v', first: 'Bryony', view: { promise_broken: true, or
 assert.equal(letItGoTitle(promised), "Let Bryony's commission go?");
 assert.deepEqual(letItGoLines(promised), ['You promised Bryony this work. Letting it go breaks that promise, the same as missing its day, and Bryony will trust you less.']);
 
-const calling = { visit: 'v', first: 'Wat', view: { promise_broken: true, ordinary_customer: false, ring: "The mare's browband", no_second_chance: { id: 'wat', name: 'Wat Fenner', portrait: null } } };
+const calling = { visit: 'v', first: 'Wat', view: { promise_broken: true, ordinary_customer: false, ring: "The mare's browband", no_second_chance: { id: 'wat', name: 'Wat Fenner', called: 'Wat', portrait: null } } };
 assert.deepEqual(letItGoLines(calling).slice(1), ["The mare's browband goes back to Wat, and you can't call it back later.", "Wat won't offer to show you the calling again."]);
 
-const stay = { visit: 'v', first: 'Wat', view: { promise_broken: false, ordinary_customer: false, ring: "The mare's browband", no_second_chance: { id: 'wat', name: 'Wat Fenner', portrait: null } } };
+const stay = { visit: 'v', first: 'Wat', view: { promise_broken: false, ordinary_customer: false, ring: "The mare's browband", no_second_chance: { id: 'wat', name: 'Wat Fenner', called: 'Wat', portrait: null } } };
 assert.equal(letItGoTitle(stay), "Let the mare's browband go?");
 assert.deepEqual(letItGoLines(stay), ["Wat's commission has already lapsed, so this costs nothing more.", "The mare's browband goes back to Wat, and you can't call it back later.", "Wat won't offer to show you the calling again."]);
 

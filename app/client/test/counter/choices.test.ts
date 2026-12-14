@@ -177,11 +177,11 @@ assert.equal(asFake(shelfBar(asDoc(new FakeDocument()))).attrs['aria-label'], 'A
 // The card says whose serve it costs, from the visit's `who` (never its lines), in its text and its accessible name; with
 // the hours gone the hours left follow on their own row.
 const card = asFake(drawWork(asDoc(new FakeDocument()), here.visit, true, here.slot));
-const who = here.visit?.who[0]?.name.split(' ')[0] ?? '';
+const who = here.visit?.who[0]?.called ?? '';
 assert.deepEqual([who === '' ? null : card.querySelector<FakeElement>('.whose')?.text, card.attrs['role'], card.attrs['aria-label']],
   [`Serving ${who}`, 'group', `Serving ${who}`]);
 assert.equal(card.querySelector<FakeElement>('.cost-row')?.text, `Serving ${who} · Takes 1 h`, 'one row: whose, then what it takes');
-const renamed = asFake(drawWork(asDoc(new FakeDocument()), { ...here.visit!, who: [{ ...here.visit!.who[0]!, name: 'Agnes Cole' }] }, true, here.slot));
+const renamed = asFake(drawWork(asDoc(new FakeDocument()), { ...here.visit!, who: [{ ...here.visit!.who[0]!, name: 'Agnes Cole', called: 'Agnes' }] }, true, here.slot));
 assert.equal(renamed.attrs['aria-label'], 'Serving Agnes', 'the name follows the field');
 
 // An ask whose night work tonight can't fit: its night picks are left out and the shop says why, with the hours the view

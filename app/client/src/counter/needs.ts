@@ -7,7 +7,7 @@ import { capitalise } from './facts';
  * Bryony when asked": one source, by its `kind`. */
 export function sourceText(source: SourceView): string {
   if (source.kind === 'herb_bed') return "Ebba's herb bed, afternoons";
-  const first = source.who?.name.split(' ')[0] ?? source.name ?? '';
+  const first = source.who?.called ?? source.name ?? '';
   if (source.kind === 'trade') return `Traded by ${first}`;
   if (source.kind === 'forage') return `Foraged by ${first} when asked`;
   const days = source.weekdays.map(capitalise);

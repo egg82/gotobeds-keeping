@@ -106,7 +106,7 @@ export const NOT_KNOWN_IN_TIME = "You won't know how to make this before it's du
 
 /** `today`: the day number the note is read on, for when a villager calls back; `forgotEbba`: the book is no longer hers. */
 export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
-  const first = entry.villager.name.split(' ')[0] ?? entry.villager.name;
+  const first = entry.villager.called;
   return {
     visit: entry.visit,
     who: entry.villager.name,
@@ -115,7 +115,7 @@ export function noteOf(entry: LedgerView, today = 0, forgotEbba = false): Note {
     due: entry.calls_back !== null ? `${first} calls back for it ${callBackWhen(entry.calls_back, today)}.` : `By ${dayText(entry.due)}`,
     aside: entry.asidable ? { kind: 'set_aside', payload: { visit: entry.visit } } : null,
     move: entry.move !== null && !entry.asidable
-      ? { kind: 'move_aside', payload: { visit: entry.visit, source: entry.move.source }, remedy: entry.move.remedy.name, who: entry.move.villager.name.split(' ')[0] ?? entry.move.villager.name }
+      ? { kind: 'move_aside', payload: { visit: entry.visit, source: entry.move.source }, remedy: entry.move.remedy.name, who: entry.move.villager.called }
       : null,
     cartNext: cartNextText(entry),
     cartMissed: entry.cart_missed === null ? null : lineText(entry.cart_missed.line),

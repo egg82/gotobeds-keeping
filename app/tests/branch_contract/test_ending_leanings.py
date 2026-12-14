@@ -41,7 +41,7 @@ def test_a_scene_on_one_colouring_leans_toward_it_and_one_on_several_does_not():
 def test_the_memories_lean_works_every_forgetting_into_its_wish_kept():
     lean = forgettings(library())
     assert lean["lettice_forget"] == "brother_burnt" and lean["ivy_forget"] == "ivy_face_kept"
-    assert len(lean) == 5
+    assert lean["wilf_forget_dare"] == "wilf_eel_kept" and len(lean) == 6
 
 
 def test_a_ring_waited_on_lapsed_alone_is_left_unrenewed():

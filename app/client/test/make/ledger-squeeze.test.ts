@@ -11,7 +11,7 @@ const line = (text: string): LineView => ({ id: 'cart_line', speaker: { kind: 's
 const lacking = (orderedCart as CommandResult).state.ledger[0]!;
 const valerian = lacking.needs[0]!;
 const comfrey = { ...valerian, ingredient: { id: 'comfrey', name: 'Comfrey', icon: null } };
-const squeeze = (id: string) => ({ ingredient: { ...valerian.ingredient, id }, villager: { id: 'wilf', name: 'Wilf Fenn', portrait: null }, line: line("Wilf needs it too") });
+const squeeze = (id: string) => ({ ingredient: { ...valerian.ingredient, id }, villager: { id: 'wilf', name: 'Wilf Fenn', called: 'Wilf', portrait: null }, line: line("Wilf needs it too") });
 const needsOf = (entry: Entry) => asFake(drawLedger(asDoc(new FakeDocument()), [entry], () => {})).all().filter((e) => e.className === 'needs').map((e) => e.text);
 
 assert.deepEqual(needsOf({ ...lacking, squeeze: null }), ["Needs valerian · Ebba's herb bed, afternoons"], 'no squeeze, no ending');

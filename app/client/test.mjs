@@ -22,3 +22,7 @@ for (const file of files) {
 const { run: functionSizeGate } = await import('./gates/function-size.mjs');
 functionSizeGate();
 console.log('ok gates/function-size');
+
+const { run: noNameCutGate } = await import('./gates/no-name-cut.mjs');
+noNameCutGate();
+console.log('ok gates/no-name-cut');
