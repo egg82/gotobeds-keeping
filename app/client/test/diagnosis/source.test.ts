@@ -6,7 +6,7 @@ import type { CaseView, StateView } from '../../src/api';
 import { counterFrom } from '../../src/counter/facts';
 import { usesNeedsText } from '../../src/counter/needs';
 import type { Ui } from '../../src/diagnosis/draw/control';
-import { drawSurface, sourceLine, squeezeLine } from '../../src/diagnosis/draw/surface';
+import { drawSurface, serveHours, sourceLine, squeezeLine } from '../../src/diagnosis/draw/surface';
 import { EMPTY_PLAN, pickRemedy, readingOf, type Plan } from '../../src/diagnosis/reading';
 import { FakeDocument, asDoc, asFake, type FakeElement } from '../dom';
 import bryonyState from '../counter/fixtures/bryony_state.json';
@@ -54,3 +54,13 @@ assert.equal(squeezeLine(squeezed, 'sleep_tea'), 'Wilf is waiting on camphor too
 const squeezeFoot = asFake(drawSurface(asDoc(new FakeDocument()), uiFor(pickRemedy(EMPTY_PLAN, 'sleep_tea')), squeezed, null, false,
   { back: () => undefined, done: () => undefined })).querySelector<FakeElement>('.squeeze')?.text;
 assert.equal(squeezeFoot, 'Wilf is waiting on camphor too, and only one comes before Tuesday 17 March.');
+
+// A story answer that spends the shop's own time (#1100) shows its hour once picked, from `remedy_from`, and says nothing of a source.
+const story = { ...bryony, serve_hours: 0, remedy_from: [{ remedy: 'dry_burn', kind: 'story' as const, hours: 1, needs: [], squeeze: null }] };
+assert.equal(serveHours(story, null), 0, 'nothing before a remedy is picked');
+assert.equal(serveHours(story, 'dry_burn'), 1);
+assert.equal(sourceLine(story, 'dry_burn'), null);
+assert.equal(serveHours(customer, customer.remedy_from[0]!.remedy), customer.serve_hours, 'a customer keeps its own hours');
+const storyFoot = asFake(drawSurface(asDoc(new FakeDocument()), uiFor(pickRemedy(EMPTY_PLAN, 'dry_burn')), story, null, false,
+  { back: () => undefined, done: () => undefined })).querySelector<FakeElement>('.dx-cost')?.text;
+assert.ok(storyFoot?.includes('1 h'), 'the foot says what it takes');

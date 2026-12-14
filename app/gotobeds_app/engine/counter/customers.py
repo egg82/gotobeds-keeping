@@ -289,12 +289,12 @@ def has_come(state: State, world: World, visit: str) -> bool:
     return any(at == family_key(world.content, visit) and not (said == visit and day == state.day) for at, said, day in state.said)
 
 
-def serve_hours(world: World, visit: str) -> int:
-    """The hours a `Serve` of `visit` spends: `SERVE_HOURS` for an ordinary customer, else 0."""
-    return SERVE_HOURS if is_customer(world, visit) else 0
+def serve_hours(world: World, visit: str, outcome: str | None = None) -> int:
+    """The hours a `Serve` of `visit` spends: `SERVE_HOURS` for an ordinary customer, else the `hours` of the reply `outcome` leads to (0: free)."""
+    reply = world.content.visit_by_id[visit].on_outcome.get(outcome or "")
+    return SERVE_HOURS if is_customer(world, visit) else reply.hours if reply else 0
 
 
 def is_customer(world: World, beat: str) -> bool:
     """`beat` is one of the pool's visits."""
-    pool = world.content.customers
-    return pool is not None and beat in pool.visits
+    return (pool := world.content.customers) is not None and beat in pool.visits

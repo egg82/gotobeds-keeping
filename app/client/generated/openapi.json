@@ -7052,9 +7052,14 @@
             "type": "string",
             "enum": [
               "shelf",
-              "made"
+              "made",
+              "story"
             ],
             "title": "Kind"
+          },
+          "hours": {
+            "type": "integer",
+            "title": "Hours"
           },
           "needs": {
             "items": {
@@ -7078,6 +7083,7 @@
         "required": [
           "remedy",
           "kind",
+          "hours",
           "needs",
           "squeeze"
         ],
