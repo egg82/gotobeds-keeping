@@ -48,7 +48,7 @@ def test_the_notes_on_the_ending_day_then_a_patron_a_visit_through_the_last_week
     days = [(d, s) for d, s, _ in _seen(_in())]
     assert sorted(set(days)) == [(d, Slot.MORNING) for d in (ENDING_DAY, LADY_DAY, WAT, ABNER, LETTICE, CLEAR)]
     assert _on(_in(), LADY_DAY) == ["spread_bryony", "spread_bryony_married", "spread_bryony_route"]
-    assert _on(_in(), WAT) == ["spread_wat", "spread_kit_kept", "spread_sedge_wrong", "spread_wat_settles"]
+    assert _on(_in(), WAT) == ["spread_wat", "spread_kit_kept", "spread_sedge_none", "spread_wat_settles"]
     assert _on(_in(), ABNER) == ["spread_abner", "spread_maud_same"]
     assert _on(_in(), LETTICE) == ["spread_lettice", "spread_lettice_remembers", "spread_boy_walks",
                                    "spread_lettice_walks"]
@@ -145,13 +145,11 @@ SEDGE = ("sedge_ferry", "sedge_alms", "sedge_girl")
 
 
 def _sedge(rings: dict[str, str]) -> str:
-    """Wat's line on Mother Sedge's keepings: renewed elsewhere once one lapsed, the wrong one (the almswoman's) among
-    them when hers lapsed; otherwise his trade goes to a woman in Coldhythe."""
-    if rings["sedge_alms"] == "lapsed":
-        return "spread_sedge_wrong"
-    if "lapsed" in rings.values():
-        return "spread_sedge_ferry" if rings["sedge_ferry"] == "lapsed" else "spread_sedge_girl"
-    return "spread_sedge_none"
+    """Wat's line on Mother Sedge's keepings: each still hanging was renewed in Coldhythe by someone else (the wall froze
+    at the ending, so a ring renewed in year one fell due again), the almswoman's the wrong one; with none hanging his
+    trade goes to a woman in Coldhythe."""
+    hung = "".join(letter for ring, letter in zip(SEDGE, "fag") if rings[ring] == "hung")
+    return "spread_sedge_" + (hung or "none")
 
 
 def _with_rings(state: State, rings: dict[str, str]) -> State:
@@ -163,8 +161,13 @@ def _with_rings(state: State, rings: dict[str, str]) -> State:
     return replace(state, wall=wall, released=released)
 
 
+def test_mother_sedge_s_renewed_keepings_are_named_after_kit_and_a_ring_given_way_is_never_said_renewed():
+    hung = _with_rings(_in(), {"sedge_ferry": "hung", "sedge_alms": "hung", "sedge_girl": "lapsed"})
+    assert _on(hung, WAT) == ["spread_wat", "spread_kit_kept", "spread_sedge_fa", "spread_wat_settles"]
+
+
 def test_exactly_one_line_on_mother_sedge_s_keepings_for_every_way_her_rings_can_stand():
-    w, clauses = shipped_world(), ["spread_sedge_wrong", "spread_sedge_ferry", "spread_sedge_girl", "spread_sedge_none"]
+    w, clauses = shipped_world(), [f"spread_sedge_{s}" for s in ("fag", "fa", "ag", "a", "fg", "f", "g", "none")]
     combos = [dict[str, str](zip(SEDGE, c)) for c in product(RING_STATES, repeat=3)]
     assert {_sedge(c) for c in combos} == set(clauses)
     for rings in combos:

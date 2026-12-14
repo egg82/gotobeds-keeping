@@ -94,7 +94,7 @@ conditions, so each thing the endings must react to is already readable:
   (`{"way": "wat", "is": ["started"]}`, states `unstarted`, `started` and `finished`, read from the pieces written on
   that patron's page, `app/gotobeds_app/engine/standing/pages.py`). A piece can still be written before the ending, so only scenes wait on it;
 - where each of Mother Sedge's rings stands, for Wat's line in Spread thin, through a `when` on `ring`
-  (`{"ring": "sedge_alms", "is": ["lapsed"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
+  (`{"ring": "sedge_alms", "is": ["hung"]}`, states `unhung`, `hung`, `lapsed`, `let_go` and `released`, from the wall
   and `State.released`, `app/gotobeds_app/engine/back_room/wall.py`). Scenes only, as for `way`, and a mix's row `when`
   (Boots that fit reads Kit's ring), which `pick.py` reads through `ring_state` and `app/gotobeds_app/content/endings/checks.py` checks for a real ring.
 
@@ -346,6 +346,11 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   and Everyone else; Lettice's forgetting in Sent home, Led home and Spread thin; Bryony's wedding in Spread thin and
   Everyone else). The almswoman's release plays in Spread thin too: Wat's lines there about Mother Sedge's rings say who
   renews them, never that she was released, so nothing would be said twice.
+  The lines name the rings still `hung`, not the ones that `lapsed`: a ring renewed in year one falls due again on 15 or
+  19 March (days 407 and 411) and the wall froze at the ending, so Wat has someone in Coldhythe renew it, while a ring
+  that lapsed gave way in year one and the ferryman, the miller's girl or the almswoman is already told as gone
+  (`echo_sedge_ferry_gone`, `echo_sedge_girl_gone`, `echo_alms_ring_down`). One scene per set of hanging rings, and
+  `spread_sedge_none` when none hangs.
 
 An epilogue keyed on what a keeping did also keys on every later beat that lets that keeping go (playtest 6 forgot Moss
 and still heard her wait on the step; design session, #992). Moss's two lines play only while Hob's forgetting has not
