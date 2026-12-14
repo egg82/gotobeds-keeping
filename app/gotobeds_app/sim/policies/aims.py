@@ -110,10 +110,10 @@ def policy_aims(world: World, policy: Policy, aim: str | None, seed: int) -> tup
     out: list[Aim] = []
     for visit in world.content.visits:
         roll = rng.random()
-        if visit.kind not in LET_GO or days.get(visit.id, endings.day) >= endings.day:
+        if (visit.kind not in LET_GO and visit.id not in dict(policy.chooses)) or days.get(visit.id, endings.day) >= endings.day:
             continue
         if visit.id in aimed:
-            out.append((visit.id, LET_GO[visit.kind] if roll < policy.miss else _served(policy, visit, aimed[visit.id], slips)))
+            out.append((visit.id, LET_GO.get(visit.kind, "left") if roll < policy.miss else _served(policy, visit, aimed[visit.id], slips)))
         elif roll < policy.neglect:
             out.append((visit.id, LET_GO[visit.kind]))
     left = {v for v, _ in out}

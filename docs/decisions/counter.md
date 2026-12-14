@@ -667,6 +667,10 @@ ending of this result is due today" (`app/gotobeds_app/engine/counter/lapsing/po
 - **How often, decided in code** (`customers.json`, `echoes`, data the tuning pass adjusts): at most one pool echo a
   played day (`per_day`); at most one of each kind per villager a season (`per_season`); each villager's lines of one
   kind are said in turn, once each, then that kind is silent for the save.
+- **The newest ending with a line left.** The latest due ending is read only while one of its villager's scenes for that
+  result is yet to show; otherwise the next due ending with one is read instead, so a newer ending whose lines are all said
+  never hides an older one that still has its own (#1112: Amos turned away on day 184 and a promise of his lapsing on 185
+  left the first unplayed). A villager with nothing left to say reads quiet.
 - **Held, bounded.** An echo that finds its day full waits for the next played day with room, at most `hold` (3) played
   days past its first; then it is dropped, and the command route logs `pool_echo.dropped` with ids and counts.
 - **Held off an echo pair that reads its visit** (design ruling on #1080). An echo-pair day whose echo scenes read a
