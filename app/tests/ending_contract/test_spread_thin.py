@@ -83,8 +83,8 @@ def test_the_unmet_yesterday_scene_copies_the_unmet_same_scene_and_tells_the_yes
 
 def test_only_a_patron_whose_way_was_started_comes_in():
     alone = {d for d, _, _ in _seen(_in(learned=()))}
-    assert alone == {ENDING_DAY, LADY_DAY, CLEAR}
-    assert {d for d, _, _ in _seen(_in(learned=STARTED[1:2]))} == {ENDING_DAY, LADY_DAY, ABNER, CLEAR}
+    assert alone == {ENDING_DAY, LADY_DAY, LETTICE, CLEAR}
+    assert {d for d, _, _ in _seen(_in(learned=STARTED[1:2]))} == {ENDING_DAY, LADY_DAY, ABNER, LETTICE, CLEAR}
 
 
 def test_the_ending_day_reads_the_kept_rings_and_the_stuck_chalk_from_the_marsh_s_hold():
@@ -227,9 +227,9 @@ HELPED = {"boy_sleep_tea": "spread_boy_sleeps", "boy_awake": "spread_boy_home", 
 
 @pytest.mark.parametrize(("result", "clause"), HELPED.items())
 def test_her_boy_helped_brings_lettice_in_only_while_her_way_is_unstarted(result: str, clause: str):
-    assert _on(_in(results=(("lettice_son_walks", result),), learned=()), LETTICE) == ["spread_lettice_boy", clause]
+    assert _on(_in(results=(("lettice_son_walks", result),), learned=()), LETTICE) == ["spread_lettice_boy", clause, "spread_lettice_boy_remembers"]
     assert not {"spread_lettice_boy", clause} & set(_on(_in(results=(("lettice_son_walks", result),)), LETTICE))
-    assert _on(_in(results=(("lettice_son_walks", "boy_myrtle"),), learned=()), LETTICE) == []
+    assert _on(_in(results=(("lettice_son_walks", "boy_myrtle"),), learned=()), LETTICE) == ["spread_lettice_remembers_unstarted"]
 
 
 @pytest.mark.parametrize("colouring", COLOURINGS)
@@ -252,7 +252,7 @@ WALKING = ("boy_myrtle", "declined", "none")
 
 
 def _expected(forget: str, boy: str, started: bool) -> list[str]:
-    told = {"brother_burnt": "forgot", "declined": "remembers"}.get(forget)
+    told = "forgot" if forget == "brother_burnt" else "remembers"
     gone = "_gone" if forget == "brother_burnt" else ""
     if started:
         line = "spread_lettice_forgot" if forget == "brother_burnt" else "spread_lettice_remembers"
