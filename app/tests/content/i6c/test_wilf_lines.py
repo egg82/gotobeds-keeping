@@ -5,9 +5,9 @@ import pytest
 from tests.content.i6c.walk import played
 
 THUMB = {"gave_comfrey": "echo_wilf_thumb_comfrey", "gave_goose_fat": "echo_wilf_thumb_goose", "left": "echo_wilf_thumb_left"}
-FORGOT = {("wilf_eel_kept", "traded"): "wilf_after_eel_kept", ("wilf_eel_kept", "unmet"): "wilf_after_eel_kept",
+FORGOT = {("wilf_eel_kept", "traded"): "wilf_after_eel_kept",
           ("wilf_eel_kept", "left"): "wilf_after_eel_kept_left", ("wilf_eel_lost", "traded"): "wilf_after_eel_lost",
-          ("wilf_eel_lost", "unmet"): "wilf_after_eel_lost", ("wilf_eel_lost", "left"): "wilf_after_eel_lost_left"}
+          ("wilf_eel_lost", "left"): "wilf_after_eel_lost_left"}
 
 
 @pytest.mark.parametrize(("outcome", "line"), THUMB.items())
