@@ -1252,6 +1252,7 @@
   {"id": "close_cups_bells", "speaker": "shop", "mood": "neutral", "source": "design", "text": "On the shelf behind the bar at the Bells, the two cups you gave back stand upside down among the pots."},
   {"id": "close_cups_come_for", "speaker": "lettice", "mood": "neutral", "source": "design", "text": "I've come for my cups. You'd have drunk from that one, and now you needn't. Don't thank me, the bar wants opening."},
   {"id": "close_cups_cross", "speaker": "lettice", "mood": "neutral", "source": "design", "text": "You gave me my cups back. I was cross for a week."},
+  {"id": "close_cups_cross_again", "speaker": "lettice", "mood": "neutral", "source": "design", "text": "I asked you twice, and the second time you gave me my cups back. I was cross for a fortnight."},
   {"id": "close_abner_home", "speaker": "shop", "mood": "neutral", "source": "design", "text": "Ebba sets a jar of chest linctus on the counter. The label is in her own hand, and there's still fen mud on it from the third post."},
   {"id": "close_abner_stranger", "speaker": "shop", "mood": "neutral", "source": "design", "text": "She takes the chest linctus off the shelf, reads the label in her own hand, and smiles as if she has read it before."},
   {"id": "close_abner_away", "speaker": "abner", "mood": "neutral", "source": "design", "text": "I'm sorry. I took it out to the third post like I said and left it on the post. I'm afraid it was still there the next morning, so I've brought it back."},

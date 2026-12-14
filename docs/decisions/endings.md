@@ -334,6 +334,10 @@ whose `when` holds (the "first that applies" of a visit's news), unless the endi
   ["edge"]}`, the same function as the workings-to-spare figure on a working's price, `standing/costs.py`, `at_edge`),
   Lettice's cups, Abner's offer to carry something out (`abner_carried`, a pick at his offer), and the empty fifth line on
   Ebba's list;
+  The cups' second offer (`lettice_cups_again`) stands in the first offer's beat, so a scene keyed on `lettice_offers_cups`
+  already reads either offer; the kept scenes that say the cups stand unclaimed step aside for their `_again` sibling by
+  asking the second offer `unmet`, and Lettice's own line for the cups given back has a variant of its own
+  (`close_cups_home_returned_again`: she asked twice, and was cross for a fortnight, not a week);
 - the epilogue pool: one line per other choice, at most `most` of them (four; never more than five, which the parser
   holds), the first groups that hold in data order, so every replay plays the same ones. The order is the design
   session's: a person kept or called back first, then what was refused to someone's face, then releases, then counter
