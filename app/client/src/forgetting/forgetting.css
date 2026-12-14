@@ -9,6 +9,7 @@
 .th.hearth .th-goal { --fr: var(--f-hearth); color: var(--g8); }
 .th.hearth .th-guide { --fr: var(--f-hearth); }
 .th.hearth .th-foot .memories { display: block; color: var(--amb); }
+.th.hearth .th-foot .price { flex: 1 0 100%; order: -1; text-align: right; }
 .th.hearth .th-guide .price { color: var(--amb); opacity: 1; }
 
 /* The bundle: herbs at their places, the threads under them, a knot at each thread's middle. */
