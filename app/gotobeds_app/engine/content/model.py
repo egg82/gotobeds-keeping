@@ -7,6 +7,7 @@ from types import MappingProxyType
 
 from .model_days import News
 from .model_when import When
+from .model_stock import Term
 
 
 @dataclass(frozen=True)
@@ -173,21 +174,6 @@ class Reply:
     def owes_work(self) -> bool:
         """This outcome leaves the visit owed: a remedy to hand over, or night work."""
         return self.hands_over is not None or self.at_night
-
-
-@dataclass(frozen=True)
-class Term:
-    """One thing the shopkeeper may ask a patron for night work: `kind` is `"rarity"` (`brings` goes into stock),
-    `"secret"` (the grimoire entry whose `learned` is `{"paid": id}` is written) or `"nothing"`, paid when the work
-    concludes. `name` is what the choice says (display text); `line` is the patron's answer."""
-    id: str
-    kind: str
-    name: str
-    line: str
-    brings: tuple[tuple[str, int], ...] = ()
-    """A rarity's (ingredient id, count) pairs; empty for any other kind."""
-    trust: tuple[str, ...] = ()
-    """The bands of the paying patron's trust it is offered in (`standing/patrons.py`); empty for every band."""
 
 
 @dataclass(frozen=True)
