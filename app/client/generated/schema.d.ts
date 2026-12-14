@@ -1922,6 +1922,8 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+            /** Called */
+            called: string;
             /** Portrait */
             portrait: string | null;
         };
@@ -2399,8 +2401,7 @@ export interface components {
             verb: string;
             /** Comes With */
             comes_with: string | null;
-            /** Brought By */
-            brought_by: string | null;
+            brought_by: components["schemas"]["PersonView"] | null;
             arrives: components["schemas"]["DayView"] | null;
             /** Hours */
             hours: number;

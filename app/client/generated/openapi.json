@@ -6355,6 +6355,10 @@
             "type": "string",
             "title": "Name"
           },
+          "called": {
+            "type": "string",
+            "title": "Called"
+          },
           "portrait": {
             "anyOf": [
               {
@@ -6371,6 +6375,7 @@
         "required": [
           "id",
           "name",
+          "called",
           "portrait"
         ],
         "title": "PersonView",
@@ -7872,13 +7877,12 @@
           "brought_by": {
             "anyOf": [
               {
-                "type": "string"
+                "$ref": "#/components/schemas/PersonView"
               },
               {
                 "type": "null"
               }
-            ],
-            "title": "Brought By"
+            ]
           },
           "arrives": {
             "anyOf": [

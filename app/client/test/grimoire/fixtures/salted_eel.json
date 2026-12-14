@@ -133,6 +133,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -164,6 +165,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -327,12 +329,14 @@
    "villager": {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    },
    "book": {
     "villager": {
      "id": "bryony",
      "name": "Bryony Teale",
+     "called": "Bryony",
      "portrait": "bryony"
     },
     "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
@@ -367,6 +371,7 @@
      "who": {
       "id": "bryony",
       "name": "Bryony Teale",
+      "called": "Bryony",
       "portrait": "bryony"
      },
      "closed_by": null,
@@ -378,12 +383,14 @@
    "villager": {
     "id": "ebba",
     "name": "Ebba",
+    "called": "Ebba",
     "portrait": null
    },
    "book": {
     "villager": {
      "id": "ebba",
      "name": "Ebba",
+     "called": "Ebba",
      "portrait": null
     },
     "trades": "She kept this shop and traded with the whole village.",
@@ -406,12 +413,14 @@
    "villager": {
     "id": "ivy",
     "name": "Ivy Pask",
+    "called": "Ivy",
     "portrait": "ivy"
    },
    "book": {
     "villager": {
      "id": "ivy",
      "name": "Ivy Pask",
+     "called": "Ivy",
      "portrait": "ivy"
     },
     "trades": "She pays in eggs from her hens.",
@@ -448,6 +457,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -483,6 +493,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -498,12 +509,14 @@
    "villager": {
     "id": "josiah",
     "name": "Josiah Thurlow",
+    "called": "Josiah",
     "portrait": "josiah"
    },
    "book": {
     "villager": {
      "id": "josiah",
      "name": "Josiah Thurlow",
+     "called": "Josiah",
      "portrait": "josiah"
     },
     "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
@@ -542,6 +555,7 @@
      "who": {
       "id": "josiah",
       "name": "Josiah Thurlow",
+      "called": "Josiah",
       "portrait": "josiah"
      },
      "closed_by": null,
@@ -577,6 +591,7 @@
      "who": {
       "id": "josiah",
       "name": "Josiah Thurlow",
+      "called": "Josiah",
       "portrait": "josiah"
      },
      "closed_by": null,
@@ -612,6 +627,7 @@
      "who": {
       "id": "josiah",
       "name": "Josiah Thurlow",
+      "called": "Josiah",
       "portrait": "josiah"
      },
      "closed_by": null,
@@ -623,12 +639,14 @@
    "villager": {
     "id": "wilf",
     "name": "Wilf Saberton",
+    "called": "Wilf",
     "portrait": "wilf"
    },
    "book": {
     "villager": {
      "id": "wilf",
      "name": "Wilf Saberton",
+     "called": "Wilf",
      "portrait": "wilf"
     },
     "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
@@ -663,6 +681,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -694,6 +713,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -707,6 +727,7 @@
    "patron": {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    },
    "pieces": [

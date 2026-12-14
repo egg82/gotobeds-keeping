@@ -31,7 +31,7 @@ const passedUnseen = (beat: AheadView): boolean => beat.effect === 'unseen' && b
 function unseenLine(preview: EndSlotPreviewView, slot: SlotFacts): string | null {
   const unseen = preview.ahead.filter((beat) => passedUnseen(beat));
   if (unseen.length === 0) return null;
-  const first = [...new Set(unseen.flatMap((beat) => beat.who.map((p) => p.name.split(' ')[0] ?? p.name)))];
+  const first = [...new Set(unseen.flatMap((beat) => beat.who.map((p) => p.called)))];
   const shop = unseen.some((beat) => beat.who.length === 0);
   const when = slotPhrase(slot.id);
   const withWho = first.length === 0 ? '' : `with ${listed(first)}`;

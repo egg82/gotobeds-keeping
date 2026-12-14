@@ -84,7 +84,7 @@ assert.ok(slackRing !== undefined && slackRing.renewal !== null);
 assert.equal(slackRing.renewal.years, slackState.costs.next_keeping_years, 'the price is the next keeping, from the API');
 assert.equal(slackRing.asked_by.portrait, 'wat');
 assert.equal(ringFacts(slackRing, slackState.costs).face, null, "the patron's face is never the ring's");
-assert.equal(ringFacts({ ...slackRing, kept: { id: 'nan', name: 'Nan Teale', portrait: 'nan' } }, slackState.costs).face, 'nan');
+assert.equal(ringFacts({ ...slackRing, kept: { id: 'nan', name: 'Nan Teale', called: 'Nan', portrait: 'nan' } }, slackState.costs).face, 'nan');
 assert.equal(ringFacts({ ...slackRing, renewal: { ...slackRing.renewal, workable: false } }, slackState.costs).renew?.workable, false);
 
 // Renewed: the ring hangs tight again a year on (its date says so), the years are paid, and nothing is offered to renew.
@@ -119,7 +119,7 @@ assert.equal(ringFacts({ ...kit, let_lapse: true, renewal: null }, before.costs)
 
 // A lapsed calling that stays has no due day (the API sends `due` null and `stays_until` its last day, with the
 // calendar's weekday): the slip names Wat and the last night, not a deadline.
-const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', left_with_you: 'the band', villager: { id: 'wat', name: 'Wat Fenner', portrait: null },
+const stays: CallWorkView = { visit: 'v', calling: 'c', ring: 'r', name: 'The band', left_with_you: 'the band', villager: { id: 'wat', name: 'Wat Fenner', called: 'Wat', portrait: null },
   due: null, stays_until: { ...before.ledger[0]!.due, weekday: 'friday' },
   let_go: { promise_broken: false, ordinary_customer: false, ring: 'The band', no_second_chance: null }, hours: 6, years: 3, workable: true, refused: null, sticks_mark: null, mark_on: null, flips_mark: false,
   first: true };

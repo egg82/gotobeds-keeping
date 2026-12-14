@@ -31,6 +31,7 @@
    "villager": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "ring": "The mare's browband",

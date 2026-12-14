@@ -8,7 +8,7 @@ from .play import CASE, SERVE, Maker, keys_anywhere, start
 
 PROMISE: dict[str, object] = {"visit": CASE, "condition": "bryony_sleepless", "remedy": "sleep_tea"}
 """The sleep tea promised to her at the counter: her commission, owing the tea, due twelve days on."""
-BRYONY = {"id": "bryony", "name": "Bryony Teale", "portrait": "bryony"}
+BRYONY = {"id": "bryony", "name": "Bryony Teale", "called": "Bryony", "portrait": "bryony"}
 WAT = "wat_kit_renewal"
 TOM = "bryony_tom_cough"
 DUE_KEYS = {"day", "month", "day_of_month", "weekday", "years_ahead", "feast", "village_names", "moon", "events", "closed", "season", "weather"}

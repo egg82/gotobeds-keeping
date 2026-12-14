@@ -53,3 +53,11 @@ def test_no_api_view_cuts_a_name_into_words_itself() -> None:
     files = sorted(API.rglob("*.py"))
     assert len(files) > 20 and cuts_a_name("who = person(c, v).name.split(' ')[0]"), "the scan would pass on nothing"
     assert [f.name for f in files if cuts_a_name(f.read_text())] == []
+
+
+def test_the_person_view_carries_called_so_the_page_never_cuts_a_name() -> None:
+    from gotobeds_app.api.views.items import person
+
+    cobb = person(LIB.content, "cobb")
+    assert (cobb.name, cobb.called) == ("Pellam Cobb", "Cobb")
+    assert all(person(LIB.content, v.id).called == engine.called_name(LIB.content, v.id) for v in LIB.content.villagers)

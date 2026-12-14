@@ -20,6 +20,7 @@
    "villager": {
     "id": "lettice",
     "name": "Lettice Crane",
+    "called": "Lettice",
     "portrait": "lettice"
    },
    "due": {
@@ -222,6 +223,7 @@
    "asked_by": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "kept": null,
@@ -283,11 +285,13 @@
    "asked_by": {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    },
    "kept": {
     "id": "nan",
     "name": "Nan Teale",
+    "called": "Nan",
     "portrait": "nan"
    },
    "due": {
@@ -336,6 +340,7 @@
    "asked_by": {
     "id": "abner",
     "name": "Abner Thew",
+    "called": "Abner",
     "portrait": "abner"
    },
    "kept": null,
@@ -351,6 +356,7 @@
    "asked_by": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "kept": null,
@@ -418,6 +424,7 @@
    "asked_by": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "kept": null,
@@ -627,6 +634,7 @@
    {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    }
   ],
@@ -641,6 +649,7 @@
    "patron": {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    },
    "trust": 4
@@ -649,6 +658,7 @@
    "patron": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "trust": 2
@@ -657,6 +667,7 @@
    "patron": {
     "id": "lettice",
     "name": "Lettice Crane",
+    "called": "Lettice",
     "portrait": "lettice"
    },
    "trust": 4
@@ -665,6 +676,7 @@
    "patron": {
     "id": "abner",
     "name": "Abner Thew",
+    "called": "Abner",
     "portrait": "abner"
    },
    "trust": 1
@@ -1110,6 +1122,7 @@
     {
      "id": "lettice",
      "name": "Lettice Crane",
+     "called": "Lettice",
      "portrait": "lettice"
     }
    ],

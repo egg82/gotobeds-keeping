@@ -5,7 +5,6 @@
 import type { WeekDayView } from '../../api';
 import { capitalise, dayNumber } from '../facts';
 import { el } from '../dom';
-import { firstName } from '../source/rows';
 import './strip.css';
 
 function cell(doc: Document, d: WeekDayView, today: boolean): HTMLElement {
@@ -14,7 +13,7 @@ function cell(doc: Document, d: WeekDayView, today: boolean): HTMLElement {
   for (const name of d.day.village_names) li.append(el(doc, 'span', 'what', name));
   if (d.last_day && d.day.feast !== null) li.append(el(doc, 'span', 'what last', d.day.feast.name));
   if (d.event !== null && d.day.feast !== null) li.append(el(doc, 'span', 'what', d.day.feast.name), el(doc, 'span', 'what', d.event));
-  for (const who of d.due) li.append(el(doc, 'span', 'due', `${firstName(who.name)} due`));
+  for (const who of d.due) li.append(el(doc, 'span', 'due', `${who.called} due`));
   for (const ring of d.rings) li.append(el(doc, 'span', 'due', `${ring} due`));
   const said = [today ? 'today' : '', d.played ? '' : 'passes by'].filter((t) => t !== '');
   if (said.length > 0) li.append(el(doc, 'span', 'sr', said.join(', ')));

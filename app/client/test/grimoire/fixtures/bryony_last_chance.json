@@ -137,6 +137,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -243,12 +244,14 @@
    "villager": {
     "id": "abner",
     "name": "Abner Thew",
+    "called": "Abner",
     "portrait": "abner"
    },
    "book": {
     "villager": {
      "id": "abner",
      "name": "Abner Thew",
+     "called": "Abner",
      "portrait": "abner"
     },
     "trades": "He thatches roofs, and he pays whatever we ask and says sorry as he pays it.",
@@ -289,6 +292,7 @@
      "who": {
       "id": "abner",
       "name": "Abner Thew",
+      "called": "Abner",
       "portrait": "abner"
      },
      "closed_by": null,
@@ -304,12 +308,14 @@
    "villager": {
     "id": "amos",
     "name": "Amos Rook",
+    "called": "Amos",
     "portrait": "amos"
    },
    "book": {
     "villager": {
      "id": "amos",
      "name": "Amos Rook",
+     "called": "Amos",
      "portrait": "amos"
     },
     "trades": "He brings a pear every autumn, because Ebba liked them.",
@@ -344,6 +350,7 @@
      "who": {
       "id": "amos",
       "name": "Amos Rook",
+      "called": "Amos",
       "portrait": "amos"
      },
      "closed_by": null,
@@ -375,6 +382,7 @@
      "who": {
       "id": "amos",
       "name": "Amos Rook",
+      "called": "Amos",
       "portrait": "amos"
      },
      "closed_by": null,
@@ -414,6 +422,7 @@
      "who": {
       "id": "amos",
       "name": "Amos Rook",
+      "called": "Amos",
       "portrait": "amos"
      },
      "closed_by": null,
@@ -457,6 +466,7 @@
      "who": {
       "id": "amos",
       "name": "Amos Rook",
+      "called": "Amos",
       "portrait": "amos"
      },
      "closed_by": null,
@@ -496,6 +506,7 @@
      "who": {
       "id": "amos",
       "name": "Amos Rook",
+      "called": "Amos",
       "portrait": "amos"
      },
      "closed_by": null,
@@ -535,6 +546,7 @@
      "who": {
       "id": "amos",
       "name": "Amos Rook",
+      "called": "Amos",
       "portrait": "amos"
      },
      "closed_by": null,
@@ -574,6 +586,7 @@
      "who": {
       "id": "amos",
       "name": "Amos Rook",
+      "called": "Amos",
       "portrait": "amos"
      },
      "closed_by": null,
@@ -605,6 +618,7 @@
      "who": {
       "id": "amos",
       "name": "Amos Rook",
+      "called": "Amos",
       "portrait": "amos"
      },
      "closed_by": null,
@@ -644,6 +658,7 @@
      "who": {
       "id": "amos",
       "name": "Amos Rook",
+      "called": "Amos",
       "portrait": "amos"
      },
      "closed_by": null,
@@ -659,12 +674,14 @@
    "villager": {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    },
    "book": {
     "villager": {
      "id": "bryony",
      "name": "Bryony Teale",
+     "called": "Bryony",
      "portrait": "bryony"
     },
     "trades": "She brings what grows along Ebba's old paths through the marsh, and takes honey and salve for it.",
@@ -699,6 +716,7 @@
      "who": {
       "id": "bryony",
       "name": "Bryony Teale",
+      "called": "Bryony",
       "portrait": "bryony"
      },
      "closed_by": null,
@@ -741,6 +759,7 @@
      "who": {
       "id": "bryony",
       "name": "Bryony Teale",
+      "called": "Bryony",
       "portrait": "bryony"
      },
      "closed_by": null,
@@ -776,6 +795,7 @@
      "who": {
       "id": "bryony",
       "name": "Bryony Teale",
+      "called": "Bryony",
       "portrait": "bryony"
      },
      "closed_by": null,
@@ -815,6 +835,7 @@
      "who": {
       "id": "nan",
       "name": "Nan Teale",
+      "called": "Nan",
       "portrait": "nan"
      },
      "closed_by": null,
@@ -850,6 +871,7 @@
      "who": {
       "id": "bryony",
       "name": "Bryony Teale",
+      "called": "Bryony",
       "portrait": "bryony"
      },
      "closed_by": null,
@@ -865,12 +887,14 @@
    "villager": {
     "id": "ebba",
     "name": "Ebba",
+    "called": "Ebba",
     "portrait": null
    },
    "book": {
     "villager": {
      "id": "ebba",
      "name": "Ebba",
+     "called": "Ebba",
      "portrait": null
     },
     "trades": "She kept this shop and traded with the whole village.",
@@ -893,12 +917,14 @@
    "villager": {
     "id": "hob",
     "name": "Hob Dunnage",
+    "called": "Hob",
     "portrait": "hob"
    },
    "book": {
     "villager": {
      "id": "hob",
      "name": "Hob Dunnage",
+     "called": "Hob",
      "portrait": "hob"
     },
     "trades": "He pays for his chest syrup in butter from his dairy.",
@@ -937,6 +963,7 @@
      "who": {
       "id": "hob",
       "name": "Hob Dunnage",
+      "called": "Hob",
       "portrait": "hob"
      },
      "closed_by": null,
@@ -972,6 +999,7 @@
      "who": {
       "id": "hob",
       "name": "Hob Dunnage",
+      "called": "Hob",
       "portrait": "hob"
      },
      "closed_by": null,
@@ -1011,6 +1039,7 @@
      "who": {
       "id": "hob",
       "name": "Hob Dunnage",
+      "called": "Hob",
       "portrait": "hob"
      },
      "closed_by": null,
@@ -1050,6 +1079,7 @@
      "who": {
       "id": "hob",
       "name": "Hob Dunnage",
+      "called": "Hob",
       "portrait": "hob"
      },
      "closed_by": null,
@@ -1089,6 +1119,7 @@
      "who": {
       "id": "hob",
       "name": "Hob Dunnage",
+      "called": "Hob",
       "portrait": "hob"
      },
      "closed_by": null,
@@ -1128,6 +1159,7 @@
      "who": {
       "id": "hob",
       "name": "Hob Dunnage",
+      "called": "Hob",
       "portrait": "hob"
      },
      "closed_by": null,
@@ -1167,6 +1199,7 @@
      "who": {
       "id": "hob",
       "name": "Hob Dunnage",
+      "called": "Hob",
       "portrait": "hob"
      },
      "closed_by": null,
@@ -1206,6 +1239,7 @@
      "who": {
       "id": "hob",
       "name": "Hob Dunnage",
+      "called": "Hob",
       "portrait": "hob"
      },
      "closed_by": null,
@@ -1245,6 +1279,7 @@
      "who": {
       "id": "hob",
       "name": "Hob Dunnage",
+      "called": "Hob",
       "portrait": "hob"
      },
      "closed_by": null,
@@ -1260,12 +1295,14 @@
    "villager": {
     "id": "ivy",
     "name": "Ivy Pask",
+    "called": "Ivy",
     "portrait": "ivy"
    },
    "book": {
     "villager": {
      "id": "ivy",
      "name": "Ivy Pask",
+     "called": "Ivy",
      "portrait": "ivy"
     },
     "trades": "She pays in eggs from her hens.",
@@ -1302,6 +1339,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -1337,6 +1375,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -1376,6 +1415,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -1415,6 +1455,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -1458,6 +1499,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -1497,6 +1539,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -1536,6 +1579,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -1575,6 +1619,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -1614,6 +1659,7 @@
      "who": {
       "id": "ivy",
       "name": "Ivy Pask",
+      "called": "Ivy",
       "portrait": "ivy"
      },
      "closed_by": null,
@@ -1629,12 +1675,14 @@
    "villager": {
     "id": "josiah",
     "name": "Josiah Thurlow",
+    "called": "Josiah",
     "portrait": "josiah"
    },
    "book": {
     "villager": {
      "id": "josiah",
      "name": "Josiah Thurlow",
+     "called": "Josiah",
      "portrait": "josiah"
     },
     "trades": "He carts salt, spirits and bottles up from Coldhythe on Tuesdays and Fridays, and takes back whatever we have bottled.",
@@ -1673,6 +1721,7 @@
      "who": {
       "id": "josiah",
       "name": "Josiah Thurlow",
+      "called": "Josiah",
       "portrait": "josiah"
      },
      "closed_by": null,
@@ -1708,6 +1757,7 @@
      "who": {
       "id": "josiah",
       "name": "Josiah Thurlow",
+      "called": "Josiah",
       "portrait": "josiah"
      },
      "closed_by": null,
@@ -1743,6 +1793,7 @@
      "who": {
       "id": "josiah",
       "name": "Josiah Thurlow",
+      "called": "Josiah",
       "portrait": "josiah"
      },
      "closed_by": null,
@@ -1782,6 +1833,7 @@
      "who": {
       "id": "josiah",
       "name": "Josiah Thurlow",
+      "called": "Josiah",
       "portrait": "josiah"
      },
      "closed_by": null,
@@ -1821,6 +1873,7 @@
      "who": {
       "id": "josiah",
       "name": "Josiah Thurlow",
+      "called": "Josiah",
       "portrait": "josiah"
      },
      "closed_by": null,
@@ -1836,12 +1889,14 @@
    "villager": {
     "id": "lettice",
     "name": "Lettice Crane",
+    "called": "Lettice",
     "portrait": "lettice"
    },
    "book": {
     "villager": {
      "id": "lettice",
      "name": "Lettice Crane",
+     "called": "Lettice",
      "portrait": "lettice"
     },
     "trades": "She takes bitters for the inn's ale and sleep tea for herself, and pays in suppers at the Five Bells.",
@@ -1880,6 +1935,7 @@
      "who": {
       "id": "bryony",
       "name": "Bryony Teale",
+      "called": "Bryony",
       "portrait": "bryony"
      },
      "closed_by": null,
@@ -1915,6 +1971,7 @@
      "who": {
       "id": "lettice",
       "name": "Lettice Crane",
+      "called": "Lettice",
       "portrait": "lettice"
      },
      "closed_by": null,
@@ -1946,6 +2003,7 @@
      "who": {
       "id": "lettice",
       "name": "Lettice Crane",
+      "called": "Lettice",
       "portrait": "lettice"
      },
      "closed_by": null,
@@ -1977,6 +2035,7 @@
      "who": {
       "id": "lettice",
       "name": "Lettice Crane",
+      "called": "Lettice",
       "portrait": "lettice"
      },
      "closed_by": null,
@@ -1992,12 +2051,14 @@
    "villager": {
     "id": "nan",
     "name": "Nan Teale",
+    "called": "Nan",
     "portrait": "nan"
    },
    "book": {
     "villager": {
      "id": "nan",
      "name": "Nan Teale",
+     "called": "Nan",
      "portrait": "nan"
     },
     "trades": "She comes in for chest linctus, and gives her opinions for nothing.",
@@ -2036,6 +2097,7 @@
      "who": {
       "id": "nan",
       "name": "Nan Teale",
+      "called": "Nan",
       "portrait": "nan"
      },
      "closed_by": null,
@@ -2071,6 +2133,7 @@
      "who": {
       "id": "nan",
       "name": "Nan Teale",
+      "called": "Nan",
       "portrait": "nan"
      },
      "closed_by": null,
@@ -2110,6 +2173,7 @@
      "who": {
       "id": "nan",
       "name": "Nan Teale",
+      "called": "Nan",
       "portrait": "nan"
      },
      "closed_by": null,
@@ -2121,12 +2185,14 @@
    "villager": {
     "id": "cobb",
     "name": "Pellam Cobb",
+    "called": "Cobb",
     "portrait": "cobb"
    },
    "book": {
     "villager": {
      "id": "cobb",
      "name": "Pellam Cobb",
+     "called": "Cobb",
      "portrait": "cobb"
     },
     "trades": "He buys nothing. He weighs what is on the shelves and writes it down.",
@@ -2163,6 +2229,7 @@
      "who": {
       "id": "cobb",
       "name": "Pellam Cobb",
+      "called": "Cobb",
       "portrait": "cobb"
      },
      "closed_by": null,
@@ -2198,6 +2265,7 @@
      "who": {
       "id": "cobb",
       "name": "Pellam Cobb",
+      "called": "Cobb",
       "portrait": "cobb"
      },
      "closed_by": null,
@@ -2209,12 +2277,14 @@
    "villager": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "book": {
     "villager": {
      "id": "wat",
      "name": "Wat Fenner",
+     "called": "Wat",
      "portrait": "wat"
     },
     "trades": "He pays for what he takes with cartloads of stable muck for the herb bed.",
@@ -2253,6 +2323,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
+      "called": "Wat",
       "portrait": "wat"
      },
      "closed_by": null,
@@ -2288,6 +2359,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
+      "called": "Wat",
       "portrait": "wat"
      },
      "closed_by": null,
@@ -2323,6 +2395,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
+      "called": "Wat",
       "portrait": "wat"
      },
      "closed_by": null,
@@ -2362,6 +2435,7 @@
      "who": {
       "id": "wat",
       "name": "Wat Fenner",
+      "called": "Wat",
       "portrait": "wat"
      },
      "closed_by": null,
@@ -2377,12 +2451,14 @@
    "villager": {
     "id": "wilf",
     "name": "Wilf Saberton",
+    "called": "Wilf",
     "portrait": "wilf"
    },
    "book": {
     "villager": {
      "id": "wilf",
      "name": "Wilf Saberton",
+     "called": "Wilf",
      "portrait": "wilf"
     },
     "trades": "He sells eels from his trap and takes salve for the reed cuts on his hands.",
@@ -2417,6 +2493,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -2448,6 +2525,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -2483,6 +2561,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -2522,6 +2601,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -2561,6 +2641,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -2600,6 +2681,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -2639,6 +2721,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -2670,6 +2753,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -2709,6 +2793,7 @@
      "who": {
       "id": "wilf",
       "name": "Wilf Saberton",
+      "called": "Wilf",
       "portrait": "wilf"
      },
      "closed_by": null,
@@ -2726,6 +2811,7 @@
    "patron": {
     "id": "bryony",
     "name": "Bryony Teale",
+    "called": "Bryony",
     "portrait": "bryony"
    },
    "pieces": [
@@ -2813,6 +2899,7 @@
     "who": {
      "id": "bryony",
      "name": "Bryony Teale",
+     "called": "Bryony",
      "portrait": "bryony"
     },
     "by": {
@@ -2842,6 +2929,7 @@
    "patron": {
     "id": "wat",
     "name": "Wat Fenner",
+    "called": "Wat",
     "portrait": "wat"
    },
    "pieces": [
@@ -2887,6 +2975,7 @@
    "patron": {
     "id": "abner",
     "name": "Abner Thew",
+    "called": "Abner",
     "portrait": "abner"
    },
    "pieces": [
@@ -2925,6 +3014,7 @@
    "patron": {
     "id": "lettice",
     "name": "Lettice Crane",
+    "called": "Lettice",
     "portrait": "lettice"
    },
    "pieces": [
@@ -2957,6 +3047,7 @@
     "who": {
      "id": "lettice",
      "name": "Lettice Crane",
+     "called": "Lettice",
      "portrait": "lettice"
     },
     "by": {
