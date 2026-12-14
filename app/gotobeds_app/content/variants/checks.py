@@ -7,6 +7,7 @@
 - `variant_without_when` there for a variant scene with no `when` (a variant line cannot be written without one).
 - `base_steps_aside_by_hand` at `scenes[i].when` (`when[j]` in a list), or `visits[i].<opening|request>[j].when`, for a
   condition of a base's own `when` on a beat its variants key: the order steps it aside, so it lists no states for that.
+  A beat the base and every variant key with exactly the same states is shared, and not refused.
 - `base_never_comes` at `scenes[i].variants` for a base whose variants name every state it could read of a beat they
   key (`reads.py`): it is never played.
 - `variant_points_elsewhere` at `visits[i].request[j].variants[k]` for a request line variant whose spans' `points_at` differ from
@@ -18,7 +19,7 @@ from ...engine import Content, Line, Scene, Visit, When
 from ..problem import Problem
 from ..when_checks import conditions
 from .paths import line_at
-from .reads import keyed
+from .reads import beats_of, keyed, shared
 
 
 def check_variants(content: Content) -> Iterator[Problem]:
@@ -72,7 +73,8 @@ def _lines(content: Content, visit: Visit, where: str) -> Iterator[Problem]:
         for j, members in enumerate(before):
             if not members or (j + 1 < len(before) and j in before[j + 1]):
                 continue
-            key = {c.beat for k in members if (w := whens[k]) is not None for c in w.conditions if c.beat is not None}
+            named = [whens[k] for k in members]
+            key = {b for w in named for b in beats_of(w)} - shared(whens[j], named)
             yield from _by_hand(whens[j], f"{where}.{line_at(field, before, j)}.when", key)
             if field == "request":
                 base = _points(content.line_by_id.get(ids[j]))

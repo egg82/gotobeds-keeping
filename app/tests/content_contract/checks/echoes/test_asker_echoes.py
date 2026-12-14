@@ -49,8 +49,11 @@ def _visit(data: dict[str, Any], visit_id: str) -> dict[str, Any]:
     return next(v for v in data["visits"] if v["id"] == visit_id)
 
 
-def _drop_scene(scene_id: str) -> Change:
-    return lambda data: data["scenes"].remove(next(s for s in data["scenes"] if s["id"] == scene_id))
+def _drop_scene(*scene_ids: str) -> Change:
+    def change(data: dict[str, Any]) -> None:
+        for i in scene_ids:
+            data["scenes"].remove(next(s for s in data["scenes"] if s["id"] == i))
+    return change
 
 
 def _reaction(visit_id: str, outcome: str, name: str | None) -> Change:
@@ -103,7 +106,7 @@ def test_every_scene_a_reaction_names_is_validated(found: Callable[..., list[tup
 
 
 def test_a_forgetting_with_its_castless_echo_removed_is_flagged(found: Callable[..., list[tuple[str, str]]]) -> None:
-    assert found(_drop_scene("echo_ribbon_gone")) == [("visits[34].on_outcome.lettice_forget_owed", "no_asker_echo")]
+    assert found(_drop_scene("echo_ribbon_gone", "echo_coat_rail_gone")) == [("visits[34].on_outcome.lettice_forget_owed", "no_asker_echo")]
 
 
 def test_a_daylight_errand_with_no_echo_is_not_held(found: Callable[..., list[tuple[str, str]]], shipped_data: Any) -> None:
