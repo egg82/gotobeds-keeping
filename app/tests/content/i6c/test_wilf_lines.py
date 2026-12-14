@@ -25,6 +25,7 @@ def test_the_thumb_is_not_told_twice() -> None:
 @pytest.mark.parametrize(("state", "line"), FORGOT.items())
 def test_after_the_knot_he_thanks_you_for_the_eels_as_they_went(state: tuple[str, str], line: str) -> None:
     forget, eels = state
-    lines = played(89, (("wilf_forget", forget), ("wilf_eels", eels)))
+    visit = "wilf_forget" if eels == "traded" else "wilf_forget_dare"
+    lines = played(89, ((visit, forget), ("wilf_eels", eels)))
     assert line in lines
     assert not {l for l in FORGOT.values() if l != line} & set(lines)

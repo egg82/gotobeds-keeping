@@ -621,6 +621,17 @@ only holder of Moss's keeping, so the reply that forgets Moss also has him `lets
 records it `"let_go"`, as it does for every holder who lets go, so the wall, the hold and a `when` on the ring all read
 it. Each bundle is solved to a few winning plans, a handful of which keep the wish.
 
+A herb's `memory` is plain text and neither a herb nor a pick has a `when`, so a bundle whose wish reads differently
+on another path is a sibling case and a sibling visit, not a new field (design ruling on #1134). Wilf's wish is the first
+eel he sold you only when the eels were traded; when they were left on day 1 he never sold the shop one, and his bundle
+(`wilf_agnes_dare`) is a copy of `wilf_agnes` whose eel herb reads "the night on your step with the eel". The visit
+that brings it (`wilf_forget_dare`) keys on `wilf_eels` being left, and `wilf_forget` keys on it traded, so exactly one
+of them comes. A visit has no `variants`, so the pair steps aside by hand, and everything that read `wilf_forget` reads
+the sibling too: the four thanks scenes, the three echoes, the grimoire's two entries and his four news lines each have
+a `_dare` twin or condition. A test holds that the two cases are equal in every field but that one memory
+(`app/tests/content/forget/test_wilf_dare.py`), and the size plan (`app/gotobeds_app/content/data/workings/ceilings.json`) carries a row for the copy
+at the original's size.
+
 Losing the wish burns one herb more, so it costs one more memory, and a memory is a recipe the shop has made. No ask is
 timed to wait for a recipe (design ruling on #248): each is due in an ordinary ten days or fewer, and the year having
 too few recipes is the diagnosis ramp's to fix (#303). A plan the shop cannot pay for is greyed with its reason before
