@@ -60,7 +60,7 @@ def test_setting_the_tea_aside_during_ebbas_report_leaves_it_there_and_brings_hi
     reported = ((33, "releasing"), (42, "keeping"), (124, "releasing"),
                 (177, "releasing"), (240, "keeping"))  # two keepings bring her to the fifth post: its report is due
     start = morning(247, trust=(("bryony", 4),), results=(("wat_kit_grow", "wat_tonic"),), workings=reported,
-                    wall=(KIT,))
+                    wall=(KIT,), asked=(("cottage", "bryony"),))
     owed = serve(start, "wat_kit_cough", "easy_end_kit")
     assert counter(owed, WORLD) == "ebba_post_5"
     aside = apply(replace(owed, stock=TEA), SetAside("wat_kit_cough"), WORLD)

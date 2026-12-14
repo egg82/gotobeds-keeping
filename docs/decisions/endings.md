@@ -516,3 +516,23 @@ rulings on #1089, 2026-12-13). It is a pure query over fields every save already
 - **The simulator's obliging leaning:** the ending-scene search's shop leaning (`sim/scenes/leanings.py`) steers the
   obliging player to decline new promises once broken plus owed reach the band's most, so `shop_some` and `shop_many`
   come beside the poor `shop_few`.
+
+## Endings read where Ebba stands
+
+**A scene that tells Ebba arriving, or Bryony fetching her from the causeway, plays only while she is still out there**
+(design rulings on #1089, items 5 and 6, keying only). It keys on the `post` reading of `hold` (`far`, `near`, `step`:
+`docs/decisions/marsh.md`, "Ebba comes up the causeway with the forbidden work"), the same reading the regulars' front-door
+signs use.
+
+- **Nine nights:** `nine_dusk`, `nine_mornings` and `nine_ebba_in` play at `far` and `near`. Bryony walks out past the
+  third post to fetch her, reports how far she got, and brings her in muddy to the knee; where Ebba already stands at
+  the back step there is no one out there to fetch, so all three are silent.
+- **The broker:** the calling's arrival line (`broker_ebba_step`, now its own scene between the dusk and Abner's lamp)
+  plays at `far` and `near`, where the calling brings her to the step. Where she has stood there for months it is
+  silent. The scene that closes the calling, `broker_calling`, is still the herald and still ends on Abner's date line.
+- **Bryony's reports at the sixth, fifth and third post** (`ebba_post_6`, `_5`, `_3`) also need `asked` on Bryony, since
+  they have her walk past Ebba in the shallows, which a Bryony tied by her own asking cannot do. A Bryony who never asked
+  is not tied and owes no report; the reports at the fourth, second and first post, which do not walk past her, stay
+  ungated. `asked` never clears, so a lapsed asking still ties her ("Never asked, never owed").
+- **What the silence leaves owed** is not filled with a line: the design session rules on the lines for the step state
+  of Nine nights and the broker (#1089).
