@@ -30,14 +30,16 @@ def run_fields(trades: Trades, world: World) -> dict[str, int | str]:
 
 def policy_rows(runs: Sequence[Trades], world: World) -> list[dict[str, int | str]]:
     """Over a policy's runs: a row of lots by what paid them, then a row per squeeze with the runs it bound in, was paid
-    around in and never met in."""
+    around in and never met in; of those it bound in, the runs that paid with the item and the runs that let the lot go."""
     paid = Counter(p for t in runs for p, _ in t.paid)
     rows: list[dict[str, int | str]] = [{"runs": len(runs), "lots": sum(t.bought for t in runs),
                                           **{f"paid_{p}": n for p, n in sorted(paid.items())}}]
     outcomes = [t.squeezes(world) for t in runs]
     for key in squeeze_keys(world):
         count = Counter(o[key] for o in outcomes)
-        rows.append({"squeeze": key, "runs": len(runs), "bound": count["bound"], "around": count["around"], "never": count["never"]})
+        settled = Counter(s.get(key) for s in (t.settled(world) for t in runs))
+        rows.append({"squeeze": key, "runs": len(runs), "bound": count["bound"], "paid": settled["paid"], "let_go": settled["let_go"],
+                     "around": count["around"], "never": count["never"]})
     return rows
 
 
