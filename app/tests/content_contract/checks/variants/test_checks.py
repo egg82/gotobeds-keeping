@@ -71,12 +71,48 @@ def test_a_base_lists_no_states_of_a_beat_its_variants_key() -> None:
 
 def test_a_base_whose_variants_name_every_state_never_comes() -> None:
     d = _group(when={"beat": "ann_visit", "is": ["o_tea"]})
+    d["scenes"][1]["when"] = {"beat": "ann_visit", "is": ["o_tea", "o_tonic"]}
     assert _found(d) == [("scenes[2].when", "base_steps_aside_by_hand")]
     assert ("scenes[2].variants", "base_never_comes") in [(p.where, p.reason) for p in check_variants(with_reads(content(d), {}, {}, {}))]
     every = _group()
     every["scenes"][1]["when"] = {"beat": "ann_visit", "is": sorted(beat_states(content(every), {}, {}, "ann_visit", {}))}
     assert [(p.where, p.reason) for p in check_variants(with_reads(content(every), {}, {}, {}))] == [("scenes[2].variants", "base_never_comes")]
     assert _found(_group()) == []
+
+
+def _shared(base: Any, variant: Any) -> dict[str, Any]:
+    d = _group(when=base)
+    d["scenes"][1]["when"] = [TEA, *variant]
+    return d
+
+
+def test_a_condition_the_base_and_its_variant_share_exactly_is_not_stepped_aside() -> None:
+    left = {"beat": "bo_visit", "is": ["left", "unmet"]}
+    d = _shared(left, [{"beat": "bo_visit", "is": ["unmet", "left"]}])
+    assert _found(d) == []
+    assert [(p.where, p.reason) for p in check_variants(with_reads(content(d), {}, {}, {}))] == []
+    assert _found(_shared([left, {"beat": "ann_visit", "is": ["none"]}], [left])) == [("scenes[2].when[1]", "base_steps_aside_by_hand")]
+
+
+def test_a_partial_overlap_is_refused() -> None:
+    d = _shared({"beat": "bo_visit", "is": ["left", "unmet"]}, [{"beat": "bo_visit", "is": ["unmet"]}])
+    assert _found(d) == [("scenes[2].when", "base_steps_aside_by_hand")]
+
+
+def test_a_condition_not_every_variant_carries_is_not_shared() -> None:
+    d = _shared({"beat": "bo_visit", "is": ["left", "unmet"]}, [{"beat": "bo_visit", "is": ["left", "unmet"]}])
+    d["scenes"] += [{"id": "tea2", **CAST, "when": {"beat": "ann_visit", "is": ["o_tonic"]}}]
+    d["scenes"][2]["variants"] = ["tea", "tea2"]
+    d["days"]["played"][0]["night"] = ["tea", "tea2", "base"]
+    assert _found(d) == [("scenes[2].when", "base_steps_aside_by_hand")]
+
+
+def test_a_shared_condition_on_a_line_group_is_not_stepped_aside() -> None:
+    left = {"beat": "bo_visit", "is": ["left", "unmet"]}
+    d = _lines(left)
+    for visit, field in (("ann_visit", "request"), ("bo_visit", "opening")):
+        entry(d, "visits", visit)[field][-1]["variants"][0]["when"] = [TEA, left]
+    assert _found(d) == []
 
 
 def _lines(base_when: Any = None, points: bool = True) -> dict[str, Any]:
