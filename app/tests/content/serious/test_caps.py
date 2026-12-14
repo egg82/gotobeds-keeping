@@ -1,7 +1,7 @@
 """The caps on a protected echo (docs/decisions/counter.md, "A serious case let down is echoed by its ailment"): an
 ending whose case is serious or whose reply harms has its own count, kept against the season of the visit, is never
-dropped after the hold, and outranks an ordinary echo for the day's one slot. Echo scenes for them are planted here: the
-shipped lines come later."""
+dropped after the hold, and outranks an ordinary echo for the day's one slot. Echo scenes for them are planted here over
+the shipped world with its own serious echoes taken out."""
 from dataclasses import replace
 from functools import cache
 
@@ -23,7 +23,11 @@ FULL = ("echo_wilf_left_1", "echo_wilf_left_2", "echo_wilf_left_3", "echo_amos_l
 
 @cache
 def _shipped() -> engine.World:
-    return shipped().world()
+    """The shipped world without its serious echoes: the caps below plant their own."""
+    world = shipped().world()
+    kept = tuple(s for s in world.content.scenes if s.when is None
+                 or not any(c.ailment is not None or c.states == ("harmed",) for c in s.when.conditions))
+    return replace(world, content=replace(world.content, scenes=kept))
 
 
 @cache
