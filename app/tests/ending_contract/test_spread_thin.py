@@ -68,6 +68,19 @@ def test_where_maud_remembers_yesterday_the_released_gate_is_told_and_not_the_tw
     assert _on(_in(results=(*yesterday, ("abner_maud_water", "unmet"))), ABNER) == ["spread_abner", "spread_maud_yesterday_unmet"]
 
 
+def test_the_unmet_yesterday_scene_copies_the_unmet_same_scene_and_tells_the_yesterday_line_whole():
+    scenes = {s.id: s for s in shipped_world().content.scenes}
+    same, yesterday = scenes["spread_maud_same_unmet"], scenes["spread_maud_yesterday_unmet"]
+    assert same.variants == ("spread_maud_yesterday_unmet",)
+    assert yesterday.cast == same.cast == scenes["spread_maud_same"].cast
+    assert (same.lines, yesterday.lines) == (("spread_maud_same",), ("spread_maud_yesterday",))
+    assert scenes["spread_maud_yesterday"].lines[0] == yesterday.lines[0]
+    assert yesterday.when is not None and same.when is not None
+    *shared, last = yesterday.when.conditions
+    assert tuple(shared) == same.when.conditions
+    assert (last.beat, last.states) == ("abner_maud_yesterday", ("maud_yesterday",))
+
+
 def test_only_a_patron_whose_way_was_started_comes_in():
     alone = {d for d, _, _ in _seen(_in(learned=()))}
     assert alone == {ENDING_DAY, LADY_DAY, CLEAR}
