@@ -13,6 +13,7 @@ from gotobeds_app.api.views.exits import exit_of
 from gotobeds_app.db.engine import Database
 from gotobeds_app.db.tables import saves
 from gotobeds_app.services import shipped
+from gotobeds_app.sim.branches.steer import steered
 from gotobeds_app.sim.run import play
 from tests.api.place.test_place_http import place, put
 from tests.api.seeded import seed, world_of
@@ -131,7 +132,8 @@ def test_a_visit_whose_reply_shows_them_go_marks_nothing(make_client: Maker):
     save = dealt(make_client, 1)
     world = world_of(save)
     goes = {(v.id, r) for v in world.content.visits for r, reply in v.on_outcome.items() if reply.goes}
-    log = iter(play(LIB, 1, "random", 340, checked=False).log)
+    aimed = steered((("lettice_offers_cups", "cups_kept"),), walks=False)
+    log = iter(play(LIB, 1, "diligent", 230, checked=False, using=aimed).log)
     last: engine.Command = engine.Next()
 
     def step(state: engine.State) -> engine.Command | None:
