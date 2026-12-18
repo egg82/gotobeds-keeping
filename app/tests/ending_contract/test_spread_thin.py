@@ -68,9 +68,15 @@ def test_maud_s_water_is_asked_wherever_her_years_stand_as_her_unchanged_fate_ne
         assert water.when in when.conditions, scene
 
 
-def test_where_maud_remembers_yesterday_the_released_gate_is_told_and_not_the_twelfth_of_october():
-    yesterday = (("abner_maud_yesterday", "maud_yesterday"),)
-    assert _on(_in(results=yesterday), ABNER) == ["spread_abner", "spread_maud_yesterday"]
+@pytest.mark.parametrize(("results", "learned", "told"), [
+    ((("abner_maud_yesterday", "maud_yesterday"),), STARTED[::2], ["spread_maud_yesterday"]),
+    ((), STARTED, ["spread_abner", "spread_maud_same"])])
+def test_where_maud_remembers_yesterday_the_released_gate_is_told_and_abner_comes_in_once_either_way(
+        results: tuple[tuple[str, str], ...], learned: tuple[tuple[str, int], ...], told: list[str]):
+    on_day = _on(_in(results=results, learned=learned), ABNER)
+    assert on_day == told
+    scenes = shipped_world().content.scene_by_id
+    assert [ln for b in on_day for ln in scenes[b].lines].count("spread_abner_in") == 1
 
 
 def test_only_a_patron_whose_way_was_started_comes_in():
@@ -200,9 +206,12 @@ def _maud(r: dict[str, str]) -> str:
 
 
 def test_exactly_one_clause_for_maud_for_every_result_her_last_three_visits_can_leave():
-    _one_each(["spread_maud_grey", "spread_maud_changing", "spread_maud_same", "spread_maud_yesterday", "spread_maud_water",
-               "spread_maud_gate"],
-              result_sets("abner_maud_yesterday", "abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water"), _maud)
+    # Her yesterday released with Abner's way started is never Spread thin: started puts his trust at 4 by his offer's
+    # day, the offer comes and finishes the way (#1089, the yesterday route proof). spread_maud_yesterday is pinned on
+    # the unstarted way by the arrival test above and the witness in spread/.
+    sets = result_sets("abner_maud_yesterday", "abner_maud_years", "abner_years_again", "abner_maud_changing", "abner_maud_water")
+    _one_each(["spread_maud_grey", "spread_maud_changing", "spread_maud_same", "spread_maud_water", "spread_maud_gate"],
+              [r for r in sets if r["abner_maud_yesterday"] != "maud_yesterday"], _maud)
 
 
 def test_exactly_one_clause_for_lettice_s_brother_and_one_for_her_boy_for_every_result():

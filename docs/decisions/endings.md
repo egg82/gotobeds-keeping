@@ -363,7 +363,10 @@ exact complement of the kept line's on `wat_kit_renewal`); the released one says
   `spread_sedge_none` when none hangs.
   The same line holds for Maud's yesterday release (`maud_yesterday`): where Abner released it, the "still the twelfth of
   October" scenes of Something new, The broker and Spread thin step aside (`variants`) for a sibling in which she asks him
-  how he got the latch to sit straight, the question `abner_maud_remembers` gives her. Spread thin has no Maud scene for
+  how he got the latch to sit straight, the question `abner_maud_remembers` gives her. In Spread thin that sibling
+  (`spread_maud_yesterday`) keys Abner's way unstarted and brings him in itself (`spread_abner_in` at its head): with
+  the yesterday released, a started way puts his trust at 4 by his offer's day, the offer comes and either answer
+  finishes the way, which is never Spread thin, so the scene could not come keyed on a started way (#1089). Spread thin has no Maud scene for
   the water never asked: `abner_maud_water` is asked on its day whenever Maud's years stand where these scenes need
   them, and nothing writes her years after day 220, so the water is never `unmet` there (#1089).
   Josiah's refusal (`epi_josiah_refused_*`) stays in the first refused group with Ivy's and Amos's, where it was. His other
