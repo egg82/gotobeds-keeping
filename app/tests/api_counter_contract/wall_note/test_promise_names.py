@@ -19,10 +19,7 @@ def promises(world: engine.World) -> list[tuple[str, str, str, str]]:
 
 
 def card(world: engine.World, visit: str, outcome: str, kind: str, case: str) -> LedgerView:
-    owed = engine.Open(visit, 400, outcome=outcome, **{"owes" if kind == "hands_over" else kind: case})
-    reply = next(v for v in world.content.visits if v.id == visit).on_outcome[outcome]
-    if kind == "hands_over":
-        owed = replace(owed, owes=reply.hands_over)
+    owed = replace(engine.Open(visit, 400, outcome=outcome), **{"owes" if kind == "hands_over" else kind: case})
     state = replace(engine.new_game(1, world), day=390, slot=engine.Slot.MORNING, stock=(), ledger=(owed,))
     return ledger_entry(state, world, visit, owed.due)
 

@@ -1,7 +1,7 @@
 // What a ledger note says and offers, and what setting a remedy aside comes to, from the API's captured answers.
 import assert from 'node:assert/strict';
-import type { CommandResult, EndSlotPreviewView, StateView } from '../../src/api';
-import { lapseLines } from '../../src/counter/time/letgo';
+import type { CommandResult, StateView } from '../../src/api';
+import { promisedText } from '../../src/counter/time/letgo';
 import { counterFrom } from '../../src/counter/facts';
 import { callBackWhen, drawLedger, noteOf } from '../../src/counter/talk/ledger';
 import { asDoc, asFake, FakeDocument } from '../dom';
@@ -41,7 +41,8 @@ const callEntry = (callNight as StateView).ledger[0]!;
 assert.equal(noteOf({ ...callEntry, left_with_you: null, ring: "Moss, Hob's dog" }).owes, "Moss, Hob's dog to call back");
 assert.equal(noteOf({ ...callEntry, calls: null, works: 'kit', ring: "Kit's keeping" }).owes, "Kit's keeping owed");
 assert.equal(noteOf({ ...callEntry, calls: null, forgets: 'x', ring: null }).owes, 'Forgetting owed');
-assert.equal(lapseLines({ lapses: [{ ...callEntry, left_with_you: null, ring: "Moss, Hob's dog" }], stays_gone: [], gives_way: [] } as unknown as EndSlotPreviewView)[0]!.line.includes("Moss, Hob's dog · due"), true);
+assert.equal(promisedText({ ...callEntry, left_with_you: null, ring: "Moss, Hob's dog" }), "Moss, Hob's dog · ");
+assert.equal(promisedText({ ...callEntry, calls: null, forgets: 'x', ring: null }), '');
 
 // Diagnosed, the tea not made yet: what is owed and nothing else.
 const owed = noteOf((promised as CommandResult).state.ledger[0]!);
