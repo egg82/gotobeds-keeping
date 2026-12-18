@@ -28,10 +28,10 @@ assert.equal(page(pages.find((p) => p.id === 'salt')).tags, 'not known yet', 'un
 const salted = sectionsOf(saltedEel as GrimoireView);
 assert.deepEqual(salted.map((s) => s.label), ['Ingredients', 'Customers', "Ebba's notes"]);
 const salt = page(salted[0]!.pages.find((p) => p.id === 'salt'));
-assert.equal(salt.tags, 'binding (learned by use, Tue)');
+assert.equal(salt.tags, 'binding (learned by use, Tue 3 Feb)');
 const eel = page(salted[0]!.pages.find((p) => p.id === 'cold_eel'));
 assert.deepEqual(eel.lines.map((l) => [l.id, l.state, l.note]),
-  [['eel_step', 'held', 'Wilf, Mon'], ['eel_why', 'open', 'open'], ['eel_salted', 'held', 'Tue']],
+  [['eel_step', 'held', 'Wilf, Mon 2 Feb'], ['eel_why', 'open', 'open'], ['eel_salted', 'held', 'Tue 3 Feb']],
   'salting the eel writes its entry, dated, with nobody to name');
 const bryony = page(salted[1]!.pages.find((p) => p.id === 'bryony'));
 assert.ok(bryony.book !== null && bryony.book.trades.length > 0 && bryony.book.ebba.length > 0, 'the account-book page is on her grimoire page');
@@ -89,7 +89,7 @@ assert.deepEqual(page(notes(watTold)!.pages.find((p) => p.id === 'bryony')).reac
 const watWays = notes(watTold)!.pages;
 assert.deepEqual(watWays.map((p) => p.id), ['bryony', 'wat', 'blank_list'], 'in content order, each patron once met; her list loose at the back');
 const watWay = page(watWays.find((p) => p.id === 'wat'));
-assert.deepEqual(watWay.lines.map((l) => [l.state, l.note]), [['margin', null], ['held', 'Tue'], ['blank', null], ['blank', null]]);
+assert.deepEqual(watWay.lines.map((l) => [l.state, l.note]), [['margin', null], ['held', 'Tue 10 Feb'], ['blank', null], ['blank', null]]);
 assert.deepEqual(watWay.reach, { state: 'open', text: 'Still open' }, 'his teaching finishes it, and no visit on the calendar yet closes it');
 
 // Ebba's list: loose at the back of her notes with every line blank, then pinned at the front once a name is written,
@@ -106,4 +106,4 @@ const named = sheetIn(letticeNamed);
 assert.deepEqual(notes(letticeNamed)!.pages.map((p) => p.id), ['blank_list', 'bryony', 'wat', 'lettice'], 'pinned at the front of the notes');
 assert.equal(named.title, LIST_TITLE);
 assert.deepEqual(named.lines.map((l) => [l.text, l.note, l.yours]),
-  [['Lettice Crane', 'Fri', false], [null, null, false], [null, null, false], [null, null, false], [null, null, true]]);
+  [['Lettice Crane', 'Fri 27 Feb', false], [null, null, false], [null, null, false], [null, null, false], [null, null, true]]);
