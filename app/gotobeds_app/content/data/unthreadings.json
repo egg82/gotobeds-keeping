@@ -51,6 +51,7 @@
       "ring": "maud",
       "frees": ["nights"],
       "outcome": "maud_sleeps",
+      "card": {"button": "Release Maud's nights", "title": "Maud's nights"},
       "guide": {
         "steps": [
           {
@@ -69,9 +70,9 @@
         "done": "Maud's nights are her own again. That was your first unthreading."
       }
     },
-    {"id": "maud_yesterday", "ring": "maud", "frees": ["nights", "twelfth"], "outcome": "maud_yesterday"},
-    {"id": "maud_years", "ring": "maud", "frees": ["nights", "twelfth", "years"], "outcome": "maud_grey_hair"},
-    {"id": "maud_years_warned", "ring": "maud", "frees": ["nights", "twelfth", "years"], "outcome": "maud_grey_warned"},
+    {"id": "maud_yesterday", "ring": "maud", "frees": ["nights", "twelfth"], "outcome": "maud_yesterday", "card": {"button": "Let out one of Maud's days", "title": "One of Maud's days"}},
+    {"id": "maud_years", "ring": "maud", "frees": ["nights", "twelfth", "years"], "outcome": "maud_grey_hair", "card": {"button": "Let out Maud's years", "title": "Maud's years"}},
+    {"id": "maud_years_warned", "ring": "maud", "frees": ["nights", "twelfth", "years"], "outcome": "maud_grey_warned", "card": {"button": "Let out Maud's years", "title": "Maud's years"}},
     {"id": "maud_whole", "ring": "maud", "frees": ["nights", "twelfth", "years", "maud"], "outcome": "maud_changing"},
     {"id": "kit_whole", "ring": "kit", "frees": ["kit"], "outcome": "kit_grows"}
   ]

@@ -129,6 +129,8 @@ export function workFacts(work: NightWorkView, wall: RingView[], ledger: LedgerV
 /** A commission's owed releasing, as its slip offers it and the releasing surface names it. */
 export interface ReleaseFacts extends ReleaseJob {
   kind: 'release';
+  /** What its card says, from the API: the part it lets out, or the ring it undoes whole. */
+  button: string;
   /** The wall ring it releases from, whose screen a one-tap releasing opens. */
   ring: string;
   workable: boolean;
@@ -138,18 +140,21 @@ export interface ReleaseFacts extends ReleaseJob {
   oneTap: boolean;
   /** The shop's line under the ring on a one-tap releasing's screen, from the API; null when the releasing has a choice. */
   line: string | null;
+  /** What that screen's one control says, from the API; null when the releasing has a choice. */
+  action: string | null;
 }
 
 /** The night's slip for a releasing: its price is the morning it sleeps through, said in those words (the owner's
  * ruling: a slept-through morning is fine only if foreseen), and who that morning would have brought. */
-export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: LedgerView[], costs: CostsView, took: StateView['night_taken_by']): ReleaseFacts {
+export function releaseFacts(work: ReleaseWorkView, ledger: LedgerView[], costs: CostsView, took: StateView['night_taken_by']): ReleaseFacts {
   return {
     kind: 'release',
     ring: work.ring,
     visit: work.visit,
     release: work.release,
     first: work.first,
-    title: wall.find((r) => r.ring === work.ring)?.name ?? 'A keeping',
+    button: work.button,
+    title: work.title,
     who: ledger.find((e) => e.visit === work.visit)?.villager.name ?? '',
     due: `By ${dayText(work.due)}`,
     price: priced(['Takes the night', "You'll sleep through tomorrow morning",
@@ -159,6 +164,7 @@ export function releaseFacts(work: ReleaseWorkView, wall: RingView[], ledger: Le
     why: nightWhy(work.refused, work.spent_by, took),
     oneTap: work.one_tap,
     line: work.line,
+    action: work.action,
   };
 }
 
@@ -263,7 +269,7 @@ export function backRoomFrom(state: StateView): BackRoom {
   return {
     rings: state.wall.map((r) => ringFacts(r, state.costs)),
     work: state.night_work.map((w) => workFacts(w, state.wall, state.ledger, state.costs, state.night_taken_by)),
-    releases: state.release_work.map((w) => releaseFacts(w, state.wall, state.ledger, state.costs, state.night_taken_by)),
+    releases: state.release_work.map((w) => releaseFacts(w, state.ledger, state.costs, state.night_taken_by)),
     callings: state.call_work.map((w) => callFacts(w, state.stock, state.costs, state.night_taken_by)),
     forgettings: state.forget_work.map((w) => forgetFacts(w, state.ledger, state.night_taken_by)),
     stayUp: state.stay_up === null ? null : stayUpFacts(state.stay_up, state.night_taken_by),

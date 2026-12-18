@@ -28,7 +28,7 @@ const [work] = night.release_work;
 assert.ok(slip !== undefined && work !== undefined);
 assert.deepEqual([slip.kind, slip.ring, slip.visit, slip.release, slip.first, slip.workable, slip.oneTap, slip.line],
   ['release', work.ring, work.visit, work.release, true, work.workable, false, null]);
-assert.equal(slip.title, night.wall.find((r) => r.ring === work.ring)?.name);
+assert.deepEqual([slip.button, slip.title], [work.button, work.title]);
 assert.equal(slip.who, night.ledger.find((e) => e.visit === work.visit)?.villager.name);
 assert.deepEqual(slip.price.slice(0, 2), ['Takes the night', "You'll sleep through tomorrow morning"]);
 assert.equal(slip.later, '', 'no one is due back in the afternoon');

@@ -4,7 +4,7 @@ tied at the counter) and `Release` (an unthreading): the only place the two meet
 from dataclasses import dataclass
 from functools import cache
 
-from ..engine import MISS, Called, Refused, Released
+from ..engine import MISS, Called, LetOut, Refused, Released
 from ..minigames import ring
 from ..minigames.ring import unthread
 from .unthreadings import hanging
@@ -67,6 +67,7 @@ class RingKnot(RingKeeping):
 class RingRelease:
     ring: str
     case: unthread.Case
+    card: LetOut | None = None
 
     @property
     def outcome(self) -> str:

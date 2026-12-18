@@ -98,7 +98,7 @@ class Library:
     def _built(self) -> World:
         return World(self.calendar, self.content, {id: CaseDiagnosis(case, id in self.serious) for id, case in self.cases.items()},
                      {id: RingKeeping(case) for id, case in self.threadings.items()},
-                     {id: RingRelease(u.ring, u.case) for id, u in self.unthreadings.items()}, self.callings,
+                     {id: RingRelease(u.ring, u.case, u.card) for id, u in self.unthreadings.items()}, self.callings,
                      {id: HearthForgetting(case) for id, case in self.forgettings.items() if not case.smoke},
                      {id: RingKnot(self.threadings[id]) for id in self.knots},
                      {id: HearthSmoke(case) for id, case in self.forgettings.items() if case.smoke})

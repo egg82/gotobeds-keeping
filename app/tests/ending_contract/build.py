@@ -70,6 +70,7 @@ class Rel:
     def __init__(self, outcome: str) -> None:
         self.outcome = outcome
         self.ring = "ring"
+        self.card = None
 
     def one_tap(self, off: tuple[str, ...] = (), settled: tuple[str, ...] = ()) -> bool:
         return False
