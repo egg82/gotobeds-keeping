@@ -40,7 +40,7 @@ const RING_SHEETS = [RING_SHEET, 'the ring sheet of a renewal'];
 const PHONE_PREFS = [{ size: 'larger', font: 'pixel' }, { size: 'larger', font: 'plain' }];
 const PHONE = ['resting, with a commission on the wall', ...NOTES, 'resting, the fullest stock', 'supplies', 'supplies, paying', 'end of the slot', 'end of the slot, a cart missed', 'mortar', 'mortar, asking who the tea is for',
   'threading', 'bottle', 'bottle, walked through', 'unthreading', 'unthreading, walked through',
-  'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
+  'calendar, a rumour on the crowded day', 'back room', 'back room, every place dressed', 'back room, a slack ring', 'back room, six slack rings', 'back room, a one-tap releasing', 'window', 'diagnosis', 'diagnosis, walked through'];
 
 /** CI's walk: the 1080p laptop and the smallest art scale (whose type floor makes text the largest share of the screen),
  * at the largest text in both fonts, over one screen of each kind. Everything else scales with the art, so 4K draws the
@@ -61,6 +61,7 @@ const CI = {
 
 /** Today's breakages put back, each on a screen and view where it hides something: [screen, view, CSS, text sizes (the CI's first by default)]. */
 const PLANTS = {
+  'a rumour that will not wrap, on the phone\'s crowded day': ['calendar, a rumour on the crowded day', 'phone zoom 150', '.week .said i { white-space: nowrap !important; }', { size: 'larger', font: 'pixel' }],
   'the calendar at its old width, uncapped': ['calendar, a wait\'s costs', '1080p zoom 150',
     '.calendar-sheet { width: min(92vw, 56em) !important; max-height: none !important; } .calendar-sheet > .cal { overflow: visible !important; }'],
   'the diagnosis in one column': ['diagnosis', '1080p (4K 200%)',

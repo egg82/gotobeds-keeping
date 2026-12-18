@@ -26,6 +26,8 @@ export interface Goods {
 export interface Said {
   text: string;
   icon: string | null;
+  /** The speaker's full name; null for a line the shop tells, which is drawn with no name and no label (none is today). */
+  by: string | null;
 }
 
 export interface Square extends DayFacts {
@@ -68,7 +70,7 @@ function whoOf(people: PersonView[], arrivals: ArrivalView[]): Who[] {
 }
 
 function saidOf(rumours: RumourDayView['rumours']): Said[] {
-  return rumours.map((r) => ({ text: r.line.spans.map((s) => s.text).join(''), icon: r.icon }));
+  return rumours.map((r) => ({ text: r.line.spans.map((s) => s.text).join(''), icon: r.icon, by: r.line.speaker.name }));
 }
 
 function certainSquare(d: SupplyDayView, today: number): Square {
@@ -145,6 +147,12 @@ function goodsLine(doc: Document, goods: Goods): HTMLElement {
   return line;
 }
 
+/** A rumour under the day's rule, naming who told it: the speaker's own face is never on the day it speaks of. */
+function told(doc: Document, said: Said): HTMLElement {
+  const by = said.by === null ? [] : [el(doc, 'span', 'by', `${said.by} says`)];
+  return el(doc, 'span', 'said', ...by, ...icon(doc, said.icon), el(doc, 'i', '', said.text));
+}
+
 function square(doc: Document, s: Square): HTMLElement {
   const classes = ['leaf', s.today ? 'today' : '', s.kind === 'rumour' ? 'rumour' : ''].filter((c) => c !== '').join(' ');
   const li = el(doc, 'li', classes, el(doc, 'b', 'weekday', s.weekday), el(doc, 'span', 'date', s.today ? 'Today' : s.date));
@@ -153,7 +161,7 @@ function square(doc: Document, s: Square): HTMLElement {
   for (const name of s.events) li.append(el(doc, 'span', 'event', name));
   for (const goods of s.goods) li.append(goodsLine(doc, goods));
   for (const who of s.who) li.append(whoLine(doc, who));
-  for (const said of s.said) li.append(el(doc, 'span', 'said', ...icon(doc, said.icon), el(doc, 'i', '', said.text)));
+  if (s.said.length > 0) li.append(el(doc, 'span', 'heard', ...s.said.map((said) => told(doc, said))));
   if (s.kind === 'rumour' && s.said.length === 0) li.append(el(doc, 'span', 'said', el(doc, 'i', '', 'Nothing heard')));
   if (s.moon !== null) li.append(el(doc, 'span', 'moon', s.moon));
   for (const pin of s.pins) li.append(el(doc, 'span', 'pin', pin));

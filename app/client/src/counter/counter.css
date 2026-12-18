@@ -231,6 +231,8 @@
 .cal-key { display: flex; flex-wrap: wrap; gap: .3em 1.2em; margin: 0; font-size: .85em; color: var(--g4); align-items: center; }
 .week .leaf.rumour { color: var(--g4); }
 .week .said i { font-style: italic; font-synthesis: style; }
+.week .heard { display: grid; gap: .45em; margin-top: .2em; padding-top: .3em; border-top: calc(var(--iu) * 1px) dashed var(--g5); }
+.week .by { color: var(--g4); }
 .week .goods, .week .said, .week .who { display: grid; justify-items: start; gap: .15em; font-size: .85em; line-height: 1.2; }
 .week .wanted { color: var(--g4); font-size: .9em; }
 [data-layout="wide"] .week { grid-template-columns: repeat(7, minmax(0, 1fr)); }

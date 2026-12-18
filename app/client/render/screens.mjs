@@ -73,6 +73,7 @@ export const SCREENS = [
   { name: 'a promised commission, asked before it is let go', state: 'terms/fixtures/wat_terms_taken', steps: [tap('let_it_go')] },
   { name: 'the end card', state: 'endcard/fixtures/nine_nights_over', covers: '.end-card', steps: [{ do: 'wait', for: '.end-card' }] },
   { name: 'calendar', state: 'counter/fixtures/empty_counter', steps: [tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },
+  { name: 'calendar, a rumour on the crowded day', state: 'counter/fixtures/state_day_six', schedule: load('counter/fixtures/schedule/day_six'), steps: [tap('open_calendar'), { do: 'wait', for: '[data-action="wait_for"]' }] },
   { name: 'calendar, a wait\'s costs', state: 'counter/fixtures/empty_counter', steps: [tap('open_calendar'), tap('wait_for'), { do: 'wait', for: '[data-action="wait_go"]' }] },
   { name: 'the offered wait\'s costs', state: 'counter/fixtures/settled/after_wilf', steps: [tap('wait_offer')] },
   { name: 'mortar', state: 'make/fixtures/eel_afternoon', steps: [tap('open_mortar')] },

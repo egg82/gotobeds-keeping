@@ -50,6 +50,29 @@ assert.ok(said.flat().length > 0, 'the captured week has rumours to compare');
 assert.deepEqual(week.slice(3).map((s) => s.said.map((x) => x.text)), said, 'each rumour on its day, as authored');
 assert.deepEqual(week[3]?.said, []);
 
+// A rumour says who told it, under the day's rule and below its faces; the day a rumour has no word has neither.
+const speakers = one.rumoured.map((d) => d.rumours.map((r) => r.line.speaker.name));
+assert.ok(speakers.flat().length > 0 && speakers.flat().every((n) => n !== null && n.includes(' ')), 'the captured rumours name their speakers in full');
+assert.deepEqual(week.slice(3).map((s) => s.said.map((x) => x.by)), speakers, 'each rumour carries its speaker as served');
+const drawnWeek = asFake(drawCalendar(asDoc(new FakeDocument()), morning, options, one)).querySelectorAll<FakeElement>('li.leaf');
+const told = one.rumoured.flatMap((d, i) => (d.rumours.length === 0 ? [] : [[drawnWeek[3 + i]!, d.rumours[0]!.line.speaker.name!] as const]));
+assert.ok(told.length > 0, 'the captured week has a told rumour to draw');
+for (const [li, name] of told) {
+  const heard = li.querySelectorAll<FakeElement>('.heard');
+  assert.equal(heard.length, 1, 'the rumours of a day share one rule');
+  assert.ok(heard[0]!.text.includes(`${name} says`), `the rumour names ${name}`);
+  assert.ok(li.kids.indexOf(heard[0]!) > Math.max(-1, ...li.querySelectorAll<FakeElement>('.who').map((who) => li.kids.indexOf(who))), 'the rule is below the faces');
+  assert.ok(li.querySelectorAll<FakeElement>('.who').every((who) => who.querySelectorAll<FakeElement>('.by').length === 0), 'no face is given the saying');
+}
+const nothing = drawnWeek.filter((li) => li.text.includes('Nothing heard'));
+assert.ok(nothing.length > 0, 'the captured week has a day with nothing heard');
+assert.ok(nothing.every((li) => li.querySelectorAll<FakeElement>('.heard').length === 0 && li.querySelectorAll<FakeElement>('.by').length === 0), 'nothing heard has no rule and no label');
+const shopTold = structuredClone(one) as ScheduleView;
+shopTold.rumoured.find((d) => d.rumours.length > 0)!.rumours[0]!.line.speaker = { kind: 'shop', id: null, name: null };
+const shopHeard = asFake(drawCalendar(asDoc(new FakeDocument()), morning, options, shopTold)).querySelectorAll<FakeElement>('.heard')[0]!;
+assert.equal(shopHeard.querySelectorAll<FakeElement>('.by').length, 0, 'a line the shop tells is drawn with no name and no label');
+assert.ok(shopHeard.text.length > 0, 'and is still drawn');
+
 // A deadline past the week follows after a gap.
 const later = weekOf(owed, options, one);
 assert.deepEqual(later.map((s) => s.number), [1, 2, 3, 4, 5, 6, 7, 13]);
